@@ -1,0 +1,1316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Frequency diagrams: measured data lab</title>
+    <!-- lab-kit: css -->
+    <style>
+      .scene .lifted {
+        opacity: 1;
+      }
+      .clock {
+        margin: 0;
+        font-family: var(--font);
+        font-size: 44px;
+        line-height: 52px;
+        text-align: center;
+      }
+      .act .option {
+        text-align: left;
+        font-size: 16px;
+        line-height: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Measured data<small>Year 8, Unit 16</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Close the crack</h1>
+      <p class="intro">
+        We measure time, so a time can be anything: 4, 4.5 or 4.9 minutes. Close the crack between
+        the boxes, read the signs, and give every time exactly one home.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="crack" aria-selected="true">
+          <span class="n">Step 1</span>The crack
+        </button>
+        <button class="tab" role="tab" data-tab="signs" aria-selected="false">
+          <span class="n">Step 2</span>The signs
+        </button>
+        <button class="tab" role="tab" data-tab="stack" aria-selected="false">
+          <span class="n">Step 3</span>Stack it
+        </button>
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
+        </button>
+        <button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Stopwatch
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <div class="say" id="say" aria-live="polite"></div>
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="The boxes and the blocks"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="act" id="act"></div>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="crack"><h2>Hadeer’s block has no home</h2></div>
+          <div data-panel="signs" hidden><h2>Exactly on the wall</h2></div>
+          <div data-panel="stack" hidden><h2>Twelve friends on one leg</h2></div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="free" hidden><h2>Stop at 5 seconds, with no clock</h2></div>
+          <div class="quest">
+            <svg id="reward" role="img"></svg>
+            <div>
+              <p class="goal" id="goal"></p>
+              <p class="count" id="found"></p>
+            </div>
+          </div>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li>
+            <b>Continuous data</b><span class="f">Data that you measure, like time or mass</span>
+          </li>
+          <li>
+            <b>Classes</b
+            ><span class="f">Equal widths; each one ends exactly where the next one begins</span>
+          </li>
+          <li><b>5 &lt; t ≤ 10</b><span class="f">10 is allowed in, 5 is not</span></li>
+          <li><b>5 ≤ t &lt; 10</b><span class="f">5 is allowed in, 10 is not</span></li>
+          <li><b>The diagram</b><span class="f">The bars touch: there are no gaps</span></li>
+          <li>
+            <b>Grouped data</b><span class="f">You see the shape, but not the exact values</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- lab-kit: js -->
+    <!-- lab-kit: story youssef hadeer eslam -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Story.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var INK = '#0f2542';
+        /* first: the end of a class that is allowed in, 'low' (5 ≤ t < 10) or 'high' (5 < t ≤ 10). */
+        var DATA = Kit.data({
+          crack: { drops: [4.5, 4.9] },
+          signs: [
+            { edges: [0, 5, 10], end: 'high', v: 5 },
+            { edges: [5, 10, 15], end: 'high', v: 10 },
+            { edges: [0, 5, 10], end: 'low', v: 5 },
+            { edges: [10, 15, 20], end: 'low', v: 15 },
+            { edges: [0, 5, 10], end: 'low', v: 4.9 },
+          ],
+          stack: {
+            edges: [0, 10, 20, 30, 40],
+            times: [7.5, 20, 13, 31.5, 10, 24, 18.5, 30, 3, 26, 15, 38],
+            freq: [3, 4, 3, 2],
+          },
+          friday: [1, 2, 4, 5],
+          practice: {
+            upTo20: 7,
+            more: 4,
+            claims: [
+              { t: 'Twelve friends played.', ans: 'true' },
+              { t: 'The longest time was exactly 40 seconds.', ans: 'cant' },
+              { t: 'A time of exactly 20 seconds is in the third bar.', ans: 'false' },
+            ],
+            classes: 1,
+          },
+          free: { edges: [2, 3, 4, 5, 6, 7, 8], tries: 10, target: 5 },
+        });
+
+        /* ---- The maths: classes and totals are worked out, never typed twice ---- */
+        function sum(list) {
+          return list.reduce(function (a, b) {
+            return a + b;
+          }, 0);
+        }
+        /** The class of v: with end 'high' a < v ≤ b, with end 'low' a ≤ v < b; -1 when in none. */
+        function classOf(edges, v, end) {
+          for (var i = 0; i + 1 < edges.length; i += 1) {
+            var a = edges[i];
+            var b = edges[i + 1];
+            if (end === 'low' ? v >= a && v < b : v > a && v <= b) return i;
+          }
+          return -1;
+        }
+        function counts(edges, values, end) {
+          return edges.slice(1).map(function (e, i) {
+            return values.filter(function (v) {
+              return classOf(edges, v, end) === i;
+            }).length;
+          });
+        }
+        var T = DATA.stack;
+        var P = DATA.practice;
+        var ok = [
+          String(counts(T.edges, T.times, 'high')) === String(T.freq),
+          sum(T.freq) === 12 && sum(DATA.friday) === 12,
+          P.upTo20 === T.freq[0] + T.freq[1],
+          P.more === DATA.friday[2] + DATA.friday[3] - (T.freq[2] + T.freq[3]),
+          classOf(T.edges, 20, 'high') === 1,
+          DATA.signs.every(function (s) {
+            return classOf(s.edges, s.v, s.end) >= 0;
+          }),
+        ];
+        if (!Kit.check('Measured data lab', ok)) return;
+
+        /* ---- State: every step keeps its own ---- */
+        var STEPS = ['crack', 'signs', 'stack'];
+        var TOTAL = STEPS.length + 4;
+        var S = { tab: 'crack', pi: 0, done: {}, kept: {}, cur: null };
+        var busy = false;
+        var svg = $('scene');
+        /* The reward: the sun comes up; when it is all the way up, Eslam is up too. */
+        var drawReward = Story.reward($('reward'), function (done, total) {
+          var y = 74 - (40 * done) / total;
+          return (
+            '<clipPath id="win"><rect x="22" y="20" width="56" height="50"/></clipPath><rect x="22" y="20" width="56" height="50" fill="' +
+            (done === total ? '#cfe8fa' : '#e9eef4') +
+            '"/><g clip-path="url(#win)"><circle cx="50" cy="' +
+            y +
+            '" r="13" fill="#e8b33f" stroke="#8a6a24" stroke-width="1.5"/><path d="M22 70 q14 -14 28 -4 q14 -10 28 0 V72 H22 Z" fill="#7fbf8a"/></g><path d="M22 20 h56 v50 h-56 Z M50 20 v50" fill="none" stroke="#0f2542" stroke-width="2.5"/>'
+          );
+        });
+        function showReward() {
+          var n = Object.keys(S.done).length;
+          drawReward(n, TOTAL);
+          $('found').textContent =
+            n === TOTAL ? 'All ' + TOTAL + ' done. Good morning!' : n + ' of ' + TOTAL + ' done';
+        }
+        function key() {
+          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
+        }
+        function markDone() {
+          var k = key();
+          if (S.tab === 'free' || S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(Object.keys(S.done).length, TOTAL);
+          showReward();
+          drawPick();
+        }
+
+        /* ---- Drawing: numbers and our own words only ---- */
+        function text(x, y, s, o) {
+          o = o || {};
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="' +
+            (o.anchor || 'middle') +
+            '" font-family="' +
+            (o.fam || 'Jost') +
+            '" font-size="' +
+            (o.size || 15) +
+            '" fill="' +
+            (o.fill || INK) +
+            '">' +
+            Kit.esc(s) +
+            '</text>'
+          );
+        }
+        function path(d, col, w, extra) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="none" stroke="' +
+            col +
+            '" stroke-width="' +
+            w +
+            '" stroke-linecap="round" stroke-linejoin="round"' +
+            (extra || '') +
+            '/>'
+          );
+        }
+        function block(x, y, w, h, v, col) {
+          return (
+            '<rect class="ring" x="' +
+            (x - w / 2) +
+            '" y="' +
+            (y - h) +
+            '" width="' +
+            w +
+            '" height="' +
+            h +
+            '" rx="4" fill="' +
+            (col || '#d6e8f7') +
+            '" stroke="#0f2542" stroke-width="1.5"/>' +
+            text(x, y - h / 2 + 5.5, String(v), { size: 15 })
+          );
+        }
+        /** A class in words the size of a label; the line under a sign is drawn, so it is easy to see. */
+        function classText(x, y, a, b, end, col, size) {
+          var parts = [String(a), '<', 't', '<', String(b)];
+          var ws = parts.map(function (p) {
+            return p.length * size * 0.56 + size * 0.24;
+          });
+          var at = x - sum(ws) / 2;
+          return parts
+            .map(function (p, i) {
+              var mx = at + ws[i] / 2;
+              at += ws[i];
+              var line = i === (end === 'low' ? 1 : 3);
+              return (
+                text(mx, y, p, { size: size, fill: col }) +
+                (line
+                  ? path('M' + (mx - size * 0.24) + ' ' + (y + 3) + ' h' + size * 0.48, col, 2.4)
+                  : '')
+              );
+            })
+            .join('');
+        }
+        function inWords(a, b, end) {
+          return end === 'low' ? a + ' ≤ t < ' + b : a + ' < t ≤ ' + b;
+        }
+        function box(x0, x1, y, h, col, fill) {
+          return (
+            '<rect x="' +
+            x0 +
+            '" y="' +
+            (y - h) +
+            '" width="' +
+            (x1 - x0) +
+            '" height="' +
+            h +
+            '" fill="' +
+            (fill || 'none') +
+            '"/>' +
+            path('M' + x0 + ' ' + (y - h) + ' V' + y + ' H' + x1 + ' V' + (y - h), col, 4)
+          );
+        }
+        /** A frequency diagram for measured data: a number line across and bars that touch. */
+        function chart(o) {
+          var n = o.freq.length;
+          var slot = o.w / n;
+          var k = o.h / o.max;
+          var h = '';
+          for (var v = 0; v <= o.max; v += 1)
+            h +=
+              path('M' + o.x + ' ' + (o.y - v * k) + ' h' + o.w, '#dce2ea', 1) +
+              text(o.x - 7, o.y - v * k + 4.5, v, {
+                anchor: 'end',
+                fam: 'Inter',
+                size: 12,
+                fill: '#51607a',
+              });
+          o.freq.forEach(function (f, i) {
+            if (f)
+              h +=
+                '<rect x="' +
+                (o.x + i * slot) +
+                '" y="' +
+                (o.y - f * k) +
+                '" width="' +
+                slot +
+                '" height="' +
+                f * k +
+                '" fill="' +
+                (o.hi && o.hi(i) ? '#f0d48f' : '#bbd9f0') +
+                '" stroke="#0f2542" stroke-width="1.5"/>';
+          });
+          o.edges.forEach(function (e, i) {
+            h +=
+              path('M' + (o.x + i * slot) + ' ' + o.y + ' v5', INK, 1.5) +
+              text(o.x + i * slot, o.y + 19, e, { size: 13 });
+          });
+          h += path('M' + o.x + ' ' + (o.y - o.h - 6) + ' V' + o.y + ' h' + (o.w + 6), INK, 1.8);
+          if (o.title) h += text(o.x + o.w / 2, o.y - o.h - 14, o.title, { size: 15 });
+          if (o.across) h += text(o.x + o.w / 2, o.y + 38, o.across, { fam: 'Inter', size: 13 });
+          if (o.up)
+            h +=
+              '<g transform="translate(' +
+              (o.x - 28) +
+              ' ' +
+              (o.y - o.h / 2) +
+              ') rotate(-90)">' +
+              text(0, 0, o.up, { fam: 'Inter', size: 13 }) +
+              '</g>';
+          return h;
+        }
+        function paint(html) {
+          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
+        }
+        function nextStep(tab) {
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            button('Next step', 'primary wide', function () {
+              open(tab);
+            }),
+          );
+        }
+
+        /* ================= Step 1: the crack ================= */
+        var FLOOR = 210;
+        function cx(v) {
+          return 30 + v * 30;
+        }
+        function drawCrack(fallY) {
+          var st = S.cur;
+          var closed = st.wall === 5;
+          var wx = cx(st.wall);
+          var h =
+            path('M14 ' + FLOOR + ' H' + wx, INK, 2.5) +
+            path('M' + cx(5) + ' ' + FLOOR + ' H346', INK, 2.5);
+          for (var v = 0; v <= 10; v += 1)
+            h += text(cx(v), FLOOR + 22, v, {
+              size: v === 5 ? 18 : 14,
+              fill: v === 5 ? '#c23b3b' : '#51607a',
+            });
+          h += box(cx(0), wx, FLOOR, 84, '#1c6fb7', closed ? '#eef6fc' : '');
+          h += box(cx(5), cx(10), FLOOR, 84, '#8a6a24', closed ? '#fbf4e6' : '');
+          h += text(cx(2.4), FLOOR + 50, closed ? '0 to 5' : '0 to ' + st.wall, {
+            size: 19,
+            fill: '#1c6fb7',
+          });
+          h += text(cx(7.5), FLOOR + 50, '5 to 10', { size: 19, fill: '#8a6a24' });
+          st.home.forEach(function (b, i) {
+            h += block(cx(5) - 26 - (st.home.length - 1 - i) * 48, FLOOR - 3, 44, 32, b, '#e3f6ef');
+          });
+          var next = DATA.crack.drops[st.home.length];
+          if (next !== undefined) {
+            var y = fallY === undefined ? 62 : fallY;
+            h +=
+              '<g' +
+              Kit.piece('drop', 'block', 'The block ' + next + ' minutes. Tap to drop it.') +
+              '><rect x="' +
+              (cx(4.5) - 40) +
+              '" y="' +
+              (y - 50) +
+              '" width="80" height="62" fill="transparent"/>' +
+              block(cx(4.5), y, fallY > FLOOR - 90 && !closed ? 28 : 52, 34, next, '#f0d48f') +
+              '</g>';
+          }
+          if (st.fell && !closed)
+            h +=
+              '<g' +
+              Kit.piece('wall', 'wall', 'The wall of the first box, at ' + st.wall + '. Drag it.') +
+              '><rect x="' +
+              (wx - 26) +
+              '" y="' +
+              (FLOOR - 104) +
+              '" width="52" height="106" fill="transparent"/><circle class="ring" cx="' +
+              wx +
+              '" cy="' +
+              (FLOOR - 84) +
+              '" r="13" fill="#f0d48f" stroke="#8a6a24" stroke-width="3"/>' +
+              path('M' + (wx - 5) + ' ' + (FLOOR - 84) + ' h10 m-4 -4 l4 4 l-4 4', '#0f2542', 2) +
+              '</g>';
+          paint(h);
+          Kit.show(
+            $('eq'),
+            closed
+              ? { cls: 'rel-ok', t: 'One shared wall, at 5' }
+              : 'The blue box ends at ' + st.wall,
+          );
+          $('hintline').textContent = st.finished
+            ? 'One class ends exactly where the next one begins.'
+            : st.fell && !closed
+              ? 'Drag the gold wall until the crack is gone.'
+              : 'Tap the gold block to drop it.';
+        }
+        function dropBlock() {
+          var st = S.cur;
+          if (busy || st.finished) return;
+          var v = DATA.crack.drops[st.home.length];
+          var closed = st.wall === 5;
+          busy = true;
+          Story.tween(62, closed ? FLOOR - 3 : 330, closed ? 450 : 900, drawCrack, function () {
+            busy = false;
+            if (closed) {
+              st.home.push(v);
+              if (st.home.length === DATA.crack.drops.length) {
+                st.finished = true;
+                markDone();
+                feedback(
+                  'No crack, so nothing can fall out. In the diagram, the bars touch.',
+                  'good',
+                );
+                say('hadeer', 'happy', 'My block has a home. At last!');
+                nextStep('signs');
+              } else {
+                feedback(v + ' is between 0 and 5, so it stays in the first box.', 'good');
+                say('hadeer', 'happy', 'It stayed! Try 4.9. It is very close to the wall.');
+              }
+            } else {
+              st.fell = true;
+              feedback(
+                v +
+                  ' is more than ' +
+                  st.wall +
+                  ' and less than 5. There is no box there, so the block falls through the crack.',
+                'bad',
+              );
+              say('hadeer', 'wow', 'Hey! That was my time! Close the crack, please.');
+            }
+            drawCrack();
+          });
+        }
+        function setWall(v) {
+          var st = S.cur;
+          if (st.wall === 5) return;
+          st.wall = Math.max(4, Math.min(5, Math.round(v * 10) / 10));
+          if (st.wall === 5) {
+            feedback('The two boxes share one wall now. Drop the block again.', 'good');
+            say('youssef', 'happy', 'No crack. The first box ends at 5, and the next starts at 5.');
+          } else feedback('', '');
+          drawCrack();
+        }
+
+        /* ================= Step 2: the signs ================= */
+        var SX = [40, 180, 320];
+        function drawSigns(at) {
+          var st = S.cur;
+          var r = DATA.signs[Math.min(st.q, DATA.signs.length - 1)];
+          var done = st.finished;
+          var home = classOf(r.edges, r.v, r.end);
+          var h = path('M14 200 H346', INK, 2.5);
+          [0, 1].forEach(function (i) {
+            var col = i ? '#8a6a24' : '#1c6fb7';
+            h += box(SX[i], SX[i + 1], 200, 96, col, done && home === i ? '#e3f6ef' : '');
+            h += classText(
+              (SX[i] + SX[i + 1]) / 2,
+              262,
+              r.edges[i],
+              r.edges[i + 1],
+              r.end,
+              col,
+              23,
+            );
+          });
+          r.edges.forEach(function (e, i) {
+            h += text(SX[i], 226, e, { size: i === 1 ? 20 : 15, fill: i === 1 ? '#c23b3b' : INK });
+          });
+          h += path('M180 104 V200', '#c23b3b', 5);
+          [0, 1].forEach(function (i) {
+            if (!done)
+              h +=
+                '<g' +
+                Kit.piece(
+                  'home',
+                  i,
+                  'The box ' + inWords(r.edges[i], r.edges[i + 1], r.end) + '. Tap to choose it.',
+                ) +
+                '><rect class="ring" x="' +
+                (SX[i] + 8) +
+                '" y="112" width="124" height="80" rx="10" fill="transparent" stroke="#c9a35b" stroke-width="1.5" stroke-dasharray="5 5"/></g>';
+          });
+          var where = at || [r.v === r.edges[1] ? 180 : 180 - 24, 100];
+          if (done) where = [home ? 214 : 146, 197];
+          h +=
+            '<g' +
+            (done ? '' : Kit.piece('time', 'time', r.v + ' minutes. Drag it into a box.')) +
+            '><rect x="' +
+            (where[0] - 40) +
+            '" y="' +
+            (where[1] - 50) +
+            '" width="80" height="60" fill="transparent"/>' +
+            block(where[0], where[1], 56, 38, r.v, '#f0d48f') +
+            '</g>';
+          paint(h);
+          Kit.show(
+            $('eq'),
+            done
+              ? { cls: 'rel-ok', t: 'All five times have one home' }
+              : 'Time ' + (st.q + 1) + ' of ' + DATA.signs.length + ': ' + r.v + ' minutes',
+          );
+          $('hintline').textContent = done
+            ? 'Read the signs every time: they are not always the same.'
+            : 'Drag the block into its box, or tap the box.';
+          Kit.work(st.lines, '');
+        }
+        function chooseHome(i) {
+          var st = S.cur;
+          if (busy || st.finished) return;
+          var r = DATA.signs[st.q];
+          var home = classOf(r.edges, r.v, r.end);
+          var a = r.edges[i];
+          var b = r.edges[i + 1];
+          var wall = r.v === r.edges[1];
+          if (i !== home) {
+            feedback(
+              wall
+                ? 'Look at the sign next to ' +
+                    r.v +
+                    ' in ' +
+                    inWords(a, b, r.end) +
+                    '. It has no line under it, so exactly ' +
+                    r.v +
+                    ' is not allowed in.'
+                : r.v +
+                    ' is less than ' +
+                    r.edges[1] +
+                    ', so it is not in ' +
+                    inWords(a, b, r.end) +
+                    '.',
+              'bad',
+            );
+            say(
+              'eslam',
+              'think',
+              wall ? 'The door is closed for this block!' : 'So close to the wall!',
+            );
+            drawSigns();
+            return;
+          }
+          st.lines.push({ row: r.v + ' is in ' + inWords(a, b, r.end) + ' ✓' });
+          busy = true;
+          Story.tween(
+            0,
+            1,
+            420,
+            function (k) {
+              var from = wall ? 180 : 156;
+              drawSigns([from + ((i ? 214 : 146) - from) * k, 100 + 97 * k * k]);
+            },
+            function () {
+              busy = false;
+              feedback(
+                wall
+                  ? 'Yes. The line under the sign means equal is allowed, so ' + r.v + ' goes in.'
+                  : 'Yes. ' + r.v + ' is less than ' + r.edges[1] + '. It is not on the wall.',
+                'good',
+              );
+              if (st.q + 1 === DATA.signs.length) {
+                st.finished = true;
+                markDone();
+                say('youssef', 'happy', 'One block, one home. The signs tell us which one.');
+                nextStep('stack');
+                drawSigns();
+                return;
+              }
+              st.q += 1;
+              say(
+                'youssef',
+                st.q === 2 ? 'think' : 'calm',
+                st.q === 2
+                  ? 'Careful! Now the line is under the other sign.'
+                  : 'Good. Here is the next one.',
+              );
+              drawSigns();
+            },
+          );
+        }
+
+        /* ================= Step 3: stack the blocks, then label the diagram ================= */
+        var BX = 52;
+        var BW = 72;
+        var BASE = 226;
+        var LABELS = [
+          { q: 'What goes under the line across?', good: 'Time, t (seconds)', bad: 'Friends' },
+          { q: 'What goes next to the line up?', good: 'Frequency (friends)', bad: 'Seconds' },
+        ];
+        function drawStack(at) {
+          var st = S.cur;
+          var e = T.edges;
+          var v = T.times[st.i];
+          var asking = v === undefined;
+          var h = '';
+          if (asking) {
+            h = chart({
+              x: BX,
+              y: BASE,
+              w: BW * 4,
+              h: 150,
+              max: 5,
+              edges: e,
+              freq: st.c.map(function (l) {
+                return l.length;
+              }),
+              title: 'How long 12 friends stood on one leg',
+              across: st.label > 0 ? LABELS[0].good : '',
+              up: st.label > 1 ? LABELS[1].good : '',
+            });
+          } else {
+            h += path('M' + (BX - 14) + ' ' + BASE + ' h' + (BW * 4 + 28), INK, 2.5);
+            e.forEach(function (x, i) {
+              h +=
+                path('M' + (BX + i * BW) + ' ' + BASE + ' v6', INK, 1.8) +
+                text(BX + i * BW, BASE + 22, x, { size: 15 });
+            });
+            st.c.forEach(function (list, i) {
+              list.forEach(function (b, r) {
+                h += block(BX + (i + 0.5) * BW, BASE - 2 - r * 30, BW - 1, 30, b);
+              });
+              h += classText(BX + (i + 0.5) * BW, BASE + 46, e[i], e[i + 1], 'high', '#51607a', 13);
+              h +=
+                '<g' +
+                Kit.piece(
+                  'col',
+                  i,
+                  'The class ' +
+                    inWords(e[i], e[i + 1], 'high') +
+                    ', ' +
+                    list.length +
+                    ' blocks. Tap to choose it.',
+                ) +
+                '><rect class="ring" x="' +
+                (BX + i * BW + 3) +
+                '" y="78" width="' +
+                (BW - 6) +
+                '" height="' +
+                (BASE - 80) +
+                '" rx="8" fill="transparent" stroke="#c9a35b" stroke-width="1.2" stroke-dasharray="4 5"/></g>';
+            });
+            var p = at || [180, 58];
+            h +=
+              '<g' +
+              Kit.piece('friend', 'friend', v + ' seconds. Drag it into a class.') +
+              '><rect x="' +
+              (p[0] - 44) +
+              '" y="' +
+              (p[1] - 50) +
+              '" width="88" height="62" fill="transparent"/>' +
+              block(p[0], p[1], 64, 38, v, '#f0d48f') +
+              '</g>';
+          }
+          paint(h);
+          Kit.show(
+            $('eq'),
+            asking
+              ? { cls: 'rel-ok', t: 'All 12 blocks have a home' }
+              : 'Friend ' + (st.i + 1) + ' of 12: ' + v + ' seconds',
+          );
+          $('hintline').textContent = asking
+            ? 'The blocks became bars. The bars touch, because time is measured.'
+            : 'Drag the block into its class, or tap the class.';
+          Kit.work(
+            st.c.map(function (l, i) {
+              return { row: inWords(e[i], e[i + 1], 'high') + ': ' + l.length };
+            }),
+            asking ? T.freq.join(' + ') + ' = ' + sum(T.freq) + ' friends ✓' : '',
+          );
+        }
+        function chooseClass(i) {
+          var st = S.cur;
+          var e = T.edges;
+          var v = T.times[st.i];
+          if (v === undefined) return;
+          var home = classOf(e, v, 'high');
+          if (i !== home) {
+            feedback(
+              v === e[i]
+                ? v +
+                    ' is not more than ' +
+                    v +
+                    ', so it is not in ' +
+                    inWords(e[i], e[i + 1], 'high') +
+                    '. Look for the line under the sign.'
+                : v +
+                    ' is more than ' +
+                    e[home] +
+                    ' and not more than ' +
+                    e[home + 1] +
+                    '. Find that class.',
+              'bad',
+            );
+            drawStack();
+            return;
+          }
+          st.c[i].push(v);
+          st.i += 1;
+          feedback(
+            v === e[i + 1]
+              ? 'Yes. ' + v + ' is on the wall, and ≤ ' + v + ' lets it in.'
+              : 'Yes: ' + inWords(e[i], e[i + 1], 'high') + '.',
+            'good',
+          );
+          if (T.times[st.i] === undefined) {
+            say(
+              'youssef',
+              'happy',
+              'Three, four, three, two. That makes twelve. Now label the diagram.',
+            );
+            askLabel();
+          } else if (v === 38) say('eslam', 'wow', '38 seconds! My leg is asleep.');
+          drawStack();
+        }
+        function askLabel() {
+          var st = S.cur;
+          var act = $('act');
+          act.textContent = '';
+          var l = LABELS[st.label];
+          if (!l) {
+            st.finished = true;
+            markDone();
+            say('eslam', 'happy', 'A title, two labels, and bars that touch. Perfect!');
+            nextStep('practice');
+            drawStack();
+            return;
+          }
+          act.appendChild(Kit.make('p', {}, [l.q]));
+          var chips = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': l.q });
+          (st.label ? [l.good, l.bad] : [l.bad, l.good]).forEach(function (o) {
+            chips.appendChild(
+              button(o, '', function () {
+                if (o !== l.good) {
+                  feedback(
+                    st.label
+                      ? 'The seconds are on the line across. The line up says how many friends are in each class.'
+                      : 'Look at the numbers on this line: 0, 10, 20. Are they friends, or seconds?',
+                    'bad',
+                  );
+                  return;
+                }
+                st.label += 1;
+                feedback('Right.', 'good');
+                askLabel();
+                drawStack();
+              }),
+            );
+          });
+          act.appendChild(chips);
+        }
+
+        /* ================= Practice ================= */
+        var VERDICT = { true: 'True', false: 'False', cant: 'Can’t tell' };
+        function big(title, freq, hi) {
+          return chart({
+            x: BX,
+            y: BASE,
+            w: BW * 4,
+            h: 160,
+            max: 5,
+            edges: T.edges,
+            freq: freq,
+            title: title,
+            across: 'Time, t (seconds)',
+            up: 'Frequency (friends)',
+            hi: hi,
+          });
+        }
+        function small(x, title, freq, hi) {
+          return chart({
+            x: x,
+            y: BASE,
+            w: 132,
+            h: 150,
+            max: 5,
+            edges: T.edges,
+            freq: freq,
+            title: title,
+            across: 'Time, t (seconds)',
+            hi: hi,
+          });
+        }
+        var CLASSES = [
+          {
+            rows: '0–9, 10–19, 20–29',
+            why: 'Where does 9.5 go? It falls through the crack between 9 and 10.',
+          },
+          { rows: '0 < t ≤ 10, 10 < t ≤ 20, 20 < t ≤ 30', why: '' },
+          {
+            rows: '0 ≤ t ≤ 10, 10 ≤ t ≤ 20, 20 ≤ t ≤ 30',
+            why: 'Exactly 10 is allowed in two classes. One block would have two homes.',
+          },
+          {
+            rows: '0 < t ≤ 5, 5 < t ≤ 20, 20 < t ≤ 30',
+            why: 'The classes are not equal. The widest one catches more, just because it is wide.',
+          },
+        ];
+        var CHALLENGE = [
+          {
+            goal: 'Read the diagram: how many friends stood for 20 seconds or less?',
+            hello: [
+              'youssef',
+              'calm',
+              'This is our diagram from Monday. How many stood for 20 seconds or less?',
+            ],
+            draw: function (st) {
+              return big('Monday', T.freq, function (i) {
+                return st.finished && i < 2;
+              });
+            },
+            pad: { before: 'Friends:', after: '', label: 'Your number of friends', ans: P.upTo20 },
+            wrong: function (n) {
+              if (n === T.freq[1])
+                return 'That is only one bar. 20 seconds or less is the first bar and the second bar.';
+              if (n === 2) return 'You counted bars. Read how high each bar is, then add.';
+              return '20 seconds or less means the bars from 0 to 10 and from 10 to 20. Read both, then add.';
+            },
+            right: T.freq[0] + ' + ' + T.freq[1] + ' = ' + P.upTo20 + ' friends',
+            hint: 'Put a finger on 20 on the line across. Which bars are on the left of it?',
+          },
+          {
+            goal: 'Compare the same part of both diagrams.',
+            hello: [
+              'eslam',
+              'happy',
+              'We practised all week! On Friday, how many more friends stood for more than 20 seconds?',
+            ],
+            draw: function (st) {
+              var hi = function (i) {
+                return st.finished && i > 1;
+              };
+              return small(40, 'Monday', T.freq, hi) + small(212, 'Friday', DATA.friday, hi);
+            },
+            pad: {
+              before: 'More friends:',
+              after: '',
+              label: 'How many more friends',
+              ans: P.more,
+            },
+            wrong: function (n) {
+              if (n === DATA.friday[2] + DATA.friday[3])
+                return 'That is how many on Friday. How many MORE than on Monday?';
+              return 'More than 20 seconds is the last two bars. Add them for Friday, then for Monday, and find the difference.';
+            },
+            right:
+              DATA.friday[2] +
+              ' + ' +
+              DATA.friday[3] +
+              ' = 9, and ' +
+              T.freq[2] +
+              ' + ' +
+              T.freq[3] +
+              ' = 5, so 9 − 5 = ' +
+              P.more,
+            hint: 'Friday: the last two bars. Monday: the last two bars. Then take away.',
+          },
+          {
+            goal: 'What can the diagram tell you, and what can it not?',
+            hello: [
+              'hadeer',
+              'think',
+              'Everybody says something about Monday. Can the diagram tell us?',
+            ],
+            draw: function () {
+              return big('Monday', T.freq);
+            },
+            hint: 'A bar tells you how many are in the class. It does not show the exact times.',
+          },
+          {
+            goal: 'Choose classes that work for measured times up to 30 seconds.',
+            hello: [
+              'youssef',
+              'think',
+              'Four friends wrote classes for a new game. Only one list works.',
+            ],
+            draw: function (st) {
+              var pick = st.pick;
+              var ex = pick === 0 ? '9.5' : pick === 2 ? '10' : pick === 3 ? '12' : '?';
+              return (
+                text(180, 60, 'Every time needs exactly one home', { size: 18 }) +
+                block(
+                  180,
+                  160,
+                  96,
+                  64,
+                  ex,
+                  st.finished ? '#e3f6ef' : pick === null ? '#d6e8f7' : '#fbeaea',
+                ) +
+                text(180, 200, 'Times: more than 0, up to 30 seconds', {
+                  fam: 'Inter',
+                  size: 14,
+                  fill: '#51607a',
+                })
+              );
+            },
+            hint: 'Try some times in each list: 9.5, then exactly 10. Do they have one home?',
+          },
+        ];
+        function drawPractice() {
+          var c = CHALLENGE[S.pi];
+          paint(c.draw(S.cur));
+          $('eq').textContent = '';
+          $('hintline').textContent = '';
+          Kit.work(S.cur.lines, '');
+        }
+        function finishPractice() {
+          var st = S.cur;
+          st.finished = true;
+          markDone();
+          say('eslam', 'happy', S.pi === 3 ? 'Now I want the stopwatch!' : 'Correct! Next one?');
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            S.pi < 3
+              ? button('Next challenge', 'primary wide', function () {
+                  S.pi += 1;
+                  load();
+                })
+              : button('Now use the stopwatch', 'primary wide', function () {
+                  open('free');
+                }),
+          );
+          drawPractice();
+        }
+        function practiceAct() {
+          var st = S.cur;
+          var c = CHALLENGE[S.pi];
+          var act = $('act');
+          act.textContent = '';
+          if (st.finished) return finishPractice();
+          if (c.pad) {
+            act.appendChild(
+              Story.pad({
+                before: c.pad.before,
+                after: c.pad.after,
+                label: c.pad.label,
+                go: 'Check',
+                enter: function (n) {
+                  if (n !== c.pad.ans) return feedback(c.wrong(n), 'bad');
+                  st.lines = [{ row: c.right }];
+                  feedback('Yes: ' + c.right + '.', 'good');
+                  return finishPractice();
+                },
+              }),
+            );
+          } else if (S.pi === 2) {
+            var cl = P.claims[st.q];
+            act.appendChild(Kit.make('p', {}, ['“' + cl.t + '”']));
+            var chips = Kit.make('div', {
+              cls: 'chips',
+              role: 'group',
+              'aria-label': 'Your answer',
+            });
+            ['true', 'false', 'cant'].forEach(function (v) {
+              chips.appendChild(button(VERDICT[v], '', claim.bind(null, v)));
+            });
+            act.appendChild(chips);
+          } else
+            CLASSES.forEach(function (o, i) {
+              act.appendChild(button(o.rows, 'wide option', classes.bind(null, i)));
+            });
+          return undefined;
+        }
+        function claim(v) {
+          var st = S.cur;
+          var cl = P.claims[st.q];
+          var why = [
+            T.freq.join(' + ') + ' = 12.',
+            'The last bar is 30 < t ≤ 40. The longest time is in it, but the diagram does not show the exact time.',
+            'The third class is 20 < t ≤ 30, and 20 is not more than 20. Exactly 20 is in the second bar.',
+          ][st.q];
+          if (v !== cl.ans) return feedback('Not quite. ' + why, 'bad');
+          st.lines.push({ row: VERDICT[v] + ': ' + cl.t });
+          st.q += 1;
+          feedback(VERDICT[v] + '. ' + why, 'good');
+          if (st.q === P.claims.length) return finishPractice();
+          drawPractice();
+          return practiceAct();
+        }
+        function classes(i) {
+          var st = S.cur;
+          st.pick = i;
+          if (i !== P.classes) {
+            feedback(CLASSES[i].why, 'bad');
+            drawPractice();
+            return;
+          }
+          st.lines = [{ row: '9.5 has one home. 10 has one home. Equal classes ✓' }];
+          feedback(
+            'Yes. The classes are equal, they meet, and every time has exactly one home.',
+            'good',
+          );
+          finishPractice();
+        }
+
+        /* ================= Your turn: a real stopwatch ================= */
+        var F = DATA.free;
+        function drawFree() {
+          var st = S.cur;
+          var c = counts(F.edges, st.times, 'high');
+          var out = st.times.length - sum(c);
+          paint(
+            chart({
+              x: BX,
+              y: BASE,
+              w: BW * 4,
+              h: 160,
+              max: F.tries,
+              edges: F.edges,
+              freq: c,
+              title: 'My times',
+              across: 'Time, t (seconds)',
+              up: 'Frequency (tries)',
+              hi: function (i) {
+                return (
+                  st.times.length > 0 &&
+                  classOf(F.edges, st.times[st.times.length - 1], 'high') === i
+                );
+              },
+            }),
+          );
+          Kit.show(
+            $('eq'),
+            st.running
+              ? 'The watch is running...'
+              : 'Try ' + Math.min(st.times.length + 1, F.tries) + ' of ' + F.tries,
+          );
+          $('hintline').textContent = 'Each try is one more block in its class.';
+          Kit.work(
+            st.times.length ? [{ row: 'Your times: ' + st.times.join(', ') }] : [],
+            out ? out + (out === 1 ? ' time is' : ' times are') + ' outside the classes.' : '',
+          );
+        }
+        function freeAct() {
+          var st = S.cur;
+          var act = $('act');
+          act.textContent = '';
+          var last = st.times[st.times.length - 1];
+          act.appendChild(
+            Kit.make('p', { cls: 'clock' }, [
+              st.running ? '? ? ?' : last === undefined ? '0.0 s' : last.toFixed(1) + ' s',
+            ]),
+          );
+          if (st.times.length >= F.tries) {
+            var best = st.times.reduce(function (a, b) {
+              return Math.abs(b - F.target) < Math.abs(a - F.target) ? b : a;
+            });
+            feedback('Ten tries. Your best one was ' + best.toFixed(1) + ' seconds.', 'good');
+            say('eslam', 'happy', 'Look at the tallest bar. That is where you stop most often.');
+            act.appendChild(button('Ten new tries', 'primary wide', again));
+            return;
+          }
+          act.appendChild(
+            button(st.running ? 'Stop' : 'Start', 'primary wide', function () {
+              if (st.running) {
+                var s = Math.max(0.1, Math.round((Date.now() - st.t0) / 100) / 10);
+                st.running = false;
+                st.times.push(s);
+                feedback(
+                  classOf(F.edges, s, 'high') < 0
+                    ? s.toFixed(1) + ' seconds is outside our classes!'
+                    : s === F.target
+                      ? 'Exactly 5.0! It is on the wall, so it goes in 4 < t ≤ 5.'
+                      : s.toFixed(1) +
+                        ' seconds goes in ' +
+                        inWords(
+                          F.edges[classOf(F.edges, s, 'high')],
+                          F.edges[classOf(F.edges, s, 'high') + 1],
+                          'high',
+                        ) +
+                        '.',
+                  s === F.target ? 'good' : '',
+                );
+              } else {
+                st.running = true;
+                st.t0 = Date.now();
+                feedback('Count in your head. Press Stop at 5 seconds.', '');
+              }
+              freeAct();
+              drawFree();
+              $('act').querySelector('button').focus();
+            }),
+          );
+        }
+
+        /* ================= Steps ================= */
+        var GOALS = {
+          crack: 'Hadeer got up in 4.5 minutes. Give her block a home.',
+          signs:
+            'These times are on the wall, or very near it. Read the signs to find the one home.',
+          stack: 'Put twelve times in their classes and make the diagram.',
+          free: 'Press Start, count in your head, and press Stop at 5 seconds. Ten tries make a diagram.',
+        };
+        var HELLO = {
+          crack: ['hadeer', 'think', 'I took 4.5 minutes. Drop my block. Which box catches it?'],
+          signs: ['youssef', 'think', 'This block is exactly on the wall. Which box is its home?'],
+          stack: ['eslam', 'happy', 'Twelve friends stood on one leg. We measured the seconds.'],
+          free: ['eslam', 'wow', 'No looking at a clock! Can you stop at exactly 5 seconds?'],
+        };
+        var FRESH = {
+          crack: function () {
+            return { wall: 4, fell: false, home: [], finished: false };
+          },
+          signs: function () {
+            return { q: 0, lines: [], finished: false };
+          },
+          stack: function () {
+            return { i: 0, c: [[], [], [], []], label: 0, finished: false };
+          },
+          practice: function () {
+            return { q: 0, pick: null, lines: [], finished: false };
+          },
+          free: function () {
+            return { times: [], running: false, t0: 0 };
+          },
+        };
+        function drawPick() {
+          var box = $('pick');
+          box.textContent = '';
+          CHALLENGE.forEach(function (c, i) {
+            var b = button(
+              String(i + 1),
+              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
+              function () {
+                S.pi = i;
+                load();
+              },
+              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
+            );
+            b.setAttribute('aria-pressed', String(i === S.pi));
+            box.appendChild(b);
+          });
+          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
+        }
+        function load() {
+          Story.stop();
+          busy = false;
+          if (!S.kept[key()]) S.kept[key()] = FRESH[S.tab]();
+          S.cur = S.kept[key()];
+          $('act').textContent = '';
+          feedback('', '');
+          Kit.work([], '');
+          var hello = S.tab === 'practice' ? CHALLENGE[S.pi].hello : HELLO[S.tab];
+          say(hello[0], hello[1], hello[2]);
+          $('goal').textContent = S.tab === 'practice' ? CHALLENGE[S.pi].goal : GOALS[S.tab];
+          showReward();
+          drawPick();
+          if (S.tab === 'crack') {
+            drawCrack();
+            if (S.cur.finished) nextStep('signs');
+          } else if (S.tab === 'signs') {
+            drawSigns();
+            if (S.cur.finished) nextStep('stack');
+          } else if (S.tab === 'stack') {
+            if (T.times[S.cur.i] === undefined) askLabel();
+            drawStack();
+          } else if (S.tab === 'practice') {
+            drawPractice();
+            practiceAct();
+          } else {
+            S.cur.running = false;
+            freeAct();
+            drawFree();
+          }
+        }
+        function again() {
+          S.kept[key()] = null;
+          load();
+        }
+        $('hint').addEventListener('click', function () {
+          var st = S.cur;
+          var words =
+            S.tab === 'practice'
+              ? CHALLENGE[S.pi].hint
+              : S.tab === 'crack'
+                ? st.fell
+                  ? 'The next box starts at 5. So where must the first box end?'
+                  : 'Tap the gold block and watch where it goes.'
+                : S.tab === 'signs'
+                  ? 'A line under the sign means equal is allowed. No line means it is not.'
+                  : S.tab === 'stack'
+                    ? '10 < t ≤ 20 means more than 10, and up to 20. So 20 is in, and 10 is not.'
+                    : 'Say one elephant, two elephants, three elephants. Each one is about a second.';
+          say('youssef', 'think', words);
+        });
+        $('again').addEventListener('click', again);
+
+        /* ---- Hands ---- */
+        function side(p) {
+          return p.x < 180 ? 0 : 1;
+        }
+        Kit.pieces(svg, 'drop', { tap: dropBlock, drop: dropBlock });
+        Kit.pieces(svg, 'wall', {
+          tap: function () {
+            setWall(S.cur.wall + 0.5);
+          },
+          move: function (p) {
+            if (S.cur.wall < 5) setWall((p.x - 30) / 30);
+          },
+          drop: function (p) {
+            setWall((p.x - 30) / 30);
+          },
+        });
+        Kit.pieces(svg, 'home', {
+          tap: function (id) {
+            chooseHome(Number(id));
+          },
+          drop: function () {},
+        });
+        Kit.pieces(svg, 'time', {
+          tap: function () {
+            feedback('Which box is allowed to have it? Drag the block, or tap a box.', '');
+          },
+          move: function (p) {
+            if (!busy && !S.cur.finished) drawSigns([p.x, p.y + 18]);
+          },
+          drop: function (p) {
+            if (p.y > 90) chooseHome(side(p));
+            else drawSigns();
+          },
+          cancel: function () {
+            drawSigns();
+          },
+        });
+        Kit.pieces(svg, 'col', {
+          tap: function (id) {
+            chooseClass(Number(id));
+          },
+          drop: function () {},
+        });
+        Kit.pieces(svg, 'friend', {
+          tap: function () {
+            feedback('Drag the block into its class, or tap the class.', '');
+          },
+          move: function (p) {
+            if (T.times[S.cur.i] !== undefined) drawStack([p.x, p.y + 18]);
+          },
+          drop: function (p) {
+            var i = Math.floor((p.x - BX) / BW);
+            if (p.y > 80 && i >= 0 && i < 4) chooseClass(i);
+            else drawStack();
+          },
+          cancel: function () {
+            drawStack();
+          },
+        });
+
+        var open = Kit.tabs(function (tab) {
+          S.tab = tab;
+          load();
+        });
+        Story.askReset($('reset'), function () {
+          S.done = {};
+          S.kept = {};
+          S.pi = 0;
+          open('crack');
+        });
+        open('crack');
+      })();
+    </script>
+  </body>
+</html>
