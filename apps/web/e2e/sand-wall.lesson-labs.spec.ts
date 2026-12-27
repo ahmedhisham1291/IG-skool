@@ -85,8 +85,13 @@ test('sand wall lab: length, height, check, practice and the wave', async ({ pag
   // The wave: one right answer, worked out from the rows, then three wrong ones.
   const words = (await page.locator('#scene').textContent()) ?? '';
   const get = (name: string) => Number(new RegExp(`${name}(\\d+)`).exec(words)?.[1] ?? 0);
-  const [v, a, l, b, h] = ['volume', 'area', 'length', 'base', 'height'].map(get);
-  await answer(page, a ? v / a : b || h ? (2 * v) / l / (b || h) : v / l);
+  const v = get('volume');
+  const a = get('area');
+  const l = get('length');
+  const other = get('base') || get('height');
+  expect(v, 'the wall shows its volume').toBeGreaterThan(0);
+  expect(a || l, 'the wall shows an area or a length').toBeGreaterThan(0);
+  await answer(page, a ? v / a : other ? (2 * v) / l / other : v / l);
   await expect(feedback(page)).toContainText('Yes:');
   for (let i = 0; i < 3; i += 1) {
     await answer(page, 1);
