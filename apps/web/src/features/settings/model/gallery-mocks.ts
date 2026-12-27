@@ -11,6 +11,7 @@ export const mockSettings: AdminSettings = {
     teachers: false,
     parent_invites: false,
     complete_lessons_only: true,
+    question_figures: false,
     teacher_mode: true,
     mini_player: true,
     notifications: true,

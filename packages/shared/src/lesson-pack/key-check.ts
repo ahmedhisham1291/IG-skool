@@ -5,6 +5,7 @@
 
 import { z } from 'zod';
 
+import { checkQuestionFigures } from '../figures/pack-fields.ts';
 import { mark, normaliseExact } from '../marking/index.ts';
 import type { ExactKey, NumericKey } from '../marking/index.ts';
 import { checkKeypadAnswers } from './keypad-check.ts';
@@ -88,7 +89,8 @@ function duplicateOptions(question: PackQuestion): string[] {
  * the keyed answer in its usual forms (a unicode minus, each unit), common wrong answers (the sign
  * changed, ten times too big or small), every other option of a multiple-choice question, options
  * with the same text, the reviewer's own `checks`, and that a right answer to each typed question
- * can be entered with the phone's answer keypad (keypad-check.ts, W180).
+ * can be entered with the phone's answer keypad (keypad-check.ts, W180). A question's figure is
+ * checked too: the key against its numbers, and its texts for overlaps (docs/adr/0135).
  */
 export function checkPackKeys(pack: LessonPack, checks: AnswerChecks = {}): string[] {
   return checkQuestionKeys(pack.questions, checks);
@@ -116,6 +118,7 @@ export function checkQuestionKeys(
     for (const typed of wrong)
       if (isCorrect(question, typed)) say(`"${typed}" is wrong but marked right`);
     for (const problem of duplicateOptions(question)) say(problem);
+    for (const problem of checkQuestionFigures(question)) say(problem);
   }
   problems.push(...checkKeypadAnswers(questions));
   return problems;

@@ -27,6 +27,7 @@ export function isRole(value: unknown): value is Role {
 export * from './errors.ts';
 export * from './error-codes.ts';
 export * from './auth-errors.ts';
+export * from './figures/index.ts';
 export * from './features.ts';
 export * from './env.ts';
 export * from './marking/index.ts';

@@ -4786,7 +4786,7 @@ begin
       v_known := null;
     end if;
     v_qid := (public.save_question(
-      v_question - 'answer_key' - 'solution_md' - 'ref' - 'image_path',
+      '{"figure": null}'::jsonb || (v_question - 'answer_key' - 'solution_md' - 'ref' - 'image_path'),
       v_question -> 'answer_key',
       v_question ->> 'solution_md',
       v_known
@@ -4808,9 +4808,10 @@ CREATE OR REPLACE FUNCTION "public"."save_question"("p_question" "jsonb", "p_ans
 declare
   v_id uuid;
   v_version timestamptz;
+  v_figures boolean := p_question ? 'figure';
 begin
   if p_id is null then
-    insert into public.questions (type, stem_md, options, marks, calculator, tags, image_path)
+    insert into public.questions (type, stem_md, options, marks, calculator, tags, image_path, figure)
     values (
       (p_question ->> 'type')::public.question_type,
       p_question ->> 'stem_md',
@@ -4818,7 +4819,8 @@ begin
       (p_question ->> 'marks')::integer,
       (p_question ->> 'calculator')::boolean,
       coalesce(array(select jsonb_array_elements_text(p_question -> 'tags')), '{}'),
-      p_question ->> 'image_path'
+      p_question ->> 'image_path',
+      nullif(p_question -> 'figure', 'null'::jsonb)
     )
     returning id, updated_at into v_id, v_version;
   else
@@ -4829,7 +4831,8 @@ begin
       marks = (p_question ->> 'marks')::integer,
       calculator = (p_question ->> 'calculator')::boolean,
       tags = coalesce(array(select jsonb_array_elements_text(p_question -> 'tags')), '{}'),
-      image_path = p_question ->> 'image_path'
+      image_path = p_question ->> 'image_path',
+      figure = case when v_figures then nullif(p_question -> 'figure', 'null'::jsonb) else q.figure end
     where q.id = p_id
       and (p_expected_updated_at is null or q.updated_at = p_expected_updated_at)
     returning q.id, q.updated_at into v_id, v_version;
@@ -4842,11 +4845,19 @@ begin
     end if;
   end if;
 
-  insert into public.question_keys (question_id, answer_key, solution_md)
-  values (v_id, p_answer_key, coalesce(p_solution_md, ''))
+  insert into public.question_keys as k (question_id, answer_key, solution_md, figure_source, solution_figure)
+  values (
+    v_id,
+    p_answer_key,
+    coalesce(p_solution_md, ''),
+    nullif(p_question -> 'figure_source', 'null'::jsonb),
+    nullif(p_question -> 'solution_figure', 'null'::jsonb)
+  )
   on conflict (question_id) do update set
     answer_key = excluded.answer_key,
-    solution_md = excluded.solution_md;
+    solution_md = excluded.solution_md,
+    figure_source = case when v_figures then excluded.figure_source else k.figure_source end,
+    solution_figure = case when v_figures then excluded.solution_figure else k.solution_figure end;
 
   return jsonb_build_object('id', v_id, 'updated_at', v_version);
 end;
@@ -6893,7 +6904,11 @@ CREATE TABLE IF NOT EXISTS "public"."question_keys" (
     "question_id" "uuid" NOT NULL,
     "answer_key" "jsonb" NOT NULL,
     "solution_md" "text" DEFAULT ''::"text" NOT NULL,
-    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "figure_source" "jsonb",
+    "solution_figure" "jsonb",
+    CONSTRAINT "question_keys_figure_source_size" CHECK ((("figure_source" IS NULL) OR COALESCE((("jsonb_typeof"("figure_source") = 'object'::"text") AND ("octet_length"(("figure_source")::"text") <= 40960)), false))),
+    CONSTRAINT "question_keys_solution_figure_drawn" CHECK ((("solution_figure" IS NULL) OR COALESCE((("jsonb_typeof"("solution_figure") = 'object'::"text") AND ("jsonb_typeof"(("solution_figure" -> 'v'::"text")) = 'number'::"text") AND ("octet_length"(("solution_figure")::"text") <= 16384)), false)))
 );
 
 
@@ -6901,6 +6916,14 @@ ALTER TABLE "public"."question_keys" OWNER TO "postgres";
 
 
 COMMENT ON TABLE "public"."question_keys" IS 'Answer keys and worked solutions. Editors and admins only; functions mark with them.';
+
+
+
+COMMENT ON COLUMN "public"."question_keys"."figure_source" IS 'The figure as its author wrote it, with its check against the key (adr 0135). Never sent to a client before the answer.';
+
+
+
+COMMENT ON COLUMN "public"."question_keys"."solution_figure" IS 'The figure of the worked solution in its drawn form (adr 0135); sent only with solution_md.';
 
 
 
@@ -6916,6 +6939,8 @@ CREATE TABLE IF NOT EXISTS "public"."questions" (
     "created_by" "uuid" DEFAULT "auth"."uid"(),
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "figure" "jsonb",
+    CONSTRAINT "questions_figure_drawn" CHECK ((("figure" IS NULL) OR COALESCE((("jsonb_typeof"("figure") = 'object'::"text") AND ("jsonb_typeof"(("figure" -> 'v'::"text")) = 'number'::"text") AND (NOT ("figure" ?| ARRAY['figure_check'::"text", 'figure_reads_answer'::"text", 'solution_figure'::"text"])) AND ("octet_length"(("figure")::"text") <= 16384)), false))),
     CONSTRAINT "questions_image_path_format" CHECK ((("image_path" IS NULL) OR ("image_path" ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(png|jpg|webp)$'::"text"))),
     CONSTRAINT "questions_marks_check" CHECK (("marks" > 0)),
     CONSTRAINT "questions_mcq_options" CHECK ((("type" <> 'mcq'::"public"."question_type") OR ("jsonb_typeof"("options") = 'array'::"text"))),
@@ -6927,6 +6952,10 @@ ALTER TABLE "public"."questions" OWNER TO "postgres";
 
 
 COMMENT ON COLUMN "public"."questions"."options" IS 'For mcq: [{"id": "a", "text_md": "..."}]. No answer data here.';
+
+
+
+COMMENT ON COLUMN "public"."questions"."figure" IS 'The figure in its drawn form (adr 0135): only what the picture shows. No answer data here.';
 
 
 

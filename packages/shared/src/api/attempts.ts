@@ -2,6 +2,7 @@
 // answer-question, submit-attempt, get-attempt-review and save-progress. Request objects are
 // strict: unknown fields are refused. Times are ISO 8601 strings in UTC.
 import { z } from 'zod';
+import { clientFigureSchema } from '../figures/client.ts';
 import { MARK_FEEDBACK } from '../marking/verdict.ts';
 import { QUESTION_TYPES } from '../marking/schemas.ts';
 import { MAX_WATCH_RANGES } from './coverage.ts';
@@ -61,6 +62,8 @@ export const attemptQuestion = z.object({
   image_url: z.url().nullable(),
   /** When image_url stops working. */
   image_expires_at: z.string().nullable(),
+  /** The figure in its drawn form (docs/adr/0135): what its picture shows, never the answer. Absent without one. */
+  figure: clientFigureSchema.optional(),
 });
 
 /** The marked result of one answer. */
@@ -74,6 +77,8 @@ export const markedAnswer = z.object({
   /** The id of the right option for multiple choice; null for other types. */
   correct_choice: z.string().nullable(),
   solution_md: z.string(),
+  /** The figure of the worked solution; absent without one. */
+  solution_figure: clientFigureSchema.optional(),
 });
 
 export const attemptSummary = z.object({
@@ -163,6 +168,8 @@ export const reviewQuestion = attemptQuestion.extend({
   correct_choice: z.string().nullable().optional(),
   /** Absent until the solutions are open (see `solutions_open`). */
   solution_md: z.string().optional(),
+  /** Only ever beside solution_md; absent without a figure. */
+  solution_figure: clientFigureSchema.optional(),
 });
 export const attemptReviewResponse = z.object({
   attempt: attemptSummary,

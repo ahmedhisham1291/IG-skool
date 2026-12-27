@@ -29,11 +29,15 @@ const saved = { maybeSingle: async () => ({ data: { id: LESSON }, error: null })
 const update = vi.fn<(row: { notes_md: string }) => { eq: () => { select: () => typeof saved } }>(
   () => ({ eq: () => ({ select: () => saved }) }),
 );
+const switches = vi.fn(async () => ({
+  data: [] as { key: string; value: boolean }[],
+  error: null,
+}));
 vi.mock('@/lib/supabase/server', () => ({
   createSupabaseServerClient: async () => ({
     rpc,
     storage: { from: () => ({ upload, remove }) },
-    from: () => ({ update }),
+    from: () => ({ update, select: () => ({ like: switches }) }),
   }),
 }));
 
@@ -173,5 +177,44 @@ describe('importLessonPack', () => {
     expect(await importLessonPack(form([], plain))).toMatchObject({ ok: true });
     expect(upload).not.toHaveBeenCalled();
     expect(update).not.toHaveBeenCalled();
+  });
+});
+
+describe('a pack with a question figure (docs/adr/0135)', () => {
+  const pack = JSON.stringify({
+    format: 'ig-skool/lesson-pack',
+    version: 1,
+    lesson: { title: 'Bricks' },
+    questions: [
+      {
+        ref: 'q1',
+        type: 'numeric',
+        stem_md: 'What number goes on top?',
+        answer_key: { value: 7 },
+        figure: { kind: 'bricks', rule: 'add', rows: [[null], ['2', '5']] },
+        figure_check: { measure: 'brick', row: 0, column: 0 },
+      },
+    ],
+  });
+
+  it('is refused by name while the switch is off or missing', async () => {
+    for (const data of [[], [{ key: 'feature.question_figures', value: false }]]) {
+      switches.mockResolvedValueOnce({ data, error: null });
+      const result = await importLessonPack(form([], pack));
+      expect(result).toEqual({ ok: false, code: 'feature_off', field: 'figures' });
+      nothingWritten();
+    }
+  });
+
+  it('is stored drawn, with its source apart, once the switch is on', async () => {
+    const data = [{ key: 'feature.question_figures', value: true }];
+    switches.mockResolvedValueOnce({ data, error: null });
+    expect(await importLessonPack(form([], pack))).toMatchObject({ ok: true });
+    const [, args] = rpc.mock.calls[0] as unknown as [string, { p_pack: { questions: object[] } }];
+    expect(args.p_pack.questions[0]).toMatchObject({
+      figure: { v: 1, figure: { kind: 'bricks', rows: [[null], ['2', '5']] } },
+      figure_source: { figure: { rule: 'add' } },
+    });
+    expect(args.p_pack.questions[0]).not.toHaveProperty('figure_check');
   });
 });

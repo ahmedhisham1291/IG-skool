@@ -987,6 +987,8 @@ export const strings = {
       picturesTooLarge: 'The pictures are larger than 1.9 MB together.',
       noPictures: 'Choose every picture the notes show, each a PNG, JPEG or WebP.',
       picturesRefused: 'The pictures do not match the notes. Choose them again and check the list.',
+      figuresOff:
+        'Nothing was imported: a question of this pack has a picture drawn from data, and "Pictures in questions" is off in Settings.',
       pictureStoreFailed:
         'The pictures could not be saved, so nothing was imported. Try again in a moment.',
       exportTitle: 'Export a lesson',
@@ -1625,6 +1627,10 @@ export const strings = {
         complete_lessons_only: {
           label: 'Complete lessons only',
           hint: 'When on, students and parents see a lesson only once it has a video, notes, a quiz and a lab.',
+        },
+        question_figures: {
+          label: 'Pictures in questions',
+          hint: 'When off, a lesson pack with a picture drawn from data is refused, and quizzes and exams show none. Turn it on only once the phone app can draw them.',
         },
         teacher_mode: {
           label: 'Teaching in the phone app',

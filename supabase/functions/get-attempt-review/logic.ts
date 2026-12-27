@@ -19,6 +19,7 @@ import {
   withImageLinks,
 } from '../_shared/attempts.ts';
 import { attemptQuestions } from '../_shared/attempt_questions.ts';
+import { solutionOf, withSendableFigures, withSendableSolutions } from '../_shared/figures.ts';
 import type { Ctx, FunctionSpec } from '../_shared/handler.ts';
 import type { Assessment, Attempt } from '../_shared/learning_ports.ts';
 import { input, type output } from './schema.ts';
@@ -84,9 +85,17 @@ export const spec: FunctionSpec<typeof input, Output> = {
 
     const solutions = await solutionsFor(ctx, attempt, assessment);
     // The questions this attempt was given (adr 0115), not the whole pool.
-    const questions = await attemptQuestions(learning, attempt);
+    const questions = await withSendableFigures(
+      ctx,
+      'get-attempt-review',
+      await attemptQuestions(learning, attempt),
+    );
     const ids = questions.map((q) => q.question_id);
-    const keys = await learning.getKeys(ids);
+    const keys = await withSendableSolutions(
+      ctx,
+      'get-attempt-review',
+      await learning.getKeys(ids),
+    );
     const hidden = solutions.open
       ? await sharedUnfinished(ctx, attempt, assessment, ids)
       : new Set();
@@ -111,7 +120,7 @@ export const spec: FunctionSpec<typeof input, Output> = {
         ...marked,
         feedback,
         correct_choice: correctChoice(q, key),
-        solution_md: key.solution_md,
+        ...solutionOf(key),
       };
     });
     return {

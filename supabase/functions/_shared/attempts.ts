@@ -15,6 +15,7 @@ import {
   MarkingError,
 } from '@ig-skool/shared';
 import { everyAnswered } from './attempt_questions.ts';
+import { publicFigure, solutionOf } from './figures.ts';
 import type { Ctx } from './handler.ts';
 import type {
   Assessment,
@@ -57,6 +58,7 @@ function mcqOptions(options: unknown): { id: string; text_md: string }[] {
 
 /** A question as a kid may see it: only the fields below, and mcq options without extras. */
 export function toPublicQuestion(q: AssessmentQuestion): AttemptQuestion {
+  const figure = publicFigure(q.figure);
   return {
     question_id: q.question_id,
     position: q.position,
@@ -68,6 +70,7 @@ export function toPublicQuestion(q: AssessmentQuestion): AttemptQuestion {
     image_path: q.image_path,
     image_url: null,
     image_expires_at: null,
+    ...(figure ? { figure } : {}),
   };
 }
 
@@ -205,7 +208,7 @@ export function toMarkedAnswer(
     ...marked,
     max_marks: q.marks,
     correct_choice: correctChoice(q, key),
-    solution_md: key.solution_md,
+    ...solutionOf(key),
   };
 }
 

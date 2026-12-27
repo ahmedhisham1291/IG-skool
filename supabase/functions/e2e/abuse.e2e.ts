@@ -31,7 +31,8 @@ import { hmacSha256Hex } from '../_shared/mux_crypto.ts';
 const LESSON = '00000000-0000-4000-8300-000000000001';
 const QUIZ = '00000000-0000-4000-8500-000000000001';
 const EXAM = '00000000-0000-4000-8500-000000000002';
-const KEY_FIELDS = /answer_key|"solution_md"|"correct_choice"|"accepted"|"correct"\s*:/;
+const KEY_FIELDS =
+  /answer_key|"solution_md"|solution_figure|figure_source|"correct_choice"|"accepted"|"correct"\s*:/;
 
 interface Family {
   parent: Person;

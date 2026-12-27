@@ -1,7 +1,12 @@
 // The real ContentStore on supabase-js with the service role (content-publish, W48).
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
+  type AppSettingRow,
   CAPTIONS_BUCKET,
+  featureKey,
+  type FeatureName,
+  isFeatureOn,
+  readFeatureSwitches,
   type ImageKind,
   imageObjectName,
   type Json,
@@ -55,6 +60,12 @@ export class SupabaseContentStore implements ContentStore {
       .gt('expires_at', new Date().toISOString())
       .maybeSingle();
     return check(res, 'content_publish_tokens.select') !== null;
+  }
+
+  async featureOn(name: FeatureName): Promise<boolean> {
+    const res = await this.db.from('app_settings').select('key, value').eq('key', featureKey(name));
+    const rows = (check(res, 'app_settings.select') ?? []) as AppSettingRow[];
+    return isFeatureOn(readFeatureSwitches(rows), name);
   }
 
   async sources(keys: string[]): Promise<SourceRow[]> {

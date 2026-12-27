@@ -18,6 +18,7 @@ import {
   toSummary,
 } from '../_shared/attempts.ts';
 import { attemptQuestions } from '../_shared/attempt_questions.ts';
+import { withSendableSolutions } from '../_shared/figures.ts';
 import type { FunctionSpec } from '../_shared/handler.ts';
 import { input, type output } from './schema.ts';
 
@@ -52,7 +53,11 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
     if (!open) throw new AppError('forbidden', 'No access to this lesson.');
     const question = questions.find((q) => q.question_id === body.question_id);
     if (!question) throw new AppError('not_found', 'The question is not in this quiz.');
-    const keys = await learning.getKeys([question.question_id]);
+    const keys = await withSendableSolutions(
+      ctx,
+      'answer-question',
+      await learning.getKeys([question.question_id]),
+    );
 
     let stored = await learning.listAnswers(attempt.id);
     let current = attempt;

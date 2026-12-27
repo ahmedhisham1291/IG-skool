@@ -22,6 +22,11 @@ export const FEATURE_DEFAULTS = {
    * (docs/adr/0137). The server applies it (complete_lessons_only() in SQL); a missing row is on.
    */
   complete_lessons_only: true,
+  /**
+   * Figures of questions (docs/adr/0135). Off until the apps can draw them: a pack with a figure is
+   * refused, and the attempt functions send none.
+   */
+  question_figures: false,
   attachments: true,
   teacher_mode: true,
   mini_player: true,

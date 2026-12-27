@@ -9,15 +9,19 @@
 
 import {
   AppError,
+  isFeatureOn,
   LESSON_IMAGES_BUCKET,
   lessonImagePath,
   parseLessonPack,
+  carriesFigure,
   rewritePackPictures,
+  withStoredFigures,
   type ErrorCode,
   type Json,
 } from '@ig-skool/shared';
 import { z } from 'zod';
 
+import { getFeatureSwitches } from '@/lib/feature-switches';
 import { storeLessonImage } from '@/lib/data/lesson-images';
 import { logger } from '@/lib/logger';
 import { failureOf, fromDbError } from '@/lib/results';
@@ -27,6 +31,9 @@ import type { ActionResult } from '../model/types';
 import { editorClient } from './client';
 
 type Imported = { lessonId: string; title: string };
+
+/** A cryptographic number in [0, 1): how a sketch is out of scale must not be guessable. */
+const cryptoRandom = () => (crypto.getRandomValues(new Uint32Array(1))[0] ?? 0) / 2 ** 32;
 
 const fail = (code: ErrorCode, field?: string) =>
   ({ ok: false, code, ...(field ? { field } : {}) }) as const;
@@ -87,6 +94,11 @@ export async function importLessonPack(form: FormData): Promise<ActionResult<Imp
     if (!pack.ok) return fail('bad_request', 'file');
     // A withdrawn pack belongs to the publishing pipeline alone (docs/adr/0129).
     if (pack.pack.lesson.withdrawn) return fail('bad_request', 'file');
+    // A figure waits for the switch (docs/adr/0135): the phone app may not draw it yet.
+    if (carriesFigure(pack.pack.questions)) {
+      const switches = await getFeatureSwitches(supabase);
+      if (!isFeatureOn(switches, 'question_figures')) return fail('feature_off', 'figures');
+    }
     const supplied = await suppliedFiles(form);
     if (!supplied) return fail('bad_request', 'pictures');
     const notes = pack.pack.lesson.notes_md ?? '';
@@ -95,7 +107,7 @@ export async function importLessonPack(form: FormData): Promise<ActionResult<Imp
 
     const { data: lessonId, error } = await supabase.rpc('import_lesson_pack', {
       p_section_id: sectionId.data,
-      p_pack: pack.pack as Json,
+      p_pack: withStoredFigures(pack.pack, cryptoRandom) as Json,
     });
     if (error) throw fromDbError('importLessonPack', error);
     const done = { ok: true as const, data: { lessonId, title: pack.pack.lesson.title } };

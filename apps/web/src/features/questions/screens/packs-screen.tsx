@@ -75,6 +75,7 @@ function importError(result: { code: ErrorCode; ref?: string; field?: string }) 
   const own: Record<string, string> = {
     pictures: t.picturesRefused,
     pictureStore: t.pictureStoreFailed,
+    figures: t.figuresOff,
   };
   return shownFailure(result, own[result.field ?? '']);
 }

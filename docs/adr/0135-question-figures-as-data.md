@@ -100,3 +100,43 @@ Found in the review of the examples. Each is settled in the pull request that bu
    tick labels with drawn lines, or the grid must drop the label nearest the origin on the negative side.
 3. **Units stay with their number.** At 160% text size a number and its unit stay on one line, in figures and in the text around them.
 4. **Bitmaps from packs** are built only when a chapter first needs one.
+
+## Addendum, 27 December 2026: what the build settled (W352)
+
+The first part is built: the schema, the drawn form, the drawing, the checks and descriptions in `packages/shared/src/figures`, the
+migration, and the functions. No pack has a figure and no app draws one yet. The choices the text above left open:
+
+- **"Compiled" is a second strict schema, the drawn form**, with a version `v`. It holds proportions out of 1000 in place of measures, and
+  label texts ready to print. A shape made from cubes is only its visible faces and a view only its squares, so neither tells how many cubes there
+  are; a mapping is its arrows, a line its two ends, a curve its points; a shape or a pyramid of bricks has no name and no rule. A solid keeps
+  its form, which the drawing needs.
+- **A sketch is out of scale at random.** Each time a figure is stored, a cryptographic random number picks how far it is off: an unknown angle or bearing by 10° to
+  30°, up or down and off the round steps; an unknown length by at least 15% against each given one, longer or shorter. Right angles, equal sides and
+  parallel lines stay, an angle stays on its side of 90°, and a cut-out circle stays inside. No rule in this public repository undoes it: one drawn angle fits many true ones. The picture is stored,
+  so every kid sees the same one every time. **The same question may be drawn differently on test and on production**, and anew after a publish that changed its
+  pack. Whether a figure can be sketched does not depend on chance: a figure whose own marks fix it (an equilateral triangle) is always refused; it
+  can be drawn to scale with `figure_reads_answer`. A sketch on which texts would touch is drawn again. `solid` and `net` got `scale` too.
+- **`figure_reads_answer` waives both rules**, the letter's and the key's. Letters that only name angles (a `pair` check) need no sketch. The numbers
+  of an axis are its scale and do not count as the answer; a typed exact answer that is a number counts like a numeric one, and so do all the numbers of the
+  right option of a multiple-choice question.
+- **Refused where a pack is read**, so by the panel and the publishing function too: schema, size, letters, the key's number. **CI only**: the key
+  worked out again, and the overlap check. Both run inside the existing key check, so chapter builders have nothing new to call.
+- **`figure_source`** holds the author's `figure`, `solution_figure`, `figure_check` and `figure_reads_answer` together; `solution_figure` is stored drawn.
+- **Two locks on the way out.** The database refuses an author's form in `questions.figure`, and the functions read every stored
+  figure through the strict schema and send only what passes. Kids and parents have no direct read of `questions` at all.
+- **Open point 1** (card edge, names): a name looks for a place clear of texts, lines and the edge, and the check asks for a margin. **Open point 2** (numbers and
+  lines): a number on a grid's axis moves aside from a drawn line, or is left out. **Open point 3** (units): a number holds its unit with a space
+  that does not break; `holdUnits()` is exported for the question's text. Open point 4 stays.
+- **A switch, `feature.question_figures`, off for now.** While it is off, `content-publish` and the panel's import refuse a pack with a figure (`feature_off`), and the
+  attempt functions send none. Part 2 turns it on once the released apps draw figures.
+- **A stored figure that is not a valid drawn form** is sent as "cannot draw this picture" and logged by event name and question id.
+- Worked examples changed to follow the rules: `lines-alternate`, `freq-polygon-modal`, `nl-inequality`, `machine-mapping`, `venn-where` and
+  `venn-mistake` say `figure_reads_answer`; `net-cylinder-length` is a sketch.
+
+Left for later, from the security review of 27 December:
+
+- **For the authoring guide (part 3).** A pie or a spinner drawn to scale holds its exact angles in the data, where the eye only estimates: label the
+  sectors, or say `figure_reads_answer`. The form of a solid or a net (`cylinder`) is in the data and is read aloud, so a figure cannot
+  ask for its name. A sketch defeats a protractor only when wrong options lie near: options far apart can still be told by eye.
+- **For part 2, with the panel's preview.** The panel's question form does not show a figure, so an editor who changes the key keeps the old
+  picture: `save_question` must then refuse a changed key on a question with a figure.
