@@ -1308,7 +1308,6 @@ $$;
 
 ALTER FUNCTION "public"."check_rate_limit"("key" "text", "max" integer, "window_s" integer) OWNER TO "postgres";
 
-
 SET default_tablespace = '';
 
 SET default_table_access_method = "heap";
@@ -6858,6 +6857,8 @@ COMMENT ON TABLE "public"."email_codes" IS 'The live email code of an address an
 
 COMMENT ON COLUMN "public"."email_codes"."spent_hash" IS 'The right code last used, until a new one is saved. Only restore_email_code() makes it live again.';
 
+
+
 CREATE TABLE IF NOT EXISTS "public"."entitlements" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -7285,10 +7286,6 @@ COMMENT ON TABLE "public"."whatsapp_steps" IS 'The verified WhatsApp number of a
 
 ALTER TABLE ONLY "public"."app_settings"
     ADD CONSTRAINT "app_settings_pkey" PRIMARY KEY ("key");
-
-
-
-CREATE OR REPLACE TRIGGER "whatsapp_steps_end_reset_ticket" AFTER DELETE OR UPDATE OF "phone_e164" ON "public"."whatsapp_steps" FOR EACH ROW EXECUTE FUNCTION "public"."end_reset_ticket"();
 
 
 
@@ -8140,6 +8137,10 @@ CREATE OR REPLACE TRIGGER "subjects_updated_at" BEFORE UPDATE ON "public"."subje
 
 
 CREATE OR REPLACE TRIGGER "subscriptions_updated_at" BEFORE UPDATE ON "public"."subscriptions" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+CREATE OR REPLACE TRIGGER "whatsapp_steps_end_reset_ticket" AFTER DELETE OR UPDATE OF "phone_e164" ON "public"."whatsapp_steps" FOR EACH ROW EXECUTE FUNCTION "public"."end_reset_ticket"();
 
 
 
