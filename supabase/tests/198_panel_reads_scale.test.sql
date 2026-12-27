@@ -22,6 +22,8 @@ update public.lessons set notes_md = 'See ![](lesson-image:pic.png).' where id =
 insert into public.lessons (id, section_id, title, status, notes_md)
 values ('30000000-0000-4000-8000-0000000019ab', tests.uid('section'), 'Lettered id', 'draft', 'lesson-image:pic.png');
 
+-- Kids and parents see complete lessons only (docs/adr/0137).
+select tests.complete_lessons(array(select id from public.lessons));
 select is(
   array[
     public.storage_path_in_use('attachments', tests.uid('lesson1') || '/used.pdf'),

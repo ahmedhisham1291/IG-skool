@@ -122,6 +122,31 @@ export async function maySeeAttempt(ctx: Ctx, attempt: Attempt): Promise<boolean
   }
 }
 
+/**
+ * Whether the caller may open the content of an assessment: a lesson's quiz or exam follows the
+ * lesson, a unit test (a section exam) its section (W66c). Null: nobody opens it from anywhere.
+ */
+export async function canOpenAssessment(
+  learning: LearningStore,
+  userId: string,
+  assessment: Assessment,
+): Promise<boolean | null> {
+  if (assessment.lesson_id) return await learning.canAccessLesson(userId, assessment.lesson_id);
+  if (assessment.section_id && assessment.kind === 'exam')
+    return await learning.canAccessSection(userId, assessment.section_id);
+  return null;
+}
+
+/**
+ * Whether a closed attempt may be read again: a kid and a parent read it only while they may open
+ * its lesson or chapter, so one that is hidden until it is complete (adr 0137) shows nothing.
+ * Nothing is lost: the attempt and its grade are back with the lesson. Staff read it always.
+ */
+export async function mayReadClosed(ctx: Ctx, assessment: Assessment): Promise<boolean> {
+  if (ctx.caller.role !== 'kid' && ctx.caller.role !== 'parent') return true;
+  return (await canOpenAssessment(ctx.learning, ctx.caller.id, assessment)) === true;
+}
+
 export interface Marked {
   is_correct: boolean;
   feedback: MarkFeedback;

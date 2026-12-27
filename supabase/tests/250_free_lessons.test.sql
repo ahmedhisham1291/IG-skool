@@ -26,6 +26,8 @@ select 'quiz', tests.uid('lesson1'), 'Quiz one', true
 where not exists (select 1 from public.assessments a
   where a.lesson_id = tests.uid('lesson1') and a.kind = 'quiz' and a.published);
 
+-- Kids and parents see complete lessons only (docs/adr/0137).
+select tests.complete_lessons(array(select id from public.lessons));
 select is((select count(*) from public.lessons where is_free), 0::bigint, 'every lesson starts as Pro');
 select ok(tests.w245_open('kid1', tests.uid('lesson1')), 'while the free period is on, a kid opens a Pro lesson');
 select ok(tests.w245_exam('kid1'), 'and the chapter''s exam');

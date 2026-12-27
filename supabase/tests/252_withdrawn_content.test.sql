@@ -21,6 +21,8 @@ insert into saved values ('test1', jsonb_build_object(
     'stem_md', 'Own question', 'options', null, 'answer_key', jsonb_build_object('value', 7),
     'solution_md', 'Seven.', 'marks', 2, 'calculator', false, 'tags', '[]'::jsonb)),
   'items', '[]'::jsonb));
+-- Kids and parents see complete lessons only (docs/adr/0137).
+select tests.complete_lessons(array(select id from public.lessons));
 set local role service_role;
 insert into saved select 'exam', public.sync_unit_test('year-8/07-x', '20000000-0000-4000-8000-000000000002',
   (select j from saved where name = 'test1'), '[{"own_ref": "own1"}]'::jsonb, repeat('c', 64));

@@ -10,6 +10,7 @@ import type { OutlineLesson } from '../model/outline';
 export function countsText(counts: ChapterCounts): string {
   const line = countsLine(counts);
   const words = strings.learn;
+  if (line.kind === 'recaps') return words.recapsOnly;
   if (line.kind === 'soon') return words.allSoon(line.planned);
   if (line.kind === 'some_ready') return words.someReady(line.done, line.ready, line.planned);
   return words.sectionSubtitle(line.done, line.total);

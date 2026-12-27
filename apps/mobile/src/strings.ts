@@ -454,6 +454,8 @@ export const strings = {
     /** A chapter or book whose lessons are all coming soon. */
     allSoon: (planned: number) =>
       planned === 1 ? 'Coming soon: 1 lesson' : `Coming soon: ${planned} lessons`,
+    /** A chapter or book that shows recap videos and no lesson yet (docs/adr/0137). */
+    recapsOnly: 'Recap videos',
     /** A book unit as a chapter (docs/adr/0112): "Chapter 1: Integers". */
     chapter: (n: number, title: string) => `Chapter ${n}: ${title}`,
     chapterInBook: (book: string, n: number, title: string) => `${book} · Chapter ${n}: ${title}`,

@@ -162,6 +162,11 @@ export class SupabaseLearningStore implements LearningStore {
     return check(res, 'can_access_section') === true;
   }
 
+  async canFinishAttempt(userId: string, attemptId: string): Promise<boolean> {
+    const res = await this.db.rpc('can_finish_attempt', { user: userId, attempt: attemptId });
+    return check(res, 'can_finish_attempt') === true;
+  }
+
   async unitTestLocked(kidId: string, assessmentId: string): Promise<boolean> {
     const res = await this.db
       .from('v_unit_test_progress')

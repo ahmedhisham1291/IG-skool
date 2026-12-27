@@ -1899,8 +1899,9 @@ export type Database = {
           withdrawn_on: string | null;
           withdrawn_reason: string | null;
           completable: boolean | null;
+          missing_parts: string[] | null;
         };
-        ComputedFields: 'completable';
+        ComputedFields: 'completable' | 'missing_parts';
         Insert: {
           created_at?: string;
           id?: string;
@@ -3542,6 +3543,7 @@ export type Database = {
         Args: { p_class: string; p_kid: string; p_lesson: string };
         Returns: boolean;
       };
+      can_finish_attempt: { Args: { attempt: string; user: string }; Returns: boolean };
       can_read_attachment: {
         Args: { p_class: string; p_created_by: string; p_kid: string; p_lesson: string };
         Returns: boolean;
@@ -3640,6 +3642,7 @@ export type Database = {
         Args: { p_code: string; p_device: string; p_kid: string; p_session: string };
         Returns: boolean;
       };
+      complete_lessons_only: { Args: Record<PropertyKey, never>; Returns: boolean };
       confirm_second_step: {
         Args: {
           p_first_only: boolean;
@@ -3889,8 +3892,15 @@ export type Database = {
         }[];
       };
       lesson_completable: { Args: { p_lesson: string }; Returns: boolean };
+      lesson_is_complete: { Args: { p_lesson: string }; Returns: boolean };
       lesson_is_live: { Args: { lesson: string }; Returns: boolean };
+      lesson_is_published: { Args: { p_lesson: string }; Returns: boolean };
+      lesson_missing_parts: { Args: { p_lesson: string }; Returns: string[] };
       lesson_mistakes_ok: { Args: { p: Json }; Returns: boolean };
+      lesson_open_to: {
+        Args: { lesson: string; shown: boolean; user: string };
+        Returns: boolean;
+      };
       lesson_progress_of_kids: {
         Args: { p_kids: string[]; p_subject?: string };
         Returns: {
@@ -3926,6 +3936,15 @@ export type Database = {
       may_have_kids: {
         Args: { p_role: Database['public']['Enums']['app_role'] };
         Returns: boolean;
+      };
+      missing_parts: {
+        Args: {
+          l: Omit<
+            Database['public']['Tables']['lessons']['Row'],
+            Database['public']['Tables']['lessons']['ComputedFields']
+          >;
+        };
+        Returns: string[];
       };
       my_access: {
         Args: Record<PropertyKey, never>;
@@ -4140,8 +4159,15 @@ export type Database = {
         Args: { p_method: string; p_user: string; p_valid: boolean };
         Returns: string;
       };
+      section_exam_is_live: { Args: { p_section: string }; Returns: boolean };
       section_is_free: { Args: { p_section: string }; Returns: boolean };
       section_is_live: { Args: { section: string }; Returns: boolean };
+      section_is_published: { Args: { p_section: string }; Returns: boolean };
+      section_lesson_ids: { Args: { p_section: string }; Returns: string[] };
+      section_open_to: {
+        Args: { section: string; shown: boolean; user: string };
+        Returns: boolean;
+      };
       session_proved_email: { Args: { p_session: string; p_user: string }; Returns: boolean };
       session_strength: { Args: { p_session: string; p_user: string }; Returns: string };
       set_notification_prefs: {

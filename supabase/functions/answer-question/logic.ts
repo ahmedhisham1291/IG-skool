@@ -41,11 +41,12 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
       throw new AppError('bad_request', 'Exam answers are sent with submit-attempt.');
     // A quiz has no deadline: each answer asks again whether the quiz is still published and the
     // kid may still reach its lesson (another year, a hidden lesson, access ended), beside the
-    // read of the questions.
+    // read of the questions. A lesson hidden only because a part is missing does not stop a quiz
+    // the kid has begun (adr 0137).
     const [questions, open] = await Promise.all([
       attemptQuestions(learning, attempt),
       assessment.published && assessment.lesson_id
-        ? learning.canAccessLesson(caller.id, assessment.lesson_id)
+        ? learning.canFinishAttempt(caller.id, attempt.id)
         : Promise.resolve(false),
     ]);
     if (!open) throw new AppError('forbidden', 'No access to this lesson.');

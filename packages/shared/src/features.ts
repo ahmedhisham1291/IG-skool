@@ -17,6 +17,11 @@ export const FEATURE_DEFAULTS = {
   teachers: false,
   /** Parents an admin invites (docs/adr/0130): on once the website's parent area is open. */
   parent_invites: false,
+  /**
+   * Kids and parents see a lesson only when it has a video, notes, a quiz and a lab
+   * (docs/adr/0137). The server applies it (complete_lessons_only() in SQL); a missing row is on.
+   */
+  complete_lessons_only: true,
   attachments: true,
   teacher_mode: true,
   mini_player: true,

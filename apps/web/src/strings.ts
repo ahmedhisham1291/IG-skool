@@ -451,6 +451,9 @@ export const strings = {
       noVideo: 'No video',
       /** Nothing to complete yet: kids see it as coming soon (docs/adr/0117). */
       comingSoon: 'Coming soon: no video or quiz yet',
+      /** Why kids and parents do not see a published lesson (docs/adr/0137). */
+      hiddenFromKids: (parts: string[]) =>
+        `Hidden from kids: ${parts.map((part) => `no ${part}`).join(', ')}`,
       alsoIn: (units: string) => `Also in ${units}`,
     },
     /** Which lessons are free (docs/adr/0127). */
@@ -1593,6 +1596,10 @@ export const strings = {
         parent_invites: {
           label: 'Parent invitations',
           hint: 'When on, an admin can invite a parent by email. Turn it on only while the website is open to parents, because the link of the email ends there.',
+        },
+        complete_lessons_only: {
+          label: 'Complete lessons only',
+          hint: 'When on, students and parents see a lesson only once it has a video, notes, a quiz and a lab.',
         },
         teacher_mode: {
           label: 'Teaching in the phone app',

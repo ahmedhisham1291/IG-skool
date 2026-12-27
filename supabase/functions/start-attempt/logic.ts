@@ -14,6 +14,7 @@
 import type { z } from 'zod';
 import { AppError, canStartAttempt } from '@ig-skool/shared';
 import {
+  canOpenAssessment,
   closeAnsweredQuiz,
   completeByQuiz,
   settleOverdue,
@@ -111,14 +112,15 @@ export const spec: FunctionSpec<typeof input, Output> = {
     const now = ctx.now();
     const assessment = await learning.getAssessment(body.assessment_id);
     if (!assessment?.published) throw new AppError('not_found');
-    // A lesson's quiz or exam follows the lesson; a unit test (a section exam) its section (W66c).
-    const open = assessment.lesson_id
-      ? await learning.canAccessLesson(caller.id, assessment.lesson_id)
-      : assessment.section_id && assessment.kind === 'exam'
-        ? await learning.canAccessSection(caller.id, assessment.section_id)
-        : null;
+    const open = await canOpenAssessment(learning, caller.id, assessment);
     if (open === null) throw new AppError('not_found');
-    if (!open) throw new AppError('forbidden', 'No access to this lesson.');
+    // Content hidden because a part is missing starts nothing new, but an attempt already open is
+    // given back, so that it can be finished (adr 0137).
+    if (!open) {
+      const begun = await learning.openAttempt(assessment.id, caller.id);
+      if (!begun || !(await learning.canFinishAttempt(caller.id, begun.id)))
+        throw new AppError('forbidden', 'No access to this lesson.');
+    }
     const pool = await learning.listQuestions(assessment.id);
     if (pool.length === 0) throw new AppError('not_found', 'The assessment has no questions.');
 
@@ -128,7 +130,7 @@ export const spec: FunctionSpec<typeof input, Output> = {
       caller.id,
       pool,
       now,
-      body.resume_only === true,
+      body.resume_only === true || !open,
     );
     const questions = questionsOf(pool, attempt.question_ids);
 

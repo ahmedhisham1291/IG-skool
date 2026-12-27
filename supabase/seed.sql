@@ -56,19 +56,25 @@ values ('00000000-0000-4000-8100-000000000001', 'mathematics', 'Mathematics', 1,
 insert into public.sections (id, subject_id, title, position, published, book)
 values ('00000000-0000-4000-8200-000000000001', '00000000-0000-4000-8100-000000000001', 'Number', 1, true, 'Learner 7');
 
-insert into public.lessons (id, section_id, title, summary, notes_md, position, status) values
+-- The two published lessons are complete, so kids and parents see them (docs/adr/0137). Their videos
+-- are rows only: no asset stands behind them.
+insert into public.lessons (id, section_id, title, summary, notes_md, position, status, lab_slug) values
   ('00000000-0000-4000-8300-000000000001', '00000000-0000-4000-8200-000000000001',
     'Fractions, decimals and percentages', 'Move between the three forms of a number.',
     E'# Fractions, decimals and percentages\n\nTo turn $\\frac{3}{4}$ into a decimal, divide: $3 \\div 4 = 0.75$.\n\nTo turn a decimal into a percentage, multiply by 100: $0.75 \\times 100 = 75\\%$.',
-    1, 'published'),
+    1, 'published', 'y8-7-1-fractions-and-recurring-decimals'),
   ('00000000-0000-4000-8300-000000000002', '00000000-0000-4000-8200-000000000001',
     'Powers and roots', 'Index laws, square roots and cube roots.',
     E'# Powers and roots\n\n$a^m \\times a^n = a^{m+n}$ and $\\sqrt{49} = 7$.',
-    2, 'published'),
+    2, 'published', 'y8-1-3-square-cube-roots'),
   ('00000000-0000-4000-8300-000000000003', '00000000-0000-4000-8200-000000000001',
     'Standard form', 'Write very large and very small numbers.',
     E'# Standard form\n\n$45\\,000 = 4.5 \\times 10^4$.',
-    3, 'draft');
+    3, 'draft', null);
+
+insert into public.lesson_videos (lesson_id, mux_playback_id, duration_s, status) values
+  ('00000000-0000-4000-8300-000000000001', 'demo video one', 300, 'ready'),
+  ('00000000-0000-4000-8300-000000000002', 'demo video two', 300, 'ready');
 
 -- Questions and keys. Key shapes are defined by the marking engine in packages/shared/src/marking.
 insert into public.questions (id, type, stem_md, options, marks, calculator, tags) values
@@ -80,23 +86,28 @@ insert into public.questions (id, type, stem_md, options, marks, calculator, tag
   ('00000000-0000-4000-8400-000000000003', 'exact', 'A circle has radius $5$ cm. Give its area in terms of $\pi$.',
     null, 2, false, '{circles,exact}'),
   ('00000000-0000-4000-8400-000000000004', 'numeric', 'Find $35\%$ of $240$.',
-    null, 2, true, '{percentages}');
+    null, 2, true, '{percentages}'),
+  ('00000000-0000-4000-8400-000000000005', 'numeric', 'Work out $\sqrt{49}$.',
+    null, 1, false, '{roots}');
 
 insert into public.question_keys (question_id, answer_key, solution_md) values
   ('00000000-0000-4000-8400-000000000001', '{"correct": "b"}', '$3 \div 4 = 0.75$.'),
   ('00000000-0000-4000-8400-000000000002', '{"value": 0.4}', '$2 \div 5 = 0.4$.'),
   ('00000000-0000-4000-8400-000000000003', '{"accepted": ["25pi"], "units": ["cm^2"]}', 'Area $= \pi r^2 = \pi \times 5^2 = 25\pi$ cm$^2$.'),
-  ('00000000-0000-4000-8400-000000000004', '{"value": 84}', '$0.35 \times 240 = 84$.');
+  ('00000000-0000-4000-8400-000000000004', '{"value": 84}', '$0.35 \times 240 = 84$.'),
+  ('00000000-0000-4000-8400-000000000005', '{"value": 7}', '$7 \times 7 = 49$.');
 
 insert into public.assessments (id, kind, lesson_id, title, published) values
   ('00000000-0000-4000-8500-000000000001', 'quiz', '00000000-0000-4000-8300-000000000001', 'Fractions quiz', true),
-  ('00000000-0000-4000-8500-000000000002', 'exam', '00000000-0000-4000-8300-000000000001', 'Fractions exam', true);
+  ('00000000-0000-4000-8500-000000000002', 'exam', '00000000-0000-4000-8300-000000000001', 'Fractions exam', true),
+  ('00000000-0000-4000-8500-000000000003', 'quiz', '00000000-0000-4000-8300-000000000002', 'Powers and roots quiz', true);
 
 insert into public.assessment_questions (assessment_id, question_id, position, marks) values
   ('00000000-0000-4000-8500-000000000001', '00000000-0000-4000-8400-000000000001', 1, 1),
   ('00000000-0000-4000-8500-000000000002', '00000000-0000-4000-8400-000000000002', 1, 1),
   ('00000000-0000-4000-8500-000000000002', '00000000-0000-4000-8400-000000000003', 2, 2),
-  ('00000000-0000-4000-8500-000000000002', '00000000-0000-4000-8400-000000000004', 3, 2);
+  ('00000000-0000-4000-8500-000000000002', '00000000-0000-4000-8400-000000000004', 3, 2),
+  ('00000000-0000-4000-8500-000000000003', '00000000-0000-4000-8400-000000000005', 1, 1);
 
 -- A class with the demo teacher and the demo kid. Nobody sees them: feature.teachers is off
 -- (migration 20261226200000, docs/adr/0124).

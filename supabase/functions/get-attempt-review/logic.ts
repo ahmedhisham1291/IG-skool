@@ -1,7 +1,8 @@
 // get-attempt-review: every question of a closed attempt with the answer given, its marking and
 // the worked solution. For the kid, their parent, a teacher of a class the kid is in, and admins.
 // Anyone else, and an unknown id, get the same not_found. An open attempt is refused until it is
-// closed; an exam past its deadline and grace is closed as expired first.
+// closed; an exam past its deadline and grace is closed as expired first. A kid and a parent get
+// not_found too while the lesson or chapter of the attempt is not open to them (adr 0137).
 // The kid and the parent get an exam's keys and solutions only once the exam is finished for the
 // kid (examFinished, W32); before that each question carries the answer and whether it was right.
 // A question that also sits in another published exam the kid has not finished keeps its key and
@@ -10,6 +11,7 @@ import type { z } from 'zod';
 import { AppError, attemptsLeft, examFinished, plainFeedback } from '@ig-skool/shared';
 import {
   correctChoice,
+  mayReadClosed,
   maySeeAttempt,
   settleOverdue,
   toPublicQuestion,
@@ -78,6 +80,7 @@ export const spec: FunctionSpec<typeof input, Output> = {
     const attempt = await settleOverdue(learning, found, ctx.now());
     if (attempt.status === 'in_progress')
       throw new AppError('conflict', 'The attempt is still in progress.');
+    if (!(await mayReadClosed(ctx, assessment))) throw new AppError('not_found');
 
     const solutions = await solutionsFor(ctx, attempt, assessment);
     // The questions this attempt was given (adr 0115), not the whole pool.

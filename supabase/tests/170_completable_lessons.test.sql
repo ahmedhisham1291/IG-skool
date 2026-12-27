@@ -6,6 +6,9 @@ create extension if not exists pgtap with schema extensions;
 select plan(9);
 
 select tests.make_world();
+-- The rules below are about lessons with parts missing: kids see those while the switch of
+-- docs/adr/0137 is off (353 tests it on).
+select tests.show_unfinished_lessons();
 
 -- A live notes-only lesson next to lesson1 (kid1 completed lesson1), and a draft quiz on it (W192).
 insert into public.lessons (id, section_id, title, status, position) values

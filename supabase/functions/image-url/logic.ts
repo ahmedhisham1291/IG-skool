@@ -2,6 +2,7 @@
 // links that came with start-attempt, get-attempt-review or an earlier call have expired.
 // - attempt: the pictures of the attempt's questions, for whoever may see the attempt (the kid,
 //   their parent, a teacher of the kid, an admin). A question outside the attempt is not_found.
+//   A closed attempt follows get-attempt-review: a kid and a parent need its lesson to be open.
 // - lesson: the pictures the lesson's notes point at, for whoever can_access_lesson() lets in.
 //   Only `<lesson id>/<name>` in the private lesson-images bucket is ever signed, so the notes
 //   cannot point at another lesson's file or anywhere outside our storage.
@@ -13,7 +14,7 @@ import {
   lessonImagePath,
   noteImageNames,
 } from '@ig-skool/shared';
-import { maySeeAttempt, questionImageLinks } from '../_shared/attempts.ts';
+import { mayReadClosed, maySeeAttempt, questionImageLinks } from '../_shared/attempts.ts';
 import { attemptQuestions } from '../_shared/attempt_questions.ts';
 import type { Ctx, FunctionSpec } from '../_shared/handler.ts';
 import { input, type output } from './schema.ts';
@@ -25,6 +26,10 @@ type Images = Output['images'];
 async function attemptImages(ctx: Ctx, body: Extract<Input, { kind: 'attempt' }>): Promise<Images> {
   const attempt = await ctx.learning.getAttempt(body.attempt_id);
   if (!attempt || !(await maySeeAttempt(ctx, attempt))) throw new AppError('not_found');
+  if (attempt.status !== 'in_progress') {
+    const assessment = await ctx.learning.getAssessment(attempt.assessment_id);
+    if (!assessment || !(await mayReadClosed(ctx, assessment))) throw new AppError('not_found');
+  }
   const questions = await attemptQuestions(ctx.learning, attempt);
   const byId = new Map(questions.map((q) => [q.question_id, q]));
   const wanted = body.question_ids ? [...new Set(body.question_ids)] : [...byId.keys()];

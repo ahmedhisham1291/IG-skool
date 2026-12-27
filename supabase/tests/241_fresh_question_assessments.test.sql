@@ -8,6 +8,9 @@ create extension if not exists pgtap with schema extensions;
 select plan(14);
 
 select tests.make_world();
+-- The rules below are about lessons with parts missing: kids see those while the switch of
+-- docs/adr/0137 is off (353 tests it on).
+select tests.show_unfinished_lessons();
 
 create function pg_temp.q(n integer) returns uuid language sql immutable
   as $$ select ('25000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid $$;

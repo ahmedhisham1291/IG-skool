@@ -33,6 +33,8 @@ values ('23100000-0000-4000-8000-000000000023', '23100000-0000-4000-8000-0000000
 insert into public.lesson_progress (kid_id, lesson_id, watched_s, watched_pct, last_position_s)
 values (tests.uid('kid1'), '23100000-0000-4000-8000-000000000011', 120, 40, 120);
 
+-- Kids and parents see complete lessons only (docs/adr/0137).
+select tests.complete_lessons(array(select id from public.lessons));
 -- A Year 7 kid reads the Year 8 book --------------------------------------------------------------
 select tests.authenticate_kid(tests.uid('kid1'));
 select is((select count(*) from public.lessons where id = '23100000-0000-4000-8000-000000000011'), 1::bigint,

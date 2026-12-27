@@ -58,6 +58,8 @@ analyze public.lesson_progress;
 analyze public.sections;
 analyze public.profiles;
 
+-- Kids and parents see complete lessons only (docs/adr/0137).
+select tests.complete_lessons(array(select id from public.lessons));
 -- The measure: run the read with explain (analyze, format json) and add up the rows that enter
 -- every aggregate that reads attempts directly, with no aggregate below it (the rows of its input
 -- times its loops). One pass over

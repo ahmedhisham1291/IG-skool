@@ -147,6 +147,13 @@ export class FakeLearning implements LearningStore {
   keys = new Map(KEYS.map((k) => [k.question_id, k]));
   /** Lessons and sections can_access_lesson() and can_access_section() let kids into. */
   accessible = new Set<string>([LEARN.lesson1, LEARN.section1]);
+  /** Published lessons and sections hidden from kids because a part is missing (adr 0137). */
+  incomplete = new Set<string>();
+  /** A lesson or section that kids could open loses a part. */
+  hideIncomplete(id: string): void {
+    this.accessible.delete(id);
+    this.incomplete.add(id);
+  }
   videos = new Map<string, LessonVideo>([
     [LEARN.lesson1, { duration_s: 600, status: 'ready' }],
     [LEARN.lesson2, { duration_s: 300, status: 'ready' }],
@@ -227,6 +234,14 @@ export class FakeLearning implements LearningStore {
   }
   canAccessSection(_userId: string, sectionId: string) {
     return Promise.resolve(this.accessible.has(sectionId));
+  }
+  canFinishAttempt(userId: string, attemptId: string) {
+    const attempt = this.attempts.find((a) => a.id === attemptId && a.kid_id === userId);
+    const of = attempt && this.assessments.get(attempt.assessment_id);
+    const id = of?.lesson_id ?? of?.section_id ?? '';
+    return Promise.resolve(
+      of?.published === true && (this.accessible.has(id) || this.incomplete.has(id)),
+    );
   }
   unitTestLocked(kidId: string, assessmentId: string) {
     return Promise.resolve(this.lockedUnitTests.has(`${kidId}:${assessmentId}`));

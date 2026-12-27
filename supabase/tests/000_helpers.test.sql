@@ -207,9 +207,10 @@ begin
 
   insert into public.subjects (id, slug, title, published) values (tests.uid('subject'), 'test-subject', 'Test subject', true);
   insert into public.sections (id, subject_id, title, published) values (tests.uid('section'), tests.uid('subject'), 'Test section', true);
-  insert into public.lessons (id, section_id, title, status) values
-    (tests.uid('lesson1'), tests.uid('section'), 'Live lesson', 'published'),
-    (tests.uid('lesson2'), tests.uid('section'), 'Draft lesson', 'draft');
+  -- lesson1 is complete (video, notes, quiz, lab), so kids and parents see it (docs/adr/0137).
+  insert into public.lessons (id, section_id, title, status, notes_md, lab_slug) values
+    (tests.uid('lesson1'), tests.uid('section'), 'Live lesson', 'published', 'Notes', 'y7-test-lab'),
+    (tests.uid('lesson2'), tests.uid('section'), 'Draft lesson', 'draft', 'Notes', 'y7-test-lab');
   insert into public.lesson_videos (lesson_id, mux_playback_id, duration_s, status) values
     (tests.uid('lesson1'), 'play1', 600, 'ready'),
     (tests.uid('lesson2'), 'play2', 300, 'ready');
@@ -263,6 +264,71 @@ begin
   insert into public.app_settings (key, value, is_public) values ('test.private', '1', false), ('test.public', '1', true);
   insert into public.audit_log (actor_id, action, entity) values (tests.uid('admin'), 'test', 'test');
 end;
+$$;
+
+-- Gives lessons the parts they still miss, so that kids and parents see them once published
+-- (docs/adr/0137): a ready video, notes, a lab and a published quiz of one question.
+create or replace function tests.complete_lessons(p_lessons uuid[])
+returns void
+language plpgsql
+as $$
+declare
+  v_lesson uuid;
+  v_quiz uuid;
+  v_question uuid;
+  v_missing text[];
+begin
+  foreach v_lesson in array p_lessons loop
+    v_missing := public.lesson_missing_parts(v_lesson);
+    update public.lessons set
+      notes_md = case when 'notes' = any (v_missing) then 'Notes' else notes_md end,
+      lab_slug = coalesce(lab_slug, 'y7-test-lab')
+    where id = v_lesson and v_missing && array['notes', 'lab'];
+    if 'video' = any (v_missing) then
+      insert into public.lesson_videos (lesson_id, mux_playback_id, duration_s, status)
+      values (v_lesson, 'play-' || v_lesson, 300, 'ready')
+      on conflict (lesson_id) do update set status = 'ready', duration_s = 300;
+    end if;
+    if 'quiz' = any (v_missing) then
+      insert into public.assessments (kind, lesson_id, title, published)
+      values ('quiz', v_lesson, 'Quiz', true)
+      on conflict (lesson_id, kind) where lesson_id is not null do update set published = true
+      returning id into v_quiz;
+      insert into public.questions (type, stem_md, marks) values ('numeric', 'Complete', 1)
+      returning id into v_question;
+      insert into public.question_keys (question_id, answer_key, solution_md)
+      values (v_question, '{"value": 1}', '$1$');
+      insert into public.assessment_questions (assessment_id, question_id, position, marks)
+      values (v_quiz, v_question, 1, 1);
+    end if;
+  end loop;
+end;
+$$;
+
+-- A new published lesson with every part in a section, so that kids and parents see the section.
+create or replace function tests.add_complete_lesson(p_section uuid)
+returns uuid
+language plpgsql
+as $$
+declare
+  v_lesson uuid;
+begin
+  insert into public.lessons (section_id, title, status, position)
+  values (p_section, 'Complete lesson', 'published', 90) returning id into v_lesson;
+  perform tests.complete_lessons(array[v_lesson]);
+  return v_lesson;
+end;
+$$;
+
+-- Shows kids and parents every published lesson, as before docs/adr/0137: for the tests of rules
+-- about lessons with parts missing, which still hold while the switch is off.
+create or replace function tests.show_unfinished_lessons()
+returns void
+language sql
+as $$
+  insert into public.app_settings (key, value, is_public)
+  values ('feature.complete_lessons_only', 'false', true)
+  on conflict (key) do update set value = excluded.value
 $$;
 
 grant execute on all functions in schema tests to anon, authenticated;

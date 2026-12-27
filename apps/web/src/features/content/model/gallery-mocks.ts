@@ -90,11 +90,11 @@ export const mockSubjectTree: SubjectTree = {
         {
           id: id(23),
           title: 'Surface area and volume',
-          status: 'draft',
+          status: 'published',
           videoStatus: null,
           updatedAt: at,
           alsoIn: [],
-          comingSoon: true,
+          hiddenFor: ['video', 'quiz', 'lab'],
         },
       ],
       unitTest: {

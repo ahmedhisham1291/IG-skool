@@ -33,6 +33,8 @@ insert into public.lessons (id, section_id, title, status, position) values
 -- With a ready video, so that it can be completed (adr 0078: only such lessons count).
 insert into public.lesson_videos (lesson_id, duration_s, status) values
   ('30000000-0000-4000-8000-000000000082', 300, 'ready');
+-- And with its other parts, so that kids see it and it counts (docs/adr/0137).
+select tests.complete_lessons(array['30000000-0000-4000-8000-000000000082'::uuid]);
 select results_eq(
   format($$ select lessons_done, lessons_total, locked from public.v_unit_test_progress
      where kid_id = %L and assessment_id = '30000000-0000-4000-8000-000000000081' $$, tests.uid('kid1')),

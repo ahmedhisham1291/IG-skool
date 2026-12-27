@@ -13,7 +13,9 @@ grant all on saved to authenticated;
 -- The column. ------------------------------------------------------------------------------------
 select has_column('public', 'lessons', 'lab_slug', 'lessons.lab_slug exists');
 select col_is_null('public', 'lessons', 'lab_slug', 'a lesson needs no lab');
-select is((select lab_slug from public.lessons where id = tests.uid('lesson1')), null, 'no lab unless set');
+insert into public.lessons (id, section_id, title) values
+  ('18000000-0000-4000-8000-000000000001', tests.uid('section'), 'No lab');
+select is((select lab_slug from public.lessons where id = '18000000-0000-4000-8000-000000000001'), null, 'no lab unless set');
 
 -- Editors write it. --------------------------------------------------------------------------------
 select tests.authenticate_as(tests.uid('editor'));

@@ -25,6 +25,8 @@ insert into public.attempts (id, assessment_id, kid_id, status, started_at, dead
   ('21300000-0000-4000-8000-000000000013', tests.uid('quiz1'), tests.uid('kid1'), 'in_progress',
     now() - interval '1 day', null, null, 10, 10);
 
+-- Kids and parents see complete lessons only (docs/adr/0137).
+select tests.complete_lessons(array(select id from public.lessons));
 -- Numbers (as admin, who sees everything) -------------------------------------------------------
 select tests.authenticate_as(tests.uid('admin'));
 

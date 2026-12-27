@@ -24,6 +24,8 @@ values ('30000000-0000-4000-8000-000000000085', 'exam', '30000000-0000-4000-8000
 -- Columns, defaults and checks. ----------------------------------------------------------------
 select has_column('public', 'profiles', 'school_year', 'profiles.school_year exists');
 select has_column('public', 'subjects', 'school_year', 'subjects.school_year exists');
+-- Kids and parents see complete lessons only (docs/adr/0137).
+select tests.complete_lessons(array(select id from public.lessons));
 select is((select school_year from public.subjects where id = tests.uid('subject')), 7::smallint,
   'a subject is Year 7 unless set');
 select is((select school_year from public.profiles where id = tests.uid('kid1')), 7::smallint,
