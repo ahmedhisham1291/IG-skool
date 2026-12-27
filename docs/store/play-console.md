@@ -17,7 +17,7 @@ Google changes the console. If a question below is worded differently, answer it
 ## Store settings and listing
 
 - **Category**: Education. **Tags**: up to five education tags the console offers that fit maths lessons (for example "Math", "Education"); none naming an exam board.
-- **Contact details**: email `support@ig-skool.com`; website: the web panel address (`https://ig-skool.vercel.app` until an ig-skool.com address exists); phone optional.
+- **Contact details**: email `support@ig-skool.com`; website: `https://ig-skool.com`; phone optional.
 - **Main store listing**: app name `IG-Skool`, short description and full description from [`listing.md`](listing.md); app icon 512 by 512 (`apps/mobile/assets/images/icon.png` scaled down); feature graphic 1024 by 500; phone and tablet screenshots ([`listing.md`](listing.md), "Screenshots"). Do not write "for kids" or show cartoon characters: the listing describes a maths course for school years.
 
 ## Countries
@@ -28,9 +28,9 @@ Production, Countries / regions: **Egypt only**. The closed test track: Egypt to
 
 | Section | Answer |
 | --- | --- |
-| Privacy policy | `https://ig-skool.vercel.app/privacy` (the ig-skool.com address later, if the panel moves) |
+| Privacy policy | `https://ig-skool.com/privacy` |
 | Ads | **No, my app does not contain ads** |
-| App access | "All or some functionality is restricted". Add one set of instructions: name "Review parent", user name and password of the review parent, and in "Any other information" the text of [`review-notes.md`](review-notes.md) with the values filled in. The review switch must be on during review (docs/RELEASE.md, step 7). |
+| App access | "All or some functionality is restricted". Add one set of instructions: name "Review parent", user name and password of the review parent, and in "Any other information" the text of [`review-notes.md`](review-notes.md) with the values filled in. No review switch is needed: the review parent signs in with email and password. Leave `REVIEW_ACCOUNT_EMAIL` and `REVIEW_ACCOUNT_CODE` unset (docs/RELEASE.md, step 7). |
 | Content rating | Section "Content rating" below |
 | Target audience and content | Section "Target audience" below |
 | News app | No |
@@ -40,7 +40,7 @@ Production, Countries / regions: **Egypt only**. The closed test track: Egypt to
 | Financial features | My app doesn't provide any financial features |
 | Health | My app does not have any health features |
 | Advertising ID | **No**: the app does not use an advertising ID. The build removes the `com.google.android.gms.permission.AD_ID` permission (`apps/mobile/app.config.ts`, `blockedPermissions`). |
-| Account deletion | The app lets users create accounts: deletion URL `https://ig-skool.vercel.app/privacy#choices`. That section says how to delete in the app, how to ask by email from outside the app, and what is kept (backups within 30 days, the record of important actions with ids only, request counts for two days). |
+| Account deletion | The app lets users create accounts: deletion URL `https://ig-skool.com/privacy#choices`. That section says how to delete in the app, how to ask by email from outside the app, and what is kept (backups within 30 days, the record of important actions with ids only, request counts for two days). |
 
 ## Content rating (IARC questionnaire)
 
@@ -103,7 +103,7 @@ Tick these types; for each: Collected yes, Shared no, Ephemeral no, and the "Req
 | App activity, Other user-generated content | Quiz and exam answers; files and links our staff add | Required | App functionality |
 | App info and performance, Crash logs | Error reports from adult sessions (Sentry, when switched on: event name, code, app version, role); a failed app update's id and launch error (Expo updates) | Required | App functionality, Analytics |
 | App info and performance, Diagnostics | Same Sentry events (event name and code) | Required | App functionality |
-| Device or other IDs | A hash of the random installation id of a child's phone (one phone per child); the push token; the random installation id that Expo's update service receives (`EAS-Client-ID`) | Required | App functionality, Fraud prevention, security and compliance, Analytics |
+| Device or other IDs | A hash of the random installation id of a child's or a parent's phone (one phone per child, one signed-in session per parent); the push token; the random installation id that Expo's update service receives (`EAS-Client-ID`) | Required | App functionality, Fraud prevention, security and compliance, Analytics |
 
 Not collected: location (approximate or precise; IP addresses are used only for security limits and delivery, never to work out where someone is), phone number, address, financial info, health and fitness, messages, photos and videos, audio, files and docs, calendar, contacts, web browsing, installed apps, in-app search history, advertising id.
 

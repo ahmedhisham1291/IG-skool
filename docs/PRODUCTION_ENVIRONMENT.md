@@ -37,7 +37,7 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
 | Missing | What a real parent or staff member can and cannot do |
 | --- | --- |
 | **Resend** (email) | **A parent cannot finish signing up with an email and password.** Sign-up asks for the 6-digit code sent to the email address, and without your own email sender Supabase's built-in email delivers only to the members of your Supabase organisation (a few an hour). No password reset either, no teacher invitation (it is an email), no weekly report, no "your second step was reset" email. A parent **can** sign up with Apple or Google (once those are set up in Supabase, see step 15) because those addresses are already confirmed. So Resend is the first thing to set up. |
-| **Twilio** (WhatsApp) | Nothing is lost at launch. WhatsApp is not offered; parents sign up with a code by email and sign in with email and password only (docs/adr/0132). Staff add an **authenticator app** and give its code at every sign-in. This needs `SECOND_STEP_KEY`, which the workflow makes by itself. A parent who loses the phone with the authenticator asks you; an admin resets it in the panel after checking who they are. Children never need WhatsApp: they sign in with the 8-digit code from the parent's app. |
+| **Twilio** (WhatsApp) | Nothing is lost at launch. WhatsApp is not offered; parents sign up with a code by email and sign in with email and password only (docs/adr/0132). Staff add an **authenticator app** and give its code at every sign-in. This needs `SECOND_STEP_KEY`, which the workflow makes by itself. A staff member who loses the phone with the authenticator asks you; an admin resets it in the panel after checking who they are. Children never need WhatsApp: they sign in with the 8-digit code from the parent's app. |
 | **Turnstile** | The workflow refuses to run (`prod-env.turnstile_secret_missing`): parents sign in with a password alone, so production is never set up without the robot check (docs/adr/0132). |
 | **Mux** | Notes, quizzes and chapter exams work, but no video plays, and "Publish lessons to production" keeps the lessons as drafts: production never publishes a lesson without its video. |
 | **Sentry** | Everything works; errors are only in the Supabase logs and Expo's crash reports. |
@@ -172,11 +172,9 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
     with their keys ([`RELEASE.md`](RELEASE.md), step 5). The App Store requires Sign in with
     Apple wherever Google is offered. Optional: the first release hides both buttons and keeps both
     providers off; turn them on together as [`adr/0125`](adr/0125-first-store-release.md) says.
-16. **You.** The review family and the review switch: [`RELEASE.md`](RELEASE.md), step 7. With no
-    Twilio, the review parent passes the WhatsApp step only through the switch: Supabase,
-    Edge Functions, Secrets, add `REVIEW_ACCOUNT_EMAIL` and `REVIEW_ACCOUNT_CODE` while the app is
-    in review; delete both when it is approved. The production workflow's summary says when the
-    switch is still on.
+16. **You.** The review family: [`RELEASE.md`](RELEASE.md), step 7. No review switch is needed: the
+    review parent signs in with email and password. Leave `REVIEW_ACCOUNT_EMAIL` and
+    `REVIEW_ACCOUNT_CODE` unset. The production workflow's summary says when the switch is on.
 
 ## One-time steps for automatic deploys
 
@@ -294,7 +292,7 @@ Everything the test project relaxes is strict in production:
 | Redirect addresses | The panel with a wildcard (`<panel>/**`) | Exactly `<panel>/auth/confirm` and `igskool://auth/callback` |
 | Leaked password protection | Off (needs a paid plan) | On; the run fails if it is refused |
 | CAPTCHA | Off | Always on: the workflow needs `TURNSTILE_SECRET_KEY` |
-| Email | Supabase's built-in email (organisation members only) | Resend over SMTP, own templates, 100 auth emails an hour, one a minute per address |
+| Email | Supabase's built-in email (organisation members only) | Resend over SMTP, own templates, 500 auth emails an hour, one a minute per address |
 | Email codes (sign-up, password reset) | 6 digits, valid 10 minutes, sent by our own function (needs Resend); Auth's own codes have 10 digits and reach nobody (docs/adr/0136) | The same, both set by the workflow |
 | Email confirmation, anonymous users, account linking | Supabase defaults | Set explicitly: confirmation required, anonymous sign-in off, manual linking off, email change confirmed on both addresses, current password needed to change it |
 | IP forwarding for kid sign-in | Turned on by hand | Turned on by the workflow |
@@ -324,7 +322,7 @@ Everything the test project relaxes is strict in production:
       "Inactivity timeout" (for example 14 days), then Save.
 - [ ] Mux on; each Year 8 lesson plays in the production app.
 - [ ] Review switch off: no `REVIEW_ACCOUNT_EMAIL` / `REVIEW_ACCOUNT_CODE` in Edge Functions,
-      Secrets, once the stores approved.
+      Secrets (not needed at launch, step 16).
 - [ ] Legal pages final at https://ig-skool.vercel.app/privacy and `/terms` (no draft notice), and
       the guardian consent text published in the panel, Settings.
 - [ ] Uptime checks on `https://ig-skool.vercel.app/api/health` and
