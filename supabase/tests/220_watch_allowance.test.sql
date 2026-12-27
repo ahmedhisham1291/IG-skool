@@ -20,6 +20,8 @@ insert into public.lesson_videos (lesson_id, mux_playback_id, duration_s, status
   ('30000000-0000-4000-8000-0000000022a1', 'play-w1', 600, 'ready'),
   ('30000000-0000-4000-8000-0000000022a2', 'play-w2', 600, 'ready');
 
+-- Kids and parents see complete lessons only (docs/adr/0137).
+select tests.complete_lessons(array(select id from public.lessons));
 -- What SupabaseLearning.openProgress() sends: insert, on conflict do nothing.
 create function pg_temp.open(p_kid text, p_lesson uuid) returns void language sql as $$
   insert into public.lesson_progress (kid_id, lesson_id) values (tests.uid(p_kid), p_lesson)

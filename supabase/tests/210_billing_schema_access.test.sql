@@ -62,6 +62,8 @@ select has_table('public', 'family_billing', 'family_billing exists');
 select has_table('public', 'trial_memory', 'trial_memory exists');
 select has_table('public', 'billing_intents', 'billing_intents exists');
 select has_table('public', 'billing_events', 'billing_events exists');
+-- Kids and parents see complete lessons only (docs/adr/0137).
+select tests.complete_lessons(array(select id from public.lessons));
 select is((select count(*) from public.plans where level between 1 and 3 and not active), 6::bigint,
   'six inactive Pro plans');
 select results_eq(

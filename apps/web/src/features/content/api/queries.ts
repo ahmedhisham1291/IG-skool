@@ -97,7 +97,7 @@ export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
   const { data, error } = await supabase
     .from('subjects')
     .select(
-      'id, slug, title, school_year, published, sections(id, title, book, position, published, lessons(id, title, position, status, is_free, updated_at, kind, withdrawn_reason, withdrawn_on, completable, lesson_videos(status), lesson_placements(section_id)), assessments(id, title, kind, lesson_id, published, withdrawn_reason, withdrawn_on, assessment_questions(question_id, position, marks, slot)))',
+      'id, slug, title, school_year, published, sections(id, title, book, position, published, lessons(id, title, position, status, is_free, updated_at, kind, withdrawn_reason, withdrawn_on, completable, missing_parts, lesson_videos(status), lesson_placements(section_id)), assessments(id, title, kind, lesson_id, published, withdrawn_reason, withdrawn_on, assessment_questions(question_id, position, marks, slot)))',
     )
     .eq('id', id)
     .maybeSingle();
@@ -129,6 +129,7 @@ export async function getSubjectTree(id: string): Promise<SubjectTree | null> {
       alsoIn: alsoIn(lesson.lesson_placements),
       free: lesson.is_free,
       comingSoon: lesson.kind === 'lesson' && lesson.completable === false,
+      hiddenFor: lesson.status === 'published' ? (lesson.missing_parts ?? []) : [],
       withdrawn: withdrawnOf(lesson),
     })),
     unitTest: unitTestOf(section.assessments),

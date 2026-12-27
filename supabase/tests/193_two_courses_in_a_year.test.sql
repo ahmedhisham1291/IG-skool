@@ -21,6 +21,8 @@ insert into public.lessons (id, section_id, title, status) values
 select tests.clear_authentication();
 update public.profiles set school_year = 9 where id = tests.uid('kid1');
 
+-- Kids and parents see complete lessons only (docs/adr/0137).
+select tests.complete_lessons(array(select id from public.lessons));
 select tests.authenticate_kid(tests.uid('kid1'));
 select is((select count(*) from public.subjects where school_year = 9), 2::bigint,
   'a Year 9 kid reads both Year 9 subjects');

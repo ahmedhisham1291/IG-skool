@@ -46,6 +46,8 @@ describe('counts', () => {
     expect(countsText({ done: 0, ready: 0, planned: 1 })).toBe('Coming soon: 1 lesson');
     expect(countsText({ done: 0, ready: 0, planned: 15 })).toBe('Coming soon: 15 lessons');
     expect(countsProgress({ done: 0, ready: 0, planned: 15 })).toBeNull();
+    // Recap items only: no "0 of 0 lessons done" (docs/adr/0137).
+    expect(countsText({ done: 0, ready: 0, planned: 0 })).toBe('Recap videos');
   });
   it('adds a book up from its chapters', () => {
     const outline = sampleSoonOutline();

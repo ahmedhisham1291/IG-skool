@@ -59,6 +59,11 @@ export interface LessonSummary {
    * kids as coming soon: the server's lesson_completable() (docs/adr/0117).
    */
   comingSoon?: boolean;
+  /**
+   * The parts a published lesson misses (video, notes, quiz, lab), for which kids and parents do
+   * not see it: the server's lesson_missing_parts() (docs/adr/0137).
+   */
+  hiddenFor?: string[];
   /** Open to every kid, also without Pro (docs/adr/0127); a lesson is Pro until marked. */
   free?: boolean;
   /** Why and when its file in the repository took it out (docs/adr/0129); null when it is not. */

@@ -25,8 +25,10 @@ select ok(
   'the three year_allows_*() functions stay'
 );
 select ok(
-  (select prosrc from pg_proc where oid = 'public.can_access_lesson(uuid, uuid)'::regprocedure) ~ 'year_allows_lesson'
-    and (select prosrc from pg_proc where oid = 'public.can_access_section(uuid, uuid)'::regprocedure) ~ 'year_allows_section',
+  (select prosrc from pg_proc where oid = 'public.can_access_lesson(uuid, uuid)'::regprocedure) ~ 'lesson_open_to'
+    and (select prosrc from pg_proc where oid = 'public.lesson_open_to(uuid, uuid, boolean)'::regprocedure) ~ 'year_allows_lesson'
+    and (select prosrc from pg_proc where oid = 'public.can_access_section(uuid, uuid)'::regprocedure) ~ 'section_open_to'
+    and (select prosrc from pg_proc where oid = 'public.section_open_to(uuid, uuid, boolean)'::regprocedure) ~ 'year_allows_section',
   'can_access_lesson() and can_access_section() still call them'
 );
 
@@ -37,7 +39,8 @@ select is((select count(*)::integer from public.subjects where id = tests.uid('s
   'a Year 9 kid reads the published Year 7 subject');
 select is((select count(*)::integer from public.lessons where section_id = tests.uid('section')), 1,
   'and its published lesson, not the draft');
-select is((select count(*)::integer from public.lesson_videos), 1,
+select is((select count(*)::integer from public.lesson_videos
+  where lesson_id in (tests.uid('lesson1'), tests.uid('lesson2'))), 1,
   'and the video of the published lesson only');
 
 -- A weak adult session still reads no content.

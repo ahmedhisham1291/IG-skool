@@ -22,6 +22,8 @@ insert into public.attempts (id, assessment_id, kid_id, status, started_at, dead
 values ('30000000-0000-4000-8000-0000000066c9', '30000000-0000-4000-8000-0000000066c1', tests.uid('kid1'),
   'submitted', now() - interval '1 hour', now() - interval '30 minutes', now() - interval '40 minutes', 7, 10);
 
+-- Kids and parents see a unit's exam once every lesson of the unit is complete (docs/adr/0137).
+select tests.add_complete_lesson('30000000-0000-4000-8000-0000000066c8');
 -- The helpers (service role) ----------------------------------------------------------------------
 select ok(public.section_is_live(tests.uid('section')), 'a published section of a published subject is live');
 select ok(public.can_access_section(tests.uid('kid1'), tests.uid('section')), 'a kid of the year may open the unit');

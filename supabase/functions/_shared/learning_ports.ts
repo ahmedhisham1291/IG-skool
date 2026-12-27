@@ -124,6 +124,11 @@ export interface LearningStore {
   canAccessLesson(userId: string, lessonId: string): Promise<boolean>;
   /** can_access_section() in SQL: a unit test (an exam of a section, W66c). */
   canAccessSection(userId: string, sectionId: string): Promise<boolean>;
+  /**
+   * can_finish_attempt() in SQL: the kid's own attempt at content they could open but for a part
+   * its lesson or chapter still misses (adr 0137). True too while they can open it.
+   */
+  canFinishAttempt(userId: string, attemptId: string): Promise<boolean>;
   /** v_unit_test_progress.locked (W81): a lesson of the unit is not completed yet. No row: true. */
   unitTestLocked(kidId: string, assessmentId: string): Promise<boolean>;
   teachesKid(teacherId: string, kidId: string): Promise<boolean>;

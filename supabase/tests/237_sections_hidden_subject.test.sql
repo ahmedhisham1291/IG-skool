@@ -18,6 +18,9 @@ insert into public.sections (id, subject_id, title, position, published, book) v
   ('23700000-0000-4000-8000-000000000012', '23700000-0000-4000-8000-000000000002', 'S hidden', 0, false, null),
   ('23700000-0000-4000-8000-000000000013', '23700000-0000-4000-8000-000000000002', 'S open', 1, true, null);
 
+-- Kids and parents see a section once it holds a complete lesson (docs/adr/0137).
+select tests.add_complete_lesson(s.id) from public.sections s
+where s.id::text like '23700000-%';
 create function pg_temp.titles() returns text[] language sql as $$
   select coalesce(array_agg(title::text order by title), '{}') from public.sections
   where id in ('23700000-0000-4000-8000-000000000011', '23700000-0000-4000-8000-000000000012',

@@ -877,20 +877,8 @@ CREATE OR REPLACE FUNCTION "public"."can_access_lesson"("user" "uuid", "lesson" 
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select exists (
-    select 1 from public.profiles p
-    where p.id = can_access_lesson."user" and p.deactivated_at is null
-      and (
-        p.role in ('editor', 'admin')
-        or (
-          public.lesson_is_live(can_access_lesson.lesson)
-          and public.year_allows_lesson(can_access_lesson."user", can_access_lesson.lesson)
-          and (public.content_open_for(can_access_lesson."user")
-            or exists (select 1 from public.lessons f where f.id = can_access_lesson.lesson and f.is_free))
-        )
-      )
-  )
-  and exists (select 1 from public.lessons l where l.id = can_access_lesson.lesson)
+  select public.lesson_open_to(can_access_lesson."user", can_access_lesson.lesson,
+    public.lesson_is_live(can_access_lesson.lesson))
 $$;
 
 
@@ -901,20 +889,8 @@ CREATE OR REPLACE FUNCTION "public"."can_access_section"("user" "uuid", "section
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select exists (
-    select 1 from public.profiles p
-    where p.id = can_access_section."user" and p.deactivated_at is null
-      and (
-        p.role in ('editor', 'admin')
-        or (
-          public.section_is_live(can_access_section.section)
-          and public.year_allows_section(can_access_section."user", can_access_section.section)
-          and (public.content_open_for(can_access_section."user")
-            or public.section_is_free(can_access_section.section))
-        )
-      )
-  )
-  and exists (select 1 from public.sections s where s.id = can_access_section.section)
+  select public.section_open_to(can_access_section."user", can_access_section.section,
+    public.section_exam_is_live(can_access_section.section))
 $$;
 
 
@@ -930,6 +906,32 @@ $$;
 
 
 ALTER FUNCTION "public"."can_add_attachment"("p_lesson" "uuid", "p_class" "uuid", "p_kid" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."can_finish_attempt"("user" "uuid", "attempt" "uuid") RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select coalesce((
+    select case
+      when a.lesson_id is not null then
+        public.lesson_open_to(t.kid_id, a.lesson_id, public.lesson_is_published(a.lesson_id))
+      when a.section_id is not null then
+        public.section_open_to(t.kid_id, a.section_id, public.section_is_published(a.section_id))
+      else false
+    end
+    from public.attempts t
+    join public.assessments a on a.id = t.assessment_id and a.published
+    where t.id = can_finish_attempt.attempt and t.kid_id = can_finish_attempt."user"
+  ), false)
+$$;
+
+
+ALTER FUNCTION "public"."can_finish_attempt"("user" "uuid", "attempt" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."can_finish_attempt"("user" "uuid", "attempt" "uuid") IS 'Whether the kid may go on with this attempt of theirs: can_access_lesson/section without the completeness of the lesson (adr 0137).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."can_read_attachment"("p_lesson" "uuid", "p_class" "uuid", "p_kid" "uuid", "p_created_by" "uuid") RETURNS boolean
@@ -1003,6 +1005,7 @@ CREATE OR REPLACE FUNCTION "public"."chapter_exam_bests"("p_kids" "uuid"[]) RETU
     select a.id, a.section_id
     from public.assessments a
     where a.section_id is not null and a.lesson_id is null and a.kind = 'exam' and a.published
+      and (not (select public.complete_lessons_only()) or public.section_exam_is_live(a.section_id))
   )
   select k.id, b.section_id, b.best_pct
   from (select distinct u.id from unnest(p_kids) as u(id)) k
@@ -1420,6 +1423,46 @@ COMMENT ON FUNCTION "public"."claim_parent_session"("p_parent" "uuid", "p_sessio
 
 
 
+CREATE OR REPLACE FUNCTION "public"."complete_lessons_only"() RETURNS boolean
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  return coalesce(
+    (select s.value <> 'false'::jsonb from public.app_settings s where s.key = 'feature.complete_lessons_only'),
+    true);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."complete_lessons_only"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."complete_lessons_only"() IS 'Whether kids and parents see complete lessons only (adr 0137): app_settings feature.complete_lessons_only, on when missing.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."lesson_is_complete"("p_lesson" "uuid") RETURNS boolean
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  return exists (
+    select 1 from public.lessons l
+    where l.id = p_lesson and l.status = 'published' and l.withdrawn_on is null
+  )
+  and public.lesson_missing_parts(p_lesson) = '{}';
+end;
+$$;
+
+
+ALTER FUNCTION "public"."lesson_is_complete"("p_lesson" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."lesson_is_complete"("p_lesson" "uuid") IS 'Published, not withdrawn and with nothing missing (lesson_missing_parts, adr 0137).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."lesson_mistakes_ok"("p" "jsonb") RETURNS boolean
     LANGUAGE "sql" IMMUTABLE
     SET "search_path" TO ''
@@ -1699,13 +1742,13 @@ CREATE OR REPLACE VIEW "public"."v_completable_lessons" WITH ("security_invoker"
            FROM "public"."lesson_videos" "v"
           WHERE (("v"."lesson_id" = "l"."id") AND ("v"."status" = 'ready'::"public"."video_status") AND (COALESCE("v"."duration_s", (0)::numeric) > (0)::numeric)))) OR (EXISTS ( SELECT 1
            FROM "public"."assessments" "a"
-          WHERE (("a"."lesson_id" = "l"."id") AND ("a"."kind" = 'quiz'::"public"."assessment_kind") AND "a"."published")))));
+          WHERE (("a"."lesson_id" = "l"."id") AND ("a"."kind" = 'quiz'::"public"."assessment_kind") AND "a"."published")))) AND ((NOT ( SELECT "public"."complete_lessons_only"() AS "complete_lessons_only")) OR "public"."lesson_is_complete"("id")));
 
 
 ALTER VIEW "public"."v_completable_lessons" OWNER TO "postgres";
 
 
-COMMENT ON VIEW "public"."v_completable_lessons" IS 'The one rule of a completable lesson (adr 0112, 0117): the ids of the one-topic lessons with a ready video or a published quiz, the parts completion needs (completeIfDone). Security invoker: the caller''s RLS applies. lesson_completable() and the progress views read it.';
+COMMENT ON VIEW "public"."v_completable_lessons" IS 'The one rule of a completable lesson (adr 0112, 0117): the ids of the one-topic lessons with a ready video or a published quiz, the parts completion needs (completeIfDone); while complete_lessons_only(), of the complete lessons only (adr 0137). Security invoker: the caller''s RLS applies. lesson_completable() and the progress views read it.';
 
 
 
@@ -2250,7 +2293,7 @@ CREATE OR REPLACE FUNCTION "public"."fresh_question_assessments"() RETURNS TABLE
     and a.published
     and case
       when a.lesson_id is not null then public.lesson_is_live(a.lesson_id)
-      when a.section_id is not null then public.section_is_live(a.section_id)
+      when a.section_id is not null then public.section_exam_is_live(a.section_id)
       else true
     end
   order by a.id
@@ -3235,20 +3278,95 @@ ALTER FUNCTION "public"."lesson_free_by_admin"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."lesson_is_live"("lesson" "uuid") RETURNS boolean
-    LANGUAGE "sql" STABLE SECURITY DEFINER
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select exists (
-    select 1
-    from public.lessons l
-    join public.sections s on s.id = l.section_id
-    join public.subjects su on su.id = s.subject_id
-    where l.id = lesson and l.status = 'published' and s.published and su.published
-  )
+begin
+  return public.lesson_is_published(lesson)
+    and (not public.complete_lessons_only() or public.lesson_is_complete(lesson));
+end;
 $$;
 
 
 ALTER FUNCTION "public"."lesson_is_live"("lesson" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."lesson_is_live"("lesson" "uuid") IS 'Whether kids and parents may see the lesson: published in a published unit and subject, and complete while complete_lessons_only() (adr 0137).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."lesson_is_published"("p_lesson" "uuid") RETURNS boolean
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  return exists (
+    select 1
+    from public.lessons l
+    join public.sections s on s.id = l.section_id
+    join public.subjects su on su.id = s.subject_id
+    where l.id = p_lesson and l.status = 'published' and s.published and su.published
+  );
+end;
+$$;
+
+
+ALTER FUNCTION "public"."lesson_is_published"("p_lesson" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."lesson_missing_parts"("p_lesson" "uuid") RETURNS "text"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  return (
+    select array_remove(array[
+      case when not exists (
+        select 1 from public.lesson_videos v
+        where v.lesson_id = l.id and v.status = 'ready' and coalesce(v.duration_s, 0) > 0) then 'video' end,
+      case when l.notes_md !~ '\S' then 'notes' end,
+      case when l.kind <> 'recap' and not exists (
+        select 1 from public.assessments a
+        join public.assessment_questions aq on aq.assessment_id = a.id
+        where a.lesson_id = l.id and a.kind = 'quiz' and a.published) then 'quiz' end,
+      case when l.lab_slug is null then 'lab' end
+    ], null)
+    from public.lessons l
+    where l.id = p_lesson
+  );
+end;
+$$;
+
+
+ALTER FUNCTION "public"."lesson_missing_parts"("p_lesson" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."lesson_missing_parts"("p_lesson" "uuid") IS 'The one rule of a complete lesson (adr 0137): which of video, notes, quiz and lab it still needs. A recap item (lessons.kind) needs no quiz. Null for an unknown lesson.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."lesson_open_to"("user" "uuid", "lesson" "uuid", "shown" boolean) RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.profiles p
+    where p.id = lesson_open_to."user" and p.deactivated_at is null
+      and (
+        p.role in ('editor', 'admin')
+        or (
+          lesson_open_to.shown
+          and public.year_allows_lesson(lesson_open_to."user", lesson_open_to.lesson)
+          and (public.content_open_for(lesson_open_to."user")
+            or exists (select 1 from public.lessons f where f.id = lesson_open_to.lesson and f.is_free))
+        )
+      )
+  )
+  and exists (select 1 from public.lessons l where l.id = lesson_open_to.lesson)
+$$;
+
+
+ALTER FUNCTION "public"."lesson_open_to"("user" "uuid", "lesson" "uuid", "shown" boolean) OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject" "uuid" DEFAULT NULL::"uuid") RETURNS SETOF "public"."v_lesson_progress"
@@ -3350,6 +3468,22 @@ CREATE OR REPLACE FUNCTION "public"."may_have_kids"("p_role" "public"."app_role"
 
 
 ALTER FUNCTION "public"."may_have_kids"("p_role" "public"."app_role") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."missing_parts"("l" "public"."lessons") RETURNS "text"[]
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select case when public.strong_session() and public.is_editor() and public.complete_lessons_only()
+    then public.lesson_missing_parts(l.id) end
+$$;
+
+
+ALTER FUNCTION "public"."missing_parts"("l" "public"."lessons") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."missing_parts"("l" "public"."lessons") IS 'Computed field lessons.missing_parts for editors and admins: what hides the lesson from kids (lesson_missing_parts); null for everyone else and while complete_lessons_only() is off.';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."my_access"() RETURNS TABLE("role" "public"."app_role", "strong" boolean, "has_second_step" boolean, "second_step_required" boolean, "replaced" boolean)
@@ -4888,6 +5022,29 @@ $$;
 ALTER FUNCTION "public"."second_step_try"("p_user" "uuid", "p_method" "text", "p_valid" boolean) OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."section_exam_is_live"("p_section" "uuid") RETURNS boolean
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  return public.section_is_published(p_section)
+    and (not public.complete_lessons_only() or coalesce((
+      select bool_and(public.lesson_is_complete(l.id))
+      from public.section_lesson_ids(p_section) as x(id)
+      join public.lessons l on l.id = x.id
+      where l.kind <> 'recap' and public.lesson_is_published(l.id)
+    ), false));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."section_exam_is_live"("p_section" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."section_exam_is_live"("p_section" "uuid") IS 'Whether kids and parents may see the unit''s exam: every published lesson of the unit is complete while complete_lessons_only() (adr 0137).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."section_is_free"("p_section" "uuid") RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -4904,19 +5061,77 @@ ALTER FUNCTION "public"."section_is_free"("p_section" "uuid") OWNER TO "postgres
 
 
 CREATE OR REPLACE FUNCTION "public"."section_is_live"("section" "uuid") RETURNS boolean
-    LANGUAGE "sql" STABLE SECURITY DEFINER
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  select exists (
-    select 1
-    from public.sections s
-    join public.subjects su on su.id = s.subject_id
-    where s.id = section and s.published and su.published
-  )
+begin
+  return public.section_is_published(section)
+    and (not public.complete_lessons_only()
+      or exists (select 1 from public.section_lesson_ids(section) as x(id) where public.lesson_is_live(x.id)));
+end;
 $$;
 
 
 ALTER FUNCTION "public"."section_is_live"("section" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."section_is_live"("section" "uuid") IS 'Whether kids and parents may see the unit: published in a published subject, with at least one live lesson while complete_lessons_only() (adr 0137).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."section_is_published"("p_section" "uuid") RETURNS boolean
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  return exists (
+    select 1
+    from public.sections s
+    join public.subjects su on su.id = s.subject_id
+    where s.id = p_section and s.published and su.published
+  );
+end;
+$$;
+
+
+ALTER FUNCTION "public"."section_is_published"("p_section" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."section_lesson_ids"("p_section" "uuid") RETURNS SETOF "uuid"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select l.id from public.lessons l where l.section_id = p_section
+  union
+  select lp.lesson_id from public.lesson_placements lp where lp.section_id = p_section
+$$;
+
+
+ALTER FUNCTION "public"."section_lesson_ids"("p_section" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."section_open_to"("user" "uuid", "section" "uuid", "shown" boolean) RETURNS boolean
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select exists (
+    select 1 from public.profiles p
+    where p.id = section_open_to."user" and p.deactivated_at is null
+      and (
+        p.role in ('editor', 'admin')
+        or (
+          section_open_to.shown
+          and public.year_allows_section(section_open_to."user", section_open_to.section)
+          and (public.content_open_for(section_open_to."user")
+            or public.section_is_free(section_open_to.section))
+        )
+      )
+  )
+  and exists (select 1 from public.sections s where s.id = section_open_to.section)
+$$;
+
+
+ALTER FUNCTION "public"."section_open_to"("user" "uuid", "section" "uuid", "shown" boolean) OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."session_proved_email"("p_user" "uuid", "p_session" "uuid") RETURNS boolean
@@ -6002,11 +6217,18 @@ CREATE OR REPLACE FUNCTION "public"."withdrawn_lesson_ids"() RETURNS "text"[]
     SET "search_path" TO ''
     AS $$
   select array(select l.id::text from public.lessons l
-    where l.withdrawn_on is not null and public.strong_session())
+    where public.strong_session()
+      and (l.withdrawn_on is not null
+        or (l.status = 'published' and (select public.complete_lessons_only())
+          and not public.lesson_is_complete(l.id))))
 $$;
 
 
 ALTER FUNCTION "public"."withdrawn_lesson_ids"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."withdrawn_lesson_ids"() IS 'Lessons whose notifications are left out: withdrawn (adr 0129), or published but not complete while complete_lessons_only() (adr 0137).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."year_allows_lesson"("user" "uuid", "lesson" "uuid") RETURNS boolean
@@ -8102,7 +8324,7 @@ CREATE POLICY "assessments: editor update" ON "public"."assessments" FOR UPDATE 
 CREATE POLICY "assessments: published or editor read" ON "public"."assessments" FOR SELECT TO "authenticated" USING ((( SELECT "public"."is_editor"() AS "is_editor") OR ("published" AND
 CASE
     WHEN ("lesson_id" IS NOT NULL) THEN ( SELECT "public"."lesson_is_live"("assessments"."lesson_id") AS "lesson_is_live")
-    WHEN ("section_id" IS NOT NULL) THEN ( SELECT "public"."section_is_live"("assessments"."section_id") AS "section_is_live")
+    WHEN ("section_id" IS NOT NULL) THEN ( SELECT "public"."section_exam_is_live"("assessments"."section_id") AS "section_exam_is_live")
     ELSE true
 END)));
 
@@ -8891,6 +9113,11 @@ GRANT ALL ON FUNCTION "public"."can_add_attachment"("p_lesson" "uuid", "p_class"
 
 
 
+REVOKE ALL ON FUNCTION "public"."can_finish_attempt"("user" "uuid", "attempt" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."can_finish_attempt"("user" "uuid", "attempt" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."can_read_attachment"("p_lesson" "uuid", "p_class" "uuid", "p_kid" "uuid", "p_created_by" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."can_read_attachment"("p_lesson" "uuid", "p_class" "uuid", "p_kid" "uuid", "p_created_by" "uuid") TO "service_role";
 GRANT ALL ON FUNCTION "public"."can_read_attachment"("p_lesson" "uuid", "p_class" "uuid", "p_kid" "uuid", "p_created_by" "uuid") TO "authenticated";
@@ -8984,6 +9211,18 @@ GRANT ALL ON FUNCTION "public"."claim_notification_events"("p_limit" integer) TO
 
 REVOKE ALL ON FUNCTION "public"."claim_parent_session"("p_parent" "uuid", "p_session" "uuid", "p_device" "text", "p_platform" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."claim_parent_session"("p_parent" "uuid", "p_session" "uuid", "p_device" "text", "p_platform" "text") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."complete_lessons_only"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."complete_lessons_only"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."complete_lessons_only"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."lesson_is_complete"("p_lesson" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."lesson_is_complete"("p_lesson" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."lesson_is_complete"("p_lesson" "uuid") TO "service_role";
 
 
 
@@ -9357,6 +9596,21 @@ GRANT ALL ON FUNCTION "public"."lesson_is_live"("lesson" "uuid") TO "authenticat
 
 
 
+REVOKE ALL ON FUNCTION "public"."lesson_is_published"("p_lesson" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."lesson_is_published"("p_lesson" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."lesson_missing_parts"("p_lesson" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."lesson_missing_parts"("p_lesson" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."lesson_open_to"("user" "uuid", "lesson" "uuid", "shown" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."lesson_open_to"("user" "uuid", "lesson" "uuid", "shown" boolean) TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject" "uuid") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject" "uuid") TO "service_role";
@@ -9371,6 +9625,12 @@ GRANT ALL ON FUNCTION "public"."mark_notifications_read"("p_ids" "uuid"[]) TO "s
 
 REVOKE ALL ON FUNCTION "public"."may_have_kids"("p_role" "public"."app_role") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."may_have_kids"("p_role" "public"."app_role") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."missing_parts"("l" "public"."lessons") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."missing_parts"("l" "public"."lessons") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."missing_parts"("l" "public"."lessons") TO "service_role";
 
 
 
@@ -9642,6 +9902,12 @@ GRANT ALL ON FUNCTION "public"."second_step_try"("p_user" "uuid", "p_method" "te
 
 
 
+REVOKE ALL ON FUNCTION "public"."section_exam_is_live"("p_section" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."section_exam_is_live"("p_section" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."section_exam_is_live"("p_section" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."section_is_free"("p_section" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."section_is_free"("p_section" "uuid") TO "service_role";
 
@@ -9650,6 +9916,21 @@ GRANT ALL ON FUNCTION "public"."section_is_free"("p_section" "uuid") TO "service
 REVOKE ALL ON FUNCTION "public"."section_is_live"("section" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."section_is_live"("section" "uuid") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."section_is_live"("section" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."section_is_published"("p_section" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."section_is_published"("p_section" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."section_lesson_ids"("p_section" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."section_lesson_ids"("p_section" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."section_open_to"("user" "uuid", "section" "uuid", "shown" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."section_open_to"("user" "uuid", "section" "uuid", "shown" boolean) TO "service_role";
 
 
 

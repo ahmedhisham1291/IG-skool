@@ -164,6 +164,10 @@ function LessonRow({ lesson, handle, onSetFree }: LessonRowProps) {
           <span className="truncate text-text-muted type-caption">
             {t.withdrawn.row(lesson.withdrawn.reason)}
           </span>
+        ) : lesson.hiddenFor?.length ? (
+          <span className="truncate text-text-muted type-caption">
+            {t.lessonRow.hiddenFromKids(lesson.hiddenFor)}
+          </span>
         ) : lesson.comingSoon ? (
           <span className="truncate text-text-muted type-caption">{t.lessonRow.comingSoon}</span>
         ) : null}

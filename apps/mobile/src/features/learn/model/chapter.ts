@@ -33,14 +33,17 @@ export function coverCounts(covers: readonly RecapCover[]): ReadonlyMap<string, 
 export type CountsLine =
   | { kind: 'done'; done: number; total: number }
   | { kind: 'some_ready'; done: number; ready: number; planned: number }
-  | { kind: 'soon'; planned: number };
+  | { kind: 'soon'; planned: number }
+  | { kind: 'recaps' };
 
 /**
  * "2 of 5 lessons done" while every lesson is ready; "2 of 5 done, 5 of 15 ready" while some are
  * coming soon; "Coming soon: 15 lessons" while none is. Coming-soon lessons never lower the share.
+ * A chapter with recap items only, its lessons hidden until they are complete (docs/adr/0137), has
+ * nothing to count.
  */
 export function countsLine({ done, ready, planned }: ChapterCounts): CountsLine {
-  if (ready === 0 && planned > 0) return { kind: 'soon', planned };
+  if (ready === 0) return planned > 0 ? { kind: 'soon', planned } : { kind: 'recaps' };
   if (planned > ready) return { kind: 'some_ready', done, ready, planned };
   return { kind: 'done', done, total: ready };
 }

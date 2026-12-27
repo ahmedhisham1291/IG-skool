@@ -34,6 +34,8 @@ from generate_series(1, 3000) g;
 analyze public.attempts;
 set local enable_seqscan = off;
 
+-- Kids and parents see complete lessons only (docs/adr/0137).
+select tests.complete_lessons(array(select id from public.lessons));
 create function pg_temp.attempt_reads() returns bigint language sql as $$
   select coalesce(seq_tup_read, 0) + coalesce(idx_tup_fetch, 0)
   from pg_stat_xact_user_tables where relid = 'public.attempts'::regclass

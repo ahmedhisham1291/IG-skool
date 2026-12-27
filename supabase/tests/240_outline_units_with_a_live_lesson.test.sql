@@ -34,6 +34,8 @@ create temporary table w208_expected on commit drop as
   ]) as section_id;
 grant select on w208_expected to authenticated;
 
+-- Kids and parents see complete lessons only (docs/adr/0137).
+select tests.complete_lessons(array(select id from public.lessons));
 select tests.authenticate_kid(tests.uid('kid1'));
 select set_eq(
   format($$ select section_id from public.kid_section_progress(%L) where subject_id = %L $$,
@@ -42,7 +44,7 @@ select set_eq(
   'the kid''s outline lists the units that show a live lesson, and no other');
 select is(
   (select count(*)::integer from public.sections where id = '24000000-0000-4000-8000-000000000001'),
-  1, 'the unit itself stays readable: the outline leaves it out, access is unchanged');
+  0, 'nor is the unit itself readable: it holds no lesson a kid can open (docs/adr/0137)');
 select tests.clear_authentication();
 
 select tests.authenticate_as(tests.uid('parent1'));

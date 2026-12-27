@@ -69,6 +69,8 @@ insert into public.attempts (assessment_id, kid_id, status, submitted_at, score,
   ('30000000-0000-4000-8000-0000000019e1', '30000000-0000-4000-8000-0000000019d3', 'submitted', now(), 1, 10),
   ('30000000-0000-4000-8000-0000000019e4', '30000000-0000-4000-8000-0000000019d3', 'submitted', now(), 1, 10);
 
+-- Kids and parents see complete lessons only (docs/adr/0137).
+select tests.complete_lessons(array(select id from public.lessons));
 select tests.authenticate_as(tests.uid('admin'));
 create temp table usage_rows as select * from public.admin_section_usage();
 select tests.clear_authentication();

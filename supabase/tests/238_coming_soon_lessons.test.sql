@@ -8,6 +8,9 @@ create extension if not exists pgtap with schema extensions;
 select plan(20);
 
 select tests.make_world();
+-- The rules below are about lessons with parts missing: kids see those while the switch of
+-- docs/adr/0137 is off (353 tests it on).
+select tests.show_unfinished_lessons();
 
 -- The weekly figures before the empty lessons arrive (seed content may count too).
 create temporary table w204_before on commit drop as

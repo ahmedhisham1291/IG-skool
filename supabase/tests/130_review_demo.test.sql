@@ -16,7 +16,8 @@ insert into demo values
   ('lesson2', '00000000-0000-4000-8300-000000000002'),
   ('lesson3', '00000000-0000-4000-8300-000000000003'),
   ('quiz',    '00000000-0000-4000-8500-000000000001'),
-  ('exam',    '00000000-0000-4000-8500-000000000002');
+  ('exam',    '00000000-0000-4000-8500-000000000002'),
+  ('quiz2',   '00000000-0000-4000-8500-000000000003');
 grant select on demo to authenticated;
 
 select ok(
@@ -51,8 +52,8 @@ select set_eq(
 );
 select set_eq(
   'select id from public.assessments',
-  $$ select id from demo where name in ('quiz', 'exam') $$,
-  'the demo kid reads the quiz and the exam of the first lesson'
+  $$ select id from demo where name in ('quiz', 'exam', 'quiz2') $$,
+  'the demo kid reads the quiz and the exam of the first lesson and the quiz of the second'
 );
 select isnt_empty(
   $$ select 1 from public.lessons where notes_md like '%frac%' $$,
