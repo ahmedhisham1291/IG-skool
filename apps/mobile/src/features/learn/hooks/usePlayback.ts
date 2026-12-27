@@ -31,21 +31,19 @@ export function usePlayback(lessonId: string, enabled: boolean) {
     staleTime: Infinity,
     gcTime: 0,
     retry: (count, error) => !(isAppError(error) && FINAL.has(error.code)) && count < 2,
-    refetchInterval: (q) => {
-      const data = q.state.data;
-      return data ? Math.max(1000, refreshDelayMs(data.expires_at, Date.now())) : false;
-    },
+    refetchInterval: ({ state }) =>
+      state.data ? Math.max(1000, refreshDelayMs(state.dataUpdatedAt, Date.now())) : false,
   });
 
-  const { data, refetch } = query;
+  const { dataUpdatedAt, refetch } = query;
   useEffect(() => {
     const sub = AppState.addEventListener('change', (state) => {
-      if (state === 'active' && data && needsRefresh(data.expires_at, Date.now())) {
+      if (state === 'active' && dataUpdatedAt && needsRefresh(dataUpdatedAt, Date.now())) {
         void refetch();
       }
     });
     return () => sub.remove();
-  }, [data, refetch]);
+  }, [dataUpdatedAt, refetch]);
 
   return query;
 }

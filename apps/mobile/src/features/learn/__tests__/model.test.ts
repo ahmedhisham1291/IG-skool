@@ -135,14 +135,12 @@ describe('lesson rows', () => {
 
 describe('playback', () => {
   const now = Date.parse('2026-12-07T10:00:00Z');
-  const in2h = new Date(now + 2 * 3600_000).toISOString();
 
   it('renews the tokens ten minutes before they expire', () => {
-    expect(refreshDelayMs(in2h, now)).toBe(2 * 3600_000 - TOKEN_REFRESH_MARGIN_MS);
-    expect(needsRefresh(in2h, now)).toBe(false);
-    expect(needsRefresh(in2h, now + 2 * 3600_000 - TOKEN_REFRESH_MARGIN_MS)).toBe(true);
-    expect(refreshDelayMs(new Date(now - 1000).toISOString(), now)).toBe(0);
-    expect(refreshDelayMs('not a date', now)).toBe(0);
+    expect(refreshDelayMs(now, now)).toBe(2 * 3600_000 - TOKEN_REFRESH_MARGIN_MS);
+    expect(needsRefresh(now, now)).toBe(false);
+    expect(needsRefresh(now, now + 2 * 3600_000 - TOKEN_REFRESH_MARGIN_MS)).toBe(true);
+    expect(refreshDelayMs(now, now + 3 * 3600_000)).toBe(0);
   });
 
   it('resumes a little before the saved point, but not at the very start or end', () => {

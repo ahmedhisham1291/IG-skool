@@ -281,6 +281,15 @@ describe('usePlayback', () => {
     hook.unmount();
   });
 
+  it('keeps one stream on a phone whose clock is two hours ahead (docs/adr/0142)', async () => {
+    const real = new Date(Date.now() + 5 * 60_000).toISOString();
+    mockFetchPlayback.mockImplementation(async () => ({ ...token(1), expires_at: real }));
+    const hook = await renderHook(() => usePlayback(sampleLesson.id, true), { wrapper });
+    await act(async () => jest.advanceTimersByTimeAsync(10_000));
+    expect(mockFetchPlayback).toHaveBeenCalledTimes(1);
+    hook.unmount();
+  });
+
   it('does not ask while the video is not ready', async () => {
     await renderHook(() => usePlayback(sampleLesson.id, false), { wrapper });
     await act(async () => jest.advanceTimersByTime(1000));
