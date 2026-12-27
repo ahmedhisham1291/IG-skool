@@ -12,6 +12,7 @@ import {
   type PackPicture,
   parseLessonPack,
   rewritePackPictures,
+  withStoredFigures,
 } from '@ig-skool/shared';
 import type { z } from 'zod';
 import type { SourceRow } from '../_shared/content_ports.ts';
@@ -121,7 +122,7 @@ async function firstImport(
     );
   const { lessonId, refs } = await deps.content.importPack(
     place.sectionId,
-    pack as unknown as Json,
+    withStoredFigures(pack) as unknown as Json,
   );
   // Recorded before the pictures: if they fail, the next run updates this lesson (a draft).
   const row: SourceRow = {
@@ -156,7 +157,8 @@ async function update(
   let refs: Record<string, string> | null = null;
   try {
     const place = await placement(deps, body);
-    const rewritten = { ...pack, lesson: { ...pack.lesson, notes_md: notes } };
+    const lesson = { ...pack.lesson, notes_md: notes };
+    const rewritten = { ...withStoredFigures(pack), lesson };
     refs = await deps.content.syncPack(lessonId, rewritten as unknown as Json, known.question_refs);
     await deps.content.placeLesson(lessonId, place);
     await placeAlso(deps, body, lessonId);

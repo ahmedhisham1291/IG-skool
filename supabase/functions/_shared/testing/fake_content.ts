@@ -120,7 +120,10 @@ export class FakeContentStore implements ContentStore {
     );
     return Promise.resolve();
   }
+  /** The questions of the last pack, as the database was sent them. */
+  lastQuestions: PackLike['questions'] = [];
   #saveQuestions(pack: PackLike, refs: Record<string, string>) {
+    this.lastQuestions = pack.questions;
     const out: Record<string, string> = {};
     for (const q of pack.questions) {
       const known = refs[q.ref];

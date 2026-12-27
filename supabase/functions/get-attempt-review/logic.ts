@@ -14,6 +14,7 @@ import {
   mayReadClosed,
   maySeeAttempt,
   settleOverdue,
+  solutionOf,
   toPublicQuestion,
   toSummary,
   withImageLinks,
@@ -111,7 +112,7 @@ export const spec: FunctionSpec<typeof input, Output> = {
         ...marked,
         feedback,
         correct_choice: correctChoice(q, key),
-        solution_md: key.solution_md,
+        ...solutionOf(key),
       };
     });
     return {

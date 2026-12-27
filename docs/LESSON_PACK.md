@@ -69,6 +69,19 @@ would show as typed and on the rules above that a script can see. It also checks
 | `calculator`  | true or false                     | Whether a calculator is allowed. Default true.                                                                                                                                                                                    |
 | `tags`        | list of text                      | Up to 12; lower-case letters, digits, spaces and hyphens. Default none.                                                                                                                                                           |
 
+A question may also have a figure ([ADR 0135](adr/0135-question-figures-as-data.md); no pack uses one before
+the apps can draw it):
+
+- `figure`: the picture as data, one of the 24 kinds of [`KINDS.md`](question-figures/KINDS.md) or 2 to 4 lettered
+  panels, at most 8 KB. [`examples.json`](question-figures/examples.json) has three questions for each kind.
+- `solution_figure`: the same format, shown with the worked solution.
+- `figure_check`: what to work out from the figure, which CI compares with the answer key, or `{ "by_eye": "<why>" }`.
+  Required with a figure.
+- `figure_reads_answer`: `true` when the answer stands in the figure because reading it off is the task.
+
+A pack is refused when the figure would give the answer away: a letter on a figure that is not
+`"scale": "sketch"`, or the key among the figure's numbers without `figure_reads_answer`.
+
 In the quiz and the exam, `marks` is the mark for the question in that assessment; left out, the
 question's own `marks` is used. A question may be in the quiz or in the exam, not in both: the
 quiz shows its solution after each try, which would give the exam's answer away (the database
@@ -159,6 +172,7 @@ when they have been checked.
 ## What a pack leaves out
 
 - Question images. Add them in the question editor after the import.
+- Figures on export: the panel's export leaves a question's figure out until the panel can show it.
 - Pictures on export: an exported pack's notes keep their `lesson-image:` links, which only work
   in the lesson they came from.
 - The lab page itself. A pack only names a lab by `lab_slug`; the page ships with the apps from

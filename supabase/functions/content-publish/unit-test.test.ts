@@ -209,3 +209,22 @@ Deno.test('unit_test: a slot of the file reaches the exam with its item (adr 011
     slot: 4,
   });
 });
+
+Deno.test(
+  'unit test: the figure of an own question is stored drawn, its source apart',
+  async () => {
+    const { send, unitTests } = await world();
+    const figure = { kind: 'bricks', rule: 'add', rows: [[null], ['2', '5']] };
+    const own = { ref: 'own1', type: 'numeric', stem_md: 'On top?', answer_key: { value: 7 } };
+    const check = { figure_check: { measure: 'brick', row: 0, column: 0 } };
+    const good = testText([], { questions: [{ ...own, figure, ...check }] });
+    assert.equal((await send(body({ test_text: good }))).status, 200);
+    const [stored] = (unitTests.lastTest as { questions: Record<string, unknown>[] }).questions;
+    assert.deepEqual(stored?.figure, { v: 1, figure: { kind: 'bricks', rows: figure.rows } });
+    assert.deepEqual(stored?.figure_source, { figure, ...check });
+    const told = { ...figure, rows: [['7'], ['2', '5']] };
+    const bad = testText([], { questions: [{ ...own, figure: told, ...check }] });
+    const res = await send(body({ test_text: bad, test_hash: H2 }));
+    assert.equal(res.status, 400);
+  },
+);

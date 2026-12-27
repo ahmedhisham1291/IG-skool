@@ -121,7 +121,7 @@ export class SupabaseLearningStore implements LearningStore {
     const res = await this.db
       .from('assessment_questions')
       .select(
-        'question_id, position, marks, slot, questions (type, stem_md, options, calculator, image_path)',
+        'question_id, position, marks, slot, questions (type, stem_md, options, calculator, image_path, figure)',
       )
       .eq('assessment_id', assessmentId)
       .order('position', { ascending: true })
@@ -146,7 +146,7 @@ export class SupabaseLearningStore implements LearningStore {
     if (questionIds.length === 0) return new Map();
     const res = await this.db
       .from('question_keys')
-      .select('question_id, answer_key, solution_md')
+      .select('question_id, answer_key, solution_md, solution_figure')
       .in('question_id', questionIds);
     const rows = (check(res, 'question_keys.select') ?? []) as QuestionKey[];
     return new Map(rows.map((k) => [k.question_id, k]));

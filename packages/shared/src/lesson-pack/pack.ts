@@ -4,6 +4,12 @@
 
 import { z } from 'zod';
 
+import {
+  FIGURE_FIELDS,
+  figureFieldProblems,
+  type PackFigureFields,
+  packFigureFieldsSchema,
+} from '../figures/pack-fields.ts';
 import { labSlugSchema } from '../labs/index.ts';
 import { POOL_SLOT_MAX, unevenSlots } from '../pools/index.ts';
 import { lessonMistakesSchema } from './mistakes.ts';
@@ -64,22 +70,27 @@ export const packQuestionsSchema = z
     const out: PackQuestion[] = [];
     items.forEach((item, index) => {
       const ref = z.object({ ref: refSchema }).safeParse(item);
-      const body =
-        item !== null && typeof item === 'object'
-          ? Object.fromEntries(Object.entries(item).filter(([k]) => k !== 'ref'))
-          : item;
+      const isFigure = (k: string) => (FIGURE_FIELDS as readonly string[]).includes(k);
+      const fields = item !== null && typeof item === 'object' ? Object.entries(item) : null;
+      const body = fields
+        ? Object.fromEntries(fields.filter(([k]) => k !== 'ref' && !isFigure(k)))
+        : item;
       const question = authoredQuestionSchema.safeParse(body);
-      if (!ref.success) {
-        for (const issue of ref.error.issues) {
+      const figures = packFigureFieldsSchema.safeParse(
+        Object.fromEntries((fields ?? []).filter(([k]) => isFigure(k))),
+      );
+      for (const part of [ref, question, figures]) {
+        for (const issue of part.error?.issues ?? []) {
           ctx.addIssue({ code: 'custom', path: [index, ...issue.path], message: issue.message });
         }
       }
-      if (!question.success) {
-        for (const issue of question.error.issues) {
-          ctx.addIssue({ code: 'custom', path: [index, ...issue.path], message: issue.message });
+      if (question.success && figures.success) {
+        for (const p of figureFieldProblems(question.data, figures.data)) {
+          ctx.addIssue({ code: 'custom', path: [index, p.field], message: p.message });
         }
       }
-      if (ref.success && question.success) out.push({ ref: ref.data.ref, ...question.data });
+      if (ref.success && question.success && figures.success)
+        out.push({ ref: ref.data.ref, ...question.data, ...figures.data });
     });
     return out;
   });
@@ -217,7 +228,8 @@ export const lessonPackSchema = z
     });
   });
 
-export type PackQuestion = { ref: string } & z.output<typeof authoredQuestionSchema>;
+export type PackQuestion = { ref: string } & z.output<typeof authoredQuestionSchema> &
+  PackFigureFields;
 export type LessonPack = z.output<typeof lessonPackSchema>;
 export type LessonPackInput = z.input<typeof lessonPackSchema>;
 

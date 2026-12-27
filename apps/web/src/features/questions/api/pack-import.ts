@@ -13,6 +13,7 @@ import {
   lessonImagePath,
   parseLessonPack,
   rewritePackPictures,
+  withStoredFigures,
   type ErrorCode,
   type Json,
 } from '@ig-skool/shared';
@@ -95,7 +96,7 @@ export async function importLessonPack(form: FormData): Promise<ActionResult<Imp
 
     const { data: lessonId, error } = await supabase.rpc('import_lesson_pack', {
       p_section_id: sectionId.data,
-      p_pack: pack.pack as Json,
+      p_pack: withStoredFigures(pack.pack) as Json,
     });
     if (error) throw fromDbError('importLessonPack', error);
     const done = { ok: true as const, data: { lessonId, title: pack.pack.lesson.title } };

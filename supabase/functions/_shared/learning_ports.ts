@@ -25,6 +25,8 @@ export interface AssessmentQuestion {
   options: unknown;
   calculator: boolean;
   image_path: string | null;
+  /** questions.figure as stored (adr 0135); read only through publicFigure(). */
+  figure?: unknown;
   /** assessment_questions.slot: alternatives share a slot; null is a slot of its own (adr 0115). */
   slot: number | null;
 }
@@ -33,6 +35,8 @@ export interface QuestionKey {
   question_id: string;
   answer_key: unknown;
   solution_md: string;
+  /** question_keys.solution_figure as stored (adr 0135); it goes only where solution_md goes. */
+  solution_figure?: unknown;
 }
 
 export interface Attempt {

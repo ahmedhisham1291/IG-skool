@@ -2546,20 +2546,26 @@ export type Database = {
       question_keys: {
         Row: {
           answer_key: NonNullable<Json>;
+          figure_source: Json | null;
           question_id: string;
+          solution_figure: Json | null;
           solution_md: string;
           updated_at: string;
         };
         ComputedFields: never;
         Insert: {
           answer_key: NonNullable<Json>;
+          figure_source: Json | null;
           question_id: string;
+          solution_figure: Json | null;
           solution_md?: string;
           updated_at?: string;
         };
         Update: {
           answer_key?: NonNullable<Json>;
+          figure_source?: Json | null;
           question_id?: string;
+          solution_figure?: Json | null;
           solution_md?: string;
           updated_at?: string;
         };
@@ -2578,6 +2584,7 @@ export type Database = {
           calculator: boolean;
           created_at: string;
           created_by: string | null;
+          figure: Json | null;
           id: string;
           image_path: string | null;
           marks: number;
@@ -2592,6 +2599,7 @@ export type Database = {
           calculator?: boolean;
           created_at?: string;
           created_by?: string | null;
+          figure?: Json | null;
           id?: string;
           image_path?: string | null;
           marks?: number;
@@ -2605,6 +2613,7 @@ export type Database = {
           calculator?: boolean;
           created_at?: string;
           created_by?: string | null;
+          figure?: Json | null;
           id?: string;
           image_path?: string | null;
           marks?: number;

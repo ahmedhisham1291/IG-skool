@@ -30,6 +30,8 @@ export class FakeUnitTestStore implements UnitTestStore {
     );
   }
 
+  /** The last test, as the database was sent it. */
+  lastTest: Json = null;
   syncUnitTest(
     unitKey: string,
     sectionId: string,
@@ -37,6 +39,7 @@ export class FakeUnitTestStore implements UnitTestStore {
     items: UnitTestSyncItem[],
     testHash: string,
   ) {
+    this.lastTest = test;
     const known = this.rows.get(unitKey);
     const id =
       known?.assessment_id ?? `e0000000-0000-4000-8000-${String(++this.#n).padStart(12, '0')}`;

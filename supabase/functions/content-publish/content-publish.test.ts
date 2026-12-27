@@ -722,3 +722,66 @@ Deno.test(
     assert.equal(w.content.lessons.size, 2);
   },
 );
+
+// Question figures (adr 0135) --------------------------------------------------------------------
+
+const FIGURE = {
+  kind: 'bricks',
+  rule: 'add',
+  rows: [[null], ['2', '5']],
+};
+function figurePack(more: Record<string, unknown> = {}) {
+  return JSON.stringify({
+    format: 'ig-skool/lesson-pack',
+    version: 1,
+    lesson: { title: 'Bricks', notes_md: '![A factor tree](diagrams/tree.png)' },
+    questions: [
+      {
+        ref: 'q1',
+        type: 'numeric',
+        stem_md: 'What number goes on top?',
+        answer_key: { value: 7 },
+        figure: FIGURE,
+        solution_figure: { ...FIGURE, rows: [['7'], ['2', '5']] },
+        figure_check: { measure: 'brick', row: 0, column: 0 },
+        ...more,
+      },
+    ],
+  });
+}
+
+Deno.test('content-publish: a figure is stored drawn, with its source beside the key', async () => {
+  const w = await world();
+  await imported(w, importBody({ pack_text: figurePack() }));
+  const [first] = w.content.lastQuestions as unknown as Record<string, unknown>[];
+  assert.deepEqual(first?.figure, { v: 1, figure: { kind: 'bricks', rows: FIGURE.rows } });
+  assert.deepEqual(first?.solution_figure, {
+    v: 1,
+    figure: { kind: 'bricks', rows: [['7'], ['2', '5']] },
+  });
+  assert.deepEqual((first?.figure_source as Record<string, unknown>).figure, FIGURE);
+  assert.equal('figure_check' in first!, false, 'the check is only in the source');
+  // The same through an update, and a pack without the figure sends none.
+  await imported(w, importBody({ pack_text: figurePack(), pack_hash: 'e'.repeat(64) }));
+  assert.ok((w.content.lastQuestions[0] as unknown as Record<string, unknown>).figure_source);
+  await imported(w, importBody({ pack_hash: 'd'.repeat(64) }));
+  for (const q of w.content.lastQuestions) assert.equal('figure' in q, false);
+});
+
+Deno.test(
+  'content-publish: a figure that gives the answer away is refused, and nothing is written',
+  async () => {
+    const w = await world();
+    const bad = [
+      { figure: { ...FIGURE, rows: [['7'], ['2', '5']] } },
+      { figure: { ...FIGURE, note: 'seven' } },
+      { figure_check: undefined },
+      { figure: { ...FIGURE, rows: [[null], ['2', '<b>5</b>']] } },
+    ];
+    for (const more of bad) {
+      const res = await send(w, importBody({ pack_text: figurePack(more) }));
+      assert.equal(res.code, 'bad_request', JSON.stringify(more));
+    }
+    assert.equal(w.content.lessons.size, 0);
+  },
+);

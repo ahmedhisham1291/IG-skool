@@ -100,3 +100,27 @@ Found in the review of the examples. Each is settled in the pull request that bu
    tick labels with drawn lines, or the grid must drop the label nearest the origin on the negative side.
 3. **Units stay with their number.** At 160% text size a number and its unit stay on one line, in figures and in the text around them.
 4. **Bitmaps from packs** are built only when a chapter first needs one.
+
+## Addendum, 27 December 2026: what the build settled (W352)
+
+The first part is built: the schema, the drawn form, the drawing, the checks and descriptions in `packages/shared/src/figures`, the
+migration, and the functions. No pack has a figure and no app draws one yet. The choices the text above left open:
+
+- **"Compiled" is a second strict schema, the drawn form**, with a version `v`. It holds proportions out of 1000 in place of measures, and
+  label texts ready to print. A shape made from cubes is only its visible faces and a view only its squares, so neither tells how many cubes there
+  are; a mapping is its arrows, a line its two ends, a curve its points; a shape or a pyramid of bricks has no name and no rule. A solid keeps
+  its form, which the drawing needs.
+- **A sketch** is searched for: the mildest stretch or shift after which every unknown angle is at least 6° off and every unknown length at least 8% off
+  against each given one, with right angles, equal sides and parallel lines kept. A figure whose own marks fix it (an equilateral
+  triangle) is refused; it can be drawn to scale with `figure_reads_answer`. `solid` and `net` got `scale` too.
+- **`figure_reads_answer` waives both rules**, the letter's and the key's. Letters that only name angles (a `pair` check) need no sketch. The numbers
+  of an axis are its scale and do not count as the answer; a typed exact answer that is a number counts like a numeric one.
+- **Refused where a pack is read**, so by the panel and the publishing function too: schema, size, letters, the key's number. **CI only**: the key
+  worked out again, and the overlap check. Both run inside the existing key check, so chapter builders have nothing new to call.
+- **`figure_source`** holds the author's `figure`, `solution_figure`, `figure_check` and `figure_reads_answer` together; `solution_figure` is stored drawn.
+- **Two locks on the way out.** The database refuses an author's form in `questions.figure`, and the functions read every stored
+  figure through the strict schema and send only what passes. Kids and parents have no direct read of `questions` at all.
+- **Open point 1** (card edge, names): a name looks for a place clear of texts, lines and the edge, and the check asks for a margin. **Open point 2** (numbers and
+  lines): a number on a grid's axis moves aside from a drawn line, or is left out. **Open point 3** (units): a number holds its unit with a space
+  that does not break; `holdUnits()` is exported for the question's text. Open point 4 stays.
+- Two worked examples changed to follow the rules: `lines-alternate` says `figure_reads_answer`, `net-cylinder-length` is a sketch.
