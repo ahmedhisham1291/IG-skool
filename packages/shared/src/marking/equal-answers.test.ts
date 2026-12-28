@@ -356,8 +356,9 @@ describe('the comparison itself', () => {
     fc.integer({ min: 0, max: 3 }),
     fc.integer({ min: 0, max: 2 }),
   );
-  const value = (terms: Term[], r: number, h: number) =>
-    terms.reduce((sum, [c, i, j]) => sum + c * r ** i * h ** j, 0);
+  // In whole numbers of any size: 9 × 37^11 is past 2^53, where a plain number drops a 1.
+  const value = (terms: Term[], r: bigint, h: bigint) =>
+    terms.reduce((sum, [c, i, j]) => sum + BigInt(c) * r ** BigInt(i) * h ** BigInt(j), 0n);
   const powers = (terms: Term[]) => terms.map(([c, i, j]) => `${c}r^${i}h^${j}`).join('+');
   const factors = (terms: Term[]) =>
     [...terms]
@@ -374,11 +375,26 @@ describe('the comparison itself', () => {
           const key = { accepted: [powers(a)] };
           expect(exact(key, factors(a)).isCorrect).toBe(true);
           // Coefficients stay below 37, so 37 and 37^4 tell any two such sums apart.
-          const same = value(a, 37, 37 ** 4) === value(b, 37, 37 ** 4);
+          const same = value(a, 37n, 37n ** 4n) === value(b, 37n, 37n ** 4n);
           expect(exact(key, factors(b)).isCorrect).toBe(same);
         },
       ),
-      { numRuns: 500 },
+      {
+        numRuns: 500,
+        // Two sums one apart, above 2^53: plain numbers call them equal (seed 386928728 in CI).
+        examples: [
+          [
+            [
+              [9, 3, 2],
+              [1, 0, 0],
+            ],
+            [
+              [9, 3, 2],
+              [2, 0, 0],
+            ],
+          ],
+        ],
+      },
     );
   });
 
