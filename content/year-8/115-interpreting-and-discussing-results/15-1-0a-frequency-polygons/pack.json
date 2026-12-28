@@ -741,7 +741,8 @@
       "stem_md": "Two gyms recorded how long, $t$ minutes, members took to finish a workout. Both frequency polygons use the classes $0 \\le t < 15$, $15 \\le t < 30$ and so on.\n\n- Gym A: points $(7.5, 5)$, $(22.5, 12)$, $(37.5, 9)$, $(52.5, 4)$\n- Gym B: points $(7.5, 11)$, $(22.5, 13)$, $(37.5, 4)$, $(52.5, 2)$\n\nHow many more members took less than $30$ minutes at Gym B than at Gym A?",
       "answer_key": {
         "value": 7,
-        "units": ["members", "more", "more members", "members more"]
+        "units": ["members"],
+        "comparatives": ["more"]
       },
       "solution_md": "Less than $30$ minutes means the classes $0 \\le t < 15$ and $15 \\le t < 30$: the points at the midpoints $7.5$ and $22.5$.\n\nGym A: $5 + 12 = 17$. Gym B: $11 + 13 = 24$.\n\n$24 - 17 = 7$, so **$7$** more.",
       "marks": 2,
@@ -754,7 +755,8 @@
       "stem_md": "Two taxi firms recorded how long, $t$ minutes, their customers waited. Both frequency polygons use the classes $0 \\le t < 5$, $5 \\le t < 10$ and so on.\n\n- Firm X: points $(2.5, 8)$, $(7.5, 10)$, $(12.5, 7)$, $(17.5, 5)$\n- Firm Y: points $(2.5, 3)$, $(7.5, 6)$, $(12.5, 12)$, $(17.5, 9)$\n\nHow many more customers took less than $10$ minutes at Firm X than at Firm Y?",
       "answer_key": {
         "value": 9,
-        "units": ["customers", "more", "more customers", "customers more"]
+        "units": ["customers"],
+        "comparatives": ["more"]
       },
       "solution_md": "Less than $10$ minutes means the classes $0 \\le t < 5$ and $5 \\le t < 10$: the points at the midpoints $2.5$ and $7.5$.\n\nFirm X: $8 + 10 = 18$. Firm Y: $3 + 6 = 9$.\n\n$18 - 9 = 9$, so **$9$** more.",
       "marks": 2,

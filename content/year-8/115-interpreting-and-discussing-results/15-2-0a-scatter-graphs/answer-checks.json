@@ -104,12 +104,21 @@
     "wrong": ["b", "c", "d"]
   },
   "x15-sg-est-run": {
-    "right": ["6", "6 minutes"],
-    "wrong": ["25", "31", "20"]
+    "right": [
+      "6",
+      "6 minutes",
+      "6 longer",
+      "6 longer minutes",
+      "6 minutes longer",
+      "6 more",
+      "6 more minutes",
+      "6 minutes more"
+    ],
+    "wrong": ["25", "31", "20", "6 shorter", "6 minutes shorter"]
   },
   "x15-sg-est-phone": {
-    "right": ["8"],
-    "wrong": ["12", "20", "4"]
+    "right": ["8", "8 more"],
+    "wrong": ["12", "20", "4", "8 fewer"]
   },
   "x15-sg-outlier-taxi": {
     "right": ["c"],

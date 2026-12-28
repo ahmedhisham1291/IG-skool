@@ -48,28 +48,28 @@
     "wrong": ["b", "c", "d"]
   },
   "rd10-two-pies": {
-    "right": ["60", "60 students", "60 more", "60 more students"],
-    "wrong": ["0", "120", "240"]
+    "right": ["60", "60 students", "60 more", "60 more students", "60 students more"],
+    "wrong": ["0", "120", "240", "60 fewer", "60 students fewer"]
   },
   "pc07-same-angle-clubs": {
-    "right": ["50", "50 more", "50 more members"],
-    "wrong": ["80", "30"]
+    "right": ["50", "50 more", "50 more members", "50 members more"],
+    "wrong": ["80", "30", "50 fewer", "50 members fewer"]
   },
   "pc08-same-angle-schools": {
-    "right": ["40", "40 more", "40 more students"],
-    "wrong": ["110", "70"]
+    "right": ["40", "40 more", "40 more students", "40 students more"],
+    "wrong": ["110", "70", "40 fewer", "40 students fewer"]
   },
   "rd53-two-pies-walk": {
-    "right": ["5", "5 members", "5 more", "5 more members"],
-    "wrong": ["-5", "28", "25"]
+    "right": ["5", "5 members", "5 more", "5 more members", "5 members more"],
+    "wrong": ["-5", "28", "25", "5 fewer", "5 members fewer"]
   },
   "pc09-diff-angle-gym": {
-    "right": ["10", "10 more", "10 more members"],
-    "wrong": ["58", "60", "50"]
+    "right": ["10", "10 more", "10 more members", "10 members more"],
+    "wrong": ["58", "60", "50", "10 fewer", "10 members fewer"]
   },
   "pc10-diff-angle-tickets": {
-    "right": ["6", "6 more", "6 more tickets"],
-    "wrong": ["87", "36", "30"]
+    "right": ["6", "6 more", "6 more tickets", "6 tickets more"],
+    "wrong": ["87", "36", "30", "6 fewer", "6 tickets fewer"]
   },
   "pn04-proportion-times": {
     "right": ["d"],
@@ -148,8 +148,25 @@
     "wrong": ["a", "c", "d"]
   },
   "rd44-sector-difference": {
-    "right": ["20", "20 people", "20 more", "20 more people"],
-    "wrong": ["30", "12", "240", "30 more", "30°", "30 degrees", "12 more"]
+    "right": [
+      "20",
+      "20 people",
+      "20 more",
+      "20 more people",
+      "20 more students",
+      "20 students more"
+    ],
+    "wrong": [
+      "30",
+      "12",
+      "240",
+      "30 more",
+      "30°",
+      "30 degrees",
+      "12 more",
+      "20 fewer",
+      "20 students fewer"
+    ]
   },
   "pc01-angle-padel": {
     "right": ["112"],
@@ -164,15 +181,15 @@
     "wrong": ["75", "380"]
   },
   "x16-pc-two-pies-cafe": {
-    "right": ["20", "20 more", "20 more drinks"],
-    "wrong": ["36", "110", "90"]
+    "right": ["20", "20 more", "20 more drinks", "20 drinks more"],
+    "wrong": ["36", "110", "90", "20 fewer", "20 drinks fewer"]
   },
   "x16-pc-claim-league": {
     "right": ["b"],
     "wrong": ["a", "c", "d"]
   },
   "x16-pc-sector-diff": {
-    "right": ["30", "30 more", "30 more students"],
-    "wrong": ["15", "48"]
+    "right": ["30", "30 more", "30 more students", "30 students more"],
+    "wrong": ["15", "48", "30 fewer", "30 students fewer"]
   }
 }

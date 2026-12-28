@@ -1,6 +1,7 @@
 # 0119 A comparative word after a numeric answer, for keys that opt in
 
-- Status: accepted (27 December 2026: the rule is on main, `packages/shared/src/marking/comparative.ts`; twelve keys of Year 8 chapters 15 and 16 list `comparatives` since 28 December 2026, the other packs do not yet)
+- Status: accepted (27 December 2026: the rule is on main, `packages/shared/src/marking/comparative.ts`; since
+  28 December 2026 every key whose stem asks for a difference lists `comparatives`, and the content check asks for it)
 - Date: 2026-12-21
 - Work item: W207
 
@@ -57,6 +58,18 @@ and applied to stems with no comparison at all.
   check: a stem that asks "how many/much … <word>" (not "<word> than") needs the field with that
   word, and the field may list only words its stem contains (or a synonym of one: further and
   farther).
+- **The content check** (`tooling/content-check/difference.mjs`, 28 December 2026) reads a stem one
+  sentence at a time. It asks for a difference with "how many/much <word>", "how many <unit>
+  <word>" (a unit of measure, or for more, fewer and less any unit of the key) and "by how
+  many/much … <word>". "How many students took fewer than 20 photos" and "On how many days did A
+  have more visitors than B" do not. It holds for keys with and without a unit. The key lists the
+  word; it may add words the stem says and what says the same (more for greater, bigger, longer
+  and the like; less for shorter), never more words than that. There is no way to switch it off
+  for one question.
+- **A word the engine does not read** ("How many m² larger…?"): the key lists the nearest words
+  (`bigger`, `greater`, `more`), so that `smaller` is `incorrect`, and the word itself in `units`
+  (`larger`, `m^2 larger`). Adding `larger` to the engine's list is the cleaner way, for the next
+  change of the engine.
 - **Deploy order.** `numericKeySchema` is strict, so an engine older than this record refuses a
   key that carries `comparatives` (the question errors; it fails closed, never accepts). The
   functions that carry this engine must reach a project before any content with the field.

@@ -463,7 +463,8 @@
         "value": 78.5,
         "decimal_places": 1,
         "units": ["cm^2", "cm2", "square cm", "sq cm"],
-        "unit_asked": true
+        "unit_asked": true,
+        "comparatives": ["more"]
       },
       "solution_md": "Large: $r = 15$, area $= 225\\pi$. Small: $r = 10$, area $= 100\\pi$ each, so $200\\pi$ for two. Difference: $225\\pi - 200\\pi = 25\\pi = 78.539...$, so $78.5$ cm$^2$. Comparing one small pizza gives $392.7$, which answers a different question.",
       "marks": 3,
@@ -1066,8 +1067,19 @@
       "answer_key": {
         "value": 7.1,
         "decimal_places": 1,
-        "units": ["m^2", "m2", "square metres", "square meters", "sq m"],
-        "unit_asked": true
+        "units": [
+          "m^2",
+          "m2",
+          "square metres",
+          "square meters",
+          "sq m",
+          "larger",
+          "m^2 larger",
+          "larger m^2",
+          "square metres larger"
+        ],
+        "unit_asked": true,
+        "comparatives": ["bigger", "greater", "more"]
       },
       "solution_md": "Large: $r = 4.5$, area $= 20.25\\pi$. Small: $r = 3$, area $= 9\\pi$ each, so $18\\pi$ for two. Difference: $20.25\\pi - 18\\pi = 2.25\\pi = 7.068...$, so $7.1$ m$^2$.",
       "marks": 3,

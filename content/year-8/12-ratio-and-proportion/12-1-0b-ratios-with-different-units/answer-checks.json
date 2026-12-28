@@ -108,16 +108,25 @@
     "wrong": ["a", "b", "c"]
   },
   "un28-one-each-1": {
-    "right": ["30", "30 ml"],
-    "wrong": ["350", "320", "440"]
+    "right": ["30", "30 ml", "30 more", "30 more ml", "30 ml more"],
+    "wrong": ["350", "320", "440", "30 fewer", "30 ml fewer"]
   },
   "un29-one-each-2": {
-    "right": ["30", "30 g"],
-    "wrong": ["420", "450", "1200"]
+    "right": ["30", "30 g", "30 more", "30 more g", "30 g more"],
+    "wrong": ["420", "450", "1200", "30 fewer", "30 g fewer"]
   },
   "un30-one-each-3": {
-    "right": ["2", "2 cm"],
-    "wrong": ["25", "23", "58"]
+    "right": [
+      "2",
+      "2 cm",
+      "2 longer",
+      "2 longer cm",
+      "2 cm longer",
+      "2 more",
+      "2 more cm",
+      "2 cm more"
+    ],
+    "wrong": ["25", "23", "58", "2 shorter", "2 cm shorter"]
   },
   "x12-un-capacity-1": {
     "right": ["1:8", "1 : 8"],
@@ -144,11 +153,11 @@
     "wrong": ["10:6", "3:5", "55:21", "70:42"]
   },
   "x12-un-one-each-1": {
-    "right": ["50", "50 ml"],
-    "wrong": ["750", "700", "1250"]
+    "right": ["50", "50 ml", "50 more", "50 more ml", "50 ml more"],
+    "wrong": ["750", "700", "1250", "50 fewer", "50 ml fewer"]
   },
   "x12-un-one-each-2": {
-    "right": ["50", "50 g"],
-    "wrong": ["850", "800", "1000"]
+    "right": ["50", "50 g", "50 more", "50 more g", "50 g more"],
+    "wrong": ["850", "800", "1000", "50 fewer", "50 g fewer"]
   }
 }

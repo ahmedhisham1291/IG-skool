@@ -48,8 +48,8 @@
     "wrong": ["b", "c", "d"]
   },
   "e17-pizza-compare": {
-    "right": ["78.5", "78.5 cm²", "78.5 cm^2"],
-    "wrong": ["392.7", "25", "78.54", "314.2"]
+    "right": ["78.5", "78.5 cm²", "78.5 cm^2", "78.5 more", "78.5 more cm^2", "78.5 cm^2 more"],
+    "wrong": ["392.7", "25", "78.54", "314.2", "78.5 fewer", "78.5 cm^2 fewer"]
   },
   "c03-radius-seven": {
     "right": ["153.9", "153.9 cm²", "153.9cm^2"],
@@ -116,7 +116,17 @@
     "wrong": ["1963.5", "78.5", "245.4"]
   },
   "x7-beds-compare": {
-    "right": ["7.1", "7.1 m^2"],
-    "wrong": ["35.3", "28.3", "2.3"]
+    "right": [
+      "7.1",
+      "7.1 m^2",
+      "7.1 larger",
+      "7.1 m^2 larger",
+      "7.1 larger m^2",
+      "7.1 square metres larger",
+      "7.1 more",
+      "7.1 more m^2",
+      "7.1 m^2 more"
+    ],
+    "wrong": ["35.3", "28.3", "2.3", "7.1 smaller", "7.1 m^2 smaller"]
   }
 }

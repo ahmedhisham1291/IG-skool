@@ -84,16 +84,40 @@
     "wrong": ["b", "c", "d"]
   },
   "pg22-compare": {
-    "right": ["12", "12 more", "12 more cm^2", "12 cm^2 greater", "12 greater"],
-    "wrong": ["72", "60", "12 cm^2 smaller", "12 smaller"]
+    "right": [
+      "12",
+      "12 more",
+      "12 more cm^2",
+      "12 cm^2 greater",
+      "12 greater",
+      "12 greater cm^2",
+      "12 cm^2 more"
+    ],
+    "wrong": ["72", "60", "12 cm^2 smaller", "12 smaller", "12 less", "12 cm^2 less"]
   },
   "pg23-compare-two": {
-    "right": ["10", "10 more", "10 more cm^2", "10 cm^2 greater", "10 greater"],
-    "wrong": ["70", "60", "10 cm^2 smaller", "10 smaller"]
+    "right": [
+      "10",
+      "10 more",
+      "10 more cm^2",
+      "10 cm^2 greater",
+      "10 greater",
+      "10 greater cm^2",
+      "10 cm^2 more"
+    ],
+    "wrong": ["70", "60", "10 cm^2 smaller", "10 smaller", "10 less", "10 cm^2 less"]
   },
   "pg24-compare-m": {
-    "right": ["4", "4 more", "4 more m^2", "4 m^2 greater", "4 greater"],
-    "wrong": ["30", "26", "4 m^2 smaller", "4 smaller"]
+    "right": [
+      "4",
+      "4 more",
+      "4 more m^2",
+      "4 m^2 greater",
+      "4 greater",
+      "4 greater m^2",
+      "4 m^2 more"
+    ],
+    "wrong": ["30", "26", "4 m^2 smaller", "4 smaller", "4 less", "4 m^2 less"]
   },
   "x15-pg-area-a": {
     "right": ["70"],
