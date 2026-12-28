@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Large and small units lab</title>
+    <!-- lab-kit: css -->
+    <style>
+      .scene .lifted {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Large and small units<small>Learner 9, Chapter 7</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>The sleeping mummy</h1>
+      <p class="intro">
+        Put the prefixes in their places, travel from nanometres to terametres, and compare units
+        before the mummy wakes up.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="wall" aria-selected="true">
+          <span class="n">Step 1</span>Prefixes</button
+        ><button class="tab" role="tab" data-tab="zoom" aria-selected="false">
+          <span class="n">Step 2</span>Travel</button
+        ><button class="tab" role="tab" data-tab="label" aria-selected="false">
+          <span class="n">Step 3</span>Label</button
+        ><button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice</button
+        ><button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Mummy
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <div class="say" id="say" aria-live="polite"></div>
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="The museum"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="act" id="act"></div>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="wall"><h2>Find its power</h2></div>
+          <div data-panel="zoom" hidden><h2>Tiny to huge</h2></div>
+          <div data-panel="label" hidden><h2>Describe a unit</h2></div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="free" hidden><h2>Do not wake the mummy</h2></div>
+          <div class="quest">
+            <svg id="reward" role="img"></svg>
+            <div>
+              <p class="goal" id="goal"></p>
+              <p class="count" id="found"></p>
+            </div>
+          </div>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Large</b><span class="f">k 10³, M 10⁶, G 10⁹, T 10¹²</span></li>
+          <li><b>Small</b><span class="f">c 10⁻², m 10⁻³, µ 10⁻⁶, n 10⁻⁹</span></li>
+          <li><b>One step</b><span class="f">k → M → G → T: × 1000</span></li>
+          <li><b>Tonne</b><span class="f">1 t = 1000 kg = 1 Mg</span></li>
+          <li><b>Letters</b><span class="f">m is milli, M is mega</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- lab-kit: js -->
+    <!-- lab-kit: story yassir hana mohamed -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Story.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var INK = '#0f2542';
+        var DATA = Kit.data({
+          prefix: {
+            tera: ['T', 12],
+            giga: ['G', 9],
+            mega: ['M', 6],
+            kilo: ['k', 3],
+            centi: ['c', -2],
+            milli: ['m', -3],
+            micro: ['µ', -6],
+            nano: ['n', -9],
+          },
+          known: ['kilo', 'centi', 'milli'],
+          ask: ['mega', 'nano', 'tera', 'micro', 'giga'],
+          stops: [
+            ['nm', -9],
+            ['µm', -6],
+            ['mm', -3],
+            ['m', 0],
+            ['km', 3],
+            ['Mm', 6],
+            ['Gm', 9],
+            ['Tm', 12],
+          ],
+          travel: { start: 3, first: 5, second: 1, kmInMm: 1000, umInM: 6 },
+          label: { unit: 'megalitre', e: 6 },
+          practice: { tonne: { kg: 1000, power: 6 }, ug: 1000 },
+          mummy: { rounds: 6, eyes: 3 },
+        });
+
+        /* ---- The maths: worked out, never typed twice ---- */
+        var PRE = DATA.prefix;
+        var V = DATA.stops;
+        var Z = DATA.travel;
+        /** The power of ten of a unit, such as mg or Tm, from its prefix letter; t is a megagram. */
+        function powerOf(unit) {
+          if (unit === 't') return 6;
+          if (unit.length === 1) return 0;
+          return Object.keys(PRE).reduce(function (e, name) {
+            return PRE[name][0] === unit.charAt(0) ? PRE[name][1] : e;
+          }, null);
+        }
+        var ok = [
+          V.every(function (v, i) {
+            return powerOf(v[0]) === v[1] && (!i || v[1] - V[i - 1][1] === 3);
+          }),
+          V[Z.start][1] === 0 && V[Z.first][0] === 'Mm' && V[Z.second][0] === 'µm',
+          Math.pow(10, powerOf('Mm') - powerOf('km')) === Z.kmInMm && -powerOf('µm') === Z.umInM,
+          DATA.label.e === PRE.mega[1],
+          powerOf('t') - powerOf('kg') === 3 && DATA.practice.tonne.power === powerOf('Mg'),
+          Math.round(Math.pow(10, powerOf('mg') - powerOf('µg'))) === DATA.practice.ug,
+          DATA.ask.concat(DATA.known).length === Object.keys(PRE).length,
+        ];
+        if (!Kit.check('Large and small units lab', ok)) return;
+
+        /* ---- State: every step keeps its own ---- */
+        var STEPS = ['wall', 'zoom', 'label'];
+        var TOTAL = STEPS.length + 4;
+        var S = { tab: 'wall', pi: 0, done: {}, kept: {}, cur: null };
+        var svg = $('scene');
+        var GREEN = '#0e7a5b';
+        var SKY = '#1c6fb7';
+        var BROWN = '#8a6a24';
+        function shape(d, fill, extra) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="' +
+            fill +
+            '" stroke="#0f2542" stroke-width="2" stroke-linejoin="round"' +
+            (extra || '') +
+            '/>'
+          );
+        }
+        function ringOf(x, y, r) {
+          return (
+            'M' +
+            (x - r) +
+            ' ' +
+            y +
+            ' a' +
+            r +
+            ' ' +
+            r +
+            ' 0 1 0 ' +
+            2 * r +
+            ' 0 a' +
+            r +
+            ' ' +
+            r +
+            ' 0 1 0 ' +
+            -2 * r +
+            ' 0 Z'
+          );
+        }
+        function box(x, y, w, h, fill, line) {
+          return (
+            '<rect x="' +
+            x +
+            '" y="' +
+            y +
+            '" width="' +
+            w +
+            '" height="' +
+            h +
+            '" rx="14" fill="' +
+            fill +
+            '" stroke="' +
+            line +
+            '" stroke-width="2"/>'
+          );
+        }
+        /** Ten with its power raised, the pair centred at x. */
+        function ten(x, y, e, size, fill) {
+          return (
+            text(x - size * 0.3, y, '10', { size: size, fill: fill }) +
+            text(x + size * 0.24, y - size * 0.42, String(e).replace('-', '−'), {
+              size: size * 0.66,
+              fill: fill,
+              anchor: 'start',
+            })
+          );
+        }
+        /** A card that can be tapped: words in a box at least 44 high. */
+        function card(id, x, y, w, words, good, name) {
+          return (
+            '<g' +
+            Kit.piece('pick', id, name || words) +
+            '>' +
+            box(x, y, w, 62, good ? '#dff1e6' : '#ffffff', good ? GREEN : INK) +
+            text(x + w / 2, y + 41, words, { size: 28, fill: good ? GREEN : INK }) +
+            '</g>'
+          );
+        }
+        /* The reward: the lab's own picture, filled one task at a time. */
+        var drawReward = Story.reward($('reward'), function (done) {
+          var h = '';
+          for (var i = 0; i < TOTAL; i += 1) {
+            var x = i < 4 ? 20 + i * 20 : 30 + (i - 4) * 20;
+            var y = i < 4 ? 40 : 60;
+            h +=
+              '<rect x="' +
+              (x - 8) +
+              '" y="' +
+              (y - 8) +
+              '" width="16" height="16" rx="2" fill="' +
+              (i < done ? '#fff7e6' : '#ffffff') +
+              '" stroke="' +
+              (i < done ? '#8a6a24' : '#9aa6b5') +
+              '" stroke-width="2"/>';
+            if (i < done)
+              h +=
+                '<path d="M' +
+                (x - 4) +
+                ' ' +
+                (y - 2) +
+                ' h8 M' +
+                (x - 4) +
+                ' ' +
+                (y + 3) +
+                ' h5" stroke="#0f2542" stroke-width="1.5"/>';
+          }
+          return h;
+        });
+        function showReward() {
+          var n = Object.keys(S.done).length;
+          drawReward(n, TOTAL);
+          $('found').textContent =
+            n === TOTAL
+              ? 'All ' + TOTAL + ' done. The museum is ready!'
+              : n + ' of ' + TOTAL + ' done';
+        }
+        function key() {
+          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
+        }
+        function markDone() {
+          var k = key();
+          if (S.tab === 'free' || S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(Object.keys(S.done).length, TOTAL);
+          showReward();
+          drawPick();
+        }
+
+        /* ---- Drawing: numbers and our own words only ---- */
+        function text(x, y, s, o) {
+          o = o || {};
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="' +
+            (o.anchor || 'middle') +
+            '" font-family="' +
+            (o.fam || 'Jost') +
+            '" font-size="' +
+            (o.size || 15) +
+            '" fill="' +
+            (o.fill || INK) +
+            '">' +
+            Kit.esc(s) +
+            '</text>'
+          );
+        }
+        function path(d, col, w, extra) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="none" stroke="' +
+            col +
+            '" stroke-width="' +
+            w +
+            '" stroke-linecap="round" stroke-linejoin="round"' +
+            (extra || '') +
+            '/>'
+          );
+        }
+        function dot(x, y, r, col) {
+          return (
+            '<circle class="ring" cx="' +
+            x +
+            '" cy="' +
+            y +
+            '" r="' +
+            r +
+            '" fill="' +
+            col +
+            '" stroke="#0f2542" stroke-width="1.5"/>'
+          );
+        }
+        function paint(html) {
+          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
+        }
+        function nextStep(tab) {
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            button('Next step', 'primary wide', function () {
+              open(tab);
+            }),
+          );
+        }
+
+        function chips(label, list, fn) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          list.forEach(function (o) {
+            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
+          });
+          return box;
+        }
+
+        /** A number pad with one right answer: p = [before, after, label, answer]. */
+        function ask(p, wrong, right, done) {
+          return Story.pad({
+            before: p[0],
+            after: p[1],
+            label: p[2],
+            go: 'Check',
+            enter: function (n) {
+              if (n !== p[3]) return feedback(wrong(n), 'bad');
+              feedback('Yes: ' + right, 'good');
+              S.cur.lines = [{ row: right }];
+              return done();
+            },
+          });
+        }
+        function put(node) {
+          $('act').textContent = '';
+          if (node) $('act').appendChild(node);
+        }
+        /* ================= Step 1: every prefix has its power ================= */
+        var WALL = [
+          ['kilo', 'centi'],
+          ['mega', 'milli'],
+          ['giga', 'micro'],
+          ['tera', 'nano'],
+        ];
+        function drawWall() {
+          var st = S.cur;
+          var h =
+            text(94, 26, 'large', { size: 18, fill: SKY }) +
+            text(266, 26, 'small', { size: 18, fill: BROWN });
+          WALL.forEach(function (row, j) {
+            row.forEach(function (name, i) {
+              var x = i ? 186 : 14;
+              var y = 38 + j * 65;
+              var open = st.here.indexOf(name) >= 0;
+              h +=
+                '<g' +
+                (open
+                  ? ''
+                  : Kit.piece('wall', name, 'The place of 10 to the power ' + PRE[name][1])) +
+                '>' +
+                box(
+                  x,
+                  y,
+                  160,
+                  56,
+                  open ? (i ? '#fff7e6' : '#e3f0fa') : '#ffffff',
+                  open ? (i ? BROWN : SKY) : INK,
+                );
+              h +=
+                ten(x + 34, y + 38, PRE[name][1], 24, INK) +
+                text(x + 108, y + 37, open ? name + ' ' + PRE[name][0] : '?', {
+                  size: 21,
+                  fill: open ? (i ? BROWN : SKY) : INK,
+                }) +
+                '</g>';
+            });
+          });
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: 'All eight are in their places' }
+              : 'Where is ' + DATA.ask[st.q] + '?',
+          );
+          $('hintline').textContent = st.finished ? '' : 'Tap the box with its power of 10.';
+        }
+        function wallTap(name) {
+          var st = S.cur;
+          if (st.finished) return undefined;
+          var want = DATA.ask[st.q];
+          if (name !== want) {
+            var big = PRE[want][1] > 0;
+            if (big !== PRE[name][1] > 0)
+              return feedback(
+                'The prefix ' +
+                  want +
+                  ' is for ' +
+                  (big ? 'large' : 'small') +
+                  ' units. Look at the other side.',
+                'bad',
+              );
+            return feedback(
+              'That is ' +
+                {
+                  12: 'one trillion',
+                  9: 'one billion',
+                  6: 'one million',
+                  '-6': 'one millionth',
+                  '-9': 'one billionth',
+                }[PRE[name][1]] +
+                '. Not ' +
+                want +
+                '.',
+              'bad',
+            );
+          }
+          st.here.push(name);
+          st.q += 1;
+          feedback('Yes: ' + want + ' has the letter ' + PRE[want][0] + '.', 'good');
+          if (st.q === DATA.ask.length) {
+            st.finished = true;
+            markDone();
+            say('yassir', 'happy', 'Kilo, mega, giga, tera. Each one is 1000 times larger!');
+          }
+          drawWall();
+          return wallAct();
+        }
+        function wallAct() {
+          return S.cur.finished ? nextStep('zoom') : put(null);
+        }
+
+        /* ================= Step 2: travel from a nanometre to a terametre ================= */
+        var LINE = { x: 26, y: 250, w: 308 };
+        function stopX(i) {
+          return LINE.x + (LINE.w * i) / (V.length - 1);
+        }
+        var SIGHT = [
+          [
+            'A strand of DNA',
+            'about 2 nm wide',
+            path('M110 60 q35 40 70 0 t70 0 M110 100 q35 -40 70 0 t70 0', SKY, 5) +
+              path('M128 74 v12 M162 74 v12 M198 74 v12 M232 74 v12', BROWN, 3),
+          ],
+          [
+            'A tiny germ',
+            'about 2 µm long',
+            shape('M130 60 h90 a24 24 0 0 1 0 48 h-90 a24 24 0 0 1 0 -48 Z', '#a9dcb8') +
+              path(
+                'M244 84 q14 -14 26 0 t26 0 M150 60 v-12 M185 60 v-12 M150 108 v12 M185 108 v12',
+                GREEN,
+                3,
+              ),
+          ],
+          [
+            'A grain of sand',
+            'about 1 mm wide',
+            shape('M148 74 L172 48 L208 56 L220 88 L196 116 L158 108 Z', '#f0c98a'),
+          ],
+          [
+            'A guitar',
+            'about 1 m long',
+            shape('M196 78 h92 v12 h-92 Z', '#8a5f3c') +
+              shape(ringOf(132, 84, 34), '#d99a55') +
+              shape(ringOf(178, 84, 24), '#d99a55') +
+              dot(166, 84, 9, '#0f2542'),
+          ],
+          [
+            'A walk of 12 minutes',
+            'about 1 km',
+            path('M80 116 q60 -70 110 -26 t100 -40', '#c9ae86', 14) +
+              dot(80, 116, 7, SKY) +
+              dot(290, 50, 7, '#c23b3b'),
+          ],
+          [
+            'Egypt, north to south',
+            'about 1 Mm',
+            shape('M120 44 L176 40 L214 48 L222 58 L206 66 L238 116 H120 Z', '#f0dba6') +
+              path('M184 116 q-8 -28 4 -46 l-8 -28', SKY, 4),
+          ],
+          [
+            'The Sun, side to side',
+            'about 1.4 Gm',
+            shape(ringOf(180, 82, 40), '#f6c95c') +
+              path(
+                'M126 82 h-14 M234 82 h14 M180 28 v-10 M180 136 v8 M142 44 l-9 -9 M218 44 l9 -9',
+                '#e0a63a',
+                5,
+              ),
+          ],
+          [
+            'From the Sun to Saturn',
+            'about 1.4 Tm',
+            shape(ringOf(70, 84, 26), '#f6c95c') +
+              path('M104 84 H236', INK, 2, ' stroke-dasharray="6 6"') +
+              shape(ringOf(280, 84, 20), '#e6c48a') +
+              path('M246 92 q34 14 68 -16', BROWN, 5),
+          ],
+        ];
+        function drawZoom() {
+          var st = S.cur;
+          var v = SIGHT[st.at];
+          var h =
+            v[2] +
+            text(180, 164, v[0], { size: 21 }) +
+            text(180, 190, v[1], { size: 19, fill: SKY });
+          h += path('M' + LINE.x + ' ' + LINE.y + ' H' + (LINE.x + LINE.w), '#9aa6b5', 4);
+          V.forEach(function (q, i) {
+            h +=
+              dot(stopX(i), LINE.y, 5, i === st.at ? '#c9a35b' : '#ffffff') +
+              text(stopX(i), LINE.y + 34, q[0], { size: 16, fill: i === st.at ? BROWN : INK });
+          });
+          if (st.q < 2)
+            h +=
+              '<g' +
+              Kit.piece('zoom', 'k', 'The marker. Pull it, or tap to go to the next unit.') +
+              '><circle cx="' +
+              stopX(st.at) +
+              '" cy="' +
+              LINE.y +
+              '" r="26" fill="transparent"/>' +
+              dot(stopX(st.at), LINE.y, 14, '#c9a35b') +
+              '</g>';
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: 'Seven steps of × 1000' }
+              : ['Pull to Mm', 'Now pull to µm', '1 Mm = ? km', '1 m = ? µm'][st.q],
+          );
+          $('hintline').textContent =
+            st.q < 2 ? 'Each step to the right is 1000 times larger.' : '';
+        }
+        function zoomTo(i, drop) {
+          var st = S.cur;
+          if (S.tab !== 'zoom' || st.q > 1) return;
+          st.at = Math.max(0, Math.min(V.length - 1, Math.round(i)));
+          if (drop) {
+            var want = st.q ? Z.second : Z.first;
+            if (st.at === want) {
+              st.q += 1;
+              feedback(
+                st.q === 1
+                  ? 'A megametre! Capital M, small m.'
+                  : 'A micrometre. You cannot see it with your eyes.',
+                'good',
+              );
+              zoomAct();
+            } else
+              feedback(
+                'This is ' +
+                  V[st.at][0] +
+                  '. ' +
+                  (V[st.at][0] === 'mm' && !st.q
+                    ? 'Small m is milli. Find the capital M.'
+                    : 'Go ' +
+                      (st.at < want ? 'right, to larger units.' : 'left, to smaller units.')),
+                'bad',
+              );
+          }
+          drawZoom();
+        }
+        function zoomAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('label');
+          if (st.q < 2) return put(null);
+          if (st.q === 2)
+            return put(
+              ask(
+                ['1 Mm =', 'km', 'The number of kilometres in one megametre', Z.kmInMm],
+                function (n) {
+                  return n === 3 ? 'That is the number of zeros.' : 'From km to Mm is one step.';
+                },
+                'one step, so 1 Mm = 1000 km',
+                function () {
+                  st.q = 3;
+                  drawZoom();
+                  return zoomAct();
+                },
+              ),
+            );
+          return put(
+            chips(
+              'Micrometres in one metre',
+              [
+                ['3', '1000'],
+                ['6', '1 000 000'],
+                ['9', '1 000 000 000'],
+              ],
+              function (v) {
+                if (v !== '6')
+                  return feedback(
+                    v === '3'
+                      ? 'That is one step, from m to mm. µm is two steps.'
+                      : 'That is three steps, to nm.',
+                    'bad',
+                  );
+                feedback('Yes: 1000 × 1000 = 1 000 000.', 'good');
+                st.finished = true;
+                markDone();
+                say('hana', 'happy', 'Two steps, so 1000 times 1000. Now I can read every sign!');
+                drawZoom();
+                return zoomAct();
+              },
+            ),
+          );
+        }
+
+        /* ================= Step 3: describe the megalitre ================= */
+        var LABEL = [
+          {
+            q: 'It measures …',
+            goal: 'What does it measure?',
+            list: [
+              ['len', 'length'],
+              ['cap', 'capacity'],
+              ['mass', 'mass'],
+            ],
+            ans: 'cap',
+            line: 'capacity: large',
+            no: { len: 'Length is in metres.', mass: 'Mass is in grams.' },
+          },
+          {
+            q: 'Letters',
+            goal: 'Which letters?',
+            list: [
+              ['ml', 'mL'],
+              ['Ml', 'ML'],
+              ['ul', 'µL'],
+            ],
+            ans: 'Ml',
+            line: 'ML',
+            no: {
+              ml: 'Small m is milli. That is less than a small spoon of water!',
+              ul: 'That is micro, very small.',
+            },
+          },
+          {
+            q: '1 ML =',
+            goal: 'How many litres?',
+            list: [
+              ['3', '1000 L'],
+              ['6', '1 000 000 L'],
+              ['9', '1 000 000 000 L'],
+            ],
+            ans: '6',
+            line: '1 000 000 L',
+            no: { 3: 'That is a kilolitre.', 9: 'That is a gigalitre.' },
+          },
+          {
+            q: '1 ML = 1 ×',
+            goal: 'Which power of 10?',
+            list: [
+              ['5', '10⁵ L'],
+              ['6', '10⁶ L'],
+              ['7', '10⁷ L'],
+            ],
+            ans: '6',
+            line: '10⁶ L',
+            no: { 5: 'Count the zeros again.', 7: 'Count the zeros, not all the digits.' },
+          },
+        ];
+        function drawLabel() {
+          var st = S.cur;
+          var h =
+            '<rect x="22" y="16" width="316" height="268" rx="18" fill="#fffdf8" stroke="#8a6a24" stroke-width="3"/>' +
+            text(180, 62, 'megalitre', { size: 34 });
+          LABEL.forEach(function (c, i) {
+            var y = 116 + i * 46;
+            if (i > st.q) return;
+            h +=
+              text(44, y, c.q, { size: 20, fill: '#51607a', anchor: 'start' }) +
+              text(166, y, i < st.q ? c.line : '?', {
+                size: i < st.q ? 21 : 24,
+                fill: i < st.q ? GREEN : '#c23b3b',
+                anchor: 'start',
+              });
+          });
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished ? { cls: 'rel-ok', t: '1 ML = one million litres' } : LABEL[st.q].goal,
+          );
+          $('hintline').textContent = '';
+        }
+        function labelAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('practice');
+          var c = LABEL[st.q];
+          return put(
+            chips(c.goal, c.list, function (v) {
+              if (v !== c.ans) return feedback(c.no[v], 'bad');
+              feedback('Yes: ' + c.line + '.', 'good');
+              st.q += 1;
+              if (st.q === LABEL.length) {
+                st.finished = true;
+                markDone();
+                say(
+                  'mohamed',
+                  'happy',
+                  'A capital M, and I got it right the first time. Well, almost.',
+                );
+              }
+              drawLabel();
+              return labelAct();
+            }),
+          );
+        }
+
+        /* ================= The four challenges ================= */
+        var CHALLENGE = [
+          {
+            goal: 'The stone cat has a mass of 1 tonne. How many kilograms is that?',
+            hello: ['yassir', 'happy', 'Do not try to lift it! One tonne is a lot of kilograms.'],
+            draw: function (st) {
+              return (
+                shape('M70 236 h220 v30 h-220 Z', '#c9ae86') +
+                shape(
+                  'M140 236 q-20 -80 26 -116 l-6 -44 l24 18 h24 l24 -18 l-6 44 q30 60 14 116 Z',
+                  '#b7bec8',
+                ) +
+                dot(184, 118, 5, INK) +
+                dot(212, 118, 5, INK) +
+                path('M192 134 q6 6 12 0', INK, 3) +
+                text(180, 258, st.finished ? '1 t = 1000 kg' : '1 t = ? kg', { size: 20 })
+              );
+            },
+            pad: ['1 t =', 'kg', 'The number of kilograms in one tonne', DATA.practice.tonne.kg],
+            wrong: function (n) {
+              return n === 100
+                ? 'More. Ten times more!'
+                : 'It is the same step as from grams to kilograms.';
+            },
+            right: '1 tonne = 1000 kg',
+            hint: 'Kilo means one thousand, and a tonne is one thousand kilos.',
+            bye: ['yassir', 'And that is the same as one megagram. Next one?'],
+          },
+          {
+            goal: 'Four labels, all with a 7. Tap the smallest length.',
+            hello: ['hana', 'think', 'The number is always 7. So what must we compare?'],
+            draw: function (st) {
+              return (
+                card('Mm', 30, 60, 140, '7 Mm') +
+                card('cm', 190, 60, 140, '7 cm') +
+                card('nm', 30, 160, 140, '7 nm', st.finished) +
+                card('mm', 190, 160, 140, '7 mm')
+              );
+            },
+            tapAns: 'nm',
+            wrong: function (v) {
+              return {
+                Mm: 'That is the largest: mega is one million!',
+                cm: 'A centimetre is one hundredth. Is there a smaller one?',
+                mm: 'A millimetre is one thousandth. Is there a smaller one?',
+              }[v];
+            },
+            right: 'Nano is one billionth.',
+            hint: 'Which prefix has the power −9?',
+            bye: ['hana', 'You cannot even see it. Next one?'],
+          },
+          {
+            goal: 'Mohamed wrote: this ant is 6 Mm long. Tap the right label.',
+            hello: ['mohamed', 'think', 'I wrote 6 Mm. Now everybody runs away from my ant. Why?'],
+            draw: function (st) {
+              var ant =
+                shape(ringOf(142, 64, 15), '#5a4632') +
+                shape(ringOf(172, 64, 11), '#5a4632') +
+                shape(ringOf(202, 62, 14), '#5a4632') +
+                path(
+                  'M168 74 l-12 22 M174 75 v22 M180 74 l12 22 M210 50 l12 -14 M204 48 l4 -16',
+                  INK,
+                  3,
+                );
+              return (
+                ant +
+                card('Mm', 90, 104, 180, '6 Mm') +
+                card('mm', 90, 170, 180, '6 mm', st.finished) +
+                card('um', 90, 236, 180, '6 µm')
+              );
+            },
+            tapAns: 'mm',
+            wrong: function (v) {
+              return v === 'Mm'
+                ? 'That is 6 million metres. Run!'
+                : 'That is micro. The ant would be too small to see.';
+            },
+            right: 'A small m is milli.',
+            hint: 'Six thousandths of a metre. Which prefix is one thousandth?',
+            bye: ['mohamed', 'One small letter, one small ant. Next one?'],
+          },
+          {
+            goal: 'How many micrograms are there in 1 milligram?',
+            hello: [
+              'yassir',
+              'think',
+              'I thought micro is more than milli, because a million is a lot. But it is one millionth!',
+            ],
+            draw: function (st) {
+              return (
+                box(30, 90, 90, 70, '#fff7e6', BROWN) +
+                text(75, 134, '1 mg', { size: 26 }) +
+                path('M132 125 H222 M208 113 l14 12 l-14 12', BROWN, 4) +
+                text(176, 106, 'one step', { size: 18, fill: '#51607a' }) +
+                box(
+                  234,
+                  90,
+                  100,
+                  70,
+                  st.finished ? '#dff1e6' : '#ffffff',
+                  st.finished ? GREEN : INK,
+                ) +
+                text(284, 134, st.finished ? '1000 µg' : '? µg', {
+                  size: 22,
+                  fill: st.finished ? GREEN : INK,
+                }) +
+                text(180, 214, 'milli 10⁻³   →   micro 10⁻⁶', { size: 20, fill: SKY })
+              );
+            },
+            pad: ['1 mg =', 'µg', 'The number of micrograms in one milligram', DATA.practice.ug],
+            wrong: function (n) {
+              return n === 3 ? 'That is the number of zeros.' : 'From milli to micro is one step.';
+            },
+            right: 'one step, so 1 mg = 1000 µg',
+            hint: 'Each step is × 1000 or ÷ 1000.',
+            bye: [
+              'yassir',
+              'So a microgram is much smaller. Now quiet, please: a mummy is sleeping in the next room!',
+            ],
+          },
+        ];
+
+        /* ================= Your turn: six pairs, and a mummy that sleeps ================= */
+        var BASES = ['m', 'g', 'L'];
+        var LETTERS = ['T', 'G', 'M', 'k', '', 'c', 'm', 'µ', 'n'];
+        function pair() {
+          var b = BASES[Math.floor(Math.random() * BASES.length)];
+          var i = Math.floor(Math.random() * LETTERS.length);
+          var j = (i + 1 + Math.floor(Math.random() * (LETTERS.length - 1))) % LETTERS.length;
+          return { n: 2 + Math.floor(Math.random() * 8), a: LETTERS[i] + b, b: LETTERS[j] + b };
+        }
+        function largerOf(q) {
+          return powerOf(q.a) > powerOf(q.b) ? 'a' : 'b';
+        }
+        function mummy(open) {
+          var h = shape(
+            'M42 156 q0 -40 40 -40 H300 q30 0 30 40 q0 40 -30 40 H82 q-40 0 -40 -40 Z',
+            '#efe6d2',
+          );
+          h += path(
+            'M120 118 l-14 76 M156 117 l14 78 M200 117 l-14 78 M236 117 l14 78 M280 118 l-14 76',
+            '#cbbd9e',
+            3,
+          );
+          h += shape('M58 136 h44 v40 h-44 Z', '#d9b48a', ' stroke-width="1"');
+          [146, 166].forEach(function (y, i) {
+            h +=
+              open > i
+                ? '<circle cx="80" cy="' +
+                  y +
+                  '" r="8" fill="#ffffff" stroke="#0f2542" stroke-width="2"/><circle cx="82" cy="' +
+                  y +
+                  '" r="3.5" fill="#0f2542"/>'
+                : path('M73 ' + y + ' q7 6 14 0', INK, 2.5);
+          });
+          return h;
+        }
+        function drawMummy() {
+          var st = S.cur;
+          var h = mummy(st.eyes);
+          for (var i = 0; i < DATA.mummy.rounds; i += 1)
+            h += dot(
+              105 + i * 30,
+              224,
+              9,
+              st.done[i] === undefined ? '#ffffff' : st.done[i] ? '#0e7a5b' : '#c23b3b',
+            );
+          if (st.over)
+            h += text(
+              180,
+              60,
+              st.eyes < DATA.mummy.eyes ? 'It is still asleep!' : '“Good morning!”',
+              { size: 30, fill: st.eyes < DATA.mummy.eyes ? GREEN : SKY },
+            );
+          else {
+            h +=
+              '<g' +
+              Kit.piece('mum', 'a', st.q.n + ' ' + st.q.a) +
+              '>' +
+              box(20, 28, 150, 66, '#ffffff', INK) +
+              text(95, 72, st.q.n + ' ' + st.q.a, { size: 32 }) +
+              '</g>';
+            h +=
+              '<g' +
+              Kit.piece('mum', 'b', st.q.n + ' ' + st.q.b) +
+              '>' +
+              box(190, 28, 150, 66, '#ffffff', INK) +
+              text(265, 72, st.q.n + ' ' + st.q.b, { size: 32 }) +
+              '</g>';
+            h += text(100, 112, st.eyes ? '' : 'z z z', { size: 18, fill: '#51607a' });
+          }
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.over
+              ? { cls: 'rel-ok', t: st.right + ' of ' + st.round + ' right' }
+              : 'Which one is larger?',
+          );
+          $('hintline').textContent = st.over ? '' : 'Tap it. A wrong one makes a noise!';
+        }
+        function sizeWords(unit) {
+          var e = powerOf(unit);
+          return (
+            unit +
+            ' is ' +
+            (e
+              ? '10' +
+                String(e).replace(/./g, function (c) {
+                  return '⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.charAt(c === '-' ? 10 : Number(c));
+                }) +
+                ' ' +
+                (unit === 't' ? 'g' : unit.slice(1))
+              : 'the unit itself')
+          );
+        }
+        function mummyTap(id) {
+          var st = S.cur;
+          if (S.tab !== 'free' || st.over) return undefined;
+          var good = id === largerOf(st.q);
+          st.done[st.round] = good;
+          st.round += 1;
+          if (good) st.right += 1;
+          else st.eyes += 1;
+          feedback(
+            (good ? 'Yes: ' : 'Boom! ') + sizeWords(st.q.a) + ', and ' + sizeWords(st.q.b) + '.',
+            good ? 'good' : 'bad',
+          );
+          st.over = st.round === DATA.mummy.rounds || st.eyes === DATA.mummy.eyes;
+          if (st.over)
+            say(
+              'mohamed',
+              st.eyes < DATA.mummy.eyes ? 'happy' : 'wow',
+              !st.eyes
+                ? 'Six right, and not one sound!'
+                : st.eyes < DATA.mummy.eyes
+                  ? 'It moved a little, but it is still asleep.'
+                  : 'It is awake! It slept for 3000 years, and now it wants breakfast. Again?',
+            );
+          else st.q = pair();
+          drawMummy();
+          return mummyAct();
+        }
+        function mummyAct() {
+          return put(S.cur.over ? button('Play again', 'primary wide', again) : null);
+        }
+
+        var STEP = {
+          wall: {
+            goal: 'Put each prefix in its place.',
+            hello: [
+              'yassir',
+              'happy',
+              'I know kilo, centi and milli. Can you help me with the other five?',
+            ],
+            draw: drawWall,
+            act: wallAct,
+            hint: function (st) {
+              return [
+                'One million has 6 zeros.',
+                'It is the smallest one here.',
+                'It is the largest one here.',
+                'One millionth: 6 zeros, and a minus.',
+                'One billion has 9 zeros.',
+              ][st.q];
+            },
+            fresh: function () {
+              return { here: DATA.known.slice(), q: 0, finished: false };
+            },
+          },
+          zoom: {
+            goal: 'Travel from tiny to huge.',
+            hello: ['hana', 'wow', 'Start at one metre. How far can we go?'],
+            draw: drawZoom,
+            act: zoomAct,
+            hint: function (st) {
+              return [
+                'Mega has a capital M.',
+                'Go to the left: mm, then µm.',
+                'km and Mm are next to each other.',
+                'm to mm to µm: count the steps.',
+              ][st.q];
+            },
+            fresh: function () {
+              return { at: Z.start, q: 0, finished: false };
+            },
+          },
+          label: {
+            goal: 'Make a label for the megalitre.',
+            hello: [
+              'mohamed',
+              'think',
+              'The museum pool holds about one megalitre. What do I write on its label?',
+            ],
+            draw: drawLabel,
+            act: labelAct,
+            hint: function (st) {
+              return [
+                'It ends in “litre”.',
+                'Large units have capital letters: M, G, T.',
+                'Mega is one million.',
+                'One million has 6 zeros.',
+              ][st.q];
+            },
+            fresh: function () {
+              return { q: 0, finished: false };
+            },
+          },
+          free: {
+            goal: 'Which one is larger? Quietly!',
+            hello: ['mohamed', 'wow', 'Shh! Three mistakes, and the mummy wakes up.'],
+            draw: drawMummy,
+            act: mummyAct,
+            hint: 'The numbers are the same. So compare the powers of 10.',
+            fresh: function () {
+              return { q: pair(), done: [], round: 0, right: 0, eyes: 0, over: false };
+            },
+          },
+        };
+
+        /* ================= Practice ================= */
+        function drawPractice() {
+          paint(CHALLENGE[S.pi].draw(S.cur));
+          $('eq').textContent = '';
+          $('hintline').textContent = '';
+          Kit.work(S.cur.lines, '');
+        }
+        function finishPractice() {
+          var c = CHALLENGE[S.pi];
+          var last = S.pi === CHALLENGE.length - 1;
+          S.cur.finished = true;
+          markDone();
+          say(c.bye[0], 'happy', c.bye[1]);
+          $('act').textContent = '';
+          $('act').appendChild(
+            button(last ? 'Do not wake the mummy' : 'Next challenge', 'primary wide', function () {
+              if (last) return open('free');
+              S.pi += 1;
+              return load();
+            }),
+          );
+          drawPractice();
+        }
+        /** One tap on a drawn choice of the open challenge; what it is worth is the challenge's own rule. */
+        function tapPractice(id) {
+          var c = CHALLENGE[S.pi];
+          if (S.tab !== 'practice' || S.cur.finished || !c.tapAns) return undefined;
+          if (id !== c.tapAns) return feedback(c.wrong(id), 'bad');
+          feedback(c.right, 'good');
+          return finishPractice();
+        }
+        function practiceAct() {
+          var c = CHALLENGE[S.pi];
+          $('act').textContent = '';
+          if (S.cur.finished) return finishPractice();
+          if (c.pad) $('act').appendChild(ask(c.pad, c.wrong, c.right, finishPractice));
+          else if (c.chips)
+            $('act').appendChild(
+              chips(c.goal, c.chips, function (v) {
+                if (v !== c.ans) return feedback(c.wrong(v), 'bad');
+                feedback(c.right, 'good');
+                return finishPractice();
+              }),
+            );
+          return undefined;
+        }
+        /* ================= Steps ================= */
+        function drawPick() {
+          var box = $('pick');
+          box.textContent = '';
+          CHALLENGE.forEach(function (c, i) {
+            var b = button(
+              String(i + 1),
+              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
+              function () {
+                S.pi = i;
+                load();
+              },
+              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
+            );
+            b.setAttribute('aria-pressed', String(i === S.pi));
+            box.appendChild(b);
+          });
+          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
+        }
+        function load() {
+          Story.stop();
+          var step = STEP[S.tab];
+          if (!S.kept[key()]) S.kept[key()] = step ? step.fresh() : { lines: [], finished: false };
+          S.cur = S.kept[key()];
+          $('act').textContent = '';
+          feedback('', '');
+          Kit.work([], '');
+          var c = step || CHALLENGE[S.pi];
+          say(c.hello[0], c.hello[1], c.hello[2]);
+          $('goal').textContent = c.goal;
+          showReward();
+          drawPick();
+          (step ? step.draw : drawPractice)();
+          (step ? step.act : practiceAct)();
+        }
+        function again() {
+          S.kept[key()] = null;
+          load();
+        }
+        $('hint').addEventListener('click', function () {
+          var c = STEP[S.tab] || CHALLENGE[S.pi];
+          say('hana', 'think', typeof c.hint === 'function' ? c.hint(S.cur) : c.hint);
+        });
+        $('again').addEventListener('click', again);
+
+        /* ---- Hands ---- */
+        Kit.pieces(svg, 'wall', {
+          tap: function (name) {
+            if (S.tab === 'wall') wallTap(name);
+          },
+          drop: function () {},
+        });
+        Kit.pieces(svg, 'zoom', {
+          tap: function () {
+            zoomTo((S.cur.at + 1) % V.length, true);
+          },
+          move: function (p) {
+            zoomTo(((p.x - LINE.x) / LINE.w) * (V.length - 1), false);
+          },
+          drop: function (p) {
+            zoomTo(((p.x - LINE.x) / LINE.w) * (V.length - 1), true);
+          },
+          cancel: function () {
+            drawZoom();
+          },
+        });
+        Kit.pieces(svg, 'mum', { tap: mummyTap, drop: function () {} });
+
+        Kit.pieces(svg, 'pick', { tap: tapPractice, drop: function () {} });
+
+        var open = Kit.tabs(function (tab) {
+          S.tab = tab;
+          load();
+        });
+        Story.askReset($('reset'), function () {
+          S.done = {};
+          S.kept = {};
+          S.pi = 0;
+          open(STEPS[0]);
+        });
+        open(STEPS[0]);
+      })();
+    </script>
+  </body>
+</html>
