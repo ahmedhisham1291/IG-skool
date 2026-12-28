@@ -278,6 +278,8 @@ Example, "Surface area of a pyramid", 11 slots of 3: one face; total; which heig
 - The picture is data in the pack (`figure`), never an image file, and the switch for it is on: 24 kinds, chosen in [`question-figures/GUIDE.md`](question-figures/GUIDE.md), with whole examples in [`examples.json`](question-figures/examples.json).
 - Every figure has a `figure_check`; the machine works the answer out again from the picture. `by_eye` only when no machine can, with the working written in it.
 - To scale, or honestly marked "Not drawn to scale" (`"scale": "sketch"`). An unknown length or angle is a letter on a sketch.
+- Draw a length that is a radius on a radius, from the centre to the curve, never under a base. A length under a base means the whole base. (In chapter 7, 15 live pictures could be misread.)
+- Run every sweep of the lessons (a check or a fix over many packs) on a branch that contains the latest `main`.
 - The picture never shows the answer, and the stem still makes sense to a kid who hears it read.
 - All alternatives of a slot have a picture, or none. Look at every figure (`figures.mjs`): labels free of lines, readable at 312 points wide.
 - The pull request says: questions in total, with a picture, and why any shape question has none.
@@ -384,6 +386,7 @@ Before you merge:
 
 Newest first. Add one line per new rule, with its date.
 
+- 28 Dec 2026: in a picture a radius is drawn from the centre to the curve, never under a base; a sweep of the lessons runs on the latest main
 - 28 Dec 2026: an answer is judged by its value, in every quiz and exam: any expression equal to the answer passes, except where the question asks for a form; the keyboard has every key needed, × and ÷ included
 - 28 Dec 2026: this file is the reference for any agent, holds all rules, and is kept current the same day
 - 28 Dec 2026: the characters' names, their sheets and the Egyptian settings are part of this file
