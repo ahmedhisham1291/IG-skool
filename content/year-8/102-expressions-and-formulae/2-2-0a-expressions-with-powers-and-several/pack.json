@@ -29,7 +29,8 @@
       "type": "exact",
       "stem_md": "Simplify $5y^2 + 3y - 2y^2 + y$.",
       "answer_key": {
-        "accepted": ["3y^2+4y"]
+        "accepted": ["3y^2+4y"],
+        "form": "simplest"
       },
       "solution_md": "Collect the $y^2$ terms: $5y^2 - 2y^2 = 3y^2$. Collect the $y$ terms: $3y + y = 4y$. $y^2$ and $y$ are unlike terms, so the answer is $3y^2 + 4y$, not $7y^3$ or $7y^2$.",
       "marks": 2,
@@ -42,7 +43,8 @@
       "stem_md": "A pencil costs $p$ pounds. A pen costs $3$ pounds more than a pencil. Write an expression, as simply as you can, for the cost in pounds of $2$ pencils and $1$ pen.",
       "answer_key": {
         "accepted": ["3p+3", "3(p+1)"],
-        "units": ["pounds", "EGP", "LE", "L.E.", "L.E", "egyptian pounds", "£"]
+        "units": ["pounds", "EGP", "LE", "L.E.", "L.E", "egyptian pounds", "£"],
+        "form": "simplest"
       },
       "solution_md": "A pen costs $p + 3$ pounds. Two pencils cost $2p$. Together: $2p + p + 3 = 3p + 3$ pounds. Writing $2p + 3$ forgets the price of the pencil inside the pen's price; $3p$ alone means a pen costs the same as a pencil.",
       "marks": 2,
@@ -54,7 +56,8 @@
       "type": "exact",
       "stem_md": "Simplify $3a^2 + 5a - a^2 + 2a^3 - 4a$.",
       "answer_key": {
-        "accepted": ["2a^3+2a^2+a"]
+        "accepted": ["2a^3+2a^2+a"],
+        "form": "simplest"
       },
       "solution_md": "Group the terms by power. $a^3$: only $2a^3$. $a^2$: $3a^2 - a^2 = 2a^2$. $a$: $5a - 4a = a$. Answer: $2a^3 + 2a^2 + a$. Powers of $a$ are unlike terms, so they cannot be joined into one term such as $5a^3$.",
       "marks": 2,
@@ -97,7 +100,8 @@
       "stem_md": "A cube has $6$ square faces, and its edges are $2y$ cm long. Write an expression for its total surface area in cm$^2$. Simplify your answer.",
       "answer_key": {
         "accepted": ["24y^2"],
-        "units": ["cm^2"]
+        "units": ["cm^2"],
+        "form": "simplest"
       },
       "solution_md": "Each face is a square of side $2y$: its area is $2y \\times 2y = 4y^2$. A cube has $6$ faces: $6 \\times 4y^2 = 24y^2$. Writing $12y^2$ uses $2y^2$ for a face, forgetting to square the $2$.",
       "marks": 2,
@@ -152,7 +156,8 @@
       "stem_md": "A rectangle is $5x$ cm long and $3x$ cm wide. A square of side $x$ cm is cut from one corner. Write an expression for the area of the shape that is left, in cm$^2$.",
       "answer_key": {
         "accepted": ["14x^2"],
-        "units": ["cm^2"]
+        "units": ["cm^2"],
+        "form": "formula"
       },
       "solution_md": "The rectangle's area is $5x \\times 3x = 15x^2$. The square's area is $x \\times x = x^2$. What is left: $15x^2 - x^2 = 14x^2$. Taking away $x$ instead of $x^2$ mixes a length with an area, and $8x^2$ adds the sides instead of multiplying them.",
       "marks": 3,
@@ -194,7 +199,8 @@
       "type": "exact",
       "stem_md": "Think of a number $n$. Multiply it by $2$, then square the result. Write an expression for the answer.",
       "answer_key": {
-        "accepted": ["(2n)^2", "4n^2"]
+        "accepted": ["(2n)^2", "4n^2"],
+        "form": "formula"
       },
       "solution_md": "Multiplying by $2$ gives $2n$. Squaring the whole of it gives $(2n)^2 = 2n \\times 2n = 4n^2$. $2n^2$ squares only the $n$, and $4n$ adds instead of multiplying.",
       "marks": 2,
@@ -207,7 +213,8 @@
       "stem_md": "A rectangle is $(x + 7)$ cm long and $4x$ cm wide. Write an expression for its area in cm$^2$. Multiply out the bracket.",
       "answer_key": {
         "accepted": ["4x^2+28x"],
-        "units": ["cm^2"]
+        "units": ["cm^2"],
+        "form": "expanded"
       },
       "solution_md": "Area is length $\\times$ width: $4x(x + 7)$. Multiply each term in the bracket by $4x$: $4x \\times x = 4x^2$ and $4x \\times 7 = 28x$. So the area is $4x^2 + 28x$ cm$^2$. $4x^2 + 7$ forgets to multiply the $7$.",
       "marks": 2,
@@ -220,7 +227,8 @@
       "stem_md": "A square has an area of $k$ cm$^2$. Write an expression for its perimeter in cm.",
       "answer_key": {
         "accepted": ["4sqrt(k)"],
-        "units": ["cm"]
+        "units": ["cm"],
+        "form": "formula"
       },
       "solution_md": "The side of the square is the number that multiplies by itself to give $k$: $\\sqrt{k}$ cm. A square has $4$ equal sides, so the perimeter is $4\\sqrt{k}$ cm. $4k$ treats the area as a side, and $\\frac{k}{4}$ divides the area.",
       "marks": 2,
@@ -233,7 +241,8 @@
       "stem_md": "A rectangle is $\\frac{1}{2}x$ cm long and $3y$ cm wide. Write an expression for its perimeter in cm. Simplify your answer.",
       "answer_key": {
         "accepted": ["x+6y"],
-        "units": ["cm"]
+        "units": ["cm"],
+        "form": "simplest"
       },
       "solution_md": "Add the four sides: $\\frac{1}{2}x + 3y + \\frac{1}{2}x + 3y$. Two halves of $x$ make $x$, and $3y + 3y = 6y$. So the perimeter is $x + 6y$ cm. (Its area is $\\frac{1}{2}x \\times 3y = \\frac{3}{2}xy$ cm$^2$.)",
       "marks": 2,
@@ -245,7 +254,8 @@
       "type": "exact",
       "stem_md": "Write $n \\times n \\times n$ in its simplest form.",
       "answer_key": {
-        "accepted": ["n^3"]
+        "accepted": ["n^3"],
+        "form": "simplest"
       },
       "solution_md": "Three $n$'s multiplied together is $n$ cubed: $n^3$. $3n$ means $n + n + n$, which is adding, not multiplying.",
       "marks": 1,
@@ -270,7 +280,8 @@
       "stem_md": "A café sells juice at $j$ pounds a cup and feteer at $f$ pounds each. Ali buys $3$ juices and $2$ feteer. Mai buys twice as many juices and twice as many feteer as Ali. She pays with a $500$-pound note. Write an expression for Mai's change in pounds.",
       "answer_key": {
         "accepted": ["500-6j-4f", "500-(6j+4f)", "500-2(3j+2f)"],
-        "units": ["pounds", "EGP", "LE", "L.E.", "L.E", "egyptian pounds", "£"]
+        "units": ["pounds", "EGP", "LE", "L.E.", "L.E", "egyptian pounds", "£"],
+        "form": "formula"
       },
       "solution_md": "Mai buys $6$ juices and $4$ feteer, costing $6j + 4f$ pounds. Her change is $500$ minus all of that: $500 - 6j - 4f$, or $500 - (6j + 4f)$. Writing $500 - 6j + 4f$ subtracts only the juices: the minus must apply to both costs.",
       "marks": 3,
@@ -312,7 +323,8 @@
       "type": "exact",
       "stem_md": "Write an expression for: the square root of $t$, then add $8$.",
       "answer_key": {
-        "accepted": ["sqrt(t)+8"]
+        "accepted": ["sqrt(t)+8"],
+        "form": "formula"
       },
       "solution_md": "The square root of $t$ is $\\sqrt{t}$. Then add $8$: $\\sqrt{t} + 8$. $\\sqrt{t + 8}$ adds first and then takes the root, and $t^2 + 8$ squares instead.",
       "marks": 1,
@@ -325,7 +337,8 @@
       "stem_md": "A rectangle is $3y$ cm long and $(2y - 1)$ cm wide. Write an expression for its area in cm$^2$. Multiply out the bracket.",
       "answer_key": {
         "accepted": ["6y^2-3y"],
-        "units": ["cm^2"]
+        "units": ["cm^2"],
+        "form": "expanded"
       },
       "solution_md": "Area is length $\\times$ width: $3y(2y - 1)$. Multiply each term in the bracket by $3y$: $3y \\times 2y = 6y^2$ and $3y \\times (-1) = -3y$. So the area is $6y^2 - 3y$ cm$^2$. $6y^2 - 1$ forgets to multiply the $1$, and $5y - 1$ adds instead of multiplying.",
       "marks": 2,

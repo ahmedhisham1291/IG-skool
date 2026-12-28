@@ -1,6 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import type { ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, layout, space } from '../theme';
 import { HeaderButton } from './HeaderButton';
@@ -20,7 +21,24 @@ export interface ScreenProps {
   footer?: ReactNode;
   /** Long content scrolls; set false for screens that lay themselves out. */
   scroll?: boolean;
+  /** What the screen shows, by id: its content starts at the top again when this changes. */
+  page?: string;
+  /** What is typed at the end of the content: each change scrolls there, above the footer. */
+  typed?: string;
   testID?: string;
+}
+
+/** Keeps the scroll at the top of a new page and at the end while something is typed there. */
+function useScrollPlace(page?: string, typed?: string) {
+  const ref = useRef<ScrollViewInstance>(null);
+  const last = useRef({ page, typed });
+  useEffect(() => {
+    const before = last.current;
+    last.current = { page, typed };
+    if (before.page !== page) ref.current?.scrollTo({ y: 0, animated: false });
+    else if (typed && before.typed !== typed) ref.current?.scrollToEnd({ animated: true });
+  }, [page, typed]);
+  return ref;
 }
 
 /** Every screen: paper background, 24 side padding, a title at the top left, one next step. */
@@ -32,9 +50,12 @@ export function Screen({
   hero,
   footer,
   scroll = true,
+  page,
+  typed,
   testID,
 }: ScreenProps) {
   const insets = useSafeAreaInsets();
+  const scrollRef = useScrollPlace(page, typed);
   const top = hero ? 0 : insets.top;
   const head =
     onBack || title ? (
@@ -72,6 +93,7 @@ export function Screen({
       >
         {scroll ? (
           <ScrollView
+            ref={scrollRef}
             style={styles.flex}
             contentContainerStyle={styles.scrollContent}
             keyboardShouldPersistTaps="handled"

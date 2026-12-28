@@ -59,12 +59,12 @@ function judge(q: MarkingQuestion, key: unknown, answer: unknown): Verdict {
     case 'numeric': {
       const k = parseOrThrow(keySchemaFor('numeric'), key, 'key');
       const text = readText(answer);
-      return text === null ? invalid() : markNumeric(k, text);
+      return text === null ? invalid() : markNumeric(k, text, q.stem_md);
     }
     case 'exact': {
       const k = parseOrThrow(keySchemaFor('exact'), key, 'key');
       const text = readText(answer);
-      return text === null ? invalid() : markExact(k, text);
+      return text === null ? invalid() : markExact(k, text, q.stem_md);
     }
   }
 }

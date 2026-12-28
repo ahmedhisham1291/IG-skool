@@ -26,8 +26,11 @@ describe('numeric: plain values', () => {
     expect(run(key, text).isCorrect).toBe(correct);
   });
 
-  it('treats a fraction as the wrong form unless allowed', () => {
-    expect(run(key, '2/5')).toMatchObject({ isCorrect: false, feedback: 'wrong_form' });
+  it('treats a fraction as the wrong form where a decimal is asked, unless allowed', () => {
+    expect(run({ ...key, form: 'decimal' }, '2/5')).toMatchObject({
+      isCorrect: false,
+      feedback: 'wrong_form',
+    });
     expect(run({ ...key, allow_fraction: true }, '2/5').isCorrect).toBe(true);
     expect(run({ ...key, allow_fraction: true }, '\\frac{2}{5}').isCorrect).toBe(true);
     expect(run({ ...key, allow_fraction: true }, '3/5').isCorrect).toBe(false);

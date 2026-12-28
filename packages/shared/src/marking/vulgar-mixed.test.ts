@@ -37,7 +37,7 @@ describe('vulgar fractions after a whole number: exact answers', () => {
     [['5/2'], '5½'],
     [['7/2x'], '3½x'],
   ])('key %j: %s is wrong (never whole × fraction)', (accepted, typed) => {
-    expect(exact(accepted, typed)).toBe(false);
+    expect(exact(accepted, typed, { form: 'simplest' })).toBe(false);
   });
 
   it('a unit after it is read as after 1 1/2', () => {

@@ -9,9 +9,12 @@ import { answerChecksSchema } from './key-check.ts';
 
 const CONTENT = new URL('../../../../content/', import.meta.url);
 
+/** A key with its question's text, which the engine reads for the form asked (docs/adr/0145). */
+type AskedKey = ExactKey & { stem_md?: string };
+
 interface Keyed {
   where: string;
-  key: ExactKey;
+  key: AskedKey;
   right: string[];
   wrong: string[];
 }
@@ -19,6 +22,7 @@ interface Keyed {
 interface RawQuestion {
   ref: string;
   type: string;
+  stem_md: string;
   answer_key: ExactKey;
 }
 
@@ -38,7 +42,7 @@ function exactKeys(): Keyed[] {
         .filter((q) => q.type === 'exact')
         .map((q) => ({
           where: `${file} ${q.ref}`,
-          key: q.answer_key,
+          key: { ...q.answer_key, stem_md: q.stem_md },
           right: [...q.answer_key.accepted, ...(checks[q.ref]?.right ?? [])],
           wrong: checks[q.ref]?.wrong ?? [],
         }));
@@ -46,8 +50,9 @@ function exactKeys(): Keyed[] {
 }
 
 const KEYS = exactKeys();
-const verdict = (key: ExactKey, text: string) => mark({ type: 'exact', marks: 1 }, key, { text });
-const isRight = (key: ExactKey, text: string) => verdict(key, text).isCorrect;
+const verdict = ({ stem_md, ...key }: AskedKey, text: string) =>
+  mark({ type: 'exact', marks: 1, stem_md }, key, { text });
+const isRight = (key: AskedKey, text: string) => verdict(key, text).isCorrect;
 /** The forms a name may stand before: not an equation, an inequality or a point with its label. */
 const NAMED_ALREADY = /[=<>≤≥⩽⩾]|\\[lg]eq?(?![a-z])|^\p{L}[\p{L} '’′]*[(:]/u;
 const nameable = (texts: string[]) => texts.filter((t) => !NAMED_ALREADY.test(t));

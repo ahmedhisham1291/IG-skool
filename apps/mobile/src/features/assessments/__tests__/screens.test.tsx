@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { ScrollView } from 'react-native';
 import { strings } from '@/strings';
 import { EMPTY_EXAM } from '../model/exam';
 import { ExamSubmitView } from '../screens/ExamScreen';
@@ -60,6 +61,20 @@ describe('QuizView', () => {
     await render(<QuizView {...props} />);
     await fireEvent.press(screen.getByRole('button', { name: words.quiz.finish }));
     expect(props.onFinish).toHaveBeenCalled();
+  });
+
+  it('brings the answer into view with each key, and starts the next question at its top', async () => {
+    const toEnd = jest.spyOn(ScrollView.prototype, 'scrollToEnd').mockImplementation(() => {});
+    const to = jest.spyOn(ScrollView.prototype, 'scrollTo').mockImplementation(() => {});
+    const props = quiz({ question: keypadQuestion! });
+    const { rerender } = await render(<QuizView {...props} />);
+    expect(toEnd).not.toHaveBeenCalled();
+    await rerender(<QuizView {...props} draft={{ text: '7' }} />);
+    await rerender(<QuizView {...props} draft={{ text: '7', caret: 0 }} />);
+    expect(toEnd).toHaveBeenCalledTimes(2);
+    await rerender(<QuizView {...props} question={first} draft={undefined} />);
+    expect(to).toHaveBeenCalledWith({ y: 0, animated: false });
+    expect(toEnd).toHaveBeenCalledTimes(2);
   });
 
   it('answers numeric questions on the keypad', async () => {

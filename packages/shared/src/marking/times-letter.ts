@@ -6,6 +6,8 @@
 //   with no letter inside it, such as `(2)` or `(2^2)`;
 // - on the right: a number, or a bracket group with no letter inside it, such as `(5)`.
 // Everywhere else `x` stays a variable: `2x`, `x^2`, `3x+1`, `2x(x+1)`, `(x+1)x(x-1)`.
+// Where the key has no letter x (docs/adr/0145), x is no variable at all, and one between any two
+// factors is multiplication: `Pi x r^2`, `r x r x 3.14`.
 
 export interface TimesToken {
   t: string;
@@ -55,8 +57,28 @@ function isTimesSign(tokens: readonly TimesToken[], i: number, numeric: boolean[
   return leftOk && rightOk;
 }
 
-/** Replaces every `x` that stands between two numeric factors by a `*` operator. */
-export function readTimesLetters<T extends TimesToken>(tokens: T[], times: T): T[] {
+/** True when the letter at `i` is an `x` with the end of a factor before it and a start after it. */
+function isBetweenFactors(tokens: readonly TimesToken[], i: number): boolean {
+  const tok = tokens[i];
+  if (tok?.t !== 'sym' || (tok.v !== 'x' && tok.v !== 'X')) return false;
+  const [left, right] = [tokens[i - 1], tokens[i + 1]];
+  if (!left || !right) return false;
+  return (
+    (left.t === 'num' || left.t === 'sym' || left.v === CLOSE) &&
+    (right.t !== 'op' || right.v === OPEN)
+  );
+}
+
+/**
+ * Replaces every `x` that stands between two numeric factors by a `*` operator; between any two
+ * factors when `anyFactor` says that x is not a variable.
+ */
+export function readTimesLetters<T extends TimesToken>(
+  tokens: T[],
+  times: T,
+  anyFactor = false,
+): T[] {
+  if (anyFactor) return tokens.map((tok, i) => (isBetweenFactors(tokens, i) ? times : tok));
   const numeric = numericGroups(tokens);
   return tokens.map((tok, i) => (isTimesSign(tokens, i, numeric) ? times : tok));
 }

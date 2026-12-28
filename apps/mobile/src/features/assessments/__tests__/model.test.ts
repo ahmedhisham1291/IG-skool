@@ -11,10 +11,11 @@ import {
 } from '../model/clock';
 import {
   answerToLatex,
-  applyKey,
+  pressKey,
   finalAnswer,
   openBrackets,
   type KeypadKey,
+  type TypedAnswer,
 } from '../model/keypad';
 import {
   EMPTY_EXAM,
@@ -91,7 +92,44 @@ describe('the exam clock', () => {
   });
 });
 
+describe('the caret of the keypad', () => {
+  const left: KeypadKey = { kind: 'move', by: 'left' };
+  const right: KeypadKey = { kind: 'move', by: 'right' };
+  const press = (text: string, ...keys: KeypadKey[]) =>
+    keys.reduce<TypedAnswer>((answer, key) => pressKey(answer, key), { text });
+
+  it('types, deletes and moves in the middle of an answer', () => {
+    expect(press('10×3', left, { kind: 'insert', text: '7' })).toEqual({ text: '10×73', caret: 4 });
+    expect(press('10×3', left, left, { kind: 'delete' })).toEqual({ text: '1×3', caret: 1 });
+    expect(press('12', left, right)).toEqual({ text: '12' });
+    expect(press('12', left, left, left, { kind: 'delete' })).toEqual({ text: '12', caret: 0 });
+    expect(press('12', right)).toEqual({ text: '12' });
+  });
+
+  it('steps over a root, a power and a square as one piece', () => {
+    expect(press('√(5', left, left)).toEqual({ text: '√(5', caret: 0 });
+    expect(press('r^(2)', left)).toEqual({ text: 'r^(2)', caret: 1 });
+    expect(press('r^(2)', left, right)).toEqual({ text: 'r^(2)' });
+    expect(press('r^(2)', { kind: 'delete' })).toEqual({ text: 'r' });
+  });
+
+  it('is drawn where the next key types, without breaking the maths', () => {
+    const at = (text: string, caret: number) => answerToLatex(text, '|', caret);
+    expect(at('10×3', 4)).toBe('10\\times 3|');
+    expect(at('10×3', 1)).toBe('1|0\\times 3');
+    expect(at('3/4', 1)).toBe('\\frac{3|}{4}');
+    expect(at('3/4', 2)).toBe('\\frac{3}{|4}');
+    expect(at('3/', 2)).toBe('\\frac{3}{|}');
+    expect(at('x^(2)', 1)).toBe('x|^{2}');
+    expect(at('√(5)', 2)).toBe('\\sqrt{|5}');
+    expect(at('', 0)).toBe('|');
+    for (const text of ['(x+1)/2', '2^(3)×√(5', "A'(4,-6)", '1.5x≥-4', '-3/(4+x)', 'x^2√5'])
+      for (let i = 0; i <= text.length; i++) expect(at(text, i).split('|')).toHaveLength(2);
+  });
+});
+
 describe('the maths keypad', () => {
+  const applyKey = (text: string, key: KeypadKey) => pressKey({ text }, key).text;
   const type = (keys: KeypadKey[]) => keys.reduce(applyKey, '');
   const ins = (text: string): KeypadKey => ({ kind: 'insert', text });
 
@@ -170,6 +208,9 @@ describe('the exam state', () => {
     expect(saved).not.toBeNull();
     if (!saved) return;
     expect(reduce(EMPTY_EXAM, { type: 'restore', saved })).toEqual({ ...s, index: 2 });
+    // The caret is not saved: the shape on the phone stays the one every version reads.
+    const moved = { ...s, answers: { q: { text: '12', caret: 1 } } };
+    expect(readSaved(JSON.stringify(toSaved(moved)))?.answers).toEqual({ q: { text: '12' } });
     expect(readSaved('{"v":2}')).toBeNull();
     expect(readSaved('not json')).toBeNull();
     expect(readSaved(null)).toBeNull();

@@ -29,7 +29,8 @@
       "type": "exact",
       "stem_md": "Simplify $5^3 \\times 5^4$. Give your answer as a single power of $5$.",
       "answer_key": {
-        "accepted": ["5^7"]
+        "accepted": ["5^7"],
+        "form": "power"
       },
       "solution_md": "The bases are the same, so add the indices: $3 + 4 = 7$. $5^3 \\times 5^4 = 5^7$.",
       "marks": 1,
@@ -83,7 +84,8 @@
       "type": "exact",
       "stem_md": "Simplify $(y^4)^3$.",
       "answer_key": {
-        "accepted": ["y^12", "y^{12}"]
+        "accepted": ["y^12", "y^{12}"],
+        "form": "simplest"
       },
       "solution_md": "Three lots of $y^4$: $y^4 \\times y^4 \\times y^4 = y^{4+4+4}$.\n\nMultiply the indices: $4 \\times 3 = 12$, so $y^{12}$. $y^7$ adds the indices instead.",
       "marks": 1,
@@ -95,7 +97,8 @@
       "type": "exact",
       "stem_md": "Simplify $4^6 \\times 4^5$. Give your answer as a single power of $4$.",
       "answer_key": {
-        "accepted": ["4^11"]
+        "accepted": ["4^11"],
+        "form": "power"
       },
       "solution_md": "The bases are the same, so add the indices: $6 + 5 = 11$.\n\n$4^6 \\times 4^5 =$ **$4^{11}$**.",
       "marks": 1,
@@ -107,7 +110,8 @@
       "type": "exact",
       "stem_md": "Write $(7^3)^4$ as a single power of $7$.",
       "answer_key": {
-        "accepted": ["7^12", "7^{12}"]
+        "accepted": ["7^12", "7^{12}"],
+        "form": "power"
       },
       "solution_md": "$(7^3)^4$ is four lots of $7^3$ multiplied together: $7^3 \\times 7^3 \\times 7^3 \\times 7^3$.\n\nThat is $3 + 3 + 3 + 3 = 12$ sevens, so multiply the indices: $3 \\times 4 = 12$.\n\nThe answer is $7^{12}$. $7^7$ comes from adding the indices instead.",
       "marks": 1,

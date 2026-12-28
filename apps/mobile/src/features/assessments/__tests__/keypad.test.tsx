@@ -1,10 +1,10 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { KEYPAD_TEXTS } from '@ig-skool/shared';
+import { KEYPAD_TEXTS, mark } from '@ig-skool/shared';
 import { StyleSheet } from 'react-native';
 import { strings } from '@/strings';
 import { layout } from '@/ui';
 import { KEY_PAGES, MathKeypad, type KeyDef } from '../components/MathKeypad';
-import { answerToLatex, applyKey, type KeypadKey } from '../model/keypad';
+import { answerToLatex, pressKey, type KeypadKey, type TypedAnswer } from '../model/keypad';
 
 let mockWindow = { width: 390, height: 844, scale: 2, fontScale: 1 };
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
@@ -17,9 +17,9 @@ const all = (Object.values(KEY_PAGES) as KeyDef[][][]).flat(2);
 
 /** What a key types into an empty answer, or nothing for delete, page and keyboard keys. */
 function typed(def: KeyDef): string | null {
-  if (!def.key || def.key.kind === 'delete') return null;
+  if (!def.key || def.key.kind === 'delete' || def.key.kind === 'move') return null;
   if (def.key.kind === 'close') return ')';
-  return applyKey('', def.key);
+  return pressKey({ text: '' }, def.key).text;
 }
 
 describe('the keypad pages (W180)', () => {
@@ -28,15 +28,43 @@ describe('the keypad pages (W180)', () => {
     expect([...texts].sort()).toEqual([...KEYPAD_TEXTS].sort());
   });
 
-  it('are six keys wide and four rows tall, each with delete or the page key and abc', () => {
+  it('are six keys wide and five rows tall, each with delete or the page key and abc', () => {
     for (const page of Object.values(KEY_PAGES)) {
-      expect(page).toHaveLength(4);
+      expect(page).toHaveLength(5);
       for (const row of page) expect(row).toHaveLength(6);
       const ids = page.flat().map((d) => d.id);
       expect(ids).toEqual(expect.arrayContaining(['delete', 'keyboard']));
       expect(ids.some((id) => id.startsWith('page-'))).toBe(true);
       expect(new Set(ids).size).toBe(ids.length);
     }
+  });
+
+  it('shows times, divide and / on the first page, and the letters of formulas on the second', () => {
+    const page = (name: 'numbers' | 'signs') => KEY_PAGES[name].flat().map(typed);
+    for (const sign of ['+', '-', '×', '÷', '/', '(', ')', '.', ',', '=', '±', 'π', '√(', '^(2)'])
+      expect(page('numbers')).toContain(sign);
+    for (const sign of ['x', 'y', 'n', 'r', 'd', 'a', 'b', 'h', 'l', 'w', '%', '°', ' ', "'"])
+      expect(page('signs')).toContain(sign);
+  });
+
+  it('types the owner’s answers with the keys', async () => {
+    let answer: TypedAnswer = { text: '' };
+    const onKey = (key: KeypadKey) => (answer = pressKey(answer, key));
+    await render(<MathKeypad onKey={onKey} onKeyboard={jest.fn()} />);
+    for (const id of ['1', '0', 'ins-×', '1', '0', 'ins-×', '3', 'point', '1', '4'])
+      await fireEvent.press(screen.getByTestId(`key-${id}`));
+    expect(answer.text).toBe('10×10×3.14');
+    expect(mark({ type: 'numeric', marks: 1 }, { value: 314 }, answer).isCorrect).toBe(true);
+
+    answer = { text: '' };
+    await fireEvent.press(screen.getByTestId('key-pi'));
+    await fireEvent.press(screen.getByTestId('key-ins-×'));
+    await fireEvent.press(screen.getByTestId('key-page-signs'));
+    await fireEvent.press(screen.getByTestId('key-ins-r'));
+    await fireEvent.press(screen.getByTestId('key-page-numbers'));
+    await fireEvent.press(screen.getByTestId('key-squared'));
+    expect(answer.text).toBe('π×r^(2)');
+    expect(mark({ type: 'exact', marks: 1 }, { accepted: ['pir^2'] }, answer).isCorrect).toBe(true);
   });
 
   it('gives every key a spoken name', () => {
@@ -51,7 +79,11 @@ describe('the keypad pages (W180)', () => {
     await fireEvent.press(screen.getByRole('button', { name: keys.greaterOrEqual }));
     await fireEvent.press(screen.getByRole('button', { name: keys.numbers }));
     await fireEvent.press(screen.getByTestId('key-5'));
-    expect(onKey.mock.calls.map(([key]) => applyKey('', key))).toEqual(['±', '≥', '5']);
+    expect(onKey.mock.calls.map(([key]) => pressKey({ text: '' }, key).text)).toEqual([
+      '±',
+      '≥',
+      '5',
+    ]);
   });
 
   it('previews the new signs as maths', () => {
@@ -96,7 +128,7 @@ describe('keypad on a narrow window (docs/adr/0081)', () => {
   async function keypadAt(window: number, initialPage: 'numbers' | 'signs') {
     mockWindow = { ...mockWindow, width: window };
     await render(<MathKeypad onKey={jest.fn()} onKeyboard={jest.fn()} initialPage={initialPage} />);
-    const first = initialPage === 'numbers' ? 'key-7' : 'key-ins-<';
+    const first = initialPage === 'numbers' ? 'key-7' : 'key-ins-x';
     const row = screen.getByTestId(first).parent;
     const pad = row?.parent;
     const bleed = 0 - Number(StyleSheet.flatten(pad?.props.style)?.marginHorizontal ?? 0);

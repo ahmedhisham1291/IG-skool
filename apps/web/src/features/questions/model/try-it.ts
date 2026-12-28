@@ -14,6 +14,10 @@ export function tryAnswer(values: QuestionFormValues, answer: string): TryItResu
   const given = q.type === 'mcq' ? (answer ? { choice: answer } : null) : { text: answer };
   return {
     ok: true,
-    result: mark({ type: q.type, marks: q.marks, options: q.options }, q.answer_key, given),
+    result: mark(
+      { type: q.type, marks: q.marks, options: q.options, stem_md: q.stem_md },
+      q.answer_key,
+      given,
+    ),
   };
 }

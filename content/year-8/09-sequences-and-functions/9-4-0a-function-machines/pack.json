@@ -95,7 +95,8 @@
       "type": "exact",
       "stem_md": "A table of values has the inputs $1$, $2$, $3$, $4$ and the outputs $7$, $10$, $13$, $16$. Find the function. Write it in the form $y = \\ldots$",
       "answer_key": {
-        "accepted": ["y = 3x + 4", "3x + 4"]
+        "accepted": ["y = 3x + 4", "3x + 4"],
+        "form": "formula"
       },
       "solution_md": "The outputs go up by $3$ each time the input goes up by $1$, so start with $3x$. The values of $3x$ are $3$, $6$, $9$, $12$, and each output is $4$ more. So **$y = 3x + 4$**.\n\nCheck: $3 \\times 4 + 4 = 16$. $y = 3x + 7$ uses the first output as the number to add; it gives $10$ for the input $1$.",
       "marks": 2,
@@ -179,7 +180,8 @@
       "type": "exact",
       "stem_md": "A table of values has the inputs $1$, $2$, $3$, $4$ and the outputs $0$, $6$, $12$, $18$. Find the function. Write it in the form $y = \\ldots$",
       "answer_key": {
-        "accepted": ["y = 6x - 6", "6x - 6", "y = 6(x - 1)", "6(x - 1)"]
+        "accepted": ["y = 6x - 6", "6x - 6", "y = 6(x - 1)", "6(x - 1)"],
+        "form": "formula"
       },
       "solution_md": "The outputs go up by $6$, so start with $6x$: $6$, $12$, $18$, $24$. Each output is $6$ less, so **$y = 6x - 6$**, which can also be written $y = 6(x - 1)$.\n\nCheck: $6 \\times 4 - 6 = 18$. $y = 6x$ forgets to compare with the multiples.",
       "marks": 2,
@@ -204,7 +206,8 @@
       "type": "exact",
       "stem_md": "A one-step function has this table of values. Inputs: $-2$, $0$, $2.5$, $4$. Outputs: $-8$, $0$, $10$, $16$. Write the function in the form $y = \\ldots$",
       "answer_key": {
-        "accepted": ["y = 4x", "4x", "y = x × 4", "y = 4 × x"]
+        "accepted": ["y = 4x", "4x", "y = x × 4", "y = 4 × x"],
+        "form": "formula"
       },
       "solution_md": "The input $0$ gives $0$, so the step is not an addition or a subtraction. $2.5 \\times 4 = 10$, $4 \\times 4 = 16$ and $-2 \\times 4 = -8$: every output is $4$ times its input. So **$y = 4x$**.\n\n$y = x + 12$ fits only the input $4$; it gives $12$ for the input $0$, not $0$.",
       "marks": 1,
@@ -312,7 +315,8 @@
       "type": "exact",
       "stem_md": "A table of values has the inputs $1$, $2$, $3$, $4$ and the outputs $1$, $5$, $9$, $13$. Find the function. Write it in the form $y = \\ldots$",
       "answer_key": {
-        "accepted": ["y = 4x - 3", "4x - 3"]
+        "accepted": ["y = 4x - 3", "4x - 3"],
+        "form": "formula"
       },
       "solution_md": "The outputs go up by $4$, so start with $4x$: $4$, $8$, $12$, $16$. Each output is $3$ less, so **$y = 4x - 3$**.\n\nCheck: $4 \\times 3 - 3 = 9$. $y = 4x + 1$ uses the first output as the number to add.",
       "marks": 2,
@@ -324,7 +328,8 @@
       "type": "exact",
       "stem_md": "A table of values has the inputs $2$, $4$, $6$, $8$ and the outputs $7$, $13$, $19$, $25$. Find the function. Write it in the form $y = \\ldots$",
       "answer_key": {
-        "accepted": ["y = 3x + 1", "3x + 1"]
+        "accepted": ["y = 3x + 1", "3x + 1"],
+        "form": "formula"
       },
       "solution_md": "The inputs go up by $2$ and the outputs go up by $6$. So each $1$ on the input adds $6 \\div 2 = 3$: start with $3x$. For $x = 2$, $3x = 6$ and the output is $7$, so add $1$: **$y = 3x + 1$**.\n\nCheck: $3 \\times 8 + 1 = 25$. Using $6$ as the multiplier forgets that the inputs jump by $2$: $y = 6x - 5$ gives $43$ for the input $8$.",
       "marks": 2,
@@ -345,7 +350,8 @@
           "y = (1/2)x + 7",
           "(1/2)x + 7",
           "y = (x/2) + 7"
-        ]
+        ],
+        "form": "formula"
       },
       "solution_md": "The multiplier is the rise in the outputs divided by the rise in the inputs: $3 \\div 6 = \\frac{1}{2}$. Then $\\frac{1}{2} \\times 4 = 2$, and $9 - 2 = 7$. So **$y = \\frac{x}{2} + 7$**.\n\nCheck: $x = 10$ gives $5 + 7 = 12$, which is $3$ more than $9$. $y = 2x + 1$ divides the wrong way round: it rises by $12$, not $3$.",
       "marks": 3,

@@ -83,7 +83,8 @@
       "type": "numeric",
       "stem_md": "Find the HCF of $2^3 \\times 3 \\times 5^2$ and $2^2 \\times 3^2 \\times 5$. Give your answer as an ordinary number.",
       "answer_key": {
-        "value": 60
+        "value": 60,
+        "form": "number"
       },
       "solution_md": "Take each prime the **smaller** number of times. $2$ appears three times and twice: take two $2$s. $3$ appears once and twice: take one $3$. $5$ appears twice and once: take one $5$.\n\nHCF $= 2^2 \\times 3 \\times 5 = 4 \\times 3 \\times 5 =$ **$60$**.",
       "marks": 2,

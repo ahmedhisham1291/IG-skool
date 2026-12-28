@@ -1,10 +1,11 @@
-// The maths keypad (W180): two pages of six columns. Numbers holds digits, fraction, power, root,
-// brackets, plus, minus, plus-or-minus, comma and pi; signs holds the inequality signs, equals,
-// x, y and n, ratio, percent, degrees, times and divide. The abc key opens the system keyboard for
-// any other letter or a unit. Together the keys type `KEYPAD_TEXTS` of the shared package, which
-// the content check uses to prove that every answer under content/ can be typed. On a narrow
-// window the keys move closer and reach nearer the edges so that all six still fit (docs/adr/0081).
-import { Delete } from 'lucide-react-native';
+// The maths keypad (docs/adr/0145): two pages of six columns and five rows. Numbers holds digits,
+// every operation and what a sum needs, with × ÷ and / in sight; letters holds the letters of the
+// books' formulas and the other signs. The arrows move the caret. The abc key opens the system
+// keyboard for any other letter or a unit. Together the keys type `KEYPAD_TEXTS` of the shared
+// package, which the content check uses to prove that every answer under content/ can be typed. On
+// a narrow window the keys move closer and reach nearer the edges so that all six still fit
+// (docs/adr/0081).
+import { ArrowLeft, ArrowRight, Delete } from 'lucide-react-native';
 import type { LucideIcon } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
@@ -60,60 +61,68 @@ const minus: KeyDef = {
 };
 const plusMinus = { ...insert('±', k.plusMinus), id: 'plus-minus' };
 const comma = insert(',', k.comma);
+const equals = insert('=', k.equals);
+const left: KeyDef = {
+  id: 'left',
+  icon: ArrowLeft,
+  a11y: k.left,
+  key: { kind: 'move', by: 'left' },
+};
+const right: KeyDef = {
+  id: 'right',
+  icon: ArrowRight,
+  a11y: k.right,
+  key: { kind: 'move', by: 'right' },
+};
 const point: KeyDef = { ...insert('.', k.point), id: 'point', tone: 'digit' };
 
 export const KEY_PAGES: Record<KeypadPage, KeyDef[][]> = {
   numbers: [
-    [
-      digit('7'),
-      digit('8'),
-      digit('9'),
-      { id: 'fraction', label: 'a/b', a11y: k.fraction, key: { kind: 'fraction' } },
-      { id: 'power', label: 'xⁿ', a11y: k.power, key: { kind: 'power' } },
-      del,
-    ],
+    [digit('7'), digit('8'), digit('9'), insert('×', k.times), insert('÷', k.divide), del],
     [
       digit('4'),
       digit('5'),
       digit('6'),
-      { id: 'root', label: '√', a11y: k.root, key: { kind: 'root' } },
-      open,
-      close,
+      plus,
+      minus,
+      { id: 'fraction', label: '/', a11y: k.fraction, key: { kind: 'fraction' } },
     ],
-    [digit('1'), digit('2'), digit('3'), plus, minus, plusMinus],
+    [digit('1'), digit('2'), digit('3'), open, close, plusMinus],
     [
       digit('0'),
       point,
       comma,
+      equals,
       { id: 'pi', label: 'π', a11y: k.pi, key: { kind: 'insert', text: 'π' } },
-      { id: 'page-signs', label: '=<', a11y: k.symbols, page: 'signs' },
+      { id: 'root', label: '√', a11y: k.root, key: { kind: 'root' } },
+    ],
+    [
+      { ...insert('x²', k.squared, '^(2)'), id: 'squared' },
+      { id: 'power', label: 'xⁿ', a11y: k.power, key: { kind: 'power' } },
+      left,
+      right,
+      { id: 'page-signs', label: 'xy<', a11y: k.symbols, page: 'signs' },
       letters,
     ],
   ],
   signs: [
+    [insert('x'), insert('y'), insert('n'), insert('r'), insert('d'), del],
+    [insert('a'), insert('b'), insert('h'), insert('l'), insert('w'), equals],
     [
       insert('<', k.less),
       insert('>', k.greater),
       insert('≤', k.lessOrEqual),
       insert('≥', k.greaterOrEqual),
-      insert('=', k.equals),
-      del,
-    ],
-    [
-      insert('x'),
-      insert('y'),
-      insert('n'),
       insert(':', k.colon),
-      insert('%', k.percent),
-      insert('°', k.degree),
+      { ...insert('′', k.prime, "'"), id: 'prime' },
     ],
-    [insert('×', k.times), insert('÷', k.divide), open, close, plus, minus],
+    [insert('%', k.percent), insert('°', k.degree), open, close, plus, minus],
     [
       { id: 'page-numbers', label: '123', a11y: k.numbers, page: 'numbers' },
       insert('␣', k.space, ' '),
+      left,
+      right,
       comma,
-      point,
-      plusMinus,
       letters,
     ],
   ],

@@ -107,7 +107,8 @@
       "type": "exact",
       "stem_md": "Find the $n$th term of $9$, $11$, $13$, $15$, ... Write it in its simplest form, such as $5n + 1$.",
       "answer_key": {
-        "accepted": ["2n + 7", "term = 2n + 7", "T = 2n + 7", "nth term = 2n + 7"]
+        "accepted": ["2n + 7", "term = 2n + 7", "T = 2n + 7", "nth term = 2n + 7"],
+        "form": "simplest"
       },
       "solution_md": "The difference is $2$, so compare with $2n$: $2$, $4$, $6$, $8$. Each term is $7$ more ($9 - 2 = 7$), so the $n$th term is $2n + 7$. Check: $2 \\times 4 + 7 = 15$. $2n + 9$ uses the first term as the adjustment.",
       "marks": 1,
@@ -157,7 +158,8 @@
       "type": "exact",
       "stem_md": "Find the $n$th term of $10$, $13$, $16$, $19$, ... Write it in its simplest form, such as $5n + 1$.",
       "answer_key": {
-        "accepted": ["3n + 7", "term = 3n + 7", "T = 3n + 7", "nth term = 3n + 7"]
+        "accepted": ["3n + 7", "term = 3n + 7", "T = 3n + 7", "nth term = 3n + 7"],
+        "form": "simplest"
       },
       "solution_md": "The difference is $3$, so compare with $3n$: $3$, $6$, $9$, $12$. Each term is $7$ more ($10 - 3 = 7$), so the $n$th term is $3n + 7$. Check: $3 \\times 4 + 7 = 19$. $3n + 10$ uses the first term as the adjustment.",
       "marks": 1,
@@ -321,7 +323,8 @@
       "type": "exact",
       "stem_md": "Find the $n$th term of $7$, $15$, $23$, $31$, ... Write it in its simplest form, such as $5n + 1$.",
       "answer_key": {
-        "accepted": ["8n - 1", "term = 8n - 1", "T = 8n - 1", "nth term = 8n - 1"]
+        "accepted": ["8n - 1", "term = 8n - 1", "T = 8n - 1", "nth term = 8n - 1"],
+        "form": "simplest"
       },
       "solution_md": "The difference is $8$, so compare with $8n$: $8$, $16$, $24$, $32$. Each term is $1$ less ($7 - 8 = -1$), so the $n$th term is $8n - 1$. Check: $8 \\times 4 - 1 = 31$. $8n + 7$ uses the first term as the adjustment.",
       "marks": 2,

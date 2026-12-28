@@ -230,7 +230,8 @@
       "type": "exact",
       "stem_md": "$O$ is the point $(0, 0)$ and the first point is $(4, 3)$. More points continue along the same straight line, equally spaced, so that the second point is $(8, 6)$ and the third point is $(12, 9)$. Write an expression for the coordinates of the $n$th point.",
       "answer_key": {
-        "accepted": ["(4n,3n)", "4n,3n"]
+        "accepted": ["(4n,3n)", "4n,3n"],
+        "form": "formula"
       },
       "solution_md": "The $n$th point is $n$ steps from $O$. Each step is $4$ across and $3$ up.\n\nSo the $x$-coordinate is $n \\times 4$ and the $y$-coordinate is $n \\times 3$: **$(4n, 3n)$**. Check with $n = 3$: $(12, 9)$. Adding $n$, as in $(n + 4, n + 3)$, fails this check.",
       "marks": 2,
@@ -249,7 +250,8 @@
       "type": "exact",
       "stem_md": "$O$ is the point $(0, 0)$ and the first point is $(2, 5)$. More points continue along the same straight line, equally spaced, so that the second point is $(4, 10)$ and the third point is $(6, 15)$. Write an expression for the coordinates of the $n$th point.",
       "answer_key": {
-        "accepted": ["(2n,5n)", "2n,5n"]
+        "accepted": ["(2n,5n)", "2n,5n"],
+        "form": "formula"
       },
       "solution_md": "The $n$th point is $n$ steps from $O$. Each step is $2$ across and $5$ up.\n\nSo the $x$-coordinate is $n \\times 2$ and the $y$-coordinate is $n \\times 5$: **$(2n, 5n)$**. Check with $n = 3$: $(6, 15)$. Adding $n$, as in $(n + 2, n + 5)$, fails this check.",
       "marks": 2,
@@ -268,7 +270,8 @@
       "type": "exact",
       "stem_md": "$O$ is the point $(0, 0)$ and the first point is $(7, 2)$. More points continue along the same straight line, equally spaced, so that the second point is $(14, 4)$ and the third point is $(21, 6)$. Write an expression for the coordinates of the $n$th point.",
       "answer_key": {
-        "accepted": ["(7n,2n)", "7n,2n"]
+        "accepted": ["(7n,2n)", "7n,2n"],
+        "form": "formula"
       },
       "solution_md": "The $n$th point is $n$ steps from $O$. Each step is $7$ across and $2$ up.\n\nSo the $x$-coordinate is $n \\times 7$ and the $y$-coordinate is $n \\times 2$: **$(7n, 2n)$**. Check with $n = 3$: $(21, 6)$. Adding $n$, as in $(n + 7, n + 2)$, fails this check.",
       "marks": 2,
@@ -539,7 +542,8 @@
       "type": "exact",
       "stem_md": "The point $C$ lies two fifths of the way along the line segment $AB$. Write the ratio of the lengths $AC : AB$ in its simplest form.",
       "answer_key": {
-        "accepted": ["2:5"]
+        "accepted": ["2:5"],
+        "form": "ratio"
       },
       "solution_md": "Cut $AB$ into $5$ equal parts. $AC$ is $2$ of them and $CB$ is the other $3$.\n\nSo $AC : AB$ is **$2 : 5$**. $2 : 3$ compares $AC$ with $CB$, the other part, not with the whole.",
       "marks": 1,
@@ -551,7 +555,8 @@
       "type": "exact",
       "stem_md": "The point $C$ lies one sixth of the way along the line segment $AB$. Write the ratio of the lengths $AC : CB$ in its simplest form.",
       "answer_key": {
-        "accepted": ["1:5"]
+        "accepted": ["1:5"],
+        "form": "ratio"
       },
       "solution_md": "Cut $AB$ into $6$ equal parts. $AC$ is $1$ of them and $CB$ is the other $5$.\n\nSo $AC : CB$ is **$1 : 5$**. $1 : 6$ compares $AC$ with the whole of $AB$.",
       "marks": 1,
@@ -563,7 +568,8 @@
       "type": "exact",
       "stem_md": "The point $C$ lies two thirds of the way along the line segment $AB$. Write the ratio of the lengths $AC : CB$ in its simplest form.",
       "answer_key": {
-        "accepted": ["2:1"]
+        "accepted": ["2:1"],
+        "form": "ratio"
       },
       "solution_md": "Cut $AB$ into $3$ equal parts. $AC$ is $2$ of them and $CB$ is the other $1$.\n\nSo $AC : CB$ is **$2 : 1$**. $2 : 3$ compares $AC$ with the whole of $AB$.",
       "marks": 1,
@@ -665,7 +671,8 @@
       "type": "exact",
       "stem_md": "A kite has vertices $A(1, 1)$, $B(3, 5)$, $C(9, 9)$ and $D(5, 3)$. Draw it on squared paper with its diagonals. They cross at $E$, the midpoint of $BD$. What fraction of the way along $AC$ is $E$? Give your answer in its simplest form.",
       "answer_key": {
-        "accepted": ["3/8"]
+        "accepted": ["3/8"],
+        "form": "fraction"
       },
       "solution_md": "$E$ is the midpoint of $BD$, so $E$ is $(4, 4)$.\n\nAlong $AC$ the difference in $x$-coordinates is $9 - 1 = 8$. From $A$ to $E$ it is $4 - 1 = 3$.\n\nSo $E$ is $\\frac{3}{8}$ of the way: **$\\frac{3}{8}$**. The diagonals of a kite cross at the midpoint of one diagonal only, so the answer is not $\\frac{1}{2}$.",
       "marks": 2,
@@ -677,7 +684,8 @@
       "type": "exact",
       "stem_md": "A kite has vertices $A(1, 4)$, $B(4, 7)$, $C(11, 4)$ and $D(4, 1)$. Draw it on squared paper with its diagonals. They cross at $E$, the midpoint of $BD$. What fraction of the way along $AC$ is $E$? Give your answer in its simplest form.",
       "answer_key": {
-        "accepted": ["3/10"]
+        "accepted": ["3/10"],
+        "form": "fraction"
       },
       "solution_md": "$E$ is the midpoint of $BD$, so $E$ is $(4, 4)$.\n\nAlong $AC$ the difference in $x$-coordinates is $11 - 1 = 10$. From $A$ to $E$ it is $4 - 1 = 3$.\n\nSo $E$ is $\\frac{3}{10}$ of the way: **$\\frac{3}{10}$**. The diagonals of a kite cross at the midpoint of one diagonal only, so the answer is not $\\frac{1}{2}$.",
       "marks": 2,
@@ -689,7 +697,8 @@
       "type": "exact",
       "stem_md": "A kite has vertices $A(5, 1)$, $B(2, 10)$, $C(5, 13)$ and $D(8, 10)$. Draw it on squared paper with its diagonals. They cross at $E$, the midpoint of $BD$. What fraction of the way along $AC$ is $E$? Give your answer in its simplest form.",
       "answer_key": {
-        "accepted": ["3/4"]
+        "accepted": ["3/4"],
+        "form": "fraction"
       },
       "solution_md": "$E$ is the midpoint of $BD$, so $E$ is $(5, 10)$.\n\nAlong $AC$ the difference in $y$-coordinates is $13 - 1 = 12$. From $A$ to $E$ it is $10 - 1 = 9$.\n\nSo $E$ is $\\frac{9}{12}$ of the way: **$\\frac{3}{4}$**. The diagonals of a kite cross at the midpoint of one diagonal only, so the answer is not $\\frac{1}{2}$.",
       "marks": 2,

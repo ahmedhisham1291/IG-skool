@@ -203,7 +203,8 @@
       "stem_md": "A square-based pyramid has base side $x$ cm. Each triangular face has a perpendicular height of $5x$ cm. Write its surface area in terms of $x$, in its simplest form.",
       "answer_key": {
         "accepted": ["11x^2"],
-        "units": ["cm^2"]
+        "units": ["cm^2"],
+        "form": "simplest"
       },
       "solution_md": "Base: $x \\times x = x^2$. One face: $\\frac{1}{2} \\times x \\times 5x = 2.5x^2$. Four faces: $4 \\times 2.5x^2 = 10x^2$.\n\n$x^2 + 10x^2 = 11x^2$, so the surface area is **$11x^2$** cm$^2$.",
       "marks": 2,
@@ -547,7 +548,8 @@
       "stem_md": "A square-based pyramid has base side $x$ cm. Each triangular face has a perpendicular height of $6x$ cm. Write its surface area in terms of $x$, in its simplest form.",
       "answer_key": {
         "accepted": ["13x^2"],
-        "units": ["cm^2"]
+        "units": ["cm^2"],
+        "form": "simplest"
       },
       "solution_md": "Base: $x \\times x = x^2$. One face: $\\frac{1}{2} \\times x \\times 6x = 3x^2$. Four faces: $4 \\times 3x^2 = 12x^2$.\n\n$x^2 + 12x^2 = 13x^2$, so the surface area is **$13x^2$** cm$^2$.",
       "marks": 2,
@@ -560,7 +562,8 @@
       "stem_md": "A square-based pyramid has base side $x$ cm. Each triangular face has a perpendicular height of $4x$ cm. Write its surface area in terms of $x$, in its simplest form.",
       "answer_key": {
         "accepted": ["9x^2"],
-        "units": ["cm^2"]
+        "units": ["cm^2"],
+        "form": "simplest"
       },
       "solution_md": "Base: $x^2$. Each face: $\\frac{1}{2} \\times x \\times 4x = 2x^2$. Four faces: $8x^2$.\n\nTotal: $x^2 + 8x^2 = 9x^2$ cm$^2$, so **$9x^2$**. Forgetting the half gives $17x^2$.",
       "marks": 2,
@@ -690,7 +693,7 @@
       "type": "numeric",
       "stem_md": "The base of a pyramid is an equilateral triangle with side $4$ cm and perpendicular height $3.5$ cm. Its three sloping faces are isosceles triangles with base $4$ cm and perpendicular height $9$ cm. Work out its surface area, in cm$^2$.",
       "answer_key": {
-        "value": 61.0,
+        "value": 61,
         "units": ["cm^2"],
         "allow_fraction": true
       },

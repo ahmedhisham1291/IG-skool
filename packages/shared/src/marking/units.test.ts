@@ -184,3 +184,60 @@ describe('exact answers with unit spellings', () => {
     expect(mark(exact, key, { text: '50π cm' }).isCorrect).toBe(false);
   });
 });
+
+describe('capital letters that name another unit', () => {
+  const marks = (unit: string, text: string) =>
+    mark({ type: 'numeric', marks: 1 }, { value: 5, units: [unit] }, { text }).isCorrect;
+
+  it.each([
+    ['Mm', 'mm'],
+    ['Mg', 'mg'],
+    ['Ml', 'ml'],
+    ['Mm^2', 'mm^2'],
+    ['MB', 'Mb'],
+    ['GB', 'Gb'],
+    ['TB', 'Tb'],
+    ['kB', 'Kb'],
+    ['Gm', 'm'],
+    ['Tg', 'g'],
+    ['µm', 'mm'],
+    ['Mm/s', 'mm/s'],
+  ])('%s and %s are different units, both ways', (a, b) => {
+    expect(marks(a, `5 ${a}`)).toBe(true);
+    expect(marks(b, `5 ${b}`)).toBe(true);
+    expect(marks(a, `5 ${b}`)).toBe(false);
+    expect(marks(b, `5 ${a}`)).toBe(false);
+  });
+
+  it.each([
+    ['Mm', 'megametres'],
+    ['Mg', 'Megagrams'],
+    ['Gm', 'gigametre'],
+    ['µm', 'micrometres'],
+    ['µm', 'μm'],
+    ['nm', 'nanometers'],
+    ['Ml', 'megalitres'],
+    ['ml', 'ML'],
+    ['ML', 'ml'],
+    ['mg', 'MG'],
+    ['GB', 'gigabytes'],
+    ['kB', 'KB'],
+    ['kB', 'kb'],
+    ['MB', 'mb'],
+    ['GB', 'gb'],
+    ['TB', 'tb'],
+    ['m', 'Metres'],
+    ['m', 'M'],
+    ['kg', 'Kg'],
+    ['km', 'KM'],
+    ['cm^2', 'CM^2'],
+    ['cm^2', 'cm2'],
+    ['cm^2', 'Sq cm'],
+    ['mm', 'MM'],
+    ['l', 'L'],
+    ['l', 'Litres'],
+    ['ml', 'mL'],
+  ])('%s is still read as %s', (key, typed) => {
+    expect(marks(key, `5 ${typed}`)).toBe(true);
+  });
+});

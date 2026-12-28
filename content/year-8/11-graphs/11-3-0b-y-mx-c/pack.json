@@ -125,7 +125,8 @@
       "type": "exact",
       "stem_md": "A straight line has gradient $4$ and $y$-intercept $-1$. Write its equation in the form $y = mx + c$.",
       "answer_key": {
-        "accepted": ["y = 4x - 1"]
+        "accepted": ["y = 4x - 1"],
+        "form": "simplest"
       },
       "solution_md": "Put $m = 4$ and $c = -1$ into $y = mx + c$: $y = 4x - 1$. Writing $y = -x + 4$ swaps the gradient and the intercept.",
       "marks": 1,
@@ -137,7 +138,8 @@
       "type": "exact",
       "stem_md": "Find the equation of the straight line through $(0, 3)$ and $(2, 11)$. Write it in the form $y = mx + c$.",
       "answer_key": {
-        "accepted": ["y = 4x + 3"]
+        "accepted": ["y = 4x + 3"],
+        "form": "simplest"
       },
       "solution_md": "The gradient is $\\frac{11 - 3}{2 - 0} = \\frac{8}{2} = 4$. The line passes through $(0, 3)$, so the $y$-intercept gives $c = 3$. The equation is $y = 4x + 3$. Check: $4 \\times 2 + 3 = 11$.",
       "marks": 2,
@@ -186,7 +188,8 @@
       "type": "exact",
       "stem_md": "Find the equation of the straight line through $(-2, 9)$ and $(4, -3)$. Write it in the form $y = mx + c$.",
       "answer_key": {
-        "accepted": ["y = -2x + 5"]
+        "accepted": ["y = -2x + 5"],
+        "form": "simplest"
       },
       "solution_md": "The gradient is $\\frac{-3 - 9}{4 - (-2)} = \\frac{-12}{6} = -2$. Put $(4, -3)$ into $y = -2x + c$: $-3 = -8 + c$, so $c = 5$. The equation is $y = -2x + 5$. Check with $(-2, 9)$: $-2 \\times (-2) + 5 = 9$.",
       "marks": 3,
@@ -240,7 +243,8 @@
       "type": "exact",
       "stem_md": "Write the equation of the line that is parallel to $y = 5x + 2$ and crosses the $y$-axis at $(0, -3)$.",
       "answer_key": {
-        "accepted": ["y = 5x - 3"]
+        "accepted": ["y = 5x - 3"],
+        "form": "formula"
       },
       "solution_md": "Parallel lines have the same gradient, so $m = 5$. The intercept gives $c = -3$. The line is $y = 5x - 3$. The line $y = -3x + 5$ swaps the two numbers.",
       "marks": 1,
@@ -282,7 +286,8 @@
       "type": "exact",
       "stem_md": "A straight line crosses the $y$-axis at $(0, 4)$ and passes through $(3, -2)$. Write its equation in the form $y = mx + c$.",
       "answer_key": {
-        "accepted": ["y = -2x + 4"]
+        "accepted": ["y = -2x + 4"],
+        "form": "simplest"
       },
       "solution_md": "The gradient is $\\frac{-2 - 4}{3 - 0} = \\frac{-6}{3} = -2$. The $y$-intercept gives $c = 4$. The equation is $y = -2x + 4$. Check: $-2 \\times 3 + 4 = -2$.",
       "marks": 2,
@@ -294,7 +299,8 @@
       "type": "exact",
       "stem_md": "Find the equation of the straight line through $(1, 4)$ and $(3, 10)$. Write it in the form $y = mx + c$.",
       "answer_key": {
-        "accepted": ["y = 3x + 1"]
+        "accepted": ["y = 3x + 1"],
+        "form": "simplest"
       },
       "solution_md": "The gradient is $\\frac{10 - 4}{3 - 1} = \\frac{6}{2} = 3$. Put $(1, 4)$ into $y = 3x + c$: $4 = 3 + c$, so $c = 1$. The equation is $y = 3x + 1$. Check with $(3, 10)$: $3 \\times 3 + 1 = 10$. Using $c = 4$ forgets that $(1, 4)$ is not on the $y$-axis.",
       "marks": 3,
