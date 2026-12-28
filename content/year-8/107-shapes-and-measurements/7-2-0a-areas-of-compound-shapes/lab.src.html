@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Areas of compound shapes lab</title>
+    <!-- lab-kit: css -->
+    <style>
+      .scene .lifted {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Compound shapes<small>Learner 9, Chapter 7</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Foil for the robot</h1>
+      <p class="intro">
+        Cut the robot into shapes you know, find the missing length, and mind the holes. Then cover
+        six new parts before the foil tears.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="divide" aria-selected="true">
+          <span class="n">Step 1</span>Divide</button
+        ><button class="tab" role="tab" data-tab="arm" aria-selected="false">
+          <span class="n">Step 2</span>Arm</button
+        ><button class="tab" role="tab" data-tab="hole" aria-selected="false">
+          <span class="n">Step 3</span>Hole</button
+        ><button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice</button
+        ><button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Foil
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <div class="say" id="say" aria-live="polite"></div>
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="The part of the robot"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="act" id="act"></div>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="divide"><h2>Shapes that you know</h2></div>
+          <div data-panel="arm" hidden><h2>A missing length</h2></div>
+          <div data-panel="hole" hidden><h2>Add or subtract?</h2></div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="free" hidden><h2>Cover six parts</h2></div>
+          <div class="quest">
+            <svg id="reward" role="img"></svg>
+            <div>
+              <p class="goal" id="goal"></p>
+              <p class="count" id="found"></p>
+            </div>
+          </div>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Step 1</b><span class="f">Divide into simple shapes</span></li>
+          <li><b>Step 2</b><span class="f">Work out each area</span></li>
+          <li><b>Step 3</b><span class="f">Add the parts, subtract the holes</span></li>
+          <li><b>Missing length?</b><span class="f">Find it first</span></li>
+          <li><b>Semicircle on a side</b><span class="f">That side is the diameter</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- lab-kit: js -->
+    <!-- lab-kit: story eslam aya mahmoud -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Story.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var INK = '#0f2542';
+        var DATA = Kit.data({
+          body: { w: 20, h: 25, r: 10, A: 500, B: 157.1, total: 657.1, whole: 314.2 },
+          arm: { w: 20, h: 16, a: 6, b: 5, up: 11, A: 66, B: 100, total: 166, wrong: 196 },
+          plate: { s: 20, r: 6, square: 400, circle: 113.1, left: 286.9, wrong: 513.1 },
+          practice: {
+            near: { w: 6.1, h: 3.9, W: 6, H: 4, ans: 30, rect: 24 },
+            ends: { w: 10, h: 6, ans: 88.3, one: 74.1 },
+            face: { r: 10, w: 8, h: 5, ans: 274.2, wrong: 354.2 },
+            more: { s: 8, r: 2, R: 4, square: 51.4, disc: 50.3 },
+          },
+          foil: { rounds: 6, tears: 3 },
+        });
+
+        /* ---- The maths: worked out, never typed twice ---- */
+        function one(n) {
+          return Math.round(n * 10) / 10;
+        }
+        function disc(r) {
+          return Math.PI * r * r;
+        }
+        /** The area of an L: w wide, h high, the upright a wide, the lower part b high. */
+        function bend(q) {
+          return q.a * (q.h - q.b) + q.w * q.b;
+        }
+        var B = DATA.body;
+        var L = DATA.arm;
+        var H = DATA.plate;
+        var P = DATA.practice;
+        var G = DATA.foil;
+        var ok = [
+          B.w / 2 === B.r &&
+            B.w * B.h === B.A &&
+            one(disc(B.r) / 2) === B.B &&
+            one(B.A + disc(B.r) / 2) === B.total &&
+            one(disc(B.r)) === B.whole,
+          L.h - L.b === L.up &&
+            L.a * L.up === L.A &&
+            L.w * L.b === L.B &&
+            bend(L) === L.total &&
+            L.a * L.h + L.B === L.wrong,
+          H.s * H.s === H.square &&
+            one(disc(H.r)) === H.circle &&
+            one(H.square - disc(H.r)) === H.left &&
+            one(H.square + disc(H.r)) === H.wrong,
+          Math.round(P.near.w) === P.near.W &&
+            Math.round(P.near.h) === P.near.H &&
+            P.near.W * P.near.H === P.near.rect &&
+            P.near.rect + (3 * (P.near.H / 2) * (P.near.H / 2)) / 2 === P.near.ans,
+          one(P.ends.w * P.ends.h + disc(P.ends.h / 2)) === P.ends.ans &&
+            one(P.ends.w * P.ends.h + disc(P.ends.h / 2) / 2) === P.ends.one,
+          one(disc(P.face.r) - P.face.w * P.face.h) === P.face.ans &&
+            one(disc(P.face.r) + P.face.w * P.face.h) === P.face.wrong,
+          one(P.more.s * P.more.s - disc(P.more.r)) === P.more.square &&
+            one(disc(P.more.R)) === P.more.disc &&
+            P.more.square > P.more.disc,
+        ];
+        if (!Kit.check('Areas of compound shapes lab', ok)) return;
+
+        /* ---- State: every step keeps its own ---- */
+        var STEPS = ['divide', 'arm', 'hole'];
+        var TOTAL = STEPS.length + 4;
+        var S = { tab: 'divide', pi: 0, done: {}, kept: {}, cur: null };
+        var svg = $('scene');
+        var GREEN = '#0e7a5b';
+        var SKY = '#1c6fb7';
+        var FOIL = '#d3dde8';
+        var CARD = '#d9b483';
+        var BLUE = '#cde4f5';
+        var SAND = '#f6e3ae';
+        function shape(d, fill, extra) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="' +
+            fill +
+            '" fill-rule="evenodd" stroke="#0f2542" stroke-width="2" stroke-linejoin="round"' +
+            (extra || '') +
+            '/>'
+          );
+        }
+        function box(x, y, w, h, fill, extra) {
+          return shape('M' + x + ' ' + y + ' h' + w + ' v' + h + ' h' + -w + ' Z', fill, extra);
+        }
+        function ringOf(x, y, r) {
+          return (
+            'M' +
+            (x - r) +
+            ' ' +
+            y +
+            ' a' +
+            r +
+            ' ' +
+            r +
+            ' 0 1 0 ' +
+            2 * r +
+            ' 0 a' +
+            r +
+            ' ' +
+            r +
+            ' 0 1 0 ' +
+            -2 * r +
+            ' 0 Z'
+          );
+        }
+        /** An L with its low left corner at (x, y), u pixels a unit. */
+        function bendOf(q, x, y, u) {
+          return (
+            'M' +
+            x +
+            ' ' +
+            y +
+            ' h' +
+            q.w * u +
+            ' v' +
+            -q.b * u +
+            ' h' +
+            -(q.w - q.a) * u +
+            ' v' +
+            -(q.h - q.b) * u +
+            ' h' +
+            -q.a * u +
+            ' Z'
+          );
+        }
+        function bendWords(q, x, y, u) {
+          return (
+            text(x + (q.w * u) / 2, y + 24, q.w + ' cm', { size: 18 }) +
+            text(x + q.w * u + 8, y - (q.b * u) / 2 + 6, q.b + ' cm', {
+              anchor: 'start',
+              size: 18,
+            }) +
+            text(x + (q.a * u) / 2, y - q.h * u - 9, q.a + ' cm', { size: 18 }) +
+            text(x - 8, y - (q.h * u) / 2 + 6, q.h + ' cm', { anchor: 'end', size: 18 })
+          );
+        }
+        /* The reward: the lab's own picture, filled one task at a time. */
+        var drawReward = Story.reward($('reward'), function (done) {
+          var h = '';
+          var parts = [
+            [36, 18, 28, 20],
+            [30, 40, 40, 14],
+            [30, 54, 40, 14],
+            [16, 42, 12, 24],
+            [72, 42, 12, 24],
+            [34, 70, 12, 14],
+            [54, 70, 12, 14],
+          ];
+          for (var i = 0; i < TOTAL; i += 1) {
+            var p = parts[i];
+            h +=
+              '<rect x="' +
+              p[0] +
+              '" y="' +
+              p[1] +
+              '" width="' +
+              p[2] +
+              '" height="' +
+              p[3] +
+              '" rx="3" fill="' +
+              (i < done ? '#c5d3e2' : '#ffffff') +
+              '" stroke="#0f2542" stroke-width="1"/>';
+          }
+          return h;
+        });
+        function showReward() {
+          var n = Object.keys(S.done).length;
+          drawReward(n, TOTAL);
+          $('found').textContent =
+            n === TOTAL
+              ? 'All ' + TOTAL + ' done. The robot shines!'
+              : n + ' of ' + TOTAL + ' done';
+        }
+        function key() {
+          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
+        }
+        function markDone() {
+          var k = key();
+          if (S.tab === 'free' || S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(Object.keys(S.done).length, TOTAL);
+          showReward();
+          drawPick();
+        }
+
+        /* ---- Drawing: numbers and our own words only ---- */
+        function text(x, y, s, o) {
+          o = o || {};
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="' +
+            (o.anchor || 'middle') +
+            '" font-family="' +
+            (o.fam || 'Jost') +
+            '" font-size="' +
+            (o.size || 15) +
+            '" fill="' +
+            (o.fill || INK) +
+            '">' +
+            Kit.esc(s) +
+            '</text>'
+          );
+        }
+        function path(d, col, w, extra) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="none" stroke="' +
+            col +
+            '" stroke-width="' +
+            w +
+            '" stroke-linecap="round" stroke-linejoin="round"' +
+            (extra || '') +
+            '/>'
+          );
+        }
+        function dot(x, y, r, col) {
+          return (
+            '<circle class="ring" cx="' +
+            x +
+            '" cy="' +
+            y +
+            '" r="' +
+            r +
+            '" fill="' +
+            col +
+            '" stroke="#0f2542" stroke-width="1.5"/>'
+          );
+        }
+        function paint(html) {
+          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
+        }
+        function nextStep(tab) {
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            button('Next step', 'primary wide', function () {
+              open(tab);
+            }),
+          );
+        }
+
+        function chips(label, list, fn) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          list.forEach(function (o) {
+            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
+          });
+          return box;
+        }
+
+        /** A number pad with one right answer: p = [before, after, label, answer]. */
+        function ask(p, wrong, right, done) {
+          return Story.pad({
+            before: p[0],
+            after: p[1],
+            label: p[2],
+            go: 'Check',
+            enter: function (n) {
+              if (n !== p[3]) return feedback(wrong(n), 'bad');
+              feedback('Yes: ' + right, 'good');
+              S.cur.lines = [{ row: right }];
+              return done();
+            },
+          });
+        }
+        function put(node) {
+          $('act').textContent = '';
+          if (node) $('act').appendChild(node);
+        }
+        /* ================= Step 1: where do you divide the front of the robot? ================= */
+        function drawDivide() {
+          var st = S.cur;
+          var u = 5.6;
+          var x = 124;
+          var y = 250;
+          var w = B.w * u;
+          var top = y - B.h * u;
+          var h = shape(
+            'M' +
+              x +
+              ' ' +
+              y +
+              ' V' +
+              top +
+              ' a' +
+              w / 2 +
+              ' ' +
+              w / 2 +
+              ' 0 0 1 ' +
+              w +
+              ' 0 V' +
+              y +
+              ' Z',
+            FOIL,
+          );
+          if (st.cut)
+            h +=
+              box(x, top, w, y - top, st.q === 0 ? '#9ccbee' : BLUE) +
+              shape(
+                'M' + x + ' ' + top + ' a' + w / 2 + ' ' + w / 2 + ' 0 0 1 ' + w + ' 0 Z',
+                st.q === 1 ? '#f3cf7a' : SAND,
+              ) +
+              text(x + w / 2, top + 76, 'A', { size: 28 }) +
+              text(x + w / 2, top - 20, 'B', { size: 28 });
+          else {
+            var line = function (id, d, cx, cy, name) {
+              return (
+                path(d, '#c23b3b', 3, ' stroke-dasharray="8 7"') +
+                '<g' +
+                Kit.piece('cut', id, name) +
+                '><circle cx="' +
+                cx +
+                '" cy="' +
+                cy +
+                '" r="29" fill="transparent"/><circle class="ring" cx="' +
+                cx +
+                '" cy="' +
+                cy +
+                '" r="14" fill="#ffffff" stroke="#0f2542" stroke-width="2"/></g>' +
+                text(cx, cy + 6, id, { size: 17 })
+              );
+            };
+            h += line(
+              '1',
+              'M' + (x + w / 2) + ' ' + (top - w / 2 - 14) + ' V' + (y + 8),
+              x + w / 2,
+              26,
+              'Cut 1, down the middle',
+            );
+            h += line(
+              '2',
+              'M' + (x - 18) + ' ' + top + ' H' + (x + w + 40),
+              x + w + 54,
+              top,
+              'Cut 2, across, where the round top begins',
+            );
+            h += line(
+              '3',
+              'M' + (x - 18) + ' ' + (top + 80) + ' H' + (x + w + 40),
+              x + w + 54,
+              top + 80,
+              'Cut 3, across, near the bottom',
+            );
+          }
+          h +=
+            text(x + w / 2, y + 24, '20 cm', { size: 19 }) +
+            text(x - 10, st.cut ? y - 62 : y - 20, '25 cm', { anchor: 'end', size: 19 });
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: '500 + 157.0… = 657.1 cm²' }
+              : st.cut
+                ? ['Area of the rectangle A', 'Area of the semicircle B', 'A + B'][st.q]
+                : 'Where do you cut?',
+          );
+          $('hintline').textContent = st.cut
+            ? ''
+            : 'Tap the number of a cut. You want two shapes that you know.';
+        }
+        function cutTap(id) {
+          var st = S.cur;
+          if (S.tab !== 'divide' || st.cut) return;
+          if (id === '1')
+            return void feedback(
+              'Two equal halves, but what is the formula for a half robot?',
+              'bad',
+            );
+          if (id === '3')
+            return void feedback(
+              'The lower part is a rectangle. The upper part is still a puzzle.',
+              'bad',
+            );
+          st.cut = true;
+          feedback('Yes: a rectangle and a semicircle. You know both!', 'good');
+          drawDivide();
+          divideAct();
+        }
+        var DIV = [
+          {
+            pad: ['A =', 'cm²', 'The area of the rectangle', B.A],
+            right: '20 × 25 = 500',
+            wrong: function (n) {
+              return n === 45 || n === 90
+                ? 'That adds lengths. For an area, multiply.'
+                : '20 × 25.';
+            },
+          },
+          {
+            pad: ['B =', 'cm²', 'The area of the semicircle, to 1 decimal place', B.B],
+            right: '1/2 × π × 10² = 157.07…, so 157.1',
+            wrong: function (n) {
+              return n === B.whole
+                ? 'That is a whole circle.'
+                : n === 628.3
+                  ? '20 is the diameter. Halve it first.'
+                  : n === 157
+                    ? 'To 1 decimal place: 157.07…'
+                    : 'r = 10. Then 1/2 × π × 10².';
+            },
+          },
+          {
+            pad: ['Total:', 'cm²', 'The total area, to 1 decimal place', B.total],
+            right: '500 + 157.07… = 657.1',
+            wrong: function () {
+              return 'Add A and B.';
+            },
+          },
+        ];
+        function divideAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('arm');
+          if (!st.cut) return put(null);
+          var c = DIV[st.q];
+          return put(
+            ask(c.pad, c.wrong, c.right, function () {
+              st.q += 1;
+              if (st.q === DIV.length) {
+                st.finished = true;
+                markDone();
+                say('eslam', 'happy', 'No formula for a robot, and we did not need one!');
+              }
+              drawDivide();
+              return divideAct();
+            }),
+          );
+        }
+
+        /* ================= Step 2: the arm, with a missing length ================= */
+        function drawArm() {
+          var st = S.cur;
+          var u = 11;
+          var x = 74;
+          var y = 246;
+          var h =
+            shape(bendOf(L, x, y, u), FOIL) +
+            box(x, y - L.h * u, L.a * u, L.up * u, st.q === 1 ? '#9ccbee' : BLUE) +
+            box(x, y - L.b * u, L.w * u, L.b * u, st.q === 2 ? '#f3cf7a' : SAND);
+          h +=
+            bendWords(L, x, y, u) +
+            text(x + (L.a * u) / 2, y - L.h * u + 66, 'A', { size: 26 }) +
+            text(x + 130, y - 19, 'B', { size: 26 });
+          h +=
+            path(
+              'M' + (x + L.a * u + 14) + ' ' + (y - L.h * u) + ' V' + (y - L.b * u - 4),
+              '#c23b3b',
+              4,
+            ) +
+            text(x + L.a * u + 26, y - 108, st.q > 0 ? '11 cm' : '?', {
+              anchor: 'start',
+              size: 24,
+              fill: st.q > 0 ? GREEN : '#c23b3b',
+            });
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: '66 + 100 = 166 cm²' }
+              : ['How high is A?', 'Area of A', 'Area of B', 'A + B'][st.q],
+          );
+          $('hintline').textContent = '';
+        }
+        var ARM = [
+          {
+            pad: ['Height:', 'cm', 'The missing height of A', L.up],
+            right: '16 − 5 = 11',
+            wrong: function (n) {
+              return n === 16
+                ? 'That is the whole arm. B takes a part of it.'
+                : n === 21
+                  ? 'Take away, do not add.'
+                  : n === 14
+                    ? 'That is 20 − 6, the other missing side.'
+                    : 'The whole height is 16. B takes 5.';
+            },
+          },
+          {
+            pad: ['A =', 'cm²', 'The area of A', L.A],
+            right: '6 × 11 = 66',
+            wrong: function (n) {
+              return n === 96 ? 'Use 11, not 16. Or you count the corner twice.' : '6 × 11.';
+            },
+          },
+          {
+            pad: ['B =', 'cm²', 'The area of B', L.B],
+            right: '20 × 5 = 100',
+            wrong: function (n) {
+              return n === 70 ? 'B goes all the way to the left: 20 cm.' : '20 × 5.';
+            },
+          },
+          {
+            pad: ['Total:', 'cm²', 'The area of the arm', L.total],
+            right: '66 + 100 = 166',
+            wrong: function (n) {
+              return n === L.wrong ? 'The corner is in it twice.' : '66 + 100.';
+            },
+          },
+        ];
+        function armAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('hole');
+          var c = ARM[st.q];
+          return put(
+            ask(c.pad, c.wrong, c.right, function () {
+              st.q += 1;
+              if (st.q === ARM.length) {
+                st.finished = true;
+                markDone();
+                say('aya', 'happy', 'Every corner once. No corner twice!');
+              }
+              drawArm();
+              return armAct();
+            }),
+          );
+        }
+
+        /* ================= Step 3: a plate with a round window ================= */
+        function drawHole() {
+          var st = S.cur;
+          var h =
+            shape('M80 34 h200 v200 h-200 Z ' + ringOf(180, 134, 60), st.sign ? '#bcd7ee' : FOIL) +
+            path('M180 134 H240', SKY, 4) +
+            dot(180, 134, 5, INK) +
+            text(210, 124, '6 cm', { size: 18 }) +
+            text(180, 260, '20 cm', { size: 19 }) +
+            text(290, 140, '20 cm', { anchor: 'start', size: 19 });
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: '400 − 113.0… = 286.9 cm²' }
+              : st.sign
+                ? ['400 − circle', '400 − 113.09…'][st.q]
+                : 'Square = 400, and the window?',
+          );
+          $('hintline').textContent = '';
+        }
+        var HOLE = [
+          {
+            pad: ['Circle:', 'cm²', 'The area of the round window, to 1 decimal place', H.circle],
+            right: 'π × 6² = 113.09…, so 113.1',
+            wrong: function (n) {
+              return n === 37.7
+                ? 'Square the 6: 6 × 6.'
+                : n === 56.5
+                  ? 'It is a whole circle, not a semicircle.'
+                  : 'π × 36.';
+            },
+          },
+          {
+            pad: ['Foil:', 'cm²', 'The area of foil, to 1 decimal place', H.left],
+            right: '400 − 113.09… = 286.9',
+            wrong: function (n) {
+              return n === H.wrong ? 'More foil than the whole square? Subtract!' : '400 − 113.09…';
+            },
+          },
+        ];
+        function holeAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('practice');
+          if (!st.sign)
+            return put(
+              chips(
+                'The window',
+                [
+                  ['add', '+ add the circle'],
+                  ['take', '− subtract the circle'],
+                ],
+                function (v) {
+                  if (v !== 'take')
+                    return feedback('Foil on a window? Then the robot cannot look out!', 'bad');
+                  st.sign = true;
+                  feedback('Right. A hole needs no foil.', 'good');
+                  drawHole();
+                  return holeAct();
+                },
+              ),
+            );
+          var c = HOLE[st.q];
+          return put(
+            ask(c.pad, c.wrong, c.right, function () {
+              if (st.q === 1) {
+                st.finished = true;
+                markDone();
+                say(
+                  'mahmoud',
+                  'happy',
+                  'A hole never makes a shape bigger. I will write it on my door!',
+                );
+              } else st.q = 1;
+              drawHole();
+              return holeAct();
+            }),
+          );
+        }
+
+        /* ================= The four challenges ================= */
+        var CHALLENGE = [
+          {
+            goal: 'Estimate the area of the stage: 1 significant figure, π ≈ 3.',
+            hello: [
+              'aya',
+              'think',
+              'A stage for the robot: 6.1 m by 3.9 m, with a round end. About how big?',
+            ],
+            draw: function (st) {
+              return (
+                box(40, 84, 186, 122, '#e0b57f') +
+                shape('M226 84 a61 61 0 0 1 0 122 Z', '#e9c893') +
+                text(133, 232, st.finished ? '≈ 6 m' : '6.1 m', { size: 21 }) +
+                text(52, 152, st.finished ? '≈ 4 m' : '3.9 m', { anchor: 'start', size: 21 }) +
+                (st.finished
+                  ? text(170, 152, '24', { size: 24 }) + text(250, 152, '6', { size: 24 })
+                  : '')
+              );
+            },
+            pad: ['About', 'm²', 'The estimate of the area', P.near.ans],
+            wrong: function (n) {
+              return n === 24
+                ? 'That is the rectangle. Add the round end.'
+                : n === 36
+                  ? 'The round end is only a semicircle.'
+                  : n === 48
+                    ? '4 is the diameter, so r is 2.'
+                    : 'Rectangle: 6 × 4. Semicircle: half of 3 × 2².';
+            },
+            right: '24 + 6 = 30',
+            hint: 'The radius is about 4 ÷ 2.',
+            bye: ['aya', 'The accurate answer is 29.8 m². Good guess, us! Next one?'],
+          },
+          {
+            goal: 'The foot: find its area, to 1 decimal place.',
+            hello: [
+              'eslam',
+              'happy',
+              'Two round ends. Push them together, and you have one circle!',
+            ],
+            draw: function (st) {
+              return (
+                box(100, 80, 160, 96, BLUE) +
+                shape('M100 80 a48 48 0 0 0 0 96 Z', SAND) +
+                shape('M260 80 a48 48 0 0 1 0 96 Z', SAND) +
+                text(180, 68, '10 cm', { size: 20 }) +
+                text(180, 134, '6 cm high', { size: 19 }) +
+                (st.finished
+                  ? text(180, 230, '60 + 28.2… = 88.3', { size: 22, fill: GREEN })
+                  : text(180, 230, '60 + one circle', { size: 20, fill: '#51607a' }))
+              );
+            },
+            pad: ['Area:', 'cm²', 'The area of the foot', P.ends.ans],
+            wrong: function (n) {
+              return n === P.ends.one
+                ? 'That is only one round end.'
+                : n === 173.1
+                  ? '6 is the diameter. Halve it.'
+                  : 'The circle: π × 3². Then + 60.';
+            },
+            right: '60 + 28.27… = 88.3',
+            hint: 'r = 3. π × 9 = 28.27…',
+            bye: [
+              'eslam',
+              'One circle, one calculation. I like to be lazy the clever way. Next one?',
+            ],
+          },
+          {
+            goal: 'Mahmoud says 354.2 cm². Find the right area.',
+            hello: [
+              'mahmoud',
+              'think',
+              'The face is 314.2, the mouth is 40. So 354.2. Why does Aya laugh?',
+            ],
+            draw: function (st) {
+              return (
+                shape(
+                  ringOf(180, 136, 104) + ' M138 168 h84 v52 h-84 Z',
+                  st.finished ? '#bcd7ee' : FOIL,
+                ) +
+                '<circle cx="146" cy="110" r="14" fill="#1c6fb7"/><circle cx="214" cy="110" r="14" fill="#1c6fb7"/>' +
+                text(180, 200, '8 × 5', { size: 19 }) +
+                text(180, 266, 'r = 10 cm', { size: 20 })
+              );
+            },
+            pad: ['Foil:', 'cm²', 'The area of foil for the face', P.face.ans],
+            wrong: function (n) {
+              return n === P.face.wrong
+                ? 'He put foil on the mouth, twice! It is a hole.'
+                : n === 314.2
+                  ? 'That is the face with the mouth closed.'
+                  : '314.15… − 40.';
+            },
+            right: '314.15… − 40 = 274.2',
+            hint: 'The mouth is a hole.',
+            bye: ['mahmoud', 'So the robot can speak again. It says thank you! Next one?'],
+          },
+          {
+            goal: 'Which one needs MORE foil? Tap it.',
+            hello: [
+              'aya',
+              'think',
+              'A square with a hole, or a circle with no hole? Work it out first!',
+            ],
+            draw: function (st) {
+              return (
+                '<g' +
+                Kit.piece('pick', 'square', 'The square with a round hole') +
+                '><rect x="4" y="40" width="174" height="230" fill="transparent"/>' +
+                shape(
+                  'M22 60 h136 v136 h-136 Z ' + ringOf(90, 128, 34),
+                  st.finished ? '#bfe5cf' : FOIL,
+                ) +
+                text(90, 222, 'side 8, r = 2', { size: 18 }) +
+                (st.finished ? text(90, 252, '51.4 cm²', { size: 20, fill: GREEN }) : '') +
+                '</g>' +
+                '<g' +
+                Kit.piece('pick', 'disc', 'The circle without a hole') +
+                '><rect x="184" y="40" width="172" height="230" fill="transparent"/>' +
+                shape(ringOf(270, 128, 68), FOIL) +
+                text(270, 222, 'r = 4', { size: 18 }) +
+                (st.finished ? text(270, 252, '50.3 cm²', { size: 20 }) : '') +
+                '</g>'
+              );
+            },
+            tapAns: 'square',
+            wrong: function () {
+              return 'Square: 64 − π × 4. Circle: π × 16. Compare!';
+            },
+            right: '64 − 12.5… = 51.4, and π × 16 = 50.3.',
+            hint: 'π × 4 is 12.5…, and π × 16 is 50.2…',
+            bye: [
+              'aya',
+              'Only one square centimetre more! Now six new parts, and the foil is thin.',
+            ],
+          },
+        ];
+
+        /* ================= Your turn: six parts, and foil that tears ================= */
+        function pickOf(list) {
+          return list[Math.floor(Math.random() * list.length)];
+        }
+        function newPart() {
+          var kind = pickOf(['bend', 'roof', 'frame']);
+          if (kind === 'bend')
+            return {
+              kind: kind,
+              w: pickOf([10, 12, 14]),
+              h: pickOf([9, 10, 11]),
+              a: pickOf([3, 4, 5]),
+              b: pickOf([3, 4, 5]),
+            };
+          if (kind === 'roof')
+            return {
+              kind: kind,
+              w: pickOf([8, 10, 12]),
+              h: pickOf([4, 5, 6]),
+              t: pickOf([3, 4, 5]),
+            };
+          return {
+            kind: kind,
+            w: pickOf([10, 11, 12]),
+            h: pickOf([8, 9, 10]),
+            a: pickOf([4, 5, 6]),
+            b: pickOf([2, 3, 4]),
+          };
+        }
+        function areaOf(q) {
+          if (q.kind === 'bend')
+            return [
+              bend(q),
+              q.a + ' × ' + (q.h - q.b) + ' + ' + q.w + ' × ' + q.b + ' = ' + bend(q),
+            ];
+          if (q.kind === 'roof')
+            return [
+              q.w * q.h + (q.w * q.t) / 2,
+              q.w * q.h + ' + ' + (q.w * q.t) / 2 + ' = ' + (q.w * q.h + (q.w * q.t) / 2),
+            ];
+          return [
+            q.w * q.h - q.a * q.b,
+            q.w * q.h + ' − ' + q.a * q.b + ' = ' + (q.w * q.h - q.a * q.b),
+          ];
+        }
+        function drawPart(q) {
+          var u = 14;
+          var x = 180 - (q.w * u) / 2;
+          var y = 216;
+          if (q.kind === 'bend') return shape(bendOf(q, x, y, u), CARD) + bendWords(q, x, y, u);
+          if (q.kind === 'roof')
+            return (
+              shape(
+                'M' +
+                  x +
+                  ' ' +
+                  y +
+                  ' v' +
+                  -q.h * u +
+                  ' l' +
+                  (q.w * u) / 2 +
+                  ' ' +
+                  -q.t * u +
+                  ' l' +
+                  (q.w * u) / 2 +
+                  ' ' +
+                  q.t * u +
+                  ' v' +
+                  q.h * u +
+                  ' Z',
+                CARD,
+              ) +
+              path(
+                'M' +
+                  x +
+                  ' ' +
+                  (y - q.h * u) +
+                  ' h' +
+                  q.w * u +
+                  ' M180 ' +
+                  (y - q.h * u) +
+                  ' v' +
+                  -q.t * u,
+                INK,
+                2,
+                ' stroke-dasharray="6 6"',
+              ) +
+              text(180, y + 24, q.w + ' cm', { size: 18 }) +
+              text(x + q.w * u + 8, y - (q.h * u) / 2 + 6, q.h + ' cm', {
+                anchor: 'start',
+                size: 18,
+              }) +
+              text(x + q.w * u + 8, y - (q.h + q.t / 2) * u + 6, q.t + ' cm', {
+                anchor: 'start',
+                size: 18,
+              })
+            );
+          var ix = 180 - (q.a * u) / 2;
+          var iy = y - ((q.h + q.b) * u) / 2;
+          return (
+            shape(
+              'M' +
+                x +
+                ' ' +
+                y +
+                ' v' +
+                -q.h * u +
+                ' h' +
+                q.w * u +
+                ' v' +
+                q.h * u +
+                ' Z M' +
+                ix +
+                ' ' +
+                iy +
+                ' h' +
+                q.a * u +
+                ' v' +
+                q.b * u +
+                ' h' +
+                -q.a * u +
+                ' Z',
+              CARD,
+            ) +
+            text(180, y + 24, q.w + ' cm', { size: 18 }) +
+            text(x + q.w * u + 8, y - (q.h * u) / 2 + 6, q.h + ' cm', {
+              anchor: 'start',
+              size: 18,
+            }) +
+            text(180, iy + (q.b * u) / 2 + 6, q.a + ' × ' + q.b, { size: 17, fill: '#c23b3b' })
+          );
+        }
+        function drawFoil() {
+          var st = S.cur;
+          var h = st.over
+            ? text(180, 120, st.tears < G.tears ? 'All covered!' : 'No foil left!', {
+                size: 30,
+                fill: st.tears < G.tears ? GREEN : SKY,
+              })
+            : drawPart(st.part);
+          // the roll of foil, with a tear for every wrong area
+          h +=
+            box(30, 262, 300, 26, '#c5d3e2') +
+            '<circle cx="30" cy="275" r="15" fill="#aebfd1" stroke="#0f2542" stroke-width="2"/><circle cx="30" cy="275" r="5" fill="#8a5f3c"/>';
+          for (var i = 0; i < st.tears; i += 1)
+            h += shape(
+              'M' + (110 + i * 80) + ' 261 l10 15 l-8 4 l10 9 h-18 l4 -11 l-8 -4 Z',
+              '#ffffff',
+            );
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.over
+              ? { cls: 'rel-ok', t: st.right + ' of ' + st.round + ' parts covered' }
+              : 'Part ' + (st.round + 1) + ' of ' + G.rounds,
+          );
+          $('hintline').textContent = st.over
+            ? ''
+            : 'A wrong area tears the foil. Three tears, and it is gone.';
+        }
+        function foilAct() {
+          var st = S.cur;
+          if (st.over) return put(button('Play again', 'primary wide', again));
+          var a = areaOf(st.part);
+          return put(
+            Story.pad({
+              before: 'Area:',
+              after: 'cm²',
+              label: 'The area of the part',
+              go: 'Cover',
+              enter: function (n) {
+                var good = n === a[0];
+                st.round += 1;
+                if (good) st.right += 1;
+                else st.tears += 1;
+                feedback((good ? 'Yes: ' : 'Rrrip! ') + a[1] + '.', good ? 'good' : 'bad');
+                st.over = st.round === G.rounds || st.tears === G.tears;
+                if (st.over)
+                  say(
+                    'eslam',
+                    st.tears < G.tears ? 'happy' : 'wow',
+                    !st.tears
+                      ? 'Six parts, no tears. The robot looks like a star!'
+                      : st.tears < G.tears
+                        ? 'A few tears, but from far away nobody can see them.'
+                        : 'The foil is in small pieces. We can make a very shiny hat! Again?',
+                  );
+                else st.part = newPart();
+                drawFoil();
+                return foilAct();
+              },
+            }),
+          );
+        }
+
+        var STEP = {
+          divide: {
+            goal: 'Divide the front, find each area, then add.',
+            hello: ['mahmoud', 'think', 'Nobody has a formula for a robot. Where do we cut it?'],
+            draw: drawDivide,
+            act: divideAct,
+            hint: function (st) {
+              return st.cut
+                ? ['20 × 25', 'r = 10, and half of π × 100', '500 + 157.07…', 'All done!'][st.q]
+                : 'Look for the place where straight becomes round.';
+            },
+            fresh: function () {
+              return { cut: false, q: 0, finished: false };
+            },
+          },
+          arm: {
+            goal: 'Find the missing length first.',
+            hello: ['aya', 'think', 'Last time I counted a corner twice. How high is A really?'],
+            draw: drawArm,
+            act: armAct,
+            hint: function (st) {
+              return ['16 − 5', '6 × 11', '20 × 5', '66 + 100', 'All done!'][st.q];
+            },
+            fresh: function () {
+              return { q: 0, finished: false };
+            },
+          },
+          hole: {
+            goal: 'The robot has a round window. How much foil?',
+            hello: [
+              'mahmoud',
+              'happy',
+              'The back is a square of 20 cm, with a round window. What do we do with the circle?',
+            ],
+            draw: drawHole,
+            act: holeAct,
+            hint: function (st) {
+              return st.sign ? ['π × 6 × 6', '400 − 113.09…'][st.q] : 'Does a window need foil?';
+            },
+            fresh: function () {
+              return { sign: false, q: 0, finished: false };
+            },
+          },
+          free: {
+            goal: 'Six parts. Find each area, and cover it with foil.',
+            hello: [
+              'eslam',
+              'wow',
+              'Six more parts, and this foil is very thin. Right the first time, please!',
+            ],
+            draw: drawFoil,
+            act: foilAct,
+            hint: 'Divide it, or subtract the hole. Look for a missing length.',
+            fresh: function () {
+              return { part: newPart(), round: 0, right: 0, tears: 0, over: false };
+            },
+          },
+        };
+
+        /* ================= Practice ================= */
+        function drawPractice() {
+          paint(CHALLENGE[S.pi].draw(S.cur));
+          $('eq').textContent = '';
+          $('hintline').textContent = '';
+          Kit.work(S.cur.lines, '');
+        }
+        function finishPractice() {
+          var c = CHALLENGE[S.pi];
+          var last = S.pi === CHALLENGE.length - 1;
+          S.cur.finished = true;
+          markDone();
+          say(c.bye[0], 'happy', c.bye[1]);
+          $('act').textContent = '';
+          $('act').appendChild(
+            button(last ? 'Cover six parts' : 'Next challenge', 'primary wide', function () {
+              if (last) return open('free');
+              S.pi += 1;
+              return load();
+            }),
+          );
+          drawPractice();
+        }
+        /** One tap on a drawn choice of the open challenge; what it is worth is the challenge's own rule. */
+        function tapPractice(id) {
+          var c = CHALLENGE[S.pi];
+          if (S.tab !== 'practice' || S.cur.finished || !c.tapAns) return undefined;
+          if (id !== c.tapAns) return feedback(c.wrong(id), 'bad');
+          feedback(c.right, 'good');
+          return finishPractice();
+        }
+        function practiceAct() {
+          var c = CHALLENGE[S.pi];
+          $('act').textContent = '';
+          if (S.cur.finished) return finishPractice();
+          if (c.pad) $('act').appendChild(ask(c.pad, c.wrong, c.right, finishPractice));
+          else if (c.chips)
+            $('act').appendChild(
+              chips(c.goal, c.chips, function (v) {
+                if (v !== c.ans) return feedback(c.wrong(v), 'bad');
+                feedback(c.right, 'good');
+                return finishPractice();
+              }),
+            );
+          return undefined;
+        }
+        /* ================= Steps ================= */
+        function drawPick() {
+          var box = $('pick');
+          box.textContent = '';
+          CHALLENGE.forEach(function (c, i) {
+            var b = button(
+              String(i + 1),
+              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
+              function () {
+                S.pi = i;
+                load();
+              },
+              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
+            );
+            b.setAttribute('aria-pressed', String(i === S.pi));
+            box.appendChild(b);
+          });
+          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
+        }
+        function load() {
+          Story.stop();
+          var step = STEP[S.tab];
+          if (!S.kept[key()]) S.kept[key()] = step ? step.fresh() : { lines: [], finished: false };
+          S.cur = S.kept[key()];
+          $('act').textContent = '';
+          feedback('', '');
+          Kit.work([], '');
+          var c = step || CHALLENGE[S.pi];
+          say(c.hello[0], c.hello[1], c.hello[2]);
+          $('goal').textContent = c.goal;
+          showReward();
+          drawPick();
+          (step ? step.draw : drawPractice)();
+          (step ? step.act : practiceAct)();
+        }
+        function again() {
+          S.kept[key()] = null;
+          load();
+        }
+        $('hint').addEventListener('click', function () {
+          var c = STEP[S.tab] || CHALLENGE[S.pi];
+          say('eslam', 'think', typeof c.hint === 'function' ? c.hint(S.cur) : c.hint);
+        });
+        $('again').addEventListener('click', again);
+
+        /* ---- Hands ---- */
+        Kit.pieces(svg, 'cut', { tap: cutTap, drop: function () {} });
+
+        Kit.pieces(svg, 'pick', { tap: tapPractice, drop: function () {} });
+
+        var open = Kit.tabs(function (tab) {
+          S.tab = tab;
+          load();
+        });
+        Story.askReset($('reset'), function () {
+          S.done = {};
+          S.kept = {};
+          S.pi = 0;
+          open(STEPS[0]);
+        });
+        open(STEPS[0]);
+      })();
+    </script>
+  </body>
+</html>
