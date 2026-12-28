@@ -5,6 +5,7 @@
     "title": "Order of operations in expressions",
     "summary": "Use brackets and the order of operations correctly in an expression.",
     "notes_md": "## Remember\n\nExpressions follow the order of operations: **brackets**, indices, $\\times$ and $\\div$, then $+$ and $-$.\n\n## Key points\n\n- If adding or subtracting must come first, put it in brackets.\n- \"Add $2$, then multiply by $5$\" is ${5(n + 2)}$.\n- \"Multiply by $5$, then add $2$\" is ${5n + 2}$.\n- A fraction line groups the top: \"add $10$, then halve\" is ${\\frac{n + 10}{2}}$.\n- To substitute, work out the brackets first.\n\n## Example\n\n${3(p + 4)}$ when ${p = 6}$.\n\nBrackets first: ${6 + 4 = 10}$. Then ${3 \\times 10 = 30}$.\n\n## Watch out\n\n${n + 10 \\div 2}$ halves only the $10$. Write ${\\frac{n + 10}{2}}$ to halve the whole thing.\n",
+    "skill": ["arithmetic"],
     "mistakes": [
       {
         "wrong_md": "\"Add $2$, then multiply by $5$\" is ${5n + 2}$.",
@@ -59,7 +60,8 @@
       "type": "numeric",
       "stem_md": "Work out the value of $3(p + 4)$ when $p = 6$.",
       "answer_key": {
-        "value": 30
+        "value": 30,
+        "form": "number"
       },
       "solution_md": "Brackets first: $6 + 4 = 10$. Then multiply: $3 \\times 10 = 30$. Working out $3 \\times 6 + 4 = 22$ ignores the brackets.",
       "marks": 1,
@@ -71,7 +73,8 @@
       "type": "numeric",
       "stem_md": "Work out the value of $5 + 2k$ when $k = 8$.",
       "answer_key": {
-        "value": 21
+        "value": 21,
+        "form": "number"
       },
       "solution_md": "Multiply first: $2k = 2 \\times 8 = 16$. Then add: $5 + 16 = 21$. Adding first gives $7 \\times 8 = 56$, which breaks the order of operations.",
       "marks": 1,

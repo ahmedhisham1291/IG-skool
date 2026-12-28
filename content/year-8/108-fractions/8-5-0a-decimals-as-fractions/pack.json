@@ -5,6 +5,7 @@
     "title": "Decimals as fractions",
     "summary": "Change a decimal to a fraction to make a calculation easier.",
     "notes_md": "## Remember\n\nMany decimals are easy fractions. Change a decimal to a fraction when it makes the numbers **cancel**.\n\n## Key points\n\n- ${0.25 = \\frac{1}{4}}$, ${0.75 = \\frac{3}{4}}$, ${0.5 = \\frac{1}{2}}$.\n- ${1.25 = \\frac{5}{4}}$ and ${1.5 = \\frac{3}{2}}$.\n- Split a decimal: ${2.5 \\times 14 = 28 + 7 = 35}$.\n- Give an exact fraction when the decimal would recur: ${0.5 \\times \\frac{2}{3} = \\frac{1}{3}}$.\n\n## Example\n\n${0.75 \\times 16}$: ${\\frac{3}{4}}$ of $16$.\n\nA quarter is $4$, so three quarters is $12$.\n\n## Watch out\n\n${1.25}$ is ${\\frac{5}{4}}$, not ${\\frac{1}{25}}$; ${2.75}$ is ${2\\frac{3}{4}}$, not ${2\\frac{3}{5}}$.\n",
+    "skill": ["arithmetic"],
     "mistakes": [
       {
         "wrong_md": "${1.25 = \\frac{1}{25}}$",
@@ -31,7 +32,8 @@
       "type": "numeric",
       "stem_md": "Work out $0.75 \\times 16$.",
       "answer_key": {
-        "value": 12
+        "value": 12,
+        "form": "number"
       },
       "solution_md": "$0.75 = \\frac{3}{4}$. A quarter of $16$ is $4$, so three quarters is $12$. The answer $1.2$ has the decimal point in the wrong place.",
       "tags": ["level-1", "fluency", "decimals and fractions"]
@@ -73,7 +75,8 @@
       "type": "numeric",
       "stem_md": "Work out $1.5 \\times 1.5 \\times 8$.",
       "answer_key": {
-        "value": 18
+        "value": 18,
+        "form": "number"
       },
       "solution_md": "$1.5 = \\frac{3}{2}$, so $\\frac{3}{2} \\times \\frac{3}{2} \\times 8 = \\frac{9}{4} \\times 8 = 9 \\times 2 = 18$. The answer $12$ is $1.5 \\times 8$, using $1.5$ only once.",
       "tags": ["level-1", "fluency", "decimals and fractions"]
@@ -86,7 +89,8 @@
       "stem_md": "Work out $0.6 \\times \\frac{5}{6}$.",
       "answer_key": {
         "value": 0.5,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "number"
       },
       "solution_md": "Divide by the denominator, then multiply by the numerator: $0.6 \\div 6 = 0.1$ and $0.1 \\times 5 = 0.5$. Or $\\frac{6}{10} \\times \\frac{5}{6} = \\frac{5}{10} = \\frac{1}{2}$.",
       "tags": ["level-1", "fluency", "decimals and fractions"]
@@ -98,7 +102,8 @@
       "type": "numeric",
       "stem_md": "Work out $3.5 \\times 16$ by splitting $3.5$ into $3$ and a half.",
       "answer_key": {
-        "value": 56
+        "value": 56,
+        "form": "number"
       },
       "solution_md": "$3 \\times 16 = 48$ and $\\frac{1}{2} \\times 16 = 8$, so $48 + 8 = 56$. The answer $128$ splits $3.5$ into $3$ and $5$.",
       "tags": ["level-2", "distributive law", "decimals and fractions"]
@@ -142,7 +147,8 @@
       "answer_key": {
         "value": 1.5,
         "units": ["m^2"],
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "number"
       },
       "solution_md": "Area $=$ length $\\times$ width $= 2.4 \\times \\frac{5}{8}$. $2.4 \\div 8 = 0.3$ and $0.3 \\times 5 = 1.5$. So the area is $1.5$ m$^2$.",
       "tags": ["level-2", "context", "decimals and fractions"]
@@ -154,7 +160,8 @@
       "type": "numeric",
       "stem_md": "Work out $2.25 \\times 12$.",
       "answer_key": {
-        "value": 27
+        "value": 27,
+        "form": "number"
       },
       "solution_md": "$2.25 = 2\\frac{1}{4} = \\frac{9}{4}$, so $\\frac{9}{4} \\times 12 = 9 \\times 3 = 27$. Or split: $2 \\times 12 + \\frac{1}{4} \\times 12 = 24 + 3$. The answer $27.25$ adds the $0.25$ instead of multiplying.",
       "tags": ["level-2", "fluency", "decimals and fractions"]
@@ -201,7 +208,8 @@
         "allow_fraction": true,
         "tolerance": {
           "abs": 0.0001
-        }
+        },
+        "form": "number"
       },
       "solution_md": "$\\frac{1}{2} \\times 1.6 = 0.8$, and $0.8 \\times \\frac{3}{4} = 0.6$. So the area is $0.6$ m$^2$. The answer $1.2$ forgets the half.",
       "tags": ["level-2", "context", "formulas", "decimals and fractions"]
@@ -213,7 +221,8 @@
       "type": "numeric",
       "stem_md": "Work out $0.75 \\times 44$.",
       "answer_key": {
-        "value": 33
+        "value": 33,
+        "form": "number"
       },
       "solution_md": "A quarter of $44$ is $11$, so three quarters is $33$.",
       "tags": ["level-1", "fluency", "decimals and fractions"]
@@ -225,7 +234,8 @@
       "type": "numeric",
       "stem_md": "Work out $1.5 \\times 26$.",
       "answer_key": {
-        "value": 39
+        "value": 39,
+        "form": "number"
       },
       "solution_md": "$26 + 13 = 39$, or $\\frac{3}{2} \\times 26 = 3 \\times 13$.",
       "tags": ["level-1", "distributive law", "decimals and fractions"]
@@ -238,7 +248,8 @@
       "stem_md": "Work out $0.8 \\times 3\\frac{3}{4}$.",
       "answer_key": {
         "value": 3,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "number"
       },
       "solution_md": "$\\frac{4}{5} \\times \\frac{15}{4} = \\frac{15}{5} = 3$.",
       "tags": ["level-2", "cancelling", "decimals and fractions"]
@@ -252,7 +263,8 @@
       "answer_key": {
         "value": 1,
         "units": ["m^2"],
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "number"
       },
       "solution_md": "$1.8 \\div 9 = 0.2$ and $0.2 \\times 5 = 1$, so $1$ m$^2$.",
       "tags": ["level-2", "context", "decimals and fractions"]
@@ -264,7 +276,8 @@
       "type": "numeric",
       "stem_md": "Work out $0.25 \\times 36$.",
       "answer_key": {
-        "value": 9
+        "value": 9,
+        "form": "number"
       },
       "solution_md": "$0.25 = \\frac{1}{4}$, and a quarter of $36$ is $9$. The answer $90$ has the decimal point in the wrong place.",
       "tags": ["level-1", "fluency", "decimals and fractions"]
@@ -306,7 +319,8 @@
       "type": "numeric",
       "stem_md": "Work out $1.5 \\times 2.5 \\times 8$.",
       "answer_key": {
-        "value": 30
+        "value": 30,
+        "form": "number"
       },
       "solution_md": "$\\frac{3}{2} \\times \\frac{5}{2} \\times 8 = \\frac{15}{4} \\times 8 = 15 \\times 2 = 30$. The answer $3.75$ forgets the $8$.",
       "tags": ["level-1", "fluency", "cancelling", "decimals and fractions"]
@@ -318,7 +332,8 @@
       "type": "numeric",
       "stem_md": "Work out $3.25 \\times 4$.",
       "answer_key": {
-        "value": 13
+        "value": 13,
+        "form": "number"
       },
       "solution_md": "$3 \\times 4 = 12$ and $0.25 \\times 4 = 1$, so $13$. Or $\\frac{13}{4} \\times 4 = 13$.",
       "tags": ["level-1", "fluency", "decimals and fractions"]
@@ -330,7 +345,8 @@
       "type": "numeric",
       "stem_md": "Work out $0.4 \\times 15$.",
       "answer_key": {
-        "value": 6
+        "value": 6,
+        "form": "number"
       },
       "solution_md": "$0.4 = \\frac{2}{5}$, and $\\frac{2}{5}$ of $15$ is $6$. The answer $60$ has the decimal point in the wrong place.",
       "tags": ["level-1", "fluency", "decimals and fractions"]
@@ -342,7 +358,8 @@
       "type": "numeric",
       "stem_md": "Work out $0.2 \\times 35$.",
       "answer_key": {
-        "value": 7
+        "value": 7,
+        "form": "number"
       },
       "solution_md": "$0.2 = \\frac{1}{5}$, and a fifth of $35$ is $7$.",
       "tags": ["level-1", "fluency", "decimals and fractions"]
@@ -354,7 +371,8 @@
       "type": "numeric",
       "stem_md": "Work out $4.5 \\times 18$.",
       "answer_key": {
-        "value": 81
+        "value": 81,
+        "form": "number"
       },
       "solution_md": "Split: $4 \\times 18 = 72$ and $\\frac{1}{2} \\times 18 = 9$, so $72 + 9 = 81$. Or $\\frac{9}{2} \\times 18 = 9 \\times 9 = 81$. The answer $162$ splits $4.5$ into $4$ and $5$.",
       "tags": ["level-2", "distributive law", "decimals and fractions"]
@@ -367,7 +385,8 @@
       "stem_md": "Work out $0.9 \\times 2\\frac{2}{9}$.",
       "answer_key": {
         "value": 2,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "number"
       },
       "solution_md": "$0.9 = \\frac{9}{10}$ and $2\\frac{2}{9} = \\frac{20}{9}$. Then $\\frac{9}{10} \\times \\frac{20}{9} = \\frac{20}{10} = 2$.",
       "tags": ["level-2", "cancelling", "mixed numbers", "decimals and fractions"]
@@ -384,7 +403,8 @@
         "allow_fraction": true,
         "tolerance": {
           "abs": 0.0001
-        }
+        },
+        "form": "number"
       },
       "solution_md": "$5.6 \\div 8 = 0.7$ and $0.7 \\times 3 = 2.1$. So the area is $2.1$ m$^2$. Check: about $6 \\times \\frac{1}{3} = 2$.",
       "tags": ["level-2", "context", "decimals and fractions"]
@@ -397,7 +417,8 @@
       "stem_md": "A box is $1.5$ cm by $1.5$ cm by $20$ cm. Work out its volume.",
       "answer_key": {
         "value": 45,
-        "units": ["cm^3"]
+        "units": ["cm^3"],
+        "form": "number"
       },
       "solution_md": "Volume $= 1.5 \\times 1.5 \\times 20 = \\frac{3}{2} \\times \\frac{3}{2} \\times 20 = \\frac{9}{4} \\times 20 = 9 \\times 5 = 45$ cm$^3$. The answer $30$ uses $1.5$ only once.",
       "tags": ["level-2", "context", "cancelling", "decimals and fractions"]
@@ -440,7 +461,8 @@
       "stem_md": "The area of a triangle is $\\frac{1}{2} \\times$ base $\\times$ height. A triangle has an area of $2\\frac{2}{5}$ m$^2$ and a height of $1.6$ m. Work out its base.",
       "answer_key": {
         "value": 3,
-        "units": ["m"]
+        "units": ["m"],
+        "form": "number"
       },
       "solution_md": "$\\frac{1}{2} \\times$ base $\\times 1.6 = 2.4$, so $0.8 \\times$ base $= 2.4$ and the base is $2.4 \\div 0.8 = 3$ m. Check: $\\frac{1}{2} \\times 3 \\times 1.6 = 2.4 = 2\\frac{2}{5}$. The answer $1.5$ forgets the half.",
       "tags": ["level-3", "context", "formulas", "problem solving", "decimals and fractions"]
@@ -482,7 +504,8 @@
       "type": "numeric",
       "stem_md": "Work out $0.125 \\times 2.4 \\times 40$ without a calculator.",
       "answer_key": {
-        "value": 12
+        "value": 12,
+        "form": "number"
       },
       "solution_md": "$0.125 = \\frac{1}{8}$. Reorder: $\\frac{1}{8} \\times 40 = 5$, then $5 \\times 2.4 = 12$. The answer $120$ has the decimal point in the wrong place.",
       "tags": ["level-3", "problem solving", "decimals and fractions"]

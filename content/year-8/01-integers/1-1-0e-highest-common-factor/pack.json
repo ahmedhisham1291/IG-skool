@@ -5,6 +5,7 @@
     "title": "Highest common factor",
     "summary": "Find the HCF of two numbers from their prime factors.",
     "notes_md": "## Remember\n\nThe **HCF** is the biggest number that divides both numbers. From prime factors: multiply the primes that are in **both** numbers.\n\n## Key points\n\n- Write each number as a product of primes, one by one.\n- Count how many times each prime appears.\n- Take each prime the smaller number of times.\n- Multiply them together.\n- Equal groups or bags with none left over: find the HCF.\n\n## Example\n\n${48 = 2 \\times 2 \\times 2 \\times 2 \\times 3}$\n\n${180 = 2 \\times 2 \\times 3 \\times 3 \\times 5}$\n\nTake two $2$s and one $3$: HCF ${= 2 \\times 2 \\times 3 = 12}$\n\n## Watch out\n\nThe HCF can never be bigger than the smaller number. If it is, you took a prime too many times.\n",
+    "skill": [],
     "mistakes": [
       {
         "wrong_md": "HCF of $18$ and $24$: ${2^3 \\times 3^2 = 72}$",

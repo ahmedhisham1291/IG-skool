@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import { checkPackKeys, keyedNumberText } from './key-check.ts';
-import { lessonPackSchema, type LessonPackInput } from './pack.ts';
+import { lessonPackSchema, type LessonPackInput, type LessonSkill } from './pack.ts';
 
 function pack(questions: LessonPackInput['questions']) {
   return lessonPackSchema.parse({
     format: 'ig-skool/lesson-pack',
     version: 1,
-    lesson: { title: 'Test lesson' },
+    lesson: { title: 'Test lesson', skill: [] },
     questions,
   });
 }
@@ -97,6 +97,49 @@ describe('checkPackKeys', () => {
       problem('formula'),
     );
     expect(asked('Solve $2x = 8$.', { accepted: ['4', 'x = 4'] })).toEqual([]);
+  });
+
+  it('asks a lesson that teaches the arithmetic for the final number (docs/adr/0147)', () => {
+    const lesson = (skill: LessonSkill[], questions: Parameters<typeof pack>[0]) => {
+      const made = pack(questions);
+      return checkPackKeys({ ...made, lesson: { ...made.lesson, skill } });
+    };
+    const numeric = (answer_key: object, stem_md = 'How much is left?') =>
+      [{ ref: 'q', type: 'numeric', stem_md, answer_key }] as Parameters<typeof pack>[0];
+    const exact = (answer_key: object) =>
+      [{ ref: 'q', type: 'exact', stem_md: 'Solve.', answer_key }] as Parameters<typeof pack>[0];
+    const asksNumber = [expect.stringContaining('add "form": "number"')];
+    expect(lesson(['arithmetic'], numeric({ value: 4 }))).toEqual(asksNumber);
+    expect(lesson(['arithmetic'], exact({ accepted: ['4', 'x = 4'] }))).toEqual(asksNumber);
+    for (const accepted of [['21, 14, 49'], ['±13', '13 and -13'], ['6, -7', 'x = 6 or x = -7']])
+      expect(lesson(['arithmetic'], exact({ accepted })), accepted[0]).toEqual(asksNumber);
+    for (const form of ['number', 'fraction'])
+      expect(lesson(['arithmetic'], numeric({ value: 4, form }))).toEqual([]);
+    expect(lesson(['arithmetic'], exact({ accepted: ['2x = 16'] }))).toEqual([]);
+    expect(checkPackKeys(pack(numeric({ value: 4 })))).toEqual([]);
+
+    const mixed = 'Give your answer as a mixed number.';
+    const key = { value: 17.5, allow_fraction: true, form: 'fraction' };
+    expect(lesson(['number_form'], numeric(key, mixed))).toEqual([
+      expect.stringContaining('add "written_as"'),
+    ]);
+    expect(lesson(['number_form'], numeric(key, 'Write it in its simplest form.'))).toEqual([
+      expect.stringContaining('add "written_as"'),
+    ]);
+    const written = { ...key, written_as: ['mixed_number'] };
+    expect(lesson(['number_form'], numeric(written, mixed))).toEqual([]);
+  });
+
+  it('asks every pack with typed questions to say what it teaches', () => {
+    const typed = pack([
+      { ref: 'q', type: 'numeric', stem_md: 'Work out.', answer_key: { value: 4 } },
+    ]);
+    const { skill, ...lesson } = typed.lesson;
+    expect(skill).toEqual([]);
+    expect(checkPackKeys({ ...typed, lesson })).toEqual([
+      expect.stringContaining('lesson.skill: say what the lesson teaches'),
+    ]);
+    expect(checkPackKeys({ ...pack([mcq]), lesson })).toEqual([]);
   });
 
   it('finds two options with the same text', () => {

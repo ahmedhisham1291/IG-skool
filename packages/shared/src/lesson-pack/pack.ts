@@ -36,6 +36,10 @@ export const refSchema = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,39}$/, {
   message: 'Use 1 to 40 lower-case letters, digits, - and _',
 });
 
+/** What a lesson may teach that changes how its answers are marked (docs/adr/0147). */
+export const LESSON_SKILLS = ['arithmetic', 'number_form'] as const;
+export type LessonSkill = (typeof LESSON_SKILLS)[number];
+
 const itemSchema = z.strictObject({
   ref: refSchema,
   /** The mark in this quiz or exam; the question's own marks when left out. */
@@ -122,6 +126,13 @@ export const lessonPackSchema = z
        * questions, and it has no quiz or exam until the flag is removed.
        */
       coming_soon: z.boolean().optional(),
+      /**
+       * What the lesson teaches, where that changes the marking (docs/adr/0147): with `arithmetic`
+       * a typed sum is not an answer, with `number_form` a number must be written as asked; an
+       * empty list where neither is the skill. The key check asks every pack with typed questions
+       * for it. Read by that check only, which asks each question's key to say so; it is not stored.
+       */
+      skill: z.array(z.enum(LESSON_SKILLS)).max(LESSON_SKILLS.length).optional(),
       /** Taken out of what kids see, by the books (docs/adr/0129). */
       withdrawn: withdrawnSchema.optional(),
     }),

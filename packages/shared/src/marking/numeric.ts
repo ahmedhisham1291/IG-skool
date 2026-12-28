@@ -89,11 +89,23 @@ export function markNumericAsTyped(key: NumericKey, text: string, stem = ''): Ve
   const normalised = unit ? `${written} ${unit}` : written;
   const valueFeedback = checkValue(key, parsed);
   if (valueFeedback !== 'correct') return { correct: false, feedback: valueFeedback, normalised };
+  if (!isWrittenAs(key, parsed)) return { correct: false, feedback: 'wrong_form', normalised };
   if (key.kind === 'bearing' && !hasThreeFigures(rest))
     return { correct: false, feedback: 'wrong_form', normalised };
   if (key.unit_required && unit === null)
     return { correct: false, feedback: 'missing_unit', normalised };
   return { correct: true, feedback: 'correct', normalised };
+}
+
+/** False when the key names how the number is written and it is written another way. */
+function isWrittenAs(key: NumericKey, { written, value }: ParsedNumber): boolean {
+  // A whole number has no other way to be written.
+  if (!key.written_as || (written === 'decimal' && Number.isInteger(value))) return true;
+  // A fraction in its lowest terms is a fraction too.
+  return (
+    key.written_as.includes(written) ||
+    (written === 'simplest_fraction' && key.written_as.includes('fraction'))
+  );
 }
 
 /**
@@ -117,6 +129,7 @@ function markCalculation(
     return typed.isFraction ? null : { correct: false, feedback, normalised };
   const asked =
     key.kind === 'bearing' ||
+    key.written_as !== undefined ||
     !takesEqualForms(key.form ?? formAskedFor({ type: 'numeric', key }, stem)) ||
     shownExpressions(stem).some((shown) => {
       const value = calculate(shown, pi);

@@ -5,6 +5,7 @@
     "title": "Dividing integers",
     "summary": "Divide integers as the inverse of multiplying.",
     "notes_md": "## Remember\n\nDivision undoes multiplication, so the **same sign rules** work: same signs positive, different signs negative.\n\n## Key points\n\n- Divide the sizes, then decide the sign.\n- One multiplication gives two divisions: ${(-9) \\times 7 = -63}$, so ${-63 \\div 7 = -9}$.\n- Find a missing number with the inverse.\n- Check by multiplying back.\n- Dividing two integers can give a fraction: ${(-10) \\div 15 = -\\frac{2}{3}}$.\n\n## Example\n\n${x \\div (-5) = -9}$. Use the inverse: ${x = (-9) \\times (-5) = 45}$.\n\nCheck: ${45 \\div (-5) = -9}$ ✓\n\n## Watch out\n\nCheck the sign by multiplying back: ${-96 \\div 8 = -12}$, because ${(-12) \\times 8 = -96}$.\n",
+    "skill": ["arithmetic"],
     "mistakes": [
       {
         "wrong_md": "${x \\div (-5) = -9}$, so ${x = -45}$.",
@@ -29,7 +30,8 @@
       "type": "numeric",
       "stem_md": "Work out $-96 \\div 8$.",
       "answer_key": {
-        "value": -12
+        "value": -12,
+        "form": "number"
       },
       "solution_md": "The size is $96 \\div 8 = 12$. The signs are different, so the quotient is negative.\n\nCheck: $(-12) \\times 8 = -96$.\n\n$-96 \\div 8 = -12$",
       "marks": 1,
@@ -41,7 +43,8 @@
       "type": "numeric",
       "stem_md": "Find the value of $x$: $x \\div (-5) = -9$.",
       "answer_key": {
-        "value": 45
+        "value": 45,
+        "form": "number"
       },
       "solution_md": "Use the inverse: $x = (-9) \\times (-5) = 45$.\n\nCheck: $45 \\div (-5) = -9$.\n\n$-45$ is wrong: $-45 \\div (-5) = 9$.\n\nSo $x = 45$.",
       "marks": 2,
@@ -96,7 +99,8 @@
       "type": "numeric",
       "stem_md": "Work out $(-63) \\div (-9)$.",
       "answer_key": {
-        "value": 7
+        "value": 7,
+        "form": "number"
       },
       "solution_md": "The size is $63 \\div 9 = 7$. The signs are the same, so the quotient is positive.\n\nCheck: $7 \\times (-9) = -63$.\n\n$(-63) \\div (-9) = 7$",
       "marks": 1,
@@ -108,7 +112,8 @@
       "type": "numeric",
       "stem_md": "Work out $(-15) \\times (-4) \\div (-3)$.",
       "answer_key": {
-        "value": -20
+        "value": -20,
+        "form": "number"
       },
       "solution_md": "Multiplication and division have the same priority, so work from left to right.\n\n$(-15) \\times (-4) = 60$, then $60 \\div (-3) = -20$.\n\nThe answer is $-20$.",
       "marks": 2,
@@ -120,7 +125,8 @@
       "type": "numeric",
       "stem_md": "Find the value of $x$: $-84 \\div x = 12$.",
       "answer_key": {
-        "value": -7
+        "value": -7,
+        "form": "number"
       },
       "solution_md": "If $-84 \\div x = 12$, then $x = -84 \\div 12 = -7$.\n\nCheck: $-84 \\div (-7) = 12$.\n\n$7$ is wrong: $-84 \\div 7 = -12$.\n\nSo $x = -7$.",
       "marks": 2,
@@ -132,7 +138,8 @@
       "type": "numeric",
       "stem_md": "Work out $(-48) \\div (2 - 8) - 3 \\times (-4)$.",
       "answer_key": {
-        "value": 20
+        "value": 20,
+        "form": "number"
       },
       "solution_md": "Brackets: $2 - 8 = -6$.\n\nDivide and multiply: $(-48) \\div (-6) = 8$ and $3 \\times (-4) = -12$.\n\nSubtract: $8 - (-12) = 8 + 12 = 20$.\n\nThe answer is $20$.",
       "marks": 3,
@@ -174,7 +181,8 @@
       "type": "numeric",
       "stem_md": "Work out $72 \\div (-6)$.",
       "answer_key": {
-        "value": -12
+        "value": -12,
+        "form": "number"
       },
       "solution_md": "$72 \\div 6 = 12$. The signs are different, so the answer is negative: $72 \\div (-6) =$ **$-12$**.\n\nCheck: $(-12) \\times (-6) = 72$.",
       "marks": 1,
@@ -186,7 +194,8 @@
       "type": "numeric",
       "stem_md": "Work out $-5 \\times (3 - 7) \\div 2$.",
       "answer_key": {
-        "value": 10
+        "value": 10,
+        "form": "number"
       },
       "solution_md": "Brackets first: $3 - 7 = -4$.\n\nThen multiply and divide from left to right: $-5 \\times (-4) = 20$, and $20 \\div 2 = 10$.\n\nThe answer is **$10$**.",
       "marks": 2,

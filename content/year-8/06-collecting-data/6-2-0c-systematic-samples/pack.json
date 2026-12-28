@@ -5,6 +5,7 @@
     "title": "Systematic samples",
     "summary": "Choose a systematic sample by taking every kth member.",
     "notes_md": "## Remember\n\nFind $k$, pick a **random start** from $1$ to $k$, then take **every $k$th** member.\n\n$$k = \\text{population size} \\div \\text{sample size}$$\n\n## Key points\n\n- Divide the population size by the sample size, not the other way round.\n- Choose the start at random, not always $1$.\n- Then add $k$ each time.\n\n## Example\n\n$40$ from $800$ names: ${k = 800 \\div 40 = 20}$.\n\nPick a start from $1$ to $20$, say $7$: names $7$, $27$, $47$, $67$, …\n\n## Watch out\n\nThe start is the first item: start $4$, ${k = 15}$, the fifth is ${4 + 4 \\times 15 = 64}$, not $79$.\n",
+    "skill": [],
     "mistakes": [
       {
         "wrong_md": "${k = 40 \\div 800 = 0.05}$",

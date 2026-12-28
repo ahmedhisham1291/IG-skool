@@ -5,6 +5,7 @@
     "title": "Areas of compound shapes",
     "summary": "Split a compound shape with circle parts into simple shapes.",
     "notes_md": "## Remember\n\nA **compound shape** is made of simple shapes. Divide it, work out each area, then add. For a hole, subtract.\n\n## Key points\n\n- Find the **missing lengths** first, by adding or subtracting.\n- A semicircle on a side: that side is its **diameter**. Halve it for $r$.\n- Two equal semicircles make one circle.\n- Estimate: round to $1$ significant figure, and use ${\\pi \\approx 3}$.\n- Round only at the end.\n\n## Example\n\nRectangle ${40 \\times 50}$, semicircle on top, ${r = 20}$:\n\n${40 \\times 50 = 2000}$ and ${\\frac{1}{2} \\times \\pi \\times 20^2 = 628.3...}$\n\nTotal: ${2628.3\\text{ cm}^2}$ (1 d.p.).\n\n## Watch out\n\nA hole never makes a shape bigger: subtract it.\n",
+    "skill": [],
     "mistakes": [
       {
         "wrong_md": "Face with a mouth cut out: ${706.8... + 60 = 766.9\\text{ cm}^2}$.",
@@ -938,9 +939,9 @@
           {
             "shape": "polygon",
             "points": [
-              [-4.0, -3.0],
-              [4.0, -3.0],
-              [0, 3.0]
+              [-4, -3],
+              [4, -3],
+              [0, 3]
             ],
             "fill": "cut"
           }
@@ -976,9 +977,9 @@
           {
             "shape": "polygon",
             "points": [
-              [-2.5, -4.0],
-              [2.5, -4.0],
-              [0, 4.0]
+              [-2.5, -4],
+              [2.5, -4],
+              [0, 4]
             ],
             "fill": "cut"
           }
@@ -1014,8 +1015,8 @@
           {
             "shape": "polygon",
             "points": [
-              [-5.0, -3.5],
-              [5.0, -3.5],
+              [-5, -3.5],
+              [5, -3.5],
               [0, 3.5]
             ],
             "fill": "cut"

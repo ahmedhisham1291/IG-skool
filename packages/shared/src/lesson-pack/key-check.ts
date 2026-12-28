@@ -10,7 +10,7 @@ import { formAskedFor, mark, normaliseExact } from '../marking/index.ts';
 import type { ExactKey, NumericKey } from '../marking/index.ts';
 import { checkKeypadAnswers } from './keypad-check.ts';
 import { keyedNumberText } from './key-text.ts';
-import type { LessonPack, PackQuestion } from './pack.ts';
+import type { LessonPack, LessonSkill, PackQuestion } from './pack.ts';
 
 const answerList = z.array(z.string().min(1).max(200)).max(50);
 
@@ -81,6 +81,49 @@ function checkAnswerForm(question: PackQuestion): string[] {
   return asked ? [`the question asks for a form: add "form": "${asked}" to its answer_key`] : [];
 }
 
+const NUMBER = /^(?:±|\+\/?-|[-−+])?\d{1,15}(?:\.\d{1,15})?$/;
+
+/** True for an answer of numbers only: `7`, `x = 7`, `7 = x`, `21, 14, 49`, `±9`, `x = 9 or x = -9`. */
+function isNumbers(form: string): boolean {
+  return form
+    .split(/,|;| and | or /)
+    .map((item) => item.replace(/^\s*[a-z]\s*=|=\s*[a-z]\s*$/i, '').trim())
+    .every((item) => NUMBER.test(item));
+}
+
+/** A pack with typed questions says what it teaches, so that no arithmetic lesson is forgotten. */
+function checkSkillDeclared(pack: LessonPack): string[] {
+  if (pack.lesson.skill || pack.questions.every((question) => question.type === 'mcq')) return [];
+  return [
+    'lesson.skill: say what the lesson teaches: ["arithmetic"] when working the number out is the skill, ["number_form"] when it is how a number is written, both, or [] when arithmetic is only a tool (docs/adr/0147)',
+  ];
+}
+
+/**
+ * What a lesson's `skill` asks of its keys (docs/adr/0147). In a lesson that teaches the arithmetic
+ * a question whose answer is a number, or a list of them, says `number`; in one that teaches a way
+ * of writing numbers, a numeric key that takes fractions says how it is written.
+ */
+function checkSkill(question: PackQuestion, skills: readonly LessonSkill[]): string[] {
+  if (question.type === 'mcq') return [];
+  const problems: string[] = [];
+  const isNumber = question.type === 'numeric' || question.answer_key.accepted.every(isNumbers);
+  if (skills.includes('arithmetic') && isNumber && !question.answer_key.form)
+    problems.push('the lesson teaches the arithmetic: add "form": "number" to its answer_key');
+  if (skills.includes('number_form') && question.type === 'numeric') {
+    const key = question.answer_key;
+    const asksForm =
+      /\bas an? (?:\w+ )?(?:fraction|mixed number|decimal)|simplest form|simplif|lowest terms/i.test(
+        question.stem_md,
+      );
+    if (asksForm && key.allow_fraction && !key.written_as)
+      problems.push(
+        'the lesson teaches how the number is written: add "written_as" to its answer_key, such as ["mixed_number"]',
+      );
+  }
+  return problems;
+}
+
 function duplicateOptions(question: PackQuestion): string[] {
   if (question.type !== 'mcq') return [];
   const seen = new Map<string, string>();
@@ -103,7 +146,14 @@ function duplicateOptions(question: PackQuestion): string[] {
  * checked too: the key against its numbers, and its texts for overlaps (docs/adr/0135).
  */
 export function checkPackKeys(pack: LessonPack, checks: AnswerChecks = {}): string[] {
-  return checkQuestionKeys(pack.questions, checks);
+  const skills = pack.lesson.skill ?? [];
+  return [
+    ...checkSkillDeclared(pack),
+    ...checkQuestionKeys(pack.questions, checks),
+    ...pack.questions.flatMap((question) =>
+      checkSkill(question, skills).map((problem) => `${question.ref}: ${problem}`),
+    ),
+  ];
 }
 
 /** The same check for any list of pack questions (a unit test's own questions, W66c). */

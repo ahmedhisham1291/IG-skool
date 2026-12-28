@@ -5,6 +5,7 @@
     "title": "Sequences that go down",
     "summary": "Find the nth term of a decreasing or fractional linear sequence.",
     "notes_md": "## Remember\n\nA sequence that goes down has a **negative** difference, so its $n$th term has a negative number in front of $n$, such as ${28 - 3n}$.\n\n$$n\\text{th term} = \\text{difference} \\times n + (\\text{first term} - \\text{difference})$$\n\n## Key points\n\n- ${25, 22, 19, \\ldots}$ goes down by $3$: difference $-3$.\n- Write it with the number first: ${28 - 3n}$.\n- A number is a term only if $n$ is a positive whole number.\n\n## Example\n\n${25, 22, 19, 16, \\ldots}$: ${25 - (-3) = 28}$.\n\n$n$th term ${28 - 3n}$. Check: ${28 - 3 \\times 4 = 16}$ ✓\n\n## Watch out\n\nKeep the minus sign: ${3n + 22}$ goes up, but this sequence goes down.\n",
+    "skill": [],
     "mistakes": [
       {
         "wrong_md": "The $n$th term of ${25, 22, 19, 16}$ is ${3n + 22}$.",
