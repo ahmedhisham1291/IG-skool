@@ -5,6 +5,7 @@
     "title": "Decimals and negative numbers",
     "summary": "Multiply and divide decimals when a number is negative.",
     "notes_md": "## Remember\n\nWork with the decimals as usual, then use the **sign rules**: same signs positive, different signs negative.\n\n## Key points\n\n- Multiply: leave out the points, then count the decimal places.\n- Divide by a decimal: multiply both numbers by $10$ or $100$ first.\n- Decide the sign at the end.\n- Check by multiplying back.\n\n## Example\n\n${-6.4 \\div 0.8}$: multiply both by $10$, so ${-64 \\div 8 = -8}$.\n\nCheck: ${(-8) \\times 0.8 = -6.4}$ ✓\n\n## Watch out\n\nKeep the sign and the point: ${5 \\times (-0.4) = -2}$, not $2$ and not $-20$.\n",
+    "skill": ["arithmetic"],
     "mistakes": [
       {
         "wrong_md": "${(-0.3) \\times (-0.6) = -0.18}$",
@@ -29,7 +30,8 @@
       "type": "numeric",
       "stem_md": "Work out $5 \\times (-0.4)$.",
       "answer_key": {
-        "value": -2
+        "value": -2,
+        "form": "number"
       },
       "solution_md": "$5 \\times 4 = 20$, one digit after the point: $2.0 = 2$. A positive times a negative is negative, so the answer is $-2$. The answer $2$ forgets the sign, and $-20$ forgets the decimal point.",
       "marks": 1,
@@ -41,7 +43,8 @@
       "type": "numeric",
       "stem_md": "Work out $(-0.3) \\times (-0.6)$.",
       "answer_key": {
-        "value": 0.18
+        "value": 0.18,
+        "form": "number"
       },
       "solution_md": "$3 \\times 6 = 18$, two digits after the points: $0.18$. A negative times a negative is positive, so the answer is $0.18$, not $-0.18$. $1.8$ has only one digit after the point.",
       "marks": 1,
@@ -53,7 +56,8 @@
       "type": "numeric",
       "stem_md": "Work out $-6.4 \\div 0.8$.",
       "answer_key": {
-        "value": -8
+        "value": -8,
+        "form": "number"
       },
       "solution_md": "Multiply both by $10$: $-64 \\div 8 = -8$. Different signs give a negative answer. Check: $(-8) \\times 0.8 = -6.4$. The answer $8$ loses the sign, and $-0.8$ divides by $10$ at the end.",
       "marks": 1,
@@ -65,7 +69,8 @@
       "type": "numeric",
       "stem_md": "Work out $0.42 \\div (-0.06)$.",
       "answer_key": {
-        "value": -7
+        "value": -7,
+        "form": "number"
       },
       "solution_md": "The divisor has two decimal places, so multiply both by $100$: $42 \\div (-6) = -7$. Different signs give a negative answer. Check: $(-7) \\times (-0.06) = 0.42$. $-0.7$ multiplies the two numbers by different powers of $10$.",
       "marks": 1,
@@ -77,7 +82,8 @@
       "type": "numeric",
       "stem_md": "Work out $(-7) \\times 0.08$.",
       "answer_key": {
-        "value": -0.56
+        "value": -0.56,
+        "form": "number"
       },
       "solution_md": "$7 \\times 8 = 56$, two digits after the point: $0.56$. A negative times a positive is negative: $-0.56$. $0.56$ forgets the sign; $-5.6$ has only one digit after the point.",
       "marks": 1,
@@ -119,7 +125,8 @@
       "type": "numeric",
       "stem_md": "Work out $(-5) \\times (-0.6) \\times 0.3$.",
       "answer_key": {
-        "value": 0.9
+        "value": 0.9,
+        "form": "number"
       },
       "solution_md": "Two at a time: $(-5) \\times (-0.6) = 3$, because a negative times a negative is positive. Then $3 \\times 0.3 = 0.9$. The answer $-0.9$ gets the sign of the first product wrong; $0.09$ has one digit after the point too many.",
       "marks": 2,
@@ -131,7 +138,8 @@
       "type": "numeric",
       "stem_md": "Work out $-7.2 \\div 0.08$.",
       "answer_key": {
-        "value": -90
+        "value": -90,
+        "form": "number"
       },
       "solution_md": "The divisor has two decimal places, so multiply both by $100$: $-720 \\div 8 = -90$. Different signs give a negative answer. $-9$ multiplies $7.2$ by only $10$.",
       "marks": 1,
@@ -143,7 +151,8 @@
       "type": "numeric",
       "stem_md": "Work out $(-1.26) \\div (-0.3)$.",
       "answer_key": {
-        "value": 4.2
+        "value": 4.2,
+        "form": "number"
       },
       "solution_md": "Multiply both by $10$: $(-12.6) \\div (-3) = 4.2$. The same signs give a positive answer. Check: $4.2 \\times (-0.3) = -1.26$. The answer $-4.2$ gets the sign wrong; $0.42$ divides by $10$ at the end.",
       "marks": 2,

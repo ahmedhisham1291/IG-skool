@@ -119,6 +119,56 @@ describe('a calculation equal to a numeric key', () => {
   });
 });
 
+describe('a lesson that teaches the arithmetic or the form (docs/adr/0146)', () => {
+  it('asks for the final number: no sum, in any stem', () => {
+    const stem = 'I think of a number. I multiply it by $3$, then add $4$. The answer is $25$.';
+    for (const text of ['(25 - 4)/3', '21/3', '3 + 4', '14 - 7'])
+      for (const result of [
+        numeric({ value: 7, form: 'number' }, text, stem),
+        exact({ accepted: ['7', 'x = 7'], form: 'number' }, text, stem),
+      ])
+        expect(result, text).toMatchObject({ isCorrect: false, feedback: 'wrong_form' });
+    for (const text of ['7', 'x = 7', '7.0'])
+      expect(numeric({ value: 7, form: 'number' }, text, stem).isCorrect, text).toBe(true);
+  });
+
+  it('lets an author say that a sum is fine', () => {
+    expect(numeric({ value: 36, form: 'any' }, '72 - 36').isCorrect).toBe(true);
+    expect(numeric({ value: 36, form: 'any' }, '6 x 6', 'Work out $6 \\times 6$.').isCorrect).toBe(
+      false,
+    );
+  });
+
+  it.each([
+    [['mixed_number'], ['17 1/2', '17½', '17 2/4', '17\\frac{1}{2}'], ['17.5', '35/2']],
+    [['fraction'], ['35/2', '70/4', '(35/2)'], ['17.5', '17 1/2']],
+    [['simplest_fraction'], ['35/2', '\\frac{35}{2}'], ['70/4', '17.5', '17 1/2']],
+    [
+      ['fraction', 'mixed_number'],
+      ['35/2', '17 1/2'],
+      ['17.5', '17.50'],
+    ],
+    [['decimal'], ['17.5', '17.50'], ['35/2', '17 1/2']],
+  ] as const)('written as %j', (written_as, right, wrong) => {
+    const key = { value: 17.5, allow_fraction: true, written_as: [...written_as] };
+    for (const text of right) expect(numeric(key, text).isCorrect, text).toBe(true);
+    for (const text of wrong)
+      expect(numeric(key, text), text).toMatchObject({ isCorrect: false, feedback: 'wrong_form' });
+    expect(numeric(key, '18 1/2').feedback).toBe('incorrect');
+    expect(numeric(key, '16 3/2').isCorrect).toBe(false);
+    expect(numeric(key, '10 x 7/4').feedback).toBe('wrong_form');
+  });
+
+  it('keeps a plain number generous where the key does not say so', () => {
+    expect(numeric({ value: 0.2, allow_fraction: true, form: 'fraction' }, '0.2').isCorrect).toBe(
+      true,
+    );
+    expect(numeric({ value: 0.24, allow_fraction: true, form: 'decimal' }, '6/25').isCorrect).toBe(
+      true,
+    );
+  });
+});
+
 describe('a formula equal to an exact key', () => {
   const area = { accepted: ['pir^2'] };
   const stem = 'Write the formula for the area of a circle with radius $r$.';

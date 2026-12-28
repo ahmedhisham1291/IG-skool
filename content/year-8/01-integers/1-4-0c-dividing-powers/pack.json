@@ -5,6 +5,7 @@
     "title": "Dividing powers",
     "summary": "Divide powers of the same number by subtracting the indices.",
     "notes_md": "## Remember\n\nTo divide powers of the **same base**, keep the base and **subtract the indices**.\n\n$$a^m \\div a^n = a^{m-n}$$\n\n## Key points\n\n- ${8^9 \\div 8^2 = 8^{9-2} = 8^7}$\n- Subtract the indices first; do not work out the big powers.\n- With $\\times$ and $\\div$ together, go left to right.\n- The law works only when the bases are the same. Otherwise, work out each power.\n\n## Example\n\nAdd the indices on top, then subtract: ${\\frac{3^5 \\times 3^4}{3^6} = \\frac{3^9}{3^6} = 3^3}$\n\n${= 27}$\n\n## Watch out\n\nSubtract the indices, do not divide them: ${5^9 \\div 5^7 = 5^2 = 25}$.\n",
+    "skill": ["arithmetic"],
     "mistakes": [
       {
         "wrong_md": "${8^6 \\div 8^2 = 8^3}$",
@@ -42,7 +43,8 @@
       "type": "numeric",
       "stem_md": "Work out the value of $5^9 \\div 5^7$.",
       "answer_key": {
-        "value": 25
+        "value": 25,
+        "form": "number"
       },
       "solution_md": "Do not work out $5^9$. Subtract the indices first: $5^9 \\div 5^7 = 5^{9-7} = 5^2 = 25$.",
       "marks": 2,
@@ -54,7 +56,8 @@
       "type": "numeric",
       "stem_md": "Work out the value of $\\dfrac{3^5 \\times 3^4}{3^6}$.",
       "answer_key": {
-        "value": 27
+        "value": 27,
+        "form": "number"
       },
       "solution_md": "Top: $3^5 \\times 3^4 = 3^9$. Divide: $3^9 \\div 3^6 = 3^3$. Then $3^3 = 3 \\times 3 \\times 3 = 27$.",
       "marks": 3,
@@ -79,7 +82,8 @@
       "type": "numeric",
       "stem_md": "Find the value of $n$ when $2^{10} \\div 2^n = 2^3$.",
       "answer_key": {
-        "value": 7
+        "value": 7,
+        "form": "number"
       },
       "solution_md": "Dividing subtracts the indices, so $10 - n = 3$. That gives $n = 7$. Check: $2^{10} \\div 2^7 = 2^3$.",
       "marks": 2,
@@ -105,7 +109,8 @@
       "type": "numeric",
       "stem_md": "$3^a \\times 3^b = 3^{10}$ and $3^a \\div 3^b = 3^4$. Find the value of $a$.",
       "answer_key": {
-        "value": 7
+        "value": 7,
+        "form": "number"
       },
       "solution_md": "Multiplying adds the indices, so $a + b = 10$.\n\nDividing subtracts them, so $a - b = 4$.\n\nAdd the two facts: $2a = 14$, so $a =$ **$7$** (and $b = 3$).\n\nCheck: $3^7 \\times 3^3 = 3^{10}$ and $3^7 \\div 3^3 = 3^4$.",
       "marks": 2,

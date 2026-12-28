@@ -6,6 +6,7 @@
     "summary": "Mental strategies for fraction calculations: change one denominator or multiply across to add and subtract, divide a whole number by a fraction, keep to the order of operations, make wholes, take out a common factor, cancel before multiplying and estimate to check.",
     "notes_md": "## Remember\n\n- **Adding and subtracting fractions mentally:** make the denominators the same first. If one is a multiple of the other, change only one fraction.\n- **Reordering to make wholes:** add in any order, so put together fractions that make whole numbers. Keep each minus sign with its number.\n- **The distributive law with fractions:** take out a common factor to make the calculation easier.\n\n## Key formulas\n\n${a \\times b + a \\times c = a \\times (b + c)}$\n\n## Watch out\n\nDo not add the tops and the bottoms: ${\\frac{1}{2} + \\frac{1}{3} = \\frac{5}{6}}$, not ${\\frac{2}{5}}$.\n",
     "kind": "recap",
+    "skill": ["arithmetic", "number_form"],
     "covers": [
       "year-8/07-fractions/7-6-0a-adding-and-subtracting-fractions",
       "year-8/07-fractions/7-6-0b-reordering-to-make-wholes",
@@ -24,7 +25,8 @@
       "type": "numeric",
       "stem_md": "Work out $8 \\div \\frac{2}{7}$.",
       "answer_key": {
-        "value": 28
+        "value": 28,
+        "form": "number"
       },
       "solution_md": "Multiply by the denominator, then divide by the numerator: $8 \\times 7 = 56$ and $56 \\div 2 = 28$. Dividing by a fraction less than $1$ gives more than $8$. The answer $2\\frac{2}{7}$ multiplies by $\\frac{2}{7}$ instead of dividing.",
       "tags": ["level-1", "fluency", "fraction strategies", "dividing"]
@@ -38,7 +40,8 @@
       "answer_key": {
         "value": 17.5,
         "allow_fraction": true,
-        "form": "fraction"
+        "form": "fraction",
+        "written_as": ["mixed_number"]
       },
       "solution_md": "Multiply by the denominator: $10 \\times 7 = 70$. Divide by the numerator: $70 \\div 4 = 17\\frac{2}{4} = 17\\frac{1}{2}$. The answer $5\\frac{5}{7}$ multiplies by $\\frac{4}{7}$ instead of dividing.",
       "tags": ["level-2", "multi-step", "fraction strategies", "dividing"]
@@ -51,7 +54,8 @@
       "stem_md": "A rectangular path has an area of $6$ m$^2$. It is $\\frac{3}{5}$ m wide. How long is the path?",
       "answer_key": {
         "value": 10,
-        "units": ["m"]
+        "units": ["m"],
+        "form": "number"
       },
       "solution_md": "Length $=$ area $\\div$ width $= 6 \\div \\frac{3}{5}$. Multiply by the denominator, $6 \\times 5 = 30$, then divide by the numerator, $30 \\div 3 = 10$. So the path is $10$ m long. Check: $10 \\times \\frac{3}{5} = 6$. The answer $3\\frac{3}{5}$ multiplies instead of dividing.",
       "tags": ["level-2", "context", "fraction strategies", "dividing"]

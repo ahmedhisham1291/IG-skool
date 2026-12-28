@@ -5,6 +5,7 @@
     "title": "Squares and square roots",
     "summary": "Square an integer and find both square roots of a number.",
     "notes_md": "## Remember\n\nA square is never negative. A positive number has **two** square roots: ${x^2 = 81}$ gives ${x = 9}$ or ${x = -9}$.\n\n## Key points\n\n- ${(-6)^2 = (-6) \\times (-6) = 36}$\n- The root sign $\\sqrt{\\ }$ means the positive root only: ${\\sqrt{144} = 12}$.\n- Both square roots of $169$ together are written ${\\pm 13}$.\n- A negative number has no square root, because a square is never negative.\n- Know the squares up to ${15^2 = 225}$.\n\n## Example\n\nSolve ${x^2 = 169}$.\n\n${13^2 = 169}$ and ${(-13)^2 = 169}$, so ${x = 13}$ or ${x = -13}$.\n\n## Watch out\n\nKeep the brackets: ${(-6)^2 = 36}$, but ${-6^2 = -36}$.\n",
+    "skill": ["arithmetic"],
     "mistakes": [
       {
         "wrong_md": "${x^2 = 81}$, so ${x = 9}$.",
@@ -29,7 +30,8 @@
       "type": "numeric",
       "stem_md": "Work out $(-6)^2$.",
       "answer_key": {
-        "value": 36
+        "value": 36,
+        "form": "number"
       },
       "solution_md": "$(-6)^2 = (-6) \\times (-6) = 36$. Negative times negative is positive.",
       "marks": 1,
@@ -41,7 +43,8 @@
       "type": "numeric",
       "stem_md": "Work out $\\sqrt{144}$.",
       "answer_key": {
-        "value": 12
+        "value": 12,
+        "form": "number"
       },
       "solution_md": "$12 \\times 12 = 144$, and $\\sqrt{\\ }$ means the positive root, so $\\sqrt{144} = 12$.",
       "marks": 1,
@@ -108,7 +111,8 @@
       "type": "numeric",
       "stem_md": "Work out $-7^2$.",
       "answer_key": {
-        "value": -49
+        "value": -49,
+        "form": "number"
       },
       "solution_md": "There is no bracket, so only the $7$ is squared: $-7^2 = -(7 \\times 7) = -49$. Compare $(-7)^2 = 49$.",
       "marks": 1,
@@ -240,7 +244,8 @@
       "stem_md": "A square courtyard is covered with $400$ square tiles, with no gaps. Each tile is $50$ cm by $50$ cm. How long is one side of the courtyard, in metres?",
       "answer_key": {
         "value": 10,
-        "units": ["m"]
+        "units": ["m"],
+        "form": "number"
       },
       "solution_md": "The courtyard is a square of tiles, so each side has $\\sqrt{400} = 20$ tiles. $20 \\times 50 = 1000$ cm, which is $10$ m.",
       "marks": 3,
@@ -252,7 +257,8 @@
       "type": "numeric",
       "stem_md": "Work out $17^2$.",
       "answer_key": {
-        "value": 289
+        "value": 289,
+        "form": "number"
       },
       "solution_md": "$17^2 = 17 \\times 17$. Work it out as $17 \\times 10 + 17 \\times 7 = 170 + 119 =$ **$289$**.",
       "marks": 1,
@@ -315,7 +321,8 @@
       "type": "numeric",
       "stem_md": "Work out $\\sqrt{196}$.",
       "answer_key": {
-        "value": 14
+        "value": 14,
+        "form": "number"
       },
       "solution_md": "$14^2 = 196$ (because $14 \\times 14 = 140 + 56 = 196$), so $\\sqrt{196} = 14$.",
       "marks": 1,
@@ -327,7 +334,8 @@
       "type": "numeric",
       "stem_md": "Work out $\\sqrt{36} + 64$.",
       "answer_key": {
-        "value": 70
+        "value": 70,
+        "form": "number"
       },
       "solution_md": "The root covers only the $36$: $\\sqrt{36} = 6$, then $6 + 64 = 70$.",
       "marks": 1,
@@ -339,7 +347,8 @@
       "type": "numeric",
       "stem_md": "Work out $\\sqrt{169 - 144}$.",
       "answer_key": {
-        "value": 5
+        "value": 5,
+        "form": "number"
       },
       "solution_md": "Under the root first: $169 - 144 = 25$. Then $\\sqrt{25} = 5$. (Working out $\\sqrt{169} - \\sqrt{144} = 13 - 12 = 1$ is a different calculation.)",
       "marks": 2,
@@ -352,7 +361,8 @@
       "stem_md": "A square plot of land near Alexandria has an area of $225$ m$^2$. Fencing costs $120$ pounds a metre. How many pounds does it cost to fence all four sides?",
       "answer_key": {
         "value": 7200,
-        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
       },
       "solution_md": "Side $= \\sqrt{225} = 15$ m. Perimeter $= 4 \\times 15 = 60$ m. Cost $= 60 \\times 120 = 7200$ pounds.",
       "marks": 3,
@@ -424,7 +434,8 @@
       "type": "numeric",
       "stem_md": "$2025 = 3^4 \\times 5^2$. Use this to find $\\sqrt{2025}$.",
       "answer_key": {
-        "value": 45
+        "value": 45,
+        "form": "number"
       },
       "solution_md": "Split the primes into two equal halves: $3^4 \\times 5^2 = (3^2 \\times 5) \\times (3^2 \\times 5)$.\n\nSo $2025 = 45^2$ and $\\sqrt{2025} = 3^2 \\times 5 = 45$.\n\n$15$ comes from halving only the power of $3$; $225$ from halving only the power of $5$.",
       "marks": 2,

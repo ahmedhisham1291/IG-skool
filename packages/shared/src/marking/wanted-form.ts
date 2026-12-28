@@ -8,7 +8,7 @@ import type { AnswerForm, ExactKey, NumericKey } from './schemas.ts';
 import { cleanMathText, unwrapTextCommands } from './text.ts';
 import { readValue, splitOutside } from './values.ts';
 
-const EQUAL_FORMS: ReadonlySet<AnswerForm> = new Set(['in_terms_of_pi', 'formula']);
+const EQUAL_FORMS: ReadonlySet<AnswerForm> = new Set(['any', 'in_terms_of_pi', 'formula']);
 
 /** True when any expression equal to the key has the form asked for. */
 export function takesEqualForms(form: AnswerForm | null): boolean {

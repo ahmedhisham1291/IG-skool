@@ -5,6 +5,7 @@
     "title": "Dividing by a decimal",
     "summary": "Change a division by a decimal into an equal division by a whole number.",
     "notes_md": "## Remember\n\nMultiply **both** numbers by $10$, $100$ or $1000$ until the divisor is a whole number. The answer stays the same.\n\n## Key points\n\n- One decimal place in the divisor: multiply both by $10$.\n- Two decimal places: multiply both by $100$.\n- Do not divide by $10$ at the end: the new division has the same answer.\n- Check by multiplying back.\n\n## Example\n\n${0.36 \\div 0.04}$: multiply both by $100$.\n\n${36 \\div 4 = 9}$. Check: ${9 \\times 0.04 = 0.36}$ ✓\n\n## Watch out\n\nMultiply both numbers by the same amount: ${0.72 \\div 0.9 = 7.2 \\div 9 = 0.8}$, not ${72 \\div 9}$.\n",
+    "skill": ["arithmetic"],
     "mistakes": [
       {
         "wrong_md": "${4.5 \\div 0.9 = 45 \\div 9 = 5}$, then divide by $10$: ${0.5}$.",
@@ -59,7 +60,8 @@
       "type": "numeric",
       "stem_md": "Work out $5.6 \\div 0.7$.",
       "answer_key": {
-        "value": 8
+        "value": 8,
+        "form": "number"
       },
       "solution_md": "The divisor has one decimal place, so multiply both by $10$: $56 \\div 7 = 8$. Check: $8 \\times 0.7 = 5.6$. The answer $0.8$ comes from dividing by $10$ at the end, which is not needed: $56 \\div 7$ is an equivalent calculation with the same answer.",
       "marks": 1,
@@ -71,7 +73,8 @@
       "type": "numeric",
       "stem_md": "Work out $0.36 \\div 0.04$.",
       "answer_key": {
-        "value": 9
+        "value": 9,
+        "form": "number"
       },
       "solution_md": "The divisor has two decimal places, so multiply both by $100$: $36 \\div 4 = 9$. Check: $9 \\times 0.04 = 0.36$. Dividing is not the same as multiplying: $0.36 \\times 0.04$ would be much smaller than $9$.",
       "marks": 1,
@@ -109,7 +112,8 @@
       "type": "numeric",
       "stem_md": "Work out $3 \\div 0.5$.",
       "answer_key": {
-        "value": 6
+        "value": 6,
+        "form": "number"
       },
       "solution_md": "Multiply both by $10$: $30 \\div 5 = 6$. Or count halves: there are $2$ halves in each whole, so $6$ halves in $3$. The answer $1.5$ halves $3$ instead of dividing by a half.",
       "marks": 1,
@@ -121,7 +125,8 @@
       "type": "numeric",
       "stem_md": "Work out $4.2 \\div 0.5$.",
       "answer_key": {
-        "value": 8.4
+        "value": 8.4,
+        "form": "number"
       },
       "solution_md": "Multiply both by $10$: $42 \\div 5 = 8.4$. Check: $8.4 \\times 0.5 = 4.2$. The answer $2.1$ is $4.2 \\div 2$, which halves instead of dividing by a half.",
       "marks": 1,
@@ -134,7 +139,8 @@
       "stem_md": "A jug holds $2.4$ litres of karkade. Each cup holds $0.15$ litres. How many cups can be filled?",
       "answer_key": {
         "value": 16,
-        "units": ["cups"]
+        "units": ["cups"],
+        "form": "number"
       },
       "solution_md": "Work out $2.4 \\div 0.15$. The divisor has two decimal places, so multiply both by $100$: $240 \\div 15 = 16$. Check: $16 \\times 0.15 = 2.4$. Multiplying $2.4$ by only $10$ gives $24 \\div 15 = 1.6$, far too small for small cups.",
       "marks": 2,
@@ -146,7 +152,8 @@
       "type": "numeric",
       "stem_md": "$24 \\times 35 = 840$. Use this fact to work out $8.4 \\div 0.35$.",
       "answer_key": {
-        "value": 24
+        "value": 24,
+        "form": "number"
       },
       "solution_md": "Multiply both by $100$: $8.4 \\div 0.35 = 840 \\div 35$. From the fact, $840 \\div 35 = 24$. Estimate: $8 \\div 0.4 = 20$, close to $24$. The answer $2.4$ comes from multiplying $8.4$ by only $10$.",
       "marks": 2,
@@ -158,7 +165,8 @@
       "type": "numeric",
       "stem_md": "Work out $0.144 \\div 0.012$.",
       "answer_key": {
-        "value": 12
+        "value": 12,
+        "form": "number"
       },
       "solution_md": "The divisor has three decimal places, so multiply both by $1000$: $144 \\div 12 = 12$. Check: $12 \\times 0.012 = 0.144$. The answer $1.2$ comes from multiplying the dividend by $100$ but the divisor by $1000$: $14.4 \\div 12 = 1.2$. Both numbers must be multiplied by the same amount.",
       "marks": 2,
@@ -200,7 +208,8 @@
       "type": "numeric",
       "stem_md": "Find the missing number: $\\square \\div 0.4 = 15$.",
       "answer_key": {
-        "value": 6
+        "value": 6,
+        "form": "number"
       },
       "solution_md": "Use the inverse: the missing number is $15 \\times 0.4 = 6$. Check: $6 \\div 0.4 = 60 \\div 4 = 15$. The answer $37.5$ comes from working out $15 \\div 0.4$ instead.",
       "marks": 1,
@@ -212,7 +221,8 @@
       "type": "numeric",
       "stem_md": "Work out $0.9 \\div 0.03$.",
       "answer_key": {
-        "value": 30
+        "value": 30,
+        "form": "number"
       },
       "solution_md": "Multiply both by $100$: $90 \\div 3 = 30$. Check: $30 \\times 0.03 = 0.9$. The answer $3$ comes from multiplying $0.9$ by only $10$.",
       "marks": 1,
@@ -225,7 +235,8 @@
       "stem_md": "Salma has a ribbon $3.6$ m long. She cuts it into pieces of $0.24$ m to hang lanterns for Ramadan. How many pieces does she get?",
       "answer_key": {
         "value": 15,
-        "units": ["pieces"]
+        "units": ["pieces"],
+        "form": "number"
       },
       "solution_md": "Work out $3.6 \\div 0.24$. Multiply both by $100$: $360 \\div 24 = 15$. Check: $15 \\times 0.24 = 3.6$. Multiplying $3.6$ by only $10$ gives $36 \\div 24 = 1.5$, which cannot be right for short pieces.",
       "marks": 2,
@@ -237,7 +248,8 @@
       "type": "numeric",
       "stem_md": "$38 \\times 27 = 1026$. Use this fact to work out $1.026 \\div 0.38$.",
       "answer_key": {
-        "value": 2.7
+        "value": 2.7,
+        "form": "number"
       },
       "solution_md": "Multiply both by $100$: $102.6 \\div 38$. The dividend is ten times smaller than $1026$, and $1026 \\div 38 = 27$, so $102.6 \\div 38 = 2.7$. Estimate: $1 \\div 0.4 = 2.5$, close to $2.7$. The answer $27$ forgets that $102.6$ is ten times smaller than $1026$.",
       "marks": 2,
@@ -249,7 +261,8 @@
       "type": "numeric",
       "stem_md": "Find the missing number: $4.8 \\div \\square = 60$.",
       "answer_key": {
-        "value": 0.08
+        "value": 0.08,
+        "form": "number"
       },
       "solution_md": "The missing divisor is $4.8 \\div 60$. Since $48 \\div 6 = 8$, $4.8 \\div 60 = 0.08$. Check: $4.8 \\div 0.08 = 480 \\div 8 = 60$. The answer $0.8$ gives $4.8 \\div 0.8 = 6$, not $60$.",
       "marks": 2,
@@ -261,7 +274,8 @@
       "type": "numeric",
       "stem_md": "$52 \\times 18 = 936$. Use this fact to work out $93.6 \\div 0.052$.",
       "answer_key": {
-        "value": 1800
+        "value": 1800,
+        "form": "number"
       },
       "solution_md": "The divisor has three decimal places, so multiply both by $1000$: $93\\,600 \\div 52$. The dividend is $100$ times bigger than $936$, and $936 \\div 52 = 18$, so the answer is $18 \\times 100 = 1800$. Estimate: $90 \\div 0.05 = 9000 \\div 5 = 1800$. The answer $18$ forgets that $93\\,600$ is $100$ times $936$.",
       "marks": 2,
@@ -273,7 +287,8 @@
       "type": "numeric",
       "stem_md": "Work out $2.8 \\div 0.4$.",
       "answer_key": {
-        "value": 7
+        "value": 7,
+        "form": "number"
       },
       "solution_md": "Multiply both by $10$: $28 \\div 4 = 7$. Check: $7 \\times 0.4 = 2.8$. The answer $0.7$ comes from working out $2.8 \\div 4$.",
       "marks": 1,
@@ -285,7 +300,8 @@
       "type": "numeric",
       "stem_md": "Work out $0.54 \\div 0.09$.",
       "answer_key": {
-        "value": 6
+        "value": 6,
+        "form": "number"
       },
       "solution_md": "Multiply both by $100$: $54 \\div 9 = 6$. Check: $6 \\times 0.09 = 0.54$. The answer $0.6$ comes from multiplying $0.54$ by only $10$.",
       "marks": 1,
@@ -297,7 +313,8 @@
       "type": "numeric",
       "stem_md": "Work out $1.38 \\div 0.3$.",
       "answer_key": {
-        "value": 4.6
+        "value": 4.6,
+        "form": "number"
       },
       "solution_md": "Multiply both by $10$: $13.8 \\div 3$. Short division: $3$ into $13$ is $4$ remainder $1$, then $3$ into $18$ is $6$. So the answer is $4.6$. Estimate: $1.5 \\div 0.3 = 5$. The answer $46$ has lost the point.",
       "marks": 2,
@@ -310,7 +327,8 @@
       "stem_md": "A water tank holds $13.5$ litres. How many bottles of $0.75$ litres can be filled from it?",
       "answer_key": {
         "value": 18,
-        "units": ["bottles"]
+        "units": ["bottles"],
+        "form": "number"
       },
       "solution_md": "Work out $13.5 \\div 0.75$. Multiply both by $100$: $1350 \\div 75 = 18$. Check: $18 \\times 0.75 = 13.5$. Multiplying $13.5$ by only $10$ gives $135 \\div 75 = 1.8$, too few bottles.",
       "marks": 2,
@@ -322,7 +340,8 @@
       "type": "numeric",
       "stem_md": "$64 \\times 23 = 1472$. Use this fact to work out $0.1472 \\div 0.064$.",
       "answer_key": {
-        "value": 2.3
+        "value": 2.3,
+        "form": "number"
       },
       "solution_md": "Multiply both by $1000$: $147.2 \\div 64$. The dividend is ten times smaller than $1472$, and $1472 \\div 64 = 23$, so the answer is $2.3$. Estimate: $0.15 \\div 0.06 = 15 \\div 6 = 2.5$. The answer $23$ forgets that $147.2$ is ten times smaller than $1472$.",
       "marks": 2,
@@ -334,7 +353,8 @@
       "type": "numeric",
       "stem_md": "The answer to $0.6 \\div 0.02$ is larger than the answer to $6 \\div 0.3$. Find the difference between the two answers.",
       "answer_key": {
-        "value": 10
+        "value": 10,
+        "form": "number"
       },
       "solution_md": "$0.6 \\div 0.02 = 60 \\div 2 = 30$ and $6 \\div 0.3 = 60 \\div 3 = 20$. The difference is $30 - 20 = 10$. Do not judge by the size of the dividends: $6$ is bigger than $0.6$, but its divisor is also bigger.",
       "marks": 2,
@@ -346,7 +366,8 @@
       "type": "numeric",
       "stem_md": "Sami works out $0.45 \\div 0.009$ like this: $45 \\div 9 = 5$. His answer is wrong. What is the correct answer?",
       "answer_key": {
-        "value": 50
+        "value": 50,
+        "form": "number"
       },
       "solution_md": "Sami multiplied $0.45$ by $100$ but $0.009$ by $1000$. The divisor has three decimal places, so multiply **both** by $1000$: $450 \\div 9 = 50$. Check: $50 \\times 0.009 = 0.45$. Estimate: $0.45 \\div 0.01 = 45 \\div 1 = 45$, and $0.009$ is a little less than $0.01$, so the answer is a little more than $45$. Sami's $5$ is ten times too small.",
       "marks": 1,
@@ -358,7 +379,8 @@
       "type": "numeric",
       "stem_md": "Work out $5.3 \\div 0.4$.",
       "answer_key": {
-        "value": 13.25
+        "value": 13.25,
+        "form": "number"
       },
       "solution_md": "Multiply both by $10$: $53 \\div 4$. Short division: $4$ into $5$ is $1$, remainder $1$; $4$ into $13$ is $3$, remainder $1$. Do not stop at the remainder: write $.00$. $4$ into $10$ is $2$, remainder $2$; $4$ into $20$ is $5$. So $13.25$. The answer \"$13$ remainder $1$\" stops too early.",
       "marks": 1,
@@ -400,7 +422,8 @@
       "type": "numeric",
       "stem_md": "Work out $6.3 \\div 0.7$.",
       "answer_key": {
-        "value": 9
+        "value": 9,
+        "form": "number"
       },
       "solution_md": "Multiply both by $10$: $63 \\div 7 = 9$. Check: $9 \\times 0.7 = 6.3$. The answer $0.9$ comes from working out $6.3 \\div 7$.",
       "marks": 1,
@@ -412,7 +435,8 @@
       "type": "numeric",
       "stem_md": "Work out $0.48 \\div 0.06$.",
       "answer_key": {
-        "value": 8
+        "value": 8,
+        "form": "number"
       },
       "solution_md": "Multiply both by $100$: $48 \\div 6 = 8$. Check: $8 \\times 0.06 = 0.48$. The answer $0.8$ comes from multiplying the dividend by only $10$.",
       "marks": 1,
@@ -424,7 +448,8 @@
       "type": "numeric",
       "stem_md": "Work out $12 \\div 0.3$.",
       "answer_key": {
-        "value": 40
+        "value": 40,
+        "form": "number"
       },
       "solution_md": "Multiply both by $10$: $120 \\div 3 = 40$. Check: $40 \\times 0.3 = 12$. The answer $4$ comes from working out $12 \\div 3$; dividing by $0.3$ must give more than $12$.",
       "marks": 1,
@@ -466,7 +491,8 @@
       "type": "numeric",
       "stem_md": "Work out $7.5 \\div 0.6$.",
       "answer_key": {
-        "value": 12.5
+        "value": 12.5,
+        "form": "number"
       },
       "solution_md": "Multiply both by $10$: $75 \\div 6$. Short division: $6$ into $7$ is $1$ remainder $1$, $6$ into $15$ is $2$ remainder $3$, then $6$ into $30$ is $5$. So the answer is $12.5$. Check: $12.5 \\times 0.6 = 7.5$. The answer $1.25$ has the point in the wrong place; an estimate, $7.5 \\div 0.5 = 15$, shows the answer is between $10$ and $20$.",
       "marks": 2,
@@ -478,7 +504,8 @@
       "type": "numeric",
       "stem_md": "Work out $9.12 \\div 0.6$.",
       "answer_key": {
-        "value": 15.2
+        "value": 15.2,
+        "form": "number"
       },
       "solution_md": "Multiply both by $10$: $91.2 \\div 6$. Short division: $6$ into $9$ is $1$ remainder $3$, $6$ into $31$ is $5$ remainder $1$, $6$ into $12$ is $2$. Keep the point in line: $15.2$. Estimate: $9 \\div 0.6 = 15$. The answer $152$ has lost the point.",
       "marks": 2,
@@ -490,7 +517,8 @@
       "type": "numeric",
       "stem_md": "$47 \\times 16 = 752$. Use this fact to work out $75.2 \\div 1.6$.",
       "answer_key": {
-        "value": 47
+        "value": 47,
+        "form": "number"
       },
       "solution_md": "Multiply both by $10$: $75.2 \\div 1.6 = 752 \\div 16$. From the fact, $752 \\div 16 = 47$. Estimate: $80 \\div 2 = 40$, close to $47$. The answer $4.7$ comes from multiplying only the divisor by $10$.",
       "marks": 2,
@@ -503,7 +531,8 @@
       "stem_md": "At a market in Giza, $0.7$ kg of dates costs $31.5$ pounds. How much do $2$ kg of the same dates cost? Give your answer in pounds.",
       "answer_key": {
         "value": 90,
-        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
       },
       "solution_md": "First find the cost of $1$ kg: $31.5 \\div 0.7 = 315 \\div 7 = 45$ pounds. Then $2$ kg cost $2 \\times 45 = 90$ pounds. The answer $45$ is the cost of only $1$ kg. Multiplying $31.5 \\times 0.7$ gives about $22$ pounds, less than the price of $0.7$ kg, so it cannot be right.",
       "marks": 3,
@@ -546,7 +575,8 @@
       "stem_md": "Ahmed divides $4.5$ by a number and gets $18$. What number did he divide by?",
       "answer_key": {
         "value": 0.25,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "number"
       },
       "solution_md": "The answer $18$ is greater than $4.5$, so the divisor is between $0$ and $1$. The divisor is $4.5 \\div 18$: $45 \\div 18 = 2.5$, so $4.5 \\div 18 = 0.25$. Check: $4.5 \\div 0.25 = 450 \\div 25 = 18$. The answer $4$ comes from $18 \\div 4.5$; check it: $4.5 \\div 4$ is about $1.1$, not $18$.",
       "marks": 2,
@@ -558,7 +588,8 @@
       "type": "numeric",
       "stem_md": "Find the missing number: $0.36 \\div 0.04 = 3.6 \\div \\square$",
       "answer_key": {
-        "value": 0.4
+        "value": 0.4,
+        "form": "number"
       },
       "solution_md": "Going from $0.36$ to $3.6$ multiplies the dividend by $10$. For the same answer, the divisor must be multiplied by $10$ too: $0.04 \\times 10 = 0.4$. Check: $0.36 \\div 0.04 = 36 \\div 4 = 9$ and $3.6 \\div 0.4 = 36 \\div 4 = 9$. The answer $0.04$ changes only the dividend, which gives $90$, not $9$.",
       "marks": 1,
@@ -571,7 +602,8 @@
       "stem_md": "A $2.5$ m length of cloth costs $112.5$ pounds. What is the cost per metre, in pounds?",
       "answer_key": {
         "value": 45,
-        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
       },
       "solution_md": "Cost per metre $=$ price $\\div$ length $= 112.5 \\div 2.5$. Multiply both by $10$: $1125 \\div 25 = 45$ pounds. Estimate: $100 \\div 2.5 = 40$. Check: $45 \\times 2.5 = 112.5$. Multiplying $112.5 \\times 2.5$ gives the price of more cloth, not the price of one metre.",
       "marks": 2,
@@ -583,7 +615,8 @@
       "type": "numeric",
       "stem_md": "Work out $\\dfrac{24 \\times 0.5}{0.4 \\times 1.5}$.",
       "answer_key": {
-        "value": 20
+        "value": 20,
+        "form": "number"
       },
       "solution_md": "Numerator: $24 \\times 0.5 = 12$. Denominator: $0.4 \\times 1.5 = 0.6$. Then $12 \\div 0.6 = 120 \\div 6 = 20$. The answer $2$ divides by $10$ at the end.",
       "marks": 2,

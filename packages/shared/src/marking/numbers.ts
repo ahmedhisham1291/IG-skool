@@ -1,7 +1,7 @@
 // Reading numbers as pupils write them, and rounding as taught in school (half away from zero).
 
 import { isProperFraction, mixedValue } from './mixed.ts';
-import { MAX_ANSWER_LENGTH } from './schemas.ts';
+import { MAX_ANSWER_LENGTH, type WrittenForm } from './schemas.ts';
 import { cleanMathText } from './text.ts';
 
 /** A number read from an answer, with the precision it was written to. */
@@ -13,6 +13,8 @@ export interface ParsedNumber {
   decimalPlaces: number;
   /** True when written as a fraction (`2/5`) or a mixed number (`1 3/5`). */
   isFraction: boolean;
+  /** How it was written; `simplest_fraction` is a fraction in its lowest terms. */
+  written: WrittenForm;
   /** The normal form to show back, when one is needed: `1 3/5` keeps its space. */
   normalised?: string;
 }
@@ -55,6 +57,7 @@ export function parseDecimal(text: string): ParsedNumber | null {
     sigFigs: countSigFigs(intDigits, fracDigits, point !== undefined),
     decimalPlaces: Math.max(0, fracDigits.length - exponent),
     isFraction: false,
+    written: 'decimal',
   };
 }
 
@@ -79,14 +82,15 @@ export function parseFraction(text: string): ParsedNumber | null {
   if (latexMixed) {
     const [, sign, whole = '', num = '', den = ''] = latexMixed;
     return isProperFraction(num, den)
-      ? fractionNumber(mixedValue(sign === '-', whole, num, den))
+      ? fractionNumber(mixedValue(sign === '-', whole, num, den), 'mixed_number')
       : null;
   }
   const m = FRACTION_RE.exec(s) ?? LATEX_FRACTION_RE.exec(s);
   if (!m) return null;
   const den = Number(m[3]);
   if (den === 0) return null;
-  return fractionNumber((m[1] === '-' ? -1 : 1) * (Number(m[2]) / den));
+  const value = (m[1] === '-' ? -1 : 1) * (Number(m[2]) / den);
+  return fractionNumber(value, isLowest(m[2] ?? '', m[3] ?? '') ? 'simplest_fraction' : 'fraction');
 }
 
 /**
@@ -100,17 +104,26 @@ function parseMixed(clean: string): ParsedNumber | null | undefined {
   const [, sign, whole = '', num = '', den = ''] = m;
   if (isProperFraction(num, den)) {
     const written = `${sign === '-' ? '-' : ''}${whole} ${num}/${den}`;
-    return { ...fractionNumber(mixedValue(sign === '-', whole, num, den)), normalised: written };
+    const value = mixedValue(sign === '-', whole, num, den);
+    return { ...fractionNumber(value, 'mixed_number'), normalised: written };
   }
   return whole.length <= 3 && num.length === 3 ? undefined : null;
 }
 
-function fractionNumber(value: number): ParsedNumber {
+/** True when no whole number above 1 divides both. */
+function isLowest(num: string, den: string): boolean {
+  let [a, b] = [BigInt(num), BigInt(den)];
+  while (b !== 0n) [a, b] = [b, a % b];
+  return a === 1n;
+}
+
+function fractionNumber(value: number, written: WrittenForm): ParsedNumber {
   return {
     value: Object.is(value, -0) ? 0 : value,
     sigFigs: { min: 1, max: 15 },
     decimalPlaces: 0,
     isFraction: true,
+    written,
   };
 }
 

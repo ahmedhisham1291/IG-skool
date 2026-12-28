@@ -81,6 +81,7 @@ export const NUMBER_KINDS = ['position', 'multiplier', 'bearing'] as const;
  * under `decimal` is right where the key has `allow_fraction`.
  */
 export const ANSWER_FORMS = [
+  'any',
   'in_terms_of_pi',
   'formula',
   'simplest',
@@ -96,6 +97,10 @@ export const ANSWER_FORMS = [
 ] as const;
 export type AnswerForm = (typeof ANSWER_FORMS)[number];
 
+/** How a plain number may be written where the lesson teaches that form (docs/adr/0146). */
+export const WRITTEN_FORMS = ['fraction', 'simplest_fraction', 'mixed_number', 'decimal'] as const;
+export type WrittenForm = (typeof WRITTEN_FORMS)[number];
+
 const unitList = z.array(z.string().trim().min(1).max(20)).min(1);
 
 /**
@@ -107,6 +112,8 @@ const unitList = z.array(z.string().trim().min(1).max(20)).min(1);
  *   With `unit_required` an answer without a unit is wrong; otherwise the unit may be left out.
  * - `form`: the form the question asks for in words, such as `decimal` (docs/adr/0145). Without it
  *   any calculation equal to the value is right: `10 x 10 x 3.14` for 314, `2/5` for 0.4.
+ * - `written_as`: the only ways the number may be written, for a lesson that teaches the form
+ *   (docs/adr/0146): `["mixed_number"]` takes `17 1/2`, not `17.5` or `35/2`.
  * - `allow_fraction`: accept `2/5` for 0.4 whatever the form or the rounding asked for.
  * - `comparatives`: the comparative words of the stem (`["more"]` for "how many more…?"). With it,
  *   `4 more` and `4 more players` are read as `4` and `4 players`; an opposite word, such as
@@ -131,6 +138,7 @@ export const numericKeySchema = z
     unit_required: z.boolean().optional(),
     allow_fraction: z.boolean().optional(),
     kind: z.enum(NUMBER_KINDS).optional(),
+    written_as: z.array(z.enum(WRITTEN_FORMS)).min(1).max(WRITTEN_FORMS.length).optional(),
     form: z.enum(ANSWER_FORMS).optional(),
     comparatives: z
       .array(z.enum(COMPARATIVE_WORDS))

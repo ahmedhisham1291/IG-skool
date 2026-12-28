@@ -5,6 +5,7 @@
     "title": "Multiplying powers",
     "summary": "Multiply powers of the same number by adding the indices.",
     "notes_md": "## Remember\n\nTo multiply powers of the **same base**, keep the base and **add the indices**.\n\n$$a^m \\times a^n = a^{m+n}$$\n\n## Key points\n\n- ${5^3 \\times 5^4 = 5^{3+4} = 5^7}$\n- The base does not change: only the indices are added.\n- The law works only when the bases are the same. Otherwise, work out each power.\n- A power of a power: multiply the indices, ${(y^4)^3 = y^{12}}$.\n\n## Example\n\nFind $n$.\n\n${3^n \\times 3^4 = 3^{11}}$\n\nSo ${n + 4 = 11}$ and ${n = 7}$.\n\n## Watch out\n\nDo not multiply the bases: ${5^3 \\times 5^2 = 5^5}$, not ${25^5}$.\n",
+    "skill": ["arithmetic"],
     "mistakes": [
       {
         "wrong_md": "${5^3 \\times 5^2 = 25^5}$",
@@ -42,7 +43,8 @@
       "type": "numeric",
       "stem_md": "Find the value of $n$ when $3^n \\times 3^4 = 3^{11}$.",
       "answer_key": {
-        "value": 7
+        "value": 7,
+        "form": "number"
       },
       "solution_md": "Multiplying adds the indices, so $n + 4 = 11$. That gives $n = 11 - 4 = 7$. Check: $3^7 \\times 3^4 = 3^{11}$.",
       "marks": 2,

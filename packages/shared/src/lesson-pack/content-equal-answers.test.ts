@@ -69,6 +69,38 @@ describe('answers equal to a key in content/', { timeout: 60_000 }, () => {
     expect(own.length).toBeGreaterThan(100);
   });
 
+  it('refuses a one-step sum where the lesson teaches the arithmetic (docs/adr/0146)', () => {
+    let tried = 0;
+    const leaked = QUESTIONS.flatMap((q) => {
+      if (q.answer_key.form !== 'number') return [];
+      const wanted =
+        q.type === 'numeric'
+          ? q.answer_key.value
+          : Number(/-?[\d.]+/.exec(q.answer_key.accepted[0] as string)?.[0]);
+      const numbers = [...new Set(q.stem_md.match(/\d+(?:\.\d+)?/g) ?? [])].map(Number);
+      const sums = numbers.flatMap((a) =>
+        numbers.flatMap((b) => [
+          [`${a} + ${b}`, a + b],
+          [`${a} - ${b}`, a - b],
+          [`${a} × ${b}`, a * b],
+          [`${a} × ${b} ÷ 1`, a * b],
+          [`(${a} + ${b}) - 0`, a + b],
+        ]),
+      ) as [string, number][];
+      // A sum that always has the value of the key, whatever the numbers of the question.
+      sums.push([`${wanted + 1} - 1`, wanted], [`3 × (${wanted}) ÷ 3`, wanted]);
+      return sums
+        .filter(([, value]) => Math.abs(value - wanted) < 1e-9)
+        .flatMap(([text]) => {
+          tried++;
+          const { isCorrect, feedback } = marked(q, text);
+          return isCorrect || feedback !== 'wrong_form' ? [where(q, `${text} ${feedback}`)] : [];
+        });
+    });
+    expect(leaked).toEqual([]);
+    expect(tried).toBeGreaterThan(500);
+  });
+
   it('has a keypad that types every key, but for spellings of the web and of LaTeX', () => {
     const missing = QUESTIONS.flatMap((q) => {
       const forms = q.type === 'exact' ? q.answer_key.accepted : [numberWithUnit(q.answer_key)];

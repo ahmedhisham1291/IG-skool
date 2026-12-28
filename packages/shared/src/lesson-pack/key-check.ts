@@ -10,7 +10,7 @@ import { formAskedFor, mark, normaliseExact } from '../marking/index.ts';
 import type { ExactKey, NumericKey } from '../marking/index.ts';
 import { checkKeypadAnswers } from './keypad-check.ts';
 import { keyedNumberText } from './key-text.ts';
-import type { LessonPack, PackQuestion } from './pack.ts';
+import type { LessonPack, LessonSkill, PackQuestion } from './pack.ts';
 
 const answerList = z.array(z.string().min(1).max(200)).max(50);
 
@@ -81,6 +81,37 @@ function checkAnswerForm(question: PackQuestion): string[] {
   return asked ? [`the question asks for a form: add "form": "${asked}" to its answer_key`] : [];
 }
 
+/** True for a key whose every accepted form is one number, with or without a name (`x = 7`). */
+function isOneNumber(key: ExactKey): boolean {
+  return key.accepted.every((form) =>
+    /^(?:[a-z] ?= ?)?[-−]?\d{1,15}(?:\.\d{1,15})?(?: ?= ?[a-z])?$/i.test(form.trim()),
+  );
+}
+
+/**
+ * What a lesson's `skill` asks of its keys (docs/adr/0146). In a lesson that teaches the arithmetic
+ * a question with one number for its answer says `number`, or `any` where a sum is fine; in one that
+ * teaches a way of writing numbers, a numeric key that takes fractions says how it is written.
+ */
+function checkSkill(question: PackQuestion, skills: readonly LessonSkill[]): string[] {
+  if (question.type === 'mcq') return [];
+  const problems: string[] = [];
+  const oneNumber = question.type === 'numeric' || isOneNumber(question.answer_key);
+  if (skills.includes('arithmetic') && oneNumber && !question.answer_key.form)
+    problems.push(
+      'the lesson teaches the arithmetic: add "form": "number" to its answer_key, or "any" where a typed sum is fine',
+    );
+  if (skills.includes('number_form') && question.type === 'numeric') {
+    const key = question.answer_key;
+    const asksForm = /\bas an? (?:\w+ )?(?:fraction|mixed number|decimal)/i.test(question.stem_md);
+    if (asksForm && key.allow_fraction && !key.written_as)
+      problems.push(
+        'the lesson teaches how the number is written: add "written_as" to its answer_key, such as ["mixed_number"]',
+      );
+  }
+  return problems;
+}
+
 function duplicateOptions(question: PackQuestion): string[] {
   if (question.type !== 'mcq') return [];
   const seen = new Map<string, string>();
@@ -103,7 +134,13 @@ function duplicateOptions(question: PackQuestion): string[] {
  * checked too: the key against its numbers, and its texts for overlaps (docs/adr/0135).
  */
 export function checkPackKeys(pack: LessonPack, checks: AnswerChecks = {}): string[] {
-  return checkQuestionKeys(pack.questions, checks);
+  const skills = pack.lesson.skill ?? [];
+  return [
+    ...checkQuestionKeys(pack.questions, checks),
+    ...pack.questions.flatMap((question) =>
+      checkSkill(question, skills).map((problem) => `${question.ref}: ${problem}`),
+    ),
+  ];
 }
 
 /** The same check for any list of pack questions (a unit test's own questions, W66c). */

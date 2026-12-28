@@ -5,6 +5,7 @@
     "title": "Order of operations with integers",
     "summary": "Work out a calculation with negatives, brackets and indices in the right order.",
     "notes_md": "## Remember\n\n**Brackets**, then **indices**, then $\\times$ and $\\div$ left to right, then $+$ and $-$ left to right.\n\n## Key points\n\n- Put a negative number in brackets when you square it.\n- ${(-5)^2 = 25}$, but ${-5^2 = -25}$.\n- $\\times$ and $\\div$ have the same priority: go left to right.\n- Estimate by rounding to the nearest whole number or $10$, then decide the sign.\n\n## Example\n\n${-2 \\times (5 - 8) \\div 2}$\n\n${= -2 \\times (-3) \\div 2 = 6 \\div 2 = 3}$\n\n## Watch out\n\nDo not always multiply first: ${-20 \\div 4 \\times (-2) = (-5) \\times (-2) = 10}$.\n",
+    "skill": ["arithmetic"],
     "mistakes": [
       {
         "wrong_md": "${-5^2 = 25}$",
@@ -60,7 +61,8 @@
       "stem_md": "At 22:00 the temperature in a desert camp near Siwa is $2\\,^\\circ$C. It falls by $3\\,^\\circ$C every hour. What is the temperature at 02:00 the next morning?",
       "answer_key": {
         "value": -10,
-        "units": ["°C", "degrees", "degrees c", "C", "ºC"]
+        "units": ["°C", "degrees", "degrees c", "C", "ºC"],
+        "form": "number"
       },
       "solution_md": "From 22:00 to 02:00 is $4$ hours.\n\nThe change is $4 \\times (-3) = -12\\,^\\circ$C.\n\nThe temperature is $2 + (-12) = -10\\,^\\circ$C.",
       "marks": 2,
@@ -85,7 +87,8 @@
       "type": "numeric",
       "stem_md": "Estimate $(-5.9)^2$ by first rounding $-5.9$ to the nearest whole number.",
       "answer_key": {
-        "value": 36
+        "value": 36,
+        "form": "number"
       },
       "solution_md": "$-5.9$ rounds to $-6$.\n\n$(-6)^2 = (-6) \\times (-6) = 36$: a negative times a negative is positive.\n\n$-36$ forgets that the bracket is squared, so the sign is squared too.",
       "marks": 1,
@@ -97,7 +100,8 @@
       "type": "numeric",
       "stem_md": "Estimate the value of $(-397) \\div 19$ by first rounding each number to the nearest $10$.",
       "answer_key": {
-        "value": -20
+        "value": -20,
+        "form": "number"
       },
       "solution_md": "Round each number: $-397$ is about $-400$, and $19$ is about $20$.\n\n$-400 \\div 20 = -20$, because $400 \\div 20 = 20$ and the signs are different.\n\nThe estimate is **$-20$**.",
       "marks": 2,
@@ -109,7 +113,8 @@
       "type": "numeric",
       "stem_md": "Work out $(-4)^2 - 3 \\times (-2)$.",
       "answer_key": {
-        "value": 22
+        "value": 22,
+        "form": "number"
       },
       "solution_md": "Index first: $(-4)^2 = 16$.\n\nThen multiply: $3 \\times (-2) = -6$.\n\nThen subtract: $16 - (-6) = 16 + 6 = 22$.\n\n$10$ comes from $16 - 6$ (the sign of $-6$ was dropped); $-10$ comes from $-16 + 6$ (squaring $-4$ to $-16$).",
       "marks": 2,
@@ -128,7 +133,8 @@
       "type": "numeric",
       "stem_md": "Round each number to the nearest $10$ to estimate $(-48) \\times (-31)$.",
       "answer_key": {
-        "value": 1500
+        "value": 1500,
+        "form": "number"
       },
       "solution_md": "$-48$ rounds to $-50$ and $-31$ rounds to $-30$.\n\n$(-50) \\times (-30) = 1500$: the signs are the same, so the answer is positive.\n\n$-1500$ has the wrong sign; $1488$ is the exact answer, not the estimate.",
       "marks": 1,
