@@ -71,7 +71,8 @@ Key fields, all optional except `value`:
   `degrees`), and a key in °C or °F also takes a bare degree. A unit outside the table keeps its
   spelling with a plural rule (`matchstick`/`matchsticks`). Another dimension is still
   `wrong_unit` (`cm` or `cm^3` for `cm^2`), and so is a capital that names another unit (`5 Mm` for
-  5 mm, `Gb` for `GB`); `KM`, `Kg` and `L` can mean nothing else and are read. Currency signs may come first (`$12.50`). With
+  5 mm, `Gb` for `GB`); `KM`, `Kg`, `L`, `ML` (ml) and `gb`
+  (GB) are forgiven. Currency signs may come first (`$12.50`). With
   `unit_required: true` an answer without a unit is `missing_unit`.
   A key may list `comparatives` (the stem's words, `["more"]`): then `4 more` and `4 more players`
   are read as `4` and `4 players` when the answer as typed is `wrong_unit` or `invalid`; one word

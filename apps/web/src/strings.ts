@@ -842,7 +842,8 @@ export const strings = {
         no_answer: 'No answer given',
         invalid: 'That answer cannot be read',
         precision: 'Right value, wrong precision',
-        wrong_form: 'Right value, wrong form',
+        wrong_form:
+          'Right value, but not in the form asked for. Give your final answer in the form the question asks for; if it asks for none, work it out to one number.',
         missing_unit: 'The unit is missing',
         wrong_unit: 'Wrong unit',
         too_long: 'The answer is too long',

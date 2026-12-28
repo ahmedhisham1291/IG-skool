@@ -328,7 +328,7 @@ export const strings = {
       invalid: 'We could not read that answer',
       precision: 'Right value, wrong rounding. Check the number of figures asked for.',
       wrong_form:
-        'Right value, but not finished. Work it out and give it in the form the question asks for.',
+        'Right value, but not in the form asked for. Give your final answer in the form the question asks for; if it asks for none, work it out to one number.',
       missing_unit: 'Add the unit to your answer.',
       wrong_unit: 'That unit is not right for this answer.',
       too_long: 'That answer is too long.',

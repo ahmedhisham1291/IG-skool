@@ -110,15 +110,17 @@ const BYTE_PREFIXES: Record<string, string> = { ...CAPITAL_PREFIXES, k: 'kilo', 
 
 /**
  * Spells out the symbols whose capital letters name another unit, before the rest is lower-cased:
- * `Mm` is a megametre and `mm` a millimetre, `GB` a gigabyte and `Gb` a gigabit. Any other capital
- * can mean nothing else, so `KM`, `Kg`, `CM` and `MM` stay the units they were typed for.
+ * `Mm` is a megametre and `mm` a millimetre, `GB` a gigabyte and `Gb` a gigabit. Any other spelling
+ * stays the unit it was typed for: `KM`, `Kg`, `MM`, `ML` (only `Ml` is a megalitre) and, all in
+ * small letters, `gb`, a gigabyte.
  */
 function spellCapitals(s: string): string {
   return s
-    .replace(/(?<!\p{L})([MGT])([mg]|[lL])(?!\p{L})/gu, (_, prefix: string, unit: string) => {
+    .replace(/(?<!\p{L})([MGT])([mgl])(?!\p{L})/gu, (_, prefix: string, unit: string) => {
       const name = unit === 'm' ? 'metre' : unit === 'g' ? 'gram' : 'litre';
       return `${CAPITAL_PREFIXES[prefix]}${name}`;
     })
+    .replace(/(?<!\p{L})([kmgt])b(?!\p{L})/gu, (_, prefix: string) => `${prefix.toUpperCase()}B`)
     .replace(/(?<!\p{L})([MGTkK])([bB])(?!\p{L})/gu, (_, prefix: string, unit: string) => {
       return `${BYTE_PREFIXES[prefix]}${unit === 'B' ? 'byte' : 'bit'}`;
     });
