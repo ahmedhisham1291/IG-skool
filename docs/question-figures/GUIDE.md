@@ -11,6 +11,8 @@ nearest example** and change its numbers.
 
 ## 1. Does the question need a figure?
 
+The owner's rule on which questions must carry a picture is in [`CLAUDE.md`](../../CLAUDE.md), "Product rules".
+
 Give it one when the kid must read, compare or work out something from it, or when the words alone would be harder than the maths. Do not add one as
 decoration. The stem and the figure must agree and must not repeat each other: say "Work out the area of the trapezium", and let the figure hold the lengths.
 
