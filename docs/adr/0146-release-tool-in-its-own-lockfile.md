@@ -1,4 +1,4 @@
-# 0145 The Expo release tool has its own lockfile
+# 0146 The Expo release tool has its own lockfile
 
 - Status: accepted
 - Date: 2026-12-28

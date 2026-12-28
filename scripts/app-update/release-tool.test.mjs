@@ -1,5 +1,5 @@
 // The Expo release tool comes from a committed lockfile under the repository's own supply chain
-// rules, and is installed where no token is (docs/adr/0145). Run by CI (the checks job).
+// rules, and is installed where no token is (docs/adr/0146). Run by CI (the checks job).
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';

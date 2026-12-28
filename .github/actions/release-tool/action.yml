@@ -1,7 +1,7 @@
 name: Install the Expo release tool
 description: >-
   Installs eas-cli and everything under it from its own committed lockfile
-  (scripts/app-update/eas-cli, docs/adr/0145), for scripts/app-update/release.sh. Run it after
+  (scripts/app-update/eas-cli, docs/adr/0146), for scripts/app-update/release.sh. Run it after
   ./.github/actions/setup, in a step without any token: the packages are downloaded here, and the
   step that holds EXPO_TOKEN only runs them.
 runs:

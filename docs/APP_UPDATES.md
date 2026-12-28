@@ -91,7 +91,7 @@ build and its first upload to Google Play").
 Both are off while the secret `EXPO_TOKEN` is missing: the run is green and says so.
 
 **The Expo tool.** Both workflows run `eas-cli` from its own lockfile, `scripts/app-update/eas-cli`,
-installed in a step that does not hold `EXPO_TOKEN` (docs/adr/0145). To move to a newer version:
+installed in a step that does not hold `EXPO_TOKEN` (docs/adr/0146). To move to a newer version:
 
 1. in that folder set the exact version in `package.json`, look whether the overrides in its
    `pnpm-workspace.yaml` are still needed, and run `pnpm install`; a package with a new install

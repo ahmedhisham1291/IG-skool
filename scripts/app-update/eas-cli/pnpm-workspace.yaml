@@ -1,4 +1,4 @@
-# The release tool's own lockfile, apart from the workspace on purpose (docs/adr/0145). Only
+# The release tool's own lockfile, apart from the workspace on purpose (docs/adr/0146). Only
 # .github/actions/release-tool installs it. The rules are those of the root pnpm-workspace.yaml,
 # where they are explained; scripts/app-update/release-tool.test.mjs keeps them the same.
 minimumReleaseAge: 1440

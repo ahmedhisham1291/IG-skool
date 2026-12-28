@@ -7,7 +7,7 @@
 # run the code. By hand: from main, with the word production typed; an update also needs a green CI
 # of its commit (docs/adr/0091). A run by hand can undo the latest update of a channel, or only
 # check that the token works (action check, sends nothing); these two do not look at CI.
-# The Expo tool comes from a lockfile and is installed in a step without the token (docs/adr/0145).
+# The Expo tool comes from a lockfile and is installed in a step without the token (docs/adr/0146).
 # Off (a notice, nothing fails) while the secret EXPO_TOKEN is missing. The test job reads the
 # REPOSITORY secret EXPO_TOKEN; the production job reads the same one (an environment secret of
 # the same name in "production" would take its place there).

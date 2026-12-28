@@ -12,7 +12,7 @@
 # Environment: EXPO_TOKEN (the feature switch: empty means off), EAS_PROJECT_ID, CONFIRM (the
 # word production for production), BASE_SHA and HEAD_SHA (update after a merge), MESSAGE,
 # ASC_APP_ID (build), EAS_BIN (tests put a fake eas command there).
-# The eas command is the one installed from the lockfile in eas-cli/ (docs/adr/0145), by a step
+# The eas command is the one installed from the lockfile in eas-cli/ (docs/adr/0146), by a step
 # that does not hold EXPO_TOKEN. This script never downloads it.
 # A skip (feature off, nothing for the app, a new build needed) ends with exit 0; a refusal
 # (no confirmation, missing or wrong EAS values) ends with exit 1 and one line saying what to do.
@@ -55,7 +55,7 @@ if [ "$target" = production ] && [ "${CONFIRM:-}" != production ]; then
   refuse "Type the word production in the confirm box."
 fi
 command -v "${eas_cmd[0]}" >/dev/null ||
-  refuse "The Expo release tool is not installed. Install it first, without the token: pnpm --dir scripts/app-update/eas-cli install --frozen-lockfile (docs/adr/0145)."
+  refuse "The Expo release tool is not installed. Install it first, without the token: pnpm --dir scripts/app-update/eas-cli install --frozen-lockfile (docs/adr/0146)."
 
 # 2. After a merge: did anything that ships in the app change, and can an update carry it?
 if [ "$action" = update ] && [ -n "${BASE_SHA:-}" ] && [ "${BASE_SHA//0/}" != "" ]; then

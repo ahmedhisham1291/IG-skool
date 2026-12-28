@@ -143,7 +143,7 @@ The kids' sign-in was rebuilt in W27, the adults' second step in W28 (ADR 0026),
 | Threat | Control | Test |
 | --- | --- | --- |
 | A compromised or vulnerable dependency | Frozen lockfile, one-day release age, reviewed build scripts, `pnpm audit` high | CI `supply-chain` |
-| A changed package under the Expo release tool takes `EXPO_TOKEN` and sends JavaScript to every phone | `eas-cli` and everything under it come from a lockfile of their own, under the same rules and the same audit; no install script of it runs; it is installed in a step without the token, and `release.sh` never downloads it (14-C1, docs/adr/0145). Left: the installed tool itself runs with the token, and updates are not signed (docs/SECURITY_REVIEW.md) | `release-tool.test.mjs`, `release.test.mjs`; CI `supply-chain` |
+| A changed package under the Expo release tool takes `EXPO_TOKEN` and sends JavaScript to every phone | `eas-cli` and everything under it come from a lockfile of their own, under the same rules and the same audit; no install script of it runs; it is installed in a step without the token, and `release.sh` never downloads it (14-C1, docs/adr/0146). Left: the installed tool itself runs with the token, and updates are not signed (docs/SECURITY_REVIEW.md) | `release-tool.test.mjs`, `release.test.mjs`; CI `supply-chain` |
 | A run by hand sends an untested commit to production | Every job in the environment `production` first needs a green CI of its commit; only the undo and the token check of app updates do not (14-C2, docs/adr/0091) | `production-needs-ci.test.mjs` |
 | A changed GitHub Action | Actions pinned to commit SHAs, least permissions | CI `supply-chain` |
 | A committed secret | gitleaks on every commit | CI `secrets` |
