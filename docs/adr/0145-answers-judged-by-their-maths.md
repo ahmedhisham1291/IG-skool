@@ -29,3 +29,15 @@ Every question in the packs that rounds a result with π names the value of π t
 ## Checks
 
 `equal-answers.test.ts` holds the accepted, the refused and the hostile answers. `content-equal-answers.test.ts` goes over every typed question under `content/`: an equal sum is accepted, the shown calculation is refused, and every accepted form can be typed with the keypad.
+
+## Addendum, 28 December 2026: spaced thousands inside a sum (review 15-M2)
+
+The lessons write thousands with a thin space, and `1 240` alone was read, but `1 240 × 3` was not. `joinThousands()` in `numbers.ts` now joins spaces as well as commas in the numbers of a sum, with the pattern a number typed alone has: one to three digits, then groups of exactly three. The words of a question are read the same way, so a sum shown as `1 240 × 3` is still not answered by typing it back.
+
+A space is not joined
+
+- before the numerator of a proper fraction: `1 100/200` is one and a half and `2 400/800` two and a half, as they are when typed alone. `÷` and `/` are one sign to the engine, so `2 400 ÷ 800` is read so too and is not 3; `2400 ÷ 800` and `2,400 ÷ 800` are. An improper one cannot be a mixed number, so `2 400/2` is 2400/2, and so is one over a number with spaces of its own (`1 200/1 500`);
+- beside other digits (`5 1 240`, `1 240 50`, `0.5 100`) or in a power (`2^3 100`);
+- in an exact answer whose key has a comma, where numbers may be a list.
+
+What is not joined stays unread, as before.

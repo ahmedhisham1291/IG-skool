@@ -4,11 +4,17 @@
 
 import { PI_VALUES, type Quotient, quotientOf, sameQuotient } from './algebra.ts';
 import { type Expr, ExpressionError, parseStatement, type ReadOptions } from './expression.ts';
+import { joinThousands } from './numbers.ts';
 import { MAX_ANSWER_LENGTH } from './schemas.ts';
 import { cleanMathText } from './text.ts';
 
 export type Value =
   { k: 'one'; expr: Expr } | { k: 'list'; point: boolean; seps: string[]; items: Value[] };
+
+export interface ValueOptions extends ReadOptions {
+  /** Digits may be grouped in threes: `1,240 x 3` and `1 240 x 3`. Not where a comma lists. */
+  thousands?: boolean;
+}
 
 const SEPARATOR = /^(?:<=|>=|[=<>,:;])/;
 
@@ -51,9 +57,10 @@ function readClean(text: string, options: ReadOptions, inPoint = false): Value {
 }
 
 /** The answer as a value, or null when it cannot be read as maths. */
-export function readValue(text: string, options: ReadOptions = {}): Value | null {
+export function readValue(text: string, options: ValueOptions = {}): Value | null {
   if (text.length > MAX_ANSWER_LENGTH) return null;
-  return attempt(() => readClean(cleanMathText(text), options));
+  const clean = cleanMathText(text);
+  return attempt(() => readClean(options.thousands ? joinThousands(clean) : clean, options));
 }
 
 /** The result, or null when the text or its maths is beyond what the engine reads. */

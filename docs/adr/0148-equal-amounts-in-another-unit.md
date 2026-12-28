@@ -25,3 +25,9 @@ Move the table to the `BigInt` fractions of `algebra.ts`, so that a conversion i
 ## Checks
 
 `equal-units.test.ts` holds the factors and the traps (cm² to m² is 10 000). `content-equal-answers.test.ts` types the amount of every key with units in the other units of its kind, right and out by ten and a hundred.
+
+## Addendum, 28 December 2026: the micro units and bytes as they are typed (review 15-D4, 15-K2, 15-M5)
+
+- No keypad has a µ, so `um`, `ug`, `mcg` and `ul` are spellings of µm, µg and µl wherever units are compared (`units.ts`), and both signs, U+00B5 and U+03BC, are one. `mm`, `mg` and `m` stay other units.
+- Bytes were in the table but were never found: `B` was lower-cased to `b`, and `bytes` had no symbol. Now `B`, `byte` and `bytes` are one unit and convert, by 1024: 2 kB is `2048 B`, and `2000 B` and `0.002 MB` stay wrong.
+- Bits are not in the table and never convert: `2048 b`, `2048 bits` and `Gb` are not bytes. One old leniency stays: a key whose own unit is `B` takes `b`, as `gb` in small letters is a gigabyte. A key in `b` no longer takes `B`.

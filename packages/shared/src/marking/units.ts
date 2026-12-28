@@ -56,6 +56,11 @@ const OTHERS: Record<string, string> = {
   millilitre: 'ml',
   milliliter: 'ml',
   lb: 'lb',
+  byte: 'B',
+  // No keypad has a µ (docs/adr/0148, addendum).
+  ug: 'μg',
+  mcg: 'μg',
+  ul: 'μl',
 };
 
 /** Whole spellings that are one unit, checked before anything is split. */
@@ -104,6 +109,7 @@ function withPrefixes(units: Record<string, string>): Record<string, string> {
 const ALL_LENGTHS: Record<string, string> = {
   ...withPrefixes(METRES),
   μm: 'μm',
+  um: 'μm',
   nm: 'nm',
   ...LENGTHS,
 };
@@ -116,10 +122,11 @@ const BYTE_PREFIXES: Record<string, string> = { ...CAPITAL_PREFIXES, k: 'kilo', 
  * Spells out the symbols whose capital letters name another unit, before the rest is lower-cased:
  * `Mm` is a megametre and `mm` a millimetre, `GB` a gigabyte and `Gb` a gigabit. Any other spelling
  * stays the unit it was typed for: `KM`, `Kg`, `MM`, `ML` (only `Ml` is a megalitre) and, all in
- * small letters, `gb`, a gigabyte.
+ * small letters, `gb`, a gigabyte. `B` alone is a byte; `b` alone stays `b`.
  */
 function spellCapitals(s: string): string {
   return s
+    .replace(/(?<!\p{L})B(?!\p{L})/gu, 'byte')
     .replace(/(?<!\p{L})([GT])L(?!\p{L})/gu, '$1l')
     .replace(/(?<!\p{L})([MGT])([mgl])(?!\p{L})/gu, (_, prefix: string, unit: string) => {
       const name = unit === 'm' ? 'metre' : unit === 'g' ? 'gram' : 'litre';
@@ -253,11 +260,13 @@ export function canonicalUnit(cleaned: string): string {
 /**
  * The canonical units a key accepts. A key in degrees Celsius or Fahrenheit also accepts a bare
  * degree (`30°`, `30 degrees`): the scale is the one the key asks for. The reverse is not true.
+ * In the same way a key in bytes takes `b`, as `gb` is a gigabyte, but not the word `bits`.
  */
 export function acceptedUnits(canonicalKeyUnits: readonly string[]): Set<string> {
   const accepted = new Set(canonicalKeyUnits);
   for (const unit of canonicalKeyUnits) {
     if (unit.includes('°c') || unit.includes('°f')) accepted.add(unit.replace(/°[cf]/g, '°'));
+    if (unit === 'B') accepted.add('b');
   }
   return accepted;
 }

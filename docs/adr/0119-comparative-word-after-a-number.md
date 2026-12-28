@@ -117,3 +117,7 @@ no non-ASCII tails and no word before the number; the second review found 1,153 
 - The panel's question editor does not show the field; it keeps it on save, like every key field it
   does not show (`keptKey`, W134; `question-form.test.ts`). Changing the question's type drops it.
 - Rounded forms are not part of this rule: stems say the form.
+
+## Addendum, 28 December 2026: a wrong number is told so (review)
+
+`37 more girls` and `-36 more` for a key of 36 girls were `wrong_unit`, which sends the pupil to the unit. With a listed word, followed by nothing or by a unit of the key, a number that is `incorrect` on its own is now `incorrect`. Only the feedback changes: nothing new is accepted.

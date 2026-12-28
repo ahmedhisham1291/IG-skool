@@ -111,7 +111,7 @@ export function shownExpressions(stem: string): Expr[] {
     .split('\n')
     .flatMap((line) => [...cleanMathText(line).matchAll(RUN)].map((m) => trimRun(m[0])));
   return [...new Set([...pieces, ...runs])].flatMap((piece) => {
-    const value = readValue(piece);
+    const value = readValue(piece, { thousands: true });
     return value?.k === 'one' && hasOperation(value.expr) ? [value.expr] : [];
   });
 }
