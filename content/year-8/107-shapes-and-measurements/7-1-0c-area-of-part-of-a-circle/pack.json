@@ -421,10 +421,10 @@
       "type": "exact",
       "stem_md": "Write the area of the semicircle in terms of $\\pi$.",
       "answer_key": {
-        "accepted": ["8pi"],
+        "accepted": ["242pi"],
         "units": ["cm^2", "cm2", "square cm", "sq cm"]
       },
-      "solution_md": "The picture shows the diameter: $r = 8 \\div 2 = 4$ cm. The whole circle is $\\pi \\times 4^2 = 16\\pi$, so the semicircle is $8\\pi$ cm$^2$. With the diameter in place of the radius you get $32\\pi$.",
+      "solution_md": "The picture shows the diameter: $r = 44 \\div 2 = 22$ cm. The whole circle is $\\pi \\times 22^2 = 484\\pi$, so the semicircle is $242\\pi$ cm$^2$. With the diameter in place of the radius you get $968\\pi$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "semicircle", "area", "diameter", "in terms of pi"],
@@ -434,7 +434,7 @@
         "parts": [
           {
             "shape": "semicircle",
-            "radius": 4
+            "radius": 22
           }
         ],
         "round": [
@@ -445,7 +445,7 @@
         ]
       },
       "figure_check": {
-        "by_eye": "r = 4, pi*4^2/2 = 8pi"
+        "by_eye": "r = 22, pi*22^2/2 = 242pi"
       }
     },
     {
