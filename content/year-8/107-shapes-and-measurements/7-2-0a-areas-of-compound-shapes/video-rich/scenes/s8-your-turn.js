@@ -83,7 +83,7 @@
         Circ.line(t, b2 + 0.5, mid(1), by + 5 * ub, mid(1) + B.r * ub, by + 5 * ub, {
           sw: 6,
           dot: true,
-        }) + lab(b2 + 0.8, mid(1) + 34, by + 5 * ub + 46, `${B.r} m`);
+        }) + lab(b2 + 0.8, mid(1) + 31, by + 5 * ub - 14, `${B.r} m`);
       s +=
         lab(b1 + 1, mid(1), by + B.s * ub + 42, `${B.s} m`) + q(b3, 1, 'Shaded area, to 1 d.p.?');
       // (c) the L with its given measures
