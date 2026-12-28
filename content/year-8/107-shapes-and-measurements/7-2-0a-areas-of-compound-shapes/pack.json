@@ -1972,6 +1972,90 @@
       "figure_check": {
         "measure": "area"
       }
+    },
+    {
+      "ref": "x7-compound-in-pi-a",
+      "type": "numeric",
+      "stem_md": "The shape is a rectangle and a semicircle. Its area is $132 + k\\pi$ cm$^2$. Work out $k$.",
+      "answer_key": {
+        "value": 18
+      },
+      "solution_md": "Rectangle: $11 \\times 12 = 132$. $r = 12 \\div 2 = 6$. Semicircle: $\\frac{1}{2} \\times \\pi \\times 6^2 = 18\\pi$. The area is $132 + 18\\pi$, so $k = 18$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "compound shapes", "semicircle", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 11,
+            "height": 12
+          },
+          {
+            "shape": "semicircle",
+            "at": [11, 6],
+            "turn": -90,
+            "radius": 6
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "DA",
+            "arrows": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "6^2/2 = 18"
+      }
+    },
+    {
+      "ref": "x7-compound-in-pi-b",
+      "type": "numeric",
+      "stem_md": "The shape is a rectangle and a semicircle. Its area is $144 + k\\pi$ cm$^2$. Work out $k$.",
+      "answer_key": {
+        "value": 32
+      },
+      "solution_md": "Rectangle: $9 \\times 16 = 144$. $r = 16 \\div 2 = 8$. Semicircle: $\\frac{1}{2} \\times \\pi \\times 8^2 = 32\\pi$. The area is $144 + 32\\pi$, so $k = 32$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "compound shapes", "semicircle", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 9,
+            "height": 16
+          },
+          {
+            "shape": "semicircle",
+            "at": [9, 8],
+            "turn": -90,
+            "radius": 8
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "DA",
+            "arrows": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "8^2/2 = 32"
+      }
     }
   ],
   "quiz": {

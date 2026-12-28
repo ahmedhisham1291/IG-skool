@@ -553,6 +553,86 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "area"]
+    },
+    {
+      "ref": "x7-area-diameter-a",
+      "type": "numeric",
+      "stem_md": "Work out the area of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 176.7,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "$r = 15 \\div 2 = 7.5$ cm. $A = \\pi \\times 7.5^2 = 176.714...$, so $176.7$ cm$^2$. Using $15$ as the radius gives an area $4$ times too big.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "area", "diameter"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 7.5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "x7-area-diameter-b",
+      "type": "numeric",
+      "stem_md": "Work out the area of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 490.9,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "$r = 25 \\div 2 = 12.5$ cm. $A = \\pi \\times 12.5^2 = 490.873...$, so $490.9$ cm$^2$. Using $25$ as the radius gives an area $4$ times too big.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "area", "diameter"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 12.5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "x7-beds-compare",
+      "type": "numeric",
+      "stem_md": "A park plans one large round flower bed of diameter $9$ m, or two small round beds of diameter $6$ m each. How many m$^2$ larger is the large bed than the two small ones together? Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 7.1,
+        "decimal_places": 1,
+        "units": ["m^2", "m2", "square metres", "square meters", "sq m"]
+      },
+      "solution_md": "Large: $r = 4.5$, area $= 20.25\\pi$. Small: $r = 3$, area $= 9\\pi$ each, so $18\\pi$ for two. Difference: $20.25\\pi - 18\\pi = 2.25\\pi = 7.068...$, so $7.1$ m$^2$.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-3", "problem solving", "area", "multi-step", "context"]
     }
   ],
   "quiz": {

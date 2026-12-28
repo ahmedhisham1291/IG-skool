@@ -4,8 +4,8 @@ One-topic lesson L9-7.1b (docs/adr/0112): Give a circle answer in terms of π, o
 
 - Notes: a revision card, and 3 common mistakes.
 - Quiz: 11 slots of 3 alternatives on this lesson's topic only (docs/adr/0115): 33 questions, 26 written for it.
-- Pictures: 6 questions carry a figure (docs/adr/0135).
-- Chapter exam: 5 bank questions of this lesson.
+- Pictures: 13 questions carry a figure (docs/adr/0135).
+- Chapter exam: 10 bank questions of this lesson.
 - Video: `video-rich/` (rich 2D look; docs/adr/0116), voiced from one kept take.
 - Lab: `lab.src.html` (docs/adr/0113, docs/adr/0133), "The rope and the paint". One idea: to go backwards, undo the formula step by step, and round only at the end.
 
