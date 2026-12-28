@@ -10,6 +10,7 @@ import type { z } from 'zod';
 import {
   MAX_EVENT_CLAIMS,
   type NotificationEvent,
+  type PushTicketRow,
   type StoredNotification,
 } from '../_shared/notify_ports.ts';
 import {
@@ -45,6 +46,24 @@ function chunks<T>(items: T[], size: number): T[][] {
   const out: T[][] = [];
   for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
   return out;
+}
+
+type SentTicket = Omit<PushTicketRow, 'created_at'>;
+
+/**
+ * Keeps the tickets of sent pushes for their receipts. A failure costs those receipts only: the
+ * pushes have left, and nothing sends the ones after them later, so the run goes on.
+ */
+async function keepTickets(deps: ScheduledDeps, tickets: SentTicket[], stats: Stats) {
+  try {
+    await deps.notify.saveTickets(tickets);
+  } catch (error) {
+    stats.tickets_lost += tickets.length;
+    deps.log.error('send-notification.tickets_failed', {
+      ...safeFailure(error),
+      count: tickets.length,
+    });
+  }
 }
 
 /** Pushes new inbox rows to every token of users whose push preference is on, until `deadline`. */
@@ -100,7 +119,7 @@ async function deliver(
       });
       continue;
     }
-    const saved: { ticket_id: string; user_id: string; token: string }[] = [];
+    const saved: SentTicket[] = [];
     tickets.forEach((ticket, i) => {
       const m = batch[i]!;
       if (ticket.status === 'ok') {
@@ -111,7 +130,7 @@ async function deliver(
         if (ticket.error === DEAD_TOKEN_ERROR) dead.add(m.message.to);
       }
     });
-    if (saved.length > 0) await notify.saveTickets(saved);
+    if (saved.length > 0) await keepTickets(deps, saved, stats);
   }
   if (dead.size > 0) stats.tokens_removed += await notify.removeTokens([...dead]);
 }
@@ -270,6 +289,7 @@ export const spec: ScheduledSpec<typeof input, Stats> = {
       pushes_sent: 0,
       push_errors: 0,
       pushes_skipped: 0,
+      tickets_lost: 0,
       receipts_checked: 0,
       tokens_removed: 0,
     };

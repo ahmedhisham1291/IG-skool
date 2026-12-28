@@ -192,6 +192,7 @@ export class FakeSteps implements StepStore {
     {
       hash: string | null;
       spent: string | null;
+      spentBy: string | null;
       expires: number;
       wrong: number;
       wrongAt: number;
@@ -211,6 +212,7 @@ export class FakeSteps implements StepStore {
     this.emailCodes.set(account, {
       hash: codeHash,
       spent: null,
+      spentBy: null,
       expires: Date.parse(expiresAt),
       wrong,
       wrongAt,
@@ -219,7 +221,7 @@ export class FakeSteps implements StepStore {
     return true;
   }
 
-  async tryEmailCode(account: string, codeHash: string): Promise<EmailCodeTry> {
+  async tryEmailCode(account: string, codeHash: string, tryId: string): Promise<EmailCodeTry> {
     const answer = (result: EmailCodeTry['result'], lockedForS = 0, justLocked = false) => ({
       result,
       justLocked,
@@ -230,7 +232,7 @@ export class FakeSteps implements StepStore {
     const row = this.emailCodes.get(account);
     if (!row?.hash || row.expires <= this.now()) return answer('expired');
     if (row.hash === codeHash) {
-      Object.assign(row, { hash: null, spent: codeHash });
+      Object.assign(row, { hash: null, spent: codeHash, spentBy: tryId });
       return answer('ok');
     }
     const wrong = 1 + (this.now() - row.wrongAt < 24 * 60 * 60_000 ? row.wrong : 0);
@@ -242,9 +244,9 @@ export class FakeSteps implements StepStore {
     return answer('locked', 900, true);
   }
 
-  async restoreEmailCode(account: string, codeHash: string) {
+  async restoreEmailCode(account: string, codeHash: string, tryId: string) {
     const row = this.emailCodes.get(account);
-    if (row?.spent !== codeHash || row.expires <= this.now()) return false;
+    if (row?.spent !== codeHash || row.spentBy !== tryId || row.expires <= this.now()) return false;
     if ((await this.emailCodeLockedFor(account)) > 0) return false;
     Object.assign(row, { hash: codeHash, spent: null });
     return true;

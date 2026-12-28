@@ -200,9 +200,9 @@ export class SupabaseStepStore implements StepStore {
     return check(res, 'save_email_code') === true;
   }
 
-  async tryEmailCode(account: string, codeHash: string): Promise<EmailCodeTry> {
+  async tryEmailCode(account: string, codeHash: string, tryId: string): Promise<EmailCodeTry> {
     const res = await this.db
-      .rpc('try_email_code', { p_address: account, p_code_hash: codeHash })
+      .rpc('try_email_code', { p_address: account, p_code_hash: codeHash, p_try: tryId })
       .single();
     const row = check(res, 'try_email_code') as {
       result: EmailCodeTry['result'];
@@ -212,10 +212,11 @@ export class SupabaseStepStore implements StepStore {
     return { result: row.result, justLocked: row.just_locked, lockedForS: row.locked_for_s };
   }
 
-  async restoreEmailCode(account: string, codeHash: string): Promise<boolean> {
+  async restoreEmailCode(account: string, codeHash: string, tryId: string): Promise<boolean> {
     const res = await this.db.rpc('restore_email_code', {
       p_address: account,
       p_code_hash: codeHash,
+      p_try: tryId,
     });
     return check(res, 'restore_email_code') === true;
   }

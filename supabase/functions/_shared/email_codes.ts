@@ -2,6 +2,7 @@
 // it, how often one is sent, and the lock after 3 wrong ones (email-code, change-email).
 import { AppError } from '@ig-skool/shared';
 import type { Deps } from './handler.ts';
+import { safeFailure } from './log_safe.ts';
 
 /** Codes sent per address: the limits of the WhatsApp codes (CLAUDE.md). */
 export const EMAIL_SENDS = [
@@ -63,16 +64,36 @@ export async function keepEmailCode(
     await refuseWhileLocked(ctx, account);
 }
 
-/** Passes for the right code only, which is then spent. `onLock` runs at the 3rd wrong try. */
+/**
+ * Passes for the right code only, which is then spent. `onLock` runs at the 3rd wrong try. Answers
+ * how this try gives the code back when what follows fails; a newer code or a lock since then wins.
+ */
 export async function checkEmailCode(
-  ctx: StepDeps,
+  ctx: Pick<Deps, 'steps' | 'log'>,
   account: string,
   codeHash: string,
   onLock: () => Promise<void>,
-): Promise<void> {
-  const tried = await ctx.steps.tryEmailCode(account, codeHash);
+): Promise<() => Promise<void>> {
+  const tryId = crypto.randomUUID();
+  const giveBack = async () => {
+    try {
+      await ctx.steps.restoreEmailCode(account, codeHash, tryId);
+    } catch (error) {
+      ctx.log.error('email-code.restore_failed', { ...safeFailure(error) });
+    }
+  };
+  let tried;
+  try {
+    tried = await ctx.steps.tryEmailCode(account, codeHash, tryId);
+  } catch (error) {
+    // The code may have been right and only the answer lost. A wrong try gives nothing back, and
+    // neither does a repeat of a code that another try used: the database knows this one's id.
+    await giveBack();
+    throw error;
+  }
   if (tried.justLocked) await onLock();
   if (tried.result === 'locked') throw locked(tried.lockedForS);
   if (tried.result === 'expired') throw new AppError('code_expired');
   if (tried.result === 'wrong') throw new AppError('code_invalid');
+  return giveBack;
 }

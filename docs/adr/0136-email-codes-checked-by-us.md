@@ -58,3 +58,15 @@ What an admin sees: one row an hour in `audit_log`, `email_code.total_limit`, an
 - **It does not come back** when a newer code was saved, when the account is locked, when its time is over, or when the session was made. Only the call that used the code may give it back, and a code is used by one call at a time.
 - **A guesser gains nothing**: a wrong code never reaches Auth, and a right one is the end of guessing with or without this.
 - **What remains**: when Auth confirmed a new account and only its answer was lost, the code comes back, but Auth makes no second sign-up for a confirmed account, so the repeat answers "expired". The account exists and has no password: asking for a sign-up code sends "You already have an account", and "Forgot password?" is the way in, as before.
+
+## Addendum, 28 December 2026: two answers that were lost (review 14-A3)
+
+**The answer of `try_email_code()` is lost.** The right code was used up and the function saw only an error, so the same code then answered "expired". Now a try that ends in an error gives the code back, in the shared helper, so `change-email` has it too. The function cannot know what its try did, so each try brings an id: `email_codes.spent_by` keeps the id of the try that used the code, and `restore_email_code()` asks for the same one.
+
+- A wrong try is counted and a lock lasts whether its answer arrives or not: neither leaves anything to give back.
+- A repeat of a code that has already opened a session does not bring it back, even when the repeat ends in an error.
+
+**Auth confirmed a new account and its answer was lost** (what the addendum above left open). The repeat with the right sign-up code met an account that exists. It now gets the session a reset code gives: the same call to Auth (`fromEmail(email, 'reset')`), after the same check of a live code.
+
+- **It opens nothing that was closed.** The code went to the mailbox a reset code goes to, with the same count, lock and 10 minutes. `start` never sends a sign-up code to a confirmed address, so this is reached only when the address was confirmed after the code left.
+- **What follows is the same**: both apps set the password and sign every other session out after either code, the notice of a changed password comes from the database, staff still need their second step, and a disabled account's session reaches nothing. `e2e/email_code.e2e.ts` compares the two against real Auth.

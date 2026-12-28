@@ -14,8 +14,8 @@ create function pg_temp.restore(p text) returns boolean language sql as
   $$ select public.restore_email_code(pg_temp.a('a'), pg_temp.a(p)) $$;
 
 select ok(
-  not has_function_privilege('authenticated', 'public.restore_email_code(text, text)', 'execute')
-  and not has_function_privilege('anon', 'public.restore_email_code(text, text)', 'execute'),
+  not has_function_privilege('authenticated', 'public.restore_email_code(text, text, uuid)', 'execute')
+  and not has_function_privilege('anon', 'public.restore_email_code(text, text, uuid)', 'execute'),
   'clients cannot give a code back'
 );
 

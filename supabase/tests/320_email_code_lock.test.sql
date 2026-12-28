@@ -23,7 +23,7 @@ select ok(
   not exists (
     select 1 from unnest(array['anon', 'authenticated']) r, unnest(array[
       'public.email_code_locked_for(text)', 'public.save_email_code(text, text, timestamptz)',
-      'public.try_email_code(text, text)']) f
+      'public.try_email_code(text, text, uuid)']) f
     where has_function_privilege(r, f, 'execute')),
   'clients cannot call the helpers'
 );

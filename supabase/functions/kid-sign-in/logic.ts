@@ -5,7 +5,8 @@
 // session is registered, the kid gets the tokens even when a later step fails (afterSignIn).
 //
 // The wrong-code limits are claimed before the lookup (check_rate_limit() counts atomically), so
-// guesses sent in parallel cannot pass them; a code that works gives its claims back.
+// guesses sent in parallel cannot pass them. A code that works gives its claims back, and so does a
+// code that matched but met a failure of ours: neither is a guess.
 //
 // Every code that does not work answers the same `code_invalid`, and nothing logged says which
 // case it was. The code and the tokens are never logged.
@@ -14,8 +15,8 @@ import type { z } from 'zod';
 import { passHolds } from '../_shared/captcha.ts';
 import { addressNetwork } from '../_shared/client_address.ts';
 import { deviceKey, kidCodeHash } from '../_shared/codes.ts';
-import { safeFailure } from '../_shared/log_safe.ts';
-import type { KidCodeMatch } from '../_shared/ports.ts';
+import { isUnexpected, safeFailure } from '../_shared/log_safe.ts';
+import type { KidCodeMatch, NewSession } from '../_shared/ports.ts';
 import type { Limit } from '../_shared/rate_limit.ts';
 import { enforceRateLimit } from '../_shared/rate_limit.ts';
 import type { PublicCtx, PublicSpec } from '../_shared/public_handler.ts';
@@ -70,11 +71,24 @@ async function claimWrongSlots(ctx: PublicCtx, claims: Claim[]): Promise<void> {
   }
 }
 
-/** Gives the slots back: the code worked, so it was no wrong guess. */
+/** Gives the slots back: the code matched, so it was no wrong guess. */
 async function releaseWrongSlots(ctx: PublicCtx, claims: Claim[]): Promise<void> {
   for (const { key: name, limit } of claims) {
     await ctx.store.releaseRateLimit(name, limit.windowS);
   }
+}
+
+/**
+ * After a failure of ours. A code that matched can be sent again, so only a slot that is still
+ * counted goes back: in a window begun since the claim, it would be the slot of another guess.
+ */
+async function releaseLive(ctx: PublicCtx, claims: Claim[], claimedAt: Date): Promise<void> {
+  const now = ctx.now().getTime();
+  const windowOf = (at: number, limit: Limit) => Math.floor(at / (limit.windowS * 1000));
+  const live = claims.filter(
+    ({ limit }) => windowOf(now, limit) === windowOf(claimedAt.getTime(), limit),
+  );
+  await releaseWrongSlots(ctx, live);
 }
 
 /** Counts a wrong code on the global warning line, which never refuses anyone. */
@@ -87,7 +101,7 @@ async function countGlobalWrong(ctx: PublicCtx): Promise<void> {
   }
 }
 
-/** Runs one step after the session is registered: a failure is logged, never answered. */
+/** Runs a step whose failure changes nothing for the caller: it is logged, never answered. */
 async function bestEffort(ctx: PublicCtx, step: string, run: () => Promise<void>): Promise<void> {
   try {
     await run();
@@ -136,6 +150,64 @@ function invalid(): AppError {
   return new AppError('code_invalid');
 }
 
+async function refuseGuess(ctx: PublicCtx): Promise<never> {
+  await countGlobalWrong(ctx);
+  throw invalid();
+}
+
+/**
+ * Uses the code and makes the registered session. A refusal is `code_invalid`: a replay, or a
+ * family that changed. Anything else is a failure of ours, and the code is given back.
+ */
+async function openSession(
+  ctx: PublicCtx,
+  match: KidCodeMatch,
+  device: string,
+): Promise<NewSession> {
+  const { store } = ctx;
+  const email = await ctx.auth.getEmail(match.kid_id);
+  if (!email) return await refuseGuess(ctx);
+
+  // One call per code goes on to Auth: two magic-link tokens of one user replace each other.
+  let used;
+  try {
+    used = await store.useKidCode(match.code_id, match.kid_id);
+  } catch (error) {
+    // The code may have been used and only the answer lost: give it back for the next try.
+    await store.restoreKidCode(match.code_id);
+    throw error;
+  }
+  if (!used) throw invalid();
+  let session;
+  try {
+    session = await ctx.sessions.create(email, ctx.clientIp);
+  } catch (error) {
+    await store.restoreKidCode(match.code_id);
+    throw error;
+  }
+  let registered;
+  try {
+    registered = await store.completeKidSignIn({
+      codeId: match.code_id,
+      kidId: match.kid_id,
+      deviceId: device,
+      sessionId: session.sessionId,
+    });
+  } catch (error) {
+    // The kid never gets these tokens: end the session and give the code back for the next try.
+    // restore_kid_code() keeps the code used when the registration did commit (its event exists).
+    await endUnused(ctx, session.accessToken);
+    await store.restoreKidCode(match.code_id);
+    throw error;
+  }
+  if (!registered) {
+    // The family changed while the session was made.
+    await endUnused(ctx, session.accessToken);
+    throw invalid();
+  }
+  return session;
+}
+
 export const spec: PublicSpec<typeof input, z.infer<typeof output>> = {
   name: 'kid-sign-in',
   input,
@@ -148,51 +220,19 @@ export const spec: PublicSpec<typeof input, z.infer<typeof output>> = {
     ]);
     const device = await deviceKey(body.device_id);
     const claims = wrongClaims(ctx, device);
+    const claimedAt = ctx.now();
     await claimWrongSlots(ctx, claims);
 
     const match = await store.findKidCode(await kidCodeHash(body.code, ctx.codeSecret));
-    const email = match ? await ctx.auth.getEmail(match.kid_id) : null;
-    if (!match || !email) {
-      await countGlobalWrong(ctx);
-      throw invalid();
-    }
-
-    // One call per code goes on to Auth: two magic-link tokens of one user replace each other.
-    let used;
-    try {
-      used = await store.useKidCode(match.code_id, match.kid_id);
-    } catch (error) {
-      // The code may have been used and only the answer lost: give it back for the next try.
-      await store.restoreKidCode(match.code_id);
-      throw error;
-    }
-    if (!used) throw invalid();
+    if (!match) return await refuseGuess(ctx);
     let session;
     try {
-      session = await ctx.sessions.create(email, ctx.clientIp);
+      session = await openSession(ctx, match, device);
     } catch (error) {
-      await store.restoreKidCode(match.code_id);
+      if (isUnexpected(error)) {
+        await bestEffort(ctx, 'release_limits', () => releaseLive(ctx, claims, claimedAt));
+      }
       throw error;
-    }
-    let registered;
-    try {
-      registered = await store.completeKidSignIn({
-        codeId: match.code_id,
-        kidId: match.kid_id,
-        deviceId: device,
-        sessionId: session.sessionId,
-      });
-    } catch (error) {
-      // The kid never gets these tokens: end the session and give the code back for the next try.
-      // restore_kid_code() keeps the code used when the registration did commit (its event exists).
-      await endUnused(ctx, session.accessToken);
-      await store.restoreKidCode(match.code_id);
-      throw error;
-    }
-    if (!registered) {
-      // The family changed while the session was made.
-      await ctx.sessions.end(session.accessToken);
-      throw invalid();
     }
     await afterSignIn(ctx, claims, match, session.sessionId);
     return { access_token: session.accessToken, refresh_token: session.refreshToken };

@@ -264,3 +264,32 @@ Deno.test(
     assert.deepEqual(limits, [MAX_EVENT_CLAIMS]);
   },
 );
+
+Deno.test('send-notification: tickets that cannot be kept cost their receipts only', async () => {
+  const env = notifySetup();
+  for (let i = 0; i < 250; i++) {
+    env.notify.tokens.push({ user_id: IDS.kid1, token: `ExponentPushToken[device${i}]` });
+  }
+  const gone = 'ExponentPushToken[device0]';
+  env.push.dead.add(gone);
+  env.notify.addEvent('lesson_published', N.lesson1);
+  const save = env.notify.saveTickets.bind(env.notify);
+  let calls = 0;
+  env.notify.saveTickets = (rows) =>
+    ++calls === 1
+      ? Promise.reject(new Error('push_tickets.insert: a recognisable failure phrase'))
+      : save(rows);
+  const stats = await run(env);
+  assert.equal(stats.pushes_sent, 249, 'the batches after it are sent');
+  assert.equal(stats.push_errors, 1, 'the dead token');
+  assert.equal(stats.tickets_lost, 99);
+  assert.equal(env.notify.tickets.length, 150);
+  assert.equal(stats.tokens_removed, 1);
+  assert.ok(!env.notify.tokens.some((t) => t.token === gone));
+  assert.deepEqual(env.errors, [
+    {
+      event: 'send-notification.tickets_failed',
+      data: { name: 'Error', where: 'push_tickets.insert', count: 99 },
+    },
+  ]);
+});

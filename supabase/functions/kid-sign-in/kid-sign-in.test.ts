@@ -441,3 +441,113 @@ Deno.test('kid-sign-in: a code another call used first is not given back', async
   assert.equal(res.body.error?.code, 'code_invalid');
   assert.ok(env.world.codes[0]?.used_at, 'the code stays used');
 });
+
+/** One step of our own fails until `repair` is called. */
+const FAILURES: Record<string, (env: TestEnv) => () => void> = {
+  'the address lookup': (env) => {
+    const get = env.deps.auth.getEmail;
+    env.deps.auth.getEmail = () => Promise.reject(new Error('auth.getUser: x'));
+    return () => void (env.deps.auth.getEmail = get);
+  },
+  'the use of the code': (env) => {
+    const use = env.world.useKidCode;
+    env.world.useKidCode = async (...args) => {
+      await use.apply(env.world, args);
+      throw new Error('use_kid_code: x');
+    };
+    return () => void (env.world.useKidCode = use);
+  },
+  Auth: (env) => {
+    env.sessions.failing = true;
+    return () => void (env.sessions.failing = false);
+  },
+  'the registration': (env) => {
+    const complete = env.world.completeKidSignIn;
+    env.world.completeKidSignIn = () => Promise.reject(new Error('complete_kid_sign_in: x'));
+    return () => void (env.world.completeKidSignIn = complete);
+  },
+};
+
+for (const [what, fail] of Object.entries(FAILURES)) {
+  Deno.test(`kid-sign-in: tries that fail at ${what} lock nobody out`, async () => {
+    const env = setup();
+    const code = await codeFor(env);
+    const repair = fail(env);
+    for (let i = 0; i < KID_SIGN_IN_LIMITS.wrongPerAddress.max + 1; i++) {
+      const res = await signIn(env, { code, device_id: DEVICE });
+      assert.equal(res.body.error?.code, 'internal', `try ${i + 1}`);
+    }
+    repair();
+    assert.equal((await signIn(env, { code, device_id: DEVICE })).status, 200);
+  });
+}
+
+Deno.test('kid-sign-in: a failure gives back its own slots, never those of guesses', async () => {
+  const env = setup();
+  const code = await codeFor(env);
+  const guess = async () =>
+    (await signIn(env, { code: wrong(code), device_id: DEVICE })).body.error?.code;
+  for (let i = 0; i < 4; i++) assert.equal(await guess(), 'code_invalid');
+  env.sessions.failing = true;
+  for (let i = 0; i < 6; i++) {
+    const res = await signIn(env, { code, device_id: DEVICE });
+    assert.equal(res.body.error?.code, 'internal');
+  }
+  assert.equal(await guess(), 'code_invalid', 'the 5th guess');
+  assert.equal(await guess(), 'rate_limited', 'as without the failures');
+  assert.equal((await signIn(env, { code, device_id: DEVICE })).body.error?.code, 'rate_limited');
+});
+
+Deno.test('kid-sign-in: a slow failure frees no guess of the next window', async () => {
+  const env = setup();
+  env.world.windowedRateLimits = true;
+  const code = await codeFor(env);
+  const guesses = async (n: number) => {
+    for (let i = 0; i < n; i++) await signIn(env, { code: wrong(code), device_id: DEVICE });
+  };
+  const deviceWindowMs = KID_SIGN_IN_LIMITS.wrongPerDevice.windowS * 1000;
+  env.sessions.create = async () => {
+    advance(env, deviceWindowMs);
+    await guesses(KID_SIGN_IN_LIMITS.wrongPerDevice.max);
+    throw new Error('auth.verifyOtp: x');
+  };
+  assert.equal((await signIn(env, { code, device_id: DEVICE })).body.error?.code, 'internal');
+  const res = await signIn(env, { code: wrong(code), device_id: DEVICE });
+  assert.equal(res.body.error?.code, 'rate_limited');
+});
+
+Deno.test('kid-sign-in: replays and changed families keep their slots', async () => {
+  const device = await deviceKey(DEVICE);
+  const taken = (env: TestEnv) => env.world.rateCounts.get(`kid-code-wrong:device:${device}:900`);
+  const replay = setup();
+  const use = replay.world.useKidCode.bind(replay.world);
+  replay.world.useKidCode = async (codeId, kidId) => {
+    await use(codeId, kidId);
+    return false;
+  };
+  const code = await codeFor(replay);
+  await signIn(replay, { code, device_id: DEVICE });
+  assert.equal(taken(replay), 1);
+
+  const changed = setup();
+  const theirs = await codeFor(changed);
+  changed.world.completeKidSignIn = () => Promise.resolve(false);
+  changed.sessions.end = () => Promise.reject(new Error('auth.signOut: x'));
+  const res = await signIn(changed, { code: theirs, device_id: DEVICE });
+  assert.equal(res.body.error?.code, 'code_invalid', 'also when the session cannot be ended');
+  assert.equal(taken(changed), 1);
+});
+
+Deno.test('kid-sign-in: a release that fails is logged and the answer stays', async () => {
+  const env = setup();
+  const code = await codeFor(env);
+  env.sessions.failing = true;
+  env.world.releaseRateLimit = () => Promise.reject(new Error('release_rate_limit: x'));
+  const res = await signIn(env, { code, device_id: DEVICE });
+  assert.equal(res.body.error?.code, 'internal');
+  assert.deepEqual(env.errors[0], {
+    event: 'kid-sign-in.after_step_failed',
+    data: { step: 'release_limits', name: 'Error', where: 'release_rate_limit' },
+  });
+  assertNothingSecretLogged(env, [code]);
+});

@@ -64,3 +64,11 @@ When `use_kid_code()` throws, it may have committed with only its answer lost, s
 gives the code back with `restore_kid_code()` and answers `internal`, as for the two steps after it.
 An answer of false (another call used the code, or it ran out) stays `code_invalid` and gives
 nothing back.
+
+## Addendum, 28 December 2026: a failure of ours is no wrong guess (review 14-A1)
+
+This replaces "the wrong-code slots are not given back" of 21 December. A child who pressed "Sign in" five times with the right code while Auth was down was locked out for the rest of the 15 minutes, and 20 such tries behind one address locked everyone there for the rest of the hour.
+
+- Once the code has matched, an unexpected failure gives back the slots this call claimed (best effort, logged as `after_step_failed`). No match, a code already used and a family that changed keep theirs.
+- A call gives back one slot per limit, its own. The code can be sent again after a failure, so a slot whose window has ended is not given back: it would free a guess of the next window.
+- The limits on all calls (60 an hour per address, 300 per network) count these tries as before.

@@ -254,3 +254,34 @@ Deno.test('weekly-report: the notifications switch does not stop the weekly emai
   assert.equal(result.status, 'done');
   assert.equal(result.sent, 2);
 });
+
+Deno.test('weekly-report: a release that fails is tried again and never ends the run', async () => {
+  for (const failures of [1, 2]) {
+    const env = notifySetup({ now: SUNDAY_EVENING });
+    const send = env.email.send.bind(env.email);
+    env.email.send = (m) =>
+      m.to === 'parent1@example.com'
+        ? Promise.reject(new Error('resend.send: a recognisable failure phrase'))
+        : send(m);
+    const release = env.notify.releaseWeekly.bind(env.notify);
+    let calls = 0;
+    env.notify.releaseWeekly = (parent, week) =>
+      ++calls <= failures
+        ? Promise.reject(new Error('weekly_reports.delete: a recognisable failure phrase'))
+        : release(parent, week);
+    const result = await run(env);
+    assert.deepEqual([result.sent, result.failed], [1, 1], 'the other parent has the email');
+    assert.deepEqual(
+      env.email.sent.map((m) => m.to),
+      ['parent2@example.com'],
+    );
+    assert.equal(calls, 2, 'two tries, no more');
+    const claimed = env.notify.weekly.has(`${IDS.parent1}:${result.week_ending}`);
+    assert.equal(claimed, failures === 2);
+    assert.deepEqual(
+      env.errors.map((e) => e.event),
+      [...(failures === 2 ? ['weekly-report.release_failed'] : []), 'weekly-report.send_failed'],
+    );
+    assert.ok(!JSON.stringify(env.errors).includes('recognisable'), 'no message is logged');
+  }
+});

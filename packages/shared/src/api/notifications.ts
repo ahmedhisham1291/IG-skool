@@ -156,6 +156,8 @@ export const sendNotificationResponse = z.object({
   push_errors: z.number().int().min(0),
   /** Pushes not tried because the run budget was used up; their inbox rows are stored. */
   pushes_skipped: z.number().int().min(0),
+  /** Sent pushes whose ticket could not be kept, so that their receipt is never read. */
+  tickets_lost: z.number().int().min(0),
   receipts_checked: z.number().int().min(0),
   tokens_removed: z.number().int().min(0),
 });
