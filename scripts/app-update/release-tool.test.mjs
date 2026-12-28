@@ -41,7 +41,8 @@ test('its lockfile follows the rules of the workspace, and no package of it runs
 test('the install is frozen, in an action that is given no secret', () => {
   const action = code(read('.github/actions/release-tool/action.yml'));
   assert.match(action, /pnpm --dir scripts\/app-update\/eas-cli install --frozen-lockfile\n/);
-  assert.doesNotMatch(action, /\$\{\{|^inputs:|\benv:/m);
+  assert.doesNotMatch(action, /^inputs:/m);
+  assert.doesNotMatch(action, /\$\{\{|\benv:/);
 });
 
 test('every job that runs release.sh installs the tool first; the token is only in its own steps', () => {

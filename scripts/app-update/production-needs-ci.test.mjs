@@ -50,7 +50,8 @@ for (const { key, text, jobs } of production) {
     assert.match(ask, /HEAD_SHA: \$\{\{ github\.sha \}\}\n/);
     assert.match(ask, /run: node scripts\/app-update\/production-follows-ci\.mjs ci\n/);
     // It asks outside the environment, with no secret, and its answer cannot be waved through.
-    assert.doesNotMatch(ask, /^ {4}environment:|secrets\.|continue-on-error|: write/m);
+    assert.doesNotMatch(ask, /^ {4}environment:/m);
+    assert.doesNotMatch(ask, /secrets\.|continue-on-error|: write/);
     assert.doesNotMatch(text, /continue-on-error/);
     const [, condition] = /^ {4}if: (.+)$/m.exec(text);
     const asked = /^ {4}if: (.+)$/m.exec(ask)[1];
