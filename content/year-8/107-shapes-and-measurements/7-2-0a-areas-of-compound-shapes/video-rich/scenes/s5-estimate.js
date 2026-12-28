@@ -8,7 +8,7 @@
   Lesson.add({
     id: 's5',
     draw(t, S) {
-      const a0 = S.said('The stage is'),
+      const a0 = 0.5,
         a1 = S.said('The numbers'),
         a2 = S.said('make an estimate'),
         b0 = S.said('Round every'),
@@ -52,7 +52,7 @@
       s += St.ink(t, c0, 1000, 600, 'Accurate', Circ.J(60, W.SKY_D));
       s += Circ.math(t, c1, 1000, 685, `${Q.w} × ${Q.h} = ${Q.A}`, 60);
       s += Circ.math(t, c3, 1000, 785, `{1|2} × π × ${Q.r}² = ${Q.B}`, 56);
-      s += Circ.math(t, c4, 1000, 895, `${Q.all} m² (1 d.p.)`, 76, W.GREEN_D);
+      s += Circ.math(t, c4, 1000, 895, `= ${Q.all} m²`, 84, W.GREEN_D);
       s += Circ.pill(t, c5, 1640, 875, `✓ close to ${N.all}`, 'green', 48);
       s += Board.kid(
         t,

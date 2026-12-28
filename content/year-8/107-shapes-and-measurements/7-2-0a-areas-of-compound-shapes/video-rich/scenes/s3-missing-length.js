@@ -67,7 +67,7 @@
       s += Circ.math(t, a4, 1400, 210, `= ${Q.B}`, 68);
       s += St.ink(t, b0, 1030, 340, 'How high is A?', Circ.J(62, W.RED_D));
       s += Circ.math(t, b1, 1030, 450, `${Q.h}`, 72);
-      s += Circ.math(t, b2, 1130, 450, `− ${Q.b}`, 72);
+      s += Circ.math(t, b2, 1142, 450, `− ${Q.b}`, 72);
       s += Circ.math(t, b4, 1290, 450, `= ${Q.up} cm`, 72, W.GREEN_D);
       void b3;
       s += Circ.math(t, c0, 1030, 600, `A = ${Q.a} × ${Q.up}`, 68);

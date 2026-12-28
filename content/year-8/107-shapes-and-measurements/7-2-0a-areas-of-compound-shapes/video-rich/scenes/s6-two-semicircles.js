@@ -4,7 +4,7 @@
   const { foot: Q } = D;
   const U = 25,
     X = 480,
-    Y = 290;
+    Y = 320;
   Lesson.add({
     id: 's6',
     draw(t, S) {
@@ -31,7 +31,7 @@
       const at = (x) => x + (X - x) * m;
       s += Bot.dome(at(X - w / 2), y0 + (y1 - y0) * m, h, 'left', { fill: '#F3CF7A', op });
       s += Bot.dome(at(X + w / 2), y0 + (y1 - y0) * m, h, 'right', { fill: '#F3CF7A', op });
-      s += Circ.pill(t, a1, X, 510, 'two semicircles?', 'plain', 52, a2);
+      s += Circ.pill(t, a1, X, 530, 'two semicircles?', 'plain', 52, a2);
       s += Circ.pill(t, a3, X, 870, 'one whole circle', 'dark', 54);
       s += Circ.pill(t, 1.2, X, y0 - 40, `${Q.w} cm`, 'plain', 48);
       s += Circ.pill(t, 1.5, X, Y, `${Q.h} cm`, 'plain', 48);

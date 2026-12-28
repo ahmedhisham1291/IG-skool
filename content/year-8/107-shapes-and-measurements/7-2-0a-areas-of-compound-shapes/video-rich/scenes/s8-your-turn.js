@@ -58,7 +58,7 @@
         ink(t, at, x, y, text, { anchor: 'middle', ...J(42, col) });
       // (a) 9 by 6 and a semicircle on a side of 6
       const ua = 27,
-        ax = X[0] + 110,
+        ax = X[0] + 132,
         ay = 330;
       const ka = W.fadeIn(t, a1, 0.4);
       s += Bot.rect(ax, ay, A.w * ua, A.h * ua, { fill: '#CDE4F5', op: ka });
@@ -83,7 +83,7 @@
         Circ.line(t, b2 + 0.5, mid(1), by + 5 * ub, mid(1) + B.r * ub, by + 5 * ub, {
           sw: 6,
           dot: true,
-        }) + lab(b2 + 0.8, mid(1) + 34, by + 5 * ub - 14, `${B.r} m`);
+        }) + lab(b2 + 0.8, mid(1) + 34, by + 5 * ub + 46, `${B.r} m`);
       s +=
         lab(b1 + 1, mid(1), by + B.s * ub + 42, `${B.s} m`) + q(b3, 1, 'Shaded area, to 1 d.p.?');
       // (c) the L with its given measures
