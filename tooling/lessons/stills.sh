@@ -7,7 +7,9 @@ python3 - "$2" "$3" <<'P'
 import sys
 from PIL import Image
 out, times = sys.argv[1], sys.argv[2].split(',')
-ims = [Image.open(f'{out}/{t}.png').convert('RGB').resize((960, 540)) for t in times]
+# the renderer names a frame by its number: 84.0 is 84.png
+names = [str(int(float(t))) if float(t).is_integer() else repr(float(t)) for t in times]
+ims = [Image.open(f'{out}/{t}.png').convert('RGB').resize((960, 540)) for t in names]
 sheet = Image.new('RGB', (1920, 540 * ((len(ims) + 1) // 2)), 'white')
 for i, im in enumerate(ims):
     sheet.paste(im, ((i % 2) * 960, (i // 2) * 540))
