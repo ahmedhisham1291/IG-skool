@@ -41,9 +41,7 @@
       "ref": "fmp-14-gift-bags",
       "type": "numeric",
       "stem_md": "Nour has $72$ chocolates and $96$ biscuits. She puts them into identical gift bags with none left over. What is the greatest number of bags she can make?",
-      "answer_key": {
-        "value": 24
-      },
+      "answer_key": { "value": 24, "units": ["bags", "gift bags"] },
       "solution_md": "The number of bags must divide both $72$ and $96$, and we want the largest, so find the HCF.\n\n$72 = 2^3 \\times 3^2$ and $96 = 2^5 \\times 3$. HCF $= 2^3 \\times 3 =$ **$24$**.\n\nEach bag has $72 \\div 24 = 3$ chocolates and $96 \\div 24 = 4$ biscuits.",
       "marks": 2,
       "calculator": false,
@@ -96,9 +94,7 @@
       "ref": "fmp-15-tiles",
       "type": "numeric",
       "stem_md": "A rectangular floor is $84$ cm by $60$ cm. It is covered with identical square tiles, as large as possible, with no tiles cut. How many tiles are needed?",
-      "answer_key": {
-        "value": 35
-      },
+      "answer_key": { "value": 35, "units": ["tiles"] },
       "solution_md": "The side of a tile must divide both $84$ and $60$. The largest such side is the HCF.\n\n$84 = 2^2 \\times 3 \\times 7$ and $60 = 2^2 \\times 3 \\times 5$, so HCF $= 2^2 \\times 3 = 12$ cm.\n\nAlong the length: $84 \\div 12 = 7$ tiles. Along the width: $60 \\div 12 = 5$ tiles.\n\nNumber of tiles $= 7 \\times 5 =$ **$35$**.",
       "marks": 3,
       "calculator": false,

@@ -57,9 +57,7 @@
       "ref": "fmp-16-buses-day",
       "type": "numeric",
       "stem_md": "Bus A leaves a station every $15$ minutes and bus B every $24$ minutes. Both leave at 06:00. How many times do they leave together from 06:00 to 18:00, counting both 06:00 and 18:00?",
-      "answer_key": {
-        "value": 7
-      },
+      "answer_key": { "value": 7, "units": ["times"] },
       "solution_md": "They leave together every LCM minutes. $15 = 3 \\times 5$ and $24 = 2^3 \\times 3$, so LCM $= 2^3 \\times 3 \\times 5 = 120$ minutes, which is $2$ hours.\n\nTimes together: 06:00, 08:00, 10:00, 12:00, 14:00, 16:00, 18:00.\n\nThat is **$7$** times. (Twelve hours hold $6$ gaps of two hours, and there is one more time than gaps.)",
       "marks": 3,
       "calculator": false,
@@ -69,9 +67,7 @@
       "ref": "fmp-17-bread-falafel",
       "type": "numeric",
       "stem_md": "Baladi bread comes in bags of $10$ loaves. Ta'meya comes in boxes of $12$ pieces. Salma wants exactly the same number of loaves as pieces of ta'meya. What is the smallest number of **bags of bread** she can buy?",
-      "answer_key": {
-        "value": 6
-      },
+      "answer_key": { "value": 6, "units": ["bags", "bags of bread"] },
       "solution_md": "The number of loaves must be a multiple of $10$ and the number of pieces a multiple of $12$. The smallest equal amount is the LCM.\n\n$10 = 2 \\times 5$ and $12 = 2^2 \\times 3$. LCM $= 2^2 \\times 3 \\times 5 = 60$.\n\nBags of bread $= 60 \\div 10 =$ **$6$** (and $60 \\div 12 = 5$ boxes of ta'meya).",
       "marks": 2,
       "calculator": false,

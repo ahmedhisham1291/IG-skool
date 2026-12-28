@@ -588,9 +588,7 @@
       "ref": "e19-prism-30-edges",
       "type": "numeric",
       "stem_md": "A prism has $30$ edges. How many faces and vertices does it have altogether?",
-      "answer_key": {
-        "value": 32
-      },
+      "answer_key": { "value": 32, "units": ["faces and vertices", "vertices and faces"] },
       "solution_md": "A prism whose end has $n$ sides has $3n$ edges, so $3n = 30$ and $n = 10$. It has $n + 2 = 12$ faces and $2n = 20$ vertices. Altogether $12 + 20 = 32$. Check: $12 + 20 - 30 = 2$.",
       "marks": 3,
       "calculator": false,

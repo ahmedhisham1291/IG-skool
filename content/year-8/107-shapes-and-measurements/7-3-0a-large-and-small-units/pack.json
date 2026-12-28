@@ -246,7 +246,10 @@
       "type": "numeric",
       "stem_md": "How many metres are there in $1$ megametre?",
       "answer_key": {
-        "value": 1000000
+        "value": 1000000,
+        "units": ["m", "metres", "meters"],
+        "unit_asked": true,
+        "units_strict": true
       },
       "solution_md": "The prefix mega means $1\\,000\\,000$. So $1$ Mm $= 1\\,000\\,000$ metres.",
       "marks": 1,
@@ -258,7 +261,10 @@
       "type": "numeric",
       "stem_md": "How many grams are there in $1$ gigagram?",
       "answer_key": {
-        "value": 1000000000
+        "value": 1000000000,
+        "units": ["g", "grams"],
+        "unit_asked": true,
+        "units_strict": true
       },
       "solution_md": "The prefix giga means $1\\,000\\,000\\,000$. So $1$ Gg $= 1\\,000\\,000\\,000$ grams.",
       "marks": 1,
@@ -270,7 +276,10 @@
       "type": "numeric",
       "stem_md": "How many litres are there in $1$ hectolitre?",
       "answer_key": {
-        "value": 100
+        "value": 100,
+        "units": ["L", "l", "litres", "liters"],
+        "unit_asked": true,
+        "units_strict": true
       },
       "solution_md": "The prefix hecto means $100$. So $1$ hL $= 100$ litres.",
       "marks": 1,
@@ -282,7 +291,10 @@
       "type": "numeric",
       "stem_md": "How many micrograms are there in $1$ gram?",
       "answer_key": {
-        "value": 1000000
+        "value": 1000000,
+        "units": ["µg", "micrograms"],
+        "unit_asked": true,
+        "units_strict": true
       },
       "solution_md": "$1$ microgram is $10^{-6}$ of a gram. So there are $1\\,000\\,000$ µg in $1$ g.",
       "marks": 1,
@@ -294,7 +306,10 @@
       "type": "numeric",
       "stem_md": "How many nanolitres are there in $1$ litre?",
       "answer_key": {
-        "value": 1000000000
+        "value": 1000000000,
+        "units": ["nL", "nl", "nanolitres", "nanoliters"],
+        "unit_asked": true,
+        "units_strict": true
       },
       "solution_md": "$1$ nanolitre is $10^{-9}$ of a litre. So there are $1\\,000\\,000\\,000$ nL in $1$ L.",
       "marks": 1,
@@ -306,7 +321,10 @@
       "type": "numeric",
       "stem_md": "How many centilitres are there in $1$ litre?",
       "answer_key": {
-        "value": 100
+        "value": 100,
+        "units": ["cL", "cl", "centilitres", "centiliters"],
+        "unit_asked": true,
+        "units_strict": true
       },
       "solution_md": "$1$ centilitre is $10^{-2}$ of a litre. So there are $100$ cL in $1$ L.",
       "marks": 1,
@@ -542,9 +560,7 @@
       "ref": "u25-times",
       "type": "numeric",
       "stem_md": "How many times larger is $1$ Mm than $1$ km?",
-      "answer_key": {
-        "value": 1000
-      },
+      "answer_key": { "value": 1000, "units": ["times larger"], "kind": "multiplier" },
       "solution_md": "$1$ Mm $= 10^{6}$ m and $1$ km $= 10^{3}$ m. The step from one power to the other is $10^{3} = 1\\,000$. So it is $1\\,000$ times larger.",
       "marks": 2,
       "calculator": false,
@@ -554,9 +570,7 @@
       "ref": "u26-times",
       "type": "numeric",
       "stem_md": "How many times larger is $1$ mL than $1$ nL?",
-      "answer_key": {
-        "value": 1000000
-      },
+      "answer_key": { "value": 1000000, "units": ["times larger"], "kind": "multiplier" },
       "solution_md": "$1$ mL $= 10^{-3}$ L and $1$ nL $= 10^{-9}$ L. The step from one power to the other is $10^{6} = 1\\,000\\,000$. So it is $1\\,000\\,000$ times larger.",
       "marks": 2,
       "calculator": false,
@@ -566,9 +580,7 @@
       "ref": "u27-times",
       "type": "numeric",
       "stem_md": "How many times larger is $1$ cm than $1$ µm?",
-      "answer_key": {
-        "value": 10000
-      },
+      "answer_key": { "value": 10000, "units": ["times larger"], "kind": "multiplier" },
       "solution_md": "$1$ cm $= 10^{-2}$ m and $1$ µm $= 10^{-6}$ m. The step from one power to the other is $10^{4} = 10\\,000$. So it is $10\\,000$ times larger.",
       "marks": 2,
       "calculator": false,

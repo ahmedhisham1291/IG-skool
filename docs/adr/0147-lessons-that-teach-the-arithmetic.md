@@ -14,6 +14,13 @@ ADR 0145 made every equal answer right. In "Multiplying decimals" a kid could th
 4. **The engine reads the key only.** It does not know lessons, so a question means the same in a quiz, in a chapter exam and in the panel.
 5. Everywhere else a plain number stays free: `0.2` for a probability asked as a fraction is right.
 
+## Addendum, 28 December 2026: a solved inequality is a number too
+
+The lessons that teach solving inequalities had `skill: []`, so `x > 3-7` was right for "Solve x + 7 > 3", while the equation lessons refused `(25+11)/6`. Solving is arithmetic by point 2, so "Solving inequalities", "Multiplying by a negative" and "Recap: Solving inequalities" now have `arithmetic`. Reading, joining and listing inequalities is not solving: those lessons keep `[]`.
+
+- The content check counts an inequality with one letter and numbers (`x > -4`, `7 >= x`, `-2 < x <= 4`) as an answer that is a number, and asks for `form: "number"`. `2x > 16` is not one.
+- With a `form` the engine takes an inequality only as an accepted form is written: signs (`≤`, `<=`, `\le`), dashes, spaces and capitals are read alike, but the numbers are compared as text. So the key lists both ways round, `=<` and `=>`, and each bound also as `-4.0`, `-4.00` and `(-4)`. Finished bounds in other spellings (`x > -04`, `x > -4.000`, `x <= (7)`, `x <= 7/1`) were right before and are `wrong_form` now. Later: let the engine compare the numbers of an inequality by value, then the lists can go back to one form.
+
 ## Checks
 
-`content-equal-answers.test.ts` types every one-step sum of a question's own numbers that has the value of its key, for every key with `number`, and expects `wrong_form`. `key-check.test.ts` holds what the content check asks.
+`content-equal-answers.test.ts` types every one-step sum of a question's own numbers that has the value of its key, for every key with `number`, and expects `wrong_form`; it does the same for each bound of every "Solve" inequality, whatever its key says. `key-check.test.ts` holds what the content check asks.

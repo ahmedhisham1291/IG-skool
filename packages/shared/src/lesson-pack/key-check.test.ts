@@ -115,7 +115,15 @@ describe('checkPackKeys', () => {
       expect(lesson(['arithmetic'], exact({ accepted })), accepted[0]).toEqual(asksNumber);
     for (const form of ['number', 'fraction'])
       expect(lesson(['arithmetic'], numeric({ value: 4, form }))).toEqual([]);
-    expect(lesson(['arithmetic'], exact({ accepted: ['2x = 16'] }))).toEqual([]);
+    // A solved inequality is a number too; one that is still to be solved is not.
+    for (const accepted of [
+      ['x > -4', '-4<x', 'x>(-4)'],
+      ['-2<x\\le4', '4 => x > -2'],
+      ['x < 1.5'],
+    ])
+      expect(lesson(['arithmetic'], exact({ accepted })), accepted[0]).toEqual(asksNumber);
+    for (const accepted of [['2x = 16'], ['2x > 16'], ['x < y'], ['x + 1 < 4']])
+      expect(lesson(['arithmetic'], exact({ accepted })), accepted[0]).toEqual([]);
     expect(checkPackKeys(pack(numeric({ value: 4 })))).toEqual([]);
 
     const mixed = 'Give your answer as a mixed number.';

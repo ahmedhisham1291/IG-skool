@@ -209,9 +209,7 @@
       "ref": "ie06-count-integers",
       "type": "numeric",
       "stem_md": "How many integers $x$ satisfy $4 < x < 9$?",
-      "answer_key": {
-        "value": 4
-      },
+      "answer_key": { "value": 4, "units": ["integers"] },
       "solution_md": "Neither end is included, so the integers are $5, 6, 7, 8$: there are $4$. The answer $5$ or $6$ comes from counting $4$ or $9$ as well.",
       "marks": 1,
       "calculator": false,
@@ -245,9 +243,7 @@
       "ref": "ie24-negative-count",
       "type": "numeric",
       "stem_md": "How many integers $x$ satisfy $-6.5 < x < -0.8$?",
-      "answer_key": {
-        "value": 6
-      },
+      "answer_key": { "value": 6, "units": ["integers"] },
       "solution_md": "The smallest integer to the right of $-6.5$ is $-6$. The largest integer to the left of $-0.8$ is $-1$ ($0$ is to the right of $-0.8$). The integers are $-6, -5, -4, -3, -2, -1$: there are $6$. Counting $-7$ or $0$ as well gives $7$.",
       "marks": 2,
       "calculator": false,

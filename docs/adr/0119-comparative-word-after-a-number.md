@@ -88,6 +88,20 @@ and applied to stems with no comparison at all.
     check should refuse a key whose `units` hold a comparative word when the field is set;
   - not give the field to multiplier stems ("3 times more" is ambiguous).
 
+## Addendum, 28 December 2026: the counted thing
+
+"How many songs fit on 16 GB?" refused `4000 songs` with "That unit is not right": 45 numeric keys did not
+let in the word their question counts. The content check now asks for it (`tooling/content-check/counted.mjs`):
+
+- It reads the first plural or unit of measure after "how many", or after "what is the greatest number of", where
+  the sentence asks and does not only tell ("The table shows how many books…"), and marks the keyed number with
+  that word on the real engine. So `units`, `comparatives` and `kind` are each a way to let it in.
+- For a unit of measure the key also needs `unit_asked` (docs/adr/0148), or an equal amount in another unit passes.
+- Not read: a question that gives no word ("How many of them…?", "How many should be from Year 8?"), and typed
+  questions with an `exact` key. Only the first noun is asked for, not its longer names ("lines of symmetry").
+  In "how many times bigger" it asks for `4 times`, not for `4 times bigger`.
+- There is no way to switch it off for one question.
+
 ## Evidence
 
 Proven by tests in CI (`packages/shared/src/marking`):
