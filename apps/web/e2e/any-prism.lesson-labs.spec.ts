@@ -80,7 +80,6 @@ const shot = async (page: Page, name: string) => {
 async function press(page: Page, name: string, times = 1) {
   for (let i = 0; i < times; i += 1) {
     const b = page.getByRole('button', { name, exact: true }).first();
-    await b.scrollIntoViewIfNeeded();
     await b.tap();
     await tidy(page, `${name}, tap ${i + 1}`);
     await sums(page);

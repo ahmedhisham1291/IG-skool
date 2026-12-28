@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 import { LAB_SLUGS } from '@ig-skool/shared';
 
 import { LAB_PAGES } from '../src/features/labs/model/pages.generated';
-import { openLab, smallTargets, touchDrag } from './lab-helpers';
+import { openLab, passTimeUntil, smallTargets, touchDrag } from './lab-helpers';
 
 test('every bundled lab is tested here', () => {
   expect([...LAB_SLUGS].sort()).toEqual(Object.keys(LAB_PAGES).sort());
@@ -333,6 +333,7 @@ test('circumference lab: parts, roll, formula, shapes and practice', async ({ pa
 
   await page.getByRole('tab', { name: /Roll/ }).click();
   await page.click('#roll');
+  await passTimeUntil(page, page.locator('#rollNote', { hasText: 'and a bit more' }));
   await expect(page.locator('#rollNote')).toContainText('3 diameters and a bit more', {
     timeout: 10_000,
   });

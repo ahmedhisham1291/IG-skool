@@ -11,7 +11,6 @@ const fb = (page: Page) => page.locator('#feedback');
 async function press(page: Page, name: string, times = 1) {
   for (let i = 0; i < times; i += 1) {
     const b = page.getByRole('button', { name, exact: true }).first();
-    await b.scrollIntoViewIfNeeded();
     await b.tap();
     await page.waitForTimeout(120);
   }

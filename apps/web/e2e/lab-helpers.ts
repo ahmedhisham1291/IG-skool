@@ -1,6 +1,6 @@
 // Helpers of the lab tests: a bundled lab page served alone under the lab policy, with the phone
 // app's bridge, and touch input (labs.spec.ts and lesson-labs.spec.ts).
-import { type Page } from '@playwright/test';
+import { type Locator, type Page } from '@playwright/test';
 import { withLabFonts } from '@ig-skool/shared';
 
 import { LAB_FONT_CSS, LAB_PAGES } from '../src/features/labs/model/pages.generated';
@@ -23,6 +23,22 @@ function fixChance([first, cases]: readonly [number, number]): void {
   Math.random = () => ((call++ % cases) + 0.5) / cases;
 }
 
+/**
+ * Lets `ms` of the lab's own time pass at once: its timers and frames run in order (Playwright's
+ * clock), and its CSS transitions and animations move on by the same amount.
+ */
+async function passTime(page: Page, ms: number): Promise<void> {
+  await page.clock.runFor(ms);
+  await page.evaluate((by) => {
+    for (const a of document.getAnimations()) a.currentTime = Number(a.currentTime ?? 0) + by;
+  }, ms);
+}
+
+/**
+ * Opens a lab. From here on `page.waitForTimeout(ms)` passes the lab's time instead of sleeping,
+ * so a test may wait as long as a child would and it costs nothing (docs/adr/0149). Between the
+ * waits the clock runs on at its normal speed, so `expect` polls as usual.
+ */
 export async function openLab(page: Page, slug: string): Promise<Lab> {
   const problems: string[] = [];
   page.on('console', (m) => {
@@ -50,11 +66,22 @@ export async function openLab(page: Page, slug: string): Promise<Lab> {
   });
   const [chance, cases] = (process.env.LAB_RANDOM_CASE ?? '').split('/').map(Number);
   if (cases) await page.addInitScript(fixChance, [chance ?? 0, cases] as const);
+  await page.clock.install();
+  page.waitForTimeout = (ms) => passTime(page, ms);
   await page.goto(URL);
   return {
     problems,
     messages: () => page.evaluate(() => (window as unknown as { __sent: string[] }).__sent),
   };
+}
+
+/**
+ * Passes the lab's time, a tenth of a second at a time, until `shown` is on the page: for the end
+ * of a walk or a pour, and for what comes after a delay drawn by chance. It asserts nothing: the
+ * `expect` stays in the test, after it.
+ */
+export async function passTimeUntil(page: Page, shown: Locator, limit = 15_000) {
+  for (let ms = 0; ms < limit && !(await shown.count()); ms += 100) await page.waitForTimeout(100);
 }
 
 /** Visible controls smaller than 44 by 44 CSS pixels. */

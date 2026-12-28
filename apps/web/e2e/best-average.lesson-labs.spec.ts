@@ -3,7 +3,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { LAB_SLUGS } from '@ig-skool/shared';
 
-import { openLab, smallTargets, touchDragTo, touchTap } from './lab-helpers';
+import { openLab, passTimeUntil, smallTargets, touchDragTo, touchTap } from './lab-helpers';
 
 const SLUG = 'y8-16-3-0b-stem-and-leaf-diagrams-the-best-average';
 const feedback = (page: Page) => page.locator('#feedback');
@@ -11,7 +11,6 @@ const eq = (page: Page) => page.locator('#eq');
 
 async function press(page: Page, name: string, wait = 250) {
   const b = page.getByRole('button', { name, exact: true }).first();
-  await b.scrollIntoViewIfNeeded();
   await b.tap();
   await page.waitForTimeout(wait);
 }
@@ -90,7 +89,9 @@ test('best average lab: mean, fair, pull, practice and the flash game', async ({
     if (i === 0) {
       await expect(eq(page)).toHaveText('Look!');
     }
-    await page.getByRole('button', { name: 'Check', exact: true }).waitFor();
+    const check = page.getByRole('button', { name: 'Check', exact: true });
+    await passTimeUntil(page, check);
+    await check.waitFor();
     if (i === 0) {
       await answer(page, 90);
       await expect(feedback(page)).toContainText('a mountain of cherries');

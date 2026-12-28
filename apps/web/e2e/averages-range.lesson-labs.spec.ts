@@ -3,7 +3,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { LAB_SLUGS } from '@ig-skool/shared';
 
-import { openLab, smallTargets, touchTap } from './lab-helpers';
+import { openLab, passTimeUntil, smallTargets, touchTap } from './lab-helpers';
 
 const SLUG = 'y8-16-6-0a-comparing-with-averages-and-range';
 const feedback = (page: Page) => page.locator('#feedback');
@@ -11,7 +11,6 @@ const eq = (page: Page) => page.locator('#eq');
 
 async function press(page: Page, name: string, wait = 250) {
   const b = page.getByRole('button', { name, exact: true }).first();
-  await b.scrollIntoViewIfNeeded();
   await b.tap();
   await page.waitForTimeout(wait);
 }
@@ -91,6 +90,7 @@ test('mean and range lab: level, share, range, practice and the reaction times',
   await expect(feedback(page)).toContainText('Too early');
   for (let i = 0; i < 5; i += 1) {
     await press(page, i ? 'Next try' : 'Start', 50);
+    await passTimeUntil(page, page.locator('#scene', { hasText: 'Tap!' }));
     await expect(page.locator('#scene')).toContainText('Tap!');
     await touchTap(page, '[data-light="l"]');
     await expect(feedback(page)).toContainText('hundredths of a second');

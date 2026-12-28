@@ -3,7 +3,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { LAB_SLUGS } from '@ig-skool/shared';
 
-import { openLab, smallTargets, touchDragTo } from './lab-helpers';
+import { openLab, passTimeUntil, smallTargets, touchDragTo } from './lab-helpers';
 
 const SLUG = 'y8-13-1-0a-bearings-on-a-scale-drawing';
 const SIZE = 360;
@@ -30,6 +30,7 @@ async function follow(page: Page, start: Point, legs: Leg[]) {
     at = end(at, leg);
     await drag(page, 'pencil', at);
     await press(page, 'Send Talia walking');
+    await passTimeUntil(page, page.locator('#feedback.good'));
     await expect(fb(page)).toHaveClass(/good/, { timeout: 5000 });
   }
   await expect(eq(page)).toHaveText('Water found');

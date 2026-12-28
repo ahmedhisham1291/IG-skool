@@ -190,7 +190,7 @@ yet, "Production follows CI" starts "Production environment", which updates the 
 (migrations, then functions, the same script as a run by hand), and the panel at
 https://ig-skool.com switches to the new version only after that, so the panel never runs
 ahead of its server. A merge that changes only the website or the panel also goes live only after CI
-has passed for it, about 20 minutes after the merge. Why it is
+has passed for it, about 12 minutes after the merge. Why it is
 built this way: [`adr/0083`](adr/0083-production-follows-main.md) and
 [`adr/0091`](adr/0091-production-deploys-only-after-ci.md).
 
@@ -276,7 +276,7 @@ and each merge leaves a green "Production panel" run with the same note.
 "deploy" job ticked, and "Production panel" for the same commit is green right after it. In Vercel, `ig-skool`,
 **Deployments**: the newest production deployment becomes **Current** only once that check has
 passed. After a merge that changes only lessons, the website or the panel, "Production panel" is
-green right after CI, about 20 minutes after the merge, and the new version is live. When merges
+green right after CI, about 12 minutes after the merge, and the new version is live. When merges
 follow each other quickly, it takes longer (CI on `main` tests one merge at a time), and a merge in
 between shows a cancelled "Production panel": the next one brings its changes.
 
