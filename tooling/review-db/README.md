@@ -47,17 +47,20 @@ of your own, never in the template:
 `createdb -h localhost -p 54329 -U postgres -T igskool_tmpl rev_mine`.
 
 **Read as a user.** `postgres` bypasses RLS: switch role. A session is strong only with an
-`auth.sessions` row and a `verified_sessions` row (adults) or a `kid_sessions` row
-(`kid_id`, `device_id`, `session_id`, kids) that matches the claim; without it every read is
-empty but the user's own profile. The demo parent of `seed.sql`:
+`auth.sessions` row and one more row that matches the claim: `parent_sessions` for a parent,
+`verified_sessions` for an editor, a teacher or an admin, `kid_sessions` (`kid_id`, `device_id`,
+`session_id`) for a kid. With `feature.parent_second_step` on, a parent needs a `verified_sessions`
+row too (docs/adr/0132). Without them every read is empty but the user's own profile, so first
+make sure that a read which must answer does: an empty answer from a weak session says nothing
+about a policy. The rule is `session_strength()`. The demo parent of `seed.sql`:
 
 ```sql
 begin;
 insert into auth.sessions (id, user_id) values
   ('5e550000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000004'),
   ('5e550000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000004');
-insert into public.verified_sessions (session_id, user_id, method)
-  values ('5e550000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000004', 'totp');
+insert into public.parent_sessions (parent_id, device_id, session_id, platform)
+  values ('00000000-0000-4000-8000-000000000004', 'review-db', '5e550000-0000-4000-8000-000000000001', 'app');
 set local role authenticated; -- or anon, or service_role
 select set_config('request.jwt.claims', '{"sub": "00000000-0000-4000-8000-000000000004",
   "role": "authenticated", "session_id": "5e550000-0000-4000-8000-000000000001"}', true);
@@ -87,7 +90,8 @@ the `db` job prints when the snapshot differs:
 
 ## Known differences
 
-- pgTAP, at `e52b79f`: all 78 files pass here but `120_people_settings` case 49. The migrations'
+- pgTAP, at `403cff08`: every file passes here but one case of `120_people_settings`, "a consent
+  change is audited with its version and length, not its words" (case 53 today). The migrations'
   rows are replayed on the final schema, so the `app_settings` audit trigger records the
   `2026-12-08` consent insert, which the real migration made before that trigger existed.
 - `authenticated` has no statement limit here; the hosted one has 8 seconds

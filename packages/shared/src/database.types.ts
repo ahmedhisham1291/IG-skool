@@ -2113,6 +2113,7 @@ export type Database = {
           data: NonNullable<Json>;
           dedupe_key: string | null;
           id: string;
+          kid_id: string | null;
           kind: string;
           read_at: string | null;
           title: string;
@@ -2125,6 +2126,7 @@ export type Database = {
           data?: NonNullable<Json>;
           dedupe_key?: string | null;
           id?: string;
+          kid_id?: never;
           kind: string;
           read_at?: string | null;
           title: string;
@@ -2136,12 +2138,48 @@ export type Database = {
           data?: NonNullable<Json>;
           dedupe_key?: string | null;
           id?: string;
+          kid_id?: never;
           kind?: string;
           read_at?: string | null;
           title?: string;
           user_id?: string;
         };
         Relationships: [
+          {
+            foreignKeyName: 'notifications_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'notifications_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'notifications_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'notifications_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'notifications_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
           {
             foreignKeyName: 'notifications_user_id_fkey';
             columns: ['user_id'];

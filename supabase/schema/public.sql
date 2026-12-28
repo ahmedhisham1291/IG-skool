@@ -499,7 +499,7 @@ begin
       else true
     end
     from public.assessments a
-    where a.id = p_assessment
+    where a.id = p_assessment and a.published
   ), false);
 end;
 $$;
@@ -508,7 +508,7 @@ $$;
 ALTER FUNCTION "public"."assessment_is_live"("p_assessment" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."assessment_is_live"("p_assessment" "uuid") IS 'Whether the lesson or the chapter of a quiz or an exam is shown to kids and parents (lesson_is_live, section_exam_is_live, adr 0137). Says nothing of whether the assessment itself is published.';
+COMMENT ON FUNCTION "public"."assessment_is_live"("p_assessment" "uuid") IS 'Whether a quiz or an exam is shown to kids and parents: it is published, and its lesson or its chapter is live (lesson_is_live, section_exam_is_live, adr 0137). Results of one that is not are not told, listed or reported.';
 
 
 
@@ -2735,7 +2735,7 @@ $$;
 ALTER FUNCTION "public"."hidden_exam_attempt_ids"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."hidden_exam_attempt_ids"() IS 'The handed-in exam attempts of the caller, or of the caller''s kids, whose lesson or chapter is hidden (assessment_is_live): their result notes are left out of the inbox (adr 0137).';
+COMMENT ON FUNCTION "public"."hidden_exam_attempt_ids"() IS 'The handed-in exam attempts of the caller, or of the caller''s kids, whose exam is not shown (assessment_is_live): unpublished, withdrawn, or of a hidden lesson or chapter. Their result notes are left out of the inbox (adr 0137).';
 
 
 
@@ -7302,12 +7302,17 @@ CREATE TABLE IF NOT EXISTS "public"."notifications" (
     "read_at" timestamp with time zone,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "dedupe_key" "text",
+    "kid_id" "uuid" GENERATED ALWAYS AS ((("data" ->> 'kid_id'::"text"))::"uuid") STORED,
     CONSTRAINT "notifications_dedupe_key_check" CHECK (("char_length"("dedupe_key") <= 200)),
     CONSTRAINT "notifications_kind_check" CHECK ((("char_length"("kind") >= 1) AND ("char_length"("kind") <= 60)))
 );
 
 
 ALTER TABLE "public"."notifications" OWNER TO "postgres";
+
+
+COMMENT ON COLUMN "public"."notifications"."kid_id" IS 'The child the title or the body names, read from data.kid_id; null when it names none. The row is deleted with that child.';
+
 
 
 CREATE TABLE IF NOT EXISTS "public"."panel_sessions" (
@@ -8172,6 +8177,10 @@ CREATE INDEX "notifications_created_idx" ON "public"."notifications" USING "btre
 
 
 
+CREATE INDEX "notifications_kid_idx" ON "public"."notifications" USING "btree" ("kid_id") WHERE ("kid_id" IS NOT NULL);
+
+
+
 CREATE INDEX "notifications_unread_idx" ON "public"."notifications" USING "btree" ("user_id") WHERE ("read_at" IS NULL);
 
 
@@ -8749,6 +8758,11 @@ ALTER TABLE ONLY "public"."lessons"
 
 ALTER TABLE ONLY "public"."notification_prefs"
     ADD CONSTRAINT "notification_prefs_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."notifications"
+    ADD CONSTRAINT "notifications_kid_id_fkey" FOREIGN KEY ("kid_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
 
 
