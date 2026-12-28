@@ -85,7 +85,8 @@ test('converting units lab: the point, the way, practice and the alien', async (
   const [, amount = '', from = ''] = /([\d .]+) (kg|g|mg|km|m|cm|L|mL|cL) of/.exec(words) ?? [];
   const n = Number(amount.replace(/ /g, ''));
   const to = ((await page.locator('#act').textContent()) ?? '').replace(/ /g, '');
-  const target = /=\??(kg|g|mg|km|m|cm|L|mL|cL)/.exec(to)?.[1] ?? '';
+  // The longer names first: `mL` must not be read as `m` (CI on main, 28 December 2026).
+  const target = /=\??(kg|mg|km|cm|mL|cL|g|m|L)/.exec(to)?.[1] ?? '';
   const size: Record<string, number> = {
     kg: 1000,
     g: 1,
