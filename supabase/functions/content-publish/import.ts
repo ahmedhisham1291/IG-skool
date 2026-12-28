@@ -1,9 +1,12 @@
 // content-publish, kind "import": a lesson folder's pack onto the project (W48).
 // The pack is read by parseLessonPack and its pictures by matchPackPictures, the same checks as the
 // panel's Lesson packs page, before anything is written. A folder seen for the first time goes
-// through import_lesson_pack_with_refs (the panel's import); a known folder through
+// through import_content_lesson (the panel's import, with the folder's content_sources row in the
+// same transaction, so a lesson of the pipeline always has its row); a known folder through
 // sync_lesson_pack, which keeps the lesson, its questions (by ref), its quiz and exam and so every
 // attempt. Pictures are stored under the lesson as by the panel and the notes point at them.
+// The pack hash is saved after every other step of the pack: an import cut off anywhere before it
+// (A-42) is an update of the same lesson on the next run.
 import {
   AppError,
   type Json,
@@ -123,25 +126,24 @@ async function firstImport(
       'The section already has a lesson with this title that the pipeline did not make.',
     );
   const { lessonId, refs } = await deps.content.importPack(
+    body.source_key,
     place.sectionId,
     withStoredFigures(pack, cryptoRandom) as unknown as Json,
   );
-  // Recorded before the pictures: if they fail, the next run updates this lesson (a draft).
-  const row: SourceRow = {
-    source_key: body.source_key,
-    lesson_id: lessonId,
-    pack_hash: null,
-    question_refs: refs,
-    video_hash: null,
-    video_upload_id: null,
-    captions_hash: null,
-  };
-  await deps.content.saveSource(row);
   const names = await storePictures(deps, lessonId, pictures);
   const notes = rewritePackPictures(pack.lesson.notes_md ?? '', names);
   await deps.content.placeLesson(lessonId, { ...place, notesMd: notes });
   await placeAlso(deps, body, lessonId);
-  await deps.content.saveSource({ ...row, pack_hash: body.pack_hash });
+  await setCovers(deps, lessonId, pack);
+  await deps.content.saveSource({
+    source_key: body.source_key,
+    lesson_id: lessonId,
+    pack_hash: body.pack_hash,
+    question_refs: refs,
+    video_hash: null,
+    video_upload_id: null,
+    captions_hash: null,
+  });
   return lessonId;
 }
 
@@ -164,6 +166,7 @@ async function update(
     refs = await deps.content.syncPack(lessonId, rewritten as unknown as Json, known.question_refs);
     await deps.content.placeLesson(lessonId, place);
     await placeAlso(deps, body, lessonId);
+    await setCovers(deps, lessonId, pack);
   } catch (error) {
     // Once the sync has committed, the stored notes point at the new pictures: they stay, and the
     // next run (the pack hash is not saved) removes the old ones through its `before` list.
@@ -208,7 +211,6 @@ export async function importLesson(
   } else {
     lessonId = await firstImport(deps, body, pack, pictures);
   }
-  await setCovers(deps, lessonId, pack);
   // The pack no longer carries the marker: the normal publishing rules hold again (adr 0129).
   await deps.content.endWithdrawal(lessonId);
   await deps.store.audit({

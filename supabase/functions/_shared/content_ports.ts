@@ -90,8 +90,12 @@ export interface ContentStore {
   setRecapCovers(recapId: string, lessonIds: string[]): Promise<void>;
   /** True when the section already has a lesson with this title (made in the panel or by SQL). */
   sectionHasTitle(sectionId: string, title: string): Promise<boolean>;
-  /** import_lesson_pack_with_refs: the panel's import. */
+  /**
+   * import_content_lesson: the panel's import, and the folder's row (with no pack_hash yet) in
+   * the same transaction. Refused when the folder already has a row.
+   */
   importPack(
+    sourceKey: string,
     sectionId: string,
     pack: Json,
   ): Promise<{ lessonId: string; refs: Record<string, string> }>;

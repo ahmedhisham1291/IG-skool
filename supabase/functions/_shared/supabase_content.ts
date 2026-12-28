@@ -229,12 +229,13 @@ export class SupabaseContentStore implements ContentStore {
     return ids.some((id) => !known.has(id));
   }
 
-  async importPack(sectionId: string, pack: Json) {
-    const res = await this.db.rpc('import_lesson_pack_with_refs', {
+  async importPack(sourceKey: string, sectionId: string, pack: Json) {
+    const res = await this.db.rpc('import_content_lesson', {
+      p_source_key: sourceKey,
       p_section_id: sectionId,
       p_pack: pack,
     });
-    const data = check(res, 'import_lesson_pack_with_refs') as {
+    const data = check(res, 'import_content_lesson') as {
       lesson_id: string;
       refs: Record<string, string>;
     };

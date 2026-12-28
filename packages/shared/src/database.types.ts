@@ -3822,6 +3822,10 @@ export type Database = {
       hidden_exam_attempt_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
       hook_password_verification_attempt: { Args: { event: Json }; Returns: Json };
       housekeeping_if_due: { Args: Record<PropertyKey, never>; Returns: number };
+      import_content_lesson: {
+        Args: { p_pack: Json; p_section_id: string; p_source_key: string };
+        Returns: Json;
+      };
       import_lesson_pack: { Args: { p_pack: Json; p_section_id: string }; Returns: string };
       import_lesson_pack_with_refs: { Args: { p_pack: Json; p_section_id: string }; Returns: Json };
       in_class: { Args: { class: string }; Returns: boolean };

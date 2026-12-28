@@ -145,7 +145,8 @@ export class FakeContentStore implements ContentStore {
       ),
     );
   }
-  importPack(sectionId: string, pack: Json) {
+  importPack(sourceKey: string, sectionId: string, pack: Json) {
+    if (this.rows.has(sourceKey)) return Promise.reject(new Error('content_sources_pkey'));
     const p = pack as unknown as PackLike;
     const id = this.#id('d000');
     this.lessons.set(id, {
@@ -157,7 +158,17 @@ export class FakeContentStore implements ContentStore {
       title: p.lesson.title,
       published: { lesson: false, parents: false },
     });
-    return Promise.resolve({ lessonId: id, refs: this.#saveQuestions(p, {}) });
+    const refs = this.#saveQuestions(p, {});
+    this.rows.set(sourceKey, {
+      source_key: sourceKey,
+      lesson_id: id,
+      pack_hash: null,
+      question_refs: { ...refs },
+      video_hash: null,
+      video_upload_id: null,
+      captions_hash: null,
+    });
+    return Promise.resolve({ lessonId: id, refs });
   }
   syncPack(lessonId: string, pack: Json, refs: Record<string, string>) {
     if (this.failSync) return Promise.reject(new Error('sync_lesson_pack: refused'));
