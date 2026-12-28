@@ -3983,6 +3983,7 @@ export type Database = {
           username: string;
         }[];
       };
+      kids_who_can_open: { Args: { p_lesson: string }; Returns: string[] };
       lesson_completable: { Args: { p_lesson: string }; Returns: boolean };
       lesson_is_complete: { Args: { p_lesson: string }; Returns: boolean };
       lesson_is_live: { Args: { lesson: string }; Returns: boolean };
@@ -4082,6 +4083,7 @@ export type Database = {
           user_id: string;
         }[];
       };
+      notification_audience_list: { Args: { p_entity: string; p_kind: string }; Returns: Json };
       pack_assessment_items: {
         Args: { p_kind: string; p_pack: Json; p_refs: Json };
         Returns: Json;

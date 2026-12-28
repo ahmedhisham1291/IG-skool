@@ -3545,6 +3545,27 @@ $$;
 ALTER FUNCTION "public"."kids_progress_summary"("p_class" "uuid", "p_subject" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."kids_who_can_open"("p_lesson" "uuid") RETURNS SETOF "uuid"
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select k.id
+  from public.profiles k
+  where k.role = 'kid' and k.deactivated_at is null
+    and (select public.lesson_is_live(p_lesson))
+    and ((select public.content_open_for(null)
+        or exists (select 1 from public.lessons l where l.id = p_lesson and l.is_free))
+      or public.kid_has_access(k.id))
+$$;
+
+
+ALTER FUNCTION "public"."kids_who_can_open"("p_lesson" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."kids_who_can_open"("p_lesson" "uuid") IS 'Every active kid can_access_lesson() says yes to for this lesson, the lesson''s part of the rule asked once. For notification_audience(): it names other families'' kids, so no client may call it.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."lesson_completable"("p_lesson" "uuid") RETURNS boolean
     LANGUAGE "plpgsql" STABLE
     SET "search_path" TO ''
@@ -3984,32 +4005,39 @@ CREATE OR REPLACE FUNCTION "public"."notification_audience"("p_kind" "text", "p_
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-  with kids as (
-    select k.id, k.display_name, k.parent_id, false as with_parent
-    from public.profiles k
-    where p_kind = 'lesson_published'
-      and k.role = 'kid' and k.deactivated_at is null
-      and public.lesson_completable(p_entity)
-      and public.can_access_lesson(k.id, p_entity)
+  with targets as (
+    -- Every kid who can open the lesson: a new lesson, or a file on the whole lesson.
+    select o.id, false as with_parent
+    from (
+      select p_entity as lesson_id
+      where p_kind = 'lesson_published' and public.lesson_completable(p_entity)
+      union all
+      select a.lesson_id from public.attachments a
+      where p_kind = 'attachment_added' and a.id = p_entity and a.kid_id is null and a.class_id is null
+    ) whole
+    cross join lateral public.kids_who_can_open(whole.lesson_id) as o(id)
     union all
-    select k.id, k.display_name, k.parent_id, a.kid_id is not null
+    -- A file for one kid, whose parent hears of it too, or for the kids of one class.
+    select named.id, named.with_parent
     from public.attachments a
-    join public.profiles k on k.role = 'kid' and k.deactivated_at is null
+    cross join lateral (
+      select a.kid_id as id, true as with_parent where a.kid_id is not null
+      union all
+      select m.kid_id, false from public.class_members m where a.kid_id is null and m.class_id = a.class_id
+    ) named
     where p_kind = 'attachment_added' and a.id = p_entity
-      and public.can_access_lesson(k.id, a.lesson_id)
-      and (
-        (a.kid_id is not null and k.id = a.kid_id)
-        or (a.kid_id is null and a.class_id is not null and exists (
-          select 1 from public.class_members m where m.class_id = a.class_id and m.kid_id = k.id))
-        or (a.kid_id is null and a.class_id is null)
-      )
+      and public.can_access_lesson(named.id, a.lesson_id)
     union all
-    select k.id, k.display_name, k.parent_id, true
+    select t.kid_id, true
     from public.attempts t
     join public.assessments s on s.id = t.assessment_id and s.kind = 'exam'
-    join public.profiles k on k.id = t.kid_id and k.role = 'kid' and k.deactivated_at is null
     where p_kind = 'exam_result' and t.id = p_entity and t.status = 'submitted'
       and public.assessment_is_live(t.assessment_id)
+  ),
+  kids as (
+    select k.id, k.display_name, k.parent_id, targets.with_parent
+    from targets
+    join public.profiles k on k.id = targets.id and k.role = 'kid' and k.deactivated_at is null
   )
   select kids.id, 'kid', kids.id, kids.display_name from kids
   union all
@@ -4042,6 +4070,22 @@ $$;
 
 
 ALTER FUNCTION "public"."notification_audience"("p_kind" "text", "p_entity" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."notification_audience_list"("p_kind" "text", "p_entity" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select coalesce(jsonb_agg(to_jsonb(a) order by a.user_id, a.recipient, a.kid_id), '[]'::jsonb)
+  from public.notification_audience(p_kind, p_entity) a
+$$;
+
+
+ALTER FUNCTION "public"."notification_audience_list"("p_kind" "text", "p_entity" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."notification_audience_list"("p_kind" "text", "p_entity" "uuid") IS 'notification_audience() as one JSON array in a fixed order, for send-notification: whole or an error, never cut at max_rows (docs/adr/0079, addendum).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."notify_attachment_added"() RETURNS "trigger"
@@ -10165,6 +10209,10 @@ GRANT ALL ON FUNCTION "public"."kids_progress_summary"("p_class" "uuid", "p_subj
 
 
 
+REVOKE ALL ON FUNCTION "public"."kids_who_can_open"("p_lesson" "uuid") FROM PUBLIC;
+
+
+
 REVOKE ALL ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") TO "service_role";
@@ -10269,6 +10317,11 @@ GRANT ALL ON FUNCTION "public"."note_account_change"("p_user" "uuid", "p_kind" "
 
 REVOKE ALL ON FUNCTION "public"."notification_audience"("p_kind" "text", "p_entity" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."notification_audience"("p_kind" "text", "p_entity" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."notification_audience_list"("p_kind" "text", "p_entity" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."notification_audience_list"("p_kind" "text", "p_entity" "uuid") TO "service_role";
 
 
 
