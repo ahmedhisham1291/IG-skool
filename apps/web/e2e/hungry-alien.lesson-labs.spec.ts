@@ -78,7 +78,7 @@ test('converting units lab: the point, the way, practice and the alien', async (
 
   // The alien: one right order, read from the counter, then three wrong ones.
   const serve = async (n: number) => {
-    for (const d of String(n)) await press(page, d, 60);
+    for (const d of String(n)) await press(page, d === '.' ? 'Decimal point' : d, 60);
     await press(page, 'Serve');
   };
   const words = (await page.locator('#scene').textContent()) ?? '';
