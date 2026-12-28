@@ -47,7 +47,7 @@ Model of the look and method: copy the `video-rich/` folder and `lab.src.html` o
 
 ## Correct, and from the book
 
-- "We have to give the kids the correct info. Can't teach them something wrong." Correct comes before funny, fast or pretty.
+- "We have to give the kids the correct info. Can't teach them something wrong." Correct comes before funny, fast or pretty. The aim is elite, elegant and perfect for kids: nobody who watches, not even a maths teacher, should find a fault.
 - The book decides **what** is taught: topics, method, terms, notation, units, and what a quiz or exam may test.
 - **How** we teach it is ours. Our own examples, stories, questions and explanations are welcome when they teach what the book
   states. Cutting a circle into slices to show why its area is πr² is fine, though the book only states the formula. Such an
@@ -103,7 +103,7 @@ Measured on the videos of chapters 15 and 16, so that you can copy the pace:
 
 ### The teaching
 
-The model is Math Antics: a lot of detail, clear simple pictures, a clear voice. Our own models are Solving equations and Perimeter;
+The model is Math Antics: a lot of detail, clear simple pictures, a clear voice. Our voiced Multiplying decimals video set the standard. A Frequency polygons video failed: it began with the graph, and the kid did not know what it was or why it is drawn so. Our own models are Solving equations and Perimeter;
 read both scripts before your first one: `content/year-8/02-expressions-formulae-and-equations/2-5-0a-solving-equations/video-rich/script.md` and
 `content/year-7/15-shapes-area-and-volume/15-0-0a-perimeter/video-rich/script.md`.
 
@@ -208,7 +208,10 @@ The same seventeen invented kids are in every video, lab and picture. All are dr
 - Each kid has their own eyes, nose and mouth, and moves well (`Cast.walk`, `Cast.run`, `Cast.talk`, `Cast.blink`).
 - Three kids a video: `Cast.choose(index, 3)`, where `index` is the lesson's place in `content/year-8/lesson-map.json`, counted from 0. Neighbouring lessons then share nobody. When lessons were added later, take the next
   three who are not in the lesson before or after, and write the index in `script.md`. A story may need a certain kid; say why in the README.
-- **Rotate the slip.** The kid who makes the mistake changes from video to video, boys and girls. Keep a table in the handover file. Who was wrong in one video explains in a later one. Eslam was once wrong in four videos running: do not let that happen to anyone.
+- **Rotate the slip.** The kid who makes the mistake changes from video to video, boys and girls. Keep a table in the handover file. Who was wrong in one video explains in a later one.
+  So far, chapter 15: 15.1a Omar; 15.2b Mahmoud, Eslam; 15.2c Eslam, Mahmoud; 15.3a Ahmed, Talia; 15.3b Mohamed, Yassir; 15.3c Nadeen, Hana; 15.4a Hussein, Rehab; 15.4b Aya, Noha.
+  Chapter 16: 16.1a Youssef, Eslam; 16.1b Eslam; 16.2a Mahmoud; 16.2b Noha, Aya; 16.3a Ahmed, Yassir; 16.3b Talia; 16.4a Nadeen; 16.4b Mohamed; 16.5a Omar, Hussein; 16.5c Rehab; 16.6a Eslam; 16.6b Aya.
+  Eslam was once wrong in four videos running: do not let that happen to anyone.
 - A mistake is normal: a shrug, "oh", then the fix. Never crying, shame, a low score as a joke, or tears. The faces `oops` and `tired` have a drop of sweat that looks like a tear; use the pose `shrug` or the face `puzzled`.
 - A new character comes only when a story cannot do without one and the owner agrees. It is drawn with the same rig, shown to the owner, and added to this table and the sheets.
 - Names in quiz and exam questions may be other invented Egyptian first names. Never a real person.
@@ -321,7 +324,7 @@ How to build it ([ADR 0113](adr/0113-lesson-lab-kit.md), [ADR 0133](adr/0133-lab
 - **Before every push** run `precheck.sh`: format, names, content, labs, numbers, typecheck, keys and figures, phone bundle.
 - **13 checks must be green**: checks, content-pipeline, db, functions, web-build, mobile-bundle, e2e (twice), secrets, supply-chain, CodeQL (three). A failed job gets one re-run at most, and only when the fault is not the pull request's (a download refused, a timing limit). Never skip, loosen or change a check.
 - "Any video finish, merge it directly." Once approved and green, merge it yourself, in its turn. About 6 videos a day is a good pace.
-- **Hand over the take right before the merge**, so its address is fresh and the row is read by your run. On the **test** project only, one row ([details](CONTENT_PIPELINE.md#rich-videos-docsadr0116)):
+- **Hand over the take right before the merge**, so its address is fresh and the row is read by your run. On the **test** project only (named `ig-skool-test`; read the project's name before you write, because production has a connector too), one row ([details](CONTENT_PIPELINE.md#rich-videos-docsadr0116)):
   `insert into public.content_narration_sources (lesson_key, url, narration_hash, edits) values ('year-8/<chapter>/<lesson>', '<take address>', '<sha256 of video-rich/voice.json>', '[]');`
   The run deletes the row after use. An address that is over: ask for the flow's status again for a new one; never make a new take for it.
 - **Space the merges.** Production follows test by itself, but only for the newest commit. So the next lesson merge waits until "Publish lessons to production" has completed for a commit that contains the previous one, and no lessons run is active. `gate.sh` checks this. If the merge call answers 405 or 409: rebase, wait for the checks, merge again.
@@ -330,7 +333,7 @@ How to build it ([ADR 0113](adr/0113-lesson-lab-kit.md), [ADR 0133](adr/0133-lab
 - **Never write to the production database.** No keys, take addresses or personal data in a commit or a pull request: the repository is public.
 - **Delete nothing that can be used again**: takes, sheets, mp4 files, labs, lessons. mp3 and mp4 files stay outside the repository.
 - **The machine** (2 cores, little disk): one render at a time, heavy work one at a time, through the three lock files (`tooling/lessons/README.md`). The scripts take the heavy lock themselves; never wrap them in `flock`. Delete only your own scene pieces. Never link or borrow `node_modules` from another checkout. Commit often; a restart comes without warning.
-- Videos and labs go into the app, not to the owner as files. **When a chapter is complete**, send the final table (lesson, video seconds, lab, quiz count with pictures, pull request, merged commit) and ask the owner to open the app and review.
+- Videos and labs go into the app, not to the owner as files. Tell the owner when a chapter's structure, videos or labs are finished. **When a chapter is complete**, send the final table (lesson, video seconds, lab, quiz count with pictures, pull request, merged commit) and ask the owner to open the app and review.
 - Say "works" only when a test, a run or a frame shows it. Say what only a real phone can show.
 
 ## The worked examples
