@@ -95,12 +95,12 @@ function isNumbers(form: string): boolean {
 function checkSkillDeclared(pack: LessonPack): string[] {
   if (pack.lesson.skill || pack.questions.every((question) => question.type === 'mcq')) return [];
   return [
-    'lesson.skill: say what the lesson teaches: ["arithmetic"] when working the number out is the skill, ["number_form"] when it is how a number is written, both, or [] when arithmetic is only a tool (docs/adr/0146)',
+    'lesson.skill: say what the lesson teaches: ["arithmetic"] when working the number out is the skill, ["number_form"] when it is how a number is written, both, or [] when arithmetic is only a tool (docs/adr/0147)',
   ];
 }
 
 /**
- * What a lesson's `skill` asks of its keys (docs/adr/0146). In a lesson that teaches the arithmetic
+ * What a lesson's `skill` asks of its keys (docs/adr/0147). In a lesson that teaches the arithmetic
  * a question whose answer is a number, or a list of them, says `number`; in one that teaches a way
  * of writing numbers, a numeric key that takes fractions says how it is written.
  */

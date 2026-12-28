@@ -99,7 +99,7 @@ describe('checkPackKeys', () => {
     expect(asked('Solve $2x = 8$.', { accepted: ['4', 'x = 4'] })).toEqual([]);
   });
 
-  it('asks a lesson that teaches the arithmetic for the final number (docs/adr/0146)', () => {
+  it('asks a lesson that teaches the arithmetic for the final number (docs/adr/0147)', () => {
     const lesson = (skill: LessonSkill[], questions: Parameters<typeof pack>[0]) => {
       const made = pack(questions);
       return checkPackKeys({ ...made, lesson: { ...made.lesson, skill } });

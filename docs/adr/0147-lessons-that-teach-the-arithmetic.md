@@ -1,4 +1,4 @@
-# 0146: Lessons that teach the arithmetic, or how a number is written
+# 0147: Lessons that teach the arithmetic, or how a number is written
 
 Status: accepted, 28 December 2026 (owner's decision)
 

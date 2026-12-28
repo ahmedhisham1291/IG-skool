@@ -284,7 +284,7 @@ Example, "Surface area of a pyramid", 11 slots of 3: one face; total; which heig
   - `ratio`: the ratio, as in the key.
   - `standard_form`: standard form.
 - **Capital letters in units count**: Mm is a megametre and is not mm; Gb is not GB. ML stays millilitres, and KM, Kg, CM² still pass.
-- **Lessons that teach the arithmetic itself** (operations with integers, decimals and fractions, powers and roots, order of operations, percentages as calculations, rounding, standard-form calculations, solving, sharing in a ratio) require the final number: typing the sum does not pass there. A finished fraction or mixed number passes unless a decimal is asked: 73 1/2 for 73.5. Where arithmetic is only a tool (area, volume, perimeter, averages, substitution), an equal sum passes. Every pack with typed questions says in its `lesson` what it teaches: `"skill": ["arithmetic"]`, `["number_form"]`, both, or `[]` when arithmetic is only a tool; the content check asks for it. With `arithmetic`, each question whose answer is a number, or a list of numbers, has `form` `number` ([ADR 0146](adr/0146-lessons-that-teach-the-arithmetic.md)).
+- **Lessons that teach the arithmetic itself** (operations with integers, decimals and fractions, powers and roots, order of operations, percentages as calculations, rounding, standard-form calculations, solving, sharing in a ratio) require the final number: typing the sum does not pass there. A finished fraction or mixed number passes unless a decimal is asked: 73 1/2 for 73.5. Where arithmetic is only a tool (area, volume, perimeter, averages, substitution), an equal sum passes. Every pack with typed questions says in its `lesson` what it teaches: `"skill": ["arithmetic"]`, `["number_form"]`, both, or `[]` when arithmetic is only a tool; the content check asks for it. With `arithmetic`, each question whose answer is a number, or a list of numbers, has `form` `number` ([ADR 0147](adr/0147-lessons-that-teach-the-arithmetic.md)).
 - **Agreed, code follows (W101). An equal amount in another unit** of the same kind passes (45 mg for 0.045 g), except where the question names the unit of the answer; a rounding asked for still holds. Until W101 is merged, the other unit is refused.
 - **The form asked for on a plain number** is enforced in the lessons that teach that form (fractions, mixed numbers, decimals, simplifying): "give your answer as a mixed number" takes 17 1/2 there, not 17.5 or 35/2. Elsewhere a right value in another form passes: 0.2 for a probability asked as a fraction. The pack says `"skill": ["number_form"]`; a numeric key that takes fractions then has `written_as`: `fraction`, `simplest_fraction`, `mixed_number` or `decimal`, one or more.
 - One clear right answer, no trick, nothing that gives it away, nothing the lesson did not teach. It must be fair as shown on a phone.
@@ -405,9 +405,9 @@ Before you merge:
 Newest first. Add one line per new rule, with its date.
 
 - 28 Dec 2026: stories may use religious and seasonal words such as Eid and Ramadan; religion is still not the topic of a lesson
-- 28 Dec 2026: the form asked for on a plain number is enforced in the lessons that teach that form; elsewhere a right value in another form passes (ADR 0146)
+- 28 Dec 2026: the form asked for on a plain number is enforced in the lessons that teach that form; elsewhere a right value in another form passes (ADR 0147)
 - 28 Dec 2026: an equal amount in another unit of the same kind passes, except where the question names the unit (agreed; built in W101)
-- 28 Dec 2026: lessons that teach the arithmetic itself require the final number (ADR 0146)
+- 28 Dec 2026: lessons that teach the arithmetic itself require the final number (ADR 0147)
 - 28 Dec 2026: capital letters in units count: Mm is not mm, Gb is not GB; ML stays millilitres
 - 28 Dec 2026: the accepted answer forms and the `form` field of a key are ADR 0145
 - 28 Dec 2026: in a picture a radius is drawn from the centre to the curve, never under a base; a sweep of the lessons runs on the latest main

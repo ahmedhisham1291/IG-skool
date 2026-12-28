@@ -69,7 +69,7 @@ describe('answers equal to a key in content/', { timeout: 60_000 }, () => {
     expect(own.length).toBeGreaterThan(100);
   });
 
-  it('refuses a one-step sum where the lesson teaches the arithmetic (docs/adr/0146)', () => {
+  it('refuses a one-step sum where the lesson teaches the arithmetic (docs/adr/0147)', () => {
     let tried = 0;
     const leaked = QUESTIONS.flatMap((q) => {
       if (q.answer_key.form !== 'number') return [];

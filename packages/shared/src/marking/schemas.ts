@@ -96,7 +96,7 @@ export const ANSWER_FORMS = [
 ] as const;
 export type AnswerForm = (typeof ANSWER_FORMS)[number];
 
-/** How a plain number may be written where the lesson teaches that form (docs/adr/0146). */
+/** How a plain number may be written where the lesson teaches that form (docs/adr/0147). */
 export const WRITTEN_FORMS = ['fraction', 'simplest_fraction', 'mixed_number', 'decimal'] as const;
 export type WrittenForm = (typeof WRITTEN_FORMS)[number];
 
@@ -112,7 +112,7 @@ const unitList = z.array(z.string().trim().min(1).max(20)).min(1);
  * - `form`: the form the question asks for in words, such as `decimal` (docs/adr/0145). Without it
  *   any calculation equal to the value is right: `10 x 10 x 3.14` for 314, `2/5` for 0.4.
  * - `written_as`: the only ways the number may be written, for a lesson that teaches the form
- *   (docs/adr/0146): `["mixed_number"]` takes `17 1/2`, not `17.5` or `35/2`.
+ *   (docs/adr/0147): `["mixed_number"]` takes `17 1/2`, not `17.5` or `35/2`.
  * - `allow_fraction`: accept `2/5` for 0.4 whatever the form or the rounding asked for.
  * - `comparatives`: the comparative words of the stem (`["more"]` for "how many more…?"). With it,
  *   `4 more` and `4 more players` are read as `4` and `4 players`; an opposite word, such as

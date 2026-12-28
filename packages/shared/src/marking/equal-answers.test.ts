@@ -119,7 +119,7 @@ describe('a calculation equal to a numeric key', () => {
   });
 });
 
-describe('a lesson that teaches the arithmetic or the form (docs/adr/0146)', () => {
+describe('a lesson that teaches the arithmetic or the form (docs/adr/0147)', () => {
   it('asks for the final number: no sum, in any stem', () => {
     const stem = 'I think of a number. I multiply it by $3$, then add $4$. The answer is $25$.';
     for (const text of ['(25 - 4)/3', '21/3', '3 + 4', '14 - 7'])
