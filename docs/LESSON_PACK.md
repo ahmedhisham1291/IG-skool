@@ -180,6 +180,11 @@ when they have been checked.
 - The lab page itself. A pack only names a lab by `lab_slug`; the page ships with the apps from
   `content/<year>/<unit>/<lesson>/lab.html`.
 - The video, captions and attachments of a lesson.
+- On export, what the database keeps apart from the lesson or not at all: the lessons a recap item
+  covers (`covers`), what the lesson teaches (`skill`), `coming_soon` and `withdrawn`. The kind and
+  the common mistakes are exported. A one-topic lesson with no question yet gives a file that the
+  import refuses until it has one.
+- Whether a lesson is published or free, and its place in the section or in other sections.
 - Ids: they are made by the database on import, so the same pack can be imported twice.
 
 ## Answer checks

@@ -30,6 +30,9 @@ vi.mock('next/navigation', () => ({
 
 const userId = '10000000-0000-4000-8000-000000000003';
 let role = 'teacher';
+let deactivated: string | null = null;
+/** The database's answer when it cannot be reached; null while it answers. */
+let outage: { code: string } | null = null;
 type AuthAnswer = { data: unknown; error: { code?: string; status?: number } | null };
 const tokens = { access_token: 'an access phrase', refresh_token: 'a refresh phrase' };
 const emailCode = vi.hoisted(() => vi.fn());
@@ -45,7 +48,10 @@ const signOut = vi.fn(async () => ({ error: null }));
 const from = vi.fn(() => ({
   select: () => ({
     eq: () => ({
-      maybeSingle: async () => ({ data: { role, deactivated_at: null }, error: null }),
+      maybeSingle: async () =>
+        outage
+          ? { data: null, error: outage }
+          : { data: { role, deactivated_at: deactivated }, error: null },
     }),
   }),
 }));
@@ -74,6 +80,8 @@ const unknown = 'nobody.here@example.com';
 
 beforeEach(() => {
   role = 'teacher';
+  deactivated = null;
+  outage = null;
   env.turnstile = null;
   vi.clearAllMocks();
   emailCode.mockImplementation(async (body: { action: string }) =>
@@ -182,6 +190,25 @@ describe('verifyResetCode', () => {
       });
     }
     expect(signOut).toHaveBeenCalledWith({ scope: 'local' });
+  });
+
+  it('refuses a deactivated account and signs it out', async () => {
+    deactivated = '2026-12-01T10:00:00Z';
+    expect(await outcome(() => verifyResetCode({ email: known, code: '123456' }))).toEqual({
+      redirect: '/sign-in?reason=refused',
+    });
+    expect(signOut).toHaveBeenCalledWith({ scope: 'local' });
+  });
+
+  it('tells an outage as one: the code is spent, so the person stays signed in and goes on', async () => {
+    outage = { code: 'PGRST002' };
+    expect(await outcome(() => verifyResetCode({ email: known, code: '123456' }))).toEqual({
+      ok: false,
+      failure: 'unavailable',
+      ref: expect.stringMatching(/^[A-Z]{6}$/),
+      goOn: '/set-password',
+    });
+    expect(signOut).not.toHaveBeenCalled();
   });
 
   it('refuses bad input before any call', async () => {

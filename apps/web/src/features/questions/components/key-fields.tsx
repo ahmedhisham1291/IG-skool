@@ -19,7 +19,9 @@ type Form = UseFormReturn<QuestionFormValues>;
 const t = strings.questions.form;
 
 function message(form: Form, name: QuestionField): string | undefined {
-  return form.formState.errors[name] ? t.errors[name] : undefined;
+  const error = form.formState.errors[name as keyof QuestionFormValues];
+  if (!error) return undefined;
+  return typeof error.message === 'string' ? error.message : t.errors[name];
 }
 
 function McqFields({ form }: { form: Form }) {
@@ -154,10 +156,14 @@ function NumericFields({ form }: { form: Form }) {
         error={message(form, 'tolerance')}
         {...form.register('tolerance')}
       />
-      <CheckRow label={t.allowFraction} {...form.register('allowFraction')} />
+      <CheckRow
+        label={t.allowFraction}
+        error={message(form, 'allowFraction')}
+        {...form.register('allowFraction')}
+      />
       <Field label={t.kind} hint={t.kindHint}>
         {(control) => (
-          <Select {...control} {...form.register('kind')}>
+          <Select {...control} {...form.register('kind', { deps: ['value'] })}>
             {NUMBER_KINDS.map((kind) => (
               <option key={kind} value={kind}>
                 {t.kinds[kind]}

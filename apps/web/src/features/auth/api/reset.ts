@@ -43,7 +43,9 @@ export async function verifyResetCode(input: ResetCodeInput): Promise<AuthResult
 
   const proven = await emailCodeCheck(supabase, 'reset', parsed.data);
   if (!proven.ok) return proven;
-  if (!(await webRole(supabase, proven.data.userId))) {
+  const role = await webRole(supabase, proven.data.userId, ROUTES.setPassword);
+  if (!role.ok) return role;
+  if (!role.data) {
     await supabase.auth.signOut({ scope: 'local' });
     redirect(`${ROUTES.signIn}?reason=refused`);
   }

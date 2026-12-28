@@ -28,6 +28,8 @@ const auth = {
   signOut: vi.fn<(...args: unknown[]) => Promise<{ error: { code: string } | null }>>(),
 };
 let role = 'parent';
+/** The database's answer when it cannot be reached; null while it answers. */
+let outage: { code: string } | null = null;
 let hasSecondStep = false;
 let required = true;
 /** Our functions: parent-session, and email-code apart. */
@@ -44,7 +46,10 @@ vi.mock('@/lib/supabase/server', () => ({
     from: () => ({
       select: () => ({
         eq: () => ({
-          maybeSingle: async () => ({ data: { role, deactivated_at: null }, error: null }),
+          maybeSingle: async () =>
+            outage
+              ? { data: null, error: outage }
+              : { data: { role, deactivated_at: null }, error: null },
         }),
       }),
     }),
@@ -69,6 +74,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   Object.assign(env, { turnstile: null, parentWeb: true });
   role = 'parent';
+  outage = null;
   hasSecondStep = false;
   required = true;
   emailCode.mockImplementation(async (body: { action: string }) =>
@@ -266,6 +272,18 @@ describe('the code from the email', () => {
       expect(answer).toEqual({ ok: false, ...expected });
     }
     expect(auth.setSession).not.toHaveBeenCalled();
+  });
+
+  it('keeps the parent signed in through an outage: the code is spent', async () => {
+    outage = { code: 'PGRST000' };
+    const answer = await confirmEmailCode({ email, code: '123456', password: phrase });
+    expect(answer).toEqual({
+      ok: false,
+      failure: 'unavailable',
+      ref: expect.stringMatching(/^[A-Z]{6}$/),
+      goOn: '/set-password',
+    });
+    expect(auth.signOut).not.toHaveBeenCalled();
   });
 
   it('signs a kid out again', async () => {

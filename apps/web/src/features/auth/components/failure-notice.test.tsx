@@ -5,6 +5,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { strings } from '@/strings';
 import { AUTH_FAILURES, FAILURE_KEYS, failureOfThrow, type AuthFailure } from '../model/failures';
 import { SignInScreen } from '../screens/sign-in-screen';
+import { ConfirmLinkScreen } from '../screens/confirm-link-screen';
+import { CodeForm } from './code-form';
 import { FailureNotice } from './failure-notice';
 
 vi.mock('next/navigation', () => ({
@@ -33,6 +35,21 @@ describe('FailureNotice', () => {
       cleanup();
     }
     expect(Object.keys(FAILURE_KEYS)).toHaveLength(AUTH_FAILURES.length);
+  });
+
+  it('leads on, in place of the spent code or link, when only the account could not be read', async () => {
+    const accepted = { ok: false, failure: 'unavailable', goOn: '/set-password' } as const;
+    const link = { tokenHash: 'a link of this test', type: 'invite' } as const;
+    render(<ConfirmLinkScreen link={link} action={async () => accepted} />);
+    fireEvent.click(screen.getByRole('button', { name: strings.auth.confirm.submit }));
+    const goOn = await screen.findByRole('link', { name: strings.auth.goOn.link });
+    expect(goOn.getAttribute('href')).toBe('/set-password');
+    expect(screen.getByText(strings.auth.failures.unavailable)).toBeTruthy();
+    expect(screen.queryByRole('button')).toBeNull();
+    cleanup();
+    render(<CodeForm onSubmit={vi.fn()} pending={false} submitLabel="Go" failure={accepted} />);
+    expect(screen.getByRole('link', { name: strings.auth.goOn.link })).toBeTruthy();
+    expect(screen.queryByRole('textbox')).toBeNull();
   });
 
   it('a wrong email and a wrong password read the same', () => {

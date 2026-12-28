@@ -40,9 +40,14 @@ export interface ExportLesson {
   notes_md: string;
   /** The bundled lab the lesson names (docs/adr/0034), or null. */
   lab_slug: string | null;
+  /** A one-topic lesson, or a recap item (docs/adr/0112). */
+  kind: 'lesson' | 'recap';
+  /** The common mistakes as stored; a recap item has none. */
+  mistakes: unknown;
   assessments: ExportAssessment[];
 }
 
+type PackMistakes = LessonPackInput['lesson']['mistakes'];
 type PackQuestionInput = LessonPackInput['questions'][number];
 
 /** The known fields of the author's form; anything else a row holds stays in the database. */
@@ -101,6 +106,8 @@ export function buildLessonPack(lesson: ExportLesson): LessonPackInput {
       summary: lesson.summary,
       notes_md: lesson.notes_md,
       ...(lesson.lab_slug ? { lab_slug: lesson.lab_slug } : {}),
+      kind: lesson.kind,
+      ...(lesson.kind === 'lesson' ? { mistakes: lesson.mistakes as PackMistakes } : {}),
     },
     questions,
     ...(quiz && quiz.items.length > 0

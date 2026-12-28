@@ -4,7 +4,7 @@
 // httpOnly and no token ever reaches the browser. Every input is parsed again here; the
 // browser's checks are only for comfort.
 
-import { ROUTES, destinationAfterSignIn } from '@/lib/access';
+import { ROUTES, destinationAfterSignIn, safeNextPath, withNext } from '@/lib/access';
 import { redirect } from 'next/navigation';
 
 import {
@@ -89,8 +89,14 @@ async function verifyAndGo(input: VerifyInput, enrolment: boolean): Promise<Auth
     : await verifyMethod(supabase, method, code);
   if (!checked.ok) return checked;
 
-  const { data: claims } = await supabase.auth.getClaims();
-  const role = claims?.claims.sub ? await webRole(supabase, claims.claims.sub) : null;
+  // The session is strong now: the sign-in page's guard sends it on once the role can be read.
+  const goOn = withNext(ROUTES.signIn, safeNextPath(next));
+  const { data: claims, error: claimsError } = await supabase.auth.getClaims();
+  if (claimsError) return { ...failedAuthCall(claimsError), goOn };
+  const userId = claims?.claims.sub;
+  const read = userId ? await webRole(supabase, userId, goOn) : null;
+  if (read && !read.ok) return read;
+  const role = read?.data;
   if (!role) {
     await supabase.auth.signOut({ scope: 'local' });
     return fail('no_web_access');
@@ -164,10 +170,11 @@ export async function setPassword(input: PasswordInput): Promise<AuthResult> {
 
   const access = await panelAccess(supabase);
   if (access?.strong) {
-    const role = await webRole(supabase, user.id);
+    const role = await webRole(supabase, user.id, ROUTES.signIn);
+    if (!role.ok) return role;
     redirect(
-      role
-        ? withNotice(destinationAfterSignIn(role, null), 'password_saved')
+      role.data
+        ? withNotice(destinationAfterSignIn(role.data, null), 'password_saved')
         : `${ROUTES.signIn}?reason=password_saved`,
     );
   }

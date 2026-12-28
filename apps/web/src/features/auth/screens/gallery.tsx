@@ -45,6 +45,12 @@ const phoneReset = {
 };
 const resetActions = { request: mockSetPassword, verify: mockVerify };
 const sentTo = { step: 'code' as const, email: mockUsers.teacher.email };
+const acceptedInOutage = {
+  ok: false as const,
+  failure: 'unavailable' as const,
+  ref: 'KTRWMX',
+  goOn: '/gallery/set-password',
+};
 const signUpActions = { signUp: mockSetPassword, confirm: mockVerify, resend: mockSetPassword };
 const signUpSent = { step: 'code' as const, email: 'nadia@family.example' };
 const setupActions = { startTotp: mockStartTotp, startPhone: mockStartPhone, finish: mockVerify };
@@ -166,6 +172,13 @@ export const authGallery: GalleryEntry[] = [
       action={mockConfirmLink}
     />
   )),
+  galleryEntry('confirm-link-go-on', () => (
+    <ConfirmLinkScreen
+      link={{ tokenHash: 'gallery-invite-link', type: 'invite' }}
+      action={mockConfirmLink}
+      initialFailure={acceptedInOutage}
+    />
+  )),
   galleryEntry('sign-up', () => <SignUpScreen actions={signUpActions} configured siteKey={null} />),
   galleryEntry('sign-up-service-down', () => (
     <SignUpScreen
@@ -216,6 +229,14 @@ export const authGallery: GalleryEntry[] = [
       configured
       initial={sentTo}
       initialFailure="code_wrong"
+    />
+  )),
+  galleryEntry('reset-code-go-on', () => (
+    <ResetPasswordScreen
+      actions={resetActions}
+      configured
+      initial={sentTo}
+      initialFailure={acceptedInOutage}
     />
   )),
   galleryEntry('reset-code-locked', () => (

@@ -31,6 +31,11 @@ function CodeForm({ onSubmit, pending, failure, submitLabel, disabled, resetKey 
     setError(undefined);
   }
 
+  // The code is accepted and spent: typing it again could only fail.
+  if (failure && typeof failure !== 'string' && failure.goOn) {
+    return <FailureNotice failure={failure} />;
+  }
+
   function submit(value: string) {
     if (value.length !== CODE_LENGTH) {
       setError(strings.auth.validation.codeLength);

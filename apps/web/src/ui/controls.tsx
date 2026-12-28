@@ -1,7 +1,7 @@
 import * as React from 'react';
 
 import { cn } from '@/lib/utils';
-import { controlClass } from './field';
+import { controlClass, FieldMessage } from './field';
 
 // Form controls styled like the kit's inputs. Use inside `Field`.
 
@@ -22,21 +22,37 @@ function Select({ className, ...props }: React.ComponentProps<'select'>) {
 function CheckRow({
   label,
   hint,
+  error,
   className,
   ...props
-}: Omit<React.ComponentProps<'input'>, 'type'> & { label: string; hint?: string }) {
+}: Omit<React.ComponentProps<'input'>, 'type'> & {
+  label: string;
+  hint?: string;
+  error?: string;
+}) {
+  const messageId = React.useId();
+  // One tree with and without an error, so the box keeps its focus when the message comes or goes.
   return (
-    <label className={cn('flex min-h-11 cursor-pointer items-start gap-3 py-2', className)}>
-      <input
-        type="checkbox"
-        className="mt-0.5 size-5 shrink-0 cursor-pointer rounded-[6px] accent-ink"
-        {...props}
-      />
-      <span className="flex flex-col gap-0.5">
-        <span className="text-ink type-body">{label}</span>
-        {hint ? <span className="text-text-muted type-caption">{hint}</span> : null}
-      </span>
-    </label>
+    <div className="flex flex-col gap-1">
+      <label className={cn('flex min-h-11 cursor-pointer items-start gap-3 py-2', className)}>
+        <input
+          type="checkbox"
+          className="mt-0.5 size-5 shrink-0 cursor-pointer rounded-[6px] accent-ink"
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? messageId : undefined}
+          {...props}
+        />
+        <span className="flex flex-col gap-0.5">
+          <span className="text-ink type-body">{label}</span>
+          {hint ? <span className="text-text-muted type-caption">{hint}</span> : null}
+        </span>
+      </label>
+      {error ? (
+        <FieldMessage id={messageId} error>
+          {error}
+        </FieldMessage>
+      ) : null}
+    </div>
   );
 }
 

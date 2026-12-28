@@ -31,6 +31,9 @@ vi.mock('next/navigation', () => ({
 
 const userId = '10000000-0000-4000-8000-000000000003';
 let role = 'teacher';
+let deactivated: string | null = null;
+/** The database's answer when it cannot be reached; null while it answers. */
+let outage: { code: string } | null = null;
 const verifyOtp = vi.fn(async () => ({ data: { user: { id: userId } }, error: null as unknown }));
 const signOut = vi.fn(async () => ({ error: null }));
 const getUser = vi.fn(async () => ({ data: { user: { id: userId } }, error: null }));
@@ -39,7 +42,10 @@ const rpc = vi.fn(async () => ({ data: [], error: null }));
 const from = vi.fn(() => ({
   select: () => ({
     eq: () => ({
-      maybeSingle: async () => ({ data: { role, deactivated_at: null }, error: null }),
+      maybeSingle: async () =>
+        outage
+          ? { data: null, error: outage }
+          : { data: { role, deactivated_at: deactivated }, error: null },
     }),
   }),
 }));
@@ -56,6 +62,8 @@ const invalid = '/sign-in?reason=link_invalid';
 
 beforeEach(() => {
   role = 'teacher';
+  deactivated = null;
+  outage = null;
   env.parentWeb = false;
   vi.clearAllMocks();
 });
@@ -160,6 +168,25 @@ describe('confirmEmailLink (the button)', () => {
     expect(await press({ tokenHash: linkId, type: 'invite' })).toBe('/set-password');
     role = 'kid';
     expect(await press({ tokenHash: linkId, type: 'invite' })).toBe('/sign-in?reason=refused');
+  });
+
+  it('keeps an invited parent signed in through an outage: the link is spent', async () => {
+    env.parentWeb = true;
+    outage = { code: '' };
+    const answer = await confirmEmailLink({ tokenHash: linkId, type: 'invite', forParent: true });
+    expect(answer).toEqual({
+      ok: false,
+      failure: 'unavailable',
+      ref: expect.stringMatching(/^[A-Z]{6}$/),
+      goOn: '/set-password',
+    });
+    expect(signOut).not.toHaveBeenCalled();
+  });
+
+  it('refuses a deactivated account and signs it out', async () => {
+    deactivated = '2026-12-01T10:00:00Z';
+    expect(await press({ tokenHash: linkId, type: 'invite' })).toBe('/sign-in?reason=refused');
+    expect(signOut).toHaveBeenCalledWith({ scope: 'local' });
   });
 
   it('lets no parent or kid in through a link while it is off', async () => {

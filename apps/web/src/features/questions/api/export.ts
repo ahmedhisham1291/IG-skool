@@ -16,7 +16,7 @@ export async function exportLessonPack(
   const { data, error } = await supabase
     .from('lessons')
     .select(
-      `title, summary, notes_md, lab_slug,
+      `title, summary, notes_md, lab_slug, kind, mistakes,
        assessments(kind, title, time_limit_s, max_attempts,
          assessment_questions(position, marks, slot,
            questions(id, type, stem_md, options, marks, calculator, tags,
@@ -57,6 +57,10 @@ export async function exportLessonPack(
           : [],
       ),
   }));
-  const pack = buildLessonPack({ ...data, assessments });
+  const pack = buildLessonPack({
+    ...data,
+    kind: data.kind === 'recap' ? 'recap' : 'lesson',
+    assessments,
+  });
   return { fileName: packFileName(data.title), body: `${JSON.stringify(pack, null, 2)}\n` };
 }

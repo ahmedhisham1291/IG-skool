@@ -28,7 +28,9 @@ import {
   mockExamValues,
   mockPooledItems,
   mockMcqValues,
+  mockHiddenRule,
   mockNumericValues,
+  mockRefusedKey,
   mockPackPictures,
   mockPackPicturesWithProblems,
   mockPackWithPictureProblems,
@@ -43,6 +45,8 @@ export type QuestionsGalleryId =
   | 'questions-bank-loading'
   | 'question-editor'
   | 'question-editor-errors'
+  | 'question-editor-key-rules'
+  | 'question-editor-not-saved'
   | 'question-editor-numeric'
   | 'question-editor-figure'
   | 'question-figures'
@@ -112,6 +116,20 @@ function Screen({ id }: { id: QuestionsGalleryId }) {
           id={null}
           version={null}
           initial={{ ...emptyQuestionValues('mcq'), marks: '0' }}
+          image={noImage}
+          usedIn={0}
+          save={mockSaveQuestion}
+          remove={mockDelete}
+          validateOnMount
+        />
+      );
+    case 'question-editor-key-rules':
+    case 'question-editor-not-saved':
+      return (
+        <QuestionEditorScreen
+          id={null}
+          version={null}
+          initial={id === 'question-editor-key-rules' ? mockRefusedKey : mockHiddenRule}
           image={noImage}
           usedIn={0}
           save={mockSaveQuestion}
@@ -215,6 +233,12 @@ export const questionsGallery: GalleryEntry[] = [
   galleryEntry('questions-bank-loading', () => <GalleryQuestions id="questions-bank-loading" />),
   galleryEntry('question-editor', () => <GalleryQuestions id="question-editor" />),
   galleryEntry('question-editor-errors', () => <GalleryQuestions id="question-editor-errors" />),
+  galleryEntry('question-editor-key-rules', () => (
+    <GalleryQuestions id="question-editor-key-rules" />
+  )),
+  galleryEntry('question-editor-not-saved', () => (
+    <GalleryQuestions id="question-editor-not-saved" />
+  )),
   galleryEntry('question-editor-numeric', () => <GalleryQuestions id="question-editor-numeric" />),
   galleryEntry('question-editor-figure', () => <GalleryQuestions id="question-editor-figure" />),
   galleryEntry('question-figures', () => <GalleryQuestions id="question-figures" />),

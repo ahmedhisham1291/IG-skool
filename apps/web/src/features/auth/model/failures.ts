@@ -50,6 +50,8 @@ export interface FailedAuth {
   minutes?: number;
   /** The reference of a fault on our side, as in the server's log. */
   ref?: string;
+  /** What was entered is accepted, and may work only once: the page to go on to from here. */
+  goOn?: string;
 }
 
 /** A failure by its name, or a failed answer with what goes with it. */

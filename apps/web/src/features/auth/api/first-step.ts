@@ -24,7 +24,9 @@ export async function afterFirstStep(
   userId: string,
   next: string | undefined,
 ): Promise<AuthResult> {
-  if (!(await webRole(supabase, userId))) {
+  const role = await webRole(supabase, userId, withNext(ROUTES.signIn, safeNextPath(next)));
+  if (!role.ok) return role;
+  if (!role.data) {
     await supabase.auth.signOut({ scope: 'local' });
     return fail('no_web_access');
   }
