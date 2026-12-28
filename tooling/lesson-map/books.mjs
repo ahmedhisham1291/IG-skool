@@ -2148,11 +2148,18 @@ export const BOOKS = [
           {
             number: '7.3',
             title: 'Large and small units',
-            lessons: one(
-              'a',
-              'Large and small units',
-              'Use very large and very small units of length, capacity and mass.',
-            ),
+            lessons: [
+              L(
+                'a',
+                'Large and small units',
+                'Use very large and very small units of length, capacity and mass.',
+              ),
+              L(
+                'b',
+                'Converting large and small units',
+                'Change large and small units to the base unit and back, and use light years and bytes.',
+              ),
+            ],
           },
         ],
       },
