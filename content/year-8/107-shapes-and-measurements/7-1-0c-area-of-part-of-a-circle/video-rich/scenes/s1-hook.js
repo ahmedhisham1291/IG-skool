@@ -3,9 +3,9 @@
 (() => {
   const { P, by } = St;
   const { half: A, quarter: B } = D;
-  const U = 13.4; // one centimetre, the same for both pizzas
+  const U = 12.6; // one centimetre, the same for both pizzas
   const CA = [470, 470],
-    CB = [1310, 410];
+    CB = [1310, 384];
   Lesson.add({
     id: 's1',
     draw(t, S) {
@@ -28,14 +28,14 @@
       s += Circ.pizza(...CA, ra, 180, 360, { op: rest(tHalf) }) + Circ.pizza(...CA, ra, 0, 180);
       s += Circ.pizza(...CB, rb, 90, 360, { op: rest(tQ) }) + Circ.pizza(...CB, rb, 0, 90);
       s += Circ.pill(t, tHalf + 0.5, CA[0], 170, 'half of a medium', 'dark', 52, t29 - 0.2);
-      s += Circ.pill(t, tQ + 0.5, 1590, 170, 'a quarter of a giant', 'dark', 52, t42 - 0.2);
+      s += Circ.pill(t, tQ + 0.5, 1650, 130, 'a quarter of a giant', 'dark', 46, t42 - 0.2);
       s += Circ.pill(t, tSame, 890, 330, 'same price', 'brass', 56, tHad);
       s += Circ.pill(t, tMore, 890, 440, '½ > ¼', 'plain', 72, tHad);
       s += Circ.line(t, t29, CA[0] - ra, CA[1], CA[0] + ra, CA[1], { col: '#1C6FB7' });
       s += Circ.pill(t, t29 + 0.6, CA[0], CA[1] + 70, `${A.d} cm`, 'sky', 58);
       s += Circ.line(t, t42, CB[0] - rb, CB[1], CB[0] + rb, CB[1], { col: '#1C6FB7' });
       s += Circ.pill(t, t42 + 0.6, CB[0], CB[1] + 80, `${B.d} cm`, 'sky', 58);
-      s += Circ.pill(t, tWhich, 890, 250, 'Which piece is bigger?', 'dark', 58);
+      s += Circ.pill(t, tWhich, 890, 124, 'Which piece is bigger?', 'dark', 58);
       void tDay;
       const kid = (id, x, list) => Board.kid(t, id, by(t, list), { x, y: 940, h: 270, a: 0.2 });
       s += kid('yassin', 760, [

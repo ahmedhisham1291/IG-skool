@@ -38,7 +38,7 @@
       let g = Circ.shop(700);
       const gone = K.ease.io(K.prog(t, e2, 0.5));
       g += `<ellipse cx="960" cy="800" rx="330" ry="70" fill="#FFFFFF" stroke="#0A1A30" stroke-width="5"/>`;
-      if (gone < 1) g += Circ.pizza(820, 640, 300, 0, 90, { op: 1 - gone });
+      if (gone < 1) g += Circ.pizza(820, 812, 300, 0, 90, { op: 1 - gone });
       else
         for (const [x, y, r] of [
           [860, 790, 12],

@@ -2,8 +2,8 @@
 (() => {
   const W = Work;
   const { quarter: B } = D;
-  const C = [450, 530],
-    R = 380;
+  const C = [450, 565],
+    R = 350;
   Lesson.add({
     id: 's3',
     draw(t, S) {
@@ -31,7 +31,7 @@
           op: i === 3 ? 1 : 1 - 0.86 * away,
         });
       });
-      s += Circ.pill(t, a1, 640, 130, 'quarter-circle', 'dark', 54);
+      s += Circ.pill(t, a1, 640, 160, 'quarter-circle', 'dark', 54);
       s += Circ.line(t, b0, C[0] - R, C[1], C[0] + R, C[1], { out: b1 });
       s += Circ.pill(t, b0 + 0.4, C[0], C[1] + 80, `d = ${B.d} cm`, 'sky', 56, b1);
       s += Circ.line(t, b1, C[0] + 12, C[1] - 12, C[0] + R + 12, C[1] - 12, { dot: true });
