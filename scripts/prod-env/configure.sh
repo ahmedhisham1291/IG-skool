@@ -34,7 +34,7 @@ MISSING=()
 step check 'A value is missing: read the line above.'
 [ "${CONFIRM:-}" = production ] || fail 'Type the word production in the "confirm" box to run this workflow.'
 need_tools
-[ -n "$PANEL_URL" ] || fail 'panel_url is required for production: the web panel address, like https://ig-skool.vercel.app.'
+[ -n "$PANEL_URL" ] || fail 'panel_url is required for production: the web panel address, like https://ig-skool.com.'
 check_panel_url
 check_admin_email
 if [ -n "$(opt RESEND_API_KEY)" ] && [ -z "$(opt EMAIL_FROM)" ]; then

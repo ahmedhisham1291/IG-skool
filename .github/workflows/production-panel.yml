@@ -1,6 +1,6 @@
 # Lets the production web panel go live only after its server (docs/adr/0083). Vercel builds the
 # production project `ig-skool` on every merge to main, and its "Deployment Checks" setting holds
-# each build back from https://ig-skool.vercel.app until the GitHub check named by this job's
+# each build back from https://ig-skool.com until the GitHub check named by this job's
 # `name` has passed on that commit. This job passes once the production server holds the
 # commit's server code: at once for a merge without server changes, otherwise after CI has passed
 # on the commit and "Production environment" (started by "Production follows CI") has deployed

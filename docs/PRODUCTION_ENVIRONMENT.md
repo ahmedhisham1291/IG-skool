@@ -1,7 +1,7 @@
 # Production environment
 
 The production environment is what real families use: its own Supabase project
-(`ig-skool-production`), the web panel at **https://ig-skool.vercel.app**, the App Store build of
+(`ig-skool-production`), the website and web panel at **https://ig-skool.com**, the App Store build of
 the phone app, and the lessons published to it. It is set up like the test environment
 ([`TEST_ENVIRONMENT.md`](TEST_ENVIRONMENT.md)): you create the accounts and paste keys, one workflow
 does the rest, and it is safe to run again. It shares nothing with the test project: other project,
@@ -81,7 +81,7 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
    site key, add the secret key to the GitHub environment `production` as the secret
    `TURNSTILE_SECRET_KEY`: the next run of the workflow, an automatic one included, switches the
    check on.
-6. **You.** Vercel, the panel at https://ig-skool.vercel.app.
+6. **You.** Vercel, the project `ig-skool`: the panel at https://ig-skool.com.
    - If that project today points at the **test** project, first give test its own panel: Add New,
      Project, import `ig-skool` again, name `ig-skool-test`, Root Directory `apps/web`, the test
      project's `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`; deploy, and run the
@@ -95,7 +95,7 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
 ### D. The one run
 
 7. **You, then automatic.** GitHub, Actions, **"Production environment"**, Run workflow (branch
-   `main`): `confirm` = `production`, `panel_url` = `https://ig-skool.vercel.app`, `admin_email` =
+   `main`): `confirm` = `production`, `panel_url` = `https://ig-skool.com`, `admin_email` =
    the email you will sign in to the panel with. Approve the run when GitHub asks (step 4). It
    takes about 5 to 10 minutes and does, each part only when needed:
    - applies every migration (tables, security rules, storage buckets, scheduled jobs, the guardian
@@ -111,7 +111,7 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
    The run summary (Actions, the run, Summary) lists what is still off. A red run ends with one
    line saying what to do; fix it and run again.
 8. **You.** Open the invitation email, set a password (8 characters or more, with a capital letter and a special character, typed twice), sign in at
-   https://ig-skool.vercel.app/sign-in, add an authenticator app. You are the admin.
+   https://ig-skool.com/sign-in, add an authenticator app. You are the admin.
 
 ### E. Video
 
@@ -140,8 +140,8 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
       it), uploads it to the production Mux, and publishes each lesson once its video is ready.
     Untick "copy narration" to skip the copy (the test token is then not used); lessons without a
     recording get a video with captions and no voice. Later lesson changes reach production by
-    themselves once automatic deploys are on ("What follows test by itself" below); before that,
-    run this workflow again.
+    themselves while automatic deploys are on, as they are since 21 December 2026 ("What follows
+    test by itself" below); with them off, run this workflow again.
 
 ### G. The phone app
 
@@ -164,7 +164,7 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
     TestFlight upload). Test builds are named "IG-Skool Test" on the phone: never submit those for
     review. Instead of the Mac, the "App build" workflow (target `production`, confirm `production`) can
     make this build once its one-time steps are done. JavaScript-only fixes later go out by
-    themselves once automatic deploys are on, or with "App update" by hand, target `production` ([`APP_UPDATES.md`](APP_UPDATES.md), "How app fixes reach phones").
+    themselves while automatic deploys are on (since 21 December 2026), or with "App update" by hand, target `production` ([`APP_UPDATES.md`](APP_UPDATES.md), "How app fixes reach phones").
 
 ### H. Sign-in with Apple and Google, and the store review
 
@@ -178,11 +178,17 @@ Checked in the code (`supabase/functions/_shared/env.ts`, `second_step.ts`, the 
 
 ## One-time steps for automatic deploys
 
-Once these are done, every merge to `main` keeps production up to date by itself: when CI has
+**Automatic deploys are on since 21 December 2026.** The variable of step 6,
+`PRODUCTION_PANEL_URL`, is set to `https://ig-skool.com`: you do not need to add it again. The
+steps stay here for a new repository, or to turn automatic deploys on again after you turned them
+off. The variable does not show whether steps 2 to 5 are done: if you are not sure about one, open
+the page it names and look.
+
+With these steps done, every merge to `main` keeps production up to date by itself: when CI has
 passed on the newest commit of `main` and that commit holds server code production does not run
 yet, "Production follows CI" starts "Production environment", which updates the production server
 (migrations, then functions, the same script as a run by hand), and the panel at
-https://ig-skool.vercel.app switches to the new version only after that, so the panel never runs
+https://ig-skool.com switches to the new version only after that, so the panel never runs
 ahead of its server. A merge that changes only the panel goes live within a few minutes. Why it is
 built this way: [`adr/0083`](adr/0083-production-follows-main.md) and
 [`adr/0091`](adr/0091-production-deploys-only-after-ci.md).
@@ -219,7 +225,7 @@ a mistake the tests do not catch still goes out. Changes to the web panel alone 
 they go live within minutes, as before. Step 4 closes the first gap; nothing replaces a backup
 (step 5).
 
-Do them after step 8 above, in this order. Until step 6 is done, nothing happens by itself: after
+On a new repository, do them after step 8 above, in this order. Until step 6 is done, nothing happens by itself: after
 each merge, CI runs, then a green "Production follows CI" run says that automatic deploys are off,
 and each merge leaves a green "Production panel" run with the same note.
 
@@ -253,8 +259,8 @@ and each merge leaves a green "Production panel" run with the same note.
    From the next step on, a bad migration reaches real data with nobody in between.
 6. GitHub, the repository, **Settings**, **Secrets and variables**, **Actions**, the
    **Variables** tab, **New repository variable**. Name: `PRODUCTION_PANEL_URL`. Value:
-   `https://ig-skool.vercel.app` (no slash at the end). Click **Add variable**. This turns
-   automatic deploys on.
+   `https://ig-skool.com` (no slash at the end). Click **Add variable**. This turns
+   automatic deploys on. (Done here: on since 21 December 2026.)
 
 **How to see that it works.** After the next merge that changes server code, once its CI is green
 (about half an hour): GitHub, **Actions**, "Production follows CI" shows a green run that says
@@ -300,11 +306,11 @@ Everything the test project relaxes is strict in production:
 | `WHATSAPP_MOCK_CODE` | Never set | Removed if present |
 | Mux upload origin | `*` | The panel's address only |
 | Sentry environment | n/a | `production` |
-| Lesson publishing | On every merge; `PUBLISH_WITHOUT_VIDEO` may publish without video | By itself after a green test run and CI once automatic deploys are on, or by hand with a typed confirmation; never without a ready video |
+| Lesson publishing | On every merge; `PUBLISH_WITHOUT_VIDEO` may publish without video | By itself after a green test run and CI while automatic deploys are on (since 21 December 2026), or by hand with a typed confirmation; never without a ready video |
 | Who can run it | Anyone who can run workflows, any branch | `main` only (environment rules); after the one-time steps for automatic deploys also, by itself, every merge that changes server code once CI has passed for that commit |
 | Web panel goes live | On every merge | On every merge, once the production server holds its server code (Vercel Deployment Checks) |
 | Phone app | EAS `preview`, profile `test`, channel `test`, "IG-Skool Test" | EAS `production`, profile `production`, channel `production`, "IG-Skool" |
-| Web panel | `ig-skool-test` on Vercel | `ig-skool` on Vercel, https://ig-skool.vercel.app |
+| Web panel | `ig-skool-test` on Vercel | `ig-skool` on Vercel, https://ig-skool.com |
 
 ## Before you invite real families
 
@@ -323,21 +329,21 @@ Everything the test project relaxes is strict in production:
 - [ ] Mux on; each Year 8 lesson plays in the production app.
 - [ ] Review switch off: no `REVIEW_ACCOUNT_EMAIL` / `REVIEW_ACCOUNT_CODE` in Edge Functions,
       Secrets (not needed at launch, step 16).
-- [ ] Legal pages final at https://ig-skool.vercel.app/privacy and `/terms` (no draft notice), and
+- [ ] Legal pages final at https://ig-skool.com/privacy and `/terms` (no draft notice), and
       the guardian consent text published in the panel, Settings.
-- [ ] Uptime checks on `https://ig-skool.vercel.app/api/health` and
+- [ ] Uptime checks on `https://ig-skool.com/api/health` and
       `https://<reference id>.supabase.co/functions/v1/health` (SETUP.md, "Monitoring", step 3).
 - [ ] `free_period` is on (panel, Settings) and `feature.whatsapp_codes` stays off until Twilio and
       the WhatsApp sender are approved.
 
 ## Run it again
 
-**After the one-time steps for automatic deploys**, you do not need to run it after a merge: once
+**Automatic deploys are on (since 21 December 2026)**, so you do not need to run it after a merge: once
 CI has passed on the newest commit of `main`, a commit that changes server code (`supabase/`,
 `packages/shared/`, the deploy scripts) is deployed by itself, with no person approving it, and
 the panel waits for it. Run it by hand only after you add or change a key in the `production`
-environment (Mux, Sentry, Expo push...), or to start again after a red run. **Before those
-steps**, the production server is updated only when you run it by hand: run it after new work
+environment (Mux, Sentry, Expo push...), or to start again after a red run. **With automatic
+deploys off**, the production server is updated only when you run it by hand: run it after new work
 lands on `main`, and the panel goes first by itself (below).
 
 Every run, by hand or by itself, first waits for CI of its commit (the newest on `main` when you
@@ -365,8 +371,8 @@ Always start a **new** run (Run workflow, branch `main`), never "Re-run" an old 
 the old run's commit, and the script refuses it when the server already runs newer server code
 (docs/adr/0075). Re-running a red "Production panel" run is safe: it only reads.
 
-**Before the one-time steps, the web panel goes first by itself.** Vercel deploys the production
-panel (https://ig-skool.vercel.app) on every merge to `main` (`apps/web/vercel.json`), but the
+**Without the one-time steps, the web panel goes first by itself.** Vercel deploys the production
+panel (https://ig-skool.com) on every merge to `main` (`apps/web/vercel.json`), but the
 production server moves only when you run "Production environment". So after a merge that changes
 `supabase/` or `packages/shared/`, the panel already runs the new code while the server does not,
 and the panel pages that need the new database functions or tables fail (saving a quiz, for

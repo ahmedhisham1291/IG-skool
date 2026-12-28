@@ -153,7 +153,7 @@ need_tools() {
 
 check_panel_url() {
   if [ -n "$PANEL_URL" ] && ! [[ "$PANEL_URL" =~ ^https://[A-Za-z0-9.-]+$ ]]; then
-    fail 'panel_url must be the panel address alone, like https://ig-skool.vercel.app. Run the workflow again with that form.'
+    fail 'panel_url must be the panel address alone, like https://ig-skool.com. Run the workflow again with that form.'
   fi
 }
 
