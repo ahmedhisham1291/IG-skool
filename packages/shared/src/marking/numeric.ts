@@ -31,13 +31,14 @@ export function markNumeric(key: NumericKey, text: string, stem = ''): Verdict {
   if (!key.comparatives || plain.correct) return plain;
   if (plain.feedback !== 'wrong_unit' && plain.feedback !== 'invalid') return plain;
   const split = splitComparative(toAsciiDigits(dropFinalFullStop(text.trim(), true)));
-  // No sign before the number: "-5 more" says neither 5 nor -5 clearly. The head is read after
-  // the common clean-up, so every dash it reads as a minus counts here too.
-  if (!split || /^[^\d]*[-±]/.test(cleanMathText(split.head))) return plain;
+  if (!split) return plain;
   const listed = key.comparatives.includes(split.word);
   if (!listed && !isOpposite(split.word, key.comparatives)) return plain;
-  const again = markWithoutWord(key, split.head, split.tail, stem);
-  if (!again) return plain;
+  // No sign before the number: "-5 more" says neither 5 nor -5 clearly. The head is read after
+  // the common clean-up, so every dash it reads as a minus counts here too.
+  const signed = /^[^\d]*[-±]/.test(cleanMathText(split.head));
+  const again = signed ? null : markWithoutWord(key, split.head, split.tail, stem);
+  if (!again) return (listed && markWrongNumber(key, split.head, split.tail, stem)) || plain;
   // The opposite word ("4 fewer" where the stem asks how many more) is a wrong statement.
   if (!listed) {
     return again.correct
@@ -61,6 +62,22 @@ function markWithoutWord(
   if (tail === '') return markNumericAsTyped(key, head, stem);
   if (!markNumericAsTyped({ ...key, unit_required: false }, head, stem).correct) return null;
   return markNumericAsTyped(key, `${head} ${tail}`, stem);
+}
+
+/**
+ * `incorrect` for a wrong number with the question's own word and unit ("37 more girls" for 36),
+ * where "wrong unit" would send the pupil to the wrong place; null for anything else.
+ */
+function markWrongNumber(
+  key: NumericKey,
+  head: string,
+  tail: string,
+  stem: string,
+): Verdict | null {
+  const units = key.units ?? [];
+  if (tail !== '' && splitTrailingUnit(`1 ${tail}`, units).rest !== '1') return null;
+  const number = markNumericAsTyped({ ...key, unit_required: false }, head, stem);
+  return number.feedback === 'incorrect' ? number : null;
 }
 
 /** The engine before adr 0119: the answer as typed, with no comparative word read. */

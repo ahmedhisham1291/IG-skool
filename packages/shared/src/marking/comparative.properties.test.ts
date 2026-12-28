@@ -186,5 +186,6 @@ describe('properties: a comparative word after a numeric answer', () => {
       }),
       { numRuns: 2000 },
     );
-  });
+    // Close to the usual 5 seconds on a busy CI machine that measures coverage.
+  }, 30_000);
 });

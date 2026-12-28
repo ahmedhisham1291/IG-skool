@@ -3,7 +3,6 @@
 
 import { canonicalStatement } from './canonical.ts';
 import { ExpressionError, parseStatement, type ReadOptions } from './expression.ts';
-import { joinThousands } from './calculation.ts';
 import { asksForUnit, exactKeyInTypedUnit, withStrictUnits } from './equal-units.ts';
 import { isPlainListKey, isPlusMinusKey, readAndList, readPlusMinus } from './lists.ts';
 import { isPointAnswer, readUnnamed } from './names.ts';
@@ -106,7 +105,7 @@ function markInKeyUnit(key: ExactKey, text: string, stem: string): Verdict {
 /** An accepted form or an answer by its maths, with the letters in the case the key compares. */
 function valueOf(text: string, options: ExactOptions, joinDigits: boolean): Value | null {
   const cased = options.caseSensitive ? text : text.toLowerCase();
-  return readValue(joinDigits ? joinThousands(cased) : cased, options);
+  return readValue(cased, { ...options, thousands: joinDigits });
 }
 
 /** True for a formula with π in it: a letter beside the π, not one that names the answer (`A =`). */

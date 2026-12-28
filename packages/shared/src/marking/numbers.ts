@@ -19,7 +19,9 @@ export interface ParsedNumber {
   normalised?: string;
 }
 
-const DIGITS = String.raw`(?:\d{1,3}(?:,\d{3})+|\d{1,3}(?: \d{3})+|\d+)`;
+// Digits grouped in threes by spaces: `1 240`.
+const SPACED = String.raw`\d{1,3}(?: \d{3})+`;
+const DIGITS = String.raw`(?:\d{1,3}(?:,\d{3})+|${SPACED}|\d+)`;
 // A point with no digits after it (`5.`) is allowed; it makes the zeros before it significant.
 const MANTISSA = String.raw`(${DIGITS})?(?:(\.)(\d*))?`;
 const E_NOTATION = String.raw`[eE]([+-]?\d+)`;
@@ -59,6 +61,28 @@ export function parseDecimal(text: string): ParsedNumber | null {
     isFraction: false,
     written: 'decimal',
   };
+}
+
+// Not after or before other digits (`0.5 100`, `1 240 50`), and not in a power (`2^3 100`).
+const SPACED_IN_SUM = new RegExp(String.raw`(?<![\d.] ?|\^[ ({+-]{0,4})${SPACED}(?! ?\d)`, 'g');
+// The whole number under a fraction sign, unless its own digits are grouped (`/1 500`).
+const DENOMINATOR_RE = /^ ?\/ ?(?:\( ?(\d+) ?\)|(\d+)(?!\d| \d{3}(?!\d)))/;
+
+/**
+ * `1,200` and `1 200` → `1200` for every number of a sum, on text from cleanMathText. A space
+ * groups digits as it does in a number typed alone, so never before the numerator of a proper
+ * fraction: `1 100/200` is a mixed number, `2 400/2` is 2400/2 (docs/adr/0145, addendum).
+ */
+export function joinThousands(clean: string): string {
+  return clean
+    .replace(/(\d),(?=\d{3}(?!\d))/g, '$1')
+    .replace(SPACED_IN_SUM, (run: string, at: number, all: string) => {
+      const under = DENOMINATOR_RE.exec(all.slice(at + run.length));
+      const den = under?.[1] ?? under?.[2];
+      return den !== undefined && isProperFraction(run.slice(-3), den)
+        ? run
+        : run.replace(/ /g, '');
+    });
 }
 
 /** `(-5)` → `-5`: the inside of one pair of brackets around the whole text, when it holds no other. */

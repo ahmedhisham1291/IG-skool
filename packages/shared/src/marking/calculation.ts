@@ -53,11 +53,6 @@ function evaluate(e: Expr, pi: number): number {
 
 const isLetter = (e: Expr) => e.k === 'sym' && e.v !== 'π';
 
-/** `1,200` → `1200`: a comma that groups digits in threes. */
-export function joinThousands(text: string): string {
-  return text.replace(/(\d),(?=\d{3}(?!\d))/g, '$1');
-}
-
 /**
  * Works a tree out, with `pi` as the value of π. Null when it has no value or holds a letter, also
  * one that would vanish: `not 0` is n × o × t × 0.
@@ -84,6 +79,6 @@ function isSimpleFraction(e: Expr): boolean {
 
 /** Reads a numeric answer as a calculation, or null. No key of a number has a letter x in it. */
 export function readCalculation(text: string, pi?: number): Calculation | null {
-  const read = readValue(joinThousands(text), { timesX: true });
+  const read = readValue(text, { timesX: true, thousands: true });
   return read?.k === 'one' && hasOperation(read.expr) ? calculate(read.expr, pi) : null;
 }

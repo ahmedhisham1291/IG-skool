@@ -59,7 +59,13 @@ describe('a key with comparatives: ["more"]', () => {
 
   it.each([
     ['5 more', 'incorrect'],
-    ['5 more players', 'wrong_unit'],
+    ['5 more players', 'incorrect'],
+    ['5 players more', 'incorrect'],
+    ['-4 more', 'incorrect'],
+    ['−4 more players', 'incorrect'],
+    ['5 more kg', 'wrong_unit'],
+    ['5 more 500', 'wrong_unit'],
+    ['±4 more', 'invalid'],
     ['0.4 more', 'incorrect'],
     ['40 more', 'incorrect'],
   ])('still marks a wrong value wrong: %s', (text, feedback) => {
