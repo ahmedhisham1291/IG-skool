@@ -58,7 +58,7 @@
   };
 
   let s = `<rect width="${W}" height="100%" fill="#F5F7FA"/>`;
-  s += text(100, 150, 'IG Skool cast', 104, { font: 'Jost', weight: 600 });
+  s += text(100, 150, 'IG-Skool cast', 104, { font: 'Jost', weight: 600 });
   s += text(
     104,
     214,

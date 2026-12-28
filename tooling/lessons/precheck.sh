@@ -5,6 +5,7 @@ set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
 exec 8>/tmp/ig-heavy.lock; flock 8
 bad=0
+work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 run() { local name=$1; shift; if out=$("$@" 2>&1); then echo "ok    $name"; else bad=1; echo "FAIL  $name"; echo "$out" | tail -12; fi; }
 files=$( (git diff --name-only --diff-filter=d origin/main; git ls-files -o --exclude-standard) | sort -u)
 [ -z "$files" ] || run format npx prettier --check --ignore-unknown $files
@@ -19,7 +20,6 @@ run typecheck pnpm typecheck
 run "schema, keys and figures" pnpm --filter @ig-skool/shared exec vitest run
 run "lab specs lint" pnpm --filter @ig-skool/web exec eslint e2e
 run "phone labs" pnpm --filter @ig-skool/mobile exec jest src/features/labs
-run "phone bundle" pnpm --filter @ig-skool/mobile exec expo export --platform ios --platform android --output-dir /tmp/ig-lesson-bundle
-rm -rf /tmp/ig-lesson-bundle
+run "phone bundle" pnpm --filter @ig-skool/mobile exec expo export --platform ios --platform android --output-dir "$work/bundle"
 git status --short | grep -v content/ || true
 exit $bad

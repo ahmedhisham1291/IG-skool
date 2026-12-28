@@ -1,6 +1,8 @@
 // Draws every figure of a pack as a phone does (312 wide), on one sheet, to look at before the push:
 //   node tooling/lessons/figures.mjs <pack.json> <out.png> [sheet height]
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 const [, , pack, out, height] = process.argv;
 const R = new URL('../..', import.meta.url).pathname;
@@ -52,16 +54,22 @@ for (const q of JSON.parse(readFileSync(pack, 'utf8')).questions) {
   const f = fitFigure(d, 312, 1);
   h += `<div style="border:1px solid #ccc;padding:6px"><b>${q.ref}</b> ${esc(q.stem_md.replace(/\$/g, ''))}<br>${f.panels.map((p) => svg(p.scene)).join('')}</div>`;
 }
-writeFileSync('/tmp/figs.html', h);
-execFileSync(
-  process.env.CHROMIUM_PATH ?? '/usr/bin/google-chrome',
-  [
-    '--headless',
-    '--no-sandbox',
-    '--hide-scrollbars',
-    '--window-size=1390,' + (height ?? 1900),
-    '--screenshot=' + out,
-    'file:///tmp/figs.html',
-  ],
-  { stdio: 'ignore' },
-);
+const work = mkdtempSync(join(tmpdir(), 'ig-lessons-'));
+try {
+  const html = join(work, 'figures.html');
+  writeFileSync(html, h);
+  execFileSync(
+    process.env.CHROMIUM_PATH ?? '/usr/bin/google-chrome',
+    [
+      '--headless',
+      '--no-sandbox',
+      '--hide-scrollbars',
+      '--window-size=1390,' + (height ?? 1900),
+      '--screenshot=' + out,
+      `file://${html}`,
+    ],
+    { stdio: 'ignore' },
+  );
+} finally {
+  rmSync(work, { recursive: true });
+}
