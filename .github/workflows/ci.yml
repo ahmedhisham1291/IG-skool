@@ -138,7 +138,10 @@ jobs:
   web-build:
     name: web-build
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Well above what it takes (17 to 19 minutes in December 2026): the labs step grows with every
+    # lesson, and a run cut by this limit ends as cancelled, which holds back the server deploy and
+    # the website (docs/adr/0091). The lasting answer: faster labs tests, or a job of their own.
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:

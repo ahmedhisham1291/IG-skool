@@ -189,7 +189,8 @@ passed on the newest commit of `main` and that commit holds server code producti
 yet, "Production follows CI" starts "Production environment", which updates the production server
 (migrations, then functions, the same script as a run by hand), and the panel at
 https://ig-skool.com switches to the new version only after that, so the panel never runs
-ahead of its server. A merge that changes only the panel goes live within a few minutes. Why it is
+ahead of its server. A merge that changes only the website or the panel also goes live only after CI
+has passed for it, about 20 minutes after the merge. Why it is
 built this way: [`adr/0083`](adr/0083-production-follows-main.md) and
 [`adr/0091`](adr/0091-production-deploys-only-after-ci.md).
 
@@ -221,9 +222,10 @@ red); a commit whose CI was cancelled because a newer merge came in right after 
 the next commit whose CI passes, even when that next commit changes no server file. What does not
 stand in between: `main` is not protected, so a pull request can be merged while its checks are
 still red or running. Its own CI then runs again on `main`, and production waits for that run, but
-a mistake the tests do not catch still goes out. Changes to the web panel alone do not wait for CI:
-they go live within minutes, as before. Step 4 closes the first gap; nothing replaces a backup
-(step 5).
+a mistake the tests do not catch still goes out. Changes to the website and the web panel alone wait
+for CI in the same way (since 28 December 2026; before, they went live within minutes, tested or
+not): the check that Vercel waits for turns green only after CI passed for that commit. Step 4
+closes the first gap; nothing replaces a backup (step 5).
 
 On a new repository, do them after step 8 above, in this order. Until step 6 is done, nothing happens by itself: after
 each merge, CI runs, then a green "Production follows CI" run says that automatic deploys are off,
@@ -267,8 +269,10 @@ and each merge leaves a green "Production panel" run with the same note.
 "production is updated now", "Production environment" shows the run it started, green with its
 "deploy" job ticked, and "Production panel" for the same commit is green right after it. In Vercel, `ig-skool`,
 **Deployments**: the newest production deployment becomes **Current** only once that check has
-passed. After a merge that changes only lessons or the panel, "Production panel" is green within
-about two minutes and the new panel is live.
+passed. After a merge that changes only lessons, the website or the panel, "Production panel" is
+green right after CI, about 20 minutes after the merge, and the new version is live. When merges
+follow each other quickly, it takes longer (CI on `main` tests one merge at a time), and a merge in
+between shows a cancelled "Production panel": the next one brings its changes.
 
 **About step 2 (the approval).** With "Required reviewers" ticked, every automatic run stops and
 waits for your "Approve and deploy" in GitHub, and the new panel waits with it: nothing breaks, but
@@ -280,7 +284,9 @@ still run only from `main` and only after someone types `production`, and only p
 merge to this repository can start them.
 
 **When CI fails or a production deploy fails.** The panel stays on the version that matches the
-server (families see no broken pages). A failed CI that holds a server change back makes the
+server (families see no broken pages). After a failed CI, "Production panel" is red too and that
+version of the website is skipped, also when the merge changed only the website; the next merge whose
+CI passes brings it. A failed CI that holds a server change back makes the
 "Production follows CI" run red; a failed deploy makes the "Production environment" run red with
 one line saying what to do. The morning and night reviews read both. The next merge whose CI
 passes tries again, or start "Production environment" by hand (branch `main`). **To turn
@@ -308,7 +314,7 @@ Everything the test project relaxes is strict in production:
 | Sentry environment | n/a | `production` |
 | Lesson publishing | On every merge; `PUBLISH_WITHOUT_VIDEO` may publish without video | By itself after a green test run and CI while automatic deploys are on (since 21 December 2026), or by hand with a typed confirmation; never without a ready video |
 | Who can run it | Anyone who can run workflows, any branch | `main` only (environment rules); after the one-time steps for automatic deploys also, by itself, every merge that changes server code once CI has passed for that commit |
-| Web panel goes live | On every merge | On every merge, once the production server holds its server code (Vercel Deployment Checks) |
+| Web panel goes live | On every merge | On every merge, once CI has passed for it and the production server holds its server code (Vercel Deployment Checks) |
 | Phone app | EAS `preview`, profile `test`, channel `test`, "IG-Skool Test" | EAS `production`, profile `production`, channel `production`, "IG-Skool" |
 | Web panel | `ig-skool-test` on Vercel | `ig-skool` on Vercel, https://ig-skool.com |
 
@@ -369,7 +375,8 @@ and show as "Cancelled" (GitHub keeps one waiting run): start it again.
 
 Always start a **new** run (Run workflow, branch `main`), never "Re-run" an old one: a re-run uses
 the old run's commit, and the script refuses it when the server already runs newer server code
-(docs/adr/0075). Re-running a red "Production panel" run is safe: it only reads.
+(docs/adr/0075). Re-running a red "Production panel" run changes nothing by itself, but do it
+only for the newest commit on `main`: when it turns green, Vercel may publish that commit's build.
 
 **Without the one-time steps, the web panel goes first by itself.** Vercel deploys the production
 panel (https://ig-skool.com) on every merge to `main` (`apps/web/vercel.json`), but the
@@ -378,4 +385,4 @@ production server moves only when you run "Production environment". So after a m
 and the panel pages that need the new database functions or tables fail (saving a quiz, for
 example) until you run it. This happened on the test site on 14 December (#85, #86, #87). The
 one-time steps for automatic deploys end this: Vercel's Deployment Check holds each new panel until
-"Production panel" has seen its server code on the production server.
+"Production panel" has seen CI pass for it and its server code on the production server.

@@ -57,6 +57,7 @@ December). Review finding C-W1.
   merge's check (which cancels the older one) publishes the panel once its server is deployed:
   never red for ever, never ahead of the server. A commit without a server change passes at once
   without looking at CI, as before this record: web panel code whose CI failed still goes live.
+  (No longer: see the addendum of 28 December 2026.)
 - **Concurrency stays.** "Production environment": one run at a time, never cancelled in the
   middle, the newest waiting run replaces an older waiting one; the CI wait runs in a job outside
   the environment. Re-running an old run still cannot put older server code back: its CI job
@@ -158,3 +159,39 @@ December). Review finding C-W1.
   refused with "rebase this branch on origin/main", not "rename it".
 - `deployable.mjs` compares the files with the project's own list of applied migrations and
   `recheck.mjs` with the files `main` holds now. Neither reads history, so neither has this fault.
+
+## Addendum, 28 December 2026: the website waits for CI of every commit (finding C-17)
+
+- **What was wrong.** "A commit without a server change passes at once without looking at CI"
+  (under "The panel" above) was chosen when the panel was for staff. The same Vercel project now
+  carries the public website and the sign-in of parents. For 97c5fed "Production panel" was green
+  ten minutes before CI ended, so website code that failed lint, types, unit tests or the browser
+  flows could reach parents.
+- **The rule.** "Production panel" first asks for CI of its own commit, whatever the commit
+  changed, and is red unless CI passed. Then it looks at the server as before. Failed, cancelled and
+  absent (10 minutes) CI, CI that still runs after 80 minutes and an unreadable GitHub are all red
+  with a line that says which; none of them passes. CI has no path filter, so every merge has a
+  run; a commit pushed with `[skip ci]` gets neither run and its build stays unpublished (0083).
+- **A newer merge no longer cancels the check that runs.** The check now lasts as long as CI. If
+  each merge cancelled the check before it, nothing would go live until a pause between merges
+  longer than CI. Reckoned on the 199 finished CI runs of `main` from 20 to 28 December 2026, a
+  merge would have waited up to 300 minutes (90% within 85) for a build that carries it; with
+  `cancel-in-progress: false`, up to 75 (90% within 36). The checks then run one at a time in merge
+  order, the newest waiting one replacing an older waiting one, as CI on `main` does, so an older
+  commit's check never turns green after a newer one's. Waiting behind an older check costs a newer
+  commit little: its CI waits for the older CI anyway, and it needs every server change the older
+  one waits for.
+- **Time limit.** The job may run 180 minutes (140 before): CI 80, the server twice 45, one minute
+  between. The old limit was shorter than the waits together, and a job cut by its limit does not
+  say why.
+- **Costs.** A change of the website alone goes live about 20 minutes after its merge instead of
+  within minutes, an urgent repair included. The owner can still publish a build by hand in Vercel
+  (Force Promote), which skips every check.
+- **Limits.** The check reads the workflow "CI" only. The code scan (CodeQL) is a workflow of its
+  own; it runs on the pull request, before the merge. With automatic deploys off (the variable
+  unset) the check is green with its notice and the website follows `main` without waiting, as
+  before.
+- **What to watch.** A CI job cut by its own time limit ends CI as "cancelled" and holds the
+  website like a failure. On 28 December 2026 the `web-build` job took 17 to 19 of its 20 minutes,
+  13 of them for the lesson labs, whose test grows with every lab. Its limit is now 35 minutes,
+  which buys time; the lasting answer is faster labs tests or a job of their own.
