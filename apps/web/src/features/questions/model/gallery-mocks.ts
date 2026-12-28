@@ -108,6 +108,23 @@ export const mockNumericValues: QuestionFormValues = {
   units: 'cm^2',
 };
 
+/** Two rules of the key, each told on its own field. */
+export const mockRefusedKey: QuestionFormValues = {
+  ...mockNumericValues,
+  value: '400',
+  kind: 'bearing',
+  precision: 'none',
+  precisionAmount: '',
+  units: '',
+  keptKey: { type: 'numeric', fields: { written_as: ['fraction'] } },
+};
+
+/** A key with something in it that the form neither shows nor knows. */
+export const mockHiddenRule: QuestionFormValues = {
+  ...mockNumericValues,
+  keptKey: { type: 'numeric', fields: { unknown_rule: true } },
+};
+
 export const mockSections: SectionOption[] = [
   {
     id: id(20),

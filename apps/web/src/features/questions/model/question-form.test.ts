@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   checkQuestion,
   emptyQuestionValues,
+  hiddenError,
   nextOptionId,
   splitList,
   toFormValues,
@@ -95,6 +96,35 @@ describe('checkQuestion', () => {
       ok: false,
       errors: { units: true },
     });
+  });
+
+  it('puts the rules of the whole key on fields the form draws', () => {
+    const asked = (fields: Record<string, unknown>) => ({
+      keptKey: { type: 'numeric' as const, fields },
+    });
+    const cases: [Partial<QuestionFormValues>, object][] = [
+      [asked({ written_as: ['simplest_fraction'] }), { allowFraction: true }],
+      [{ kind: 'bearing', value: '400' }, { value: 'bearing' }],
+      [{ kind: 'bearing', value: '360' }, { value: 'bearing' }],
+      [
+        { kind: 'bearing', value: '-1', unitRequired: true },
+        { value: 'bearing', units: true },
+      ],
+      [asked({ unknown_rule: true }), { answerKey: true }],
+    ];
+    for (const [change, errors] of cases) {
+      const values = numeric(change);
+      expect(checkQuestion(values)).toEqual({ ok: false, errors });
+      expect(hiddenError(errors, values)).toBe('answerKey' in errors ? 'answerKey' : null);
+    }
+    expect(checkQuestion(numeric(asked({ written_as: ['decimal'] })))).toMatchObject({ ok: true });
+  });
+
+  it('knows an error on a field that is not drawn', () => {
+    expect(hiddenError({ precisionAmount: true }, numeric())).toBe('precisionAmount');
+    expect(hiddenError({ precisionAmount: true }, numeric({ precision: 'sig_figs' }))).toBeNull();
+    expect(hiddenError({ options: true }, numeric())).toBe('options');
+    expect(hiddenError({}, numeric())).toBe('answerKey');
   });
 
   it('reads numbers typed with Arabic-Indic digits', () => {

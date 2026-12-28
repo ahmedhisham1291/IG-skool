@@ -24,3 +24,11 @@ On 27 December the owner met two errors on the website. "Something went wrong on
 - An email that Resend refuses is not told on the page, because `email-code` answers before it sends (0136). `email_failed` is seen where no email service is set up and where a signed-in parent changes the email.
 - On the phone, a fault on the sign-in screens reaches no log of ours: without an adult signed in nothing is sent (0105). The code still names the cause.
 - A new error needs a code, words in both `strings.ts` and a row in the table; the type check and the test ask for each.
+
+## Addendum, 28 December 2026: a role that cannot be read is not a refusal
+
+Every way in on the website reads the profile after the password, code or link is accepted (`webRole()`). It dropped the read's error, so an outage was told as "This account cannot sign in here", the person was signed out, and a one-time code or link was gone.
+
+- `webRole()` answers a failure (`unavailable`, with its reference) apart from "no role". Nobody is signed out for it. A kid's and a deactivated account are refused and signed out as before.
+- That failure carries `goOn`, the page to go on to, because a second try of a spent code or link could only fail: `/set-password` after a code or link by email, the sign-in page otherwise. `FailureNotice` shows the link under the message. It is a full page load, so the route guard decides afresh.
+- This opens nothing. The guard asks `panel_access()` for the role on every page: it refuses a kid as soon as it can read the role, and the database gives a weak session nothing but its own profile row.

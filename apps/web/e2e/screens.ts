@@ -130,6 +130,8 @@ export const states: Shot[] = [
   { name: 'forgot-password-whatsapp', path: '/gallery/reset-whatsapp' },
   { name: 'sign-in-number', path: '/gallery/sign-in-number' },
   { name: 'forgot-password-wrong', path: '/gallery/reset-code-wrong' },
+  { name: 'forgot-password-go-on', path: '/gallery/reset-code-go-on' },
+  { name: 'confirm-link-go-on', path: '/gallery/confirm-link-go-on' },
   { name: 'forgot-password-locked', path: '/gallery/reset-code-locked' },
   { name: 'verify-whatsapp', path: '/gallery/verify-whatsapp' },
   { name: 'verify-wrong', path: '/gallery/verify-wrong' },
@@ -142,6 +144,16 @@ export const states: Shot[] = [
   { name: 'questions-bank-empty', path: '/gallery/questions-bank-empty' },
   { name: 'questions-bank-loading', path: '/gallery/questions-bank-loading' },
   { name: 'question-editor-errors', path: '/gallery/question-editor-errors', fullPage: true },
+  {
+    name: 'question-editor-key-rules',
+    path: '/gallery/question-editor-key-rules',
+    fullPage: true,
+  },
+  {
+    name: 'question-editor-not-saved',
+    path: '/gallery/question-editor-not-saved',
+    fullPage: true,
+  },
   { name: 'question-figures', path: '/gallery/question-figures', fullPage: true },
   {
     name: 'question-figures-phone',

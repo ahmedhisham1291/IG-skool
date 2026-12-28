@@ -58,9 +58,10 @@ export async function mockRemoveMethod(): Promise<{ ok: true; data: undefined }>
   return { ok: true, data: undefined };
 }
 
-export async function mockConfirmLink(): Promise<void> {
+export async function mockConfirmLink(): Promise<null> {
   guardGallery();
   await galleryPause(PAUSE_MS);
+  return null;
 }
 
 export async function mockProvePhone(): Promise<{ ok: true; data: { ticket: string } }> {

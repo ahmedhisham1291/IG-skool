@@ -236,6 +236,11 @@ export const strings = {
       submit: 'Choose a password',
       note: 'This link works once and for a limited time.',
     },
+    // Under a failure that came after the code, link or password was accepted.
+    goOn: {
+      body: 'What you entered was accepted. Go on from here, now or in a few minutes.',
+      link: 'Go on',
+    },
     // "Forgot password?" (review E-2): a code by email, the same words for every address.
     reset: {
       title: 'Reset your password',
@@ -798,6 +803,7 @@ export const strings = {
       tagsHint: 'Separate with commas, such as circles, area.',
       save: 'Save question',
       saved: 'Question saved',
+      notSaved: (reason: string) => `The question was not saved. ${reason}`,
       delete: 'Delete question',
       deleteTitle: (stem: string) => `Delete "${stem}"?`,
       deleteBody:
@@ -823,6 +829,10 @@ export const strings = {
           'Enter the tolerance as a number of 0 or more. A rounded value such as 0.333 with fractions allowed needs one, so that 1/3 is accepted.',
         accepted: 'Enter at least one accepted answer.',
         units: 'Enter the units, separated by commas.',
+        allowFraction:
+          'Tick this to save: the lesson of this question asks for a fraction or a mixed number.',
+        bearing: 'Enter a bearing from 0 up to, but not including, 360.',
+        answerKey: 'Its answer key has a rule that this page does not show.',
         solution_md: 'Keep the solution under 10 000 characters.',
         image: 'Choose a PNG, JPEG or WebP image of 2 MB or less.',
         figureKey:
@@ -2013,6 +2023,7 @@ export const strings = {
       'setup-phone-code': 'Add a second step, WhatsApp code',
       'set-password': 'Set password',
       'confirm-link': 'Emailed link, before the button',
+      'confirm-link-go-on': 'Emailed link, accepted during an outage',
       'sign-up': 'Parent account, sign up',
       'sign-up-code': 'Parent account, the code from the email',
       'sign-up-code-wrong': 'Parent account, wrong code',
@@ -2038,6 +2049,7 @@ export const strings = {
       'sign-in-number': 'Sign in by email or WhatsApp number',
       'reset-code': 'Forgot password, the code',
       'reset-code-wrong': 'Forgot password, wrong code',
+      'reset-code-go-on': 'Forgot password, code accepted during an outage',
       'reset-code-locked': 'Forgot password, codes locked',
       'panel-admin': 'Panel, admin placeholder',
       'panel-teacher': 'Panel, teacher placeholder',
@@ -2072,6 +2084,8 @@ export const strings = {
       'questions-bank-loading': 'Question bank, loading',
       'question-editor': 'Question editor',
       'question-editor-errors': 'Question editor, errors',
+      'question-editor-key-rules': 'Question editor, rules of the answer key',
+      'question-editor-not-saved': 'Question editor, not saved for a hidden rule',
       'question-editor-figure': 'Question editor, question with a figure',
       'question-figures': 'Question figures, every kind',
       'question-editor-numeric': 'Question editor, numeric',

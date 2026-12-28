@@ -25,7 +25,12 @@ import { KeyFields } from '../components/key-fields';
 import { useNewItemRound } from '../hooks/use-new-item-round';
 import { QuestionPreview, type QuestionFigures } from '../components/question-preview';
 import { TryItPanel } from '../components/try-it-panel';
-import { checkQuestion, type QuestionField, type QuestionFormValues } from '../model/question-form';
+import {
+  checkQuestion,
+  hiddenError,
+  type QuestionField,
+  type QuestionFormValues,
+} from '../model/question-form';
 import { QUESTION_ROUTES } from '../model/routes';
 import { isStaleSave } from '../model/stale';
 import type { ActionResult, SavedItem } from '../model/types';
@@ -36,13 +41,20 @@ const resolver: Resolver<QuestionFormValues> = (values) => {
   const check = checkQuestion(values);
   if (check.ok) return { values, errors: {} };
   const errors = Object.fromEntries(
-    (Object.keys(check.errors) as QuestionField[]).map((field) => [
-      field,
-      { type: 'custom', message: t.errors[field] },
-    ]),
+    (Object.keys(check.errors) as QuestionField[]).map((field) => {
+      const own = check.errors[field];
+      return [field, { type: 'custom', message: t.errors[own === 'bearing' ? own : field] }];
+    }),
   );
   return { values: {}, errors };
 };
+
+/** Why the values cannot be saved, when no drawn field says it. */
+function hiddenReason(values: QuestionFormValues): string | null {
+  const check = checkQuestion(values);
+  const field = check.ok ? null : hiddenError(check.errors, values);
+  return field && t.notSaved(t.errors[field]);
+}
 
 export interface QuestionEditorProps {
   id: string | null;
@@ -87,12 +99,17 @@ function QuestionEditor(props: QuestionEditorProps & { onCreated: () => void }) 
       : deleting.result?.ok === false
         ? deleting.result
         : null;
+  // Set by a save that was refused with nothing to see on the form's own fields.
+  const [unsaved, setUnsaved] = React.useState(
+    props.validateOnMount ? hiddenReason(initial) : null,
+  );
   // Each save goes over the version it last saw; a conflict keeps the form as typed.
   const { version, saved, reload } = useEditorVersion({
     loaded: props.version,
     dirty: form.formState.isDirty || imageChoice.file !== null || imageChoice.remove,
     adopt: () => {
       form.reset(initial);
+      setUnsaved(null);
       setImageChoice({ file: null, remove: false });
       saving.reset();
     },
@@ -104,7 +121,8 @@ function QuestionEditor(props: QuestionEditorProps & { onCreated: () => void }) 
     if (validateOnMount) void trigger();
   }, [validateOnMount, trigger]);
 
-  const onSubmit = form.handleSubmit(async (submitted) => {
+  const save = async (submitted: QuestionFormValues) => {
+    setUnsaved(null);
     const check = checkQuestion(submitted);
     if (!check.ok) return;
     const data = new FormData();
@@ -128,7 +146,8 @@ function QuestionEditor(props: QuestionEditorProps & { onCreated: () => void }) 
       onCreated();
       router.replace(QUESTION_ROUTES.question(result.data.id));
     }
-  });
+  };
+  const onSubmit = form.handleSubmit(save, () => setUnsaved(hiddenReason(form.getValues())));
 
   const onDelete = async () => {
     if (!id) return;
@@ -217,6 +236,9 @@ function QuestionEditor(props: QuestionEditorProps & { onCreated: () => void }) 
             <CheckRow label={t.calculator} {...form.register('calculator')} />
           </FormSection>
 
+          {unsaved ? (
+            <ErrorNotice error={{ message: unsaved, code: displayCode('bad_request') }} />
+          ) : null}
           {isStaleSave(saving.result) ? (
             <StaleNotice onReload={reload} />
           ) : failed && !imageError ? (

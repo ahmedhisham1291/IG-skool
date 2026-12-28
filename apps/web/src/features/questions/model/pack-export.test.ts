@@ -20,6 +20,8 @@ const q = (id: string, change: Partial<ExportQuestion> = {}): ExportQuestion => 
   ...change,
 });
 
+const oneTopic = { kind: 'lesson' as const, mistakes: [] };
+
 describe('buildLessonPack', () => {
   const choice = q('c', {
     type: 'mcq',
@@ -31,6 +33,7 @@ describe('buildLessonPack', () => {
     answer_key: { correct: 'a' },
   });
   const pack = buildLessonPack({
+    ...oneTopic,
     title: 'Circles',
     summary: '',
     notes_md: 'Notes',
@@ -74,6 +77,7 @@ describe('buildLessonPack', () => {
 
   it('keeps the slots of a pool (docs/adr/0115)', () => {
     const pooled = buildLessonPack({
+      ...oneTopic,
       title: 'Circles',
       summary: '',
       notes_md: '',
@@ -101,6 +105,7 @@ describe('buildLessonPack', () => {
 
   it('leaves out empty assessments and a missing lab', () => {
     const empty = buildLessonPack({
+      ...oneTopic,
       title: 'L',
       summary: '',
       notes_md: '',
@@ -114,6 +119,7 @@ describe('buildLessonPack', () => {
 
   it("keeps the lesson's lab", () => {
     const pack = buildLessonPack({
+      ...oneTopic,
       title: 'L',
       summary: '',
       notes_md: '',
@@ -121,6 +127,41 @@ describe('buildLessonPack', () => {
       assessments: [],
     });
     expect(pack.lesson.lab_slug).toBe('y8-1-3-square-cube-roots');
+  });
+
+  it('keeps the kind and the common mistakes through a round trip', () => {
+    const mistakes = [
+      { wrong_md: '$3^2 = 6$', why_md: 'That is $3 \\times 2$.', right_md: '$3^2 = 9$' },
+      { wrong_md: '$2^3 = 6$', why_md: 'That is $2 \\times 3$.', right_md: '$2^3 = 8$' },
+    ];
+    const quiz = {
+      kind: 'quiz' as const,
+      title: 'Quiz',
+      time_limit_s: null,
+      max_attempts: null,
+      items: [{ question: choice, marks: 1 }],
+    };
+    const base = { summary: '', notes_md: '', lab_slug: null };
+    const recap = { ...base, title: 'Recap: powers', kind: 'recap' as const, mistakes: [] };
+    for (const [lesson, expected] of [
+      [
+        { ...base, title: 'Powers', kind: 'lesson' as const, mistakes, assessments: [quiz] },
+        { kind: 'lesson', mistakes },
+      ],
+      [
+        { ...recap, assessments: [quiz] },
+        { kind: 'recap', mistakes: [] },
+      ],
+      [
+        { ...recap, assessments: [] },
+        { kind: 'recap', mistakes: [] },
+      ],
+    ] as const) {
+      const back = parseLessonPack(
+        JSON.stringify(buildLessonPack({ ...lesson, assessments: [...lesson.assessments] })),
+      );
+      expect(back).toMatchObject({ ok: true, pack: { lesson: expected } });
+    }
   });
 
   it('names the file after the lesson', () => {
@@ -161,6 +202,7 @@ describe('a question with a figure', () => {
 
   it('is exported with the figures of its pack, so an import gives the same question', () => {
     const pack = buildLessonPack({
+      ...oneTopic,
       title: 'Figures',
       summary: '',
       notes_md: '',
@@ -184,6 +226,7 @@ describe('a question with a figure', () => {
     if (!first) throw new Error('no example');
     const figure_source = { ...(first.figure_source as object), note: 'not of a pack', ref: 'q9' };
     const [out] = buildLessonPack({
+      ...oneTopic,
       title: 'Figures',
       summary: '',
       notes_md: '',

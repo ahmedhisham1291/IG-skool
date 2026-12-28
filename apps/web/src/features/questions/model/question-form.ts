@@ -65,9 +65,13 @@ export type QuestionField =
   | 'precisionAmount'
   | 'tolerance'
   | 'accepted'
-  | 'units';
+  | 'units'
+  | 'allowFraction'
+  /** A refusal of the key that belongs to no field of the form. Never drawn (hiddenError). */
+  | 'answerKey';
 
-export type FieldErrors = Partial<Record<QuestionField, true>>;
+/** `true`: the field's usual message; else the name of a message of its own in `strings.ts`. */
+export type FieldErrors = Partial<Record<QuestionField, true | 'bearing'>>;
 
 export type QuestionCheck =
   { ok: true; question: AuthoredQuestion } | { ok: false; errors: FieldErrors };
@@ -170,6 +174,29 @@ export function toAuthoredInput(values: QuestionFormValues): AuthoredQuestionInp
   } as AuthoredQuestionInput;
 }
 
+/**
+ * The rules of the shared numeric key that tie two of its fields together answer for the whole key,
+ * so which one refused is asked of the values. `written_as` is a kept field: the form does not show it.
+ */
+function wholeKeyErrors(values: QuestionFormValues): FieldErrors {
+  const errors: FieldErrors = {};
+  if (values.unitRequired && !values.units.trim()) errors.units = true;
+  const writtenAs = keptFields(values).written_as;
+  if (Array.isArray(writtenAs) && writtenAs.some((as) => as !== 'decimal')) {
+    if (!values.allowFraction) errors.allowFraction = true;
+  }
+  const value = readNumber(values.value) ?? Number.NaN;
+  if (values.kind === 'bearing' && !(value >= 0 && value < 360)) errors.value = 'bearing';
+  return Object.keys(errors).length > 0 ? errors : { answerKey: true };
+}
+
+function errorsFor(path: ReadonlyArray<PropertyKey>, values: QuestionFormValues): FieldErrors {
+  if (values.type === 'numeric' && path.length === 1 && path[0] === 'answer_key') {
+    return wholeKeyErrors(values);
+  }
+  return { [fieldFor(path, values)]: true };
+}
+
 function fieldFor(path: ReadonlyArray<PropertyKey>, values: QuestionFormValues): QuestionField {
   const [head, second] = path;
   if (head === 'answer_key') {
@@ -178,10 +205,8 @@ function fieldFor(path: ReadonlyArray<PropertyKey>, values: QuestionFormValues):
     if (second === 'value') return 'value';
     if (second === 'tolerance') return 'tolerance';
     if (second === 'units' || second === 'unit_required') return 'units';
-    // sig_figs, decimal_places, or the refinement that forbids both.
-    return path.length === 1 && values.unitRequired && !values.units.trim()
-      ? 'units'
-      : 'precisionAmount';
+    if (second === 'sig_figs' || second === 'decimal_places') return 'precisionAmount';
+    return 'answerKey';
   }
   if (head === 'options') return 'options';
   if (head === 'stem_md' || head === 'marks' || head === 'tags' || head === 'solution_md') {
@@ -195,8 +220,34 @@ export function checkQuestion(values: QuestionFormValues): QuestionCheck {
   const parsed = authoredQuestionSchema.safeParse(toAuthoredInput(values));
   if (parsed.success) return { ok: true, question: parsed.data };
   const errors: FieldErrors = {};
-  for (const issue of parsed.error.issues) errors[fieldFor(issue.path, values)] = true;
+  for (const issue of parsed.error.issues) Object.assign(errors, errorsFor(issue.path, values));
   return { ok: false, errors };
+}
+
+/** The fields the form draws for these values, each with a place for its message. */
+function shownFields(values: QuestionFormValues): ReadonlySet<QuestionField> {
+  const always: QuestionField[] = ['stem_md', 'marks', 'tags', 'solution_md'];
+  const ofKey: Record<QuestionType, QuestionField[]> = {
+    mcq: ['options', 'correct'],
+    numeric: ['value', 'tolerance', 'allowFraction', 'units'],
+    exact: ['accepted', 'units'],
+  };
+  const amount: QuestionField[] =
+    values.type === 'numeric' && values.precision !== 'none' ? ['precisionAmount'] : [];
+  return new Set([...always, ...ofKey[values.type], ...amount]);
+}
+
+/**
+ * The refusal the form cannot show: set when the check failed and no drawn field carries an error.
+ * The screen then says so itself, so that Save is never silent.
+ */
+export function hiddenError(
+  errors: Partial<Record<QuestionField, unknown>>,
+  values: QuestionFormValues,
+): QuestionField | null {
+  const shown = shownFields(values);
+  const fields = Object.keys(errors) as QuestionField[];
+  return fields.some((field) => shown.has(field)) ? null : (fields[0] ?? 'answerKey');
 }
 
 /** A stored question (row and key) as form values, for editing. */

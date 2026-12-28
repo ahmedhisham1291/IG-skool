@@ -10,6 +10,7 @@ import { env } from '@/lib/env';
 import { redirect } from 'next/navigation';
 
 import { emailLinkSchema, type EmailLink } from '../model/email-link';
+import type { FailedAuth } from '../model/failures';
 import { authClient } from './server-client';
 import { webRole } from './web-role';
 
@@ -17,7 +18,8 @@ const INVALID = `${ROUTES.signIn}?reason=link_invalid`;
 const REFUSED = `${ROUTES.signIn}?reason=refused`;
 const NOT_OPEN = `${ROUTES.signIn}?reason=parents_closed`;
 
-export async function confirmEmailLink(input: EmailLink): Promise<never> {
+/** Redirects, except when the token is spent and the role could not be read. */
+export async function confirmEmailLink(input: EmailLink): Promise<FailedAuth> {
   const parsed = emailLinkSchema.safeParse(input);
   const supabase = parsed.success ? await authClient() : null;
   if (!parsed.success || !supabase) redirect(INVALID);
@@ -31,7 +33,9 @@ export async function confirmEmailLink(input: EmailLink): Promise<never> {
 
   // Staff and parents an admin invited (docs/adr/0130). A kid, a disabled account, and a parent
   // while the parent area is off (PARENT_WEB) are signed out again.
-  if (!(await webRole(supabase, userId))) {
+  const role = await webRole(supabase, userId, ROUTES.setPassword);
+  if (!role.ok) return role;
+  if (!role.data) {
     await supabase.auth.signOut({ scope: 'local' });
     redirect(REFUSED);
   }

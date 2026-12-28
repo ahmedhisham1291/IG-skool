@@ -72,6 +72,12 @@ const subjects: SubjectSummary[] = [
   },
 ];
 
+/** Waits until no button is busy any more, however slow the machine is. */
+const settled = () =>
+  waitFor(() => expect(document.querySelector('[aria-busy="true"]')).toBeNull(), {
+    timeout: 4000,
+  });
+
 const titlesIn = (list: HTMLElement) =>
   within(list)
     .getAllByRole('link')
@@ -326,9 +332,11 @@ describe('LessonEditorScreen', () => {
     );
     // The badge and the toast both say Published.
     await waitFor(() => expect(screen.getAllByText(t.toasts.published)).toHaveLength(2));
-    // Published: the primary action becomes Save changes, and it can go back to draft.
-    expect(await screen.findByRole('button', { name: t.editor.save })).toBeTruthy();
-    expect(await screen.findByRole('button', { name: t.editor.unpublish })).toBeTruthy();
+    // Published: the primary action becomes Save changes, and it can go back to draft. While the
+    // save is still ending the button is busy and its name says so ("Working Save changes").
+    await settled();
+    expect(screen.getByRole('button', { name: t.editor.save })).toBeTruthy();
+    expect(screen.getByRole('button', { name: t.editor.unpublish })).toBeTruthy();
   });
 
   it('moves a published lesson back to draft', async () => {
@@ -360,7 +368,7 @@ describe('LessonEditorScreen', () => {
     const button = screen.getByRole('button', { name: t.editor.saveDraft });
     fireEvent.click(button);
     await waitFor(() => expect(actions.saveLesson).toHaveBeenCalledTimes(1));
-    await waitFor(() => expect((button as HTMLButtonElement).disabled).toBe(false));
+    await settled();
     fireEvent.click(button);
     await waitFor(() => expect(actions.saveLesson).toHaveBeenCalledTimes(2));
     const sent = actions.saveLesson.mock.calls.map((call) => (call as unknown[])[0]);

@@ -109,7 +109,10 @@ export async function confirmEmailCode(input: EmailCodeInput): Promise<AuthResul
   const proven = await emailCodeCheck(supabase, 'sign_up', { email, ...typed });
   if (!proven.ok) return proven;
   const { userId } = proven.data;
-  if (!(await webRole(supabase, userId))) {
+  // The set-password page asks for the password again: the one typed here is not set yet.
+  const role = await webRole(supabase, userId, ROUTES.setPassword);
+  if (!role.ok) return role;
+  if (!role.data) {
     await supabase.auth.signOut({ scope: 'local' });
     return fail('no_web_access');
   }

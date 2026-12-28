@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { strings } from '@/strings';
 import { ToastProvider } from '@/ui/toast';
-import { emptyQuestionValues } from '../model/question-form';
+import { emptyQuestionValues, type QuestionFormValues } from '../model/question-form';
 import { QuestionEditorScreen } from './question-editor-screen';
 
 const router = { replace: vi.fn(), refresh: vi.fn(), push: vi.fn() };
@@ -26,7 +26,7 @@ const drawn = {
   figure: { kind: 'bricks' as const, rows: [[null], ['2', '5']] },
 };
 
-function setup() {
+function setup(change: Partial<QuestionFormValues> = {}) {
   const save = vi.fn(async (form: FormData) => {
     void form;
     return { ok: true as const, data: { id: QID, updatedAt: '2026-12-07T10:00:00.000000+00:00' } };
@@ -37,7 +37,7 @@ function setup() {
       <QuestionEditorScreen
         id={null}
         version={null}
-        initial={emptyQuestionValues('numeric')}
+        initial={{ ...emptyQuestionValues('numeric'), ...change }}
         image={{ url: null, stored: false }}
         usedIn={0}
         save={save}
@@ -115,5 +115,63 @@ describe('QuestionEditorScreen', () => {
     fireEvent.click(screen.getByRole('button', { name: t.save }));
     expect(await screen.findByText(t.errors.figureKey)).toBeTruthy();
     expect(screen.getByText(/LS-105/)).toBeTruthy();
+  });
+
+  describe('a rule of the key that ties two fields together', () => {
+    const half = {
+      stem_md: 'Write $0.5$ as a fraction.',
+      value: '0.5',
+      allowFraction: true,
+      keptKey: { type: 'numeric' as const, fields: { written_as: ['fraction'] } },
+    };
+    const press = () => fireEvent.click(screen.getByRole('button', { name: t.save }));
+
+    it('saves when it is kept', async () => {
+      const { save } = setup(half);
+      press();
+      await waitFor(() => expect(save).toHaveBeenCalledTimes(1));
+      expect(screen.queryByRole('alert')).toBeNull();
+    });
+
+    it('says on the tick that a fraction must be accepted, until it is ticked again', async () => {
+      const { save } = setup(half);
+      const tick = screen.getByRole('checkbox', { name: t.allowFraction });
+      fireEvent.click(tick);
+      press();
+      expect(await screen.findByText(t.errors.allowFraction)).toBeTruthy();
+      expect(tick.getAttribute('aria-invalid')).toBe('true');
+      expect(save).not.toHaveBeenCalled();
+      fireEvent.click(tick);
+      await waitFor(() => expect(screen.queryByText(t.errors.allowFraction)).toBeNull());
+      press();
+      await waitFor(() => expect(save).toHaveBeenCalledTimes(1));
+    });
+
+    it('says on the value that a bearing stops before 360', async () => {
+      const { save } = setup({ stem_md: 'Find the bearing.', value: '400', kind: 'bearing' });
+      press();
+      expect(await screen.findByText(t.errors.bearing)).toBeTruthy();
+      expect(screen.getByLabelText(t.value).getAttribute('aria-invalid')).toBe('true');
+      expect(save).not.toHaveBeenCalled();
+      // It was not a bearing after all.
+      fireEvent.change(screen.getByLabelText(t.kind), { target: { value: '' } });
+      await waitFor(() => expect(screen.queryByText(t.errors.bearing)).toBeNull());
+    });
+  });
+
+  it('is never silent: a refusal that no field shows is told above the button', async () => {
+    const { save } = setup({
+      stem_md: 'Half of 9?',
+      value: '4.5',
+      keptKey: { type: 'numeric', fields: { unknown_rule: true } },
+    });
+    fireEvent.click(screen.getByRole('button', { name: t.save }));
+    expect(await screen.findByText(t.notSaved(t.errors.answerKey))).toBeTruthy();
+    expect(save).not.toHaveBeenCalled();
+    // An error with a field of its own needs no second message.
+    fireEvent.change(screen.getByLabelText(t.stem), { target: { value: '' } });
+    fireEvent.click(screen.getByRole('button', { name: t.save }));
+    expect(await screen.findByText(t.errors.stem_md)).toBeTruthy();
+    await waitFor(() => expect(screen.queryByText(t.notSaved(t.errors.answerKey))).toBeNull());
   });
 });

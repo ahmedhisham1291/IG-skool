@@ -5,6 +5,10 @@ import { createHmac, randomInt } from 'node:crypto';
 import { expect, type Page } from '@playwright/test';
 import { createClient } from '@supabase/supabase-js';
 
+import { submitUntil } from './submit-until';
+
+export { submitUntil };
+
 export const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
 export const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '';
 const serviceKey = process.env.E2E_SERVICE_ROLE_KEY ?? '';
@@ -101,10 +105,9 @@ export async function signInWithApp(page: Page, address: string, secret: string)
   await page.getByLabel('Password', { exact: true }).filter({ visible: true }).fill(PASSWORD);
   // With Turnstile on, the form waits for the widget's pass (Cloudflare's test key gives one
   // within a second or two) and says so; try again until it goes through.
-  await expect(async () => {
-    await page.getByRole('button', { name: 'Sign in' }).click();
-    await expect(page).toHaveURL(/\/sign-in\/verify/, { timeout: 3000 });
-  }).toPass({ timeout: 30_000 });
+  await submitUntil(page, 'Sign in', () =>
+    expect(page).toHaveURL(/\/sign-in\/verify/, { timeout: 3000 }),
+  );
   await page
     .getByLabel('6-digit code')
     .filter({ visible: true })
@@ -152,11 +155,3 @@ async function emailedCode(to: string, subject: RegExp, after: number): Promise<
 export const resetCode = (to: string, after: number) => emailedCode(to, /password reset/i, after);
 export const signUpCode = (to: string, after: number) =>
   emailedCode(to, /confirmation code/i, after);
-
-/** Fill a sign-in family form and press its button until the Turnstile pass lets it through. */
-export async function submitUntil(page: Page, button: string, done: () => Promise<void>) {
-  await expect(async () => {
-    await page.getByRole('button', { name: button }).click();
-    await done();
-  }).toPass({ timeout: 30_000 });
-}
