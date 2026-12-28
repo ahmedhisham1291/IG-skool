@@ -4,7 +4,7 @@ One-topic lesson L9-7.1c (docs/adr/0112): Work out the area of a semicircle or a
 
 - Notes: a revision card, and 3 common mistakes.
 - Quiz: 11 slots of 3 alternatives on this lesson's topic only (docs/adr/0115): 33 questions, 28 written for it.
-- Pictures: 18 questions carry a figure (docs/adr/0135).
+- Pictures: every question carries a figure (docs/adr/0135).
 - Chapter exam: 5 bank questions of this lesson.
 - Video: `video-rich/` (rich 2D look; docs/adr/0116), voiced from one kept take.
 - Lab: `lab.src.html` (docs/adr/0113, docs/adr/0133), "The pizza offer". One idea: the whole circle first, then the part; and the edge has a straight side too.

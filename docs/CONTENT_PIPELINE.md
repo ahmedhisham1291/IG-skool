@@ -9,6 +9,7 @@ The rules a lesson video must follow, and the check behind each, are in docs/LES
 "Rules for lesson videos".
 
 Writing lessons? Start with docs/CONTENT_AGENT_BRIEF.md: every rule for content authors in one file.
+The owner's rules on words the narrator can say and on pictures in questions are in CLAUDE.md, "Product rules".
 
 ## What happens when a lesson is merged
 

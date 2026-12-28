@@ -27,7 +27,7 @@
     {
       "ref": "c01-part-of-area",
       "type": "numeric",
-      "stem_md": "A circle has an area of $84$ cm$^2$. It is cut into 2 equal parts. Work out the area of one semicircle, in cm$^2$.",
+      "stem_md": "A circle has an area of $84$ cm$^2$. It is cut into 2 equal parts, and one of them is shaded. Work out the area of the shaded semicircle, in cm$^2$.",
       "answer_key": {
         "value": 42,
         "units": ["cm^2", "cm2", "square cm", "sq cm"]
@@ -35,12 +35,35 @@
       "solution_md": "A semicircle is half of the circle: $84 \\div 2 = 42$ cm$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "semicircle", "area"]
+      "tags": ["level-1", "semicircle", "area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 0,
+            "fill": "shaded"
+          },
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 180,
+            "fill": "none"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "84/2 = 42"
+      }
     },
     {
       "ref": "c02-part-of-area",
       "type": "numeric",
-      "stem_md": "A circle has an area of $60$ cm$^2$. It is cut into 4 equal parts. Work out the area of one quarter-circle, in cm$^2$.",
+      "stem_md": "A circle has an area of $60$ cm$^2$. It is cut into 4 equal parts, and one of them is shaded. Work out the area of the shaded quarter-circle, in cm$^2$.",
       "answer_key": {
         "value": 15,
         "units": ["cm^2", "cm2", "square cm", "sq cm"]
@@ -48,12 +71,49 @@
       "solution_md": "A quarter-circle is a quarter of the circle: $60 \\div 4 = 15$ cm$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "quarter circle", "area"]
+      "tags": ["level-1", "quarter circle", "area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 0,
+            "fill": "shaded"
+          },
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 90,
+            "fill": "none"
+          },
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 180,
+            "fill": "none"
+          },
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": -90,
+            "fill": "none"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "60/4 = 15"
+      }
     },
     {
       "ref": "c03-part-of-area",
       "type": "numeric",
-      "stem_md": "A circle has an area of $96$ m$^2$. It is cut into 4 equal parts. Work out the area of one quarter-circle, in m$^2$.",
+      "stem_md": "A circle has an area of $96$ m$^2$. It is cut into 4 equal parts, and one of them is shaded. Work out the area of the shaded quarter-circle, in m$^2$.",
       "answer_key": {
         "value": 24,
         "units": ["m^2", "m2", "square metres", "square meters", "sq m"]
@@ -61,7 +121,44 @@
       "solution_md": "A quarter-circle is a quarter of the circle: $96 \\div 4 = 24$ m$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "quarter circle", "area"]
+      "tags": ["level-1", "quarter circle", "area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 0,
+            "fill": "shaded"
+          },
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 90,
+            "fill": "none"
+          },
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": 180,
+            "fill": "none"
+          },
+          {
+            "shape": "quarter",
+            "at": [0, 0],
+            "radius": 5,
+            "turn": -90,
+            "fill": "none"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "96/4 = 24"
+      }
     },
     {
       "ref": "q08-semicircle-area-in-pi",
@@ -552,7 +649,7 @@
     {
       "ref": "c15-estimate",
       "type": "numeric",
-      "stem_md": "A semicircle has a radius of $4.2$ m. Estimate its area. Round the radius to $1$ significant figure, and use $\\pi \\approx 3$. Give your answer in m$^2$.",
+      "stem_md": "Estimate the area of the semicircle. Round the radius to $1$ significant figure, and use $\\pi \\approx 3$. Give your answer in m$^2$.",
       "answer_key": {
         "value": 24,
         "units": ["m^2", "m2", "square metres", "square meters", "sq m"]
@@ -560,12 +657,31 @@
       "solution_md": "$4.2 \\approx 4$, and $4^2 = 16$. $\\frac{1}{2} \\times 3 \\times 16 = 24$ m$^2$. The accurate area is $27.7$ m$^2$, so the estimate is close.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "semicircle", "area", "estimate"]
+      "tags": ["level-2", "semicircle", "area", "estimate"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 4.2
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3*4^2/2 = 24"
+      }
     },
     {
       "ref": "c16-estimate",
       "type": "numeric",
-      "stem_md": "A semicircle has a radius of $19.6$ cm. Estimate its area. Round the radius to $1$ significant figure, and use $\\pi \\approx 3$. Give your answer in cm$^2$.",
+      "stem_md": "Estimate the area of the semicircle. Round the radius to $1$ significant figure, and use $\\pi \\approx 3$. Give your answer in cm$^2$.",
       "answer_key": {
         "value": 600,
         "units": ["cm^2", "cm2", "square cm", "sq cm"]
@@ -573,12 +689,31 @@
       "solution_md": "$19.6 \\approx 20$, and $20^2 = 400$. $\\frac{1}{2} \\times 3 \\times 400 = 600$ cm$^2$. The accurate area is $603.4$ cm$^2$, so the estimate is close.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "semicircle", "area", "estimate"]
+      "tags": ["level-2", "semicircle", "area", "estimate"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 19.6
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3*20^2/2 = 600"
+      }
     },
     {
       "ref": "c17-estimate",
       "type": "numeric",
-      "stem_md": "A semicircle has a radius of $8.1$ cm. Estimate its area. Round the radius to $1$ significant figure, and use $\\pi \\approx 3$. Give your answer in cm$^2$.",
+      "stem_md": "Estimate the area of the semicircle. Round the radius to $1$ significant figure, and use $\\pi \\approx 3$. Give your answer in cm$^2$.",
       "answer_key": {
         "value": 96,
         "units": ["cm^2", "cm2", "square cm", "sq cm"]
@@ -586,7 +721,26 @@
       "solution_md": "$8.1 \\approx 8$, and $8^2 = 64$. $\\frac{1}{2} \\times 3 \\times 64 = 96$ cm$^2$. The accurate area is $103.1$ cm$^2$, so the estimate is close.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "semicircle", "area", "estimate"]
+      "tags": ["level-2", "semicircle", "area", "estimate"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 8.1
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3*8^2/2 = 96"
+      }
     },
     {
       "ref": "q12-semicircle-perimeter",
@@ -690,7 +844,7 @@
     {
       "ref": "c20-perimeter-in-pi",
       "type": "mcq",
-      "stem_md": "A semicircle has a diameter of $14$ cm. What is its perimeter in cm, in terms of $\\pi$?",
+      "stem_md": "What is the perimeter of the semicircle, in cm, in terms of $\\pi$?",
       "options": [
         {
           "id": "a",
@@ -715,12 +869,31 @@
       "solution_md": "Half of the circumference is $14\\pi \\div 2 = 7\\pi$. Add the diameter, $14$: **$7\\pi + 14$** cm. You cannot make this $21\\pi$, because $14$ has no $\\pi$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "semicircle", "perimeter", "in terms of pi"]
+      "tags": ["level-2", "semicircle", "perimeter", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 7
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "14pi/2 + 14"
+      }
     },
     {
       "ref": "c21-perimeter-in-pi",
       "type": "mcq",
-      "stem_md": "A semicircle has a diameter of $22$ m. What is its perimeter in m, in terms of $\\pi$?",
+      "stem_md": "What is the perimeter of the semicircle, in m, in terms of $\\pi$?",
       "options": [
         {
           "id": "a",
@@ -745,12 +918,31 @@
       "solution_md": "Half of the circumference is $22\\pi \\div 2 = 11\\pi$. Add the diameter, $22$: **$11\\pi + 22$** m. You cannot make this $33\\pi$, because $22$ has no $\\pi$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "semicircle", "perimeter", "in terms of pi"]
+      "tags": ["level-2", "semicircle", "perimeter", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 11
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "22pi/2 + 22"
+      }
     },
     {
       "ref": "c22-perimeter-in-pi",
       "type": "mcq",
-      "stem_md": "A semicircle has a diameter of $30$ mm. What is its perimeter in mm, in terms of $\\pi$?",
+      "stem_md": "What is the perimeter of the semicircle, in mm, in terms of $\\pi$?",
       "options": [
         {
           "id": "a",
@@ -775,12 +967,31 @@
       "solution_md": "Half of the circumference is $30\\pi \\div 2 = 15\\pi$. Add the diameter, $30$: **$15\\pi + 30$** mm. You cannot make this $45\\pi$, because $30$ has no $\\pi$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "semicircle", "perimeter", "in terms of pi"]
+      "tags": ["level-2", "semicircle", "perimeter", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "mm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 15
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "30pi/2 + 30"
+      }
     },
     {
       "ref": "c23-compare",
       "type": "mcq",
-      "stem_md": "A semicircle has a radius of $10$ cm. A quarter-circle has a radius of $13$ cm. Which one has the greater area? Use the $\\pi$ key on your calculator.",
+      "stem_md": "The picture shows a semicircle and a quarter-circle. Which one has the greater area? Use the $\\pi$ key on your calculator.",
       "options": [
         {
           "id": "a",
@@ -805,12 +1016,41 @@
       "solution_md": "Semicircle: $\\frac{1}{2} \\times \\pi \\times 100 = 157.1$ cm$^2$. Quarter-circle: $\\frac{1}{4} \\times \\pi \\times 169 = 132.7$ cm$^2$. So **the semicircle** is greater, by about $24.3$ cm$^2$.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-2", "semicircle", "quarter circle", "area", "compare"]
+      "tags": ["level-2", "semicircle", "quarter circle", "area", "compare"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [10, 0],
+            "radius": 10
+          },
+          {
+            "shape": "quarter",
+            "at": [24, 0],
+            "radius": 13
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          },
+          {
+            "part": 1,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*10^2/2 = 157.1, pi*13^2/4 = 132.7"
+      }
     },
     {
       "ref": "c24-compare",
       "type": "mcq",
-      "stem_md": "A semicircle has a radius of $7$ cm. A quarter-circle has a radius of $11$ cm. Which one has the greater area? Use the $\\pi$ key on your calculator.",
+      "stem_md": "The picture shows a semicircle and a quarter-circle. Which one has the greater area? Use the $\\pi$ key on your calculator.",
       "options": [
         {
           "id": "a",
@@ -835,12 +1075,41 @@
       "solution_md": "Semicircle: $\\frac{1}{2} \\times \\pi \\times 49 = 77.0$ cm$^2$. Quarter-circle: $\\frac{1}{4} \\times \\pi \\times 121 = 95.0$ cm$^2$. So **the quarter-circle** is greater, by about $18.1$ cm$^2$.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-2", "semicircle", "quarter circle", "area", "compare"]
+      "tags": ["level-2", "semicircle", "quarter circle", "area", "compare"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [7, 0],
+            "radius": 7
+          },
+          {
+            "shape": "quarter",
+            "at": [18, 0],
+            "radius": 11
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          },
+          {
+            "part": 1,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*7^2/2 = 77.0, pi*11^2/4 = 95.0"
+      }
     },
     {
       "ref": "c25-compare",
       "type": "mcq",
-      "stem_md": "A semicircle has a radius of $9$ cm. A quarter-circle has a radius of $12$ cm. Which one has the greater area? Use the $\\pi$ key on your calculator.",
+      "stem_md": "The picture shows a semicircle and a quarter-circle. Which one has the greater area? Use the $\\pi$ key on your calculator.",
       "options": [
         {
           "id": "a",
@@ -865,12 +1134,41 @@
       "solution_md": "Semicircle: $\\frac{1}{2} \\times \\pi \\times 81 = 127.2$ cm$^2$. Quarter-circle: $\\frac{1}{4} \\times \\pi \\times 144 = 113.1$ cm$^2$. So **the semicircle** is greater, by about $14.1$ cm$^2$.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-2", "semicircle", "quarter circle", "area", "compare"]
+      "tags": ["level-2", "semicircle", "quarter circle", "area", "compare"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [9, 0],
+            "radius": 9
+          },
+          {
+            "shape": "quarter",
+            "at": [22, 0],
+            "radius": 12
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          },
+          {
+            "part": 1,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*9^2/2 = 127.2, pi*12^2/4 = 113.1"
+      }
     },
     {
       "ref": "c26-mistake-half-radius",
       "type": "mcq",
-      "stem_md": "A semicircle has a radius of $12$ cm. Mariam works out its area: half of $12$ is $6$, and $\\pi \\times 6^2 = 113.1$ cm$^2$. What went wrong?",
+      "stem_md": "Mariam works out the area of the semicircle: half of $12$ is $6$, and $\\pi \\times 6^2 = 113.1$ cm$^2$. What went wrong?",
       "options": [
         {
           "id": "a",
@@ -895,12 +1193,31 @@
       "solution_md": "The radius was halved, not the area. Whole circle first: $\\pi \\times 12^2 = 144\\pi$. Then half: $\\frac{1}{2} \\times \\pi \\times 144 = 226.2$ cm$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "find the mistake", "semicircle"]
+      "tags": ["level-2", "find the mistake", "semicircle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 12
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*12^2/2 = 226.2"
+      }
     },
     {
       "ref": "c27-mistake-whole",
       "type": "mcq",
-      "stem_md": "A semicircle has a radius of $5$ cm. Tarek works out its area: $\\pi \\times 5^2 = 78.5$ cm$^2$. What went wrong?",
+      "stem_md": "Tarek works out the area of the semicircle: $\\pi \\times 5^2 = 78.5$ cm$^2$. What went wrong?",
       "options": [
         {
           "id": "a",
@@ -925,12 +1242,31 @@
       "solution_md": "This is the area of the whole circle. Whole circle first: $\\pi \\times 5^2 = 25\\pi$. Then half: $\\frac{1}{2} \\times \\pi \\times 25 = 39.3$ cm$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "find the mistake", "semicircle"]
+      "tags": ["level-2", "find the mistake", "semicircle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*5^2/2 = 39.3"
+      }
     },
     {
       "ref": "c28-mistake-doubled",
       "type": "mcq",
-      "stem_md": "A semicircle has a radius of $11$ cm. Salma works out its area: $\\frac{1}{2} \\times \\pi \\times 22 = 34.6$ cm$^2$. What went wrong?",
+      "stem_md": "Salma works out the area of the semicircle: $\\frac{1}{2} \\times \\pi \\times 22 = 34.6$ cm$^2$. What went wrong?",
       "options": [
         {
           "id": "a",
@@ -955,12 +1291,31 @@
       "solution_md": "The radius was doubled, not squared. Whole circle first: $\\pi \\times 11^2 = 121\\pi$. Then half: $\\frac{1}{2} \\times \\pi \\times 121 = 190.1$ cm$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "find the mistake", "semicircle"]
+      "tags": ["level-2", "find the mistake", "semicircle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 11
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*11^2/2 = 190.1"
+      }
     },
     {
       "ref": "e05-quarter-in-pi",
       "type": "exact",
-      "stem_md": "A quarter circle has radius $12$ cm. Write its area in terms of $\\pi$.",
+      "stem_md": "Write the area of the quarter-circle in terms of $\\pi$.",
       "answer_key": {
         "accepted": ["36pi"],
         "units": ["cm^2", "cm2", "square cm", "sq cm"]
@@ -968,7 +1323,26 @@
       "solution_md": "Whole circle: $\\pi \\times 12^2 = 144\\pi$. A quarter of it: $144\\pi \\div 4 = 36\\pi$ cm$^2$. $72\\pi$ is a semicircle.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "quarter circle", "in terms of pi"]
+      "tags": ["level-1", "fluency", "quarter circle", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "quarter",
+            "radius": 12
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*12^2/4 = 36pi"
+      }
     },
     {
       "ref": "e08-semicircle-perimeter-formula",
@@ -998,12 +1372,32 @@
       "solution_md": "The arc is half of $2\\pi r$, which is $\\pi r$. The straight edge is a diameter, $2r$. Perimeter $= \\pi r + 2r$. $\\pi r$ alone leaves out the straight edge, $\\pi r + r$ adds only one radius, and $2\\pi r + 2r$ uses the whole circumference.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "semicircle", "perimeter", "reasoning"]
+      "tags": ["level-1", "semicircle", "perimeter", "reasoning"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "half of 2*pi*r is pi*r, and the straight side is 2r"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "e11-semicircle-perimeter-radius",
       "type": "numeric",
-      "stem_md": "A semicircle has radius $9$ cm. Work out its perimeter. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "stem_md": "Work out the perimeter of the semicircle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
       "answer_key": {
         "value": 46.3,
         "decimal_places": 1,
@@ -1012,12 +1406,31 @@
       "solution_md": "Arc: $\\frac{1}{2} \\times 2\\pi \\times 9 = 9\\pi = 28.274...$ cm. Straight edge: the diameter, $18$ cm. Perimeter $= 28.274... + 18 = 46.274...$, so $46.3$ cm. $37.3$ adds only one radius.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "semicircle", "perimeter", "multi-step"]
+      "tags": ["level-2", "semicircle", "perimeter", "multi-step"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 9
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "perimeter"
+      }
     },
     {
       "ref": "e12-quarter-perimeter",
       "type": "numeric",
-      "stem_md": "A quarter circle has radius $15$ cm. Work out its perimeter. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "stem_md": "Work out the perimeter of the quarter-circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
       "answer_key": {
         "value": 53.6,
         "decimal_places": 1,
@@ -1026,12 +1439,31 @@
       "solution_md": "Arc: $\\frac{1}{4} \\times 2\\pi \\times 15 = 7.5\\pi = 23.561...$ cm. Add two radii: $23.561... + 30 = 53.561...$, so $53.6$ cm. $23.6$ is the arc alone.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "quarter circle", "perimeter", "multi-step"]
+      "tags": ["level-2", "quarter circle", "perimeter", "multi-step"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "quarter",
+            "radius": 15
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "perimeter"
+      }
     },
     {
       "ref": "e20-semi-vs-quarter-area",
       "type": "mcq",
-      "stem_md": "A semicircle has radius $6$ cm. A quarter circle has radius $8$ cm. Which shape has the greater area, and by about how much? Use the $\\pi$ key on your calculator.",
+      "stem_md": "The picture shows a semicircle and a quarter-circle. Which shape has the greater area, and by about how much? Use the $\\pi$ key on your calculator.",
       "options": [
         {
           "id": "a",
@@ -1056,7 +1488,36 @@
       "solution_md": "Semicircle: $\\frac{1}{2} \\times \\pi \\times 6^2 = 18\\pi = 56.5$ cm$^2$. Quarter circle: $\\frac{1}{4} \\times \\pi \\times 8^2 = 16\\pi = 50.3$ cm$^2$. The semicircle is bigger by $2\\pi$, about $6.3$ cm$^2$, even though its radius is smaller.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-2", "reasoning", "area", "semicircle"]
+      "tags": ["level-2", "reasoning", "area", "semicircle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [6, 0],
+            "radius": 6
+          },
+          {
+            "shape": "quarter",
+            "at": [16, 0],
+            "radius": 8
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          },
+          {
+            "part": 1,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*36/2 = 56.5, pi*64/4 = 50.3"
+      }
     }
   ],
   "quiz": {
