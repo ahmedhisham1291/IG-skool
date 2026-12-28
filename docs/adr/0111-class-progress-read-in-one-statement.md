@@ -184,8 +184,8 @@ The view reads the function for one kid at a time, so the rule is still written 
 
 Reading per kid (a loop over `kid_subject_progress()`, or one call per kid) was tried first and not
 taken: it does not grow with `profiles`, but it pays for the live lessons again for every kid, and at
-today's size it was slower than the read it would have replaced for two kids or more. Local PostgreSQL 16, medians in ms,
-a parent's strong session:
+today's size it was slower than the read it would have replaced for two kids or more. Local
+PostgreSQL 16, medians in ms, a parent's strong session:
 
 | Kids | 282 live lessons, 3,015 profiles: before | per kid | as a set | 43 live lessons, 33 profiles: before | per kid | as a set |
 | --- | --- | --- | --- | --- | --- | --- |

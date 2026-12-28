@@ -819,13 +819,6 @@ export type Database = {
             foreignKeyName: 'classes_subject_id_fkey';
             columns: ['subject_id'];
             isOneToOne: false;
-            referencedRelation: 'v_subject_progress';
-            referencedColumns: ['subject_id'];
-          },
-          {
-            foreignKeyName: 'classes_subject_id_fkey';
-            columns: ['subject_id'];
-            isOneToOne: false;
             referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['subject_id'];
           },
@@ -1430,13 +1423,6 @@ export type Database = {
             columns: ['subject_id'];
             isOneToOne: false;
             referencedRelation: 'v_lesson_progress';
-            referencedColumns: ['subject_id'];
-          },
-          {
-            foreignKeyName: 'entitlements_subject_id_fkey';
-            columns: ['subject_id'];
-            isOneToOne: false;
-            referencedRelation: 'v_subject_progress';
             referencedColumns: ['subject_id'];
           },
           {
@@ -2793,13 +2779,6 @@ export type Database = {
             foreignKeyName: 'sections_subject_id_fkey';
             columns: ['subject_id'];
             isOneToOne: false;
-            referencedRelation: 'v_subject_progress';
-            referencedColumns: ['subject_id'];
-          },
-          {
-            foreignKeyName: 'sections_subject_id_fkey';
-            columns: ['subject_id'];
-            isOneToOne: false;
             referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['subject_id'];
           },
@@ -3353,13 +3332,6 @@ export type Database = {
             foreignKeyName: 'sections_subject_id_fkey';
             columns: ['subject_id'];
             isOneToOne: false;
-            referencedRelation: 'v_subject_progress';
-            referencedColumns: ['subject_id'];
-          },
-          {
-            foreignKeyName: 'sections_subject_id_fkey';
-            columns: ['subject_id'];
-            isOneToOne: false;
             referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['subject_id'];
           },
@@ -3493,13 +3465,6 @@ export type Database = {
             foreignKeyName: 'sections_subject_id_fkey';
             columns: ['subject_id'];
             isOneToOne: false;
-            referencedRelation: 'v_subject_progress';
-            referencedColumns: ['subject_id'];
-          },
-          {
-            foreignKeyName: 'sections_subject_id_fkey';
-            columns: ['subject_id'];
-            isOneToOne: false;
             referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['subject_id'];
           },
@@ -3513,10 +3478,10 @@ export type Database = {
           last_activity_at: string | null;
           lessons_completed: number | null;
           lessons_total: number | null;
-          subject_id: string;
-          subject_position: number;
-          subject_slug: string;
-          subject_title: string;
+          subject_id: string | null;
+          subject_position: number | null;
+          subject_slug: string | null;
+          subject_title: string | null;
         };
         ComputedFields: never;
         Relationships: [];
@@ -3954,10 +3919,10 @@ export type Database = {
           last_activity_at: string | null;
           lessons_completed: number | null;
           lessons_total: number | null;
-          subject_id: string;
-          subject_position: number;
-          subject_slug: string;
-          subject_title: string;
+          subject_id: string | null;
+          subject_position: number | null;
+          subject_slug: string | null;
+          subject_title: string | null;
         }[];
         SetofOptions: {
           from: '*';
