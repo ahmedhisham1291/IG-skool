@@ -68,3 +68,16 @@ the entry and A's saved answers are deleted. A's attempt then runs out empty.
   version 2 submission carrying the owner inside it was refused: an older build reads it as damaged,
   takes its id out of the index and leaves the entry in the keychain, never sent and out of reach
   of the first-run check.
+
+## Addendum (review of 28 December, night): the results open once
+
+The outbox pushed the results and the exam screen replaced itself by them, each on its own, so an
+exam delivered by the outbox left its exam screen underneath, saying that the answers were still to
+be sent (15-D1). One file now decides (`hooks/useResultsNavigation.ts`).
+
+- An open exam screen registers for its attempt beside `deliverSubmit()`, which tells it when the
+  server has the answers, whoever sent them. The screen then gives way to the results with one
+  `replace`. With another screen on top (a notification that was opened), it does so when it shows again.
+- The outbox, and an exam screen that was left while it sent, open the results on top (`push`) only
+  when no exam screen was told. Several exams delivered in one go still open one screen of results.
+- As before, only the kid the send started with sees the results.

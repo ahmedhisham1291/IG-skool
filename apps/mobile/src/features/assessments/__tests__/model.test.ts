@@ -10,13 +10,13 @@ import {
   timerTone,
 } from '../model/clock';
 import {
-  answerToLatex,
   pressKey,
   finalAnswer,
   openBrackets,
   type KeypadKey,
   type TypedAnswer,
 } from '../model/keypad';
+import { answerToLatex } from '../model/answerLatex';
 import {
   EMPTY_EXAM,
   examReducer,

@@ -16,7 +16,10 @@ import { deviceTime, syncClock } from '../model/clock';
 import { SAMPLE_IDS, SAMPLE_QUESTIONS } from '../screens/samples';
 
 jest.mock('../api/attempts', () => ({ submitAttempt: jest.fn(), startAttempt: jest.fn() }));
-jest.mock('expo-router', () => ({ router: { replace: jest.fn() } }));
+jest.mock('expo-router', () => ({
+  router: { replace: jest.fn() },
+  useIsFocused: () => true,
+}));
 
 const submit = jest.mocked(submitAttempt);
 const start = jest.mocked(startAttempt);

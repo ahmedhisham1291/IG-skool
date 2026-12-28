@@ -11,7 +11,10 @@ import type { SavedExam } from '../model/exam';
 import { SAMPLE_IDS, SAMPLE_QUESTIONS } from '../screens/samples';
 
 jest.mock('../api/attempts', () => ({ submitAttempt: jest.fn() }));
-jest.mock('expo-router', () => ({ router: { replace: jest.fn() } }));
+jest.mock('expo-router', () => ({
+  router: { replace: jest.fn() },
+  useIsFocused: () => true,
+}));
 
 function started(): StartedAttempt {
   const now = new Date().toISOString();

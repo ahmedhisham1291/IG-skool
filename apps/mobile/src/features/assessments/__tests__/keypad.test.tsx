@@ -4,7 +4,8 @@ import { StyleSheet } from 'react-native';
 import { strings } from '@/strings';
 import { layout } from '@/ui';
 import { KEY_PAGES, MathKeypad, type KeyDef } from '../components/MathKeypad';
-import { answerToLatex, pressKey, type KeypadKey, type TypedAnswer } from '../model/keypad';
+import { answerToLatex } from '../model/answerLatex';
+import { pressKey, type KeypadKey, type TypedAnswer } from '../model/keypad';
 
 let mockWindow = { width: 390, height: 844, scale: 2, fontScale: 1 };
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({

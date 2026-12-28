@@ -1,9 +1,9 @@
 // One exam attempt: the server-clock countdown, answers kept on the phone, and one submission,
 // by the kid or by itself at the deadline. Mount once per attempt (keyed by its id).
 // The submission is queued on the phone before it is sent and sent with retries until the server
-// confirms it (docs/adr/0031); a queued one found on opening is sent again at once.
+// confirms it (docs/adr/0031); a queued one found on opening is sent again at once. Delivered by this
+// screen or by the outbox, the screen gives way to the results (useResultsNavigation).
 import type { AppError } from '@ig-skool/shared';
-import { router } from 'expo-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { logger } from '@/lib/logger';
@@ -14,12 +14,12 @@ import { forgetSavedExam, saveExam } from '../api/savedExam';
 import { queuedSubmit, queueSubmit } from '../api/submitOutbox';
 import type { KeypadKey } from '../model/keypad';
 import { EMPTY_EXAM, examReducer, submissionOf, toSaved, type SavedExam } from '../model/exam';
-import { assessmentRoutes } from '../model/routes';
 import { autoSubmitDelayMs, queuedOf, SUBMIT_RETRY, type QueuedSubmit } from '../model/submit';
 import { draftAfterKey, type Draft } from '../model/answers';
 import { useCountdown } from './useCountdown';
 import { useExamClock } from './useExamClock';
 import { useDeliverSubmit, type StartedAttempt } from './useAttempts';
+import { openResults, useGiveWayToResults } from './useResultsNavigation';
 
 /** How long to wait while another delivery of the same attempt runs, before trying again. */
 const BUSY_WAIT_MS = 1_000;
@@ -42,6 +42,15 @@ export function useExamPlayer(data: StartedAttempt, saved: SavedExam | null) {
   const [refused, setRefused] = useState(false);
   const deliver = useDeliverSubmit();
   const sending = useRef(false);
+  const delivered = useGiveWayToResults(attemptId);
+  /** This screen has nothing left to send: its attempt was delivered, or the kid has left it. */
+  const over = useRef(false);
+  useEffect(() => {
+    over.current = delivered;
+    return () => {
+      over.current = true;
+    };
+  }, [delivered]);
 
   const queryClient = useQueryClient();
   const savedDeadline = attempt.deadline_at;
@@ -66,15 +75,19 @@ export function useExamPlayer(data: StartedAttempt, saved: SavedExam | null) {
   const totalMs = Math.max(0, Date.parse(deadlineAt) - Date.parse(attempt.started_at));
 
   const deliverQueued = async (queued: QueuedSubmit, delayMs: number) => {
+    const kid = currentUserId();
     if (delayMs > 0) await sleep(delayMs);
     let result = await deliver(queued, SUBMIT_RETRY);
     while (result.status === 'busy') {
       await sleep(BUSY_WAIT_MS);
+      // The other delivery got through, or it answers for itself now that this screen is gone.
+      if (over.current) return;
       result = await deliver(queued, SUBMIT_RETRY);
     }
     if (result.status === 'done') {
       void forgetSavedExam(attemptId).catch(() => undefined);
-      router.replace(assessmentRoutes.results(attemptId));
+      // Told by the delivery, this screen is replaced; left meanwhile, the results open on top.
+      openResults({ attemptId, shown: result.shown }, kid);
       return;
     }
     sending.current = false;
@@ -85,7 +98,7 @@ export function useExamPlayer(data: StartedAttempt, saved: SavedExam | null) {
 
   /** Starts a send unless one is running; the screen shows the saving state at once. */
   const begin = (byTimer: boolean, queued: () => Promise<QueuedSubmit>, delayMs: number) => {
-    if (sending.current) return;
+    if (sending.current || delivered) return;
     sending.current = true;
     setSheet('none');
     setFailure(null);
@@ -152,8 +165,9 @@ export function useExamPlayer(data: StartedAttempt, saved: SavedExam | null) {
     draft,
     leftMs,
     totalMs,
-    phase,
-    submitError: phase === 'failed' ? failure : null,
+    // A delivered exam never shows as failed or still running while it gives way.
+    phase: delivered && phase !== 'timeUp' ? ('submitting' as const) : phase,
+    submitError: phase === 'failed' && !delivered ? failure : null,
     refused,
     sheet,
     setSheet,
