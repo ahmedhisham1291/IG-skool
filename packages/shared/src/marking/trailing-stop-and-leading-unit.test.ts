@@ -51,9 +51,7 @@ describe('a full stop that ends the answer', () => {
     [{ value: 0.75, allow_fraction: true }, '3/5.', 'incorrect'],
     [{ value: 0.75, allow_fraction: true }, '3/4..', 'invalid'],
     [{ value: 0.75, decimal_places: 2, allow_fraction: true }, '3/4.', 'precision'],
-  ] as const)('leaves %j with %s as %s', (key, text, verdict) =>
-    expect(feedback(key, text)).toBe(verdict),
-  );
+  ])('leaves %j with %s as %s', (key, text, verdict) => expect(feedback(key, text)).toBe(verdict));
 
   it.each([
     [{ value: 50, sig_figs: 2 }, '50.', 'correct'],
@@ -61,7 +59,7 @@ describe('a full stop that ends the answer', () => {
     [{ value: 50, sig_figs: 1, units: ['LE'] }, 'LE50.', 'precision'],
     [{ value: 50, sig_figs: 1, units: ['LE'] }, 'le 50.', 'precision'],
     [{ value: 50, sig_figs: 1, units: ['cm^2'] }, '50.', 'precision'],
-  ] as const)('is a decimal point after a whole number: %j with %s is %s', (key, text, verdict) =>
+  ])('is a decimal point after a whole number: %j with %s is %s', (key, text, verdict) =>
     expect(feedback(key, text)).toBe(verdict),
   );
 });
