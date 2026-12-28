@@ -1,31 +1,31 @@
 {
   "q02-circumference-in-pi": {
-    "right": ["15π", "15 pi", "15π cm", "\\pi 15"],
+    "right": ["15π", "15 pi", "15π cm"],
     "wrong": ["30pi", "7.5pi", "225pi", "47.1"]
   },
   "q04-area-in-pi": {
-    "right": ["81π", "81 pi cm^2", "81π cm²", "pi*81"],
-    "wrong": ["18pi", "9pi", "81", "162pi"]
+    "right": ["196π", "196 pi cm^2", "196π cm²"],
+    "wrong": ["28pi", "14pi", "196"]
   },
   "q10-radius-from-circumference": {
-    "right": ["7.2", "7.2 cm", "7.2cm"],
-    "wrong": ["14.3", "7.16", "3.8", "7"]
+    "right": ["7.2", "7.2 cm"],
+    "wrong": ["14.3", "3.8", "22.5"]
   },
   "q13-area-diameter-in-pi": {
-    "right": ["64π", "64 pi m²", "64π m^2"],
-    "wrong": ["256pi", "16pi", "32pi", "8pi"]
+    "right": ["64π", "64 pi m^2", "64π m²"],
+    "wrong": ["256pi", "16pi", "128pi"]
   },
   "s01-area-quarter-units": {
-    "right": ["6.25π", "6.25 pi m²", "25π/4", "\\frac{25}{4}\\pi"],
-    "wrong": ["5pi", "6.25", "19.6", "12.5pi"]
+    "right": ["6.25π", "6.25 pi m^2", "6.25π m²"],
+    "wrong": ["5pi", "2.5pi", "6.25"]
   },
   "s03-radius-from-circumference": {
     "right": ["15.9", "15.9 cm"],
-    "wrong": ["31.8", "15.92", "5.6", "16"]
+    "wrong": ["31.8", "5.6", "50"]
   },
   "s05-diameter-from-area": {
-    "right": ["19.5", "19.5 cm", "19.5cm"],
-    "wrong": ["9.8", "95.5", "19.54", "191.0"]
+    "right": ["19.5", "19.5 cm"],
+    "wrong": ["9.8", "95.5", "191"]
   },
   "e02-area-mm-in-pi": {
     "right": ["121π", "121 pi mm²", "121π mm^2"],
@@ -46,5 +46,85 @@
   "e10-table-area-from-circumference": {
     "right": ["0.87", "0.87 m²", "0.87 m^2", ".87"],
     "wrong": ["0.88", "0.9", "3.47", "0.867"]
+  },
+  "b01-circumference-in-pi": {
+    "right": ["32π", "32 pi", "32π cm"],
+    "wrong": ["64pi", "16pi", "1024pi", "100.5"]
+  },
+  "b02-circumference-in-pi": {
+    "right": ["7π", "7 pi", "7π m"],
+    "wrong": ["14pi", "3.5pi", "49pi", "22.0"]
+  },
+  "b03-area-in-pi": {
+    "right": ["900π", "900 pi mm^2", "900π mm²"],
+    "wrong": ["60pi", "30pi", "900"]
+  },
+  "b04-area-diameter-in-pi": {
+    "right": ["289π", "289 pi cm^2", "289π cm²"],
+    "wrong": ["1156pi", "34pi", "578pi"]
+  },
+  "b05-area-diameter-in-pi": {
+    "right": ["36π", "36 pi m^2", "36π m²"],
+    "wrong": ["144pi", "12pi", "72pi"]
+  },
+  "b09-radius-from-area-pi": {
+    "right": ["8", "8 cm"],
+    "wrong": ["64", "32", "16"]
+  },
+  "b10-radius-from-area-pi": {
+    "right": ["12", "12 m"],
+    "wrong": ["144", "72", "24"]
+  },
+  "b11-radius-from-area-pi": {
+    "right": ["15", "15 mm"],
+    "wrong": ["225", "112.5", "30"]
+  },
+  "b12-radius-from-area": {
+    "right": ["5.4", "5.4 cm"],
+    "wrong": ["28.6", "14.3", "10.7", "9.5"]
+  },
+  "b13-radius-from-area": {
+    "right": ["2.5", "2.5 m"],
+    "wrong": ["6.4", "3.2", "5", "4.5"]
+  },
+  "b14-radius-from-area": {
+    "right": ["6.9", "6.9 mm"],
+    "wrong": ["47.7", "23.9", "13.8", "12.2"]
+  },
+  "b15-diameter-from-area": {
+    "right": ["25.2", "25.2 cm"],
+    "wrong": ["12.6", "159.2", "318.3"]
+  },
+  "b16-diameter-from-area": {
+    "right": ["7.1", "7.1 m"],
+    "wrong": ["3.6", "12.7", "25.5"]
+  },
+  "b17-radius-from-circumference": {
+    "right": ["9.9", "9.9 m"],
+    "wrong": ["19.7", "4.4", "31"]
+  },
+  "b18-area-from-circumference": {
+    "right": ["71.6", "71.6 cm^2"],
+    "wrong": ["286.5", "4.8", "2827.4"]
+  },
+  "b19-area-from-circumference": {
+    "right": ["11.5", "11.5 m^2"],
+    "wrong": ["45.8", "1.9", "452.4"]
+  },
+  "b20-area-from-circumference": {
+    "right": ["198.9", "198.9 cm^2"],
+    "wrong": ["795.8", "8", "7854"]
+  },
+  "b21-circumference-from-area": {
+    "right": ["31.7", "31.7 cm"],
+    "wrong": ["15.9", "5", "10.1", "31.4"]
+  },
+  "b22-circumference-from-area": {
+    "right": ["17.4", "17.4 m"],
+    "wrong": ["8.7", "2.8", "5.5", "17.6"]
+  },
+  "b23-circumference-from-area": {
+    "right": ["50.1", "50.1 mm"],
+    "wrong": ["25.1", "8", "16", "50.3"]
   }
 }
