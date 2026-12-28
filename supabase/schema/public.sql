@@ -3234,35 +3234,72 @@ $$;
 ALTER FUNCTION "public"."kid_section_progress"("p_kid" "uuid", "p_subject" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."subject_progress_of_kids"("p_kids" "uuid"[]) RETURNS TABLE("kid_id" "uuid", "subject_id" "uuid", "subject_slug" "text", "subject_title" "text", "subject_position" integer, "lessons_total" bigint, "lessons_completed" bigint, "completed_pct" numeric, "avg_best_exam_pct" numeric, "last_activity_at" timestamp with time zone)
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  -- The kids first, under the policy of profiles: what follows is asked for those only.
+  with kids as materialized (
+    select k.id from public.profiles k where k.id = any (p_kids) and k.role = 'kid'
+  ),
+  shown as materialized (
+    select su.id, su.slug, su.title, su.position
+    from public.subjects su
+    where su.published and exists (
+      select 1 from public.lessons l
+      join public.sections s on s.id = l.section_id
+      where s.subject_id = su.id and s.published and l.status = 'published'
+    )
+  ),
+  counted as materialized (
+    select v.kid_id, v.subject_id,
+      count(v.lesson_id) as lessons_total,
+      count(v.completed_at) as lessons_completed,
+      max(v.last_activity_at) as last_activity_at
+    from public.lesson_progress_of_kids(array(select k.id from kids k)) v
+    where v.completable
+    group by v.kid_id, v.subject_id
+  ),
+  grades as materialized (
+    select g.kid_id, su.id as subject_id, g.grade_pct
+    from shown su
+    cross join lateral public.chapter_grades(array(select k.id from kids k), su.id) g
+  )
+  select k.id, su.id, su.slug, su.title, su.position,
+    coalesce(c.lessons_total, 0),
+    coalesce(c.lessons_completed, 0),
+    case when coalesce(c.lessons_total, 0) = 0 then 0::numeric
+         else round(100.0 * c.lessons_completed / c.lessons_total, 2) end,
+    g.grade_pct,
+    c.last_activity_at
+  from kids k
+  cross join shown su
+  left join counted c on c.kid_id = k.id and c.subject_id = su.id
+  left join grades g on g.kid_id = k.id and g.subject_id = su.id
+$$;
+
+
+ALTER FUNCTION "public"."subject_progress_of_kids"("p_kids" "uuid"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."subject_progress_of_kids"("p_kids" "uuid"[]) IS 'The rows of v_subject_progress for these kids, read as one set: the one rule behind that view. RLS of the caller applies; an id the caller may not see gives no row (13-P1).';
+
+
+
 CREATE OR REPLACE VIEW "public"."v_subject_progress" WITH ("security_invoker"='true') AS
  SELECT "k"."id" AS "kid_id",
-    "su"."id" AS "subject_id",
-    "su"."slug" AS "subject_slug",
-    "su"."title" AS "subject_title",
-    "su"."position" AS "subject_position",
-    COALESCE("lp"."lessons_total", (0)::bigint) AS "lessons_total",
-    COALESCE("lp"."lessons_completed", (0)::bigint) AS "lessons_completed",
-        CASE
-            WHEN (COALESCE("lp"."lessons_total", (0)::bigint) = 0) THEN (0)::numeric
-            ELSE "round"(((100.0 * ("lp"."lessons_completed")::numeric) / ("lp"."lessons_total")::numeric), 2)
-        END AS "completed_pct",
-    ( SELECT "g"."grade_pct"
-           FROM "public"."chapter_grades"(ARRAY["k"."id"], "su"."id") "g"("kid_id", "grade_pct")) AS "avg_best_exam_pct",
-    "lp"."last_activity_at"
-   FROM (("public"."profiles" "k"
-     CROSS JOIN "public"."subjects" "su")
-     LEFT JOIN ( SELECT "v"."kid_id",
-            "v"."subject_id",
-            "count"("v"."lesson_id") AS "lessons_total",
-            "count"("v"."completed_at") AS "lessons_completed",
-            "max"("v"."last_activity_at") AS "last_activity_at"
-           FROM "public"."v_lesson_progress" "v"
-          WHERE "v"."completable"
-          GROUP BY "v"."kid_id", "v"."subject_id") "lp" ON ((("lp"."kid_id" = "k"."id") AND ("lp"."subject_id" = "su"."id"))))
-  WHERE (("k"."role" = 'kid'::"public"."app_role") AND "su"."published" AND (EXISTS ( SELECT 1
-           FROM ("public"."lessons" "l"
-             JOIN "public"."sections" "s" ON (("s"."id" = "l"."section_id")))
-          WHERE (("s"."subject_id" = "su"."id") AND "s"."published" AND ("l"."status" = 'published'::"public"."lesson_status")))));
+    "s"."subject_id",
+    "s"."subject_slug",
+    "s"."subject_title",
+    "s"."subject_position",
+    "s"."lessons_total",
+    "s"."lessons_completed",
+    "s"."completed_pct",
+    "s"."avg_best_exam_pct",
+    "s"."last_activity_at"
+   FROM ("public"."profiles" "k"
+     CROSS JOIN LATERAL "public"."subject_progress_of_kids"(ARRAY["k"."id"]) "s"("kid_id", "subject_id", "subject_slug", "subject_title", "subject_position", "lessons_total", "lessons_completed", "completed_pct", "avg_best_exam_pct", "last_activity_at"))
+  WHERE ("k"."role" = 'kid'::"public"."app_role");
 
 
 ALTER VIEW "public"."v_subject_progress" OWNER TO "postgres";
@@ -10058,6 +10095,12 @@ GRANT SELECT ON TABLE "public"."v_section_progress" TO "authenticated";
 REVOKE ALL ON FUNCTION "public"."kid_section_progress"("p_kid" "uuid", "p_subject" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."kid_section_progress"("p_kid" "uuid", "p_subject" "uuid") TO "service_role";
 GRANT ALL ON FUNCTION "public"."kid_section_progress"("p_kid" "uuid", "p_subject" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."subject_progress_of_kids"("p_kids" "uuid"[]) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."subject_progress_of_kids"("p_kids" "uuid"[]) TO "authenticated";
+GRANT ALL ON FUNCTION "public"."subject_progress_of_kids"("p_kids" "uuid"[]) TO "service_role";
 
 
 

@@ -16,6 +16,8 @@ const LAILA = mockId(2);
 const STRANGER = mockId(3);
 
 const server: FakeServer = { tables: {}, rpcs: {}, maxRows: 1000, requests: [] };
+/** The children each call of subject_progress_of_kids named. */
+let askedKids: string[][];
 let parent: { id: string; role: 'parent' } | null;
 vi.mock('@/lib/supabase/server', () => ({
   createSupabaseServerClient: async () => fakePostgrest(server),
@@ -43,6 +45,7 @@ beforeEach(() => {
   parent = { id: PARENT, role: 'parent' };
   weeklyEmailOn = true;
   server.requests = [];
+  askedKids = [];
   // As if row-level security failed: another family's rows are here for the taking.
   server.tables = {
     profiles: [
@@ -52,15 +55,19 @@ beforeEach(() => {
       kid(mockId(4), PARENT, { deactivated_at: '2026-12-10T00:00:00Z' }),
     ],
     subjects: [{ id: mockId(10), school_year: 9 }],
-    v_subject_progress: [
-      mockSubject(),
-      mockSubject({ subject_id: mockId(11), subject_position: 2, lessons_total: 0 }),
-      mockSubject({ kid_id: STRANGER }),
-    ],
     v_lesson_progress: [mockLesson(), mockLesson({ kid_id: STRANGER, lesson_id: mockId(39) })],
     v_attempt_history: [mockAttempt(), mockAttempt({ kid_id: STRANGER, attempt_id: mockId(59) })],
   };
+  const subjectRows = [
+    mockSubject(),
+    mockSubject({ subject_id: mockId(11), subject_position: 2, lessons_total: 0 }),
+    mockSubject({ kid_id: STRANGER }),
+  ];
   server.rpcs = {
+    subject_progress_of_kids: ({ p_kids }) => {
+      askedKids.push(p_kids as string[]);
+      return subjectRows.filter((row) => (p_kids as string[]).includes(row.kid_id));
+    },
     kid_section_progress: ({ p_kid }) => (p_kid === OMAR ? [mockSection()] : []),
     kid_lesson_placements: () => [],
     kid_consent: ({ p_kid }) =>
@@ -86,6 +93,13 @@ describe('listChildren', () => {
     ]);
     expect(children[0]?.subjects.map((s) => s.school_year)).toEqual([9]);
     expect(children[1]?.subjects).toEqual([]);
+  });
+
+  it('reads the subjects of all the children in one call that names them, never the view by list', async () => {
+    await listChildren();
+    expect(askedKids).toEqual([[OMAR, LAILA]]);
+    // 13-P1: with a list of kids that view costs more with every profile of the service.
+    expect(server.requests.map((r) => r.target)).not.toContain('v_subject_progress');
   });
 
   it('asks nothing more for a parent without children', async () => {

@@ -87,6 +87,17 @@ begin
   );
 end;
 $$;
+-- v_subject_progress reads the tries inside subject_progress_of_kids(), which explain does not open
+-- (28 December, 13-P1), so for the subjects the table's own counter says how many tries were read.
+create function pg_temp.attempt_rows_read(p_query text) returns bigint language plpgsql as $$
+declare
+  v_before bigint;
+begin
+  select seq_tup_read + coalesce(idx_tup_fetch, 0) into v_before from pg_stat_xact_all_tables where relid = 'public.attempts'::regclass;
+  execute 'select count(q::text) from (' || p_query || ') q';
+  return (select seq_tup_read + coalesce(idx_tup_fetch, 0) from pg_stat_xact_all_tables where relid = 'public.attempts'::regclass) - v_before;
+end;
+$$;
 create temp table measured (label text primary key, rows_in bigint, rows_out bigint);
 grant all on measured to authenticated;
 
@@ -96,7 +107,7 @@ insert into measured values
   ('units', pg_temp.aggregated_attempt_rows(format(
     'select * from public.v_section_progress where kid_id = %L', tests.uid('kid1'))),
    (select count(*) from public.kid_section_progress(tests.uid('kid1')))),
-  ('subjects', pg_temp.aggregated_attempt_rows(format(
+  ('subjects', pg_temp.attempt_rows_read(format(
     'select * from public.v_subject_progress where kid_id = %L', tests.uid('kid1'))),
    (select count(*) from public.kid_subject_progress(tests.uid('kid1')))),
   ('lessons', pg_temp.aggregated_attempt_rows(format(
@@ -105,7 +116,7 @@ insert into measured values
 reset statement_timeout;
 select tests.clear_authentication();
 
-select diag(string_agg(label || ': ' || rows_in || ' rows into aggregates over attempts, ' || rows_out || ' rows', '; '))
+select diag(string_agg(label || ': ' || rows_in || ' tries read, ' || rows_out || ' rows', '; '))
 from measured;
 
 select is(

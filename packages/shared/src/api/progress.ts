@@ -10,6 +10,7 @@ export const PROGRESS_RPC = {
   kidLessons: 'kid_lesson_progress',
   kidSections: 'kid_section_progress',
   kidSubjects: 'kid_subject_progress',
+  kidsSubjects: 'subject_progress_of_kids',
   kidAttempts: 'kid_attempt_history',
   kidsSummary: 'kids_progress_summary',
   classLessons: 'class_lesson_progress',
@@ -112,7 +113,7 @@ export const sectionProgressRow = z.object({
   book: z.string().nullable().optional(),
 });
 
-/** kid_subject_progress: one row per published subject. */
+/** kid_subject_progress, and per kid subject_progress_of_kids: one row per published subject. */
 export const subjectProgressRow = z.object({
   kid_id: z.uuid(),
   subject_id: z.uuid(),

@@ -126,7 +126,11 @@ $$;
 select tests.authenticate_kid(tests.uid('kid1'));
 create temp table plans as
 select v.name, pg_temp.plan_of(format('select * from public.%I where kid_id = %L', v.name, tests.uid('kid1'))) as plan
-from unnest(array['v_section_progress', 'v_subject_progress', 'v_unit_test_progress']) as v(name);
+from unnest(array['v_section_progress', 'v_subject_progress', 'v_unit_test_progress']) as v(name)
+-- A plan does not open a function: v_subject_progress is these two, so their text is searched too.
+union all
+select p.proname, p.prosrc from pg_proc p
+where p.oid in ('public.subject_progress_of_kids(uuid[])'::regprocedure, 'public.lesson_progress_of_kids(uuid[], uuid)'::regprocedure);
 select tests.clear_authentication();
 
 select is(

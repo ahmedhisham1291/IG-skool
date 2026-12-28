@@ -819,13 +819,6 @@ export type Database = {
             foreignKeyName: 'classes_subject_id_fkey';
             columns: ['subject_id'];
             isOneToOne: false;
-            referencedRelation: 'v_subject_progress';
-            referencedColumns: ['subject_id'];
-          },
-          {
-            foreignKeyName: 'classes_subject_id_fkey';
-            columns: ['subject_id'];
-            isOneToOne: false;
             referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['subject_id'];
           },
@@ -1430,13 +1423,6 @@ export type Database = {
             columns: ['subject_id'];
             isOneToOne: false;
             referencedRelation: 'v_lesson_progress';
-            referencedColumns: ['subject_id'];
-          },
-          {
-            foreignKeyName: 'entitlements_subject_id_fkey';
-            columns: ['subject_id'];
-            isOneToOne: false;
-            referencedRelation: 'v_subject_progress';
             referencedColumns: ['subject_id'];
           },
           {
@@ -2793,13 +2779,6 @@ export type Database = {
             foreignKeyName: 'sections_subject_id_fkey';
             columns: ['subject_id'];
             isOneToOne: false;
-            referencedRelation: 'v_subject_progress';
-            referencedColumns: ['subject_id'];
-          },
-          {
-            foreignKeyName: 'sections_subject_id_fkey';
-            columns: ['subject_id'];
-            isOneToOne: false;
             referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['subject_id'];
           },
@@ -3353,13 +3332,6 @@ export type Database = {
             foreignKeyName: 'sections_subject_id_fkey';
             columns: ['subject_id'];
             isOneToOne: false;
-            referencedRelation: 'v_subject_progress';
-            referencedColumns: ['subject_id'];
-          },
-          {
-            foreignKeyName: 'sections_subject_id_fkey';
-            columns: ['subject_id'];
-            isOneToOne: false;
             referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['subject_id'];
           },
@@ -3493,13 +3465,6 @@ export type Database = {
             foreignKeyName: 'sections_subject_id_fkey';
             columns: ['subject_id'];
             isOneToOne: false;
-            referencedRelation: 'v_subject_progress';
-            referencedColumns: ['subject_id'];
-          },
-          {
-            foreignKeyName: 'sections_subject_id_fkey';
-            columns: ['subject_id'];
-            isOneToOne: false;
             referencedRelation: 'v_unit_test_progress';
             referencedColumns: ['subject_id'];
           },
@@ -3513,10 +3478,10 @@ export type Database = {
           last_activity_at: string | null;
           lessons_completed: number | null;
           lessons_total: number | null;
-          subject_id: string;
-          subject_position: number;
-          subject_slug: string;
-          subject_title: string;
+          subject_id: string | null;
+          subject_position: number | null;
+          subject_slug: string | null;
+          subject_title: string | null;
         };
         ComputedFields: never;
         Relationships: [];
@@ -3954,10 +3919,10 @@ export type Database = {
           last_activity_at: string | null;
           lessons_completed: number | null;
           lessons_total: number | null;
-          subject_id: string;
-          subject_position: number;
-          subject_slug: string;
-          subject_title: string;
+          subject_id: string | null;
+          subject_position: number | null;
+          subject_slug: string | null;
+          subject_title: string | null;
         }[];
         SetofOptions: {
           from: '*';
@@ -4319,6 +4284,21 @@ export type Database = {
       storage_cleanup_failed: { Args: { p_buckets: string[]; p_paths: string[] }; Returns: number };
       storage_path_in_use: { Args: { p_bucket: string; p_path: string }; Returns: boolean };
       strong_session: { Args: Record<PropertyKey, never>; Returns: boolean };
+      subject_progress_of_kids: {
+        Args: { p_kids: string[] };
+        Returns: {
+          avg_best_exam_pct: number;
+          completed_pct: number;
+          kid_id: string;
+          last_activity_at: string;
+          lessons_completed: number;
+          lessons_total: number;
+          subject_id: string;
+          subject_position: number;
+          subject_slug: string;
+          subject_title: string;
+        }[];
+      };
       sync_lesson_pack: {
         Args: { p_lesson_id: string; p_pack: Json; p_refs: Json };
         Returns: Json;

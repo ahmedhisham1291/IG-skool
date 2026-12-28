@@ -170,3 +170,30 @@ made `class_lesson_progress()` 25% slower (it paid the policies of `assessments`
 lesson) and pushed `weekly_kid_summary()` over the JIT threshold (55 ms); the form above has neither.
 Still per row: the content policies, and the computed field `lessons.completable` (PostgREST calls
 it once per row; about 1 ms each as a kid). The admin's summary over every kid still needs paging.
+
+## Addendum, 28 December 2026: the subjects of a parent's kids as one set (13-P1)
+
+The website's parent pages read `v_subject_progress` with `kid_id in (...)`. PostgreSQL pushes `=`
+into the view's grouped lessons, not a list, so the planner scanned `profiles` once per live lesson,
+and the view asked `chapter_grades()` once per kid and subject. Migration
+`20261228080000_subject_progress_of_kids.sql` moves the view's rule, unchanged, into
+`subject_progress_of_kids(p_kids)` (security invoker): the kids first, under the policy of
+`profiles`, then their lessons through `lesson_progress_of_kids()` and their grades once per subject.
+The view reads the function for one kid at a time, so the rule is still written once and
+`kid_subject_progress()` is as it was. The website calls the function, once for all the kids.
+
+Reading per kid (a loop over `kid_subject_progress()`, or one call per kid) was tried first and not
+taken: it does not grow with `profiles`, but it pays for the live lessons again for every kid, and at
+today's size it was slower than the read it would have replaced for two kids or more. Local
+PostgreSQL 16, medians in ms, a parent's strong session:
+
+| Kids | 282 live lessons, 3,015 profiles: before | per kid | as a set | 43 live lessons, 33 profiles: before | per kid | as a set |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 184 | 65 | 65 | 42 | 42 | 42 |
+| 2 | 226 | 128 | 76 | 67 | 83 | 44 |
+| 5 | 360 | 338 | 101 | 139 | 214 | 54 |
+| 10 | 546 | 734 | 136 | 291 | 492 | 61 |
+
+pgTAP 360 compares the rows with the old view's for every kind of caller, and counts the rows of
+`profiles` one read goes through, with about 1,600 profiles and 120 live lessons: 199,223 before,
+366 after. Read several kids through the function, not through the view: the view runs it per kid.
