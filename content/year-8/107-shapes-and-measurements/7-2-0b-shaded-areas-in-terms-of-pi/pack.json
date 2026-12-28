@@ -4,7 +4,1746 @@
   "lesson": {
     "title": "Shaded areas in terms of π",
     "summary": "Write a shaded area in terms of π, factorise it, and find a rule with r.",
-    "coming_soon": true
+    "notes_md": "## Remember\n\nLeave $\\pi$ in the answer, then **factorise**: take out the number that goes into both parts.\n\n## Key points\n\n- Circle in a square: the side is the **diameter**, $2r$.\n- Its shaded area is ${4r^2 - \\pi r^2 = r^2(4 - \\pi)}$.\n- Triangle in a semicircle: base $2r$, height $r$.\n- Its shaded area is ${\\frac{1}{2}\\pi r^2 - r^2 = \\frac{1}{2}r^2(\\pi - 2)}$.\n- Try some sizes, see the pattern, then write it with $r$.\n\n## Example\n\nCircle in a square, ${r = 7}$: ${14^2 - \\pi \\times 7^2 = 196 - 49\\pi}$\n\n${= 49(4 - \\pi)}$, because ${49 \\times 4 = 196}$.\n\n## Watch out\n\nThe side of the square is $14$, not $7$. An area is never less than zero.\n",
+    "mistakes": [
+      {
+        "wrong_md": "Circle of radius $7$ in a square: ${7^2 - 49\\pi}$.",
+        "why_md": "The side of the square is the diameter. This is less than zero.",
+        "right_md": "${14^2 - 49\\pi = 196 - 49\\pi}$"
+      },
+      {
+        "wrong_md": "${196 - 49\\pi = 49(196 - \\pi)}$",
+        "why_md": "Only one part was divided by $49$.",
+        "right_md": "${196 - 49\\pi = 49(4 - \\pi)}$"
+      },
+      {
+        "wrong_md": "Semicircle and triangle, ${r = 4}$: ${16\\pi - 16}$.",
+        "why_md": "${16\\pi}$ is the whole circle.",
+        "right_md": "${8\\pi - 16 = 8(\\pi - 2)}$"
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "g01-side",
+      "type": "numeric",
+      "stem_md": "A circle fits exactly inside a square. Work out the length of a side of the square, in cm.",
+      "answer_key": {
+        "value": 28,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "The side of the square is as long as the diameter of the circle: $2 \\times 14 = 28$ cm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "shaded area", "diameter"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 28,
+            "height": 28,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [14, 14],
+            "radius": 14,
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*14 = 28"
+      }
+    },
+    {
+      "ref": "g02-side",
+      "type": "numeric",
+      "stem_md": "A circle fits exactly inside a square. Work out the length of a side of the square, in mm.",
+      "answer_key": {
+        "value": 48,
+        "units": ["mm", "millimetres", "millimeters"]
+      },
+      "solution_md": "The side of the square is as long as the diameter of the circle: $2 \\times 24 = 48$ mm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "shaded area", "diameter"],
+      "figure": {
+        "kind": "shape",
+        "unit": "mm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 48,
+            "height": 48,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [24, 24],
+            "radius": 24,
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*24 = 48"
+      }
+    },
+    {
+      "ref": "g03-side",
+      "type": "numeric",
+      "stem_md": "A circle fits exactly inside a square. Work out the length of a side of the square, in m.",
+      "answer_key": {
+        "value": 9,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "The side of the square is as long as the diameter of the circle: $2 \\times 4.5 = 9$ m.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "shaded area", "diameter"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 9,
+            "height": 9,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [4.5, 4.5],
+            "radius": 4.5,
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*4.5 = 9"
+      }
+    },
+    {
+      "ref": "g04-tile-expression",
+      "type": "mcq",
+      "stem_md": "A circle fits exactly inside a square. Which expression gives the shaded area, in cm$^2$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$144 - 144\\pi$"
+        },
+        {
+          "id": "b",
+          "text_md": "$576 - 144\\pi$"
+        },
+        {
+          "id": "c",
+          "text_md": "$576 + 144\\pi$"
+        },
+        {
+          "id": "d",
+          "text_md": "$576 - 24\\pi$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The side of the square is $2 \\times 12 = 24$ cm, so the square is $24 \\times 24 = 576$. The circle is $\\pi \\times 12^2 = 144\\pi$. Shaded: **$576 - 144\\pi$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "shaded area", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 24,
+            "height": 24,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [12, 12],
+            "radius": 12,
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "24^2 - pi*12^2"
+      }
+    },
+    {
+      "ref": "g05-tile-expression",
+      "type": "mcq",
+      "stem_md": "A circle fits exactly inside a square. Which expression gives the shaded area, in cm$^2$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$900 - 225\\pi$"
+        },
+        {
+          "id": "b",
+          "text_md": "$900 - 30\\pi$"
+        },
+        {
+          "id": "c",
+          "text_md": "$225 - 225\\pi$"
+        },
+        {
+          "id": "d",
+          "text_md": "$900 + 225\\pi$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The side of the square is $2 \\times 15 = 30$ cm, so the square is $30 \\times 30 = 900$. The circle is $\\pi \\times 15^2 = 225\\pi$. Shaded: **$900 - 225\\pi$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "shaded area", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 30,
+            "height": 30,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [15, 15],
+            "radius": 15,
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "30^2 - pi*15^2"
+      }
+    },
+    {
+      "ref": "g06-tile-expression",
+      "type": "mcq",
+      "stem_md": "A circle fits exactly inside a square. Which expression gives the shaded area, in mm$^2$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$484 - 22\\pi$"
+        },
+        {
+          "id": "b",
+          "text_md": "$484 + 121\\pi$"
+        },
+        {
+          "id": "c",
+          "text_md": "$121 - 121\\pi$"
+        },
+        {
+          "id": "d",
+          "text_md": "$484 - 121\\pi$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The side of the square is $2 \\times 11 = 22$ mm, so the square is $22 \\times 22 = 484$. The circle is $\\pi \\times 11^2 = 121\\pi$. Shaded: **$484 - 121\\pi$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "shaded area", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "mm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 22,
+            "height": 22,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [11, 11],
+            "radius": 11,
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "22^2 - pi*11^2"
+      }
+    },
+    {
+      "ref": "g07-factorise",
+      "type": "numeric",
+      "stem_md": "$144 - 36\\pi$ can be written as $k(4 - \\pi)$. What is the value of $k$?",
+      "answer_key": {
+        "value": 36
+      },
+      "solution_md": "$36$ goes into both parts: $36 \\times 4 = 144$ and $36 \\times \\pi = 36\\pi$. So $144 - 36\\pi = 36(4 - \\pi)$, and $k = 36$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "factorise", "in terms of pi"]
+    },
+    {
+      "ref": "g08-factorise",
+      "type": "numeric",
+      "stem_md": "$676 - 169\\pi$ can be written as $k(4 - \\pi)$. What is the value of $k$?",
+      "answer_key": {
+        "value": 169
+      },
+      "solution_md": "$169$ goes into both parts: $169 \\times 4 = 676$ and $169 \\times \\pi = 169\\pi$. So $676 - 169\\pi = 169(4 - \\pi)$, and $k = 169$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "factorise", "in terms of pi"]
+    },
+    {
+      "ref": "g09-factorise",
+      "type": "numeric",
+      "stem_md": "$40 - 10\\pi$ can be written as $k(4 - \\pi)$. What is the value of $k$?",
+      "answer_key": {
+        "value": 10
+      },
+      "solution_md": "$10$ goes into both parts: $10 \\times 4 = 40$ and $10 \\times \\pi = 10\\pi$. So $40 - 10\\pi = 10(4 - \\pi)$, and $k = 10$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "factorise", "in terms of pi"]
+    },
+    {
+      "ref": "g10-tile-factorised",
+      "type": "numeric",
+      "stem_md": "A circle fits exactly inside a square. The shaded area is $k(4 - \\pi)$ cm$^2$. Work out $k$.",
+      "answer_key": {
+        "value": 144
+      },
+      "solution_md": "Square: $(24)^2 = 576$. Circle: $144\\pi$. Shaded: $576 - 144\\pi = 144(4 - \\pi)$, so $k = 144$. It is the radius squared.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "shaded area", "in terms of pi", "factorise"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 24,
+            "height": 24,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [12, 12],
+            "radius": 12,
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "12^2 = 144"
+      }
+    },
+    {
+      "ref": "g11-tile-factorised",
+      "type": "numeric",
+      "stem_md": "A circle fits exactly inside a square. The shaded area is $k(4 - \\pi)$ cm$^2$. Work out $k$.",
+      "answer_key": {
+        "value": 256
+      },
+      "solution_md": "Square: $(32)^2 = 1024$. Circle: $256\\pi$. Shaded: $1024 - 256\\pi = 256(4 - \\pi)$, so $k = 256$. It is the radius squared.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "shaded area", "in terms of pi", "factorise"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 32,
+            "height": 32,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [16, 16],
+            "radius": 16,
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "16^2 = 256"
+      }
+    },
+    {
+      "ref": "g12-tile-factorised",
+      "type": "numeric",
+      "stem_md": "A circle fits exactly inside a square. The shaded area is $k(4 - \\pi)$ mm$^2$. Work out $k$.",
+      "answer_key": {
+        "value": 625
+      },
+      "solution_md": "Square: $(50)^2 = 2500$. Circle: $625\\pi$. Shaded: $2500 - 625\\pi = 625(4 - \\pi)$, so $k = 625$. It is the radius squared.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "shaded area", "in terms of pi", "factorise"],
+      "figure": {
+        "kind": "shape",
+        "unit": "mm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 50,
+            "height": 50,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [25, 25],
+            "radius": 25,
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "25^2 = 625"
+      }
+    },
+    {
+      "ref": "g13-general-tile",
+      "type": "mcq",
+      "stem_md": "A circle fits exactly inside a square. The radius of the circle is $r$. Which expression gives the shaded area?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$r(4 - \\pi)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$r^2(4 - \\pi)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$4(r^2 - \\pi)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$r^2(1 - \\pi)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The side is $2r$, so the square is $2r \\times 2r = 4r^2$. The circle is $\\pi r^2$. Shaded: $4r^2 - \\pi r^2 = r^2(4 - \\pi)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "shaded area", "in terms of pi", "algebra"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 10,
+            "height": 10,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [5, 5],
+            "radius": 5,
+            "fill": "cut"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4r^2 - pi r^2"
+      }
+    },
+    {
+      "ref": "g14-general-gate",
+      "type": "mcq",
+      "stem_md": "A triangle is cut out of a semicircle. Its base is the diameter and its height is the radius. The radius is $r$. Which expression gives the shaded area?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$r^2(\\pi - 1)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{1}{2}r(\\pi - 2)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2r^2(\\pi - 1)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{1}{2}r^2(\\pi - 2)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The semicircle is $\\frac{1}{2}\\pi r^2$. The triangle is $\\frac{1}{2} \\times 2r \\times r = r^2$. Shaded: $\\frac{1}{2}\\pi r^2 - r^2 = \\frac{1}{2}r^2(\\pi - 2)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "shaded area", "in terms of pi", "algebra"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 5,
+            "fill": "shaded"
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-5, 0],
+              [5, 0],
+              [0, 5]
+            ],
+            "fill": "cut"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi r^2/2 - r^2"
+      }
+    },
+    {
+      "ref": "g15-general-square",
+      "type": "mcq",
+      "stem_md": "A circle fits exactly inside a square. The radius of the circle is $r$. Which expression gives the area of the square?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4r^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2r^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$r^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4r$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The side of the square is the diameter, $2r$. Its area is $2r \\times 2r = 4r^2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "shaded area", "in terms of pi", "algebra"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 10,
+            "height": 10,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [5, 5],
+            "radius": 5,
+            "fill": "cut"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(2r)^2 = 4r^2"
+      }
+    },
+    {
+      "ref": "g16-tile-area",
+      "type": "numeric",
+      "stem_md": "A circle fits exactly inside a square. Work out the shaded area. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 248.1,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "The rule is $r^2(4 - \\pi)$. $17^2 = 289$, and $289 \\times (4 - \\pi) = 248.079...$, so $248.1$ cm$^2$. It is the same as $1156 - 289\\pi$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "shaded area", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 34,
+            "height": 34,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [17, 17],
+            "radius": 17,
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "shaded_area"
+      }
+    },
+    {
+      "ref": "g17-tile-area",
+      "type": "numeric",
+      "stem_md": "A circle fits exactly inside a square. Work out the shaded area. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 494.4,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "The rule is $r^2(4 - \\pi)$. $24^2 = 576$, and $576 \\times (4 - \\pi) = 494.442...$, so $494.4$ cm$^2$. It is the same as $2304 - 576\\pi$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "shaded area", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 48,
+            "height": 48,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [24, 24],
+            "radius": 24,
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "shaded_area"
+      }
+    },
+    {
+      "ref": "g18-tile-area",
+      "type": "numeric",
+      "stem_md": "A circle fits exactly inside a square. Work out the shaded area. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 10.5,
+        "decimal_places": 1,
+        "units": ["m^2", "m2", "square metres", "square meters", "sq m"]
+      },
+      "solution_md": "The rule is $r^2(4 - \\pi)$. $3.5^2 = 12.25$, and $12.25 \\times (4 - \\pi) = 10.515...$, so $10.5$ m$^2$. It is the same as $49 - 12.25\\pi$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "shaded area", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 7,
+            "height": 7,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [3.5, 3.5],
+            "radius": 3.5,
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "shaded_area"
+      }
+    },
+    {
+      "ref": "g19-gate-expression",
+      "type": "mcq",
+      "stem_md": "A triangle is cut out of a semicircle. Its base is the diameter and its height is the radius. Which expression gives the shaded area, in cm$^2$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$256\\pi - 256$"
+        },
+        {
+          "id": "b",
+          "text_md": "$256 - 128\\pi$"
+        },
+        {
+          "id": "c",
+          "text_md": "$128\\pi - 256$"
+        },
+        {
+          "id": "d",
+          "text_md": "$128\\pi - 512$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Semicircle: $\\frac{1}{2} \\times \\pi \\times 16^2 = 128\\pi$. Triangle: $\\frac{1}{2} \\times 32 \\times 16 = 256$. Shaded: **$128\\pi - 256$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "shaded area", "in terms of pi", "semicircle", "triangle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 16,
+            "fill": "shaded"
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-16, 0],
+              [16, 0],
+              [0, 16]
+            ],
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*16^2/2 - 32*16/2"
+      }
+    },
+    {
+      "ref": "g20-gate-expression",
+      "type": "mcq",
+      "stem_md": "A triangle is cut out of a semicircle. Its base is the diameter and its height is the radius. Which expression gives the shaded area, in cm$^2$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$242\\pi - 968$"
+        },
+        {
+          "id": "b",
+          "text_md": "$242\\pi - 484$"
+        },
+        {
+          "id": "c",
+          "text_md": "$484\\pi - 484$"
+        },
+        {
+          "id": "d",
+          "text_md": "$484 - 242\\pi$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Semicircle: $\\frac{1}{2} \\times \\pi \\times 22^2 = 242\\pi$. Triangle: $\\frac{1}{2} \\times 44 \\times 22 = 484$. Shaded: **$242\\pi - 484$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "shaded area", "in terms of pi", "semicircle", "triangle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 22,
+            "fill": "shaded"
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-22, 0],
+              [22, 0],
+              [0, 22]
+            ],
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*22^2/2 - 44*22/2"
+      }
+    },
+    {
+      "ref": "g21-gate-expression",
+      "type": "mcq",
+      "stem_md": "A triangle is cut out of a semicircle. Its base is the diameter and its height is the radius. Which expression gives the shaded area, in mm$^2$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$450\\pi - 900$"
+        },
+        {
+          "id": "b",
+          "text_md": "$450\\pi - 1800$"
+        },
+        {
+          "id": "c",
+          "text_md": "$900 - 450\\pi$"
+        },
+        {
+          "id": "d",
+          "text_md": "$900\\pi - 900$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Semicircle: $\\frac{1}{2} \\times \\pi \\times 30^2 = 450\\pi$. Triangle: $\\frac{1}{2} \\times 60 \\times 30 = 900$. Shaded: **$450\\pi - 900$**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "shaded area", "in terms of pi", "semicircle", "triangle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "mm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 30,
+            "fill": "shaded"
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-30, 0],
+              [30, 0],
+              [0, 30]
+            ],
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*30^2/2 - 60*30/2"
+      }
+    },
+    {
+      "ref": "g22-gate-factorised",
+      "type": "numeric",
+      "stem_md": "A triangle is cut out of a semicircle. Its base is the diameter and its height is the radius. The shaded area is $k(\\pi - 2)$ cm$^2$. Work out $k$.",
+      "answer_key": {
+        "value": 128
+      },
+      "solution_md": "Semicircle: $128\\pi$. Triangle: $\\frac{1}{2} \\times 32 \\times 16 = 256$. Shaded: $128\\pi - 256 = 128(\\pi - 2)$, because $128 \\times 2 = 256$. So $k = 128$, half of the radius squared.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "shaded area", "in terms of pi", "factorise", "semicircle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 16,
+            "fill": "shaded"
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-16, 0],
+              [16, 0],
+              [0, 16]
+            ],
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "16^2/2 = 128"
+      }
+    },
+    {
+      "ref": "g23-gate-factorised",
+      "type": "numeric",
+      "stem_md": "A triangle is cut out of a semicircle. Its base is the diameter and its height is the radius. The shaded area is $k(\\pi - 2)$ cm$^2$. Work out $k$.",
+      "answer_key": {
+        "value": 338
+      },
+      "solution_md": "Semicircle: $338\\pi$. Triangle: $\\frac{1}{2} \\times 52 \\times 26 = 676$. Shaded: $338\\pi - 676 = 338(\\pi - 2)$, because $338 \\times 2 = 676$. So $k = 338$, half of the radius squared.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "shaded area", "in terms of pi", "factorise", "semicircle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 26,
+            "fill": "shaded"
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-26, 0],
+              [26, 0],
+              [0, 26]
+            ],
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "26^2/2 = 338"
+      }
+    },
+    {
+      "ref": "g24-gate-factorised",
+      "type": "numeric",
+      "stem_md": "A triangle is cut out of a semicircle. Its base is the diameter and its height is the radius. The shaded area is $k(\\pi - 2)$ mm$^2$. Work out $k$.",
+      "answer_key": {
+        "value": 800
+      },
+      "solution_md": "Semicircle: $800\\pi$. Triangle: $\\frac{1}{2} \\times 80 \\times 40 = 1600$. Shaded: $800\\pi - 1600 = 800(\\pi - 2)$, because $800 \\times 2 = 1600$. So $k = 800$, half of the radius squared.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "shaded area", "in terms of pi", "factorise", "semicircle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "mm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 40,
+            "fill": "shaded"
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-40, 0],
+              [40, 0],
+              [0, 40]
+            ],
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "40^2/2 = 800"
+      }
+    },
+    {
+      "ref": "g25-gate-area",
+      "type": "numeric",
+      "stem_md": "A triangle is cut out of a semicircle. Its base is the diameter and its height is the radius. Work out the shaded area. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 14.3,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "Semicircle: $\\frac{1}{2} \\times \\pi \\times 5^2 = 39.269...$. Triangle: $\\frac{1}{2} \\times 10 \\times 5 = 25$. Shaded: $39.269... - 25 = 14.269...$, so $14.3$ cm$^2$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "shaded area", "in terms of pi", "semicircle", "triangle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 5,
+            "fill": "shaded"
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-5, 0],
+              [5, 0],
+              [0, 5]
+            ],
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "shaded_area"
+      }
+    },
+    {
+      "ref": "g26-gate-area",
+      "type": "numeric",
+      "stem_md": "A triangle is cut out of a semicircle. Its base is the diameter and its height is the radius. Work out the shaded area. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 228.3,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "Semicircle: $\\frac{1}{2} \\times \\pi \\times 20^2 = 628.318...$. Triangle: $\\frac{1}{2} \\times 40 \\times 20 = 400$. Shaded: $628.318... - 400 = 228.318...$, so $228.3$ cm$^2$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "shaded area", "in terms of pi", "semicircle", "triangle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 20,
+            "fill": "shaded"
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-20, 0],
+              [20, 0],
+              [0, 20]
+            ],
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "shaded_area"
+      }
+    },
+    {
+      "ref": "g27-gate-area",
+      "type": "numeric",
+      "stem_md": "A triangle is cut out of a semicircle. Its base is the diameter and its height is the radius. Work out the shaded area. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 46.2,
+        "decimal_places": 1,
+        "units": ["m^2", "m2", "square metres", "square meters", "sq m"]
+      },
+      "solution_md": "Semicircle: $\\frac{1}{2} \\times \\pi \\times 9^2 = 127.234...$. Triangle: $\\frac{1}{2} \\times 18 \\times 9 = 81$. Shaded: $127.234... - 81 = 46.234...$, so $46.2$ m$^2$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "shaded area", "in terms of pi", "semicircle", "triangle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 9,
+            "fill": "shaded"
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-9, 0],
+              [9, 0],
+              [0, 9]
+            ],
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "shaded_area"
+      }
+    },
+    {
+      "ref": "g28-pattern",
+      "type": "mcq",
+      "stem_md": "The gold area of a tile is $r^2(4 - \\pi)$. One tile has $r = 3$ cm. Another tile has $r = 6$ cm. How many times as much gold does it need?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2$ times"
+        },
+        {
+          "id": "b",
+          "text_md": "$4$ times"
+        },
+        {
+          "id": "c",
+          "text_md": "$6$ times"
+        },
+        {
+          "id": "d",
+          "text_md": "$8$ times"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The bracket stays the same, so compare the radius squared: $3^2 = 9$ and $6^2 = 36$. $36 \\div 9 = 4$, so **$4$ times** as much.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "shaded area", "in terms of pi", "pattern"]
+    },
+    {
+      "ref": "g29-pattern",
+      "type": "mcq",
+      "stem_md": "The gold area of a tile is $r^2(4 - \\pi)$. One tile has $r = 2$ cm. Another tile has $r = 6$ cm. How many times as much gold does it need?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$ times"
+        },
+        {
+          "id": "b",
+          "text_md": "$6$ times"
+        },
+        {
+          "id": "c",
+          "text_md": "$9$ times"
+        },
+        {
+          "id": "d",
+          "text_md": "$12$ times"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The bracket stays the same, so compare the radius squared: $2^2 = 4$ and $6^2 = 36$. $36 \\div 4 = 9$, so **$9$ times** as much.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "shaded area", "in terms of pi", "pattern"]
+    },
+    {
+      "ref": "g30-pattern",
+      "type": "mcq",
+      "stem_md": "The gold area of a tile is $r^2(4 - \\pi)$. One tile has $r = 1$ cm. Another tile has $r = 10$ cm. How many times as much gold does it need?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$10$ times"
+        },
+        {
+          "id": "b",
+          "text_md": "$20$ times"
+        },
+        {
+          "id": "c",
+          "text_md": "$40$ times"
+        },
+        {
+          "id": "d",
+          "text_md": "$100$ times"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The bracket stays the same, so compare the radius squared: $1^2 = 1$ and $10^2 = 100$. $100 \\div 1 = 100$, so **$100$ times** as much.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-3", "shaded area", "in terms of pi", "pattern"]
+    },
+    {
+      "ref": "g31-mistake-side",
+      "type": "mcq",
+      "stem_md": "A circle fits exactly inside a square. Mariam writes: shaded area $= 10^2 - 100\\pi$. What went wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The circle should be $20\\pi$."
+        },
+        {
+          "id": "b",
+          "text_md": "The side of the square is $20$ cm, not $10$ cm."
+        },
+        {
+          "id": "c",
+          "text_md": "She should add the two areas."
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing: the answer is right."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The side is the diameter, $20$ cm. The square is $400$ cm$^2$, so the shaded area is $400 - 100\\pi = 100(4 - \\pi)$. Her answer is less than zero, and an area cannot be.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "shaded area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 20,
+            "height": 20,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [10, 10],
+            "radius": 10,
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "20^2 - pi*10^2"
+      }
+    },
+    {
+      "ref": "g32-mistake-bracket",
+      "type": "mcq",
+      "stem_md": "A circle fits exactly inside a square. The shaded area is $324 - 81\\pi$. Tarek factorises it: $81(324 - \\pi)$. What went wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He should take out $\\pi$."
+        },
+        {
+          "id": "b",
+          "text_md": "He should take out $9$ only."
+        },
+        {
+          "id": "c",
+          "text_md": "He did not divide $324$ by $81$."
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing: the answer is right."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Both parts are divided by $81$: $324 \\div 81 = 4$ and $81\\pi \\div 81 = \\pi$. So it is $81(4 - \\pi)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "shaded area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 18,
+            "height": 18,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [9, 9],
+            "radius": 9,
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "324/81 = 4"
+      }
+    },
+    {
+      "ref": "g33-mistake-triangle",
+      "type": "mcq",
+      "stem_md": "A triangle is cut out of a semicircle. Its base is the diameter and its height is the radius. Salma writes: shaded area $= 72\\pi - 288$. What went wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She forgot the half in the area of the triangle."
+        },
+        {
+          "id": "b",
+          "text_md": "She used the diameter in the semicircle."
+        },
+        {
+          "id": "c",
+          "text_md": "She should add the triangle."
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing: the answer is right."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The triangle is ${\\frac{1}{2} \\times 24 \\times 12 = 144}$ cm$^2$, not $288$. The shaded area is $72\\pi - 144 = 72(\\pi - 2)$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "shaded area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 12,
+            "fill": "shaded"
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-12, 0],
+              [12, 0],
+              [0, 12]
+            ],
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*144/2 - 24*12/2"
+      }
+    },
+    {
+      "ref": "x7-tile-k-a",
+      "type": "numeric",
+      "stem_md": "A circle fits exactly inside a square. The shaded area is $k(4 - \\pi)$ cm$^2$. Work out $k$.",
+      "answer_key": {
+        "value": 324
+      },
+      "solution_md": "Square: $36^2 = 1296$. Circle: $324\\pi$. $1296 - 324\\pi = 324(4 - \\pi)$, so $k = 324$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "shaded area", "in terms of pi", "factorise"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 36,
+            "height": 36,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [18, 18],
+            "radius": 18,
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "18^2 = 324"
+      }
+    },
+    {
+      "ref": "x7-tile-k-b",
+      "type": "numeric",
+      "stem_md": "A circle fits exactly inside a square. The shaded area is $k(4 - \\pi)$ cm$^2$. Work out $k$.",
+      "answer_key": {
+        "value": 196
+      },
+      "solution_md": "Square: $28^2 = 784$. Circle: $196\\pi$. $784 - 196\\pi = 196(4 - \\pi)$, so $k = 196$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "shaded area", "in terms of pi", "factorise"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 28,
+            "height": 28,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [14, 14],
+            "radius": 14,
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "14^2 = 196"
+      }
+    },
+    {
+      "ref": "x7-gate-k-a",
+      "type": "numeric",
+      "stem_md": "A triangle is cut out of a semicircle. Its base is the diameter and its height is the radius. The shaded area is $k(\\pi - 2)$ cm$^2$. Work out $k$.",
+      "answer_key": {
+        "value": 392
+      },
+      "solution_md": "Semicircle: $392\\pi$. Triangle: $\\frac{1}{2} \\times 56 \\times 28 = 784$. $392\\pi - 784 = 392(\\pi - 2)$, so $k = 392$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "shaded area", "in terms of pi", "factorise", "semicircle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 28,
+            "fill": "shaded"
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-28, 0],
+              [28, 0],
+              [0, 28]
+            ],
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "28^2/2 = 392"
+      }
+    },
+    {
+      "ref": "x7-gate-k-b",
+      "type": "numeric",
+      "stem_md": "A triangle is cut out of a semicircle. Its base is the diameter and its height is the radius. The shaded area is $k(\\pi - 2)$ cm$^2$. Work out $k$.",
+      "answer_key": {
+        "value": 288
+      },
+      "solution_md": "Semicircle: $288\\pi$. Triangle: $\\frac{1}{2} \\times 48 \\times 24 = 576$. $288\\pi - 576 = 288(\\pi - 2)$, so $k = 288$.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "shaded area", "in terms of pi", "factorise", "semicircle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [0, 0],
+            "radius": 24,
+            "fill": "shaded"
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-24, 0],
+              [24, 0],
+              [0, 24]
+            ],
+            "fill": "cut"
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "24^2/2 = 288"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Shaded areas in terms of π: quiz",
+    "questions": [
+      {
+        "ref": "g01-side",
+        "slot": 1
+      },
+      {
+        "ref": "g02-side",
+        "slot": 1
+      },
+      {
+        "ref": "g03-side",
+        "slot": 1
+      },
+      {
+        "ref": "g04-tile-expression",
+        "slot": 2
+      },
+      {
+        "ref": "g05-tile-expression",
+        "slot": 2
+      },
+      {
+        "ref": "g06-tile-expression",
+        "slot": 2
+      },
+      {
+        "ref": "g07-factorise",
+        "slot": 3
+      },
+      {
+        "ref": "g08-factorise",
+        "slot": 3
+      },
+      {
+        "ref": "g09-factorise",
+        "slot": 3
+      },
+      {
+        "ref": "g10-tile-factorised",
+        "slot": 4
+      },
+      {
+        "ref": "g11-tile-factorised",
+        "slot": 4
+      },
+      {
+        "ref": "g12-tile-factorised",
+        "slot": 4
+      },
+      {
+        "ref": "g13-general-tile",
+        "slot": 5
+      },
+      {
+        "ref": "g14-general-gate",
+        "slot": 5
+      },
+      {
+        "ref": "g15-general-square",
+        "slot": 5
+      },
+      {
+        "ref": "g16-tile-area",
+        "slot": 6
+      },
+      {
+        "ref": "g17-tile-area",
+        "slot": 6
+      },
+      {
+        "ref": "g18-tile-area",
+        "slot": 6
+      },
+      {
+        "ref": "g19-gate-expression",
+        "slot": 7
+      },
+      {
+        "ref": "g20-gate-expression",
+        "slot": 7
+      },
+      {
+        "ref": "g21-gate-expression",
+        "slot": 7
+      },
+      {
+        "ref": "g22-gate-factorised",
+        "slot": 8
+      },
+      {
+        "ref": "g23-gate-factorised",
+        "slot": 8
+      },
+      {
+        "ref": "g24-gate-factorised",
+        "slot": 8
+      },
+      {
+        "ref": "g25-gate-area",
+        "slot": 9
+      },
+      {
+        "ref": "g26-gate-area",
+        "slot": 9
+      },
+      {
+        "ref": "g27-gate-area",
+        "slot": 9
+      },
+      {
+        "ref": "g28-pattern",
+        "slot": 10
+      },
+      {
+        "ref": "g29-pattern",
+        "slot": 10
+      },
+      {
+        "ref": "g30-pattern",
+        "slot": 10
+      },
+      {
+        "ref": "g31-mistake-side",
+        "slot": 11
+      },
+      {
+        "ref": "g32-mistake-bracket",
+        "slot": 11
+      },
+      {
+        "ref": "g33-mistake-triangle",
+        "slot": 11
+      }
+    ]
+  }
 }
