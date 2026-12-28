@@ -11,12 +11,15 @@
 // - Money: a key that lists any money unit lists every one of MONEY_UNITS (course-rules.ts), so
 //   "3000 pounds", "£3000" and "3000 LE" are all marked right. A key that also lists `lb` means
 //   pounds as a weight and is not a money key.
+// - Differences: a question that asks "how many more" lists that word in `comparatives`
+//   (difference.mjs, docs/adr/0119).
 
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 
 import { MONEY_UNITS } from '../../packages/shared/src/lesson-pack/course-rules.ts';
 import { normaliseUnit } from '../../packages/shared/src/marking/text.ts';
+import { differenceProblems } from './difference.mjs';
 
 /** Places a short decimal has at most. */
 export const SHORT_DIGITS = 6;
@@ -81,6 +84,7 @@ export function keyRuleProblems(parsed, checks, texts) {
       problems.push(
         `${q.ref}.answer_key.units: a money key lists every money unit; add ${missing.map((u) => `"${u}"`).join(', ')}`,
       );
+    problems.push(...differenceProblems(q));
   }
   for (const [ref, lists] of Object.entries(checks ?? {}))
     for (const side of ['right', 'wrong'])

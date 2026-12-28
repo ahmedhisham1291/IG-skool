@@ -30,7 +30,8 @@
       "type": "numeric",
       "stem_md": "The $n$th term of a sequence is $2n^2$. How much bigger is the $6$th term than the $5$th term?",
       "answer_key": {
-        "value": 22
+        "value": 22,
+        "comparatives": ["bigger", "more"]
       },
       "solution_md": "The $5$th term is $2 \\times 5^2 = 2 \\times 25 = 50$ and the $6$th is $2 \\times 6^2 = 2 \\times 36 = 72$. The difference is $72 - 50 = 22$. Using $(2n)^2$ gives $144 - 100 = 44$.",
       "marks": 2,
@@ -318,7 +319,8 @@
       "type": "numeric",
       "stem_md": "Card A is the $9$th term of the sequence with $n$th term $n^2 - 30$. Card B is the $12$th term of the sequence with $n$th term $4n + 2$. How much greater is A than B?",
       "answer_key": {
-        "value": 1
+        "value": 1,
+        "comparatives": ["greater", "more"]
       },
       "solution_md": "A: $9^2 - 30 = 81 - 30 = 51$. B: $4 \\times 12 + 2 = 50$. A is greater by $51 - 50 = 1$.",
       "tags": ["sequences", "nth term", "level-2", "multi-step", "compare"]

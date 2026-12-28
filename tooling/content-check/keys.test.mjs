@@ -76,6 +76,12 @@ test('keyRuleProblems reads texts, keys and answer checks', () => {
       { ref: 'py06', answer_key: { value: 62.400000000000006, units: ['cm^2'] } },
       { ref: 'tz19', answer_key: { value: 3000, units: ['EGP', 'LE', 'egyptian pounds'] } },
       { ref: 'ok', answer_key: { value: 3000, units: COST } },
+      {
+        ref: 'more',
+        type: 'numeric',
+        stem_md: 'How many more goals did A score than B?',
+        answer_key: { value: 4, units: ['goals'] },
+      },
     ],
   };
   const checks = {
@@ -90,6 +96,7 @@ test('keyRuleProblems reads texts, keys and answer checks', () => {
     'py06.solution_md: floating-point noise (62.400000000000006): write the short decimal',
     'py06.answer_key: floating-point noise (62.400000000000006): write the short decimal',
     'tz19.answer_key.units: a money key lists every money unit; add "pounds", "£"',
+    'more.answer_key: the question asks for a difference ("more"); add "comparatives": ["more"], so that an answer with that word is not refused (docs/adr/0119)',
     'answer checks py06.right: floating-point noise (62.400000000000006): write the short decimal',
   ]);
 });

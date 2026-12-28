@@ -24,8 +24,19 @@
     "wrong": ["0.25", "4", "81"]
   },
   "ig53-candle-rate": {
-    "right": ["2", "2 cm", "2cm", "2 centimetres"],
-    "wrong": ["2.8", "10", "4.8", "-2"]
+    "right": [
+      "2",
+      "2 cm",
+      "2cm",
+      "2 centimetres",
+      "2 shorter",
+      "2 shorter cm",
+      "2 cm shorter",
+      "2 less",
+      "2 less cm",
+      "2 cm less"
+    ],
+    "wrong": ["2.8", "10", "4.8", "-2", "2 longer", "2 cm longer"]
   },
   "ig22-train-speed": {
     "right": ["120", "120 km/h"],

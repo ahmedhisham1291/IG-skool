@@ -730,9 +730,10 @@
       "stem_md": "Two ferry stations recorded how long, $t$ minutes, passengers waited.\n\n- Station A: $0 \\le t < 10$: $5$; $10 \\le t < 20$: $20$; $20 \\le t < 30$: $10$; $30 \\le t < 40$: $5$\n- Station B: $0 \\le t < 10$: $15$; $10 \\le t < 20$: $10$; $20 \\le t < 30$: $10$; $30 \\le t < 40$: $5$\n\nUsing estimates of the means, how many minutes longer is the average at one than at the other?",
       "answer_key": {
         "value": 2.5,
-        "units": ["minutes", "more", "more minutes", "minutes more", "longer", "minutes longer"],
+        "units": ["minutes"],
         "allow_fraction": true,
-        "unit_asked": true
+        "unit_asked": true,
+        "comparatives": ["longer", "more"]
       },
       "solution_md": "Estimate each mean with the midpoints $5$, $15$, $25$, $35$.\n\nStation A: $750 \\div 40 = 18.75$. Station B: $650 \\div 40 = 16.25$.\n\n$18.75 - 16.25 = 2.5$, so about **$2.5$** minutes.",
       "marks": 2,
@@ -745,9 +746,10 @@
       "stem_md": "Two cafés recorded how long, $t$ minutes, customers waited for their order.\n\n- Café P: $0 \\le t < 4$: $6$; $4 \\le t < 8$: $10$; $8 \\le t < 12$: $16$; $12 \\le t < 16$: $8$\n- Café Q: $0 \\le t < 4$: $14$; $4 \\le t < 8$: $16$; $8 \\le t < 12$: $6$; $12 \\le t < 16$: $4$\n\nUsing estimates of the means, how many minutes longer is the average at one than at the other?",
       "answer_key": {
         "value": 2.6,
-        "units": ["minutes", "more", "more minutes", "minutes more", "longer", "minutes longer"],
+        "units": ["minutes"],
         "allow_fraction": true,
-        "unit_asked": true
+        "unit_asked": true,
+        "comparatives": ["longer", "more"]
       },
       "solution_md": "Estimate each mean with the midpoints $2$, $6$, $10$, $14$.\n\nCafé P: $344 \\div 40 = 8.6$. Café Q: $240 \\div 40 = 6$.\n\n$8.6 - 6 = 2.6$, so about **$2.6$** minutes.",
       "marks": 2,
