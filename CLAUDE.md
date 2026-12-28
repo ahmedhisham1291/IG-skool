@@ -3,6 +3,7 @@
 IG-Skool (working name) is a learning app for maths in Egyptian IG schools, from Year 7 to Year 12. Launch starts with Years 7 to 9; the other years are added later as data. It offers lesson videos, notes, quizzes and exams, with progress and grades for every kid. One phone app (iPhone and Android) and one web panel share a Supabase backend. Everything is in English. The app is free at launch; payment is added later. Internal reference for content work only: the lessons are written against the Cambridge curriculum (Lower Secondary for Years 7 to 9, IGCSE for Years 10 and 11, AS and A Level for Year 12); this name is never shown to users (see Product rules).
 
 Read this file first, then your work item in `docs/WORK_ITEMS.md`.
+For any lesson, video, quiz, lab or exam work, read `docs/LESSON_RULES.md` before you start, and add any new lesson rule from the owner to that file the same day.
 
 ## How to work
 
