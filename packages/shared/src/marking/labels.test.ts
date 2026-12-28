@@ -57,9 +57,13 @@ describe('a name and = before a numeric answer (review notes, 15 Dec)', () => {
     'x =',
     '= 4',
     '4 = x',
-    'x = 2 + 2',
     'x = 4 or x = -4',
   ])('does not read %s', (text) => expect(feedback({ value: 4 }, text)).not.toBe('correct'));
+
+  it('reads x = 2 + 2 since docs/adr/0145, but not where the question asks for one number', () => {
+    expect(feedback({ value: 4 }, 'x = 2 + 2')).toBe('correct');
+    expect(feedback({ value: 4, form: 'number' }, 'x = 2 + 2')).toBe('wrong_form');
+  });
 
   it('reads an exact answer the same way; a key that is an equation keeps its name (0139)', () => {
     expect(feedback({ accepted: ['3'] }, 'x = 3', exact)).toBe('correct');

@@ -17,6 +17,8 @@ import { answerToLatex } from '../model/keypad';
 
 export interface AnswerBoxProps {
   text: string;
+  /** Where the next key types; the end of the text when not set. */
+  caret?: number;
   /** The system keyboard is in use instead of the keypad. */
   keyboard: boolean;
   onChangeText: (text: string) => void;
@@ -27,18 +29,26 @@ export interface AnswerBoxProps {
 
 const words = strings.assessments.keypad;
 
-/** The answer as maths, with a thin sky caret at its end while it can still be edited. */
-export function previewContent(text: string, caret = false): string {
+const CARET = `\\,{\\color{${colors.sky}}\\vert}`;
+
+/** The answer as maths, with a thin sky caret where the next key types while it can be edited. */
+export function previewContent(text: string, withCaret = false, caret?: number): string {
   if (!text.trim()) return '';
-  const end = caret ? `\\,{\\color{${colors.sky}}\\vert}` : '';
-  return `$${answerToLatex(text)}${end}$`;
+  return `$${withCaret ? answerToLatex(text, CARET, caret) : answerToLatex(text)}$`;
 }
 
-export function AnswerBox({ text, keyboard, onChangeText, onUseKeypad, verdict }: AnswerBoxProps) {
+export function AnswerBox({
+  text,
+  caret,
+  keyboard,
+  onChangeText,
+  onUseKeypad,
+  verdict,
+}: AnswerBoxProps) {
   const border: ColorToken =
     verdict === 'right' ? 'success' : verdict === 'wrong' ? 'danger' : 'ink';
   const preview = previewContent(text);
-  const display = previewContent(text, !verdict);
+  const display = previewContent(text, !verdict, caret);
   if (keyboard && !verdict) {
     return (
       <View style={styles.keyboard}>

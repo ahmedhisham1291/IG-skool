@@ -42,7 +42,8 @@
       "type": "exact",
       "stem_md": "A swimming club charges $30$ pounds to join and then $20$ pounds for each month. Write a function for the cost $c$ pounds of $m$ months. Start with $c =$.",
       "answer_key": {
-        "accepted": ["c = 20m + 30", "20m + 30"]
+        "accepted": ["c = 20m + 30", "20m + 30"],
+        "form": "formula"
       },
       "solution_md": "Each month adds $20$, so $m$ months cost $20m$; the joining fee $30$ is added once: **$c = 20m + 30$**.\n\n$c = 30m + 20$ swaps the numbers: check it with $m = 1$, which must give $50$.",
       "marks": 2,

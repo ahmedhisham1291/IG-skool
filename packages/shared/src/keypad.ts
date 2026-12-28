@@ -4,6 +4,8 @@
 // typed question under content/ can be entered with it. Letters come from the system keyboard
 // behind the keypad's "abc" key, so a unit or a letter of algebra never needs a key of its own.
 
+import { spellVulgarFractions } from './marking/mixed.ts';
+
 /** The text one key of the keypad types. Roots and powers open a bracket that `)` closes. */
 export const KEYPAD_TEXTS = [
   '0',
@@ -25,6 +27,7 @@ export const KEYPAD_TEXTS = [
   '÷',
   '/',
   '^(',
+  '^(2)',
   '√(',
   '(',
   ')',
@@ -37,10 +40,18 @@ export const KEYPAD_TEXTS = [
   ':',
   '%',
   '°',
+  "'",
   ' ',
   'x',
   'y',
   'n',
+  'r',
+  'd',
+  'a',
+  'b',
+  'h',
+  'l',
+  'w',
 ] as const;
 
 const KEYPAD_CHARACTERS = new Set(KEYPAD_TEXTS.join(''));
@@ -72,7 +83,7 @@ const SUPERSCRIPT: Record<string, string> = {
  */
 export function keypadSpelling(form: string): string {
   let s = form.normalize('NFC');
-  s = s.replace(/[−–—]/g, '-');
+  s = spellVulgarFractions(s.replace(/[−–—]/g, '-').replace(/[’‘′]/g, "'"));
   s = s.replace(/<=|⩽|\\leq?(?![a-zA-Z])/g, '≤').replace(/>=|⩾|\\geq?(?![a-zA-Z])/g, '≥');
   s = s.replace(/\\pm(?![a-zA-Z])|\+\s*\/\s*-/g, '±');
   s = s.replace(/(^|[=,:;(])(\s*)\+\s*-/g, '$1$2±');

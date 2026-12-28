@@ -115,6 +115,14 @@ export const assessmentsGallery: GalleryEntry[] = [
     ),
   },
   {
+    id: 'quiz-keypad-caret',
+    title: 'Quiz, keypad with the caret moved',
+    group: g,
+    render: () => (
+      <QuizView {...quiz} question={q(1)} number={2} draft={{ text: '10×10×3.14', caret: 5 }} />
+    ),
+  },
+  {
     id: 'quiz-keypad-signs',
     title: 'Quiz, keypad signs page',
     group: g,

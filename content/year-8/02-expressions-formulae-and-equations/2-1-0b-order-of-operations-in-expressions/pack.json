@@ -83,7 +83,8 @@
       "type": "exact",
       "stem_md": "Write an expression for: one quarter of $y$, then subtract $3$.",
       "answer_key": {
-        "accepted": ["y/4-3", "(1/4)y-3", "1/4y-3", "0.25y-3"]
+        "accepted": ["y/4-3", "(1/4)y-3", "1/4y-3", "0.25y-3"],
+        "form": "formula"
       },
       "solution_md": "One quarter of $y$ is $\\frac{y}{4}$, also written $\\frac{1}{4}y$. Then subtract $3$: $\\frac{y}{4} - 3$. Writing $\\frac{y - 3}{4}$ subtracts first and then divides, which is a different order.",
       "marks": 1,
@@ -95,7 +96,8 @@
       "type": "exact",
       "stem_md": "Think of a number $n$. Subtract $3$, then multiply the result by $4$. Write an expression for the answer.",
       "answer_key": {
-        "accepted": ["4(n-3)", "4n-12"]
+        "accepted": ["4(n-3)", "4n-12"],
+        "form": "formula"
       },
       "solution_md": "The subtracting is done first, so it goes in brackets: $4(n - 3)$. Without brackets, $4n - 3$ would multiply first. ($4(n - 3)$ is the same as $4n - 12$, which is also right.)",
       "marks": 2,
@@ -108,7 +110,8 @@
       "stem_md": "Rawan is $h$ years old. Her brother is $3$ years older than Rawan. Their mother is three times as old as Rawan's brother. Write an expression for the mother's age in years.",
       "answer_key": {
         "accepted": ["3(h+3)", "3h+9"],
-        "units": ["years", "years old"]
+        "units": ["years", "years old"],
+        "form": "formula"
       },
       "solution_md": "The brother is $h + 3$ years old. The mother is three times that, so the whole of $h + 3$ is multiplied: $3(h + 3)$, which is the same as $3h + 9$. Writing $3h + 3$ multiplies only Rawan's age.",
       "marks": 2,
@@ -120,7 +123,8 @@
       "type": "exact",
       "stem_md": "Write an expression for: two thirds of $w$, then add $5$.",
       "answer_key": {
-        "accepted": ["2w/3+5", "(2/3)w+5", "2/3w+5"]
+        "accepted": ["2w/3+5", "(2/3)w+5", "2/3w+5"],
+        "form": "formula"
       },
       "solution_md": "Two thirds of $w$ is $\\frac{2w}{3}$, also written $\\frac{2}{3}w$. Then add $5$: $\\frac{2w}{3} + 5$. $\\frac{2w + 5}{3}$ adds before dividing, which is a different order.",
       "marks": 1,

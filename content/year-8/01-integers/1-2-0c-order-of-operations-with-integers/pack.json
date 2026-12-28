@@ -72,7 +72,8 @@
       "type": "exact",
       "stem_md": "Put **one** pair of brackets into $-2 \\times 5 - 8 \\div 2$ so that the answer is $3$. Write the whole calculation with your brackets.",
       "answer_key": {
-        "accepted": ["-2*(5-8)/2", "(-2)*(5-8)/2", "-2*(5-8)/2=3"]
+        "accepted": ["-2*(5-8)/2", "(-2)*(5-8)/2", "-2*(5-8)/2=3"],
+        "form": "calculation"
       },
       "solution_md": "Without brackets: $-10 - 4 = -14$.\n\nBrackets round $5 - 8$: $-2 \\times (5 - 8) \\div 2 = -2 \\times (-3) \\div 2 = 6 \\div 2 = 3$. This works.\n\nCheck the other places: $(-2 \\times 5 - 8) \\div 2 = -18 \\div 2 = -9$, and $-2 \\times (5 - 8 \\div 2) = -2 \\times 1 = -2$.\n\nThe answer is $-2 \\times (5 - 8) \\div 2$.",
       "marks": 3,

@@ -27,6 +27,16 @@ mark(question, key, answer);
   input, so typed answers cannot stall an Edge Function; `slow-input.test.ts` holds the
   adversarial cases.
 
+## Equal answers (docs/adr/0145)
+
+An answer equal to the key is right, however it is written: `10x10x3.14` for 314, `r x r x pi` for
+`πr²`, `x = 28 ÷ 4` for 7. Pass the question's text as `stem_md`. An equal answer is `wrong_form`
+only when the question asks for a form in words (`form` in the key) or shows a calculation with that
+value, and `precision` when it is not at the rounding asked for. `form` is one of `ANSWER_FORMS`:
+`in_terms_of_pi` and `formula` take every equal expression; the others (`simplest`, `expanded`,
+`factorised`, `power`, `calculation`, `fraction`, `decimal`, `number`, `ratio`, `standard_form`) take
+what the sections below call the same form. A key without it is read from the words of the stem.
+
 ## Multiple choice
 
 |          | shape                                                                                                                |
@@ -76,7 +86,7 @@ Key fields, all optional except `value`:
   `045 degrees` and `045.` are right, `45`, `45°`, `45.` and `0045` are `wrong_form`; the value
   must be from 0 up to 360. Without it `45` and `045` are the same number. Every kind reads
   Arabic-Indic and Persian digits as 0-9 (`٣x`, `٨th`, `٠٤٥`).
-- `allow_fraction`: accept `2/5` for 0.4. Off by default. Mixed numbers count as fractions:
+- `allow_fraction`: accept `2/5` for 0.4 even where a decimal or a rounding is asked. Mixed numbers count as fractions:
   `1 3/5`, `1  3/5`, `(1 3/5)` and `1\frac{3}{5}` are 8/5, and `-1 3/5` is -8/5 (the minus applies
   to the whole number). The fraction must be proper (`mixed.ts`); `1 3/5` is never 13/5. A whole
   number before an improper fraction (`1 7/5`) is not a number, while a space that groups digits in
@@ -95,7 +105,9 @@ const q = { type: 'numeric', marks: 2 };
 mark(q, { value: 12.56637, sig_figs: 3 }, { text: '12.6' }); // correct
 mark(q, { value: 12.56637, sig_figs: 3 }, { text: '12.57' }); // precision
 mark(q, { value: 0.4, decimal_places: 2 }, { text: '0.40' }); // correct
-mark(q, { value: 0.4 }, { text: '2/5' }); // wrong_form
+mark(q, { value: 0.4 }, { text: '2/5' }); // correct
+mark(q, { value: 0.4, form: 'decimal' }, { text: '2/5' }); // wrong_form
+mark(q, { value: 314 }, { text: '10x10x3.14' }); // correct
 mark(q, { value: 84, units: ['cm^2'] }, { text: '84cm²' }); // correct, normalised '84 cm^2'
 mark(q, { value: 3.14159, tolerance: { abs: 0.01 } }, { text: '3.14' }); // correct
 ```
@@ -109,8 +121,8 @@ mark(q, { value: 3.14159, tolerance: { abs: 0.01 } }, { text: '3.14' }); // corr
 | answer   | `{ "text": "25π cm²" }`                                                |
 
 Answers and accepted forms are read as maths (plain text, Unicode or LaTeX) and written in one normal
-form before they are compared. Nothing is evaluated: `25π` and `78.5` stay different, and so do `1/2`
-and `0.5`, `2√3` and `√12`, `3(x+2)` and `3x+6`. List every form you accept.
+form, then by their value ("Equal answers" above). `25π` and `78.5` are never equal; where a form is
+asked, `1/2` and `0.5`, `2√3` and `√12`, `3(x+2)` and `3x+6` stay different too.
 
 What counts as the same:
 

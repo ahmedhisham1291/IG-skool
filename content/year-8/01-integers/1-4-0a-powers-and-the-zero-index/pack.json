@@ -29,7 +29,8 @@
       "type": "exact",
       "stem_md": "Write $6 \\times 6 \\times 6 \\times 6 \\times 6$ in index form.",
       "answer_key": {
-        "accepted": ["6^5"]
+        "accepted": ["6^5"],
+        "form": "power"
       },
       "solution_md": "There are five sixes multiplied together, so the base is $6$ and the index is $5$: $6^5$.",
       "marks": 1,
@@ -167,7 +168,8 @@
       "type": "exact",
       "stem_md": "A million is $10^6$. A trillion is a million million. Write a trillion as a power of $10$.",
       "answer_key": {
-        "accepted": ["10^12", "10^{12}"]
+        "accepted": ["10^12", "10^{12}"],
+        "form": "power"
       },
       "solution_md": "A million million is $10^6 \\times 10^6$.\n\nAdd the indices: $6 + 6 = 12$, so a trillion is $10^{12}$.\n\n$10^{36}$ multiplies the indices, and $100^6$ multiplies the bases.",
       "marks": 1,
@@ -287,7 +289,8 @@
       "type": "exact",
       "stem_md": "$21 = 3 \\times 7$. Write $21^4$ as a product of prime factors in index form.",
       "answer_key": {
-        "accepted": ["3^4*7^4", "7^4*3^4"]
+        "accepted": ["3^4*7^4", "7^4*3^4"],
+        "form": "power"
       },
       "solution_md": "$21^4 = (3 \\times 7)^4 = (3 \\times 7) \\times (3 \\times 7) \\times (3 \\times 7) \\times (3 \\times 7)$.\n\nThere are four $3$s and four $7$s, so $21^4 = 3^4 \\times 7^4$.\n\n$3 \\times 7^4$ gives the power to the $7$ only.",
       "marks": 2,

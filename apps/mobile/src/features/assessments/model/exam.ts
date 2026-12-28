@@ -110,8 +110,15 @@ export const savedExamSchema = z.strictObject({
 });
 export type SavedExam = z.infer<typeof savedExamSchema>;
 
+/** The answers without the caret: where a key would type is not part of an answer. */
 export function toSaved(state: ExamState): SavedExam {
-  return { v: 1, index: state.index, answers: state.answers, flagged: state.flagged };
+  const answers = Object.fromEntries(
+    Object.entries(state.answers).map(([id, draft]) => [
+      id,
+      'text' in draft ? { text: draft.text } : draft,
+    ]),
+  );
+  return { v: 1, index: state.index, answers, flagged: state.flagged };
 }
 
 /** A saved exam read back, or null when it is missing or not in the expected shape. */

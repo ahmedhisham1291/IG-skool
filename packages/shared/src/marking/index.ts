@@ -1,4 +1,5 @@
 export {
+  ANSWER_FORMS,
   answerSchemaFor,
   exactAnswerSchema,
   exactKeySchema,
@@ -18,6 +19,7 @@ export {
 } from './schemas.ts';
 export type {
   Answer,
+  AnswerForm,
   AnswerKey,
   ExactAnswer,
   ExactKey,
@@ -33,6 +35,7 @@ export type {
   QuestionType,
 } from './schemas.ts';
 export { mark, MarkingError } from './mark.ts';
+export { formAskedFor } from './wanted-form.ts';
 export type { MarkResult } from './mark.ts';
 export { MARK_FEEDBACK } from './verdict.ts';
 export type { MarkFeedback } from './verdict.ts';

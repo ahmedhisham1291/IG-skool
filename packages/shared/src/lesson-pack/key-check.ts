@@ -6,7 +6,7 @@
 import { z } from 'zod';
 
 import { checkQuestionFigures } from '../figures/pack-fields.ts';
-import { mark, normaliseExact } from '../marking/index.ts';
+import { formAskedFor, mark, normaliseExact } from '../marking/index.ts';
 import type { ExactKey, NumericKey } from '../marking/index.ts';
 import { checkKeypadAnswers } from './keypad-check.ts';
 import { keyedNumberText } from './key-text.ts';
@@ -71,6 +71,16 @@ function builtInForms(question: PackQuestion): { right: string[]; wrong: string[
   return exactForms(question.answer_key);
 }
 
+/** A question that asks for a form in words says so in its key too (`form`, docs/adr/0145). */
+function checkAnswerForm(question: PackQuestion): string[] {
+  if (question.type === 'mcq' || question.answer_key.form) return [];
+  const asked =
+    question.type === 'numeric'
+      ? formAskedFor({ type: 'numeric', key: question.answer_key }, question.stem_md)
+      : formAskedFor({ type: 'exact', key: question.answer_key }, question.stem_md);
+  return asked ? [`the question asks for a form: add "form": "${asked}" to its answer_key`] : [];
+}
+
 function duplicateOptions(question: PackQuestion): string[] {
   if (question.type !== 'mcq') return [];
   const seen = new Map<string, string>();
@@ -118,6 +128,7 @@ export function checkQuestionKeys(
     for (const typed of wrong)
       if (isCorrect(question, typed)) say(`"${typed}" is wrong but marked right`);
     for (const problem of duplicateOptions(question)) say(problem);
+    for (const problem of checkAnswerForm(question)) say(problem);
     for (const problem of checkQuestionFigures(question)) say(problem);
   }
   problems.push(...checkKeypadAnswers(questions));

@@ -12,11 +12,11 @@ import { sleep } from '@/lib/retry';
 import { assessmentKeys } from '../api/keys';
 import { forgetSavedExam, saveExam } from '../api/savedExam';
 import { queuedSubmit, queueSubmit } from '../api/submitOutbox';
-import { applyKey, type KeypadKey } from '../model/keypad';
+import type { KeypadKey } from '../model/keypad';
 import { EMPTY_EXAM, examReducer, submissionOf, toSaved, type SavedExam } from '../model/exam';
 import { assessmentRoutes } from '../model/routes';
 import { autoSubmitDelayMs, queuedOf, SUBMIT_RETRY, type QueuedSubmit } from '../model/submit';
-import type { Draft } from '../model/answers';
+import { draftAfterKey, type Draft } from '../model/answers';
 import { useCountdown } from './useCountdown';
 import { useExamClock } from './useExamClock';
 import { useDeliverSubmit, type StartedAttempt } from './useAttempts';
@@ -171,8 +171,7 @@ export function useExamPlayer(data: StartedAttempt, saved: SavedExam | null) {
     },
     onSelect: (choice: string) => setDraft({ choice }),
     onChangeText: (text: string) => setDraft({ text }),
-    onKey: (key: KeypadKey) =>
-      setDraft({ text: applyKey(draft && 'text' in draft ? draft.text : '', key) }),
+    onKey: (key: KeypadKey) => setDraft(draftAfterKey(draft, key)),
     send: () => send(false),
   };
 }

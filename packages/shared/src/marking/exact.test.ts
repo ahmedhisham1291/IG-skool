@@ -48,6 +48,7 @@ describe('exact: equivalent forms', () => {
   });
 });
 
+// Where the question asks for a form; without one, equal answers are right (equal-answers.test.ts).
 describe('exact: different forms stay different', () => {
   it.each([
     ['25pi', ['78.5', '78.54', '25', 'pi', '5pi', '25pi^2', '25+pi', '-25pi']],
@@ -58,7 +59,7 @@ describe('exact: different forms stay different', () => {
     ['x = 3', ['3 = x', 'x=-3', 'x:3']],
   ])('%s', (accepted, forms) => {
     for (const form of forms)
-      expect(run({ accepted: [accepted] }, form).isCorrect, form).toBe(false);
+      expect(run({ accepted: [accepted], form: 'simplest' }, form).isCorrect, form).toBe(false);
   });
 });
 

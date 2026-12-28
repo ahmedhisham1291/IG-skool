@@ -14,6 +14,12 @@ export type QuestionType = z.infer<typeof questionTypeSchema>;
 const optionId = z.string().trim().min(1).max(20);
 const marks = z.number().int().min(0).max(100);
 
+/**
+ * The question's text. A sum the question shows is not an answer to it, and the words may ask for
+ * a form (wanted-form.ts); without the text neither can be told.
+ */
+const stem_md = z.string().optional();
+
 /** One choice of a multiple-choice question, as stored in `questions.options`. */
 export const mcqOptionSchema = z.object({
   id: optionId,
@@ -38,11 +44,13 @@ export const numericQuestionSchema = z.object({
   type: z.literal('numeric'),
   marks,
   options: z.null().optional(),
+  stem_md,
 });
 export const exactQuestionSchema = z.object({
   type: z.literal('exact'),
   marks,
   options: z.null().optional(),
+  stem_md,
 });
 export const markingQuestionSchema = z.discriminatedUnion('type', [
   mcqQuestionSchema,
@@ -65,6 +73,27 @@ export const mcqKeySchema = z.strictObject({
 /** `bearing` (W134) asks for three figures before any decimal point: `045`, not `45`. */
 export const NUMBER_KINDS = ['position', 'multiplier', 'bearing'] as const;
 
+/**
+ * The form an answer must have when the question asks for one in words (docs/adr/0145,
+ * wanted-form.ts). `in_terms_of_pi` and `formula` take every expression equal to the key; the
+ * others take the key's own form only, so a right value in another form is `wrong_form`.
+ */
+export const ANSWER_FORMS = [
+  'in_terms_of_pi',
+  'formula',
+  'simplest',
+  'expanded',
+  'factorised',
+  'power',
+  'calculation',
+  'fraction',
+  'decimal',
+  'number',
+  'ratio',
+  'standard_form',
+] as const;
+export type AnswerForm = (typeof ANSWER_FORMS)[number];
+
 const unitList = z.array(z.string().trim().min(1).max(20)).min(1);
 
 /**
@@ -74,7 +103,9 @@ const unitList = z.array(z.string().trim().min(1).max(20)).min(1);
  *   written with exactly that precision (`0.40` for 2 decimal places).
  * - `units`: accepted spellings of the unit, such as `["cm^2"]`; `cm2`, `cm²` and `CM^2` match too.
  *   With `unit_required` an answer without a unit is wrong; otherwise the unit may be left out.
- * - `allow_fraction`: accept `2/5` for 0.4. Off by default, so "write as a decimal" means a decimal.
+ * - `form`: the form the question asks for in words, such as `decimal` (docs/adr/0145). Without it
+ *   any calculation equal to the value is right: `10 x 10 x 3.14` for 314, `2/5` for 0.4.
+ * - `allow_fraction`: accept `2/5` for 0.4 whatever the form or the rounding asked for.
  * - `comparatives`: the comparative words of the stem (`["more"]` for "how many more…?"). With it,
  *   `4 more` and `4 more players` are read as `4` and `4 players`; an opposite word, such as
  *   `4 fewer`, is `incorrect` (docs/adr/0119). Without it a word after the number is not read.
@@ -98,6 +129,7 @@ export const numericKeySchema = z
     unit_required: z.boolean().optional(),
     allow_fraction: z.boolean().optional(),
     kind: z.enum(NUMBER_KINDS).optional(),
+    form: z.enum(ANSWER_FORMS).optional(),
     comparatives: z
       .array(z.enum(COMPARATIVE_WORDS))
       .min(1)
@@ -118,6 +150,8 @@ export const numericKeySchema = z
  * `{ "accepted": ["25pi"] }`: every accepted form. Answers and accepted forms are both normalised
  * (spaces, `×`, `*`, `π`/`pi`, fractions, powers, roots, order of terms and factors) before comparing,
  * so one accepted form covers `25π`, `25 pi`, `25*pi` and `\pi \times 25`.
+ * Any other expression equal to an accepted form is right too, unless the question asks for a form
+ * (`form`) or shows that expression itself (docs/adr/0145).
  * - `case_sensitive`: letters are compared ignoring case unless this is true.
  * - `units` and `unit_required`: as for numeric keys.
  */
@@ -125,6 +159,7 @@ export const exactKeySchema = z
   .strictObject({
     accepted: z.array(z.string().trim().min(1).max(MAX_ANSWER_LENGTH)).min(1),
     case_sensitive: z.boolean().optional(),
+    form: z.enum(ANSWER_FORMS).optional(),
     units: unitList.optional(),
     unit_required: z.boolean().optional(),
   })

@@ -149,7 +149,8 @@
       "type": "exact",
       "stem_md": "Rearrange $x + y = 9$ to make $y$ the subject.",
       "answer_key": {
-        "accepted": ["y = 9 - x", "y = -x + 9", "9 - x", "-x + 9"]
+        "accepted": ["y = 9 - x", "y = -x + 9", "9 - x", "-x + 9"],
+        "form": "formula"
       },
       "solution_md": "Subtract $x$ from both sides: **$y = 9 - x$**.\n\n$y = x - 9$ is wrong: check with $x = 0$, where $y$ must be $9$.",
       "marks": 1,
@@ -485,7 +486,8 @@
       "type": "exact",
       "stem_md": "Rearrange $3y = 6x + 9$ to make $y$ the subject.",
       "answer_key": {
-        "accepted": ["y = 2x + 3", "y = 3 + 2x", "2x + 3", "3 + 2x"]
+        "accepted": ["y = 2x + 3", "y = 3 + 2x", "2x + 3", "3 + 2x"],
+        "form": "formula"
       },
       "solution_md": "Divide every term by $3$: **$y = 2x + 3$**.\n\n$y = 2x + 9$ divides only the $x$ term.",
       "marks": 2,
@@ -635,7 +637,8 @@
       "type": "exact",
       "stem_md": "Rearrange $x + y = 12$ to make $y$ the subject.",
       "answer_key": {
-        "accepted": ["y = 12 - x", "y = -x + 12", "12 - x", "-x + 12"]
+        "accepted": ["y = 12 - x", "y = -x + 12", "12 - x", "-x + 12"],
+        "form": "formula"
       },
       "solution_md": "Subtract $x$ from both sides: **$y = 12 - x$**.\n\n$y = x - 12$ is wrong: with $x = 0$, $y$ must be $12$.",
       "marks": 1,
@@ -674,7 +677,8 @@
           "(x + 8)/2",
           "1/2 x + 4",
           "0.5(x + 8)"
-        ]
+        ],
+        "form": "formula"
       },
       "solution_md": "Divide **every** term by $2$: $y = \\frac{x}{2} + 4$, which is **$y = \\frac{1}{2}x + 4$**.\n\n$y = \\frac{x}{2} + 8$ divides only the $x$, and $y = x + 4$ divides only the $8$.",
       "marks": 2,

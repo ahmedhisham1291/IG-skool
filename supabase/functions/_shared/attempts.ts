@@ -172,7 +172,12 @@ export function markOne(
   answer: AnswerInput | null,
 ): Marked {
   const key = requireKey(keys, q.question_id);
-  const question = { type: q.type, marks: q.marks, options: q.type === 'mcq' ? q.options : null };
+  const question = {
+    type: q.type,
+    marks: q.marks,
+    options: q.type === 'mcq' ? q.options : null,
+    stem_md: q.stem_md,
+  };
   const result = mark(question, key.answer_key, answer);
   return {
     is_correct: result.isCorrect,

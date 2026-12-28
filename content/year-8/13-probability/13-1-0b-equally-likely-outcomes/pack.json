@@ -90,7 +90,8 @@
       "stem_md": "A fair coin is thrown and a fair spinner with $4$ equal sections numbered $1$ to $4$ is spun. Find the probability of a tail and a $3$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.125,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "All $8$ outcomes are equally likely:\n\n- H: H1, H2, H3, H4\n- T: T1, T2, T3, T4\n\nOne outcome is a tail and a $3$: T3.\n\nThe probability is **$\\frac{1}{8}$**.",
       "marks": 1,
@@ -110,7 +111,8 @@
       "stem_md": "A fair coin is thrown and a fair spinner with $9$ equal sections numbered $1$ to $9$ is spun. Find the probability of a head and a $5$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.05555555555555555,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "All $18$ outcomes are equally likely:\n\n- H: H1, H2, H3, H4, H5, H6, H7, H8, H9\n- T: T1, T2, T3, T4, T5, T6, T7, T8, T9\n\nOne outcome is a head and a $5$: H5.\n\nThe probability is **$\\frac{1}{18}$**.",
       "marks": 1,
@@ -130,7 +132,8 @@
       "stem_md": "A fair spinner with $3$ equal sections coloured red, blue and green is spun and a fair spinner with $4$ equal sections numbered $1$ to $4$ is spun. Find the probability of red and a $4$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.08333333333333333,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "All $12$ outcomes are equally likely:\n\n- red: (red, 1), (red, 2), (red, 3), (red, 4)\n- blue: (blue, 1), (blue, 2), (blue, 3), (blue, 4)\n- green: (green, 1), (green, 2), (green, 3), (green, 4)\n\nOne outcome is red and a $4$: (red, 4).\n\nThe probability is **$\\frac{1}{12}$**.",
       "marks": 1,
@@ -150,7 +153,8 @@
       "stem_md": "A fair coin is thrown and a fair 6-sided dice is thrown. Find the probability of a head and an odd number. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.25,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "All $12$ outcomes are equally likely:\n\n- H: H1, H2, H3, H4, H5, H6\n- T: T1, T2, T3, T4, T5, T6\n\n$3$ outcomes are a head and an odd number: H1, H3, H5.\n\nThe probability is $\\frac{3}{12}$, which is equivalent to **$\\frac{1}{4}$**.",
       "marks": 2,
@@ -163,7 +167,8 @@
       "stem_md": "A fair coin is thrown and a fair spinner with $5$ equal sections numbered $1$ to $5$ is spun. Find the probability of a tail and a number more than $2$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.3,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "All $10$ outcomes are equally likely:\n\n- H: H1, H2, H3, H4, H5\n- T: T1, T2, T3, T4, T5\n\n$3$ outcomes are a tail and a number more than $2$: T3, T4, T5.\n\nThe probability is **$\\frac{3}{10}$**.",
       "marks": 2,
@@ -176,7 +181,8 @@
       "stem_md": "A fair spinner with $3$ equal sections numbered $1$ to $3$ is spun and a fair spinner with $4$ equal sections numbered $1$ to $4$ is spun. Find the probability of both spinners showing an odd number. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.3333333333333333,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "All $12$ outcomes are equally likely:\n\n- $1$: (1, 1), (1, 2), (1, 3), (1, 4)\n- $2$: (2, 1), (2, 2), (2, 3), (2, 4)\n- $3$: (3, 1), (3, 2), (3, 3), (3, 4)\n\n$4$ outcomes are both spinners showing an odd number: (1, 1), (1, 3), (3, 1), (3, 3).\n\nThe probability is $\\frac{4}{12}$, which is equivalent to **$\\frac{1}{3}$**.",
       "marks": 2,
@@ -189,7 +195,8 @@
       "stem_md": "Two fair 6-sided dice are thrown and the two numbers are added. Find the probability that the total is $8$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.1388888888888889,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a $6$ by $6$ table of totals: $36$ equally likely outcomes. These give a total that is $8$:\n\n$2 + 6 = 8$, $3 + 5 = 8$, $4 + 4 = 8$, $5 + 3 = 8$, $6 + 2 = 8$.\n\nThat is $5$ outcomes out of $36$. The probability is **$\\frac{5}{36}$**. Count both orders: $2 + 6$ and $6 + 2$ are two different outcomes.",
       "marks": 2,
@@ -210,7 +217,8 @@
       "stem_md": "Two fair 6-sided dice are thrown and the two numbers are added. Find the probability that the total is $4$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.08333333333333333,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a $6$ by $6$ table of totals: $36$ equally likely outcomes. These give a total that is $4$:\n\n$1 + 3 = 4$, $2 + 2 = 4$, $3 + 1 = 4$.\n\nThat is $3$ outcomes out of $36$. The probability is $\\frac{3}{36}$, which is equivalent to **$\\frac{1}{12}$**. Count both orders: $1 + 3$ and $3 + 1$ are two different outcomes.",
       "marks": 2,
@@ -231,7 +239,8 @@
       "stem_md": "Two fair 6-sided dice are thrown and the two numbers are added. Find the probability that the total is $10$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.08333333333333333,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a $6$ by $6$ table of totals: $36$ equally likely outcomes. These give a total that is $10$:\n\n$4 + 6 = 10$, $5 + 5 = 10$, $6 + 4 = 10$.\n\nThat is $3$ outcomes out of $36$. The probability is $\\frac{3}{36}$, which is equivalent to **$\\frac{1}{12}$**. Count both orders: $4 + 6$ and $6 + 4$ are two different outcomes.",
       "marks": 2,
@@ -252,7 +261,8 @@
       "stem_md": "Two fair 6-sided dice are thrown and the two numbers are multiplied. Find the probability that the product is $12$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.1111111111111111,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a $6$ by $6$ table of products: $36$ equally likely outcomes. These give a product that is $12$:\n\n$2 \\times 6 = 12$, $3 \\times 4 = 12$, $4 \\times 3 = 12$, $6 \\times 2 = 12$.\n\nThat is $4$ outcomes out of $36$. The probability is $\\frac{4}{36}$, which is equivalent to **$\\frac{1}{9}$**. Count both orders: $2 \\times 6$ and $6 \\times 2$ are two different outcomes.",
       "marks": 2,
@@ -273,7 +283,8 @@
       "stem_md": "Two fair 6-sided dice are thrown and the two numbers are multiplied. Find the probability that the product is $6$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.1111111111111111,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a $6$ by $6$ table of products: $36$ equally likely outcomes. These give a product that is $6$:\n\n$1 \\times 6 = 6$, $2 \\times 3 = 6$, $3 \\times 2 = 6$, $6 \\times 1 = 6$.\n\nThat is $4$ outcomes out of $36$. The probability is $\\frac{4}{36}$, which is equivalent to **$\\frac{1}{9}$**. Count both orders: $1 \\times 6$ and $6 \\times 1$ are two different outcomes.",
       "marks": 2,
@@ -294,7 +305,8 @@
       "stem_md": "Two fair 6-sided dice are thrown and the two numbers are multiplied. Find the probability that the product is $10$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.05555555555555555,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a $6$ by $6$ table of products: $36$ equally likely outcomes. These give a product that is $10$:\n\n$2 \\times 5 = 10$, $5 \\times 2 = 10$.\n\nThat is $2$ outcomes out of $36$. The probability is $\\frac{2}{36}$, which is equivalent to **$\\frac{1}{18}$**. Count both orders: $2 \\times 5$ and $5 \\times 2$ are two different outcomes.",
       "marks": 2,
@@ -445,7 +457,8 @@
       "stem_md": "A fair spinner with $5$ equal sections numbered $1$ to $5$ is spun and a fair spinner with $3$ equal sections numbered $1$ to $3$ is spun. Find the probability of a $5$ on the first spinner and a $1$ on the second. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.06666666666666667,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "All $15$ outcomes are equally likely:\n\n- $1$: (1, 1), (1, 2), (1, 3)\n- $2$: (2, 1), (2, 2), (2, 3)\n- $3$: (3, 1), (3, 2), (3, 3)\n- $4$: (4, 1), (4, 2), (4, 3)\n- $5$: (5, 1), (5, 2), (5, 3)\n\nOne outcome is a $5$ on the first spinner and a $1$ on the second: (5, 1).\n\nThe probability is **$\\frac{1}{15}$**.",
       "marks": 1,
@@ -465,7 +478,8 @@
       "stem_md": "A fair 6-sided dice is thrown and a fair spinner with $3$ equal sections coloured red, blue and green is spun. Find the probability of a $2$ and blue. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.05555555555555555,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "All $18$ outcomes are equally likely:\n\n- $1$: (1, red), (1, blue), (1, green)\n- $2$: (2, red), (2, blue), (2, green)\n- $3$: (3, red), (3, blue), (3, green)\n- $4$: (4, red), (4, blue), (4, green)\n- $5$: (5, red), (5, blue), (5, green)\n- $6$: (6, red), (6, blue), (6, green)\n\nOne outcome is a $2$ and blue: (2, blue).\n\nThe probability is **$\\frac{1}{18}$**.",
       "marks": 1,
@@ -485,7 +499,8 @@
       "stem_md": "A fair coin is thrown and a fair 6-sided dice is thrown. Find the probability of a head and a number more than $4$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.16666666666666666,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "All $12$ outcomes are equally likely:\n\n- H: H1, H2, H3, H4, H5, H6\n- T: T1, T2, T3, T4, T5, T6\n\n$2$ outcomes are a head and a number more than $4$: H5, H6.\n\nThe probability is $\\frac{2}{12}$, which is equivalent to **$\\frac{1}{6}$**.",
       "marks": 2,
@@ -498,7 +513,8 @@
       "stem_md": "A fair spinner with $4$ equal sections numbered $1$ to $4$ is spun and a fair spinner with $5$ equal sections numbered $1$ to $5$ is spun. Find the probability of both spinners showing an even number. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.2,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "All $20$ outcomes are equally likely:\n\n- $1$: (1, 1), (1, 2), (1, 3), (1, 4), (1, 5)\n- $2$: (2, 1), (2, 2), (2, 3), (2, 4), (2, 5)\n- $3$: (3, 1), (3, 2), (3, 3), (3, 4), (3, 5)\n- $4$: (4, 1), (4, 2), (4, 3), (4, 4), (4, 5)\n\n$4$ outcomes are both spinners showing an even number: (2, 2), (2, 4), (4, 2), (4, 4).\n\nThe probability is $\\frac{4}{20}$, which is equivalent to **$\\frac{1}{5}$**.",
       "marks": 2,
@@ -511,7 +527,8 @@
       "stem_md": "Two fair 6-sided dice are thrown and the two numbers are added. Find the probability that the total is $5$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.1111111111111111,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a $6$ by $6$ table of totals: $36$ equally likely outcomes. These give a total that is $5$:\n\n$1 + 4 = 5$, $2 + 3 = 5$, $3 + 2 = 5$, $4 + 1 = 5$.\n\nThat is $4$ outcomes out of $36$. The probability is $\\frac{4}{36}$, which is equivalent to **$\\frac{1}{9}$**. Count both orders: $1 + 4$ and $4 + 1$ are two different outcomes.",
       "marks": 2,
@@ -532,7 +549,8 @@
       "stem_md": "Two fair 6-sided dice are thrown and the two numbers are added. Find the probability that the total is $11$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.05555555555555555,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a $6$ by $6$ table of totals: $36$ equally likely outcomes. These give a total that is $11$:\n\n$5 + 6 = 11$, $6 + 5 = 11$.\n\nThat is $2$ outcomes out of $36$. The probability is $\\frac{2}{36}$, which is equivalent to **$\\frac{1}{18}$**. Count both orders: $5 + 6$ and $6 + 5$ are two different outcomes.",
       "marks": 2,
@@ -553,7 +571,8 @@
       "stem_md": "Two fair 6-sided dice are thrown and the two numbers are multiplied. Find the probability that the product is $8$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.05555555555555555,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a $6$ by $6$ table of products: $36$ equally likely outcomes. These give a product that is $8$:\n\n$2 \\times 4 = 8$, $4 \\times 2 = 8$.\n\nThat is $2$ outcomes out of $36$. The probability is $\\frac{2}{36}$, which is equivalent to **$\\frac{1}{18}$**. Count both orders: $2 \\times 4$ and $4 \\times 2$ are two different outcomes.",
       "marks": 2,
@@ -574,7 +593,8 @@
       "stem_md": "Two fair 6-sided dice are thrown and the two numbers are multiplied. Find the probability that the product is $4$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.08333333333333333,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a $6$ by $6$ table of products: $36$ equally likely outcomes. These give a product that is $4$:\n\n$1 \\times 4 = 4$, $2 \\times 2 = 4$, $4 \\times 1 = 4$.\n\nThat is $3$ outcomes out of $36$. The probability is $\\frac{3}{36}$, which is equivalent to **$\\frac{1}{12}$**. Count both orders: $1 \\times 4$ and $4 \\times 1$ are two different outcomes.",
       "marks": 2,
@@ -655,7 +675,8 @@
       "stem_md": "Two fair 6-sided dice are thrown. Find the probability that one dice shows a $4$ and the other does not. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.2777777777777778,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a grid of all the outcomes, or list them in rows. There are $36$.\n\n- $1$: (1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6)\n- $2$: (2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (2, 6)\n- $3$: (3, 1), (3, 2), (3, 3), (3, 4), (3, 5), (3, 6)\n- $4$: (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)\n- $5$: (5, 1), (5, 2), (5, 3), (5, 4), (5, 5), (5, 6)\n- $6$: (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)\n\n$10$ of them show a $4$ on one dice only: (1, 4), (2, 4), (3, 4), (4, 1), (4, 2), (4, 3), (4, 5), (4, 6), (5, 4), (6, 4).\n\nThe probability is $\\frac{10}{36}$, which is equivalent to **$\\frac{5}{18}$**.",
       "marks": 2,
@@ -675,7 +696,8 @@
       "stem_md": "Two fair spinners, each with $4$ equal sections numbered $1$ to $4$, are spun. Find the probability that neither spinner shows a $3$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.5625,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a grid of all the outcomes, or list them in rows. There are $16$.\n\n- $1$: (1, 1), (1, 2), (1, 3), (1, 4)\n- $2$: (2, 1), (2, 2), (2, 3), (2, 4)\n- $3$: (3, 1), (3, 2), (3, 3), (3, 4)\n- $4$: (4, 1), (4, 2), (4, 3), (4, 4)\n\n$9$ of them show no $3$ at all: (1, 1), (1, 2), (1, 4), (2, 1), (2, 2), (2, 4), (4, 1), (4, 2), (4, 4).\n\nThe probability is **$\\frac{9}{16}$**.",
       "marks": 2,
@@ -695,7 +717,8 @@
       "stem_md": "A fair spinner with $5$ equal sections numbered $1$ to $5$ and a fair spinner with $4$ equal sections numbered $1$ to $4$ are spun. Find the probability that one spinner shows a $2$ and the other does not. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.35,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a grid of all the outcomes, or list them in rows. There are $20$.\n\n- $1$: (1, 1), (1, 2), (1, 3), (1, 4)\n- $2$: (2, 1), (2, 2), (2, 3), (2, 4)\n- $3$: (3, 1), (3, 2), (3, 3), (3, 4)\n- $4$: (4, 1), (4, 2), (4, 3), (4, 4)\n- $5$: (5, 1), (5, 2), (5, 3), (5, 4)\n\n$7$ of them show a $2$ on one spinner only: (1, 2), (2, 1), (2, 3), (2, 4), (3, 2), (4, 2), (5, 2).\n\nThe probability is **$\\frac{7}{20}$**.",
       "marks": 2,
@@ -715,7 +738,8 @@
       "stem_md": "A fair spinner with $5$ equal sections numbered $1$ to $5$ and a fair spinner with $4$ equal sections numbered $1$ to $4$ are spun. Find the probability that both spinners show the same number. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.2,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a grid of all the outcomes, or list them in rows. There are $20$.\n\n- $1$: (1, 1), (1, 2), (1, 3), (1, 4)\n- $2$: (2, 1), (2, 2), (2, 3), (2, 4)\n- $3$: (3, 1), (3, 2), (3, 3), (3, 4)\n- $4$: (4, 1), (4, 2), (4, 3), (4, 4)\n- $5$: (5, 1), (5, 2), (5, 3), (5, 4)\n\n$4$ of them show the same number twice: (1, 1), (2, 2), (3, 3), (4, 4).\n\nThe probability is $\\frac{4}{20}$, which is equivalent to **$\\frac{1}{5}$**.",
       "marks": 2,
@@ -735,7 +759,8 @@
       "stem_md": "Two fair spinners, each with $5$ equal sections numbered $1$ to $5$, are spun. Find the probability that the spinners do not show the same number. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.8,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a grid of all the outcomes, or list them in rows. There are $25$.\n\n- $1$: (1, 1), (1, 2), (1, 3), (1, 4), (1, 5)\n- $2$: (2, 1), (2, 2), (2, 3), (2, 4), (2, 5)\n- $3$: (3, 1), (3, 2), (3, 3), (3, 4), (3, 5)\n- $4$: (4, 1), (4, 2), (4, 3), (4, 4), (4, 5)\n- $5$: (5, 1), (5, 2), (5, 3), (5, 4), (5, 5)\n\n$20$ of them show two different numbers. Cross out the others and count what is left.\n\nThe probability is $\\frac{20}{25}$, which is equivalent to **$\\frac{4}{5}$**.",
       "marks": 2,
@@ -755,7 +780,8 @@
       "stem_md": "A fair spinner with $6$ equal sections numbered $1$ to $6$ and a fair spinner with $3$ equal sections numbered $1$ to $3$ are spun. Find the probability that both spinners show the same number. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.16666666666666666,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a grid of all the outcomes, or list them in rows. There are $18$.\n\n- $1$: (1, 1), (1, 2), (1, 3)\n- $2$: (2, 1), (2, 2), (2, 3)\n- $3$: (3, 1), (3, 2), (3, 3)\n- $4$: (4, 1), (4, 2), (4, 3)\n- $5$: (5, 1), (5, 2), (5, 3)\n- $6$: (6, 1), (6, 2), (6, 3)\n\n$3$ of them show the same number twice: (1, 1), (2, 2), (3, 3).\n\nThe probability is $\\frac{3}{18}$, which is equivalent to **$\\frac{1}{6}$**.",
       "marks": 2,
@@ -775,7 +801,8 @@
       "stem_md": "Two fair 6-sided dice are thrown and the two numbers are added. Find the probability that the total is $4$ or less. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.16666666666666666,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a table of totals, with a row for each number on the first one.\n\n- first $1$: $2$, $3$, $4$, $5$, $6$, $7$\n- first $2$: $3$, $4$, $5$, $6$, $7$, $8$\n- first $3$: $4$, $5$, $6$, $7$, $8$, $9$\n- first $4$: $5$, $6$, $7$, $8$, $9$, $10$\n- first $5$: $6$, $7$, $8$, $9$, $10$, $11$\n- first $6$: $7$, $8$, $9$, $10$, $11$, $12$\n\nThe table has $36$ equally likely outcomes. In $6$ of them the total is $4$ or less.\n\nThe probability is $\\frac{6}{36}$, which is equivalent to **$\\frac{1}{6}$**.",
       "marks": 2,
@@ -788,7 +815,8 @@
       "stem_md": "Two fair 6-sided dice are thrown and the two numbers are added. Find the probability that the total is $8$ or more. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.4166666666666667,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a table of totals, with a row for each number on the first one.\n\n- first $1$: $2$, $3$, $4$, $5$, $6$, $7$\n- first $2$: $3$, $4$, $5$, $6$, $7$, $8$\n- first $3$: $4$, $5$, $6$, $7$, $8$, $9$\n- first $4$: $5$, $6$, $7$, $8$, $9$, $10$\n- first $5$: $6$, $7$, $8$, $9$, $10$, $11$\n- first $6$: $7$, $8$, $9$, $10$, $11$, $12$\n\nThe table has $36$ equally likely outcomes. In $15$ of them the total is $8$ or more.\n\nThe probability is $\\frac{15}{36}$, which is equivalent to **$\\frac{5}{12}$**.",
       "marks": 2,
@@ -801,7 +829,8 @@
       "stem_md": "Two fair 6-sided dice are thrown and the two numbers are added. Find the probability that the total is less than $7$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.4166666666666667,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a table of totals, with a row for each number on the first one.\n\n- first $1$: $2$, $3$, $4$, $5$, $6$, $7$\n- first $2$: $3$, $4$, $5$, $6$, $7$, $8$\n- first $3$: $4$, $5$, $6$, $7$, $8$, $9$\n- first $4$: $5$, $6$, $7$, $8$, $9$, $10$\n- first $5$: $6$, $7$, $8$, $9$, $10$, $11$\n- first $6$: $7$, $8$, $9$, $10$, $11$, $12$\n\nThe table has $36$ equally likely outcomes. In $15$ of them the total is less than $7$.\n\nThe probability is $\\frac{15}{36}$, which is equivalent to **$\\frac{5}{12}$**.",
       "marks": 2,
@@ -814,7 +843,8 @@
       "stem_md": "Two fair 6-sided dice are thrown and the two numbers are added. Find the probability that the total is a multiple of $4$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.25,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a table of totals, with a row for each number on the first one.\n\n- first $1$: $2$, $3$, $4$, $5$, $6$, $7$\n- first $2$: $3$, $4$, $5$, $6$, $7$, $8$\n- first $3$: $4$, $5$, $6$, $7$, $8$, $9$\n- first $4$: $5$, $6$, $7$, $8$, $9$, $10$\n- first $5$: $6$, $7$, $8$, $9$, $10$, $11$\n- first $6$: $7$, $8$, $9$, $10$, $11$, $12$\n\nThe table has $36$ equally likely outcomes. In $9$ of them the total is a multiple of $4$.\n\nThe probability is $\\frac{9}{36}$, which is equivalent to **$\\frac{1}{4}$**.",
       "marks": 2,
@@ -827,7 +857,8 @@
       "stem_md": "A fair spinner with $5$ equal sections numbered $1$ to $5$ and a fair spinner with $4$ equal sections numbered $1$ to $4$ are spun and the two numbers are added. Find the probability that the total is a prime number. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.5,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a table of totals, with a row for each number on the first one.\n\n- first $1$: $2$, $3$, $4$, $5$\n- first $2$: $3$, $4$, $5$, $6$\n- first $3$: $4$, $5$, $6$, $7$\n- first $4$: $5$, $6$, $7$, $8$\n- first $5$: $6$, $7$, $8$, $9$\n\nThe table has $20$ equally likely outcomes. In $10$ of them the total is a prime number.\n\nThe probability is $\\frac{10}{20}$, which is equivalent to **$\\frac{1}{2}$**.",
       "marks": 2,
@@ -840,7 +871,8 @@
       "stem_md": "A fair spinner with $5$ equal sections numbered $1$ to $5$ and a fair spinner with $3$ equal sections numbered $1$ to $3$ are spun and the two numbers are added. Find the probability that the total is a factor of $10$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.26666666666666666,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a table of totals, with a row for each number on the first one.\n\n- first $1$: $2$, $3$, $4$\n- first $2$: $3$, $4$, $5$\n- first $3$: $4$, $5$, $6$\n- first $4$: $5$, $6$, $7$\n- first $5$: $6$, $7$, $8$\n\nThe table has $15$ equally likely outcomes. In $4$ of them the total is a factor of $10$.\n\nThe probability is **$\\frac{4}{15}$**.",
       "marks": 2,
@@ -853,7 +885,8 @@
       "stem_md": "A fair spinner with $5$ equal sections numbered $1$ to $5$ and a fair spinner with $3$ equal sections numbered $1$ to $3$ are spun and the two numbers are multiplied. Find the probability that the product is an odd number. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.4,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a table of products, with a row for each number on the first one.\n\n- first $1$: $1$, $2$, $3$\n- first $2$: $2$, $4$, $6$\n- first $3$: $3$, $6$, $9$\n- first $4$: $4$, $8$, $12$\n- first $5$: $5$, $10$, $15$\n\nThe table has $15$ equally likely outcomes. In $6$ of them the product is an odd number.\n\nThe probability is $\\frac{6}{15}$, which is equivalent to **$\\frac{2}{5}$**.",
       "marks": 2,
@@ -873,7 +906,8 @@
       "stem_md": "Two fair spinners, each with $4$ equal sections numbered $1$ to $4$, are spun and the two numbers are multiplied. Find the probability that the product is $10$ or more. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.1875,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a table of products, with a row for each number on the first one.\n\n- first $1$: $1$, $2$, $3$, $4$\n- first $2$: $2$, $4$, $6$, $8$\n- first $3$: $3$, $6$, $9$, $12$\n- first $4$: $4$, $8$, $12$, $16$\n\nThe table has $16$ equally likely outcomes. In $3$ of them the product is $10$ or more.\n\nThe probability is **$\\frac{3}{16}$**.",
       "marks": 2,
@@ -893,7 +927,8 @@
       "stem_md": "A fair spinner with $5$ equal sections numbered $1$ to $5$ and a fair spinner with $4$ equal sections numbered $1$ to $4$ are spun and the two numbers are multiplied. Find the probability that the product is less than $4$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.25,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a table of products, with a row for each number on the first one.\n\n- first $1$: $1$, $2$, $3$, $4$\n- first $2$: $2$, $4$, $6$, $8$\n- first $3$: $3$, $6$, $9$, $12$\n- first $4$: $4$, $8$, $12$, $16$\n- first $5$: $5$, $10$, $15$, $20$\n\nThe table has $20$ equally likely outcomes. In $5$ of them the product is less than $4$.\n\nThe probability is $\\frac{5}{20}$, which is equivalent to **$\\frac{1}{4}$**.",
       "marks": 2,
@@ -1024,7 +1059,8 @@
       "stem_md": "Two fair 6-sided dice are thrown and the two numbers are added. Find the probability that the total is less than $4$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.08333333333333333,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a table of totals, with a row for each number on the first one.\n\n- first $1$: $2$, $3$, $4$, $5$, $6$, $7$\n- first $2$: $3$, $4$, $5$, $6$, $7$, $8$\n- first $3$: $4$, $5$, $6$, $7$, $8$, $9$\n- first $4$: $5$, $6$, $7$, $8$, $9$, $10$\n- first $5$: $6$, $7$, $8$, $9$, $10$, $11$\n- first $6$: $7$, $8$, $9$, $10$, $11$, $12$\n\nThe table has $36$ equally likely outcomes. In $3$ of them the total is less than $4$.\n\nThe probability is $\\frac{3}{36}$, which is equivalent to **$\\frac{1}{12}$**.",
       "marks": 2,
@@ -1037,7 +1073,8 @@
       "stem_md": "Two fair 6-sided dice are thrown and the two numbers are added. Find the probability that the total is $9$ or less. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.8333333333333334,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a table of totals, with a row for each number on the first one.\n\n- first $1$: $2$, $3$, $4$, $5$, $6$, $7$\n- first $2$: $3$, $4$, $5$, $6$, $7$, $8$\n- first $3$: $4$, $5$, $6$, $7$, $8$, $9$\n- first $4$: $5$, $6$, $7$, $8$, $9$, $10$\n- first $5$: $6$, $7$, $8$, $9$, $10$, $11$\n- first $6$: $7$, $8$, $9$, $10$, $11$, $12$\n\nThe table has $36$ equally likely outcomes. In $30$ of them the total is $9$ or less.\n\nThe probability is $\\frac{30}{36}$, which is equivalent to **$\\frac{5}{6}$**.",
       "marks": 2,
@@ -1050,7 +1087,8 @@
       "stem_md": "Two fair 6-sided dice are thrown. Find the probability that neither dice shows a $6$. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.6944444444444444,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a grid of all the outcomes, or list them in rows. There are $36$.\n\n- $1$: (1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6)\n- $2$: (2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (2, 6)\n- $3$: (3, 1), (3, 2), (3, 3), (3, 4), (3, 5), (3, 6)\n- $4$: (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)\n- $5$: (5, 1), (5, 2), (5, 3), (5, 4), (5, 5), (5, 6)\n- $6$: (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)\n\n$25$ of them show no $6$ at all. Cross out the others and count what is left.\n\nThe probability is **$\\frac{25}{36}$**.",
       "marks": 2,
@@ -1070,7 +1108,8 @@
       "stem_md": "Two fair 6-sided dice are thrown. Find the probability that one dice shows a $3$ and the other does not. Give your answer as a fraction.",
       "answer_key": {
         "value": 0.2777777777777778,
-        "allow_fraction": true
+        "allow_fraction": true,
+        "form": "fraction"
       },
       "solution_md": "Draw a grid of all the outcomes, or list them in rows. There are $36$.\n\n- $1$: (1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6)\n- $2$: (2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (2, 6)\n- $3$: (3, 1), (3, 2), (3, 3), (3, 4), (3, 5), (3, 6)\n- $4$: (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6)\n- $5$: (5, 1), (5, 2), (5, 3), (5, 4), (5, 5), (5, 6)\n- $6$: (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)\n\n$10$ of them show a $3$ on one dice only: (1, 3), (2, 3), (3, 1), (3, 2), (3, 4), (3, 5), (3, 6), (4, 3), (5, 3), (6, 3).\n\nThe probability is $\\frac{10}{36}$, which is equivalent to **$\\frac{5}{18}$**.",
       "marks": 2,

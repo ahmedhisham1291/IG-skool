@@ -47,7 +47,12 @@ describe('checkPackKeys', () => {
         stem_md: 'Work out.',
         answer_key: { value: -8, units: ['cm'] },
       },
-      { ref: 'exact', type: 'exact', stem_md: 'Divide.', answer_key: { accepted: ['-3/4'] } },
+      {
+        ref: 'exact',
+        type: 'exact',
+        stem_md: 'Divide.',
+        answer_key: { accepted: ['-3/4'], form: 'fraction' },
+      },
     ]);
     expect(checkPackKeys(good)).toEqual([]);
   });
@@ -70,12 +75,28 @@ describe('checkPackKeys', () => {
         ref: 'pf',
         type: 'exact',
         stem_md: 'Write 60 in prime factors.',
-        answer_key: { accepted: ['2^2*3*5'] },
+        answer_key: { accepted: ['2^2*3*5'], form: 'power' },
       },
     ]);
     expect(
       checkPackKeys(narrow, { pf: { right: ['60 = 2^2 × 3 × 5'], wrong: ['2×2×3×5'] } }),
     ).toEqual(['pf: "60 = 2^2 × 3 × 5" is right but marked wrong']);
+  });
+
+  it('asks for the form a question names in words (docs/adr/0145)', () => {
+    const asked = (stem_md: string, answer_key: object) =>
+      checkPackKeys(pack([{ ref: 'q', type: 'exact', stem_md, answer_key }]));
+    const problem = (form: string) => [
+      `q: the question asks for a form: add "form": "${form}" to its answer_key`,
+    ];
+    const inPi = 'Find its area in terms of $\\pi$.';
+    expect(asked(inPi, { accepted: ['25pi'] })).toEqual(problem('in_terms_of_pi'));
+    expect(asked(inPi, { accepted: ['25pi'], form: 'in_terms_of_pi' })).toEqual([]);
+    expect(asked('Simplify $3x + 2x$.', { accepted: ['5x'] })).toEqual(problem('simplest'));
+    expect(asked('Write the formula for the area.', { accepted: ['lw'] })).toEqual(
+      problem('formula'),
+    );
+    expect(asked('Solve $2x = 8$.', { accepted: ['4', 'x = 4'] })).toEqual([]);
   });
 
   it('finds two options with the same text', () => {

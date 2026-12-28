@@ -1,0 +1,288 @@
+// An answer is judged by its maths, not its spelling (docs/adr/0145).
+import fc from 'fast-check';
+import { describe, expect, it } from 'vitest';
+
+import { mark } from './mark.ts';
+import type { ExactKey, NumericKey } from './schemas.ts';
+
+const numeric = (key: NumericKey, text: string, stem_md?: string) =>
+  mark({ type: 'numeric', marks: 1, stem_md }, key, { text });
+const exact = (key: ExactKey, text: string, stem_md?: string) =>
+  mark({ type: 'exact', marks: 1, stem_md }, key, { text });
+
+const CIRCLE = 'A circle has radius $10$ cm. Use $\\pi = 3.14$ to find its area.';
+
+describe('a calculation equal to a numeric key', () => {
+  it.each([
+    '10x10x3.14',
+    '10 × 10 × 3.14',
+    '3.14*10*10',
+    '3.14 × 10²',
+    '10^2 x 3.14',
+    '10^(2)×3.14',
+    '3.14(10)(10)',
+    '(10 × 10)3.14',
+    '628 ÷ 2',
+    '628/2',
+    'A = 10 X 10 X 3.14',
+    '10x10x3.14 cm²',
+    'π × 10 × 10',
+    '1,000 - 686',
+    '300 + 14',
+    '314.0',
+  ])('314: %s passes', (text) => {
+    expect(numeric({ value: 314, units: ['cm^2'] }, text, CIRCLE)).toMatchObject({
+      isCorrect: true,
+      feedback: 'correct',
+    });
+  });
+
+  it.each([
+    '10 x 3.14',
+    '10 + 10 x 3.14',
+    '2 x 10 x 3.14',
+    '10^3 x 3.14',
+    '10 x (10 + 3.14)',
+    '10x10x3.15',
+    '10x10x3.142',
+    '313.9',
+    '3.14 x 10 x',
+    '10x10x3.14=',
+    '10 10 3.14',
+    '31.4',
+  ])('314: %s is refused', (text) => {
+    expect(numeric({ value: 314 }, text, CIRCLE).isCorrect).toBe(false);
+  });
+
+  it('is not the question typed back, in any order', () => {
+    const stem = 'Work out $10 \\times 10 \\times 3.14$.';
+    for (const text of ['10x10x3.14', '3.14 × 10 × 10', '100 × 3.14', '10² × 3.14'])
+      expect(numeric({ value: 314 }, text, stem)).toMatchObject({
+        isCorrect: false,
+        feedback: 'wrong_form',
+      });
+    expect(numeric({ value: 314 }, '314', stem).isCorrect).toBe(true);
+    for (const shown of ['Work out 12 × 7.', 'Work out $12$ × $7$.', 'What is $12 \\times 7 = ?$'])
+      expect(numeric({ value: 84 }, '12 x 7', shown).feedback).toBe('wrong_form');
+    expect(
+      numeric({ value: 84 }, '12 x 7', 'A box holds $12$ eggs. How many in $7$?').isCorrect,
+    ).toBe(true);
+  });
+
+  it('follows the rounding the question asks for', () => {
+    const key = { value: 78.5398, decimal_places: 1 };
+    expect(numeric(key, '3.14 × 5 × 5').isCorrect).toBe(true);
+    expect(numeric(key, 'π × 5²').feedback).toBe('precision');
+    expect(numeric(key, '78.54').feedback).toBe('precision');
+    expect(numeric(key, '3.14 × 5 × 4').feedback).toBe('incorrect');
+    const big = { value: 314.159, decimal_places: 1 };
+    // Rounded with the value of π the pupil typed; not when the question gives its own.
+    expect(numeric(big, '3.14 × 10 × 10').isCorrect).toBe(true);
+    expect(numeric(big, '3.142 × 100').isCorrect).toBe(true);
+    expect(numeric(big, '3.14 × 10 × 10', 'Use $\\pi = 3.142$.').isCorrect).toBe(false);
+    expect(numeric(big, '314').isCorrect).toBe(false);
+    expect(numeric({ value: 153.938, sig_figs: 3 }, '22/7 × 7 × 7').isCorrect).toBe(true);
+  });
+
+  it('keeps the form a question asks for in words', () => {
+    const decimal = 'Rehab buys $3$ of $8$ equal parts. Write this as a decimal.';
+    for (const text of ['3/8', '3 ÷ 8', '3 × 0.125'])
+      expect(numeric({ value: 0.375 }, text, decimal).feedback).toBe('wrong_form');
+    expect(numeric({ value: 0.375 }, '0.375', decimal).isCorrect).toBe(true);
+    expect(numeric({ value: 0.375, form: 'decimal' }, '3 ÷ 8').feedback).toBe('wrong_form');
+    expect(numeric({ value: 45, kind: 'bearing' }, '30 + 15').feedback).toBe('wrong_form');
+    expect(numeric({ value: 0.4 }, '3/5').feedback).toBe('incorrect');
+  });
+
+  it('asks for a unit as before', () => {
+    const key = { value: 24, units: ['cm^2'], unit_required: true };
+    expect(numeric(key, '6 x 4').feedback).toBe('missing_unit');
+    expect(numeric(key, '6 x 4 cm²').isCorrect).toBe(true);
+    expect(numeric(key, '6 x 4 cm').isCorrect).toBe(false);
+  });
+});
+
+describe('a formula equal to an exact key', () => {
+  const area = { accepted: ['pir^2'] };
+  const stem = 'Write the formula for the area of a circle with radius $r$.';
+
+  it.each([
+    'Pi x r^2',
+    'r x r x pi',
+    'r x r x 3.14',
+    'rxrxπ',
+    'π × r²',
+    'r² × π',
+    'r × r × π',
+    'πr²',
+    'pi r^2',
+    'π*r*r',
+    '(r)(r)π',
+    'π·r·r',
+    'A = πr²',
+    '3.142r²',
+    '22/7 × r × r',
+    '2πr² ÷ 2',
+    'π(2r)² / 4',
+    'πr^(2)',
+  ])('πr²: %s passes', (text) => {
+    expect(exact(area, text, stem).isCorrect).toBe(true);
+  });
+
+  it.each([
+    'π × r × 2',
+    'πr',
+    '2πr',
+    'r² + π',
+    '(πr)²',
+    'π(r + r)',
+    'πr³',
+    'r^π × r',
+    'π^2 r',
+    '3.15 × r × r',
+    '3.1r²',
+    '78.5',
+    '3.14',
+    'πr² + 1',
+    '-πr²',
+    'πd²',
+    'r²',
+    'π × x × r²',
+    'x r^2 π',
+    'π x x r²',
+    'πr² = πr²',
+  ])('πr²: %s is refused', (text) => {
+    expect(exact(area, text, stem).isCorrect).toBe(false);
+  });
+
+  it('keeps x a letter where the key has one, and × for multiplying', () => {
+    const key = { accepted: ['3x+6'] };
+    for (const text of ['6+3x', '3*x+6', '3 × x + 6', '3(x+2)', 'x+x+x+6', '3x + 2x3'])
+      expect(exact(key, text).isCorrect, text).toBe(true);
+    for (const text of ['3xx+6', '3x6', '3x²+6', '9x'])
+      expect(exact(key, text).isCorrect).toBe(false);
+  });
+
+  it('in terms of π: equal with π, never a decimal', () => {
+    const key = { accepted: ['20pi'] };
+    const circle = 'A circle has diameter $20$ cm. Write its circumference in terms of $\\pi$.';
+    for (const text of ['20π', 'π × 20', '2 × 10 × π', '4π × 5', 'π x 20', '40π/2'])
+      expect(exact(key, text, circle).isCorrect, text).toBe(true);
+    for (const text of ['62.8', '62.83', '20 × 3.14', '20', '20π²', '20 + π', '2π', '20 × 22/7'])
+      expect(exact(key, text, circle).isCorrect, text).toBe(false);
+    const both = { accepted: ['2pir'], form: 'in_terms_of_pi' as const };
+    expect(exact(both, 'r × π × 2').isCorrect).toBe(true);
+    expect(exact(both, '2 × 3.14 × r').isCorrect).toBe(false);
+    expect(exact({ accepted: ['225pi'] }, '15 × 15 × π').isCorrect).toBe(true);
+    expect(exact({ accepted: ['225pi'] }, 'π × 15²').isCorrect).toBe(true);
+  });
+
+  it('refuses an equal answer where a form is asked, and says why', () => {
+    const cases: [string, string, string][] = [
+      ['5x', '3x + 2x', 'Simplify $3x + 2x$.'],
+      ['5x', '4x + x', 'Simplify $3x + 2x$.'],
+      ['3x+6', '3(x+2)', 'Expand $3(x + 2)$.'],
+      ['3(x+2)', '3x+6', 'Factorise $3x + 6$.'],
+      ['3/4', '6/8', 'Write $0.75$ as a fraction in its simplest form.'],
+      ['3/4', '0.75', 'Write $0.75$ as a fraction in its simplest form.'],
+      ['5^3', '5 × 5 × 5', 'Write $5 \\times 5 \\times 5$ in index form.'],
+      ['5^3', '125', 'Write $5 \\times 5 \\times 5$ in index form.'],
+      ['2^2*3*5', '60', 'Write $60$ as a product of prime factors.'],
+      ['2^2*3*5', '4 × 15', 'Write $60$ as a product of prime factors.'],
+      ['-3', '-5 + 2', 'Work out $-5 + 2$.'],
+      ['r^2+r', 'r(r+1)', 'Look at $r(r + 1)$. Write it without brackets.'],
+    ];
+    for (const [form, text, asked] of cases) {
+      expect(exact({ accepted: [form] }, form, asked).isCorrect, form).toBe(true);
+      expect(exact({ accepted: [form] }, text, asked), `${asked} ${text}`).toMatchObject({
+        isCorrect: false,
+        feedback: 'wrong_form',
+      });
+    }
+    expect(exact({ accepted: ['1:2'] }, '2:4', 'Simplify the ratio ${2:4}$.').isCorrect).toBe(
+      false,
+    );
+  });
+
+  it('reads equations, points and lists part by part', () => {
+    expect(
+      exact({ accepted: ['7', 'x = 7'] }, 'x = 28 ÷ 4', 'Solve $4x + 9 = 37$.').isCorrect,
+    ).toBe(true);
+    expect(exact({ accepted: ['y = 2x+1'] }, 'y = 1 + x + x').isCorrect).toBe(true);
+    expect(exact({ accepted: ['y = 2x+1'] }, '2x + 1 = y').isCorrect).toBe(false);
+    expect(exact({ accepted: ['(3,2)'] }, '(6/2, 2)').isCorrect).toBe(true);
+    expect(exact({ accepted: ['(3,2)'] }, '(2, 6/2)').isCorrect).toBe(false);
+    expect(exact({ accepted: ['(3,2)'] }, '3 + 2').isCorrect).toBe(false);
+    expect(exact({ accepted: ['x<=7'] }, 'x ≤ 35/5').isCorrect).toBe(true);
+    expect(exact({ accepted: ['x<=7'] }, 'x < 35/5').isCorrect).toBe(false);
+    expect(exact({ accepted: ['0,9'] }, 'not 0, 9').isCorrect).toBe(false);
+  });
+
+  it('works roots out exactly', () => {
+    expect(exact({ accepted: ['4sqrt(k)'] }, '√k + √k + √k + √k').isCorrect).toBe(true);
+    expect(exact({ accepted: ['4sqrt(k)'] }, '√(16k)').isCorrect).toBe(true);
+    expect(exact({ accepted: ['4sqrt(k)'] }, '√(4k)').isCorrect).toBe(false);
+    expect(exact({ accepted: ['sqrt(t)+8'] }, '√(t+64)').isCorrect).toBe(false);
+    expect(exact({ accepted: ['sqrt(t)+8'] }, '√t + √64').isCorrect).toBe(true);
+  });
+});
+
+describe('the comparison itself', () => {
+  type Term = [number, number, number];
+  const term = fc.tuple(
+    fc.integer({ min: 1, max: 9 }),
+    fc.integer({ min: 0, max: 3 }),
+    fc.integer({ min: 0, max: 2 }),
+  );
+  const value = (terms: Term[], r: number, h: number) =>
+    terms.reduce((sum, [c, i, j]) => sum + c * r ** i * h ** j, 0);
+  const powers = (terms: Term[]) => terms.map(([c, i, j]) => `${c}r^${i}h^${j}`).join('+');
+  const factors = (terms: Term[]) =>
+    [...terms]
+      .reverse()
+      .map(([c, i, j]) => [...'h'.repeat(j), c, ...'r'.repeat(i)].join('×'))
+      .join(' + ');
+
+  it('agrees with the values of the two sides', () => {
+    fc.assert(
+      fc.property(
+        fc.array(term, { minLength: 1, maxLength: 4 }),
+        fc.array(term, { minLength: 1, maxLength: 4 }),
+        (a, b) => {
+          const key = { accepted: [powers(a)] };
+          expect(exact(key, factors(a)).isCorrect).toBe(true);
+          // Coefficients stay below 37, so 37 and 37^4 tell any two such sums apart.
+          const same = value(a, 37, 37 ** 4) === value(b, 37, 37 ** 4);
+          expect(exact(key, factors(b)).isCorrect).toBe(same);
+        },
+      ),
+      { numRuns: 500 },
+    );
+  });
+
+  it('refuses hostile answers quickly', () => {
+    const attacks = [
+      '9^9^9^9^9^9',
+      `${'('.repeat(30)}a+b+c+d+e+f${')^60'.repeat(30)}`,
+      '(a+b+c+d+e+f+g+h)^60*(a+b+c+d+e+f+g+h)^60',
+      '((((9^60)^60)^60)^60)^60',
+      `√${'9'.repeat(190)}`,
+      '1/(r-r)',
+      '1÷0',
+      '0^0',
+      `${'1/3+'.repeat(49)}1`,
+      `${'(1+r)'.repeat(40)}`,
+      'r^r^r^r',
+      'constructor',
+      '__proto__',
+      '10x10x3.14'.padEnd(50_000, 'x10'),
+    ];
+    for (const text of attacks) {
+      const start = performance.now();
+      for (const key of [{ accepted: ['pir^2'] }, { accepted: ['a+b+c+d+e+f'] }])
+        expect(exact(key, text).isCorrect, text.slice(0, 40)).toBe(false);
+      expect(numeric({ value: 314, sig_figs: 3 }, text).isCorrect).toBe(false);
+      expect(performance.now() - start, text.slice(0, 40)).toBeLessThan(400);
+    }
+  });
+});

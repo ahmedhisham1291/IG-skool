@@ -29,7 +29,8 @@
       "type": "exact",
       "stem_md": "Simplify $2^3 \\times 2^4 \\div 2^5$. Give your answer as a single power of $2$.",
       "answer_key": {
-        "accepted": ["2^2"]
+        "accepted": ["2^2"],
+        "form": "power"
       },
       "solution_md": "Work from left to right. $2^3 \\times 2^4 = 2^{3+4} = 2^7$. Then $2^7 \\div 2^5 = 2^{7-5} = 2^2$.",
       "marks": 2,
@@ -65,7 +66,8 @@
       "type": "exact",
       "stem_md": "Simplify $8^9 \\div 8^2$. Give your answer as a single power of $8$.",
       "answer_key": {
-        "accepted": ["8^7"]
+        "accepted": ["8^7"],
+        "form": "power"
       },
       "solution_md": "The bases are the same, so subtract the indices: $9 - 2 = 7$. $8^9 \\div 8^2 = 8^7$.",
       "marks": 1,
@@ -90,7 +92,8 @@
       "stem_md": "A school printing room in Giza has $10^6$ sheets of paper. The sheets come in packs of $10^2$ sheets. How many packs are there? Give your answer as an ordinary number.",
       "answer_key": {
         "value": 10000,
-        "units": ["packs"]
+        "units": ["packs"],
+        "form": "number"
       },
       "solution_md": "Number of packs $= 10^6 \\div 10^2 = 10^{6-2} = 10^4$. $10^4 = 10\\,000$, so there are $10\\,000$ packs.",
       "marks": 2,
@@ -121,7 +124,8 @@
       "type": "exact",
       "stem_md": "Write $(2^3)^4 \\div 2^5$ as a single power of $2$.",
       "answer_key": {
-        "accepted": ["2^7"]
+        "accepted": ["2^7"],
+        "form": "power"
       },
       "solution_md": "Power of a power first: $(2^3)^4 = 2^{3 \\times 4} = 2^{12}$.\n\nThen divide: $2^{12} \\div 2^5 = 2^{12-5} = 2^7$.\n\n$2^2$ comes from adding $3 + 4$ instead of multiplying.",
       "marks": 2,

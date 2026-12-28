@@ -41,7 +41,8 @@
       "type": "exact",
       "stem_md": "Find the $n$th term of $25$, $22$, $19$, $16$, ... Write it in its simplest form, such as $5n + 1$.",
       "answer_key": {
-        "accepted": ["28 - 3n", "term = 28 - 3n", "T = 28 - 3n", "nth term = 28 - 3n"]
+        "accepted": ["28 - 3n", "term = 28 - 3n", "T = 28 - 3n", "nth term = 28 - 3n"],
+        "form": "simplest"
       },
       "solution_md": "The terms go down by $3$, so the difference is $-3$: compare with $-3n$, which gives $-3$, $-6$, $-9$, $-12$. Each term is $28$ more ($25 - (-3) = 28$), so the $n$th term is $28 - 3n$. Check: $28 - 3 \\times 4 = 16$. $3n + 22$ loses the minus sign and goes up instead.",
       "marks": 2,
@@ -81,7 +82,8 @@
       "type": "exact",
       "stem_md": "Find the $n$th term of $2.4$, $3$, $3.6$, $4.2$, ... Write it in its simplest form, such as $5n + 1$.",
       "answer_key": {
-        "accepted": ["0.6n + 1.8", "term = 0.6n + 1.8", "T = 0.6n + 1.8", "nth term = 0.6n + 1.8"]
+        "accepted": ["0.6n + 1.8", "term = 0.6n + 1.8", "T = 0.6n + 1.8", "nth term = 0.6n + 1.8"],
+        "form": "simplest"
       },
       "solution_md": "The difference is $0.6$, so compare with $0.6n$: $0.6$, $1.2$, $1.8$, $2.4$. Each term is $1.8$ more: $2.4 - 0.6 = 1.8$. The $n$th term is $0.6n + 1.8$. Check: $0.6 \\times 4 + 1.8 = 4.2$. Writing $0.6n + 2.4$ uses the first term as the adjustment, which gives $3$ first.",
       "tags": ["sequences", "nth term", "level-2", "multi-step", "decimals"]
@@ -136,7 +138,8 @@
           "7.5 - n/2",
           "7 1/2 - n/2",
           "7.5 - 1/2n"
-        ]
+        ],
+        "form": "simplest"
       },
       "solution_md": "The difference is $-\\frac{1}{2}$, so compare with $-\\frac{1}{2}n$: $-\\frac{1}{2}$, $-1$, $-1\\frac{1}{2}$, $-2$. Each term is $7\\frac{1}{2}$ more: $7 - (-\\frac{1}{2}) = 7\\frac{1}{2}$. The $n$th term is $7\\frac{1}{2} - \\frac{1}{2}n$. Check: $7\\frac{1}{2} - 2 = 5\\frac{1}{2}$. $7 - \\frac{1}{2}n$ starts at $6\\frac{1}{2}$, so it is wrong.",
       "tags": ["sequences", "nth term", "level-2", "multi-step", "fractions", "decreasing"]
@@ -170,7 +173,8 @@
       "type": "exact",
       "stem_md": "Find the $n$th term of $47$, $42$, $37$, $32$, ... Write it in its simplest form, such as $5n + 1$.",
       "answer_key": {
-        "accepted": ["52 - 5n", "term = 52 - 5n", "T = 52 - 5n", "nth term = 52 - 5n"]
+        "accepted": ["52 - 5n", "term = 52 - 5n", "T = 52 - 5n", "nth term = 52 - 5n"],
+        "form": "simplest"
       },
       "solution_md": "The difference is $-5$, so compare with $-5n$: $-5$, $-10$, $-15$, $-20$. Each term is $52$ more ($47 - (-5) = 52$), so the $n$th term is $52 - 5n$. Check: $52 - 5 \\times 4 = 32$. $5n + 42$ loses the minus sign, and $47 - 5n$ uses the first term as the adjustment.",
       "marks": 2,
@@ -221,7 +225,8 @@
           "(3/4)n + 1/2",
           "0.75n + 1/2",
           "3/4n + 0.5"
-        ]
+        ],
+        "form": "simplest"
       },
       "solution_md": "The difference is $\\frac{3}{4}$, so compare with $\\frac{3}{4}n$: $\\frac{3}{4}$, $1\\frac{1}{2}$, $2\\frac{1}{4}$, $3$. Each term is $\\frac{1}{2}$ more: $1\\frac{1}{4} - \\frac{3}{4} = \\frac{1}{2}$. The $n$th term is $\\frac{3}{4}n + \\frac{1}{2}$ (or $0.75n + 0.5$). Check: $\\frac{3}{4} \\times 4 + \\frac{1}{2} = 3\\frac{1}{2}$. Writing $\\frac{3}{4}n + 1\\frac{1}{4}$ uses the first term as the adjustment.",
       "tags": ["sequences", "nth term", "level-2", "multi-step", "fractions"]

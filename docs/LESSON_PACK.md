@@ -63,7 +63,7 @@ would show as typed and on the rules above that a script can see. It also checks
 | `type`        | `"mcq"`, `"numeric"` or `"exact"` |                                                                                                                                                                                                                                   |
 | `stem_md`     | Markdown with LaTeX               | 1 to 10 000 characters.                                                                                                                                                                                                           |
 | `options`     | list of `{ "id", "text_md" }`     | Multiple choice only: 2 to 8 options with unique ids. Leave out for the other types.                                                                                                                                              |
-| `answer_key`  | object                            | The key of the marking engine for the type (`packages/shared/src/marking/README.md`): `{ "correct": "b" }`, `{ "value": 12.6, "sig_figs": 3 }` or `{ "accepted": ["25pi"] }`. A multiple-choice key must name one of the options. |
+| `answer_key`  | object                            | The key of the marking engine for the type (`packages/shared/src/marking/README.md`): `{ "correct": "b" }`, `{ "value": 12.6, "sig_figs": 3 }` or `{ "accepted": ["25pi"] }`. A multiple-choice key must name one of the options. Any answer equal to the key is right; a question that asks for a form in words ("in terms of π", "as a fraction", "simplify", "write the formula") says so with `form` in its key, and the content check asks for it (docs/adr/0145). |
 | `solution_md` | Markdown with LaTeX               | The worked solution, up to 10 000 characters. Optional.                                                                                                                                                                           |
 | `marks`       | whole number                      | 1 to 100, default 1.                                                                                                                                                                                                              |
 | `calculator`  | true or false                     | Whether a calculator is allowed. Default true.                                                                                                                                                                                    |
@@ -450,7 +450,7 @@ database refuse otherwise). The quiz's size for the course rules is its number o
       "ref": "area-in-pi",
       "type": "exact",
       "stem_md": "A circle has radius $5$ cm. Find its area in terms of $\\pi$.",
-      "answer_key": { "accepted": ["25pi"], "units": ["cm^2"] },
+      "answer_key": { "accepted": ["25pi"], "form": "in_terms_of_pi", "units": ["cm^2"] },
       "solution_md": "$A = \\pi \\times 5^2 = 25\\pi$ cm$^2$.",
       "marks": 2,
       "calculator": false,

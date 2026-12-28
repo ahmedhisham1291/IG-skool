@@ -10,13 +10,16 @@ import {
 import type { ParsedNumber } from './numbers.ts';
 import { toAsciiDigits } from '../digits.ts';
 import { hasThreeFigures, readNumberText } from './labels.ts';
+import { type Calculation, calculate, readCalculation } from './calculation.ts';
 import { isOpposite, splitComparative } from './comparative.ts';
 import { MAX_ANSWER_LENGTH, type NumericKey } from './schemas.ts';
 import { cleanMathText, dropFinalFullStop, splitLeadingUnit, splitTrailingUnit } from './text.ts';
 import { TOO_LONG, type Verdict } from './verdict.ts';
+import { formAskedFor, givenPi, shownExpressions, takesEqualForms } from './wanted-form.ts';
 
-export function markNumeric(key: NumericKey, text: string): Verdict {
-  const plain = markNumericAsTyped(key, text);
+/** `stem` is the question's text: what it asks for and shows decides which calculations are right. */
+export function markNumeric(key: NumericKey, text: string, stem = ''): Verdict {
+  const plain = markNumericAsTyped(key, text, stem);
   // A key that lists the stem's comparative words (adr 0119) also reads "4 more" and "4 more
   // players"; the answer is first marked as typed, so nothing that is right as typed changes.
   if (!key.comparatives || plain.correct) return plain;
@@ -27,7 +30,7 @@ export function markNumeric(key: NumericKey, text: string): Verdict {
   if (!split || /^[^\d]*[-±]/.test(cleanMathText(split.head))) return plain;
   const listed = key.comparatives.includes(split.word);
   if (!listed && !isOpposite(split.word, key.comparatives)) return plain;
-  const again = markWithoutWord(key, split.head, split.tail);
+  const again = markWithoutWord(key, split.head, split.tail, stem);
   if (!again) return plain;
   // The opposite word ("4 fewer" where the stem asks how many more) is a wrong statement.
   if (!listed) {
@@ -43,14 +46,19 @@ export function markNumeric(key: NumericKey, text: string): Verdict {
  * the number: then the number before the word must already be right on its own, so no form of a
  * number after it ("4 more 500", "1 more ×10^3", "37 more ½") is ever joined to it.
  */
-function markWithoutWord(key: NumericKey, head: string, tail: string): Verdict | null {
-  if (tail === '') return markNumericAsTyped(key, head);
-  if (!markNumericAsTyped({ ...key, unit_required: false }, head).correct) return null;
-  return markNumericAsTyped(key, `${head} ${tail}`);
+function markWithoutWord(
+  key: NumericKey,
+  head: string,
+  tail: string,
+  stem: string,
+): Verdict | null {
+  if (tail === '') return markNumericAsTyped(key, head, stem);
+  if (!markNumericAsTyped({ ...key, unit_required: false }, head, stem).correct) return null;
+  return markNumericAsTyped(key, `${head} ${tail}`, stem);
 }
 
 /** The engine before adr 0119: the answer as typed, with no comparative word read. */
-export function markNumericAsTyped(key: NumericKey, text: string): Verdict {
+export function markNumericAsTyped(key: NumericKey, text: string, stem = ''): Verdict {
   if (text.trim() === '') return { correct: false, feedback: 'no_answer', normalised: null };
   if (text.trim().length > MAX_ANSWER_LENGTH) return TOO_LONG;
   // Arabic-Indic and Persian digits become 0-9 before the readers of a key's `kind` see them.
@@ -64,11 +72,13 @@ export function markNumericAsTyped(key: NumericKey, text: string): Verdict {
   const allowFraction = key.allow_fraction === true;
   const parsed = parseDecimal(rest) ?? (allowFraction ? parseFraction(rest) : null);
   if (!parsed) {
+    const worked = markCalculation(key, rest, unit, stem);
+    if (worked) return worked;
     const fraction = parseFraction(rest);
     if (fraction)
       return {
         correct: false,
-        feedback: 'wrong_form',
+        feedback: 'incorrect',
         normalised: fraction.normalised ?? compact(rest),
       };
     const feedback = hasUnknownUnit(rest, allowFraction) ? 'wrong_unit' : 'invalid';
@@ -84,6 +94,61 @@ export function markNumericAsTyped(key: NumericKey, text: string): Verdict {
   if (key.unit_required && unit === null)
     return { correct: false, feedback: 'missing_unit', normalised };
   return { correct: true, feedback: 'correct', normalised };
+}
+
+/**
+ * A calculation equal to the value is right (docs/adr/0145), unless the question asks for a form in
+ * words or shows a calculation with that value, which it wants worked out. Null when the text is no
+ * calculation, or is a plain fraction with another value.
+ */
+function markCalculation(
+  key: NumericKey,
+  text: string,
+  unit: string | null,
+  stem: string,
+): Verdict | null {
+  const pi = givenPi(stem);
+  const typed = readCalculation(text, pi ?? undefined);
+  if (!typed) return null;
+  const written = parseFraction(text)?.normalised ?? compact(text);
+  const normalised = unit ? `${written} ${unit}` : written;
+  const feedback = checkCalculation(key, typed, pi !== null);
+  if (feedback === 'incorrect')
+    return typed.isFraction ? null : { correct: false, feedback, normalised };
+  const asked =
+    key.kind === 'bearing' ||
+    !takesEqualForms(key.form ?? formAskedFor({ type: 'numeric', key }, stem)) ||
+    shownExpressions(stem).some((shown) => {
+      const value = calculate(shown, pi ?? undefined);
+      return value !== null && checkCalculation(key, value, pi !== null) !== 'incorrect';
+    });
+  if (asked) return { correct: false, feedback: 'wrong_form', normalised };
+  if (feedback !== 'correct') return { correct: false, feedback, normalised };
+  if (key.unit_required && unit === null)
+    return { correct: false, feedback: 'missing_unit', normalised };
+  return { correct: true, feedback, normalised };
+}
+
+/**
+ * Where a rounding is asked the calculation must come to a number with no more places than that:
+ * 3.14 × 5 × 5 is 78.5, while π × 5² still has to be rounded. There a pupil may work with 3.14,
+ * 3.142 or 22/7 for π, unless the question gives its own value.
+ */
+function checkCalculation(
+  key: NumericKey,
+  typed: Calculation,
+  piGiven: boolean,
+): 'correct' | 'incorrect' | 'precision' {
+  const expected = expectedValue(key);
+  const rounded = (value: number) => expectedValue({ ...key, value });
+  if (key.sig_figs === undefined && key.decimal_places === undefined)
+    return withinTolerance(key, typed.value, expected) ? 'correct' : 'incorrect';
+  const isRounded = typed.exact && nearlyEqual(rounded(typed.value), typed.value);
+  if (isRounded && withinTolerance(key, typed.value, expected)) return 'correct';
+  const withPi = piGiven ? null : typed.withPi;
+  const fits = [typed.value, withPi].some((v) => v !== null && nearlyEqual(rounded(v), expected));
+  if (!fits) return 'incorrect';
+  return isRounded ? 'correct' : 'precision';
 }
 
 function checkValue(key: NumericKey, answer: ParsedNumber): Verdict['feedback'] {

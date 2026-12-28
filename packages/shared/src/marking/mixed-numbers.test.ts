@@ -93,7 +93,7 @@ describe('mixed numbers: numeric marking', () => {
   it('shows the mixed number back with its space', () => {
     expect(numeric(key, '1  3/5').normalised).toBe('1 3/5');
     expect(numeric({ ...key, units: ['cm'] }, '-1 3/5 cm').normalised).toBe('-1 3/5 cm');
-    expect(numeric({ value: 1.6 }, '1 3/5')).toMatchObject({
+    expect(numeric({ value: 1.6, form: 'decimal' }, '1 3/5')).toMatchObject({
       feedback: 'wrong_form',
       normalised: '1 3/5',
     });

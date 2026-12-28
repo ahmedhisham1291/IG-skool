@@ -1,5 +1,5 @@
 // Reads a maths expression as pupils type it (plain text, Unicode or LaTeX) into a small tree.
-// Only structure is read: nothing is evaluated, so `25π` and `78.5` stay different.
+// Only structure is read here; algebra.ts and calculation.ts work an expression out.
 
 import { isProperFraction, MIXED_MAY_FOLLOW, readFraction } from './mixed.ts';
 import { trimTrailingZeros } from './numbers.ts';
@@ -48,12 +48,17 @@ const COMMANDS: Record<string, Token> = {
 
 export class ExpressionError extends Error {}
 
+export interface ReadOptions {
+  /** No `x` is a variable here, so one between any two factors is a times sign: `r x r x pi`. */
+  timesX?: boolean;
+}
+
 /**
  * Splits cleaned text into tokens. `pi`, `sqrt` and `cbrt` are words; other letters are single
  * symbols, except an `x` between two numeric factors, which is a times sign (times-letter.ts).
  */
-export function tokenize(input: string): Token[] {
-  return readTimesLetters(scan(input), TIMES);
+export function tokenize(input: string, options: ReadOptions = {}): Token[] {
+  return readTimesLetters(scan(input), TIMES, options.timesX);
 }
 
 function scan(input: string): Token[] {
@@ -110,9 +115,9 @@ function normaliseNumber(raw: string): string {
 }
 
 /** Parses an answer into a statement. Throws ExpressionError when it cannot be read. */
-export function parseStatement(input: string): Statement {
+export function parseStatement(input: string, options: ReadOptions = {}): Statement {
   if (input.length > MAX_ANSWER_LENGTH) throw new ExpressionError('Too long');
-  const parser = new Parser(tokenize(input));
+  const parser = new Parser(tokenize(input, options));
   return parser.statement();
 }
 

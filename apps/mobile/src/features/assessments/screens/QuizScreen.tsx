@@ -14,7 +14,15 @@ import { leave } from '../hooks/useLeave';
 import { useStartAttempt } from '../hooks/useAttempts';
 import { QuestionImagesProvider } from '../hooks/useQuestionImages';
 import { useQuizPlayer } from '../hooks/useQuizPlayer';
-import { draftChoice, draftText, isAnswered, usesKeypad, type Draft } from '../model/answers';
+import {
+  draftCaret,
+  draftChoice,
+  draftText,
+  isAnswered,
+  typedMark,
+  usesKeypad,
+  type Draft,
+} from '../model/answers';
 import type { KeypadKey } from '../model/keypad';
 import type { AttemptQuestion, MarkedAnswer, StartAttemptResponse } from '../model/types';
 
@@ -63,6 +71,8 @@ export function QuizView(p: QuizViewProps) {
   return (
     <Screen
       testID="quiz"
+      page={question.question_id}
+      typed={typedMark(p.draft)}
       footer={
         <>
           {keypad && !result && !p.keyboard ? (
@@ -95,6 +105,7 @@ export function QuizView(p: QuizViewProps) {
             text={
               result?.answer && 'text' in result.answer ? result.answer.text : draftText(p.draft)
             }
+            caret={draftCaret(p.draft)}
             keyboard={p.keyboard}
             onChangeText={p.onChangeText}
             onUseKeypad={() => p.onKeyboard(false)}

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { answerQuestionResponse, MAX_ANSWER_LENGTH } from '@ig-skool/shared';
+import { markOne } from '../_shared/attempts.ts';
 import { abuseTests } from '../_shared/testing/abuse.ts';
 import { IDS, setup } from '../_shared/testing/fakes.ts';
 import { LEARN } from '../_shared/testing/fake_learning.ts';
@@ -52,6 +53,40 @@ Deno.test('answer-question: marks, stores and returns the worked solution', asyn
   assert.equal(env.learning.answers.length, 2);
   assert.equal(env.learning.answers[0]?.feedback, 'incorrect');
 });
+
+Deno.test(
+  'answer-question: a calculation equal to the key is right, the question typed back is not',
+  () => {
+    const asked = (stem_md: string, text: string) =>
+      markOne(
+        {
+          question_id: LEARN.qNum,
+          position: 1,
+          marks: 2,
+          type: 'numeric',
+          stem_md,
+          options: null,
+          calculator: false,
+          image_path: null,
+          figure: null,
+        },
+        new Map([
+          [LEARN.qNum, { question_id: LEARN.qNum, answer_key: { value: 314 }, solution_md: '' }],
+        ]),
+        { text },
+      );
+    const area = 'A circle has radius $10$ cm. Use $\\pi = 3.14$ to find its area.';
+    assert.deepEqual(asked(area, '10x10x3.14'), {
+      is_correct: true,
+      feedback: 'correct',
+      marks_awarded: 2,
+    });
+    const sum = 'Work out $10 \\times 10 \\times 3.14$.';
+    assert.equal(asked(sum, '10x10x3.14').is_correct, false);
+    assert.equal(asked(sum, '10x10x3.14').feedback, 'wrong_form');
+    assert.equal(asked(sum, '314').is_correct, true);
+  },
+);
 
 Deno.test(
   'answer-question: a repeated answer, the same or another, returns the first result',

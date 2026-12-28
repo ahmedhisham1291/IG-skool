@@ -1,14 +1,18 @@
-// Marks an exact-form answer (such as `25π` or `2√3`) against its accepted forms.
+// Marks an exact-form answer (such as `25π` or `2√3`) against its accepted forms: first as it is
+// written, then by its maths (docs/adr/0145).
 
 import { canonicalStatement } from './canonical.ts';
-import { ExpressionError, parseStatement } from './expression.ts';
+import { ExpressionError, parseStatement, type ReadOptions } from './expression.ts';
+import { joinThousands } from './calculation.ts';
 import { isPlainListKey, isPlusMinusKey, readAndList, readPlusMinus } from './lists.ts';
 import { isPointAnswer, readUnnamed } from './names.ts';
 import { MAX_ANSWER_LENGTH, type ExactKey } from './schemas.ts';
 import { cleanMathText, dropFinalFullStop, splitTrailingUnit } from './text.ts';
+import { readValue, sameValue, someNode, type Value } from './values.ts';
 import { TOO_LONG, type Verdict } from './verdict.ts';
+import { formAskedFor, shownExpressions, takesEqualForms } from './wanted-form.ts';
 
-export interface ExactOptions {
+export interface ExactOptions extends ReadOptions {
   caseSensitive?: boolean;
 }
 
@@ -23,7 +27,7 @@ export function normaliseExact(text: string, options: ExactOptions = {}): string
   const cased = options.caseSensitive ? text : text.toLowerCase();
   const input = dropFinalFullStop(cased.trim(), true);
   try {
-    return canonicalStatement(parseStatement(input));
+    return canonicalStatement(parseStatement(input, options));
   } catch (error) {
     if (!(error instanceof ExpressionError)) throw error;
     return cleanMathText(input).replace(FALLBACK_SPACES, keepSpaceBeforeFraction);
@@ -50,11 +54,15 @@ export function isReadableExpression(text: string): boolean {
   }
 }
 
-export function markExact(key: ExactKey, text: string): Verdict {
+/** `stem` is the question's text: what it asks for and shows decides which forms are right. */
+export function markExact(key: ExactKey, text: string, stem = ''): Verdict {
   if (text.trim() === '') return { correct: false, feedback: 'no_answer', normalised: null };
   if (text.trim().length > MAX_ANSWER_LENGTH) return TOO_LONG;
   const trimmed = dropFinalFullStop(text.trim(), true);
-  const options = { caseSensitive: key.case_sensitive === true };
+  const options = {
+    caseSensitive: key.case_sensitive === true,
+    timesX: !key.accepted.some((form) => /x/i.test(form.replace(/\\times/g, ''))),
+  };
 
   const { rest, unit } = key.units
     ? splitTrailingUnit(trimmed, key.units)
@@ -63,11 +71,15 @@ export function markExact(key: ExactKey, text: string): Verdict {
   const accepted = new Set(key.accepted.map(normalise));
   const wantsPoint = key.accepted.some(isPointAnswer);
   const ways = readings(key.accepted, rest, wantsPoint, normalise);
-  const read = ways.find((way) => accepted.has(normalise(way)));
+  const asWritten = ways.find((way) => accepted.has(normalise(way)));
+  const equal = asWritten === undefined ? equalReading(key, ways, options) : undefined;
+  const read = asWritten ?? (equal && takesEqualAnswers(key, stem) ? equal : undefined);
   const answer = normalise(read ?? rest);
   const normalised = unit ? `${answer} ${unit}` : answer;
   const matches = read !== undefined;
 
+  if (!matches && equal !== undefined)
+    return { correct: false, feedback: 'wrong_form', normalised };
   if (!matches) {
     const readable = ways.some(
       (way) => isReadableExpression(way) || (wantsPoint && isPointAnswer(way)),
@@ -77,6 +89,51 @@ export function markExact(key: ExactKey, text: string): Verdict {
   if (key.unit_required && unit === null)
     return { correct: false, feedback: 'missing_unit', normalised };
   return { correct: true, feedback: 'correct', normalised };
+}
+
+/** An accepted form or an answer by its maths, with the letters in the case the key compares. */
+function valueOf(text: string, options: ExactOptions, joinDigits: boolean): Value | null {
+  const cased = options.caseSensitive ? text : text.toLowerCase();
+  return readValue(joinDigits ? joinThousands(cased) : cased, options);
+}
+
+/** True when a value has a letter other than π, so that a decimal may stand for π in it. */
+function hasLetter(value: Value): boolean {
+  if (value.k === 'list') return value.items.some(hasLetter);
+  return someNode(value.expr, (node) => node.k === 'sym' && node.v !== 'π');
+}
+
+/**
+ * The first reading equal to an accepted form (docs/adr/0145), or undefined. In a formula 3.14,
+ * 3.142 and 22/7 may stand for π, unless it is asked for in terms of π.
+ */
+function equalReading(
+  key: ExactKey,
+  ways: readonly string[],
+  options: ExactOptions,
+): string | undefined {
+  const joinDigits = !key.accepted.some((form) => /[,،]/.test(form));
+  const wanted = key.accepted.flatMap((form) => valueOf(form, options, joinDigits) ?? []);
+  return ways.find((way) => {
+    const typed = valueOf(way, options, joinDigits);
+    return (
+      typed !== null &&
+      wanted.some((value) =>
+        sameValue(typed, value, key.form !== 'in_terms_of_pi' && hasLetter(value)),
+      )
+    );
+  });
+}
+
+/** False when the question asks for a form in words, or shows an expression equal to the key. */
+function takesEqualAnswers(key: ExactKey, stem: string): boolean {
+  if (!takesEqualForms(key.form ?? formAskedFor({ type: 'exact', key }, stem))) return false;
+  const shown = shownExpressions(stem);
+  return !key.accepted.some((form) => {
+    const value = readValue(form.toLowerCase());
+    const last = value?.k === 'list' ? value.items.at(-1) : value;
+    return last && shown.some((expr) => sameValue({ k: 'one', expr }, last));
+  });
 }
 
 /**

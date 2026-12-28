@@ -5,8 +5,8 @@ import { useReducer, useState } from 'react';
 import { showError } from '@/lib/errors';
 import { strings } from '@/strings';
 import { haptics } from '@/ui';
-import { toAnswerInput, type Draft } from '../model/answers';
-import { applyKey, type KeypadKey } from '../model/keypad';
+import { draftAfterKey, toAnswerInput, type Draft } from '../model/answers';
+import type { KeypadKey } from '../model/keypad';
 import { answeredCount, initialQuiz, nextUnanswered, quizReducer } from '../model/quiz';
 import { assessmentRoutes } from '../model/routes';
 import type { StartAttemptResponse } from '../model/types';
@@ -63,8 +63,7 @@ export function useQuizPlayer(data: StartAttemptResponse) {
     setKeyboard,
     onSelect: (choice: string) => setDraft({ choice }),
     onChangeText: (text: string) => setDraft({ text }),
-    onKey: (key: KeypadKey) =>
-      setDraft({ text: applyKey(draft && 'text' in draft ? draft.text : '', key) }),
+    onKey: (key: KeypadKey) => setDraft(draftAfterKey(draft, key)),
     check,
     checking: answer.isPending,
     error: answer.error ? answerMessage(answer.error) : null,

@@ -23,7 +23,14 @@ import { MathKeypad } from '../components/MathKeypad';
 import { PlayerHeader } from '../components/PlayerHeader';
 import { QuestionBody } from '../components/QuestionBody';
 import { QuestionNavigator } from '../components/QuestionNavigator';
-import { draftChoice, draftText, usesKeypad, type Draft } from '../model/answers';
+import {
+  draftCaret,
+  draftChoice,
+  draftText,
+  typedMark,
+  usesKeypad,
+  type Draft,
+} from '../model/answers';
 import { examSummary, navigatorItems, type ExamState } from '../model/exam';
 import type { KeypadKey } from '../model/keypad';
 import type { AttemptQuestion } from '../model/types';
@@ -94,6 +101,8 @@ export function ExamView(p: ExamViewProps) {
   return (
     <Screen
       testID="exam"
+      page={question.question_id}
+      typed={typedMark(p.draft)}
       footer={
         <>
           {keypad && !p.keyboard ? (
@@ -140,6 +149,7 @@ export function ExamView(p: ExamViewProps) {
           {keypad ? (
             <AnswerBox
               text={draftText(p.draft)}
+              caret={draftCaret(p.draft)}
               keyboard={p.keyboard}
               onChangeText={p.onChangeText}
               onUseKeypad={() => p.onKeyboard(false)}

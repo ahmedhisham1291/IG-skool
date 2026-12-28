@@ -133,7 +133,8 @@
           "T = n^2 + 11",
           "nth term = n^2 + 11",
           "n*n + 11"
-        ]
+        ],
+        "form": "simplest"
       },
       "solution_md": "The second differences are all $2$, so compare with $1$, $4$, $9$, $16$, $25$. Each term is $11$ more, so the $n$th term is $n^2 + 11$. Check: $4^2 + 11 = 27$. $n^2 + 12$ uses the first term and gives $13$ first.",
       "tags": ["sequences", "nth term", "level-2", "multi-step", "quadratic"]
@@ -206,7 +207,8 @@
           "nth term = n^2 - 5",
           "n*n - 5",
           "-5 + n^2"
-        ]
+        ],
+        "form": "simplest"
       },
       "solution_md": "First differences $3$, $5$, $7$, $9$; second differences all $2$. Compare with $1$, $4$, $9$, $16$, $25$: each term is $5$ less, so the $n$th term is $n^2 - 5$. Check: $5^2 - 5 = 20$. $n^2 - 4$ uses the first term and gives $-3$ first.",
       "tags": ["sequences", "nth term", "level-2", "multi-step", "quadratic"]
