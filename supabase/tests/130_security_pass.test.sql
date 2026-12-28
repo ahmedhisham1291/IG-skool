@@ -39,7 +39,7 @@ select set_eq(
     'kid_attempt_history(p_kid uuid, p_lesson uuid, p_limit integer, p_before timestamp with time zone)',
     'class_lesson_progress(p_class uuid)', 'kids_progress_summary(p_class uuid, p_subject uuid)',
     'class_progress_by_kid(p_class uuid)',
-    'visible_kid_ids()', 'lesson_progress_of_kids(p_kids uuid[], p_subject uuid)',
+    'visible_kid_ids()', 'lesson_progress_of_kids(p_kids uuid[], p_subject uuid)', 'subject_progress_of_kids(p_kids uuid[])',
     'assert_strong_user()', 'unread_notification_count(p_kinds text[])', 'unregister_push_token(p_token text)',
     'withdrawn_lesson_ids()', 'hidden_exam_attempt_ids()', 'my_open_assessment_ids()',
     'my_notifications(p_limit integer, p_before timestamp with time zone, p_kinds text[])', 'inbox_kinds(p_kinds text[])',

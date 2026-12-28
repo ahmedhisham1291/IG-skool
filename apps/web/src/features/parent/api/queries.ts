@@ -75,9 +75,7 @@ async function subjectsOf(supabase: ServerSupabase, ids: string[]): Promise<Subj
   const [result, years] = await Promise.all([
     readAllRows('parent.subjects', (from, to) =>
       supabase
-        .from('v_subject_progress')
-        .select('*', counted)
-        .in('kid_id', ids)
+        .rpc(PROGRESS_RPC.kidsSubjects, { p_kids: ids }, counted)
         .order('subject_position')
         .order('subject_title')
         .order('subject_id')

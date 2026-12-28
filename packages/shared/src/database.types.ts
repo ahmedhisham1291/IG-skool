@@ -4319,6 +4319,21 @@ export type Database = {
       storage_cleanup_failed: { Args: { p_buckets: string[]; p_paths: string[] }; Returns: number };
       storage_path_in_use: { Args: { p_bucket: string; p_path: string }; Returns: boolean };
       strong_session: { Args: Record<PropertyKey, never>; Returns: boolean };
+      subject_progress_of_kids: {
+        Args: { p_kids: string[] };
+        Returns: {
+          avg_best_exam_pct: number;
+          completed_pct: number;
+          kid_id: string;
+          last_activity_at: string;
+          lessons_completed: number;
+          lessons_total: number;
+          subject_id: string;
+          subject_position: number;
+          subject_slug: string;
+          subject_title: string;
+        }[];
+      };
       sync_lesson_pack: {
         Args: { p_lesson_id: string; p_pack: Json; p_refs: Json };
         Returns: Json;
