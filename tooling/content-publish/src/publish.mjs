@@ -34,8 +34,11 @@ import { captionsFor, readScenes, stepsDriftFor } from './video.mjs';
 
 const STATE_CHUNK = 200;
 
-/** Reads a lesson folder into the import request and the hashes (phase 1). */
-export async function readLesson(lesson, config) {
+/**
+ * Reads a lesson folder into the import request and the hashes (phase 1). `checkKeys: false` reads
+ * content that is already published: a key rule younger than it says nothing about what is live.
+ */
+export async function readLesson(lesson, config, { checkKeys = true } = {}) {
   const text = await readFile(path.join(lesson.dir, 'pack.json'), 'utf8');
   const parsed = parseLessonPack(text);
   if (!parsed.ok)
@@ -50,7 +53,7 @@ export async function readLesson(lesson, config) {
   const checks = existsSync(checksFile)
     ? answerChecksSchema.parse(JSON.parse(await readFile(checksFile, 'utf8')))
     : {};
-  const keyProblems = checkPackKeys(parsed.pack, checks);
+  const keyProblems = checkKeys ? checkPackKeys(parsed.pack, checks) : [];
   if (keyProblems.length > 0) throw new Error(`answer_keys: ${keyProblems.slice(0, 3).join('; ')}`);
   const pack = JSON.parse(text);
   if (lesson.hasLab && !pack.lesson.lab_slug)

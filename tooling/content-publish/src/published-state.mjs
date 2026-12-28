@@ -32,7 +32,9 @@ export async function stateOf(contentDir, config) {
     const file = fileOf(lesson.key, 'pack.json');
     let request;
     try {
-      request = await readLesson(lesson, config);
+      // The key check is for what is about to be published; with it, every new key rule would hide
+      // the lessons of `base` that are older than the rule from this comparison.
+      request = await readLesson(lesson, config, { checkKeys: false });
     } catch {
       continue;
     }
