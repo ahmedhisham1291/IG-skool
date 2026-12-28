@@ -4114,10 +4114,7 @@ export type Database = {
           user_id: string;
         }[];
       };
-      notification_audience_list: {
-        Args: { p_entity: string; p_kind: string };
-        Returns: Json;
-      };
+      notification_audience_list: { Args: { p_entity: string; p_kind: string }; Returns: Json };
       pack_assessment_items: {
         Args: { p_kind: string; p_pack: Json; p_refs: Json };
         Returns: Json;

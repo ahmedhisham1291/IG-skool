@@ -3507,7 +3507,6 @@ COMMENT ON FUNCTION "public"."kids_who_can_open"("p_lesson" "uuid") IS 'Every ac
 
 
 
-
 CREATE OR REPLACE FUNCTION "public"."lesson_completable"("p_lesson" "uuid") RETURNS boolean
     LANGUAGE "plpgsql" STABLE
     SET "search_path" TO ''
@@ -4027,7 +4026,6 @@ ALTER FUNCTION "public"."notification_audience_list"("p_kind" "text", "p_entity"
 
 
 COMMENT ON FUNCTION "public"."notification_audience_list"("p_kind" "text", "p_entity" "uuid") IS 'notification_audience() as one JSON array in a fixed order, for send-notification: whole or an error, never cut at max_rows (docs/adr/0079, addendum).';
-
 
 
 
