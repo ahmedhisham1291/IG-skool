@@ -50,7 +50,7 @@
           s += `<rect x="70" y="${y - 88}" width="1390" height="132" rx="20" fill="none" stroke="${W.BRASS}" stroke-width="5"/>`;
         const k = Circ.p(t, pair[i]);
         if (k > 0)
-          s += `<g opacity="${k.toFixed(3)}">${HUD.T(1600, y, `${q.r}² = ${q.k}`, { anchor: 'start', size: 60, fill: W.BRASS_D })}</g>`;
+          s += `<g opacity="${k.toFixed(3)}">${HUD.T(1530, y, `${q.r}² = ${q.k}`, { anchor: 'start', size: 60, fill: W.BRASS_D })}</g>`;
       });
       s += Circ.pill(t, both, 1690, 272, '4 goes into both', 'brass', 40, a[1]);
       s += Circ.pill(t, d0, 700, 870, 'What do you notice?', 'dark', 54, d1);

@@ -30,7 +30,7 @@
         `<rect x="${x}" y="130" width="${w}" height="160" rx="24" fill="none" stroke="${W.BRASS}" stroke-width="8" opacity="${Circ.p(t, at, out).toFixed(3)}"/>`;
       s += box(a0, 300, 290, a4) + box(a1, 770, 320, a4);
       s += Circ.pill(t, a2, 670, 400, 'a number that goes into both?', 'plain', 56, a3);
-      s += Circ.pill(t, a3, 670, 400, `yes: ${Q.k}`, 'green', 64, a4);
+      s += Circ.pill(t, a3, 670, 400, `yes: ${Q.k}`, 'green', 64, a4 - 0.4);
       s +=
         Circ.math(t, a4, 300, 420, `${Q.k} × 4`, 92, W.SKY_D) +
         Circ.math(t, a4 + 0.8, 640, 420, '−', 92) +
