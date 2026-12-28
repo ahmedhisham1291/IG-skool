@@ -71,8 +71,9 @@
         Tile.gate(mid(1), 520, 200, { op: W.fadeIn(t, b1, 0.4) }) +
         q(b3, 1, 'Gold area? Factorise it.');
       s +=
-        Circ.line(t, b2, mid(1), 520, mid(1) + 200, 520, { sw: 8, dot: true, col: '#0F2542' }) +
-        lab(b2 + 0.4, mid(1) + 100, 568, `${B.r} cm`);
+        // the radius stands up from the centre dot, inside the shape: under the base it reads as the base
+        Circ.line(t, b2, mid(1), 520, mid(1), 320, { sw: 7, dot: true, col: '#0F2542' }) +
+        lab(b2 + 0.4, mid(1) + 66, 500, `${B.r} cm`, '#FFFFFF');
       s +=
         Tile.tile(mid(2), 420, 130, { op: W.fadeIn(t, c1, 0.4) }) +
         q(c3, 2, 'Gold area, to 1 d.p.?');

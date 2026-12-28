@@ -217,6 +217,14 @@
             )
           );
         }
+        /** The radius of a gate, up from the middle of the straight side: along the side it reads as the side. */
+        function rise(x, y, r, words) {
+          return (
+            path('M' + x + ' ' + y + ' V' + (y - r), INK, 3) +
+            dot(x, y, 5, INK) +
+            text(x + 9, y - 14, words, { size: 19, anchor: 'start' })
+          );
+        }
         function radius(x, y, r, words) {
           return (
             path('M' + x + ' ' + y + ' H' + (x + r), INK, 3) +
@@ -627,7 +635,7 @@
             draw: function (st) {
               return (
                 gate(180, 170, 130) +
-                radius(180, 170, 130, '20 cm') +
+                rise(180, 170, 130, '20 cm') +
                 text(180, 214, '200π − 400', { size: 24 }) +
                 text(180, 262, (st.finished ? '200' : '?') + '(π − 2)', {
                   size: 30,
@@ -764,7 +772,7 @@
           else {
             var q = st.q;
             h += q.gate
-              ? gate(130, 150, 96, '#fff3d0') + radius(130, 150, 96, 'r = ' + q.r)
+              ? gate(130, 150, 96, '#fff3d0') + rise(130, 150, 96, 'r = ' + q.r)
               : tile(130, 100, 74, '#fff3d0') + radius(130, 100, 74, 'r = ' + q.r);
             h += text(130, 206, '?' + (q.gate ? '(π − 2)' : '(4 − π)'), { size: 26 });
           }
