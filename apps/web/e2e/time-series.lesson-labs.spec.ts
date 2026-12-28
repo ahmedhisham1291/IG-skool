@@ -3,7 +3,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { LAB_SLUGS } from '@ig-skool/shared';
 
-import { openLab, smallTargets, touchDragTo, touchTap } from './lab-helpers';
+import { openLab, passTimeUntil, smallTargets, touchDragTo, touchTap } from './lab-helpers';
 
 const SLUG = 'y8-16-2-0a-time-series-graphs';
 const feedback = (page: Page) => page.locator('#feedback');
@@ -99,6 +99,7 @@ test('time series graphs lab: towers, steepest, trend, practice and the tapping 
     await page.getByRole('button', { name: 'TAP!' }).tap();
     await page.waitForTimeout(120);
   }
+  await passTimeUntil(page, page.locator('#eq', { hasText: 'taps in 8 seconds' }));
   await expect(eq(page)).toHaveText(/^\d+ taps in 8 seconds$/, { timeout: 15_000 });
   expect(await smallTargets(page)).toEqual([]);
   expect(lab.problems).toEqual([]);

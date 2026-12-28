@@ -138,10 +138,10 @@ jobs:
   web-build:
     name: web-build
     runs-on: ubuntu-latest
-    # Well above what it takes (17 to 19 minutes in December 2026): the labs step grows with every
-    # lesson, and a run cut by this limit ends as cancelled, which holds back the server deploy and
-    # the website (docs/adr/0091). The lasting answer: faster labs tests, or a job of their own.
-    timeout-minutes: 35
+    # About twice what it takes. A run cut by this limit ends as cancelled, which holds back the
+    # server deploy and the website (docs/adr/0091). The labs step stays short because the labs'
+    # waits pass at once (docs/adr/0149).
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
@@ -182,6 +182,7 @@ jobs:
         working-directory: apps/web
         run: pnpm a11y
       # The lesson labs (W47): offline, fonts, tap targets, large text and the main paths of each.
+      # Four workers, and a wait in a test passes the lab's own time at once (docs/adr/0149).
       - name: Lesson labs at phone and tablet size
         working-directory: apps/web
         run: pnpm labs

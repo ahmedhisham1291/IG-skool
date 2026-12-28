@@ -3,7 +3,13 @@
 import { expect, test, type Page } from '@playwright/test';
 import { LAB_SLUGS } from '@ig-skool/shared';
 
-import { openLab, smallTargets, touchDragTo as dragTo, touchTap } from './lab-helpers';
+import {
+  openLab,
+  passTimeUntil,
+  smallTargets,
+  touchDragTo as dragTo,
+  touchTap,
+} from './lab-helpers';
 
 const SLUG = 'y8-15-2-0a-area-of-a-parallelogram';
 const eq = (page: Page) => page.locator('#eq');
@@ -21,12 +27,13 @@ async function still(page: Page) {
   await expect
     .poll(
       async () => {
+        await page.waitForTimeout(60);
         const now = await page.locator('#scene').innerHTML();
         const same = now === before;
         before = now;
         return same;
       },
-      { intervals: [60] },
+      { intervals: [1] },
     )
     .toBe(true);
 }
@@ -48,6 +55,7 @@ async function sums(page: Page) {
 async function touchDragTo(...args: Parameters<typeof dragTo>) {
   await still(args[0]);
   await dragTo(...args);
+  await still(args[0]);
   await sums(args[0]);
 }
 async function press(page: Page, name: string, times = 1) {
@@ -55,7 +63,8 @@ async function press(page: Page, name: string, times = 1) {
     const b = page.getByRole('button', { name, exact: true }).first();
     await b.scrollIntoViewIfNeeded();
     await b.tap();
-    await page.waitForTimeout(100);
+    // The paint rises for 0.7 seconds, and the answer comes after it.
+    await page.waitForTimeout(/^(Pour|Order it)/.test(name) ? 900 : 100);
     await sums(page);
   }
 }
@@ -63,6 +72,7 @@ async function tap(page: Page, selector: string, times = 1) {
   for (let i = 0; i < times; i += 1) {
     await still(page);
     await touchTap(page, selector);
+    await still(page);
     await sums(page);
   }
 }
@@ -309,6 +319,7 @@ test('parallelogram lab: free play catches every one of Youssef’s ways', async
       await order(page, String(right));
     }
     row += 1;
+    await passTimeUntil(page, fb(page).filter({ hasText: `In a row: ${row}.` }));
     await expect(fb(page)).toContainText(`In a row: ${row}.`);
     await expect(spills(page)).toHaveCount(0);
     await press(page, 'New shape');
@@ -333,6 +344,7 @@ test('parallelogram lab: free play catches every one of Youssef’s ways', async
       for (const key of String(b * h)) await press(page, key);
       await press(page, 'Check my estimate');
     }
+    await passTimeUntil(page, fb(page).filter({ hasText: `In a row: ${i + 1}.` }));
     await expect(fb(page)).toContainText(`In a row: ${i + 1}.`);
     await expect(spills(page)).toHaveCount(0);
     if (i === 4) await look(page, '31 estimates, done');

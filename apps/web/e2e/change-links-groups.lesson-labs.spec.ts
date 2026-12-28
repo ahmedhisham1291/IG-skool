@@ -3,7 +3,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { LAB_SLUGS } from '@ig-skool/shared';
 
-import { openLab, smallTargets, touchDragTo, touchTap } from './lab-helpers';
+import { openLab, passTimeUntil, smallTargets, touchDragTo, touchTap } from './lab-helpers';
 
 const SLUG = 'y8-16-5-0c-choosing-a-chart-change-links-and-groups';
 const feedback = (page: Page) => page.locator('#feedback');
@@ -123,7 +123,9 @@ test('change, links and groups lab: three slides, practice and the reaction game
   await expect(feedback(page)).toContainText('Too early');
   for (let k = 0; k < 3; k += 1) {
     await press(page, 'Start', 50);
-    await page.getByRole('button', { name: 'TAP!', exact: true }).tap({ timeout: 5000 });
+    const go = page.getByRole('button', { name: 'TAP!', exact: true });
+    await passTimeUntil(page, go);
+    await go.tap({ timeout: 5000 });
   }
   await expect(eq(page)).toHaveText('Try 4 of 8');
   await press(page, 'Where are most of them?');

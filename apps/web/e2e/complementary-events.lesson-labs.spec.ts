@@ -3,7 +3,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { LAB_SLUGS } from '@ig-skool/shared';
 
-import { openLab, smallTargets, touchDragTo, touchTap } from './lab-helpers';
+import { openLab, passTimeUntil, smallTargets, touchDragTo, touchTap } from './lab-helpers';
 
 const SLUG = 'y8-13-1-0a-complementary-events';
 const eq = (page: Page) => page.locator('#eq');
@@ -44,6 +44,7 @@ test('complementary events lab: lift, not win, the gap, practice, free play', as
   await expect(eq(page)).toHaveText('P(not gold) = 0.85');
   await expect(page.locator('#prizes')).toHaveText('1 of 8');
   await press(page, 'Spin the arrow');
+  await passTimeUntil(page, say(page).filter({ hasText: 'It stopped on' }));
   await expect(say(page)).toContainText('It stopped on', { timeout: 5000 });
   await press(page, 'Next prize');
 
