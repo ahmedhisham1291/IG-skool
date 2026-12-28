@@ -24,7 +24,7 @@ Writing lessons? Start with docs/CONTENT_AGENT_BRIEF.md: every rule for content 
 | `lesson.summary`  | text                        | Up to 500 characters. Optional. Plain text: the apps show it as typed, so no Markdown and no `$...$`.                |
 | `lesson.notes_md` | Markdown with `$...$` LaTeX | Up to 100 000 characters. Optional.                                                                                  |
 | `lesson.lab_slug` | text                        | Optional. The interactive lab bundled with the apps: `y<year>-<lesson folder>`, such as `y8-1-3-square-cube-roots` (docs/adr/0034). Leave it out under `content/`: the publishing run sets it when the folder has `lab.html`. |
-| `lesson.skill`    | list | Optional. `arithmetic`: the lesson teaches the arithmetic itself, so a typed sum is not an answer. `number_form`: it teaches a way of writing numbers. The key check then asks each key for `form` or `written_as` (docs/adr/0146). Not stored. |
+| `lesson.skill`    | list | Needed in a pack with typed questions. `arithmetic`: the lesson teaches the arithmetic itself, so a typed sum is not an answer. `number_form`: it teaches a way of writing numbers. `[]`: neither. The key check then asks each key for `form` or `written_as` (docs/adr/0146). Not stored. |
 | `lesson.kind`     | `"lesson"` or `"recap"`     | Optional, default `"lesson"`: a one-topic lesson. `"recap"` is an older video over several lessons, listed after the last of them (docs/adr/0112). |
 | `lesson.covers`   | list of lesson keys         | A recap item only: 1 to 20 keys `year-<n>/<unit folder>/<lesson folder>` of the lessons it covers. A key not published yet is added by a later run. |
 | `lesson.mistakes` | list                        | A one-topic lesson's common mistakes, 0 to 4 items `{ "wrong_md", "why_md", "right_md" }` (Markdown with `$...$`, each 1 to 2 000 characters). The app's Common mistakes tab shows them; empty hides it. |
@@ -428,6 +428,7 @@ database refuse otherwise). The quiz's size for the course rules is its number o
   "lesson": {
     "title": "Area of a circle",
     "summary": "Use the area formula and give answers in terms of π or to 3 significant figures.",
+    "skill": [],
     "notes_md": "## The formula\n\nThe area of a circle of radius $r$ is $A = \\pi r^2$.\n\nKeep $\\pi$ in the answer when the question says *in terms of* $\\pi$."
   },
   "questions": [

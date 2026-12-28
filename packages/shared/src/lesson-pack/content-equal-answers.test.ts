@@ -73,6 +73,12 @@ describe('answers equal to a key in content/', { timeout: 60_000 }, () => {
     let tried = 0;
     const leaked = QUESTIONS.flatMap((q) => {
       if (q.answer_key.form !== 'number') return [];
+      const list = q.type === 'exact' && q.answer_key.accepted.find((f) => /^[-\d., ]+,/.test(f));
+      if (list) {
+        tried++;
+        const text = list.replace(/-?\d+/g, (n) => `3 × (${n}) ÷ 3`);
+        return marked(q, text).feedback === 'wrong_form' ? [] : [where(q, text)];
+      }
       const wanted =
         q.type === 'numeric'
           ? q.answer_key.value

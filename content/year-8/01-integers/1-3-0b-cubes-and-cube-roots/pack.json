@@ -295,7 +295,8 @@
       "type": "exact",
       "stem_md": "The square of an integer is $49$. What are the two possible values of its cube? Write both, with a comma between them.",
       "answer_key": {
-        "accepted": ["343, -343", "-343, 343", "±343"]
+        "accepted": ["343, -343", "-343, 343", "±343"],
+        "form": "number"
       },
       "solution_md": "The integer is $7$ or $-7$, because both square to $49$.\n\n$7^3 = 343$ and $(-7)^3 = -343$.\n\nSo the cube is $343$ or $-343$. Giving only $343$ forgets the negative square root.",
       "marks": 2,

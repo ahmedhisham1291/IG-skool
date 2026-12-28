@@ -328,7 +328,8 @@
       "type": "exact",
       "stem_md": "Find two integers whose product is $-12$ and whose sum is $-1$. Write the smaller one first, with a comma between them, like this: $-2, 5$.",
       "answer_key": {
-        "accepted": ["-4, 3", "3, -4"]
+        "accepted": ["-4, 3", "3, -4"],
+        "form": "number"
       },
       "solution_md": "The pair must have different signs, because the product is negative. Pairs with product $-12$: $(-1, 12)$, $(-2, 6)$, $(-3, 4)$, $(-4, 3)$, $(-6, 2)$, $(-12, 1)$.\n\nTheir sums are $11, 4, 1, -1, -4, -11$. Only $-4$ and $3$ add up to $-1$.\n\nThe answer is $-4, 3$.",
       "marks": 3,

@@ -5,6 +5,7 @@
     "title": "Bearings on a scale drawing",
     "summary": "Use bearings and a scale to draw a journey and find a position.",
     "notes_md": "## Remember\n\nScale the length, draw a north arrow, measure the bearing **clockwise**, then draw the line.\n\n## Key points\n\n- Real length to drawing: divide by what $1$ cm represents.\n- Drawing to real length: multiply by what $1$ cm represents.\n- ${1 : 200\\,000}$ means $1$ cm represents ${200\\,000\\text{ cm}}$, which is $2$ km.\n- A second part starts at the end of the first: draw another north arrow there.\n- Measure lengths and angles accurately.\n\n## Example\n\n$1$ cm represents $5$ km. For $40$ km on $070^\\circ$: ${40 \\div 5 = 8}$, so draw $8$ cm at $070^\\circ$ from north.\n\n## Watch out\n\nChange a ratio scale into km first: $100\\,000$ cm is $1$ km.",
+    "skill": [],
     "mistakes": [
       {
         "wrong_md": "$1$ cm represents $40$ m, so a $600$ m path is drawn $24\\,000$ cm long.",
@@ -411,7 +412,7 @@
         "value": 114,
         "units": ["m"],
         "tolerance": {
-          "abs": 3.0
+          "abs": 3
         }
       },
       "solution_md": "Lengths on the drawing: $90 \\div 10 = 9$ cm and $70 \\div 10 = 7$ cm. Both bearings are measured clockwise from the **same** north arrow, because both walks start at the same place.\n\nThe gap between the two end points measures about $11.4$ cm. In real life: $11.4 \\times 10 = 114$, so about **$114$ m**. The answer is the real distance, not the length on the drawing.",
@@ -427,7 +428,7 @@
         "value": 415,
         "units": ["m"],
         "tolerance": {
-          "abs": 15.0
+          "abs": 15
         }
       },
       "solution_md": "Lengths on the drawing: $400 \\div 50 = 8$ cm and $250 \\div 50 = 5$ cm. Both bearings are measured clockwise from the **same** north arrow, because both walks start at the same place.\n\nThe gap between the two end points measures about $8.3$ cm. In real life: $8.3 \\times 50 = 415$, so about **$415$ m**. The answer is the real distance, not the length on the drawing.",
@@ -443,7 +444,7 @@
         "value": 115,
         "units": ["m"],
         "tolerance": {
-          "abs": 3.0
+          "abs": 3
         }
       },
       "solution_md": "Lengths on the drawing: $60 \\div 10 = 6$ cm and $80 \\div 10 = 8$ cm. Both bearings are measured clockwise from the **same** north arrow, because both walks start at the same place.\n\nThe gap between the two end points measures about $11.5$ cm. In real life: $11.5 \\times 10 = 115$, so about **$115$ m**. The answer is the real distance, not the length on the drawing.",
@@ -475,7 +476,7 @@
         "value": 67,
         "units": ["km"],
         "tolerance": {
-          "abs": 3.0
+          "abs": 3
         }
       },
       "solution_md": "On the drawing the lighthouse is $60 \\div 10 = 6$ cm straight up from the harbour. Draw a north arrow at the harbour, measure $075^\\circ$ clockwise and draw a line of $50 \\div 10 = 5$ cm.\n\nJoin the end of that line to the lighthouse and measure: about $6.7$ cm. In real life: $6.7 \\times 10 = 67$, so about **$67$ km**.",

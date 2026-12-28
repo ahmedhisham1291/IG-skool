@@ -128,10 +128,11 @@ export const lessonPackSchema = z
       coming_soon: z.boolean().optional(),
       /**
        * What the lesson teaches, where that changes the marking (docs/adr/0146): with `arithmetic`
-       * a typed sum is not an answer, with `number_form` a number must be written as asked. Read by
-       * the key check only, which asks each question's key to say so; it is not stored.
+       * a typed sum is not an answer, with `number_form` a number must be written as asked; an
+       * empty list where neither is the skill. The key check asks every pack with typed questions
+       * for it. Read by that check only, which asks each question's key to say so; it is not stored.
        */
-      skill: z.array(z.enum(LESSON_SKILLS)).min(1).max(LESSON_SKILLS.length).optional(),
+      skill: z.array(z.enum(LESSON_SKILLS)).max(LESSON_SKILLS.length).optional(),
       /** Taken out of what kids see, by the books (docs/adr/0129). */
       withdrawn: withdrawnSchema.optional(),
     }),

@@ -98,8 +98,9 @@ export function markNumericAsTyped(key: NumericKey, text: string, stem = ''): Ve
 }
 
 /** False when the key names how the number is written and it is written another way. */
-function isWrittenAs(key: NumericKey, { written }: ParsedNumber): boolean {
-  if (!key.written_as) return true;
+function isWrittenAs(key: NumericKey, { written, value }: ParsedNumber): boolean {
+  // A whole number has no other way to be written.
+  if (!key.written_as || (written === 'decimal' && Number.isInteger(value))) return true;
   // A fraction in its lowest terms is a fraction too.
   return (
     key.written_as.includes(written) ||

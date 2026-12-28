@@ -7,7 +7,7 @@ function pack(questions: LessonPackInput['questions']) {
   return lessonPackSchema.parse({
     format: 'ig-skool/lesson-pack',
     version: 1,
-    lesson: { title: 'Test lesson' },
+    lesson: { title: 'Test lesson', skill: [] },
     questions,
   });
 }
@@ -111,7 +111,9 @@ describe('checkPackKeys', () => {
     const asksNumber = [expect.stringContaining('add "form": "number"')];
     expect(lesson(['arithmetic'], numeric({ value: 4 }))).toEqual(asksNumber);
     expect(lesson(['arithmetic'], exact({ accepted: ['4', 'x = 4'] }))).toEqual(asksNumber);
-    for (const form of ['number', 'any', 'fraction'])
+    for (const accepted of [['21, 14, 49'], ['±13', '13 and -13'], ['6, -7', 'x = 6 or x = -7']])
+      expect(lesson(['arithmetic'], exact({ accepted })), accepted[0]).toEqual(asksNumber);
+    for (const form of ['number', 'fraction'])
       expect(lesson(['arithmetic'], numeric({ value: 4, form }))).toEqual([]);
     expect(lesson(['arithmetic'], exact({ accepted: ['2x = 16'] }))).toEqual([]);
     expect(checkPackKeys(pack(numeric({ value: 4 })))).toEqual([]);
@@ -121,8 +123,23 @@ describe('checkPackKeys', () => {
     expect(lesson(['number_form'], numeric(key, mixed))).toEqual([
       expect.stringContaining('add "written_as"'),
     ]);
+    expect(lesson(['number_form'], numeric(key, 'Write it in its simplest form.'))).toEqual([
+      expect.stringContaining('add "written_as"'),
+    ]);
     const written = { ...key, written_as: ['mixed_number'] };
     expect(lesson(['number_form'], numeric(written, mixed))).toEqual([]);
+  });
+
+  it('asks every pack with typed questions to say what it teaches', () => {
+    const typed = pack([
+      { ref: 'q', type: 'numeric', stem_md: 'Work out.', answer_key: { value: 4 } },
+    ]);
+    const { skill, ...lesson } = typed.lesson;
+    expect(skill).toEqual([]);
+    expect(checkPackKeys({ ...typed, lesson })).toEqual([
+      expect.stringContaining('lesson.skill: say what the lesson teaches'),
+    ]);
+    expect(checkPackKeys({ ...pack([mcq]), lesson })).toEqual([]);
   });
 
   it('finds two options with the same text', () => {

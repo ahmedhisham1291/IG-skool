@@ -158,7 +158,9 @@
       "answer_key": {
         "value": 56.25,
         "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
-        "form": "number"
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "mixed_number", "simplest_fraction"]
       },
       "solution_md": "Total number of parts: ${2 + 3 + 3 = 8}$\n\nValue of one part: ${150 \\div 8 = 18.75}$\n\nHadeer pays: ${2 \\times 18.75 = 37.5}$\n\nRehab pays: ${3 \\times 18.75 = 56.25}$\n\nTalia pays: ${3 \\times 18.75 = 56.25}$\n\nCheck: ${37.5 + 56.25 + 56.25 = 150}$.\n\nThe answer is **$56.25$ pounds**.",
       "marks": 2,
@@ -172,7 +174,9 @@
       "answer_key": {
         "value": 80.25,
         "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
-        "form": "number"
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "mixed_number", "simplest_fraction"]
       },
       "solution_md": "Total number of parts: ${1 + 3 + 4 = 8}$\n\nValue of one part: ${214 \\div 8 = 26.75}$\n\nMohamed pays: ${1 \\times 26.75 = 26.75}$\n\nYassin pays: ${3 \\times 26.75 = 80.25}$\n\nOmar pays: ${4 \\times 26.75 = 107}$\n\nCheck: ${26.75 + 80.25 + 107 = 214}$.\n\nThe answer is **$80.25$ pounds**.",
       "marks": 2,
@@ -186,7 +190,9 @@
       "answer_key": {
         "value": 73.5,
         "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
-        "form": "number"
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "mixed_number", "simplest_fraction"]
       },
       "solution_md": "Total number of parts: ${2 + 5 + 3 = 10}$\n\nValue of one part: ${245 \\div 10 = 24.5}$\n\nAya pays: ${2 \\times 24.5 = 49}$\n\nNadeen pays: ${5 \\times 24.5 = 122.5}$\n\nNoha pays: ${3 \\times 24.5 = 73.5}$\n\nCheck: ${49 + 122.5 + 73.5 = 245}$.\n\nThe answer is **$73.5$ pounds**.",
       "marks": 2,
@@ -198,7 +204,8 @@
       "type": "exact",
       "stem_md": "Eslam, Hana and Yassir share $84$ stickers in the ratio ${3:2:7}$. Write the three shares in the same order as the names, with commas between them.",
       "answer_key": {
-        "accepted": ["21, 14, 49"]
+        "accepted": ["21, 14, 49"],
+        "form": "number"
       },
       "solution_md": "Total number of parts: ${3 + 2 + 7 = 12}$\n\nValue of one part: ${84 \\div 12 = 7}$\n\nEslam gets: ${3 \\times 7 = 21}$\n\nHana gets: ${2 \\times 7 = 14}$\n\nYassir gets: ${7 \\times 7 = 49}$\n\nCheck: ${21 + 14 + 49 = 84}$.\n\nThe shares are **$21$, $14$, $49$**.",
       "marks": 2,
@@ -210,7 +217,8 @@
       "type": "exact",
       "stem_md": "Ahmed, Layla and Mohamed share $108$ football cards in the ratio ${4:3:2}$. Write the three shares in the same order as the names, with commas between them.",
       "answer_key": {
-        "accepted": ["48, 36, 24"]
+        "accepted": ["48, 36, 24"],
+        "form": "number"
       },
       "solution_md": "Total number of parts: ${4 + 3 + 2 = 9}$\n\nValue of one part: ${108 \\div 9 = 12}$\n\nAhmed gets: ${4 \\times 12 = 48}$\n\nLayla gets: ${3 \\times 12 = 36}$\n\nMohamed gets: ${2 \\times 12 = 24}$\n\nCheck: ${48 + 36 + 24 = 108}$.\n\nThe shares are **$48$, $36$, $24$**.",
       "marks": 2,
@@ -222,7 +230,8 @@
       "type": "exact",
       "stem_md": "Youssef, Aya and Rehab share $130$ marbles in the ratio ${2:5:6}$. Write the three shares in the same order as the names, with commas between them.",
       "answer_key": {
-        "accepted": ["20, 50, 60"]
+        "accepted": ["20, 50, 60"],
+        "form": "number"
       },
       "solution_md": "Total number of parts: ${2 + 5 + 6 = 13}$\n\nValue of one part: ${130 \\div 13 = 10}$\n\nYoussef gets: ${2 \\times 10 = 20}$\n\nAya gets: ${5 \\times 10 = 50}$\n\nRehab gets: ${6 \\times 10 = 60}$\n\nCheck: ${20 + 50 + 60 = 130}$.\n\nThe shares are **$20$, $50$, $60$**.",
       "marks": 2,
@@ -236,7 +245,7 @@
       "answer_key": {
         "value": 36,
         "units": ["girls"],
-        "form": "any"
+        "form": "number"
       },
       "solution_md": "Total number of parts: ${6 + 5 + 3 = 14}$\n\nValue of one part: ${168 \\div 14 = 12}$\n\nGirls: ${6 \\times 12 = 72}$\n\nBoys: ${5 \\times 12 = 60}$\n\nTeachers: ${3 \\times 12 = 36}$\n\nCheck: ${72 + 60 + 36 = 168}$.\n\n${72 - 36 = 36}$, so the answer is **$36$**.",
       "marks": 2,
@@ -250,7 +259,7 @@
       "answer_key": {
         "value": 72,
         "units": ["adults"],
-        "form": "any"
+        "form": "number"
       },
       "solution_md": "Total number of parts: ${7 + 3 + 2 = 12}$\n\nValue of one part: ${216 \\div 12 = 18}$\n\nAdults: ${7 \\times 18 = 126}$\n\nStudents: ${3 \\times 18 = 54}$\n\nBabies: ${2 \\times 18 = 36}$\n\nCheck: ${126 + 54 + 36 = 216}$.\n\n${126 - 54 = 72}$, so the answer is **$72$**.",
       "marks": 2,
@@ -264,7 +273,7 @@
       "answer_key": {
         "value": 45,
         "units": ["cars"],
-        "form": "any"
+        "form": "number"
       },
       "solution_md": "Total number of parts: ${5 + 8 + 3 = 16}$\n\nValue of one part: ${240 \\div 16 = 15}$\n\nWhite: ${5 \\times 15 = 75}$\n\nSilver: ${8 \\times 15 = 120}$\n\nRed: ${3 \\times 15 = 45}$\n\nCheck: ${75 + 120 + 45 = 240}$.\n\n${120 - 75 = 45}$, so the answer is **$45$**.",
       "marks": 2,
@@ -522,7 +531,7 @@
       "answer_key": {
         "value": 40,
         "units": ["singers"],
-        "form": "any"
+        "form": "number"
       },
       "solution_md": "Total number of parts: ${9 + 2 + 4 = 15}$\n\nValue of one part: ${120 \\div 15 = 8}$\n\nSingers: ${9 \\times 8 = 72}$\n\nDrummers: ${2 \\times 8 = 16}$\n\nHelpers: ${4 \\times 8 = 32}$\n\nCheck: ${72 + 16 + 32 = 120}$.\n\n${72 - 32 = 40}$, so the answer is **$40$**.",
       "marks": 2,
@@ -536,7 +545,7 @@
       "answer_key": {
         "value": 24,
         "units": ["goats"],
-        "form": "any"
+        "form": "number"
       },
       "solution_md": "Total number of parts: ${7 + 5 + 1 = 13}$\n\nValue of one part: ${156 \\div 13 = 12}$\n\nGoats: ${7 \\times 12 = 84}$\n\nSheep: ${5 \\times 12 = 60}$\n\nCows: ${1 \\times 12 = 12}$\n\nCheck: ${84 + 60 + 12 = 156}$.\n\n${84 - 60 = 24}$, so the answer is **$24$**.",
       "marks": 2,

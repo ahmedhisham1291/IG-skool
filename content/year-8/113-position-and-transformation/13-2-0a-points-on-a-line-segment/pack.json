@@ -5,6 +5,7 @@
     "title": "Points on a line segment",
     "summary": "Find a point a given fraction along a line segment.",
     "notes_md": "## Remember\n\nTake the fraction of the difference in $x$-coordinates and of the difference in $y$-coordinates, then **add the start**.\n\n## Key points\n\n- Work out the $x$-coordinate and the $y$-coordinate separately.\n- From $(0, 0)$: multiply both coordinates of the end by the fraction.\n- $n$ equally spaced points between the ends make ${n + 1}$ equal parts.\n- Check that the point lies between the two ends.\n\n## Example\n\n$A(2, 3)$, $B(14, 11)$, one quarter: ${\\frac{1}{4} \\times 12 = 3}$ and ${\\frac{1}{4} \\times 8 = 2}$, so $(5, 5)$.\n\n## Watch out\n\nThe fractions of the differences are not the point unless you start at $(0, 0)$.",
+    "skill": [],
     "mistakes": [
       {
         "wrong_md": "$A(4, 1)$, $B(10, 13)$, one third of the way: $(2, 4)$.",

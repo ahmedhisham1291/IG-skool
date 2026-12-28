@@ -13,7 +13,7 @@ export const packOf = (questions: readonly unknown[]) =>
     JSON.stringify({
       format: 'ig-skool/lesson-pack',
       version: 1,
-      lesson: { title: 'Figures' },
+      lesson: { title: 'Figures', skill: [] },
       questions,
     }),
   );

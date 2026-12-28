@@ -81,7 +81,6 @@ export const NUMBER_KINDS = ['position', 'multiplier', 'bearing'] as const;
  * under `decimal` is right where the key has `allow_fraction`.
  */
 export const ANSWER_FORMS = [
-  'any',
   'in_terms_of_pi',
   'formula',
   'simplest',
@@ -151,6 +150,9 @@ export const numericKeySchema = z
   })
   .refine((k) => !k.unit_required || k.units !== undefined, {
     message: 'unit_required needs units',
+  })
+  .refine((k) => !k.written_as?.some((as) => as !== 'decimal') || k.allow_fraction, {
+    message: 'written_as with a fraction or a mixed number needs allow_fraction',
   })
   .refine((k) => k.kind !== 'bearing' || (k.value >= 0 && k.value < 360), {
     message: 'A bearing is from 0 up to 360',

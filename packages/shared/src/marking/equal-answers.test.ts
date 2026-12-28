@@ -3,7 +3,7 @@ import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import { mark } from './mark.ts';
-import type { ExactKey, NumericKey } from './schemas.ts';
+import { type ExactKey, type NumericKey, numericKeySchema } from './schemas.ts';
 
 const numeric = (key: NumericKey, text: string, stem_md?: string) =>
   mark({ type: 'numeric', marks: 1, stem_md }, key, { text });
@@ -132,11 +132,52 @@ describe('a lesson that teaches the arithmetic or the form (docs/adr/0146)', () 
       expect(numeric({ value: 7, form: 'number' }, text, stem).isCorrect, text).toBe(true);
   });
 
-  it('lets an author say that a sum is fine', () => {
-    expect(numeric({ value: 36, form: 'any' }, '72 - 36').isCorrect).toBe(true);
-    expect(numeric({ value: 36, form: 'any' }, '6 x 6', 'Work out $6 \\times 6$.').isCorrect).toBe(
+  it('asks every number of a list to be finished', () => {
+    const cases: [string[], string[], string[]][] = [
+      [
+        ['21, 14, 49'],
+        ['21, 14, 49', '21,14,49', '21, 14 and 49'],
+        ['84 x 3/12, 84 x 2/12, 84 x 7/12', '21, 14, 7 x 7'],
+      ],
+      [
+        ['±9', '9, -9', '-9, 9'],
+        ['±9', '-9, 9', '9 or -9', 'x = ±9'],
+        ['√81, -√81', '±√81', '3 x 3, -9'],
+      ],
+      [['6, -7', '-7, 6'], ['6, -7', '-7, 6'], ['12/2, -14/2']],
+    ];
+    for (const [accepted, right, wrong] of cases) {
+      for (const text of right)
+        expect(exact({ accepted, form: 'number' }, text).isCorrect, text).toBe(true);
+      for (const text of wrong)
+        expect(exact({ accepted, form: 'number' }, text), text).toMatchObject({
+          isCorrect: false,
+          feedback: 'wrong_form',
+        });
+    }
+  });
+
+  it('takes a finished fraction or mixed number, never the sum', () => {
+    const key: NumericKey = {
+      value: 73.5,
+      allow_fraction: true,
+      form: 'number',
+      written_as: ['decimal', 'mixed_number', 'simplest_fraction'],
+    };
+    for (const text of ['73.5', '73.50', '73 1/2', '147/2'])
+      expect(numeric(key, text).isCorrect, text).toBe(true);
+    for (const text of ['245 x 3/10', '735/10', '24.5 x 3', '70 + 3.5'])
+      expect(numeric(key, text), text).toMatchObject({ isCorrect: false, feedback: 'wrong_form' });
+  });
+
+  it('takes a whole number whatever the way of writing asked for', () => {
+    const key: NumericKey = { value: 3, allow_fraction: true, written_as: ['mixed_number'] };
+    expect(numeric(key, '3').isCorrect).toBe(true);
+    expect(numeric(key, '6/2').isCorrect).toBe(false);
+    expect(numericKeySchema.safeParse({ value: 2.5, written_as: ['mixed_number'] }).success).toBe(
       false,
     );
+    expect(numericKeySchema.safeParse({ value: 2.5, written_as: ['decimal'] }).success).toBe(true);
   });
 
   it.each([

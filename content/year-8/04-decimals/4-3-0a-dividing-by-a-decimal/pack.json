@@ -126,7 +126,9 @@
       "stem_md": "Work out $4.2 \\div 0.5$.",
       "answer_key": {
         "value": 8.4,
-        "form": "number"
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "mixed_number", "simplest_fraction"]
       },
       "solution_md": "Multiply both by $10$: $42 \\div 5 = 8.4$. Check: $8.4 \\times 0.5 = 4.2$. The answer $2.1$ is $4.2 \\div 2$, which halves instead of dividing by a half.",
       "marks": 1,
@@ -249,7 +251,9 @@
       "stem_md": "$38 \\times 27 = 1026$. Use this fact to work out $1.026 \\div 0.38$.",
       "answer_key": {
         "value": 2.7,
-        "form": "number"
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "mixed_number", "simplest_fraction"]
       },
       "solution_md": "Multiply both by $100$: $102.6 \\div 38$. The dividend is ten times smaller than $1026$, and $1026 \\div 38 = 27$, so $102.6 \\div 38 = 2.7$. Estimate: $1 \\div 0.4 = 2.5$, close to $2.7$. The answer $27$ forgets that $102.6$ is ten times smaller than $1026$.",
       "marks": 2,
@@ -262,7 +266,9 @@
       "stem_md": "Find the missing number: $4.8 \\div \\square = 60$.",
       "answer_key": {
         "value": 0.08,
-        "form": "number"
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "mixed_number", "simplest_fraction"]
       },
       "solution_md": "The missing divisor is $4.8 \\div 60$. Since $48 \\div 6 = 8$, $4.8 \\div 60 = 0.08$. Check: $4.8 \\div 0.08 = 480 \\div 8 = 60$. The answer $0.8$ gives $4.8 \\div 0.8 = 6$, not $60$.",
       "marks": 2,
@@ -314,7 +320,9 @@
       "stem_md": "Work out $1.38 \\div 0.3$.",
       "answer_key": {
         "value": 4.6,
-        "form": "number"
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "mixed_number", "simplest_fraction"]
       },
       "solution_md": "Multiply both by $10$: $13.8 \\div 3$. Short division: $3$ into $13$ is $4$ remainder $1$, then $3$ into $18$ is $6$. So the answer is $4.6$. Estimate: $1.5 \\div 0.3 = 5$. The answer $46$ has lost the point.",
       "marks": 2,
@@ -341,7 +349,9 @@
       "stem_md": "$64 \\times 23 = 1472$. Use this fact to work out $0.1472 \\div 0.064$.",
       "answer_key": {
         "value": 2.3,
-        "form": "number"
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "mixed_number", "simplest_fraction"]
       },
       "solution_md": "Multiply both by $1000$: $147.2 \\div 64$. The dividend is ten times smaller than $1472$, and $1472 \\div 64 = 23$, so the answer is $2.3$. Estimate: $0.15 \\div 0.06 = 15 \\div 6 = 2.5$. The answer $23$ forgets that $147.2$ is ten times smaller than $1472$.",
       "marks": 2,
@@ -380,7 +390,9 @@
       "stem_md": "Work out $5.3 \\div 0.4$.",
       "answer_key": {
         "value": 13.25,
-        "form": "number"
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "mixed_number", "simplest_fraction"]
       },
       "solution_md": "Multiply both by $10$: $53 \\div 4$. Short division: $4$ into $5$ is $1$, remainder $1$; $4$ into $13$ is $3$, remainder $1$. Do not stop at the remainder: write $.00$. $4$ into $10$ is $2$, remainder $2$; $4$ into $20$ is $5$. So $13.25$. The answer \"$13$ remainder $1$\" stops too early.",
       "marks": 1,
@@ -492,7 +504,9 @@
       "stem_md": "Work out $7.5 \\div 0.6$.",
       "answer_key": {
         "value": 12.5,
-        "form": "number"
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "mixed_number", "simplest_fraction"]
       },
       "solution_md": "Multiply both by $10$: $75 \\div 6$. Short division: $6$ into $7$ is $1$ remainder $1$, $6$ into $15$ is $2$ remainder $3$, then $6$ into $30$ is $5$. So the answer is $12.5$. Check: $12.5 \\times 0.6 = 7.5$. The answer $1.25$ has the point in the wrong place; an estimate, $7.5 \\div 0.5 = 15$, shows the answer is between $10$ and $20$.",
       "marks": 2,
@@ -505,7 +519,9 @@
       "stem_md": "Work out $9.12 \\div 0.6$.",
       "answer_key": {
         "value": 15.2,
-        "form": "number"
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "mixed_number", "simplest_fraction"]
       },
       "solution_md": "Multiply both by $10$: $91.2 \\div 6$. Short division: $6$ into $9$ is $1$ remainder $3$, $6$ into $31$ is $5$ remainder $1$, $6$ into $12$ is $2$. Keep the point in line: $15.2$. Estimate: $9 \\div 0.6 = 15$. The answer $152$ has lost the point.",
       "marks": 2,
@@ -589,7 +605,9 @@
       "stem_md": "Find the missing number: $0.36 \\div 0.04 = 3.6 \\div \\square$",
       "answer_key": {
         "value": 0.4,
-        "form": "number"
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "mixed_number", "simplest_fraction"]
       },
       "solution_md": "Going from $0.36$ to $3.6$ multiplies the dividend by $10$. For the same answer, the divisor must be multiplied by $10$ too: $0.04 \\times 10 = 0.4$. Check: $0.36 \\div 0.04 = 36 \\div 4 = 9$ and $3.6 \\div 0.4 = 36 \\div 4 = 9$. The answer $0.04$ changes only the dividend, which gives $90$, not $9$.",
       "marks": 1,
