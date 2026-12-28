@@ -14,6 +14,7 @@ run content node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tooling/content-
 run links node tooling/content-check/links.mjs
 run "lab kit" node tooling/labs/kit.mjs --check
 run labs node tooling/labs/labs.mjs --check
+run "lab count" bash tooling/lessons/lab-count.sh
 run "labs and lesson map" node --test tooling/labs/labs.test.mjs tooling/labs/kit.test.mjs tooling/lesson-map/build.test.mjs
 run "lab numbers" node --test content/*/*/*/lab.test.mjs
 run typecheck pnpm typecheck

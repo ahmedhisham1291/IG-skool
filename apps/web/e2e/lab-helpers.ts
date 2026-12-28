@@ -13,6 +13,16 @@ export interface Lab {
   messages: () => Promise<string[]>;
 }
 
+/**
+ * Chance without luck, for `walk-lab.sh <name> <cases>`: every call takes the next of `cases` even
+ * steps, and case n starts at step n. Over all cases each call has taken every step, so each item of
+ * a list no longer than `cases` is picked, or sorted to the front, in at least one of them.
+ */
+function fixChance([first, cases]: readonly [number, number]): void {
+  let call = first;
+  Math.random = () => ((call++ % cases) + 0.5) / cases;
+}
+
 export async function openLab(page: Page, slug: string): Promise<Lab> {
   const problems: string[] = [];
   page.on('console', (m) => {
@@ -38,6 +48,8 @@ export async function openLab(page: Page, slug: string): Promise<Lab> {
       ReactNativeWebView: { postMessage: (m: string) => sent.push(m) },
     });
   });
+  const [chance, cases] = (process.env.LAB_RANDOM_CASE ?? '').split('/').map(Number);
+  if (cases) await page.addInitScript(fixChance, [chance ?? 0, cases] as const);
   await page.goto(URL);
   return {
     problems,

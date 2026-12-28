@@ -330,7 +330,7 @@ How to build it ([ADR 0113](adr/0113-lesson-lab-kit.md), [ADR 0133](adr/0133-lab
 2. Put all numbers in `Kit.data({...})`, check them with `Kit.check` at the start, and work every answer again in `lab.test.mjs`. Change one number once: the test must fail.
 3. `build-lab.sh` makes `lab.html` and the three generated files (`pages.generated.ts` in both apps, `slugs.generated.ts`). Commit them. Never print them in a terminal: they are huge. A lab stays under 300 KB; one with a story is about 150 KB.
 4. Copy `apps/web/e2e/gold-pyramid.lesson-labs.spec.ts` for your lab: it plays every step **by touch**, with a wrong and a right answer. Raise the lab count in `apps/web/e2e/labs.spec.ts`.
-5. `walk-lab.sh` runs it at 360 px. Take screenshots of each step and **look** at them: a test once passed while a drawing was mirrored.
+5. `walk-lab.sh` runs it at 360 px and at tablet size. **A lab with random orders is tested with every order forced, at phone and tablet size**: `walk-lab.sh <name> <number of orders>`. (A test that met only some orders by luck turned main red.) Take screenshots of each step and **look** at them: a test once passed while a drawing was mirrored.
 6. Labs are inside the app. After the merge the app update goes to test, then to production by itself. A lab that is not in a production update is not on any phone.
 
 ## Words and names
@@ -345,8 +345,8 @@ How to build it ([ADR 0113](adr/0113-lesson-lab-kit.md), [ADR 0133](adr/0133-lab
 - The coordinator approves the script before the voice, and every video from its contact sheet before its pull request.
 - **The report with a video**: contact sheet (jpg, 1920 px wide, two frames a row, 6 to 8 frames or more, every scene, readable numbers); path of the mp4; length; each join time and "all silent" as measured; loudness and peak; every number with its working; the three kids and who slips; credits used.
 - **One lesson, one branch, one pull request**: video, notes, quiz, exam questions, lab. The body says what was made, the picture count, how to test, what a human must do. Keep it short.
-- **Before every push** run `precheck.sh`: format, names, content, labs, numbers, typecheck, keys and figures, phone bundle.
-- **13 checks must be green**: checks, content-pipeline, db, functions, web-build, mobile-bundle, e2e (twice), secrets, supply-chain, CodeQL (three). A failed job gets one re-run at most, and only when the fault is not the pull request's (a download refused, a timing limit). Never skip, loosen or change a check.
+- **Before every push** run `precheck.sh`: format, names, content, labs, the lab count, numbers, typecheck, keys and figures, phone bundle.
+- **13 checks must be green**: checks, content-pipeline, db, functions, web-build, mobile-bundle, e2e (twice), secrets, supply-chain, CodeQL (three). A failed job gets one re-run at most, and only when the fault is not the pull request's (a download refused, a timing limit). Never skip, loosen or change a check. Fewer than 13 is not green: a pull request in conflict with main never starts the three code scans. `gate.sh` asks for all 13 by name.
 - "Any video finish, merge it directly." Once approved and green, merge it yourself, in its turn. About 6 videos a day is a good pace.
 - **Hand over the take right before the merge**, so its address is fresh and the row is read by your run. On the **test** project only (named `ig-skool-test`; read the project's name before you write, because production has a connector too), one row ([details](CONTENT_PIPELINE.md#rich-videos-docsadr0116)):
   `insert into public.content_narration_sources (lesson_key, url, narration_hash, edits) values ('year-8/<chapter>/<lesson>', '<take address>', '<sha256 of video-rich/voice.json>', '[]');`
@@ -396,7 +396,7 @@ Before you merge:
 - [ ] Notes on one screen, 3 common mistakes, same method as the video
 - [ ] Quiz: 10 or 11 slots of 3, solutions, answer checks, pictures looked at, count in the pull request
 - [ ] Exam still 40 marks (or 30), covers every lesson, spares only
-- [ ] Lab walked by touch at 360 px and looked at; generated files committed; lab count raised
+- [ ] Lab walked by touch at 360 px and at tablet size, every random order forced, and looked at; generated files committed; lab count raised
 - [ ] README and `script.md` written; `precheck.sh` ends without a failure; 13 checks green on this head
 - [ ] Row handed over on test; the gate says go; handover file is current
 
@@ -404,6 +404,7 @@ Before you merge:
 
 Newest first. Add one line per new rule, with its date.
 
+- 28 Dec 2026: a lab with random orders is tested with every order forced, at phone and tablet size; a merge needs all 13 checks by name
 - 28 Dec 2026: stories may use religious and seasonal words such as Eid and Ramadan; religion is still not the topic of a lesson
 - 28 Dec 2026: the form asked for on a plain number is enforced in the lessons that teach that form; elsewhere a right value in another form passes (ADR 0147)
 - 28 Dec 2026: an equal amount in another unit of the same kind passes, except where the question names the unit (agreed; built in W101)
