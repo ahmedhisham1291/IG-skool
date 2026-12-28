@@ -182,7 +182,7 @@ jobs:
         working-directory: apps/web
         run: pnpm a11y
       # The lesson labs (W47): offline, fonts, tap targets, large text and the main paths of each.
-      # Four workers, and a wait in a test passes the lab's own time at once (docs/adr/0149).
+      # Six workers, and a wait in a test passes the lab's own time at once (docs/adr/0149).
       - name: Lesson labs at phone and tablet size
         working-directory: apps/web
         run: pnpm labs

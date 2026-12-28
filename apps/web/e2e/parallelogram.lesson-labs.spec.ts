@@ -61,7 +61,6 @@ async function touchDragTo(...args: Parameters<typeof dragTo>) {
 async function press(page: Page, name: string, times = 1) {
   for (let i = 0; i < times; i += 1) {
     const b = page.getByRole('button', { name, exact: true }).first();
-    await b.scrollIntoViewIfNeeded();
     await b.tap();
     // The paint rises for 0.7 seconds, and the answer comes after it.
     await page.waitForTimeout(/^(Pour|Order it)/.test(name) ? 900 : 100);

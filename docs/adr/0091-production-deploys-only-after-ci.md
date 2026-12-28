@@ -184,7 +184,7 @@ December). Review finding C-W1.
 - **Time limit.** The job may run 180 minutes (140 before): CI 80, the server twice 45, one minute
   between. The old limit was shorter than the waits together, and a job cut by its limit does not
   say why.
-- **Costs.** A change of the website alone goes live about 20 minutes after its merge instead of
+- **Costs.** A change of the website alone goes live about 12 minutes after its merge instead of
   within minutes, an urgent repair included. The owner can still publish a build by hand in Vercel
   (Force Promote), which skips every check.
 - **Limits.** The check reads the workflow "CI" only. The code scan (CodeQL) is a workflow of its
@@ -193,8 +193,9 @@ December). Review finding C-W1.
   before.
 - **What to watch.** A CI job cut by its own time limit ends CI as "cancelled" and holds the
   website like a failure. On 28 December 2026 the `web-build` job took 17 to 19 of its 20 minutes,
-  13 of them for the lesson labs, whose test grows with every lab. Its limit is now 35 minutes,
-  which buys time; the lasting answer is faster labs tests or a job of their own.
+  13 of them for the lesson labs, whose test grows with every lab. Its limit was raised
+  to 35 minutes that morning to buy time, and went back to 20 the same night, when the labs step
+  was made fast (docs/adr/0149).
 
 ## Addendum, 28 December 2026: every production job asks for CI (finding 14-C2)
 

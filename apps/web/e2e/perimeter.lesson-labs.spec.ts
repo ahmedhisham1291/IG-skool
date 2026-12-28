@@ -11,7 +11,6 @@ const say = (page: Page) => page.locator('#say');
 
 async function press(page: Page, name: string) {
   const b = page.getByRole('button', { name, exact: true }).first();
-  await b.scrollIntoViewIfNeeded();
   await b.tap();
   await page.waitForTimeout(name.startsWith('Next') || name.startsWith('Go to') ? 700 : 300);
 }
