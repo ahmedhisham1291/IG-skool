@@ -191,3 +191,6 @@ December). Review finding C-W1.
   own; it runs on the pull request, before the merge. With automatic deploys off (the variable
   unset) the check is green with its notice and the website follows `main` without waiting, as
   before.
+- **What to watch.** A CI job cut by its own time limit ends CI as "cancelled" and holds the
+  website like a failure. On 28 December 2026 the `web-build` job took 17 to 19 of its 20 minutes,
+  13 of them for the lesson labs, whose test grows with every lab.

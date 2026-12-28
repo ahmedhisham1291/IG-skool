@@ -224,8 +224,8 @@ stand in between: `main` is not protected, so a pull request can be merged while
 still red or running. Its own CI then runs again on `main`, and production waits for that run, but
 a mistake the tests do not catch still goes out. Changes to the website and the web panel alone wait
 for CI in the same way (since 28 December 2026; before, they went live within minutes, tested or
-not): the check that Vercel waits for turns green only after CI passed for that commit. Step 4 closes the first gap; nothing replaces a backup
-(step 5).
+not): the check that Vercel waits for turns green only after CI passed for that commit. Step 4
+closes the first gap; nothing replaces a backup (step 5).
 
 On a new repository, do them after step 8 above, in this order. Until step 6 is done, nothing happens by itself: after
 each merge, CI runs, then a green "Production follows CI" run says that automatic deploys are off,
