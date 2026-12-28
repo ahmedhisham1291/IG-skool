@@ -162,3 +162,16 @@ to count should use an exact key (`x = 4`), where the name is part of the answer
 - Making `8 or -8` and `8 and -8` the same as `8, -8` for every key: `1 and 5` would then be right
   for a coordinate key `(1,5)`, `4 or 5` for "between which two whole numbers".
 - Matching units by stripping every `s` and space: `ms` would become `m`, `squares` square metres.
+
+## Addendum (review of 28 December, finding 14-A2): a stop after a fraction or a power, a unit first
+
+- A full stop after a fraction (`3/4.`, `1 1/2.`) is dropped. It was kept because the text ends in a
+  whole number, but a fraction shows no significant figures, so the point says nothing and only made
+  a right answer invalid. After a power of ten (`5×10^3.`) the point still stays.
+- A full stop after a unit that ends in a digit (`420 cm3.`, `420 cm^3.`) is dropped by
+  `splitTrailingUnit`, which knows the units of the key: from the text alone `cm3.` and `LE50.` look
+  the same, and the second is a number with its point.
+- A unit before the number goes through the same comparison as one after it (`le 50`, `L.E. 50`,
+  `pounds 50`); before, it had to be spelled exactly as in the key. A digit or point that may belong
+  to the number (`m250`, `LE.50`) goes to the unit only when the key lists the unit in that spelling.
+- The Arabic percent sign `٪` is `%`.

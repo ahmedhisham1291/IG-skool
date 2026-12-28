@@ -98,9 +98,11 @@ Key fields, all optional except `value`:
   too: `2½`, `2 ½` and `-1¾` are `2 1/2`, `2 1/2` and `-1 3/4` (W111, `mixed.ts`).
 
 Numbers may be written `0.4`, `.4`, `-0.4`, `−0.4`, `1,200`, `1 200`, `1.2e3`, `1.2 × 10^3`, `1.2×10³`
-or `1.2 \times 10^{3}`. One full stop at the end is dropped after a decimal, a unit or a bracket
-(`37.7.`, `12 cm.`, `40%.`); after a whole number it stays a decimal point, so `50.` is still 50 to
-2 significant figures (`dropFinalFullStop` in `text.ts`).
+or `1.2 \times 10^{3}`. One full stop at the end is dropped after a decimal, a unit, a fraction or a
+bracket (`37.7.`, `12 cm.`, `420 cm3.`, `40%.`, `3/4.`); after a whole number it stays a decimal
+point, so `50.` is still 50 to 2 significant figures (`dropFinalFullStop` and `splitTrailingUnit` in
+`text.ts`). A unit before the number is compared like one after it (`LE 50`, `le 50`, `pounds 50`).
+The signs of an Arabic keyboard are read too: `٪` as `%`, `٫` as the point, `٬` as the comma.
 
 ```ts
 const q = { type: 'numeric', marks: 2 };
