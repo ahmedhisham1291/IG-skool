@@ -95,12 +95,12 @@ longer with point-in-time recovery). The privacy policy must say so.
 | Supabase (database, Auth, Storage, functions) | Everything above | Hosting | Region, DPA |
 | Twilio Verify | Adult WhatsApp numbers, the codes | Sending second-step codes | Data retention settings, DPA |
 | Resend | Adult emails, weekly report text (kids' first names and grades) | Email | Retention of sent messages, DPA |
-| Expo push service, Apple, Google | Push tokens, notification titles and bodies | Push | Keep bodies free of anything more than a first name |
+| Expo push service, Apple, Google | Push tokens, notification titles and bodies; Expo also a random installation id of `expo-notifications` when a phone registers | Push | Keep bodies free of anything more than a first name |
 | Mux | Videos (no personal data); viewers' IP addresses through playback | Video | Mux Data is not used; no viewer ids are sent |
 | Cloudflare Turnstile | Browser and device signals of people signing in | Bot protection | DPA |
 | Sentry (W21, when `SENTRY_DSN` is set) | Error events; from the phone only while an adult is signed in (W174, adr 0105) | Monitoring | Scrub user data; no replays; DPA before production |
 | Expo Observe (EAS; **off since W174**, only in a build made with `APP_OBSERVE=on`, and then only while an adult is signed in since #298, `apps/mobile/src/lib/observe.ts`, adr 0105) | Native crash reports, start-up and screen times, an installation id; no network traces, routes or ids of ours | Crash and performance monitoring | DPA (Expo); privacy answers in docs/store/app-store-checklist.md, section 4 |
-| EAS Update and EAS Build (Expo) | The app's code; the phone's request for updates (IP address, a random installation id `EAS-Client-ID`, app and runtime version, a failed update's id) | Building the app and sending app updates | DPA (Expo) |
+| EAS Update and EAS Build (Expo) | The app's code; the phone's request for updates (IP address, a random installation id `EAS-Client-ID`, app and runtime version, a failed update's id and launch error) | Building the app and sending app updates | DPA (Expo) |
 | Vercel (hosts the web panel) | Requests to the panel: IP address, staff sessions in cookies, pages | Hosting the web panel | Region, DPA, log retention |
 | Apple and Google sign-in | The parent's choice to sign in with them; they return an id, the email and the name | Sign-in | Their own terms; nothing is sent beyond the sign-in itself |
 

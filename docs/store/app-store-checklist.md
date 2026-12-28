@@ -111,7 +111,7 @@ Privacy policy URL as in section 1. Then "Get started":
 | Contact info: Email address | Parent's sign-in email (children have none) | App functionality | Yes |
 | User content: Other user content | Quiz and exam answers; files and links our staff add | App functionality | Yes |
 | Identifiers: User ID | Account id and the child's username | App functionality | Yes |
-| Identifiers: Device ID | Random installation id of a child's or a parent's phone, sent at sign-in (stored hashed); push token; the random installation id Expo's update service receives | App functionality, Analytics | Yes |
+| Identifiers: Device ID | Random installation id of a child's or a parent's phone, sent at sign-in (stored hashed); push token; the random installation ids Expo's push and update services receive | App functionality, Analytics | Yes |
 | Usage data: Product interaction | Video progress, completed lessons | App functionality | Yes |
 | Diagnostics: Crash data | A failed app update's id and launch error (Expo updates); error reports from adult sessions (Sentry, when switched on) | App functionality | No |
 | Diagnostics: Other diagnostic data | Error event names and codes (Sentry, adults only, scrubbed: no ids, names or messages) | App functionality | No |

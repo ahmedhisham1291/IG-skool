@@ -135,9 +135,13 @@ describe('legal documents', () => {
     );
   });
 
-  it('names the installation identifier that the update service receives', () => {
+  it('names the installation identifiers and the failed start that Expo receives', () => {
     const expo = documentTexts(privacyPolicy).find((text) => text.startsWith('Expo: '));
-    expect(expo).toMatch(/For updates it receives .* a random installation identifier/);
+    const [push, updates] = expo?.split('For updates it receives') ?? [];
+    // Two values: expo-notifications makes its own, expo-updates sends the EAS-Client-ID.
+    expect(push).toContain('the push token, a random installation identifier,');
+    expect(updates).toContain('another random installation identifier');
+    expect(updates).toContain('the error message and the identifier of that update');
   });
 
   it("says when a parent's name is kept, and promises no emails that use it", () => {
