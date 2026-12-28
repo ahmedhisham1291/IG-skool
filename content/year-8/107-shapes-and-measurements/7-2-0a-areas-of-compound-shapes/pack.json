@@ -52,7 +52,26 @@
       "solution_md": "Divide the compound shape into simple shapes: a rectangle and a semicircle. Work out each area, then **add** them.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "compound shapes", "method"]
+      "tags": ["level-1", "compound shapes", "method"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 10,
+            "height": 6
+          },
+          {
+            "shape": "semicircle",
+            "at": [10, 3],
+            "turn": -90,
+            "radius": 3
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "rectangle + semicircle"
+      }
     },
     {
       "ref": "d02-plan-subtract",
@@ -82,28 +101,48 @@
       "solution_md": "The hole takes card away, so **subtract** the area of the circle from the area of the rectangle.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "compound shapes", "method"]
+      "tags": ["level-1", "compound shapes", "method"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 12,
+            "height": 8,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [6, 4],
+            "radius": 3,
+            "fill": "cut"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "rectangle - circle"
+      }
     },
     {
       "ref": "d03-plan-name",
       "type": "mcq",
-      "stem_md": "What is a compound shape?",
+      "stem_md": "This is a compound shape. What does that mean?",
       "options": [
         {
           "id": "a",
-          "text_md": "A shape made of simple shapes, such as rectangles and semicircles"
+          "text_md": "It is made of simple shapes, such as rectangles and semicircles"
         },
         {
           "id": "b",
-          "text_md": "A shape with only straight sides"
+          "text_md": "It has only straight sides"
         },
         {
           "id": "c",
-          "text_md": "A shape with no formula and no area"
+          "text_md": "It has no formula and no area"
         },
         {
           "id": "d",
-          "text_md": "A shape that is bigger than a circle"
+          "text_md": "It is bigger than a circle"
         }
       ],
       "answer_key": {
@@ -112,7 +151,28 @@
       "solution_md": "A **compound shape** is made of simple shapes. You divide it, work out each area, and add or subtract.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "compound shapes", "method"]
+      "tags": ["level-1", "compound shapes", "method"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 8,
+            "height": 7
+          },
+          {
+            "shape": "semicircle",
+            "at": [4, 7],
+            "turn": 0,
+            "radius": 4
+          }
+        ],
+        "lengths": []
+      },
+      "figure_check": {
+        "by_eye": "a rectangle and a semicircle"
+      }
     },
     {
       "ref": "d04-missing-length",
@@ -855,7 +915,7 @@
     {
       "ref": "d19-circle-triangle",
       "type": "numeric",
-      "stem_md": "A circle has a radius of $7$ cm. A triangle with a base of $8$ cm and a height of $6$ cm is cut out of it. Work out the area that is left. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "stem_md": "A circle has a radius of $7$ cm. A triangle with a base of $8$ cm and a height of $6$ cm is cut out of it. Work out the shaded area. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
       "answer_key": {
         "value": 129.9,
         "decimal_places": 1,
@@ -864,12 +924,36 @@
       "solution_md": "Circle: $\\pi \\times 7^2 = 153.938...$. Triangle: $\\frac{1}{2} \\times 8 \\times 6 = 24$. Left: $153.938... - 24 = 129.938...$, so $129.9$ cm$^2$. Without the $\\frac{1}{2}$ you get $105.9$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "compound shapes", "hole", "triangle"]
+      "tags": ["level-2", "compound shapes", "hole", "triangle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [0, 0],
+            "radius": 7,
+            "fill": "shaded"
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-4.0, -3.0],
+              [4.0, -3.0],
+              [0, 3.0]
+            ],
+            "fill": "cut"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "shaded_area"
+      }
     },
     {
       "ref": "d20-circle-triangle",
       "type": "numeric",
-      "stem_md": "A circle has a radius of $6$ m. A triangle with a base of $5$ m and a height of $8$ m is cut out of it. Work out the area that is left. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "stem_md": "A circle has a radius of $6$ m. A triangle with a base of $5$ m and a height of $8$ m is cut out of it. Work out the shaded area. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
       "answer_key": {
         "value": 93.1,
         "decimal_places": 1,
@@ -878,12 +962,36 @@
       "solution_md": "Circle: $\\pi \\times 6^2 = 113.097...$. Triangle: $\\frac{1}{2} \\times 5 \\times 8 = 20$. Left: $113.097... - 20 = 93.097...$, so $93.1$ m$^2$. Without the $\\frac{1}{2}$ you get $73.1$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "compound shapes", "hole", "triangle"]
+      "tags": ["level-2", "compound shapes", "hole", "triangle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [0, 0],
+            "radius": 6,
+            "fill": "shaded"
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-2.5, -4.0],
+              [2.5, -4.0],
+              [0, 4.0]
+            ],
+            "fill": "cut"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "shaded_area"
+      }
     },
     {
       "ref": "d21-circle-triangle",
       "type": "numeric",
-      "stem_md": "A circle has a radius of $9$ cm. A triangle with a base of $10$ cm and a height of $7$ cm is cut out of it. Work out the area that is left. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "stem_md": "A circle has a radius of $9$ cm. A triangle with a base of $10$ cm and a height of $7$ cm is cut out of it. Work out the shaded area. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
       "answer_key": {
         "value": 219.5,
         "decimal_places": 1,
@@ -892,12 +1000,36 @@
       "solution_md": "Circle: $\\pi \\times 9^2 = 254.469...$. Triangle: $\\frac{1}{2} \\times 10 \\times 7 = 35$. Left: $254.469... - 35 = 219.469...$, so $219.5$ cm$^2$. Without the $\\frac{1}{2}$ you get $184.5$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "compound shapes", "hole", "triangle"]
+      "tags": ["level-2", "compound shapes", "hole", "triangle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [0, 0],
+            "radius": 9,
+            "fill": "shaded"
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [-5.0, -3.5],
+              [5.0, -3.5],
+              [0, 3.5]
+            ],
+            "fill": "cut"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "shaded_area"
+      }
     },
     {
       "ref": "d22-estimate",
       "type": "numeric",
-      "stem_md": "A shape is a rectangle, $9.2$ m by $4.1$ m, with a semicircle on one of the sides of $4.1$ m. Estimate its area: round the lengths to $1$ significant figure and use $\\pi \\approx 3$. Give your answer in m$^2$.",
+      "stem_md": "The shape is a rectangle and a semicircle. Estimate its area: round the lengths to $1$ significant figure and use $\\pi \\approx 3$. Give your answer in m$^2$.",
       "answer_key": {
         "value": 42,
         "units": ["m^2", "m2", "square metres", "square meters", "sq m"]
@@ -905,12 +1037,42 @@
       "solution_md": "$9.2 \\approx 9$ and $4.1 \\approx 4$. Rectangle: $9 \\times 4 = 36$. The radius is about $2$. Semicircle: $\\frac{1}{2} \\times 3 \\times 2^2 = 6$. Together $42$ m$^2$. The accurate area is $44.3$ m$^2$, so the estimate is close.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "compound shapes", "estimate"]
+      "tags": ["level-2", "compound shapes", "estimate"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 9.2,
+            "height": 4.1
+          },
+          {
+            "shape": "semicircle",
+            "at": [9.2, 2.05],
+            "turn": -90,
+            "radius": 2.05
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "DA",
+            "arrows": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "9*4 + 3*2^2/2 = 42"
+      }
     },
     {
       "ref": "d23-estimate",
       "type": "numeric",
-      "stem_md": "A shape is a rectangle, $6.8$ m by $1.9$ m, with a semicircle on one of the sides of $1.9$ m. Estimate its area: round the lengths to $1$ significant figure and use $\\pi \\approx 3$. Give your answer in m$^2$.",
+      "stem_md": "The shape is a rectangle and a semicircle. Estimate its area: round the lengths to $1$ significant figure and use $\\pi \\approx 3$. Give your answer in m$^2$.",
       "answer_key": {
         "value": 15.5,
         "units": ["m^2", "m2", "square metres", "square meters", "sq m"]
@@ -918,12 +1080,42 @@
       "solution_md": "$6.8 \\approx 7$ and $1.9 \\approx 2$. Rectangle: $7 \\times 2 = 14$. The radius is about $1$. Semicircle: $\\frac{1}{2} \\times 3 \\times 1^2 = 1.5$. Together $15.5$ m$^2$. The accurate area is $14.3$ m$^2$, so the estimate is close.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "compound shapes", "estimate"]
+      "tags": ["level-2", "compound shapes", "estimate"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 6.8,
+            "height": 1.9
+          },
+          {
+            "shape": "semicircle",
+            "at": [6.8, 0.95],
+            "turn": -90,
+            "radius": 0.95
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "DA",
+            "arrows": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "7*2 + 3*1^2/2 = 15.5"
+      }
     },
     {
       "ref": "d24-estimate",
       "type": "numeric",
-      "stem_md": "A shape is a rectangle, $28.7$ cm by $19.6$ cm, with a semicircle on one of the sides of $19.6$ cm. Estimate its area: round the lengths to $1$ significant figure and use $\\pi \\approx 3$. Give your answer in cm$^2$.",
+      "stem_md": "The shape is a rectangle and a semicircle. Estimate its area: round the lengths to $1$ significant figure and use $\\pi \\approx 3$. Give your answer in cm$^2$.",
       "answer_key": {
         "value": 750,
         "units": ["cm^2", "cm2", "square cm", "sq cm"]
@@ -931,7 +1123,37 @@
       "solution_md": "$28.7 \\approx 30$ and $19.6 \\approx 20$. Rectangle: $30 \\times 20 = 600$. The radius is about $10$. Semicircle: $\\frac{1}{2} \\times 3 \\times 10^2 = 150$. Together $750$ cm$^2$. The accurate area is $713.4$ cm$^2$, so the estimate is close.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "compound shapes", "estimate"]
+      "tags": ["level-2", "compound shapes", "estimate"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 28.7,
+            "height": 19.6
+          },
+          {
+            "shape": "semicircle",
+            "at": [28.7, 9.8],
+            "turn": -90,
+            "radius": 9.8
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "DA",
+            "arrows": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "30*20 + 3*10^2/2 = 750"
+      }
     },
     {
       "ref": "d25-two-ends",
@@ -1117,7 +1339,39 @@
       "solution_md": "P: $12 \\times 12 - \\pi \\times 5^2 = 65.5$ cm$^2$. Q: $\\pi \\times 6^2 - \\pi \\times 4^2 = 62.8$ cm$^2$. So **shape P** is greater, by about $2.6$ cm$^2$.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-3", "compound shapes", "hole", "compare"]
+      "tags": ["level-3", "compound shapes", "hole", "compare"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 12,
+            "height": 12,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [6, 6],
+            "radius": 5,
+            "fill": "cut"
+          },
+          {
+            "shape": "circle",
+            "at": [21, 6],
+            "radius": 6,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [21, 6],
+            "radius": 4,
+            "fill": "cut"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "65.5 against 62.8"
+      }
     },
     {
       "ref": "d29-compare",
@@ -1147,7 +1401,39 @@
       "solution_md": "P: $9 \\times 9 - \\pi \\times 3^2 = 52.7$ cm$^2$. Q: $\\pi \\times 6^2 - \\pi \\times 3^2 = 84.8$ cm$^2$. So **shape Q** is greater, by about $32.1$ cm$^2$.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-3", "compound shapes", "hole", "compare"]
+      "tags": ["level-3", "compound shapes", "hole", "compare"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 9,
+            "height": 9,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [4.5, 4.5],
+            "radius": 3,
+            "fill": "cut"
+          },
+          {
+            "shape": "circle",
+            "at": [18, 4.5],
+            "radius": 6,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [18, 4.5],
+            "radius": 3,
+            "fill": "cut"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "52.7 against 84.8"
+      }
     },
     {
       "ref": "d30-compare",
@@ -1177,7 +1463,39 @@
       "solution_md": "P: $11 \\times 11 - \\pi \\times 3^2 = 92.7$ cm$^2$. Q: $\\pi \\times 7^2 - \\pi \\times 4^2 = 103.7$ cm$^2$. So **shape Q** is greater, by about $10.9$ cm$^2$.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-3", "compound shapes", "hole", "compare"]
+      "tags": ["level-3", "compound shapes", "hole", "compare"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 11,
+            "height": 11,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [5.5, 5.5],
+            "radius": 3,
+            "fill": "cut"
+          },
+          {
+            "shape": "circle",
+            "at": [21, 5.5],
+            "radius": 7,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [21, 5.5],
+            "radius": 4,
+            "fill": "cut"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "92.7 against 103.7"
+      }
     },
     {
       "ref": "d31-mistake-radius",
@@ -1207,7 +1525,37 @@
       "solution_md": "The side of $6$ cm is the **diameter**, so $r = 3$ cm. $\\frac{1}{2} \\times \\pi \\times 3^2 = 14.1$, and $48 + 14.1 = 62.1$ cm$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "find the mistake", "compound shapes"]
+      "tags": ["level-2", "find the mistake", "compound shapes"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 8,
+            "height": 6
+          },
+          {
+            "shape": "semicircle",
+            "at": [8, 3],
+            "turn": -90,
+            "radius": 3
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "DA",
+            "arrows": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the working of the solution"
+      }
     },
     {
       "ref": "d32-mistake-hole",
@@ -1237,7 +1585,40 @@
       "solution_md": "A hole takes area away: $100 - 50.3 = 49.7$ cm$^2$. The part that is left cannot be greater than the square.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "find the mistake", "compound shapes"]
+      "tags": ["level-2", "find the mistake", "compound shapes"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 10,
+            "height": 10,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "at": [5, 5],
+            "radius": 4,
+            "fill": "cut"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          }
+        ],
+        "round": [
+          {
+            "part": 1,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the working of the solution"
+      }
     },
     {
       "ref": "d33-mistake-corner",
@@ -1267,7 +1648,42 @@
       "solution_md": "The lower part already takes $3$ cm of the height. The upright part is only $9 - 3 = 6$ cm high: $4 \\times 6 + 12 \\times 3 = 24 + 36 = 60$ cm$^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "find the mistake", "compound shapes"]
+      "tags": ["level-2", "find the mistake", "compound shapes"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [12, 0],
+              [12, 3],
+              [4, 3],
+              [4, 9],
+              [0, 9]
+            ],
+            "fill": "none"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "EF"
+          },
+          {
+            "of": "FA"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the working of the solution"
+      }
     },
     {
       "ref": "x7-rect-semi-a",
