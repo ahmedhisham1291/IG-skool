@@ -132,16 +132,40 @@
     "wrong": ["a", "b", "d"]
   },
   "sa22-cuboid": {
-    "right": ["124", "124 cm^2"],
-    "wrong": ["312", "188", "100"]
+    "right": [
+      "124",
+      "124 cm^2",
+      "124 greater",
+      "124 cm^2 greater",
+      "124 more",
+      "124 cm^2 more",
+      "124 more cm^2"
+    ],
+    "wrong": ["312", "188", "100", "124 less"]
   },
   "sa23-cuboid-two": {
-    "right": ["160", "160 cm^2"],
-    "wrong": ["324", "164", "106"]
+    "right": [
+      "160",
+      "160 cm^2",
+      "160 greater",
+      "160 cm^2 greater",
+      "160 more",
+      "160 cm^2 more",
+      "160 more cm^2"
+    ],
+    "wrong": ["324", "164", "106", "160 less"]
   },
   "sa24-cuboid-three": {
-    "right": ["154", "154 cm^2"],
-    "wrong": ["300", "146", "124"]
+    "right": [
+      "154",
+      "154 cm^2",
+      "154 greater",
+      "154 cm^2 greater",
+      "154 more",
+      "154 cm^2 more",
+      "154 more cm^2"
+    ],
+    "wrong": ["300", "146", "124", "154 less"]
   },
   "sa25-from-volume": {
     "right": ["168", "168 cm^2"],

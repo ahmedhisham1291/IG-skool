@@ -1,6 +1,6 @@
 # 0119 A comparative word after a numeric answer, for keys that opt in
 
-- Status: accepted (27 December 2026: the rule is on main, `packages/shared/src/marking/comparative.ts`; no pack under `content/` lists `comparatives` yet)
+- Status: accepted (27 December 2026: the rule is on main, `packages/shared/src/marking/comparative.ts`; twelve keys of Year 8 chapters 15 and 16 list `comparatives` since 28 December 2026, the other packs do not yet)
 - Date: 2026-12-21
 - Work item: W207
 
