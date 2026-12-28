@@ -4,22 +4,23 @@ import { KATEX_OPTIONS } from '@/ui/math/html';
 import { previewContent } from '../components/AnswerBox';
 import { answerToLatex } from '../model/answerLatex';
 
+const ENTITIES: Record<string, string> = { lt: '<', gt: '>', amp: '&', quot: '"', '#x27': "'" };
+
 /** What a drawing shows, as text; throws where KaTeX cannot read the LaTeX. */
 function shown(latex: string): string {
-  const html = katex.renderToString(latex, {
+  const mathml = katex.renderToString(latex, {
     ...KATEX_OPTIONS,
     output: 'mathml',
     throwOnError: true,
   });
-  return html
-    .replace(/<annotation.*?<\/annotation>/gs, '')
-    .replace(/<mphantom>.*?<\/mphantom>/gs, '')
-    .replace(/<[^>]*>/g, '')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#x27;/g, "'");
+  let text = '';
+  let hidden = 0;
+  for (const [, close, tag, chars] of mathml.matchAll(/<(\/?)(\w+)[^>]*>|([^<]+)/g)) {
+    // The LaTeX itself, kept beside the drawing, and what only takes up room.
+    if (tag === 'annotation' || tag === 'mphantom') hidden += close ? -1 : 1;
+    if (chars && hidden === 0) text += chars;
+  }
+  return text.replace(/&(#?\w+);/g, (entity, name: string) => ENTITIES[name] ?? entity);
 }
 
 const other = (text: string) => `\\vphantom{0}\\text{${text}}`;
