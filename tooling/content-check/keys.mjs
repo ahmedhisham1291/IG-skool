@@ -13,12 +13,15 @@
 //   pounds as a weight and is not a money key.
 // - Differences: a question that asks "how many more" lists that word in `comparatives`
 //   (difference.mjs, docs/adr/0119).
+// - Counted things: a question that asks "how many songs" takes the number with that word
+//   (counted.mjs).
 
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 
 import { MONEY_UNITS } from '../../packages/shared/src/lesson-pack/course-rules.ts';
 import { normaliseUnit } from '../../packages/shared/src/marking/text.ts';
+import { countedProblems } from './counted.mjs';
 import { differenceProblems } from './difference.mjs';
 
 /** Places a short decimal has at most. */
@@ -84,7 +87,7 @@ export function keyRuleProblems(parsed, checks, texts) {
       problems.push(
         `${q.ref}.answer_key.units: a money key lists every money unit; add ${missing.map((u) => `"${u}"`).join(', ')}`,
       );
-    problems.push(...differenceProblems(q));
+    problems.push(...differenceProblems(q), ...countedProblems(q));
   }
   for (const [ref, lists] of Object.entries(checks ?? {}))
     for (const side of ['right', 'wrong'])

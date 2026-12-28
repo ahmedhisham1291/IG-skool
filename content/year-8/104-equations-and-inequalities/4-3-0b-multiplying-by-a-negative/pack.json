@@ -5,7 +5,7 @@
     "title": "Multiplying by a negative",
     "summary": "Reverse the sign when multiplying or dividing by a negative number.",
     "notes_md": "## Remember\n\nWhen you multiply or divide both sides by a **negative** number, **reverse** the inequality sign.\n\n## Key points\n\n- $<$ becomes $>$, and $\\le$ becomes $\\ge$.\n- Dividing by a positive number keeps the sign.\n- Adding or subtracting never changes the sign.\n- Check with a value: ${x = 0}$ is often easy.\n\n## Example\n\n${3 - 2x \\le 11}$. Subtract $3$: ${-2x \\le 8}$.\n\nDivide by $-2$ and reverse: ${x \\ge -4}$.\n\n## Watch out\n\nA negative number on the other side does not reverse it: ${4x > -8}$ gives ${x > -2}$.\n",
-    "skill": [],
+    "skill": ["arithmetic"],
     "mistakes": [
       {
         "wrong_md": "${-6x > 18}$, so ${x > -3}$.",
@@ -30,7 +30,8 @@
       "type": "exact",
       "stem_md": "Solve $-6x > 18$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
       "answer_key": {
-        "accepted": ["x<-3", "x<−3", "-3>x", "−3>x"]
+        "accepted": ["x<-3", "-3>x", "x<-3.0", "x<-3.00", "x<(-3)", "-3.0>x", "-3.00>x", "(-3)>x"],
+        "form": "number"
       },
       "solution_md": "Divide both sides by $-6$. Dividing by a negative number reverses the sign, so $>$ becomes $<$: $x < -3$. Check with $x = -4$: $-6 \\times (-4) = 24$ and $24 > 18$ is true. $x > -3$ is wrong: $x = 0$ gives $0 > 18$, false.",
       "marks": 1,
@@ -44,30 +45,25 @@
       "answer_key": {
         "accepted": [
           "x>=-4",
-          "x>=−4",
-          "x≥-4",
-          "x≥−4",
-          "x\\ge-4",
-          "x\\ge−4",
-          "x\\geq-4",
-          "x\\geq−4",
           "-4<=x",
-          "−4<=x",
-          "-4≤x",
-          "−4≤x",
           "-4\\lex",
-          "−4\\lex",
           "-4\\leqx",
-          "−4\\leqx",
           "x=>-4",
-          "x=>−4",
-          "x⩾-4",
-          "x⩾−4",
           "-4=<x",
-          "−4=<x",
-          "-4⩽x",
-          "−4⩽x"
-        ]
+          "x>=-4.0",
+          "x=>-4.0",
+          "x>=-4.00",
+          "x=>-4.00",
+          "x>=(-4)",
+          "x=>(-4)",
+          "-4.0<=x",
+          "-4.0=<x",
+          "-4.00<=x",
+          "-4.00=<x",
+          "(-4)<=x",
+          "(-4)=<x"
+        ],
+        "form": "number"
       },
       "solution_md": "Subtract $3$ from both sides: $-2x \\le 8$. Divide by $-2$ and reverse the sign: $x \\ge -4$. Check with $x = 0$: $3 - 0 = 3$ and $3 \\le 11$ is true, and $0 \\ge -4$. The answer $x \\le -4$ forgets to reverse the sign.",
       "marks": 2,
@@ -111,18 +107,25 @@
       "answer_key": {
         "accepted": [
           "x<=5",
-          "x≤5",
-          "x\\le5",
-          "x\\leq5",
           "5>=x",
-          "5≥x",
           "5\\gex",
           "5\\geqx",
           "x=<5",
-          "x⩽5",
           "5=>x",
-          "5⩾x"
-        ]
+          "x<=5.0",
+          "x=<5.0",
+          "x<=5.00",
+          "x=<5.00",
+          "x<=+5",
+          "x=<+5",
+          "5.0>=x",
+          "5.0=>x",
+          "5.00>=x",
+          "5.00=>x",
+          "+5>=x",
+          "+5=>x"
+        ],
+        "form": "number"
       },
       "solution_md": "Subtract $2x$ from both sides: $10 - 5x \\ge -15$. Subtract $10$: $-5x \\ge -25$. Divide by $-5$ and reverse the sign: $x \\le 5$. Another way: add $3x$ to get $10 \\ge 5x - 15$, then $25 \\ge 5x$, so $5 \\ge x$.",
       "marks": 2,
@@ -134,7 +137,8 @@
       "type": "exact",
       "stem_md": "Solve $-35 > -5x$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
       "answer_key": {
-        "accepted": ["x>7", "7<x"]
+        "accepted": ["x>7", "7<x", "x>7.0", "x>7.00", "x>+7", "7.0<x", "7.00<x", "+7<x"],
+        "form": "number"
       },
       "solution_md": "Divide both sides by $-5$ and reverse the sign: $7 < x$, which is $x > 7$. Check $x = 8$: $-5 \\times 8 = -40$, and $-35 > -40$ is true.",
       "marks": 1,
@@ -178,30 +182,25 @@
       "answer_key": {
         "accepted": [
           "x>=-4",
-          "x>=−4",
-          "x≥-4",
-          "x≥−4",
-          "x\\ge-4",
-          "x\\ge−4",
-          "x\\geq-4",
-          "x\\geq−4",
           "-4<=x",
-          "−4<=x",
-          "-4≤x",
-          "−4≤x",
           "-4\\lex",
-          "−4\\lex",
           "-4\\leqx",
-          "−4\\leqx",
           "x=>-4",
-          "x=>−4",
-          "x⩾-4",
-          "x⩾−4",
           "-4=<x",
-          "−4=<x",
-          "-4⩽x",
-          "−4⩽x"
-        ]
+          "x>=-4.0",
+          "x=>-4.0",
+          "x>=-4.00",
+          "x=>-4.00",
+          "x>=(-4)",
+          "x=>(-4)",
+          "-4.0<=x",
+          "-4.0=<x",
+          "-4.00<=x",
+          "-4.00=<x",
+          "(-4)<=x",
+          "(-4)=<x"
+        ],
+        "form": "number"
       },
       "solution_md": "Subtract $2$ from both sides: $-5x \\le 20$. Divide by $-5$ and reverse the sign: $x \\ge -4$. Check: $x = 0$ gives $2 \\le 22$, true, and $0 \\ge -4$. The answer $x \\le -4$ forgets to reverse the sign.",
       "marks": 2,
@@ -213,7 +212,8 @@
       "type": "exact",
       "stem_md": "Solve $3(x - 4) > 5x + 2$. Give your answer as an inequality (type `<=` for $\\le$ and `>=` for $\\ge$).",
       "answer_key": {
-        "accepted": ["x<-7", "x<−7", "-7>x", "−7>x"]
+        "accepted": ["x<-7", "-7>x", "x<-7.0", "x<-7.00", "x<(-7)", "-7.0>x", "-7.00>x", "(-7)>x"],
+        "form": "number"
       },
       "solution_md": "Expand: $3x - 12 > 5x + 2$. Subtract $5x$: $-2x - 12 > 2$. Add $12$: $-2x > 14$. Divide by $-2$ and reverse the sign: $x < -7$. Another way: subtract $3x$ to get $-12 > 2x + 2$, then $-14 > 2x$, so $-7 > x$. The answer $x > -7$ forgets to reverse the sign.",
       "marks": 3,

@@ -524,9 +524,7 @@
       "ref": "v28-bytes",
       "type": "numeric",
       "stem_md": "About $300$ photos fit on $1$ GB of memory. About how many photos fit on a card of $64$ GB?",
-      "answer_key": {
-        "value": 19200
-      },
+      "answer_key": { "value": 19200, "units": ["photos"] },
       "solution_md": "$64 \\times 300 = 19\\,200$ photos.",
       "marks": 1,
       "calculator": true,
@@ -536,9 +534,7 @@
       "ref": "v29-bytes",
       "type": "numeric",
       "stem_md": "About $200$ films fit on $1$ TB of memory. About how many films fit on a drive of $6$ TB?",
-      "answer_key": {
-        "value": 1200
-      },
+      "answer_key": { "value": 1200, "units": ["films"] },
       "solution_md": "$6 \\times 200 = 1200$ films.",
       "marks": 1,
       "calculator": true,
@@ -549,7 +545,10 @@
       "type": "numeric",
       "stem_md": "$1$ kilobyte is $2^{10}$ bytes. How many bytes is that?",
       "answer_key": {
-        "value": 1024
+        "value": 1024,
+        "units": ["bytes", "B"],
+        "unit_asked": true,
+        "units_strict": true
       },
       "solution_md": "$2^{10} = 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 = 1024$.",
       "marks": 1,
@@ -740,9 +739,7 @@
       "ref": "x7-bytes-a",
       "type": "numeric",
       "stem_md": "About $250$ songs fit on $1$ GB of memory. About how many songs fit on $16$ GB?",
-      "answer_key": {
-        "value": 4000
-      },
+      "answer_key": { "value": 4000, "units": ["songs"] },
       "solution_md": "$16 \\times 250 = 4000$ songs.",
       "marks": 1,
       "calculator": true,
@@ -752,9 +749,7 @@
       "ref": "x7-bytes-b",
       "type": "numeric",
       "stem_md": "About $400$ photos fit on $1$ GB of memory. About how many photos fit on $8$ GB?",
-      "answer_key": {
-        "value": 3200
-      },
+      "answer_key": { "value": 3200, "units": ["photos"] },
       "solution_md": "$8 \\times 400 = 3200$ photos.",
       "marks": 1,
       "calculator": true,

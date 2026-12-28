@@ -97,12 +97,29 @@ function checkUnitAsked(question: PackQuestion): string[] {
 
 const NUMBER = /^(?:±|\+\/?-|[-−+])?\d{1,15}(?:\.\d{1,15})?$/;
 
-/** True for an answer of numbers only: `7`, `x = 7`, `7 = x`, `21, 14, 49`, `±9`, `x = 9 or x = -9`. */
+/** An inequality sign, typed or in LaTeX; `=<` and `=>` are ways to type `≤` and `≥`. */
+const INEQUALITY_SIGN = /<=|>=|=<|=>|[<>≤≥⩽⩾]|\\[lg]eq?/;
+
+/** True for a solved inequality: `x > -4`, `7 >= x`, `-2 < x <= 4`: one letter, the rest numbers. */
+function isSolvedInequality(item: string): boolean {
+  const parts = item.split(INEQUALITY_SIGN).map((part) => part.trim());
+  const letters = parts.filter((part) => /^[a-z]$/i.test(part));
+  const bounds = parts.filter((part) => NUMBER.test(part.replace(/^\((.+)\)$/, '$1')));
+  return letters.length === 1 && bounds.length > 0 && bounds.length === parts.length - 1;
+}
+
+/**
+ * True for an answer of numbers only: `7`, `x = 7`, `7 = x`, `21, 14, 49`, `±9`, `x = 9 or x = -9`,
+ * or an inequality solved to numbers, `x > -4`.
+ */
 function isNumbers(form: string): boolean {
   return form
     .split(/,|;| and | or /)
-    .map((item) => item.replace(/^\s*[a-z]\s*=|=\s*[a-z]\s*$/i, '').trim())
-    .every((item) => NUMBER.test(item));
+    .every(
+      (item) =>
+        NUMBER.test(item.replace(/^\s*[a-z]\s*=|=\s*[a-z]\s*$/i, '').trim()) ||
+        isSolvedInequality(item),
+    );
 }
 
 /** A pack with typed questions says what it teaches, so that no arithmetic lesson is forgotten. */
@@ -115,7 +132,7 @@ function checkSkillDeclared(pack: LessonPack): string[] {
 
 /**
  * What a lesson's `skill` asks of its keys (docs/adr/0147). In a lesson that teaches the arithmetic
- * a question whose answer is a number, or a list of them, says `number`; in one that teaches a way
+ * a question whose answer is a number, a list of them or a solved inequality says `number`; in one that teaches a way
  * of writing numbers, a numeric key that takes fractions says how it is written.
  */
 function checkSkill(question: PackQuestion, skills: readonly LessonSkill[]): string[] {
