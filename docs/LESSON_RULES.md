@@ -268,7 +268,24 @@ Example, "Surface area of a pyramid", 11 slots of 3: one face; total; which heig
   expression equal to the answer, in any order or spelling. The kid does not have to finish the sum.
 - The exceptions are narrow, and stated in the question's own words: in terms of π, as a fraction, simplify, write the formula. There the answer must also be in that form. Typing the question's own sum back as the answer does not pass.
 - **The keyboard has every key an answer needs**, × and ÷ included. Authors: state the wanted form in the question and set its form field. Never write a question whose answer cannot be typed (the key check tests it).
-  The accepted forms and the field are in the ADR of W99 (branch `w99-answer-forms`; put its number here when it merges).
+  The rule in full: [ADR 0145](adr/0145-answers-judged-by-their-maths.md). Any order, spelling or unfinished sum equal to the answer passes: `r x r x pi` or `r × r × 3.14` for πr², `x = 28 ÷ 4` for 7. A rounding asked for still holds.
+- **The `form` field** of a key says which form the question's words ask for; the content check asks for it. Its values:
+  - `in_terms_of_pi`: any equal expression with π, never a decimal.
+  - `formula`: any equal expression in the letters ("write an expression", "make y the subject").
+  - `simplest`: simplified, as in the key.
+  - `expanded`: multiplied out.
+  - `factorised`: with the bracket.
+  - `power`: index form.
+  - `calculation`: the calculation itself, as in the key.
+  - `fraction`: a fraction or a mixed number, no sum.
+  - `decimal`: a decimal, no sum.
+  - `number`: the final number, no sum.
+  - `ratio`: the ratio, as in the key.
+  - `standard_form`: standard form.
+- **Capital letters in units count**: Mm is a megametre and is not mm; Gb is not GB. ML stays millilitres, and KM, Kg, CM² still pass.
+- **Agreed, code follows (W100). Lessons that teach the arithmetic itself** (operations with integers, decimals and fractions, powers and roots, order of operations, percentages as calculations, rounding, standard-form calculations, solving) require the final number: typing the sum does not pass there. Where arithmetic is only a tool (area, volume, perimeter, averages, substitution), an equal sum passes. Until W100 is merged, only a sum printed in the question is refused.
+- **Agreed, code follows (W101). An equal amount in another unit** of the same kind passes (45 mg for 0.045 g), except where the question names the unit of the answer; a rounding asked for still holds. Until W101 is merged, the other unit is refused.
+- **Open, not decided**: whether "as a fraction" or "as a decimal" refuses the other form on a plain number (128 questions accept both today).
 - One clear right answer, no trick, nothing that gives it away, nothing the lesson did not teach. It must be fair as shown on a phone.
 - Never an "always true, sometimes true or never true" question, anywhere.
 
@@ -386,6 +403,10 @@ Before you merge:
 
 Newest first. Add one line per new rule, with its date.
 
+- 28 Dec 2026: an equal amount in another unit of the same kind passes, except where the question names the unit (agreed; built in W101)
+- 28 Dec 2026: lessons that teach the arithmetic itself require the final number (agreed; built in W100)
+- 28 Dec 2026: capital letters in units count: Mm is not mm, Gb is not GB; ML stays millilitres
+- 28 Dec 2026: the accepted answer forms and the `form` field of a key are ADR 0145
 - 28 Dec 2026: in a picture a radius is drawn from the centre to the curve, never under a base; a sweep of the lessons runs on the latest main
 - 28 Dec 2026: an answer is judged by its value, in every quiz and exam: any expression equal to the answer passes, except where the question asks for a form; the keyboard has every key needed, × and ÷ included
 - 28 Dec 2026: this file is the reference for any agent, holds all rules, and is kept current the same day
