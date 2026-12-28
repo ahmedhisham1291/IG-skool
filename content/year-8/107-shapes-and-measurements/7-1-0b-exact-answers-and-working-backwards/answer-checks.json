@@ -126,5 +126,25 @@
   "b23-circumference-from-area": {
     "right": ["50.1", "50.1 mm"],
     "wrong": ["25.1", "8", "16", "50.3"]
+  },
+  "x7-area-in-pi": {
+    "right": ["196π", "196 pi mm²", "196π mm^2"],
+    "wrong": ["28pi", "14pi", "196", "98pi"]
+  },
+  "x7-radius-from-area-pi": {
+    "right": ["13", "13 cm"],
+    "wrong": ["169", "84.5", "26", "6.5"]
+  },
+  "x7-circumference-in-pi": {
+    "right": ["34π", "34 pi cm", "34π cm"],
+    "wrong": ["289pi", "17pi", "68pi", "106.8"]
+  },
+  "x7-pond-radius": {
+    "right": ["1.95", "1.95 m"],
+    "wrong": ["3.82", "2", "3.46"]
+  },
+  "x7-pool-area-from-circumference": {
+    "right": ["16.05", "16.05 m^2"],
+    "wrong": ["64.18", "633.47", "22.31"]
   }
 }

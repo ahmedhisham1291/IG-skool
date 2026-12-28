@@ -37,7 +37,27 @@
       "solution_md": "$C = \\pi d = \\pi \\times 15 = 15\\pi$ cm. Leave $\\pi$ in the answer. $30\\pi$ is twice too big: $15$ cm is already the diameter.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "circumference", "in terms of pi"]
+      "tags": ["level-1", "circumference", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 7.5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*15"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "b01-circumference-in-pi",
@@ -51,7 +71,27 @@
       "solution_md": "$C = \\pi d = \\pi \\times 32 = 32\\pi$ cm. Leave $\\pi$ in the answer. $64\\pi$ is twice too big: $32$ cm is already the diameter.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "circumference", "in terms of pi"]
+      "tags": ["level-1", "circumference", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 16
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*32"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "b02-circumference-in-pi",
@@ -65,7 +105,27 @@
       "solution_md": "$C = \\pi d = \\pi \\times 7 = 7\\pi$ m. Leave $\\pi$ in the answer. $14\\pi$ is twice too big: $7$ m is already the diameter.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "circumference", "in terms of pi"]
+      "tags": ["level-1", "circumference", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 3.5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*7"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "q04-area-in-pi",
@@ -706,7 +766,26 @@
       "solution_md": "$A = \\pi \\times 11^2 = 121\\pi$ mm$^2$. $22\\pi$ is the circumference, not the area.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "area", "in terms of pi"]
+      "tags": ["level-1", "fluency", "area", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "mm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 11
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "11^2 = 121"
+      }
     },
     {
       "ref": "e06-radius-from-area-pi",
@@ -733,7 +812,26 @@
       "solution_md": "$d = 2 \\times 13 = 26$ cm, and $C = \\pi d = 26\\pi$ cm. $169\\pi$ is the area, $\\pi r^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "circumference", "in terms of pi"]
+      "tags": ["level-1", "fluency", "circumference", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 13
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*13 = 26"
+      }
     },
     {
       "ref": "e09-rug-radius",
@@ -759,6 +857,111 @@
         "units": ["m^2", "m2", "square metres", "square meters", "sq m"]
       },
       "solution_md": "The edge is the circumference. $d = 3.3 \\div \\pi = 1.0504...$ m, so $r = 0.5252...$ m. Keep the full value: $A = \\pi \\times 0.5252...^2 = 0.8666...$ m$^2$, so $0.87$ m$^2$. Rounding $r$ to $0.53$ first gives $0.88$, which is wrong.",
+      "marks": 3,
+      "calculator": true,
+      "tags": ["level-2", "inverse", "area", "circumference", "multi-step", "context"]
+    },
+    {
+      "ref": "x7-area-in-pi",
+      "type": "exact",
+      "stem_md": "A circle has radius $14$ mm. Write its area in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["196pi"],
+        "units": ["mm^2", "mm2"]
+      },
+      "solution_md": "$A = \\pi \\times 14^2 = 196\\pi$ mm$^2$. $28\\pi$ is the circumference, not the area.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "area", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "mm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 14
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "14^2 = 196"
+      }
+    },
+    {
+      "ref": "x7-radius-from-area-pi",
+      "type": "numeric",
+      "stem_md": "A circle has area $169\\pi$ cm$^2$. What is its radius in cm?",
+      "answer_key": {
+        "value": 13,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$\\pi r^2 = 169\\pi$, so $r^2 = 169$ and $r = \\sqrt{169} = 13$ cm. $84.5$ halves instead of taking the square root.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "inverse", "area"]
+    },
+    {
+      "ref": "x7-circumference-in-pi",
+      "type": "exact",
+      "stem_md": "A circle has radius $17$ cm. Write its circumference in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["34pi"],
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$d = 2 \\times 17 = 34$ cm, and $C = \\pi d = 34\\pi$ cm. $289\\pi$ is the area, $\\pi r^2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "circumference", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 17
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*17 = 34"
+      }
+    },
+    {
+      "ref": "x7-pond-radius",
+      "type": "numeric",
+      "stem_md": "A round pond has area $12$ m$^2$. Work out its radius. Give your answer correct to $2$ decimal places. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 1.95,
+        "decimal_places": 2,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "$r^2 = 12 \\div \\pi = 3.8197...$, so $r = \\sqrt{3.8197...} = 1.9544...$ m, which is $1.95$ m. Forgetting the square root gives $3.82$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "inverse", "area", "multi-step", "context"]
+    },
+    {
+      "ref": "x7-pool-area-from-circumference",
+      "type": "numeric",
+      "stem_md": "The edge of a round pool is $14.2$ m long. Work out the area of the pool. Give your answer correct to $2$ decimal places. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 16.05,
+        "decimal_places": 2,
+        "units": ["m^2", "m2", "square metres", "square meters", "sq m"]
+      },
+      "solution_md": "The edge is the circumference. $d = 14.2 \\div \\pi = 4.5200...$ m, so $r = 2.2600...$ m. $A = \\pi \\times 2.2600...^2 = 16.0460...$ m$^2$, so $16.05$ m$^2$.",
       "marks": 3,
       "calculator": true,
       "tags": ["level-2", "inverse", "area", "circumference", "multi-step", "context"]

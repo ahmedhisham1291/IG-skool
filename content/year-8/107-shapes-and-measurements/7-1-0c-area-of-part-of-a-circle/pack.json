@@ -1792,6 +1792,196 @@
       "figure_check": {
         "by_eye": "pi*36/2 = 56.5, pi*64/4 = 50.3"
       }
+    },
+    {
+      "ref": "x7-quarter-in-pi",
+      "type": "exact",
+      "stem_md": "Write the area of the quarter-circle in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["64pi"],
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "Whole circle: $\\pi \\times 16^2 = 256\\pi$. A quarter of it: $256\\pi \\div 4 = 64\\pi$ cm$^2$. $128\\pi$ is a semicircle.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "quarter circle", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "quarter",
+            "radius": 16
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*16^2/4 = 64pi"
+      }
+    },
+    {
+      "ref": "x7-semicircle-perimeter",
+      "type": "numeric",
+      "stem_md": "Work out the perimeter of the semicircle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 66.8,
+        "decimal_places": 1,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "Arc: $\\frac{1}{2} \\times 2\\pi \\times 13 = 13\\pi = 40.840...$ cm. Straight edge: the diameter, $26$ cm. Perimeter $= 40.840... + 26 = 66.840...$, so $66.8$ cm.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "semicircle", "perimeter", "multi-step"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 13
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "circle": 0,
+            "angle": null
+          },
+          {
+            "name": "P",
+            "circle": 0,
+            "angle": 60
+          }
+        ],
+        "lines": [
+          {
+            "from": "O",
+            "to": "P"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "OP"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "perimeter"
+      }
+    },
+    {
+      "ref": "x7-semicircle-area-a",
+      "type": "numeric",
+      "stem_md": "Work out the area of the semicircle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 113.5,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "$r = 17 \\div 2 = 8.5$ cm. $\\frac{1}{2} \\times \\pi \\times 8.5^2 = 113.490...$, so $113.5$ cm$^2$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "semicircle", "area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 8.5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "x7-semicircle-area-b",
+      "type": "numeric",
+      "stem_md": "Work out the area of the semicircle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 207.7,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "$r = 23 \\div 2 = 11.5$ cm. $\\frac{1}{2} \\times \\pi \\times 11.5^2 = 207.737...$, so $207.7$ cm$^2$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "semicircle", "area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 11.5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "x7-quarter-area-formula",
+      "type": "mcq",
+      "stem_md": "A quarter-circle has radius $r$. Which expression gives its area?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{1}{2}\\pi r^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{1}{4}\\pi r^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{4}\\pi r$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\pi r^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The whole circle has area $\\pi r^2$. A quarter of it is $\\frac{1}{4}\\pi r^2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "quarter circle", "algebra"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "quarter",
+            "radius": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "a quarter of pi r^2"
+      }
     }
   ],
   "quiz": {
