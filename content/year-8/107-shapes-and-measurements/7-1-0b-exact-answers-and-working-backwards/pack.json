@@ -4,22 +4,22 @@
   "lesson": {
     "title": "Exact answers and working backwards",
     "summary": "Give a circle answer in terms of π, or find the radius from the area.",
-    "notes_md": "## Remember\n\n\"In terms of $\\pi$\" means **keep $\\pi$** as a letter, such as ${81\\pi\\text{ cm}^2}$. To work backwards, undo the formula.\n\n## Key points\n\n- ${C = \\pi d}$ with ${d = 15}$: ${15\\pi\\text{ cm}}$.\n- ${A = \\pi r^2}$ with ${r = 9}$: ${81\\pi\\text{ cm}^2}$.\n- Radius from a circumference: ${r = C \\div (2\\pi)}$.\n- Radius from an area: ${r = \\sqrt{A \\div \\pi}}$.\n- Use the $\\pi$ key and round only at the end.\n\n## Example\n\n${C = 45\\text{ cm}}$: ${r = 45 \\div (2 \\times \\pi) = 7.16\\ldots}$\n\nSo ${r = 7.2\\text{ cm}}$ (1 d.p.).\n\n## Watch out\n\n${\\pi \\times 9^2 = 81\\pi}$, not ${18\\pi}$: square the radius, do not double it.\n",
+    "notes_md": "## Remember\n\n\"In terms of $\\pi$\" means **leave $\\pi$** in the answer, such as ${100\\pi\\text{ cm}^2}$. To work backwards, undo the formula.\n\n## Key points\n\n- ${C = \\pi d}$ with ${d = 20}$: ${20\\pi\\text{ cm}}$.\n- ${A = \\pi r^2}$ with ${r = 10}$: ${100\\pi\\text{ cm}^2}$.\n- Radius from an area: ${r = \\sqrt{A \\div \\pi}}$.\n- From a circumference: ${d = C \\div \\pi}$, then ${r = d \\div 2}$.\n- Keep all the digits. Round only at the end.\n\n## Example\n\n${A = 48\\text{ m}^2}$: ${r^2 = 48 \\div \\pi = 15.278...}$\n\n${r = \\sqrt{15.278...} = 3.908...}$, so ${r = 3.9\\text{ m}}$ (1 d.p.).\n\n## Watch out\n\n${48 \\div \\pi = 15.3}$ is $r^2$, not $r$. Take the square root.\n",
     "mistakes": [
       {
-        "wrong_md": "Radius $9$: ${A = 18\\pi\\text{ cm}^2}$.",
+        "wrong_md": "Radius $10$: ${A = 20\\pi\\text{ cm}^2}$.",
         "why_md": "The radius was doubled, not squared.",
-        "right_md": "${\\pi \\times 9^2 = 81\\pi\\text{ cm}^2}$"
+        "right_md": "${\\pi \\times 10^2 = 100\\pi\\text{ cm}^2}$"
       },
       {
-        "wrong_md": "Diameter $15$: ${C = 2\\pi \\times 15 = 30\\pi}$.",
-        "why_md": "${2\\pi}$ goes with the radius, not the diameter.",
-        "right_md": "${C = 15\\pi\\text{ cm}}$"
+        "wrong_md": "${A = 48}$: ${r = 48 \\div \\pi = 15.3\\text{ m}}$.",
+        "why_md": "${48 \\div \\pi}$ is $r^2$. The square root is missing.",
+        "right_md": "${r = \\sqrt{48 \\div \\pi} = 3.9\\text{ m}}$"
       },
       {
-        "wrong_md": "${C = 45}$: ${r = 45 \\div \\pi = 14.3\\text{ cm}}$.",
+        "wrong_md": "${C = 25}$: ${r = 25 \\div \\pi = 8.0\\text{ m}}$.",
         "why_md": "${C \\div \\pi}$ gives the diameter.",
-        "right_md": "${r = 45 \\div (2\\pi) = 7.2\\text{ cm}}$"
+        "right_md": "${d = 25 \\div \\pi}$, then ${r = d \\div 2 = 4.0\\text{ m}}$"
       }
     ]
   },
@@ -32,77 +32,399 @@
         "accepted": ["15pi"],
         "units": ["cm", "centimetres", "centimeters"]
       },
-      "solution_md": "$C = \\pi d = \\pi \\times 15 = 15\\pi$ cm. Using $2\\pi d$ gives $30\\pi$, which is twice too big: $2\\pi$ goes with the radius, not the diameter.",
+      "solution_md": "$C = \\pi d = \\pi \\times 15 = 15\\pi$ cm. Leave $\\pi$ in the answer. $30\\pi$ is twice too big: $15$ cm is already the diameter.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "circumference", "in terms of pi"]
+      "tags": ["level-1", "circumference", "in terms of pi"]
+    },
+    {
+      "ref": "b01-circumference-in-pi",
+      "type": "exact",
+      "stem_md": "A circle has diameter $32$ cm. Write its circumference in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["32pi"],
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$C = \\pi d = \\pi \\times 32 = 32\\pi$ cm. Leave $\\pi$ in the answer. $64\\pi$ is twice too big: $32$ cm is already the diameter.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "circumference", "in terms of pi"]
+    },
+    {
+      "ref": "b02-circumference-in-pi",
+      "type": "exact",
+      "stem_md": "A circle has diameter $7$ m. Write its circumference in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["7pi"],
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "$C = \\pi d = \\pi \\times 7 = 7\\pi$ m. Leave $\\pi$ in the answer. $14\\pi$ is twice too big: $7$ m is already the diameter.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "circumference", "in terms of pi"]
     },
     {
       "ref": "q04-area-in-pi",
       "type": "exact",
-      "stem_md": "A circle has radius $9$ cm. Write its area in terms of $\\pi$.",
+      "stem_md": "Write the area of the circle in terms of $\\pi$.",
       "answer_key": {
-        "accepted": ["81pi"],
+        "accepted": ["196pi"],
         "units": ["cm^2", "cm2", "square cm", "sq cm"]
       },
-      "solution_md": "$A = \\pi r^2 = \\pi \\times 9^2 = 81\\pi$ cm$^2$. $18\\pi$ is $\\pi \\times 9 \\times 2$: the radius was doubled, not squared.",
+      "solution_md": "$A = \\pi r^2 = \\pi \\times 14^2 = 196\\pi$ cm$^2$. Square the radius, do not double it: $14^2 = 14 \\times 14 = 196$, not $28$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "area", "in terms of pi"]
-    },
-    {
-      "ref": "q10-radius-from-circumference",
-      "type": "numeric",
-      "stem_md": "A circle has circumference $45$ cm. Work out its radius. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
-      "answer_key": {
-        "value": 7.2,
-        "decimal_places": 1,
-        "units": ["cm", "centimetres", "centimeters"]
+      "tags": ["level-1", "area", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 14
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
       },
-      "solution_md": "$C = 2\\pi r$, so $r = C \\div 2\\pi = 45 \\div (2 \\times \\pi) = 7.161...$ cm, so $7.2$ cm. Dividing by $\\pi$ only gives the diameter, $14.3$ cm.",
-      "marks": 2,
-      "calculator": true,
-      "tags": ["level-2", "inverse", "circumference", "multi-step"]
-    },
-    {
-      "ref": "q13-area-diameter-in-pi",
-      "type": "exact",
-      "stem_md": "A circle has diameter $16$ m. Write its area in terms of $\\pi$.",
-      "answer_key": {
-        "accepted": ["64pi"],
-        "units": ["m^2", "m2", "square metres", "square meters", "sq m"]
-      },
-      "solution_md": "$r = 16 \\div 2 = 8$ m. $A = \\pi \\times 8^2 = 64\\pi$ m$^2$. $256\\pi$ uses the diameter as the radius.",
-      "marks": 1,
-      "calculator": false,
-      "tags": ["level-1", "fluency", "area", "diameter", "in terms of pi"]
+      "figure_check": {
+        "by_eye": "pi*14^2 = 196pi"
+      }
     },
     {
       "ref": "s01-area-quarter-units",
       "type": "exact",
-      "stem_md": "A circle has radius $2.5$ m. Write its area in terms of $\\pi$.",
+      "stem_md": "Write the area of the circle in terms of $\\pi$.",
       "answer_key": {
         "accepted": ["6.25pi", "25/4 pi", "25pi/4"],
         "units": ["m^2", "m2", "square metres", "square meters", "sq m"]
       },
-      "solution_md": "$A = \\pi \\times 2.5^2 = 6.25\\pi$ m$^2$. $2.5^2 = 6.25$, not $5$: squaring is not doubling.",
+      "solution_md": "$A = \\pi r^2 = \\pi \\times 2.5^2 = 6.25\\pi$ m$^2$. Square the radius, do not double it: $2.5^2 = 2.5 \\times 2.5 = 6.25$, not $5$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "area", "in terms of pi"]
+      "tags": ["level-1", "area", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 2.5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*2.5^2 = 6.25pi"
+      }
     },
     {
-      "ref": "s03-radius-from-circumference",
-      "type": "numeric",
-      "stem_md": "A circle has circumference $100$ cm. Work out its radius. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "ref": "b03-area-in-pi",
+      "type": "exact",
+      "stem_md": "Write the area of the circle in terms of $\\pi$.",
       "answer_key": {
-        "value": 15.9,
+        "accepted": ["900pi"],
+        "units": ["mm^2", "mm2", "square mm", "sq mm"]
+      },
+      "solution_md": "$A = \\pi r^2 = \\pi \\times 30^2 = 900\\pi$ mm$^2$. Square the radius, do not double it: $30^2 = 30 \\times 30 = 900$, not $60$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "area", "in terms of pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "mm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 30
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*30^2 = 900pi"
+      }
+    },
+    {
+      "ref": "q13-area-diameter-in-pi",
+      "type": "exact",
+      "stem_md": "Write the area of the circle in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["64pi"],
+        "units": ["m^2", "m2", "square metres", "square meters", "sq m"]
+      },
+      "solution_md": "The picture shows the diameter. $r = 16 \\div 2 = 8$ m, so $A = \\pi \\times 8^2 = 64\\pi$ m$^2$. $256\\pi$ uses the diameter as the radius.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "area", "in terms of pi", "diameter"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 8
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "r = 16/2 = 8, pi*8^2 = 64pi"
+      }
+    },
+    {
+      "ref": "b04-area-diameter-in-pi",
+      "type": "exact",
+      "stem_md": "Write the area of the circle in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["289pi"],
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "The picture shows the diameter. $r = 34 \\div 2 = 17$ cm, so $A = \\pi \\times 17^2 = 289\\pi$ cm$^2$. $1156\\pi$ uses the diameter as the radius.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "area", "in terms of pi", "diameter"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 17
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "r = 34/2 = 17, pi*17^2 = 289pi"
+      }
+    },
+    {
+      "ref": "b05-area-diameter-in-pi",
+      "type": "exact",
+      "stem_md": "Write the area of the circle in terms of $\\pi$.",
+      "answer_key": {
+        "accepted": ["36pi"],
+        "units": ["m^2", "m2", "square metres", "square meters", "sq m"]
+      },
+      "solution_md": "The picture shows the diameter. $r = 12 \\div 2 = 6$ m, so $A = \\pi \\times 6^2 = 36\\pi$ m$^2$. $144\\pi$ uses the diameter as the radius.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "area", "in terms of pi", "diameter"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 6
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "r = 12/2 = 6, pi*6^2 = 36pi"
+      }
+    },
+    {
+      "ref": "b06-exact-or-rounded",
+      "type": "mcq",
+      "stem_md": "Two students work out the same circumference. Omar writes $40\\pi$ cm. Layla writes $125.7$ cm. Which sentence is true?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Omar's answer is exact. Layla's answer is rounded."
+        },
+        {
+          "id": "b",
+          "text_md": "Omar's answer is wrong, because $\\pi$ is not a number."
+        },
+        {
+          "id": "c",
+          "text_md": "Layla's answer is exact. Omar's answer is rounded."
+        },
+        {
+          "id": "d",
+          "text_md": "Omar has to work out $40 \\times \\pi$ to finish."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$40\\pi$ means $40 \\times \\pi$, and nothing is rounded. The calculator shows $125.663...$, so $125.7$ is **rounded** to $1$ decimal place.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "in terms of pi", "exact answers"]
+    },
+    {
+      "ref": "b07-in-terms-means",
+      "type": "mcq",
+      "stem_md": "A question says: \"Give your answer in terms of $\\pi$.\" What do you do?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Use $3.14$ for $\\pi$."
+        },
+        {
+          "id": "b",
+          "text_md": "Use the $\\pi$ key, then round to $1$ decimal place."
+        },
+        {
+          "id": "c",
+          "text_md": "Divide the answer by $\\pi$."
+        },
+        {
+          "id": "d",
+          "text_md": "Leave $\\pi$ in the answer."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "\"In terms of $\\pi$\" means you **leave $\\pi$ in the answer**, for example $12\\pi$ cm. You do not work it out or round it.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "in terms of pi", "exact answers"]
+    },
+    {
+      "ref": "b08-why-in-terms",
+      "type": "mcq",
+      "stem_md": "Why is it useful to write an area as $64\\pi$ cm$^2$?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It shows at once how big the area is."
+        },
+        {
+          "id": "b",
+          "text_md": "It is exact, because nothing is rounded."
+        },
+        {
+          "id": "c",
+          "text_md": "The area does not need units."
+        },
+        {
+          "id": "d",
+          "text_md": "$64\\pi$ is smaller than $64$."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$64\\pi$ is **exact**: nothing is rounded. To see how big it is, use the calculator: $64 \\times \\pi = 201.06...$, so about $201$ cm$^2$. It still needs its units.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "in terms of pi", "exact answers"]
+    },
+    {
+      "ref": "b09-radius-from-area-pi",
+      "type": "numeric",
+      "stem_md": "A circle has area $64\\pi$ cm$^2$. Work out its radius, in cm.",
+      "answer_key": {
+        "value": 8,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$\\pi r^2 = 64\\pi$. Divide by $\\pi$: $r^2 = 64$. Then $r = \\sqrt{64} = 8$ cm. $64$ is $r^2$, not $r$. Halving does not undo a square.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "inverse", "area"]
+    },
+    {
+      "ref": "b10-radius-from-area-pi",
+      "type": "numeric",
+      "stem_md": "A circle has area $144\\pi$ m$^2$. Work out its radius, in m.",
+      "answer_key": {
+        "value": 12,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "$\\pi r^2 = 144\\pi$. Divide by $\\pi$: $r^2 = 144$. Then $r = \\sqrt{144} = 12$ m. $144$ is $r^2$, not $r$. Halving does not undo a square.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "inverse", "area"]
+    },
+    {
+      "ref": "b11-radius-from-area-pi",
+      "type": "numeric",
+      "stem_md": "A circle has area $225\\pi$ mm$^2$. Work out its radius, in mm.",
+      "answer_key": {
+        "value": 15,
+        "units": ["mm", "millimetres", "millimeters"]
+      },
+      "solution_md": "$\\pi r^2 = 225\\pi$. Divide by $\\pi$: $r^2 = 225$. Then $r = \\sqrt{225} = 15$ mm. $225$ is $r^2$, not $r$. Halving does not undo a square.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "inverse", "area"]
+    },
+    {
+      "ref": "b12-radius-from-area",
+      "type": "numeric",
+      "stem_md": "A circle has area $90$ cm$^2$. Work out its radius. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 5.4,
         "decimal_places": 1,
         "units": ["cm", "centimetres", "centimeters"]
       },
-      "solution_md": "$r = C \\div 2\\pi = 100 \\div (2 \\times \\pi) = 15.915...$, so $15.9$ cm. $31.8$ is the diameter, $100 \\div \\pi$.",
+      "solution_md": "$r^2 = 90 \\div \\pi = 28.647...$, so $r = \\sqrt{28.647...} = 5.352...$ cm, which is $5.4$ cm. Without the square root you get $28.6$, which is $r^2$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "inverse", "circumference"]
+      "tags": ["level-2", "inverse", "area"]
+    },
+    {
+      "ref": "b13-radius-from-area",
+      "type": "numeric",
+      "stem_md": "A circle has area $20$ m$^2$. Work out its radius. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 2.5,
+        "decimal_places": 1,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "$r^2 = 20 \\div \\pi = 6.366...$, so $r = \\sqrt{6.366...} = 2.523...$ m, which is $2.5$ m. Without the square root you get $6.4$, which is $r^2$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "inverse", "area"]
+    },
+    {
+      "ref": "b14-radius-from-area",
+      "type": "numeric",
+      "stem_md": "A circle has area $150$ mm$^2$. Work out its radius. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 6.9,
+        "decimal_places": 1,
+        "units": ["mm", "millimetres", "millimeters"]
+      },
+      "solution_md": "$r^2 = 150 \\div \\pi = 47.746...$, so $r = \\sqrt{47.746...} = 6.909...$ mm, which is $6.9$ mm. Without the square root you get $47.7$, which is $r^2$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "inverse", "area"]
     },
     {
       "ref": "s05-diameter-from-area",
@@ -113,10 +435,254 @@
         "decimal_places": 1,
         "units": ["cm", "centimetres", "centimeters"]
       },
-      "solution_md": "$r^2 = 300 \\div \\pi = 95.49...$, so $r = 9.772...$ cm. The diameter is $2r = 19.544...$, so $19.5$ cm. $9.8$ is the radius.",
+      "solution_md": "$r^2 = 300 \\div \\pi = 95.492...$, so $r = 9.772...$ cm. The diameter is $2 \\times r = 19.544...$, so $19.5$ cm. $9.8$ is the radius.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "inverse", "area", "multi-step"]
+      "tags": ["level-2", "inverse", "area"]
+    },
+    {
+      "ref": "b15-diameter-from-area",
+      "type": "numeric",
+      "stem_md": "A circle has area $500$ cm$^2$. Work out its diameter. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 25.2,
+        "decimal_places": 1,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$r^2 = 500 \\div \\pi = 159.154...$, so $r = 12.615...$ cm. The diameter is $2 \\times r = 25.231...$, so $25.2$ cm. $12.6$ is the radius.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "inverse", "area"]
+    },
+    {
+      "ref": "b16-diameter-from-area",
+      "type": "numeric",
+      "stem_md": "A circle has area $40$ m$^2$. Work out its diameter. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 7.1,
+        "decimal_places": 1,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "$r^2 = 40 \\div \\pi = 12.732...$, so $r = 3.568...$ m. The diameter is $2 \\times r = 7.136...$, so $7.1$ m. $3.6$ is the radius.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "inverse", "area"]
+    },
+    {
+      "ref": "q10-radius-from-circumference",
+      "type": "numeric",
+      "stem_md": "A circle has circumference $45$ cm. Work out its radius. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 7.2,
+        "decimal_places": 1,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$C = \\pi d$, so $d = 45 \\div \\pi = 14.323...$ cm. Then $r = d \\div 2 = 7.161...$, so $7.2$ cm. $14.3$ cm is the diameter.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "inverse", "circumference"]
+    },
+    {
+      "ref": "s03-radius-from-circumference",
+      "type": "numeric",
+      "stem_md": "A circle has circumference $100$ cm. Work out its radius. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 15.9,
+        "decimal_places": 1,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$C = \\pi d$, so $d = 100 \\div \\pi = 31.830...$ cm. Then $r = d \\div 2 = 15.915...$, so $15.9$ cm. $31.8$ cm is the diameter.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "inverse", "circumference"]
+    },
+    {
+      "ref": "b17-radius-from-circumference",
+      "type": "numeric",
+      "stem_md": "A circle has circumference $62$ m. Work out its radius. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 9.9,
+        "decimal_places": 1,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "$C = \\pi d$, so $d = 62 \\div \\pi = 19.735...$ m. Then $r = d \\div 2 = 9.867...$, so $9.9$ m. $19.7$ m is the diameter.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-2", "inverse", "circumference"]
+    },
+    {
+      "ref": "b18-area-from-circumference",
+      "type": "numeric",
+      "stem_md": "The edge of a round plate is $30$ cm long. Work out the area inside it. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 71.6,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "$30$ cm is the circumference. $d = 30 \\div \\pi = 9.549...$ and $r = 4.774...$ cm. Keep all the digits: $A = \\pi r^2 = 71.619...$, so $71.6$ cm$^2$. With the diameter in place of the radius you get $286.5$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-3", "inverse", "area", "circumference"]
+    },
+    {
+      "ref": "b19-area-from-circumference",
+      "type": "numeric",
+      "stem_md": "The fence round a round garden is $12$ m long. Work out the area inside it. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 11.5,
+        "decimal_places": 1,
+        "units": ["m^2", "m2", "square metres", "square meters", "sq m"]
+      },
+      "solution_md": "$12$ m is the circumference. $d = 12 \\div \\pi = 3.819...$ and $r = 1.909...$ m. Keep all the digits: $A = \\pi r^2 = 11.459...$, so $11.5$ m$^2$. With the diameter in place of the radius you get $45.8$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-3", "inverse", "area", "circumference"]
+    },
+    {
+      "ref": "b20-area-from-circumference",
+      "type": "numeric",
+      "stem_md": "The edge of a round tray is $50$ cm long. Work out the area inside it. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 198.9,
+        "decimal_places": 1,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "solution_md": "$50$ cm is the circumference. $d = 50 \\div \\pi = 15.915...$ and $r = 7.957...$ cm. Keep all the digits: $A = \\pi r^2 = 198.943...$, so $198.9$ cm$^2$. With the diameter in place of the radius you get $795.8$.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-3", "inverse", "area", "circumference"]
+    },
+    {
+      "ref": "b21-circumference-from-area",
+      "type": "numeric",
+      "stem_md": "A round biscuit has an area of $80$ cm$^2$. Work out its circumference. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 31.7,
+        "decimal_places": 1,
+        "units": ["cm", "centimetres", "centimeters"]
+      },
+      "solution_md": "$r = \\sqrt{80 \\div \\pi} = 5.046...$ cm. $d = 2 \\times r = 10.092...$ cm. $C = \\pi d = 31.706...$, so $31.7$ cm. Rounding $r$ to $5$ first gives $31.4$, which is wrong: round only at the end.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-3", "inverse", "area", "circumference"]
+    },
+    {
+      "ref": "b22-circumference-from-area",
+      "type": "numeric",
+      "stem_md": "A round flower bed has an area of $24$ m$^2$. Work out its circumference. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 17.4,
+        "decimal_places": 1,
+        "units": ["m", "metres", "meters"]
+      },
+      "solution_md": "$r = \\sqrt{24 \\div \\pi} = 2.763...$ m. $d = 2 \\times r = 5.527...$ m. $C = \\pi d = 17.366...$, so $17.4$ m. Rounding $r$ to $2.8$ first gives $17.6$, which is wrong: round only at the end.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-3", "inverse", "area", "circumference"]
+    },
+    {
+      "ref": "b23-circumference-from-area",
+      "type": "numeric",
+      "stem_md": "A round button has an area of $200$ mm$^2$. Work out its circumference. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "answer_key": {
+        "value": 50.1,
+        "decimal_places": 1,
+        "units": ["mm", "millimetres", "millimeters"]
+      },
+      "solution_md": "$r = \\sqrt{200 \\div \\pi} = 7.978...$ mm. $d = 2 \\times r = 15.957...$ mm. $C = \\pi d = 50.132...$, so $50.1$ mm. Rounding $r$ to $8$ first gives $50.3$, which is wrong: round only at the end.",
+      "marks": 2,
+      "calculator": true,
+      "tags": ["level-3", "inverse", "area", "circumference"]
+    },
+    {
+      "ref": "b24-mistake-root",
+      "type": "mcq",
+      "stem_md": "The area of a circle is $70$ cm$^2$. Mariam writes: $70 \\div \\pi = 22.281...$, so $r = 22.3$ cm. What went wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The number was halved. It needs a square root."
+        },
+        {
+          "id": "b",
+          "text_md": "The square root is missing."
+        },
+        {
+          "id": "c",
+          "text_md": "The area was not divided by $\\pi$ first."
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing: the answer is right."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "$r^2 = 70 \\div \\pi = 22.281...$, and then $r = \\sqrt{22.281...} = 4.720...$, so $r = 4.7$ cm. The square root is missing.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "inverse"]
+    },
+    {
+      "ref": "b25-mistake-half",
+      "type": "mcq",
+      "stem_md": "The area of a circle is $28$ m$^2$. Tarek writes: $28 \\div \\pi = 8.912...$, then $8.912... \\div 2$, so $r = 4.5$ m. What went wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The number was halved. It needs a square root."
+        },
+        {
+          "id": "b",
+          "text_md": "The area was not divided by $\\pi$ first."
+        },
+        {
+          "id": "c",
+          "text_md": "The square root is missing."
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing: the answer is right."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$r^2 = 28 \\div \\pi = 8.912...$, and then $r = \\sqrt{8.912...} = 2.985...$, so $r = 3.0$ m. The number was halved. It needs a square root.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "inverse"]
+    },
+    {
+      "ref": "b26-mistake-pi",
+      "type": "mcq",
+      "stem_md": "The area of a circle is $110$ cm$^2$. Salma writes: $\\sqrt{110} = 10.488...$, so $r = 10.5$ cm. What went wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The square root is missing."
+        },
+        {
+          "id": "b",
+          "text_md": "The number was halved. It needs a square root."
+        },
+        {
+          "id": "c",
+          "text_md": "The area was not divided by $\\pi$ first."
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing: the answer is right."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$r^2 = 110 \\div \\pi = 35.014...$, and then $r = \\sqrt{35.014...} = 5.917...$, so $r = 5.9$ cm. The area was not divided by $\\pi$ first.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "inverse"]
     },
     {
       "ref": "e02-area-mm-in-pi",
@@ -152,7 +718,7 @@
         "accepted": ["26pi"],
         "units": ["cm", "centimetres", "centimeters"]
       },
-      "solution_md": "$C = 2\\pi r = 2 \\times \\pi \\times 13 = 26\\pi$ cm. $169\\pi$ is the area, $\\pi r^2$.",
+      "solution_md": "$d = 2 \\times 13 = 26$ cm, and $C = \\pi d = 26\\pi$ cm. $169\\pi$ is the area, $\\pi r^2$.",
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "circumference", "in terms of pi"]
@@ -180,7 +746,7 @@
         "decimal_places": 2,
         "units": ["m^2", "m2", "square metres", "square meters", "sq m"]
       },
-      "solution_md": "The edge is the circumference. $r = 3.3 \\div (2\\pi) = 0.5252...$ m. Keep the full value: $A = \\pi \\times 0.5252...^2 = 0.8666...$ m$^2$, so $0.87$ m$^2$. Rounding $r$ to $0.53$ first gives $0.88$, which is wrong.",
+      "solution_md": "The edge is the circumference. $d = 3.3 \\div \\pi = 1.0504...$ m, so $r = 0.5252...$ m. Keep the full value: $A = \\pi \\times 0.5252...^2 = 0.8666...$ m$^2$, so $0.87$ m$^2$. Rounding $r$ to $0.53$ first gives $0.88$, which is wrong.",
       "marks": 3,
       "calculator": true,
       "tags": ["level-2", "inverse", "area", "circumference", "multi-step", "context"]
@@ -190,25 +756,136 @@
     "title": "Exact answers and working backwards: quiz",
     "questions": [
       {
-        "ref": "q02-circumference-in-pi"
+        "ref": "q02-circumference-in-pi",
+        "slot": 1
       },
       {
-        "ref": "q04-area-in-pi"
+        "ref": "b01-circumference-in-pi",
+        "slot": 1
       },
       {
-        "ref": "q10-radius-from-circumference"
+        "ref": "b02-circumference-in-pi",
+        "slot": 1
       },
       {
-        "ref": "q13-area-diameter-in-pi"
+        "ref": "q04-area-in-pi",
+        "slot": 2
       },
       {
-        "ref": "s01-area-quarter-units"
+        "ref": "s01-area-quarter-units",
+        "slot": 2
       },
       {
-        "ref": "s03-radius-from-circumference"
+        "ref": "b03-area-in-pi",
+        "slot": 2
       },
       {
-        "ref": "s05-diameter-from-area"
+        "ref": "q13-area-diameter-in-pi",
+        "slot": 3
+      },
+      {
+        "ref": "b04-area-diameter-in-pi",
+        "slot": 3
+      },
+      {
+        "ref": "b05-area-diameter-in-pi",
+        "slot": 3
+      },
+      {
+        "ref": "b06-exact-or-rounded",
+        "slot": 4
+      },
+      {
+        "ref": "b07-in-terms-means",
+        "slot": 4
+      },
+      {
+        "ref": "b08-why-in-terms",
+        "slot": 4
+      },
+      {
+        "ref": "b09-radius-from-area-pi",
+        "slot": 5
+      },
+      {
+        "ref": "b10-radius-from-area-pi",
+        "slot": 5
+      },
+      {
+        "ref": "b11-radius-from-area-pi",
+        "slot": 5
+      },
+      {
+        "ref": "b12-radius-from-area",
+        "slot": 6
+      },
+      {
+        "ref": "b13-radius-from-area",
+        "slot": 6
+      },
+      {
+        "ref": "b14-radius-from-area",
+        "slot": 6
+      },
+      {
+        "ref": "s05-diameter-from-area",
+        "slot": 7
+      },
+      {
+        "ref": "b15-diameter-from-area",
+        "slot": 7
+      },
+      {
+        "ref": "b16-diameter-from-area",
+        "slot": 7
+      },
+      {
+        "ref": "q10-radius-from-circumference",
+        "slot": 8
+      },
+      {
+        "ref": "s03-radius-from-circumference",
+        "slot": 8
+      },
+      {
+        "ref": "b17-radius-from-circumference",
+        "slot": 8
+      },
+      {
+        "ref": "b18-area-from-circumference",
+        "slot": 9
+      },
+      {
+        "ref": "b19-area-from-circumference",
+        "slot": 9
+      },
+      {
+        "ref": "b20-area-from-circumference",
+        "slot": 9
+      },
+      {
+        "ref": "b21-circumference-from-area",
+        "slot": 10
+      },
+      {
+        "ref": "b22-circumference-from-area",
+        "slot": 10
+      },
+      {
+        "ref": "b23-circumference-from-area",
+        "slot": 10
+      },
+      {
+        "ref": "b24-mistake-root",
+        "slot": 11
+      },
+      {
+        "ref": "b25-mistake-half",
+        "slot": 11
+      },
+      {
+        "ref": "b26-mistake-pi",
+        "slot": 11
       }
     ]
   }
