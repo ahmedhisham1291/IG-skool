@@ -62,6 +62,7 @@ Deno.test(
         {
           question_id: LEARN.qNum,
           position: 1,
+          slot: null,
           marks: 2,
           type: 'numeric',
           stem_md,
