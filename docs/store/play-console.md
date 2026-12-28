@@ -95,7 +95,7 @@ Tick these types; for each: Collected yes, Shared no, Ephemeral no, and the "Req
 
 | Google data type | What it is in IG-Skool | Required or optional | Purposes |
 | --- | --- | --- | --- |
-| Personal info, Name | Parent's name; child's first name | Required | App functionality, Account management |
+| Personal info, Name | Child's first name; a parent's name only if an admin enters it in an invitation, or Apple or Google share it (parents are not asked for one) | Required | App functionality, Account management |
 | Personal info, Email address | Parent's email (children have none) | Required | App functionality, Account management, Developer communications (the weekly report, which parents can turn off) |
 | Personal info, User IDs | Account id; child's username | Required | App functionality, Account management |
 | Personal info, Other info | The child's school year; the guardian consent record | Required | App functionality, Account management |
@@ -103,7 +103,7 @@ Tick these types; for each: Collected yes, Shared no, Ephemeral no, and the "Req
 | App activity, Other user-generated content | Quiz and exam answers; files and links our staff add | Required | App functionality |
 | App info and performance, Crash logs | Error reports from adult sessions (Sentry, when switched on: event name, code, app version, role); a failed app update's id and launch error (Expo updates) | Required | App functionality, Analytics |
 | App info and performance, Diagnostics | Same Sentry events (event name and code) | Required | App functionality |
-| Device or other IDs | A hash of the random installation id of a child's or a parent's phone (one phone per child, one signed-in session per parent); the push token; the random installation id that Expo's update service receives (`EAS-Client-ID`) | Required | App functionality, Fraud prevention, security and compliance, Analytics |
+| Device or other IDs | A hash of the random installation id of a child's or a parent's phone (one phone per child, one signed-in session per parent); the push token; the random installation ids that Expo's push service and update service (`EAS-Client-ID`) receive | Required | App functionality, Fraud prevention, security and compliance, Analytics |
 
 Not collected: location (approximate or precise; IP addresses are used only for security limits and delivery, never to work out where someone is), phone number, address, financial info, health and fitness, messages, photos and videos, audio, files and docs, calendar, contacts, web browsing, installed apps, in-app search history, advertising id.
 

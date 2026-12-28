@@ -20,7 +20,7 @@ a first name and a school year**; everything else about a kid is learning data t
 | Sessions that passed the second step: session id, method, time | `public.verified_sessions` (W28) | `strong_session()` for adults | Deleted by sign-out everywhere, `revoke_sessions()`, a lock, an admin reset, the account's deletion, and daily once the Auth session is gone | Functions and `strong_session()` only |
 | Sessions: IP address, user agent, times | `auth.sessions`, `auth.refresh_tokens` | Staying signed in, signing out other devices | Until sign-out, revocation or deletion | Auth; `revoke_sessions()` deletes them |
 | Auth's own audit trail: email, IP, action | `auth.audit_log_entries` | Supabase Auth security log | 90 days (daily `prune_old_rows()`); removed at once for a deleted kid or family (`purge_auth_audit()`) | Database owner only |
-| Role, display name (adults: full name; kids: first name), username, parent link, deactivation | `public.profiles` | Who is who, family links | Until deleted | Self; parent of a kid; teacher of a kid in a class; admin |
+| Role, display name (staff: full name; parents: only one an admin entered in the invitation or Apple or Google shared; kids: first name), username, parent link, deactivation | `public.profiles` | Who is who, family links | Until deleted | Self; parent of a kid; teacher of a kid in a class; admin |
 | Guardian consent: parent, kid, text version, time, and whether the parent accepted it or which administrator recorded it (adr 0130) | `public.consents` | Proof that a parent accepted before a kid account existed | Deleted with the parent; with the kid the link is cleared and the record kept for the parent | The parent; admin |
 | Kid's registered device: SHA-256 of the app's random install id, session id | `public.kid_sessions` | One signed-in device per kid | Until the kid is deleted | The kid, the parent, admin (the hash is useless to them) |
 | Parent's one session: session id, app or web, SHA-256 of the app's random install id and of the browser's random id | `public.parent_sessions` | One live session per parent, and the notice of a new device (docs/adr/0132) | Until the account is deleted | The functions only |
@@ -95,12 +95,12 @@ longer with point-in-time recovery). The privacy policy must say so.
 | Supabase (database, Auth, Storage, functions) | Everything above | Hosting | Region, DPA |
 | Twilio Verify | Adult WhatsApp numbers, the codes | Sending second-step codes | Data retention settings, DPA |
 | Resend | Adult emails, weekly report text (kids' first names and grades) | Email | Retention of sent messages, DPA |
-| Expo push service, Apple, Google | Push tokens, notification titles and bodies | Push | Keep bodies free of anything more than a first name |
+| Expo push service, Apple, Google | Push tokens, notification titles and bodies; Expo also a random installation id of `expo-notifications` when a phone registers | Push | Keep bodies free of anything more than a first name |
 | Mux | Videos (no personal data); viewers' IP addresses through playback | Video | Mux Data is not used; no viewer ids are sent |
 | Cloudflare Turnstile | Browser and device signals of people signing in | Bot protection | DPA |
 | Sentry (W21, when `SENTRY_DSN` is set) | Error events; from the phone only while an adult is signed in (W174, adr 0105) | Monitoring | Scrub user data; no replays; DPA before production |
 | Expo Observe (EAS; **off since W174**, only in a build made with `APP_OBSERVE=on`, and then only while an adult is signed in since #298, `apps/mobile/src/lib/observe.ts`, adr 0105) | Native crash reports, start-up and screen times, an installation id; no network traces, routes or ids of ours | Crash and performance monitoring | DPA (Expo); privacy answers in docs/store/app-store-checklist.md, section 4 |
-| EAS Update and EAS Build (Expo) | The app's code; the phone's request for updates (IP address, a random installation id `EAS-Client-ID`, app and runtime version, a failed update's id) | Building the app and sending app updates | DPA (Expo) |
+| EAS Update and EAS Build (Expo) | The app's code; the phone's request for updates (IP address, a random installation id `EAS-Client-ID`, app and runtime version, a failed update's id and launch error) | Building the app and sending app updates | DPA (Expo) |
 | Vercel (hosts the web panel) | Requests to the panel: IP address, staff sessions in cookies, pages | Hosting the web panel | Region, DPA, log retention |
 | Apple and Google sign-in | The parent's choice to sign in with them; they return an id, the email and the name | Sign-in | Their own terms; nothing is sent beyond the sign-in itself |
 

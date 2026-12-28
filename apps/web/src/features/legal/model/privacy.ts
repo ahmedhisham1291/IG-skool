@@ -47,8 +47,8 @@ export const privacyPolicy: LegalDocument = {
         p('From parents:'),
         list(
           'Email address and password, to create the account and sign in. The password is stored only in a scrambled form (a hash) that cannot be read back.',
-          'Name, to address you in the app and in emails.',
-          'For the second sign-in step: the key your authenticator app shares with us, stored encrypted.',
+          'Name, if an administrator entered it when they invited you, or if Apple or Google shared it with us: to show it to you in the app and on the website, and so that our administrators know whose account it is. We do not ask for a name when you sign up.',
+          'If your account has a second sign-in step, as our staff’s accounts do: the key your authenticator app shares with us, stored encrypted.',
           'If you sign in with Apple or Google: the account identifier, email address and name they share with us. Children never use these.',
           'Your acceptance of the guardian consent, with its version and time, as a record that you agreed before a child account was made. When an administrator adds a child at your request, the record says that the administrator confirmed your agreement.',
           'Notification settings and, if you allow notifications, a push token for your phone.',
@@ -70,6 +70,9 @@ export const privacyPolicy: LegalDocument = {
         ),
         p(
           'When a parent signs in on our website, we keep a cookie in that browser with a random identifier, for a year. It names nobody and is not used to follow anyone: it lets us tell the parent when somebody signs in to their account from a new browser. We store it only in a scrambled form.',
+        ),
+        p(
+          'When a parent signs in in the phone app, we also keep a scrambled form of a random identifier that the app creates for that phone (not a hardware or advertising identifier), for the same reason: it lets us tell the parent when somebody signs in to their account from a new phone. We keep it until a sign-in on another phone replaces it or the account is deleted.',
         ),
         p(
           'If something fails on our servers, in the web panel, or in the phone app while an adult is signed in, an error report goes to our error-report service (Sentry). A report holds the name of the error, a short error code, the app version and the role of the signed-in person (for example "parent"). It holds no names, usernames, email addresses, account identifiers or messages. Like any online service, Sentry sees the IP address the report comes from. The phone app sends no error reports while a child is signed in.',
@@ -131,7 +134,7 @@ export const privacyPolicy: LegalDocument = {
           'Mux: lesson video streaming. It receives the IP address and the playback requests; we do not use its viewer analytics and send it no names or account identifiers.',
           'Cloudflare Turnstile: the bot check on sign-up, sign-in and code requests, also when a child types a sign-in code. It receives the IP address and browser and device signals, only to tell people from bots.',
           'Resend: emails such as the email confirmation code, the weekly progress report and staff invitations. It receives the email address and the text of each email; the weekly report names each child by first name, with their grades.',
-          'Expo: push notifications and app updates. For notifications it receives the push token and the title and text of each notification, and Apple and Google deliver them to phones. For updates it receives the phone’s request: the IP address, the operating system and the app version.',
+          'Expo: push notifications and app updates. For notifications it receives the push token, a random installation identifier, and the title and text of each notification, and Apple and Google deliver them to phones. For updates it receives the phone’s request: the IP address, another random installation identifier, the operating system and the app version, and, if the app or an update failed to start, the error message and the identifier of that update.',
           'Sentry: error reports, as described above.',
           'Vercel: hosting of the web panel and of the page with the bot check that the phone app shows. It receives the requests, with the IP address and, for the panel, the sign-in cookies.',
           'Apple and Google: sign-in with their accounts for parents who choose it.',
@@ -155,7 +158,7 @@ export const privacyPolicy: LegalDocument = {
           'The security log of sign-ins: 90 days.',
           'Request counts used against guessing: two days.',
           'Notifications in the app: 180 days.',
-          'The authenticator key of the second step: while the account exists; removed when you remove that step or delete the account.',
+          'The authenticator key, if the account has a second sign-in step, as our staff’s accounts do: while the account exists; removed when you remove that step or delete the account.',
           'The record of important actions (who did what and when, with account identifiers but no names or contact details): two years, then it is deleted automatically.',
         ),
       ],
@@ -167,7 +170,7 @@ export const privacyPolicy: LegalDocument = {
         list(
           'Delete the whole family: in the app, Settings, then Delete family account. This deletes the parent account, every child account and their learning records at once.',
           'Delete one child: in the app, open the child, then Remove under Manage. Their sign-in, progress and grades are deleted at once.',
-          'See and correct: a parent sees each child’s details, progress and exam answers in the app, and changes names, the school year and the sign-in steps at any time.',
+          'See and correct: a parent sees each child’s details, progress and exam answers in the app, and changes names, the school year and, if the account has one, the second sign-in step at any time.',
           'Turn push notifications and the weekly email off in Settings.',
           `Without the app: write to ${email} from the email address of the account to ask for a copy of your data, a correction, or the deletion of the account. We check that the request comes from the account holder before we act on it.`,
         ),
@@ -181,7 +184,7 @@ export const privacyPolicy: LegalDocument = {
       heading: 'Security',
       blocks: [
         p(
-          'Adults sign in with two steps. Data travels encrypted. Every request is checked on our servers against who may see what. Passwords and codes are never stored in plain text, written to logs or sent by email. If a security incident puts your data at risk, we tell you and the authorities as the law requires.',
+          'Our staff sign in with two steps. Data travels encrypted. Every request is checked on our servers against who may see what. Passwords and codes are never stored in plain text, written to logs or sent by email. If a security incident puts your data at risk, we tell you and the authorities as the law requires.',
         ),
       ],
     },
