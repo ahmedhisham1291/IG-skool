@@ -264,7 +264,10 @@ Example, "Surface area of a pyramid", 11 slots of 3: one face; total; which heig
 
 - Every question has a **worked solution**: method, each line, the answer with its unit, and why the usual wrong answer is wrong.
 - Every question has a line in `answer-checks.json`: `right` lists what a kid would type (`45`, `45 cm^2`, `45cm²`), `wrong` the usual mistakes (`90`, `180`).
-- **The answer can be typed on the phone's answer keypad.** The key check tests this. If it cannot, make it a choice question. Say how to round, and which value of π to use.
+- **A kid can answer in many ways**: `π × r²`, `r × r × π`, `r × r × 3.14`. The answer is judged by its maths: it is right when it equals the key **in the form the question asked for**. A decimal is not
+  accepted where the question says "in terms of π". So the question states the form it wants: the unit, the rounding, the value of π, or "in terms of π". Put the usual ways to write it in `answer-checks.json`.
+- **The answer keyboard has every key an answer needs**, × and ÷ included. Never write a question whose accepted answer cannot be typed on it: the key check tests this, and then make it a choice question.
+  See the ADR of W99 (branch `w99-answer-forms`) for the accepted forms; put its number here when it merges.
 - One clear right answer, no trick, nothing that gives it away, nothing the lesson did not teach. It must be fair as shown on a phone.
 - Never an "always true, sometimes true or never true" question, anywhere.
 
@@ -380,6 +383,7 @@ Before you merge:
 
 Newest first. Add one line per new rule, with its date.
 
+- 28 Dec 2026: a kid can answer in many ways, judged by the maths, in the form the question asked for; the keyboard has every key needed, × and ÷ included
 - 28 Dec 2026: this file is the reference for any agent, holds all rules, and is kept current the same day
 - 28 Dec 2026: the characters' names, their sheets and the Egyptian settings are part of this file
 - 28 Dec 2026: teach slowly, step by step, and animated
