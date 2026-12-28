@@ -45,7 +45,7 @@ Answer keys and solutions are in `question_keys`, readable by editors and admins
 
 | Data | Where | Why | Kept | Who reads it |
 | --- | --- | --- | --- | --- |
-| Inbox rows: title and body (a parent's can name the kid's first name), ids | `notifications` | In-app inbox | 180 days (`retention.notifications_days`, daily `prune_old_rows()`), or until the user is deleted | The user |
+| Inbox rows: title and body (a parent's can name the kid's first name), ids | `notifications` | In-app inbox | 180 days (`retention.notifications_days`, daily `prune_old_rows()`), or until the user, or the kid the row names (`kid_id`, read from `data`), is deleted | The user |
 | Expo push tokens, platform | `push_tokens` | Push messages | Until sign-out on that phone, a dead token, or deletion | The user; send-notification |
 | Push tickets (user id, ticket id, push token) | `push_tickets` | Receipts and dead-token clean-up | 2 days (`retention.push_tickets_days`) | Functions only |
 | Notification events (kind, entity id) | `notification_events` | Fan-out of events | 90 days after processing (`retention.notification_events_days`) | Functions only |
@@ -78,7 +78,8 @@ migration `20261213110200_retention_and_weekly.sql`, docs/OPERATIONS.md "Retenti
 
 `delete-kid` and `delete-family` (in the app) delete the auth users. Every row that names the kid
 or the parent cascades away: profile, consents, sessions, device codes, attempts, answers,
-progress, class membership, attachments, notifications, push tokens and tickets, preferences,
+progress, class membership, attachments, notifications (the kid's own, and those in a parent's
+inbox that name the kid: `notifications.kid_id`), push tokens and tickets, preferences,
 weekly reports, Auth identities, factors and sessions. The functions then remove the users'
 entries from Auth's audit trail, and the files of the kid's attachments are removed by
 storage-cleanup within about 10 minutes. What is kept: `audit_log` entries with ids only (above),

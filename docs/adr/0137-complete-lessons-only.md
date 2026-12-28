@@ -66,6 +66,8 @@ the lesson has video, quiz, notes, lab, then make it appear to kids."
   to nobody; such a result is not announced later either. A note already written is left out of the
   inbox and its number by the attempt it names (`hidden_exam_attempt_ids()`), and the weekly report
   leaves the result out with the grade. Notes, report and grade come back with the chapter.
+  Since 28 December (14-B2) `assessment_is_live()` also asks that the exam itself is published, so all
+  of this holds for one that is unpublished or withdrawn (docs/adr/0129).
 - **A lesson that is not complete is not completed (A-50).** `completeIfDone()` asks
   `lessons.completable` instead of its own copy of the rule, so a quiz handed in after the lesson lost
   its video is graded and does not complete the lesson. When the lesson is whole again, the next saved
