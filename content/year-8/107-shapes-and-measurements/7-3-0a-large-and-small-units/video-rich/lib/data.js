@@ -18,6 +18,7 @@
   ].map(([name, letter, e, word]) => ({ name, letter, e, word, number: number(e) }));
   // 10 to the power e written out, the digits in groups of three.
   function number(e) {
+    if (e >= 0 && e < 4) return '1' + '0'.repeat(e);
     if (e >= 0) return ('1' + '0'.repeat(e)).replace(/\B(?=(\d{3})+$)/g, ' ');
     return '0.' + ('0'.repeat(-e - 1) + '1').replace(/(\d{3})(?=\d)/g, '$1 ');
   }

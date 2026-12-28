@@ -89,7 +89,7 @@
       s +=
         Circ.math(t, v1, X[2] + 28, 580, `1 g = ${D.partC.ug} µg`, 52) +
         Circ.math(t, v2, X[2] + 28, 670, '1 g = 1000 mg', 52) +
-        Circ.math(t, v3, X[2] + 28, 760, `${D.partC.ug} ÷ 1000 = 1000`, 48) +
+        Circ.math(t, v3, X[2] + 28, 760, `${D.partC.ug} ÷ 1000 = 1000`, 41) +
         Circ.math(t, v4, X[2] + 28, 870, '✓ Yes, she is correct', 52, W.GREEN_D);
       s += HUD.banner(t, 0.4, 'Your turn', { x: 960, y: 480, size: 110, out: a0 - 0.3 });
       s += HUD.pauseCard(t, tPause, 5, 960, 700);

@@ -57,7 +57,7 @@
       );
       if (t > b0) {
         // two bars: one part of a thousand is wide enough to see, one of a million is not
-        s += Circ.math(t, b0, 110, 230, '✗ 1 µm > 1 mm', 84, W.RED_D, { out: b5 });
+        s += Circ.math(t, b0, 110, 230, '✗ 1 µm > 1 mm', 84, W.RED_D, { out: b5 - 0.35 });
         s += Circ.math(t, b5, 110, 230, '✓ 1 mm > 1 µm', 84, W.GREEN_D);
         const k = Circ.p(t, b4);
         s += `<g opacity="${k.toFixed(3)}"><rect x="110" y="380" width="680" height="70" rx="8" fill="#3D8FCC" stroke="${Circ.OUT}" stroke-width="5"/>${HUD.T(110, 356, '1 mm', { size: 48, anchor: 'start' })}<rect x="110" y="560" width="3" height="70" fill="#B23434"/>${HUD.T(110, 536, '1 µm', { size: 48, anchor: 'start' })}</g>`;

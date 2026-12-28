@@ -28,7 +28,7 @@
       s += Circ.pill(t, a3, 740, 320, 'the prefix', 'plain', 48);
       s += Circ.pill(t, a4, 1610, 200, 'multiply by …', 'dark', 48);
       // rows: the meaning, then the units
-      const y = [470, 560, 650, 770, 880];
+      const y = [465, 545, 625, 745, 875];
       s +=
         Circ.math(t, b0, 110, y[0], 'kilo', 62, W.SKY_D) +
         Circ.math(t, b0 + 0.7, 330, y[0], '= 1000', 62);
@@ -45,11 +45,11 @@
         Circ.math(t, c2, 760, y[3], '1 cm', 60) +
         Circ.math(t, c2 + 1.1, 1130, y[3], '= {1|100} m', 56, W.GREEN_D);
       s +=
-        Circ.math(t, c3, 110, y[4] + 14, 'milli', 62, W.BRASS_D) +
-        Circ.math(t, c3 + 0.7, 330, y[4] + 14, '= {1|1000}', 56);
+        Circ.math(t, c3, 110, y[4], 'milli', 62, W.BRASS_D) +
+        Circ.math(t, c3 + 0.7, 330, y[4], '= {1|1000}', 56);
       s +=
-        Circ.math(t, c4, 760, y[4] + 14, '1 mm', 60) +
-        Circ.math(t, c4 + 1.1, 1130, y[4] + 14, '= {1|1000} m', 56, W.GREEN_D);
+        Circ.math(t, c4, 760, y[4], '1 mm', 60) +
+        Circ.math(t, c4 + 1.1, 1130, y[4], '= {1|1000} m', 56, W.GREEN_D);
       s += Board.kid(t, 'yassir', P('thumbsUp', 'happy', -20), {
         x: 1720,
         h: 240,

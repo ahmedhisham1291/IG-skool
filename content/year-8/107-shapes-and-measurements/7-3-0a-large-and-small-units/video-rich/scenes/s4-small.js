@@ -43,11 +43,11 @@
       );
       s += `<path d="M 80 ${Un.TY(4) + 24} H 1460" stroke="${W.BRASS}" stroke-width="4"/>`;
       g.forEach((a, i) => (s += Un.step(t, a, 6 + i, 7 + i, '÷ 1000', W.BRASS_D)));
-      s += Circ.pill(t, g1, 1680, 500, 'smaller', 'brass', 48, l1);
-      s += Circ.pill(t, l3, 1680, 190, 'a Greek letter', 'plain', 44);
-      s += Un.m(t, l2, 1680, 390, 'µ', 190, W.INK, { anchor: 'middle' });
-      s += Un.cat(1690, 540, 72, Circ.p(t, l5));
-      s += Circ.pill(t, l4, 1680, 450, '“mew”', 'dark', 50);
+      s += Circ.pill(t, g1, 1680, 610, 'smaller', 'brass', 48, l1);
+      s += Circ.pill(t, l3, 1680, 170, 'a Greek letter', 'plain', 44);
+      s += Un.m(t, l2, 1680, 350, 'µ', 170, W.INK, { anchor: 'middle' });
+      s += Un.cat(1690, 622, 66, Circ.p(t, l5));
+      s += Circ.pill(t, l4, 1680, 476, '“mew”', 'dark', 50);
       return s;
     },
   });

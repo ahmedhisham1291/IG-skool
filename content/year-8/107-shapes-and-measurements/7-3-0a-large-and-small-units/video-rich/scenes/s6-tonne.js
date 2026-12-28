@@ -24,7 +24,7 @@
       s += Circ.pill(t, a1 + 1.6, 440, 180, '1000 blocks of 1 kg', 'plain', 46);
       // one block is 1000 g
       const kb = Circ.p(t, b1);
-      s += `<rect x="${x}" y="${y}" width="14" height="14" fill="#C9A35B" opacity="${kb.toFixed(3)}"/><path d="M ${x + 8} ${y + 18} V 730" stroke="${W.BRASS_D}" stroke-width="5" opacity="${kb.toFixed(3)}"/>`;
+      s += `<rect x="${x}" y="${y + 24 * c}" width="14" height="14" fill="#C9A35B" opacity="${kb.toFixed(3)}"/><path d="M ${x + 8} ${y + 24 * c + 18} V 730" stroke="${W.BRASS_D}" stroke-width="5" opacity="${kb.toFixed(3)}"/>`;
       s += Circ.pill(t, b1 + 0.4, 330, 770, 'one block: 1000 g', 'brass', 48);
       s += `<path d="M 860 110 V 910" stroke="${W.LINE}" stroke-width="4"/>`;
       const X = 930;
