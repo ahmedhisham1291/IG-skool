@@ -1,0 +1,15 @@
+name: Install the Expo release tool
+description: >-
+  Installs eas-cli and everything under it from its own committed lockfile
+  (scripts/app-update/eas-cli, docs/adr/0145), for scripts/app-update/release.sh. Run it after
+  ./.github/actions/setup, in a step without any token: the packages are downloaded here, and the
+  step that holds EXPO_TOKEN only runs them.
+runs:
+  using: composite
+  steps:
+    - name: Install the release tool from its lockfile
+      shell: bash
+      run: |
+        pnpm --dir scripts/app-update/eas-cli install --frozen-lockfile
+        # A tool that cannot start stops the run here, not as an unclear answer from Expo later.
+        scripts/app-update/eas-cli/node_modules/.bin/eas --version

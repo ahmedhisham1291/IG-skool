@@ -588,3 +588,9 @@ jobs:
       # under auditConfig.ignoreGhsas, each with a reason.
       - name: Audit dependencies
         run: pnpm audit --audit-level high
+      # The Expo release tool of "App update" and "App build" has a lockfile of its own
+      # (docs/adr/0145): the same audit, and an install under the same rules, as those workflows do
+      # it (a package with an unreviewed install script fails here).
+      - name: Audit the release tool
+        run: pnpm --dir scripts/app-update/eas-cli audit --audit-level high
+      - uses: ./.github/actions/release-tool

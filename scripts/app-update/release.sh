@@ -11,7 +11,9 @@
 #   release.sh check test|production    only checks the token, the project and the EAS values
 # Environment: EXPO_TOKEN (the feature switch: empty means off), EAS_PROJECT_ID, CONFIRM (the
 # word production for production), BASE_SHA and HEAD_SHA (update after a merge), MESSAGE,
-# ASC_APP_ID (build), EAS_CLI_VERSION or EAS_BIN (the eas command; tests put a fake there).
+# ASC_APP_ID (build), EAS_BIN (tests put a fake eas command there).
+# The eas command is the one installed from the lockfile in eas-cli/ (docs/adr/0145), by a step
+# that does not hold EXPO_TOKEN. This script never downloads it.
 # A skip (feature off, nothing for the app, a new build needed) ends with exit 0; a refusal
 # (no confirmation, missing or wrong EAS values) ends with exit 1 and one line saying what to do.
 set -euo pipefail
@@ -41,7 +43,8 @@ summary="${GITHUB_STEP_SUMMARY:-/dev/null}"
 say() { printf '%s\n' "$@" | tee -a "$summary"; }
 skip() { echo "::notice title=$title::$1"; say "**$title ($target): nothing was sent.** $1"; exit 0; }
 refuse() { echo "::error title=$title::$1"; say "**$title ($target) stopped.** $1"; exit 1; }
-read -ra eas_cmd <<<"${EAS_BIN:-npx --yes eas-cli@${EAS_CLI_VERSION:-latest}}"
+eas_cmd=("$here/eas-cli/node_modules/.bin/eas")
+if [ -n "${EAS_BIN:-}" ]; then read -ra eas_cmd <<<"$EAS_BIN"; fi
 eas() { (cd apps/mobile && "${eas_cmd[@]}" "$@"); }
 
 # 1. The switches. Without the token the feature is off and nothing fails.
@@ -51,6 +54,8 @@ export EXPO_TOKEN EAS_PROJECT_ID
 if [ "$target" = production ] && [ "${CONFIRM:-}" != production ]; then
   refuse "Type the word production in the confirm box."
 fi
+command -v "${eas_cmd[0]}" >/dev/null ||
+  refuse "The Expo release tool is not installed. Install it first, without the token: pnpm --dir scripts/app-update/eas-cli install --frozen-lockfile (docs/adr/0145)."
 
 # 2. After a merge: did anything that ships in the app change, and can an update carry it?
 if [ "$action" = update ] && [ -n "${BASE_SHA:-}" ] && [ "${BASE_SHA//0/}" != "" ]; then

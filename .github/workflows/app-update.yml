@@ -4,8 +4,10 @@
 # matches; a native change is never sent: the run summary says a new build is needed and why.
 # Production follows once test has the update and CI passed: "Production follows test" starts this
 # workflow with target production (docs/adr/0121); it sends nothing while no production build can
-# run the code. By hand: from main, with the word production typed. A run by hand can undo the
-# latest update of a channel, or only check that the token works (action check, sends nothing).
+# run the code. By hand: from main, with the word production typed; an update also needs a green CI
+# of its commit (docs/adr/0091). A run by hand can undo the latest update of a channel, or only
+# check that the token works (action check, sends nothing); these two do not look at CI.
+# The Expo tool comes from a lockfile and is installed in a step without the token (docs/adr/0145).
 # Off (a notice, nothing fails) while the secret EXPO_TOKEN is missing. The test job reads the
 # REPOSITORY secret EXPO_TOKEN; the production job reads the same one (an environment secret of
 # the same name in "production" would take its place there).
@@ -59,7 +61,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  EAS_CLI_VERSION: 28.3.1
   EXPO_NO_TELEMETRY: 1
 
 jobs:
@@ -95,6 +96,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.sha }}
         run: node scripts/app-update/server-check.mjs test
+      - uses: ./.github/actions/release-tool
+        if: steps.gate.outputs.on == 'true'
       - name: Publish to the test channel
         if: steps.gate.outputs.on == 'true'
         env:
@@ -106,8 +109,38 @@ jobs:
           HEAD_SHA: ${{ github.sha }}
         run: bash scripts/app-update/release.sh "$ACTION" test
 
+  # Outside the environment and with no secret (docs/adr/0091): nothing reaches production from a
+  # commit whose CI is red or not finished. A run started by "Production follows test" passes at
+  # once. It looks for two minutes and does not wait for a whole CI run: a run holds the queue of
+  # its channel, and a rollback must not stand behind it. The actions rollback and check send no
+  # code of the commit, so they skip this job.
+  ci:
+    name: CI passed for this commit
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.target == 'production' && inputs.action != 'rollback' && inputs.action != 'check' && (inputs.commit == '' || inputs.commit == github.sha)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Is CI green for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.sha }}
+          CI_WAIT_S: '120'
+          ABSENT_S: '120'
+        run: node scripts/app-update/production-follows-ci.mjs ci
+
   production:
-    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.target == 'production' && (inputs.commit == '' || inputs.commit == github.sha)
+    needs: ci
+    if: github.ref == 'refs/heads/main' && !cancelled() && (inputs.action == 'rollback' || inputs.action == 'check' || needs.ci.result == 'success') && github.event_name == 'workflow_dispatch' && inputs.target == 'production' && (inputs.commit == '' || inputs.commit == github.sha)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment: production
@@ -142,6 +175,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.sha }}
         run: node scripts/app-update/server-check.mjs production
+      - uses: ./.github/actions/release-tool
+        if: steps.gate.outputs.on == 'true'
       - name: Publish to the production channel
         if: steps.gate.outputs.on == 'true'
         env:
