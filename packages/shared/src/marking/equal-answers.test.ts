@@ -142,7 +142,7 @@ describe('a lesson that teaches the arithmetic or the form (docs/adr/0146)', () 
       [
         ['±9', '9, -9', '-9, 9'],
         ['±9', '-9, 9', '9 or -9', 'x = ±9'],
-        ['√81, -√81', '±√81', '3 x 3, -9'],
+        ['√81, -√81', '3 x 3, -9'],
       ],
       [['6, -7', '-7, 6'], ['6, -7', '-7, 6'], ['12/2, -14/2']],
     ];
@@ -155,6 +155,11 @@ describe('a lesson that teaches the arithmetic or the form (docs/adr/0146)', () 
           feedback: 'wrong_form',
         });
     }
+  });
+
+  it('refuses a sum under ±, which is compared as written (docs/adr/0145)', () => {
+    const key: ExactKey = { accepted: ['±9', '9, -9'], form: 'number' };
+    expect(exact(key, '±√81').isCorrect).toBe(false);
   });
 
   it('takes a finished fraction or mixed number, never the sum', () => {
