@@ -19,8 +19,8 @@ accept the app before it and the app after it. Functions refuse unknown fields (
 so an app that sends a new field needs a server that already knows it:
 
 1. the server change merges and is deployed (test: "Deploy test server", by itself; production:
-   "Production environment", by itself once its one-time steps are done and CI has passed,
-   docs/adr/0083 and 0091, by hand before that);
+   "Production environment", by itself once CI has passed, docs/adr/0083 and 0091; automatic
+   deploys are on since 21 December 2026, and with them off it is run by hand);
 2. only then the app update or build that uses it goes out.
 
 A server change that removes or renames something the app sends waits until every phone has the

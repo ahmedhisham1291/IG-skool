@@ -93,9 +93,9 @@ An incident is anything that stops kids from learning or exposes data: the panel
 - Test: "Deploy test server" applies the migrations and deploys every Edge Function after each
   merge that changes server code (docs/TEST_ENVIRONMENT.md). If the phone app gets 400 answers
   after a merge, check that its latest run is green and names the merged commit.
-- Production: "Production environment", by hand; and, once the owner has turned automatic
-  deploys on, by itself after CI has passed on the newest commit of `main` (docs/adr/0083, 0091;
-  docs/PRODUCTION_ENVIRONMENT.md, "One-time steps for automatic deploys").
+- Production: "Production environment", by itself after CI has passed on the newest commit of
+  `main` (automatic deploys are on since 21 December 2026; docs/adr/0083, 0091;
+  docs/PRODUCTION_ENVIRONMENT.md, "One-time steps for automatic deploys"), or by hand.
 - Migration order: both deploys apply migrations with `supabase db push`, which refuses a
   migration whose name sorts before the newest one already applied. CI builds a fresh database in
   name order and would stay green, so the `checks` job fails a branch whose new migration sorts
