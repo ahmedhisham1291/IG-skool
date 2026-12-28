@@ -1,5 +1,7 @@
 # Year 8, lesson 15.5: Calculating the surface area of triangular prisms, pyramids and cylinders
 
+Withdrawn on 27 December 2026 (docs/adr/0129): Learner 8, section 15.4 is prisms and pyramids only: the video, notes and lab also teach the surface area of a cylinder, which is in Learner 9, section 14.2, from page 307. Nothing is deleted: the video, the notes and any lab stay in this folder.
+
 This folder holds the complete lesson 15.5 "Calculating the surface area of triangular prisms,
 pyramids and cylinders" of Year 8, Unit 15 Distance, area and volume. It joins the Year 8 topic
 (surface area from nets, triangular prisms, square-based and triangle-based pyramids) and the

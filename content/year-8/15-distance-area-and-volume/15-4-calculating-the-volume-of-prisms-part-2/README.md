@@ -1,5 +1,7 @@
 # Year 8, lesson 15.4: Calculating the volume of prisms: part 2
 
+Withdrawn on 27 December 2026 (docs/adr/0129): Learner 8, chapter 15 has no volume of a cylinder. It is in Learner 9, section 14.1, pages 304-306. Nothing is deleted: the video, the notes and any lab stay in this folder.
+
 This folder holds the lesson "Calculating the volume of prisms: part 2" of Year 8, Unit 15
 Distance, area and volume: the volume of a cylinder. It comes right after "Calculating the volume
 of prisms: part 1" (`../15-4-calculating-the-volume-of-prisms`), which teaches the volume of
