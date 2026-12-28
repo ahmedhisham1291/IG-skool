@@ -89,3 +89,17 @@
   assessment's questions) keeps its single request. `supabase/functions/_shared/testing/data_api.ts`
   is a fake Data API that cuts every answer at 1,000 rows, for the stores' tests; the e2e suite
   reads the audience of a new lesson with 1,001 kids on the local stack.
+
+## Addendum, 28 December 2026: the audience of an event is one answer
+
+- `send-notification` no longer reads the audience in pages. PostgREST applies the offset to the
+  outer query, so every page ran `notification_audience()` whole again, and each run asked
+  `can_access_lesson()` for every kid. `notification_audience_list()` answers one JSON array in the
+  order `user_id, recipient, kid_id`: a value is not cut at `max_rows`, and one statement sees one
+  moment, so nobody is missed or read twice when a kid comes or goes meanwhile. Any answer that is
+  not a list leaves the event open for the next try. Finding B-27.
+- `kids_who_can_open()` is the set form of `can_access_lesson()` for kids: what depends on the
+  lesson only is asked once. pgTAP 362 keeps the two forms equal and counts the calls.
+- Option not taken: a keyset page inside the function. It is many statements at many moments, and
+  the caller holds the whole list in either case. It is the way to go when the list itself is too
+  large for one answer (about 150 bytes a kid).

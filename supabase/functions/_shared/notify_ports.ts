@@ -92,7 +92,7 @@ export interface NotifyStore {
   claimEvents(limit: number): Promise<NotificationEvent[]>;
   /** Null when the lesson, attachment or attempt is gone. */
   eventContext(event: NotificationEvent): Promise<EventContext | null>;
-  /** notification_audience() in SQL. */
+  /** The whole of notification_audience() in SQL, as of one moment. */
   audience(event: NotificationEvent): Promise<Recipient[]>;
   /** Inserts the rows; a row whose (user_id, dedupe_key) exists is skipped. Returns the new ones. */
   insertNotifications(rows: NewNotification[]): Promise<StoredNotification[]>;

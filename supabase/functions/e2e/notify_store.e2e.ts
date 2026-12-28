@@ -85,8 +85,8 @@ async function manyKids(kids: number): Promise<string> {
   return tag;
 }
 
-// F-4: the real Data API cuts every answer at max_rows (1,000). A new lesson names every kid, so
-// with more than 1,000 kids on the stack only a paged, counted read reaches them all.
+// F-4: the real Data API cuts every list of rows at max_rows (1,000). A new lesson names every kid, so
+// past 1,000 kids on the stack only an answer that is one JSON value reaches them all.
 Deno.test('notify store: the audience of a new lesson is read whole past 1,000 kids', async () => {
   assert.equal(
     await sql(

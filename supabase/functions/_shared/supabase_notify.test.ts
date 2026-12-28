@@ -1,10 +1,11 @@
 // F-4 (review of 21 December 2026): the real NotifyStore reads the audience of an event whole.
 // The Data API answers at most max_rows (1,000) rows per request and cuts the rest with status 200
-// and no error (docs/adr/0056, 0079). These tests run send-notification on SupabaseNotifyStore over
-// a fake Data API that cuts every answer at 1,000 rows as the real one does, with 1,001 or more
-// recipients: every recipient gets one inbox row, a read whose count and rows disagree leaves the
-// event open for the next try, and a try that fails half way is finished by the next one without
-// a second row for anybody.
+// and no error (docs/adr/0056, 0079), so the audience comes as one JSON value, which is not cut.
+// These tests run send-notification on SupabaseNotifyStore over a fake Data API that cuts every
+// list of rows at 1,000 as the real one does, with 1,001 or more recipients: every recipient gets
+// one inbox row from one request (B-27), an answer that failed or is no list leaves the event open
+// for the next try, and a try that fails half way is finished by the next one without a second row
+// for anybody.
 import assert from 'node:assert/strict';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { spec } from '../send-notification/logic.ts';
@@ -20,8 +21,8 @@ const kidId = (i: number) => `60000000-0000-4000-8000-${String(i).padStart(12, '
 interface Options {
   /** Recipients of the event (kids). */
   kids: number;
-  /** Added to every exact count the fake answers, as if rows came and went between two pages. */
-  countSkew?: number;
+  /** Answered in place of the audience. */
+  audienceAnswer?: () => Response;
   /** The inbox write that fails once (0 = the first request of 500 rows). */
   failInsert?: number;
 }
@@ -36,7 +37,7 @@ function fakeDataApi(options: Options) {
   }));
   const inbox = new Map<string, Record<string, unknown>>();
   const eventPatches: Record<string, unknown>[] = [];
-  const audienceOrders: (string | null)[] = [];
+  const audienceCalls: unknown[] = [];
   let inserts = 0;
   let failInsert = options.failInsert;
 
@@ -66,9 +67,11 @@ function fakeDataApi(options: Options) {
     const objectWanted = (req.headers.get('accept') ?? '').includes('vnd.pgrst.object');
     if (path === 'rpc/claim_notification_events')
       return json([{ id: EVENT, kind: 'lesson_published', entity_id: LESSON, tries: 1 }]);
-    if (path === 'rpc/notification_audience') {
-      audienceOrders.push(url.searchParams.get('order'));
-      return pageOf(audience, req, options.countSkew);
+    // As rows the audience is cut at 1,000; as one JSON value it is whole.
+    if (path === 'rpc/notification_audience') return pageOf(audience, req);
+    if (path === 'rpc/notification_audience_list') {
+      audienceCalls.push(await req.json());
+      return options.audienceAnswer?.() ?? json(audience);
     }
     if (path === 'app_settings') return json([{ key: 'feature.notifications', value: true }]);
     if (path === 'lessons') {
@@ -86,7 +89,7 @@ function fakeDataApi(options: Options) {
   }
 
   const db = fakeClient(handle);
-  return { db, inbox, eventPatches, audienceOrders };
+  return { db, inbox, eventPatches, audienceCalls };
 }
 
 function deps(db: SupabaseClient) {
@@ -126,25 +129,33 @@ Deno.test(
     assert.equal(new Set(users).size, 1001, 'nobody twice');
     assert.ok(users.includes(kidId(1001)), 'the recipient past the cut is reached');
     assert.ok(closed(api.eventPatches.at(-1)), 'the event is closed as done');
-    // Pages are only whole in a total order that is the same on every request.
-    assert.deepEqual(
-      new Set(api.audienceOrders),
-      new Set(['user_id.asc,recipient.asc,kid_id.asc']),
-    );
+    // One request, so one run of the access rule and one moment: no page can be missed or doubled.
+    assert.deepEqual(api.audienceCalls, [{ p_kind: 'lesson_published', p_entity: LESSON }]);
   },
 );
 
-Deno.test('SupabaseNotifyStore: 2,500 recipients over three pages', async () => {
+Deno.test('SupabaseNotifyStore: 2,500 recipients are still one request', async () => {
   const api = fakeDataApi({ kids: 2500 });
   const stats = await spec.run(deps(api.db).value, {});
   assert.equal(stats.notifications, 2500);
   assert.equal(new Set(recipients(api.inbox)).size, 2500);
+  assert.equal(api.audienceCalls.length, 1);
 });
 
-Deno.test(
-  'SupabaseNotifyStore: a count that disagrees with the rows leaves the event open',
-  async () => {
-    const api = fakeDataApi({ kids: 1001, countSkew: 1 });
+const badAnswers: [string, () => Response][] = [
+  [
+    'a read stopped by the statement limit',
+    () => json({ code: '57014', message: 'canceling statement due to statement timeout' }, {}, 500),
+  ],
+  ['an answer that is no list', () => json(null)],
+  [
+    'an answer cut on its way',
+    () => new Response('[{"user_id": "6000', { headers: { 'content-type': 'application/json' } }),
+  ],
+];
+for (const [what, audienceAnswer] of badAnswers) {
+  Deno.test(`SupabaseNotifyStore: ${what} leaves the event open`, async () => {
+    const api = fakeDataApi({ kids: 1001, audienceAnswer });
     const { value, errors } = deps(api.db);
     const stats = await spec.run(value, {});
     assert.equal(stats.failed_events, 1);
@@ -152,8 +163,8 @@ Deno.test(
     assert.equal(api.inbox.size, 0, 'nothing is written from an incomplete list');
     assert.ok(open(api.eventPatches.at(-1)), JSON.stringify(api.eventPatches));
     assert.deepEqual(errors, ['send-notification.event_failed']);
-  },
-);
+  });
+}
 
 Deno.test(
   'SupabaseNotifyStore: a try that fails half way is finished once by the next',
