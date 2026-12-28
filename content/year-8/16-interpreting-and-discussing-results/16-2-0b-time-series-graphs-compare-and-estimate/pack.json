@@ -151,7 +151,8 @@
       "stem_md": "A time series graph has two lines. It shows the visitors to two museums:\n\n**City museum**\n\n- Sunday: $34$ visitors\n- Monday: $30$ visitors\n- Tuesday: $26$ visitors\n- Wednesday: $29$ visitors\n- Thursday: $35$ visitors\n\n**Sea museum**\n\n- Sunday: $20$ visitors\n- Monday: $24$ visitors\n- Tuesday: $28$ visitors\n- Wednesday: $27$ visitors\n- Thursday: $22$ visitors\n\nOn how many days did the sea museum have **more** visitors than the city museum?",
       "answer_key": {
         "value": 1,
-        "units": ["day", "days"]
+        "units": ["day", "days"],
+        "unit_asked": true
       },
       "solution_md": "Compare the two values for each day. Only on Tuesday is the sea museum higher: $28$ and $26$.\n\nThe answer is **$1$** day.",
       "marks": 1,
@@ -843,7 +844,8 @@
       "stem_md": "A time series graph shows the water, in litres, in a tank on a roof. The point for 6:00 a.m. is at $500$ and the point for 10:00 a.m. is at $340$, joined by a straight line. Use the graph to estimate the water in the tank at 7:00 a.m.",
       "answer_key": {
         "value": 460,
-        "units": ["litres"]
+        "units": ["litres"],
+        "unit_asked": true
       },
       "solution_md": "The change from 6:00 a.m. to 10:00 a.m. is $340 - 500 = -160$. The time asked for is $\\frac{1}{4}$ of the way along, and the straight line changes evenly, so $500 + \\frac{1}{4} \\times (-160) = 460$.\n\nThe estimate is **$460$**. Half way ($420$) is the wrong point on the line.",
       "marks": 2,

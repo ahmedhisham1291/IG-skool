@@ -523,7 +523,8 @@
       "stem_md": "In Alexandria, taxi A charges $15$ pounds plus $6$ pounds for each kilometre. Taxi B charges $3$ pounds plus $8$ pounds for each kilometre. A trip is a whole number of kilometres. What is the shortest trip, in kilometres, for which taxi A is cheaper?",
       "answer_key": {
         "value": 7,
-        "units": ["km", "kilometres", "kilometers", "kilometre", "kilometer"]
+        "units": ["km", "kilometres", "kilometers", "kilometre", "kilometer"],
+        "unit_asked": true
       },
       "solution_md": "For $k$ kilometres, A costs $15 + 6k$ and B costs $3 + 8k$. A is cheaper when $15 + 6k < 3 + 8k$. Subtract $6k$: $15 < 3 + 2k$. Subtract $3$: $12 < 2k$, so $k > 6$. At $6$ km both cost $51$ pounds, so $6$ is not enough; the shortest trip is $7$ km ($57$ pounds against $59$ pounds).",
       "marks": 3,

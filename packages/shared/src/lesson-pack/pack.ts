@@ -37,7 +37,7 @@ export const refSchema = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,39}$/, {
 });
 
 /** What a lesson may teach that changes how its answers are marked (docs/adr/0147). */
-export const LESSON_SKILLS = ['arithmetic', 'number_form'] as const;
+export const LESSON_SKILLS = ['arithmetic', 'number_form', 'units'] as const;
 export type LessonSkill = (typeof LESSON_SKILLS)[number];
 
 const itemSchema = z.strictObject({

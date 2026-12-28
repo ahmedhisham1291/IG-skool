@@ -4,6 +4,7 @@
 import { canonicalStatement } from './canonical.ts';
 import { ExpressionError, parseStatement, type ReadOptions } from './expression.ts';
 import { joinThousands } from './calculation.ts';
+import { asksForUnit, exactKeyInTypedUnit, withStrictUnits } from './equal-units.ts';
 import { isPlainListKey, isPlusMinusKey, readAndList, readPlusMinus } from './lists.ts';
 import { isPointAnswer, readUnnamed } from './names.ts';
 import { MAX_ANSWER_LENGTH, type AnswerForm, type ExactKey } from './schemas.ts';
@@ -55,7 +56,17 @@ export function isReadableExpression(text: string): boolean {
 }
 
 /** `stem` is the question's text: what it asks for and shows decides which forms are right. */
-export function markExact(key: ExactKey, text: string, stem = ''): Verdict {
+export function markExact(asked: ExactKey, typed: string, stem = ''): Verdict {
+  const [key, text] = withStrictUnits(asked, typed);
+  const plain = markInKeyUnit(key, text, stem);
+  if (plain.correct || (key.unit_asked ?? asksForUnit(key.units, stem))) return plain;
+  // An equal amount in another unit (docs/adr/0148); any other verdict stays as it was.
+  const converted = exactKeyInTypedUnit(key, dropFinalFullStop(text.trim(), true));
+  const again = converted ? markInKeyUnit(converted, text, stem) : plain;
+  return again.correct || again.feedback === 'wrong_form' ? again : plain;
+}
+
+function markInKeyUnit(key: ExactKey, text: string, stem: string): Verdict {
   if (text.trim() === '') return { correct: false, feedback: 'no_answer', normalised: null };
   if (text.trim().length > MAX_ANSWER_LENGTH) return TOO_LONG;
   const trimmed = dropFinalFullStop(text.trim(), true);

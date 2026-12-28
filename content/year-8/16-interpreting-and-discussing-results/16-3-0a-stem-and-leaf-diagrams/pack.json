@@ -31,7 +31,8 @@
       "stem_md": "In a stem-and-leaf diagram of long-jump distances, the key says $15 \\mid 3$ means $153$ cm. What distance does $17 \\mid 0$ show, in cm?",
       "answer_key": {
         "value": 170,
-        "units": ["cm"]
+        "units": ["cm"],
+        "unit_asked": true
       },
       "solution_md": "The key shows the stem holds the hundreds and tens, and the leaf the units: $15 \\mid 3$ is $153$.\n\nSo $17 \\mid 0$ is **$170$** cm, not $17$.",
       "marks": 1,
@@ -44,7 +45,8 @@
       "stem_md": "In a stem-and-leaf diagram of journey times, the key says $2 \\mid 4$ means $24$ minutes. What time does $1 \\mid 0$ show, in minutes?",
       "answer_key": {
         "value": 10,
-        "units": ["minutes"]
+        "units": ["minutes"],
+        "unit_asked": true
       },
       "solution_md": "The key shows the stem is the tens digit and the leaf the units digit: $2 \\mid 4$ is $24$.\n\nSo $1 \\mid 0$ is **$10$** minutes, not $1$.",
       "marks": 1,
@@ -609,7 +611,8 @@
       "stem_md": "The stem-and-leaf diagram shows the minutes $11$ students spent reading one evening.\n\n- $1 \\mid 5\\ 8$\n- $2 \\mid 0\\ 3\\ 3\\ 7$\n- $3 \\mid 1\\ 4\\ 6$\n- $4 \\mid 2\\ 2$\n- Key: $2 \\mid 5$ means $25$ minutes\n\nFind the median time in minutes.",
       "answer_key": {
         "value": 27,
-        "units": ["minutes"]
+        "units": ["minutes"],
+        "unit_asked": true
       },
       "solution_md": "In order the times are $15, 18, 20, 23, 23, 27, 31, 34, 36, 42, 42$. There are $11$ values, so the median is the $6$th: $27$ minutes. The data has two modes, $23$ and $42$ (each twice), which is not what is asked.",
       "marks": 2,

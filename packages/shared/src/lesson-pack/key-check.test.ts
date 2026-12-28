@@ -142,6 +142,35 @@ describe('checkPackKeys', () => {
     expect(checkPackKeys({ ...pack([mcq]), lesson })).toEqual([]);
   });
 
+  it('asks for the unit a question names, and for strict units where they are taught', () => {
+    const lesson = (skill: LessonSkill[], stem_md: string, answer_key: object) => {
+      const made = pack([{ ref: 'q', type: 'numeric', stem_md, answer_key }] as Parameters<
+        typeof pack
+      >[0]);
+      return checkPackKeys({ ...made, lesson: { ...made.lesson, skill } });
+    };
+    const key = { value: 4, units: ['cm', 'centimetres'] };
+    const named = [expect.stringContaining('add "unit_asked": true')];
+    for (const stem of [
+      'How long is it, in cm?',
+      'Give it in centimetres.',
+      'How many centimetres?',
+    ])
+      expect(lesson([], stem, key), stem).toEqual(named);
+    expect(lesson([], 'How long is it?', key)).toEqual([]);
+    expect(lesson([], 'How long is it, in cm?', { ...key, unit_asked: true })).toEqual([]);
+    expect(lesson([], 'How many eggs?', { value: 4, units: ['eggs'] })).toEqual([]);
+    expect(lesson(['units'], 'How long is it?', key)).toEqual([
+      expect.stringContaining('"units_strict": true'),
+    ]);
+    expect(lesson(['units'], 'How long is it?', { ...key, unit_asked: true })).toHaveLength(1);
+    const loose = { ...key, unit_asked: true, units_strict: false };
+    expect(lesson(['units'], 'How long is it?', loose)).toEqual([]);
+    expect(
+      lesson(['units'], 'How long is it?', { ...key, unit_asked: true, units_strict: true }),
+    ).toEqual([]);
+  });
+
   it('finds two options with the same text', () => {
     const twice = pack([{ ...mcq, options: [...mcq.options, { id: 'c', text_md: '$-12$ ' }] }]);
     expect(checkPackKeys(twice)).toEqual(['pick: options b and c say the same']);

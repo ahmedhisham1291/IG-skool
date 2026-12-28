@@ -7,6 +7,7 @@ import { keypadCanType, keypadSpelling } from '../keypad.ts';
 import { mark } from '../marking/index.ts';
 import { type ExactKey, type NumericKey } from '../marking/index.ts';
 import { calculate } from '../marking/calculation.ts';
+import { normaliseUnit } from '../marking/text.ts';
 import { shownExpressions, takesEqualForms } from '../marking/wanted-form.ts';
 import { keyedNumberText } from './key-text.ts';
 
@@ -119,5 +120,99 @@ describe('answers equal to a key in content/', { timeout: 60_000 }, () => {
       );
     });
     expect(missing).toEqual([]);
+  });
+});
+
+describe('amounts in another unit in content/ (docs/adr/0148)', { timeout: 60_000 }, () => {
+  /** The keyed number in every unit of its kind, with whether it may be given in that unit. */
+  const ONE_IN: Record<string, [string, number][]> = {
+    cm: [
+      ['mm', 10],
+      ['m', 0.01],
+      ['km', 0.00001],
+    ],
+    m: [
+      ['cm', 100],
+      ['mm', 1000],
+      ['km', 0.001],
+    ],
+    mm: [
+      ['cm', 0.1],
+      ['m', 0.001],
+    ],
+    km: [
+      ['m', 1000],
+      ['cm', 100_000],
+    ],
+    'cm^2': [
+      ['mm^2', 100],
+      ['m^2', 0.0001],
+    ],
+    'm^2': [
+      ['cm^2', 10_000],
+      ['mm^2', 1_000_000],
+    ],
+    'mm^2': [['cm^2', 0.01]],
+    'cm^3': [
+      ['ml', 1],
+      ['L', 0.001],
+      ['mm^3', 1000],
+      ['m^3', 0.000001],
+    ],
+    'm^3': [
+      ['L', 1000],
+      ['cm^3', 1_000_000],
+    ],
+    kg: [
+      ['g', 1000],
+      ['t', 0.001],
+    ],
+    g: [
+      ['kg', 0.001],
+      ['mg', 1000],
+    ],
+    l: [
+      ['ml', 1000],
+      ['cm^3', 1000],
+    ],
+    ml: [
+      ['L', 0.001],
+      ['cm^3', 1],
+    ],
+    min: [
+      ['s', 60],
+      ['h', 1 / 60],
+    ],
+    s: [['min', 1 / 60]],
+    h: [
+      ['min', 60],
+      ['s', 3600],
+    ],
+    'km/h': [['m/s', 1000 / 3600]],
+  };
+
+  it('takes the equal amount unless the question names its unit, and never a wrong factor', () => {
+    const wrong: string[] = [];
+    let [taken, kept] = [0, 0];
+    for (const q of QUESTIONS) {
+      if (q.type !== 'numeric' || !q.answer_key.units || q.answer_key.value === 0) continue;
+      const { units, unit_asked, written_as } = q.answer_key;
+      const others = ONE_IN[normaliseUnit(units[0] as string)];
+      if (!others || written_as) continue;
+      const value = Number(keyedNumberText(q.answer_key));
+      for (const [unit, factor] of others) {
+        const text = (by: number) => `${Number((value * factor * by).toPrecision(15))} ${unit}`;
+        // A value that does not end in this unit cannot be typed.
+        if (text(1).length > 22) continue;
+        if (marked(q, text(1)).isCorrect === (unit_asked === true)) wrong.push(where(q, text(1)));
+        if (unit_asked) kept++;
+        else taken++;
+        for (const by of [10, 0.1, 100, 0.01, -1])
+          if (marked(q, text(by)).isCorrect) wrong.push(where(q, text(by)));
+      }
+    }
+    expect(wrong).toEqual([]);
+    expect(taken).toBeGreaterThan(300);
+    expect(kept).toBeGreaterThan(1000);
   });
 });

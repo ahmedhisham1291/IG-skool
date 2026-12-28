@@ -134,7 +134,8 @@
       "stem_md": "Six runners took these times, in seconds: $21$, $18$, $25$, $19$, $23$, $24$. Find the median.",
       "answer_key": {
         "value": 22,
-        "units": ["seconds"]
+        "units": ["seconds"],
+        "unit_asked": true
       },
       "solution_md": "Write the values in order: $18$, $19$, $21$, $23$, $24$, $25$.\n\nThere are $6$ values, so the median is half way between the $3$rd and $4$th: $(21 + 23) \\div 2 = 22$.\n\nThe median is **$22$** seconds. Taking the middle of the list before ordering it gives a wrong answer.",
       "marks": 1,
@@ -712,7 +713,8 @@
       "stem_md": "The heights, in cm, of the players in two basketball squads:\n\n- Squad A: $152$, $160$, $148$, $155$, $163$\n- Squad B: $158$, $149$, $162$, $166$, $151$, $170$\n\nWork out the difference between the two medians.",
       "answer_key": {
         "value": 5,
-        "units": ["cm"]
+        "units": ["cm"],
+        "unit_asked": true
       },
       "solution_md": "Squad A in order: $148$, $152$, $155$, $160$, $163$; median $155$.\n\nSquad B in order: $149$, $151$, $158$, $162$, $166$, $170$; median $160$.\n\nDifference: $160 - 155 = 5$, so **$5$** cm.",
       "marks": 2,
@@ -726,7 +728,8 @@
       "answer_key": {
         "value": 3.5,
         "units": ["minutes"],
-        "allow_fraction": true
+        "allow_fraction": true,
+        "unit_asked": true
       },
       "solution_md": "Group A in order: $29$, $31$, $34$, $36$, $40$; median $34$.\n\nGroup B in order: $27$, $28$, $30$, $31$, $33$, $35$; median $30.5$.\n\nDifference: $34 - 30.5 = 3.5$, so **$3.5$** minutes.",
       "marks": 2,

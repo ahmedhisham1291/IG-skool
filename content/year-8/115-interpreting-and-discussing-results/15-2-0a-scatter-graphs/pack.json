@@ -759,7 +759,8 @@
       "stem_md": "A scatter graph shows the age in years (across) and the time in minutes to run $5$ km (up) of some adult runners. The line of best fit passes through $(20, 22)$, $(30, 25)$, $(40, 28)$, $(50, 31)$, $(60, 34)$.\n\nUse the line to estimate how many minutes longer a runner aged $50$ takes than a runner aged $30$.",
       "answer_key": {
         "value": 6,
-        "units": ["minutes"]
+        "units": ["minutes"],
+        "unit_asked": true
       },
       "solution_md": "Read up to the line and across, twice: at $50$ the line reads $31$ and at $30$ it reads $25$.\n\n$31 - 25 = 6$, so the estimate is **$6$** minutes.",
       "marks": 2,
@@ -1111,7 +1112,8 @@
       "stem_md": "A scatter graph shows the mass of some dogs in kg (across) and the food they eat in a day in grams (up). The line of best fit passes through $(5, 110)$, $(10, 190)$, $(15, 270)$, $(20, 350)$.\n\nUse the line to estimate the mass of a dog that eats $270$ g a day.",
       "answer_key": {
         "value": 15,
-        "units": ["kg"]
+        "units": ["kg"],
+        "unit_asked": true
       },
       "solution_md": "This time the value you know is on the **vertical** axis. Start at $270$ there, go across to the line, then down to the horizontal axis: it reads $15$.\n\nThe estimate is **$15$** kg.",
       "marks": 1,

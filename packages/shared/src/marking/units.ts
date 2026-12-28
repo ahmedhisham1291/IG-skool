@@ -45,6 +45,8 @@ const OTHERS: Record<string, string> = {
   kilogram: 'kg',
   kilogramme: 'kg',
   kilo: 'kg',
+  t: 't',
+  tonne: 't',
   mg: 'mg',
   milligram: 'mg',
   l: 'l',
@@ -80,6 +82,8 @@ const PREFIXES: Record<string, string> = {
   tera: 'T',
   giga: 'G',
   mega: 'M',
+  hecto: 'h',
+  deci: 'd',
   kilo: 'k',
   centi: 'c',
   milli: 'm',
@@ -116,6 +120,7 @@ const BYTE_PREFIXES: Record<string, string> = { ...CAPITAL_PREFIXES, k: 'kilo', 
  */
 function spellCapitals(s: string): string {
   return s
+    .replace(/(?<!\p{L})([GT])L(?!\p{L})/gu, '$1l')
     .replace(/(?<!\p{L})([MGT])([mgl])(?!\p{L})/gu, (_, prefix: string, unit: string) => {
       const name = unit === 'm' ? 'metre' : unit === 'g' ? 'gram' : 'litre';
       return `${CAPITAL_PREFIXES[prefix]}${name}`;

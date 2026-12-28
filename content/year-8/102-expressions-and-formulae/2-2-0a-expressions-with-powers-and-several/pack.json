@@ -102,7 +102,8 @@
       "answer_key": {
         "accepted": ["24y^2"],
         "units": ["cm^2"],
-        "form": "simplest"
+        "form": "simplest",
+        "unit_asked": true
       },
       "solution_md": "Each face is a square of side $2y$: its area is $2y \\times 2y = 4y^2$. A cube has $6$ faces: $6 \\times 4y^2 = 24y^2$. Writing $12y^2$ uses $2y^2$ for a face, forgetting to square the $2$.",
       "marks": 2,
@@ -158,7 +159,8 @@
       "answer_key": {
         "accepted": ["14x^2"],
         "units": ["cm^2"],
-        "form": "formula"
+        "form": "formula",
+        "unit_asked": true
       },
       "solution_md": "The rectangle's area is $5x \\times 3x = 15x^2$. The square's area is $x \\times x = x^2$. What is left: $15x^2 - x^2 = 14x^2$. Taking away $x$ instead of $x^2$ mixes a length with an area, and $8x^2$ adds the sides instead of multiplying them.",
       "marks": 3,
@@ -215,7 +217,8 @@
       "answer_key": {
         "accepted": ["4x^2+28x"],
         "units": ["cm^2"],
-        "form": "expanded"
+        "form": "expanded",
+        "unit_asked": true
       },
       "solution_md": "Area is length $\\times$ width: $4x(x + 7)$. Multiply each term in the bracket by $4x$: $4x \\times x = 4x^2$ and $4x \\times 7 = 28x$. So the area is $4x^2 + 28x$ cm$^2$. $4x^2 + 7$ forgets to multiply the $7$.",
       "marks": 2,
@@ -229,7 +232,8 @@
       "answer_key": {
         "accepted": ["4sqrt(k)"],
         "units": ["cm"],
-        "form": "formula"
+        "form": "formula",
+        "unit_asked": true
       },
       "solution_md": "The side of the square is the number that multiplies by itself to give $k$: $\\sqrt{k}$ cm. A square has $4$ equal sides, so the perimeter is $4\\sqrt{k}$ cm. $4k$ treats the area as a side, and $\\frac{k}{4}$ divides the area.",
       "marks": 2,
@@ -243,7 +247,8 @@
       "answer_key": {
         "accepted": ["x+6y"],
         "units": ["cm"],
-        "form": "simplest"
+        "form": "simplest",
+        "unit_asked": true
       },
       "solution_md": "Add the four sides: $\\frac{1}{2}x + 3y + \\frac{1}{2}x + 3y$. Two halves of $x$ make $x$, and $3y + 3y = 6y$. So the perimeter is $x + 6y$ cm. (Its area is $\\frac{1}{2}x \\times 3y = \\frac{3}{2}xy$ cm$^2$.)",
       "marks": 2,
@@ -339,7 +344,8 @@
       "answer_key": {
         "accepted": ["6y^2-3y"],
         "units": ["cm^2"],
-        "form": "expanded"
+        "form": "expanded",
+        "unit_asked": true
       },
       "solution_md": "Area is length $\\times$ width: $3y(2y - 1)$. Multiply each term in the bracket by $3y$: $3y \\times 2y = 6y^2$ and $3y \\times (-1) = -3y$. So the area is $6y^2 - 3y$ cm$^2$. $6y^2 - 1$ forgets to multiply the $1$, and $5y - 1$ adds instead of multiplying.",
       "marks": 2,

@@ -211,7 +211,8 @@
       "stem_md": "The frequency table shows the distances, $d$ m, that paper planes flew in a class contest.\n\n- $0 \\le d < 4$: $3$\n- $4 \\le d < 8$: $7$\n- $8 \\le d < 12$: $6$\n- $12 \\le d < 16$: $4$\n\nUsing the midpoints, estimate the total of all the values, in m.",
       "answer_key": {
         "value": 164,
-        "units": ["m"]
+        "units": ["m"],
+        "unit_asked": true
       },
       "solution_md": "Each class's values are taken to be at its midpoint: $2$, $6$, $10$, $14$.\n\n$2 \\times 3 + 6 \\times 7 + 10 \\times 6 + 14 \\times 4 = 164$, so about **$164$** m.",
       "marks": 1,
@@ -224,7 +225,8 @@
       "stem_md": "The frequency table shows the hours, $t$, that some students spent on homework in one week.\n\n- $0 \\le t < 4$: $5$\n- $4 \\le t < 8$: $9$\n- $8 \\le t < 12$: $8$\n- $12 \\le t < 16$: $3$\n\nUsing the midpoints, estimate the total of all the values, in hours.",
       "answer_key": {
         "value": 186,
-        "units": ["hours"]
+        "units": ["hours"],
+        "unit_asked": true
       },
       "solution_md": "Each class's values are taken to be at its midpoint: $2$, $6$, $10$, $14$.\n\n$2 \\times 5 + 6 \\times 9 + 10 \\times 8 + 14 \\times 3 = 186$, so about **$186$** hours.",
       "marks": 1,
@@ -237,7 +239,8 @@
       "stem_md": "The frequency table shows how long, $t$ minutes, shoppers spent in a bookshop.\n\n- $0 \\le t < 20$: $6$\n- $20 \\le t < 40$: $10$\n- $40 \\le t < 60$: $7$\n- $60 \\le t < 80$: $2$\n\nUsing the midpoints, estimate the total of all the values, in minutes.",
       "answer_key": {
         "value": 850,
-        "units": ["minutes"]
+        "units": ["minutes"],
+        "unit_asked": true
       },
       "solution_md": "Each class's values are taken to be at its midpoint: $10$, $30$, $50$, $70$.\n\n$10 \\times 6 + 30 \\times 10 + 50 \\times 7 + 70 \\times 2 = 850$, so about **$850$** minutes.",
       "marks": 1,
@@ -250,7 +253,8 @@
       "stem_md": "The frequency table shows how long, $t$ minutes, customers waited at a phone shop.\n\n- $0 \\le t < 10$: $6$\n- $10 \\le t < 20$: $15$\n- $20 \\le t < 30$: $11$\n- $30 \\le t < 40$: $8$\n\nWork out an estimate of the mean. Give your answer correct to the nearest minute.",
       "answer_key": {
         "value": 20,
-        "units": ["minutes"]
+        "units": ["minutes"],
+        "unit_asked": true
       },
       "solution_md": "The midpoints are $5$, $15$, $25$, $35$.\n\nMultiply each midpoint by its frequency and add: $5 \\times 6 + 15 \\times 15 + 25 \\times 11 + 35 \\times 8 = 810$.\n\nDivide by the total frequency, $40$: $810 \\div 40 = 20.25$. Correct to the nearest minute, the estimate of the mean is **$20$** minutes.\n\nDividing by the number of classes ($4$) is the usual mistake.",
       "marks": 2,
@@ -289,7 +293,8 @@
       "stem_md": "The frequency table shows the heights, $h$ cm, of the players at a volleyball trial.\n\n- $150 \\le h < 160$: $5$\n- $160 \\le h < 170$: $12$\n- $170 \\le h < 180$: $16$\n- $180 \\le h < 190$: $7$\n\nWork out an estimate of the range, in cm.",
       "answer_key": {
         "value": 40,
-        "units": ["cm"]
+        "units": ["cm"],
+        "unit_asked": true
       },
       "solution_md": "The highest possible value is $190$ (the end of the last class) and the lowest possible is $150$ (the start of the first). Estimate of the range: $190 - 150 = 40$, so **$40$** cm.",
       "marks": 1,
@@ -302,7 +307,8 @@
       "stem_md": "The frequency table shows how long, $t$ minutes, students took to finish a crossword.\n\n- $0 \\le t < 15$: $12$\n- $15 \\le t < 30$: $10$\n- $30 \\le t < 45$: $5$\n- $45 \\le t < 60$: $3$\n\nWork out an estimate of the range, in minutes.",
       "answer_key": {
         "value": 60,
-        "units": ["minutes"]
+        "units": ["minutes"],
+        "unit_asked": true
       },
       "solution_md": "The highest possible value is $60$ (the end of the last class) and the lowest possible is $0$ (the start of the first). Estimate of the range: $60 - 0 = 60$, so **$60$** minutes.",
       "marks": 1,
@@ -315,7 +321,8 @@
       "stem_md": "The frequency table shows the masses, $m$ kg, of the school bags in a class.\n\n- $2 < m \\le 4$: $4$\n- $4 < m \\le 6$: $11$\n- $6 < m \\le 8$: $8$\n- $8 < m \\le 10$: $2$\n\nWork out an estimate of the range, in kg.",
       "answer_key": {
         "value": 8,
-        "units": ["kg"]
+        "units": ["kg"],
+        "unit_asked": true
       },
       "solution_md": "The highest possible value is $10$ (the end of the last class) and the lowest possible is $2$ (the start of the first). Estimate of the range: $10 - 2 = 8$, so **$8$** kg.",
       "marks": 1,
@@ -418,7 +425,8 @@
       "stem_md": "The frequency table shows the heights, $h$ cm, of the players at a volleyball trial.\n\n- $150 \\le h < 160$: $5$\n- $160 \\le h < 170$: $12$\n- $170 \\le h < 180$: $16$\n- $180 \\le h < 190$: $7$\n\nWork out an estimate of the mean. Give your answer correct to the nearest centimetre.",
       "answer_key": {
         "value": 171,
-        "units": ["cm"]
+        "units": ["cm"],
+        "unit_asked": true
       },
       "solution_md": "The midpoints are $155$, $165$, $175$, $185$.\n\nMultiply each midpoint by its frequency and add: $155 \\times 5 + 165 \\times 12 + 175 \\times 16 + 185 \\times 7 = 6850$.\n\nDivide by the total frequency, $40$: $6850 \\div 40 = 171.25$. Correct to the nearest centimetre, the estimate of the mean is **$171$** cm.\n\nDividing by the number of classes ($4$) is the usual mistake.",
       "marks": 2,
@@ -694,7 +702,8 @@
       "stem_md": "The frequency table shows the lengths, $l$ cm, of fish caught on a fishing trip.\n\n- $10 \\le l < 15$: $9$\n- $15 \\le l < 20$: $14$\n- $20 \\le l < 25$: $6$\n- $25 \\le l < 30$: $3$\n- $30 \\le l < 35$: $2$\n- $35 \\le l < 40$: $1$\n\nWork out an estimate of the range, in cm.",
       "answer_key": {
         "value": 30,
-        "units": ["cm"]
+        "units": ["cm"],
+        "unit_asked": true
       },
       "solution_md": "The highest possible value is $40$ (the end of the last class) and the lowest possible is $10$ (the start of the first). Estimate of the range: $40 - 10 = 30$, so **$30$** cm.",
       "marks": 1,
@@ -707,7 +716,8 @@
       "stem_md": "The frequency table shows the data, $d$ GB, that some students used in a week.\n\n- $0 \\le d < 5$: $8$\n- $5 \\le d < 10$: $11$\n- $10 \\le d < 15$: $15$\n- $15 \\le d < 20$: $6$\n\nWork out an estimate of the range, in GB.",
       "answer_key": {
         "value": 20,
-        "units": ["GB"]
+        "units": ["GB"],
+        "unit_asked": true
       },
       "solution_md": "The highest possible value is $20$ (the end of the last class) and the lowest possible is $0$ (the start of the first). Estimate of the range: $20 - 0 = 20$, so **$20$** GB.",
       "marks": 1,
@@ -721,7 +731,8 @@
       "answer_key": {
         "value": 2.5,
         "units": ["minutes", "more", "more minutes", "minutes more", "longer", "minutes longer"],
-        "allow_fraction": true
+        "allow_fraction": true,
+        "unit_asked": true
       },
       "solution_md": "Estimate each mean with the midpoints $5$, $15$, $25$, $35$.\n\nStation A: $750 \\div 40 = 18.75$. Station B: $650 \\div 40 = 16.25$.\n\n$18.75 - 16.25 = 2.5$, so about **$2.5$** minutes.",
       "marks": 2,
@@ -735,7 +746,8 @@
       "answer_key": {
         "value": 2.6,
         "units": ["minutes", "more", "more minutes", "minutes more", "longer", "minutes longer"],
-        "allow_fraction": true
+        "allow_fraction": true,
+        "unit_asked": true
       },
       "solution_md": "Estimate each mean with the midpoints $2$, $6$, $10$, $14$.\n\nCafé P: $344 \\div 40 = 8.6$. Café Q: $240 \\div 40 = 6$.\n\n$8.6 - 6 = 2.6$, so about **$2.6$** minutes.",
       "marks": 2,

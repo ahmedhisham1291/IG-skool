@@ -5,7 +5,7 @@
     "title": "Ratios with different units",
     "summary": "Simplify and compare ratios when the quantities have different units.",
     "notes_md": "## Remember\n\nBefore you simplify a ratio, write all the quantities in the **same units**.\n\n## Key points\n\n- Change the larger unit into the smaller one, so the numbers stay whole.\n- When the units are the same, leave them out.\n- Then divide by the highest common factor.\n- For time, remember that ${1\\text{ hour} = 60\\text{ minutes}}$.\n- To compare two things, divide to find the amount for one of each.\n\n## Example\n\nSimplify ${3\\text{ m} : 60\\text{ cm}}$.\n\n${3\\text{ m} = 300\\text{ cm}}$, so the ratio is ${300:60}$.\n\nDivide both by $60$ to get ${5:1}$.\n\n## Watch out\n\n$1$ hour $20$ minutes is $80$ minutes. It is not $1.2$ hours.",
-    "skill": [],
+    "skill": ["units"],
     "mistakes": [
       {
         "wrong_md": "${4\\text{ m} : 80\\text{ cm} = 4:80 = 1:20}$",
@@ -484,7 +484,9 @@
       "stem_md": "Four bowls hold $1.4$ litres and three jars hold $960$ ml. How many more ml does one bowl hold than one jar?",
       "answer_key": {
         "value": 30,
-        "units": ["ml"]
+        "units": ["ml"],
+        "units_strict": false,
+        "unit_asked": true
       },
       "solution_md": "Write both amounts in ml: $1400$ ml and $960$ ml. Then divide to find one of each.\n\nOne bowl: ${1400 \\div 4 = 350}$ ml\n\nOne jar: ${960 \\div 3 = 320}$ ml\n\n${350 - 320 = 30}$, so one bowl holds **$30$ ml** more.",
       "marks": 2,
@@ -497,7 +499,9 @@
       "stem_md": "Five boxes of dates have a mass of $2.1$ kg and two boxes of figs have a mass of $900$ g. How many more grams is one box of figs than one box of dates?",
       "answer_key": {
         "value": 30,
-        "units": ["g"]
+        "units": ["g"],
+        "units_strict": false,
+        "unit_asked": true
       },
       "solution_md": "Write both amounts in g: $2100$ g and $900$ g. Then divide to find one of each.\n\nOne box of dates: ${2100 \\div 5 = 420}$ g\n\nOne box of figs: ${900 \\div 2 = 450}$ g\n\n${450 - 420 = 30}$, so one box of figs weighs **$30$ g** more.",
       "marks": 2,
@@ -510,7 +514,9 @@
       "stem_md": "Six tiles in a row have a total length of $1.5$ m. Four bricks in a row have a total length of $92$ cm. How many cm longer is one tile than one brick?",
       "answer_key": {
         "value": 2,
-        "units": ["cm"]
+        "units": ["cm"],
+        "units_strict": false,
+        "unit_asked": true
       },
       "solution_md": "Write both amounts in cm: $150$ cm and $92$ cm. Then divide to find one of each.\n\nOne tile: ${150 \\div 6 = 25}$ cm\n\nOne brick: ${92 \\div 4 = 23}$ cm\n\n${25 - 23 = 2}$, so one tile is **$2$ cm** longer.",
       "marks": 2,
@@ -601,7 +607,9 @@
       "stem_md": "Three bottles hold $2.25$ litres and five cartons hold $3500$ ml. How many more ml does one bottle hold than one carton?",
       "answer_key": {
         "value": 50,
-        "units": ["ml"]
+        "units": ["ml"],
+        "units_strict": false,
+        "unit_asked": true
       },
       "solution_md": "Write both amounts in ml: $2250$ ml and $3500$ ml. Then divide to find one of each.\n\nOne bottle: ${2250 \\div 3 = 750}$ ml\n\nOne carton: ${3500 \\div 5 = 700}$ ml\n\n${750 - 700 = 50}$, so one bottle holds **$50$ ml** more.",
       "marks": 2,
@@ -614,7 +622,9 @@
       "stem_md": "Four bags of rice have a mass of $3.4$ kg and three bags of lentils have a mass of $2400$ g. How many more grams is one bag of rice than one bag of lentils?",
       "answer_key": {
         "value": 50,
-        "units": ["g"]
+        "units": ["g"],
+        "units_strict": false,
+        "unit_asked": true
       },
       "solution_md": "Write both amounts in g: $3400$ g and $2400$ g. Then divide to find one of each.\n\nOne bag of rice: ${3400 \\div 4 = 850}$ g\n\nOne bag of lentils: ${2400 \\div 3 = 800}$ g\n\n${850 - 800 = 50}$, so one bag of rice weighs **$50$ g** more.",
       "marks": 2,

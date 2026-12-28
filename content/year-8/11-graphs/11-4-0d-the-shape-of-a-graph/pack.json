@@ -253,7 +253,8 @@
       "stem_md": "A water tank holds $100$ litres at the start. A pump fills it at $40$ litres per minute for $10$ minutes, then stops for $5$ minutes. Then water is used at $25$ litres per minute. Draw the graph of litres against time in your head or on paper. After how many minutes from the start is the tank back to $100$ litres?",
       "answer_key": {
         "value": 31,
-        "units": ["minutes", "min", "mins", "minute"]
+        "units": ["minutes", "min", "mins", "minute"],
+        "unit_asked": true
       },
       "solution_md": "After $10$ minutes: $100 + 40 \\times 10 = 500$ litres, the point $(10, 500)$. The stop gives $(15, 500)$. Using $500 - 100 = 400$ litres at $25$ litres per minute takes $400 \\div 25 = 16$ minutes, so $(31, 100)$. The answer $16$ forgets the first $15$ minutes; $35$ uses all $500$ litres.",
       "marks": 3,
@@ -280,7 +281,8 @@
       "stem_md": "A tank has two parts with straight sides, one on top of the other. The bottom part is $30$ cm deep. Each centimetre of depth in the top part holds twice as much water as in the bottom part. A steady tap raises the water in the bottom part by $2$ cm per minute. How many minutes does it take to fill the tank to a depth of $50$ cm?",
       "answer_key": {
         "value": 35,
-        "units": ["minutes", "min", "mins", "minute"]
+        "units": ["minutes", "min", "mins", "minute"],
+        "unit_asked": true
       },
       "solution_md": "Bottom part: $30 \\div 2 = 15$ minutes. The top part needs twice as much water for each centimetre, so the same tap raises the water there by only $1$ cm per minute. The top $50 - 30 = 20$ cm take $20 \\div 1 = 20$ minutes. In all: $15 + 20 = 35$ minutes. On the graph of depth against time this is a straight part, then a less steep straight part. The answer $25$ uses $2$ cm per minute all the way up.",
       "marks": 3,
@@ -323,7 +325,8 @@
       "stem_md": "Ramy runs $3$ km from home in $15$ minutes, rests for $5$ minutes, then walks back home at $4$ km/h. Drawn as a distance-time graph, at how many minutes after the start does the line reach $0$ km?",
       "answer_key": {
         "value": 65,
-        "units": ["minutes", "min", "mins", "minute"]
+        "units": ["minutes", "min", "mins", "minute"],
+        "unit_asked": true
       },
       "solution_md": "The run ends at $(15, 3)$ and the rest at $(20, 3)$. Walking $3$ km at $4$ km/h takes $\\frac{3}{4}$ of an hour, $45$ minutes. He is home at $20 + 45 = 65$ minutes. $45$ is only the walk.",
       "marks": 2,

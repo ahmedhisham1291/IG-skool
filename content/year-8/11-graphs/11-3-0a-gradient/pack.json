@@ -181,7 +181,8 @@
       "stem_md": "A minibus starts a trip with $45$ litres of fuel. The graph of the fuel against the distance is a straight line, and after $150$ km there are $33$ litres left. At the same rate, after how many kilometres will $9$ litres be left?",
       "answer_key": {
         "value": 450,
-        "units": ["km", "kilometres", "kilometers"]
+        "units": ["km", "kilometres", "kilometers"],
+        "unit_asked": true
       },
       "solution_md": "The gradient is $\\frac{33 - 45}{150 - 0} = \\frac{-12}{150} = -0.08$ litres per km. So $F = -0.08d + 45$. For $9$ litres: $-0.08d + 45 = 9$, so $0.08d = 36$ and $d = 450$ km. The answer $112.5$ divides $9$ by $0.08$ and forgets the $45$ litres at the start.",
       "marks": 3,
@@ -300,7 +301,8 @@
       "stem_md": "A phone charges along a straight-line graph. At $0$ minutes the battery shows $10\\%$, and at $20$ minutes it shows $50\\%$. At the same rate, after how many minutes will it show $90\\%$?",
       "answer_key": {
         "value": 40,
-        "units": ["minutes", "min", "mins"]
+        "units": ["minutes", "min", "mins"],
+        "unit_asked": true
       },
       "solution_md": "The gradient is $\\frac{50 - 10}{20 - 0} = \\frac{40}{20} = 2$ percent per minute, and the battery starts at $10\\%$, so $B = 2t + 10$. For $90\\%$: $2t + 10 = 90$, so $2t = 80$ and $t = 40$ minutes. The answer $45$ divides $90$ by $2$ and forgets the $10\\%$ at the start.",
       "marks": 3,
