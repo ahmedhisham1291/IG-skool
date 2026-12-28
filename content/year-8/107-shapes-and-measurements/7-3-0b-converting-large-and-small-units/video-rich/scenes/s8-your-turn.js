@@ -57,9 +57,9 @@
       s += w(c1 + 0.8, 2, 316, '0.00006 kg', W.INK, 60) + w(c2, 2, 396, '= ? mg', W.INK, 60);
       s += `<path d="${X.map((x) => `M ${x + 28} 450 H ${x + CW - 28}`).join(' ')}" stroke="${W.LINE}" stroke-width="3" opacity="${W.fadeIn(t, r0, 0.4).toFixed(3)}"/>`;
       s +=
-        w(r1, 0, 550, '1 Gm = 1 000 000 000 m', W.SKY_D, 46) +
+        w(r1, 0, 550, '1 Gm = 1 000 000 000 m', W.SKY_D, 42) +
         w(r2, 0, 660, '2.7 × 1 000 000 000', W.INK, 52) +
-        w(r3, 0, 780, `= ${D.partA} m`, W.GREEN_D, 58);
+        w(r3, 0, 780, `= ${D.partA} m`, W.GREEN_D, 54);
       s +=
         w(u1, 1, 550, '1000 mg = 1 g', W.SKY_D) +
         w(u2, 1, 660, '83 000 ÷ 1000') +
@@ -70,8 +70,8 @@
         w(v3, 2, 690, `= ${D.partC.g} g`);
       s +=
         w(v4, 2, 775, 'g → mg', W.SKY_D) +
-        w(v5, 2, 845, `${D.partC.g} × 1000`) +
-        Circ.math(t, v6, X[2] + 320, 845, `= ${D.partC.mg} mg`, 58, W.GREEN_D);
+        w(v5, 2, 845, `${D.partC.g} × 1000`, W.INK, 46) +
+        Circ.math(t, v6, X[2] + 316, 845, `= ${D.partC.mg} mg`, 52, W.GREEN_D);
       s += HUD.banner(t, 0.4, 'Your turn', { x: 960, y: 480, size: 110, out: a0 - 0.3 });
       s += HUD.pauseCard(t, tPause, 5, 960, 650);
       return s;

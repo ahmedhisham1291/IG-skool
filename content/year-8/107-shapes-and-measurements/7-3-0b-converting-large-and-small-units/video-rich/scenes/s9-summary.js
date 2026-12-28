@@ -34,7 +34,7 @@
       let g = `<rect width="1920" height="1080" fill="#E3EDF3"/><rect y="770" width="1920" height="310" fill="#B9A488"/><rect y="758" width="1920" height="16" fill="#7F6A4E"/>`;
       g += `<rect x="130" y="110" width="760" height="520" rx="16" fill="#17324F" stroke="${Circ.OUT}" stroke-width="8"/>${Un.stars(
         [
-          [180, 160, 4],
+          [160, 390, 4],
           [500, 580, 5],
           [820, 170, 4],
           [640, 150, 5],
@@ -62,7 +62,7 @@
         [e4, P('shrug', 'laughing', -25)],
       ]);
       const d = Circ.p(t, e1);
-      g += `<path d="M 780 700 H 1570 M 800 684 L 776 700 L 800 716 M 1550 684 L 1574 700 L 1550 716" fill="none" stroke="${W.RED_D}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="${d.toFixed(3)}"/>`;
+      g += `<path d="M 780 700 H 1530 M 800 684 L 776 700 L 800 716 M 1510 684 L 1534 700 L 1510 716" fill="none" stroke="${W.RED_D}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="${d.toFixed(3)}"/>`;
       g += Circ.pill(t, e2, 1180, 630, '0.004 km', 'plain', 60, e3);
       g += Circ.pill(t, e3, 1180, 630, '4 m!', 'green', 68);
       return s + `<g opacity="${k.toFixed(3)}">${g}</g>`;

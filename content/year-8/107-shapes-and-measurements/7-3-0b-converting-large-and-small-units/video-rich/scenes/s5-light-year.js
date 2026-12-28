@@ -21,9 +21,9 @@
       let s = Board.board(t, { label: 'The light year' });
       // a ray of light that crosses the sky for one year
       s += `<rect x="80" y="110" width="1760" height="170" rx="22" fill="#17324F"/>${Un.stars([
-        [140, 150, 4],
+        [110, 260, 4],
         [520, 250, 4],
-        [900, 140, 5],
+        [760, 255, 4],
         [1300, 250, 4],
         [1620, 140, 4],
       ])}${Un.earth(180, 195, 50)}`;

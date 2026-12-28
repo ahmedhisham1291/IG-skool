@@ -27,7 +27,9 @@
       X.forEach((x, i) => {
         const k = Circ.p(t, a[i]);
         s += `<g opacity="${k.toFixed(3)}"><rect x="${x}" y="190" width="460" height="370" rx="20" fill="#FFFFFF" stroke="${W.BRASS}" stroke-width="6"/><g transform="translate(${x},190)">${pic[i]}</g></g>`;
-        s += Circ.math(t, w[i] - 0.9, x + 230, 516, text[i], 50, W.INK, { anchor: 'middle' });
+        s += Circ.math(t, w[i] - 0.9, x + 230, 516, text[i], i === 1 ? 43 : 50, W.INK, {
+          anchor: 'middle',
+        });
       });
       s += HUD.banner(t, 0.2, 'Space and computers', { x: 960, y: 128, size: 56, out: b0 - 0.2 });
       s += Circ.pill(t, b0, 960, 122, 'hard to compare!', 'red', 56, b1);

@@ -24,12 +24,12 @@
       s += Circ.math(t, c2 + 0.3, 110, 200, `45 000 µg = ${D.seed} g`, 84, W.GREEN_D);
       const dim = t > b0 ? '#8A96A8' : W.INK;
       s += Circ.math(t, a1, 110, 320, '1 µg = 0.000 001 g', 66, dim);
-      s += Circ.pill(t, a3, 1040, 300, 'easy to lose a zero', 'red', 46, b0);
+      s += Circ.pill(t, a3, 1080, 300, 'easy to lose a zero', 'red', 44, b0);
       void a2;
-      s += Circ.pill(t, b1, 1040, 300, 'turn it around', 'brass', 50);
+      s += Circ.pill(t, b1, 1080, 300, 'turn it around', 'brass', 46);
       s += Circ.math(t, b2, 110, 440, '? µg = 1 g', 72, W.SKY_D, { out: b3 });
       s += Circ.math(t, b3 + 0.3, 110, 440, '1 000 000 µg = 1 g', 72, W.SKY_D);
-      s += Circ.pill(t, b4, 1040, 420, 'divide by 1 000 000', 'dark', 50);
+      s += Circ.pill(t, b4, 1080, 420, 'divide by 1 000 000', 'dark', 44);
       s += Circ.math(t, c0, 110, 580, '45 000 ÷ 1 000 000', 72);
       s += Circ.math(
         t,

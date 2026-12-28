@@ -23,7 +23,7 @@
       s += Circ.math(t, b3 + 0.3, 110, 200, `3.6 Mm = ${D.large} m`, 84, W.GREEN_D);
       s += Circ.pill(t, a1, 1500, 175, 'What is one of them?', 'plain', 48, b0);
       s += Circ.math(t, a2, 110, 320, '1 Mm = 1 000 000 m', 68, W.SKY_D);
-      s += Un.blocks(1010, 260, 185, 3.6, Circ.p(t, b0), '1 Mm');
+      s += Un.blocks(1110, 250, 162, 3.6, Circ.p(t, b0), '1 Mm');
       s += Circ.pill(t, b1, 1420, 430, 'multiply', 'brass', 48, c0);
       s += Circ.math(t, b2, 110, 430, '3.6 × 1 000 000', 68);
       s += Circ.math(
