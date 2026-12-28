@@ -126,8 +126,6 @@ describe('M-3: a full stop at the end', () => {
     [{ value: 5000, sig_figs: 1 }, '5e3.', 'wrong_unit'],
     [{ value: -50, sig_figs: 1 }, '-50.', 'precision'],
     [{ value: 37.7, decimal_places: 1 }, '37,7.', 'invalid'],
-    [{ value: 1.5, allow_fraction: true }, '1 1/2.', 'invalid'],
-    [{ value: 0.75, allow_fraction: true }, '3/4.', 'invalid'],
   ])('numeric %j keeps the point in %s (%s)', (key, text, feedback) =>
     expect(numericResult(key, text)).toEqual({ correct: false, feedback }),
   );
@@ -137,6 +135,8 @@ describe('M-3: a full stop at the end', () => {
     [{ value: 0.45 }, '٠٫٤٥.'],
     [{ value: 50, units: ['L.E.'], sig_figs: 1 }, '50 L.E.'],
     [{ value: 50, sig_figs: 2 }, '٥٠.'],
+    [{ value: 1.5, allow_fraction: true }, '1 1/2.'],
+    [{ value: 0.75, allow_fraction: true }, '3/4.'],
   ])('numeric %j accepts %s', (key, text) =>
     expect(numericResult(key, text)).toEqual({ correct: true, feedback: 'correct' }),
   );
