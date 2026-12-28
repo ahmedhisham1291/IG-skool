@@ -28,7 +28,11 @@ export class FakeSessions implements SessionMinter {
   /** Addresses confirmed by a code, with what it was for. */
   proven: { email: string; purpose: EmailCodePurpose }[] = [];
 
-  fromEmail(email: string, purpose: EmailCodePurpose, clientIp: string | null) {
+  fromEmail(
+    email: string,
+    purpose: EmailCodePurpose,
+    clientIp: string | null,
+  ): Promise<NewSession | null> {
     this.proven.push({ email, purpose });
     return this.create(email, clientIp);
   }

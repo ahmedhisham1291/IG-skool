@@ -7,7 +7,7 @@
 // three hours of the window hold 36 runs: 3,600 families at the default batch.
 import { safeFailure } from '../_shared/log_safe.ts';
 import type { z } from 'zod';
-import type { ScheduledSpec } from '../_shared/scheduled.ts';
+import type { ScheduledDeps, ScheduledSpec } from '../_shared/scheduled.ts';
 import { input, type output } from './schema.ts';
 import { inReportWindow, summariseKid, weekEnding, weeklyEmail } from './week.ts';
 
@@ -40,6 +40,19 @@ export async function weeklyEmailKey(parentId: string, week: string): Promise<st
   const data = new TextEncoder().encode(`weekly-report|${parentId}|${week}`);
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
   return `weekly-report/${Array.from(digest, (b) => b.toString(16).padStart(2, '0')).join('')}`;
+}
+
+/**
+ * Takes the claim of an email that was not sent back, with a second try: while the claim stays, the
+ * parent gets no email this week. When both fail the run still goes on to the next parent.
+ */
+async function release(deps: ScheduledDeps, parentId: string, week: string): Promise<void> {
+  const take = () => deps.notify.releaseWeekly(parentId, week);
+  try {
+    await take().catch(take);
+  } catch (error) {
+    deps.log.error('weekly-report.release_failed', { parent: parentId, ...safeFailure(error) });
+  }
 }
 
 export const spec: ScheduledSpec<typeof input, Result> = {
@@ -95,7 +108,7 @@ export const spec: ScheduledSpec<typeof input, Result> = {
         result.sent++;
       } catch (error) {
         result.failed++;
-        await deps.notify.releaseWeekly(parentId, week);
+        await release(deps, parentId, week);
         deps.log.error('weekly-report.send_failed', {
           parent: parentId,
           ...safeFailure(error),

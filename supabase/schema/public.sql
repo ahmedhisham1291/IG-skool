@@ -5002,7 +5002,7 @@ $$;
 ALTER FUNCTION "public"."restore_content_lesson"("p_lesson_id" "uuid") OWNER TO "postgres";
 
 
-CREATE OR REPLACE FUNCTION "public"."restore_email_code"("p_address" "text", "p_code_hash" "text") RETURNS boolean
+CREATE OR REPLACE FUNCTION "public"."restore_email_code"("p_address" "text", "p_code_hash" "text", "p_try" "uuid" DEFAULT NULL::"uuid") RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -5010,13 +5010,14 @@ begin
   update public.email_codes c
     set code_hash = c.spent_hash, spent_hash = null, updated_at = now()
     where c.address_hash = p_address and c.spent_hash = p_code_hash
+      and c.spent_by is not distinct from p_try
       and c.expires_at > now() and (c.locked_until is null or c.locked_until <= now());
   return found;
 end;
 $$;
 
 
-ALTER FUNCTION "public"."restore_email_code"("p_address" "text", "p_code_hash" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."restore_email_code"("p_address" "text", "p_code_hash" "text", "p_try" "uuid") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."restore_kid_code"("p_code" "uuid") RETURNS "void"
@@ -6108,7 +6109,7 @@ $$;
 ALTER FUNCTION "public"."tell_parent_of_kid"() OWNER TO "postgres";
 
 
-CREATE OR REPLACE FUNCTION "public"."try_email_code"("p_address" "text", "p_code_hash" "text") RETURNS TABLE("result" "text", "just_locked" boolean, "locked_for_s" integer)
+CREATE OR REPLACE FUNCTION "public"."try_email_code"("p_address" "text", "p_code_hash" "text", "p_try" "uuid" DEFAULT NULL::"uuid") RETURNS TABLE("result" "text", "just_locked" boolean, "locked_for_s" integer)
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
@@ -6132,7 +6133,8 @@ begin
   end if;
   if v_row.code_hash = p_code_hash then
     update public.email_codes c
-      set code_hash = null, spent_hash = v_row.code_hash, locked_until = null, updated_at = now()
+      set code_hash = null, spent_hash = v_row.code_hash, spent_by = p_try, locked_until = null,
+          updated_at = now()
       where c.address_hash = p_address;
     return query select 'ok', false, 0;
     return;
@@ -6155,7 +6157,7 @@ end;
 $$;
 
 
-ALTER FUNCTION "public"."try_email_code"("p_address" "text", "p_code_hash" "text") OWNER TO "postgres";
+ALTER FUNCTION "public"."try_email_code"("p_address" "text", "p_code_hash" "text", "p_try" "uuid") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."unread_notification_count"("p_kinds" "text"[] DEFAULT NULL::"text"[]) RETURNS integer
@@ -7197,6 +7199,7 @@ CREATE TABLE IF NOT EXISTS "public"."email_codes" (
     "locked_until" timestamp with time zone,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "spent_hash" "text",
+    "spent_by" "uuid",
     CONSTRAINT "email_codes_address_hash_check" CHECK (("address_hash" ~ '^[0-9a-f]{64}$'::"text")),
     CONSTRAINT "email_codes_code_hash_check" CHECK (("code_hash" ~ '^[0-9a-f]{64}$'::"text")),
     CONSTRAINT "email_codes_live_or_spent" CHECK ((("code_hash" IS NULL) OR ("spent_hash" IS NULL))),
@@ -7213,6 +7216,10 @@ COMMENT ON TABLE "public"."email_codes" IS 'The live email code of an address an
 
 
 COMMENT ON COLUMN "public"."email_codes"."spent_hash" IS 'The right code last used, until a new one is saved. Only restore_email_code() makes it live again.';
+
+
+
+COMMENT ON COLUMN "public"."email_codes"."spent_by" IS 'The try that used spent_hash: only that one may give the code back.';
 
 
 
@@ -10514,8 +10521,8 @@ GRANT ALL ON FUNCTION "public"."restore_content_lesson"("p_lesson_id" "uuid") TO
 
 
 
-REVOKE ALL ON FUNCTION "public"."restore_email_code"("p_address" "text", "p_code_hash" "text") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."restore_email_code"("p_address" "text", "p_code_hash" "text") TO "service_role";
+REVOKE ALL ON FUNCTION "public"."restore_email_code"("p_address" "text", "p_code_hash" "text", "p_try" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."restore_email_code"("p_address" "text", "p_code_hash" "text", "p_try" "uuid") TO "service_role";
 
 
 
@@ -10727,8 +10734,8 @@ GRANT ALL ON FUNCTION "public"."tell_parent_of_kid"() TO "service_role";
 
 
 
-REVOKE ALL ON FUNCTION "public"."try_email_code"("p_address" "text", "p_code_hash" "text") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."try_email_code"("p_address" "text", "p_code_hash" "text") TO "service_role";
+REVOKE ALL ON FUNCTION "public"."try_email_code"("p_address" "text", "p_code_hash" "text", "p_try" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."try_email_code"("p_address" "text", "p_code_hash" "text", "p_try" "uuid") TO "service_role";
 
 
 

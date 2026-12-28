@@ -25,3 +25,7 @@ Two test-only matters of the same review:
 ## Consequences
 
 During an Expo outage parents and kids keep every inbox notice, including "signed in on a new device", and lose only the pushes of that run. A run ends within about 110 seconds plus the cleanup, inside the platform's 150. The answer of `send-notification` has three more counts. A new function input that accepts unknown keys fails CI.
+
+## Addendum, 28 December 2026: tickets that cannot be kept (review 14-A5)
+
+A failed write of push tickets ended the pushes of its event, and nothing sends those later: the event is closed and its inbox rows are deduplicated. Now the run logs `send-notification.tickets_failed`, counts the tickets in `tickets_lost` and goes on. A lost ticket costs its receipt only, so a token Expo reports gone there is found at a later push.

@@ -120,6 +120,118 @@ Deno.test('email-code: a failed restore is logged and the answer stays the same'
   assert.equal((await start(env)).status, 429);
 });
 
+/** A try the database counts and whose answer never arrives. */
+async function answerLost(env: TestEnv, code: string, purpose: Purpose = 'reset') {
+  const tryCode = env.steps.tryEmailCode;
+  env.steps.tryEmailCode = async (...args) => {
+    await tryCode.apply(env.steps, args);
+    throw new Error('try_email_code: a recognisable failure phrase');
+  };
+  const answer = await check(env, code, purpose === 'reset' ? KNOWN : UNKNOWN, purpose);
+  env.steps.tryEmailCode = tryCode;
+  assert.equal(errorOf(answer), 'internal');
+  assert.ok(!JSON.stringify(env.errors).includes('recognisable'), 'no message is logged');
+}
+
+Deno.test('email-code: a right code whose answer was lost works on the next try', async () => {
+  const env = fresh();
+  await start(env, UNKNOWN, 'sign_up');
+  const code = sentCode(env);
+  await answerLost(env, code, 'sign_up');
+  assert.equal(env.sessions.created.length, 0);
+  assert.equal((await check(env, code, UNKNOWN, 'sign_up')).status, 200);
+  assert.equal(errorOf(await check(env, code, UNKNOWN, 'sign_up')), 'code_expired', 'and once');
+});
+
+Deno.test('email-code: a lost answer undoes no wrong try and no lock', async () => {
+  const env = fresh();
+  await start(env);
+  const code = sentCode(env);
+  await answerLost(env, other(code, 1));
+  await answerLost(env, code);
+  await answerLost(env, other(code, 2));
+  assert.equal(errorOf(await check(env, other(code, 3))), 'email_code_locked', 'the 3rd in all');
+
+  const locked = fresh();
+  await start(locked);
+  const live = sentCode(locked);
+  for (let i = 1; i <= 3; i++) await answerLost(locked, other(live, i));
+  assert.equal(errorOf(await check(locked, live)), 'email_code_locked');
+  await answerLost(locked, live);
+  advance(locked, 15 * 60_000);
+  assert.equal(errorOf(await check(locked, live)), 'code_expired');
+});
+
+Deno.test('email-code: a repeat that fails does not bring a used code back', async () => {
+  const env = fresh();
+  await start(env);
+  const code = sentCode(env);
+  assert.equal((await check(env, code)).status, 200);
+  await answerLost(env, code);
+  assert.equal(errorOf(await check(env, code)), 'code_expired', 'it has opened its session');
+});
+
+/** Auth confirms the new account, and the answer with the session is lost. */
+function confirmAndLose(env: TestEnv) {
+  const open = env.sessions.fromEmail.bind(env.sessions);
+  const asked: Purpose[] = [];
+  let confirmed = false;
+  env.sessions.fromEmail = (email, purpose, clientIp) => {
+    asked.push(purpose);
+    if (purpose === 'reset') return open(email, purpose, clientIp);
+    if (confirmed) return Promise.resolve(null);
+    confirmed = true;
+    return Promise.reject(new Error('auth.verifyOtp: no session'));
+  };
+  return asked;
+}
+
+Deno.test('email-code: a sign-up confirmed by a lost try goes on as a reset would', async () => {
+  const env = fresh();
+  await start(env, UNKNOWN, 'sign_up');
+  const code = sentCode(env);
+  const asked = confirmAndLose(env);
+  assert.equal(errorOf(await check(env, code, UNKNOWN, 'sign_up')), 'internal');
+  const audited = env.world.auditLog.length;
+  const again = await check(env, code, UNKNOWN, 'sign_up', '198.51.100.7');
+  assert.equal(again.status, 200, JSON.stringify(again.body));
+  assert.deepEqual(asked, ['sign_up', 'sign_up', 'reset']);
+
+  // The reset path itself, for the same mailbox: the same call to Auth and the same answer.
+  const plain = fresh();
+  await start(plain, KNOWN, 'reset');
+  const reset = await check(plain, sentCode(plain), KNOWN, 'reset', '198.51.100.7');
+  assert.deepEqual(again, reset);
+  const shape = (e: TestEnv) => e.sessions.created.map((c) => [c.session, c.clientIp]);
+  assert.deepEqual(shape(env), shape(plain));
+  assert.equal(env.world.auditLog.length, audited);
+  assert.equal(errorOf(await check(env, code, UNKNOWN, 'sign_up')), 'code_expired', 'once');
+});
+
+Deno.test('email-code: without the live code a confirmed address opens nothing', async () => {
+  const env = fresh();
+  await start(env, UNKNOWN, 'sign_up');
+  const code = sentCode(env);
+  const asked = confirmAndLose(env);
+  await check(env, code, UNKNOWN, 'sign_up');
+  assert.equal(errorOf(await check(env, other(code), UNKNOWN, 'sign_up')), 'code_invalid');
+  advance(env, 10 * 60_000);
+  assert.equal(errorOf(await check(env, code, UNKNOWN, 'sign_up')), 'code_expired');
+  assert.deepEqual(asked, ['sign_up'], 'Auth is not asked again');
+  assert.equal(env.sessions.created.length, 0);
+
+  // A failure of the second call gives the code back too.
+  const down = fresh();
+  await start(down, UNKNOWN, 'sign_up');
+  const live = sentCode(down);
+  confirmAndLose(down);
+  await check(down, live, UNKNOWN, 'sign_up');
+  down.sessions.failing = true;
+  assert.equal(errorOf(await check(down, live, UNKNOWN, 'sign_up')), 'internal');
+  down.sessions.failing = false;
+  assert.equal((await check(down, live, UNKNOWN, 'sign_up')).status, 200);
+});
+
 Deno.test('email-code: a sign-up makes no account before the right code', async () => {
   const env = fresh();
   await start(env, UNKNOWN, 'sign_up');

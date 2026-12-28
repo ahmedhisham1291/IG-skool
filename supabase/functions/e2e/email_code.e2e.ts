@@ -5,6 +5,7 @@ import {
   admin,
   anonClient,
   askEmailCode,
+  callFn,
   captchaToken,
   emailCodeCall,
   enterEmailCode,
@@ -13,6 +14,7 @@ import {
   PASSWORD,
   rawAuth,
   sql,
+  strong,
   testEmail,
   wrongCode,
 } from './helpers.ts';
@@ -131,4 +133,73 @@ Deno.test('the lock: no mail and no code for 15 minutes, then only a new code wo
   const client = await enterEmailCode('reset', parent.email, fresh);
   const chosen = 'Amber kite over the delta 2093!';
   assert.equal((await client.auth.updateUser({ password: chosen })).error, null);
+});
+
+/** The state Auth is in when it confirmed a sign-up and its answer was lost: no password. */
+async function confirmedMeanwhile(email: string, role: 'parent' | 'editor'): Promise<string> {
+  const { data, error } = await admin.auth.admin.createUser({
+    email,
+    email_confirm: true,
+    app_metadata: { role },
+  });
+  assert.equal(error, null);
+  await sql(`update auth.users set encrypted_password = '' where id = '${data.user!.id}'`);
+  return data.user!.id;
+}
+
+Deno.test('a sign-up code and a reset code give a confirmed account the same', async () => {
+  const chosen = 'Amber kite over the delta 2093!';
+  const seen = [];
+  for (const purpose of ['sign_up', 'reset'] as const) {
+    const parentEmail = testEmail(`same${purpose.slice(0, 4)}`);
+    const signUpCode = await askEmailCode('sign_up', parentEmail);
+    const id = await confirmedMeanwhile(parentEmail, 'parent');
+    const code = purpose === 'sign_up' ? signUpCode : await askEmailCode('reset', parentEmail);
+    const client = await enterEmailCode(purpose, parentEmail, code);
+    const amr = await sql(
+      `select string_agg(c.authentication_method, ',' order by 1) from auth.mfa_amr_claims c
+       join auth.sessions s on s.id = c.session_id where s.user_id = '${id}'`,
+    );
+    const parentStrong = await strong(client);
+    const set = (await client.auth.updateUser({ password: chosen })).error;
+    const signIn = await rawAuth('/token?grant_type=password', {
+      email: parentEmail,
+      password: chosen,
+    });
+    const notices = await sql(
+      `select count(*) from public.notification_events e join public.audit_log a on a.id = e.entity_id
+       where a.entity_id = '${id}'`,
+    );
+
+    // Staff still need the second step, and a disabled account reaches nothing.
+    const staffEmail = testEmail(`staff${purpose.slice(0, 4)}`);
+    const staffSignUp = await askEmailCode('sign_up', staffEmail);
+    const staffId = await confirmedMeanwhile(staffEmail, 'editor');
+    const staffCode = purpose === 'sign_up' ? staffSignUp : await askEmailCode('reset', staffEmail);
+    const staff = await enterEmailCode(purpose, staffEmail, staffCode);
+    const staffStrong = await strong(staff);
+    await sql(`update public.profiles set deactivated_at = now() where id = '${id}'`);
+    const disabled = await callFn(client, 'parent-session', {
+      device_id: 'device-same-as-a-reset-01',
+      platform: 'web',
+    });
+    const role = await sql(`select role from public.profiles where id = '${staffId}'`);
+    seen.push({
+      amr,
+      parentStrong,
+      set,
+      signIn: signIn.status,
+      notices,
+      staffStrong,
+      role,
+      disabled: disabled.body.error?.code,
+    });
+  }
+  console.log(`sign-up code and reset code: ${JSON.stringify(seen)}`);
+  assert.deepEqual(seen[0], seen[1]);
+  assert.deepEqual(
+    [seen[0]!.set, seen[0]!.signIn, seen[0]!.staffStrong, seen[0]!.role],
+    [null, 200, false, 'editor'],
+  );
+  assert.notEqual(seen[0]!.disabled, undefined);
 });

@@ -94,3 +94,19 @@ Deno.test('change-email: an email that did not leave is told, with a code of its
   assert.equal(answer.status, 503);
   assert.equal(answer.body.error?.code, 'email_failed');
 });
+
+Deno.test('change-email: a right code whose answer was lost works on the next try', async () => {
+  const env = setup();
+  await start(env);
+  const code = sentCode(env);
+  const tryCode = env.steps.tryEmailCode;
+  env.steps.tryEmailCode = async (...args) => {
+    await tryCode.apply(env.steps, args);
+    throw new Error('try_email_code: a recognisable failure phrase');
+  };
+  assert.equal((await confirm(env, code)).body.error?.code, 'internal');
+  assert.equal(env.world.emails.get(IDS.parent1), 'parent1@example.com');
+  env.steps.tryEmailCode = tryCode;
+  assert.equal((await confirm(env, code)).status, 200);
+  assert.equal(env.world.emails.get(IDS.parent1), NEW);
+});

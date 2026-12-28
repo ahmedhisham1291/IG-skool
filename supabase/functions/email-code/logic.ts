@@ -124,13 +124,16 @@ async function start(
   });
 }
 
-/** Auth made no session: the code is live again, unless a newer one or a lock came in between. */
-async function giveBack(ctx: PublicCtx, account: string, hash: string): Promise<void> {
-  try {
-    await ctx.steps.restoreEmailCode(account, hash);
-  } catch (error) {
-    ctx.log.error('email-code.restore_failed', { ...safeFailure(error) });
-  }
+/**
+ * The session of a proven mailbox. The account of a sign-up is made only now, and the confirmation
+ * ends every password typed for the address before (end_sign_up_password(), docs/adr/0132). An
+ * account confirmed since the code was sent, as by a try whose answer was lost, gets what a reset
+ * code gives the same mailbox (docs/adr/0136, addendum of 28 December 2026).
+ */
+async function openSession(ctx: PublicCtx, purpose: EmailCodePurpose, email: string) {
+  const session = await ctx.sessions.fromEmail(email, purpose, ctx.clientIp);
+  if (session || purpose === 'reset') return session;
+  return await ctx.sessions.fromEmail(email, 'reset', ctx.clientIp);
 }
 
 async function check(
@@ -139,7 +142,7 @@ async function check(
 ): Promise<Output> {
   const account = await accountKey(ctx, email);
   const hash = await codeHash(ctx, purpose, email, code);
-  await checkEmailCode(ctx, account, hash, async () => {
+  const giveBack = await checkEmailCode(ctx, account, hash, async () => {
     const target = await ctx.auth.inviteTarget(email);
     await ctx.store.audit({
       actor_id: null,
@@ -149,13 +152,11 @@ async function check(
       data: { purpose, minutes: 15 },
     });
   });
-  // The mailbox is proven. The account of a sign-up is made only now, and the confirmation ends
-  // every password typed for the address before (end_sign_up_password(), docs/adr/0132).
   let session;
   try {
-    session = await ctx.sessions.fromEmail(email, purpose, ctx.clientIp);
+    session = await openSession(ctx, purpose, email);
   } catch (error) {
-    await giveBack(ctx, account, hash);
+    await giveBack();
     throw error;
   }
   if (!session) throw new AppError('code_expired');
