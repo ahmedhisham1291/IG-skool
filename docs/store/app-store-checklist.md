@@ -107,7 +107,7 @@ Privacy policy URL as in section 1. Then "Get started":
 
 | Data type | What it is in IG-Skool | Purposes | Linked to the user |
 | --- | --- | --- | --- |
-| Contact info: Name | The child's first name (parents are not asked for a name) | App functionality | Yes |
+| Contact info: Name | The child's first name (parents are not asked for a name; one is kept only if an admin enters it in an invitation, or Apple or Google share it) | App functionality | Yes |
 | Contact info: Email address | Parent's sign-in email (children have none) | App functionality | Yes |
 | User content: Other user content | Quiz and exam answers; files and links our staff add | App functionality | Yes |
 | Identifiers: User ID | Account id and the child's username | App functionality | Yes |

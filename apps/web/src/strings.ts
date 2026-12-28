@@ -1811,7 +1811,7 @@ export const strings = {
       },
       {
         title: 'I lost my phone or my authenticator app',
-        body: 'Write to us from the email address of your account. We check that it is you and then reset your second step.',
+        body: 'Sign in on your new phone: that signs the old one out. If your account has a second sign-in step, write to us from the email address of your account instead. We check that it is you and then reset that step.',
       },
       {
         title: 'How does my child sign in?',

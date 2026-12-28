@@ -95,7 +95,7 @@ Tick these types; for each: Collected yes, Shared no, Ephemeral no, and the "Req
 
 | Google data type | What it is in IG-Skool | Required or optional | Purposes |
 | --- | --- | --- | --- |
-| Personal info, Name | Parent's name; child's first name | Required | App functionality, Account management |
+| Personal info, Name | Child's first name; a parent's name only if an admin enters it in an invitation, or Apple or Google share it (parents are not asked for one) | Required | App functionality, Account management |
 | Personal info, Email address | Parent's email (children have none) | Required | App functionality, Account management, Developer communications (the weekly report, which parents can turn off) |
 | Personal info, User IDs | Account id; child's username | Required | App functionality, Account management |
 | Personal info, Other info | The child's school year; the guardian consent record | Required | App functionality, Account management |

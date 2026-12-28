@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { strings } from '@/strings';
 import { PLACEHOLDERS, documentTexts, publicBlocks, splitPlaceholders } from './document';
 import { privacyPolicy } from './privacy';
 import { termsOfUse } from './terms';
@@ -109,5 +110,40 @@ describe('legal documents', () => {
     ]) {
       expect(privacy).toContain(words);
     }
+  });
+
+  it('claims a second sign-in step for staff only: a parent may have none (docs/adr/0132)', () => {
+    for (const doc of docs) {
+      const words = documentTexts(doc).join(' ');
+      expect(words).not.toMatch(/(?:adults|parents) sign in with two steps/i);
+      expect(words).toContain('Our staff sign in with two steps.');
+    }
+    // Every other sentence about that step, and the support page, says whom it is for.
+    const sentences = [
+      ...documentTexts(privacyPolicy),
+      ...strings.support.questions.map((q) => q.body),
+    ].filter((text) => /authenticator|second (?:sign-in )?step|sign-in steps/i.test(text));
+    expect(sentences.length).toBeGreaterThan(0);
+    for (const text of sentences) {
+      expect(text).toMatch(/account has (?:one|a second sign-in step)|From our staff/);
+    }
+  });
+
+  it('names the identifier of the phone a parent signs in on', () => {
+    expect(documentTexts(privacyPolicy).join(' ')).toMatch(
+      /When a parent signs in in the phone app, we also keep a scrambled form of a random identifier/,
+    );
+  });
+
+  it('names the installation identifier that the update service receives', () => {
+    const expo = documentTexts(privacyPolicy).find((text) => text.startsWith('Expo: '));
+    expect(expo).toMatch(/For updates it receives .* a random installation identifier/);
+  });
+
+  it("says when a parent's name is kept, and promises no emails that use it", () => {
+    const name = documentTexts(privacyPolicy).find((text) => text.startsWith('Name, '));
+    expect(name).toContain('if an administrator entered it when they invited you');
+    expect(name).toContain('We do not ask for a name when you sign up.');
+    expect(name).not.toContain('email');
   });
 });
