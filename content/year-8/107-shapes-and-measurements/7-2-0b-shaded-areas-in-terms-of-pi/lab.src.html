@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Shaded areas in terms of π lab</title>
+    <!-- lab-kit: css -->
+    <style>
+      .scene .lifted {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Shaded areas with π<small>Learner 9, Chapter 7</small></div>
+        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+      </div>
+    </header>
+    <main>
+      <h1>Gold for every tile</h1>
+      <p class="intro">
+        Find the gold on one tile, pull the tile bigger to find a rule, and paint six tiles before
+        the cat steps in the gold.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Lab steps">
+        <button class="tab" role="tab" data-tab="tile" aria-selected="true">
+          <span class="n">Step 1</span>One tile</button
+        ><button class="tab" role="tab" data-tab="out" aria-selected="false">
+          <span class="n">Step 2</span>Outside</button
+        ><button class="tab" role="tab" data-tab="pull" aria-selected="false">
+          <span class="n">Step 3</span>Pull</button
+        ><button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice</button
+        ><button class="tab" role="tab" data-tab="free" aria-selected="false">
+          <span class="n">Your turn</span>Cat
+        </button>
+      </div>
+
+      <div class="layout">
+        <section class="card stage" aria-label="Drawing">
+          <div class="say" id="say" aria-live="polite"></div>
+          <p class="eqline" id="eq" aria-live="polite"></p>
+          <svg
+            class="scene"
+            id="scene"
+            viewBox="0 0 360 300"
+            role="group"
+            aria-label="The tile"
+          ></svg>
+          <p class="hintline" id="hintline"></p>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="act" id="act"></div>
+          <div class="actions">
+            <button type="button" class="btn" id="hint">Hint</button>
+            <button type="button" class="btn" id="again">Start this one again</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Controls">
+          <div data-panel="tile"><h2>Square − circle</h2></div>
+          <div data-panel="out" hidden><h2>Factorise it</h2></div>
+          <div data-panel="pull" hidden><h2>Find the rule</h2></div>
+          <div data-panel="practice" hidden>
+            <h2>Practice <span class="count" id="count"></span></h2>
+            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
+          </div>
+          <div data-panel="free" hidden><h2>Paint six tiles</h2></div>
+          <div class="quest">
+            <svg id="reward" role="img"></svg>
+            <div>
+              <p class="goal" id="goal"></p>
+              <p class="count" id="found"></p>
+            </div>
+          </div>
+          <div class="work" id="work" aria-label="Working"></div>
+        </section>
+      </div>
+
+      <section class="card ref" aria-label="Words and rules">
+        <h2>Words and rules</h2>
+        <ul>
+          <li><b>Circle in a square</b><span class="f">side = 2r</span></li>
+          <li><b>Its gold</b><span class="f">4r² − πr² = r²(4 − π)</span></li>
+          <li><b>Triangle in a semicircle</b><span class="f">base = 2r, height = r</span></li>
+          <li><b>Its gold</b><span class="f">1/2 × r² × (π − 2)</span></li>
+          <li><b>Factorise</b><span class="f">Divide BOTH parts by the number outside</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- lab-kit: js -->
+    <!-- lab-kit: story noha ahmed talia -->
+    <script>
+      (function () {
+        'use strict';
+        var $ = Kit.$;
+        var say = Story.say;
+        var feedback = Kit.feedback;
+        var button = Kit.button;
+        var INK = '#0f2542';
+        var DATA = Kit.data({
+          tile: { r: 15, side: 30, square: 900, k: 225 },
+          pull: { start: 1, most: 12, target: 12, ask: 50, k: 2500 },
+          practice: {
+            tile: { r: 40, k: 1600, square: 6400 },
+            gate: { r: 20, k: 200, semi: 200, tri: 400 },
+            slip: { r: 30, side: 60, square: 3600, wrong: 900 },
+            pick: { k: 64, tri: 128 },
+          },
+          cat: { r: [2, 4, 6, 8, 10, 12, 20], rounds: 6, steps: 3 },
+        });
+
+        /* ---- The maths: worked out, never typed twice ---- */
+        /** What stands in front of (4 - pi) for a tile, and of (pi - 2) for a triangle in a semicircle. */
+        function tileK(r) {
+          return r * r;
+        }
+        function gateK(r) {
+          return (r * r) / 2;
+        }
+        function near(a, b) {
+          return Math.abs(a - b) < 1e-9;
+        }
+        var T = DATA.tile;
+        var U = DATA.pull;
+        var P = DATA.practice;
+        var G = DATA.cat;
+        var ok = [
+          2 * T.r === T.side &&
+            T.side * T.side === T.square &&
+            tileK(T.r) === T.k &&
+            4 * T.k === T.square,
+          near(T.square - Math.PI * T.r * T.r, T.k * (4 - Math.PI)),
+          tileK(U.ask) === U.k && U.target <= U.most,
+          tileK(P.tile.r) === P.tile.k && 4 * P.tile.k === P.tile.square,
+          gateK(P.gate.r) === P.gate.k &&
+            P.gate.semi === P.gate.k &&
+            P.gate.tri === P.gate.r * P.gate.r &&
+            2 * P.gate.k === P.gate.tri,
+          2 * P.slip.r === P.slip.side &&
+            P.slip.side * P.slip.side === P.slip.square &&
+            P.slip.r * P.slip.r === P.slip.wrong,
+          2 * P.pick.k === P.pick.tri,
+          G.r.every(function (r) {
+            return r % 2 === 0 && near((Math.PI * r * r) / 2 - r * r, gateK(r) * (Math.PI - 2));
+          }),
+        ];
+        if (!Kit.check('Shaded areas in terms of pi lab', ok)) return;
+
+        /* ---- State: every step keeps its own ---- */
+        var STEPS = ['tile', 'out', 'pull'];
+        var TOTAL = STEPS.length + 4;
+        var S = { tab: 'tile', pi: 0, done: {}, kept: {}, cur: null };
+        var svg = $('scene');
+        var GREEN = '#0e7a5b';
+        var SKY = '#1c6fb7';
+        var GOLD = '#f0c24b';
+        var BLUE = '#5aa5dc';
+        function shape(d, fill, extra) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="' +
+            fill +
+            '" stroke="#0f2542" stroke-width="2" stroke-linejoin="round"' +
+            (extra || '') +
+            '/>'
+          );
+        }
+        function ringOf(x, y, r) {
+          return (
+            'M' +
+            (x - r) +
+            ' ' +
+            y +
+            ' a' +
+            r +
+            ' ' +
+            r +
+            ' 0 1 0 ' +
+            2 * r +
+            ' 0 a' +
+            r +
+            ' ' +
+            r +
+            ' 0 1 0 ' +
+            -2 * r +
+            ' 0 Z'
+          );
+        }
+        /** A tile with its middle at (x, y): a square and the circle that touches its sides. */
+        function tile(x, y, r, square, circle) {
+          return (
+            shape(
+              'M' + (x - r) + ' ' + (y - r) + ' h' + 2 * r + ' v' + 2 * r + ' h' + -2 * r + ' Z',
+              square || GOLD,
+            ) + shape(ringOf(x, y, r), circle || BLUE)
+          );
+        }
+        /** A triangle in a semicircle; (x, y) is the middle of the straight side. */
+        function gate(x, y, r, gold) {
+          return (
+            shape(
+              'M' + (x - r) + ' ' + y + ' a' + r + ' ' + r + ' 0 0 1 ' + 2 * r + ' 0 Z',
+              gold || GOLD,
+            ) +
+            shape(
+              'M' + (x - r) + ' ' + y + ' L' + x + ' ' + (y - r) + ' L' + (x + r) + ' ' + y + ' Z',
+              BLUE,
+            )
+          );
+        }
+        /** The radius of a gate, up from the middle of the straight side: along the side it reads as the side. */
+        function rise(x, y, r, words) {
+          return (
+            path('M' + x + ' ' + y + ' V' + (y - r), INK, 3) +
+            dot(x, y, 5, INK) +
+            text(x + 9, y - 14, words, { size: 19, anchor: 'start' })
+          );
+        }
+        function radius(x, y, r, words) {
+          return (
+            path('M' + x + ' ' + y + ' H' + (x + r), INK, 3) +
+            dot(x, y, 5, INK) +
+            text(x + r / 2, y - 10, words, { size: 19 })
+          );
+        }
+        /* The reward: the lab's own picture, filled one task at a time. */
+        var drawReward = Story.reward($('reward'), function (done) {
+          var h = '';
+          for (var i = 0; i < TOTAL; i += 1) {
+            var x = i < 4 ? 20 + i * 20 : 30 + (i - 4) * 20;
+            var y = i < 4 ? 40 : 60;
+            h +=
+              '<rect x="' +
+              (x - 9) +
+              '" y="' +
+              (y - 9) +
+              '" width="18" height="18" fill="' +
+              (i < done ? '#f0c24b' : '#ffffff') +
+              '" stroke="#0f2542" stroke-width="1"/><circle cx="' +
+              x +
+              '" cy="' +
+              y +
+              '" r="9" fill="' +
+              (i < done ? '#5aa5dc' : '#ffffff') +
+              '" stroke="#0f2542" stroke-width="1"/>';
+          }
+          return h;
+        });
+        function showReward() {
+          var n = Object.keys(S.done).length;
+          drawReward(n, TOTAL);
+          $('found').textContent =
+            n === TOTAL
+              ? 'All ' + TOTAL + ' done. The garden shines!'
+              : n + ' of ' + TOTAL + ' done';
+        }
+        function key() {
+          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
+        }
+        function markDone() {
+          var k = key();
+          if (S.tab === 'free' || S.done[k]) return;
+          S.done[k] = true;
+          Kit.progress(Object.keys(S.done).length, TOTAL);
+          showReward();
+          drawPick();
+        }
+
+        /* ---- Drawing: numbers and our own words only ---- */
+        function text(x, y, s, o) {
+          o = o || {};
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" text-anchor="' +
+            (o.anchor || 'middle') +
+            '" font-family="' +
+            (o.fam || 'Jost') +
+            '" font-size="' +
+            (o.size || 15) +
+            '" fill="' +
+            (o.fill || INK) +
+            '">' +
+            Kit.esc(s) +
+            '</text>'
+          );
+        }
+        function path(d, col, w, extra) {
+          return (
+            '<path d="' +
+            d +
+            '" fill="none" stroke="' +
+            col +
+            '" stroke-width="' +
+            w +
+            '" stroke-linecap="round" stroke-linejoin="round"' +
+            (extra || '') +
+            '/>'
+          );
+        }
+        function dot(x, y, r, col) {
+          return (
+            '<circle class="ring" cx="' +
+            x +
+            '" cy="' +
+            y +
+            '" r="' +
+            r +
+            '" fill="' +
+            col +
+            '" stroke="#0f2542" stroke-width="1.5"/>'
+          );
+        }
+        function paint(html) {
+          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
+        }
+        function nextStep(tab) {
+          var act = $('act');
+          act.textContent = '';
+          act.appendChild(
+            button('Next step', 'primary wide', function () {
+              open(tab);
+            }),
+          );
+        }
+
+        function chips(label, list, fn) {
+          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
+          list.forEach(function (o) {
+            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
+          });
+          return box;
+        }
+
+        /** A number pad with one right answer: p = [before, after, label, answer]. */
+        function ask(p, wrong, right, done) {
+          return Story.pad({
+            before: p[0],
+            after: p[1],
+            label: p[2],
+            go: 'Check',
+            enter: function (n) {
+              if (n !== p[3]) return feedback(wrong(n), 'bad');
+              feedback('Yes: ' + right, 'good');
+              S.cur.lines = [{ row: right }];
+              return done();
+            },
+          });
+        }
+        function put(node) {
+          $('act').textContent = '';
+          if (node) $('act').appendChild(node);
+        }
+        /* ================= Step 1: the gold on one tile ================= */
+        function drawTile() {
+          var st = S.cur;
+          var h =
+            tile(
+              180,
+              134,
+              104,
+              st.q === 1 ? '#ffe08a' : GOLD,
+              st.q === 1 ? '#ffe08a' : st.q === 2 ? '#a9d4f3' : BLUE,
+            ) + radius(180, 134, 104, '15 cm');
+          h +=
+            path('M76 254 H284', st.q ? GREEN : '#c23b3b', 4) +
+            text(180, 280, st.q ? '30 cm' : '? cm', { size: 21, fill: st.q ? GREEN : '#c23b3b' });
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: 'Gold = 900 − 225π' }
+              : ['How long is a side?', 'Area of the square', 'Area of the circle'][st.q],
+          );
+          $('hintline').textContent = '';
+        }
+        var ONE = [
+          {
+            pad: ['Side:', 'cm', 'The side of the square', T.side],
+            right: 'the side is the diameter, 2 × 15 = 30',
+            wrong: function (n) {
+              return n === 15
+                ? '15 is only from the middle to the edge.'
+                : 'The circle touches both sides. So the side is the diameter.';
+            },
+          },
+          {
+            pad: ['Square:', 'cm²', 'The area of the square', T.square],
+            right: '30 × 30 = 900',
+            wrong: function (n) {
+              return n === 60 || n === 120
+                ? 'That adds the sides. Multiply.'
+                : n === 225
+                  ? 'That is 15 × 15. The side is 30.'
+                  : '30 × 30.';
+            },
+          },
+          {
+            pad: ['Circle:', 'π cm²', 'The number in front of π in the area of the circle', T.k],
+            right: '15² = 225, so 225π',
+            wrong: function (n) {
+              return n === 30
+                ? 'Square the radius, do not double it.'
+                : n === 900
+                  ? 'The radius is 15, not 30.'
+                  : '15 × 15.';
+            },
+          },
+        ];
+        function tileAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('out');
+          var c = ONE[st.q];
+          return put(
+            ask(c.pad, c.wrong, c.right, function () {
+              if (st.q === ONE.length - 1) {
+                st.finished = true;
+                markDone();
+                say('talia', 'happy', 'Square, take away circle. And π stays in the answer!');
+              } else st.q += 1;
+              drawTile();
+              return tileAct();
+            }),
+          );
+        }
+
+        /* ================= Step 2: the number outside, the number inside ================= */
+        function drawOut() {
+          var st = S.cur;
+          var out = st.q > 0 ? '225' : '?';
+          var ins = st.q > 1 || st.finished ? '4' : '?';
+          var h = text(180, 54, '900 − 225π', { size: 36 });
+          if (st.q > 0) h += text(180, 100, '225 × ' + ins + ' − 225 × π', { size: 22, fill: SKY });
+          h +=
+            '<rect x="38" y="134" width="284" height="84" rx="18" fill="#fffdf8" stroke="#8a6a24" stroke-width="2"/>' +
+            text(180, 190, out + '(' + ins + ' − π)', {
+              size: 42,
+              fill: st.finished ? GREEN : INK,
+            });
+          if (st.finished)
+            h +=
+              path('M116 150 Q150 118 184 148 M116 150 Q180 96 254 148', '#8a6a24', 3) +
+              text(180, 256, '225 × 4 = 900', { size: 21 });
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: 'The same gold, a shorter answer' }
+              : ['What goes into both parts?', '900 ÷ 225 = ?'][st.q],
+          );
+          $('hintline').textContent = '';
+        }
+        var OUT = [
+          {
+            pad: ['Outside:', '', 'The number outside the bracket', T.k],
+            right: '225 goes into 900 and into 225π',
+            wrong: function (n) {
+              return n > 1 && 225 % n === 0
+                ? n + ' goes into both, but there is a bigger one.'
+                : 'It must go into 900 and into 225.';
+            },
+          },
+          {
+            pad: ['Inside:', '', 'The first number inside the bracket', 4],
+            right: '900 ÷ 225 = 4',
+            wrong: function (n) {
+              return n === 900
+                ? 'Divide this part too. Talia forgot it once!'
+                : 'How many times does 225 go into 900?';
+            },
+          },
+        ];
+        function outAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('pull');
+          var c = OUT[st.q];
+          return put(
+            ask(c.pad, c.wrong, c.right, function () {
+              if (st.q === 1) {
+                st.finished = true;
+                markDone();
+                say('talia', 'happy', 'Both parts, not only one. I checked it: 225 × 4 is 900.');
+              } else st.q = 1;
+              drawOut();
+              return outAct();
+            }),
+          );
+        }
+
+        /* ================= Step 3: pull the tile, watch the number outside ================= */
+        var PX = { x: 30, y: 262, u: 9.4 };
+        function drawPull() {
+          var st = S.cur;
+          var w = 2 * st.r * PX.u;
+          var h = tile(PX.x + w / 2, PX.y - w / 2, w / 2);
+          if (!st.seen)
+            h +=
+              '<g' +
+              Kit.piece(
+                'pull',
+                'c',
+                'The corner of the tile. Pull it, or tap to make the radius 1 cm longer.',
+              ) +
+              '><circle cx="' +
+              (PX.x + w) +
+              '" cy="' +
+              (PX.y - w) +
+              '" r="29" fill="transparent"/>' +
+              dot(PX.x + w, PX.y - w, 13, '#c9a35b') +
+              '</g>';
+          h +=
+            text(306, 150, 'r = ' + st.r, { size: 26, fill: SKY }) +
+            text(306, 190, 'outside:', { size: 18, fill: '#51607a' }) +
+            text(306, 222, tileK(st.r), { size: 30, fill: '#8a6a24' });
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.finished
+              ? { cls: 'rel-ok', t: 'r²(4 − π) for every tile' }
+              : 'Gold = ' + tileK(st.r) + '(4 − π)',
+          );
+          $('hintline').textContent = st.seen
+            ? ''
+            : 'Pull the corner until r = 12. Watch the two numbers.';
+        }
+        function pullTo(r, drop) {
+          var st = S.cur;
+          if (S.tab !== 'pull' || st.seen) return;
+          st.r = Math.max(1, Math.min(U.most, Math.round(r)));
+          if (drop) {
+            if (st.r === U.target) {
+              st.seen = true;
+              feedback('r = 12, and 144 outside. What is the rule?', 'good');
+              pullAct();
+            } else
+              feedback(
+                'r = ' + st.r + ', and ' + tileK(st.r) + ' outside. Pull it further, to r = 12.',
+                'good',
+              );
+          }
+          drawPull();
+        }
+        function pullAct() {
+          var st = S.cur;
+          if (st.finished) return nextStep('practice');
+          if (!st.seen) return put(null);
+          if (!st.rule)
+            return put(
+              chips(
+                'The number outside',
+                [
+                  ['two', '2 × r'],
+                  ['sq', 'r × r'],
+                  ['four', '4 × r'],
+                ],
+                function (v) {
+                  if (v !== 'sq')
+                    return feedback(
+                      'For r = 12 that gives ' + (v === 'two' ? 24 : 48) + ', not 144.',
+                      'bad',
+                    );
+                  st.rule = true;
+                  feedback('Yes: 12 × 12 = 144. The radius squared.', 'good');
+                  return pullAct();
+                },
+              ),
+            );
+          return put(
+            ask(
+              ['r = 50:', '(4 − π)', 'The number outside for a radius of 50', U.k],
+              function (n) {
+                return n === 100
+                  ? 'That is 2 × 50. Square it.'
+                  : n === 250
+                    ? '5 × 5 = 25. And two zeros.'
+                    : '50 × 50.';
+              },
+              '50 × 50 = 2500',
+              function () {
+                st.finished = true;
+                markDone();
+                say('noha', 'happy', 'One rule for every tile. No tile can surprise us now!');
+                drawPull();
+                return pullAct();
+              },
+            ),
+          );
+        }
+
+        /* ================= The four challenges ================= */
+        var CHALLENGE = [
+          {
+            goal: 'A giant tile, r = 40 cm. What stands outside the bracket?',
+            hello: ['ahmed', 'happy', 'The biggest tile in the garden! Do I need the long way?'],
+            draw: function (st) {
+              return (
+                tile(180, 124, 92) +
+                radius(180, 124, 92, '40 cm') +
+                text(180, 262, (st.finished ? '1600' : '?') + '(4 − π)', {
+                  size: 30,
+                  fill: st.finished ? GREEN : INK,
+                })
+              );
+            },
+            pad: ['Outside:', '', 'The number outside the bracket', P.tile.k],
+            wrong: function (n) {
+              return n === P.tile.square
+                ? 'That is the square, 80 × 80. Outside is r².'
+                : n === 80
+                  ? 'Square it, do not double it.'
+                  : '40 × 40.';
+            },
+            right: '40 × 40 = 1600',
+            hint: '4 × 4 = 16, and then two zeros.',
+            bye: ['ahmed', 'One line! I love this rule. Next one?'],
+          },
+          {
+            goal: 'The gate, r = 20 cm. What stands outside the bracket?',
+            hello: [
+              'noha',
+              'think',
+              'Now a triangle in a semicircle. Gold is the semicircle, take away the triangle.',
+            ],
+            draw: function (st) {
+              return (
+                gate(180, 170, 130) +
+                rise(180, 170, 130, '20 cm') +
+                text(180, 214, '200π − 400', { size: 24 }) +
+                text(180, 262, (st.finished ? '200' : '?') + '(π − 2)', {
+                  size: 30,
+                  fill: st.finished ? GREEN : INK,
+                })
+              );
+            },
+            pad: ['Outside:', '', 'The number outside the bracket', P.gate.k],
+            wrong: function (n) {
+              return n === 400
+                ? '400 does not go into 200π. It is half of r².'
+                : n === 100 || n === 20
+                  ? 'It goes into both, but there is a bigger one.'
+                  : 'What goes into 200 and into 400?';
+            },
+            right: '200π ÷ 200 = π, and 400 ÷ 200 = 2',
+            hint: 'Look at the 2 in the bracket: ? × 2 = 400.',
+            bye: ['noha', 'Half of 20 squared. The gate has its own rule! Next one?'],
+          },
+          {
+            goal: 'Ahmed wrote 900 − 900π. What is the area of the square really?',
+            hello: [
+              'ahmed',
+              'think',
+              'The radius is 30, so my square is 30 × 30 = 900. But 900 − 900π is less than zero. No gold at all?',
+            ],
+            draw: function (st) {
+              return (
+                tile(180, 124, 92) +
+                radius(180, 124, 92, '30 cm') +
+                text(180, 262, (st.finished ? '3600' : '?') + ' − 900π', {
+                  size: 30,
+                  fill: st.finished ? GREEN : INK,
+                })
+              );
+            },
+            pad: ['Square:', 'cm²', 'The area of the square', P.slip.square],
+            wrong: function (n) {
+              return n === P.slip.wrong
+                ? 'That is his square. It is smaller than the circle!'
+                : n === 60
+                  ? 'That is the side. Now the area.'
+                  : 'The side is 60. Now 60 × 60.';
+            },
+            right: '60 × 60 = 3600',
+            hint: 'The side is the diameter.',
+            bye: ['ahmed', 'The gold is back! I only lost half of my tile. Next one?'],
+          },
+          {
+            goal: 'Gold = 64π − 128. Which one is right? Tap it.',
+            hello: ['talia', 'think', 'I know this mistake. I made it myself! Which card is mine?'],
+            draw: function (st) {
+              var card = function (id, y, words, name) {
+                var good = st.finished && id === 'both';
+                return (
+                  '<g' +
+                  Kit.piece('pick', id, name) +
+                  '><rect x="50" y="' +
+                  y +
+                  '" width="260" height="84" rx="16" fill="' +
+                  (good ? '#dff1e6' : '#ffffff') +
+                  '" stroke="' +
+                  (good ? GREEN : '#0f2542') +
+                  '" stroke-width="2"/>' +
+                  text(180, y + 54, words, { size: 32, fill: good ? GREEN : INK }) +
+                  '</g>'
+                );
+              };
+              return (
+                text(180, 44, '64π − 128', { size: 30 }) +
+                card('one', 74, '64(π − 128)', '64, bracket, pi minus 128') +
+                card('both', 180, '64(π − 2)', '64, bracket, pi minus 2')
+              );
+            },
+            tapAns: 'both',
+            wrong: function () {
+              return 'Multiply out: 64 × 128 is more than 8000!';
+            },
+            right: '64 × 2 = 128. Both parts were divided.',
+            hint: '128 ÷ 64 = ?',
+            bye: ['talia', 'The first card was mine. Now quickly: the cat is near the gold paint!'],
+          },
+        ];
+
+        /* ================= Your turn: six tiles, and a cat near the paint ================= */
+        function order() {
+          return { r: G.r[Math.floor(Math.random() * G.r.length)], gate: Math.random() < 0.5 };
+        }
+        function answerOf(q) {
+          return q.gate
+            ? [gateK(q.r), 'half of ' + q.r + '² is ' + gateK(q.r)]
+            : [tileK(q.r), q.r + '² = ' + tileK(q.r)];
+        }
+        function paw(x, y) {
+          return (
+            '<g fill="#f0c24b" stroke="#8a6a24" stroke-width="1"><ellipse cx="' +
+            x +
+            '" cy="' +
+            y +
+            '" rx="8" ry="6"/><circle cx="' +
+            (x - 8) +
+            '" cy="' +
+            (y - 9) +
+            '" r="3"/><circle cx="' +
+            x +
+            '" cy="' +
+            (y - 12) +
+            '" r="3"/><circle cx="' +
+            (x + 8) +
+            '" cy="' +
+            (y - 9) +
+            '" r="3"/></g>'
+          );
+        }
+        function drawCat() {
+          var st = S.cur;
+          var h = '';
+          for (var i = 0; i < G.rounds; i += 1)
+            h += tile(
+              40 + i * 56,
+              262,
+              22,
+              st.done[i] ? GOLD : '#ffffff',
+              st.done[i] === undefined ? '#e3edf5' : BLUE,
+            );
+          for (var k = 0; k < st.paws; k += 1) h += paw(300 - (k % 2) * 16, 214 - k * 44);
+          if (st.over)
+            h += text(
+              150,
+              110,
+              st.paws < G.steps ? 'Six tiles painted!' : 'Gold feet everywhere!',
+              { size: 26, fill: st.paws < G.steps ? GREEN : SKY },
+            );
+          else {
+            var q = st.q;
+            h += q.gate
+              ? gate(130, 150, 96, '#fff3d0') + rise(130, 150, 96, 'r = ' + q.r)
+              : tile(130, 100, 74, '#fff3d0') + radius(130, 100, 74, 'r = ' + q.r);
+            h += text(130, 206, '?' + (q.gate ? '(π − 2)' : '(4 − π)'), { size: 26 });
+          }
+          paint(h);
+          Kit.show(
+            $('eq'),
+            st.over
+              ? { cls: 'rel-ok', t: st.right + ' of ' + st.round + ' tiles are gold' }
+              : 'Tile ' + (st.round + 1) + ' of ' + G.rounds,
+          );
+          $('hintline').textContent = st.over
+            ? ''
+            : 'Type the number outside. A wrong one: the cat takes a step.';
+        }
+        function catAct() {
+          var st = S.cur;
+          if (st.over) return put(button('Play again', 'primary wide', again));
+          var a = answerOf(st.q);
+          return put(
+            Story.pad({
+              before: 'Outside:',
+              after: '',
+              label: 'The number outside the bracket',
+              go: 'Paint',
+              enter: function (n) {
+                var good = n === a[0];
+                st.done[st.round] = good;
+                st.round += 1;
+                if (good) st.right += 1;
+                else st.paws += 1;
+                feedback((good ? 'Yes: ' : 'Miaow! ') + a[1] + '.', good ? 'good' : 'bad');
+                st.over = st.round === G.rounds || st.paws === G.steps;
+                if (st.over)
+                  say(
+                    'ahmed',
+                    st.paws < G.steps ? 'happy' : 'wow',
+                    !st.paws
+                      ? 'Six tiles, and the cat slept all the time!'
+                      : st.paws < G.steps
+                        ? 'Done! And one part of the grass is gold, too.'
+                        : 'The cat has gold shoes now. She looks very rich! Again?',
+                  );
+                else st.q = order();
+                drawCat();
+                return catAct();
+              },
+            }),
+          );
+        }
+
+        var STEP = {
+          tile: {
+            goal: 'Find the square and the circle.',
+            hello: [
+              'noha',
+              'happy',
+              'The radius of this circle is 15 cm. How much gold is in the corners?',
+            ],
+            draw: drawTile,
+            act: tileAct,
+            hint: function (st) {
+              return ['2 × 15', '3 × 3 = 9, and two zeros', '15 × 15'][st.q];
+            },
+            fresh: function () {
+              return { q: 0, finished: false };
+            },
+          },
+          out: {
+            goal: 'Write it with a bracket.',
+            hello: [
+              'talia',
+              'think',
+              '900 − 225π is right, but it is long. Can we take a number outside?',
+            ],
+            draw: drawOut,
+            act: outAct,
+            hint: function (st) {
+              return ['Try the number in front of π.', '225, 450, 675, …'][st.q];
+            },
+            fresh: function () {
+              return { q: 0, finished: false };
+            },
+          },
+          pull: {
+            goal: 'Pull the tile, and find the rule.',
+            hello: [
+              'noha',
+              'wow',
+              'The bracket is always (4 − π). But what does the number outside do?',
+            ],
+            draw: drawPull,
+            act: pullAct,
+            hint: function (st) {
+              return !st.seen
+                ? 'Go slowly: 1, 4, 9, 16, …'
+                : st.rule
+                  ? '5 × 5, and two zeros'
+                  : 'Try each one with r = 12.';
+            },
+            fresh: function () {
+              return { r: U.start, seen: false, rule: false, finished: false };
+            },
+          },
+          free: {
+            goal: 'What stands outside? Look at the picture first.',
+            hello: [
+              'ahmed',
+              'wow',
+              'I have the brush, and the cat has four feet. Help me to be quick!',
+            ],
+            draw: drawCat,
+            act: catAct,
+            hint: 'Circle in a square: r². Triangle in a semicircle: half of r².',
+            fresh: function () {
+              return { q: order(), done: [], round: 0, right: 0, paws: 0, over: false };
+            },
+          },
+        };
+
+        /* ================= Practice ================= */
+        function drawPractice() {
+          paint(CHALLENGE[S.pi].draw(S.cur));
+          $('eq').textContent = '';
+          $('hintline').textContent = '';
+          Kit.work(S.cur.lines, '');
+        }
+        function finishPractice() {
+          var c = CHALLENGE[S.pi];
+          var last = S.pi === CHALLENGE.length - 1;
+          S.cur.finished = true;
+          markDone();
+          say(c.bye[0], 'happy', c.bye[1]);
+          $('act').textContent = '';
+          $('act').appendChild(
+            button(last ? 'Paint six tiles' : 'Next challenge', 'primary wide', function () {
+              if (last) return open('free');
+              S.pi += 1;
+              return load();
+            }),
+          );
+          drawPractice();
+        }
+        /** One tap on a drawn choice of the open challenge; what it is worth is the challenge's own rule. */
+        function tapPractice(id) {
+          var c = CHALLENGE[S.pi];
+          if (S.tab !== 'practice' || S.cur.finished || !c.tapAns) return undefined;
+          if (id !== c.tapAns) return feedback(c.wrong(id), 'bad');
+          feedback(c.right, 'good');
+          return finishPractice();
+        }
+        function practiceAct() {
+          var c = CHALLENGE[S.pi];
+          $('act').textContent = '';
+          if (S.cur.finished) return finishPractice();
+          if (c.pad) $('act').appendChild(ask(c.pad, c.wrong, c.right, finishPractice));
+          else if (c.chips)
+            $('act').appendChild(
+              chips(c.goal, c.chips, function (v) {
+                if (v !== c.ans) return feedback(c.wrong(v), 'bad');
+                feedback(c.right, 'good');
+                return finishPractice();
+              }),
+            );
+          return undefined;
+        }
+        /* ================= Steps ================= */
+        function drawPick() {
+          var box = $('pick');
+          box.textContent = '';
+          CHALLENGE.forEach(function (c, i) {
+            var b = button(
+              String(i + 1),
+              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
+              function () {
+                S.pi = i;
+                load();
+              },
+              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
+            );
+            b.setAttribute('aria-pressed', String(i === S.pi));
+            box.appendChild(b);
+          });
+          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
+        }
+        function load() {
+          Story.stop();
+          var step = STEP[S.tab];
+          if (!S.kept[key()]) S.kept[key()] = step ? step.fresh() : { lines: [], finished: false };
+          S.cur = S.kept[key()];
+          $('act').textContent = '';
+          feedback('', '');
+          Kit.work([], '');
+          var c = step || CHALLENGE[S.pi];
+          say(c.hello[0], c.hello[1], c.hello[2]);
+          $('goal').textContent = c.goal;
+          showReward();
+          drawPick();
+          (step ? step.draw : drawPractice)();
+          (step ? step.act : practiceAct)();
+        }
+        function again() {
+          S.kept[key()] = null;
+          load();
+        }
+        $('hint').addEventListener('click', function () {
+          var c = STEP[S.tab] || CHALLENGE[S.pi];
+          say('noha', 'think', typeof c.hint === 'function' ? c.hint(S.cur) : c.hint);
+        });
+        $('again').addEventListener('click', again);
+
+        /* ---- Hands ---- */
+        Kit.pieces(svg, 'pull', {
+          tap: function () {
+            pullTo(S.cur.r === U.most ? 1 : S.cur.r + 1, true);
+          },
+          move: function (p) {
+            pullTo((p.x - PX.x + (PX.y - p.y)) / 2 / (2 * PX.u), false);
+          },
+          drop: function (p) {
+            pullTo((p.x - PX.x + (PX.y - p.y)) / 2 / (2 * PX.u), true);
+          },
+          cancel: function () {
+            drawPull();
+          },
+        });
+
+        Kit.pieces(svg, 'pick', { tap: tapPractice, drop: function () {} });
+
+        var open = Kit.tabs(function (tab) {
+          S.tab = tab;
+          load();
+        });
+        Story.askReset($('reset'), function () {
+          S.done = {};
+          S.kept = {};
+          S.pi = 0;
+          open(STEPS[0]);
+        });
+        open(STEPS[0]);
+      })();
+    </script>
+  </body>
+</html>

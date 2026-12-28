@@ -2131,12 +2131,19 @@ export const BOOKS = [
           {
             number: '7.2',
             title: 'Areas of compound shapes',
-            lessons: one(
-              'a',
-              'Areas of compound shapes',
-              'Split a compound shape with circle parts into simple shapes.',
-              F83,
-            ),
+            lessons: [
+              L(
+                'a',
+                'Areas of compound shapes',
+                'Split a compound shape with circle parts into simple shapes.',
+                { from: F83 },
+              ),
+              L(
+                'b',
+                'Shaded areas in terms of π',
+                'Write a shaded area in terms of π, factorise it, and find a rule with r.',
+              ),
+            ],
           },
           {
             number: '7.3',
