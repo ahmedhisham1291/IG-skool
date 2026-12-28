@@ -11,8 +11,6 @@ export interface Calculation {
   exact: boolean;
   /** One whole number over another, such as `2/5`: a fraction, not a sum left to do. */
   isFraction: boolean;
-  /** The value with π in place of a typed 3.14, 3.142 or 22/7; null when none was typed. */
-  withPi: number | null;
 }
 
 /** True when there is something to work out: not a number, a letter or a negative of one. */
@@ -22,15 +20,12 @@ export function hasOperation(e: Expr): boolean {
   return e.k !== 'num' && e.k !== 'sym';
 }
 
-const TYPED_PI = new Set(['3.14', '3.142']);
-const isNumber = (e: Expr, v: string) => e.k === 'num' && e.v === v;
-
-/** The value of a tree with no letter but π; `typedPi` also reads 3.14, 3.142 and 22/7 as π. */
-function evaluate(e: Expr, pi: number, typedPi: boolean): number {
+/** The value of a tree with no letter but π; NaN for a letter, ± and 0⁰. */
+function evaluate(e: Expr, pi: number): number {
   const read = (x: Expr): number => {
     switch (x.k) {
       case 'num':
-        return typedPi && TYPED_PI.has(x.v) ? Math.PI : Number(x.v);
+        return Number(x.v);
       case 'sym':
         return x.v === 'π' ? pi : NaN;
       case 'mixed':
@@ -39,11 +34,12 @@ function evaluate(e: Expr, pi: number, typedPi: boolean): number {
         return x.terms.reduce((total, term) => total + read(term), 0);
       case 'prod': {
         const of = (list: readonly Expr[]) => list.reduce((total, f) => total * read(f), 1);
-        const fix = typedPi && isTypedSevenths(x) ? (Math.PI * 7) / 22 : 1;
-        return ((x.neg ? -1 : 1) * fix * of(x.num)) / of(x.den);
+        return ((x.neg ? -1 : 1) * of(x.num)) / of(x.den);
       }
-      case 'pow':
-        return read(x.base) ** read(x.exp);
+      case 'pow': {
+        const [base, exponent] = [read(x.base), read(x.exp)];
+        return base === 0 && exponent === 0 ? NaN : base ** exponent;
+      }
       case 'root': {
         const index = x.index ? read(x.index) : 2;
         return index === 3 ? Math.cbrt(read(x.arg)) : read(x.arg) ** (1 / index);
@@ -55,30 +51,26 @@ function evaluate(e: Expr, pi: number, typedPi: boolean): number {
   return read(e);
 }
 
-function isTypedSevenths(e: Expr): boolean {
-  return (
-    e.k === 'prod' && e.num.some((f) => isNumber(f, '22')) && e.den.some((f) => isNumber(f, '7'))
-  );
-}
-
-const usesTypedPi = (e: Expr) =>
-  someNode(e, (x) => (x.k === 'num' && TYPED_PI.has(x.v)) || isTypedSevenths(x));
+const isLetter = (e: Expr) => e.k === 'sym' && e.v !== 'π';
 
 /** `1,200` → `1200`: a comma that groups digits in threes. */
 export function joinThousands(text: string): string {
   return text.replace(/(\d),(?=\d{3}(?!\d))/g, '$1');
 }
 
-/** Works a tree out, with `pi` as the value of π. Null when it holds a letter or has no value. */
+/**
+ * Works a tree out, with `pi` as the value of π. Null when it has no value or holds a letter, also
+ * one that would vanish: `not 0` is n × o × t × 0.
+ */
 export function calculate(expr: Expr, pi = Math.PI): Calculation | null {
+  if (someNode(expr, isLetter)) return null;
   const whole = attempt(() => constantOf(quotientOf(expr)));
-  const value = whole ? Number(whole.n) / Number(whole.d) : evaluate(expr, pi, false);
+  const value = whole ? Number(whole.n) / Number(whole.d) : evaluate(expr, pi);
   if (!Number.isFinite(value)) return null;
   return {
     value,
     exact: whole !== null,
     isFraction: isSimpleFraction(expr),
-    withPi: usesTypedPi(expr) ? evaluate(expr, pi, true) : null,
   };
 }
 

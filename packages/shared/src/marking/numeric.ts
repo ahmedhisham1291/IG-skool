@@ -107,20 +107,20 @@ function markCalculation(
   unit: string | null,
   stem: string,
 ): Verdict | null {
-  const pi = givenPi(stem);
-  const typed = readCalculation(text, pi ?? undefined);
+  const pi = givenPi(stem) ?? undefined;
+  const typed = readCalculation(text, pi);
   if (!typed) return null;
   const written = parseFraction(text)?.normalised ?? compact(text);
   const normalised = unit ? `${written} ${unit}` : written;
-  const feedback = checkCalculation(key, typed, pi !== null);
+  const feedback = checkCalculation(key, typed);
   if (feedback === 'incorrect')
     return typed.isFraction ? null : { correct: false, feedback, normalised };
   const asked =
     key.kind === 'bearing' ||
     !takesEqualForms(key.form ?? formAskedFor({ type: 'numeric', key }, stem)) ||
     shownExpressions(stem).some((shown) => {
-      const value = calculate(shown, pi ?? undefined);
-      return value !== null && checkCalculation(key, value, pi !== null) !== 'incorrect';
+      const value = calculate(shown, pi);
+      return value !== null && checkCalculation(key, value) !== 'incorrect';
     });
   if (asked) return { correct: false, feedback: 'wrong_form', normalised };
   if (feedback !== 'correct') return { correct: false, feedback, normalised };
@@ -131,24 +131,20 @@ function markCalculation(
 
 /**
  * Where a rounding is asked the calculation must come to a number with no more places than that:
- * 3.14 × 5 × 5 is 78.5, while π × 5² still has to be rounded. There a pupil may work with 3.14,
- * 3.142 or 22/7 for π, unless the question gives its own value.
+ * 3.14 × 5 × 5 is 78.5, while π × 5² still has to be rounded. A sum is right only when its own
+ * value is: with 3.14 for π it is judged as its result typed alone would be.
  */
 function checkCalculation(
   key: NumericKey,
   typed: Calculation,
-  piGiven: boolean,
 ): 'correct' | 'incorrect' | 'precision' {
   const expected = expectedValue(key);
   const rounded = (value: number) => expectedValue({ ...key, value });
   if (key.sig_figs === undefined && key.decimal_places === undefined)
     return withinTolerance(key, typed.value, expected) ? 'correct' : 'incorrect';
   const isRounded = typed.exact && nearlyEqual(rounded(typed.value), typed.value);
-  if (isRounded && withinTolerance(key, typed.value, expected)) return 'correct';
-  const withPi = piGiven ? null : typed.withPi;
-  const fits = [typed.value, withPi].some((v) => v !== null && nearlyEqual(rounded(v), expected));
-  if (!fits) return 'incorrect';
-  return isRounded ? 'correct' : 'precision';
+  if (isRounded) return withinTolerance(key, typed.value, expected) ? 'correct' : 'incorrect';
+  return nearlyEqual(rounded(typed.value), expected) ? 'precision' : 'incorrect';
 }
 
 function checkValue(key: NumericKey, answer: ParsedNumber): Verdict['feedback'] {

@@ -75,8 +75,10 @@ export const NUMBER_KINDS = ['position', 'multiplier', 'bearing'] as const;
 
 /**
  * The form an answer must have when the question asks for one in words (docs/adr/0145,
- * wanted-form.ts). `in_terms_of_pi` and `formula` take every expression equal to the key; the
- * others take the key's own form only, so a right value in another form is `wrong_form`.
+ * wanted-form.ts). It holds back sums and other equal expressions: `in_terms_of_pi` and `formula`
+ * take every one equal to the key, the others none, so a right one is then `wrong_form`. It says
+ * nothing about one plain number: a decimal under `fraction` is right as before, and a fraction
+ * under `decimal` is right where the key has `allow_fraction`.
  */
 export const ANSWER_FORMS = [
   'in_terms_of_pi',

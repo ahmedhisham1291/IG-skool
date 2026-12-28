@@ -76,11 +76,15 @@ describe('a calculation equal to a numeric key', () => {
     expect(numeric(key, '78.54').feedback).toBe('precision');
     expect(numeric(key, '3.14 × 5 × 4').feedback).toBe('incorrect');
     const big = { value: 314.159, decimal_places: 1 };
-    // Rounded with the value of π the pupil typed; not when the question gives its own.
-    expect(numeric(big, '3.14 × 10 × 10').isCorrect).toBe(true);
     expect(numeric(big, '3.142 × 100').isCorrect).toBe(true);
-    expect(numeric(big, '3.14 × 10 × 10', 'Use $\\pi = 3.142$.').isCorrect).toBe(false);
-    expect(numeric(big, '314').isCorrect).toBe(false);
+    // A sum is right only when its own value is: 3.14 instead of π comes to 314 and 565.2.
+    for (const text of ['3.14 × 10 × 10', '314', '314.0'])
+      expect(numeric(big, text).isCorrect, text).toBe(false);
+    for (const text of ['3.14 x 6 x 6 x 5', '565.2'])
+      expect(numeric({ value: 565.4867, decimal_places: 1 }, text).feedback, text).toBe(
+        'incorrect',
+      );
+    expect(numeric({ value: 15.708, decimal_places: 2 }, '3.14x5').isCorrect).toBe(false);
     expect(numeric({ value: 153.938, sig_figs: 3 }, '22/7 × 7 × 7').isCorrect).toBe(true);
   });
 
@@ -92,6 +96,19 @@ describe('a calculation equal to a numeric key', () => {
     expect(numeric({ value: 0.375, form: 'decimal' }, '3 ÷ 8').feedback).toBe('wrong_form');
     expect(numeric({ value: 45, kind: 'bearing' }, '30 + 15').feedback).toBe('wrong_form');
     expect(numeric({ value: 0.4 }, '3/5').feedback).toBe('incorrect');
+  });
+
+  it('never lets letters vanish', () => {
+    for (const text of ['not 0', '0 apples', 'x-x', '0x', '0^0 - 1'])
+      expect(numeric({ value: 0 }, text).isCorrect, text).toBe(false);
+    expect(numeric({ value: 0, units: ['cm'] }, '0 kg').isCorrect).toBe(false);
+    expect(numeric({ value: 5 }, '5 + 0 apples').isCorrect).toBe(false);
+    expect(numeric({ value: 314 }, '0^0 + 313').isCorrect).toBe(false);
+  });
+
+  it('does not take the bullets of a list for a sum the question shows', () => {
+    const stem = 'Count the scores over 30.\n- $1 \\mid 2$ and 8\n- 1 is the key';
+    expect(numeric({ value: 7 }, '3 + 4', stem).isCorrect).toBe(true);
   });
 
   it('asks for a unit as before', () => {
@@ -170,6 +187,15 @@ describe('a formula equal to an exact key', () => {
       expect(exact(key, text, circle).isCorrect, text).toBe(true);
     for (const text of ['62.8', '62.83', '20 × 3.14', '20', '20π²', '20 + π', '2π', '20 × 22/7'])
       expect(exact(key, text, circle).isCorrect, text).toBe(false);
+    // A name before the answer is not a letter of a formula; "exact" asks for π too.
+    for (const stem of ['Find its exact area.', 'Find its area.'])
+      for (const text of ['A = 78.5', 'A = 550/7', '78.5'])
+        expect(exact({ accepted: ['A = 25π'] }, text, stem).isCorrect, text).toBe(false);
+    expect(exact({ accepted: ['x = 2π'] }, 'x = 6.28').isCorrect).toBe(false);
+    expect(exact({ accepted: ['A = πr²'] }, 'A = 3.14r²').isCorrect).toBe(true);
+    expect(exact({ accepted: ['A = πr²'] }, 'A = 3.14r²', 'Give the exact area.').isCorrect).toBe(
+      false,
+    );
     const both = { accepted: ['2pir'], form: 'in_terms_of_pi' as const };
     expect(exact(both, 'r × π × 2').isCorrect).toBe(true);
     expect(exact(both, '2 × 3.14 × r').isCorrect).toBe(false);
@@ -258,6 +284,17 @@ describe('the comparison itself', () => {
       ),
       { numRuns: 500 },
     );
+  });
+
+  it('reads hostile question texts quickly', () => {
+    for (const stem of ['as a ', 'as a or a ', '1+', '$1+', '- ', '\\pi =', '(', 'x '].map((s) =>
+      s.repeat(50_000),
+    )) {
+      const start = performance.now();
+      numeric({ value: 314 }, '10x10x3.14', stem);
+      exact({ accepted: ['pir^2'] }, 'r x r x pi', stem);
+      expect(performance.now() - start, stem.slice(0, 10)).toBeLessThan(400);
+    }
   });
 
   it('refuses hostile answers quickly', () => {

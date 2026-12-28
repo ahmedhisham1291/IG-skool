@@ -33,9 +33,9 @@ An answer equal to the key is right, however it is written: `10x10x3.14` for 314
 `πr²`, `x = 28 ÷ 4` for 7. Pass the question's text as `stem_md`. An equal answer is `wrong_form`
 only when the question asks for a form in words (`form` in the key) or shows a calculation with that
 value, and `precision` when it is not at the rounding asked for. `form` is one of `ANSWER_FORMS`:
-`in_terms_of_pi` and `formula` take every equal expression; the others (`simplest`, `expanded`,
-`factorised`, `power`, `calculation`, `fraction`, `decimal`, `number`, `ratio`, `standard_form`) take
-what the sections below call the same form. A key without it is read from the words of the stem.
+`in_terms_of_pi` and `formula` take every equal expression; with the others (`simplest`, `expanded`,
+`factorised`, `power`, `calculation`, `fraction`, `decimal`, `number`, `ratio`, `standard_form`) only
+what the sections below read is right. A key without it is read from the words of the stem.
 
 ## Multiple choice
 
@@ -70,7 +70,8 @@ Key fields, all optional except `value`:
   `km per hour`, `km an hour`, `deg/min`, `L per minute`); degrees (`°`, `º`, `˚`, `deg`,
   `degrees`), and a key in °C or °F also takes a bare degree. A unit outside the table keeps its
   spelling with a plural rule (`matchstick`/`matchsticks`). Another dimension is still
-  `wrong_unit` (`cm` or `cm^3` for `cm^2`). Currency signs may come first (`$12.50`). With
+  `wrong_unit` (`cm` or `cm^3` for `cm^2`), and so is a capital that names another unit (`5 Mm` for
+  5 mm, `Gb` for `GB`); `KM`, `Kg` and `L` can mean nothing else and are read. Currency signs may come first (`$12.50`). With
   `unit_required: true` an answer without a unit is `missing_unit`.
   A key may list `comparatives` (the stem's words, `["more"]`): then `4 more` and `4 more players`
   are read as `4` and `4 players` when the answer as typed is `wrong_unit` or `invalid`; one word

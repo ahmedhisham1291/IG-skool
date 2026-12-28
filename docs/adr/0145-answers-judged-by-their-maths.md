@@ -10,19 +10,21 @@ The owner: "if your app is expecting 314 as a result and the kid wrote 10x10x3.1
 
 1. **Any equal answer is right**, for every numeric and exact question of every quiz and exam, with nothing to switch on. A calculation equal to a number passes (`10x10x3.14`, `628 ÷ 2`); so does an expression equal to a formula (`r x r x pi` for `πr²`). In a formula 3.14, 3.142 and 22/7 may stand for π.
 2. **Three things hold an equal answer back.**
-   - The question asks for a form in words. The key says so in `form`: `simplest`, `expanded`, `factorised`, `power`, `calculation`, `fraction`, `decimal`, `number`, `ratio`, `standard_form` take the key's own form; `in_terms_of_pi` and `formula` take any equal expression, the first with no decimal for π. A right value in another form is `wrong_form`, which already has its words in the app.
+   - The question asks for a form in words. The key says so in `form`: with `simplest`, `expanded`, `factorised`, `power`, `calculation`, `fraction`, `decimal`, `number`, `ratio` and `standard_form` no sum and no other equal expression is taken, only what was taken before this record; `in_terms_of_pi` and `formula` take any equal expression, the first with no decimal for π. A right value held back is `wrong_form`. `form` says nothing about one plain number: a decimal where a fraction was asked stays right, and so does a fraction where a decimal was asked and the key has `allow_fraction`. Whether to be stricter there is a later decision of the owner.
    - The question shows the calculation itself. "Work out 10 × 10 × 3.14" is not answered by typing it back. When any expression in the question's text has the value of the key, no calculation is accepted, in any order, only the result. This is read from the stem; there is no flag to forget.
-   - The question asks for a rounding. The calculation must come to a number with no more places than asked: `3.14 × 5 × 5` is 78.5 and right, `π × 5²` still has to be rounded and is `precision`. With 3.14, 3.142 or 22/7 typed in the calculation, the key may also be met with π in its place, unless the question gives its own value of π.
+   - The question asks for a rounding. The calculation must come to a number with no more places than asked: `3.14 × 5 × 5` is 78.5 and right, `π × 5²` still has to be rounded and is `precision`. A sum is right only when its own value is: `3.14 × 10 × 10` is 314, so it is right for 314 and wrong for 314.2, exactly as `314` typed alone.
 3. **How two expressions are compared** (`algebra.ts`): each becomes a quotient of two polynomials over its letters, π and square roots, with exact `BigInt` fractions as coefficients. They are equal when the cross products are the same polynomial. Trying a few values of the letters was the alternative; it is shorter, but it rounds and can accept a near miss, while this cannot. What the form cannot hold (a letter in a power, the root of a sum, ±) is compared as written, as before. An answer with a letter the key does not have is never equal.
 4. **`x`** is a times sign between two factors when no accepted form of the key has an x; otherwise the older rule (0046) stays: only between two numbers.
-5. The words of a question are read by one function, `formAskedFor()`. The engine uses it for a key without `form` (a question written in the panel), and the content check uses it to demand `form` in a pack.
-6. **The keypad** has five rows: `+ − × ÷ /`, brackets, `±`, `=`, `π`, `√`, `x²`, `xⁿ` and the arrows of the caret on the first page, the letters `x y n r d a b h l w` and the other signs on the second. The screen scrolls to the answer at each key.
+5. **Units.** A capital letter that names another unit is read as that unit: `Mm`, `Mg`, `ML`, `Gm`, `GB` are not `mm`, `mg`, `ml`, `m`, `Gb`. A capital that can mean nothing else (`KM`, `Kg`, `CM^2`, `L`) is still forgiven. An equal amount in another unit (`45 mg` for 0.045 g) stays `wrong_unit`.
+6. No new feedback code was added for a sum typed back: the database lists the codes, and the apps already on phones refuse a reply with one they do not know. The words of `wrong_form` cover it.
+7. The words of a question are read by one function, `formAskedFor()`. The engine uses it for a key without `form` (a question written in the panel), and the content check uses it to demand `form` in a pack.
+8. **The keypad** has five rows: `+ − × ÷ /`, brackets, `±`, `=`, `π`, `√`, `x²`, `xⁿ` and the arrows of the caret on the first page, the letters `x y n r d a b h l w` and the other signs on the second. The screen scrolls to the answer at each key.
 
 ## Limits
 
 Letters are given 200 characters at most, brackets 40 deep, powers up to 60, 200 terms and 20,000 products of terms; beyond that an answer is not worked out. No `eval`.
 
-A rounded result reached with 3.14 and typed alone (`314` for 314.2) stays wrong: the number does not say how it was reached, and every such question in the packs names the value of π to use.
+Every question in the packs that rounds a result with π names the value of π to use, so a result reached with another value of π is wrong.
 
 ## Checks
 

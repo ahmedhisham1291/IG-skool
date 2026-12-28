@@ -6,7 +6,7 @@ import { ExpressionError, parseStatement, type ReadOptions } from './expression.
 import { joinThousands } from './calculation.ts';
 import { isPlainListKey, isPlusMinusKey, readAndList, readPlusMinus } from './lists.ts';
 import { isPointAnswer, readUnnamed } from './names.ts';
-import { MAX_ANSWER_LENGTH, type ExactKey } from './schemas.ts';
+import { MAX_ANSWER_LENGTH, type AnswerForm, type ExactKey } from './schemas.ts';
 import { cleanMathText, dropFinalFullStop, splitTrailingUnit } from './text.ts';
 import { readValue, sameValue, someNode, type Value } from './values.ts';
 import { TOO_LONG, type Verdict } from './verdict.ts';
@@ -71,9 +71,10 @@ export function markExact(key: ExactKey, text: string, stem = ''): Verdict {
   const accepted = new Set(key.accepted.map(normalise));
   const wantsPoint = key.accepted.some(isPointAnswer);
   const ways = readings(key.accepted, rest, wantsPoint, normalise);
+  const form = key.form ?? formAskedFor({ type: 'exact', key }, stem);
   const asWritten = ways.find((way) => accepted.has(normalise(way)));
-  const equal = asWritten === undefined ? equalReading(key, ways, options) : undefined;
-  const read = asWritten ?? (equal && takesEqualAnswers(key, stem) ? equal : undefined);
+  const equal = asWritten === undefined ? equalReading(key, ways, options, form) : undefined;
+  const read = asWritten ?? (equal && takesEqualAnswers(key, form, stem) ? equal : undefined);
   const answer = normalise(read ?? rest);
   const normalised = unit ? `${answer} ${unit}` : answer;
   const matches = read !== undefined;
@@ -97,10 +98,12 @@ function valueOf(text: string, options: ExactOptions, joinDigits: boolean): Valu
   return readValue(joinDigits ? joinThousands(cased) : cased, options);
 }
 
-/** True when a value has a letter other than π, so that a decimal may stand for π in it. */
-function hasLetter(value: Value): boolean {
-  if (value.k === 'list') return value.items.some(hasLetter);
-  return someNode(value.expr, (node) => node.k === 'sym' && node.v !== 'π');
+/** True for a formula with π in it: a letter beside the π, not one that names the answer (`A =`). */
+function isPiFormula(value: Value): boolean {
+  if (value.k === 'list') return value.items.some(isPiFormula);
+  const has = (isWanted: (letter: string) => boolean) =>
+    someNode(value.expr, (node) => node.k === 'sym' && isWanted(node.v));
+  return has((letter) => letter === 'π') && has((letter) => letter !== 'π');
 }
 
 /**
@@ -111,6 +114,7 @@ function equalReading(
   key: ExactKey,
   ways: readonly string[],
   options: ExactOptions,
+  form: AnswerForm | null,
 ): string | undefined {
   const joinDigits = !key.accepted.some((form) => /[,،]/.test(form));
   const wanted = key.accepted.flatMap((form) => valueOf(form, options, joinDigits) ?? []);
@@ -119,15 +123,15 @@ function equalReading(
     return (
       typed !== null &&
       wanted.some((value) =>
-        sameValue(typed, value, key.form !== 'in_terms_of_pi' && hasLetter(value)),
+        sameValue(typed, value, form !== 'in_terms_of_pi' && isPiFormula(value)),
       )
     );
   });
 }
 
 /** False when the question asks for a form in words, or shows an expression equal to the key. */
-function takesEqualAnswers(key: ExactKey, stem: string): boolean {
-  if (!takesEqualForms(key.form ?? formAskedFor({ type: 'exact', key }, stem))) return false;
+function takesEqualAnswers(key: ExactKey, form: AnswerForm | null, stem: string): boolean {
+  if (!takesEqualForms(form)) return false;
   const shown = shownExpressions(stem);
   return !key.accepted.some((form) => {
     const value = readValue(form.toLowerCase());

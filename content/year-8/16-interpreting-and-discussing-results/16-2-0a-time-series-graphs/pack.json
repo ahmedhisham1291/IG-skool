@@ -405,7 +405,7 @@
       "stem_md": "A time series graph shows the data, in GB, left on Nour's monthly bundle every five days:\n\n- Day 0: $40$ GB\n- Day 5: $33$ GB\n- Day 10: $29$ GB\n- Day 15: $18$ GB\n- Day 20: $12$ GB\n- Day 25: $9$ GB\n\nWhat was the biggest fall in data left between two neighbouring points? Give the size of the fall.",
       "answer_key": {
         "value": 11,
-        "units": ["GB"]
+        "units": ["GB", "gb"]
       },
       "solution_md": "Work out the change between each pair of neighbouring points: Day 0 to Day 5: $-7$; Day 5 to Day 10: $-4$; Day 10 to Day 15: $-11$; Day 15 to Day 20: $-6$; Day 20 to Day 25: $-3$.\n\nThe biggest fall is from Day 10 to Day 15: $29 - 18 = 11$, so **$11$**. The fall over the whole graph ($31$) is a different question.",
       "marks": 2,

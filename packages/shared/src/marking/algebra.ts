@@ -131,6 +131,7 @@ function power(base: Quotient, exponent: Quotient): Quotient {
   const e = constantOf(exponent);
   if (!e || e.d !== 1n || e.n > BigInt(MAX_POWER) || e.n < -BigInt(MAX_POWER))
     throw new ExpressionError('Not a whole power');
+  if (e.n === 0n && base.p.size === 0) throw new ExpressionError('No value for 0 to the power 0');
   const steps = Math.abs(Number(e.n));
   let [p, q] = [ONE, ONE];
   for (let i = 0; i < steps; i++) [p, q] = [times(p, base.p), times(q, base.q)];

@@ -75,6 +75,55 @@ const WHOLE: Record<string, string> = {
   'egyptian pounds': 'egp',
 };
 
+/** The words of the prefixes, with the symbols whose capital says which one is meant. */
+const PREFIXES: Record<string, string> = {
+  tera: 'T',
+  giga: 'G',
+  mega: 'M',
+  kilo: 'k',
+  centi: 'c',
+  milli: 'm',
+  micro: 'μ',
+  nano: 'n',
+};
+const METRES = { metre: 'm', meter: 'm' };
+const PREFIXED = { gram: 'g', gramme: 'g', litre: 'l', liter: 'l', byte: 'B', bit: 'b' };
+
+/** Every prefix before each of the units: `megametre` → `Mm`, `gigabyte` → `GB`. */
+function withPrefixes(units: Record<string, string>): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(PREFIXES).flatMap(([prefix, p]) =>
+      Object.entries(units).map(([unit, u]) => [prefix + unit, p + u]),
+    ),
+  );
+}
+const ALL_LENGTHS: Record<string, string> = {
+  ...withPrefixes(METRES),
+  μm: 'μm',
+  nm: 'nm',
+  ...LENGTHS,
+};
+const ALL_OTHERS: Record<string, string> = { ...withPrefixes(PREFIXED), ...OTHERS };
+
+const CAPITAL_PREFIXES: Record<string, string> = { M: 'mega', G: 'giga', T: 'tera' };
+const BYTE_PREFIXES: Record<string, string> = { ...CAPITAL_PREFIXES, k: 'kilo', K: 'kilo' };
+
+/**
+ * Spells out the symbols whose capital letters name another unit, before the rest is lower-cased:
+ * `Mm` is a megametre and `mm` a millimetre, `GB` a gigabyte and `Gb` a gigabit. Any other capital
+ * can mean nothing else, so `KM`, `Kg`, `CM` and `MM` stay the units they were typed for.
+ */
+function spellCapitals(s: string): string {
+  return s
+    .replace(/(?<!\p{L})([MGT])([mg]|[lL])(?!\p{L})/gu, (_, prefix: string, unit: string) => {
+      const name = unit === 'm' ? 'metre' : unit === 'g' ? 'gram' : 'litre';
+      return `${CAPITAL_PREFIXES[prefix]}${name}`;
+    })
+    .replace(/(?<!\p{L})([MGTkK])([bB])(?!\p{L})/gu, (_, prefix: string, unit: string) => {
+      return `${BYTE_PREFIXES[prefix]}${unit === 'B' ? 'byte' : 'bit'}`;
+    });
+}
+
 const DEGREE_WORDS = new Set(['°', 'deg', 'degs', 'degree', 'degrees']);
 const SCALES: Record<string, string> = {
   c: '°c',
@@ -102,12 +151,12 @@ export function singular(word: string): string {
 }
 
 /**
- * Lower case, `º` and `˚` as `°`, no dot between letters or words (`sq. cm`, `L.E`; a dot that
+ * Lower case (after `spellCapitals`), `º` and `˚` as `°`, no dot between letters or words (`sq. cm`, `L.E`; a dot that
  * ends the text stays, so `L.E.` is `le.`; a full stop after an answer is dropped before, in
  * `dropFinalFullStop`), no braces or backslashes, `^(2)` as `^2`, single spaces.
  */
 function tidy(input: string): string {
-  return input
+  return spellCapitals(input.replace(/µ/g, 'μ'))
     .toLowerCase()
     .replace(/[º˚]/g, '°')
     .replace(/(\p{L})\.(?=[\p{L} ])/gu, '$1')
@@ -119,11 +168,12 @@ function tidy(input: string): string {
 }
 
 function base(word: string): string | undefined {
-  return LENGTHS[word] ?? OTHERS[word] ?? LENGTHS[singular(word)] ?? OTHERS[singular(word)];
+  const one = singular(word);
+  return ALL_LENGTHS[word] ?? ALL_OTHERS[word] ?? ALL_LENGTHS[one] ?? ALL_OTHERS[one];
 }
 
 function lengthBase(word: string): string | undefined {
-  return LENGTHS[word] ?? LENGTHS[singular(word)];
+  return ALL_LENGTHS[word] ?? ALL_LENGTHS[singular(word)];
 }
 
 /** `square cm`, `sq cm`, `sqcm`, `cm squared`, `cm sq`, `cm^2`, `cm2`, and the same cubed. */
