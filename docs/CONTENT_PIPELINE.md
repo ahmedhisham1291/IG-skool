@@ -38,7 +38,9 @@ A push to `main` that changes `content/**`, `tooling/lesson-video/**`, `tooling/
    position is the folder number, the lesson's place follows the folder order, and
    `lab_slug` is `y<year>-<lesson folder>` when the folder has `lab.html`. A unit listed in the
    year's `courses.json` goes into that extra course instead (see "Several courses in one year"). A changed pack updates
-   the **same** lesson (see "Kids' attempts" below).
+   the **same** lesson (see "Kids' attempts" below). The lesson and its `content_sources` row are
+   made in one transaction (`import_content_lesson`), and the pack's hash is saved last, so a run
+   that stops anywhere in an import leaves a draft that the next run finishes by itself.
 5. **Narration.** By default the voice comes from the lesson's handed-over recording (see
    "Narration" below; the run logs `voice=recording_...`). Only when the `voice_api` input is
    ticked, with `ELEVENLABS_API_KEY`, is each scene's narration from `video/script.md` spoken

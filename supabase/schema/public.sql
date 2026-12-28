@@ -2790,6 +2790,28 @@ $$;
 ALTER FUNCTION "public"."housekeeping_if_due"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."import_content_lesson"("p_source_key" "text", "p_section_id" "uuid", "p_pack" "jsonb") RETURNS "jsonb"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_made jsonb;
+begin
+  v_made := public.import_lesson_pack_with_refs(p_section_id, p_pack);
+  insert into public.content_sources (source_key, lesson_id, question_refs)
+  values (p_source_key, (v_made ->> 'lesson_id')::uuid, v_made -> 'refs');
+  return v_made;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."import_content_lesson"("p_source_key" "text", "p_section_id" "uuid", "p_pack" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."import_content_lesson"("p_source_key" "text", "p_section_id" "uuid", "p_pack" "jsonb") IS 'A content/ folder''s first import (A-42): import_lesson_pack_with_refs and the folder''s content_sources row in one transaction, so a lesson the pipeline made is never without its row. pack_hash stays null until content-publish has finished the import. A folder that already has a row is refused (23505).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."import_lesson_pack"("p_section_id" "uuid", "p_pack" "jsonb") RETURNS "uuid"
     LANGUAGE "sql"
     SET "search_path" TO ''
@@ -9983,6 +10005,11 @@ GRANT ALL ON FUNCTION "public"."hook_password_verification_attempt"("event" "jso
 
 REVOKE ALL ON FUNCTION "public"."housekeeping_if_due"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."housekeeping_if_due"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."import_content_lesson"("p_source_key" "text", "p_section_id" "uuid", "p_pack" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."import_content_lesson"("p_source_key" "text", "p_section_id" "uuid", "p_pack" "jsonb") TO "service_role";
 
 
 
