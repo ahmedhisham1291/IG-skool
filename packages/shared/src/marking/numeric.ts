@@ -11,6 +11,12 @@ import type { ParsedNumber } from './numbers.ts';
 import { toAsciiDigits } from '../digits.ts';
 import { hasThreeFigures, readNumberText } from './labels.ts';
 import { type Calculation, calculate, readCalculation } from './calculation.ts';
+import {
+  amountInKeyUnit,
+  asksForUnit,
+  numericKeyInTypedUnit,
+  withStrictUnits,
+} from './equal-units.ts';
 import { isOpposite, splitComparative } from './comparative.ts';
 import { MAX_ANSWER_LENGTH, type NumericKey } from './schemas.ts';
 import { cleanMathText, dropFinalFullStop, splitLeadingUnit, splitTrailingUnit } from './text.ts';
@@ -58,7 +64,29 @@ function markWithoutWord(
 }
 
 /** The engine before adr 0119: the answer as typed, with no comparative word read. */
-export function markNumericAsTyped(key: NumericKey, text: string, stem = ''): Verdict {
+export function markNumericAsTyped(asked: NumericKey, typed: string, stem = ''): Verdict {
+  const [key, text] = withStrictUnits(asked, typed);
+  const plain = markInKeyUnit(key, text, stem);
+  if (plain.correct || (key.unit_asked ?? asksForUnit(key.units, stem))) return plain;
+  // An equal amount in another unit (docs/adr/0148); any other verdict stays as it was.
+  const amount = dropFinalFullStop(readNumberText(key, text.trim()), true);
+  const value = expectedValue(key);
+  const converted = numericKeyInTypedUnit(key, amount, value);
+  const again = converted && markInKeyUnit(converted, text, stem);
+  if (again?.correct || again?.feedback === 'wrong_form') return again;
+  const own = amountInKeyUnit(key, amount);
+  if (own === null) return plain;
+  const normalised = compact(amount);
+  const unrounded = { ...key, value, sig_figs: undefined, decimal_places: undefined };
+  if (!converted && markInKeyUnit(unrounded, own, stem).correct)
+    return { correct: true, feedback: 'correct', normalised };
+  // The right amount at another rounding is judged as it would be in the key's own unit.
+  return markInKeyUnit(key, own, stem).feedback === 'precision'
+    ? { correct: false, feedback: 'precision', normalised }
+    : plain;
+}
+
+function markInKeyUnit(key: NumericKey, text: string, stem: string): Verdict {
   if (text.trim() === '') return { correct: false, feedback: 'no_answer', normalised: null };
   if (text.trim().length > MAX_ANSWER_LENGTH) return TOO_LONG;
   // Arabic-Indic and Persian digits become 0-9 before the readers of a key's `kind` see them.

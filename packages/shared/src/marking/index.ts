@@ -36,6 +36,7 @@ export type {
 } from './schemas.ts';
 export { mark, MarkingError } from './mark.ts';
 export { formAskedFor } from './wanted-form.ts';
+export { asksForUnit, hasOtherUnits } from './equal-units.ts';
 export type { MarkResult } from './mark.ts';
 export { MARK_FEEDBACK } from './verdict.ts';
 export type { MarkFeedback } from './verdict.ts';

@@ -827,7 +827,8 @@
       "stem_md": "A tablet battery shows $90$ percent and drops $6$ percent every hour while a film plays. After $t$ hours it shows $b$ percent, where $b = 90 - 6t$. After how many hours is the battery at $0$ percent?",
       "answer_key": {
         "value": 15,
-        "units": ["hours", "hour", "h", "hrs"]
+        "units": ["hours", "hour", "h", "hrs"],
+        "unit_asked": true
       },
       "solution_md": "Set $b = 0$: $90 - 6t = 0$, so $6t = 90$ and $t =$ **$15$ hours**.\n\nCheck: $90 - 6 \\times 15 = 0$. For $t$ bigger than $15$ the function gives a negative battery, which makes no sense.",
       "marks": 2,

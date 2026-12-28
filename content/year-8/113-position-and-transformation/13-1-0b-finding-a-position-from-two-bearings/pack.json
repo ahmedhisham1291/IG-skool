@@ -121,7 +121,8 @@
       "stem_md": "Two places are $140$ km apart. You want to fix the position of a ship from its bearing from each place, on a drawing with a scale of $1 : 2\\,000\\,000$. How far apart must you draw the two places, in cm?",
       "answer_key": {
         "value": 7,
-        "units": ["cm"]
+        "units": ["cm"],
+        "unit_asked": true
       },
       "solution_md": "First change the scale: $1$ cm represents $2\\,000\\,000$ cm, which is $20$ km.\n\nThen divide: $140 \\div 20 = 7$, so draw them **$7$ cm** apart. Multiplying goes the wrong way: a drawing is smaller than real life.",
       "marks": 1,
@@ -135,7 +136,8 @@
       "answer_key": {
         "value": 6.5,
         "units": ["cm"],
-        "allow_fraction": true
+        "allow_fraction": true,
+        "unit_asked": true
       },
       "solution_md": "First change the scale: $1$ cm represents $400\\,000$ cm, which is $4$ km.\n\nThen divide: $26 \\div 4 = 6.5$, so draw them **$6.5$ cm** apart. Multiplying goes the wrong way: a drawing is smaller than real life.",
       "marks": 1,
@@ -149,7 +151,8 @@
       "answer_key": {
         "value": 7.5,
         "units": ["cm"],
-        "allow_fraction": true
+        "allow_fraction": true,
+        "unit_asked": true
       },
       "solution_md": "First change the scale: $1$ cm represents $1\\,000\\,000$ cm, which is $10$ km.\n\nThen divide: $75 \\div 10 = 7.5$, so draw them **$7.5$ cm** apart. Multiplying goes the wrong way: a drawing is smaller than real life.",
       "marks": 1,
@@ -165,7 +168,8 @@
         "units": ["km"],
         "tolerance": {
           "abs": 4
-        }
+        },
+        "unit_asked": true
       },
       "solution_md": "On the drawing fort B is $80 \\div 10 = 8$ cm from fort A.\n\nDraw a north arrow at each place, measure $055^\\circ$ clockwise at fort A and $130^\\circ$ clockwise at fort B, and draw both lines. They cross at the position.\n\nFrom fort A to the crossing point measures about $6.3$ cm, so the real distance is about $6.3 \\times 10 = 63$: **$63$ km**.",
       "marks": 2,
@@ -188,7 +192,8 @@
         "units": ["km"],
         "tolerance": {
           "abs": 0.8
-        }
+        },
+        "unit_asked": true
       },
       "solution_md": "On the drawing camp B is $18 \\div 2 = 9$ cm from camp A.\n\nDraw a north arrow at each place, measure $040^\\circ$ clockwise at camp A and $105^\\circ$ clockwise at camp B, and draw both lines. They cross at the position.\n\nFrom camp A to the crossing point measures about $9.6$ cm, so the real distance is about $9.6 \\times 2 = 19.2$: **$19.2$ km**.",
       "marks": 2,
@@ -211,7 +216,8 @@
         "units": ["km"],
         "tolerance": {
           "abs": 4
-        }
+        },
+        "unit_asked": true
       },
       "solution_md": "On the drawing tower B is $60 \\div 10 = 6$ cm from tower A.\n\nDraw a north arrow at each place, measure $300^\\circ$ clockwise at tower A and $240^\\circ$ clockwise at tower B, and draw both lines. They cross at the position.\n\nFrom tower A to the crossing point measures about $6$ cm, so the real distance is about $6 \\times 10 = 60$: **$60$ km**.",
       "marks": 2,
@@ -234,7 +240,8 @@
         "units": ["km"],
         "tolerance": {
           "abs": 4
-        }
+        },
+        "unit_asked": true
       },
       "solution_md": "On the drawing the rock is $90 \\div 10 = 9$ cm from the port.\n\nDraw a north arrow at each place, measure $040^\\circ$ clockwise at the port and $325^\\circ$ clockwise at the rock, and draw both lines. They cross at the position.\n\nFrom the port to the crossing point measures about $7.6$ cm, so the real distance is about $7.6 \\times 10 = 76$: **$76$ km**.",
       "marks": 2,
@@ -257,7 +264,8 @@
         "units": ["km"],
         "tolerance": {
           "abs": 0.8
-        }
+        },
+        "unit_asked": true
       },
       "solution_md": "On the drawing the well is $14 \\div 2 = 7$ cm from the hut.\n\nDraw a north arrow at each place, measure $065^\\circ$ clockwise at the hut and $350^\\circ$ clockwise at the well, and draw both lines. They cross at the position.\n\nFrom the hut to the crossing point measures about $7.1$ cm, so the real distance is about $7.1 \\times 2 = 14.2$: **$14.2$ km**.",
       "marks": 2,
@@ -280,7 +288,8 @@
         "units": ["km"],
         "tolerance": {
           "abs": 2
-        }
+        },
+        "unit_asked": true
       },
       "solution_md": "On the drawing the pier is $50 \\div 5 = 10$ cm from the cafe.\n\nDraw a north arrow at each place, measure $130^\\circ$ clockwise at the cafe and $215^\\circ$ clockwise at the pier, and draw both lines. They cross at the position.\n\nFrom the cafe to the crossing point measures about $8.2$ cm, so the real distance is about $8.2 \\times 5 = 41$: **$41$ km**.",
       "marks": 2,
@@ -303,7 +312,8 @@
         "units": ["km"],
         "tolerance": {
           "abs": 4
-        }
+        },
+        "unit_asked": true
       },
       "solution_md": "On the drawing the island is $70 \\div 10 = 7$ cm from the port.\n\nDraw a north arrow at each place, measure $035^\\circ$ clockwise at the port and $310^\\circ$ clockwise at the island, and draw both lines. They cross at the position.\n\nFrom the island to the crossing point measures about $5.8$ cm, so the real distance is about $5.8 \\times 10 = 58$: **$58$ km**.",
       "marks": 2,
@@ -326,7 +336,8 @@
         "units": ["km"],
         "tolerance": {
           "abs": 0.8
-        }
+        },
+        "unit_asked": true
       },
       "solution_md": "On the drawing the farm is $16 \\div 2 = 8$ cm from the village.\n\nDraw a north arrow at each place, measure $125^\\circ$ clockwise at the village and $200^\\circ$ clockwise at the farm, and draw both lines. They cross at the position.\n\nFrom the farm to the crossing point measures about $4.8$ cm, so the real distance is about $4.8 \\times 2 = 9.6$: **$9.6$ km**.",
       "marks": 2,
@@ -349,7 +360,8 @@
         "units": ["km"],
         "tolerance": {
           "abs": 2
-        }
+        },
+        "unit_asked": true
       },
       "solution_md": "On the drawing fort B is $40 \\div 5 = 8$ cm from fort A.\n\nDraw a north arrow at each place, measure $070^\\circ$ clockwise at fort A and $150^\\circ$ clockwise at fort B, and draw both lines. They cross at the position.\n\nFrom fort B to the crossing point measures about $7.6$ cm, so the real distance is about $7.6 \\times 5 = 38$: **$38$ km**.",
       "marks": 2,
@@ -372,7 +384,8 @@
         "units": ["km"],
         "tolerance": {
           "abs": 8
-        }
+        },
+        "unit_asked": true
       },
       "solution_md": "$1$ cm represents $2\\,000\\,000$ cm, which is $20$ km. On the drawing lighthouse B is $120 \\div 20 = 6$ cm from lighthouse A.\n\nDraw a north arrow at each place, measure $060^\\circ$ clockwise at lighthouse A and $115^\\circ$ clockwise at lighthouse B, and draw both lines. They cross at the position.\n\nFrom lighthouse A to the crossing point measures about $6.6$ cm, so the real distance is about $6.6 \\times 20 = 132$: **$132$ km**.",
       "marks": 2,
@@ -395,7 +408,8 @@
         "units": ["km"],
         "tolerance": {
           "abs": 2
-        }
+        },
+        "unit_asked": true
       },
       "solution_md": "$1$ cm represents $500\\,000$ cm, which is $5$ km. On the drawing mast B is $45 \\div 5 = 9$ cm from mast A.\n\nDraw a north arrow at each place, measure $050^\\circ$ clockwise at mast A and $340^\\circ$ clockwise at mast B, and draw both lines. They cross at the position.\n\nFrom mast A to the crossing point measures about $9$ cm, so the real distance is about $9 \\times 5 = 45$: **$45$ km**.",
       "marks": 2,
@@ -418,7 +432,8 @@
         "units": ["km"],
         "tolerance": {
           "abs": 4
-        }
+        },
+        "unit_asked": true
       },
       "solution_md": "$1$ cm represents $1\\,000\\,000$ cm, which is $10$ km. On the drawing the buoy is $60 \\div 10 = 6$ cm from the harbour.\n\nDraw a north arrow at each place, measure $025^\\circ$ clockwise at the harbour and $300^\\circ$ clockwise at the buoy, and draw both lines. They cross at the position.\n\nFrom the buoy to the crossing point measures about $5.5$ cm, so the real distance is about $5.5 \\times 10 = 55$: **$55$ km**.",
       "marks": 2,
@@ -441,7 +456,8 @@
         "units": ["km"],
         "tolerance": {
           "abs": 0.8
-        }
+        },
+        "unit_asked": true
       },
       "solution_md": "$1$ cm represents $200\\,000$ cm, which is $2$ km. On the drawing mast Q is $6$ cm right and $2$ cm up from mast P.\n\nDraw a north arrow at each place, measure $020^\\circ$ clockwise at mast P and $280^\\circ$ clockwise at mast Q, and draw both lines. They cross at the position.\n\nFrom mast P to the crossing point measures about $3.1$ cm, so the real distance is about $3.1 \\times 2 = 6.2$: **$6.2$ km**.",
       "marks": 2,
@@ -464,7 +480,8 @@
         "units": ["km"],
         "tolerance": {
           "abs": 0.4
-        }
+        },
+        "unit_asked": true
       },
       "solution_md": "$1$ cm represents $100\\,000$ cm, which is $1$ km. On the drawing mast Q is $6$ cm right and $5$ cm up from mast P.\n\nDraw a north arrow at each place, measure $080^\\circ$ clockwise at mast P and $160^\\circ$ clockwise at mast Q, and draw both lines. They cross at the position.\n\nFrom mast Q to the crossing point measures about $3.9$ cm, so the real distance is about $3.9 \\times 1 = 3.9$: **$3.9$ km**.",
       "marks": 2,
@@ -487,7 +504,8 @@
         "units": ["km"],
         "tolerance": {
           "abs": 0.8
-        }
+        },
+        "unit_asked": true
       },
       "solution_md": "$1$ cm represents $200\\,000$ cm, which is $2$ km. On the drawing mast Q is $7$ cm right and $3$ cm up from mast P.\n\nDraw a north arrow at each place, measure $100^\\circ$ clockwise at mast P and $190^\\circ$ clockwise at mast Q, and draw both lines. They cross at the position.\n\nFrom mast P to the crossing point measures about $6.4$ cm, so the real distance is about $6.4 \\times 2 = 12.8$: **$12.8$ km**.",
       "marks": 2,
@@ -861,7 +879,8 @@
         "units": ["km"],
         "tolerance": {
           "abs": 4
-        }
+        },
+        "unit_asked": true
       },
       "solution_md": "The two lines cross about $6.1$ cm from $P$. $6.1 \\times 10 = 61$, so about **$61$ km**.",
       "marks": 2,

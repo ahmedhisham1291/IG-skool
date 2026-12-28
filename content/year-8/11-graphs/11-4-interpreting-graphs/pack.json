@@ -21,7 +21,8 @@
       "stem_md": "Rania and Hesham leave a café at the same time and go $6$ km home. Rania's distance-time graph is a straight line from $(0, 0)$ to $(24, 6)$ and Hesham's from $(0, 0)$ to $(30, 6)$, with time in minutes and distance in km. How many minutes before Hesham does Rania get home?",
       "answer_key": {
         "value": 6,
-        "units": ["minutes", "min", "mins", "minute"]
+        "units": ["minutes", "min", "mins", "minute"],
+        "unit_asked": true
       },
       "solution_md": "Rania reaches $6$ km at $24$ minutes and Hesham at $30$ minutes. $30 - 24 = 6$ minutes. Her line is steeper, so she is faster and arrives first.",
       "marks": 2,
@@ -34,7 +35,8 @@
       "stem_md": "Two buses go from town A to town B, $50$ km apart. Bus 1's distance-time graph is a straight line from $(0, 0)$ to $(60, 50)$. Bus 2 leaves later: its line goes from $(10, 0)$ to $(50, 50)$. Time is in minutes and distance from A in km. How far from A does bus 2 pass bus 1?",
       "answer_key": {
         "value": 25,
-        "units": ["km", "kilometres", "kilometers"]
+        "units": ["km", "kilometres", "kilometers"],
+        "unit_asked": true
       },
       "solution_md": "Bus 1 goes $\\frac{50}{60} = \\frac{5}{6}$ km a minute: distance $\\frac{5}{6}t$. Bus 2 goes $\\frac{50}{40} = \\frac{5}{4}$ km a minute from $10$ minutes: distance $\\frac{5}{4}(t - 10)$. They meet when $\\frac{5}{6}t = \\frac{5}{4}(t - 10)$. Multiply by $12$: $10t = 15t - 150$, so $t = 30$. Distance $= \\frac{5}{6} \\times 30 = 25$ km. Check bus 2: $\\frac{5}{4} \\times 20 = 25$.",
       "marks": 3,
@@ -47,7 +49,8 @@
       "stem_md": "Mai rides $12$ km. Her distance-time graph is a straight line from $(0, 0)$ to $(48, 12)$, with time in minutes and distance in km. Fady rides the same $12$ km at a steady $24$ km/h, starting at the same time. How many minutes before Mai does Fady finish?",
       "answer_key": {
         "value": 18,
-        "units": ["minutes", "min", "mins", "minute"]
+        "units": ["minutes", "min", "mins", "minute"],
+        "unit_asked": true
       },
       "solution_md": "Mai finishes at $48$ minutes. Fady rides $24$ km in an hour, so $12$ km takes half an hour: $30$ minutes. He finishes $48 - 30 = 18$ minutes before Mai. His line would be steeper than hers. The answer $24$ subtracts $24$ km/h from $48$ minutes, which mixes a speed with a time.",
       "marks": 2,
@@ -133,7 +136,8 @@
       "stem_md": "A speed-time graph is made of straight parts joining $(0, 0)$, $(12, 18)$, $(42, 18)$ and $(48, 0)$, with time in seconds and speed in m/s. While it is slowing down, at what time is the speed $9$ m/s?",
       "answer_key": {
         "value": 45,
-        "units": ["seconds", "s"]
+        "units": ["seconds", "s"],
+        "unit_asked": true
       },
       "solution_md": "It slows down from $18$ m/s at $42$ s to $0$ at $48$ s, steadily. $9$ m/s is halfway, so it is halfway in time: $42 + 3 = 45$ seconds. $6$ s is the other time it goes at $9$ m/s, while speeding up.",
       "marks": 2,

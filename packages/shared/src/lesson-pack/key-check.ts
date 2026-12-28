@@ -6,7 +6,13 @@
 import { z } from 'zod';
 
 import { checkQuestionFigures } from '../figures/pack-fields.ts';
-import { formAskedFor, mark, normaliseExact } from '../marking/index.ts';
+import {
+  asksForUnit,
+  formAskedFor,
+  hasOtherUnits,
+  mark,
+  normaliseExact,
+} from '../marking/index.ts';
 import type { ExactKey, NumericKey } from '../marking/index.ts';
 import { checkKeypadAnswers } from './keypad-check.ts';
 import { keyedNumberText } from './key-text.ts';
@@ -81,6 +87,14 @@ function checkAnswerForm(question: PackQuestion): string[] {
   return asked ? [`the question asks for a form: add "form": "${asked}" to its answer_key`] : [];
 }
 
+/** A question that names the unit of its answer says so in its key too (docs/adr/0148). */
+function checkUnitAsked(question: PackQuestion): string[] {
+  if (question.type === 'mcq' || question.answer_key.unit_asked !== undefined) return [];
+  return asksForUnit(question.answer_key.units, question.stem_md)
+    ? ['the question names the unit of its answer: add "unit_asked": true to its answer_key']
+    : [];
+}
+
 const NUMBER = /^(?:±|\+\/?-|[-−+])?\d{1,15}(?:\.\d{1,15})?$/;
 
 /** True for an answer of numbers only: `7`, `x = 7`, `7 = x`, `21, 14, 49`, `±9`, `x = 9 or x = -9`. */
@@ -95,7 +109,7 @@ function isNumbers(form: string): boolean {
 function checkSkillDeclared(pack: LessonPack): string[] {
   if (pack.lesson.skill || pack.questions.every((question) => question.type === 'mcq')) return [];
   return [
-    'lesson.skill: say what the lesson teaches: ["arithmetic"] when working the number out is the skill, ["number_form"] when it is how a number is written, both, or [] when arithmetic is only a tool (docs/adr/0147)',
+    'lesson.skill: say what the lesson teaches: ["arithmetic"] when working the number out is the skill, ["number_form"] when it is how a number is written, ["units"] when it is changing units, more than one, or [] when arithmetic is only a tool (docs/adr/0147)',
   ];
 }
 
@@ -121,6 +135,11 @@ function checkSkill(question: PackQuestion, skills: readonly LessonSkill[]): str
         'the lesson teaches how the number is written: add "written_as" to its answer_key, such as ["mixed_number"]',
       );
   }
+  const key = question.answer_key;
+  if (skills.includes('units') && hasOtherUnits(key.units) && !(key.unit_asked && key.units_strict))
+    problems.push(
+      'the lesson teaches units: add "unit_asked": true and "units_strict": true to its answer_key',
+    );
   return problems;
 }
 
@@ -179,6 +198,7 @@ export function checkQuestionKeys(
       if (isCorrect(question, typed)) say(`"${typed}" is wrong but marked right`);
     for (const problem of duplicateOptions(question)) say(problem);
     for (const problem of checkAnswerForm(question)) say(problem);
+    for (const problem of checkUnitAsked(question)) say(problem);
     for (const problem of checkQuestionFigures(question)) say(problem);
   }
   problems.push(...checkKeypadAnswers(questions));

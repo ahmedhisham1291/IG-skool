@@ -44,7 +44,8 @@
       "stem_md": "A conversion graph from miles to kilometres is a straight line through $(0, 0)$ and $(50, 80)$. Use it to change $20$ miles into kilometres.",
       "answer_key": {
         "value": 32,
-        "units": ["km", "kilometres", "kilometers"]
+        "units": ["km", "kilometres", "kilometers"],
+        "unit_asked": true
       },
       "solution_md": "$50$ miles is $80$ km, so $10$ miles is $16$ km and $20$ miles is $2 \\times 16 = 32$ km. Reading $12.5$ goes the wrong way: that changes $20$ km into miles.",
       "marks": 1,
@@ -100,7 +101,8 @@
       "stem_md": "A conversion graph from miles to kilometres only goes up to $50$ miles, where it shows $80$ km. Use it to change $200$ miles into kilometres.",
       "answer_key": {
         "value": 320,
-        "units": ["km", "kilometres", "kilometers"]
+        "units": ["km", "kilometres", "kilometers"],
+        "unit_asked": true
       },
       "solution_md": "$200$ miles is $4 \\times 50$ miles, so it is $4 \\times 80 = 320$ km. The answer $125$ uses the graph the wrong way: it changes $200$ km into miles.",
       "marks": 2,
@@ -113,7 +115,8 @@
       "stem_md": "Kayak hire in Aswan costs $C = 12h + 18$ pounds for $h$ hours. For how many hours does the hire cost $78$ pounds?",
       "answer_key": {
         "value": 5,
-        "units": ["hours", "hour", "h"]
+        "units": ["hours", "hour", "h"],
+        "unit_asked": true
       },
       "solution_md": "Solve $12h + 18 = 78$: $12h = 60$, so $h = 5$ hours. Check: $12 \\times 5 + 18 = 78$. The answer $6.5$ is $78 \\div 12$, which forgets the $18$ pounds.",
       "marks": 2,
@@ -139,7 +142,8 @@
       "stem_md": "Felucca company A charges $C = 50h + 100$ pounds for $h$ hours, and company B charges $C = 75h$ pounds. Both lines are drawn on one cost graph. For how many hours do the two companies cost the same?",
       "answer_key": {
         "value": 4,
-        "units": ["hours", "hour", "h"]
+        "units": ["hours", "hour", "h"],
+        "unit_asked": true
       },
       "solution_md": "The plans cost the same where the lines cross, where $50h + 100 = 75h$. Take $50h$ from both sides: $100 = 25h$, so $h = 4$ hours. Check: $50 \\times 4 + 100 = 300$ and $75 \\times 4 = 300$. The answer $300$ is the cost at that point, not the time.",
       "marks": 3,

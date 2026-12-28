@@ -37,6 +37,12 @@ value, and `precision` when it is not at the rounding asked for. `form` is one o
 `factorised`, `power`, `calculation`, `fraction`, `decimal`, `number`, `ratio`, `standard_form`) only
 what the sections below read is right. A key without it is read from the words of the stem.
 
+## Equal amounts (docs/adr/0148)
+
+An answer in another unit of the key's kind is right when the amount is equal: `45 mg` for 0.045 g,
+`1000π cm` for `10π m` (`equal-units.ts`). Not with `unit_asked: true`, or when the stem names the
+key's unit ("in metres"). `units_strict: true` reads `ML` as a megalitre.
+
 ## Multiple choice
 
 |          | shape                                                                                                                |

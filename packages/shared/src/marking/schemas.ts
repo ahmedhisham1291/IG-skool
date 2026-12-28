@@ -113,6 +113,9 @@ const unitList = z.array(z.string().trim().min(1).max(20)).min(1);
  *   any calculation equal to the value is right: `10 x 10 x 3.14` for 314, `2/5` for 0.4.
  * - `written_as`: the only ways the number may be written, for a lesson that teaches the form
  *   (docs/adr/0147): `["mixed_number"]` takes `17 1/2`, not `17.5` or `35/2`.
+ * - `unit_asked`: the question names the unit of its answer ("in metres"), so an equal amount in
+ *   another unit is not one (docs/adr/0148). Without it `45 mg` is right for 0.045 g.
+ * - `units_strict`: the lesson teaches the prefixes, so `ML` is a megalitre, not millilitres.
  * - `allow_fraction`: accept `2/5` for 0.4 whatever the form or the rounding asked for.
  * - `comparatives`: the comparative words of the stem (`["more"]` for "how many more…?"). With it,
  *   `4 more` and `4 more players` are read as `4` and `4 players`; an opposite word, such as
@@ -135,6 +138,8 @@ export const numericKeySchema = z
     decimal_places: z.number().int().min(0).max(10).optional(),
     units: unitList.optional(),
     unit_required: z.boolean().optional(),
+    unit_asked: z.boolean().optional(),
+    units_strict: z.boolean().optional(),
     allow_fraction: z.boolean().optional(),
     kind: z.enum(NUMBER_KINDS).optional(),
     written_as: z.array(z.enum(WRITTEN_FORMS)).min(1).max(WRITTEN_FORMS.length).optional(),
@@ -174,6 +179,8 @@ export const exactKeySchema = z
     form: z.enum(ANSWER_FORMS).optional(),
     units: unitList.optional(),
     unit_required: z.boolean().optional(),
+    unit_asked: z.boolean().optional(),
+    units_strict: z.boolean().optional(),
   })
   .refine((k) => !k.unit_required || k.units !== undefined, {
     message: 'unit_required needs units',
