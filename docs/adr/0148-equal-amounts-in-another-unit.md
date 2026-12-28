@@ -12,7 +12,7 @@ A key of 0.045 g refused `45 mg`, though the amount is the same. The owner wants
 2. **The key is converted, not the answer.** It is rewritten in the unit the pupil typed and marked again by the same engine, so sums, forms, the final-number rule of ADR 0147 and tolerances hold unchanged. If that is not right, the verdict stays what it was, usually `wrong_unit`.
 3. **A rounding holds in the key's unit**: the rounded value is converted, so 471.2 cm³ is `0.4712 L`. `0.47124 L` is judged as 471.24 cm³ would be.
 4. **A question that names the unit of its answer** ("in metres", "how many grams") takes only that unit or the bare number. The key says `unit_asked: true`; the content check asks for it, and the engine reads the words where the key is silent, as with `form`. The words are read widely: a unit named beside the data also counts, which only keeps the old behaviour.
-5. **Lessons that teach units** have the skill `units`: every key there has `unit_asked` and `units_strict`, with which `ML` is a megalitre. Elsewhere `ML` stays millilitres typed with capitals on (ADR 0145).
+5. **Lessons that teach units** have the skill `units`: every key there has `unit_asked`, and says `units_strict`: `true` in the lessons that teach the prefixes, where `ML` is a megalitre, else `false`. Elsewhere `ML` stays millilitres typed with capitals on (ADR 0145).
 
 ## Limits
 

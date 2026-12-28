@@ -136,9 +136,13 @@ function checkSkill(question: PackQuestion, skills: readonly LessonSkill[]): str
       );
   }
   const key = question.answer_key;
-  if (skills.includes('units') && hasOtherUnits(key.units) && !(key.unit_asked && key.units_strict))
+  if (
+    skills.includes('units') &&
+    hasOtherUnits(key.units) &&
+    !(key.unit_asked && key.units_strict !== undefined)
+  )
     problems.push(
-      'the lesson teaches units: add "unit_asked": true and "units_strict": true to its answer_key',
+      'the lesson teaches units: add "unit_asked": true to its answer_key, and "units_strict": true where it teaches the prefixes (ML is a megalitre), else false',
     );
   return problems;
 }

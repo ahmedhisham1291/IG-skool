@@ -163,6 +163,9 @@ describe('checkPackKeys', () => {
     expect(lesson(['units'], 'How long is it?', key)).toEqual([
       expect.stringContaining('"units_strict": true'),
     ]);
+    expect(lesson(['units'], 'How long is it?', { ...key, unit_asked: true })).toHaveLength(1);
+    const loose = { ...key, unit_asked: true, units_strict: false };
+    expect(lesson(['units'], 'How long is it?', loose)).toEqual([]);
     expect(
       lesson(['units'], 'How long is it?', { ...key, unit_asked: true, units_strict: true }),
     ).toEqual([]);
