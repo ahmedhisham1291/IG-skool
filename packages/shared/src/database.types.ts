@@ -2126,7 +2126,7 @@ export type Database = {
           data?: NonNullable<Json>;
           dedupe_key?: string | null;
           id?: string;
-          kid_id?: string | null;
+          kid_id?: never;
           kind: string;
           read_at?: string | null;
           title: string;
@@ -2138,7 +2138,7 @@ export type Database = {
           data?: NonNullable<Json>;
           dedupe_key?: string | null;
           id?: string;
-          kid_id?: string | null;
+          kid_id?: never;
           kind?: string;
           read_at?: string | null;
           title?: string;
