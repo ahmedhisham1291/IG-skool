@@ -4,7 +4,969 @@
   "lesson": {
     "title": "Large and small units",
     "summary": "Use very large and very small units of length, capacity and mass.",
-    "coming_soon": true
+    "notes_md": "## Remember\n\nA **prefix** tells you what to multiply the unit by.\n\n## Key points\n\n- Large: hecto h $10^2$, kilo k $10^3$, mega M $10^6$, giga G $10^9$, tera T $10^{12}$.\n- Small: centi c $10^{-2}$, milli m $10^{-3}$, micro µ $10^{-6}$, nano n $10^{-9}$.\n- Kilo, mega, giga, tera: each one is $1000$ times larger.\n- Milli, micro, nano: each one is $1000$ times smaller.\n- $1$ tonne (t) $= 1000$ kg $= 1$ Mg.\n\n## Example\n\nDescribe a micrometre. It is a very small unit of **length**: µm.\n\n$1$ µm $= 1 \\times 10^{-6}$ m, so there are $1\\,000\\,000$ µm in $1$ m.\n\n## Watch out\n\nSmall m is milli. Capital M is mega.\n",
+    "mistakes": [
+      {
+        "wrong_md": "A beetle is $5$ Mm long.",
+        "why_md": "Capital M is mega: that is $5$ million metres.",
+        "right_md": "A beetle is $5$ mm long."
+      },
+      {
+        "wrong_md": "$1$ µm is longer than $1$ mm.",
+        "why_md": "Micro is one millionth, not one million.",
+        "right_md": "$1$ mm $= 1000$ µm, so $1$ mm is longer."
+      },
+      {
+        "wrong_md": "$1$ Gm $= 1 \\times 10^6$ m",
+        "why_md": "$10^6$ is mega. Giga is $10^9$.",
+        "right_md": "$1$ Gm $= 1 \\times 10^9$ m"
+      }
+    ]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "u01-prefix",
+      "type": "mcq",
+      "stem_md": "What does the prefix **mega** tell you to multiply by?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "one thousand"
+        },
+        {
+          "id": "b",
+          "text_md": "one million"
+        },
+        {
+          "id": "c",
+          "text_md": "one billion"
+        },
+        {
+          "id": "d",
+          "text_md": "one millionth"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Mega means one million: $1\\,000\\,000 = 10^6$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "units", "prefix"]
+    },
+    {
+      "ref": "u02-prefix",
+      "type": "mcq",
+      "stem_md": "What does the prefix **giga** tell you to multiply by?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "one million"
+        },
+        {
+          "id": "b",
+          "text_md": "one billionth"
+        },
+        {
+          "id": "c",
+          "text_md": "one billion"
+        },
+        {
+          "id": "d",
+          "text_md": "one trillion"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Giga means one billion: $1\\,000\\,000\\,000 = 10^9$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "units", "prefix"]
+    },
+    {
+      "ref": "u03-prefix",
+      "type": "mcq",
+      "stem_md": "What does the prefix **nano** tell you to multiply by?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "one billion"
+        },
+        {
+          "id": "b",
+          "text_md": "one millionth"
+        },
+        {
+          "id": "c",
+          "text_md": "one thousandth"
+        },
+        {
+          "id": "d",
+          "text_md": "one billionth"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Nano means one billionth: $10^{-9}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "units", "prefix"]
+    },
+    {
+      "ref": "u04-letters",
+      "type": "mcq",
+      "stem_md": "Which letters are the short way to write **megagram**?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "mg"
+        },
+        {
+          "id": "b",
+          "text_md": "mG"
+        },
+        {
+          "id": "c",
+          "text_md": "Mg"
+        },
+        {
+          "id": "d",
+          "text_md": "MG"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Mega has a capital M and gram has a small g: **Mg**. The letters mg mean milligram.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "units", "prefix", "letters"]
+    },
+    {
+      "ref": "u05-letters",
+      "type": "mcq",
+      "stem_md": "Which letters are the short way to write **micrometre**?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "µm"
+        },
+        {
+          "id": "b",
+          "text_md": "mm"
+        },
+        {
+          "id": "c",
+          "text_md": "Mm"
+        },
+        {
+          "id": "d",
+          "text_md": "nm"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Micro has the Greek letter µ and metre has a small m: **µm**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "units", "prefix", "letters"]
+    },
+    {
+      "ref": "u06-letters",
+      "type": "mcq",
+      "stem_md": "Which letters are the short way to write **terametre**?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "tm"
+        },
+        {
+          "id": "b",
+          "text_md": "mT"
+        },
+        {
+          "id": "c",
+          "text_md": "TM"
+        },
+        {
+          "id": "d",
+          "text_md": "Tm"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "Tera has a capital T and metre has a small m: **Tm**.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "units", "prefix", "letters"]
+    },
+    {
+      "ref": "u07-power",
+      "type": "numeric",
+      "stem_md": "$1$ terametre is $1 \\times 10^n$ metres. What is the value of $n$?",
+      "answer_key": {
+        "value": 12
+      },
+      "solution_md": "The prefix tera means $10^{12}$. So $1$ Tm $= 1 \\times 10^{12}$ metres, and $n = 12$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "units", "prefix", "powers of 10"]
+    },
+    {
+      "ref": "u08-power",
+      "type": "numeric",
+      "stem_md": "$1$ microgram is $1 \\times 10^n$ grams. What is the value of $n$?",
+      "answer_key": {
+        "value": -6
+      },
+      "solution_md": "The prefix micro means $10^{-6}$. So $1$ µg $= 1 \\times 10^{-6}$ grams, and $n = -6$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "units", "prefix", "powers of 10"]
+    },
+    {
+      "ref": "u09-power",
+      "type": "numeric",
+      "stem_md": "$1$ centilitre is $1 \\times 10^n$ litres. What is the value of $n$?",
+      "answer_key": {
+        "value": -2
+      },
+      "solution_md": "The prefix centi means $10^{-2}$. So $1$ cL $= 1 \\times 10^{-2}$ litres, and $n = -2$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "units", "prefix", "powers of 10"]
+    },
+    {
+      "ref": "u10-in-large",
+      "type": "numeric",
+      "stem_md": "How many metres are there in $1$ megametre?",
+      "answer_key": {
+        "value": 1000000
+      },
+      "solution_md": "The prefix mega means $1\\,000\\,000$. So $1$ Mm $= 1\\,000\\,000$ metres.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "units", "prefix", "large units"]
+    },
+    {
+      "ref": "u11-in-large",
+      "type": "numeric",
+      "stem_md": "How many grams are there in $1$ gigagram?",
+      "answer_key": {
+        "value": 1000000000
+      },
+      "solution_md": "The prefix giga means $1\\,000\\,000\\,000$. So $1$ Gg $= 1\\,000\\,000\\,000$ grams.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "units", "prefix", "large units"]
+    },
+    {
+      "ref": "u12-in-large",
+      "type": "numeric",
+      "stem_md": "How many litres are there in $1$ hectolitre?",
+      "answer_key": {
+        "value": 100
+      },
+      "solution_md": "The prefix hecto means $100$. So $1$ hL $= 100$ litres.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "units", "prefix", "large units"]
+    },
+    {
+      "ref": "u13-in-one",
+      "type": "numeric",
+      "stem_md": "How many micrograms are there in $1$ gram?",
+      "answer_key": {
+        "value": 1000000
+      },
+      "solution_md": "$1$ microgram is $10^{-6}$ of a gram. So there are $1\\,000\\,000$ µg in $1$ g.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "units", "prefix", "small units"]
+    },
+    {
+      "ref": "u14-in-one",
+      "type": "numeric",
+      "stem_md": "How many nanolitres are there in $1$ litre?",
+      "answer_key": {
+        "value": 1000000000
+      },
+      "solution_md": "$1$ nanolitre is $10^{-9}$ of a litre. So there are $1\\,000\\,000\\,000$ nL in $1$ L.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "units", "prefix", "small units"]
+    },
+    {
+      "ref": "u15-in-one",
+      "type": "numeric",
+      "stem_md": "How many centilitres are there in $1$ litre?",
+      "answer_key": {
+        "value": 100
+      },
+      "solution_md": "$1$ centilitre is $10^{-2}$ of a litre. So there are $100$ cL in $1$ L.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "units", "prefix", "small units"]
+    },
+    {
+      "ref": "u16-describe",
+      "type": "mcq",
+      "stem_md": "Which sentence describes a **nanogram**?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A very small unit of mass"
+        },
+        {
+          "id": "b",
+          "text_md": "A very small unit of length"
+        },
+        {
+          "id": "c",
+          "text_md": "A very large unit of mass"
+        },
+        {
+          "id": "d",
+          "text_md": "A very small unit of capacity"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Nano means one billionth, so it is very small. The gram is a unit of mass.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "units", "prefix", "describe a unit"]
+    },
+    {
+      "ref": "u17-describe",
+      "type": "mcq",
+      "stem_md": "Which sentence describes a **terametre**?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A very large unit of capacity"
+        },
+        {
+          "id": "b",
+          "text_md": "A very small unit of length"
+        },
+        {
+          "id": "c",
+          "text_md": "A very large unit of length"
+        },
+        {
+          "id": "d",
+          "text_md": "A very large unit of mass"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Tera means one trillion, so it is very large. The metre is a unit of length.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "units", "prefix", "describe a unit"]
+    },
+    {
+      "ref": "u18-describe",
+      "type": "mcq",
+      "stem_md": "Which sentence describes a **microlitre**?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A very large unit of capacity"
+        },
+        {
+          "id": "b",
+          "text_md": "A very small unit of capacity"
+        },
+        {
+          "id": "c",
+          "text_md": "A very small unit of mass"
+        },
+        {
+          "id": "d",
+          "text_md": "A very small unit of length"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "Micro means one millionth, so it is very small. The litre is a unit of capacity.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "units", "prefix", "describe a unit"]
+    },
+    {
+      "ref": "u19-order",
+      "type": "mcq",
+      "stem_md": "Which list is in order, **smallest first**?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2$ mm, $2$ µm, $2$ m, $2$ km"
+        },
+        {
+          "id": "b",
+          "text_md": "$2$ µm, $2$ mm, $2$ m, $2$ km"
+        },
+        {
+          "id": "c",
+          "text_md": "$2$ km, $2$ m, $2$ mm, $2$ µm"
+        },
+        {
+          "id": "d",
+          "text_md": "$2$ µm, $2$ m, $2$ mm, $2$ km"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The number is always the same, so compare the units. In metres: $1$ µm $= 10^{-6}$, $1$ mm $= 10^{-3}$, $1$ m is the unit itself, $1$ km $= 10^{3}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "units", "prefix", "order"]
+    },
+    {
+      "ref": "u20-order",
+      "type": "mcq",
+      "stem_md": "Which list is in order, **smallest first**?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$7$ nm, $7$ cm, $7$ Mm, $7$ Gm"
+        },
+        {
+          "id": "b",
+          "text_md": "$7$ nm, $7$ cm, $7$ Gm, $7$ Mm"
+        },
+        {
+          "id": "c",
+          "text_md": "$7$ cm, $7$ nm, $7$ Mm, $7$ Gm"
+        },
+        {
+          "id": "d",
+          "text_md": "$7$ Gm, $7$ Mm, $7$ cm, $7$ nm"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "The number is always the same, so compare the units. In metres: $1$ nm $= 10^{-9}$, $1$ cm $= 10^{-2}$, $1$ Mm $= 10^{6}$, $1$ Gm $= 10^{9}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "units", "prefix", "order"]
+    },
+    {
+      "ref": "u21-order",
+      "type": "mcq",
+      "stem_md": "Which list is in order, **smallest first**?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9$ mg, $9$ µg, $9$ kg, $9$ t"
+        },
+        {
+          "id": "b",
+          "text_md": "$9$ t, $9$ kg, $9$ mg, $9$ µg"
+        },
+        {
+          "id": "c",
+          "text_md": "$9$ µg, $9$ mg, $9$ t, $9$ kg"
+        },
+        {
+          "id": "d",
+          "text_md": "$9$ µg, $9$ mg, $9$ kg, $9$ t"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "The number is always the same, so compare the units. In grams: $1$ µg $= 10^{-6}$, $1$ mg $= 10^{-3}$, $1$ kg $= 10^{3}$, $1$ t $= 10^{6}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "units", "prefix", "order"]
+    },
+    {
+      "ref": "u22-tonne",
+      "type": "numeric",
+      "stem_md": "A lorry carries $4$ tonnes of sand. How many kilograms is that?",
+      "answer_key": {
+        "value": 4000,
+        "units": ["kg", "kilograms"]
+      },
+      "solution_md": "$1$ tonne $= 1000$ kg, so $4$ tonnes $= 4 \\times 1000 = 4000$ kg.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "units", "tonne"]
+    },
+    {
+      "ref": "u23-tonne",
+      "type": "numeric",
+      "stem_md": "A baby elephant has a mass of $0.12$ tonnes. How many kilograms is that?",
+      "answer_key": {
+        "value": 120,
+        "units": ["kg", "kilograms"]
+      },
+      "solution_md": "$1$ tonne $= 1000$ kg, so $0.12$ tonnes $= 0.12 \\times 1000 = 120$ kg.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "units", "tonne"]
+    },
+    {
+      "ref": "u24-tonne",
+      "type": "numeric",
+      "stem_md": "A tractor has a mass of $3500$ kg. How many tonnes is that?",
+      "answer_key": {
+        "value": 3.5,
+        "units": ["t", "tonnes"]
+      },
+      "solution_md": "$1000$ kg $= 1$ tonne, so $3500$ kg $= 3500 \\div 1000 = 3.5$ tonnes.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "units", "tonne"]
+    },
+    {
+      "ref": "u25-times",
+      "type": "numeric",
+      "stem_md": "How many times larger is $1$ Mm than $1$ km?",
+      "answer_key": {
+        "value": 1000
+      },
+      "solution_md": "$1$ Mm $= 10^{6}$ m and $1$ km $= 10^{3}$ m. The step from one power to the other is $10^{3} = 1\\,000$. So it is $1\\,000$ times larger.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "units", "prefix", "compare units"]
+    },
+    {
+      "ref": "u26-times",
+      "type": "numeric",
+      "stem_md": "How many times larger is $1$ mL than $1$ nL?",
+      "answer_key": {
+        "value": 1000000
+      },
+      "solution_md": "$1$ mL $= 10^{-3}$ L and $1$ nL $= 10^{-9}$ L. The step from one power to the other is $10^{6} = 1\\,000\\,000$. So it is $1\\,000\\,000$ times larger.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "units", "prefix", "compare units"]
+    },
+    {
+      "ref": "u27-times",
+      "type": "numeric",
+      "stem_md": "How many times larger is $1$ cm than $1$ µm?",
+      "answer_key": {
+        "value": 10000
+      },
+      "solution_md": "$1$ cm $= 10^{-2}$ m and $1$ µm $= 10^{-6}$ m. The step from one power to the other is $10^{4} = 10\\,000$. So it is $10\\,000$ times larger.",
+      "marks": 2,
+      "calculator": false,
+      "tags": ["level-2", "units", "prefix", "compare units"]
+    },
+    {
+      "ref": "u28-true",
+      "type": "mcq",
+      "stem_md": "Farida says: “$1000$ km is the same as $1$ Mm.” Is this correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, because both are $10^6$ m."
+        },
+        {
+          "id": "b",
+          "text_md": "No, because mega means one thousand."
+        },
+        {
+          "id": "c",
+          "text_md": "No, because $100$ km is $1$ Mm."
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, because both are $1000$ m."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "$1000$ km $= 1000 \\times 1000$ m $= 1\\,000\\,000$ m, and $1$ Mm $= 1\\,000\\,000$ m. They are the same.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "units", "prefix", "explain"]
+    },
+    {
+      "ref": "u29-true",
+      "type": "mcq",
+      "stem_md": "Karim says: “$1000$ µL is the same as $1$ cL.” Is this correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, because both are one hundredth of a litre."
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, because both are one thousandth of a litre."
+        },
+        {
+          "id": "c",
+          "text_md": "No, because $1$ cL is $10\\,000$ µL."
+        },
+        {
+          "id": "d",
+          "text_md": "No, because $1$ cL is $100$ µL."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "$1$ cL is $1$ hundredth of a litre, and there are $1\\,000\\,000$ µL in a litre. $1\\,000\\,000 \\div 100 = 10\\,000$, so $1$ cL $= 10\\,000$ µL.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "units", "prefix", "explain"]
+    },
+    {
+      "ref": "u30-true",
+      "type": "mcq",
+      "stem_md": "Reem says: “$1000$ nm is the same as $1$ µm.” Is this correct?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No, because nano is larger than micro."
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, because both are one millionth of a metre."
+        },
+        {
+          "id": "c",
+          "text_md": "No, because $1$ µm is $1\\,000\\,000$ nm."
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, because both are one thousandth of a metre."
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "There are $1\\,000\\,000\\,000$ nm in a metre, so $1000$ nm is one millionth of a metre. That is $1$ µm.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "units", "prefix", "explain"]
+    },
+    {
+      "ref": "u31-mistake-letter",
+      "type": "mcq",
+      "stem_md": "A pencil is $180$ millimetres long. Adam writes $180$ Mm. What went wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He should write $180$ µm."
+        },
+        {
+          "id": "b",
+          "text_md": "He should write $180$ mM."
+        },
+        {
+          "id": "c",
+          "text_md": "The first letter should be a small m."
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing: this is right."
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "Milli has a small m: $180$ mm. A capital M means mega, and $180$ Mm is $180$ million metres.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "units"]
+    },
+    {
+      "ref": "u32-mistake-power",
+      "type": "mcq",
+      "stem_md": "Malak writes: $1$ Gm $= 1 \\times 10^6$ m. What went wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Giga means $10^9$, not $10^6$."
+        },
+        {
+          "id": "b",
+          "text_md": "Giga means $10^{12}$, not $10^6$."
+        },
+        {
+          "id": "c",
+          "text_md": "The power should be less than zero."
+        },
+        {
+          "id": "d",
+          "text_md": "Nothing: this is right."
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      },
+      "solution_md": "Giga means one billion: $1$ Gm $= 1 \\times 10^9$ m. The power $10^6$ is for mega.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "units"]
+    },
+    {
+      "ref": "u33-mistake-size",
+      "type": "mcq",
+      "stem_md": "Seif says that $1$ µg is more than $1$ mg, because a million is more than a thousand. What went wrong?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A microgram and a milligram are the same."
+        },
+        {
+          "id": "b",
+          "text_md": "Micro means one billionth."
+        },
+        {
+          "id": "c",
+          "text_md": "Nothing: this is right."
+        },
+        {
+          "id": "d",
+          "text_md": "Micro means one millionth, not one million."
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      },
+      "solution_md": "$1$ µg is one millionth of a gram and $1$ mg is one thousandth of a gram. One millionth is smaller, so $1$ mg is more.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "find the mistake", "units"]
+    },
+    {
+      "ref": "x7-unit-power-a",
+      "type": "numeric",
+      "stem_md": "$1$ nanometre is $1 \\times 10^n$ metres. What is the value of $n$?",
+      "answer_key": {
+        "value": -9
+      },
+      "solution_md": "The prefix nano means $10^{-9}$. So $1$ nm $= 1 \\times 10^{-9}$ metres, and $n = -9$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "units", "prefix", "powers of 10"]
+    },
+    {
+      "ref": "x7-unit-power-b",
+      "type": "numeric",
+      "stem_md": "$1$ microlitre is $1 \\times 10^n$ litres. What is the value of $n$?",
+      "answer_key": {
+        "value": -6
+      },
+      "solution_md": "The prefix micro means $10^{-6}$. So $1$ µL $= 1 \\times 10^{-6}$ litres, and $n = -6$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-1", "units", "prefix", "powers of 10"]
+    },
+    {
+      "ref": "x7-unit-order-a",
+      "type": "mcq",
+      "stem_md": "Which list is in order, **smallest first**?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$ mL, $4$ µL, $4$ L, $4$ kL"
+        },
+        {
+          "id": "b",
+          "text_md": "$4$ µL, $4$ mL, $4$ L, $4$ kL"
+        },
+        {
+          "id": "c",
+          "text_md": "$4$ kL, $4$ L, $4$ mL, $4$ µL"
+        },
+        {
+          "id": "d",
+          "text_md": "$4$ µL, $4$ L, $4$ mL, $4$ kL"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      },
+      "solution_md": "The number is always the same, so compare the units. In litres: $1$ µL $= 10^{-6}$, $1$ mL $= 10^{-3}$, $1$ L is the unit itself, $1$ kL $= 10^{3}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "units", "prefix", "order"]
+    },
+    {
+      "ref": "x7-unit-order-b",
+      "type": "mcq",
+      "stem_md": "Which list is in order, **smallest first**?",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6$ Mg, $6$ g, $6$ mg, $6$ ng"
+        },
+        {
+          "id": "b",
+          "text_md": "$6$ mg, $6$ ng, $6$ g, $6$ Mg"
+        },
+        {
+          "id": "c",
+          "text_md": "$6$ ng, $6$ mg, $6$ g, $6$ Mg"
+        },
+        {
+          "id": "d",
+          "text_md": "$6$ ng, $6$ Mg, $6$ mg, $6$ g"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      },
+      "solution_md": "The number is always the same, so compare the units. In grams: $1$ ng $= 10^{-9}$, $1$ mg $= 10^{-3}$, $1$ g is the unit itself, $1$ Mg $= 10^{6}$.",
+      "marks": 1,
+      "calculator": false,
+      "tags": ["level-2", "units", "prefix", "order"]
+    }
+  ],
+  "quiz": {
+    "title": "Large and small units: quiz",
+    "questions": [
+      {
+        "ref": "u01-prefix",
+        "slot": 1
+      },
+      {
+        "ref": "u02-prefix",
+        "slot": 1
+      },
+      {
+        "ref": "u03-prefix",
+        "slot": 1
+      },
+      {
+        "ref": "u04-letters",
+        "slot": 2
+      },
+      {
+        "ref": "u05-letters",
+        "slot": 2
+      },
+      {
+        "ref": "u06-letters",
+        "slot": 2
+      },
+      {
+        "ref": "u07-power",
+        "slot": 3
+      },
+      {
+        "ref": "u08-power",
+        "slot": 3
+      },
+      {
+        "ref": "u09-power",
+        "slot": 3
+      },
+      {
+        "ref": "u10-in-large",
+        "slot": 4
+      },
+      {
+        "ref": "u11-in-large",
+        "slot": 4
+      },
+      {
+        "ref": "u12-in-large",
+        "slot": 4
+      },
+      {
+        "ref": "u13-in-one",
+        "slot": 5
+      },
+      {
+        "ref": "u14-in-one",
+        "slot": 5
+      },
+      {
+        "ref": "u15-in-one",
+        "slot": 5
+      },
+      {
+        "ref": "u16-describe",
+        "slot": 6
+      },
+      {
+        "ref": "u17-describe",
+        "slot": 6
+      },
+      {
+        "ref": "u18-describe",
+        "slot": 6
+      },
+      {
+        "ref": "u19-order",
+        "slot": 7
+      },
+      {
+        "ref": "u20-order",
+        "slot": 7
+      },
+      {
+        "ref": "u21-order",
+        "slot": 7
+      },
+      {
+        "ref": "u22-tonne",
+        "slot": 8
+      },
+      {
+        "ref": "u23-tonne",
+        "slot": 8
+      },
+      {
+        "ref": "u24-tonne",
+        "slot": 8
+      },
+      {
+        "ref": "u25-times",
+        "slot": 9
+      },
+      {
+        "ref": "u26-times",
+        "slot": 9
+      },
+      {
+        "ref": "u27-times",
+        "slot": 9
+      },
+      {
+        "ref": "u28-true",
+        "slot": 10
+      },
+      {
+        "ref": "u29-true",
+        "slot": 10
+      },
+      {
+        "ref": "u30-true",
+        "slot": 10
+      },
+      {
+        "ref": "u31-mistake-letter",
+        "slot": 11
+      },
+      {
+        "ref": "u32-mistake-power",
+        "slot": 11
+      },
+      {
+        "ref": "u33-mistake-size",
+        "slot": 11
+      }
+    ]
+  }
 }
