@@ -235,7 +235,8 @@ Stories happen in the life of a 12-year-old at an IG school in Egypt, told in pl
 - **Everyday things**: painting a ball-game circle, a carpet for the stage, wrapping a birthday present, lost pencils, the alarm clock, screen time, a second-hand phone's battery, crisps in a packet, pocket money, votes for a school trip, bags of dates and oranges.
 - **Money** is Egyptian pounds, said "pounds", with sums a kid really meets, and only when the maths needs it. No currency symbol in pictures.
 - **Units** are metric, as in the books. Miles come only where the book teaches them, and that story is on a road in the UK.
-- **Avoid**: stereotypes, religion or politics as a topic, brands, real people, slang that dates, prices that date quickly, anything foreign to a kid here or childish (toy shops, cute animals as the joke).
+- **Eid, Ramadan and the like are welcome**: stories may use the religious and seasonal words of the kids' life. An English voice says them well, so the rule on Arabic words does not catch them. Religion is still not the topic of a lesson, and nothing is taught or judged about it.
+- **Avoid**: stereotypes, religion or politics as a topic (a story set in Ramadan is fine, a lesson about it is not), brands, real people, slang that dates, prices that date quickly, anything foreign to a kid here or childish (toy shops, cute animals as the joke).
 - English only, simple words, sentences of at most about 20 words.
 
 ## Notes and common mistakes
@@ -403,6 +404,7 @@ Before you merge:
 
 Newest first. Add one line per new rule, with its date.
 
+- 28 Dec 2026: stories may use religious and seasonal words such as Eid and Ramadan; religion is still not the topic of a lesson
 - 28 Dec 2026: the form asked for on a plain number is enforced in the lessons that teach that form; elsewhere a right value in another form passes (agreed; built in W100)
 - 28 Dec 2026: an equal amount in another unit of the same kind passes, except where the question names the unit (agreed; built in W101)
 - 28 Dec 2026: lessons that teach the arithmetic itself require the final number (agreed; built in W100)
