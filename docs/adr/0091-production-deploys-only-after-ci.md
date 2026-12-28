@@ -195,3 +195,27 @@ December). Review finding C-W1.
   website like a failure. On 28 December 2026 the `web-build` job took 17 to 19 of its 20 minutes,
   13 of them for the lesson labs, whose test grows with every lab. Its limit is now 35 minutes,
   which buys time; the lasting answer is faster labs tests or a job of their own.
+
+## Addendum, 28 December 2026: every production job asks for CI (finding 14-C2)
+
+- **What was wrong.** "Runs by hand also need a green CI" above held for "Production environment"
+  only. The production jobs of "App update", "App build" and "Publish lessons to production" asked
+  only whether the server holds the commit's server code, which is true at once for a commit that
+  changes only the app or lessons. An iPhone build of a0f42ce (27 December) started 11 minutes
+  before its CI ended, a lessons run of aa5111f (21 December) 3 minutes before; both CIs passed.
+- **The rule.** Every job in the GitHub environment `production` needs a job "CI passed for this
+  commit" that asks the same question (`production-follows-ci.mjs ci`) outside the environment.
+  `scripts/app-update/production-needs-ci.test.mjs` reads all workflow files and fails when a job in
+  that environment does not.
+- **Exempt: `rollback` and `check` of "App update".** An undo is needed most when `main` is broken,
+  and it sends no code of the commit; the check sends nothing. A dry run of the lessons is not
+  exempt: it runs the commit's publishing code beside the production keys and writes a run key to
+  the production database.
+- **It looks for two minutes instead of waiting 80.** These runs hold a queue: a production update
+  that waited for all of CI would keep a rollback behind it, and a lessons run would keep the
+  lessons of test waiting. A refused run says to start again once CI is green. The two minutes
+  cover GitHub listing a finished run late. "Production environment" keeps its long wait.
+- **A refused run is not a try.** "Production follows test" gives each commit one automatic try
+  (0121). A run by hand that ended in the CI job sent nothing, so it does not use up that try;
+  otherwise starting an update too early would have kept it from going out by itself.
+- **Cost.** A run started by a follower gains one short job (a checkout and one read of GitHub).

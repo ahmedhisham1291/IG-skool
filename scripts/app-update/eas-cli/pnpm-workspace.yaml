@@ -1,0 +1,21 @@
+# The release tool's own lockfile, apart from the workspace on purpose (docs/adr/0146). Only
+# .github/actions/release-tool installs it. The rules are those of the root pnpm-workspace.yaml,
+# where they are explained; scripts/app-update/release-tool.test.mjs keeps them the same.
+minimumReleaseAge: 1440
+strictDepBuilds: true
+engineStrict: true
+
+# Neither needs its script here: dtrace-provider falls back to a stub without its native part, and
+# protobufjs only prints a version warning.
+allowBuilds:
+  dtrace-provider: false
+  protobufjs: false
+
+# Patched versions eas-cli does not ask for yet (28.5.0, the latest, neither). Reviewed 2026-12-28.
+# Remove an entry once eas-cli asks for a patched version.
+overrides:
+  # GHSA-mhqm-9wj8-w7r4 and the other high ones of tar 7, fixed in 8.0.0; eas-cli pins 7.5.22. A build packs
+  # and lists the project with it: the calls it makes give the same archive with both.
+  'eas-cli>tar': ^8.0.0
+  # GHSA-37g9-w4hg-h9qr, fixed in 8.23.0; eas-cli pins 8.21.1.
+  'eas-cli>ws': ^8.23.0

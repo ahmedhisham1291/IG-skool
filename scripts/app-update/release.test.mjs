@@ -2,7 +2,7 @@
 // it sends nothing. No network, no Expo account.
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
@@ -74,8 +74,8 @@ function setup(files = {}, envs = {}) {
   return { root, base, fake };
 }
 
-function run({ root, base, fake }, args, env = {}) {
-  const result = spawnSync('bash', [script, ...args], {
+function run({ root, base, fake }, args, env = {}, file = script) {
+  const result = spawnSync('bash', [file, ...args], {
     cwd: root,
     encoding: 'utf8',
     env: {
@@ -341,4 +341,49 @@ test('check mode reads only and says what is missing', () => {
   assert.match(r.stdout, /EXPO_TOKEN works \(a Robot token\)/);
   assert.match(r.stdout, /lacks EXPO_PUBLIC_SUPABASE_URL/);
   assert.doesNotMatch(r.calls, /^(update|build|update:rollback) /m);
+});
+
+/** release.sh as a job runs it: no EAS_BIN, the tool (or none) in the folder beside the script,
+ * and an npx that would tell on itself. */
+function runInstalled(tool) {
+  const s = setup();
+  const here = join(s.root, 'scripts/app-update');
+  write(s.root, {
+    'scripts/app-update/.keep': '',
+    '.bin/npx': '#!/bin/sh\necho "npx $*" >>"$FAKE_DIR/calls"\n',
+    ...(tool ? { 'scripts/app-update/eas-cli/node_modules/.bin/eas': FAKE } : {}),
+  });
+  for (const file of ['release.sh', 'check-eas-env.mjs', 'native-changes.mjs']) {
+    copyFileSync(join(dirname(script), file), join(here, file));
+  }
+  const programs = [
+    '.bin/npx',
+    ...(tool ? ['scripts/app-update/eas-cli/node_modules/.bin/eas'] : []),
+  ];
+  for (const file of programs) execFileSync('chmod', ['+x', join(s.root, file)]);
+  return run(
+    s,
+    ['check', 'test'],
+    { BASE_SHA: '', EAS_BIN: '', PATH: `${join(s.root, '.bin')}:${process.env.PATH}` },
+    join(here, 'release.sh'),
+  );
+}
+
+test('the command is the tool installed from the lockfile, never npx or the latest version', () => {
+  const r = runInstalled(true);
+  assert.doesNotMatch(r.calls, /npx|latest/);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.calls, /^whoami --json$/m);
+  const commands = readFileSync(script, 'utf8').replace(/^\s*#.*$/gm, '');
+  assert.doesNotMatch(commands, /npx|dlx|@latest|:-latest/);
+});
+
+test('without the installed tool it stops with a line saying how to install it, and downloads nothing', () => {
+  const r = runInstalled(false);
+  assert.equal(r.calls, '');
+  assert.equal(r.status, 1);
+  assert.match(
+    r.stdout,
+    /release tool is not installed.*pnpm --dir scripts\/app-update\/eas-cli install --frozen-lockfile/,
+  );
 });

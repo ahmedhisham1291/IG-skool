@@ -36,7 +36,7 @@ so any number of lesson merges in between is fine). If server files (`supabase/f
 `supabase/migrations/`, `packages/shared/src/`, `supabase/config.jsonc`) changed after it, the run
 stops with what to run.
 A test run waits, up to 15 minutes, only while a "Deploy test server" run is queued or in progress.
-A production app run never waits; "Publish lessons to production" and the "Production panel" check
+A production app run never waits for the server; "Publish lessons to production" and the "Production panel" check
 (docs/adr/0083) wait only while a "Production environment" or "Production follows CI" run on
 `main` is queued, waiting for approval or deploying (docs/adr/0091); the panel check first waits
 for CI of its commit, whatever the commit changed, and is red unless CI passed.
@@ -47,6 +47,13 @@ when a running deploy has finished, it looks three more times, 5 seconds apart, 
 generated lab list `packages/shared/src/labs/slugs.generated.ts` is not server code (the server
 checks lab slugs by pattern only), so a lesson merge that adds a lab does not wait for a deploy.
 When GitHub cannot be read the run stops and says so: start it again.
+
+**CI check (production only).** Before the server check, a production update or build needs a green
+CI of its commit (the job "CI passed for this commit", docs/adr/0091). A run started by "Production
+follows test" passes in seconds. A run by hand while CI is still running stops after two minutes
+with a red line: start it again once CI is green on the newest commit (Actions, CI). An update
+stopped this way is also sent by itself when CI passes, while automatic deploys are on. The actions
+`rollback` and `check` do not look at CI, so a bad update can be undone at any time.
 
 ## What the workflows do
 
@@ -82,6 +89,18 @@ an App Bundle for Google Play and sends it nowhere ([`RELEASE.md`](RELEASE.md), 
 build and its first upload to Google Play").
 
 Both are off while the secret `EXPO_TOKEN` is missing: the run is green and says so.
+
+**The Expo tool.** Both workflows run `eas-cli` from its own lockfile, `scripts/app-update/eas-cli`,
+installed in a step that does not hold `EXPO_TOKEN` (docs/adr/0146). To move to a newer version:
+
+1. in that folder set the exact version in `package.json`, look whether the overrides in its
+   `pnpm-workspace.yaml` are still needed, and run `pnpm install`; a package with a new install
+   script stops the install until it is reviewed there;
+2. `pnpm audit --audit-level high` and `node_modules/.bin/eas --version` in the same folder, then
+   the pull request;
+3. after the merge: Actions, "App update", action `check`, target `test` (it sends nothing).
+
+The tool is no part of the app: its folder changes neither the fingerprint nor what an update holds.
 
 ## The one-time steps, in order
 

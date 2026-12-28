@@ -1,8 +1,9 @@
 # Puts the lessons of content/ on the PRODUCTION project (docs/CONTENT_PIPELINE.md, "Production";
 # docs/adr/0060). Started by "Production follows test" once the lessons reached test and CI passed
-# (docs/adr/0121), or by hand from main after typing "production". It first copies the kept
-# narration recordings from the test project (read only), so production videos get the same voice
-# without spending ElevenLabs credits. Lessons are never published here without a ready video.
+# (docs/adr/0121), or by hand from main after typing "production"; either way only with a green CI
+# of the commit (docs/adr/0091). It first copies the kept narration recordings from the test
+# project (read only), so production videos get the same voice without spending ElevenLabs credits.
+# Lessons are never published here without a ready video.
 name: Publish lessons to production
 # "Production follows test" reads this title to know which runs sent every lesson.
 run-name: "Publish lessons to production: ${{ inputs.confirm == 'production' && inputs.lessons == '' && !inputs.dry_run && 'every lesson' || 'some lessons, or a dry run' }}"
@@ -48,7 +49,37 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Outside the environment and with no secret (docs/adr/0091): nothing reaches production from a
+  # commit whose CI is red or not finished. A run started by "Production follows test" passes at
+  # once. It looks for two minutes and does not wait for a whole CI run: a run holds the queue it
+  # shares with "Publish lessons" for test. A dry run asks too: it runs the commit's code beside
+  # the production keys and writes a run key.
+  ci:
+    name: CI passed for this commit
+    if: github.ref == 'refs/heads/main' && (inputs.commit == '' || inputs.commit == github.sha)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Is CI green for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.sha }}
+          CI_WAIT_S: '120'
+          ABSENT_S: '120'
+        run: node scripts/app-update/production-follows-ci.mjs ci
+
   publish:
+    needs: ci
     if: github.ref == 'refs/heads/main' && (inputs.commit == '' || inputs.commit == github.sha)
     runs-on: ubuntu-24.04
     # A rich video takes about an hour to draw on the runner (docs/adr/0116). The run key

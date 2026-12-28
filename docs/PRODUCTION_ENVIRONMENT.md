@@ -214,6 +214,12 @@ repeated for the same commit: the next merge whose CI passes tries again, or sta
 "Production follows test" run says in its summary what it started, or why it started nothing.
 After you undo a production app update by hand, it is not sent again until the app changes again.
 
+**Runs by hand need a green CI too** (since 28 December 2026). "App update" and "App build" for
+production and "Publish lessons to production", a dry run included, first ask whether CI passed for
+the newest commit of `main`. While CI is red or still running they stop within about two minutes and
+send nothing; start them again once it is green (Actions, CI). Undoing an app update (`rollback`)
+and the token check (`check`) do not ask.
+
 **What this means, in plain words.** After the last step, every change to the database that is
 merged into `main` reaches the production database by itself, with real families' data in it, and
 no person approves it. One thing stands in between: CI (the automatic tests) must have passed for

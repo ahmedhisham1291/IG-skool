@@ -49,24 +49,30 @@ export const KINDS = {
   },
 };
 
+/** The job of the production workflows that asks for a green CI before anything is sent. */
+export const CI_JOB = 'CI passed for this commit';
+
 const TITLE = 'Production follows test';
 const short = (sha) => sha.slice(0, 7);
 const pending = (run) => isPending({ workflow_runs: [run] });
 const runsOf = async (io, file) =>
   (await io.gh(`/actions/workflows/${file}/runs?branch=main&per_page=30`)).workflow_runs ?? [];
 
-/** A cancelled run that never started a step was replaced in the queue, not tried. */
-async function wasReplaced(io, run) {
-  if (run.conclusion !== 'cancelled') return false;
+/** Not a try: a cancelled run that never started a step was replaced in the queue, and a run by
+ * hand that failed before any job but CI_JOB began was started while CI was not green yet. */
+async function neverTried(io, run) {
+  if (run.conclusion !== 'cancelled' && run.conclusion !== 'failure') return false;
   const { jobs = [] } = await io.gh(`/actions/runs/${run.id}/jobs`);
-  return !jobs.some((job) => (job.steps ?? []).length > 0);
+  const began = jobs.filter((job) => (job.steps ?? []).length > 0);
+  if (run.conclusion === 'cancelled') return began.length === 0;
+  return began.length > 0 && began.every((job) => job.name === CI_JOB);
 }
 
 /** The newest run that sent (or is sending) everything to production, or null. */
 async function newestSent(io, runs, title) {
   for (const run of runs) {
     if (run.display_title !== title || run.conclusion === 'skipped') continue;
-    if (!(await wasReplaced(io, run))) return run;
+    if (!(await neverTried(io, run))) return run;
   }
   return null;
 }

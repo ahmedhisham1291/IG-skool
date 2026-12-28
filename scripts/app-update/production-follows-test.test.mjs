@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { KINDS, main } from './production-follows-test.mjs';
+import { CI_JOB, KINDS, main } from './production-follows-test.mjs';
 import { DEPLOY_STEPS } from './server-check.mjs';
 
 // The commits of main, oldest first: a commit holds every commit before it.
@@ -166,6 +166,21 @@ test('a run replaced in the queue is not lost: the next start covers its lessons
   );
   // A run that stopped because main moved past its commit was no try either.
   assert.equal(await starts({ production: [run(7, TIP, 'skipped', EVERY)] }), 'true');
+});
+
+test('a run by hand that stopped because CI was not green yet does not use up the try', async () => {
+  const asked = { name: CI_JOB, steps: [{ name: 'Set up job' }] };
+  const refused = run(7, TIP, 'failure', EVERY);
+  const skipped = { name: 'publish', conclusion: 'skipped', steps: [] };
+  const jobs = { 7: { jobs: [asked, skipped] } };
+  assert.equal(await starts({ jobs, production: [refused] }), 'true');
+  // Once the production job itself began, the try counts; so does a run someone stopped.
+  const began = { 7: { jobs: [asked, { name: 'publish', steps: [{ name: 'Set up job' }] }] } };
+  assert.equal(await starts({ jobs: began, production: [refused] }), 'false');
+  assert.equal(await starts({ jobs, production: [run(7, TIP, 'cancelled', EVERY)] }), 'false');
+  for (const { production } of Object.values(KINDS)) {
+    assert.ok(read(production).includes(`\n    name: ${CI_JOB}\n`), production);
+  }
 });
 
 test('app updates follow the same rule in their one workflow file', async () => {

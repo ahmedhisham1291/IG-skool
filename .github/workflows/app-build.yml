@@ -5,9 +5,11 @@
 # makes the Android keystore on EAS by itself.
 # Started by hand only, from main. Needed after a native change, or to install the
 # first "IG-Skool Test" build. Uses the iOS credentials already stored in the EAS project and its
-# App Store Connect API key; production also needs the word production and the owner's approval
-# (GitHub environment "production"). Off (a notice, nothing fails) while EXPO_TOKEN or the
-# variable ASC_APP_ID is missing. The Mac script (scripts/test-env/iphone-testflight.sh) still works.
+# App Store Connect API key; production also needs a green CI of the commit (docs/adr/0091), the
+# word production and the owner's approval (GitHub environment "production"). Off (a notice,
+# nothing fails) while EXPO_TOKEN or the variable ASC_APP_ID is missing. The Expo tool comes from a
+# lockfile and is installed in a step without the token (docs/adr/0146). The Mac script
+# (scripts/test-env/iphone-testflight.sh) still works.
 name: App build
 
 on:
@@ -38,7 +40,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  EAS_CLI_VERSION: 28.3.1
   EXPO_NO_TELEMETRY: 1
 
 jobs:
@@ -72,6 +73,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.sha }}
         run: node scripts/app-update/server-check.mjs test
+      - uses: ./.github/actions/release-tool
+        if: steps.gate.outputs.on == 'true'
       - name: Build the test app and send it to TestFlight
         if: steps.gate.outputs.on == 'true'
         env:
@@ -110,6 +113,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.sha }}
         run: node scripts/app-update/server-check.mjs test
+      - uses: ./.github/actions/release-tool
+        if: steps.gate.outputs.on == 'true'
       - name: Build the Android test app (an APK, sent nowhere)
         if: steps.gate.outputs.on == 'true'
         env:
@@ -117,10 +122,38 @@ jobs:
           EAS_PROJECT_ID: ${{ vars.EAS_PROJECT_ID || secrets.EAS_PROJECT_ID }}
         run: bash scripts/app-update/release.sh build test android
 
+  # Outside the environment and with no secret (docs/adr/0091): nothing reaches production from a
+  # commit whose CI is red or not finished. It looks for two minutes and does not wait for a whole
+  # CI run: the line in red says to start again once CI is green. Test builds do not ask.
+  ci:
+    name: CI passed for this commit
+    if: github.ref == 'refs/heads/main' && inputs.target == 'production'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Is CI green for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.sha }}
+          CI_WAIT_S: '120'
+          ABSENT_S: '120'
+        run: node scripts/app-update/production-follows-ci.mjs ci
+
   # The Android store app for Google Play: an App Bundle of the production profile, sent nowhere
   # (the owner uploads it in Play Console; docs/RELEASE.md). Like the iPhone production build it
   # needs the word production and the owner's approval.
   production-android:
+    needs: ci
     if: github.ref == 'refs/heads/main' && inputs.target == 'production' && inputs.platform == 'android'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -156,6 +189,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.sha }}
         run: node scripts/app-update/server-check.mjs production
+      - uses: ./.github/actions/release-tool
+        if: steps.gate.outputs.on == 'true'
       - name: Build the Android store app (an App Bundle, sent nowhere)
         if: steps.gate.outputs.on == 'true'
         env:
@@ -165,6 +200,7 @@ jobs:
         run: bash scripts/app-update/release.sh build production android
 
   production:
+    needs: ci
     if: github.ref == 'refs/heads/main' && inputs.target == 'production' && inputs.platform != 'android'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -200,6 +236,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.sha }}
         run: node scripts/app-update/server-check.mjs production
+      - uses: ./.github/actions/release-tool
+        if: steps.gate.outputs.on == 'true'
       - name: Build the production app and send it to TestFlight
         if: steps.gate.outputs.on == 'true'
         env:
