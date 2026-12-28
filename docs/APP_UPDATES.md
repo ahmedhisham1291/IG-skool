@@ -39,7 +39,7 @@ A test run waits, up to 15 minutes, only while a "Deploy test server" run is que
 A production app run never waits; "Publish lessons to production" and the "Production panel" check
 (docs/adr/0083) wait only while a "Production environment" or "Production follows CI" run on
 `main` is queued, waiting for approval or deploying (docs/adr/0091); the panel check first waits
-for CI of its commit, since no production deploy starts before CI has passed.
+for CI of its commit, whatever the commit changed, and is red unless CI passed.
 Each look reads every deploy run once, so "deployed" and "still running" come from the same answer
 (two reads once missed a deploy that finished between them: "App update" on d2e50ee, W110); and
 when a running deploy has finished, it looks three more times, 5 seconds apart, before it says

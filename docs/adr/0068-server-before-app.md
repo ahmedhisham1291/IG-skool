@@ -41,7 +41,7 @@ environment" deployed all functions, by hand; "Publish lessons" deployed three.
 - The production web panel is not part of this order: Vercel deploys it on every merge to `main`
   while the production server waits for "Production environment" (docs/PRODUCTION_ENVIRONMENT.md,
   "Run it again"). Since 0083 a Vercel Deployment Check holds each production panel build until
-  the production server holds its commit's server code.
+  CI has passed for its commit and the production server holds that commit's server code (0091).
 - A change of `packages/shared/src` that is app-only still waits for the test deploy (about two
   minutes) and needs a production deploy before a production release: cheap and on the safe side.
   One generated file is excepted (W110): `packages/shared/src/labs/slugs.generated.ts`, the

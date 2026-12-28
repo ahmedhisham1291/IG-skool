@@ -1,11 +1,11 @@
-// Production takes a commit only after CI passed for that exact commit (docs/adr/0091, amends
-// 0083). Two questions, read from GitHub (GH_TOKEN, GITHUB_REPOSITORY):
-//   node production-follows-ci.mjs ci       did the CI workflow succeed for HEAD_SHA on main?
+// Production, server and website, takes a commit only after CI passed for that exact commit
+// (docs/adr/0091, amends 0083). Two questions, read from GitHub (GH_TOKEN, GITHUB_REPOSITORY):
+//   node production-follows-ci.mjs ci [panel]   did the CI workflow succeed for HEAD_SHA on main?
 //     Waits while its run is queued or running (up to CI_WAIT_S seconds, default 4800), and up
 //     to ABSENT_S seconds (default 600) for a run to be listed at all. Run by "Production
-//     environment" before its deploy job, and by "Production panel" before it waits for the
-//     server. Exit 0: it succeeded; 1: it failed, was cancelled, never ran or is still running
-//     at the deadline (one line says what to do; REPORT=quiet prints a plain line).
+//     environment" before its deploy job, and by "Production panel" (with `panel`, which
+//     only changes the words) before it looks at the server. Exit 0: it succeeded; 1: it failed,
+//     was cancelled, never ran or is still running at the deadline (one line says what to do).
 //   node production-follows-ci.mjs decide   run by "Production follows CI" when a CI run on main
 //     ends (CI_SHA, CI_CONCLUSION from that run): should "Production environment" start now?
 //     Only when CI passed on the newest commit of main and production lacks a change under
@@ -128,7 +128,7 @@ async function readAgain(io, path) {
   }
 }
 
-async function waitForCi(io, env) {
+async function waitForCi(io, env, asker) {
   const head = env.HEAD_SHA ?? '';
   if (!SHA.test(head)) throw new Error('bad_sha');
   const start = io.now();
@@ -141,7 +141,7 @@ async function waitForCi(io, env) {
       return 0;
     }
     const wait = state === 'pending' ? deadline : state === 'absent' ? absentUntil : 0;
-    if (io.now() >= wait) return notPassed(io, env, head, state);
+    if (io.now() >= wait) return notPassed(io, asker, head, state);
     io.log(
       `production-follows-ci.waiting ${short(head)}: CI is ${state}; looking again in a minute`,
     );
@@ -149,20 +149,18 @@ async function waitForCi(io, env) {
   }
 }
 
-function notPassed(io, env, head, state) {
-  if (env.REPORT === 'quiet') {
-    io.log(`production-follows-ci.not-passed ${short(head)} ${state}`);
-    return 1;
-  }
+function notPassed(io, asker, head, state) {
   const why =
     state === 'pending'
       ? 'is still running'
       : state === 'absent'
         ? 'never ran'
         : `did not pass (${state})`;
-  io.log(
-    `::error title=CI not passed::CI ${why} for commit ${short(head)}, so nothing was changed on production. Start this workflow again once CI is green for the newest commit on main (Actions, CI).`,
-  );
+  const then =
+    asker === 'panel'
+      ? 'so its build of the website stays unpublished. The build of the next merge whose CI passes carries its code. If this is still the newest commit on main and its CI turns green, run this check again.'
+      : 'so nothing was changed on production. Start this workflow again once CI is green for the newest commit on main (Actions, CI).';
+  io.log(`::error title=CI not passed::CI ${why} for commit ${short(head)}, ${then}`);
   return 1;
 }
 
@@ -172,8 +170,8 @@ const short = (sha) => sha.slice(0, 7);
 export async function main(args, env, io) {
   try {
     if (args[0] === 'decide') return await decide(io, env);
-    if (args[0] === 'ci') return await waitForCi(io, env);
-    io.log('Use: node production-follows-ci.mjs ci|decide');
+    if (args[0] === 'ci') return await waitForCi(io, env, args[1]);
+    io.log('Use: node production-follows-ci.mjs ci [panel]|decide');
     return 2;
   } catch (error) {
     const why = error instanceof Error ? error.message : 'unknown';

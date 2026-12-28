@@ -1,7 +1,10 @@
 // Production follows main by itself once CI passed (docs/adr/0083, 0091): the shape of the
 // workflows that do it, read as text like the other workflow checks here. Run by CI (the checks job).
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
 
 import { DEPLOY_PATHS } from './production-follows-ci.mjs';
@@ -117,7 +120,7 @@ test('every action of the production workflows is pinned to a full commit', () =
   }
 });
 
-test('the production panel goes live only when its server holds the commit', () => {
+test('the production panel goes live only after CI and when its server holds the commit', () => {
   assert.match(panel, /\non:\n {2}push:\n {4}branches: \[main\]\n\n/);
   const server = job(panel, 'server');
   // The check name the owner picks in Vercel (docs/PRODUCTION_ENVIRONMENT.md).
@@ -125,15 +128,13 @@ test('the production panel goes live only when its server holds the commit', () 
   assert.doesNotMatch(panel, /^ +environment:/m);
   assert.doesNotMatch(panel, /secrets\.|: write/);
   assert.match(server, /WAIT_S: '2700'/);
-  // At once when the server holds the commit; otherwise first the CI of the commit (no deploy
-  // starts before it ends), then the deploy it starts (docs/adr/0091).
-  assert.match(
-    server,
-    /WAIT_S=0 node scripts\/app-update\/server-check\.mjs production[\s\S]*node scripts\/app-update\/production-follows-ci\.mjs ci[\s\S]*node scripts\/app-update\/server-check\.mjs production/,
-  );
+  // It waits for all of CI, so a newer merge must not cancel it: a row of merges would then keep
+  // the website from going live (docs/adr/0091, addendum of 28 December 2026).
+  assert.match(panel, /concurrency:\n {2}group: production-panel\n {2}cancel-in-progress: false\n/);
   const minutes = Number(/timeout-minutes: (\d+)/.exec(server)[1]);
-  const waits = Number(/CI_WAIT_S: '(\d+)'/.exec(server)[1]) + 2700 + 60;
-  assert.ok(minutes * 60 > waits, 'the job outlives both waits');
+  // Both looks at the server may wait; a job cut by its own limit would not say why.
+  const waits = Number(/CI_WAIT_S: '(\d+)'/.exec(server)[1]) + 2700 + 60 + 2700;
+  assert.ok(minutes * 60 > waits, 'the job outlives all its waits');
   assert.match(server, /if \[ -n "\$AUTO_PANEL_URL" \]/);
   const docs = readFileSync(
     new URL('../../docs/PRODUCTION_ENVIRONMENT.md', import.meta.url),
@@ -141,6 +142,62 @@ test('the production panel goes live only when its server holds the commit', () 
   );
   assert.ok(docs.includes('`Production server holds this commit`'));
   assert.ok(docs.includes('`PRODUCTION_PANEL_URL`'));
+});
+
+/** Runs the check's own shell with stand-ins for `node` and `sleep`: each script answers with the
+ * next exit code of its list. Gives the exit code and the calls in order. */
+function runPanelCheck({ ci, server }) {
+  const [, block] = /run: \|\n((?: {10}[^\n]*\n)+)/.exec(
+    panel.slice(panel.indexOf('GH_TOKEN: ${{ github.token }}')),
+  );
+  const dir = mkdtempSync(join(tmpdir(), 'panel-check-'));
+  try {
+    const log = join(dir, 'calls');
+    writeFileSync(log, '');
+    const answers = (name, codes) => {
+      const cases = codes.map((code, i) => `${i + 1}) exit ${code};;`).join(' ');
+      return `*${name}*) case "$(grep -c '${name}' "$CALLS")" in ${cases} *) exit 99;; esac;;`;
+    };
+    writeFileSync(
+      join(dir, 'node'),
+      `#!/bin/sh\necho "$*" >>"$CALLS"\ncase "$1" in\n${answers('production-follows-ci', ci)}\n${answers('server-check', server)}\nesac\nexit 98\n`,
+      { mode: 0o755 },
+    );
+    writeFileSync(join(dir, 'sleep'), '#!/bin/sh\necho "sleep $1" >>"$CALLS"\n', { mode: 0o755 });
+    const { status } = spawnSync('bash', ['-e', '-c', block], {
+      env: { PATH: `${dir}:${process.env.PATH}`, CALLS: log },
+    });
+    const calls = readFileSync(log, 'utf8').trim().split('\n');
+    return { code: status, calls: calls.map((c) => c.replace('scripts/app-update/', '')) };
+  } finally {
+    rmSync(dir, { recursive: true });
+  }
+}
+const CI_LOOK = 'production-follows-ci.mjs ci panel';
+const SERVER_LOOK = 'server-check.mjs production';
+
+test('the panel check: a commit the server already holds still waits for its own CI', () => {
+  // Finding C-17: 97c5fed was green here ten minutes before its CI ended.
+  assert.deepEqual(runPanelCheck({ ci: [0], server: [0] }), {
+    code: 0,
+    calls: [CI_LOOK, SERVER_LOOK],
+  });
+});
+
+test('the panel check: CI failed, cancelled, absent (1) or unreadable (2) is red, whatever the server holds', () => {
+  for (const code of [1, 2]) {
+    assert.deepEqual(runPanelCheck({ ci: [code], server: [0, 0] }), { code, calls: [CI_LOOK] });
+  }
+});
+
+test('the panel check: after CI, a server that is behind gets a second look and is then red', () => {
+  const twice = [CI_LOOK, SERVER_LOOK, 'sleep 60', SERVER_LOOK];
+  assert.deepEqual(runPanelCheck({ ci: [0], server: [1, 0] }), { code: 0, calls: twice });
+  assert.deepEqual(runPanelCheck({ ci: [0], server: [1, 1] }), { code: 1, calls: twice });
+  assert.deepEqual(runPanelCheck({ ci: [0], server: [2] }), {
+    code: 2,
+    calls: [CI_LOOK, SERVER_LOOK],
+  });
 });
 
 test('no expression is written into shell text', () => {

@@ -240,16 +240,26 @@ test('ci: a failed or cancelled CI refuses at once; one still running refuses at
   assert.match(r.out, /CI is still running for commit aaaaaaa/);
 });
 
-test('ci: a commit with no CI run waits ABSENT_S for one, then refuses; quiet prints a plain line', async () => {
-  const r = await run(
-    ['ci'],
-    { HEAD_SHA: A, ABSENT_S: '120', REPORT: 'quiet' },
-    { [CI(A)]: runs() },
-  );
+test('ci panel: the red line says what becomes of the website, not of the server', async () => {
+  for (const conclusion of ['failure', 'cancelled']) {
+    const r = await run(
+      ['ci', 'panel'],
+      { HEAD_SHA: A },
+      { [CI(A)]: runs(ci('completed', conclusion)) },
+    );
+    assert.equal(r.code, 1, conclusion);
+    assert.match(r.out, new RegExp(`CI did not pass \\(${conclusion}\\) for commit aaaaaaa`));
+    assert.match(r.out, /build of the website stays unpublished/);
+    assert.match(r.out, /next merge whose CI passes carries its code/);
+    assert.doesNotMatch(r.out, /changed on production/);
+  }
+});
+
+test('ci: a commit with no CI run waits ABSENT_S for one, then refuses, also for the panel', async () => {
+  const r = await run(['ci', 'panel'], { HEAD_SHA: A, ABSENT_S: '120' }, { [CI(A)]: runs() });
   assert.equal(r.code, 1);
   assert.equal(r.sleeps, 2);
-  assert.match(r.out, /production-follows-ci.not-passed aaaaaaa absent/);
-  assert.doesNotMatch(r.out, /::error/);
+  assert.match(r.out, /::error title=CI not passed::CI never ran for commit aaaaaaa/);
 });
 
 test('ci: a failed read is tried again before the wait gives up', async () => {
