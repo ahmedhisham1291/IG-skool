@@ -36,21 +36,23 @@
         pair = [d3[0], d3[1], d3[2], d3[2] + 1.4];
       const px = [22, 42, 50, 64];
       const hl = Circ.p(t, d1, d2);
-      s += `<rect x="1240" y="205" width="290" height="600" rx="24" fill="#FFF3D0" opacity="${hl.toFixed(3)}"/>`;
+      s += `<rect x="1160" y="205" width="300" height="600" rx="24" fill="#FFF3D0" opacity="${hl.toFixed(3)}"/>`;
       rows.forEach((q, i) => {
         const y = 290 + i * 150;
         const now = t > when[i] && t < (when[i === 0 ? 2 : i + 1] ?? d0) && i !== 1;
         s += Tile.tile(170, y - 22, px[i], { op: Circ.p(t, when[i]), sw: 4 });
         s += Circ.math(t, when[i], X[1], y, `${q.r}`, 72, W.SKY_D);
         s += Circ.math(t, diff[i], X[2], y, `${q.square} − ${q.k}π`, 72);
-        s += Circ.math(t, fact[i], X[3], y, `${q.k}(4 − π)`, 84, W.GREEN_D);
+        s +=
+          Circ.math(t, fact[i], 1170, y, `${q.k}`, 84, W.GREEN_D, { anchor: 'end' }) +
+          Circ.math(t, fact[i], 1176, y, '(4 − π)', 84, W.GREEN_D);
         if (now)
-          s += `<rect x="70" y="${y - 88}" width="1500" height="132" rx="20" fill="none" stroke="${W.BRASS}" stroke-width="5"/>`;
+          s += `<rect x="70" y="${y - 88}" width="1390" height="132" rx="20" fill="none" stroke="${W.BRASS}" stroke-width="5"/>`;
         const k = Circ.p(t, pair[i]);
         if (k > 0)
           s += `<g opacity="${k.toFixed(3)}">${HUD.T(1600, y, `${q.r}² = ${q.k}`, { anchor: 'start', size: 60, fill: W.BRASS_D })}</g>`;
       });
-      s += Circ.pill(t, both, 780, 390, '4 goes into both', 'brass', 44, a[1]);
+      s += Circ.pill(t, both, 1690, 272, '4 goes into both', 'brass', 40, a[1]);
       s += Circ.pill(t, d0, 700, 870, 'What do you notice?', 'dark', 54, d1);
       s += Circ.pill(t, d1, 700, 870, 'always the same bracket', 'brass', 54, d2);
       s += Circ.pill(t, d2, 700, 870, 'and the number outside?', 'plain', 54, d4);

@@ -53,13 +53,19 @@
       s += Circ.math(t, b5, 1590, 330, `= ${Q.tri}`, 64);
       s += Circ.math(t, c0, 940, 460, `gold: ${Q.k}π − ${Q.tri}`, 66);
       s += Circ.pill(t, c1, 1660, 440, `${Q.k} goes into both`, 'brass', 42, d0);
-      s += Circ.math(t, c2, 940, 580, `r = ${Q.r}:   ${Q.k}(π − 2)`, 80, W.GREEN_D);
-      s += Circ.math(t, d0 + 1.4, 940, 690, `r = ${B.r}:  ${B.k}(π − 2)`, 80, W.GREEN_D);
-      s += `<rect x="1330" y="510" width="290" height="205" rx="20" fill="none" stroke="${W.BRASS}" stroke-width="6" opacity="${Circ.p(t, d1, d2).toFixed(3)}"/>`;
-      s += St.ink(t, d2, 1660, 575, `half of ${Q.sq}`, Circ.J(46, W.BRASS_D));
-      s += St.ink(t, d3, 1640, 685, `half of ${B.sq}`, Circ.J(46, W.BRASS_D));
-      s += `<rect x="920" y="755" width="760" height="160" rx="28" fill="#FFFDF8" stroke="${W.GREEN_D}" stroke-width="6" opacity="${Circ.p(t, d4).toFixed(3)}"/>`;
-      s += Circ.math(t, d4 + 0.4, 960, 856, 'rule:  {1|2}r²(π − 2)', 86, W.GREEN_D);
+      for (const [at, y, q] of [
+        [c2, 580, Q],
+        [d0 + 1.4, 690, B],
+      ])
+        s +=
+          Circ.math(t, at, 940, y, `r = ${q.r}:`, 72) +
+          Circ.math(t, at, 1322, y, `${q.k}`, 80, W.GREEN_D, { anchor: 'end' }) +
+          Circ.math(t, at, 1342, y, '(π − 2)', 80, W.GREEN_D);
+      s += `<rect x="1334" y="510" width="290" height="205" rx="20" fill="none" stroke="${W.BRASS}" stroke-width="6" opacity="${Circ.p(t, d1, d2).toFixed(3)}"/>`;
+      s += St.ink(t, d2, 1650, 575, `half of ${Q.sq}`, Circ.J(40, W.BRASS_D));
+      s += St.ink(t, d3, 1650, 685, `half of ${B.sq}`, Circ.J(40, W.BRASS_D));
+      s += `<rect x="920" y="742" width="760" height="180" rx="28" fill="#FFFDF8" stroke="${W.GREEN_D}" stroke-width="6" opacity="${Circ.p(t, d4).toFixed(3)}"/>`;
+      s += Circ.math(t, d4 + 0.4, 960, 850, 'rule:  {1|2}r²(π − 2)', 78, W.GREEN_D);
       return s;
     },
   });

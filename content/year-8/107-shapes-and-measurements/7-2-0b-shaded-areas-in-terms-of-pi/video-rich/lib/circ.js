@@ -88,7 +88,7 @@ window.Circ = (() => {
     const k = p(t, at, o.out);
     if (k <= 0) return '';
     const q = parse(s, size, fill);
-    const x0 = o.anchor === 'middle' ? x - q.w / 2 : x;
+    const x0 = o.anchor === 'middle' ? x - q.w / 2 : o.anchor === 'end' ? x - q.w : x;
     return `<g opacity="${k.toFixed(3)}">${q.draw(x0, y)}</g>`;
   }
   // Lines of working, one under the other: [time, maths, size, colour, out].
