@@ -16,9 +16,13 @@ The step "Lesson labs at phone and tablet size" (`pnpm labs`) took 13 min 57 s o
 
 No test, assertion or screen size was removed, and no retry was added.
 
+## Result
+
+On CI the step took 3 min 17 s for the same 376 tests, and the job 9 min 0 s. A new lab adds about 3 seconds, no longer half a minute: what is left is the browser drawing its frames and opening pages. When the step passes about 8 minutes again, which is some 90 labs away, split it with `--shard` into jobs that `web-build` needs and fails with.
+
 ## Options considered
 
-- **Shards in jobs of their own**, with `web-build` needing them: more machines for the same sleep, and a setup for each. It stays possible (`playwright test --shard`) when the course has several times as many labs.
+- **Shards in jobs of their own**, with `web-build` needing them: more machines for the same sleep, and a setup for each. Not needed yet.
 - **Reduced motion in the tests**: fast, but then the animations that most kids see are never run.
 - **A browser without a frame limit**: no gain, drawing the frames is the cost.
 
