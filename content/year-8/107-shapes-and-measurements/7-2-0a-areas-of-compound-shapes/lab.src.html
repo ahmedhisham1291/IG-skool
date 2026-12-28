@@ -453,7 +453,7 @@
           }
           h +=
             text(x + w / 2, y + 24, '20 cm', { size: 19 }) +
-            text(x - 10, y - 62, '25 cm', { anchor: 'end', size: 19 });
+            text(x - 10, st.cut ? y - 62 : y - 20, '25 cm', { anchor: 'end', size: 19 });
           paint(h);
           Kit.show(
             $('eq'),
@@ -934,7 +934,10 @@
                 anchor: 'start',
                 size: 18,
               }) +
-              text(188, y - (q.h + q.t / 2) * u + 12, q.t + ' cm', { anchor: 'start', size: 18 })
+              text(x + q.w * u + 8, y - (q.h + q.t / 2) * u + 6, q.t + ' cm', {
+                anchor: 'start',
+                size: 18,
+              })
             );
           var ix = 180 - (q.a * u) / 2;
           var iy = y - ((q.h + q.b) * u) / 2;
