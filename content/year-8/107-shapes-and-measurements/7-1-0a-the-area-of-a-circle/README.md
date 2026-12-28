@@ -3,4 +3,5 @@
 One-topic lesson L9-7.1a (docs/adr/0112): Work out the area of a circle with A = πr².
 
 Its questions were moved from the older lessons named by `content/year-8/lesson-map.json`.
-Notes (a revision card), common mistakes, its video and its lab come later.
+- Pictures: 21 of the 24 quiz questions show their circle, and 2 of the 6 bank questions (docs/adr/0135). The first slot asks about the formula in words, so it has none.
+- Video: `video-rich/`, lab: `lab.src.html`.

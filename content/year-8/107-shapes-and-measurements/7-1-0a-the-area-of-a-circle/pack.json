@@ -67,7 +67,26 @@
       "solution_md": "$A = \\pi \\times 4.5^2 = \\pi \\times 20.25 = 63.617...$ m$^2$, so $63.6$ m$^2$. Squaring first matters: $(\\pi \\times 4.5)^2$ gives about $199.9$, which is far too big.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-1", "fluency", "area"]
+      "tags": ["level-1", "fluency", "area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 4.5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "q06-area-from-diameter",
@@ -81,7 +100,26 @@
       "solution_md": "Halve the diameter: $r = 11$ cm. $A = \\pi \\times 11^2 = 121\\pi = 380.132...$ cm$^2$, so $380.1$ cm$^2$. Using $22$ as the radius gives $1520.5$, four times too big.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-1", "fluency", "area", "diameter"]
+      "tags": ["level-1", "fluency", "area", "diameter"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 11
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "q07-slices-width",
@@ -141,7 +179,26 @@
       "solution_md": "$A = \\pi r^2 = \\pi \\times 3^2 = 9\\pi$, and an area is in square units: $9\\pi$ cm$^2$. $6\\pi$ cm$^2$ is $2\\pi r$, the circumference with the wrong unit. $9\\pi$ cm has the wrong unit. $36\\pi$ cm$^2$ uses the diameter $6$ as the radius.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "area", "units"]
+      "tags": ["level-1", "fluency", "area", "units"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 3
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3^2 = 9"
+      }
     },
     {
       "ref": "e15-double-radius",
@@ -154,7 +211,39 @@
       "solution_md": "Area of A: $\\pi \\times 3^2 = 9\\pi$. Area of B: $\\pi \\times 6^2 = 36\\pi$. $36\\pi \\div 9\\pi = 4$. Doubling the radius doubles the circumference, but the area is multiplied by $2^2 = 4$, so $2$ is wrong.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "area"]
+      "tags": ["level-2", "reasoning", "area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [3, 6],
+            "radius": 3
+          },
+          {
+            "shape": "circle",
+            "at": [13, 6],
+            "radius": 6
+          }
+        ],
+        "points": [
+          {
+            "name": "A",
+            "circle": 0,
+            "angle": null
+          },
+          {
+            "name": "B",
+            "circle": 1,
+            "angle": null
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "by_eye": "6^2/3^2 = 4"
+      }
     },
     {
       "ref": "q14-area-22-7",
@@ -167,7 +256,26 @@
       "solution_md": "$A = \\pi r^2 = \\frac{22}{7} \\times 14^2 = \\frac{22}{7} \\times 196 = 22 \\times 28 = 616$ cm$^2$. Using $2 \\times 14$ in place of $14^2$ gives $88$, which is the circumference, not the area.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "area"]
+      "tags": ["level-1", "fluency", "area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 14
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "22/7*14^2 = 616"
+      }
     },
     {
       "ref": "q15-mistake-squared-pi",
@@ -197,7 +305,26 @@
       "solution_md": "In $\\pi r^2$ only the radius is squared: $\\pi \\times 4^2 = 16\\pi = 50.265...$, so $50.3$ cm$^2$. Hazem squared $\\pi \\times 4$, which squares $\\pi$ too. An estimate shows it: $3 \\times 16 = 48$, far from $157.9$. Doubling the radius gives the circumference, and squaring the diameter gives four times the area.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-2", "find the mistake", "area"]
+      "tags": ["level-2", "find the mistake", "area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 4
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4^2 = 16"
+      }
     },
     {
       "ref": "s07-percentage-difference",
@@ -225,7 +352,26 @@
       "solution_md": "$A = \\pi \\times 3.2^2 = \\pi \\times 10.24 = 32.169...$ cm$^2$, so $32.2$ cm$^2$. $20.1$ is $2\\pi \\times 3.2$, the circumference.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-1", "fluency", "area"]
+      "tags": ["level-1", "fluency", "area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 3.2
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "e04-plate-area",
@@ -239,7 +385,26 @@
       "solution_md": "$r = 26 \\div 2 = 13$ cm. $A = \\pi \\times 13^2 = 169\\pi = 530.929...$ cm$^2$, so $530.9$ cm$^2$. Using $26$ as the radius gives $2123.7$, four times too big.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-1", "fluency", "area", "diameter", "context"]
+      "tags": ["level-1", "fluency", "area", "diameter", "context"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 13
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "e13-mistake-diameter",
@@ -269,7 +434,26 @@
       "solution_md": "Hazem used the diameter as the radius. The radius is $10 \\div 2 = 5$ cm, so $A = \\pi \\times 5^2 = 25\\pi$ cm$^2$. His answer is four times too big. $10\\pi$ is the circumference, and $50\\pi$ halves $100\\pi$ instead of halving the diameter first.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "find the mistake", "area", "diameter"]
+      "tags": ["level-2", "find the mistake", "area", "diameter"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(10/2)^2 = 25"
+      }
     },
     {
       "ref": "e17-pizza-compare",
@@ -357,7 +541,26 @@
       "solution_md": "$A = \\pi r^2 = \\pi \\times 7^2 = 49\\pi = 153.938...$ cm$^2$, so **$153.9$ cm$^2$** to $1$ decimal place. Using $7 \\times 2$ in place of $7^2$ gives $14\\pi = 44.0$, which is far too small.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-1", "fluency", "area"]
+      "tags": ["level-1", "fluency", "area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 7
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "c04-diameter-eighteen",
@@ -371,7 +574,26 @@
       "solution_md": "The diameter is $18$ m, so halve it first: $r = 18 \\div 2 = 9$ m. $A = \\pi r^2 = \\pi \\times 9^2 = 81\\pi = 254.469...$ m$^2$, so **$254.5$ m$^2$** to $1$ decimal place. Using $18$ as the radius gives $324\\pi = 1017.9$, four times too big.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "multi-step", "diameter", "area"]
+      "tags": ["level-2", "multi-step", "diameter", "area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 9
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "c05-in-terms-four",
@@ -384,7 +606,26 @@
       "solution_md": "$A = \\pi r^2 = \\pi \\times 4^2 = \\pi \\times 16$, so the area is **$16\\pi$ cm$^2$**. \"In terms of $\\pi$\" means stop here, without the $\\pi$ button. $8\\pi$ would be $r \\times 2$, not $r^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "in terms of pi", "area"]
+      "tags": ["level-1", "fluency", "in terms of pi", "area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 4
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4^2 = 16"
+      }
     },
     {
       "ref": "c06-in-terms-ten",
@@ -397,7 +638,26 @@
       "solution_md": "$A = \\pi r^2 = \\pi \\times 10^2 = \\pi \\times 100$, so the area is **$100\\pi$ m$^2$**. \"In terms of $\\pi$\" means stop here, without the $\\pi$ button. $20\\pi$ would be $r \\times 2$, not $r^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "in terms of pi", "area"]
+      "tags": ["level-1", "fluency", "in terms of pi", "area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 10
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "10^2 = 100"
+      }
     },
     {
       "ref": "c07-in-terms-seven",
@@ -410,7 +670,26 @@
       "solution_md": "$A = \\pi r^2 = \\pi \\times 7^2 = \\pi \\times 49$, so the area is **$49\\pi$ cm$^2$**. \"In terms of $\\pi$\" means stop here, without the $\\pi$ button. $14\\pi$ would be $r \\times 2$, not $r^2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "in terms of pi", "area"]
+      "tags": ["level-1", "fluency", "in terms of pi", "area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 7
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "7^2 = 49"
+      }
     },
     {
       "ref": "c08-mat-units",
@@ -440,7 +719,26 @@
       "solution_md": "$A = \\pi \\times 4^2 = 16\\pi$, and an area is in square units: **$16\\pi$ m$^2$**. $16\\pi$ m has the wrong unit. $8\\pi$ uses $4 \\times 2$ in place of $4^2$ (it is the circumference). $64\\pi$ uses the diameter $8$ as the radius.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "units", "area"]
+      "tags": ["level-1", "fluency", "units", "area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 4
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4^2 = 16"
+      }
     },
     {
       "ref": "c09-plate-units",
@@ -470,7 +768,26 @@
       "solution_md": "$A = \\pi \\times 5^2 = 25\\pi = 78.539...$, so **$78.5$ cm$^2$**. $78.5$ cm has the wrong unit: an area is in square units. $31.4$ is $2\\pi r$, the circumference. $314.2$ uses the diameter $10$ as the radius.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-1", "fluency", "units", "area"]
+      "tags": ["level-1", "fluency", "units", "area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*5^2 = 78.5"
+      }
     },
     {
       "ref": "c10-mistake-times-two",
@@ -500,7 +817,26 @@
       "solution_md": "Squared means times itself: $6^2 = 6 \\times 6 = 36$, so $A = 36\\pi = 113.097...$, **$113.1$ cm$^2$**. Laila worked out $2\\pi r$, the circumference. The formula uses the radius, so the diameter $12$ would be four times too big.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-2", "find the mistake", "squared", "area"]
+      "tags": ["level-2", "find the mistake", "squared", "area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 6
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "6^2 = 36"
+      }
     },
     {
       "ref": "c11-area-22-7-seven",
@@ -513,7 +849,26 @@
       "solution_md": "$A = \\pi r^2 = \\frac{22}{7} \\times 7^2 = \\frac{22}{7} \\times 49 = 22 \\times 7 = 154$ cm$^2$. Using $7 \\times 2$ in place of $7^2$ gives $44$, which is the circumference.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "area"]
+      "tags": ["level-1", "fluency", "area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 7
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "22/7*7^2 = 154"
+      }
     },
     {
       "ref": "c12-area-314-ten",
@@ -526,7 +881,26 @@
       "solution_md": "$A = \\pi r^2 = 3.14 \\times 10^2 = 3.14 \\times 100 = 314$ cm$^2$. Using $10 \\times 2$ in place of $10^2$ gives $62.8$, which is the circumference.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "area"]
+      "tags": ["level-1", "fluency", "area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 10
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3.14*10^2 = 314"
+      }
     },
     {
       "ref": "c13-compare-two-six",
@@ -539,7 +913,39 @@
       "solution_md": "Area of A: $\\pi \\times 2^2 = 4\\pi$. Area of B: $\\pi \\times 6^2 = 36\\pi$. $36\\pi \\div 4\\pi = 9$. The radius is $3$ times bigger, but the area is $3^2 = 9$ times bigger, so $3$ is wrong.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "area"]
+      "tags": ["level-2", "reasoning", "area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [2, 6],
+            "radius": 2
+          },
+          {
+            "shape": "circle",
+            "at": [11, 6],
+            "radius": 6
+          }
+        ],
+        "points": [
+          {
+            "name": "A",
+            "circle": 0,
+            "angle": null
+          },
+          {
+            "name": "B",
+            "circle": 1,
+            "angle": null
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "by_eye": "6^2/2^2 = 9"
+      }
     },
     {
       "ref": "c14-compare-two-ten",
@@ -552,7 +958,39 @@
       "solution_md": "Area of A: $\\pi \\times 2^2 = 4\\pi$. Area of B: $\\pi \\times 10^2 = 100\\pi$. $100\\pi \\div 4\\pi = 25$. The radius is $5$ times bigger, but the area is $5^2 = 25$ times bigger, so $5$ is wrong.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "area"]
+      "tags": ["level-2", "reasoning", "area"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [2, 10],
+            "radius": 2
+          },
+          {
+            "shape": "circle",
+            "at": [15, 10],
+            "radius": 10
+          }
+        ],
+        "points": [
+          {
+            "name": "A",
+            "circle": 0,
+            "angle": null
+          },
+          {
+            "name": "B",
+            "circle": 1,
+            "angle": null
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "by_eye": "10^2/2^2 = 25"
+      }
     },
     {
       "ref": "x7-area-diameter-a",
