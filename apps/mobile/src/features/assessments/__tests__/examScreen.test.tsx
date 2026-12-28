@@ -24,6 +24,7 @@ jest.mock('../api/attempts', () => ({
 jest.mock('../api/examIntro', () => ({ fetchExamIntro: jest.fn() }));
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true },
+  useIsFocused: () => true,
 }));
 
 const ID = '80000000-0000-4000-8000-000000000001';

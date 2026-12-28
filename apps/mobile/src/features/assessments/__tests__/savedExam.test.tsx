@@ -16,7 +16,10 @@ import { useSubmitOutbox } from '../hooks/useSubmitOutbox';
 import type { SavedExam } from '../model/exam';
 
 jest.mock('../api/attempts', () => ({ submitAttempt: jest.fn() }));
-jest.mock('expo-router', () => ({ router: { push: jest.fn(), replace: jest.fn() } }));
+jest.mock('expo-router', () => ({
+  router: { push: jest.fn(), replace: jest.fn() },
+  useIsFocused: () => true,
+}));
 
 const submit = jest.mocked(submitAttempt);
 const A = '70000000-0000-4000-8000-000000000001';

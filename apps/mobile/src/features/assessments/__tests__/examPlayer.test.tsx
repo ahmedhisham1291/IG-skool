@@ -13,7 +13,10 @@ import { SUBMIT_RETRY } from '../model/submit';
 import { SAMPLE_IDS, SAMPLE_QUESTIONS } from '../screens/samples';
 
 jest.mock('../api/attempts', () => ({ submitAttempt: jest.fn() }));
-jest.mock('expo-router', () => ({ router: { replace: jest.fn() } }));
+jest.mock('expo-router', () => ({
+  router: { replace: jest.fn() },
+  useIsFocused: () => true,
+}));
 
 const submit = jest.mocked(submitAttempt);
 

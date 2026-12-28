@@ -13,8 +13,11 @@ import { forgetSavedExam } from './savedExam';
 import { clearSubmit, queuedSubmits, submitOwners } from './submitOutbox';
 
 export type Delivery =
-  /** The server has the submission (`attempt` is null when it had it already: `conflict`). */
-  | { status: 'done'; attempt: AttemptSummary | null }
+  /**
+   * The server has the submission (`attempt` is null when it had it already: `conflict`).
+   * `shown`: an open exam screen was told and opens the results itself.
+   */
+  | { status: 'done'; attempt: AttemptSummary | null; shown: boolean }
   /** Not delivered; it stays queued unless `dropped`. */
   | { status: 'failed'; error: AppError; dropped: boolean }
   /** Another delivery of the same attempt is running. */
@@ -29,10 +32,34 @@ export function wasHandedIn(attemptId: string): boolean {
   return taken.has(attemptId);
 }
 
+/** The open exam screens, by attempt: told when their attempt was delivered, whoever sent it. */
+const players = new Map<string, () => void>();
+
+/** Calls `listener` once the attempt was delivered; answers how to stop. One screen per attempt. */
+export function onDelivered(attemptId: string, listener: () => void): () => void {
+  players.set(attemptId, listener);
+  return () => {
+    if (players.get(attemptId) === listener) players.delete(attemptId);
+  };
+}
+
+/** Tells the attempt's open exam screen that it was delivered; false when none is open. */
+export function tellPlayer(attemptId: string): boolean {
+  const listener = players.get(attemptId);
+  listener?.();
+  return listener !== undefined;
+}
+
 /** The attempt is closed for this phone: its queued submission and its saved answers go. */
 async function settle(attemptId: string): Promise<void> {
   await clearSubmit(attemptId);
   await forgetSavedExam(attemptId).catch(() => undefined);
+}
+
+export interface DeliveredAttempt {
+  attemptId: string;
+  /** An open exam screen was told and opens the results itself. */
+  shown: boolean;
 }
 
 export interface DeliverOptions extends RetryPolicy {
@@ -61,7 +88,7 @@ export async function deliverSubmit(
       const attempt = await withRetry(send, { ...options, retryable: isRetryable });
       taken.add(id);
       await settle(id);
-      return { status: 'done', attempt };
+      return { status: 'done', attempt, shown: tellPlayer(id) };
     } catch (error) {
       return await failed(id, error, ownerIn());
     }
@@ -74,7 +101,7 @@ export async function deliverSubmit(
 async function failed(id: string, error: unknown, ownerIn: boolean): Promise<Delivery> {
   if (ownerIn && isAppError(error) && error.code === 'conflict') {
     await settle(id);
-    return { status: 'done', attempt: null };
+    return { status: 'done', attempt: null, shown: tellPlayer(id) };
   }
   const dropped = ownerIn && isFinal(error);
   if (dropped) await settle(id);
@@ -88,7 +115,8 @@ async function failed(id: string, error: unknown, ownerIn: boolean): Promise<Del
 }
 
 /**
- * Sends the signed-in kid's queued submissions, oldest first; the ids the server confirmed.
+ * Sends the signed-in kid's queued submissions, oldest first; answers the ones the server
+ * confirmed, each with whether an open exam screen shows its results.
  * Another kid's entry waits for its owner's sign-in and is never sent with this session, so a
  * `not_found` cannot drop it; it leaves, with its saved answers, only once it is stale (adr 0054).
  */
@@ -96,8 +124,8 @@ export async function deliverQueued(
   options: DeliverOptions,
   kidId: string | null,
   now = Date.now(),
-): Promise<string[]> {
-  const done: string[] = [];
+): Promise<DeliveredAttempt[]> {
+  const done: DeliveredAttempt[] = [];
   const queue = await queuedSubmits();
   const owners = await submitOwners();
   for (const queued of queue) {
@@ -106,7 +134,7 @@ export async function deliverQueued(
       continue;
     }
     const result = await deliverSubmit(queued, options);
-    if (result.status === 'done') done.push(queued.attempt_id);
+    if (result.status === 'done') done.push({ attemptId: queued.attempt_id, shown: result.shown });
   }
   return done;
 }

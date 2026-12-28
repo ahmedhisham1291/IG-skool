@@ -13,7 +13,7 @@ import {
   space,
   type ColorToken,
 } from '@/ui';
-import { answerToLatex } from '../model/keypad';
+import { answerToLatex } from '../model/answerLatex';
 
 export interface AnswerBoxProps {
   text: string;

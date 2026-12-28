@@ -1,7 +1,7 @@
 // The learn screens in the development gallery, with mock data only. The player is mocked: a
 // still frame with the username and the toolbar, since expo-video needs a device.
-import type { ImageUrlResponse } from '@ig-skool/shared';
-import { Clock } from 'lucide-react-native';
+import { displayCode, type ImageUrlResponse } from '@ig-skool/shared';
+import { Clock, VideoOff } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { formatClock } from '@/lib/format';
 import type { ViewState } from '@/lib/viewState';
@@ -548,6 +548,25 @@ export const learnGallery: GalleryEntry[] = [
         video: (
           <VideoFrame>
             <VideoMessage icon={Clock} message={strings.learn.video.noVideo} />
+          </VideoFrame>
+        ),
+      }),
+  },
+  {
+    id: 'lesson-video-failed',
+    title: 'Lesson, its video stopped, with Retry',
+    group: g,
+    render: () =>
+      lesson('notes', {
+        state: { status: 'ready', data: sampleLesson },
+        stats: stats(38),
+        video: (
+          <VideoFrame>
+            <VideoMessage
+              icon={VideoOff}
+              message={{ message: strings.learn.video.failed, code: displayCode('network') }}
+              onRetry={noop}
+            />
           </VideoFrame>
         ),
       }),

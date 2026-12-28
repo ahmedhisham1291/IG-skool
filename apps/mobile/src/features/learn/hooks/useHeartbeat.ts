@@ -46,6 +46,12 @@ export interface HeartbeatOptions {
   durationS: number | null;
   /** Off until the video has a source. */
   enabled: boolean;
+  /**
+   * Where the kid is in the video; the player's own time when left out. Null while that is not
+   * known (the video failed before it was ready): nothing is saved then, so that no saved position
+   * is reset.
+   */
+  positionOf?: () => number | null;
   /** For tests. */
   save?: (body: SaveProgressRequest) => Promise<SaveProgressResponse>;
 }
@@ -88,7 +94,7 @@ function useApplySaved(lessonId: string) {
 export type Flush = () => void;
 
 export function useHeartbeat(player: HeartbeatPlayer, options: HeartbeatOptions): Flush {
-  const { lessonId, durationS, enabled, save = saveProgress } = options;
+  const { lessonId, durationS, enabled, positionOf, save = saveProgress } = options;
   const { apply, refreshOutline } = useApplySaved(lessonId);
   const kidId = useCurrentUserId();
   const watch = useRef<WatchState>(startWatch());
@@ -99,9 +105,9 @@ export function useHeartbeat(player: HeartbeatPlayer, options: HeartbeatOptions)
   const flushNow = useRef<Flush | null>(null);
   // A save the server took whose progress the outline does not show yet.
   const outlineBehind = useRef(false);
-  const latest = useRef({ apply, refreshOutline, save, durationS });
+  const latest = useRef({ apply, refreshOutline, save, durationS, positionOf });
   useEffect(() => {
-    latest.current = { apply, refreshOutline, save, durationS };
+    latest.current = { apply, refreshOutline, save, durationS, positionOf };
   });
 
   useEffect(() => {
@@ -118,12 +124,10 @@ export function useHeartbeat(player: HeartbeatPlayer, options: HeartbeatOptions)
       })
       .catch(() => undefined);
     const flush = (): Promise<void> | undefined => {
-      const body = heartbeatBody(
-        lessonId,
-        watch.current,
-        player.currentTime,
-        latest.current.durationS,
-      );
+      const { positionOf: known, durationS: length } = latest.current;
+      const position = known ? known() : player.currentTime;
+      if (position === null) return;
+      const body = heartbeatBody(lessonId, watch.current, position, length);
       if (!changedSince(lastSaved.current, body)) return;
       if (inFlight.current && !changedSince(inFlight.current, body)) return;
       // Kept first: the kept list runs its changes in order, so the forget below comes after.

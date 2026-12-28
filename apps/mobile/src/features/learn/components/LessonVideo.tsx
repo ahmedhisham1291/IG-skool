@@ -1,6 +1,7 @@
 // The lesson player on expo-video: the signed stream from playback-token, resume from the saved
 // position, tokens renewed before they expire, the progress heartbeat, speed, captions, and a
-// full screen of our own so the username stays over the video. Picture-in-picture is off. The
+// full screen of our own so the username stays over the video. A stream that fails gives way to a
+// message with Retry, which goes on from the same place. Picture-in-picture is off. The
 // player pauses when the lesson screen loses focus or the video gives way to an error. In mini
 // mode (docs/adr/0073) the same view shows in a small window with its own controls; the toolbar
 // and the way into full screen are hidden there. The username keeps clear of the window's
@@ -9,7 +10,7 @@ import { isAppError } from '@ig-skool/shared';
 import { useIsFocused } from 'expo-router';
 import { useVideoPlayer, VideoView, type SubtitleTrack, type VideoPlayer } from 'expo-video';
 import { Clock, Lock, VideoOff } from 'lucide-react-native';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 import { strings } from '@/strings';
 import { showError } from '@/lib/errors';
@@ -18,9 +19,10 @@ import { useHeartbeat } from '../hooks/useHeartbeat';
 import type { MiniVideo } from '../hooks/useMiniPlayer';
 import { usePauseWhenHidden } from '../hooks/usePauseWhenHidden';
 import { useVideoActivity } from '../hooks/useVideoActivity';
+import { useVideoSource, type Resume } from '../hooks/useVideoSource';
 import { playbackBlocked, usePlayback } from '../hooks/usePlayback';
 import { miniControlBoxes } from '../model/miniPlayer';
-import { nextCaption, nextSpeed, planSource, speedLabel, type SourcePlan } from '../model/playback';
+import { nextCaption, nextSpeed, speedLabel } from '../model/playback';
 import { FullScreenVideo } from './FullScreenVideo';
 import { MiniControls } from './MiniControls';
 import { PlayerToolbar } from './PlayerToolbar';
@@ -46,43 +48,6 @@ function setRate(player: VideoPlayer, rate: number) {
 
 function selectTrack(player: VideoPlayer, track: SubtitleTrack | null) {
   player.subtitleTrack = track;
-}
-
-interface Resume {
-  lastPositionS: number;
-  durationS: number | null;
-}
-
-/** Loads each stream URL that arrives: the first resumes, a renewed one carries on. */
-function useSource(player: VideoPlayer, url: string | undefined, resume: Resume) {
-  const pending = useRef<SourcePlan | null>(null);
-  const loaded = useRef(false);
-
-  useEffect(() => {
-    const sub = player.addListener('statusChange', ({ status }) => {
-      const plan = pending.current;
-      if (status !== 'readyToPlay' || !plan) return;
-      pending.current = null;
-      if (plan.seekTo > 0) player.currentTime = plan.seekTo;
-      if (plan.play) player.play();
-    });
-    return () => sub.remove();
-  }, [player]);
-
-  useEffect(() => {
-    if (!url) return;
-    pending.current = planSource({
-      first: !loaded.current,
-      lastPositionS: resume.lastPositionS,
-      durationS: resume.durationS,
-      currentTime: player.currentTime,
-      playing: player.playing,
-    });
-    loaded.current = true;
-    player.replaceAsync({ uri: url, contentType: 'hls' }).catch(() => undefined);
-  }, [player, url, resume]);
-
-  return url !== undefined;
 }
 
 function useTracks(player: VideoPlayer) {
@@ -115,17 +80,26 @@ export function LessonVideo(props: LessonVideoProps) {
   });
   // The saved position when the screen opened; later saves must not move the player.
   const [resume] = useState<Resume>(() => ({ lastPositionS, durationS }));
-  const hasSource = useSource(player, playback.data?.stream_url, resume);
+  const source = useVideoSource(player, playback, resume);
   const captions = useTracks(player);
   const [speed, setSpeed] = useState(1);
   const [full, setFull] = useState(false);
-  const flush = useHeartbeat(player, { lessonId, durationS, enabled: hasSource });
+  const flush = useHeartbeat(player, {
+    lessonId,
+    durationS,
+    enabled: source.loaded,
+    positionOf: source.position,
+  });
   const focused = useIsFocused();
   const blocked = playbackBlocked(playback);
-  usePauseWhenHidden(player, !focused || blocked, flush);
+  const stopped = blocked || source.failure !== null;
+  usePauseWhenHidden(player, !focused || stopped, () => {
+    source.stayPaused();
+    flush();
+  });
   const activity = useVideoActivity(player);
   const onActiveChange = props.floating?.onActiveChange;
-  const canFloat = activity.started && !blocked && !locked && ready && !full;
+  const canFloat = activity.started && !stopped && !locked && ready && !full;
   useEffect(() => {
     onActiveChange?.(canFloat);
   }, [onActiveChange, canFloat]);
@@ -147,6 +121,21 @@ export function LessonVideo(props: LessonVideoProps) {
               message: known ?? (code === 'conflict' ? words.noVideo : words.failed),
             })}
             onRetry={known || code === 'conflict' ? undefined : () => void playback.refetch()}
+            retrying={playback.isFetching}
+          />
+        }
+      />
+    );
+  }
+
+  if (source.failure) {
+    return (
+      <Framed
+        message={
+          <VideoMessage
+            icon={VideoOff}
+            message={showError(source.failure, { message: words.failed })}
+            onRetry={source.retry}
             retrying={playback.isFetching}
           />
         }
