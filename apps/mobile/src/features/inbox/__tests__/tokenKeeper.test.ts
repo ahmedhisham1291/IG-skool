@@ -1,9 +1,9 @@
 import { createTokenKeeper, type TokenDeps } from '../model/tokenKeeper';
 
-function deps(overrides: Partial<TokenDeps> = {}) {
+function deps(overrides: Partial<TokenDeps<string>> = {}) {
   let token = 'ExpoPushToken[first]';
   const calls: string[] = [];
-  const value: TokenDeps = {
+  const value: TokenDeps<string> = {
     platform: 'ios',
     getToken: async () => token,
     register: async (t, platform) => {
@@ -26,7 +26,7 @@ describe('push token keeper', () => {
     await keeper.sync();
     expect(d.calls).toEqual(['register ExpoPushToken[first] ios']);
     d.setToken('ExpoPushToken[second]');
-    await keeper.sync({ force: true });
+    await keeper.sync('a new system token');
     expect(keeper.current()).toBe('ExpoPushToken[second]');
     await keeper.release();
     expect(d.calls).toEqual([
@@ -75,8 +75,9 @@ describe('push token keeper', () => {
     });
     const keeper = createTokenKeeper(d.value);
     const first = keeper.sync();
-    const second = keeper.sync({ force: true });
+    const second = keeper.sync();
     await new Promise((r) => setTimeout(r, 0));
+    d.setToken('ExpoPushToken[second]');
     expect(order).toEqual(['start ExpoPushToken[first]']);
     release();
     await first;
@@ -86,8 +87,8 @@ describe('push token keeper', () => {
     expect(order).toEqual([
       'start ExpoPushToken[first]',
       'end ExpoPushToken[first]',
-      'start ExpoPushToken[first]',
-      'end ExpoPushToken[first]',
+      'start ExpoPushToken[second]',
+      'end ExpoPushToken[second]',
     ]);
   });
 
@@ -183,7 +184,7 @@ describe('push token keeper', () => {
         land = () => void register(t, platform).then(resolve);
       });
     d.setToken('ExpoPushToken[second]');
-    const syncing = keeper.sync({ force: true });
+    const syncing = keeper.sync('a new system token');
     await new Promise((r) => setTimeout(r, 0));
     const releasing = keeper.release();
     land();

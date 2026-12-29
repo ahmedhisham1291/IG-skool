@@ -6,13 +6,13 @@ import { toAppError } from '@ig-skool/shared';
 import { useEffect } from 'react';
 import { logger } from '@/lib/logger';
 import { onBeforeSignOut } from '@/lib/signOutTasks';
-import { pushDevice } from '../api/device';
+import { pushDevice, type SystemToken } from '../api/device';
 import { hasKeptSession, registerToken, unregisterToken } from '../api/inbox';
 import { createTokenKeeper } from '../model/tokenKeeper';
 
 const keeper = createTokenKeeper({
   platform: pushDevice.platform,
-  getToken: () => pushDevice.getToken(),
+  getToken: (system?: SystemToken) => pushDevice.getToken(system),
   register: registerToken,
   unregister: unregisterToken,
   hasSession: hasKeptSession,
@@ -30,8 +30,8 @@ export function usePushToken(granted: boolean): void {
   useEffect(() => {
     if (!granted) return;
     keeper.sync().catch(logFailure('register'));
-    return pushDevice.onTokenChange(() => {
-      keeper.sync({ force: true }).catch(logFailure('refresh'));
+    return pushDevice.onTokenChange((system) => {
+      keeper.sync(system).catch(logFailure('refresh'));
     });
   }, [granted]);
 }

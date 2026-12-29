@@ -15,15 +15,21 @@ export interface OpenedPush {
   data: unknown;
 }
 
+/** The token of Apple or Google that the Expo push token stands for. */
+export type SystemToken = Notifications.DevicePushToken;
+
 export interface PushDevice {
   platform: 'ios' | 'android' | null;
   getPermission(): Promise<PushPermission>;
   /** Shows the system dialog when it still can, and answers the state after it. */
   requestPermission(): Promise<PushPermission>;
-  /** The Expo push token of this install. */
-  getToken(): Promise<string>;
-  /** The system gave the app a new token: get and register it again. */
-  onTokenChange(listener: () => void): () => void;
+  /**
+   * The Expo push token of this install. Without `system` the phone is asked for its own token
+   * first, and that alone calls the listeners of onTokenChange: a listener passes on what it got.
+   */
+  getToken(system?: SystemToken): Promise<string>;
+  /** The system gave the app a token, new or not. */
+  onTokenChange(listener: (system: SystemToken) => void): () => void;
   /** The person tapped a push. */
   onOpen(listener: (push: OpenedPush) => void): () => void;
   /** The push that opened the app from closed, if any. */
@@ -88,12 +94,13 @@ function expoDevice(projectId: string, platform: 'ios' | 'android'): PushDevice 
         }),
       );
     },
-    getToken: async () => {
+    getToken: async (system) => {
       await ensureChannel();
-      return (await Notifications.getExpoPushTokenAsync({ projectId })).data;
+      return (await Notifications.getExpoPushTokenAsync({ projectId, devicePushToken: system }))
+        .data;
     },
     onTokenChange: (listener) => {
-      const subscription = Notifications.addPushTokenListener(() => listener());
+      const subscription = Notifications.addPushTokenListener(listener);
       return () => subscription.remove();
     },
     onOpen: (listener) => {
