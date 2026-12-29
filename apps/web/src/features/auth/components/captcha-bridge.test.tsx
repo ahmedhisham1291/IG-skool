@@ -33,6 +33,12 @@ it('tells the phone app when Cloudflare asks for a tap', async () => {
   expect(posted()).toEqual([{ source: 'igs-captcha', type: 'interactive' }]);
 });
 
+it('tells the phone app when the tap is done, so its short time limit counts again', async () => {
+  const options = await widgetOptions();
+  options['after-interactive-callback']?.();
+  expect(posted()).toEqual([{ source: 'igs-captcha', type: 'tapped' }]);
+});
+
 it('reports a tap that never came like an expiry or an error, so the app can offer Retry', async () => {
   const options = await widgetOptions();
   for (const name of ['timeout-callback', 'expired-callback', 'error-callback']) options[name]?.();

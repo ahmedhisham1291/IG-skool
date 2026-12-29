@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { logger } from '@/lib/logger';
 import { strings } from '@/strings';
 import { CaptchaView } from '../components/CaptchaView';
-import { PASS_TIMEOUT_MS, TAP_TIMEOUT_MS, useCaptcha } from '../hooks/useCaptcha';
+import { PASS_LIFE_MS, PASS_TIMEOUT_MS, TAP_TIMEOUT_MS, useCaptcha } from '../hooks/useCaptcha';
 import { captchaConfig } from '../model/captcha';
 
 const config = captchaConfig('https://panel.example.com', '1x00000000000000000000AA');
@@ -180,6 +180,43 @@ describe('CaptchaView', () => {
       expect(state!.waiting).toBe(true);
       await pass();
       expect(run.mock.calls).toEqual([['a pass']]);
+    });
+
+    it('offers a fresh widget beside one that hangs after a tap was asked for', async () => {
+      const retry = () => screen.queryByRole('button', { name: strings.auth.captcha.retry });
+      await say('interactive');
+      await wait(PASS_TIMEOUT_MS - 1);
+      expect(retry()).toBeNull();
+      await wait(1);
+      expect(web()).toBeTruthy();
+      await fireEvent.press(retry()!);
+      expect(state!.round).toBe(1);
+      expect(retry()).toBeNull();
+      await pass();
+      expect(state!.ready).toBe(true);
+    });
+
+    it('gives a widget that hangs after the tap the short time only', async () => {
+      await say('interactive');
+      await wait(PASS_TIMEOUT_MS * 2);
+      await say('tapped');
+      await wait(PASS_TIMEOUT_MS - 1);
+      expect(web()).toBeTruthy();
+      await wait(1);
+      expect(web()).toBeNull();
+      expect(screen.getByText(strings.auth.captcha.stuck)).toBeTruthy();
+    });
+
+    it('throws an unused pass away before Cloudflare does, and gets a new one', async () => {
+      await pass();
+      await wait(PASS_LIFE_MS - 1);
+      expect(state!.token).toBe('a pass');
+      await wait(1);
+      expect(state!.ready).toBe(false);
+      expect(state!.token).toBeUndefined();
+      expect(state!.round).toBe(1);
+      await pass();
+      expect(state!.ready).toBe(true);
     });
 
     it('asks for the tap under the box, until a pass, a failure or a new round', async () => {

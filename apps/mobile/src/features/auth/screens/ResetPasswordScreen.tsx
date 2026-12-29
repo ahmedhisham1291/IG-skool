@@ -230,6 +230,7 @@ export function ResetPasswordScreen() {
       whatsappOn={useWhatsappSignIn()}
       onSendCode={(to) =>
         captcha.ready &&
+        !send.isPending &&
         send.mutate(
           { to, captchaToken: captcha.token },
           {

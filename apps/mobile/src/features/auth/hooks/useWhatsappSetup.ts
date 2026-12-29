@@ -16,7 +16,7 @@ export function useWhatsappSetup(captcha: Captcha) {
   const start = useStartWhatsapp();
   const cooldown = useCooldown();
   const send = (number: string, after?: () => void) => {
-    if (!captcha.ready) return;
+    if (!captcha.ready || start.isPending) return;
     start.mutate(
       { phone: number, captchaToken: captcha.token },
       {

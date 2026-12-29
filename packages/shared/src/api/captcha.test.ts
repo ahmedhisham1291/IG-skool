@@ -12,6 +12,7 @@ describe('captcha messages', () => {
       source: 'igs-captcha',
       type: 'interactive',
     });
+    expect(parseCaptchaMessage('{"source":"igs-captcha","type":"tapped"}')?.type).toBe('tapped');
   });
 
   it('ignores anything else', () => {
