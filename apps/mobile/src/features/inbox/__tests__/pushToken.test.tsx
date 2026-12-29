@@ -10,6 +10,7 @@ import { PushHost } from '../screens/PushHost';
 const TOKEN = 'one phone push token';
 const switches = { read: false, on: true };
 const mockCalls: string[] = [];
+const mockSystem = { asked: 0, listener: null as ((system: unknown) => void) | null };
 /** A session is kept on the phone until the sign-out ends it. */
 const mockSession = { live: true };
 
@@ -21,8 +22,16 @@ jest.mock('@/lib/featureSwitches', () => ({
 jest.mock('../api/device', () => ({
   pushDevice: {
     platform: 'ios',
-    getToken: async () => TOKEN,
-    onTokenChange: () => () => undefined,
+    // As on an iPhone: asking the system for its token tells the listener, each time.
+    getToken: async (system?: unknown) => {
+      if (!system) mockSystem.asked += 1;
+      if (!system && mockSystem.asked < 20) mockSystem.listener?.({ type: 'ios', data: 'x' });
+      return TOKEN;
+    },
+    onTokenChange: (listener: (system: unknown) => void) => {
+      mockSystem.listener = listener;
+      return () => (mockSystem.listener = null);
+    },
   },
 }));
 jest.mock('../api/inbox', () => ({
@@ -55,6 +64,7 @@ beforeEach(async () => {
   mockSession.live = true;
   await runBeforeSignOut();
   mockCalls.length = 0;
+  mockSystem.asked = 0;
   switches.read = false;
   switches.on = true;
 });
@@ -64,6 +74,15 @@ describe('the push token', () => {
     await render(<PushHost role="parent" />);
     await flush();
     expect(mockCalls).toEqual([]);
+  });
+
+  it('asks the system once and registers once, although asking calls the listener', async () => {
+    switches.read = true;
+    await render(<PushHost role="parent" />);
+    await waitFor(() => expect(mockCalls).toEqual([`register ${TOKEN}`]));
+    for (let i = 0; i < 5; i++) await flush();
+    expect(mockCalls).toEqual([`register ${TOKEN}`]);
+    expect(mockSystem.asked).toBe(1);
   });
 
   it('is released when the switch goes off, so the next person registers it again', async () => {
