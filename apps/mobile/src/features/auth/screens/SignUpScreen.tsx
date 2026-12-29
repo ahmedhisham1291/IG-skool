@@ -58,8 +58,10 @@ export function SignUpView(props: SignUpViewProps) {
   );
   const errors = form.formState.errors;
   const email = useWatch({ control: form.control, name: 'email' });
-  const submit = () => void form.handleSubmit(props.onSubmit)();
   const busy = props.submitting || props.providerBusy !== null;
+  const blocked = busy || props.captchaReady === false;
+  // The keyboard's Go key submits too, and it knows nothing of a disabled button.
+  const submit = () => void form.handleSubmit((values) => blocked || props.onSubmit(values))();
   return (
     <Screen
       testID="sign-up"
@@ -121,7 +123,7 @@ export function SignUpView(props: SignUpViewProps) {
           label={words.submit}
           onPress={submit}
           loading={props.submitting}
-          disabled={busy || props.captchaReady === false}
+          disabled={blocked}
         />
       </View>
       {props.showApple || props.showGoogle ? (

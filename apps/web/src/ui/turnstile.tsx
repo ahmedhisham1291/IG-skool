@@ -24,6 +24,7 @@ interface TurnstileApi {
       'error-callback': () => void;
       'timeout-callback': () => void;
       'before-interactive-callback': () => void;
+      'after-interactive-callback': () => void;
     },
   ): string;
   reset(id: string): void;
@@ -63,6 +64,8 @@ export interface TurnstileProps {
   onToken: (token: string | null) => void;
   /** Cloudflare is about to ask the person for a tap. */
   onInteractive?: () => void;
+  /** The tap is done: Cloudflare checks it now. */
+  onTapped?: () => void;
   /** Change it to get a fresh pass (each pass works once). */
   resetKey?: number;
   className?: string;
@@ -74,6 +77,7 @@ function Turnstile({
   action,
   onToken,
   onInteractive,
+  onTapped,
   resetKey = 0,
   className,
   label,
@@ -88,6 +92,10 @@ function Turnstile({
   React.useEffect(() => {
     onInteractiveRef.current = onInteractive;
   }, [onInteractive]);
+  const onTappedRef = React.useRef(onTapped);
+  React.useEffect(() => {
+    onTappedRef.current = onTapped;
+  }, [onTapped]);
 
   React.useEffect(() => {
     let cancelled = false;
@@ -105,6 +113,7 @@ function Turnstile({
           // The tap was asked for and did not come in Cloudflare's time.
           'timeout-callback': () => onTokenRef.current(null),
           'before-interactive-callback': () => onInteractiveRef.current?.(),
+          'after-interactive-callback': () => onTappedRef.current?.(),
         });
       })
       .catch(() => onTokenRef.current(null));

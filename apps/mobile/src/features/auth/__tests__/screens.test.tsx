@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { strings } from '@/strings';
 import { SignInView } from '../screens/SignInScreen';
 import { SignUpView } from '../screens/SignUpScreen';
@@ -166,6 +166,44 @@ describe('SignUpView', () => {
     await fireEvent.changeText(repeat, SAMPLE_PASSPHRASE);
     await fireEvent.press(screen.getByRole('button', { name: words.signUp.submit }));
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+  });
+});
+
+describe('the Go key of the keyboard', () => {
+  const flush = () => act(async () => new Promise((done) => setTimeout(done, 0)));
+  const slots = [
+    { captchaReady: false, submitting: false, sent: 0 },
+    { captchaReady: true, submitting: true, sent: 0 },
+    { captchaReady: true, submitting: false, sent: 1 },
+  ];
+
+  it.each(slots)('signs up only with an unused pass (%o)', async ({ sent, ...slot }) => {
+    const onSubmit = jest.fn();
+    await render(
+      <SignUpView
+        {...slot}
+        onSubmit={onSubmit}
+        onProvider={jest.fn()}
+        providerBusy={null}
+        error={null}
+        onSignIn={jest.fn()}
+        initial={{ email: SAMPLE_EMAIL, password: SAMPLE_PASSPHRASE, confirm: SAMPLE_PASSPHRASE }}
+      />,
+    );
+    await fireEvent(screen.getByLabelText(strings.password.repeat), 'submitEditing');
+    await flush();
+    expect(onSubmit).toHaveBeenCalledTimes(sent);
+  });
+
+  it.each(slots)('signs an adult in only with an unused pass (%o)', async ({ sent, ...slot }) => {
+    const props = signInProps();
+    await render(<SignInView {...props} {...slot} who="adult" />);
+    await fireEvent.changeText(screen.getByLabelText(words.signIn.email), SAMPLE_EMAIL);
+    const password = screen.getByLabelText(words.signIn.password);
+    await fireEvent.changeText(password, SAMPLE_PASSPHRASE);
+    await fireEvent(password, 'submitEditing');
+    await flush();
+    expect(props.onAdultSubmit).toHaveBeenCalledTimes(sent);
   });
 });
 

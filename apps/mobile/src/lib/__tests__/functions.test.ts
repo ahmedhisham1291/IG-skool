@@ -40,6 +40,16 @@ describe('callFunction', () => {
     });
   });
 
+  it('reads an answer of a fetch with a Response class of its own, as on a phone', async () => {
+    const body = { error: { code: 'captcha_failed', message: 'captcha_failed' } };
+    const response = { status: 400, headers: new Headers(), json: async () => body };
+    expect(response).not.toBeInstanceOf(Response);
+    mockInvoke.mockResolvedValue({ data: null, error: new FunctionsHttpError(response) });
+    await expect(callFunction('email-code', {}, { parse })).rejects.toMatchObject({
+      code: 'captcha_failed',
+    });
+  });
+
   it('reports a network failure as such', async () => {
     mockInvoke.mockResolvedValue({
       data: null,

@@ -77,7 +77,7 @@ function KidForm({
   const submit = (value = code) => {
     setTouched(true);
     const result = kidSignInSchema.safeParse({ code: value });
-    if (result.success && captchaReady) onSubmit(result.data.code);
+    if (result.success && captchaReady && !submitting) onSubmit(result.data.code);
   };
   return (
     <View style={styles.form}>
@@ -127,7 +127,9 @@ function AdultForm({
   const schema = useMemo(() => adultSignInSchema(whatsappOn), [whatsappOn]);
   const form = useZodForm(schema, { identifier: initial ?? '', password: '' }, validateOnMount);
   const errors = form.formState.errors;
-  const submit = () => void form.handleSubmit(onSubmit)();
+  const blocked = submitting || !captchaReady;
+  // The keyboard's Go key submits too, and it knows nothing of a disabled button.
+  const submit = () => void form.handleSubmit((values) => blocked || onSubmit(values))();
   return (
     <View style={styles.form}>
       <Controller
@@ -166,7 +168,7 @@ function AdultForm({
       />
       <Button label={words.forgot} variant="text" onPress={onForgot} />
       {captcha}
-      <Button label={words.submit} onPress={submit} loading={submitting} disabled={!captchaReady} />
+      <Button label={words.submit} onPress={submit} loading={submitting} disabled={blocked} />
     </View>
   );
 }

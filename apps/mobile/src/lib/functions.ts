@@ -20,8 +20,16 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
 }
 
+/**
+ * Read by its shape: Expo's fetch answers with a class of its own, which is no `instanceof` the
+ * global Response (React Native's), so that test took every refusal on a phone for `internal`.
+ */
+function isResponse(value: unknown): value is Response {
+  return isRecord(value) && typeof value.status === 'number' && typeof value.json === 'function';
+}
+
 async function failedAnswer(response: unknown): Promise<AppError> {
-  if (!(response instanceof Response)) return new AppError('internal', 'no response');
+  if (!isResponse(response)) return new AppError('internal', 'no response');
   const body: unknown = await response.json().catch(() => undefined);
   const retryAfter = response.headers.get('retry-after');
   return fromFailedAnswer({ status: response.status, body, retryAfter });

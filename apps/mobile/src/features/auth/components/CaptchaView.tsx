@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import { strings } from '@/strings';
-import { Text, space } from '@/ui';
+import { Button, Text, space } from '@/ui';
 import { addressForLog, allowNavigation, readCaptchaMessage } from '../model/captcha';
 import type { Captcha } from '../hooks/useCaptcha';
 import { CaptchaRetry } from './CaptchaRetry';
@@ -15,6 +15,7 @@ export function CaptchaView({ captcha }: { captcha: Captcha }) {
     if (!message) return;
     if (message.type === 'token') captcha.setToken(message.token);
     else if (message.type === 'interactive') captcha.asksForTap();
+    else if (message.type === 'tapped') captcha.tapped();
     else captcha.fail('captcha_failed');
   };
   const mayOpen = (url: string, isTopFrame: boolean) => {
@@ -53,6 +54,9 @@ export function CaptchaView({ captcha }: { captcha: Captcha }) {
           {captcha.needsTap ? strings.auth.captcha.tap : strings.auth.captcha.wait}
         </Text>
       )}
+      {captcha.slow ? (
+        <Button label={strings.auth.captcha.retry} variant="text" onPress={captcha.renew} />
+      ) : null}
     </View>
   );
 }

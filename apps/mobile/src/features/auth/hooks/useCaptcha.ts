@@ -2,7 +2,9 @@
 // is always true and `token` stays undefined, so every request goes without one.
 // A widget that does not load is loaded again by itself a few times, then `failure` offers Retry.
 // One that loads and never answers offers it after PASS_TIMEOUT_MS, or after TAP_TIMEOUT_MS once
-// Cloudflare has asked the person for a tap: no endless spinner.
+// Cloudflare has asked the person for a tap: no endless spinner. While that long time runs, the
+// widget may hang after the tap, so `slow` offers a fresh one beside it after PASS_TIMEOUT_MS.
+// A pass that was not used in PASS_LIFE_MS is thrown away for a new one.
 import { AppError, type ErrorCode, type ShownError } from '@ig-skool/shared';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { env } from '@/lib/env';
@@ -26,8 +28,12 @@ export interface Captcha {
   fail: (code: ErrorCode) => void;
   /** Cloudflare asks the person for a tap: this round gets the time a person needs. */
   asksForTap: () => void;
+  /** The tap is done: the short time limit counts again, from now. */
+  tapped: () => void;
   /** That tap has not come yet, so the caption asks for it. */
   needsTap: boolean;
+  /** The tap was asked for a while ago and no pass came: a fresh widget is offered beside it. */
+  slow: boolean;
   /** It kept failing or never answered: nothing is loading, and Retry is offered with this. */
   failure: ShownError | null;
   /** A frame inside the page was refused; `address` is a scheme and host only. */
@@ -50,6 +56,12 @@ export const PASS_TIMEOUT_MS = 25_000;
  */
 export const TAP_TIMEOUT_MS = 300_000;
 
+/**
+ * Cloudflare takes a pass for 5 minutes. The page says when one expires, but not while the phone
+ * holds it still in the background, so the app keeps its own, shorter count.
+ */
+export const PASS_LIFE_MS = 270_000;
+
 function shownFailure(code: ErrorCode, blockedAddress: string | null): ShownError {
   const words = strings.auth.captcha;
   const message = code === 'network' || code === 'unavailable' ? words.failed : words.stuck;
@@ -66,6 +78,7 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
   const [token, setTokenState] = useState<string | null>(null);
   const [round, setRound] = useState(0);
   const [tapRound, setTapRound] = useState<number | null>(null);
+  const [slowRound, setSlowRound] = useState<number | null>(null);
   const [waiting, setWaiting] = useState(false);
   const [failure, setFailure] = useState<ShownError | null>(null);
   const blockedAddress = useRef<string | null>(null);
@@ -121,6 +134,7 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
     [giveUp],
   );
   const asksForTap = useCallback(() => setTapRound(round), [round]);
+  const tapped = useCallback(() => setTapRound(null), []);
   const blocked = useCallback((address: string) => {
     blockedAddress.current = address;
     logger.error('captcha.frame_blocked', { where: address });
@@ -134,6 +148,16 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
     const timer = setTimeout(() => giveUp('captcha_unavailable'), limit);
     return () => clearTimeout(timer);
   }, [isWaitingForPass, round, limit, giveUp]);
+  useEffect(() => {
+    if (!needsTap) return;
+    const timer = setTimeout(() => setSlowRound(round), PASS_TIMEOUT_MS);
+    return () => clearTimeout(timer);
+  }, [needsTap, round]);
+  useEffect(() => {
+    if (token === null) return;
+    const timer = setTimeout(renew, PASS_LIFE_MS);
+    return () => clearTimeout(timer);
+  }, [token, renew]);
   const ready = !stable || token !== null;
   const withPass = (run: (token: string | undefined) => void) => {
     if (ready) return run(stable && token ? token : undefined);
@@ -150,7 +174,9 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
     renew,
     fail,
     asksForTap,
+    tapped,
     needsTap,
+    slow: needsTap && slowRound === round,
     failure,
     blocked,
     withPass,

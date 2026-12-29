@@ -19,3 +19,5 @@ overrides:
   'eas-cli>tar': ^8.0.0
   # GHSA-37g9-w4hg-h9qr, fixed in 8.23.0; eas-cli pins 8.21.1.
   'eas-cli>ws': ^8.23.0
+  # GHSA-9qhm-wq3j-j774 and GHSA-q5xr-2c22-5qfr, fixed in 1.5.0; eas-cli pins 1.4.3. Reviewed 2026-12-29.
+  'eas-cli>node-forge': ~1.5.0
