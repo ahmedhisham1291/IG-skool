@@ -19,6 +19,8 @@ export { LearnScreen } from './screens/LearnScreen';
 export { LessonScreen } from './screens/LessonScreen';
 /** Sends video progress the server has not confirmed yet (docs/adr/0071); kid area only. */
 export { ProgressOutboxHost } from './screens/ProgressOutboxHost';
+/** Asks for a kid's lesson list while the app opens (docs/adr/0153); at the root. */
+export { OutlineAheadHost } from './screens/OutlineAheadHost';
 export { SectionScreen } from './screens/SectionScreen';
 export { learnGallery } from './screens/gallery';
 /** Mock outline and lesson for other features' gallery entries and tests. */

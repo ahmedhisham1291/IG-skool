@@ -64,7 +64,8 @@ export function useSessionGate(): GateResult {
   const kidSession = useQuery({
     queryKey: authKeys.kidSession(userId),
     queryFn: isRegisteredKidSession,
-    enabled: signedIn && kid,
+    // A kid's session is checked beside the profile, not after it (docs/adr/0153).
+    enabled: signedIn && (role === undefined ? session?.kid === true : kid),
     staleTime: 30_000,
     refetchInterval: KID_CHECK_MS,
   });

@@ -3933,6 +3933,7 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      kid_outline: { Args: { p_kid: string }; Returns: Json };
       kid_section_progress: {
         Args: { p_kid: string; p_subject?: string };
         Returns: {

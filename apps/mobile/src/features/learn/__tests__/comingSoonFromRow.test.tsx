@@ -74,13 +74,32 @@ function mockBuilder(table: string, columns: string, options: unknown) {
   return builder;
 }
 
+/** What kid_outline answers in this world (docs/adr/0153). */
+function mockOutline() {
+  const lessons = mockTables.lessons ?? [];
+  return {
+    subjects: mockTables[PROGRESS_RPC.kidSubjects],
+    sections: mockTables[PROGRESS_RPC.kidSections],
+    lessons: mockTables[PROGRESS_RPC.kidLessons],
+    placements: [],
+    unit_tests: [],
+    labs: lessons.filter((l) => l.lab_slug !== null).map(({ id, lab_slug }) => ({ id, lab_slug })),
+    covers: [],
+    free_lessons: [],
+    free_period: true,
+  };
+}
+
 jest.mock('@/lib/db', () => ({
   ...jest.requireActual('@/lib/db'),
   db: () => ({
     from: (table: string) => ({
       select: (columns: string, options?: unknown) => mockBuilder(table, columns, options),
     }),
-    rpc: (name: string, _args: unknown, options?: unknown) => mockBuilder(name, '*', options),
+    rpc: (name: string) => {
+      mockRequests.push({ table: name, columns: '*' });
+      return Promise.resolve({ data: mockOutline(), error: null });
+    },
   }),
 }));
 

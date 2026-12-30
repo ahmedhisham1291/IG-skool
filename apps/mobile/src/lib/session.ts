@@ -5,6 +5,11 @@ import { create } from 'zustand';
 
 export interface SessionInfo {
   userId: string;
+  /**
+   * The session says it is a kid's (the internal address every kid account has), so what a kid
+   * needs can be asked for before the profile answers. Never proof: the profile and the server decide.
+   */
+  kid?: true;
 }
 
 interface SessionState {

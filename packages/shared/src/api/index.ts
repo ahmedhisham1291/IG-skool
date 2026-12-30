@@ -1,6 +1,7 @@
 export * from './accounts.ts';
 export * from './attempts.ts';
 export * from './coverage.ts';
+export * from './kid-outline.ts';
 export * from './progress.ts';
 export * from './placements.ts';
 export * from './class-grid.ts';

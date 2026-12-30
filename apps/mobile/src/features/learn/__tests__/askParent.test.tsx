@@ -5,39 +5,26 @@ import { AppError } from '@ig-skool/shared';
 import { render, screen } from '@testing-library/react-native';
 import { callFunction } from '@/lib/functions';
 import { strings } from '@/strings';
-import { fetchLessonsOpen, fetchOutline } from '../api/outline';
+import { fetchOutline, lessonsOpen } from '../api/outline';
 import { sampleOutline } from '../model/samples';
 import { LearnView } from '../screens/LearnScreen';
 
 let mockFreePeriod: unknown = true;
 
-/** An empty counted list that takes `.not()`, `.order()` and `.range()`, as the outline pages it. */
-function mockEmptyList(): object {
-  const answer = { data: [], error: null, count: 0 };
-  const list: object = Object.assign(Promise.resolve(answer), {
-    not: () => list,
-    order: () => list,
-    range: () => list,
-  });
-  return list;
-}
-
+const EMPTY = {
+  subjects: [],
+  sections: [],
+  lessons: [],
+  placements: [],
+  unit_tests: [],
+  labs: [],
+  covers: [],
+  free_lessons: [],
+};
+const mockAnswer = () => ({ ...EMPTY, free_period: mockFreePeriod });
 jest.mock('@/lib/db', () => ({
   ...jest.requireActual('@/lib/db'),
-  db: () => ({
-    from: () => ({
-      // The lesson labs and recap covers are read whole (a thenable); app_settings by key.
-      select: () =>
-        Object.assign(mockEmptyList(), {
-          // `is_free = true` is a list, app_settings by key one row.
-          eq: () => ({
-            order: () => mockEmptyList(),
-            maybeSingle: () => Promise.resolve({ data: { value: mockFreePeriod }, error: null }),
-          }),
-        }),
-    }),
-    rpc: () => mockEmptyList(),
-  }),
+  db: () => ({ rpc: () => Promise.resolve({ data: mockAnswer(), error: null }) }),
 }));
 
 jest.mock('@/lib/functions', () => ({
@@ -55,7 +42,7 @@ beforeEach(() => {
 
 describe('lessons open for a kid', () => {
   it('while the free period is on, lessons are open and billing-state is not asked', async () => {
-    await expect(fetchLessonsOpen()).resolves.toBe(true);
+    await expect(lessonsOpen(mockFreePeriod)).resolves.toBe(true);
     expect(billing).not.toHaveBeenCalled();
   });
 
@@ -64,11 +51,11 @@ describe('lessons open for a kid', () => {
     billing.mockImplementation((_n, _b, { parse }) =>
       Promise.resolve(parse({ role: 'kid', access: 'ask_parent', ends_at: null })),
     );
-    await expect(fetchLessonsOpen()).resolves.toBe(false);
+    await expect(lessonsOpen(mockFreePeriod)).resolves.toBe(false);
     billing.mockImplementation((_n, _b, { parse }) =>
       Promise.resolve(parse({ role: 'kid', access: 'open', ends_at: '2026-12-22T10:00:00Z' })),
     );
-    await expect(fetchLessonsOpen()).resolves.toBe(true);
+    await expect(lessonsOpen(mockFreePeriod)).resolves.toBe(true);
     expect(billing).toHaveBeenCalledWith('billing-state', {}, expect.anything());
   });
 });

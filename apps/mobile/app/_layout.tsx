@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider } from '@/features/auth';
+import { OutlineAheadHost } from '@/features/learn';
 import { useDeviceIntegrityWarning } from '@/lib/deviceIntegrity';
 import { logger } from '@/lib/logger';
 import { startMonitoring } from '@/lib/monitoring';
@@ -28,6 +29,7 @@ function RootLayout() {
     <SafeAreaProvider>
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
+          <OutlineAheadHost />
           <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />
           <ToastHost />
           <ObserveInteractiveMarker />
