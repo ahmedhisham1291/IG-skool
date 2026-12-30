@@ -64,7 +64,9 @@ if (views.length === 0) {
     const [, t, k, taps] = /^(\d+):(\d+):?(.*)$/s.exec(view);
     const page = await open(980);
     await page.locator('.tab').nth(Number(t)).click();
-    await page.locator('#pick .btn').nth(Number(k)).click();
+    // A step that is one long task has no task buttons.
+    const task = page.locator('#pick .btn').nth(Number(k));
+    if (await task.count()) await task.click();
     for (const tap of taps.split(';').filter(Boolean)) {
       const [, button, times] = /^(.*?)(?:\*(\d+))?$/.exec(tap);
       for (let i = 0; i < Number(times ?? 1); i += 1)

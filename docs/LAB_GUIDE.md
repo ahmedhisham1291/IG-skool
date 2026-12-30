@@ -1,8 +1,8 @@
 # How to make a lesson lab
 
 The whole method, so that any agent makes the same lab with the same quality. The owner approved this style on
-30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Learner 8 chapters 1, 12, 13, 15 and 16 were made with
-it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
+30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Learner 8 chapters 1, 12, 13, 15 and 16 and of
+Learner 9 chapters 7 and 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
 wins, and you correct this page in the same pull request.
 
 What the owner asked for, in short: like the recap labs, elegant and clear, no stories. Real questions of the kind the
@@ -126,6 +126,7 @@ write a space: `24 000`.
 | `with chances`, `Chances` | tables and trees; `barStep`, `gridStep`, `treeStep`, `trialStep` |
 | `with circles`, `Circles` | circles, parts of circles and compound shapes (`draw`: a white piece is a hole); `sliceStep`, `growStep`, `edgeStep`, `signStep`, `tryStep` |
 | `with units`, `Units` | a ladder of units, T to n; `ladderStep` |
+| `with charts pairs`, `Pairs` | frequency polygons (`poly`), scatter graphs with a line (`dots`), back-to-back stem-and-leaf (`back`); `pointStep`, `fitStep`, `backStep`, `placeStep`. It builds on `charts`, so write both names |
 
 The comment above each step in `tooling/labs/kit/<part>.js` says what its data is. **A chapter with its own kind of drawing gets a
 new part**, not code copied into its labs: `kit/<name>.js` and `.css`, the name in `EXTRAS` of `kit.mjs` and in `NAMES` of
@@ -185,6 +186,28 @@ view**: the tests passed while all of these were wrong.
 - An English sentence that nobody would say; read all of them once more, slowly
 - The answer already on the screen, in the drawing or in the question before
 
+### What went wrong before
+
+Each line is a mistake that reached a finished lab or a phone. Read them before you write, and again before you release.
+
+- **One order only.** The kid typed 8, 6 and 10, and the lab wanted 8, 10 and 6. Rule: section 4, "Order of the answers"
+- **A right answer that cannot be typed.** The number pad takes 8 signs: 1 000 000 000 does not fit. `checkLab` refuses it, in answers and in mistakes
+- **The lab says "done" too early.** A line of best fit was accepted with 8 points above and 2 below, while the text beside it said "as many above as below".
+  What the lab accepts must agree with what it teaches. Test every place where the step can end
+- **A task without an action.** "Halfway between 3 and 3.2 is not 3.2" is a remark. Write what to do: "Where does the point of the dark bar stand?", and mark
+  the thing it speaks about in the drawing
+- **A question that leans on another one** or on a story: "Tea fell on one leaf". Say what is known and what to find
+- **A unit that needs a second sum**, such as a price axis in tens of dollars, when the question is about something else
+- **Signs in a drawing.** `*r*` and `^{2}` work in texts, not in a drawing: there write `r`
+- **Equal on both sides, said twice**: "6π + 12 = 6π + 12 cm"
+- **"1 tens"**: read each message with 0, 1 and 2 in it
+
+Kept on one line by the kit: a number and its unit, 1 000 000, a ratio, 120 ≤ m < 130, (5, 13). Add a new kind in `text()` of `plain.js` and in `shown()`
+of `plain-lab.ts`, together.
+
+**When the owner reports a mistake in one lab**: look for the same mistake in every lab, the recap labs and the quizzes; fix them all in one pull request; make a
+check that refuses it from now on (`plain-check.mjs`); write it in this list the same day; tell the owner what else had it.
+
 ## 8. Quality bar
 
 Say yes to each before the pull request. This is what makes two labs by two agents the same.
@@ -196,6 +219,7 @@ Say yes to each before the pull request. This is what makes two labs by two agen
 - [ ] No number, name, sentence or drawing from the book
 - [ ] Every answer proved or worked out again; one changed number made the test fail
 - [ ] Played by touch at both sizes; every view looked at
+- [ ] Boxes without names pass in any order; the end of each step agrees with its text; the list above read once more
 - [ ] The lesson's README has its Lab line: title, steps, "Our own numbers and words"
 
 ## 9. Release

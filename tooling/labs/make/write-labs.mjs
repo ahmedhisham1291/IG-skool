@@ -6,6 +6,7 @@
 //   var DATA = Kit.data({ title: ..., intro: ..., practice: [...], ... });
 //   run([ steps ]);                or   run([ steps ], PICTURES);
 // The last word names the kit part (charts, shapes, ratios, chances); without it the lab has none.
+// Two parts, the second built on the first: "charts pairs".
 // It replaces the lab.src.html that is there: after the first run, change that file, not the draft.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -22,8 +23,10 @@ const NAMES = {
   chances: 'Chances',
   circles: 'Circles',
   units: 'Units',
+  pairs: 'Pairs',
 };
-if (part && !NAMES[part])
+const last = part?.split(' ').at(-1);
+if (part && !part.split(' ').every((name) => NAMES[name]))
   throw new Error(`no kit part ${part}: add it here and to EXTRAS in kit.mjs`);
 
 const page = (title, script) => `<!doctype html>
@@ -68,7 +71,7 @@ for (const block of readFileSync(draft, 'utf8')
   if (at < 0 || end < at) throw new Error(`${slug}: the block must end with run([ steps ]);`);
   const steps = body.slice(at + 6, end);
   const own = /^,\s*([\s\S]*)\);?$/.exec(body.slice(end + 2))?.[1];
-  const pictures = own ?? (part ? `${NAMES[part]}.pictures` : '{}');
+  const pictures = own ?? (part ? `${NAMES[last]}.pictures` : '{}');
   const folder = resolve(chapter, slug);
   const { title } = JSON.parse(readFileSync(join(folder, 'pack.json'), 'utf8')).lesson;
   writeFileSync(

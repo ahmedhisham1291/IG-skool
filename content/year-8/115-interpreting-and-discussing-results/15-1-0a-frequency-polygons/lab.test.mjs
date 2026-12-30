@@ -1,76 +1,43 @@
-// The lab "Frequency polygons" (one topic: midpoints, plotting, reading and comparing frequency polygons).
-//   node --test content/year-8/115-interpreting-and-discussing-results/15-1-0a-frequency-polygons/lab.test.mjs
-// Fails when the lab breaks a lab rule or when any answer the lab accepts is wrong.
+// The lab "Frequency polygons": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import { checkLab, numbers, sum } from '../../../../tooling/labs/plain-check.mjs';
 
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
+/** The rows of a table without its head: [[from, to], numbers]. */
+const rows = (q) => q.pic[1].slice(1).map((r) => [numbers(r[0]), r.slice(1)]);
 
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-});
+const hand = {
+  'work 1': (q) => rows(q).map(([[a, b]]) => (a + b) / 2),
+  'work 2': (q) => [sum(rows(q)[1][0]) / 2, rows(q)[1][1][0]],
+  'work 3': (q) => [sum(rows(q).map((r) => r[1][0]))],
+  'practice 1': (q) => [q.pic[1].v[q.pic[1].edges.indexOf(20)]],
+  'practice 2': (q) => {
+    const all = rows(q);
+    const under = all.filter(([[, b]]) => b <= 14);
+    return [(100 * sum(under.map((r) => r[1][0]))) / sum(all.map((r) => r[1][0]))];
+  },
+  'practice 4': (q) => [numbers(q.eq).filter((t) => t > 10 && t <= 20).length],
+  'practice 6': (q) => q.pic[1].v.map(sum),
+  'practice 8': (q) => [rows(q)[2][1][0] + rows(q)[3][1][0], (120 + 140) / 2],
+  'practice 10': [3.7 - 0.1, 3.7 + 0.1].map((v) => Number(v.toFixed(1))),
+  // The choices in words, read and decided one by one.
+  'practice 3': 'No, 11 is only the middle of the class',
+  'practice 5': 'Tuesday',
+  'practice 7': 'Compare 25% with 37.5%',
+  'practice 9': 'No, you need the list of all the masses',
+};
 
-const total = (f) => f.reduce((a, b) => a + b, 0);
-const count = (f, lo, hi) =>
-  total(f.filter((_, i) => data.classes[i][0] >= lo && data.classes[i][1] <= hi));
-
-test('the classes touch, and their midpoints are 5, 15, 25 and 35', () => {
-  assert.deepEqual(
-    data.classes.map(([a, b]) => (a + b) / 2),
-    [5, 15, 25, 35],
-  );
-  data.classes.slice(1).forEach(([a], i) => assert.equal(a, data.classes[i][1]));
-});
-
-test('both classes have 30 students, and every frequency fits the grid', () => {
-  assert.equal(total(data.m), 30);
-  assert.equal(total(data.n), 30);
-  assert.equal(data.students, 30);
-  assert.ok(Math.max(...data.m, ...data.n) <= data.max);
-});
-
-test('the readings: 12 students from 30 minutes, 2 + 6 = 8 under 20 minutes', () => {
-  assert.deepEqual(
-    data.reads.map((r) => count(data.n, r.lo, r.hi)),
-    [12, 8],
-  );
-  for (const r of data.reads) {
-    assert.equal(r.ans, count(data.n, r.lo, r.hi));
-    assert.equal(r.options.filter((o) => o === r.ans).length, 1);
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  for (const t of data.points) {
+    assert.equal(t.chart.v.length, t.chart.edges.length - 1);
+    assert.ok(t.chart.v.every((v) => v <= t.chart.max));
   }
-});
-
-test('9N peaks further to the right, and its estimated mean is longer', () => {
-  assert.equal(data.m.indexOf(Math.max(...data.m)), data.peaks.m);
-  assert.equal(data.n.indexOf(Math.max(...data.n)), data.peaks.n);
-  assert.ok(data.peaks.n > data.peaks.m);
-  const mean = (f) => total(f.map((x, i) => (x * total(data.classes[i])) / 2)) / total(f);
-  assert.ok(mean(data.n) > mean(data.m));
-});
-
-test('the claims: true, false, cannot tell, true', () => {
-  const truth = (c) => {
-    if (c.op === 'single') return 'tell';
-    const n = count(data[c.set], c.lo, c.hi);
-    return String(c.op === 'is' ? n === c.v : n > c.v);
-  };
-  assert.deepEqual(data.claims.map(truth), ['true', 'false', 'tell', 'true']);
-  assert.deepEqual(
-    data.claims.map((c) => c.ans),
-    data.claims.map(truth),
-  );
-  assert.equal(data.claims[3].v, data.students / 2); // "more than half"
-});
-
-test('the lab reports progress over its seven tasks', () => {
-  assert.match(
-    html,
-    /var TASKS = \['mid', 'plot', 'read1', 'read2', 'peaks', 'compare', 'claims'\];/,
-  );
-  assert.match(html, /Kit\.progress\(doneCount\(\), TOTAL\)/);
+  const top = (v) => v.indexOf(Math.max(...v));
+  const [tuesday, saturday] = data.practice[4].pic[1].v;
+  assert.ok(top(tuesday) > top(saturday));
+  assert.equal(sum(tuesday), sum(saturday), 'a fair comparison');
+  assert.equal((100 * 10) / 40, 25);
+  assert.equal((100 * 30) / 80, 37.5);
 });

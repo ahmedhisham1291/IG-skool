@@ -7,693 +7,318 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
     />
-    <title>Back-to-back stem-and-leaf lab</title>
+    <title>Back-to-back stem-and-leaf diagrams lab</title>
     <!-- lab-kit: css -->
   </head>
   <body>
     <header>
       <div class="bar">
-        <div class="brand">Back-to-back stem-and-leaf<small>Learner 9, Chapter 15</small></div>
-        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+        <div class="brand">
+          Back-to-back stem-and-leaf diagrams<small>Learner 9, Chapter 15</small>
+        </div>
+        <button type="button" class="btn" id="reset">Reset</button>
       </div>
     </header>
-    <main>
-      <h1>Two sets, one stem</h1>
-      <p class="intro">
-        A back-to-back stem-and-leaf diagram shows two sets of data on one stem. The leaves of the
-        left set go backwards, with the smallest nearest the stem.
-      </p>
-      <div class="tabs" role="tablist" aria-label="Lab steps">
-        <button class="tab" role="tab" data-tab="build" aria-selected="true">
-          <span class="n">Step 1</span>Build
-        </button>
-        <button class="tab" role="tab" data-tab="key" aria-selected="false">
-          <span class="n">Step 2</span>Key
-        </button>
-        <button class="tab" role="tab" data-tab="mode" aria-selected="false">
-          <span class="n">Step 3</span>Mode
-        </button>
-        <button class="tab" role="tab" data-tab="median" aria-selected="false">
-          <span class="n">Step 4</span>Median
-        </button>
-        <button class="tab" role="tab" data-tab="range" aria-selected="false">
-          <span class="n">Step 5</span>Range
-        </button>
-        <button class="tab" role="tab" data-tab="comp" aria-selected="false">
-          <span class="n">Step 6</span>Compare
-        </button>
-      </div>
-      <div class="layout">
-        <section class="card stage" aria-label="Drawing">
-          <p class="eqline" id="eq" aria-live="polite"></p>
-          <div class="say" id="say" aria-live="polite"></div>
-          <svg
-            class="scene"
-            id="scene"
-            viewBox="0 0 360 300"
-            role="group"
-            aria-label="A back-to-back stem-and-leaf diagram"
-          ></svg>
-          <p class="hintline" id="hintline"></p>
-          <div class="act" id="act"></div>
-          <p class="feedback" id="feedback" aria-live="polite"></p>
-          <div class="actions">
-            <button type="button" class="btn" id="hint">Hint</button>
-            <button type="button" class="btn" id="again">Start this one again</button>
-          </div>
-        </section>
-        <section class="card" aria-label="Controls">
-          <div data-panel="build">
-            <h2>Two chess clubs</h2>
-            <p>
-              Nine players from each club solved the same puzzle. The times are in minutes. The Nile
-              Club is already on the right.
-            </p>
-          </div>
-          <div data-panel="key" hidden>
-            <h2>Two keys</h2>
-            <p>Each side has its own key, because the left side reads the other way.</p>
-          </div>
-          <div data-panel="mode" hidden>
-            <h2>The mode</h2>
-            <p>The most common value on each side: look for a leaf that repeats in one row.</p>
-          </div>
-          <div data-panel="median" hidden>
-            <h2>The median</h2>
-            <p>
-              Nine values: the middle one is the 5th. Count from the smallest, from the stem
-              outwards.
-            </p>
-          </div>
-          <div data-panel="range" hidden>
-            <h2>The range</h2>
-            <p>Largest minus smallest, one side at a time.</p>
-          </div>
-          <div data-panel="comp" hidden>
-            <h2>Compare the clubs</h2>
-            <p>
-              Use the medians to say who was faster. Use the ranges to say who was more consistent.
-            </p>
-          </div>
-          <p class="goal" id="goal"></p>
-          <p class="count" id="count"></p>
-          <div class="work" id="work" aria-label="Working"></div>
-        </section>
-      </div>
-      <section class="card ref" aria-label="Words and rules">
-        <h2>Words and rules</h2>
-        <ul>
-          <li>
-            <b>Left side</b><span class="f">Leaves go backwards, smallest nearest the stem</span>
-          </li>
-          <li><b>Keys</b><span class="f">One for each side</span></li>
-          <li>
-            <b>Median</b><span class="f">The middle value: count from the stem outwards</span>
-          </li>
-          <li><b>Range</b><span class="f">Largest minus smallest</span></li>
-          <li><b>More consistent</b><span class="f">The set with the smaller range</span></li>
-          <li><b>Watch out</b><span class="f">For times, a higher average means slower</span></li>
-        </ul>
-      </section>
-    </main>
+    <main id="lab"></main>
     <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with charts pairs -->
     <script>
       (function () {
         'use strict';
-        var $ = Kit.$;
-        var say = Kit.say;
-        var feedback = Kit.feedback;
-        var button = Kit.button;
-        var svg = $('scene');
-        var S = { tab: '', done: {}, cur: {} };
-
-        /* ---- Drawing helpers: numbers and escaped text are all that goes into markup ---- */
-        var INK = '#0f2542';
-        var MUTED = '#51607a';
-        var LINE = '#dce2ea';
-        var SKY = '#1c6fb7';
-        var BRASS = '#8a6a24';
-        var GREEN = '#0e7a5b';
-        function txt(x, y, s, o) {
-          o = o || {};
-          return (
-            '<text x="' +
-            x +
-            '" y="' +
-            y +
-            '" text-anchor="' +
-            (o.at || 'middle') +
-            '" font-family="' +
-            (o.font || 'Inter') +
-            '" font-size="' +
-            (o.size || 12) +
-            '" fill="' +
-            (o.fill || INK) +
-            '">' +
-            Kit.esc(s) +
-            '</text>'
-          );
-        }
-        function line(d, colour, width, dash) {
-          return (
-            '<path d="' +
-            d +
-            '" fill="none" stroke="' +
-            colour +
-            '" stroke-width="' +
-            (width || 1) +
-            '" stroke-linejoin="round" stroke-linecap="round"' +
-            (dash ? ' stroke-dasharray="' + dash + '"' : '') +
-            '/>'
-          );
-        }
-        function paint(h) {
-          svg.innerHTML = '<rect width="360" height="100%" fill="#ffffff"/>' + h;
-        }
-
-        /* ---- The answers under the drawing ---- */
-        function chips(label, options, fn, text) {
-          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
-          options.forEach(function (o, i) {
-            box.appendChild(button(text ? text(o, i) : String(o), '', fn.bind(null, o)));
-          });
-          return box;
-        }
-        function ask(question, options, fn, text) {
-          var act = $('act');
-          act.textContent = '';
-          if (question) act.appendChild(Kit.make('p', {}, [question]));
-          if (options) act.appendChild(chips('Answers', options, fn, text));
-        }
-        function title(t, done) {
-          Kit.show($('eq'), done ? { cls: 'rel-ok', t: t } : t);
-        }
-        function rows(lines, check) {
-          Kit.work(
-            lines.map(function (l) {
-              return { row: l };
-            }),
-            check || '',
-          );
-        }
-
         var DATA = Kit.data({
-          stems: [1, 2, 3, 4],
-          left: {
-            name: 'Delta Club',
-            values: [28, 35, 19, 40, 24, 17, 35, 21, 31],
-            mode: 35,
-            median: 28,
-            range: 23,
-          },
-          right: {
-            name: 'Nile Club',
-            values: [12, 16, 16, 21, 23, 27, 32, 39, 45],
-            mode: 16,
-            median: 23,
-            range: 33,
-          },
-          key: { stem: 2, leaf: 4, ans: 24, options: [42, 2.4, 24, 4] },
-          faster: 'right',
-          steadier: 'left',
-        });
-
-        /* ---- The maths: order, mode, median and range are computed from the values ---- */
-        function sorted(v) {
-          return v.slice().sort(function (a, b) {
-            return a - b;
-          });
-        }
-        function mode(v) {
-          var count = function (x) {
-            return v.filter(function (y) {
-              return y === x;
-            }).length;
-          };
-          return sorted(v).reduce(function (best, x) {
-            return count(x) > count(best) ? x : best;
-          });
-        }
-        function median(v) {
-          return sorted(v)[(v.length - 1) / 2];
-        }
-        function range(v) {
-          return Math.max.apply(null, v) - Math.min.apply(null, v);
-        }
-        var SIDES = ['left', 'right'];
-        var V = { left: sorted(DATA.left.values), right: sorted(DATA.right.values) };
-        var K = DATA.key;
-        var ok = SIDES.map(function (s) {
-          var d = DATA[s];
-          return (
-            mode(d.values) === d.mode &&
-            median(d.values) === d.median &&
-            range(d.values) === d.range
-          );
-        }).concat([
-          K.stem * 10 + K.leaf === K.ans &&
-            V.left.indexOf(K.ans) >= 0 &&
-            K.options.indexOf(K.ans) >= 0,
-          (DATA.left.median < DATA.right.median ? 'left' : 'right') === DATA.faster,
-          (DATA.left.range < DATA.right.range ? 'left' : 'right') === DATA.steadier,
-        ]);
-        if (!Kit.check('Back-to-back stem-and-leaf lab', ok)) return;
-        var TASKS = ['build', 'key', 'mode', 'median', 'range', 'faster', 'steadier'];
-
-        /* ---- The diagram: marks and pieces are keyed by side and position in order ---- */
-        var ROW = 49;
-        var GAP = 49;
-        var TOP = 58;
-        function spot(side, i) {
-          var stem = Math.floor(V[side][i] / 10);
-          var first = V[side].findIndex(function (x) {
-            return Math.floor(x / 10) === stem;
-          });
-          var out = 32 + (i - first) * GAP + (GAP - 10) / 2;
-          return {
-            x: side === 'left' ? 180 - out : 180 + out,
-            y: TOP + DATA.stems.indexOf(stem) * ROW + ROW / 2,
-          };
-        }
-        var LOOK = { good: ['#e3f6ef', GREEN], sel: ['#f6eedc', BRASS] };
-        function diagram(o) {
-          var bottom = TOP + ROW * DATA.stems.length;
-          var h = txt(180, 20, 'Puzzle times (minutes)', { font: 'Jost', size: 15 });
-          h += txt(88, 46, DATA.left.name, { font: 'Jost', size: 15, fill: SKY });
-          h += txt(272, 46, DATA.right.name, { font: 'Jost', size: 15, fill: BRASS });
-          DATA.stems.forEach(function (st, r) {
-            if (r) h += line('M8 ' + (TOP + ROW * r) + ' H352', LINE);
-            h += txt(180, TOP + ROW * r + ROW / 2 + 7, st, { font: 'Jost', size: 22 });
-          });
-          h += line('M160 ' + TOP + ' V' + bottom + ' M200 ' + TOP + ' V' + bottom, INK, 1.5);
-          var top = '';
-          SIDES.forEach(function (side) {
-            var shown = side === 'left' && o.count !== undefined ? o.count : V[side].length;
-            V[side].slice(0, shown).forEach(function (x, i) {
-              var at = spot(side, i);
-              var look = LOOK[(o.marks || {})[side + i]];
-              if (look)
-                h +=
-                  '<circle cx="' +
-                  at.x +
-                  '" cy="' +
-                  at.y +
-                  '" r="17" fill="' +
-                  look[0] +
-                  '" stroke="' +
-                  look[1] +
-                  '" stroke-width="1.5"/>';
-              h += txt(at.x, at.y + 7, x % 10, { font: 'Jost', size: 22 });
-              if (o.pick === side)
-                top +=
-                  '<g' +
-                  Kit.piece(
-                    'leaf',
-                    side + i,
-                    DATA[side].name +
-                      ', leaf ' +
-                      (x % 10) +
-                      ' on stem ' +
-                      Math.floor(x / 10) +
-                      '. Tap to choose it.',
-                  ) +
-                  '><rect class="ring" x="' +
-                  (at.x - GAP / 2) +
-                  '" y="' +
-                  (at.y - ROW / 2) +
-                  '" width="' +
-                  GAP +
-                  '" height="' +
-                  ROW +
-                  '" rx="12" fill="transparent"/></g>';
-            });
-          });
-          h += txt(8, bottom + 22, DATA.left.name + ': 7 | 1 means 17', {
-            at: 'start',
-            fill: MUTED,
-          });
-          h += txt(352, bottom + 22, DATA.right.name + ': 1 | 2 means 12', {
-            at: 'end',
-            fill: MUTED,
-          });
-          paint(h + top);
-        }
-        function name(side) {
-          return DATA[side].name;
-        }
-
-        /* ---- Step 1: build the left side ---- */
-        function drawBuild(st) {
-          var n = V.left.length;
-          var end = st.n === n;
-          diagram({ count: st.n });
-          title(end ? 'Both sides in order' : 'Delta Club: placed ' + st.n + ' of ' + n, end);
-          if (end) next();
-          else {
-            $('hintline').textContent =
-              'Tap the smallest time that is left. It goes nearest the stem.';
-            ask(
-              '',
-              DATA.left.values.filter(function (v, i) {
-                return !st.used[i];
-              }),
-              placeLeaf,
-            );
-          }
-          rows(
-            end ? ['Row 2 on the left: 8 4 1 | 2'] : [],
-            end ? 'Smallest leaf nearest the stem ✓' : '',
-          );
-        }
-        function placeLeaf(v) {
-          var st = S.cur;
-          var want = V.left[st.n];
-          if (v !== want) {
-            feedback(
-              v + ' is not the smallest left. If it goes first, its leaf takes the wrong place.',
-              'bad',
-            );
-            return;
-          }
-          st.used[
-            DATA.left.values.findIndex(function (x, i) {
-              return x === v && !st.used[i];
-            })
-          ] = true;
-          st.n += 1;
-          feedback(
-            v + ': leaf ' + (v % 10) + ', on the left of stem ' + Math.floor(v / 10) + '.',
-            'good',
-          );
-          if (st.n === V.left.length) {
-            mark('build');
-            say('omar', 'happy', 'The left side grows to the left, like a mirror.');
-          }
-          drawBuild(st);
-        }
-
-        /* ---- Step 2: the key of the left side ---- */
-        function drawKey(st) {
-          var marks = {};
-          marks['left' + V.left.indexOf(K.ans)] = st.done ? 'good' : 'sel';
-          diagram({ marks: marks });
-          title(st.done ? '4 | 2 on the left means 24' : 'Read the marked leaf', st.done);
-          if (st.done) next();
-          else
-            ask('What time does the marked leaf show?', K.options, answerKey, function (o) {
-              return o + ' minutes';
-            });
-          rows(
-            st.done ? ['Stem 2, leaf 4: 24 minutes'] : [],
-            st.done ? 'The stem is always the tens ✓' : '',
-          );
-        }
-        function answerKey(o) {
-          var st = S.cur;
-          if (o !== K.ans) {
-            feedback(
-              o === 42
-                ? 'That reads the leaf first. The stem, in the middle, is the tens.'
-                : 'Look at the key of the Delta Club: 7 | 1 means 17.',
-              'bad',
-            );
-            return;
-          }
-          st.done = true;
-          mark('key');
-          feedback('Yes, 24 minutes: 2 tens and 4 units.', 'good');
-          say('omar', 'happy', 'On the left you see 4, then 2, but you still say 24.');
-          drawKey(st);
-        }
-
-        /* ---- Steps 3 to 5: tap a leaf; each step is a list of questions, one leaf each ---- */
-        var QUEST = {
-          mode: {
-            list: SIDES.map(function (s) {
-              return {
-                side: s,
-                q: 'Mode of the ' + name(s),
-                want: DATA[s].mode,
-                line: name(s) + ': mode ' + DATA[s].mode + ' minutes',
-              };
-            }),
-            wrong: function (v) {
-              return v + ' appears once. Look for two equal leaves in the same row.';
-            },
-            end: 'Modes: 35 and 16',
-            check: 'Two equal leaves in one row ✓',
-            talk: 'Two equal leaves next to each other: easy to see.',
-          },
-          median: {
-            list: SIDES.map(function (s) {
-              return {
-                side: s,
-                q: 'Median of the ' + name(s),
-                want: DATA[s].median,
-                line: name(s) + ': 5th value = ' + DATA[s].median + ' minutes',
-              };
-            }),
-            wrong: function (v, side) {
-              return (
-                'That is value number ' +
-                (V[side].indexOf(v) + 1) +
-                '. Count to the 5th, from the stem outwards in each row.'
-              );
-            },
-            end: 'Medians: 28 and 23',
-            check: 'Four values below, four values above ✓',
-            talk: 'On the left you count from right to left.',
-          },
-          range: {
-            list: SIDES.reduce(function (all, s) {
-              var low = V[s][0];
-              var high = V[s][V[s].length - 1];
-              return all.concat([
-                { side: s, q: name(s) + ': tap the largest', want: high },
-                {
-                  side: s,
-                  q: name(s) + ': tap the smallest',
-                  want: low,
-                  line: name(s) + ': ' + high + ' − ' + low + ' = ' + (high - low) + ' minutes',
-                },
-              ]);
-            }, []),
-            wrong: function (v, side, want) {
-              return want === V[side][0]
-                ? v + ' is not the smallest. Look in the first row, nearest the stem.'
-                : v +
-                    ' is not the largest. Look in the last row with a leaf, furthest from the stem.';
-            },
-            end: 'Ranges: 23 and 33',
-            check: 'Largest minus smallest on each side ✓',
-            talk: 'The Delta Club stays closer together.',
-          },
-        };
-        function drawQuest(st) {
-          var Q = QUEST[S.tab];
-          var item = Q.list[st.q];
-          diagram({ pick: item && item.side, marks: st.marks });
-          title(item ? item.q : Q.end, !item);
-          if (item) {
-            $('hintline').textContent = 'Tap a leaf on the ' + item.side + ' side.';
-            ask('');
-          } else next();
-          rows(st.lines, item ? '' : Q.check);
-        }
-        function pickLeaf(id) {
-          var st = S.cur;
-          var Q = QUEST[S.tab];
-          var item = Q && Q.list[st.q];
-          if (!item) return;
-          var v = V[item.side][Number(id.replace(item.side, ''))];
-          if (v !== item.want) {
-            feedback(Q.wrong(v, item.side, item.want), 'bad');
-            return;
-          }
-          V[item.side].forEach(function (x, i) {
-            if (x === v) st.marks[item.side + i] = 'good';
-          });
-          if (item.line) st.lines.push(item.line);
-          st.q += 1;
-          feedback('Yes, ' + v + ' minutes.', 'good');
-          if (st.q === Q.list.length) {
-            mark(S.tab);
-            say('omar', 'happy', Q.talk);
-          }
-          drawQuest(st);
-        }
-        function quest() {
-          return { q: 0, lines: [], marks: {} };
-        }
-
-        /* ---- Step 6: compare ---- */
-        var ASKS = [
-          {
-            id: 'faster',
-            title: 'Medians: 28 and 23',
-            t: 'Who was faster on average?',
-            options: [
-              {
-                t: 'The Delta Club: its median is higher.',
-                why: 'A higher time means more minutes. Is that faster or slower?',
-              },
-              { t: 'The Nile Club: its median is lower.', ok: true },
-            ],
-            line: 'Medians: 23 < 28, so the Nile Club was faster',
-            good: 'Yes. Less time means faster.',
-          },
-          {
-            id: 'steadier',
-            title: 'Ranges: 23 and 33',
-            t: 'Whose times were more consistent?',
-            options: [
-              {
-                t: 'The Nile Club: its range is 33.',
-                why: 'A bigger range means the times are more spread out.',
-              },
-              { t: 'The Delta Club: its range is 23.', ok: true },
-            ],
-            line: 'Ranges: 23 < 33, so the Delta Club was more consistent',
-            good: 'Yes. A smaller range means the times are closer together.',
-          },
-        ];
-        function drawComp(st) {
-          var a = ASKS[st.q];
-          var marks = {};
-          SIDES.forEach(function (s) {
-            marks[s + '4'] = 'sel';
-          });
-          diagram({ marks: marks });
-          title(a ? a.title : 'Average first, then range', !a);
-          if (a)
-            ask(a.t, a.options, answerComp, function (o) {
-              return o.t;
-            });
-          else next();
-          rows(st.lines, a ? '' : 'One sentence for the average, one for the range ✓');
-        }
-        function answerComp(o) {
-          var st = S.cur;
-          var a = ASKS[st.q];
-          if (!o.ok) {
-            feedback(o.why, 'bad');
-            return;
-          }
-          st.lines.push(a.line);
-          st.q += 1;
-          mark(a.id);
-          feedback(a.good, 'good');
-          if (st.q === ASKS.length) say('omar', 'happy', 'Fast is not the same as consistent.');
-          drawComp(st);
-        }
-
-        var STEPS = {
+          title: 'Two groups, one stem',
+          intro: 'Both sides use the same stem. Read each side from the stem outwards.',
           build: {
-            goal: 'Put the nine times of the Delta Club on the left, in order.',
-            say: 'I play for the Delta Club. Put our times on the left.',
-            hint: 'Start with 17, then 19. In each row the smallest leaf is next to the stem.',
-            init: function () {
-              return { n: 0, used: {} };
+            names: ['Group A', 'Group B'],
+            stems: [0, 1, 2, 3],
+            right: [[6, 8], [1, 4, 7], [0, 2, 3, 5], [1]],
+            values: [5, 9, 12, 13, 18, 20, 24, 24, 31],
+            end: 'On the left the leaves get bigger towards the left. 24 is there twice.',
+          },
+          read: [
+            {
+              q: 'What is the smallest value in March?',
+              pic: [
+                'back',
+                {
+                  names: ['March', 'May'],
+                  stems: [2, 3, 4, 5],
+                  left: [[7, 9], [1, 4, 4, 8], [0, 6], [2]],
+                  right: [[8], [5, 9], [1, 3, 3, 7], [0, 6]],
+                  hi: ['L0.0'],
+                },
+              ],
+              parts: [27, ' visitors'],
+              why: [
+                [[29], 'The smallest leaf stands next to the stem.'],
+                [[72], 'The stem is the tens, also on the left side.'],
+                [[28], 'That is May, on the right.'],
+              ],
+              hint: 'First row, left side, the leaf next to the stem.',
+              ok: 'Stem 2, leaf 7: 27.',
             },
-            draw: drawBuild,
-          },
-          key: {
-            goal: 'Read a leaf on the left side.',
-            say: 'Careful, the left side looks backwards.',
-            mood: 'think',
-            hint: 'The stem in the middle is the tens. The leaf is the units.',
-            init: function () {
-              return { done: false };
+            {
+              q: 'Each month has 9 values. Find both medians.',
+              pic: [
+                'back',
+                {
+                  names: ['March', 'May'],
+                  stems: [2, 3, 4, 5],
+                  left: [[7, 9], [1, 4, 4, 8], [0, 6], [2]],
+                  right: [[8], [5, 9], [1, 3, 3, 7], [0, 6]],
+                  hi: ['L1.2', 'R2.1'],
+                },
+              ],
+              parts: ['March: ', 34, '\nMay: ', 43],
+              why: [
+                [[38, 43], 'In March count from the stem outwards: 27, 29, 31, 34, 34.'],
+                [[31, 43], 'In March 31 is the 3rd value. You need the 5th.'],
+                [[43, 34], 'March is on the left.'],
+              ],
+              hint: 'The middle of 9 values is the 5th.',
+              ok: 'The 5th value is 34 in March and 43 in May.',
             },
-            draw: drawKey,
-          },
-          mode: {
-            goal: 'Tap the mode of each club.',
-            say: 'Which time comes up most often?',
-            hint: 'On the left look in the row of stem 3. On the right look in the row of stem 1.',
-            init: quest,
-            draw: drawQuest,
-          },
-          median: {
-            goal: 'Tap the median of each club.',
-            say: 'Find the player in the middle of each club.',
-            hint: 'On the left the order is 17, 19, 21, 24, 28. On the right it is 12, 16, 16, 21, 23.',
-            init: quest,
-            draw: drawQuest,
-          },
-          range: {
-            goal: 'Find the range of each club.',
-            say: 'How spread out are the times?',
-            hint: 'The largest leaf is in the last row. The smallest is in the first row, next to the stem.',
-            init: quest,
-            draw: drawQuest,
-          },
-          comp: {
-            goal: 'Compare the averages, then the ranges.',
-            say: 'So who won, us or the Nile Club?',
-            mood: 'think',
-            hint: 'These are times. A lower median is faster. A smaller range is more consistent.',
-            init: function () {
-              return { q: 0, lines: [] };
+            {
+              q: 'The ranges are 25 in March and 28 in May. The medians are 34 and 43. What do you say?',
+              options: [
+                'More visitors in May on average, and the spread is nearly the same',
+                'More visitors in March on average',
+                'May is more spread out, so it has more visitors',
+              ],
+              a: 0,
+              why: [
+                '',
+                'The bigger median is in May.',
+                'The range tells how spread out the values are, not how big.',
+              ],
+              hint: 'The median compares the size. The range compares the spread.',
+              ok: 'Always say two things: one about the average, one about the spread.',
             },
-            draw: drawComp,
-          },
-        };
-
-        /* ---- Hands ---- */
-        Kit.pieces(svg, 'leaf', { tap: pickLeaf, drop: function () {} });
-
-        /* ---- Steps: the same shell for every one ---- */
-        var ORDER = Object.keys(STEPS);
-        var TOTAL = TASKS.length;
-        function doneCount() {
-          return Object.keys(S.done).length;
-        }
-        function showCount() {
-          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
-        }
-        function mark(id) {
-          if (S.done[id]) return;
-          S.done[id] = true;
-          Kit.progress(doneCount(), TOTAL);
-          showCount();
-        }
-        function next() {
-          var act = $('act');
-          act.textContent = '';
-          $('hintline').textContent = '';
-          var i = ORDER.indexOf(S.tab);
-          if (i < ORDER.length - 1)
-            act.appendChild(
-              button('Next step', 'primary wide', function () {
-                showTab(ORDER[i + 1]);
-              }),
-            );
-        }
-        function draw() {
-          STEPS[S.tab].draw(S.cur);
-          showCount();
-        }
-        function open() {
-          var step = STEPS[S.tab];
-          $('act').textContent = '';
-          $('hintline').textContent = '';
-          feedback('', '');
-          S.cur = step.init();
-          say('omar', step.mood || 'calm', step.say);
-          Kit.show($('goal'), step.goal);
-          draw();
-        }
-        var showTab = Kit.tabs(function (tab) {
-          S.tab = tab;
-          open();
+          ],
+          practice: [
+            {
+              q: 'What is the shortest time of the boys?',
+              pic: [
+                'back',
+                {
+                  names: ['Boys', 'Girls'],
+                  keys: ['Boys: 4 | 25 means 25.4 seconds', 'Girls: 25 | 1 means 25.1 seconds'],
+                  stems: [24, 25, 26, 27],
+                  left: [[8], [2, 4, 4, 7], [0, 5], []],
+                  right: [[], [1, 6], [3, 3, 8], [2, 9]],
+                  hi: ['L0.0'],
+                },
+              ],
+              parts: [24.8, ' s'],
+              why: [
+                [[8.24], 'Read the stem first: 24, then the leaf.'],
+                [[25.2], 'Look one row higher.'],
+                [[248], 'The key says that the leaf is a tenth of a second.'],
+              ],
+              hint: 'First row on the left. Use the key.',
+              ok: '8 | 24 means 24.8 seconds.',
+            },
+            {
+              q: 'Find the median time of the boys and of the girls. Each group has 7.',
+              pic: [
+                'back',
+                {
+                  names: ['Boys', 'Girls'],
+                  keys: ['Boys: 4 | 25 means 25.4 seconds', 'Girls: 25 | 1 means 25.1 seconds'],
+                  stems: [24, 25, 26, 27],
+                  left: [[8], [2, 4, 4, 7], [0, 5], []],
+                  right: [[], [1, 6], [3, 3, 8], [2, 9]],
+                  hi: ['L1.2', 'R2.1'],
+                },
+              ],
+              parts: ['Boys: ', 25.4, ' s\nGirls: ', 26.3, ' s'],
+              why: [
+                [
+                  [25.7, 26.3],
+                  'For the boys count from the stem outwards: 24.8, 25.2, 25.4, 25.4.',
+                ],
+                [[26.3, 25.4], 'The boys are on the left.'],
+              ],
+              hint: 'The 4th of 7 values.',
+              ok: 'Fewer seconds is faster: on average the boys are faster.',
+            },
+            {
+              q: 'The left side needs the values 37, 32, 39 and 35. Which row is right?',
+              options: ['2 5 7 9 | 3', '9 7 5 2 | 3', '7 2 9 5 | 3'],
+              a: 1,
+              why: [
+                'The smallest leaf must stand next to the stem.',
+                '',
+                'Put the leaves in order.',
+              ],
+              hint: 'Start at the stem and go to the left.',
+              ok: 'From the stem outwards: 2, 5, 7, 9.',
+            },
+            {
+              q: 'Find the range of each group.',
+              pic: [
+                'back',
+                {
+                  names: ['Team A', 'Team B'],
+                  stems: [1, 2, 3, 4],
+                  left: [[5, 8], [0, 2, 6], [1], []],
+                  right: [[2], [4, 7], [3, 9], [4]],
+                  hi: ['L0.0', 'L2.0', 'R0.0', 'R3.0'],
+                },
+              ],
+              parts: ['A: ', 16, '\nB: ', 32],
+              why: [
+                [[31, 44], 'Those are the biggest values. Take away the smallest.'],
+                [[13, 32], 'The smallest value of team A is 15, next to the stem.'],
+                [[32, 16], 'Team A is on the left.'],
+              ],
+              hint: 'Biggest − smallest.',
+              ok: '31 − 15 = 16 and 44 − 12 = 32. Team B is more spread out.',
+            },
+            {
+              q: 'Find the mean of team A.',
+              pic: [
+                'back',
+                {
+                  names: ['Team A', 'Team B'],
+                  stems: [1, 2, 3, 4],
+                  left: [[5, 8], [0, 2, 6], [1], []],
+                  right: [[2], [4, 7], [3, 9], [4]],
+                },
+              ],
+              parts: [22, ''],
+              why: [
+                [[132], 'That is the total. Divide by 6.'],
+                [[3.7], 'Use the whole values, 15 and 18, not only the leaves.'],
+                [[21], 'That is the median.'],
+              ],
+              hint: '15 + 18 + 20 + 22 + 26 + 31, then ÷ 6.',
+              ok: '132 ÷ 6 = 22.',
+            },
+            {
+              q: 'What percentage of the plants of field A gave less than 700 g?',
+              pic: [
+                'back',
+                {
+                  names: ['Field A', 'Field B'],
+                  keys: ['A: 40 | 6 means 640 g', 'B: 5 | 25 means 525 g'],
+                  gap: 28,
+                  stems: [5, 6, 7, 8],
+                  left: [['90'], ['15', '40'], ['05', '30', '65', '80'], ['10', '25', '70']],
+                  right: [
+                    ['25', '60', '85'],
+                    ['20', '55', '75'],
+                    ['40', '90'],
+                    ['15', '35'],
+                  ],
+                  hi: ['L0.0', 'L1.0', 'L1.1'],
+                },
+              ],
+              parts: [30, '%'],
+              why: [
+                [[60], 'That is field B, on the right.'],
+                [[3], 'That is the number of plants. Now find the percentage of 10.'],
+                [[40], 'The row with stem 7 starts at 700. It does not count.'],
+              ],
+              hint: 'Count the leaves with the stems 5 and 6. Field A has 10 plants.',
+              ok: '590, 615 and 640: 3 of 10.',
+            },
+            {
+              q: 'Boys: mode 25.4 s, median 25.4 s, mean 26.1 s. Girls: mode 25.0 s, median 26.3 s, mean 26.4 s. A student says: on average the girls are faster. Which average did he use?',
+              options: ['The mode', 'The median', 'The mean'],
+              a: 0,
+              why: [
+                '',
+                'The median of the girls is bigger, so they are slower.',
+                'The mean of the girls is bigger, so they are slower.',
+              ],
+              hint: 'Faster means fewer seconds. Where do the girls have fewer?',
+              ok: 'Only the mode is smaller for the girls. The mode can be a poor choice.',
+            },
+            {
+              q: 'The leaf of the smallest height is covered. The tallest is 168 cm and the range is 33 cm. Find the smallest height.',
+              parts: [135, ' cm'],
+              why: [
+                [[201], 'The smallest is the biggest − the range.'],
+                [[33], 'That is the range.'],
+              ],
+              hint: '168 − 33.',
+              ok: '168 − 33 = 135: the leaf 5 on the stem 13.',
+            },
+            {
+              q: 'A class has 20 learners. The median is 145 cm and the 10th height is 144 cm. What is the 11th?',
+              parts: [146, ' cm'],
+              why: [
+                [[145], 'Halfway between 144 and 145 is 144.5.'],
+                [[147], 'Halfway between 144 and 147 is 145.5.'],
+              ],
+              hint: '145 is halfway between the 10th and the 11th.',
+              ok: '(144 + 146) ÷ 2 = 145.',
+            },
+            {
+              q: 'A shop sells juice from two shelves. Top: median 119, range 28. Middle: median 137, range 32. Which shelf is better?',
+              options: [
+                'Top, the range is smaller',
+                'Middle, it sells more on an average day',
+                'Nobody can say',
+              ],
+              a: 1,
+              why: [
+                'A small range means that the days are alike, not that more is sold.',
+                '',
+                'The medians are far apart, so you can.',
+              ],
+              hint: 'Better means that more is sold. Which number tells that?',
+              ok: '137 is much more than 119, and the spread is nearly the same.',
+            },
+          ],
+          end: 'You can compare two groups in one diagram.',
+          how: [
+            'For every question',
+            'Read each side from the stem outwards.',
+            'Use the key of that side.',
+            'Compare an average and the range.',
+          ],
+          words: [
+            ['Stem', 'The first part of the number, in the middle'],
+            ['Leaf', 'The last part of the number'],
+            ['Key', 'What a stem and a leaf mean together'],
+            ['Median', 'The middle value'],
+            ['Range', 'Biggest − smallest: the spread'],
+          ],
         });
-        $('hint').addEventListener('click', function () {
-          feedback(STEPS[S.tab].hint, '');
-        });
-        $('again').addEventListener('click', open);
-        $('reset').addEventListener('click', open);
-        showTab(ORDER[0]);
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Pairs.pictures,
+            steps: [
+              Pairs.backStep(
+                {
+                  id: 'build',
+                  tab: 'Build',
+                  how: [
+                    'What to look for',
+                    'Both groups share the stem.',
+                    'On the left the smallest leaf is next to the stem.',
+                    'So the left side is read from right to left.',
+                  ],
+                },
+                DATA.build,
+              ),
+              {
+                id: 'read',
+                tab: 'Read',
+                how: [
+                  'Three steps',
+                  'Start at the stem.',
+                  'Count to the middle value.',
+                  'Then compare the two sides.',
+                ],
+                rounds: DATA.read,
+              },
+            ],
+          }),
+        );
       })();
     </script>
   </body>

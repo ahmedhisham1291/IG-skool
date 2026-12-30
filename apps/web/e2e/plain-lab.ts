@@ -89,7 +89,9 @@ const shown = (text: string) =>
     .replace(/\^\{([^{}]*)\}/g, '$1')
     .replace(/\[\[([^[\]/]*)\/([^[\]]*)\]\]/g, '$1$2')
     .replace(/\*([a-z])\*/g, '$1')
-    .replace(/(\d) (?=(?:mm|cm|m|km)(?![a-z]))/g, '$1\u00a0')
+    .replace(/(\d) (?=(?:mm|cm|m|km|g|kg|s|L|mL)(?![a-z]))/g, '$1\u00a0')
+    .replace(/ ([<>≤≥]) /g, '\u00a0$1\u00a0')
+    .replace(/(\([−\d.]+), (?=[−\d.]+\))/g, '$1,\u00a0')
     .replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')
     .replace(/(\d) : (?=[\da-z])/g, '$1\u00a0:\u00a0');
 
