@@ -1,7 +1,9 @@
-// Design tokens of docs/DESIGN.md. Components use these names, never a hex value, so that a
-// dark theme can follow: a dark palette only has to provide the same keys.
+// Design tokens of docs/DESIGN.md. Components use these names, never a hex value: the light and the
+// dark theme give each name its colour. The theme is chosen once, as the app starts, and a change
+// starts the app again (docs/adr/0166), so a style sheet may read `colors` when it is made.
 
 import type { TextStyle } from 'react-native';
+import { readAppearance } from '@/lib/appearance';
 
 export const palette = {
   ink: '#0F2542',
@@ -32,10 +34,21 @@ export const palette = {
   white: '#FFFFFF',
 } as const;
 
-/** Semantic colours. Read these in components; the palette above is only their source. */
-export const colors = {
+/** The light theme's semantic colours; the palette above is only their source. */
+export const lightColors = {
+  /** The dark ground of cards, bands and heroes that lead a screen. */
   ink: palette.ink,
   inkDeep: palette.inkDeep,
+  /** A control that is filled: a button, a switch that is on, a chosen day. `onInk` is on it. */
+  action: palette.ink,
+  actionPressed: palette.inkDeep,
+  /** The same for an action that destroys something. */
+  dangerAction: palette.danger,
+  /** White in both themes: the button on ink, and what must stay light, such as a QR code or a
+   * picture drawn on white. `onLight` is the ink on it. */
+  light: palette.white,
+  lightPressed: palette.paper,
+  onLight: palette.ink,
   paper: palette.paper,
   surface: palette.surface,
   line: palette.line,
@@ -57,6 +70,8 @@ export const colors = {
   /** A revision card's "Watch out": the soft danger surface with a danger side line. */
   warningSurface: palette.dangerSoft,
   warningLine: palette.danger,
+  /** A letter on a disc of `success` or `danger`. */
+  onStatus: palette.white,
   /** Text and icons on ink surfaces. */
   onInk: palette.white,
   onInkMuted: 'rgba(255,255,255,0.72)',
@@ -88,7 +103,46 @@ export const colors = {
   skeleton: '#E8ECF1',
 } as const;
 
-export type ColorToken = keyof typeof colors;
+export type ColorToken = keyof typeof lightColors;
+
+/** The dark theme: the same names on a night ground, with text and controls that keep AA contrast. */
+export const darkColors: Record<ColorToken, string> = {
+  ...lightColors,
+  ink: '#1A3152',
+  inkDeep: '#070F1C',
+  action: '#4772B0',
+  actionPressed: '#3F6BA8',
+  paper: '#0B1626',
+  surface: '#142339',
+  line: '#2B3D59',
+  text: '#EAF0F8',
+  textMuted: '#A5B3C9',
+  brassText: '#DDBB78',
+  link: '#7ABDEB',
+  success: '#6EE7B7',
+  successSoft: '#123A30',
+  danger: '#FF9A9A',
+  dangerSoft: '#42202A',
+  onStatus: '#0B1626',
+  formulaSurface: '#2A2619',
+  warningSurface: '#42202A',
+  warningLine: '#FF9A9A',
+  scrim: 'rgba(0,0,0,0.60)',
+  figureAccent: '#DDBB78',
+  figureRule: '#50637F',
+  figureFill1: '#22344F',
+  figureFill2: '#54482C',
+  figureFill3: '#2F4B6B',
+  figureFill4: '#3B485B',
+  figureFill5: '#1D2D45',
+  skeleton: '#1E2F49',
+};
+
+/** Whether the app started in the dark theme. */
+export const isDark = readAppearance() === 'dark';
+
+/** Read these in components. */
+export const colors: Record<ColorToken, string> = isDark ? darkColors : lightColors;
 
 /** The 4-point grid. `space(6)` is 24. */
 export const space = (steps: number) => steps * 4;

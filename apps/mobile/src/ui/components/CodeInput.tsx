@@ -76,7 +76,7 @@ export function CodeInput({
               key={index}
               style={[
                 styles.cell,
-                { borderColor: error ? colors.danger : isActive ? colors.ink : colors.line },
+                { borderColor: error ? colors.danger : isActive ? colors.text : colors.line },
                 groupSize && index > 0 && index % groupSize === 0 ? styles.groupStart : null,
               ]}
             >
@@ -145,7 +145,7 @@ const styles = StyleSheet.create({
   },
   groupStart: { marginLeft: space(3) },
   digit: { fontSize: 26, lineHeight: 32 },
-  caret: { width: 1.5, height: 26, backgroundColor: colors.ink },
+  caret: { width: 1.5, height: 26, backgroundColor: colors.text },
   hidden: {
     ...StyleSheet.absoluteFill,
     opacity: 0.011,

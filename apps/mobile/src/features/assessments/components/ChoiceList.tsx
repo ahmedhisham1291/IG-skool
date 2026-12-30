@@ -36,9 +36,9 @@ const LOOKS: Record<
   { border: ColorToken; bg: ColorToken; dot: ColorToken; letter: ColorToken }
 > = {
   idle: { border: 'line', bg: 'surface', dot: 'paper', letter: 'textMuted' },
-  selected: { border: 'ink', bg: 'surface', dot: 'ink', letter: 'onInk' },
-  right: { border: 'success', bg: 'successSoft', dot: 'success', letter: 'onInk' },
-  wrong: { border: 'danger', bg: 'dangerSoft', dot: 'danger', letter: 'onInk' },
+  selected: { border: 'action', bg: 'surface', dot: 'action', letter: 'onInk' },
+  right: { border: 'success', bg: 'successSoft', dot: 'success', letter: 'onStatus' },
+  wrong: { border: 'danger', bg: 'dangerSoft', dot: 'danger', letter: 'onStatus' },
   faded: { border: 'line', bg: 'surface', dot: 'paper', letter: 'textMuted' },
 };
 
@@ -91,7 +91,7 @@ export function ChoiceList({ options, selected, onSelect, correct, disabled }: C
               ]}
             >
               {mark ? (
-                <Icon icon={mark} tone="onInk" size={16} />
+                <Icon icon={mark} tone="onStatus" size={16} />
               ) : (
                 <Text variant="label" tone={l.letter}>
                   {letter}

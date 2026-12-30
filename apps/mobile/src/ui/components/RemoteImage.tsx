@@ -92,11 +92,12 @@ const styles = StyleSheet.create({
     borderWidth: layout.hairline,
     borderColor: colors.line,
     borderRadius: radius.control,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.light,
     overflow: 'hidden',
   },
   image: { width: '100%' },
   failed: {
+    backgroundColor: colors.surface,
     minHeight: layout.tapTarget,
     flexDirection: 'row',
     alignItems: 'center',

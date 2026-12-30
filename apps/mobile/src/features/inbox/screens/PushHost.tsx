@@ -56,7 +56,7 @@ export function useInboxTabOptions() {
   return {
     tabBarBadge: count > 0 ? strings.inbox.tabBadge(count) : undefined,
     tabBarBadgeStyle: {
-      backgroundColor: colors.ink,
+      backgroundColor: colors.action,
       color: colors.onInk,
       fontFamily: fonts.interMedium,
       fontSize: 11,

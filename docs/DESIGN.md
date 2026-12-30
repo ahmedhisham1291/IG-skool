@@ -10,7 +10,7 @@ The users are students of about 11 to 18 (Year 7 to Year 12) and the parents who
 
 ## Colour
 
-Components use token names, never a hex value, so that a dark theme can follow.
+Components use token names, never a hex value. The values here are the light theme; the dark theme gives the same names its own (`darkColors` in `apps/mobile/src/ui/theme.ts`, docs/adr/0166), and a test keeps AA contrast in both.
 
 | Token | Hex | Use |
 | --- | --- | --- |

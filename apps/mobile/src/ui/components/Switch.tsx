@@ -70,14 +70,14 @@ const styles = StyleSheet.create({
     padding: 2,
     justifyContent: 'center',
   },
-  on: { backgroundColor: colors.ink, borderColor: colors.ink },
+  on: { backgroundColor: colors.action, borderColor: colors.action },
   off: { backgroundColor: colors.line, borderColor: colors.line },
   thumb: {
     width: THUMB,
     height: THUMB,
     marginLeft: 1,
     borderRadius: radius.round,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.light,
   },
   disabled: { opacity: 0.45 },
 });

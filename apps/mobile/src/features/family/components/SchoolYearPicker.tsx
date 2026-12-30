@@ -75,5 +75,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  selected: { backgroundColor: colors.ink },
+  selected: { backgroundColor: colors.action },
 });

@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  dayOn: { backgroundColor: colors.ink, borderColor: colors.ink },
+  dayOn: { backgroundColor: colors.action, borderColor: colors.action },
   time: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   clock: { flex: 1 },
   step: {
