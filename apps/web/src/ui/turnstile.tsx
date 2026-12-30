@@ -18,6 +18,7 @@ interface TurnstileApi {
       theme: 'light';
       size: 'flexible';
       appearance: 'interaction-only';
+      'retry-interval': number;
       callback: (token: string) => void;
       'expired-callback': () => void;
       'error-callback': (code?: string) => void;
@@ -28,6 +29,9 @@ interface TurnstileApi {
   ): string;
   remove(id: string): void;
 }
+
+/** The wait before Cloudflare tries a failed check again. */
+const RETRY_INTERVAL_MS = 1500;
 
 declare global {
   interface Window {
@@ -66,6 +70,8 @@ export interface TurnstileProps {
   onInteractive?: () => void;
   /** The tap is done: Cloudflare checks it now. */
   onTapped?: () => void;
+  /** So many failed tries are left to Cloudflare's own retry before `onToken(null)`. */
+  quietErrors?: number;
   /** Cloudflare's number for a failed check, just before `onToken(null)`. */
   onReason?: (code: string) => void;
   /** Cloudflare's script did not load, so no pass will come. */
@@ -80,6 +86,7 @@ function Turnstile({
   onToken,
   onInteractive,
   onTapped,
+  quietErrors = 0,
   onReason,
   onLoadError,
   className,
@@ -110,6 +117,7 @@ function Turnstile({
 
   React.useEffect(() => {
     let cancelled = false;
+    let errors = 0;
     loadTurnstile()
       .then((api) => {
         if (cancelled || !box.current) return;
@@ -120,9 +128,14 @@ function Turnstile({
           size: 'flexible',
           // Out of sight unless Cloudflare asks for a tap (docs/adr/0150).
           appearance: 'interaction-only',
+          // Cloudflare tries a failed check again by itself; its own wait is 8 seconds.
+          'retry-interval': RETRY_INTERVAL_MS,
           callback: (token) => onTokenRef.current(token),
           'expired-callback': () => onTokenRef.current(null),
           'error-callback': (code) => {
+            errors += 1;
+            if (errors <= quietErrors) return;
+            errors = 0;
             if (code) onReasonRef.current?.(String(code));
             onTokenRef.current(null);
           },
@@ -142,7 +155,7 @@ function Turnstile({
       if (widget.current) window.turnstile?.remove(widget.current);
       widget.current = null;
     };
-  }, [siteKey, action]);
+  }, [siteKey, action, quietErrors]);
 
   return (
     <div ref={box} role="group" aria-label={label} data-testid="turnstile" className={className} />

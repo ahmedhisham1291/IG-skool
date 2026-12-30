@@ -27,9 +27,13 @@ The owner reported that sign-in freezes and is slow because of Cloudflare, and a
 - A phone with an app older than this one opens the same `/captcha` page: it still runs the check when the screen opens, without the box unless a tap is asked for.
 - Not measured on a real phone.
 
-## Addendum, 30 December 2026: "Non-interactive" was tried on production and locked the app out
+## Addendum, 30 December 2026: "Non-interactive" on production, the owner's choice
 
-With the change live, the owner was still asked for the tick at every sign-in in the phone app, and switched the production widget to "Non-interactive". The box went, and sign-in then failed after a long wait with RC-101: in that mode Cloudflare cannot ask someone it doubts, so it refuses. The likely reading is that it doubts the app's WebView every time; its number for the refusal was not seen. So "Managed" is the mode, and nobody changes it while the app signs in through a WebView. The page now passes Cloudflare's number on (`reason`), and the phone shows and logs it, so that the cause can be found.
+With the change live, the owner was still asked for the tick at every sign-in in the phone app, and switched the production widget to "Non-interactive". The box went. Sign-in works, but now and then ends in RC-101 after a long wait: in that mode Cloudflare cannot ask someone it doubts, so it refuses. The owner keeps this mode. Cloudflare's number for the refusals has not been seen.
+
+- The `/captcha` page leaves two refusals to Cloudflare's own next try, 1.5 seconds later, before it tells the app. The app reloads the whole page for each failure it is told of, so this is quicker, and it reaches the app versions already installed.
+- The page then passes Cloudflare's number on (`reason`), and the phone shows and logs it, so that the cause can be found.
+- "Managed" is the way back: a doubted person gets a box in place of a refusal.
 
 ## Addendum, 30 December 2026: the first pass is fetched early
 
