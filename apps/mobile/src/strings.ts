@@ -509,7 +509,7 @@ export const strings = {
   },
   /** Questions a kid got wrong in a quiz, asked again (docs/adr/0160). */
   practice: {
-    title: 'Fix my mistakes',
+    title: 'Review my mistakes',
     waiting: (n: number) => (n === 1 ? '1 question to try again' : `${n} questions to try again`),
     /** Above each question: opens the lesson it comes from. */
     lesson: (title: string) => `Lesson: ${title}`,
@@ -889,7 +889,7 @@ export const strings = {
         mistakes: (n: number) =>
           n === 1 ? '1 quiz question to put right' : `${n} quiz questions to put right`,
         hint: (name: string) =>
-          `${name} can try these again with “Fix my mistakes” on their own phone.`,
+          `${name} can try these again with “Review my mistakes” on their own phone.`,
       },
       manage: 'Manage',
       edit: 'Edit details',
