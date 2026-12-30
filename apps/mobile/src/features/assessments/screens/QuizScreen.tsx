@@ -30,6 +30,8 @@ const words = strings.assessments.quiz;
 
 export interface QuizViewProps {
   title: string;
+  /** The button after the last question; the quiz opens its results. */
+  finishLabel?: string;
   question: AttemptQuestion;
   number: number;
   total: number;
@@ -57,7 +59,7 @@ export function QuizView(p: QuizViewProps) {
   const keypad = usesKeypad(question);
   const primary = result ? (
     <Button
-      label={p.isLast ? words.finish : words.next}
+      label={p.isLast ? (p.finishLabel ?? words.finish) : words.next}
       onPress={p.isLast ? p.onFinish : p.onNext}
     />
   ) : (

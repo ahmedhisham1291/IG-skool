@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict';
+import { practiceDrawn, practiceMarked } from '@ig-skool/shared';
+import { abuseTests } from '../_shared/testing/abuse.ts';
+import { call, setup, type TestEnv } from '../_shared/testing/fakes.ts';
+import { LEARN } from '../_shared/testing/fake_learning.ts';
+import { answer, KID1, KID3, registerKid3, start } from '../_shared/testing/learning_calls.ts';
+import { spec } from './logic.ts';
+
+abuseTests({
+  spec,
+  body: { action: 'draw' },
+  goodToken: KID1,
+  weakToken: 'kid2:aal2',
+  wrongRoleTokens: ['parent1:aal2', 'teacher:aal2', 'editor:aal2', 'admin:aal2'],
+});
+
+/** kid1 takes the quiz with the first question wrong and the second right. */
+async function quizTaken(): Promise<TestEnv> {
+  const env = setup();
+  const { attempt } = await start(env, LEARN.quiz1);
+  await answer(env, attempt.id, LEARN.qMcq, { choice: 'a' });
+  await answer(env, attempt.id, LEARN.qNum, { text: '0.4' });
+  return env;
+}
+const draw = async (env: TestEnv, token = KID1) =>
+  practiceDrawn.parse((await call(spec, env, token, { action: 'draw' })).body.data);
+const practise = (env: TestEnv, question_id: string, value: unknown, token = KID1) =>
+  call(spec, env, token, { action: 'answer', question_id, answer: value });
+
+Deno.test(
+  'practice-mistakes: draws the missed question only, without key or solution',
+  async () => {
+    const env = await quizTaken();
+    const res = await call(spec, env, KID1, { action: 'draw' });
+    const drawn = practiceDrawn.parse(res.body.data);
+    assert.equal(drawn.total, 1);
+    assert.deepEqual(
+      drawn.questions.map((q) => [q.question_id, q.lesson_id]),
+      [[LEARN.qMcq, LEARN.lesson1]],
+    );
+    assert.ok(
+      !/solution|correct|answer_key/.test(JSON.stringify(res.body)),
+      'no key before the answer',
+    );
+  },
+);
+
+Deno.test('practice-mistakes: wrong keeps it, right closes it, the grade stays', async () => {
+  const env = await quizTaken();
+  const before = structuredClone(env.learning.attempts);
+  const wrong = practiceMarked.parse((await practise(env, LEARN.qMcq, { choice: 'a' })).body.data);
+  assert.equal(wrong.result.is_correct, false);
+  assert.equal(wrong.result.solution_md, '$2+2=4$');
+  assert.equal((await draw(env)).total, 1);
+  const right = practiceMarked.parse((await practise(env, LEARN.qMcq, { choice: 'b' })).body.data);
+  assert.equal(right.result.is_correct, true);
+  assert.equal((await draw(env)).total, 0);
+  assert.deepEqual(env.learning.attempts, before, 'no attempt changed');
+});
+
+Deno.test('practice-mistakes: gives the key of no other question away', async () => {
+  const env = await quizTaken();
+  registerKid3(env);
+  for (const [who, id] of [
+    [KID1, LEARN.qNum], // answered right
+    [KID1, LEARN.qExact], // an exam question
+    [KID3, LEARN.qMcq], // another kid's mistake
+  ] as const) {
+    const res = await practise(env, id, { choice: 'a' }, who);
+    assert.equal(res.body.error?.code, 'not_found');
+    assert.ok(!JSON.stringify(res.body).includes('$'));
+  }
+  assert.equal(env.learning.practice.size, 0);
+  assert.equal((await draw(env, KID3)).total, 0);
+});
+
+Deno.test('practice-mistakes: a lesson that is closed to the kid asks nothing', async () => {
+  const env = await quizTaken();
+  env.learning.canAccessLesson = () => Promise.resolve(false);
+  assert.deepEqual(await draw(env), { total: 0, questions: [] });
+  assert.equal((await practise(env, LEARN.qMcq, { choice: 'b' })).body.error?.code, 'not_found');
+});

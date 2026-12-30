@@ -2440,6 +2440,71 @@ export type Database = {
         };
         Relationships: [];
       };
+      practice_answers: {
+        Row: {
+          answered_at: string;
+          is_correct: boolean;
+          kid_id: string;
+          question_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          answered_at?: string;
+          is_correct: boolean;
+          kid_id: string;
+          question_id: string;
+        };
+        Update: {
+          answered_at?: string;
+          is_correct?: boolean;
+          kid_id?: string;
+          question_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'practice_answers_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'practice_answers_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'practice_answers_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'practice_answers_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'practice_answers_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'practice_answers_question_id_fkey';
+            columns: ['question_id'];
+            isOneToOne: false;
+            referencedRelation: 'questions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       profiles: {
         Row: {
           created_at: string;
@@ -3933,6 +3998,14 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      kid_mistakes: {
+        Args: { p_kid: string };
+        Returns: {
+          lesson_id: string;
+          lesson_title: string;
+          mistakes: number;
+        }[];
+      };
       kid_outline: { Args: { p_kid: string }; Returns: Json };
       kid_section_progress: {
         Args: { p_kid: string; p_subject?: string };
@@ -4126,6 +4199,17 @@ export type Database = {
         }[];
       };
       notification_audience_list: { Args: { p_entity: string; p_kind: string }; Returns: Json };
+      open_mistakes: {
+        Args: { p_kid: string };
+        Returns: {
+          attempt_id: string;
+          lesson_id: string;
+          marks: number;
+          missed_at: string;
+          practised_at: string;
+          question_id: string;
+        }[];
+      };
       pack_assessment_items: {
         Args: { p_kind: string; p_pack: Json; p_refs: Json };
         Returns: Json;

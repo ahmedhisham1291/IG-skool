@@ -7,9 +7,11 @@ import type {
   Attempt,
   LearningStore,
   LessonVideo,
+  Mistake,
   NewAttempt,
   Progress,
   ProgressWrite,
+  QuestionContent,
   QuestionKey,
   StoredAnswer,
   WatchOutcome,
@@ -186,6 +188,53 @@ export class FakeLearning implements LearningStore {
   signed: { bucket: ImageBucket; paths: string[]; expiresInS: number }[] = [];
 
   constructor(private readonly now: () => Date) {}
+
+  /** practice_answers, by `<kid>:<question>`. */
+  readonly practice = new Map<string, { is_correct: boolean; answered_at: string }>();
+  /** open_mistakes(): the SQL itself is tested in supabase/tests/370_practice_mistakes.test.sql. */
+  async listMistakes(kidId: string): Promise<Mistake[]> {
+    const latest = new Map<string, Mistake & { right: boolean }>();
+    for (const a of this.answers) {
+      const attempt = this.attempts.find((t) => t.id === a.attempt_id);
+      const quiz = attempt && this.assessments.get(attempt.assessment_id);
+      if (attempt?.kid_id !== kidId || quiz?.kind !== 'quiz' || !quiz.published || !quiz.lesson_id)
+        continue;
+      const link = this.links.get(quiz.id)?.find((l) => l.question_id === a.question_id);
+      if (!link || (latest.get(a.question_id)?.missed_at ?? '') > a.answered_at) continue;
+      latest.set(a.question_id, {
+        question_id: a.question_id,
+        lesson_id: quiz.lesson_id,
+        attempt_id: a.attempt_id,
+        marks: link.marks,
+        missed_at: a.answered_at,
+        practised_at: this.practice.get(`${kidId}:${a.question_id}`)?.answered_at ?? null,
+        right: a.is_correct === true,
+      });
+    }
+    const open: Mistake[] = [];
+    for (const { right, ...m } of latest.values()) {
+      const p = this.practice.get(`${kidId}:${m.question_id}`);
+      const fixed = p?.is_correct === true && p.answered_at >= m.missed_at;
+      if (!right && !fixed && (await this.canAccessLesson(kidId, m.lesson_id))) open.push(m);
+    }
+    return open;
+  }
+  getQuestions(ids: string[]) {
+    const all = ids.map((id) => QUESTIONS[id] ?? this.extraQuestions.get(id));
+    return Promise.resolve(
+      new Map(all.flatMap((q) => (q ? [[q.question_id, q] as [string, QuestionContent]] : []))),
+    );
+  }
+  lessonTitles(ids: string[]) {
+    return Promise.resolve(new Map(ids.map((id) => [id, `Lesson ${id.slice(-2)}`])));
+  }
+  recordPractice(kidId: string, questionId: string, isCorrect: boolean, at: Date) {
+    this.practice.set(`${kidId}:${questionId}`, {
+      is_correct: isCorrect,
+      answered_at: at.toISOString(),
+    });
+    return Promise.resolve();
+  }
 
   getAssessment(id: string) {
     const a = this.assessments.get(id);

@@ -3168,6 +3168,29 @@ $$;
 ALTER FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."kid_mistakes"("p_kid" "uuid") RETURNS TABLE("lesson_id" "uuid", "lesson_title" "text", "mistakes" integer)
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.assert_can_see_kid(p_kid);
+  return query
+    select l.id, l.title, count(*)::integer
+    from public.open_mistakes(p_kid) m
+    join public.lessons l on l.id = m.lesson_id
+    group by l.id, l.title
+    order by count(*) desc, l.title, l.id;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."kid_mistakes"("p_kid" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."kid_mistakes"("p_kid" "uuid") IS 'Open mistakes of a kid by lesson, most first (docs/adr/0160). For the kid, their parent, their teachers and admins.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."kid_outline"("p_kid" "uuid") RETURNS "jsonb"
     LANGUAGE "sql" STABLE
     SET "search_path" TO ''
@@ -4178,6 +4201,47 @@ $$;
 
 
 ALTER FUNCTION "public"."notify_lesson_published"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."open_mistakes"("p_kid" "uuid") RETURNS TABLE("question_id" "uuid", "lesson_id" "uuid", "attempt_id" "uuid", "marks" integer, "missed_at" timestamp with time zone, "practised_at" timestamp with time zone)
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with latest as (
+    select distinct on (aa.question_id)
+      aa.question_id, s.lesson_id, aa.attempt_id, aq.marks, aa.answered_at, aa.is_correct
+    from public.attempts a
+    join public.assessments s
+      on s.id = a.assessment_id and s.kind = 'quiz' and s.published and s.lesson_id is not null
+    join public.attempt_answers aa on aa.attempt_id = a.id
+    join public.assessment_questions aq
+      on aq.assessment_id = s.id and aq.question_id = aa.question_id
+    where a.kid_id = p_kid
+    order by aa.question_id, aa.answered_at desc, aa.attempt_id
+  ), missed as (
+    select l.*, p.answered_at as practised_at
+    from latest l
+    left join public.practice_answers p on p.kid_id = p_kid and p.question_id = l.question_id
+    where l.is_correct is false
+      and not (p.question_id is not null and p.is_correct and p.answered_at > l.answered_at)
+  ), open_lessons as materialized (
+    -- The rule of can_access_lesson() for a kid. That function answers a signed-in caller about
+    -- themselves only, and a parent reads the count of their kid.
+    select m.lesson_id from (select distinct lesson_id from missed) m
+    join public.lessons l on l.id = m.lesson_id
+    where public.lesson_is_live(m.lesson_id) and (l.is_free or public.content_open_for(p_kid))
+  )
+  select m.question_id, m.lesson_id, m.attempt_id, m.marks, m.answered_at, m.practised_at
+  from missed m
+  join open_lessons o on o.lesson_id = m.lesson_id
+$$;
+
+
+ALTER FUNCTION "public"."open_mistakes"("p_kid" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."open_mistakes"("p_kid" "uuid") IS 'The quiz questions a kid last answered wrong and has not put right in practice (docs/adr/0160). Service role only.';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."pack_assessment_items"("p_pack" "jsonb", "p_kind" "text", "p_refs" "jsonb") RETURNS "jsonb"
@@ -7446,6 +7510,21 @@ COMMENT ON COLUMN "public"."plans"."store_product_id" IS 'Product id in the stor
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."practice_answers" (
+    "kid_id" "uuid" NOT NULL,
+    "question_id" "uuid" NOT NULL,
+    "is_correct" boolean NOT NULL,
+    "answered_at" timestamp with time zone DEFAULT "now"() NOT NULL
+);
+
+
+ALTER TABLE "public"."practice_answers" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."practice_answers" IS 'The latest practice answer of a kid to each question they once got wrong (docs/adr/0160). Functions only.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."push_tickets" (
     "ticket_id" "text" NOT NULL,
     "user_id" "uuid" NOT NULL,
@@ -7958,6 +8037,11 @@ ALTER TABLE ONLY "public"."plans"
 
 
 
+ALTER TABLE ONLY "public"."practice_answers"
+    ADD CONSTRAINT "practice_answers_pkey" PRIMARY KEY ("kid_id", "question_id");
+
+
+
 ALTER TABLE ONLY "public"."profiles"
     ADD CONSTRAINT "profiles_pkey" PRIMARY KEY ("id");
 
@@ -8244,6 +8328,10 @@ CREATE INDEX "notifications_user_idx" ON "public"."notifications" USING "btree" 
 
 
 CREATE INDEX "panel_sessions_user_id_idx" ON "public"."panel_sessions" USING "btree" ("user_id");
+
+
+
+CREATE INDEX "practice_answers_question_idx" ON "public"."practice_answers" USING "btree" ("question_id");
 
 
 
@@ -8841,6 +8929,16 @@ ALTER TABLE ONLY "public"."password_resets"
 
 
 
+ALTER TABLE ONLY "public"."practice_answers"
+    ADD CONSTRAINT "practice_answers_kid_id_fkey" FOREIGN KEY ("kid_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."practice_answers"
+    ADD CONSTRAINT "practice_answers_question_id_fkey" FOREIGN KEY ("question_id") REFERENCES "public"."questions"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."profiles"
     ADD CONSTRAINT "profiles_id_fkey" FOREIGN KEY ("id") REFERENCES "auth"."users"("id") ON DELETE CASCADE;
 
@@ -9266,6 +9364,9 @@ CREATE POLICY "plans: admin update" ON "public"."plans" FOR UPDATE TO "authentic
 
 
 
+ALTER TABLE "public"."practice_answers" ENABLE ROW LEVEL SECURITY;
+
+
 ALTER TABLE "public"."profiles" ENABLE ROW LEVEL SECURITY;
 
 
@@ -9491,6 +9592,10 @@ CREATE POLICY "strong_session" ON "public"."password_resets" AS RESTRICTIVE TO "
 
 
 CREATE POLICY "strong_session" ON "public"."plans" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."practice_answers" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
 
@@ -10217,6 +10322,12 @@ GRANT ALL ON FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject"
 
 
 
+REVOKE ALL ON FUNCTION "public"."kid_mistakes"("p_kid" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."kid_mistakes"("p_kid" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."kid_mistakes"("p_kid" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."kid_outline"("p_kid" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."kid_outline"("p_kid" "uuid") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."kid_outline"("p_kid" "uuid") TO "service_role";
@@ -10407,6 +10518,11 @@ GRANT ALL ON FUNCTION "public"."notify_exam_result"() TO "service_role";
 
 REVOKE ALL ON FUNCTION "public"."notify_lesson_published"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."notify_lesson_published"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."open_mistakes"("p_kid" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."open_mistakes"("p_kid" "uuid") TO "service_role";
 
 
 
@@ -11108,6 +11224,10 @@ GRANT ALL ON TABLE "public"."password_resets" TO "service_role";
 
 GRANT ALL ON TABLE "public"."plans" TO "service_role";
 GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE "public"."plans" TO "authenticated";
+
+
+
+GRANT ALL ON TABLE "public"."practice_answers" TO "service_role";
 
 
 

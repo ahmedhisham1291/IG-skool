@@ -8,11 +8,13 @@ import type {
   Attempt,
   LearningStore,
   LessonVideo,
+  Mistake,
   NewAttempt,
   Progress,
   ProgressWrite,
   WatchOutcome,
   WatchWrite,
+  QuestionContent,
   QuestionKey,
   StoredAnswer,
 } from './learning_ports.ts';
@@ -63,6 +65,44 @@ interface QuestionJoin {
 
 export class SupabaseLearningStore implements LearningStore {
   constructor(private readonly db: SupabaseClient) {}
+
+  async listMistakes(kidId: string): Promise<Mistake[]> {
+    // A kid's mistakes have no bound: read in counted pages (docs/adr/0079).
+    const res = await readAllRows('open_mistakes', (from, to) =>
+      this.db
+        .rpc('open_mistakes', { p_kid: kidId }, { count: 'exact' })
+        .order('question_id')
+        .range(from, to),
+    );
+    return (check(res, 'open_mistakes') ?? []) as Mistake[];
+  }
+
+  async getQuestions(questionIds: string[]): Promise<Map<string, QuestionContent>> {
+    if (questionIds.length === 0) return new Map();
+    const res = await this.db
+      .from('questions')
+      .select('question_id:id, type, stem_md, options, calculator, image_path, figure')
+      .in('id', questionIds);
+    const rows = (check(res, 'questions.select') ?? []) as unknown as QuestionContent[];
+    return new Map(rows.map((q) => [q.question_id, q]));
+  }
+
+  async lessonTitles(lessonIds: string[]): Promise<Map<string, string>> {
+    if (lessonIds.length === 0) return new Map();
+    const res = await this.db.from('lessons').select('id, title').in('id', lessonIds);
+    const rows = (check(res, 'lessons.titles') ?? []) as { id: string; title: string }[];
+    return new Map(rows.map((l) => [l.id, l.title]));
+  }
+
+  async recordPractice(kidId: string, questionId: string, isCorrect: boolean, at: Date) {
+    const res = await this.db.from('practice_answers').upsert({
+      kid_id: kidId,
+      question_id: questionId,
+      is_correct: isCorrect,
+      answered_at: at.toISOString(),
+    });
+    check(res, 'practice_answers.upsert');
+  }
 
   async getAssessment(id: string): Promise<Assessment | null> {
     const res = await this.db

@@ -10,6 +10,7 @@ import { homeGallery } from '@/features/home';
 import { inboxGallery } from '@/features/inbox';
 import { labsGallery } from '@/features/labs';
 import { learnGallery } from '@/features/learn';
+import { practiceGallery } from '@/features/practice';
 import { progressGallery } from '@/features/progress';
 import { settingsGallery } from '@/features/settings';
 import { teachingGallery } from '@/features/teaching';
@@ -22,6 +23,7 @@ export const gallery: GalleryEntry[] = [
   ...assessmentsGallery,
   ...learnGallery,
   ...labsGallery,
+  ...practiceGallery,
   ...progressGallery,
   ...familyGallery,
   ...inboxGallery,
