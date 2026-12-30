@@ -9,6 +9,147 @@
     />
     <title>Area of a parallelogram lab</title>
     <!-- lab-kit: css -->
+    <style>
+      .intro {
+        margin-bottom: 12px;
+      }
+      .task {
+        margin: 0 0 8px;
+      }
+      .task .n {
+        display: block;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--brass-deep);
+      }
+      .task .q {
+        display: block;
+        font-family: var(--font);
+        font-size: 19px;
+        line-height: 26px;
+        font-weight: 500;
+      }
+      .scene {
+        max-width: 480px;
+        margin: 0 auto;
+      }
+      .scene * {
+        pointer-events: none;
+      }
+      .scene .drag,
+      .scene .drag * {
+        pointer-events: all;
+      }
+      .scene text {
+        font-family: var(--read);
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .metrics.four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .metrics:empty {
+        display: none;
+      }
+      .metric {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 8px 10px;
+        min-width: 0;
+      }
+      .metric .k,
+      .metric .f {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-family: var(--font);
+        font-size: 23px;
+        line-height: 30px;
+      }
+      .metric.base .v {
+        color: var(--sky-deep);
+      }
+      .metric.high .v {
+        color: var(--brass-deep);
+      }
+      .metric.ok {
+        background: var(--success-soft);
+        border-color: var(--success);
+      }
+      .metric.off .v {
+        color: var(--muted);
+      }
+      .chips {
+        margin: 0;
+      }
+      .chips .btn {
+        flex: 1 1 0;
+        padding: 10px 6px;
+        text-align: center;
+      }
+      .chips .btn.done {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .move {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .move output {
+        font-family: var(--font);
+        font-size: 17px;
+        min-width: 104px;
+        text-align: center;
+      }
+      .move .btn {
+        text-align: center;
+      }
+      .screen {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 8px;
+        font-family: var(--font);
+        font-size: 20px;
+      }
+      .screen output {
+        min-width: 84px;
+        min-height: 36px;
+        border-bottom: 2px solid var(--brass);
+        font-size: 26px;
+        line-height: 34px;
+        text-align: center;
+      }
+      .keys {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(44px, 1fr));
+        gap: 6px;
+      }
+      .keys .btn {
+        padding: 8px 0;
+        font-size: 20px;
+        text-align: center;
+      }
+      .how {
+        margin: 0;
+        padding-left: 22px;
+      }
+      .how li {
+        padding: 3px 0;
+      }
+      .actions .btn {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+    </style>
   </head>
   <body>
     <header>
@@ -18,2071 +159,1134 @@
       </div>
     </header>
     <main>
-      <h1>How much paint?</h1>
-      <p class="intro">
-        Sports day is tomorrow, and Year 8 is painting parallelograms on the playground. Youssef
-        orders too much paint. Get each order right and earn a tile for the sports-day picture.
-      </p>
+      <h1>Turn it into a rectangle</h1>
+      <p class="intro">Move the shape and watch the numbers.</p>
       <div class="tabs" role="tablist" aria-label="Lab steps">
-        <button class="tab" role="tab" data-tab="cut" aria-selected="true">
-          <span class="n">Step 1</span>Cut
+        <button class="tab" role="tab" data-tab="slide" aria-selected="true">
+          <span class="n">Step 1</span>Slide
         </button>
         <button class="tab" role="tab" data-tab="lean" aria-selected="false">
           <span class="n">Step 2</span>Lean
         </button>
-        <button class="tab" role="tab" data-tab="stick" aria-selected="false">
-          <span class="n">Step 3</span>Height
+        <button class="tab" role="tab" data-tab="units" aria-selected="false">
+          <span class="n">Step 3</span>Units
         </button>
-        <button class="tab" role="tab" data-tab="orders" aria-selected="false">
-          <span class="n">Try it</span>Orders
+        <button class="tab" role="tab" data-tab="base" aria-selected="false">
+          <span class="n">Step 4</span>Base
         </button>
-        <button class="tab" role="tab" data-tab="free" aria-selected="false">
-          <span class="n">Your turn</span>Free play
+        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
+          <span class="n">Try it</span>Practice
         </button>
       </div>
       <div class="layout">
-        <section class="card stage" aria-label="Drawing">
-          <div class="quest">
-            <svg id="reward" role="img"></svg>
-            <div>
-              <p class="goal" id="goal"></p>
-              <p class="count" id="count"></p>
-            </div>
-          </div>
-          <div class="chips" id="pick" role="group" aria-label="Choose an order" hidden></div>
-          <div class="say" id="say" aria-live="polite"></div>
+        <section class="card stage" aria-label="Task and drawing">
+          <div class="chips" id="pick" role="group" aria-label="Choose one"></div>
+          <p class="task" id="task" aria-live="polite"></p>
           <p class="eqline" id="eq" aria-live="polite"></p>
           <svg
             class="scene"
             id="scene"
             viewBox="0 0 360 250"
             role="group"
-            aria-label="The playground from above"
+            aria-label="Drawing"
           ></svg>
           <p class="hintline" id="hintline"></p>
-          <p class="feedback" id="feedback" aria-live="polite"></p>
           <div class="act" id="act"></div>
-          <div class="actions">
-            <button type="button" class="btn" id="hint">Hint</button>
-            <button type="button" class="btn" id="again">Start this one again</button>
-          </div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <div class="actions" id="actions"></div>
+          <div class="metrics" id="metrics" aria-live="polite"></div>
         </section>
-        <section class="card" aria-label="Working">
-          <h2>Working</h2>
-          <p class="count" id="empty">Each thing you find out is written here.</p>
-          <div class="work" id="work"></div>
+        <section class="card" aria-label="How to do it">
+          <h2 id="howtitle"></h2>
+          <ol class="how" id="how"></ol>
         </section>
       </div>
       <section class="card ref" aria-label="Words and rules">
         <h2>Words and rules</h2>
         <ul>
+          <li><b>Area of a parallelogram</b><span class="f">base × height</span></li>
           <li>
-            <b>Area of a parallelogram</b><span class="f">base × perpendicular height, A = bh</span>
-          </li>
-          <li><b>Perpendicular</b><span class="f">At a right angle (90°) to the base</span></li>
-          <li>
-            <b>Why it works</b
-            ><span class="f">Cut a triangle off, slide it across: a rectangle, the same area</span>
-          </li>
-          <li><b>Sloping side</b><span class="f">It is not the height. Leave it out</span></li>
-          <li><b>Units</b><span class="f">Make the lengths match first: 10 mm = 1 cm</span></li>
-          <li>
-            <b>Missing length</b><span class="f">Divide the area by the length you know</span>
+            <b>Height</b><span class="f">Straight up from the base, at a right angle (90°)</span>
           </li>
           <li>
-            <b>Estimate</b
-            ><span class="f">Round each length to one significant figure, then multiply</span>
+            <b>Sloping side</b><span class="f">Not the height. Do not use it for the area</span>
           </li>
+          <li><b>Units</b><span class="f">Make them match first: 10 mm = 1 cm</span></li>
+          <li><b>Missing base</b><span class="f">base = area ÷ height</span></li>
         </ul>
       </section>
     </main>
     <!-- lab-kit: js -->
-    <!-- lab-kit: story yassin youssef hadeer -->
     <script>
       (function () {
         'use strict';
         var $ = Kit.$;
-        var button = Kit.button;
         var svg = $('scene');
 
-        /* Lengths: b base, h perpendicular height, s sloping side. Areas are never written here. */
+        /* Lengths: b base, h height, k how far the top is pushed along, s sloping side. */
         var DATA = Kit.data({
-          cut: { b: 10, h: 3, s: 5, unit: 'm', pot: 5, ordered: 10 },
-          lean: { b: 10, h: 3, from: 4, min: -3, max: 6, tries: 3 },
-          stick: {
-            b: 9,
-            h: 4,
-            s: 5,
-            unit: 'm',
-            tiltedLeft: [4.5, 4.1],
-            tiltedRight: [4.1, 4.5, 5],
-          },
-          orders: [
-            {
-              id: 'banner',
-              name: 'Banner',
-              kind: 'area',
-              b: 11,
-              h: 4,
-              s: 5,
-              unit: 'm',
-              left: true,
-            },
-            { id: 'badge', name: 'Badge', kind: 'area', b: 4, h: 5.5, s: 6, unit: 'cm', mm: 55 },
-            { id: 'track', name: 'Track', kind: 'base', area: 68, h: 4, s: 5, unit: 'm', max: 18 },
-            {
-              id: 'sticker',
-              name: 'Sticker',
-              kind: 'base',
-              area: 700,
-              h: 20,
-              s: 25,
-              unit: 'mm',
-              cm: 2,
-            },
-            { id: 'double', name: 'Double', kind: 'copies', b: 5, h: 2, lean: 1, unit: 'm' },
+          slide: [
+            { b: 5, h: 3, k: 2 },
+            { b: 3, h: 4, k: 2 },
+            { b: 4, h: 5, k: 3 },
           ],
-          free: { b: [7, 11], h: [3, 6], more: [1, 2] },
-          estimate: { b: [6, 9], h: [3, 5], tenths: [1, 2, 3], more: 2 },
+          lean: { b: 5, h: 3, k: 1, target: 20, looks: 3 },
+          units: { b: 5, h: 2, k: 1, mm: 20 },
+          base: [
+            { area: 24, h: 4, k: 1 },
+            { area: 35, h: 5, k: 1 },
+            { area: 18, h: 3, k: 1 },
+          ],
+          practice: [
+            { id: 'grid', b: 6, h: 3, k: 2, unit: 'cm', find: 'area' },
+            { id: 'slope', b: 9, h: 4, k: 3, s: 5, unit: 'm', find: 'area' },
+            { id: 'tall', b: 4, h: 7, k: 5, unit: 'm', find: 'area' },
+            { id: 'mistake', b: 9, h: 1.5, k: 1, mm: 15, unit: 'cm', find: 'area' },
+            { id: 'base', area: 42, h: 6, k: 2, unit: 'cm', find: 'base' },
+            { id: 'both', area: 18, h: 2, k: 1, mm: 20, unit: 'cm', find: 'base' },
+          ],
         });
 
         /* ---- Exact maths ---- */
-        function round(v, places) {
-          var k = Math.pow(10, places);
-          return Math.round((v + Number.EPSILON) * k) / k;
+        function round(v) {
+          return Math.round(v * 1000) / 1000;
         }
         function area(c) {
-          return round(c.b * c.h, 6);
+          return round(c.b * c.h);
         }
-        /** How far the top is pushed along: to the right, or to the left when it is negative. */
-        function leanOf(c) {
-          if (c.lean !== undefined) return c.lean;
-          return (c.left ? -1 : 1) * Math.sqrt(c.s * c.s - c.h * c.h);
+        function baseOf(c) {
+          return c.b === undefined ? round(c.area / c.h) : c.b;
         }
-        /** Measured from the corners, so that the drawing and the formula must agree. */
-        function shoelace(p) {
-          var sum = p.reduce(function (t, a, i) {
-            var n = p[(i + 1) % p.length];
-            return t + a[0] * n[1] - n[0] * a[1];
-          }, 0);
-          return round(Math.abs(sum) / 2, 6);
-        }
-        function corners(b, h, lean) {
-          return [
-            [0, 0],
-            [b, 0],
-            [b + lean, h],
-            [lean, h],
-          ];
-        }
-        function missing(c) {
-          return c.area / c.h;
+        function answer(c) {
+          return c.find === 'base' ? baseOf(c) : area(c);
         }
         function sound(c) {
-          if (c.kind === 'base')
-            return (
-              missing(c) % 1 === 0 &&
-              (c.cm ? c.cm * 10 === c.h : missing(c) < c.max) &&
-              c.s > c.h &&
-              c.h > 0
-            );
           return (
-            shoelace(corners(c.b, c.h, leanOf(c))) === area(c) &&
-            (c.s === undefined || c.s > c.h) &&
-            (c.mm === undefined || c.mm === c.h * 10)
+            baseOf(c) > 0 &&
+            (c.area === undefined || c.area === round(baseOf(c) * c.h)) &&
+            (c.mm === undefined || c.mm === c.h * 10) &&
+            (c.s === undefined || c.s * c.s === c.h * c.h + c.k * c.k)
           );
         }
-        var C = DATA.cut;
-        var LEAN = DATA.lean;
-        var STICK = DATA.stick;
-        var ok = [C, LEAN, STICK]
-          .map(function (c) {
-            return sound(c.from === undefined ? c : { b: c.b, h: c.h, lean: c.from });
-          })
-          .concat(DATA.orders.map(sound), area(C) % C.pot === 0);
-        if (!Kit.check('Parallelogram lab', ok)) return;
-        var POTS = area(C) / C.pot;
+        var all = DATA.slide.concat(DATA.lean, DATA.units, DATA.base, DATA.practice);
+        if (!Kit.check('Parallelogram lab', all.map(sound))) return;
 
-        /** A number as a kid reads it: at most one decimal place, "about" when it is rounded. */
-        function near(v) {
-          return round(v, 1) + '';
-        }
-        function length(v, unit) {
-          return (Math.abs(v - round(v, 1)) > 1e-9 ? 'about ' : '') + near(v) + ' ' + unit;
-        }
-        function sq(v, unit) {
-          return near(v) + ' ' + unit + '²';
-        }
+        /* ---- What each step says ---- */
+        var HOW = {
+          slide: [
+            'Why it works',
+            [
+              'Cut a triangle off one end.',
+              'Slide it to the other end. Nothing is added or lost.',
+              'Now it is a rectangle, so area = base × height.',
+            ],
+          ],
+          lean: [
+            'What to look for',
+            [
+              'The height goes straight up from the base.',
+              'Leaning changes the sloping side only.',
+              'Same base and same height: same area.',
+            ],
+          ],
+          units: [
+            'Check the units first',
+            [
+              'Look at both lengths. Are the units the same?',
+              'If not, change one: 10 mm = 1 cm.',
+              'Then multiply base × height.',
+            ],
+          ],
+          base: [
+            'Find a missing base',
+            [
+              'Write what you know: base × height = area.',
+              'Undo the multiplying: divide.',
+              'base = area ÷ height.',
+            ],
+          ],
+          practice: [
+            'For every question',
+            [
+              'Find the base and the height.',
+              'Check that the units match.',
+              'Area: multiply. Missing base: divide.',
+            ],
+          ],
+        };
+        var ORDER = ['slide', 'lean', 'units', 'base', 'practice'];
+        var NAME = { lean: 'Lean', units: 'Units', base: 'Base', practice: 'Practice' };
+        var QUESTIONS = {
+          grid: {
+            q: 'Each square is 1 cm. What is the area?',
+            hint: 'Count the squares along the bottom: that is the base. Then count straight up.',
+          },
+          slope: {
+            q: 'What is the area of this parallelogram?',
+            hint: 'You only need two of the three lengths. The height has the right-angle mark.',
+          },
+          tall: {
+            q: 'What is the area? The height is drawn outside.',
+            hint: 'The height can be outside the shape. It is still base × height.',
+          },
+          mistake: {
+            q: 'A student wrote 9 × 15 = 135 cm². It is wrong. What is the correct area?',
+            hint: 'One length is in cm and one is in mm. Change 15 mm to cm first.',
+          },
+          base: {
+            q: 'The area is 42 cm². How long is the base?',
+            hint: 'base × 6 = 42. Which operation undoes × 6?',
+          },
+          both: {
+            q: 'The area is 18 cm². How long is the base, in cm?',
+            hint: 'Change 20 mm to cm first. Then divide the area by the height.',
+          },
+        };
 
-        /** A calculator's answer, exact: three decimal places hold every one here. */
-        function calc(v) {
-          return round(v, 3);
-        }
-
-        /* ---- Drawing: numbers and escaped text are all that goes into markup ---- */
-        var PAINT = '#3498db';
-        var GOLD = '#e3bc6e';
-        var LIGHT = '#ffe08a';
-        var INK = '#0f2542';
-        /** Metres to the scene: the corner (0, 0) at (x, y), u units a metre. */
-        function frame(x, y, u) {
+        /* ---- The state ---- */
+        function fresh() {
           return {
-            u: u,
-            x: x,
-            y: y,
-            p: function (a, b) {
-              return [x + a * u, y - b * u];
+            tab: 'slide',
+            slide: { at: 0, moved: [0, 0, 0] },
+            lean: {
+              b: DATA.lean.b,
+              h: DATA.lean.h,
+              k: DATA.lean.k,
+              on: 'top',
+              task: 0,
+              seen: [DATA.lean.k],
+              first: null,
+            },
+            units: { chosen: null, typed: '', note: null, done: false },
+            base: { at: 0, b: [2, 2, 2] },
+            practice: {
+              at: 0,
+              list: DATA.practice.map(function () {
+                return { typed: '', note: null, slope: false, done: false };
+              }),
             },
           };
         }
+        var S = fresh();
+
+        /* ---- Drawing: only numbers and fixed text go into markup ---- */
+        var INK = '#0f2542';
+        var TILE = '#e8f1fa';
+        var GOLD = '#c9a35b';
+        var DEEP = '#8a6a24';
+        var RED = '#c23b3b';
+        var GREEN = '#0e7a5b';
+        var U = 34;
         function f1(n) {
           return Math.round(n * 10) / 10;
         }
-        function poly(F, pts, fill, o) {
-          o = o || {};
+        function frame(x, y, u) {
+          return function (a, b) {
+            return [f1(x + a * u), f1(y - b * u)];
+          };
+        }
+        var GRID = frame(10, 210, U);
+        function grid() {
+          var d = '';
+          for (var i = 0; i <= 10; i += 1) d += 'M' + (10 + i * U) + ' 6V244';
+          for (var j = 0; j <= 7; j += 1) d += 'M10 ' + (6 + j * U) + 'H350';
+          return '<path d="' + d + '" stroke="#dce2ea" stroke-width="1" fill="none"/>';
+        }
+        function poly(P, pts, fill, stroke, more) {
           return (
             '<polygon points="' +
             pts
-              .map(function (q) {
-                var a = F.p(q[0], q[1]);
-                return f1(a[0]) + ',' + f1(a[1]);
+              .map(function (p) {
+                return P(p[0], p[1]).join(',');
               })
               .join(' ') +
             '" fill="' +
             fill +
-            '" fill-opacity="' +
-            (o.op === undefined ? 1 : o.op) +
             '" stroke="' +
-            (o.stroke || '#ffffff') +
-            '" stroke-width="' +
-            (o.width === undefined ? 2.5 : o.width) +
-            '" stroke-linejoin="round"' +
-            (o.dash ? ' stroke-dasharray="' + o.dash + '"' : '') +
+            (stroke || INK) +
+            '" stroke-width="2" stroke-linejoin="round"' +
+            (more || '') +
             '/>'
           );
         }
-        function seg(F, a, b, colour, width, dash) {
-          var p = F.p(a[0], a[1]);
-          var q = F.p(b[0], b[1]);
+        function line(P, a, b, colour, more) {
+          var p = P(a[0], a[1]);
+          var q = P(b[0], b[1]);
           return (
             '<path d="M' +
-            f1(p[0]) +
-            ' ' +
-            f1(p[1]) +
-            ' L' +
-            f1(q[0]) +
-            ' ' +
-            f1(q[1]) +
-            '" fill="none" stroke="' +
+            p.join(' ') +
+            'L' +
+            q.join(' ') +
+            '" stroke="' +
             colour +
-            '" stroke-width="' +
-            width +
-            '" stroke-linecap="round"' +
-            (dash ? ' stroke-dasharray="' + dash + '"' : '') +
+            '" stroke-width="2" fill="none"' +
+            (more || '') +
             '/>'
           );
         }
-        function text(x, y, s, size, fill) {
+        function label(x, y, text, colour, anchor) {
           return (
             '<text x="' +
             f1(x) +
             '" y="' +
             f1(y) +
-            '" text-anchor="middle" font-family="Jost" font-weight="500" font-size="' +
-            size +
-            '" fill="' +
-            fill +
+            '" font-size="15" font-weight="600" fill="' +
+            (colour || INK) +
+            '" stroke="#fff" stroke-width="4" paint-order="stroke" text-anchor="' +
+            (anchor || 'middle') +
             '">' +
-            Kit.esc(s) +
+            Kit.esc(text) +
             '</text>'
           );
         }
-        var TONES = {
-          plain: ['#ffffff', '#c9a35b', INK],
-          good: ['#e3f6ef', '#0e7a5b', '#0e7a5b'],
-          bad: ['#fbeaea', '#c23b3b', '#c23b3b'],
-        };
-        /** A length or an area on the drawing. With a piece it is something to tap. */
-        function pill(x, y, s, tone, attrs) {
-          var t = TONES[tone || 'plain'];
-          var w = Math.max(38, s.length * 8 + 14);
-          x = Math.max(w / 2 + 3, Math.min(357 - w / 2, x));
-          var hit = Math.max(52, w);
+        function corners(x, b, h, k) {
+          return [
+            [x, 0],
+            [x + b, 0],
+            [x + b + k, h],
+            [x + k, h],
+          ];
+        }
+        /** The height: dashed, with its right-angle mark, at x; its number on one side. */
+        function heightLine(P, x, h, text, side) {
+          var p = P(x, 0);
+          var q = P(x, h);
+          var d = side === 'left' ? -1 : 1;
+          return (
+            line(P, [x, 0], [x, h], DEEP, ' stroke-dasharray="5 4"') +
+            '<path d="M' +
+            (p[0] + 9 * d) +
+            ' ' +
+            p[1] +
+            'v-9h' +
+            -9 * d +
+            '" stroke="' +
+            DEEP +
+            '" stroke-width="1.5" fill="none"/>' +
+            label(p[0] + 8 * d, (p[1] + q[1]) / 2 + 5, text, DEEP, d < 0 ? 'end' : 'start')
+          );
+        }
+        function baseLabel(P, x, b, text) {
+          var p = P(x + b / 2, 0);
+          return label(p[0], p[1] + 22, text, '#1c6fb7');
+        }
+        function handle(P, x, y, id, text, on) {
+          var p = P(x, y);
           return (
             '<g' +
-            (attrs || '') +
-            '>' +
-            (attrs
-              ? '<rect x="' +
-                f1(x - hit / 2) +
-                '" y="' +
-                f1(y - 26) +
-                '" width="' +
-                f1(hit) +
-                '" height="52" fill="transparent"/>'
-              : '') +
-            '<rect class="ring" x="' +
-            f1(x - w / 2) +
-            '" y="' +
-            f1(y - 13) +
-            '" width="' +
-            f1(w) +
-            '" height="26" rx="13" fill="' +
-            t[0] +
+            Kit.piece('h', id, text) +
+            '><circle cx="' +
+            p[0] +
+            '" cy="' +
+            p[1] +
+            '" r="24" fill="transparent"/><circle class="ring" cx="' +
+            p[0] +
+            '" cy="' +
+            p[1] +
+            '" r="11" fill="' +
+            (on ? GOLD : '#f3e6cb') +
             '" stroke="' +
-            t[1] +
-            '" stroke-width="1.5"/>' +
-            text(x, y + 5.5, s, 16, t[2]) +
-            '</g>'
-          );
-        }
-        /** An invisible area round a small piece, so that a finger always finds it. */
-        function reach(F, pts) {
-          var q = pts.map(function (a) {
-            return F.p(a[0], a[1]);
-          });
-          var span = function (i) {
-            var v = q.map(function (a) {
-              return a[i];
-            });
-            var lo = Math.min.apply(null, v);
-            var size = Math.max.apply(null, v) - lo;
-            var grow = Math.max(0, 54 - size);
-            return [f1(lo - grow / 2), f1(size + grow)];
-          };
-          var x = span(0);
-          var y = span(1);
-          return (
-            '<rect x="' +
-            x[0] +
-            '" y="' +
-            y[0] +
-            '" width="' +
-            x[1] +
-            '" height="' +
-            y[1] +
-            '" fill="transparent"/>'
-          );
-        }
-        function grid(F, x1, y1, x0) {
-          var out = '';
-          x0 = x0 || 0;
-          for (var x = x0; x <= x1; x += 1)
-            out += seg(F, [x, 0], [x, y1], 'rgba(255,255,255,0.45)', 1);
-          for (var y = 0; y <= y1; y += 1)
-            out += seg(F, [x0, y], [x1, y], 'rgba(255,255,255,0.45)', 1);
-          return out;
-        }
-        /** The perpendicular height from the corner above the base, with its right angle. */
-        function heightLine(F, x, h) {
-          var z = 11 / F.u;
-          return (
-            seg(F, [x, 0], [x, h], LIGHT, 3, '7 5') +
-            seg(F, [x + z, 0], [x + z, z], LIGHT, 2) +
-            seg(F, [x + z, z], [x, z], LIGHT, 2)
-          );
-        }
-        /** Draws the scene, h units high: no more playground than the step needs. */
-        function paint(h, markup) {
-          svg.setAttribute('viewBox', '0 0 360 ' + h);
-          svg.innerHTML = '<rect width="360" height="' + h + '" fill="#5b6b7e"/>' + markup;
-        }
-        function handle(x, y, both) {
-          return (
-            '<g transform="translate(' +
-            f1(x) +
-            ' ' +
-            f1(y) +
-            ')"><circle r="26" fill="transparent"/><circle class="ring" r="15" fill="#c9a35b" stroke="' +
+            DEEP +
+            '" stroke-width="2"/><circle cx="' +
+            p[0] +
+            '" cy="' +
+            p[1] +
+            '" r="3.5" fill="' +
             INK +
-            '" stroke-width="1.5"/><path d="M-4 -5 L-9 0 L-4 5 M4 -5 L9 0 L4 5' +
-            (both ? ' M-5 -4 L0 -9 L5 -4 M-5 4 L0 9 L5 4' : '') +
-            '" fill="none" stroke="' +
-            INK +
-            '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>'
+            '"/></g>'
           );
-        }
-        /** The sports-day picture: n of the eight parallelograms round one point that make a star. */
-        function star(cx, cy, r, n) {
-          var out = '';
-          for (var i = 0; i < n; i += 1) {
-            var at = function (k, len) {
-              var a = ((i + k) * Math.PI) / 4 - Math.PI / 2;
-              return [cx + len * Math.cos(a), cy + len * Math.sin(a)];
-            };
-            var p = at(0, r);
-            var q = at(1, r);
-            out +=
-              '<polygon points="' +
-              [[cx, cy], p, [p[0] + q[0] - cx, p[1] + q[1] - cy], q]
-                .map(function (z) {
-                  return f1(z[0]) + ',' + f1(z[1]);
-                })
-                .join(' ') +
-              '" fill="' +
-              (i % 2 ? GOLD : PAINT) +
-              '" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>';
-          }
-          return out;
         }
 
-        /* ---- State: every step keeps its own, so changing tab loses nothing ---- */
-        var STEPS = ['cut', 'lean', 'stick'];
-        var TOTAL = STEPS.length + DATA.orders.length;
-        var S;
-        function doneCount() {
-          return Object.keys(S.done).length;
+        /* ---- Parts of the page ---- */
+        function task(small, text) {
+          Kit.show($('task'), [
+            { t: small, cls: 'n' },
+            { t: text, cls: 'q' },
+          ]);
         }
-        var drawReward = Story.reward($('reward'), function (done) {
-          return done ? star(50, 50, 21, done) : text(50, 59, '?', 26, '#51607a');
-        });
-        function showReward() {
-          drawReward(doneCount(), TOTAL);
-          $('count').textContent =
-            doneCount() === TOTAL
-              ? 'All ' + TOTAL + ' tiles earned'
-              : doneCount() + ' of ' + TOTAL + ' tiles earned';
-        }
-        function finish(st) {
-          st.over = true;
-          $('hint').hidden = true;
-          if (!S.done[st.key]) {
-            S.done[st.key] = true;
-            Kit.progress(doneCount(), TOTAL);
-          }
-          showReward();
-        }
-        /** What a kid says and why something is right or wrong stay with the step. */
-        function talk(st, who, mood, line) {
-          st.said = [who, mood, line];
-          Story.say(who, mood, line);
-        }
-        function tell(st, line, kind) {
-          st.told = [line, kind];
-          Kit.feedback(line, kind);
-        }
-        function eq(parts, cls) {
-          Kit.show($('eq'), cls ? { cls: cls, t: parts } : parts);
-        }
-        function act(items) {
-          $('act').textContent = '';
-          items.forEach(function (e) {
-            $('act').appendChild(e);
-          });
-        }
-        function moves(list, cls) {
-          return Kit.make(
-            'div',
-            { cls: 'moves' },
-            list.map(function (m) {
-              return button(m[0], cls || '', m[1], m[2]);
-            }),
-          );
-        }
-        function chips(label, list, fn) {
-          return Kit.make(
-            'div',
-            { cls: 'chips', role: 'group', 'aria-label': label },
-            list.map(function (t, i) {
-              return button(t, '', fn.bind(null, i));
-            }),
-          );
-        }
-        function working(st, check) {
-          $('empty').hidden = st.lines.length > 0;
-          Kit.work(
-            st.lines.map(function (l) {
-              return { row: l };
-            }),
-            check || '',
-          );
-        }
-        function seeScene() {
-          svg.scrollIntoView({ block: 'nearest', behavior: Kit.reduced ? 'auto' : 'smooth' });
-        }
-
-        /* ================= Step 1: cut a triangle, slide it, paint the rectangle ================= */
-        var FC = frame(26, 94, 22);
-        /** The part of a shape on one side of the upright line x = c. */
-        function clip(pts, c, left) {
-          var out = [];
-          pts.forEach(function (a, i) {
-            var b = pts[(i + 1) % pts.length];
-            var inA = left ? a[0] <= c : a[0] >= c;
-            var inB = left ? b[0] <= c : b[0] >= c;
-            if (inA) out.push(a);
-            if (inA !== inB) {
-              var k = (c - a[0]) / (b[0] - a[0]);
-              out.push([c, a[1] + k * (b[1] - a[1])]);
-            }
-          });
-          return out;
-        }
-        function shift(pts, dx, dy) {
-          return pts.map(function (a) {
-            return [a[0] + dx, a[1] + dy];
-          });
-        }
-        /** The triangle at the sloping end, the same triangle slid to the other end, and the
-            rectangle they make, whichever way the shape leans. */
-        function slidePicture(b, h, k) {
-          var at = k < 0 ? b + k : k;
-          var part = k ? clip(corners(b, h, k), at, k > 0) : [];
-          return {
-            part: part,
-            moved: shift(part, k < 0 ? -b : b, 0),
-            rect: shift(corners(b, h, 0), k, 0),
-          };
-        }
-        /** Where the perpendicular height is drawn, so that it stands inside the shape. */
-        function heightAt(k) {
-          return Math.max(0, k);
-        }
-        function pot(x, y, full) {
-          return (
-            '<g transform="translate(' +
-            f1(x) +
-            ' ' +
-            f1(y) +
-            ')"' +
-            (full ? '' : ' opacity="0.3"') +
-            '><path d="M-10 -17 Q0 -32 10 -17" fill="none" stroke="' +
-            INK +
-            '" stroke-width="1.5"/><path d="M-11 -18 V8 Q0 13 11 8 V-18 Z" fill="#e9eef4" stroke="' +
-            INK +
-            '" stroke-width="1.5" stroke-linejoin="round"/><rect x="-11" y="-11" width="22" height="10" fill="' +
-            (full ? PAINT : '#e9eef4') +
-            '" stroke="' +
-            INK +
-            '"/><ellipse cx="0" cy="-18" rx="11" ry="3.5" fill="' +
-            (full ? PAINT : '#5b6b7e') +
-            '" stroke="' +
-            INK +
-            '" stroke-width="1.5"/></g>'
-          );
-        }
-        function drawCut(st) {
-          var lean = leanOf(C);
-          var whole = corners(C.b, C.h, lean);
-          var full = st.pots === POTS;
-          var out = '';
-          var named = st.phase === 'done';
-          if (st.phase === 'cut') {
-            out += poly(FC, whole, PAINT, { op: 0.25 }) + grid(FC, C.b + lean, C.h);
-            var top = st.c < lean ? (C.h * st.c) / lean : C.h;
-            var foot = FC.p(st.c, 0);
-            out += seg(FC, [st.c, -1], [st.c, top], LIGHT, 3.5, '7 5');
-            out +=
-              '<g' +
-              Kit.piece(
-                'cutter',
-                'c',
-                'Cutting line, ' + st.c + ' m along the base. Drag it, or use the buttons.',
-              ) +
-              '>' +
-              handle(foot[0], foot[1] + 32) +
-              '</g>';
-          } else {
-            var slid = st.slid * C.b;
-            var stay = clip(whole, st.c, false);
-            var piece = shift(clip(whole, st.c, true), slid + st.dx, st.dy);
-            out += poly(FC, whole, 'none', { width: 1.5, dash: '5 5' });
-            out += poly(FC, stay, PAINT, { op: full ? 1 : 0.25 });
-            for (var k = 0; !full && k < st.pots; k += 1) {
-              var x = st.c + (k % 2) * C.pot;
-              var y = Math.floor(k / 2);
-              out += poly(FC, shift(corners(C.pot, 1, 0), x, y), PAINT, { width: 0 });
-            }
-            var movable = st.phase === 'slide' || st.phase === 'home';
-            var show = poly(FC, piece, full ? PAINT : GOLD, {
-              op: full ? 1 : st.phase === 'pour' ? 0.35 : 0.95,
-            });
-            var held =
-              st.phase === 'slide'
-                ? 'The piece you cut off. Drag it to the right end, or tap it.'
-                : 'The piece. Drag it back to the left end, or tap it.';
-            out += movable
-              ? '<g' + Kit.piece('part', 'p', held) + '>' + reach(FC, piece) + show + '</g>'
-              : show;
-            out += grid(FC, C.b + lean, C.h);
-          }
-          if (st.phase === 'pour') {
-            for (var i = 0; i < C.ordered; i += 1) out += pot(42 + i * 31, 176, i >= st.pots);
-            out +=
-              '<g' +
-              Kit.piece(
-                'pot',
-                'p',
-                'Paint pots, ' + (C.ordered - st.pots) + ' left. Tap to pour one.',
-              ) +
-              '><rect class="ring" x="16" y="142" width="328" height="56" rx="14" fill="transparent"/></g>';
-            if (st.dx) out += pot(st.dx, st.dy, true);
-          } else if (st.phase === 'home' || named) {
-            for (var j = 0; j < C.ordered - POTS; j += 1) out += pot(250 + j * 28, 178, true);
-            out += text(130, 182, C.ordered - POTS + ' spare pots', 16, '#ffffff');
-          }
-          var mid = FC.p(C.b / 2, 0);
-          if (named) {
-            out += heightLine(FC, lean, C.h) + seg(FC, [0, 0], [C.b, 0], LIGHT, 4);
-            var at = FC.p(lean, C.h / 2);
-            out += pill(mid[0], mid[1] + 22, 'base ' + C.b + ' m');
-            out += pill(at[0] + 58, at[1], 'height ' + C.h + ' m');
-          } else if (st.phase === 'pour') {
-            var r = FC.p(st.c + C.b / 2, 0);
-            out += pill(r[0], r[1] + 22, C.b + ' m');
-            var side = FC.p(st.c, C.h / 2);
-            out += pill(side[0] - 30, side[1], C.h + ' m');
-          }
-          paint(206, out);
-
-          $('hintline').textContent = {
-            cut: 'Drag the gold handle to choose where to cut.',
-            slide: 'Drag the gold piece to the other end, or tap it.',
-            wrong: 'Both ends still slope.',
-            pour: 'One pot covers ' + C.pot + ' squares. Drag a pot up, or tap the pots.',
-            home: 'Drag the piece back to the left end, or tap it.',
-            done: '',
-          }[st.phase];
-          if (st.phase === 'cut') {
-            eq('How many square metres?');
-            act([
-              moves([
-                ['Left', moveCut.bind(null, st, -1), 'Move the cutting line left'],
-                ['Right', moveCut.bind(null, st, 1), 'Move the cutting line right'],
+        function metrics(list) {
+          var box = $('metrics');
+          box.className = 'metrics' + (list.length === 4 ? ' four' : '');
+          box.textContent = '';
+          list.forEach(function (m) {
+            box.appendChild(
+              Kit.make('div', { cls: 'metric ' + (m[3] || '') }, [
+                Kit.make('div', { cls: 'k' }, [m[0]]),
+                Kit.make('div', { cls: 'v' }, [m[1]]),
+                Kit.make('div', { cls: 'f' }, [m[2]]),
               ]),
-              button('Cut here', 'primary wide', makeCut.bind(null, st)),
-            ]);
-          } else if (st.phase === 'slide') {
-            eq('Same squares, new place');
-            act([]);
-          } else if (st.phase === 'wrong') {
-            eq('Not a rectangle yet');
-            act([button('Put it back', 'primary wide', restart)]);
-          } else if (st.phase === 'pour') {
-            eq(
-              st.pots
-                ? st.pots + ' × ' + C.pot + ' = ' + sq(st.pots * C.pot, 'm') + ' painted'
-                : 'A rectangle: ' + C.h + ' rows of ' + C.b,
             );
-            act([]);
-          } else if (st.phase === 'home') {
-            eq('Painted: ' + sq(area(C), 'm'));
-            act([]);
-          } else {
-            eq(C.b + ' × ' + C.h + ' = ' + sq(area(C), 'm'), 'rel-ok');
-            act([nextStep('Next: push the shape over', 'lean')]);
+          });
+        }
+        function add(id, node) {
+          $(id).appendChild(node);
+          return node;
+        }
+        function chips(count, at, isDone, word, go) {
+          for (var i = 0; i < count; i += 1) {
+            (function (n) {
+              var done = isDone(n);
+              var b = Kit.button(
+                (word ? word + ' ' : '') + (n + 1) + (done ? ' ✓' : ''),
+                (n === at ? 'chosen ' : '') + (done ? 'done' : ''),
+                function () {
+                  go(n);
+                  draw();
+                },
+                (word || 'Question') + ' ' + (n + 1) + (done ? ', done' : ''),
+              );
+              b.setAttribute('aria-pressed', n === at ? 'true' : 'false');
+              add('pick', b);
+            })(i);
           }
-          working(st, named ? 'area = base × height, or A = bh ✓' : '');
         }
-        function moveCut(st, by) {
-          st.c = Math.max(1, Math.min(C.b - 1, st.c + by));
-          drawCut(st);
-        }
-        function makeCut(st) {
-          st.phase = 'slide';
-          tell(st, '', '');
-          talk(st, 'hadeer', 'think', 'Cut. Now see if the piece fits at the other end.');
-          drawCut(st);
-        }
-        function slide(st, to, then) {
-          var from = [st.slid, st.dx, st.dy];
-          st.moving = true;
-          Story.tween(
-            0,
-            1,
-            480,
-            function (k) {
-              st.slid = from[0] + (to - from[0]) * k;
-              st.dx = from[1] * (1 - k);
-              st.dy = from[2] * (1 - k);
-              drawCut(st);
-            },
-            function () {
-              st.moving = false;
-              if (then) then();
-            },
-          );
-        }
-        function slidIn(st) {
-          if (st.c < leanOf(C)) {
-            st.phase = 'wrong';
-            talk(st, 'hadeer', 'think', 'It fits, but both ends still slope. Counting is hard.');
-            tell(
-              st,
-              'The line met the sloping side too low. Cut straight down from the top corner, ' +
-                leanOf(C) +
-                ' m along.',
-              'bad',
-            );
-          } else {
-            st.phase = 'pour';
-            st.lines.push('Rectangle: ' + C.h + ' rows of ' + C.b + ' squares');
-            talk(
-              st,
-              'yassin',
-              'happy',
-              st.c === leanOf(C)
-                ? 'It fits exactly. Now it is a rectangle. Pour the paint.'
-                : 'More than a triangle, and it still fits. Pour.',
-            );
-          }
-          drawCut(st);
-        }
-        function pour(st) {
-          if (st.phase !== 'pour') return;
-          st.pots += 1;
-          st.dx = 0;
-          st.dy = 0;
-          if (st.pots === 1) talk(st, 'youssef', 'happy', 'Nine more to go.');
-          if (st.pots === POTS - 1) talk(st, 'youssef', 'think', 'Wait. It is nearly full.');
-          if (st.pots === POTS) {
-            st.phase = 'home';
-            st.lines.push(POTS + ' pots × ' + C.pot + ' m² = ' + sq(area(C), 'm'));
-            talk(
-              st,
-              'youssef',
-              'wow',
-              'Only ' + POTS + ' pots? I ordered ' + C.ordered + '. Nobody look at me.',
-            );
-            tell(
-              st,
-              'The rectangle is full. Now slide the piece home. Will the amount of paint change?',
+        function mover(moves, text) {
+          var row = Kit.make('div', { cls: 'move', role: 'group', 'aria-label': 'Move it' });
+          var out = Kit.make('output', {}, [text]);
+          moves.forEach(function (m, i) {
+            if (i === moves.length / 2) row.appendChild(out);
+            var b = Kit.button(
+              m[0],
               '',
+              function () {
+                m[2]();
+                draw();
+              },
+              m[1],
             );
-          }
-          drawCut(st);
+            b.disabled = !!m[3];
+            row.appendChild(b);
+          });
+          add('act', row);
         }
-        function slidHome(st) {
-          st.phase = 'done';
-          st.lines.push('Parallelogram: the same ' + sq(area(C), 'm'));
-          st.lines.push('Base ' + C.b + ' m, height ' + C.h + ' m: ' + C.b + ' × ' + C.h);
-          talk(st, 'hadeer', 'happy', 'Still all painted. You only moved a piece.');
-          tell(
-            st,
-            'Why it works: nothing was added and nothing was taken away. So the parallelogram has the same area as the rectangle: base × height.',
-            'good',
+        /** The number pad. st.typed is the answer; send(value) is called by Check. */
+        function pad(st, before, unit, send) {
+          var out = Kit.make('output', { 'aria-live': 'polite', 'aria-label': 'Your answer' }, [
+            st.typed || '?',
+          ]);
+          add(
+            'act',
+            Kit.make('div', { cls: 'screen' }, [
+              Kit.make('span', {}, [before]),
+              out,
+              Kit.make('span', {}, [unit]),
+            ]),
           );
-          finish(st);
-          drawCut(st);
+          var keys = Kit.make('div', { cls: 'keys', role: 'group', 'aria-label': 'Number pad' });
+          var check;
+          function type(next) {
+            st.typed = next;
+            st.note = null;
+            st.slope = false;
+            out.textContent = st.typed || '?';
+            check.disabled = !/\d/.test(st.typed);
+            Kit.feedback('');
+          }
+          '1234567890.'.split('').forEach(function (c) {
+            keys.appendChild(
+              Kit.button(
+                c,
+                '',
+                function () {
+                  if (st.typed.length < 6 && !(c === '.' && st.typed.indexOf('.') >= 0))
+                    type(st.typed + c);
+                },
+                c === '.' ? 'Decimal point' : c,
+              ),
+            );
+          });
+          keys.appendChild(
+            Kit.button(
+              '⌫',
+              '',
+              function () {
+                type(st.typed.slice(0, -1));
+              },
+              'Delete',
+            ),
+          );
+          add('act', keys);
+          check = Kit.button('Check', 'primary', function () {
+            send(Number(st.typed));
+            draw();
+            $('feedback').scrollIntoView({ block: 'nearest' });
+          });
+          check.id = 'check';
+          check.disabled = !/\d/.test(st.typed);
+          add('actions', check);
+        }
+        function nextStep() {
+          var next = ORDER[ORDER.indexOf(S.tab) + 1];
+          add(
+            'actions',
+            Kit.button('Next: ' + NAME[next], 'primary', function () {
+              open(next);
+            }),
+          );
+        }
+        function put(markup) {
+          svg.innerHTML = markup;
         }
 
-        /* ================= Step 2: push the top along: nothing changes ================= */
-        var FL = frame(14 - LEAN.min * 17.4, 112, 17.4);
-        function drawLean(st) {
-          var k = st.lean;
-          var b = LEAN.b;
-          var h = LEAN.h;
-          var side = Math.sqrt(k * k + h * h);
-          var cut = slidePicture(b, h, k);
-          var out = poly(FL, corners(b, h, k), PAINT);
-          if (k) out += poly(FL, cut.part, GOLD, { width: 0 });
-          out += grid(FL, b + LEAN.max, h, LEAN.min);
-          out += poly(FL, corners(b, h, k), 'none');
-          out += poly(FL, cut.rect, 'none', { stroke: LIGHT, width: 2.5, dash: '7 5' });
-          var picking = st.phase === 'same';
-          var tone = function (id) {
-            return st.same[id] ? 'good' : 'plain';
+        /* ---- Step 1: slide the triangle ---- */
+        var draws = {};
+        draws.slide = function () {
+          var st = S.slide;
+          var c = DATA.slide[st.at];
+          var m = st.moved[st.at];
+          var done = m === c.b;
+          var isDone = function (i) {
+            return st.moved[i] === DATA.slide[i].b;
           };
-          var tap = function (id, words) {
-            return picking && !st.same[id] ? Kit.piece('len', id, words) : '';
-          };
-          var pb = FL.p(b / 2, 0);
-          var ph = FL.p(heightAt(k), h / 2);
-          var ps = FL.p(b + k * 0.55, h * 0.3);
-          out += heightLine(FL, heightAt(k), h);
-          out += seg(FL, [b, 0], [b + k, h], '#ff8585', 4);
-          out += pill(
-            pb[0],
-            pb[1] + 26,
-            'base ' + b + ' m',
-            tone('base'),
-            tap('base', 'The base, ' + b + ' m. Tap if it stayed the same.'),
+          chips(3, st.at, isDone, 'Shape', function (i) {
+            st.at = i;
+          });
+          task(
+            'Your task',
+            done ? 'Now it is a rectangle.' : 'Slide the gold triangle to the other end.',
           );
-          out += pill(
-            ph[0] + 54,
-            ph[1],
-            'height ' + h + ' m',
-            tone('height'),
-            tap('height', 'The height, ' + h + ' m. Tap if it stayed the same.'),
-          );
-          out += pill(
-            ps[0] + 46,
-            ps[1],
-            near(side) + ' m',
-            st.slope ? 'bad' : 'plain',
-            tap('slope', 'The sloping side, ' + near(side) + ' m. Tap if it stayed the same.'),
-          );
-          if (st.phase === 'push') {
-            var top = FL.p(k + b / 2, h);
-            out +=
+          Kit.show($('eq'), done ? c.b + ' × ' + c.h + ' = ' + area(c) + ' cm²' : 'Area = ?');
+          var X = 1;
+          var tri = [
+            [X + m, 0],
+            [X + m + c.k, 0],
+            [X + m + c.k, c.h],
+          ];
+          var body = [
+            [X + c.k, 0],
+            [X + c.b, 0],
+            [X + c.b + c.k, c.h],
+            [X + c.k, c.h],
+          ];
+          put(
+            grid() +
+              poly(GRID, corners(X, c.b, c.h, c.k), 'none', '#9aa7ba', ' stroke-dasharray="4 4"') +
+              poly(GRID, body, TILE) +
               '<g' +
-              Kit.piece('top', 't', 'The top of the shape. Drag it left or right to lean it.') +
+              (done ? '' : Kit.piece('h', 'tri', 'The triangle: slide it to the other end')) +
               '>' +
-              handle(top[0], top[1] - 18) +
-              '</g>';
-          }
-          paint(158, out);
-          eq(['Paint: ', { cls: 'rel-ok', t: sq(b * h, 'm') }]);
-          $('hintline').textContent =
-            st.phase === 'push'
-              ? 'Red: the sloping side, ' + length(side, 'm') + '. Drag the gold handle.'
-              : picking
-                ? 'Tap the two lengths that never changed.'
-                : '';
-          if (st.phase === 'guess')
-            act([
-              Kit.make('p', {}, ['Push the top so that it leans more. How much paint now?']),
-              chips('Your guess', GUESS, guess.bind(null, st)),
-            ]);
-          else if (st.phase === 'push')
-            act([
-              moves([
-                ['Push left', push.bind(null, st, -1)],
-                ['Push right', push.bind(null, st, 1)],
-              ]),
-            ]);
-          else if (picking) act([]);
-          else act([nextStep('Next: find the right height', 'stick')]);
-          working(st, st.phase === 'done' ? 'Same base, same height, same area ✓' : '');
-        }
-        var GUESS = ['More paint', 'Less paint', 'The same'];
-        function guess(st, i) {
-          st.guess = i;
-          st.phase = 'push';
-          talk(
-            st,
-            'youssef',
-            'think',
-            i === 2 ? 'The same? Prove it. Push it as far as you can.' : 'Let us see. Push it.',
+              poly(GRID, tri, done ? '#f0dfba' : GOLD) +
+              '</g>' +
+              (done
+                ? baseLabel(GRID, X + c.k, c.b, c.b + ' cm') +
+                  heightLine(GRID, X + c.k, c.h, c.h + ' cm', 'right')
+                : ''),
           );
-          drawLean(st);
-        }
-        function push(st, by) {
-          leanTo(st, st.lean + by);
-          leanLogged(st);
-        }
-        function leanTo(st, k) {
-          st.lean = Math.max(LEAN.min, Math.min(LEAN.max, Math.round(k)));
-          drawLean(st);
-        }
-        function leanLogged(st) {
-          var far = Math.abs(st.lean);
-          if (st.phase !== 'push' || st.seen[far]) return;
-          st.seen[far] = true;
-          var side = Math.sqrt(st.lean * st.lean + LEAN.h * LEAN.h);
-          st.lines.push('Sloping side ' + length(side, 'm') + ': ' + sq(LEAN.b * LEAN.h, 'm'));
-          var n = Object.keys(st.seen).length;
-          if (n === 2) talk(st, 'youssef', 'think', 'Still 30? Push it the other way too.');
-          if (n > LEAN.tries) {
-            st.phase = 'same';
-            talk(
-              st,
-              'youssef',
-              'wow',
-              st.guess === 2
-                ? 'You were right. What else stayed the same?'
-                : 'The same paint. What else stayed the same?',
+          if (!done) {
+            $('hintline').textContent =
+              'Drag it with your finger, or use the arrows. Each square is 1 cm.';
+            var go = function (d) {
+              return function () {
+                st.moved[st.at] = Math.max(0, Math.min(c.b, m + d));
+              };
+            };
+            mover(
+              [
+                ['←', 'Slide left', go(-1), m === 0],
+                ['→', 'Slide right', go(1)],
+              ],
+              'moved ' + m + ' cm',
             );
-          }
-          drawLean(st);
-        }
-        function pickSame(st, id) {
-          if (st.phase !== 'same') return;
-          if (id === 'slope') {
-            st.slope = true;
-            tell(
-              st,
-              'The sloping side changed every time you pushed. The paint did not, so the sloping side cannot decide the area.',
-              'bad',
-            );
-          } else {
-            st.same[id] = true;
-            tell(
-              st,
-              id === 'base'
-                ? 'Yes: the bottom edge never moved.'
-                : 'Yes: it is still 3 m straight up.',
+          } else
+            Kit.feedback(
+              'You moved a piece. You added nothing. So the parallelogram has the same area: ' +
+                area(c) +
+                ' cm².',
               'good',
             );
-            if (st.same.base && st.same.height) {
-              st.phase = 'done';
-              talk(st, 'hadeer', 'happy', 'Base and height. Those two decide the paint.');
-              tell(
-                st,
-                'Why it works: however far it leans, the gold triangle still slides across to make the same ' +
-                  LEAN.b +
-                  ' m by ' +
-                  LEAN.h +
-                  ' m rectangle.',
+          metrics([
+            ['Base', c.b + ' cm', 'along the bottom', 'base'],
+            ['Height', c.h + ' cm', 'straight up', 'high'],
+            [
+              'Area',
+              done ? area(c) + ' cm²' : '?',
+              done ? c.b + ' × ' + c.h : 'base × height',
+              done ? 'ok' : '',
+            ],
+          ]);
+          if (done) {
+            var left = [0, 1, 2].filter(function (i) {
+              return !isDone(i);
+            });
+            if (left.length)
+              add(
+                'actions',
+                Kit.button('Next shape', 'primary', function () {
+                  st.at = left[0];
+                  draw();
+                }),
+              );
+            else nextStep();
+          }
+        };
+
+        /* ---- Step 2: lean it, then build an area ---- */
+        function setLean(id, x, y) {
+          var s = S.lean;
+          var clamp = function (v, lo, hi) {
+            return Math.max(lo, Math.min(hi, v));
+          };
+          if (id === 'base') s.b = clamp(x, 2, Math.min(6, 8 - s.k));
+          else {
+            s.k = clamp(x, -2, Math.min(4, 8 - s.b));
+            if (s.task > 0) s.h = clamp(y, 1, 5);
+          }
+        }
+        function judgeLean() {
+          var s = S.lean;
+          var L = DATA.lean;
+          if (s.task === 0) {
+            if (s.seen.indexOf(s.k) < 0) s.seen.push(s.k);
+            if (s.seen.length >= L.looks) s.task = 1;
+          } else if (s.task === 1 && area(s) === L.target) {
+            s.first = [s.b, s.h];
+            s.task = 2;
+          } else if (s.task === 2 && area(s) === L.target && s.b !== s.first[0]) s.task = 3;
+        }
+        draws.lean = function () {
+          var s = S.lean;
+          var T = DATA.lean.target;
+          var side = Math.sqrt(s.k * s.k + s.h * s.h);
+          var P = frame(10 + 2 * U, 210, U);
+          task(
+            s.task < 3 ? 'Task ' + (s.task + 1) + ' of 3' : 'All 3 tasks done',
+            [
+              'Push the top corner sideways. Does the area change?',
+              'Make a parallelogram with an area of ' + T + ' cm².',
+              'Now make a different base and height with the same area, ' + T + ' cm².',
+              'Two shapes, one area.',
+            ][s.task],
+          );
+          Kit.show($('eq'), s.b + ' × ' + s.h + ' = ' + area(s) + ' cm²');
+          put(
+            grid() +
+              poly(P, corners(0, s.b, s.h, s.k), TILE) +
+              line(P, [0, 0], [s.k, s.h], '#51607a') +
+              (s.k
+                ? line(
+                    P,
+                    [Math.min(0, s.k), 0],
+                    [Math.max(0, s.k), 0],
+                    '#9aa7ba',
+                    ' stroke-dasharray="3 4"',
+                  )
+                : '') +
+              heightLine(P, s.k, s.h, s.h + ' cm', 'right') +
+              baseLabel(P, 0, s.b, s.b + ' cm') +
+              (s.task > 0 ? handle(P, s.b, 0, 'base', 'Base corner', s.on === 'base') : '') +
+              handle(P, s.k, s.h, 'top', 'Top corner', s.on === 'top'),
+          );
+          $('hintline').textContent = 'Drag a gold circle, or use the arrows.';
+          if (s.task > 0) {
+            var row = Kit.make('div', {
+              cls: 'chips',
+              role: 'group',
+              'aria-label': 'Choose what to move',
+            });
+            [
+              ['base', 'Base corner'],
+              ['top', 'Top corner'],
+            ].forEach(function (h) {
+              var b = Kit.button(h[1], s.on === h[0] ? 'chosen' : '', function () {
+                s.on = h[0];
+                draw();
+              });
+              b.setAttribute('aria-pressed', s.on === h[0] ? 'true' : 'false');
+              row.appendChild(b);
+            });
+            add('act', row);
+          }
+          var top = s.on === 'top';
+          var go = function (dx, dy) {
+            return function () {
+              setLean(s.on, (top ? s.k : s.b) + dx, s.h + dy);
+              judgeLean();
+            };
+          };
+          var moves = [
+            ['←', 'Move left', go(-1, 0)],
+            ['→', 'Move right', go(1, 0)],
+          ];
+          if (top && s.task > 0)
+            moves = [moves[0], ['↓', 'Move down', go(0, -1)], ['↑', 'Move up', go(0, 1)], moves[1]];
+          mover(moves, top ? 'Top corner' : 'Base corner');
+          var note = [
+            s.seen.length > 1 ? 'Look at the area. Push it once more.' : '',
+            'The area did not change: the base and the height stayed the same. Only the sloping side changed.',
+            s.first && 'Yes: ' + s.first[0] + ' × ' + s.first[1] + ' = ' + T + '.',
+            'Yes: ' +
+              s.b +
+              ' × ' +
+              s.h +
+              ' is ' +
+              T +
+              ' too. Only the base and the height decide the area.',
+          ][s.task];
+          Kit.feedback(note, s.task > 0 ? 'good' : '');
+          metrics([
+            ['Base', s.b + ' cm', 'along the bottom', 'base'],
+            ['Height', s.h + ' cm', 'straight up', 'high'],
+            [
+              'Sloping side',
+              (Math.abs(side - f1(side)) > 1e-9 ? 'about ' : '') + f1(side) + ' cm',
+              'not used',
+              'off',
+            ],
+            ['Area', area(s) + ' cm²', s.b + ' × ' + s.h, s.task > 1 && area(s) === T ? 'ok' : ''],
+          ]);
+          if (s.task === 3) nextStep();
+        };
+
+        /* ---- Step 3: units ---- */
+        draws.units = function () {
+          var s = S.units;
+          var c = DATA.units;
+          var wrong = c.b * c.mm;
+          var right = s.chosen === 'cm';
+          var P = GRID;
+          task(
+            s.done ? 'Done' : right ? 'Part 2 of 2' : 'Part 1 of 2',
+            s.done
+              ? 'Same units first, then multiply.'
+              : right
+                ? 'Both lengths are in cm now. What is the area?'
+                : 'One length is in cm, one is in mm. What do you do first?',
+          );
+          Kit.show($('eq'), s.done ? c.b + ' × ' + c.h + ' = ' + area(c) + ' cm²' : 'Area = ?');
+          if (s.chosen === 'raw') {
+            /* The mistake, drawn: 5 × 20 is a shape 20 cm tall. */
+            var Q = frame(60, 226, 10.5);
+            put(
+              poly(Q, corners(0, c.b, c.h, c.k), TILE) +
+                label(92, 246, 'our shape', INK) +
+                poly(Q, corners(13, c.b, c.mm, c.k), '#fbeaea', RED) +
+                label(222, 246, c.b + ' cm', RED) +
+                label(268, 120, c.mm + ' cm tall', RED, 'start'),
+            );
+          } else {
+            var x = 2;
+            var ticks = '';
+            for (var i = 0; i <= c.mm; i += 1) {
+              var p = P(x + c.b + c.k + 0.6, i / 10);
+              ticks += 'M' + p.join(' ') + 'h' + (i % 10 === 0 ? 14 : i % 5 === 0 ? 10 : 6);
+            }
+            var r = P(x + c.b + c.k + 0.6, c.h);
+            put(
+              grid() +
+                poly(P, corners(x, c.b, c.h, c.k), TILE) +
+                line(
+                  P,
+                  [x + c.b, 0],
+                  [x + c.b + c.k + 0.6, 0],
+                  '#9aa7ba',
+                  ' stroke-dasharray="3 4"',
+                ) +
+                line(
+                  P,
+                  [x + c.b + c.k, c.h],
+                  [x + c.b + c.k + 0.6, c.h],
+                  '#9aa7ba',
+                  ' stroke-dasharray="3 4"',
+                ) +
+                '<rect x="' +
+                r[0] +
+                '" y="' +
+                r[1] +
+                '" width="26" height="' +
+                c.h * U +
+                '" fill="#fff" stroke="' +
+                DEEP +
+                '" stroke-width="1.5"/>' +
+                '<path d="' +
+                ticks +
+                '" stroke="' +
+                DEEP +
+                '" stroke-width="1" fill="none"/>' +
+                heightLine(P, x + c.k + 1, c.h, right ? c.h + ' cm' : c.mm + ' mm', 'right') +
+                baseLabel(P, x, c.b, c.b + ' cm'),
+            );
+            $('hintline').textContent = 'The ruler has a mark for every mm. Each square is 1 cm.';
+          }
+          if (!right) {
+            [
+              ['raw', 'Multiply ' + c.b + ' × ' + c.mm],
+              ['cm', 'Change ' + c.mm + ' mm to cm'],
+            ].forEach(function (o) {
+              add(
+                'act',
+                Kit.button(o[1], 'wide' + (s.chosen === o[0] ? ' chosen' : ''), function () {
+                  s.chosen = o[0];
+                  draw();
+                }),
+              );
+            });
+            if (s.chosen === 'raw')
+              Kit.feedback(
+                'Not yet. ' +
+                  c.b +
+                  ' × ' +
+                  c.mm +
+                  ' = ' +
+                  wrong +
+                  ' cm² is the red shape, ' +
+                  c.mm +
+                  ' cm tall. Ours is only ' +
+                  c.mm +
+                  ' mm tall.',
+                'bad',
+              );
+          } else if (!s.done) {
+            Kit.feedback(c.mm + ' mm ÷ 10 = ' + c.h + ' cm.', 'good');
+            if (s.note) Kit.feedback(s.note, 'bad');
+            pad(s, 'Area =', 'cm²', function (v) {
+              s.done = v === area(c);
+              s.note =
+                v === wrong
+                  ? 'That uses ' + c.mm + '. The height in cm is ' + c.h + '.'
+                  : 'Not yet. Multiply the base, ' + c.b + ' cm, by the height, ' + c.h + ' cm.';
+            });
+          } else {
+            Kit.feedback('Correct: ' + area(c) + ' cm². Count the squares to check.', 'good');
+            metrics([
+              ['Base', c.b + ' cm', 'already in cm', 'base'],
+              ['Height', c.h + ' cm', c.mm + ' mm ÷ 10', 'high'],
+              ['Area', area(c) + ' cm²', c.b + ' × ' + c.h, 'ok'],
+            ]);
+            nextStep();
+          }
+        };
+
+        /* ---- Step 4: a missing base ---- */
+        draws.base = function () {
+          var st = S.base;
+          var c = DATA.base[st.at];
+          var b = st.b[st.at];
+          var now = round(b * c.h);
+          var done = now === c.area;
+          var isDone = function (i) {
+            return round(st.b[i] * DATA.base[i].h) === DATA.base[i].area;
+          };
+          chips(3, st.at, isDone, 'Shape', function (i) {
+            st.at = i;
+          });
+          task(
+            'Your task',
+            done
+              ? 'You found the missing base.'
+              : 'Change the base until the area is ' + c.area + ' cm².',
+          );
+          Kit.show(
+            $('eq'),
+            done ? c.area + ' ÷ ' + c.h + ' = ' + b + ' cm' : '? × ' + c.h + ' = ' + c.area,
+          );
+          put(
+            grid() +
+              poly(GRID, corners(0.5, b, c.h, c.k), done ? '#e3f6ef' : TILE, done ? GREEN : INK) +
+              heightLine(GRID, 0.5 + c.k, c.h, c.h + ' cm', 'right') +
+              baseLabel(GRID, 0.5, b, b + ' cm') +
+              handle(GRID, 0.5 + b, 0, 'len', 'Base corner', true),
+          );
+          $('hintline').textContent = 'Drag the gold circle, or use the arrows.';
+          var go = function (d) {
+            return function () {
+              st.b[st.at] = Math.max(1, Math.min(8, b + d));
+            };
+          };
+          mover(
+            [
+              ['←', 'Shorter base', go(-1), b === 1],
+              ['→', 'Longer base', go(1), b === 8],
+            ],
+            'Base ' + b + ' cm',
+          );
+          metrics([
+            ['Height', c.h + ' cm', 'stays the same', 'high'],
+            ['Area now', now + ' cm²', b + ' × ' + c.h, done ? 'ok' : 'base'],
+            [
+              'Area we want',
+              c.area + ' cm²',
+              done ? 'the same' : now < c.area ? 'too small now' : 'too big now',
+              '',
+            ],
+          ]);
+          if (done) {
+            Kit.feedback(
+              'No need to guess next time: base = area ÷ height = ' +
+                c.area +
+                ' ÷ ' +
+                c.h +
+                ' = ' +
+                b +
+                ' cm.',
+              'good',
+            );
+            var left = [0, 1, 2].filter(function (i) {
+              return !isDone(i);
+            });
+            if (left.length)
+              add(
+                'actions',
+                Kit.button('Next shape', 'primary', function () {
+                  st.at = left[0];
+                  draw();
+                }),
+              );
+            else nextStep();
+          }
+        };
+
+        /* ---- Practice ---- */
+        /** Why a wrong answer is wrong, when it is one of the usual mistakes. */
+        function reason(c, v) {
+          var b = baseOf(c);
+          if (c.find === 'area') {
+            if (c.s && v === b * c.s)
+              return [b + ' × ' + c.s + ' uses the sloping side, in red. Use the height.', true];
+            if (c.mm && v === b * c.mm)
+              return ['That is the same mistake: ' + c.mm + ' is in mm. Change it to cm.'];
+            if (v === area(c) / 2) return ['Do not halve. Half is for a triangle.'];
+            if (v === round(b + c.h)) return ['You added. Area is base × height.'];
+            return ['Not yet. Find the base and the height, then multiply.'];
+          }
+          if (c.mm && v === round(c.area / c.mm))
+            return ['You divided by ' + c.mm + ', but that is mm. Change it to cm.'];
+          if (v === round(c.area * c.h))
+            return ['You multiplied. ' + c.area + ' is already the area, so divide.'];
+          return [
+            'Not yet. base × ' +
+              (c.mm ? 'height' : c.h) +
+              ' = ' +
+              c.area +
+              '. Undo the multiplying.',
+          ];
+        }
+        function solution(c) {
+          var b = baseOf(c);
+          var first = c.mm ? c.mm + ' mm = ' + c.h + ' cm. ' : '';
+          return (
+            'Correct. ' +
+            first +
+            (c.find === 'area'
+              ? b + ' × ' + c.h + ' = ' + area(c) + ' ' + c.unit + '².'
+              : c.area + ' ÷ ' + c.h + ' = ' + b + ' ' + c.unit + '.')
+          );
+        }
+        function picture(c, st) {
+          var b = baseOf(c);
+          var onGrid = c.id === 'grid';
+          var out = c.id === 'tall';
+          var w = b + c.k;
+          var u = onGrid ? U : Math.min((out ? 250 : 310) / w, 150 / c.h);
+          var P = onGrid
+            ? frame(10 + U, 210, U)
+            : frame((out ? 330 : 360) / 2 - (w * u) / 2, 100 + (c.h * u) / 2 - 8, u);
+          svg.setAttribute('viewBox', onGrid ? '0 40 360 210' : '0 0 360 200');
+          var high = c.mm ? c.mm + ' mm' : c.h + ' ' + c.unit;
+          var m =
+            (onGrid ? grid() : '') +
+            poly(P, corners(0, b, c.h, c.k), st.done ? '#e3f6ef' : TILE, st.done ? GREEN : INK);
+          if (out)
+            m +=
+              line(P, [b, 0], [w, 0], '#9aa7ba', ' stroke-dasharray="3 4"') +
+              line(P, [w, 0], [w, c.h], DEEP, ' stroke-dasharray="5 4"') +
+              '<path d="M' +
+              (P(w, 0)[0] - 9) +
+              ' ' +
+              P(w, 0)[1] +
+              'v-9h9" stroke="' +
+              DEEP +
+              '" stroke-width="1.5" fill="none"/>' +
+              label(P(w, 0)[0] + 8, P(w, c.h / 2)[1], high, DEEP, 'start');
+          else if (!onGrid || st.done) m += heightLine(P, c.k, c.h, high, 'right');
+          if (!onGrid || st.done)
+            m += baseLabel(P, 0, b, c.find === 'base' && !st.done ? '?' : b + ' ' + c.unit);
+          if (c.s) {
+            var q = P(b + c.k / 2, c.h / 2);
+            m +=
+              (st.slope
+                ? line(P, [b, 0], [w, c.h], RED, ' stroke-linecap="round"').replace(
+                    'width="2"',
+                    'width="5"',
+                  )
+                : '') +
+              label(q[0] + 10, q[1] + 12, c.s + ' ' + c.unit, st.slope ? RED : '#51607a', 'start');
+          }
+          if (c.find === 'base')
+            m += label(P(w * 0.64, 0)[0], P(0, c.h / 2)[1] + 5, c.area + ' cm²', INK);
+          put(m);
+        }
+        function doneCount() {
+          return S.practice.list.filter(function (q) {
+            return q.done;
+          }).length;
+        }
+        draws.practice = function () {
+          var st = S.practice;
+          var c = DATA.practice[st.at];
+          var q = st.list[st.at];
+          var n = DATA.practice.length;
+          var go = function (i) {
+            st.at = i;
+          };
+          chips(
+            n,
+            st.at,
+            function (i) {
+              return st.list[i].done;
+            },
+            '',
+            go,
+          );
+          task(
+            'Question ' + (st.at + 1) + ' · ' + doneCount() + ' of ' + n + ' done',
+            QUESTIONS[c.id].q,
+          );
+          picture(c, q);
+          var isArea = c.find === 'area';
+          if (q.done) {
+            Kit.feedback(solution(c), 'good');
+            var left = st.list
+              .map(function (x, i) {
+                return x.done ? -1 : i;
+              })
+              .filter(function (i) {
+                return i >= 0;
+              });
+            if (left.length)
+              add(
+                'actions',
+                Kit.button('Next question', 'primary', function () {
+                  go(
+                    left.filter(function (i) {
+                      return i > st.at;
+                    })[0] || left[0],
+                  );
+                  draw();
+                }),
+              );
+            else
+              Kit.feedback(
+                solution(c) + ' All ' + n + ' done. You can find the area of any parallelogram.',
                 'good',
               );
-              finish(st);
-            }
-          }
-          drawLean(st);
-        }
-
-        /* ================= Step 3: turn the stick to the perpendicular height ================= */
-        var FS = frame(36, 138, 24);
-        var FOOT = 5;
-        /** The stick stops only where its length is an exact tenth of a metre, so that the
-            length on the screen is the length that is multiplied. d is how far its top leans. */
-        function stop(way, L) {
-          return { len: L, d: way * Math.sqrt(L * L - STICK.h * STICK.h) };
-        }
-        var STOPS = STICK.tiltedLeft
-          .map(stop.bind(null, -1))
-          .concat({ len: STICK.h, d: 0 }, STICK.tiltedRight.map(stop.bind(null, 1)));
-        function stickAt(st) {
-          return STOPS[st.stop];
-        }
-        function wanted(L) {
-          return calc(STICK.b * L);
-        }
-        function drawStick(st) {
-          var lean = leanOf(STICK);
-          var d = stickAt(st).d;
-          var L = stickAt(st).len;
-          var level = L / STICK.h;
-          var out = poly(FS, corners(STICK.b, STICK.h, lean), PAINT, { op: 0.2 });
-          out += poly(FS, corners(STICK.b, L, lean * level), PAINT, { width: 0 });
-          out += poly(FS, corners(STICK.b, STICK.h, lean), 'none', { width: 3 });
-          if (d)
-            out += poly(
-              FS,
-              [
-                [lean, STICK.h],
-                [lean + STICK.b, STICK.h],
-                [lean * level + STICK.b, L],
-                [lean * level, L],
-              ],
-              'none',
-              { stroke: '#ffb3b3', dash: '5 4', width: 2 },
-            );
-          var pb = FS.p(STICK.b / 2, 0);
-          var ps = FS.p(STICK.b + lean * 0.35, STICK.h * 0.3);
-          out += pill(pb[0], pb[1] + 24, 'base ' + STICK.b + ' m');
-          out += pill(ps[0] + 26, ps[1], STICK.s + ' m');
-          if (d === 0) out += heightLine(FS, FOOT, STICK.h);
-          out += seg(FS, [FOOT, 0], [FOOT + d, STICK.h], LIGHT, 5);
-          var tip = FS.p(FOOT + d, STICK.h);
-          var half = FS.p(FOOT + d / 2, STICK.h / 2);
-          out += pill(half[0] + (d ? 34 : 38), half[1] + 8, L + ' m', d ? '' : 'good');
-          if (!st.over)
-            out +=
-              '<g' +
-              Kit.piece('stick', 's', 'Top of the measuring stick. Drag it left or right.') +
-              '>' +
-              handle(tip[0], tip[1]) +
-              '</g>';
-          paint(178, out);
-          eq([
-            STICK.b + ' × ' + L + ' = ',
-            { cls: d ? 'rel-bad' : 'rel-ok', t: wanted(L) + ' m²' },
-          ]);
-          $('hintline').textContent = d
-            ? 'Too much: ' + calc(wanted(L) - area(STICK)) + ' m² spills over the top edge.'
-            : 'The paint stops exactly at the top edge.';
-          if (st.over) act([nextStep('Next: take the orders', 'orders')]);
-          else
-            act([
-              moves([
-                ['Tilt left', tilt.bind(null, st, -1), 'Tilt the stick left'],
-                ['Tilt right', tilt.bind(null, st, 1), 'Tilt the stick right'],
-              ]),
-              button('Order this much paint', 'primary wide', orderStick.bind(null, st)),
-            ]);
-          working(st, st.over ? 'Area = base × perpendicular height ✓' : '');
-        }
-        function tilt(st, by) {
-          stopAt(st, st.stop + by);
-        }
-        /** The stop nearest to a finger. */
-        function stickTo(st, d) {
-          var best = 0;
-          STOPS.forEach(function (s, i) {
-            if (Math.abs(s.d - d) < Math.abs(STOPS[best].d - d)) best = i;
-          });
-          stopAt(st, best);
-        }
-        function stopAt(st, i) {
-          st.stop = Math.max(0, Math.min(STOPS.length - 1, i));
-          tell(st, '', '');
-          if (stickAt(st).d === 0 && !st.over)
-            talk(st, 'hadeer', 'think', 'Look at the corner by the base. What angle is that?');
-          drawStick(st);
-        }
-        function orderStick(st) {
-          var L = stickAt(st).len;
-          if (L !== STICK.h) {
-            talk(st, 'youssef', 'wow', 'Stop. That is my shoe.');
-            tell(
-              st,
-              (L === STICK.s
-                ? 'Your stick lies along the slope, so it measures the sloping side. '
-                : 'Your stick is still tilted, so it is too long. ') +
-                'Paint for ' +
-                STICK.b +
-                ' × ' +
-                L +
-                ' fills a shape ' +
-                L +
-                ' m high. This one is ' +
-                STICK.h +
-                ' m high.',
-              'bad',
-            );
             return;
           }
-          st.lines.push(
-            'Sloping side: ' +
-              STICK.b +
-              ' × ' +
-              STICK.s +
-              ' = ' +
-              sq(STICK.b * STICK.s, 'm') +
-              ' ✗',
-          );
-          st.lines.push('Height: ' + STICK.b + ' × ' + STICK.h + ' = ' + sq(area(STICK), 'm'));
-          talk(st, 'youssef', 'happy', 'Not a drop on the ground. My shoes are safe.');
-          tell(
-            st,
-            'The stick makes a right angle with the base. We say it is perpendicular. That is the shortest way across, and it is the height that the area needs.',
-            'good',
-          );
-          finish(st);
-          drawStick(st);
-        }
-
-        /* ================= Orders: the paint shows if the answer is right ================= */
-        /** Where each order is drawn: x, y, units for one metre, and the height of the scene. */
-        var PLACE = {
-          banner: [84, 142, 22, 184],
-          badge: [110, 196, 27, 236],
-          track: [14, 150, 15.6, 200],
-          sticker: [22, 156, 5.6, 200],
-          double: [34, 106, 22, 240],
-          free: [16, 160, 18.3, 202],
-          estimate: [16, 150, 19, 194],
-        };
-        function placeOf(c) {
-          return PLACE[c.id];
-        }
-        function frameOf(c) {
-          var p = placeOf(c);
-          // A new shape that leans left starts further right, so that a spill still fits.
-          var room = c.left && c.id !== 'banner' ? (-leanOf(c) * c.s) / c.h : 0;
-          return frame(p[0] + room * p[2], p[1], p[2]);
-        }
-        /** How high the paint stands over the base: the paint's area shared along the base. */
-        function drawShape(F, c, st) {
-          var lean = leanOf(c);
-          var k = lean / c.h;
-          var cut = slidePicture(c.b, c.h, lean);
-          var out = poly(F, corners(c.b, c.h, lean), PAINT, { op: 0.15 });
-          if (st.level > 0)
-            out += poly(F, corners(c.b, st.level, k * st.level), PAINT, { width: 0 });
-          if (st.help && !st.over) {
-            out += poly(F, cut.part, GOLD, { width: 0, op: 0.9 });
-            out += poly(F, cut.moved, GOLD, { op: 0.35, width: 1.5, dash: '4 4' });
-            out += poly(F, cut.rect, 'none', { stroke: LIGHT, dash: '7 5' });
-          }
-          out += poly(F, corners(c.b, c.h, lean), 'none', { width: 3 });
-          if (st.level > c.h + 1e-6)
-            out += poly(
-              F,
-              [
-                [lean, c.h],
-                [lean + c.b, c.h],
-                [k * st.level + c.b, st.level],
-                [k * st.level, st.level],
-              ],
-              'none',
-              { stroke: '#ffb3b3', dash: '5 4', width: 2 },
-            );
-          out += heightLine(F, heightAt(lean), c.h);
-          var pb = F.p(c.b / 2, 0);
-          var ph = F.p(heightAt(lean), c.h / 2);
-          var ps = F.p(c.b + lean * 0.4, c.h * 0.35);
-          var tall = c.mm ? c.mm + ' mm' : c.cm ? c.cm + ' cm' : c.h + ' ' + c.unit;
-          var along = c.cm && !st.b ? '?' : c.b;
-          var base = c.kind === 'base' && !st.over ? 'base ' + along : along;
-          out += pill(pb[0], pb[1] + 22, base + ' ' + c.unit);
-          out += pill(ph[0] + (c.mm ? 40 : 32), ph[1], tall);
-          out += pill(ps[0] + 32, ps[1], c.s + ' ' + c.unit);
-          return out;
-        }
-        /** The paint rises over the base until the order is used up, or it leaves the picture. */
-        function pourOrder(st, c, amount, draw, then) {
-          var F = frameOf(c);
-          var most = (F.y - 6) / F.u;
-          seeScene();
-          st.moving = true;
-          Story.tween(
-            0,
-            Math.min(most, amount / c.b),
-            700,
-            function (v) {
-              st.level = v;
-              draw(st);
-            },
-            function () {
-              st.moving = false;
-              then();
-            },
-          );
-        }
-        /** Why an order is wrong, in the picture's words. */
-        function whyWrong(c, n) {
-          var right = area(c);
-          var is = function (v) {
-            return Math.abs(n - v) < 0.006;
-          };
-          var u = c.unit;
-          var off = calc(Math.abs(n - right)) + ' ' + u + '²';
-          if (c.mm && is(c.b * c.mm))
-            return (
-              off +
-              ' too much: enough for a badge ' +
-              c.mm +
-              ' cm high. The height is ' +
-              c.mm +
-              ' mm. Change it to cm first: 10 mm = 1 cm.'
-            );
-          if (is(c.b * c.s))
-            return (
-              c.b +
-              ' × ' +
-              c.s +
-              ' uses the sloping side. That is ' +
-              off +
-              ' too much: the paint runs ' +
-              near(c.s - c.h) +
-              ' ' +
-              u +
-              ' over the top edge.'
-            );
-          if (is(right / 2))
-            return (
-              off +
-              ' is still bare: half of the shape. The half is for a triangle. Here the cut piece slides across, and nothing is lost.'
-            );
-          if (is(c.b + c.h))
-            return (
-              c.b +
-              ' + ' +
-              c.h +
-              ' does not count the squares: ' +
-              off +
-              ' is still bare. There are rows of squares, so multiply.'
-            );
-          if (is(2 * (c.b + c.s)))
-            return (
-              'That adds up the four sides, the distance round the edge. The paint is ' +
-              off +
-              (n < right ? ' too little.' : ' too much.')
-            );
-          return n < right
-            ? off + ' is still bare. Multiply the base by the perpendicular height.'
-            : off +
-                ' spills over. Multiply the base by the perpendicular height, the one with the right angle.';
-        }
-
-        var GOALS = {
-          banner: 'Order the right paint for the team banner.',
-          badge: 'Order the right paint for one badge.',
-          track: 'Use up exactly 68 m² of paint.',
-          sticker: 'Use up exactly 700 mm² of paint.',
-          double: 'Paint the big shape with small tiles.',
-          free: 'Stop Youssef before he spills.',
-          estimate: 'Is his order about right? Use an estimate.',
-        };
-        var OPENING = {
-          banner: ['yassin', 'calm', 'Here are three lengths. You only need two.'],
-          badge: ['hadeer', 'think', 'Yassin used two rulers. Look at the units.'],
-          track: ['yassin', 'calm', 'The track is 4 m high. How long is its base?'],
-          sticker: ['hadeer', 'think', 'Look at the units. One of them does not match.'],
-          double: ['youssef', 'happy', 'Twice as long, twice as high. So two tiles will do it.'],
-        };
-        var HINTS = {
-          banner:
-            'The gold triangle slides across. Multiply the two sides of the dashed rectangle.',
-          badge: '55 mm is 5 whole centimetres and a half: 5.5 cm.',
-          track: 'The paint is base × 4. Which number times 4 is 68?',
-          sticker: 'The area is in mm², so change the height to mm first: 2 cm = 20 mm.',
-          double: 'Count how many tiles fit along the base, then how many rows go up.',
-        };
-        function nextOrder() {
-          var left = DATA.orders.filter(function (c) {
-            return !S.done[c.id];
+          if (q.note) Kit.feedback(q.note, q.hint ? '' : 'bad');
+          pad(q, isArea ? 'Area =' : 'Base =', isArea ? c.unit + '²' : c.unit, function (v) {
+            q.hint = false;
+            q.done = v === answer(c);
+            q.slope = false;
+            if (q.done) return Kit.progress(doneCount(), n);
+            var why = reason(c, v);
+            q.note = why[0];
+            q.slope = !!why[1];
           });
-          if (doneCount() === TOTAL) return button('See the picture', 'primary wide', showStar);
-          if (!left.length) return nextStep('Back to the steps', firstOpen());
-          return button('Next order: ' + left[0].name.toLowerCase(), 'primary wide', function () {
-            openOrder(left[0].id);
-          });
-        }
-        function firstOpen() {
-          return STEPS.filter(function (k) {
-            return !S.done[k];
-          })[0];
-        }
-
-        function drawArea(st) {
-          var c = st.c;
-          paint(
-            placeOf(c)[3],
-            drawShape(frameOf(c), c, st) +
-              (st.over ? pill(300, 24, sq(area(c), c.unit), 'good') : ''),
-          );
-          $('hintline').textContent = '';
-          eq(
-            st.over ? c.b + ' × ' + c.h + ' = ' + sq(area(c), c.unit) : 'Area = ? ' + c.unit + '²',
-            st.over ? 'rel-ok' : '',
-          );
-          working(st, st.over ? 'Area = base × perpendicular height ✓' : '');
-        }
-        var LENGTH_UNIT =
-          ' measures a length, along a line. Paint covers squares, so an area needs a square unit.';
-        function openArea(st) {
-          var c = st.c;
-          drawArea(st);
-          if (st.over) return act([nextOrder()]);
-          return act([
-            Story.pad({
-              before: 'Order paint for',
-              after: c.mm ? '' : c.unit + '²',
-              units: c.mm ? [c.unit, c.unit + '²'] : null,
-              label: 'Your order',
-              go: 'Pour the paint',
-              enter: function (n, unit) {
-                if (unit === c.unit) return tell(st, c.unit + LENGTH_UNIT, 'bad');
-                return pourOrder(st, c, n, drawArea, function () {
-                  answered(st, n);
-                });
-              },
+          add(
+            'actions',
+            Kit.button('Hint', '', function () {
+              q.note = QUESTIONS[c.id].hint;
+              q.hint = true;
+              draw();
             }),
-          ]);
-        }
-        var PRAISE = {
-          banner: ['yassin', 'Right to the edge. The team has a banner.'],
-          badge: ['hadeer', 'Same units first, then multiply. Nicely checked.'],
+          );
         };
-        function answered(st, n) {
-          var c = st.c;
-          if (Math.abs(n - area(c)) > 1e-9) {
-            talk(
-              st,
-              'youssef',
-              'wow',
-              n > area(c) ? 'Blue shoes again.' : 'We have run out. Look at the bare part.',
-            );
-            tell(st, whyWrong(c, n), 'bad');
-            return;
-          }
-          if (c.mm) st.lines.push(c.mm + ' mm = ' + c.h + ' cm');
-          st.lines.push('A = bh = ' + c.b + ' × ' + c.h);
-          st.lines.push('= ' + sq(area(c), c.unit));
-          st.lines.push('Sloping side ' + c.s + ' ' + c.unit + ': not needed');
-          talk(st, PRAISE[c.id][0], 'happy', PRAISE[c.id][1]);
-          tell(
-            st,
-            'The paint stops exactly at the edge: ' +
-              c.b +
-              ' ' +
-              c.unit +
-              ' along the base, ' +
-              c.h +
-              ' ' +
-              c.unit +
-              ' at a right angle to it.',
-            'good',
-          );
-          finish(st);
-          picks();
-          openArea(st);
-        }
 
-        /* ---- The track: and the sticker: the paint is fixed, the base is missing ---- */
-        function drawTrack(st) {
-          var c = st.c;
-          c.b = st.b || 30;
-          var F = frameOf(c);
-          var out = drawShape(F, c, st);
-          if (!st.over && !c.cm) {
-            var end = F.p(st.b, 0);
-            out +=
-              '<g' +
-              Kit.piece('end', 'e', 'The end of the base, at ' + st.b + ' m. Drag it.') +
-              '>' +
-              handle(end[0], end[1] + 26) +
-              '</g>';
-          }
-          paint(placeOf(c)[3], out);
-          eq(
-            st.over
-              ? c.area + ' ÷ ' + c.h + ' = ' + st.b + ' ' + c.unit
-              : 'base × ' + (c.cm ? 'height' : c.h) + ' = ' + c.area + ' ' + c.unit + '²',
-            st.over ? 'rel-ok' : '',
-          );
-          $('hintline').textContent =
-            st.over || c.cm ? '' : 'Drag the gold handle to stretch the base.';
-          working(st, st.over ? 'Check: ' + st.b + ' × ' + c.h + ' = ' + c.area + ' ✓' : '');
+        /* ---- Moving ---- */
+        /** A number stays on one line with its unit. */
+        function glue(node) {
+          node.childNodes.forEach(function (n) {
+            if (n.nodeType === 3)
+              n.textContent = n.textContent.replace(/(\d) (?=(?:mm|cm|m)(?![a-z]))/g, '$1\u00a0');
+            else glue(n);
+          });
         }
-        function openTrack(st) {
-          var c = st.c;
-          drawTrack(st);
-          if (st.over) return act([nextOrder()]);
-          if (c.cm)
-            return act([
-              Story.pad({
-                before: 'Make the base',
-                after: c.unit,
-                label: 'The base',
-                go: 'Pour all ' + c.area + ' ' + c.unit + '²',
-                enter: function (n) {
-                  if (!n) return tell(st, 'A base of 0 holds no paint. Try a number.', 'bad');
-                  st.b = n;
-                  c.b = n;
-                  return pourOrder(st, c, c.area, drawTrack, trackPoured.bind(null, st));
-                },
-              }),
-            ]);
-          return act([
-            moves([
-              ['Shorter', stretch.bind(null, st, -1), 'Make the base 1 m shorter'],
-              ['Longer', stretch.bind(null, st, 1), 'Make the base 1 m longer'],
-            ]),
-            button('Pour all ' + c.area + ' m²', 'primary wide', function () {
-              pourOrder(st, c, c.area, drawTrack, trackPoured.bind(null, st));
-            }),
-          ]);
+        function draw() {
+          ['pick', 'act', 'actions', 'metrics', 'eq', 'hintline'].forEach(function (id) {
+            $(id).textContent = '';
+          });
+          Kit.feedback('');
+          $('eq').hidden = S.tab === 'practice';
+          $('pick').hidden = S.tab === 'lean' || S.tab === 'units';
+          $('pick').style.marginBottom = '12px';
+          svg.setAttribute('viewBox', '0 0 360 250');
+          draws[S.tab]();
+          var how = HOW[S.tab];
+          $('howtitle').textContent = how[0];
+          $('how').textContent = '';
+          how[1].forEach(function (t) {
+            add('how', Kit.make('li', {}, [t]));
+          });
+          ['task', 'feedback', 'hintline', 'how'].forEach(function (id) {
+            glue($(id));
+          });
         }
-        function stretch(st, by) {
-          baseTo(st, st.b + by);
-        }
-        function baseTo(st, b) {
-          Story.stop();
-          st.level = 0;
-          st.b = Math.max(6, Math.min(st.c.max, Math.round(b)));
-          drawTrack(st);
-        }
-        function trackPoured(st) {
-          var c = st.c;
-          var high = c.area / st.b;
-          if (st.b !== missing(c)) {
-            var over = high > c.h;
-            talk(
-              st,
-              'youssef',
-              over ? 'wow' : 'think',
-              over ? 'Too short. It is all over my shoes.' : 'Too long. The top is still bare.',
+        var from = null;
+        function drag(p, id, start) {
+          var dx = Math.round((p.x - start.x) / U);
+          var dy = Math.round((start.y - p.y) / U);
+          var s = S.lean;
+          if (!from)
+            from = {
+              m: S.slide.moved[S.slide.at],
+              b: s.b,
+              k: s.k,
+              h: s.h,
+              len: S.base.b[S.base.at],
+            };
+          if (id === 'tri') {
+            S.slide.moved[S.slide.at] = Math.max(
+              0,
+              Math.min(DATA.slide[S.slide.at].b, from.m + dx),
             );
-            tell(
-              st,
-              c.cm && st.b === c.area / c.cm
-                ? 'A base of ' +
-                    st.b +
-                    ' mm is longer than a ruler. You divided mm² by cm. Change ' +
-                    c.cm +
-                    ' cm to ' +
-                    c.h +
-                    ' mm first.'
-                : 'With a base of ' +
-                    st.b +
-                    ' ' +
-                    c.unit +
-                    ', the paint covers a shape ' +
-                    length(high, c.unit) +
-                    ' high. The ' +
-                    c.id +
-                    ' is ' +
-                    c.h +
-                    ' ' +
-                    c.unit +
-                    ' high, so make the base ' +
-                    (over ? 'longer.' : 'shorter.'),
-              'bad',
-            );
-            return;
+          } else if (id === 'len') S.base.b[S.base.at] = Math.max(1, Math.min(8, from.len + dx));
+          else {
+            s.on = id;
+            setLean(id, (id === 'base' ? from.b : from.k) + dx, from.h + dy);
           }
-          if (c.cm) st.lines.push(c.cm + ' cm = ' + c.h + ' mm');
-          st.lines.push('A = bh, so ' + c.area + ' = b × ' + c.h);
-          st.lines.push('b = ' + c.area + ' ÷ ' + c.h + ' = ' + st.b + ' ' + c.unit);
-          talk(st, 'yassin', 'happy', 'Every drop used, right up to the edge.');
-          tell(
-            st,
-            'Base × height makes the area. So to go back to the base, divide the area by the height.',
-            'good',
-          );
-          finish(st);
-          picks();
-          openTrack(st);
+          draw();
         }
-
-        /* ---- Double: small tiles on a shape twice as long and twice as high ---- */
-        function cell(c, i) {
-          var row = Math.floor(i / 2);
-          return [(i % 2) * c.b + row * c.lean, row * c.h];
-        }
-        function drawDouble(st) {
-          var c = st.c;
-          var F = frameOf(c);
-          var small = corners(c.b, c.h, c.lean);
-          var out = poly(F, corners(2 * c.b, 2 * c.h, 2 * c.lean), PAINT, { op: 0.15, width: 3 });
-          for (var i = 0; i < st.placed; i += 1) {
-            var at = cell(c, i);
-            out += poly(F, shift(small, at[0], at[1]), i % 2 ? GOLD : PAINT);
-          }
-          var b = F.p(c.b, 0);
-          out += pill(b[0], b[1] + 20, 2 * c.b + ' m');
-          var h = F.p(2 * c.b + 2 * c.lean, c.h);
-          out += pill(h[0] - 8, h[1] + 8, 2 * c.h + ' m');
-          if (!st.over) {
-            var T = frame(66, 216, F.u);
-            out +=
-              '<g' +
-              Kit.piece('tile', 't', 'A small tile, 5 m by 2 m high. Drag it up, or tap it.') +
-              '><rect class="ring" x="56" y="162" width="152" height="62" rx="10" fill="transparent"/>' +
-              poly(T, small, PAINT) +
-              '</g>';
-            out += pill(268, 214, 'base ' + c.b + ' m') + pill(268, 182, 'height ' + c.h + ' m');
-            if (st.dx) out += poly(frame(st.dx, st.dy, F.u), small, PAINT, { op: 0.9 });
-          }
-          paint(placeOf(c)[3], out);
-          eq(
-            st.placed +
-              (st.placed === 1 ? ' tile' : ' tiles') +
-              ' = ' +
-              sq(st.placed * area(c), 'm'),
-            st.over ? 'rel-ok' : '',
-          );
-          $('hintline').textContent = st.over ? '' : 'Drag the tile onto the big shape, or tap it.';
-          working(st, st.over ? 'Twice as long and twice as high: 2 × 2 = 4 times ✓' : '');
-          act(st.over ? [nextOrder()] : []);
-        }
-        function placeTile(st) {
-          var c = st.c;
-          if (st.over) return;
-          st.dx = 0;
-          st.placed += 1;
-          if (st.placed === 2) {
-            talk(st, 'youssef', 'think', 'That was my order: two. Hm. The top half is bare.');
-            tell(
-              st,
-              'Two tiles make it twice as long. It is also twice as high, so it needs another row.',
-              '',
-            );
-          }
-          if (st.placed === 4) {
-            var big = area({ b: 2 * c.b, h: 2 * c.h });
-            st.lines.push('Small: ' + c.b + ' × ' + c.h + ' = ' + sq(area(c), 'm'));
-            st.lines.push('Big: ' + 2 * c.b + ' × ' + 2 * c.h + ' = ' + sq(big, 'm'));
-            talk(st, 'youssef', 'wow', 'Four? Double and double is four times.');
-            tell(
-              st,
-              'Two tiles along the base and two rows up: 2 × 2 = 4. So the area is 4 times as big, not twice.',
-              'good',
-            );
-            finish(st);
-            picks();
-          }
-          drawDouble(st);
-        }
-
-        /* ================= Free play: stop Youssef ================= */
-        /** Youssef's ways to work out an order. Only the first one is right. */
-        var WAYS = [
-          {
-            id: 'right',
-            n: function (c) {
-              return calc(c.b * c.h);
-            },
-            how: function (c) {
-              return c.b + ' times ' + c.h;
-            },
+        Kit.pieces(svg, 'h', {
+          tap: function (id) {
+            if (id === 'base' || id === 'top') S.lean.on = id;
+            draw();
           },
-          {
-            id: 'slope',
-            n: function (c) {
-              return calc(c.b * c.s);
-            },
-            how: function (c) {
-              return c.b + ' times ' + c.s;
-            },
+          move: drag,
+          drop: function (p, id, start) {
+            drag(p, id, start);
+            from = null;
+            if (S.tab === 'lean') judgeLean();
+            draw();
           },
-          {
-            id: 'half',
-            n: function (c) {
-              return calc((c.b * c.h) / 2);
-            },
-            how: function (c) {
-              return 'Half of ' + c.b + ' times ' + c.h;
-            },
+          cancel: function () {
+            from = null;
           },
-          {
-            id: 'add',
-            n: function (c) {
-              return calc(c.b + c.h);
-            },
-            how: function (c) {
-              return c.b + ' plus ' + c.h;
-            },
-          },
-        ];
-        function rough(st) {
-          return st.key === 'estimate';
-        }
-        /** A length rounded to one significant figure: every one here is between 1 and 10. */
-        function oneFigure(v) {
-          return Math.round(v);
-        }
-        function guessOf(c) {
-          return oneFigure(c.b) * oneFigure(c.h);
-        }
-        function pickShape(st, b, h) {
-          var D = rough(st) ? DATA.estimate : DATA.free;
-          var one = function (range) {
-            var v = Story.between(range[0], range[1]);
-            if (!D.tenths) return v;
-            var part = D.tenths[Story.between(0, D.tenths.length - 1)] / 10;
-            return round(v + (Story.between(0, 1) ? part : -part), 1);
-          };
-          var c = { id: st.key, kind: 'area', b: b || one(D.b), h: h || one(D.h), unit: 'm' };
-          c.s = oneFigure(c.h) + (D.tenths ? D.more : Story.between(D.more[0], D.more[1]));
-          c.left = b ? st.c.left : Story.between(0, 2) === 0;
-          return c;
-        }
-        /** Every way comes up before one comes back, in a new order each time. */
-        function nextWay(st) {
-          if (!st.bag.length)
-            [0, 0, 1, 2, 3].forEach(function (w) {
-              st.bag.splice(Story.between(0, st.bag.length), 0, w);
-            });
-          return st.bag.pop();
-        }
-        function newShape(st, b, h) {
-          var was = st.c;
-          do st.c = pickShape(st, b, h);
-          while (!b && was && was.b === st.c.b && was.h === st.c.h);
-          st.way = nextWay(st);
-          st.phase = 'judge';
-          st.level = 0;
-          st.help = false;
-          st.lines = [];
-          var way = WAYS[st.way];
-          talk(st, 'youssef', 'happy', way.how(st.c) + '. Order ' + way.n(st.c) + ' m².');
-          tell(st, '', '');
-        }
-        function workFree(st) {
-          var c = st.c;
-          if (rough(st)) {
-            st.lines.push(c.b + ' ≈ ' + oneFigure(c.b) + ' and ' + c.h + ' ≈ ' + oneFigure(c.h));
-            st.lines.push(
-              'Estimate: ' + oneFigure(c.b) + ' × ' + oneFigure(c.h) + ' = ' + guessOf(c) + ' m²',
-            );
-            st.lines.push('Calculator: ' + c.b + ' × ' + c.h + ' = ' + calc(area(c)) + ' m²');
-          } else {
-            st.lines.push('A = bh = ' + c.b + ' × ' + c.h);
-            st.lines.push('= ' + sq(area(c), 'm'));
-          }
-        }
-        function drawFree(st) {
-          var F = frameOf(st.c);
-          var out = drawShape(F, st.c, st);
-          if (st.phase === 'judge' && !rough(st)) {
-            var far = F.p(st.c.b + leanOf(st.c), st.c.h);
-            out +=
-              '<g' +
-              Kit.piece('corner', 'k', 'Top corner. Drag it to make your own shape.') +
-              '>' +
-              handle(far[0], far[1], true) +
-              '</g>';
-          }
-          paint(placeOf(st.c)[3], out);
-          eq(
-            st.phase === 'over'
-              ? st.c.b + ' × ' + st.c.h + ' = ' + calc(area(st.c)) + ' m²'
-              : 'Good orders in a row: ' + st.row,
-            st.phase === 'over' ? 'rel-ok' : '',
-          );
-          $('hintline').textContent =
-            st.phase === 'judge'
-              ? rough(st)
-                ? 'Is he about right? Round the lengths first.'
-                : 'Is he right? Check his order.'
-              : '';
-          working(st, '');
-        }
-        function openFree(st) {
-          drawFree(st);
-          if (st.phase === 'judge') {
-            var judge = moves(
-              [
-                ['Order it', letHim.bind(null, st)],
-                ['Stop him', stopHim.bind(null, st)],
-              ],
-              'primary',
-            );
-            if (rough(st)) return act([judge]);
-            return act([
-              judge,
-              Kit.make('p', { cls: 'count' }, ['Or make your own shape:']),
-              moves([
-                ['Shorter base', resize.bind(null, st, -1, 0)],
-                ['Longer base', resize.bind(null, st, 1, 0)],
-                ['Lower', resize.bind(null, st, 0, -1)],
-                ['Higher', resize.bind(null, st, 0, 1)],
-              ]),
-            ]);
-          }
-          if (st.phase === 'fix')
-            return act([
-              Story.pad({
-                before: rough(st) ? 'Estimate: about' : 'Order paint for',
-                after: 'm²',
-                label: rough(st) ? 'Your estimate' : 'Your order',
-                go: rough(st) ? 'Check my estimate' : 'Pour the paint',
-                enter: function (n) {
-                  pourOrder(
-                    st,
-                    st.c,
-                    isRight(st, n) ? area(st.c) : n,
-                    drawFree,
-                    fixed.bind(null, st, n),
-                  );
-                },
-              }),
-            ]);
-          return act([
-            button('New shape', 'primary wide', function () {
-              newShape(st);
-              openFree(st);
-            }),
-          ]);
-        }
-        function isRight(st, n) {
-          return Math.abs(n - area(st.c)) < 0.006 || (rough(st) && n === guessOf(st.c));
-        }
-        function resize(st, db, dh) {
-          var D = DATA.free;
-          var b = Math.max(D.b[0], Math.min(D.b[1], st.c.b + db));
-          var h = Math.max(D.h[0], Math.min(D.h[1], st.c.h + dh));
-          if (b === st.c.b && h === st.c.h) return;
-          newShape(st, b, h);
-          openFree(st);
-        }
-        function goodOrder(st, line) {
-          st.row += 1;
-          st.best = Math.max(st.best, st.row);
-          st.phase = 'over';
-          workFree(st);
-          talk(st, 'hadeer', 'happy', line);
-          tell(
-            st,
-            (rough(st)
-              ? 'The estimate is ' +
-                guessOf(st.c) +
-                ' m² and the calculator gives ' +
-                calc(area(st.c)) +
-                ' m²: close. In a row: '
-              : 'The paint stops exactly at the edge. In a row: ') +
-              st.row +
-              '. Your best: ' +
-              st.best +
-              '.',
-            'good',
-          );
-          openFree(st);
-        }
-        function letHim(st) {
-          var n = WAYS[st.way].n(st.c);
-          act([]);
-          pourOrder(st, st.c, n, drawFree, function () {
-            if (WAYS[st.way].id === 'right') return goodOrder(st, 'He was right, and you saw it.');
-            st.row = 0;
-            st.phase = 'fix';
-            talk(
-              st,
-              'youssef',
-              'wow',
-              n > area(st.c) ? 'You trusted me? Look at my shoes.' : 'You trusted me? We ran out.',
-            );
-            tell(
-              st,
-              whyWrong(st.c, n) +
-                (rough(st) ? ' About how much is right?' : ' What is the right order?'),
-              'bad',
-            );
-            return openFree(st);
-          });
-        }
-        function stopHim(st) {
-          if (WAYS[st.way].id === 'right') {
-            st.row = 0;
-            st.phase = 'over';
-            st.level = st.c.h;
-            workFree(st);
-            talk(st, 'youssef', 'happy', 'I was right this time. Write that down.');
-            tell(
-              st,
-              rough(st)
-                ? 'The estimate is ' +
-                    guessOf(st.c) +
-                    ' m² and he ordered ' +
-                    calc(area(st.c)) +
-                    ' m². That is close, so he was right.'
-                : 'He used the base and the perpendicular height, so his order was right.',
-              'bad',
-            );
-          } else {
-            st.phase = 'fix';
-            talk(
-              st,
-              'youssef',
-              'think',
-              rough(st) ? 'Fine. About how much, then?' : 'Fine. What should I order?',
-            );
-            tell(st, '', '');
-          }
-          openFree(st);
-        }
-        function fixed(st, n) {
-          if (isRight(st, n)) return goodOrder(st, 'You stopped him in time.');
-          st.row = 0;
-          talk(st, 'youssef', 'wow', n > area(st.c) ? 'Now both shoes are blue.' : 'Not enough.');
-          tell(
-            st,
-            rough(st)
-              ? 'Round each length to one significant figure: ' +
-                  st.c.b +
-                  ' is about ' +
-                  oneFigure(st.c.b) +
-                  ' and ' +
-                  st.c.h +
-                  ' is about ' +
-                  oneFigure(st.c.h) +
-                  '. Then multiply.'
-              : whyWrong(st.c, n),
-            'bad',
-          );
-          return drawFree(st);
-        }
-
-        /* ---- The picture that all the tiles make ---- */
-        function showStar() {
-          Story.stop();
-          $('hintline').textContent = '';
-          $('pick').hidden = true;
-          $('hint').hidden = true;
-          $('again').hidden = true;
-          Kit.show($('goal'), 'The sports-day picture is finished.');
-          paint(250, star(180, 125, 62, TOTAL));
-          eq('Eight parallelograms, one star', 'rel-ok');
-          Story.say('youssef', 'happy', 'It was a star all along. And I have one blue shoe.');
-          Kit.feedback(
-            'Every tile is a parallelogram: base × perpendicular height, eight times. Sports day is ready.',
-            'good',
-          );
-          act([nextStep('Go to free play', 'free')]);
-        }
-
-        /* ================= The steps ================= */
-        var GOAL = {
-          cut: 'Turn the shape into one you can count.',
-          lean: 'Try to make a shape that needs more paint.',
-          stick: 'Find the right height and stop the spill.',
-        };
-        function start(key) {
-          var st = { key: key, lines: [], said: null, told: ['', ''], level: 0, over: false };
-          var set = function (more) {
-            Object.keys(more).forEach(function (k) {
-              st[k] = more[k];
-            });
-            return st;
-          };
-          if (key === 'cut')
-            return set({
-              phase: 'cut',
-              c: 1,
-              slid: 0,
-              dx: 0,
-              dy: 0,
-              pots: 0,
-              said: ['hadeer', 'think', 'I cannot count these squares. The slopes cut them.'],
-            });
-          if (key === 'lean')
-            return set({
-              phase: 'guess',
-              lean: LEAN.from,
-              seen: {},
-              same: {},
-              slope: false,
-              said: ['youssef', 'calm', 'I can push the top. The base stays still.'],
-            });
-          if (key === 'stick')
-            return set({
-              stop: STOPS.length - 1,
-              said: ['youssef', 'wow', 'I ordered 9 times 5. Why did it spill?'],
-            });
-          if (key === 'free' || key === 'estimate') {
-            set({ row: 0, best: 0, bag: [], c: null, said: null });
-            newShape(st);
-            return st;
-          }
-          var from = DATA.orders.filter(function (c) {
-            return c.id === key;
-          })[0];
-          var copy = {};
-          Object.keys(from).forEach(function (k) {
-            copy[k] = from[k];
-          });
-          return set({
-            c: copy,
-            b: copy.cm ? 0 : 9,
-            placed: 0,
-            dx: 0,
-            dy: 0,
-            help: false,
-            said: OPENING[key],
-          });
-        }
-        /** A step that was left while something moved goes back to before the move. */
-        function settle(st) {
-          if (!st.moving) return;
-          st.moving = false;
-          st.level = 0;
-          st.dx = 0;
-          st.dy = 0;
-          st.slid = st.phase === 'home' ? 1 : 0;
-        }
-        var OPEN = { area: openArea, base: openTrack, copies: drawDouble };
-        function open(key) {
-          Story.stop();
-          var st = S.at[key];
-          if (!st) st = S.at[key] = start(key);
-          settle(st);
-          S.key = key;
-          Kit.show($('goal'), GOAL[key] || GOALS[key]);
-          Story.say(st.said[0], st.said[1], st.said[2]);
-          Kit.feedback(st.told[0], st.told[1]);
-          $('pick').hidden = S.tab !== 'orders' && S.tab !== 'free';
-          $('hint').hidden = st.over;
-          $('again').hidden = false;
-          showReward();
-          if (key === 'cut') drawCut(st);
-          else if (key === 'lean') drawLean(st);
-          else if (key === 'stick') drawStick(st);
-          else if (key === 'free' || key === 'estimate') openFree(st);
-          else OPEN[st.c.kind](st);
-        }
-        function restart() {
-          delete S.at[S.key];
-          open(S.key);
-        }
-        /** What a kid can choose on this tab: the orders, or the two ways to check Youssef. */
-        function picks() {
-          var box = $('pick');
-          var free = S.tab === 'free';
-          var list = free
-            ? [
-                { id: 'free', name: 'Exact orders' },
-                { id: 'estimate', name: 'Estimates' },
-              ]
-            : DATA.orders;
-          var now = free ? S.play : S.order;
-          box.textContent = '';
-          box.setAttribute('aria-label', free ? 'Choose a game' : 'Choose an order');
-          list.forEach(function (c) {
-            var b = button(
-              c.name,
-              (now === c.id ? 'chosen' : '') + (S.done[c.id] ? ' done' : ''),
-              (free ? openPlay : openOrder).bind(null, c.id),
-              S.done[c.id] ? c.name + ', done' : '',
-            );
-            b.setAttribute('aria-pressed', String(now === c.id));
-            box.appendChild(b);
-          });
-        }
-        function openPlay(id) {
-          S.play = id;
-          picks();
-          open(id);
-        }
-        function openOrder(id) {
-          S.order = id;
-          picks();
-          open(id);
-        }
-        function nextStep(label, tab) {
-          return button(label, 'primary wide', function () {
-            showTab(tab);
-            document.querySelector('.tabs').scrollIntoView({ block: 'start' });
-          });
-        }
-        function hintFor(st) {
-          var steps = {
-            cut: {
-              cut: 'Start at the top corner on the left and go straight down to the base.',
-              slide: 'The slope on the piece matches the slope at the right end.',
-              wrong: 'Put it back and cut further to the right.',
-              pour: 'Each pot paints 5 squares: half a row.',
-              home: 'Tap the piece. Watch the painted squares.',
-            },
-            lean: {
-              guess: 'There is no wrong guess. You will test it next.',
-              push: 'Push it to a few different places and read the paint each time.',
-              same: 'Which lengths have the same number as at the start?',
-            },
-          }[st.key];
-          if (steps) return steps[st.phase] || 'Done. Go on to the next step.';
-          if (st.key === 'stick')
-            return 'Stand the stick up until it makes a square corner with the base.';
-          if (st.key === 'estimate')
-            return 'Round each length to one significant figure, multiply, and compare with his order.';
-          if (st.key === 'free')
-            return 'Check him with the base and the length that has the right angle.';
-          return HINTS[st.key];
-        }
-
-        /* ---- Hands ---- */
-        function only(key, fn) {
-          return function (p, id, from) {
-            var st = S.at[S.key];
-            if (S.key === key) fn(st, p, from);
-          };
-        }
-        function live(name, key, fn, drop, tap) {
-          var redraw = function () {
-            open(S.key);
-          };
-          Kit.pieces(svg, name, {
-            tap: function (id) {
-              if (tap && S.key === key) tap(S.at[key], id);
-            },
-            move: only(key, fn),
-            drop: only(key, function (st, p, from) {
-              fn(st, p, from);
-              if (drop) drop(st, p, from);
-            }),
-            cancel: redraw,
-          });
-        }
-        live('cutter', 'cut', function (st, p) {
-          var c = Math.round((p.x - FC.x) / FC.u);
-          moveCut(st, c - st.c);
         });
-        live(
-          'part',
-          'cut',
-          function (st, p, from) {
-            // A finger that takes the piece while it glides stops the glide.
-            Story.stop();
-            settle(st);
-            st.dx = (p.x - from.x) / FC.u;
-            st.dy = (from.y - p.y) / FC.u;
-            drawCut(st);
-          },
-          function (st) {
-            var out = st.phase === 'slide';
-            var far = out ? st.dx > C.b * 0.6 : st.dx < -C.b * 0.6;
-            var to = out === far ? 1 : 0;
-            if (!far)
-              tell(st, 'Bring it all the way to the ' + (out ? 'right' : 'left') + ' end.', '');
-            else tell(st, '', '');
-            slide(st, to, !far ? null : (out ? slidIn : slidHome).bind(null, st));
-          },
-          function (st) {
-            var out = st.phase === 'slide';
-            tell(st, '', '');
-            slide(st, out ? 1 : 0, (out ? slidIn : slidHome).bind(null, st));
-          },
-        );
-        live(
-          'pot',
-          'cut',
-          function (st, p) {
-            st.dx = p.x;
-            st.dy = p.y;
-            drawCut(st);
-          },
-          function (st, p) {
-            st.dx = 0;
-            st.dy = 0;
-            if (p.y < FC.y + 24) pour(st);
-            else drawCut(st);
-          },
-          pour,
-        );
-        live(
-          'top',
-          'lean',
-          function (st, p) {
-            leanTo(st, (p.x - FL.x) / FL.u - LEAN.b / 2);
-          },
-          leanLogged,
-        );
-        live('len', 'lean', function () {}, null, pickSame);
-        live('stick', 'stick', function (st, p) {
-          stickTo(st, (p.x - FS.x) / FS.u - FOOT);
-        });
-        live('end', 'track', function (st, p) {
-          var F = frameOf(st.c);
-          baseTo(st, (p.x - F.x) / F.u);
-        });
-        live(
-          'tile',
-          'double',
-          function (st, p) {
-            st.dx = p.x - 60;
-            st.dy = p.y + 22;
-            drawDouble(st);
-          },
-          function (st, p) {
-            st.dx = 0;
-            if (p.y < 140) placeTile(st);
-            else drawDouble(st);
-          },
-          placeTile,
-        );
-        live(
-          'corner',
-          'free',
-          function () {},
-          function (st, p) {
-            var F = frameOf(st.c);
-            resize(
-              st,
-              Math.round((p.x - F.x) / F.u - leanOf(st.c)) - st.c.b,
-              Math.round((F.y - p.y) / F.u) - st.c.h,
-            );
-          },
-        );
-
-        var showTab = Kit.tabs(function (tab) {
+        var open = Kit.tabs(function (tab) {
           S.tab = tab;
-          if (tab === 'orders') openOrder(S.order);
-          else if (tab === 'free') openPlay(S.play);
-          else open(tab);
+          draw();
+          window.scrollTo(0, 0);
         });
-        $('hint').addEventListener('click', function () {
-          var st = S.at[S.key];
-          Kit.feedback(hintFor(st), '');
-          if (st.c && st.c.kind === 'area' && !st.over && st.phase !== 'over') {
-            st.help = true;
-            Story.stop();
-            st.level = 0;
-            if (S.tab === 'free') drawFree(st);
-            else drawArea(st);
+        /* Reset asks first: a second press within four seconds clears the lab. */
+        var asked = 0;
+        $('reset').addEventListener('click', function () {
+          var b = $('reset');
+          if (!asked) {
+            b.textContent = 'Clear all?';
+            asked = setTimeout(function () {
+              asked = 0;
+              b.textContent = 'Reset';
+            }, 4000);
+            return;
           }
+          clearTimeout(asked);
+          asked = 0;
+          b.textContent = 'Reset';
+          S = fresh();
+          open('slide');
+          Kit.progress(0, DATA.practice.length);
         });
-        $('again').addEventListener('click', restart);
-        function clearAll() {
-          S = { tab: 'cut', key: 'cut', order: DATA.orders[0].id, play: 'free', done: {}, at: {} };
-          showTab('cut');
-        }
-        Story.askReset($('reset'), clearAll);
-        clearAll();
+        open('slide');
+        Kit.progress(0, DATA.practice.length);
       })();
     </script>
   </body>

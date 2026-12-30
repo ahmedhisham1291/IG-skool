@@ -15,7 +15,7 @@ its own. This file is the one source; handover files only point to it. A rule ch
 4. The video is an animated story of about 5 to 7 and a half minutes with three of our seventeen kids.
 5. It teaches slowly, step by step: what it is, why, the long way, the short way, a mistake, exam practice, a summary.
 6. The quiz shows 10 or 11 questions a try, drawn from 30 to 33, with pictures where a question needs one.
-7. The lab is one hands-on idea with a story name, 3 guided steps, 4 challenges and a game.
+7. The lab is plain and quiet, like the recap labs: one task, one drawing, live numbers, 3 or 4 steps, then practice questions. No story.
 8. The chapter has one exam: 40 marks, 45 minutes, 2 attempts, different questions on the second try.
 9. Every number is worked out by a program and again by hand. Nothing wrong may reach a kid.
 10. One lesson is one branch and one pull request. It goes to test, then to production by itself.
@@ -316,21 +316,22 @@ Example, "Surface area of a pyramid", 11 slots of 3: one face; total; which heig
 
 ## Lab
 
-The lab is the most important thing in the app: elegant, exactly the book's lesson, and a kid wants one more go. The models are the Solving equations lab (a market balance that tips) and the interactive circle geometry pages the owner likes: the kid moves the maths and sees it answer at once.
+The lab is the most important thing in the app: elegant, exactly the book's lesson, and a kid wants one more go. The kid moves the maths and sees it answer at once.
 
-- **Every lesson has its own lab**, for that lesson only. "Don't delete current lab, only add."
-- **One idea, a story name and a goal**, with the kids of the video: "The gold pyramid", "Race to the beach", "The boat yard", "The juice stand", "The lonely socks", "Close the crack", "Run the kiosk", "The sneaky sector".
-- **Shape**: 3 guided steps, "Practice" with 4 challenges, then a game. Example, The gold pyramid: *Height* (tap the line that lies on the face), *Add* (base, one triangle, total), *Three* (a triangular base), *Practice*, *Mummy* (find six areas without waking the mummy).
-- **Hands on**: the kid drags, cuts, folds, fills or taps parts of the drawing; the drawing is computed from the real numbers. Not a page of sliders, not a quiz in disguise, not a wall of text, no timers, lives, confetti or sounds.
-- **The picture answers.** A wrong answer is first acted out in the drawing, then explained in one or two short sentences. Hint gives the next move. After success, one "why it works" line. The reward is the brass arc filling a small picture.
+- **Every lesson has its own lab**, for that lesson only. Recap labs stay as they are. A new lab replaces the lesson's old one; the old one stays in Git history.
+- **The model is "Area of a parallelogram" (L8-15.2a)**, in the style of the recap labs (owner's rule, 30 Dec 2026, [ADR 0156](adr/0156-plain-labs.md)). No story, no characters, no speech bubbles, no rewards to collect.
+- **One task on the screen**, in one short sentence at the top. A 12-year-old must know at once what to do. Then one drawing, the live numbers, one clear button.
+- **From the workbook exercise of the lesson**: every type of question in it, from Focus to Challenge, in the book's order, with our own numbers and words. The practice ends with the hard and special cases (a zero, a negative, mixed units, no solution, a mistake to find).
+- **Shape**: 3 or 4 steps, each with one idea the kid finds by moving something, then Practice with 6 to 10 questions.
+- **The picture answers.** A usual mistake gets its own reason, in one or two short sentences, and is shown in the drawing where it can be. Hint gives the next move, never the answer.
 - **On the phone**: zoom and swipe-back are off and only the X closes it. So everything must work at 360 points wide without zoom: targets of 44 points, no sideways scroll, no hidden button, a number pad in the page, nothing lost when the kid changes step, Reset asks first.
 
 How to build it ([ADR 0113](adr/0113-lesson-lab-kit.md), [ADR 0133](adr/0133-lab-story-kit.md), rules in [`CONTENT_AGENT_BRIEF.md`](CONTENT_AGENT_BRIEF.md#8-labs)):
 
-1. Copy `lab.src.html` and `lab.test.mjs` of the worked example. Keep the markers `lab-kit: css`, `lab-kit: js` and `lab-kit: story mahmoud aya noha` (your three kids). Never edit `lab.html`: it is made from the source.
+1. Copy `lab.src.html` and `lab.test.mjs` of L8-15.2a. Keep the markers `lab-kit: css` and `lab-kit: js`; leave the story marker out. Never edit `lab.html`: it is made from the source.
 2. Put all numbers in `Kit.data({...})`, check them with `Kit.check` at the start, and work every answer again in `lab.test.mjs`. Change one number once: the test must fail.
 3. `build-lab.sh` makes `lab.html` and the three generated files (`pages.generated.ts` in both apps, `slugs.generated.ts`). Commit them. Never print them in a terminal: they are huge. A lab stays under 300 KB; one with a story is about 150 KB.
-4. Copy `apps/web/e2e/gold-pyramid.lesson-labs.spec.ts` for your lab: it plays every step **by touch**, with a wrong and a right answer. Waits cost nothing (`page.waitForTimeout` passes the lab's own time at once); before you check something that comes after an animation or a chance delay, call `passTimeUntil` ([ADR 0149](adr/0149-lab-tests-pass-the-labs-own-time.md)). Raise the lab count in `apps/web/e2e/labs.spec.ts`.
+4. Copy `apps/web/e2e/parallelogram.lesson-labs.spec.ts` for your lab (helpers in `plain-lab.ts`): it plays every step **by touch**, with a wrong and a right answer. Waits cost nothing (`page.waitForTimeout` passes the lab's own time at once); before you check something that comes after an animation or a chance delay, call `passTimeUntil` ([ADR 0149](adr/0149-lab-tests-pass-the-labs-own-time.md)). Raise the lab count in `apps/web/e2e/labs.spec.ts`.
 5. `walk-lab.sh` runs it at 360 px and at tablet size. **A lab with random orders is tested with every order forced, at phone and tablet size**: `walk-lab.sh <name> <number of orders>`. (A test that met only some orders by luck turned main red.) Take screenshots of each step and **look** at them: a test once passed while a drawing was mirrored.
 6. Labs are inside the app. After the merge the app update goes to test, then to production by itself. A lab that is not in a production update is not on any phone.
 
@@ -405,6 +406,7 @@ Before you merge:
 
 Newest first. Add one line per new rule, with its date.
 
+- 30 Dec 2026: every lesson's lab is plain, like the recap labs: no story, one clear task, every question type of the workbook exercise with the hard cases; it replaces the old lab
 - 28 Dec 2026: a lab with random orders is tested with every order forced, at phone and tablet size; a merge needs all 13 checks by name
 - 28 Dec 2026: stories may use religious and seasonal words such as Eid and Ramadan; religion is still not the topic of a lesson
 - 28 Dec 2026: the form asked for on a plain number is enforced in the lessons that teach that form; elsewhere a right value in another form passes (ADR 0147)
@@ -432,7 +434,7 @@ Newest first. Add one line per new rule, with its date.
 - 20 Dec 2026: the voice "IG Skoool" as it is, never slowed; the voiced Multiplying decimals video set the standard
 - 20 Dec 2026: the cast's names; own faces; good movement; no glasses; the audience is a 12-year-old
 - 20 Dec 2026: notes are a one-screen card with the formula box, a warning line and a Common mistakes tab
-- 20 Dec 2026: the next try shows different questions; the lab is the most important thing; never delete a lab, only add
+- 20 Dec 2026: the next try shows different questions; the lab is the most important thing
 - 19 Dec 2026: Math Antics is the teaching model; slow means the information; the same characters always; no teacher character
 - 19 Dec 2026: three books, seen by every kid; the answer keypad must have every key that an answer needs
 - 15 Dec 2026: nothing wrong is ever taught; funny and creative with good examples; split a video that is too long
