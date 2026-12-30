@@ -1,9 +1,10 @@
-// "Appearance" in the settings of every role: light or dark (docs/adr/0166).
+// "Appearance" in the settings of every role: the phone's look, light or dark (docs/adr/0166, 0169).
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { APPEARANCES, type Appearance } from '@/lib/appearance';
+import { APPEARANCES, readAppearance, type Appearance } from '@/lib/appearance';
 import { strings } from '@/strings';
 import { Notice, Segmented, Text, space } from '@/ui';
-import { currentAppearance, useChangeAppearance } from '../hooks/useAppearance';
+import { useChangeAppearance } from '../hooks/useAppearance';
 
 const words = strings.appearance;
 
@@ -35,9 +36,10 @@ export function AppearanceView({ value, onChange, failed }: AppearanceViewProps)
 
 export function AppearanceSection() {
   const change = useChangeAppearance();
+  const [kept] = useState(readAppearance);
   return (
     <AppearanceView
-      value={change.isError ? currentAppearance : (change.variables ?? currentAppearance)}
+      value={change.isError ? kept : (change.variables ?? kept)}
       onChange={(next) => change.mutate(next)}
       failed={change.isError}
     />
