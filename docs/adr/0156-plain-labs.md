@@ -21,6 +21,10 @@ does not see what to do.
 - Area of a parallelogram (L8-15.2a) is the model. The lesson labs are remade chapter by chapter; an
   old lab is replaced, and Git history keeps it. Recap labs do not change.
 
+## How
+
+[`docs/LAB_GUIDE.md`](../LAB_GUIDE.md) is the method, step by step, and the record of what the owner approved.
+
 ## Consequences
 
 - `kit/story.css`, `kit/story.js` and the portraits stay until the last story lab is replaced.
