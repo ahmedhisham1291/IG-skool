@@ -1,7 +1,7 @@
 // Every child of the family as rows, and "Add a child" while the family has room.
 import { MAX_KIDS_PER_FAMILY, type KidSummaryRow } from '@ig-skool/shared';
 import { useRouter } from 'expo-router';
-import { UserRound, Users } from 'lucide-react-native';
+import { UserRound, Users } from '@/ui/icons';
 import { View } from 'react-native';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';

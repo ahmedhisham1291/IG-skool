@@ -1,6 +1,6 @@
 // The fields of the "Add a file" form that are not typed: a choice opened in a sheet, and the
 // picked file. They look like the kit's Input: label above, message under.
-import { ChevronDown, FileText, Image as ImageIcon, Upload } from 'lucide-react-native';
+import { ChevronDown, FileText, Image as ImageIcon, Upload } from '@/ui/icons';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
 import { Button, Icon, Text, colors, layout, radius, space } from '@/ui';

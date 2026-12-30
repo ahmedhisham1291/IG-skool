@@ -1,7 +1,7 @@
 // The Inbox tab of every role: new lessons, files and exam results, newest first.
 import type { NotificationRow } from '@ig-skool/shared';
 import { useRouter } from 'expo-router';
-import { Inbox } from 'lucide-react-native';
+import { Inbox } from '@/ui/icons';
 import { StyleSheet, View } from 'react-native';
 import { useRefreshOnFocus } from '@/lib/refreshOnFocus';
 import { toViewState, type ViewState } from '@/lib/viewState';

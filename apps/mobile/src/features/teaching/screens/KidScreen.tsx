@@ -2,7 +2,7 @@
 // exam attempt (each opens its review), and the files sent to them.
 import type { AttemptHistoryRow } from '@ig-skool/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { BookOpen, ListChecks, SearchX } from 'lucide-react-native';
+import { BookOpen, ListChecks, SearchX } from '@/ui/icons';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useFeature } from '@/lib/featureSwitches';

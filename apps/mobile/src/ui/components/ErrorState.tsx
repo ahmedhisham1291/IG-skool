@@ -1,5 +1,5 @@
 import { displayCode } from '@ig-skool/shared';
-import { CircleAlert, WifiOff } from 'lucide-react-native';
+import { CircleAlert, WifiOff } from '@/ui/icons';
 import { strings } from '../../strings';
 import { StateMessage } from './EmptyState';
 import { ErrorDetails, wordsOf, type ErrorWords } from './ErrorDetails';

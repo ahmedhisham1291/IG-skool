@@ -1,6 +1,6 @@
 // The ink card that leads a child's page: the lessons arc, the numbers, and the device code.
 import type { KidSummaryRow } from '@ig-skool/shared';
-import { KeyRound } from 'lucide-react-native';
+import { KeyRound } from '@/ui/icons';
 import { StyleSheet, View } from 'react-native';
 import { formatPercent } from '@/lib/format';
 import { strings } from '@/strings';

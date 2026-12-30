@@ -1,7 +1,7 @@
 // The parent's home: a short summary of the family, then one card per child.
 import { MAX_KIDS_PER_FAMILY, type KidSummaryRow } from '@ig-skool/shared';
 import { useRouter } from 'expo-router';
-import { Plus, Users } from 'lucide-react-native';
+import { Plus, Users } from '@/ui/icons';
 import { StyleSheet, View } from 'react-native';
 import { useCurrentName } from '@/features/auth';
 import { useRefreshOnFocus } from '@/lib/refreshOnFocus';

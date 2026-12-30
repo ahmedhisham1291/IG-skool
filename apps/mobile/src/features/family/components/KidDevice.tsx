@@ -1,6 +1,6 @@
 // The child's signed-in device on their page: since when, or none, and "Sign out this device"
 // with one confirmation. This answers a lost or shared device (adr 0025).
-import { LogOut, Smartphone } from 'lucide-react-native';
+import { LogOut, Smartphone } from '@/ui/icons';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { formatDayTime } from '@/lib/format';

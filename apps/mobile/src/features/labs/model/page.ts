@@ -1,21 +1,34 @@
 // The labs bundled with the app (docs/adr/0034) and the policy their WebView page runs under.
-// The page is the lab file as written, from pages.generated.ts; nothing is fetched or read from
-// files, so the WebView needs no file access and no network.
+// The page is the lab file as written, unpacked from pages.generated.ts when it is opened
+// (docs/adr/0154); nothing is fetched or read from files, so the WebView needs no file access and no network.
 
 import { isBundledLab, withLabFonts } from '@ig-skool/shared';
 
+import { unpack } from '@/lib/packed';
 import { LAB_FONT_CSS, LAB_PAGES } from './pages.generated';
 
-/** The page of a bundled lab with the bundled fonts, or null for any other slug. */
-export function labPage(slug: string | null | undefined): string | null {
+function bundled(slug: string | null | undefined) {
   if (!isBundledLab(slug) || !Object.hasOwn(LAB_PAGES, slug)) return null;
-  const page = LAB_PAGES[slug];
-  return page === undefined ? null : withLabFonts(page, LAB_FONT_CSS);
+  return LAB_PAGES[slug] ?? null;
+}
+
+/**
+ * The page of a bundled lab with the bundled fonts, or null for any other slug. It unpacks the page
+ * on each call: only for a lab that opens. What a list needs is in `hasLab` and `labName`.
+ */
+export function labPage(slug: string | null | undefined): string | null {
+  const lab = bundled(slug);
+  return lab ? withLabFonts(unpack(lab.packed), LAB_FONT_CSS) : null;
 }
 
 /** True when the app carries this lab: the lesson screen shows its Lab tab only then. */
 export function hasLab(slug: string | null | undefined): slug is string {
-  return labPage(slug) !== null;
+  return bundled(slug) !== null;
+}
+
+/** The title of a bundled lab, or null, without unpacking its page. */
+export function labName(slug: string | null | undefined): string | null {
+  return bundled(slug)?.title ?? null;
 }
 
 /** The lab's own <title>, as plain text, or null. */

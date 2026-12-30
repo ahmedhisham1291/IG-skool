@@ -6,7 +6,7 @@ import {
   Image as ImageIcon,
   Link2,
   Trash2,
-} from 'lucide-react-native';
+} from '@/ui/icons';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { formatDay } from '@/lib/format';
 import { strings } from '@/strings';

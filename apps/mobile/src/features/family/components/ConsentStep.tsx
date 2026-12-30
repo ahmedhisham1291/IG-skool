@@ -1,7 +1,7 @@
 // The guardian consent, read and accepted once before each child is added. The words come
 // from the server (`consent.guardian`); without them no child can be added.
 import type { GuardianConsent } from '@ig-skool/shared';
-import { Check, ShieldCheck } from 'lucide-react-native';
+import { Check, ShieldCheck } from '@/ui/icons';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';

@@ -4,7 +4,7 @@
 // title enters the chapter screen. Only what is open is drawn. The top level is the books and
 // nothing else, each once, from every subject (docs/adr/0118): no subject title is a heading.
 import { useRouter } from 'expo-router';
-import { BookOpen } from 'lucide-react-native';
+import { BookOpen } from '@/ui/icons';
 import { View } from 'react-native';
 import { assessmentRoutes } from '@/features/assessments';
 import { useCurrentName, useCurrentUserId } from '@/features/auth';

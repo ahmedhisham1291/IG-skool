@@ -1,5 +1,5 @@
 import { Tabs } from 'expo-router';
-import { Inbox, Settings, Users } from 'lucide-react-native';
+import { Inbox, Settings, Users } from '@/ui/icons';
 import { useInboxTabOptions } from '@/features/inbox';
 import { strings } from '@/strings';
 import { TabIcon, tabBarOptions } from '@/ui';

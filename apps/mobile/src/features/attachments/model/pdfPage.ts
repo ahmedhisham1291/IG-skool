@@ -4,6 +4,7 @@
 // canvases as they come near the screen and cleared when far away; there is no text layer, so
 // nothing on the page can be selected, copied or shared.
 import { MAX_ATTACHMENT_BYTES } from '@ig-skool/shared';
+import { unpack } from '@/lib/packed';
 import { colors } from '@/ui';
 import {
   PDFJS_LIB,
@@ -95,8 +96,8 @@ export function buildPdfPage(base64: string): string | null {
     '<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=4">' +
     `<style>${STYLE}</style></head><body><div id="pages"></div>` +
     `<script type="application/octet-stream" id="file">${base64}</script>` +
-    `<script type="module">${PDFJS_WORKER}</script>` +
-    `<script type="module">${PDFJS_LIB}</script>` +
+    `<script type="module">${unpack(PDFJS_WORKER)}</script>` +
+    `<script type="module">${unpack(PDFJS_LIB)}</script>` +
     `<script type="module">${VIEWER_SCRIPT}</script>` +
     '</body></html>'
   );

@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { KeyRound, LogOut, Mail, MessageCircle, Smartphone } from 'lucide-react-native';
+import { KeyRound, LogOut, Mail, MessageCircle, Smartphone } from '@/ui/icons';
 import { useMemo, useState } from 'react';
 import { Controller } from 'react-hook-form';
 import { StyleSheet, View } from 'react-native';

@@ -1,7 +1,8 @@
 // A question's figure alone on the screen, as large as fits, with buttons that enlarge it up to three
 // times and scrolling in both directions. It is drawn again at each size, so it stays sharp.
 import { CHECK_WIDTH, type DrawnFigure } from '@ig-skool/shared';
-import { Minus, Plus, type LucideIcon } from 'lucide-react-native';
+import type { LucideIcon } from 'lucide-react-native';
+import { Minus, Plus } from '@/ui/icons';
 import { useContext, useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

@@ -1,5 +1,5 @@
 import { isAppError } from '@ig-skool/shared';
-import { BookOpenCheck } from 'lucide-react-native';
+import { BookOpenCheck } from '@/ui/icons';
 import { showError } from '@/lib/errors';
 import { strings } from '@/strings';
 import { Arc, Button, EmptyState, Notice, Screen, type ErrorWords } from '@/ui';

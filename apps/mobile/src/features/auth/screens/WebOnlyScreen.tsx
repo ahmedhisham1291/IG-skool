@@ -1,4 +1,4 @@
-import { Monitor } from 'lucide-react-native';
+import { Monitor } from '@/ui/icons';
 import { strings } from '@/strings';
 import { EmptyState, Screen } from '@/ui';
 import { useSignOut } from '../hooks/useAuthActions';

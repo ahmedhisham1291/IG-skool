@@ -5,7 +5,7 @@ import { useRouter } from 'expo-router';
 import { strings } from '@/strings';
 import type { SlotFills, SlotSample } from '@/ui';
 import { LabPanel, LabPanelView } from '../components/LabPanel';
-import { hasLab, labPage, labTitle } from '../model/page';
+import { hasLab, labName } from '../model/page';
 import { labRoutes } from '../model/routes';
 
 const noop = () => undefined;
@@ -16,10 +16,9 @@ function LiveLessonLab({ slug }: { slug: string }) {
 }
 
 function SampleLessonLab({ slug, state }: { slug: string; state: SlotSample }) {
-  const html = labPage(slug);
   return (
     <LabPanelView
-      title={(html && labTitle(html)) ?? strings.labs.title}
+      title={labName(slug) ?? strings.labs.title}
       progress={state === 'ready' ? { done: 2, total: 6 } : null}
       onOpen={noop}
     />

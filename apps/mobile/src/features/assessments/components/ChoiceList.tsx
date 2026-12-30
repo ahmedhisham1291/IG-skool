@@ -1,6 +1,6 @@
 // Multiple choice: one row per option with its letter. Before marking the chosen row is drawn
 // in ink; after marking the right option turns success and a wrong choice turns danger.
-import { Check, X } from 'lucide-react-native';
+import { Check, X } from '@/ui/icons';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
 import {

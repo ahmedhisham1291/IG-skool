@@ -3,7 +3,7 @@
 // A failed load asks the owner for one fresh link (it may simply have expired); until a load
 // succeeds it asks no more, so a picture that downloads but cannot be decoded shows its retry
 // instead of asking for new links in a loop. The person may always press Retry.
-import { ImageOff } from 'lucide-react-native';
+import { ImageOff } from '@/ui/icons';
 import { useState } from 'react';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { strings } from '../../strings';

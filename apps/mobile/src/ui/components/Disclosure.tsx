@@ -1,7 +1,7 @@
 // A collapsible heading, such as a book or a chapter (docs/adr/0112): the chevron opens or closes
 // it in place; when the part can be entered, its title does that. Both are 44-point
 // targets, and the chevron's label says what it is and whether it is open.
-import { ChevronDown, ChevronRight } from 'lucide-react-native';
+import { ChevronDown, ChevronRight } from '@/ui/icons';
 import type { ReactNode } from 'react';
 import { LayoutAnimation, Pressable, StyleSheet, View } from 'react-native';
 import { strings } from '../../strings';

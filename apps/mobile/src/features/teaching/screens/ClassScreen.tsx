@@ -1,6 +1,6 @@
 // One class: a short summary, then its kids, its lessons or its files.
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { BookOpen, SearchX, Users } from 'lucide-react-native';
+import { BookOpen, SearchX, Users } from '@/ui/icons';
 import { useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 import { useFeature } from '@/lib/featureSwitches';

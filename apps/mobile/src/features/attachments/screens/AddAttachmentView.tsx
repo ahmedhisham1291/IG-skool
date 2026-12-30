@@ -1,6 +1,6 @@
 // "Add a file": a PDF or an image from the phone, or a link; for which lesson; for a class or one
 // kid; and a note. Plain props, so the gallery shows every state; the teacher's route wires it.
-import { Presentation } from 'lucide-react-native';
+import { Presentation } from '@/ui/icons';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { ViewState } from '@/lib/viewState';

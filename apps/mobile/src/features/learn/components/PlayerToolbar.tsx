@@ -1,6 +1,6 @@
 // The controls under the video that the native controls do not offer the same way on both
 // phones: speed, captions and our own full screen (which keeps the username over the video).
-import { Captions, Maximize } from 'lucide-react-native';
+import { Captions, Maximize } from '@/ui/icons';
 import type { LucideIcon } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';

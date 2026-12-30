@@ -2,7 +2,7 @@
 // as its column, follows the device text size, and opens full screen on a tap. A screen reader gets
 // the description that the drawn form gives, so it never says more than the picture shows.
 import type { ClientFigure, DrawnFigure } from '@ig-skool/shared';
-import { Expand } from 'lucide-react-native';
+import { Expand } from '@/ui/icons';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { strings } from '../../strings';

@@ -1,15 +1,8 @@
 // The parent's Settings tab: profile and security, children, notifications, legal pages,
 // sign-out, and deleting the family.
 import { useRouter, type Href } from 'expo-router';
-import {
-  FileText,
-  LogOut,
-  ShieldCheck,
-  Trash2,
-  UserRound,
-  Users,
-  type LucideIcon,
-} from 'lucide-react-native';
+import type { LucideIcon } from 'lucide-react-native';
+import { FileText, LogOut, ShieldCheck, Trash2, UserRound, Users } from '@/ui/icons';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useCurrentName, useHasSecondStep, useSignOut, useWhatsappNamed } from '@/features/auth';

@@ -1,12 +1,12 @@
 // The Lab part of a lesson: what the lab is, how far the kid got in this session, and one button
 // that opens it full screen.
 import type { LabProgress } from '@ig-skool/shared';
-import { FlaskConical } from 'lucide-react-native';
+import { FlaskConical } from '@/ui/icons';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
 import { Arc, Button, Icon, Row, Text, space } from '@/ui';
 import { useLabProgress } from '../hooks/useLabProgress';
-import { labPage, labTitle } from '../model/page';
+import { labName } from '../model/page';
 
 export interface LabPanelViewProps {
   title: string;
@@ -56,14 +56,7 @@ export function LabPanelView({ title, progress, onOpen }: LabPanelViewProps) {
 /** The panel for one bundled lab, with this session's progress. */
 export function LabPanel({ slug, onOpen }: { slug: string; onOpen: () => void }) {
   const progress = useLabProgress(slug);
-  const html = labPage(slug);
-  return (
-    <LabPanelView
-      title={(html && labTitle(html)) ?? words.title}
-      progress={progress}
-      onOpen={onOpen}
-    />
-  );
+  return <LabPanelView title={labName(slug) ?? words.title} progress={progress} onOpen={onOpen} />;
 }
 
 const styles = StyleSheet.create({

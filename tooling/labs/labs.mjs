@@ -1,7 +1,8 @@
 // Lesson labs (docs/adr/0034): every content/<year>/<unit>/<lesson>/lab.html is checked and
 // copied into three generated files, which are committed:
 //   packages/shared/src/labs/slugs.generated.ts   the list of bundled lab slugs (the editor's picker)
-//   apps/mobile/src/features/labs/model/pages.generated.ts   slug -> page, bundled in the app
+//   apps/mobile/src/features/labs/model/pages.generated.ts   slug -> title and packed page
+//                                                            (docs/adr/0154), bundled in the app
 //   apps/web/src/features/labs/model/pages.generated.ts      slug -> page, served by /labs/<slug>
 // A lab's slug is `y<year>-<lesson folder>`, such as y8-1-3-square-cube-roots.
 //
@@ -11,6 +12,8 @@
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve, sep } from 'node:path';
+
+import { pack } from '../../apps/mobile/scripts/pack.mjs';
 
 export const LAB_MAX_BYTES = 300 * 1024;
 const SLUG = /^y(?:7|8|9|10|11|12)-[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -221,6 +224,11 @@ export function readFontCss(root) {
     .join('');
 }
 
+/** The page's own <title> as plain text, or null; the same rule as the web gallery's reader. */
+function titleOf(html) {
+  return /<title>([^<]{1,120})<\/title>/i.exec(html)?.[1]?.trim() || null;
+}
+
 /** The text of each generated file, by path relative to the repository root. */
 export function renderFiles(labs, fontCss = '') {
   const slugs = [
@@ -240,9 +248,22 @@ export function renderFiles(labs, fontCss = '') {
     '};',
     '',
   ].join('\n');
+  const packed = [
+    HEAD,
+    '// Each page is the lab file as written, packed (src/lib/packed.ts); the app adds its own policy.',
+    '// The fonts of every lab, once: the app puts them in front of the page (withLabFonts).',
+    `export const LAB_FONT_CSS = ${JSON.stringify(fontCss)};`,
+    'export const LAB_PAGES: Readonly<Record<string, { title: string | null; packed: string }>> = {',
+    ...labs.map((lab) => {
+      const entry = { title: titleOf(lab.html), packed: pack(lab.html) };
+      return `  // ${lab.where}\n  ${JSON.stringify(lab.slug)}: ${JSON.stringify(entry)},`;
+    }),
+    '};',
+    '',
+  ].join('\n');
   return {
     'packages/shared/src/labs/slugs.generated.ts': slugs,
-    'apps/mobile/src/features/labs/model/pages.generated.ts': pages,
+    'apps/mobile/src/features/labs/model/pages.generated.ts': packed,
     'apps/web/src/features/labs/model/pages.generated.ts': pages,
   };
 }

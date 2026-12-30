@@ -1,7 +1,7 @@
 // The learn screens in the development gallery, with mock data only. The player is mocked: a
 // still frame with the username and the toolbar, since expo-video needs a device.
 import { displayCode, type ImageUrlResponse } from '@ig-skool/shared';
-import { Clock, VideoOff } from 'lucide-react-native';
+import { Clock, VideoOff } from '@/ui/icons';
 import type { ReactNode } from 'react';
 import { formatClock } from '@/lib/format';
 import type { ViewState } from '@/lib/viewState';

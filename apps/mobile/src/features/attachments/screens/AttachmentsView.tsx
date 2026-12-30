@@ -1,6 +1,6 @@
 // A list of attachments in its loading, error, empty and ready states. Takes plain props, so the
 // gallery shows every state; the connected lists below wire the hooks to it.
-import { Paperclip } from 'lucide-react-native';
+import { Paperclip } from '@/ui/icons';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useCurrentUserId } from '@/features/auth';

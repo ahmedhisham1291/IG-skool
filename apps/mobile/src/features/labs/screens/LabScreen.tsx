@@ -3,8 +3,8 @@
 // The X is the way out: the route has no back swipe, and Android back asks first (docs/adr/0082).
 import type { LabProgress } from '@ig-skool/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { PackageX } from 'lucide-react-native';
-import { useCallback, useState } from 'react';
+import { PackageX } from '@/ui/icons';
+import { useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { strings } from '@/strings';
@@ -158,7 +158,7 @@ export function LabScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ slug: string }>();
   const slug = typeof params.slug === 'string' ? params.slug : '';
-  const html = labPage(slug);
+  const html = useMemo(() => labPage(slug), [slug]);
   const progress = useLabProgress(slug);
   const report = useLabProgressStore((state) => state.report);
   const [status, setStatus] = useState<LabStatus>('loading');
