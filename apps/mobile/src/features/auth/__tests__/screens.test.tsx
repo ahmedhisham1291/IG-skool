@@ -40,9 +40,9 @@ describe('SignInView', () => {
     expect(props.onKidSubmit).toHaveBeenCalledWith('48207153');
   });
 
-  it('waits for the Turnstile pass before sending a code', async () => {
+  it('sends no second code while the first is on its way', async () => {
     const props = signInProps();
-    await render(<SignInView {...props} captchaReady={false} initial={{ code: '48207153' }} />);
+    await render(<SignInView {...props} submitting initial={{ code: '48207153' }} />);
     await fireEvent.press(screen.getByRole('button', { name: words.signIn.submit }));
     expect(props.onKidSubmit).not.toHaveBeenCalled();
   });
@@ -172,12 +172,11 @@ describe('SignUpView', () => {
 describe('the Go key of the keyboard', () => {
   const flush = () => act(async () => new Promise((done) => setTimeout(done, 0)));
   const slots = [
-    { captchaReady: false, submitting: false, sent: 0 },
-    { captchaReady: true, submitting: true, sent: 0 },
-    { captchaReady: true, submitting: false, sent: 1 },
+    { submitting: true, sent: 0 },
+    { submitting: false, sent: 1 },
   ];
 
-  it.each(slots)('signs up only with an unused pass (%o)', async ({ sent, ...slot }) => {
+  it.each(slots)('signs up only when nothing is on its way (%o)', async ({ sent, ...slot }) => {
     const onSubmit = jest.fn();
     await render(
       <SignUpView
@@ -195,16 +194,19 @@ describe('the Go key of the keyboard', () => {
     expect(onSubmit).toHaveBeenCalledTimes(sent);
   });
 
-  it.each(slots)('signs an adult in only with an unused pass (%o)', async ({ sent, ...slot }) => {
-    const props = signInProps();
-    await render(<SignInView {...props} {...slot} who="adult" />);
-    await fireEvent.changeText(screen.getByLabelText(words.signIn.email), SAMPLE_EMAIL);
-    const password = screen.getByLabelText(words.signIn.password);
-    await fireEvent.changeText(password, SAMPLE_PASSPHRASE);
-    await fireEvent(password, 'submitEditing');
-    await flush();
-    expect(props.onAdultSubmit).toHaveBeenCalledTimes(sent);
-  });
+  it.each(slots)(
+    'signs an adult in only when nothing is on its way (%o)',
+    async ({ sent, ...slot }) => {
+      const props = signInProps();
+      await render(<SignInView {...props} {...slot} who="adult" />);
+      await fireEvent.changeText(screen.getByLabelText(words.signIn.email), SAMPLE_EMAIL);
+      const password = screen.getByLabelText(words.signIn.password);
+      await fireEvent.changeText(password, SAMPLE_PASSPHRASE);
+      await fireEvent(password, 'submitEditing');
+      await flush();
+      expect(props.onAdultSubmit).toHaveBeenCalledTimes(sent);
+    },
+  );
 });
 
 describe('EmailCodeView', () => {

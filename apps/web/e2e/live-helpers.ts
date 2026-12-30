@@ -103,8 +103,8 @@ export async function signInWithApp(page: Page, address: string, secret: string)
   await page.goto('/sign-in');
   await page.getByLabel('Email').filter({ visible: true }).fill(address);
   await page.getByLabel('Password', { exact: true }).filter({ visible: true }).fill(PASSWORD);
-  // With Turnstile on, the form waits for the widget's pass (Cloudflare's test key gives one
-  // within a second or two) and says so; try again until it goes through.
+  // With Turnstile on, the button stays busy until the widget's pass comes (Cloudflare's test key
+  // gives one within a second or two); try again until it goes through.
   await submitUntil(page, 'Sign in', () =>
     expect(page).toHaveURL(/\/sign-in\/verify/, { timeout: 3000 }),
   );

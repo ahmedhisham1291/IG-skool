@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 
 import { useServerAction } from '@/lib/use-server-action';
@@ -10,9 +10,8 @@ import { cn } from '@/lib/utils';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { TextField } from '@/ui/field';
-import { Notice } from '@/ui/notice';
 import { PasswordInput } from '@/ui/password-input';
-import { Turnstile } from '@/ui/turnstile';
+import { useStepCaptcha } from '../hooks/use-step-captcha';
 import { fail, failureOfThrow, type AuthResult, type ShownFailure } from '../model/failures';
 import {
   signInFormSchema,
@@ -22,6 +21,7 @@ import {
   type SignInInput,
 } from '../model/schemas';
 import { FailureNotice } from './failure-notice';
+import { StepCaptcha } from './step-captcha';
 
 const linkClass =
   'inline-flex min-h-11 items-center self-start text-sky-deep type-body underline-offset-4 hover:underline';
@@ -75,20 +75,9 @@ function SignInForm({
   const failure = result && !result.ok ? result : initialFailure;
   const unconfirmed =
     failure && typeof failure !== 'string' && failure.failure === 'email_unconfirmed';
-  // Each Turnstile pass works once: after a try, the widget makes a new one.
-  const [captcha, setCaptcha] = useState<string | null>(null);
-  const [captchaRound, setCaptchaRound] = useState(0);
-  const [needsTap, setNeedsTap] = useState(false);
-  const [waiting, setWaiting] = useState(false);
-  const submit = async (values: SignInFormResult) => {
-    if (siteKey && !captcha) {
-      setWaiting(true);
-      return;
-    }
-    setWaiting(false);
-    await run({ ...values, captchaToken: captcha ?? undefined });
-    if (siteKey) setCaptchaRound((n) => n + 1);
-  };
+  const captcha = useStepCaptcha(siteKey);
+  const submit = (values: SignInFormResult) =>
+    captcha.withPass((captchaToken) => void run({ ...values, captchaToken }));
 
   return (
     <form noValidate onSubmit={form.handleSubmit(submit)} className="flex flex-col">
@@ -119,27 +108,8 @@ function SignInForm({
       <Link href={forgotHref} className={cn(linkClass, 'mt-2')}>
         {t.forgot}
       </Link>
-      {siteKey ? (
-        <Turnstile
-          siteKey={siteKey}
-          action="sign-in"
-          label={t.captcha}
-          resetKey={captchaRound}
-          onToken={(token) => {
-            setCaptcha(token);
-            setNeedsTap(false);
-            if (token) setWaiting(false);
-          }}
-          onInteractive={() => setNeedsTap(true)}
-          className="mt-6"
-        />
-      ) : null}
-      {waiting ? (
-        <Notice tone="info" className="mt-4">
-          {needsTap ? strings.auth.signIn.captchaTap : t.captchaWait}
-        </Notice>
-      ) : null}
-      <Button type="submit" size="lg" block loading={pending} className="mt-8">
+      <StepCaptcha captcha={captcha} action="sign-in" />
+      <Button type="submit" size="lg" block loading={pending || captcha.waiting} className="mt-8">
         {t.submit}
       </Button>
       {parentLinks ? (

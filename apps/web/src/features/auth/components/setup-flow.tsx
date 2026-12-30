@@ -210,17 +210,17 @@ function PhoneStep({
       <form
         noValidate
         onSubmit={form.handleSubmit((values) =>
-          startTransition(async () => {
-            try {
-              const result = await startPhone({ ...values, captchaToken: captcha.token });
-              if (result.ok) onSent(result.data);
-              else setFailure(result);
-            } catch (error) {
-              setFailure(failureOfThrow(error));
-            } finally {
-              captcha.renew();
-            }
-          }),
+          captcha.withPass((captchaToken) =>
+            startTransition(async () => {
+              try {
+                const result = await startPhone({ ...values, captchaToken });
+                if (result.ok) onSent(result.data);
+                else setFailure(result);
+              } catch (error) {
+                setFailure(failureOfThrow(error));
+              }
+            }),
+          ),
         )}
       >
         <FailureNotice failure={failure} />
@@ -234,14 +234,7 @@ function PhoneStep({
           {...form.register('phone')}
         />
         <StepCaptcha captcha={captcha} />
-        <Button
-          type="submit"
-          size="lg"
-          block
-          loading={pending}
-          disabled={!captcha.ready}
-          className="mt-8"
-        >
+        <Button type="submit" size="lg" block loading={pending || captcha.waiting} className="mt-8">
           {t.sendCode}
         </Button>
       </form>

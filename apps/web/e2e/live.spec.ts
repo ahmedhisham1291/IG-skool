@@ -41,7 +41,8 @@ test(`staff sign in with the authenticator app, Turnstile ${captchaOn ? 'on' : '
   const address = email('teacher');
   const secret = await staffWithApp(address, 'teacher');
   await page.goto('/sign-in');
-  await expect(page.getByTestId('turnstile')).toHaveCount(captchaOn ? 1 : 0);
+  // The robot check loads when the form is sent, never before (docs/adr/0150).
+  await expect(page.getByTestId('turnstile')).toHaveCount(0);
   await signInWithApp(page, address, secret);
   await expect(page).toHaveURL(/\/teacher\/classes/);
 

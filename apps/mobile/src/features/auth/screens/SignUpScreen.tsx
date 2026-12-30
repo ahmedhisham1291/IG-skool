@@ -37,7 +37,6 @@ export interface SignUpViewProps {
   whatsappOn?: boolean;
   /** The Turnstile widget while Turnstile is on (W24). */
   captcha?: ReactNode;
-  captchaReady?: boolean;
   /** The privacy policy and terms on the web panel; none while its address is not set. */
   legalPages?: readonly LegalPage[];
   onLegal?: (page: LegalPage) => void;
@@ -59,9 +58,8 @@ export function SignUpView(props: SignUpViewProps) {
   const errors = form.formState.errors;
   const email = useWatch({ control: form.control, name: 'email' });
   const busy = props.submitting || props.providerBusy !== null;
-  const blocked = busy || props.captchaReady === false;
   // The keyboard's Go key submits too, and it knows nothing of a disabled button.
-  const submit = () => void form.handleSubmit((values) => blocked || props.onSubmit(values))();
+  const submit = () => void form.handleSubmit((values) => busy || props.onSubmit(values))();
   return (
     <Screen
       testID="sign-up"
@@ -119,12 +117,7 @@ export function SignUpView(props: SignUpViewProps) {
           onSubmit={submit}
         />
         {props.captcha}
-        <Button
-          label={words.submit}
-          onPress={submit}
-          loading={props.submitting}
-          disabled={blocked}
-        />
+        <Button label={words.submit} onPress={submit} loading={props.submitting} disabled={busy} />
       </View>
       {props.showApple || props.showGoogle ? (
         <>
@@ -185,30 +178,32 @@ export function SignUpScreen() {
       key={whatsappOn ? 'whatsapp' : 'email'}
       whatsappOn={whatsappOn}
       onSubmit={(values) =>
-        signUp.mutate(
-          { email: values.email, captchaToken: captcha.token },
-          {
-            onSettled: captcha.renew,
-            onSuccess: () => {
-              setPendingSignUp({ email: values.email, password: values.password });
-              setPendingPhone(whatsappOn ? values.phone : null);
-              router.push(ROUTES.emailCode);
+        captcha.withPass((captchaToken) =>
+          signUp.mutate(
+            { email: values.email, captchaToken },
+            {
+              onSettled: captcha.renew,
+              onSuccess: () => {
+                setPendingSignUp({ email: values.email, password: values.password });
+                setPendingPhone(whatsappOn ? values.phone : null);
+                router.push(ROUTES.emailCode);
+              },
             },
-          },
+          ),
         )
       }
       onProvider={(provider) => {
+        captcha.cancel();
         signUp.reset();
         oauth.mutate(provider);
       }}
-      submitting={signUp.isPending}
+      submitting={signUp.isPending || captcha.waiting}
       providerBusy={oauth.isPending ? (oauth.variables ?? null) : null}
       error={error ? authMessage(error) : null}
       onSignIn={() => router.replace(ROUTES.signIn)}
       onBack={router.canGoBack() ? () => router.back() : undefined}
       {...offeredProviders(env.signInProviders, Platform.OS)}
       captcha={<CaptchaView captcha={captcha} />}
-      captchaReady={captcha.ready}
       legalPages={legalPages()}
       onLegal={openLegalPage}
     />

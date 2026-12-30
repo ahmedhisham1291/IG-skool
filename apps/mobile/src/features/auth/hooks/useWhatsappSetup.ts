@@ -16,27 +16,32 @@ export function useWhatsappSetup(captcha: Captcha) {
   const start = useStartWhatsapp();
   const cooldown = useCooldown();
   const send = (number: string, after?: () => void) => {
-    if (!captcha.ready || start.isPending) return;
-    start.mutate(
-      { phone: number, captchaToken: captcha.token },
-      {
-        onSuccess: (masked) => {
-          setPhone(number);
-          setSentTo(masked);
-          cooldown.start();
-          after?.();
+    if (start.isPending) return;
+    captcha.withPass((captchaToken) =>
+      start.mutate(
+        { phone: number, captchaToken },
+        {
+          onSuccess: (masked) => {
+            setPhone(number);
+            setSentTo(masked);
+            cooldown.start();
+            after?.();
+          },
+          onSettled: captcha.renew,
         },
-        onSettled: captcha.renew,
-      },
+      ),
     );
   };
   return {
     sentTo,
     start,
+    /** The number is on its way, its robot check included. */
+    sending: start.isPending || captcha.waiting,
     cooldown,
     send,
     resend: () => phone && send(phone, () => toast.show(strings.auth.emailCode.sent, 'success')),
     reset: () => {
+      captcha.cancel();
       start.reset();
       setSentTo(null);
       setPhone(null);

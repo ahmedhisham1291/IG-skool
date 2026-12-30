@@ -126,8 +126,8 @@ export const strings = {
       confirmEmail: 'Get a new code to confirm your email',
       forgot: 'Forgot password?',
       captcha: 'Check that you are not a robot',
-      captchaWait: 'Wait for the robot check to finish, then sign in.',
       captchaTap: 'Tick the box to show you are not a robot.',
+      captchaStuck: 'The robot check did not finish. Press the button again.',
     },
     // A parent's new account (docs/adr/0122).
     signUp: {
@@ -136,7 +136,6 @@ export const strings = {
       email: 'Email',
       password: 'Password',
       submit: 'Create account',
-      captchaWait: 'Wait for the robot check to finish, then create the account.',
       agree: 'By creating an account you agree to the terms of use and the privacy policy.',
       haveAccount: 'Already have an account? Sign in',
     },
@@ -149,7 +148,6 @@ export const strings = {
       resend: 'Send a new code',
       resendIn: (time: string) => `Send a new code in ${time}`,
       sent: 'New code sent.',
-      captchaWait: 'Checking that you are not a robot. Your code goes on by itself after that.',
       locked: (minutes: number) =>
         `Too many wrong codes. To keep the account safe, no code works for the next ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}. Then ask for a new code. If you have a password, you can still sign in with it.`,
       nothing:
@@ -247,7 +245,6 @@ export const strings = {
       body: 'Enter the email of your account. We will email you a 6-digit code.',
       email: 'Email',
       submit: 'Send code',
-      captchaWait: 'Wait for the robot check to finish, then send the code.',
       codeTitle: 'Enter the code',
       bodyChoice: 'Choose where we send your 6-digit code.',
       channel: 'Where to send the code',

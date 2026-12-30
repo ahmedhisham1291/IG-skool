@@ -6,7 +6,10 @@ import { addressForLog, allowNavigation, readCaptchaMessage } from '../model/cap
 import type { Captcha } from '../hooks/useCaptcha';
 import { CaptchaRetry } from './CaptchaRetry';
 
-/** The Turnstile widget of a form, from the web panel's /captcha page. Nothing while off. */
+/**
+ * The Turnstile widget of a form, from the web panel's /captcha page. It is there only while a
+ * request waits for a pass, and out of sight unless Cloudflare asks for a tap (docs/adr/0150).
+ */
 export function CaptchaView({ captcha }: { captcha: Captcha }) {
   const { config } = captcha;
   if (!config) return null;
@@ -23,9 +26,16 @@ export function CaptchaView({ captcha }: { captcha: Captcha }) {
     if (!allowed && !isTopFrame) captcha.blocked(addressForLog(url));
     return allowed;
   };
-  if (captcha.failure) return <CaptchaRetry error={captcha.failure} onRetry={captcha.renew} />;
+  if (captcha.failure) return <CaptchaRetry error={captcha.failure} onRetry={captcha.reload} />;
+  if (!captcha.loading) return null;
+  const hidden = !captcha.needsTap;
   return (
-    <View style={styles.box}>
+    <View
+      style={hidden ? styles.hidden : styles.box}
+      pointerEvents={hidden ? 'none' : 'auto'}
+      accessibilityElementsHidden={hidden}
+      importantForAccessibility={hidden ? 'no-hide-descendants' : 'auto'}
+    >
       <WebView
         key={captcha.round}
         source={{ uri: config.pageUrl }}
@@ -49,13 +59,13 @@ export function CaptchaView({ captcha }: { captcha: Captcha }) {
         style={styles.web}
         accessibilityLabel={strings.auth.captcha.label}
       />
-      {captcha.ready ? null : (
+      {hidden ? null : (
         <Text variant="caption" tone="textMuted">
-          {captcha.needsTap ? strings.auth.captcha.tap : strings.auth.captcha.wait}
+          {strings.auth.captcha.tap}
         </Text>
       )}
       {captcha.slow ? (
-        <Button label={strings.auth.captcha.retry} variant="text" onPress={captcha.renew} />
+        <Button label={strings.auth.captcha.retry} variant="text" onPress={captcha.reload} />
       ) : null}
     </View>
   );
@@ -63,6 +73,8 @@ export function CaptchaView({ captcha }: { captcha: Captcha }) {
 
 const styles = StyleSheet.create({
   box: { gap: space(2) },
+  // The page keeps its full size inside, so the check runs as it would in sight.
+  hidden: { position: 'absolute', left: 0, right: 0, height: 1, overflow: 'hidden', opacity: 0.01 },
   // The widget (65) and the page's padding (8 above and below).
   web: { height: 81, backgroundColor: 'transparent' },
 });

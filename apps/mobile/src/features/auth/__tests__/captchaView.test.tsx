@@ -5,6 +5,8 @@ import { CaptchaView } from '../components/CaptchaView';
 import { PASS_LIFE_MS, PASS_TIMEOUT_MS, TAP_TIMEOUT_MS, useCaptcha } from '../hooks/useCaptcha';
 import { captchaConfig } from '../model/captcha';
 
+/** Out of sight unless a tap is asked for, so it is looked for among the hidden ones too. */
+const HIDDEN = { includeHiddenElements: true };
 const config = captchaConfig('https://panel.example.com', '1x00000000000000000000AA');
 
 function Harness({
@@ -23,7 +25,7 @@ describe('CaptchaView', () => {
   it('is nothing while Turnstile is off, and requests go without a pass', async () => {
     let state: ReturnType<typeof useCaptcha> | null = null;
     await render(<Harness on={false} onState={(s) => (state = s)} />);
-    expect(screen.queryByLabelText('Robot check by Cloudflare')).toBeNull();
+    expect(screen.queryByLabelText('Robot check by Cloudflare', HIDDEN)).toBeNull();
     expect(state!.ready).toBe(true);
     expect(state!.token).toBeUndefined();
   });
@@ -43,10 +45,36 @@ describe('CaptchaView', () => {
     expect(run).toHaveBeenCalledTimes(1);
   });
 
+  it('loads nothing until a request asks for a pass, nor after the pass was used', async () => {
+    let state: ReturnType<typeof useCaptcha> | null = null;
+    await render(<Harness on onState={(s) => (state = s)} />);
+    const web = () => screen.queryByLabelText('Robot check by Cloudflare', HIDDEN);
+    expect(web()).toBeNull();
+    await act(() => state!.withPass(jest.fn()));
+    expect(web()).toBeTruthy();
+    expect(screen.queryByLabelText('Robot check by Cloudflare')).toBeNull();
+    await act(() => state!.setToken('a pass'));
+    expect(web()).toBeNull();
+    await act(() => state!.renew());
+    expect(web()).toBeNull();
+  });
+
+  it('forgets a request that was cancelled', async () => {
+    let state: ReturnType<typeof useCaptcha> | null = null;
+    await render(<Harness on onState={(s) => (state = s)} />);
+    const run = jest.fn();
+    await act(() => state!.withPass(run));
+    await act(() => state!.cancel());
+    expect(state!.waiting).toBe(false);
+    await act(() => state!.setToken('a late pass'));
+    expect(run).not.toHaveBeenCalled();
+  });
+
   it('takes a pass only from the captcha page, and renews after use', async () => {
     let state: ReturnType<typeof useCaptcha> | null = null;
     await render(<Harness on onState={(s) => (state = s)} />);
-    const web = screen.getByLabelText('Robot check by Cloudflare');
+    await act(() => state!.reload());
+    const web = screen.getByLabelText('Robot check by Cloudflare', HIDDEN);
     expect(web.props.source).toEqual({ uri: config!.pageUrl });
     expect(state!.ready).toBe(false);
 
@@ -66,7 +94,6 @@ describe('CaptchaView', () => {
       state!.renew();
     });
     expect(state!.token).toBeUndefined();
-    expect(state!.round).toBe(1);
     expect(
       web.props.onShouldStartLoadWithRequest({ url: 'https://evil.example.com', isTopFrame: true }),
     ).toBe(false);
@@ -74,7 +101,8 @@ describe('CaptchaView', () => {
 
   describe('a page that does not load (D-36)', () => {
     let state: ReturnType<typeof useCaptcha> | null = null;
-    const web = () => screen.queryByLabelText('Robot check by Cloudflare');
+    let start = 0;
+    const web = () => screen.queryByLabelText('Robot check by Cloudflare', HIDDEN);
     const wait = (ms: number) =>
       act(async () => {
         await jest.advanceTimersByTimeAsync(ms);
@@ -94,6 +122,8 @@ describe('CaptchaView', () => {
     beforeEach(async () => {
       jest.useFakeTimers();
       await render(<Harness on onState={(s) => (state = s)} />);
+      await act(() => state!.reload());
+      start = state!.round;
     });
     afterEach(() => jest.useRealTimers());
 
@@ -101,9 +131,9 @@ describe('CaptchaView', () => {
       const run = jest.fn();
       await act(() => state!.withPass(run));
       await fail();
-      expect(state!.round).toBe(0);
+      expect(state!.round).toBe(start);
       await wait(15_000);
-      expect(state!.round).toBe(1);
+      expect(state!.round).toBe(start + 1);
       expect(state!.waiting).toBe(true);
       await pass();
       expect(run.mock.calls).toEqual([['a pass']]);
@@ -142,17 +172,17 @@ describe('CaptchaView', () => {
     it('counts a page our website could not serve, and its own word that the check failed', async () => {
       await act(async () => web()!.props.onHttpError({ nativeEvent: { url: config!.pageUrl } }));
       await wait(15_000);
-      expect(state!.round).toBe(1);
+      expect(state!.round).toBe(start + 1);
       // A frame inside the page is not the page.
       const url = 'https://challenges.cloudflare.com/frame';
       await act(async () => web()!.props.onHttpError({ nativeEvent: { url } }));
       await wait(15_000);
-      expect(state!.round).toBe(1);
-      await act(() => state!.renew());
+      expect(state!.round).toBe(start + 1);
+      await act(() => state!.reload());
       const data = '{"source":"igs-captcha","type":"expired"}';
       await act(() => web()!.props.onMessage({ nativeEvent: { url: config!.pageUrl, data } }));
       await wait(15_000);
-      expect(state!.round).toBe(3);
+      expect(state!.round).toBe(start + 3);
     });
 
     it('offers Retry with a code when the widget never answers, and lets the button go', async () => {
@@ -176,7 +206,7 @@ describe('CaptchaView', () => {
       await say('interactive');
       await wait(PASS_TIMEOUT_MS * 2);
       expect(web()).toBeTruthy();
-      expect(state!.round).toBe(0);
+      expect(state!.round).toBe(start);
       expect(state!.waiting).toBe(true);
       await pass();
       expect(run.mock.calls).toEqual([['a pass']]);
@@ -190,7 +220,7 @@ describe('CaptchaView', () => {
       await wait(1);
       expect(web()).toBeTruthy();
       await fireEvent.press(retry()!);
-      expect(state!.round).toBe(1);
+      expect(state!.round).toBe(start + 1);
       expect(retry()).toBeNull();
       await pass();
       expect(state!.ready).toBe(true);
@@ -207,35 +237,32 @@ describe('CaptchaView', () => {
       expect(screen.getByText(strings.auth.captcha.stuck)).toBeTruthy();
     });
 
-    it('throws an unused pass away before Cloudflare does, and gets a new one', async () => {
+    it('throws an unused pass away before Cloudflare does, and loads no other by itself', async () => {
       await pass();
       await wait(PASS_LIFE_MS - 1);
       expect(state!.token).toBe('a pass');
       await wait(1);
       expect(state!.ready).toBe(false);
       expect(state!.token).toBeUndefined();
-      expect(state!.round).toBe(1);
-      await pass();
-      expect(state!.ready).toBe(true);
+      expect(web()).toBeNull();
     });
 
-    it('asks for the tap under the box, until a pass, a failure or a new round', async () => {
-      const usual = 'Checking that you are not a robot. This takes a second.';
+    it('shows the box and asks for the tap until a pass, a failure or a new round', async () => {
       const tap = 'Tap the box to show you are not a robot.';
-      expect(screen.getByText(usual)).toBeTruthy();
+      const seen = () => screen.queryByLabelText('Robot check by Cloudflare');
+      expect(seen()).toBeNull();
       await say('interactive');
+      expect(seen()).toBeTruthy();
       expect(screen.getByText(tap)).toBeTruthy();
-      expect(screen.queryByText(usual)).toBeNull();
-      await act(() => state!.renew());
-      expect(screen.getByText(usual)).toBeTruthy();
+      await act(() => state!.reload());
+      expect(seen()).toBeNull();
       expect(screen.queryByText(tap)).toBeNull();
       await say('interactive');
       await say('expired');
-      expect(screen.getByText(usual)).toBeTruthy();
+      expect(seen()).toBeNull();
       await say('interactive');
       await pass();
       expect(screen.queryByText(tap)).toBeNull();
-      expect(screen.queryByText(usual)).toBeNull();
     });
 
     it('still ends in Retry when the tap never comes, told by Cloudflare or not', async () => {
@@ -282,7 +309,7 @@ describe('CaptchaView', () => {
       await fail();
       await pass();
       await wait(60_000);
-      expect(state!.round).toBe(0);
+      expect(state!.round).toBe(start);
       expect(state!.token).toBe('a pass');
     });
   });

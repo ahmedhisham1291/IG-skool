@@ -6,7 +6,6 @@ import { useState } from 'react';
 import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
-import { Notice } from '@/ui/notice';
 import { useStepCaptcha } from '../hooks/use-step-captcha';
 import { failureOfThrow, type AuthResult, type ShownFailure } from '../model/failures';
 import type { ResetCodeInput } from '../model/schemas';
@@ -105,19 +104,14 @@ function ResetFlow({
       <AuthHeading title={t.codeTitle} body={<span data-testid="reset-sent">{t.sent}</span>} />
       <CodeForm
         submitLabel={t.codeSubmit}
-        pending={verify.pending}
+        pending={verify.pending || captcha.waiting}
         failure={verifyFailure}
         onSubmit={(code) =>
           captcha.withPass((captchaToken) => {
-            void verify.run({ email: state.email, code, captchaToken }).then(captcha.renew);
+            void verify.run({ email: state.email, code, captchaToken });
           })
         }
       />
-      {captcha.waiting ? (
-        <Notice tone="info" className="mt-4">
-          {captcha.needsTap ? strings.auth.signIn.captchaTap : strings.auth.emailCode.captchaWait}
-        </Notice>
-      ) : null}
       <StepCaptcha captcha={captcha} action="password-reset" />
       <Button
         variant="tertiary"

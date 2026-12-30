@@ -449,3 +449,7 @@ Asked by the owner on 27 December 2026 after an outside look at ig-skool.com: `/
 ## W426 Lock in the admin-RPC guards with an abuse test
 
 Asked by the owner on 27 December 2026 after the production security review of the 42 SECURITY DEFINER functions the Supabase linter (0029) flags. Finding: it is by design and cannot be tightened safely. `anon` can call none of them (130_security_pass); the sensitive `admin_*` ones guard themselves with `require_admin()`/`is_admin()` and refuse a non-admin; and the helpers run with the caller's rights (SECURITY INVOKER) or inside invoker functions, so revoking the `authenticated` execute grant breaks the admin panel and many flows (CI confirmed across six test files). So no grant change is made. A new abuse test (`131_admin_rpc_guards`) proves the admin RPCs refuse a signed-in editor and parent and serve an admin, so a future change that drops a guard fails CI. Done when CI is green.
+
+## W430 The robot check runs on demand and out of sight
+
+Asked by the owner on 30 December 2026: sign-in freezes because of Cloudflare, and people should not have to tick a box. The check loads when a form is sent, shows only when Cloudflare asks for a tap, and never leaves a button busy for good (docs/adr/0150). Done when: both apps do so on every form that needs a pass, the server still refuses a request without one, and CI is green.

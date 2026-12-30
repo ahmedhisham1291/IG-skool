@@ -1,10 +1,11 @@
-// The Turnstile pass of one form. While Turnstile is off (no site key or web address), `ready`
-// is always true and `token` stays undefined, so every request goes without one.
+// The Turnstile pass of one form. While Turnstile is off (no site key or web address), every
+// request goes without one. The widget loads only when a request asks for a pass (`withPass`), so
+// nobody waits for it, or sees it, while filling in a form (docs/adr/0150).
 // A widget that does not load is loaded again by itself a few times, then `failure` offers Retry.
 // One that loads and never answers offers it after PASS_TIMEOUT_MS, or after TAP_TIMEOUT_MS once
 // Cloudflare has asked the person for a tap: no endless spinner. While that long time runs, the
 // widget may hang after the tap, so `slow` offers a fresh one beside it after PASS_TIMEOUT_MS.
-// A pass that was not used in PASS_LIFE_MS is thrown away for a new one.
+// A pass that Retry fetched and nobody used in PASS_LIFE_MS is thrown away.
 import { AppError, type ErrorCode, type ShownError } from '@ig-skool/shared';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { env } from '@/lib/env';
@@ -19,11 +20,17 @@ export interface Captcha {
   token: string | undefined;
   /** A request may go: Turnstile is off, or a pass is waiting. */
   ready: boolean;
-  /** Changes after each `renew`, to load a fresh widget (each pass works once). */
+  /** Changes with each fresh widget (each pass works once). */
   round: number;
+  /** A pass is being fetched, so the widget is loaded. */
+  loading: boolean;
   setToken: (token: string | null) => void;
-  /** A fresh widget, after a pass was used or for Retry. */
+  /** The pass was used: it is dropped, and no widget loads until the next request asks. */
   renew: () => void;
+  /** Retry: a fresh widget now. */
+  reload: () => void;
+  /** Forgets a request that still waits for its pass. */
+  cancel: () => void;
   /** The widget did not load or did not work: another round follows after a pause. */
   fail: (code: ErrorCode) => void;
   /** Cloudflare asks the person for a tap: this round gets the time a person needs. */
@@ -80,6 +87,7 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
   const [tapRound, setTapRound] = useState<number | null>(null);
   const [slowRound, setSlowRound] = useState<number | null>(null);
   const [waiting, setWaiting] = useState(false);
+  const [wanted, setWanted] = useState(false);
   const [failure, setFailure] = useState<ShownError | null>(null);
   const blockedAddress = useRef<string | null>(null);
   const failures = useRef(0);
@@ -95,20 +103,34 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
   useEffect(() => startOver, [startOver]);
   const setToken = useCallback(
     (next: string | null) => {
-      setTokenState(next);
       if (next) startOver();
       const run = queued.current;
-      if (!next || !run) return;
+      if (!next || !run) return setTokenState(next);
+      // Used at once, so it is never kept for a second request.
+      setWanted(false);
       queued.current = null;
       setWaiting(false);
       run(next);
     },
     [startOver],
   );
-  const renew = useCallback(() => {
+  const reload = useCallback(() => {
     startOver();
     setTokenState(null);
+    setWanted(true);
     setRound((n) => n + 1);
+  }, [startOver]);
+  const renew = useCallback(() => {
+    setTokenState(null);
+    // Another request may wait for a pass of its own already: its widget goes on.
+    if (!queued.current) setWanted(false);
+  }, []);
+  const cancel = useCallback(() => {
+    startOver();
+    queued.current = null;
+    setWaiting(false);
+    setWanted(false);
+    setTokenState(null);
   }, [startOver]);
   const giveUp = useCallback((code: ErrorCode) => {
     if (nextRound.current) clearTimeout(nextRound.current);
@@ -140,7 +162,7 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
     logger.error('captcha.frame_blocked', { where: address });
   }, []);
   const isOn = stable !== null;
-  const isWaitingForPass = isOn && token === null && failure === null;
+  const isWaitingForPass = isOn && wanted && token === null && failure === null;
   const needsTap = isWaitingForPass && tapRound === round;
   const limit = needsTap ? TAP_TIMEOUT_MS : PASS_TIMEOUT_MS;
   useEffect(() => {
@@ -160,18 +182,26 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
   }, [token, renew]);
   const ready = !stable || token !== null;
   const withPass = (run: (token: string | undefined) => void) => {
-    if (ready) return run(stable && token ? token : undefined);
+    if (!stable) return run(undefined);
+    if (token) {
+      setTokenState(null);
+      setWanted(false);
+      return run(token);
+    }
     queued.current = run;
     setWaiting(true);
-    if (failure) renew();
+    if (!wanted || failure) reload();
   };
   return {
     config: stable,
     token: stable && token ? token : undefined,
     ready,
     round,
+    loading: isWaitingForPass,
     setToken,
     renew,
+    reload,
+    cancel,
     fail,
     asksForTap,
     tapped,

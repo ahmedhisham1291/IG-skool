@@ -64,7 +64,7 @@ export function SecurityWhatsappScreen() {
     <VerifyWhatsappView
       sentTo={setup.sentTo}
       onSendCode={(phone) => setup.send(phone)}
-      sending={setup.start.isPending && setup.sentTo === null}
+      sending={setup.sending && setup.sentTo === null}
       onVerify={(code) =>
         replace.mutate(code, {
           onSuccess: () => {
@@ -75,7 +75,7 @@ export function SecurityWhatsappScreen() {
       }
       verifying={replace.isPending}
       onResend={setup.resend}
-      resending={setup.start.isPending && setup.sentTo !== null}
+      resending={setup.sending && setup.sentTo !== null}
       resendIn={setup.cooldown.left}
       onChangeNumber={() => {
         setup.reset();
@@ -86,7 +86,6 @@ export function SecurityWhatsappScreen() {
       onBack={() => router.back()}
       error={error ? stepMessage(error) : null}
       captcha={<CaptchaView captcha={captcha} />}
-      captchaReady={captcha.ready}
     />
   );
 }

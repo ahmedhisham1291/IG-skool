@@ -55,33 +55,39 @@ function VerifyForm({
   const isWhatsapp = method?.kind === 'whatsapp';
   const other = methods.find((m) => m.kind !== method?.kind);
 
-  const { token, ready, renew } = captcha;
-  const send = React.useCallback(async () => {
-    setSending(true);
-    try {
-      const result = await sendCode({ captchaToken: token });
-      if (result.ok) {
-        setSentCount((n) => n + 1);
-        setFailure(null);
-      } else {
-        setFailure(result);
+  const { withPass, waiting } = captcha;
+  const sendWith = React.useCallback(
+    async (captchaToken: string | undefined) => {
+      startCooldown();
+      setSending(true);
+      try {
+        const result = await sendCode({ captchaToken });
+        if (result.ok) {
+          setSentCount((n) => n + 1);
+          setFailure(null);
+        } else {
+          setFailure(result);
+        }
+      } catch (error) {
+        setFailure(failureOfThrow(error));
+      } finally {
+        setSending(false);
       }
-    } catch (error) {
-      setFailure(failureOfThrow(error));
-    } finally {
-      setSending(false);
-      renew();
-    }
-  }, [sendCode, token, renew]);
+    },
+    [sendCode, startCooldown],
+  );
+  const send = React.useCallback(
+    () => withPass((captchaToken) => void sendWith(captchaToken)),
+    [withPass, sendWith],
+  );
 
-  // WhatsApp sends a code on arrival, once a Turnstile pass is ready.
+  // WhatsApp sends a code on arrival, after its robot check.
   const autoSent = React.useRef(false);
   React.useEffect(() => {
-    if (!autoSend || !ready || method?.kind !== 'whatsapp' || autoSent.current) return;
+    if (!autoSend || method?.kind !== 'whatsapp' || autoSent.current) return;
     autoSent.current = true;
-    startCooldown();
-    void send();
-  }, [autoSend, ready, method, send, startCooldown]);
+    send();
+  }, [autoSend, method, send]);
 
   if (!method) return null;
 
@@ -120,11 +126,8 @@ function VerifyForm({
           <Button
             type="button"
             variant="tertiary"
-            disabled={resendMs > 0 || sending || !ready}
-            onClick={() => {
-              startCooldown();
-              void send();
-            }}
+            disabled={resendMs > 0 || sending || waiting}
+            onClick={send}
           >
             {resendMs > 0 ? t.resendIn(formatCountdown(resendMs)) : t.resend}
           </Button>
