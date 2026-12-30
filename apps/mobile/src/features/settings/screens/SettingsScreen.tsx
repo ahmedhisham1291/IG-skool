@@ -7,6 +7,7 @@ import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useCurrentName, useHasSecondStep, useSignOut, useWhatsappNamed } from '@/features/auth';
 import { familyRoutes } from '@/features/family';
+import { AppearanceSection } from '@/features/appearance';
 import { NotificationSettingsSection } from '@/features/inbox';
 import { strings } from '@/strings';
 import { Button, Row, Screen, Sheet, Text, space } from '@/ui';
@@ -27,6 +28,7 @@ export interface SettingsViewProps {
   /** False for a parent while parents have no second step; default true. */
   secondStep?: boolean;
   notifications: ReactNode;
+  appearance?: ReactNode;
   legalPages: readonly LegalPage[];
   onLegal: (page: LegalPage) => void;
   onSecurity: () => void;
@@ -70,6 +72,7 @@ export function SettingsView(props: SettingsViewProps) {
         <Row title={words.children} icon={Users} onPress={props.onChildren} last />
       </Section>
       {props.notifications}
+      {props.appearance}
       {props.legalPages.length > 0 ? (
         <Section title={words.legal}>
           {props.legalPages.map((page, i) => (
@@ -119,6 +122,7 @@ export function SettingsScreen() {
       name={name}
       whatsapp={whatsapp}
       secondStep={secondStep}
+      appearance={<AppearanceSection />}
       notifications={<NotificationSettingsSection role="parent" />}
       legalPages={legal.pages}
       onLegal={legal.open}

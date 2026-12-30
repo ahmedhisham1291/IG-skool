@@ -46,7 +46,7 @@ export function AnswerBox({
   verdict,
 }: AnswerBoxProps) {
   const border: ColorToken =
-    verdict === 'right' ? 'success' : verdict === 'wrong' ? 'danger' : 'ink';
+    verdict === 'right' ? 'success' : verdict === 'wrong' ? 'danger' : 'text';
   const preview = previewContent(text);
   const display = previewContent(text, !verdict, caret);
   if (keyboard && !verdict) {

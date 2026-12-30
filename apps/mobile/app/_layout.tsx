@@ -1,6 +1,6 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
-import { Stack, type ErrorBoundaryProps } from 'expo-router';
+import { DefaultTheme, Stack, ThemeProvider, type ErrorBoundaryProps } from 'expo-router';
 import { useEffect } from 'react';
 import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -15,10 +15,23 @@ import { useScreenProtection } from '@/lib/screenProtection';
 import '@/slots';
 import { strings } from '@/strings';
 import { CircleAlert } from '@/ui/icons';
-import { EmptyState, Screen, ToastHost, colors, fontAssets } from '@/ui';
+import { EmptyState, Screen, ToastHost, colors, fontAssets, isDark } from '@/ui';
 
 startMonitoring();
 startObserve();
+
+/** What the navigator draws behind and between screens. */
+const navigation = {
+  ...DefaultTheme,
+  dark: isDark,
+  colors: {
+    ...DefaultTheme.colors,
+    background: colors.paper,
+    card: colors.surface,
+    text: colors.text,
+    border: colors.line,
+  },
+};
 
 function RootLayout() {
   useScreenProtection();
@@ -30,7 +43,9 @@ function RootLayout() {
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
           <OutlineAheadHost />
-          <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />
+          <ThemeProvider value={navigation}>
+            <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />
+          </ThemeProvider>
           <ToastHost />
           <ObserveInteractiveMarker />
         </AuthProvider>

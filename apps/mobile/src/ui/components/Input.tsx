@@ -1,6 +1,6 @@
 import { useState, type ComponentRef, type ReactNode, type Ref } from 'react';
 import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
-import { colors, fonts, layout, maxFontScale, radius, space } from '../theme';
+import { colors, fonts, isDark, layout, maxFontScale, radius, space } from '../theme';
 import { Text } from './Text';
 
 export type TextInputRef = ComponentRef<typeof TextInput>;
@@ -32,7 +32,7 @@ export function Input({
   ...rest
 }: InputProps) {
   const [focused, setFocused] = useState(false);
-  const borderColor = error ? colors.danger : focused ? colors.ink : colors.line;
+  const borderColor = error ? colors.danger : focused ? colors.text : colors.line;
   const message = error ?? hint;
   return (
     <View style={styles.wrap}>
@@ -48,7 +48,8 @@ export function Input({
           editable={editable}
           placeholderTextColor={colors.textMuted}
           maxFontSizeMultiplier={maxFontScale}
-          selectionColor={colors.ink}
+          selectionColor={colors.text}
+          keyboardAppearance={isDark ? 'dark' : 'light'}
           style={styles.input}
           onFocus={(event) => {
             setFocused(true);
