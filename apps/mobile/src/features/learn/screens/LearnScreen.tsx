@@ -5,7 +5,7 @@
 // nothing else, each once, from every subject (docs/adr/0118): no subject title is a heading.
 import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
-import { BookOpen } from '@/ui/icons';
+import { BookOpen, Search } from '@/ui/icons';
 import { View } from 'react-native';
 import { assessmentRoutes } from '@/features/assessments';
 import { useCurrentName, useCurrentUserId } from '@/features/auth';
@@ -15,6 +15,7 @@ import {
   EmptyState,
   ErrorState,
   Notice,
+  Row,
   Screen,
   Skeleton,
   SkeletonGroup,
@@ -40,6 +41,8 @@ export interface LearnViewProps {
   onRetry: () => void;
   onOpenLesson: (lessonId: string) => void;
   onOpenSection: (sectionId: string) => void;
+  /** Opens the search; left out, there is no line for it. */
+  onSearch?: () => void;
   /** Quiz questions waiting to be put right (docs/adr/0160); none, no row. */
   mistakes?: ReactNode;
   /** The chapter lab and the chapter exam; the gallery and some tests leave them out. */
@@ -119,7 +122,20 @@ function OutlineBody(props: Omit<LearnViewProps, 'title' | 'state'> & { outline:
       {outline.open ? null : (
         <Notice message={outline.someOpen ? words.lockedSomeNotice : words.lockedNotice} />
       )}
-      {props.mistakes}
+      {props.onSearch || props.mistakes ? (
+        <View>
+          {props.onSearch ? (
+            <Row
+              icon={Search}
+              title={words.search.title}
+              onPress={props.onSearch}
+              last
+              testID="search-row"
+            />
+          ) : null}
+          {props.mistakes}
+        </View>
+      ) : null}
       {outline.books.map((book) => {
         const counts = sumCounts(book.sections.map(sectionCounts));
         return (
@@ -181,6 +197,7 @@ export function LearnScreen() {
       onOpenUnitTest={(id) => router.push(assessmentRoutes.exam(id))}
       openParts={open}
       onToggle={toggle}
+      onSearch={() => router.push(learnRoutes.search)}
       mistakes={<PracticeRow />}
     />
   );
