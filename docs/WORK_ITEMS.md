@@ -500,6 +500,10 @@ Asked by the owner on 30 December 2026: a reason to come back each week (docs/ad
 
 Asked by the owner on 30 December 2026: a gentle notification at a time the parent chooses (docs/adr/0164). Done when: a parent sets days and a time for their own kid, the kid's phone reminds without a connection, a tap opens the lessons, and CI is green.
 
+## W455 Where a child needs help
+
+Asked by the owner on 30 December 2026: a parent sees the weak topics and goes to the right lesson (docs/adr/0165). Done when: the child's page names the lessons with the most open mistakes and opens their chapter, and CI is green.
+
 ## W437 A plain lab for the area of a parallelogram
 
 Asked by the owner on 30 December 2026: lesson labs should look and teach like the recap labs (docs/adr/0156). Done when: the lab of L8-15.2a is replaced, its number test and its touch test pass, CI is green and the update is out.
