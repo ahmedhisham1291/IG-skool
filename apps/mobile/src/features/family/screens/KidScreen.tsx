@@ -9,6 +9,7 @@ import type {
 } from '@ig-skool/shared';
 import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
+import { ReminderRow } from '@/features/reminder';
 import { useFeature } from '@/lib/featureSwitches';
 import { StyleSheet, View } from 'react-native';
 import { showError } from '@/lib/errors';
@@ -55,6 +56,8 @@ export interface KidViewProps {
   onDeviceCode: () => void;
   onEdit: () => void;
   onRemove: () => void;
+  /** When the child is reminded to study (docs/adr/0164). */
+  reminder?: ReactNode;
   /** The signed-in device section (KidDevice). */
   device: ReactNode;
   removing: boolean;
@@ -88,6 +91,7 @@ export function KidView(props: KidViewProps) {
         />
         {props.tab === 'files' ? props.files : <KidTabBody state={props.body} />}
       </View>
+      {props.reminder}
       {props.device}
       {props.consent ? <KidConsent consent={props.consent} /> : null}
       <KidManage
@@ -181,6 +185,7 @@ export function KidScreen({ kidId }: { kidId: string }) {
           consent={consent.data}
           onDeviceCode={() => router.push(familyRoutes.deviceCode(kidId))}
           onEdit={() => router.push(familyRoutes.edit(kidId))}
+          reminder={<ReminderRow kidId={kidId} name={kidName(kid)} />}
           device={<KidDeviceSection kidId={kidId} name={kidName(kid)} />}
           removing={remove.isPending}
           removeError={remove.error ? showError(remove.error) : null}

@@ -3,6 +3,7 @@ import { SubmitOutboxHost } from '@/features/assessments';
 import { RoleGroupGuard } from '@/features/auth';
 import { PushHost } from '@/features/inbox';
 import { ProgressOutboxHost } from '@/features/learn';
+import { ReminderHost } from '@/features/reminder';
 
 export default function KidLayout() {
   return (
@@ -11,6 +12,7 @@ export default function KidLayout() {
       <PushHost role="kid" />
       <SubmitOutboxHost />
       <ProgressOutboxHost />
+      <ReminderHost />
     </RoleGroupGuard>
   );
 }
