@@ -22,6 +22,7 @@ export {
   signInByNumber,
   verifyPhoneReset,
 } from './api/recovery';
+export { captchaPage } from './model/captcha-page';
 export { readEmailLink } from './model/email-link';
 export {
   areParentsWelcome,
@@ -41,7 +42,6 @@ export type { Method } from './model/factors';
 export type { PhoneEnrolment, TotpEnrolment } from './model/enrolment';
 export { SignInScreen } from './screens/sign-in-screen';
 export { SignUpScreen } from './screens/sign-up-screen';
-export { CaptchaScreen } from './screens/captcha-screen';
 export { VerifyScreen } from './screens/verify-screen';
 export { SetupScreen } from './screens/setup-screen';
 export { SetPasswordScreen } from './screens/set-password-screen';

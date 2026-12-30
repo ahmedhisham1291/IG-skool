@@ -15,6 +15,7 @@ import { runBeforeSignOut } from '@/lib/signOutTasks';
 import { keptSessionUserId, oneTimeClient, type AppSupabaseClient } from '@/lib/supabase';
 import { toAuthError, toEmailCodeError } from './authErrors';
 import { check, client, unwrap } from './client';
+import { expectNewSession } from './mfa';
 import { forgetSpentCode, startSession, startSessionOnce } from './spentCode';
 
 function toInfo(session: Session | null): SessionInfo | null {
@@ -58,7 +59,15 @@ export async function signInAdult(
   password: string,
   captchaToken?: string,
 ): Promise<void> {
-  unwrap(await client().auth.signInWithPassword({ email, password, options: { captchaToken } }));
+  const { auth } = client();
+  expectNewSession(true);
+  const result = await auth.signInWithPassword({
+    email,
+    password,
+    options: { captchaToken },
+  });
+  if (result.error) expectNewSession(false);
+  unwrap(result);
 }
 
 const pass = (captchaToken?: string) => (captchaToken ? { turnstile_token: captchaToken } : {});

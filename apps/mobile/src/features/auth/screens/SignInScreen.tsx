@@ -232,10 +232,13 @@ export function SignInScreen() {
   useEarlyPass(captcha);
   const whatsappOn = useWhatsappSignIn();
   const active = who === 'kid' ? kid : adult;
+  // A pass works once: after a refusal the next one is fetched while the person types again.
+  const onSettled = (_: unknown, error: unknown) => {
+    captcha.renew();
+    if (error) captcha.warm();
+  };
   const signInKid = (code: string) =>
-    captcha.withPass((captchaToken) =>
-      kid.mutate({ code, captchaToken }, { onSettled: captcha.renew }),
-    );
+    captcha.withPass((captchaToken) => kid.mutate({ code, captchaToken }, { onSettled }));
 
   // "Use on this phone" from the parent's app: sign the child in at once.
   useEffect(() => {
@@ -260,7 +263,7 @@ export function SignInScreen() {
           adult.mutate(
             { ...values, captchaToken },
             {
-              onSettled: captcha.renew,
+              onSettled,
               onError: (error) => {
                 if (authReason(error) !== 'email_not_confirmed') return;
                 if (values.identifier.kind !== 'email') return;

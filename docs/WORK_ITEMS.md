@@ -475,3 +475,7 @@ Asked by the owner on 30 December 2026: the new logo, a gold integral sign with 
 ## W435 Version 1.1.0
 
 Asked by the owner on 30 December 2026: a new build for the stores. Version 1.0.0 is live, so the next one is 1.1.0; its "What's new" text is in docs/store/listing.md. Done when: the iPhone build is on TestFlight and the Android bundle is made.
+
+## W436 Quicker sign-in
+
+Asked by the owner on 30 December 2026: sign-in still loads for a long time in 1.1.0. The early robot check is kept when a person turns to "Parent", its page is light, the calls after the password go together and the website runs in Frankfurt (docs/adr/0155). Done when: a parent's press uses the pass fetched as the screen opened, the page sends the same messages as before, and CI is green.
