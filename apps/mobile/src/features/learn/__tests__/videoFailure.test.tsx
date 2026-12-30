@@ -99,6 +99,34 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
+it('starts by itself at the saved place once the stream is ready', async () => {
+  await show();
+  expect(play).not.toHaveBeenCalled();
+  await status('readyToPlay');
+  expect(player.currentTime).toBe(97);
+  expect(play).toHaveBeenCalledTimes(1);
+});
+
+it('does not start behind another screen, nor when the kid comes back', async () => {
+  const view = await show();
+  mockFocused = false;
+  await view.rerender(video());
+  await status('readyToPlay');
+  mockFocused = true;
+  await view.rerender(video());
+  expect(play).not.toHaveBeenCalled();
+});
+
+it('starts after Retry when the first stream never loaded', async () => {
+  await show();
+  await status('error');
+  expect(play).not.toHaveBeenCalled();
+  await fireEvent.press(retryButton()!);
+  await wait(10);
+  await status('readyToPlay');
+  expect(play).toHaveBeenCalledTimes(1);
+});
+
 it('says that a stream that stopped midway failed, and goes on from there after Retry', async () => {
   const view = await show();
   await playTo(300);
@@ -158,9 +186,9 @@ it('offers Retry when the first load fails, saves nothing, and then resumes as a
   await wait(10);
   expect(mockSaveProgress).not.toHaveBeenCalled();
   await status('readyToPlay');
-  // A little before the saved 100, waiting for a tap, as when the lesson opens.
+  // A little before the saved 100, and by itself, as when the lesson opens.
   expect(player.currentTime).toBe(97);
-  expect(play).not.toHaveBeenCalled();
+  expect(play).toHaveBeenCalledTimes(1);
 });
 
 it('does not start behind another screen opened after Retry', async () => {

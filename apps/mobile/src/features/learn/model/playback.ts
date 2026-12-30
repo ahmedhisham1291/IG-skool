@@ -83,18 +83,20 @@ export interface SourcePlan {
 }
 
 /**
- * What to do when a stream URL arrives. The first one resumes from the saved position and waits
- * for a tap; a renewed one continues from where the player is, playing if it was.
+ * What to do when a stream URL arrives. The first one resumes from the saved position and
+ * starts by itself unless the kid has gone elsewhere (docs/adr/0151); a renewed one continues from where the player is, playing if it was.
  */
 export function planSource(input: {
   first: boolean;
+  /** The first stream may start by itself. */
+  autoplay: boolean;
   lastPositionS: number;
   durationS: number | null;
   currentTime: number;
   playing: boolean;
 }): SourcePlan {
   if (input.first) {
-    return { seekTo: resumePosition(input.lastPositionS, input.durationS), play: false };
+    return { seekTo: resumePosition(input.lastPositionS, input.durationS), play: input.autoplay };
   }
   return { seekTo: Math.max(0, input.currentTime), play: input.playing };
 }

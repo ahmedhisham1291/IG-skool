@@ -453,3 +453,7 @@ Asked by the owner on 27 December 2026 after the production security review of t
 ## W430 The robot check runs on demand and out of sight
 
 Asked by the owner on 30 December 2026: sign-in freezes because of Cloudflare, and people should not have to tick a box. The check loads when a form is sent, shows only when Cloudflare asks for a tap, and never leaves a button busy for good (docs/adr/0150). Done when: both apps do so on every form that needs a pass, the server still refuses a request without one, and CI is green.
+
+## W431 A lesson's video starts by itself, and faster
+
+Asked by the owner on 30 December 2026: a tap on a lesson starts its video, with no second tap and a short wait (docs/adr/0151). Done when: the first stream plays once ready, never behind another screen; the token is asked for beside the lesson; CI is green.

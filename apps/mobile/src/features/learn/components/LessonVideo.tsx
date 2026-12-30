@@ -1,5 +1,5 @@
-// The lesson player on expo-video: the signed stream from playback-token, resume from the saved
-// position, tokens renewed before they expire, the progress heartbeat, speed, captions, and a
+// The lesson player on expo-video: the signed stream from playback-token, started by itself when
+// the lesson opens (docs/adr/0151), resume from the saved position, tokens renewed before they expire, the progress heartbeat, speed, captions, and a
 // full screen of our own so the username stays over the video. A stream that fails gives way to a
 // message with Retry, which goes on from the same place. Picture-in-picture is off. The
 // player pauses when the lesson screen loses focus or the video gives way to an error. In mini
@@ -77,6 +77,8 @@ export function LessonVideo(props: LessonVideoProps) {
     p.staysActiveInBackground = false;
     p.showNowPlayingNotification = false;
     p.allowsExternalPlayback = false;
+    // Android starts once one second is there, in place of two; iOS decides for itself.
+    p.bufferOptions = { minBufferForPlayback: 1 };
   });
   // The saved position when the screen opened; later saves must not move the player.
   const [resume] = useState<Resume>(() => ({ lastPositionS, durationS }));
@@ -94,7 +96,8 @@ export function LessonVideo(props: LessonVideoProps) {
   const blocked = playbackBlocked(playback);
   const stopped = blocked || source.failure !== null;
   usePauseWhenHidden(player, !focused || stopped, () => {
-    source.stayPaused();
+    // An error frame hides the video too, but the kid is still here and waits for it.
+    if (!focused) source.stayPaused();
     flush();
   });
   const activity = useVideoActivity(player);

@@ -1,7 +1,7 @@
 // Signed playback tokens for one lesson, renewed before they expire: on a timer while the app is
 // open, and at once when the app comes back after the timer would have fired.
 import { isAppError } from '@ig-skool/shared';
-import { useQuery } from '@tanstack/react-query';
+import { queryOptions, useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
 import { useCurrentUserId } from '@/features/auth';
@@ -22,15 +22,30 @@ export function playbackBlocked(query: { data: unknown; error: unknown }): boole
   return query.data === undefined || (isAppError(query.error) && FINAL.has(query.error.code));
 }
 
-export function usePlayback(lessonId: string, enabled: boolean) {
-  const kidId = useCurrentUserId() ?? '';
-  const query = useQuery({
+function playbackQuery(kidId: string, lessonId: string, enabled: boolean) {
+  return queryOptions({
     queryKey: learnKeys.playback(kidId, lessonId),
     queryFn: () => fetchPlayback(lessonId),
     enabled: enabled && kidId !== '',
     staleTime: Infinity,
     gcTime: 0,
     retry: (count, error) => !(isAppError(error) && FINAL.has(error.code)) && count < 2,
+  });
+}
+
+/**
+ * Asks for the lesson's token beside the lesson itself, so the player finds it there instead of
+ * asking after the page has loaded (docs/adr/0151). The player's own `usePlayback` renews it.
+ */
+export function usePlaybackAhead(lessonId: string, enabled: boolean): void {
+  const kidId = useCurrentUserId() ?? '';
+  useQuery({ ...playbackQuery(kidId, lessonId, enabled), notifyOnChangeProps: [] });
+}
+
+export function usePlayback(lessonId: string, enabled: boolean) {
+  const kidId = useCurrentUserId() ?? '';
+  const query = useQuery({
+    ...playbackQuery(kidId, lessonId, enabled),
     refetchInterval: ({ state }) =>
       state.data ? Math.max(1000, refreshDelayMs(state.dataUpdatedAt, Date.now())) : false,
   });

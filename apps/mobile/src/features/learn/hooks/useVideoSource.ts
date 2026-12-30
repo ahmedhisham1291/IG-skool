@@ -1,10 +1,11 @@
 // The stream in the player: loads each token's stream as it arrives (the first resumes at the saved
-// position, a renewed one carries on), and tells when it cannot be played. Retry asks for a fresh
+// position and starts by itself, a renewed one carries on), and tells when it cannot be played. Retry asks for a fresh
 // token and goes on from where the kid was. While a failed video waits for that, the player's own
 // time may say 0; `position` keeps the real place, so that the saved one is never reset.
 import { AppError } from '@ig-skool/shared';
 import type { VideoPlayer } from 'expo-video';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { AppState } from 'react-native';
 import { planSource, type SourcePlan } from '../model/playback';
 
 export interface Resume {
@@ -45,6 +46,8 @@ export function useVideoSource(
   const held = useRef<{ at: number | null } | null>(null);
   const started = useRef(false);
   const retried = useRef(false);
+  /** Opening the lesson starts the video; leaving before it was ready calls that off. */
+  const autoplay = useRef(true);
   const [failed, setFailed] = useState<{ load: number; error: AppError } | null>(null);
 
   const fail = useCallback(
@@ -68,7 +71,8 @@ export function useVideoSource(
       if (plan.seekTo > 0) player.currentTime = plan.seekTo;
       everReady.current = true;
       held.current = null;
-      if (plan.play) player.play();
+      // Ready only after the phone was put away: no sound from a pocket.
+      if (plan.play && AppState.currentState !== 'background') player.play();
     });
     const playing = player.addListener('playingChange', ({ isPlaying }) => {
       if (isPlaying) started.current = true;
@@ -83,6 +87,7 @@ export function useVideoSource(
     if (!url) return;
     pending.current = planSource({
       first: !everReady.current,
+      autoplay: autoplay.current,
       lastPositionS: resume.lastPositionS,
       durationS: resume.durationS,
       currentTime: held.current?.at ?? player.currentTime,
@@ -101,6 +106,7 @@ export function useVideoSource(
 
   const retry = () => {
     retried.current = true;
+    autoplay.current = true;
     void refetch().then(({ isError }) => {
       if (isError) retried.current = false;
     });
@@ -113,6 +119,7 @@ export function useVideoSource(
     retry,
     position: () => (held.current ? held.current.at : player.currentTime),
     stayPaused: () => {
+      autoplay.current = false;
       if (pending.current) pending.current.play = false;
     },
   };
