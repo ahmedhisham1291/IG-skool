@@ -1,9 +1,8 @@
 // The Learn page as books and chapters (docs/adr/0112): everything collapsed at first, a chevron
 // opens a book or a chapter in place, a chapter's title enters it, recaps sit below their lessons
-// and never lead the Continue card, the chapter lab lists the lessons' own labs.
+// and never lead the Continue card, the chapter lab lists every lab of the chapter once.
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { strings } from '@/strings';
-import { chapterLabs } from '../components/ChapterList';
 import {
   OPEN_KEYS_MAX,
   bookKey,
@@ -12,8 +11,15 @@ import {
   serializeOpenState,
   toggled,
 } from '@/lib/openParts';
-import { findSection } from '../model/outline';
-import { sampleChapterOutline, sampleId } from '../model/samples';
+import '@/slots';
+import { buildOutline, findSection } from '../model/outline';
+import {
+  sampleChapterOutline,
+  sampleId,
+  sampleLessonRows,
+  sampleSectionRows,
+  sampleSubjectRows,
+} from '../model/samples';
 import { ChapterLabView } from '../screens/ChapterLabScreen';
 import { LearnView } from '../screens/LearnScreen';
 
@@ -85,12 +91,30 @@ describe('chapters', () => {
     expect(outline.next?.lessonId).not.toBe(sampleId(106));
   });
 
-  it('gathers the chapter lab from the lessons that have their own lab, not the recap', () => {
+  it('takes the labs of a chapter from the server, those of hidden lessons included', () => {
     const number = findSection(sampleChapterOutline(), sampleId(10));
-    expect(number ? chapterLabs(number).map((l) => l.id) : []).toEqual([
-      sampleId(100),
-      sampleId(102),
+    expect(number?.labs.map((l) => l.title)).toEqual([
+      'Fractions and decimals',
+      'A lesson still hidden',
+      'Standard form',
     ]);
+    expect(number?.lessons.map((l) => l.title)).not.toContain('A lesson still hidden');
+  });
+
+  it('falls back to the lessons shown, never the recap, for an answer without that list', () => {
+    const outline = buildOutline({
+      subjects: sampleSubjectRows,
+      sections: sampleSectionRows,
+      lessons: sampleLessonRows.map((l) =>
+        l.lesson_id === sampleId(103) ? { ...l, kind: 'recap' as const } : l,
+      ),
+      open: true,
+      labs: new Map([
+        [sampleId(102), 'y8-1-4-indices'],
+        [sampleId(103), 'y8-1-3-square-cube-roots'],
+      ]),
+    });
+    expect(findSection(outline, sampleId(10))?.labs.map((l) => l.slug)).toEqual(['y8-1-4-indices']);
   });
 });
 
@@ -159,7 +183,28 @@ describe.each([
 });
 
 describe('the chapter lab', () => {
-  it('lists the lesson labs the app carries, in order', async () => {
+  it('shows every lab once, numbered, with its title written one time', async () => {
+    const number = findSection(sampleChapterOutline(), sampleId(10));
+    await render(
+      <ChapterLabView
+        state={{ status: 'ready', data: number }}
+        onBack={jest.fn()}
+        onRetry={jest.fn()}
+        sample="ready"
+      />,
+    );
+    for (const lab of number?.labs ?? []) expect(screen.getAllByText(lab.title)).toHaveLength(1);
+    const words = strings.labs;
+    expect(
+      screen.getByRole('button', { name: `1. Fractions and decimals, ${words.progress(3, 8)}` }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole('button', { name: `3. Standard form, ${words.notStarted}` }),
+    ).toBeTruthy();
+    expect(screen.queryByText(words.panelBody)).toBeNull();
+  });
+
+  it('lists only the labs the app carries', async () => {
     const number = findSection(sampleChapterOutline(), sampleId(10));
     await render(
       <ChapterLabView
@@ -167,6 +212,7 @@ describe('the chapter lab', () => {
         onBack={jest.fn()}
         onRetry={jest.fn()}
         carries={(slug) => slug === 'y8-1-4-indices'}
+        sample="ready"
       />,
     );
     expect(screen.getByText('Standard form')).toBeTruthy();

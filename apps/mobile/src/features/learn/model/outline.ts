@@ -52,6 +52,12 @@ export interface OutlineLesson {
   comingSoon: boolean;
 }
 
+/** One lab of a chapter's lab list, with the title of its lesson. */
+export interface ChapterLab {
+  slug: string;
+  title: string;
+}
+
 export interface OutlineSection {
   id: string;
   title: string;
@@ -73,6 +79,8 @@ export interface OutlineSection {
   avgGradePct: number | null;
   locked: boolean;
   lessons: OutlineLesson[];
+  /** Every lab of the chapter in lesson order, also those of lessons still hidden (docs/adr/0157). */
+  labs: ChapterLab[];
   /** The section's end-of-unit test, shown after its lessons; null when it has none. */
   unitTest: OutlineUnitTest | null;
 }
@@ -132,6 +140,11 @@ export interface OutlineInput {
   free?: ReadonlySet<string>;
   /** The lab each lesson names, by lesson id (docs/adr/0112); a lesson not listed has none. */
   labs?: ReadonlyMap<string, string>;
+  /**
+   * The labs of each chapter in order (docs/adr/0157); left out by an answer kept from before it: the
+   * labs of the lessons shown stand in.
+   */
+  chapterLabs?: readonly (ChapterLab & { sectionId: string })[];
   /** Which recap item covers which lesson; none when left out. */
   covers?: readonly RecapCover[];
 }
@@ -147,6 +160,7 @@ interface Extras {
   labs: ReadonlyMap<string, string>;
   recaps: ReadonlyMap<string, string>;
   counts: ReadonlyMap<string, number>;
+  chapterLabs?: OutlineInput['chapterLabs'];
 }
 
 function toLesson(row: LessonProgressRow, x: Extras): OutlineLesson {
@@ -218,10 +232,17 @@ export function buildOutline({
   open,
   free = new Set(),
   labs = new Map(),
+  chapterLabs,
   covers = [],
 }: OutlineInput): Outline {
   const isOpen = (lessonId: string) => open || free.has(lessonId);
-  const extras: Extras = { isOpen, labs, recaps: recapOf(covers), counts: coverCounts(covers) };
+  const extras: Extras = {
+    isOpen,
+    labs,
+    recaps: recapOf(covers),
+    counts: coverCounts(covers),
+    chapterLabs,
+  };
   const ordered = [...lessons].sort(inCourseOrder);
   const tests = new Map(unitTests.map((t) => [t.section_id, t]));
   const outlineSubjects = [...subjects]
@@ -294,8 +315,21 @@ function toSection(
     avgGradePct: s.avg_best_exam_pct,
     locked: lessons.length > 0 && lessons.every((l) => l.state === 'locked'),
     lessons,
+    labs: labsOf(s.section_id, lessons, extras.chapterLabs),
     unitTest: unitTestOf(tests, s.section_id, testOpen),
   };
+}
+
+function labsOf(
+  sectionId: string,
+  lessons: OutlineLesson[],
+  all: OutlineInput['chapterLabs'],
+): ChapterLab[] {
+  if (all)
+    return all.filter((l) => l.sectionId === sectionId).map(({ slug, title }) => ({ slug, title }));
+  return lessons.flatMap((l) =>
+    l.kind === 'lesson' && l.labSlug !== null ? [{ slug: l.labSlug, title: l.title }] : [],
+  );
 }
 
 function unitTestOf(

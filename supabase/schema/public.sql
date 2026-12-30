@@ -1087,6 +1087,41 @@ COMMENT ON FUNCTION "public"."chapter_grades"("p_kids" "uuid"[], "p_subject" "uu
 
 
 
+CREATE OR REPLACE FUNCTION "public"."chapter_labs"() RETURNS TABLE("section_id" "uuid", "lab_position" integer, "title" "text", "lab_slug" "text")
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if (select auth.uid()) is null or not public.strong_session() then
+    return;
+  end if;
+  return query
+    with shown as (
+      select l.section_id as unit, l.position as place, l.id
+      from public.lessons l
+      union all
+      select p.section_id, p.position, p.lesson_id
+      from public.lesson_placements p
+    )
+    select s.unit, min(s.place), l.title, l.lab_slug
+    from shown s
+    join public.lessons l on l.id = s.id
+    join public.v_lesson_state v on v.lesson_id = l.id
+    where v.published and v.in_use and v.has_lab and v.kind = 'lesson'
+      and s.unit = any ((select public.live_section_ids())::uuid[])
+    group by s.unit, l.id, l.title, l.lab_slug
+    order by s.unit, min(s.place), l.title;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."chapter_labs"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."chapter_labs"() IS 'Every lab of each chapter the caller sees, in lesson order, with its lesson''s title and no lesson id: also labs of published lessons that are not complete yet. Drafts, withdrawn lessons and recap items are not in it (docs/adr/0157).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."check_app_setting"() RETURNS "trigger"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
@@ -3216,6 +3251,9 @@ CREATE OR REPLACE FUNCTION "public"."kid_outline"("p_kid" "uuid") RETURNS "jsonb
     'labs', (
       select coalesce(jsonb_agg(jsonb_build_object('id', l.id, 'lab_slug', l.lab_slug) order by l.id), '[]')
       from public.lessons l where l.lab_slug is not null),
+    'chapter_labs', (
+      select coalesce(jsonb_agg(to_jsonb(t) order by t.section_id, t.lab_position, t.title), '[]')
+      from public.chapter_labs() t),
     'covers', (
       select coalesce(jsonb_agg(jsonb_build_object('recap_id', c.recap_id, 'lesson_id', c.lesson_id)
         order by c.recap_id, c.lesson_id), '[]')
@@ -3230,7 +3268,7 @@ $$;
 ALTER FUNCTION "public"."kid_outline"("p_kid" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."kid_outline"("p_kid" "uuid") IS 'What the phone''s lesson list of one kid is made of, in one answer: the rows of the kid_* progress functions, lab names, recap covers, free lessons and the free_period setting. RLS of the caller applies (docs/adr/0153).';
+COMMENT ON FUNCTION "public"."kid_outline"("p_kid" "uuid") IS 'What the phone''s lesson list of one kid is made of, in one answer: the rows of the kid_* progress functions, lab names, the labs of each chapter, recap covers, free lessons and the free_period setting. RLS of the caller applies; the chapter labs follow their own rule (docs/adr/0153, 0157).';
 
 
 
@@ -10058,6 +10096,12 @@ GRANT ALL ON FUNCTION "public"."chapter_exam_bests"("p_kids" "uuid"[]) TO "servi
 REVOKE ALL ON FUNCTION "public"."chapter_grades"("p_kids" "uuid"[], "p_subject" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."chapter_grades"("p_kids" "uuid"[], "p_subject" "uuid") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."chapter_grades"("p_kids" "uuid"[], "p_subject" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."chapter_labs"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."chapter_labs"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."chapter_labs"() TO "service_role";
 
 
 

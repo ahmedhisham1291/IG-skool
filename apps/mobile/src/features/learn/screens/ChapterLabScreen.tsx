@@ -1,9 +1,9 @@
-// The chapter lab (docs/adr/0112): every lesson lab of one chapter, in lesson order, on one
-// screen. It holds nothing of its own: it lists the lessons' labs, so it follows as labs are added.
-// A lab the app does not carry is left out, as on the lesson screen.
+// The chapter lab (docs/adr/0112, 0157): every lesson lab of one chapter, in lesson order, one row
+// each, also the labs of lessons that are still hidden. It holds nothing of its own, so it follows as
+// labs are added. A lab the app does not carry is left out, as on the lesson screen.
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { FlaskConical } from '@/ui/icons';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { idParam } from '@/lib/routeParams';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
@@ -14,11 +14,10 @@ import {
   SkeletonGroup,
   SkeletonRow,
   Slot,
+  type SlotSample,
   Text,
   slotShows,
-  space,
 } from '@/ui';
-import { chapterLabs } from '../components/ChapterList';
 import { useOutline } from '../hooks/useLearn';
 import { findSection, type OutlineSection } from '../model/outline';
 import { learnRoutes } from '../model/routes';
@@ -29,17 +28,22 @@ export interface ChapterLabViewProps {
   onRetry: () => void;
   /** Whether the app carries a lab; the gallery fixes it. */
   carries?: (slug: string) => boolean;
+  /** Set by the gallery: the rows with sample progress. */
+  sample?: SlotSample;
 }
+
+const hasLab = (slug: string) => slotShows('lessonLab', { slug });
 
 export function ChapterLabView({
   state,
   onBack,
   onRetry,
-  carries = (slug) => slotShows('lessonLab', { slug }),
+  carries = hasLab,
+  sample,
 }: ChapterLabViewProps) {
   const words = strings.learn;
   const section = state.status === 'ready' ? state.data : null;
-  const labs = section ? chapterLabs(section).filter((l) => l.labSlug && carries(l.labSlug)) : [];
+  const labs = section ? section.labs.filter((lab) => carries(lab.slug)) : [];
   return (
     <Screen
       onBack={onBack}
@@ -73,12 +77,21 @@ export function ChapterLabView({
           {words.chapterLab.body}
         </Text>
       ) : null}
-      {labs.map((lesson) => (
-        <View key={lesson.id} style={styles.lab}>
-          <Text variant="heading">{lesson.title}</Text>
-          <Slot name="lessonLab" slug={lesson.labSlug ?? ''} />
+      {labs.length > 0 ? (
+        <View>
+          {labs.map((lab, i) => (
+            <Slot
+              key={lab.slug}
+              name="labRow"
+              slug={lab.slug}
+              title={lab.title}
+              number={i + 1}
+              last={i === labs.length - 1}
+              sample={sample}
+            />
+          ))}
         </View>
-      ))}
+      ) : null}
     </Screen>
   );
 }
@@ -99,5 +112,3 @@ export function ChapterLabScreen() {
     />
   );
 }
-
-const styles = StyleSheet.create({ lab: { gap: space(2) } });

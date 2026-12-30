@@ -52,6 +52,11 @@ export function outlineFrom(answer: KidOutlineAnswer, open: boolean): Outline {
     open,
     free: open ? undefined : new Set(answer.free_lessons),
     labs: new Map(answer.labs.map((r) => [r.id, r.lab_slug])),
+    chapterLabs: answer.chapter_labs?.map((r) => ({
+      sectionId: r.section_id,
+      title: r.title,
+      slug: r.lab_slug,
+    })),
     covers: answer.covers.map((r) => ({ recapId: r.recap_id, lessonId: r.lesson_id })),
   });
 }
