@@ -479,3 +479,11 @@ Asked by the owner on 30 December 2026: a new build for the stores. Version 1.0.
 ## W436 Quicker sign-in
 
 Asked by the owner on 30 December 2026: sign-in still loads for a long time in 1.1.0. The early robot check is kept when a person turns to "Parent", its page is light, the calls after the password go together and the website runs in Frankfurt (docs/adr/0155). Done when: a parent's press uses the pass fetched as the screen opened, the page sends the same messages as before, and CI is green.
+
+## W437 A plain lab for the area of a parallelogram
+
+Asked by the owner on 30 December 2026: lesson labs should look and teach like the recap labs (docs/adr/0156). Done when: the lab of L8-15.2a is replaced, its number test and its touch test pass, CI is green and the update is out.
+
+## W438 Plain labs, chapter by chapter
+
+Asked by the owner on 30 December 2026: remake the lab of every lesson but the recaps, from Learner 8 chapter 1 to Learner 9 chapter 15, and make the missing ones. One pull request a chapter. Done when: every lesson has a plain lab that covers its workbook exercise.

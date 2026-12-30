@@ -1,6 +1,6 @@
 # 0133 Lesson labs can tell the video's story: an optional part of the kit
 
-- Status: accepted
+- Status: accepted; not for new labs since 0156
 - Date: 2026-12-26
 - Work item: W260
 
