@@ -155,4 +155,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0165](0165-where-a-child-needs-help.md) | A child's page names up to three lessons with the most open mistakes, for the parent |
 | [0166](0166-a-dark-theme.md) | The phone has a light and a dark theme, chosen in the settings; a change starts the app again |
 | [0167](0167-asking-for-a-rating.md) | A parent is asked for a rating with the system's sheet after a good exam result, seldom; it needs a new build |
-| [0168](0168-review-my-mistakes-stands-out.md) | "Review my mistakes" is a brass card on the kid's home, each question links to its lesson, and a check keeps one spelling in the app texts |
+| [0168](0168-master-my-mistakes-stands-out.md) | "Master My Mistakes" is a brass card on the kid's home, each question links to its lesson, and a check keeps one spelling in the app texts |

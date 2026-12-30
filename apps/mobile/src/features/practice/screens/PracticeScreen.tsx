@@ -1,4 +1,4 @@
-// "Review my mistakes" (docs/adr/0160): a round of the questions the kid last got wrong, asked and
+// "Master My Mistakes" (docs/adr/0160): a round of the questions the kid last got wrong, asked and
 // marked like a quiz, then how many were put right. No grade changes.
 import { isAppError, type PracticeDrawn, type ShownError } from '@ig-skool/shared';
 import { router } from 'expo-router';
