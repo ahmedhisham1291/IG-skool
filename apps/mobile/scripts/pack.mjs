@@ -1,4 +1,4 @@
-// Packs a large text for the app's bundle, as src/lib/packed.ts unpacks it (docs/adr/0152): gzip in
+// Packs a large text for the app's bundle, as src/lib/packed.ts unpacks it (docs/adr/0154): gzip in
 // base64. fflate and not node:zlib, whose output changes with the Node version: the committed files
 // are compared with a fresh build in CI. No time in the header, for the same reason.
 import { Buffer } from 'node:buffer';

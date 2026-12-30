@@ -1,5 +1,5 @@
 // The icons of the app, each from its own file: the package's main entry would load all of its about
-// 2,000 icons at every start of the app (docs/adr/0152). A new icon is added here first.
+// 2,000 icons at every start of the app (docs/adr/0154). A new icon is added here first.
 export { default as AlertTriangle } from 'lucide-react-native/icons/triangle-exclamation-point';
 export { default as ArrowLeft } from 'lucide-react-native/icons/arrow-left';
 export { default as ArrowRight } from 'lucide-react-native/icons/arrow-right';

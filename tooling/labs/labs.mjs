@@ -2,7 +2,7 @@
 // copied into three generated files, which are committed:
 //   packages/shared/src/labs/slugs.generated.ts   the list of bundled lab slugs (the editor's picker)
 //   apps/mobile/src/features/labs/model/pages.generated.ts   slug -> title and packed page
-//                                                            (docs/adr/0152), bundled in the app
+//                                                            (docs/adr/0154), bundled in the app
 //   apps/web/src/features/labs/model/pages.generated.ts      slug -> page, served by /labs/<slug>
 // A lab's slug is `y<year>-<lesson folder>`, such as y8-1-3-square-cube-roots.
 //

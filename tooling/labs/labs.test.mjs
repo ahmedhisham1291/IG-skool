@@ -104,7 +104,7 @@ test('the generated files list every lab', () => {
     /LAB_SLUGS: readonly string\[\] = \["y8-a"\];/,
   );
   assert.match(files['apps/web/src/features/labs/model/pages.generated.ts'], /"y8-a": "<!doctype/);
-  // The phone's copy is packed (docs/adr/0152) and unpacks to the same page.
+  // The phone's copy is packed (docs/adr/0154) and unpacks to the same page.
   const phone = files['apps/mobile/src/features/labs/model/pages.generated.ts'];
   const packed = /"y8-a": \{"title":null,"packed":"([A-Za-z0-9+/=]+)"\}/.exec(phone)?.[1];
   assert.equal(unpack(packed), ok);

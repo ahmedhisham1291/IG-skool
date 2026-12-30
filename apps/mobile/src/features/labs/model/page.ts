@@ -1,6 +1,6 @@
 // The labs bundled with the app (docs/adr/0034) and the policy their WebView page runs under.
 // The page is the lab file as written, unpacked from pages.generated.ts when it is opened
-// (docs/adr/0152); nothing is fetched or read from files, so the WebView needs no file access and no network.
+// (docs/adr/0154); nothing is fetched or read from files, so the WebView needs no file access and no network.
 
 import { isBundledLab, withLabFonts } from '@ig-skool/shared';
 
