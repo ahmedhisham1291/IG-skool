@@ -488,6 +488,10 @@ Asked by the owner on 30 December 2026: a short round of the questions a kid got
 
 Asked by the owner on 30 December 2026: type a topic and go straight to the lesson (docs/adr/0161). Done when: a word of a title or a chapter finds the lesson while typing, also offline, and CI is green.
 
+## W452 Saved lessons
+
+Asked by the owner on 30 December 2026: mark a lesson to revise before an exam (docs/adr/0162). Done when: the bookmark is on every lesson, the list is on the kid's home and follows the kid to another phone, nobody else reads it, and CI is green.
+
 ## W437 A plain lab for the area of a parallelogram
 
 Asked by the owner on 30 December 2026: lesson labs should look and teach like the recap labs (docs/adr/0156). Done when: the lab of L8-15.2a is replaced, its number test and its touch test pass, CI is green and the update is out.

@@ -2831,6 +2831,89 @@ export type Database = {
         };
         Relationships: [];
       };
+      saved_lessons: {
+        Row: {
+          created_at: string;
+          kid_id: string;
+          lesson_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          kid_id?: string;
+          lesson_id: string;
+        };
+        Update: {
+          created_at?: string;
+          kid_id?: string;
+          lesson_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'saved_lessons_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'saved_lessons_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'saved_lessons_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'saved_lessons_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'saved_lessons_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'saved_lessons_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'lessons';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'saved_lessons_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_completable_lessons';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'saved_lessons_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'saved_lessons_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_state';
+            referencedColumns: ['lesson_id'];
+          },
+        ];
+      };
       sections: {
         Row: {
           book: string | null;

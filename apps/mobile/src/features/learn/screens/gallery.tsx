@@ -34,6 +34,9 @@ import { ChapterLabView } from './ChapterLabScreen';
 import { LearnView } from './LearnScreen';
 import { LessonView } from './LessonScreen';
 import { miniPlayerGallery } from './miniPlayerGallery';
+import { SaveButtonView } from '../components/SaveButton';
+import { savedHits } from '../model/saved';
+import { SavedView } from './SavedScreen';
 import { SearchView } from './SearchScreen';
 import { SectionView } from './SectionScreen';
 import { storeLearnGallery } from './storeGallery';
@@ -94,6 +97,7 @@ function lesson(
     stats?: OutlineLesson | null;
     files?: ReactNode;
     lab?: ReactNode;
+    save?: ReactNode;
     notePictures?: ImageUrlResponse;
     context?: string;
     freshQuiz?: boolean;
@@ -115,6 +119,7 @@ function lesson(
       files={options.files === null ? undefined : (options.files ?? files('ready'))}
       notePictures={options.notePictures}
       lab={options.lab}
+      save={options.save ?? <SaveButtonView saved={false} onPress={noop} />}
     />
   );
 }
@@ -572,6 +577,29 @@ export const learnGallery: GalleryEntry[] = [
         ),
       }),
   },
+  {
+    id: 'lesson-saved',
+    title: 'Lesson, saved to come back to',
+    group: g,
+    render: () =>
+      lesson('notes', { stats: stats(104), save: <SaveButtonView saved onPress={noop} /> }),
+  },
+  ...([true, false] as const).map((some) => ({
+    id: some ? 'saved-lessons' : 'saved-lessons-empty',
+    title: some ? 'Saved lessons' : 'Saved lessons, none yet',
+    group: g,
+    render: () => (
+      <SavedView
+        state={{
+          status: 'ready',
+          data: savedHits(sampleOutline(), some ? [sampleId(103), sampleId(101)] : []),
+        }}
+        onRetry={noop}
+        onOpen={noop}
+        onBack={noop}
+      />
+    ),
+  })),
   ...(
     [
       ['search-empty', 'Find a lesson', ''],
