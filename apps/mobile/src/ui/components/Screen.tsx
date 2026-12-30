@@ -3,7 +3,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, layout, space } from '../theme';
+import { colors, isDark, layout, space } from '../theme';
 import { HeaderButton } from './HeaderButton';
 import { Text } from './Text';
 
@@ -86,7 +86,7 @@ export function Screen({
 
   return (
     <View testID={testID} style={[styles.root, { paddingTop: top }]}>
-      <StatusBar style={hero ? 'light' : 'dark'} />
+      <StatusBar style={hero || isDark ? 'light' : 'dark'} />
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}

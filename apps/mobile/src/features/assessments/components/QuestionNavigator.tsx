@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderWidth: layout.hairline,
   },
-  answered: { backgroundColor: colors.ink, borderColor: colors.ink },
+  answered: { backgroundColor: colors.action, borderColor: colors.action },
   open: { backgroundColor: colors.surface, borderColor: colors.line },
   current: { borderWidth: 2, borderColor: colors.sky },
   pressed: { opacity: 0.7 },

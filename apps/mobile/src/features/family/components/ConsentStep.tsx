@@ -136,9 +136,9 @@ const styles = StyleSheet.create({
     marginTop: -1,
     borderRadius: 6,
     borderWidth: 1.5,
-    borderColor: colors.ink,
+    borderColor: colors.action,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  boxOn: { backgroundColor: colors.ink },
+  boxOn: { backgroundColor: colors.action },
 });

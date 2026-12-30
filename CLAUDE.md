@@ -185,7 +185,7 @@ Every function checks the caller's role, validates input with zod, returns JSON 
 The full specification is `docs/DESIGN.md`. Read it before any screen or component. In short:
 
 - The look is a precise drawing instrument: navy ink on cool paper, fine lines, one brass accent, a lot of space. Elegant because nothing is extra; easy because each screen has one clear next step. Friendly without being childish: the kids are about 11 to 18.
-- Colours: ink `#0F2542`, paper `#F5F7FA`, surface `#FFFFFF`, line `#DCE2EA`, brass `#C9A35B`, sky `#3498DB`, with the deeper shades for text on light surfaces in `docs/DESIGN.md`. Components use semantic tokens, never raw hex, so that a dark theme can follow.
+- Colours: ink `#0F2542`, paper `#F5F7FA`, surface `#FFFFFF`, line `#DCE2EA`, brass `#C9A35B`, sky `#3498DB`, with the deeper shades for text on light surfaces in `docs/DESIGN.md`. Components use semantic tokens, never raw hex: each has a light and a dark value (docs/adr/0166).
 - Type: Jost for titles, numbers and buttons; Inter for reading and data. Sentence case everywhere, no all-caps labels.
 - Shape: a 4-point grid, hairlines in place of shadows, radius by size (inputs and buttons 14, cards 20, sheets 28), tap targets at least 44 points.
 - The signature is the arc: progress, timers and grades are drawn as a thin brass arc with a point at its end. It is the only decoration.

@@ -480,6 +480,15 @@ export const strings = {
   dates: {
     months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   },
+  /** The light and the dark theme (docs/adr/0166). */
+  appearance: {
+    title: 'Appearance',
+    light: 'Light',
+    dark: 'Dark',
+    hint: 'The app starts again to change its look.',
+    later: 'The new look shows the next time you open the app.',
+    failed: 'We could not keep this choice on your phone. Try again.',
+  },
   /** The study reminder a parent chooses (docs/adr/0164). */
   reminder: {
     title: 'Study reminder',

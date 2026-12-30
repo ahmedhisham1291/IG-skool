@@ -33,10 +33,11 @@ interface Look {
 
 function lookFor(variant: ButtonVariant, onInk: boolean, destructive: boolean): Look {
   if (variant === 'primary') {
-    if (onInk) return { background: 'surface', pressed: 'paper', border: null, label: 'ink' };
+    if (onInk)
+      return { background: 'light', pressed: 'lightPressed', border: null, label: 'onLight' };
     if (destructive)
-      return { background: 'danger', pressed: 'danger', border: null, label: 'onInk' };
-    return { background: 'ink', pressed: 'inkDeep', border: null, label: 'onInk' };
+      return { background: 'dangerAction', pressed: 'dangerAction', border: null, label: 'onInk' };
+    return { background: 'action', pressed: 'actionPressed', border: null, label: 'onInk' };
   }
   if (variant === 'secondary') {
     if (onInk) return { background: null, pressed: 'inkDeep', border: 'onInkLine', label: 'onInk' };
@@ -44,7 +45,7 @@ function lookFor(variant: ButtonVariant, onInk: boolean, destructive: boolean): 
       background: 'surface',
       pressed: 'paper',
       border: 'line',
-      label: destructive ? 'danger' : 'ink',
+      label: destructive ? 'danger' : 'text',
     };
   }
   const label: ColorToken = destructive ? 'danger' : onInk ? 'linkOnInk' : 'link';

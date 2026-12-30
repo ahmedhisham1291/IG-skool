@@ -202,7 +202,7 @@ const styles = StyleSheet.create({
   qr: {
     alignSelf: 'center',
     padding: space(4),
-    backgroundColor: colors.surface,
+    backgroundColor: colors.light,
     borderRadius: radius.control,
     borderWidth: layout.hairline,
     borderColor: colors.line,

@@ -3,6 +3,7 @@
 //   pnpm screenshots              export, then capture
 //   pnpm screenshots --no-export  capture the last export again
 //   pnpm screenshots kit-arc welcome   capture only these ids
+//   pnpm screenshots --dark [ids]  the same in the dark theme, into .screenshots/dark/
 //   pnpm screenshots --store      the store set (STORE below) at Apple's and Google's sizes, as
 //                                 JPEG (no alpha channel), into docs/store/screenshots/
 //   pnpm screenshots --tablet     the store set at tablet window sizes, upright and turned, into
@@ -19,8 +20,9 @@ import { chromium } from '@playwright/test';
 
 const root = resolve(import.meta.dirname, '..');
 const webDir = join(root, '.screenshots', 'web');
-const outDir = join(root, '.screenshots', 'png');
 const args = process.argv.slice(2);
+const dark = args.includes('--dark');
+const outDir = join(root, '.screenshots', dark ? 'dark' : 'png');
 const only = args.filter((a) => !a.startsWith('--'));
 const store = args.includes('--store');
 const tablet = args.includes('--tablet');
@@ -101,7 +103,7 @@ const failures = [];
 
 /** Opens one gallery page and waits for fonts, network and the arc's drawing to settle. */
 async function open(page, id) {
-  await page.goto(`${base}/dev/gallery/${id}`);
+  await page.goto(`${base}/dev/gallery/${id}${dark ? '?theme=dark' : ''}`);
   await page.waitForLoadState('networkidle');
   await page.evaluate(() => document.fonts.ready);
   // The arc draws once over 600 ms; the toast fades in over 180 ms.

@@ -1,27 +1,881 @@
 [
-{"kind":"grid","question":{"question_id":"00000000-0000-4000-8000-000000135000","position":1,"type":"exact","stem_md":"The diagram shows the line segment $AB$.\n\nWrite down the coordinates of the midpoint of $AB$.","options":null,"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"grid","x":{"min":-4,"max":6,"step":1,"zigzag":true},"y":{"min":-3,"max":5,"step":1,"zigzag":true},"square":true,"axes":"shown","points":[{"at":[-3,-2],"name":"A","mark":"dot"},{"at":[5,4],"name":"B","mark":"dot"}],"paths":[{"points":[[-3,-2],[5,4]],"ends":true}],"shapes":[],"lines":[],"curves":[]}}},"solution_md":"Halfway across from $-3$ to $5$ is $1$. Halfway up from $-2$ to $4$ is $1$. The midpoint is $(1, 1)$.","solution_figure":{"v":1,"figure":{"kind":"grid","x":{"min":-4,"max":6,"step":1,"zigzag":true},"y":{"min":-3,"max":5,"step":1,"zigzag":true},"square":true,"axes":"shown","points":[{"at":[-3,-2],"name":"A","mark":"dot"},{"at":[5,4],"name":"B","mark":"dot"},{"at":[1,1],"name":"(1, 1)","mark":"cross"}],"paths":[{"points":[[-3,-2],[5,4]],"ends":true}],"shapes":[],"lines":[],"curves":[]}}},
-{"kind":"bars","question":{"question_id":"00000000-0000-4000-8000-000000135001","position":2,"type":"numeric","stem_md":"The frequency diagram shows how many books the students in a class read in the summer.\n\nHow many students are in the class?","options":null,"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"bars","title":"Books read in the summer","categories":["0 to 2","3 to 5","6 to 8","9 to 11"],"category_label":"Number of books","y":{"min":0,"max":12,"step":2,"label":"Frequency","zigzag":true},"form":"single","direction":"up","series":[{"values":[5,11,8,4]}]}}},"solution_md":"Add the heights of the bars: $5 + 11 + 8 + 4 = 28$ students.","solution_figure":null},
-{"kind":"frequency","question":{"question_id":"00000000-0000-4000-8000-000000135002","position":3,"type":"numeric","stem_md":"The frequency diagram shows the times some runners took to finish a race.\n\nHow many runners took $30$ minutes or more?","options":null,"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"frequency","title":"Race times","x":{"min":0,"max":60,"step":10,"label":"Time (minutes)","zigzag":true},"y":{"min":0,"max":14,"step":2,"label":"Frequency","zigzag":true},"edges":[10,20,30,40,50],"bars":[3,12,9,4],"polygons":[]}}},"solution_md":"The bars from $30$ minutes on are $9$ and $4$. So $9 + 4 = 13$ runners.","solution_figure":null},
-{"kind":"line","question":{"question_id":"00000000-0000-4000-8000-000000135003","position":4,"type":"mcq","stem_md":"The time series graph shows the visitors to a museum.\n\nBetween which two months did the number of visitors rise the most?","options":[{"id":"a","text_md":"February and March"},{"id":"b","text_md":"March and April"},{"id":"c","text_md":"April and May"},{"id":"d","text_md":"May and June"}],"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"line","title":"Museum visitors","times":["Jan","Feb","Mar","Apr","May","Jun"],"time_label":"Month","y":{"min":0,"max":1000,"step":100,"label":"Visitors","zigzag":true},"series":[{"values":[300,400,500,900,800,1000]}]}}},"solution_md":"From March to April it went from $500$ to $900$, a rise of $400$. This is the steepest part going up.","solution_figure":null},
-{"kind":"pie","question":{"question_id":"00000000-0000-4000-8000-000000135004","position":5,"type":"numeric","stem_md":"The pie chart shows how $80$ students travel to school.\n\nHow many students come by bus?","options":null,"marks":1,"calculator":true,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"pie","title":"Travel to school","sketch":false,"sectors":[{"name":"Bus","sweep":144,"text":"144°"},{"name":"Car","sweep":126,"text":"126°"},{"name":"Walk","sweep":90,"text":"90°"}]}}},"solution_md":"The sector for bus is $144^\\circ$. So $\\frac{144}{360} \\times 80 = 32$ students.","solution_figure":null},
-{"kind":"scatter","question":{"question_id":"00000000-0000-4000-8000-000000135005","position":6,"type":"mcq","stem_md":"The scatter graph shows the hours of practice and the scores of nine players.\n\nWhat type of correlation does it show?","options":[{"id":"a","text_md":"Strong positive"},{"id":"b","text_md":"Weak positive"},{"id":"c","text_md":"Strong negative"},{"id":"d","text_md":"No correlation"}],"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"scatter","title":"Practice and scores","x":{"min":0,"max":12,"step":2,"label":"Practice (hours)","zigzag":true},"y":{"min":0,"max":60,"step":10,"label":"Score","zigzag":true},"points":[[2,18],[3,22],[4,21],[5,30],[6,33],[7,34],[8,42],[9,44],[10,50]],"lines":[]}}},"solution_md":"As the hours go up, the scores go up too, and the points lie close to a straight line. This is strong positive correlation.","solution_figure":null},
-{"kind":"stem","question":{"question_id":"00000000-0000-4000-8000-000000135006","position":7,"type":"numeric","stem_md":"The stem-and-leaf diagram shows the ages of $11$ people in a chess club.\n\nWhat is the median age?","options":null,"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"stem","title":"Ages in a chess club","stems":[1,2,3,4],"right":[[2,5,9],[3,4,7,8],[1,1,6],[0]],"key":{"stem":1,"leaf":2,"means":"12 years"}}}},"solution_md":"There are $11$ ages, so the median is the $6$th. Counting along the leaves: $12, 15, 19, 23, 24, 27$. The median is $27$.","solution_figure":null},
-{"kind":"table","question":{"question_id":"00000000-0000-4000-8000-000000135007","position":8,"type":"numeric","stem_md":"The two-way table shows the pets of $60$ students. Some numbers are missing.\n\nHow many Year 9 students have a cat?","options":null,"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"table","rows":[[null,"Dog","Cat","Total"],["Year 8","18","15","33"],["Year 9","13",null,null],["Total","31","29","60"]],"heads":"both"}}},"solution_md":"There are $60 - 33 = 27$ students in Year 9. $13$ of them have a dog, so $27 - 13 = 14$ have a cat.","solution_figure":null},
-{"kind":"number_line","question":{"question_id":"00000000-0000-4000-8000-000000135008","position":9,"type":"mcq","stem_md":"Which inequality does the number line show?","options":[{"id":"a","text_md":"$-2 \\le x \\le 3$"},{"id":"b","text_md":"$-2 \\le x < 3$"},{"id":"c","text_md":"$-2 < x \\le 3$"},{"id":"d","text_md":"$-2 < x < 3$"}],"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"number_line","axis":{"min":-5,"max":5,"step":1,"zigzag":true},"label_every":1,"ranges":[{"from":{"at":-2,"included":false},"to":{"at":3,"included":true}}],"points":[]}}},"solution_md":"The circle at $-2$ is open, so $-2$ is not included. The circle at $3$ is closed, so $3$ is included. The inequality is $-2 < x \\le 3$.","solution_figure":null},
-{"kind":"shape","question":{"question_id":"00000000-0000-4000-8000-000000135009","position":10,"type":"numeric","stem_md":"Work out the area of the trapezium.","options":null,"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"shape","sketch":false,"at":{"A":[0,0],"B":[1000,0],"C":[666.7,416.7],"D":[166.7,416.7]},"parts":[{"points":[[0,0],[1000,0],[666.7,416.7],[166.7,416.7]],"fill":"shaded"}],"lines":[],"lengths":[{"of":["A","B"],"text":"12 cm","arrows":true},{"of":["C","D"],"text":"6 cm","arrows":true}],"heights":[{"from":"D","foot":[166.7,0],"to":["A","B"],"text":"5 cm"}],"angles":[],"equal":[],"parallel":[[["A","B"],["C","D"]]],"round":[],"names":[]}}},"solution_md":"Area $= \\frac{1}{2} \\times (6 + 12) \\times 5 = \\frac{1}{2} \\times 18 \\times 5 = 45$ cm².","solution_figure":null},
-{"kind":"lines","question":{"question_id":"00000000-0000-4000-8000-000000135010","position":11,"type":"numeric","stem_md":"Work out the size of angle $y$. The two lines with arrows are parallel.","options":null,"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"lines","sketch":true,"figure":{"form":"parallel","count":2,"angle":53,"turn":0,"labels":[{"line":1,"spot":"below_left","text":"64°"},{"line":2,"spot":"above_right","text":"y"}]}}}},"solution_md":"$y$ and the $64^\\circ$ angle are alternate angles between parallel lines, so they are equal. $y = 64$.","solution_figure":null},
-{"kind":"bearings","question":{"question_id":"00000000-0000-4000-8000-000000135011","position":12,"type":"numeric","stem_md":"The angle at $A$ is measured clockwise from north.\n\nWrite down the bearing of $B$ from $A$ as a three-figure bearing.","options":null,"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"bearings","sketch":false,"places":[{"name":"A","at":[0,0]},{"name":"B","at":[1000,324.9]}],"legs":[{"from":0,"to":1}],"north":[0],"angles":[{"at":0,"to":1,"text":"72°"}],"join":[]}}},"solution_md":"The angle clockwise from north is $72^\\circ$. A bearing has three figures, so it is $072^\\circ$.","solution_figure":null},
-{"kind":"solid","question":{"question_id":"00000000-0000-4000-8000-000000135012","position":13,"type":"numeric","stem_md":"Work out the volume of the triangular prism.","options":null,"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"solid","sketch":false,"solid":{"form":"triangular_prism","base":600,"height":400,"apex":300,"length":1000},"show":{"base":"6 cm","height":"4 cm","length":"10 cm"},"shade":"none"}}},"solution_md":"Area of the triangle: $\\frac{1}{2} \\times 6 \\times 4 = 12$ cm². Volume: $12 \\times 10 = 120$ cm³.","solution_figure":null},
-{"kind":"net","question":{"question_id":"00000000-0000-4000-8000-000000135013","position":14,"type":"numeric","stem_md":"The diagram shows the net of a triangular prism.\n\nWork out the surface area of the prism.","options":null,"marks":2,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"net","sketch":false,"net":{"form":"triangular_prism","base":857.1,"height":571.4,"apex":428.6,"length":1000},"show":{"length":"7 cm","base":"6 cm","slope":"5 cm","height":"4 cm"}}}},"solution_md":"Rectangles: $6 \\times 7 = 42$, $5 \\times 7 = 35$ and $5 \\times 7 = 35$. Triangles: $\\frac{1}{2} \\times 6 \\times 4 = 12$ each. Total: $42 + 35 + 35 + 12 + 12 = 136$ cm².","solution_figure":null},
-{"kind":"views","question":{"question_id":"00000000-0000-4000-8000-000000135014","position":15,"type":"numeric","stem_md":"The diagrams show the plan, the front elevation and the side elevation of a shape made from cubes.\n\nHow many cubes are in the shape?","options":null,"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"views","views":[{"name":"Plan","rows":["##","##"]},{"name":"Front","rows":["#.","##"]},{"name":"Side","rows":[".#","##"]}]}}},"solution_md":"The plan shows $4$ cubes on the bottom layer. The front and the side show one more cube on top, at the back left. That is $4 + 1 = 5$ cubes.","solution_figure":null},
-{"kind":"tree","question":{"question_id":"00000000-0000-4000-8000-000000135015","position":16,"type":"numeric","stem_md":"The diagram shows a factor tree for $84$.\n\nWhat number goes in the empty circle?","options":null,"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"tree","tree":{"form":"factor","root":84,"splits":[{"of":"","into":[4,21]},{"of":"L","into":[2,2]},{"of":"R","into":[3,null]}]}}}},"solution_md":"$84 = 4 \\times 21$ and $21 = 3 \\times 7$. The missing number is $7$.","solution_figure":null},
-{"kind":"machine","question":{"question_id":"00000000-0000-4000-8000-000000135016","position":17,"type":"numeric","stem_md":"The input is $x = 7$.\n\nWhat is the output $y$?","options":null,"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"machine","machine":{"form":"steps","input":"x","steps":["× 3","− 5"],"output":"y","reverse":false}}}},"solution_md":"$7 \\times 3 = 21$, then $21 - 5 = 16$.","solution_figure":null},
-{"kind":"spinner","question":{"question_id":"00000000-0000-4000-8000-000000135017","position":18,"type":"exact","stem_md":"The spinner has equal sectors.\n\nWhat is the probability that it lands on an even number?","options":null,"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"spinner","sectors":[{"name":"1","sweep":45},{"name":"2","sweep":45},{"name":"3","sweep":45},{"name":"4","sweep":45},{"name":"5","sweep":45},{"name":"6","sweep":45},{"name":"7","sweep":45},{"name":"1","sweep":45}],"pointer":2}}},"solution_md":"$3$ of the $8$ sectors have an even number: $2$, $4$ and $6$. The probability is $\\frac{3}{8}$.","solution_figure":null},
-{"kind":"bricks","question":{"question_id":"00000000-0000-4000-8000-000000135018","position":19,"type":"numeric","stem_md":"The number in each brick is the sum of the two bricks below it.\n\nWhat number goes in the top brick?","options":null,"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"bricks","rows":[[null],[null,null],["−7","4","−2"]]}}},"solution_md":"The middle row is $-7 + 4 = -3$ and $4 + (-2) = 2$. The top brick is $-3 + 2 = -1$.","solution_figure":null},
-{"kind":"strips","question":{"question_id":"00000000-0000-4000-8000-000000135019","position":20,"type":"numeric","stem_md":"Sara and Omar share some money in the ratio $3 : 5$. The bars show the shares. Sara gets $24$ dollars.\n\nHow much money does Omar get?","options":null,"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"strips","strips":[{"name":"Sara","parts":[{"width":200,"fill":"shaded"},{"width":200,"fill":"shaded"},{"width":200,"fill":"shaded"}]},{"name":"Omar","parts":[{"width":200,"fill":"second"},{"width":200,"fill":"second"},{"width":200,"fill":"second"},{"width":200,"fill":"second"},{"width":200,"fill":"second"}]}]}}},"solution_md":"Sara has $3$ equal parts, so one part is $24 \\div 3 = 8$ dollars. Omar has $5$ parts: $5 \\times 8 = 40$ dollars.","solution_figure":null},
-{"kind":"pattern","question":{"question_id":"00000000-0000-4000-8000-000000135020","position":21,"type":"numeric","stem_md":"The patterns are made from matchsticks.\n\nHow many matchsticks are in Pattern $10$?","options":null,"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"pattern","first":1,"pattern":{"form":"sticks","sides":3,"counts":[1,2,3]}}}},"solution_md":"The patterns use $3$, $5$ and $7$ matchsticks. Each new triangle adds $2$, so the rule is $2 \\times$ position number $+ 1$. For Pattern $10$: $2 \\times 10 + 1 = 21$.","solution_figure":null},
-{"kind":"outcomes","question":{"question_id":"00000000-0000-4000-8000-000000135021","position":22,"type":"exact","stem_md":"Two fair dice are thrown. Each cross shows one outcome. The loop is round the outcomes with a total of $5$.\n\nWhat is the probability that the total is $5$?","options":null,"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"outcomes","across":["1","2","3","4","5","6"],"up":["1","2","3","4","5","6"],"across_label":"First dice","up_label":"Second dice","show":"cross","loops":[{"from":[0,3],"to":[3,0],"slant":true}]}}},"solution_md":"There are $36$ equally likely outcomes. $4$ of them are in the loop. The probability is $\\frac{4}{36} = \\frac{1}{9}$.","solution_figure":null},
-{"kind":"family","question":{"question_id":"00000000-0000-4000-8000-000000135022","position":23,"type":"mcq","stem_md":"In the diagram, a shape is a special case of any shape above it that it is joined to.\n\nWhich sentence is true?","options":[{"id":"a","text_md":"A square is a special rhombus"},{"id":"b","text_md":"A rectangle is a special square"},{"id":"c","text_md":"A kite is a special parallelogram"},{"id":"d","text_md":"A trapezium is a special rhombus"}],"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"family","rows":[["Quadrilateral"],["Kite",null,"Trapezium"],[null,"Parallelogram","Isosceles trapezium"],["Rhombus","Rectangle"],["Square"]],"links":[{"from":"Quadrilateral","to":"Kite"},{"from":"Quadrilateral","to":"Trapezium"},{"from":"Kite","to":"Rhombus"},{"from":"Trapezium","to":"Parallelogram"},{"from":"Trapezium","to":"Isosceles trapezium"},{"from":"Parallelogram","to":"Rhombus"},{"from":"Parallelogram","to":"Rectangle"},{"from":"Isosceles trapezium","to":"Rectangle"},{"from":"Rhombus","to":"Square"},{"from":"Rectangle","to":"Square"}]}}},"solution_md":"Start at the square and go up. You reach the rhombus, so a square is a special rhombus.","solution_figure":null},
-{"kind":"venn","question":{"question_id":"00000000-0000-4000-8000-000000135023","position":24,"type":"mcq","stem_md":"The diagram shows some types of number.\n\nWhere does $-4$ belong?","options":[{"id":"a","text_md":"With $1$, $2$ and $8$"},{"id":"b","text_md":"With $-9$ and $-1$"},{"id":"c","text_md":"With $\\frac{1}{2}$ and $-3.5$"}],"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"figure":{"kind":"venn","sets":[{"name":"Rational numbers","items":["1/2","−3.5"]},{"name":"Integers","items":["−9","−1"]},{"name":"Natural numbers","items":["1","2","8"]}]}}},"solution_md":"$-4$ is an integer. It is not positive, so it is not a natural number. It belongs with the integers, outside the natural numbers.","solution_figure":null},
-{"kind":"panels","question":{"question_id":"00000000-0000-4000-8000-000000135024","position":25,"type":"mcq","stem_md":"The pie charts show the books in two libraries. The town library has $1000$ books. The school library has $3000$ books.\n\nWhich library has more story books?","options":[{"id":"a","text_md":"The school library"},{"id":"b","text_md":"The town library"},{"id":"c","text_md":"They have the same number"},{"id":"d","text_md":"You cannot tell"}],"marks":1,"calculator":false,"image_path":null,"image_url":null,"image_expires_at":null,"figure":{"v":1,"panels":[{"label":"Town","figure":{"kind":"pie","sketch":false,"sectors":[{"name":"Story","sweep":180,"text":"180°"},{"name":"Fact","sweep":180,"text":"180°"}]}},{"label":"School","figure":{"kind":"pie","sketch":false,"sectors":[{"name":"Story","sweep":90,"text":"90°"},{"name":"Fact","sweep":270,"text":"270°"}]}}],"columns":2}},"solution_md":"Town: half of $1000$ is $500$. School: a quarter of $3000$ is $750$. The school library has more, even though its sector is smaller.","solution_figure":null}
+  {
+    "kind": "grid",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135000",
+      "position": 1,
+      "type": "exact",
+      "stem_md": "The diagram shows the line segment $AB$.\n\nWrite down the coordinates of the midpoint of $AB$.",
+      "options": null,
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "grid",
+          "x": { "min": -4, "max": 6, "step": 1, "zigzag": true },
+          "y": { "min": -3, "max": 5, "step": 1, "zigzag": true },
+          "square": true,
+          "axes": "shown",
+          "points": [
+            { "at": [-3, -2], "name": "A", "mark": "dot" },
+            { "at": [5, 4], "name": "B", "mark": "dot" }
+          ],
+          "paths": [
+            {
+              "points": [
+                [-3, -2],
+                [5, 4]
+              ],
+              "ends": true
+            }
+          ],
+          "shapes": [],
+          "lines": [],
+          "curves": []
+        }
+      }
+    },
+    "solution_md": "Halfway across from $-3$ to $5$ is $1$. Halfway up from $-2$ to $4$ is $1$. The midpoint is $(1, 1)$.",
+    "solution_figure": {
+      "v": 1,
+      "figure": {
+        "kind": "grid",
+        "x": { "min": -4, "max": 6, "step": 1, "zigzag": true },
+        "y": { "min": -3, "max": 5, "step": 1, "zigzag": true },
+        "square": true,
+        "axes": "shown",
+        "points": [
+          { "at": [-3, -2], "name": "A", "mark": "dot" },
+          { "at": [5, 4], "name": "B", "mark": "dot" },
+          { "at": [1, 1], "name": "(1, 1)", "mark": "cross" }
+        ],
+        "paths": [
+          {
+            "points": [
+              [-3, -2],
+              [5, 4]
+            ],
+            "ends": true
+          }
+        ],
+        "shapes": [],
+        "lines": [],
+        "curves": []
+      }
+    }
+  },
+  {
+    "kind": "bars",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135001",
+      "position": 2,
+      "type": "numeric",
+      "stem_md": "The frequency diagram shows how many books the students in a class read in the summer.\n\nHow many students are in the class?",
+      "options": null,
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "bars",
+          "title": "Books read in the summer",
+          "categories": ["0 to 2", "3 to 5", "6 to 8", "9 to 11"],
+          "category_label": "Number of books",
+          "y": { "min": 0, "max": 12, "step": 2, "label": "Frequency", "zigzag": true },
+          "form": "single",
+          "direction": "up",
+          "series": [{ "values": [5, 11, 8, 4] }]
+        }
+      }
+    },
+    "solution_md": "Add the heights of the bars: $5 + 11 + 8 + 4 = 28$ students.",
+    "solution_figure": null
+  },
+  {
+    "kind": "frequency",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135002",
+      "position": 3,
+      "type": "numeric",
+      "stem_md": "The frequency diagram shows the times some runners took to finish a race.\n\nHow many runners took $30$ minutes or more?",
+      "options": null,
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "frequency",
+          "title": "Race times",
+          "x": { "min": 0, "max": 60, "step": 10, "label": "Time (minutes)", "zigzag": true },
+          "y": { "min": 0, "max": 14, "step": 2, "label": "Frequency", "zigzag": true },
+          "edges": [10, 20, 30, 40, 50],
+          "bars": [3, 12, 9, 4],
+          "polygons": []
+        }
+      }
+    },
+    "solution_md": "The bars from $30$ minutes on are $9$ and $4$. So $9 + 4 = 13$ runners.",
+    "solution_figure": null
+  },
+  {
+    "kind": "line",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135003",
+      "position": 4,
+      "type": "mcq",
+      "stem_md": "The time series graph shows the visitors to a museum.\n\nBetween which two months did the number of visitors rise the most?",
+      "options": [
+        { "id": "a", "text_md": "February and March" },
+        { "id": "b", "text_md": "March and April" },
+        { "id": "c", "text_md": "April and May" },
+        { "id": "d", "text_md": "May and June" }
+      ],
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "line",
+          "title": "Museum visitors",
+          "times": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+          "time_label": "Month",
+          "y": { "min": 0, "max": 1000, "step": 100, "label": "Visitors", "zigzag": true },
+          "series": [{ "values": [300, 400, 500, 900, 800, 1000] }]
+        }
+      }
+    },
+    "solution_md": "From March to April it went from $500$ to $900$, a rise of $400$. This is the steepest part going up.",
+    "solution_figure": null
+  },
+  {
+    "kind": "pie",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135004",
+      "position": 5,
+      "type": "numeric",
+      "stem_md": "The pie chart shows how $80$ students travel to school.\n\nHow many students come by bus?",
+      "options": null,
+      "marks": 1,
+      "calculator": true,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "pie",
+          "title": "Travel to school",
+          "sketch": false,
+          "sectors": [
+            { "name": "Bus", "sweep": 144, "text": "144°" },
+            { "name": "Car", "sweep": 126, "text": "126°" },
+            { "name": "Walk", "sweep": 90, "text": "90°" }
+          ]
+        }
+      }
+    },
+    "solution_md": "The sector for bus is $144^\\circ$. So $\\frac{144}{360} \\times 80 = 32$ students.",
+    "solution_figure": null
+  },
+  {
+    "kind": "scatter",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135005",
+      "position": 6,
+      "type": "mcq",
+      "stem_md": "The scatter graph shows the hours of practice and the scores of nine players.\n\nWhat type of correlation does it show?",
+      "options": [
+        { "id": "a", "text_md": "Strong positive" },
+        { "id": "b", "text_md": "Weak positive" },
+        { "id": "c", "text_md": "Strong negative" },
+        { "id": "d", "text_md": "No correlation" }
+      ],
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "scatter",
+          "title": "Practice and scores",
+          "x": { "min": 0, "max": 12, "step": 2, "label": "Practice (hours)", "zigzag": true },
+          "y": { "min": 0, "max": 60, "step": 10, "label": "Score", "zigzag": true },
+          "points": [
+            [2, 18],
+            [3, 22],
+            [4, 21],
+            [5, 30],
+            [6, 33],
+            [7, 34],
+            [8, 42],
+            [9, 44],
+            [10, 50]
+          ],
+          "lines": []
+        }
+      }
+    },
+    "solution_md": "As the hours go up, the scores go up too, and the points lie close to a straight line. This is strong positive correlation.",
+    "solution_figure": null
+  },
+  {
+    "kind": "stem",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135006",
+      "position": 7,
+      "type": "numeric",
+      "stem_md": "The stem-and-leaf diagram shows the ages of $11$ people in a chess club.\n\nWhat is the median age?",
+      "options": null,
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "stem",
+          "title": "Ages in a chess club",
+          "stems": [1, 2, 3, 4],
+          "right": [[2, 5, 9], [3, 4, 7, 8], [1, 1, 6], [0]],
+          "key": { "stem": 1, "leaf": 2, "means": "12 years" }
+        }
+      }
+    },
+    "solution_md": "There are $11$ ages, so the median is the $6$th. Counting along the leaves: $12, 15, 19, 23, 24, 27$. The median is $27$.",
+    "solution_figure": null
+  },
+  {
+    "kind": "table",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135007",
+      "position": 8,
+      "type": "numeric",
+      "stem_md": "The two-way table shows the pets of $60$ students. Some numbers are missing.\n\nHow many Year 9 students have a cat?",
+      "options": null,
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "table",
+          "rows": [
+            [null, "Dog", "Cat", "Total"],
+            ["Year 8", "18", "15", "33"],
+            ["Year 9", "13", null, null],
+            ["Total", "31", "29", "60"]
+          ],
+          "heads": "both"
+        }
+      }
+    },
+    "solution_md": "There are $60 - 33 = 27$ students in Year 9. $13$ of them have a dog, so $27 - 13 = 14$ have a cat.",
+    "solution_figure": null
+  },
+  {
+    "kind": "number_line",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135008",
+      "position": 9,
+      "type": "mcq",
+      "stem_md": "Which inequality does the number line show?",
+      "options": [
+        { "id": "a", "text_md": "$-2 \\le x \\le 3$" },
+        { "id": "b", "text_md": "$-2 \\le x < 3$" },
+        { "id": "c", "text_md": "$-2 < x \\le 3$" },
+        { "id": "d", "text_md": "$-2 < x < 3$" }
+      ],
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "number_line",
+          "axis": { "min": -5, "max": 5, "step": 1, "zigzag": true },
+          "label_every": 1,
+          "ranges": [
+            { "from": { "at": -2, "included": false }, "to": { "at": 3, "included": true } }
+          ],
+          "points": []
+        }
+      }
+    },
+    "solution_md": "The circle at $-2$ is open, so $-2$ is not included. The circle at $3$ is closed, so $3$ is included. The inequality is $-2 < x \\le 3$.",
+    "solution_figure": null
+  },
+  {
+    "kind": "shape",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135009",
+      "position": 10,
+      "type": "numeric",
+      "stem_md": "Work out the area of the trapezium.",
+      "options": null,
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "shape",
+          "sketch": false,
+          "at": { "A": [0, 0], "B": [1000, 0], "C": [666.7, 416.7], "D": [166.7, 416.7] },
+          "parts": [
+            {
+              "points": [
+                [0, 0],
+                [1000, 0],
+                [666.7, 416.7],
+                [166.7, 416.7]
+              ],
+              "fill": "shaded"
+            }
+          ],
+          "lines": [],
+          "lengths": [
+            { "of": ["A", "B"], "text": "12 cm", "arrows": true },
+            { "of": ["C", "D"], "text": "6 cm", "arrows": true }
+          ],
+          "heights": [{ "from": "D", "foot": [166.7, 0], "to": ["A", "B"], "text": "5 cm" }],
+          "angles": [],
+          "equal": [],
+          "parallel": [
+            [
+              ["A", "B"],
+              ["C", "D"]
+            ]
+          ],
+          "round": [],
+          "names": []
+        }
+      }
+    },
+    "solution_md": "Area $= \\frac{1}{2} \\times (6 + 12) \\times 5 = \\frac{1}{2} \\times 18 \\times 5 = 45$ cm².",
+    "solution_figure": null
+  },
+  {
+    "kind": "lines",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135010",
+      "position": 11,
+      "type": "numeric",
+      "stem_md": "Work out the size of angle $y$. The two lines with arrows are parallel.",
+      "options": null,
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "lines",
+          "sketch": true,
+          "figure": {
+            "form": "parallel",
+            "count": 2,
+            "angle": 53,
+            "turn": 0,
+            "labels": [
+              { "line": 1, "spot": "below_left", "text": "64°" },
+              { "line": 2, "spot": "above_right", "text": "y" }
+            ]
+          }
+        }
+      }
+    },
+    "solution_md": "$y$ and the $64^\\circ$ angle are alternate angles between parallel lines, so they are equal. $y = 64$.",
+    "solution_figure": null
+  },
+  {
+    "kind": "bearings",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135011",
+      "position": 12,
+      "type": "numeric",
+      "stem_md": "The angle at $A$ is measured clockwise from north.\n\nWrite down the bearing of $B$ from $A$ as a three-figure bearing.",
+      "options": null,
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "bearings",
+          "sketch": false,
+          "places": [
+            { "name": "A", "at": [0, 0] },
+            { "name": "B", "at": [1000, 324.9] }
+          ],
+          "legs": [{ "from": 0, "to": 1 }],
+          "north": [0],
+          "angles": [{ "at": 0, "to": 1, "text": "72°" }],
+          "join": []
+        }
+      }
+    },
+    "solution_md": "The angle clockwise from north is $72^\\circ$. A bearing has three figures, so it is $072^\\circ$.",
+    "solution_figure": null
+  },
+  {
+    "kind": "solid",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135012",
+      "position": 13,
+      "type": "numeric",
+      "stem_md": "Work out the volume of the triangular prism.",
+      "options": null,
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "solid",
+          "sketch": false,
+          "solid": {
+            "form": "triangular_prism",
+            "base": 600,
+            "height": 400,
+            "apex": 300,
+            "length": 1000
+          },
+          "show": { "base": "6 cm", "height": "4 cm", "length": "10 cm" },
+          "shade": "none"
+        }
+      }
+    },
+    "solution_md": "Area of the triangle: $\\frac{1}{2} \\times 6 \\times 4 = 12$ cm². Volume: $12 \\times 10 = 120$ cm³.",
+    "solution_figure": null
+  },
+  {
+    "kind": "net",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135013",
+      "position": 14,
+      "type": "numeric",
+      "stem_md": "The diagram shows the net of a triangular prism.\n\nWork out the surface area of the prism.",
+      "options": null,
+      "marks": 2,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "net",
+          "sketch": false,
+          "net": {
+            "form": "triangular_prism",
+            "base": 857.1,
+            "height": 571.4,
+            "apex": 428.6,
+            "length": 1000
+          },
+          "show": { "length": "7 cm", "base": "6 cm", "slope": "5 cm", "height": "4 cm" }
+        }
+      }
+    },
+    "solution_md": "Rectangles: $6 \\times 7 = 42$, $5 \\times 7 = 35$ and $5 \\times 7 = 35$. Triangles: $\\frac{1}{2} \\times 6 \\times 4 = 12$ each. Total: $42 + 35 + 35 + 12 + 12 = 136$ cm².",
+    "solution_figure": null
+  },
+  {
+    "kind": "views",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135014",
+      "position": 15,
+      "type": "numeric",
+      "stem_md": "The diagrams show the plan, the front elevation and the side elevation of a shape made from cubes.\n\nHow many cubes are in the shape?",
+      "options": null,
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "views",
+          "views": [
+            { "name": "Plan", "rows": ["##", "##"] },
+            { "name": "Front", "rows": ["#.", "##"] },
+            { "name": "Side", "rows": [".#", "##"] }
+          ]
+        }
+      }
+    },
+    "solution_md": "The plan shows $4$ cubes on the bottom layer. The front and the side show one more cube on top, at the back left. That is $4 + 1 = 5$ cubes.",
+    "solution_figure": null
+  },
+  {
+    "kind": "tree",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135015",
+      "position": 16,
+      "type": "numeric",
+      "stem_md": "The diagram shows a factor tree for $84$.\n\nWhat number goes in the empty circle?",
+      "options": null,
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "tree",
+          "tree": {
+            "form": "factor",
+            "root": 84,
+            "splits": [
+              { "of": "", "into": [4, 21] },
+              { "of": "L", "into": [2, 2] },
+              { "of": "R", "into": [3, null] }
+            ]
+          }
+        }
+      }
+    },
+    "solution_md": "$84 = 4 \\times 21$ and $21 = 3 \\times 7$. The missing number is $7$.",
+    "solution_figure": null
+  },
+  {
+    "kind": "machine",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135016",
+      "position": 17,
+      "type": "numeric",
+      "stem_md": "The input is $x = 7$.\n\nWhat is the output $y$?",
+      "options": null,
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "machine",
+          "machine": {
+            "form": "steps",
+            "input": "x",
+            "steps": ["× 3", "− 5"],
+            "output": "y",
+            "reverse": false
+          }
+        }
+      }
+    },
+    "solution_md": "$7 \\times 3 = 21$, then $21 - 5 = 16$.",
+    "solution_figure": null
+  },
+  {
+    "kind": "spinner",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135017",
+      "position": 18,
+      "type": "exact",
+      "stem_md": "The spinner has equal sectors.\n\nWhat is the probability that it lands on an even number?",
+      "options": null,
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "spinner",
+          "sectors": [
+            { "name": "1", "sweep": 45 },
+            { "name": "2", "sweep": 45 },
+            { "name": "3", "sweep": 45 },
+            { "name": "4", "sweep": 45 },
+            { "name": "5", "sweep": 45 },
+            { "name": "6", "sweep": 45 },
+            { "name": "7", "sweep": 45 },
+            { "name": "1", "sweep": 45 }
+          ],
+          "pointer": 2
+        }
+      }
+    },
+    "solution_md": "$3$ of the $8$ sectors have an even number: $2$, $4$ and $6$. The probability is $\\frac{3}{8}$.",
+    "solution_figure": null
+  },
+  {
+    "kind": "bricks",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135018",
+      "position": 19,
+      "type": "numeric",
+      "stem_md": "The number in each brick is the sum of the two bricks below it.\n\nWhat number goes in the top brick?",
+      "options": null,
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": { "kind": "bricks", "rows": [[null], [null, null], ["−7", "4", "−2"]] }
+      }
+    },
+    "solution_md": "The middle row is $-7 + 4 = -3$ and $4 + (-2) = 2$. The top brick is $-3 + 2 = -1$.",
+    "solution_figure": null
+  },
+  {
+    "kind": "strips",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135019",
+      "position": 20,
+      "type": "numeric",
+      "stem_md": "Sara and Omar share some money in the ratio $3 : 5$. The bars show the shares. Sara gets $24$ dollars.\n\nHow much money does Omar get?",
+      "options": null,
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "strips",
+          "strips": [
+            {
+              "name": "Sara",
+              "parts": [
+                { "width": 200, "fill": "shaded" },
+                { "width": 200, "fill": "shaded" },
+                { "width": 200, "fill": "shaded" }
+              ]
+            },
+            {
+              "name": "Omar",
+              "parts": [
+                { "width": 200, "fill": "second" },
+                { "width": 200, "fill": "second" },
+                { "width": 200, "fill": "second" },
+                { "width": 200, "fill": "second" },
+                { "width": 200, "fill": "second" }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "solution_md": "Sara has $3$ equal parts, so one part is $24 \\div 3 = 8$ dollars. Omar has $5$ parts: $5 \\times 8 = 40$ dollars.",
+    "solution_figure": null
+  },
+  {
+    "kind": "pattern",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135020",
+      "position": 21,
+      "type": "numeric",
+      "stem_md": "The patterns are made from matchsticks.\n\nHow many matchsticks are in Pattern $10$?",
+      "options": null,
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "pattern",
+          "first": 1,
+          "pattern": { "form": "sticks", "sides": 3, "counts": [1, 2, 3] }
+        }
+      }
+    },
+    "solution_md": "The patterns use $3$, $5$ and $7$ matchsticks. Each new triangle adds $2$, so the rule is $2 \\times$ position number $+ 1$. For Pattern $10$: $2 \\times 10 + 1 = 21$.",
+    "solution_figure": null
+  },
+  {
+    "kind": "outcomes",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135021",
+      "position": 22,
+      "type": "exact",
+      "stem_md": "Two fair dice are thrown. Each cross shows one outcome. The loop is round the outcomes with a total of $5$.\n\nWhat is the probability that the total is $5$?",
+      "options": null,
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "outcomes",
+          "across": ["1", "2", "3", "4", "5", "6"],
+          "up": ["1", "2", "3", "4", "5", "6"],
+          "across_label": "First dice",
+          "up_label": "Second dice",
+          "show": "cross",
+          "loops": [{ "from": [0, 3], "to": [3, 0], "slant": true }]
+        }
+      }
+    },
+    "solution_md": "There are $36$ equally likely outcomes. $4$ of them are in the loop. The probability is $\\frac{4}{36} = \\frac{1}{9}$.",
+    "solution_figure": null
+  },
+  {
+    "kind": "family",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135022",
+      "position": 23,
+      "type": "mcq",
+      "stem_md": "In the diagram, a shape is a special case of any shape above it that it is joined to.\n\nWhich sentence is true?",
+      "options": [
+        { "id": "a", "text_md": "A square is a special rhombus" },
+        { "id": "b", "text_md": "A rectangle is a special square" },
+        { "id": "c", "text_md": "A kite is a special parallelogram" },
+        { "id": "d", "text_md": "A trapezium is a special rhombus" }
+      ],
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "family",
+          "rows": [
+            ["Quadrilateral"],
+            ["Kite", null, "Trapezium"],
+            [null, "Parallelogram", "Isosceles trapezium"],
+            ["Rhombus", "Rectangle"],
+            ["Square"]
+          ],
+          "links": [
+            { "from": "Quadrilateral", "to": "Kite" },
+            { "from": "Quadrilateral", "to": "Trapezium" },
+            { "from": "Kite", "to": "Rhombus" },
+            { "from": "Trapezium", "to": "Parallelogram" },
+            { "from": "Trapezium", "to": "Isosceles trapezium" },
+            { "from": "Parallelogram", "to": "Rhombus" },
+            { "from": "Parallelogram", "to": "Rectangle" },
+            { "from": "Isosceles trapezium", "to": "Rectangle" },
+            { "from": "Rhombus", "to": "Square" },
+            { "from": "Rectangle", "to": "Square" }
+          ]
+        }
+      }
+    },
+    "solution_md": "Start at the square and go up. You reach the rhombus, so a square is a special rhombus.",
+    "solution_figure": null
+  },
+  {
+    "kind": "venn",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135023",
+      "position": 24,
+      "type": "mcq",
+      "stem_md": "The diagram shows some types of number.\n\nWhere does $-4$ belong?",
+      "options": [
+        { "id": "a", "text_md": "With $1$, $2$ and $8$" },
+        { "id": "b", "text_md": "With $-9$ and $-1$" },
+        { "id": "c", "text_md": "With $\\frac{1}{2}$ and $-3.5$" }
+      ],
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "figure": {
+          "kind": "venn",
+          "sets": [
+            { "name": "Rational numbers", "items": ["1/2", "−3.5"] },
+            { "name": "Integers", "items": ["−9", "−1"] },
+            { "name": "Natural numbers", "items": ["1", "2", "8"] }
+          ]
+        }
+      }
+    },
+    "solution_md": "$-4$ is an integer. It is not positive, so it is not a natural number. It belongs with the integers, outside the natural numbers.",
+    "solution_figure": null
+  },
+  {
+    "kind": "panels",
+    "question": {
+      "question_id": "00000000-0000-4000-8000-000000135024",
+      "position": 25,
+      "type": "mcq",
+      "stem_md": "The pie charts show the books in two libraries. The town library has $1000$ books. The school library has $3000$ books.\n\nWhich library has more story books?",
+      "options": [
+        { "id": "a", "text_md": "The school library" },
+        { "id": "b", "text_md": "The town library" },
+        { "id": "c", "text_md": "They have the same number" },
+        { "id": "d", "text_md": "You cannot tell" }
+      ],
+      "marks": 1,
+      "calculator": false,
+      "image_path": null,
+      "image_url": null,
+      "image_expires_at": null,
+      "figure": {
+        "v": 1,
+        "panels": [
+          {
+            "label": "Town",
+            "figure": {
+              "kind": "pie",
+              "sketch": false,
+              "sectors": [
+                { "name": "Story", "sweep": 180, "text": "180°" },
+                { "name": "Fact", "sweep": 180, "text": "180°" }
+              ]
+            }
+          },
+          {
+            "label": "School",
+            "figure": {
+              "kind": "pie",
+              "sketch": false,
+              "sectors": [
+                { "name": "Story", "sweep": 90, "text": "90°" },
+                { "name": "Fact", "sweep": 270, "text": "270°" }
+              ]
+            }
+          }
+        ],
+        "columns": 2
+      }
+    },
+    "solution_md": "Town: half of $1000$ is $500$. School: a quarter of $3000$ is $750$. The school library has more, even though its sector is smaller.",
+    "solution_figure": null
+  }
 ]
