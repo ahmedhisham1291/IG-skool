@@ -43,6 +43,8 @@ export const colors = {
   textMuted: palette.textMuted,
   brass: palette.brass,
   brassText: palette.brassDeep,
+  /** The lit side of the brand mark on ink. */
+  markFacet: palette.brassSoft,
   sky: palette.sky,
   link: palette.skyDeep,
   success: palette.success,

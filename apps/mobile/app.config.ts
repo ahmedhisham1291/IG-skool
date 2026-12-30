@@ -24,6 +24,8 @@ export interface BuildVars {
 }
 
 const INK = '#0F2542';
+// The midnight blue behind the mark in icon.png, so Android's icon looks like the iPhone's.
+const ICON_GROUND = '#011338';
 const PAPER = '#F5F7FA';
 // Letters, digits and dots only: valid as an iOS bundle id and as an Android package.
 const BUNDLE_ID = /^[a-zA-Z][a-zA-Z0-9]*(\.[a-zA-Z][a-zA-Z0-9_]*)+$/;
@@ -81,6 +83,11 @@ export function buildConfig(vars: BuildVars): ExpoConfig {
     icon: './assets/images/icon.png',
     backgroundColor: PAPER,
     ios: {
+      icon: {
+        light: './assets/images/icon.png',
+        dark: './assets/images/icon-dark.png',
+        tinted: './assets/images/icon-tinted.png',
+      },
       supportsTablet: true,
       bundleIdentifier: bundleId,
       // The app uses only standard HTTPS: no export compliance documents needed.
@@ -93,7 +100,7 @@ export function buildConfig(vars: BuildVars): ExpoConfig {
       adaptiveIcon: {
         foregroundImage: './assets/images/adaptive-icon.png',
         monochromeImage: './assets/images/adaptive-monochrome.png',
-        backgroundColor: INK,
+        backgroundColor: ICON_GROUND,
       },
       // Nothing in the app records sound or reads the media library.
       blockedPermissions: [
