@@ -491,3 +491,7 @@ Asked by the owner on 30 December 2026: remake the lab of every lesson but the r
 ## W440 Practise my mistakes
 
 Asked by the owner on 30 December 2026: a short round of the questions a kid got wrong (docs/adr/0160). Done when: a kid can put a missed quiz question right without taking the quiz again, no grade changes, no key of another question can be read, and CI is green.
+
+## W441 Find a lesson
+
+Asked by the owner on 30 December 2026: type a topic and go straight to the lesson (docs/adr/0161). Done when: a word of a title or a chapter finds the lesson while typing, also offline, and CI is green.

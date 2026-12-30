@@ -21,6 +21,7 @@ export { LessonScreen } from './screens/LessonScreen';
 export { ProgressOutboxHost } from './screens/ProgressOutboxHost';
 /** Asks for a kid's lesson list while the app opens (docs/adr/0153); at the root. */
 export { OutlineAheadHost } from './screens/OutlineAheadHost';
+export { SearchScreen } from './screens/SearchScreen';
 export { SectionScreen } from './screens/SectionScreen';
 export { learnGallery } from './screens/gallery';
 /** Mock outline and lesson for other features' gallery entries and tests. */

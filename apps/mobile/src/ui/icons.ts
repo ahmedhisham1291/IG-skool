@@ -56,6 +56,7 @@ export { default as PlayCircle } from 'lucide-react-native/icons/circle-play';
 export { default as Plus } from 'lucide-react-native/icons/plus';
 export { default as Presentation } from 'lucide-react-native/icons/presentation';
 export { default as RotateCcw } from 'lucide-react-native/icons/rotate-ccw';
+export { default as Search } from 'lucide-react-native/icons/search';
 export { default as SearchX } from 'lucide-react-native/icons/search-x';
 export { default as Send } from 'lucide-react-native/icons/send';
 export { default as Settings } from 'lucide-react-native/icons/settings';
