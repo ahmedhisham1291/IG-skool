@@ -10,6 +10,16 @@ describe('app config', () => {
     ]);
   });
 
+  // docs/adr/0152: iOS shows its own icon in dark mode and when the user tints the Home Screen.
+  it('gives iOS a light, a dark and a tinted icon', () => {
+    const { icon, ios } = buildConfig({});
+    expect(ios?.icon).toEqual({
+      light: icon,
+      dark: './assets/images/icon-dark.png',
+      tinted: './assets/images/icon-tinted.png',
+    });
+  });
+
   it('uses the working name and id when nothing is set', () => {
     const config = buildConfig({});
     expect(config.name).toBe('IG-Skool');

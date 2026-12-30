@@ -94,6 +94,14 @@ Progress, timers and grades are drawn the way a compass draws: a thin arc with a
 - When a lesson is completed the arc closes once, over 600 ms, and the dot settles. That is the only celebration: no confetti, no badges raining.
 - Ink surfaces that lead a screen (the kid's Continue card, the sign-in header, the result screen) carry faint construction lines: circles and tangents, 1 point, white at 6%. Never on light surfaces.
 
+## The mark
+
+An integral sign cut like a blade, which also reads as the S of Skool, with a pearl on an orbit around it: maths and science in one sign ([ADR 0152](adr/0152-new-brand-mark.md)). The arc stays the signature for progress, timers and grades; it is no longer the logo.
+
+- **In 3D** (gold and pearl on midnight blue `#011338`): the app icon, the splash (on `ink`) and the store pictures, and nowhere else. It is the one place with gradients.
+- **Flat** (`BRAND_MARK` in `packages/shared`): everywhere inside the apps, on the website and in the favicon. On `ink`: blade and orbit `brass`, the lit side `brass-soft`, the pearl white. On light surfaces: `brass-deep`, `brass` and `ink`.
+- Beside the name it is 40 high with 12 between them. Never smaller than 16, never turned, recoloured or given a shadow.
+
 ## Layout
 
 Left aligned. A large title at the top left, then the one thing the user came for.

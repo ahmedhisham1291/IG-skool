@@ -43,3 +43,4 @@ export * from './digits.ts';
 export * from './keypad.ts';
 export * from './percent.ts';
 export * from './watermark.ts';
+export * from './brand-mark.ts';

@@ -291,7 +291,7 @@ The steps, in order, are in [`RELEASE.md`](RELEASE.md). The values it needs:
 | App Store Connect API key, Apple push key, Android upload key, FCM v1 service account | Kept by EAS (`eas credentials`); never in the repository. |
 | `REVIEW_ACCOUNT_EMAIL`, `REVIEW_ACCOUNT_CODE` | Not needed at launch: leave both unset (parents have no second step, docs/adr/0132). They matter only when `feature.parent_second_step` and WhatsApp codes are on: then Edge Function secrets (`supabase secrets set ...`), only while a version is in store review (W28). The email of the review parent and a fixed code of exactly 6 digits. Only when both are set, and only for that account while it is a `parent`, the WhatsApp step sends nothing and accepts that code (each use is written to `audit_log`; 5 wrong codes still lock). Staff and every other account are never affected. Unset both (`supabase secrets unset REVIEW_ACCOUNT_EMAIL REVIEW_ACCOUNT_CODE`) as soon as the stores approve. |
 
-The icon and splash are drawn by `pnpm --filter @ig-skool/mobile brand-assets` (needs `rsvg-convert` from librsvg). Run it again only if the mark changes.
+The Android icons, the splash, the favicon and the Google Play pictures are made by `pnpm --filter @ig-skool/mobile brand-assets` (needs `rsvg-convert` from librsvg) from the three iOS icons and the flat mark. Run it again only if the mark changes. The new mark (W432) needs a new build of both apps, and the new app icon and feature graphic from `docs/store/graphics` uploaded in Google Play.
 
 ### App Store page (W53)
 

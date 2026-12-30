@@ -457,3 +457,7 @@ Asked by the owner on 30 December 2026: sign-in freezes because of Cloudflare, a
 ## W431 A lesson's video starts by itself, and faster
 
 Asked by the owner on 30 December 2026: a tap on a lesson starts its video, with no second tap and a short wait (docs/adr/0151). Done when: the first stream plays once ready, never behind another screen; the token is asked for beside the lesson; CI is green.
+
+## W432 A new logo for the app and the website
+
+Asked by the owner on 30 December 2026: the new logo, a gold integral sign with a pearl in orbit, replaces the arc as the mark of the app and the website (docs/adr/0152). Done when: the app icon (light, dark, tinted, Android), the splash, the mark beside the name in both apps, the front page, the favicon and the Google Play pictures show it; the arc is left for progress; CI is green.
