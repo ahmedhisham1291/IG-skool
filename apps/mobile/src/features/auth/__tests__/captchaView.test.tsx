@@ -352,6 +352,44 @@ describe('CaptchaView', () => {
         expect(run.mock.calls).toEqual([['a pass']]);
       });
 
+      it('is kept when the person turns from student to parent', async () => {
+        await pass();
+        await act(() => state!.cancel());
+        const run = jest.fn();
+        await act(() => state!.withPass(run));
+        expect(run.mock.calls).toEqual([['a pass']]);
+      });
+
+      it('goes on loading through that turn, and drops only the request that waited', async () => {
+        const dropped = jest.fn();
+        const run = jest.fn();
+        await act(() => state!.withPass(dropped));
+        await act(() => state!.cancel());
+        expect(web()).toBeTruthy();
+        expect(state!.round).toBe(1);
+        await act(() => state!.withPass(run));
+        await pass();
+        expect(dropped).not.toHaveBeenCalled();
+        expect(run.mock.calls).toEqual([['a pass']]);
+      });
+
+      it('does not make a press sit out the pause after a failed round', async () => {
+        await fail();
+        await act(() => state!.withPass(jest.fn()));
+        expect(state!.round).toBe(2);
+      });
+
+      it('is fetched again after a refused sign-in', async () => {
+        await pass();
+        await act(() => state!.withPass(jest.fn()));
+        expect(web()).toBeNull();
+        await act(() => {
+          state!.renew();
+          state!.warm();
+        });
+        expect(web()).toBeTruthy();
+      });
+
       it('fails without a word, and the press tries again', async () => {
         await wait(PASS_TIMEOUT_MS);
         expect(web()).toBeNull();

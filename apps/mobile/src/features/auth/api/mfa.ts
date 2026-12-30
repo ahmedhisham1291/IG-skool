@@ -46,15 +46,35 @@ async function claimSession(): Promise<void> {
   });
 }
 
+let signedInJustNow = false;
+
+/** Around a password sign-in: the gate reads the new session before the sign-in has answered. */
+export function expectNewSession(expected: boolean): void {
+  signedInJustNow = expected;
+}
+
+/** The claim without asking first; false when refused, and the answer of two-step-state decides. */
+async function claimAhead(): Promise<boolean> {
+  if (!signedInJustNow) return false;
+  signedInJustNow = false;
+  return claimSession().then(
+    () => true,
+    () => false,
+  );
+}
+
 /**
  * Where this session stands. Every way in ends here (password, email code, second step, reset),
  * so this is where a parent's proven session becomes the parent's one session (docs/adr/0132).
+ * Right after a password both calls go together (docs/adr/0155): the server decides the claim by
+ * the same rule either way, and refuses it to staff and to a parent who still owes a second step.
  */
 export async function fetchSecondStep(): Promise<SecondStep> {
-  let state = await fetchState();
-  if (state.can_claim) {
+  const [claimed, answer] = await Promise.all([claimAhead(), fetchState()]);
+  let state = answer;
+  if (claimed || state.can_claim) {
     // A session that could be claimed and was is the parent's one, strong session: not asked again.
-    await claimSession();
+    if (!claimed) await claimSession();
     state = { ...state, strong: true, can_replace_number: false };
   }
   // Nothing could be asked of this person, so there is no screen to send them to.

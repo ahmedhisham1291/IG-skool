@@ -31,7 +31,7 @@ export interface Captcha {
   renew: () => void;
   /** Retry: a fresh widget now. */
   reload: () => void;
-  /** Forgets a request that still waits for its pass. */
+  /** Forgets a request that still waits for its pass; a pass at hand or on its way is kept. */
   cancel: () => void;
   /** Fetches a pass nobody waits for yet, if none is at hand. */
   warm: () => void;
@@ -58,7 +58,7 @@ export interface Captcha {
 }
 
 /** The pause before each round that follows a failed one; after the last, the person decides. */
-const ROUND_PAUSES_MS = [3_000, 6_000, 12_000];
+const ROUND_PAUSES_MS = [1_000, 2_000, 4_000];
 
 /** How long one widget may take before Retry is offered. */
 export const PASS_TIMEOUT_MS = 25_000;
@@ -140,7 +140,7 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
     load();
   }, [load]);
   const warm = useCallback(() => {
-    if (!stable || early.current) return;
+    if (!stable || queued.current) return;
     early.current = true;
     load();
   }, [stable, load]);
@@ -150,12 +150,12 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
     if (!queued.current) setWanted(false);
   }, []);
   const cancel = useCallback(() => {
-    startOver();
     queued.current = null;
     setWaiting(false);
-    setWanted(false);
-    setTokenState(null);
-  }, [startOver]);
+    setFailure(null);
+    // The widget goes on for the next press, and nobody waits for it now.
+    early.current = true;
+  }, []);
   const giveUp = useCallback((code: ErrorCode) => {
     if (nextRound.current) clearTimeout(nextRound.current);
     nextRound.current = null;
@@ -221,7 +221,8 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
     queued.current = run;
     early.current = false;
     setWaiting(true);
-    if (!wanted || failure) reload();
+    // Between two rounds nothing loads: the press does not sit out that pause.
+    if (!wanted || failure || nextRound.current) reload();
   };
   return {
     config: stable,

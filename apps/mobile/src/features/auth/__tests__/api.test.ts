@@ -2,7 +2,14 @@ import { AppError } from '@ig-skool/shared';
 
 import { DetailedError } from '@/lib/functions';
 import { toAuthError } from '../api/authErrors';
-import { fetchSecondStep, removeMethod, sendSignInCode, startTotp, verifyStep } from '../api/mfa';
+import {
+  expectNewSession,
+  fetchSecondStep,
+  removeMethod,
+  sendSignInCode,
+  startTotp,
+  verifyStep,
+} from '../api/mfa';
 import { codeFromRedirect } from '../api/oauth';
 import { signInWithKidCode } from '../api/kidSignIn';
 import { signInAdult } from '../api/auth';
@@ -150,6 +157,42 @@ describe('second step (adr 0026)', () => {
     // Neither strong nor able to become so: an error with a way out, never a waiting screen.
     answer({ ...state, can_claim: false });
     await expect(fetchSecondStep()).rejects.toMatchObject({ code: 'weak_session' });
+  });
+
+  it('claims beside the question right after a password, once, and falls back to it (docs/adr/0155)', async () => {
+    const state = {
+      strong: false,
+      methods: { whatsapp: null, totp: false },
+      second_step_required: false,
+      can_claim: true,
+      whatsapp_available: false,
+      totp_available: false,
+    };
+    const calls: string[] = [];
+    let refuse = false;
+    mockCallFunction.mockImplementation(
+      async (name: string, _body: unknown, o: { parse: Parse }) => {
+        calls.push(name);
+        if (name === 'two-step-state') {
+          return o.parse(
+            refuse ? { ...state, second_step_required: true, can_claim: false } : state,
+          );
+        }
+        if (refuse) throw new AppError('weak_session');
+        return o.parse({ ok: true });
+      },
+    );
+    expectNewSession(true);
+    await expect(fetchSecondStep()).resolves.toMatchObject({ strong: true });
+    expect([...calls].sort()).toEqual(['parent-session', 'two-step-state']);
+    // A parent who still owes a second step, or staff: refused, and sent to that step.
+    calls.length = 0;
+    refuse = true;
+    expectNewSession(true);
+    await expect(fetchSecondStep()).resolves.toMatchObject({ strong: false, required: true });
+    calls.length = 0;
+    await fetchSecondStep();
+    expect(calls).toEqual(['two-step-state']);
   });
 
   it('sends a sign-in code without a number, with the pass while Turnstile is on', async () => {
