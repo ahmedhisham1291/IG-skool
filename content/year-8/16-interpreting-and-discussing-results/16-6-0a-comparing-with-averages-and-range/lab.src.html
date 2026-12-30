@@ -9,970 +9,256 @@
     />
     <title>Using statistics: the mean and the range lab</title>
     <!-- lab-kit: css -->
-    <style>
-      .scene .lifted {
-        opacity: 1;
-      }
-    </style>
   </head>
   <body>
     <header>
       <div class="bar">
-        <div class="brand">The mean and the range<small>Learner 8, Chapter 16</small></div>
-        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+        <div class="brand">
+          Using statistics: the mean and the range<small>Learner 8, Chapter 16</small>
+        </div>
+        <button type="button" class="btn" id="reset">Reset</button>
       </div>
     </header>
-    <main>
-      <h1>Level the towers</h1>
-      <p class="intro">
-        Move coins until every tower is the same: that is the mean. Measure how different the towers
-        are, then test how fast and how steady you are.
-      </p>
-
-      <div class="tabs" role="tablist" aria-label="Lab steps">
-        <button class="tab" role="tab" data-tab="level" aria-selected="true">
-          <span class="n">Step 1</span>Level
-        </button>
-        <button class="tab" role="tab" data-tab="share" aria-selected="false">
-          <span class="n">Step 2</span>Share
-        </button>
-        <button class="tab" role="tab" data-tab="range" aria-selected="false">
-          <span class="n">Step 3</span>Range
-        </button>
-        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
-          <span class="n">Try it</span>Practice
-        </button>
-        <button class="tab" role="tab" data-tab="free" aria-selected="false">
-          <span class="n">Your turn</span>Speed
-        </button>
-      </div>
-
-      <div class="layout">
-        <section class="card stage" aria-label="Drawing">
-          <div class="say" id="say" aria-live="polite"></div>
-          <p class="eqline" id="eq" aria-live="polite"></p>
-          <svg
-            class="scene"
-            id="scene"
-            viewBox="0 0 360 300"
-            role="group"
-            aria-label="The towers of coins"
-          ></svg>
-          <p class="hintline" id="hintline"></p>
-          <p class="feedback" id="feedback" aria-live="polite"></p>
-          <div class="act" id="act"></div>
-          <div class="actions">
-            <button type="button" class="btn" id="hint">Hint</button>
-            <button type="button" class="btn" id="again">Start this one again</button>
-          </div>
-        </section>
-
-        <section class="card" aria-label="Controls">
-          <div data-panel="level"><h2>Make them the same</h2></div>
-          <div data-panel="share" hidden><h2>The short way</h2></div>
-          <div data-panel="range" hidden><h2>How different are they?</h2></div>
-          <div data-panel="practice" hidden>
-            <h2>Practice <span class="count" id="count"></span></h2>
-            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
-          </div>
-          <div data-panel="free" hidden><h2>Fast and steady?</h2></div>
-          <div class="quest">
-            <svg id="reward" role="img"></svg>
-            <div>
-              <p class="goal" id="goal"></p>
-              <p class="count" id="found"></p>
-            </div>
-          </div>
-          <div class="work" id="work" aria-label="Working"></div>
-        </section>
-      </div>
-
-      <section class="card ref" aria-label="Words and rules">
-        <h2>Words and rules</h2>
-        <ul>
-          <li>
-            <b>Mean</b
-            ><span class="f">Add up all the values, then divide by how many there are</span>
-          </li>
-          <li><b>A zero</b><span class="f">Is a value too, so it counts</span></li>
-          <li><b>Range</b><span class="f">The largest take away the smallest</span></li>
-          <li><b>Consistent</b><span class="f">A small range: the values are close</span></li>
-          <li><b>Varied</b><span class="f">A large range: the values are spread out</span></li>
-          <li><b>Different sizes</b><span class="f">Compare means, not totals</span></li>
-        </ul>
-      </section>
-    </main>
-
+    <main id="lab"></main>
     <!-- lab-kit: js -->
-    <!-- lab-kit: story hadeer eslam aya -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with charts -->
     <script>
       (function () {
         'use strict';
-        var $ = Kit.$;
-        var say = Story.say;
-        var feedback = Kit.feedback;
-        var button = Kit.button;
-        var INK = '#0f2542';
         var DATA = Kit.data({
-          level: { start: [7, 3, 5, 2, 8], mean: 5 },
-          share: { v: [4, 9, 0, 6, 11, 6], total: 36, mean: 6 },
-          range: { hadeer: [6, 9, 7, 8, 5], own: 4, other: 11 },
-          practice: {
-            totals: { a: [48, 8], b: [40, 5], meanA: 6, meanB: 8 },
-            hot: { v: [31, 27, 40, 29], ans: 13 },
-            same: { a: [4, 6, 5, 5], b: [0, 9, 2, 9], mean: 5, ranges: [2, 9] },
-            words: { means: [20, 16], ranges: [12, 3] },
-          },
-          speed: { rounds: 5, wait: [900, 2600], most: 99 },
-        });
-
-        /* ---- The maths: worked out, never typed twice ---- */
-        function total(v) {
-          return v.reduce(function (s, x) {
-            return s + x;
-          }, 0);
-        }
-        function mean(v) {
-          return total(v) / v.length;
-        }
-        function spread(v) {
-          return Math.max.apply(null, v) - Math.min.apply(null, v);
-        }
-        var P = DATA.practice;
-        var LV = DATA.level;
-        var SH = DATA.share;
-        var RG = DATA.range;
-        var ok = [
-          mean(LV.start) === LV.mean,
-          total(SH.v) === SH.total && mean(SH.v) === SH.mean,
-          spread(RG.hadeer) === RG.own && RG.other > RG.own,
-          P.totals.a[0] / P.totals.a[1] === P.totals.meanA &&
-            P.totals.b[0] / P.totals.b[1] === P.totals.meanB,
-          spread(P.hot.v) === P.hot.ans,
-          mean(P.same.a) === P.same.mean && mean(P.same.b) === P.same.mean,
-          spread(P.same.a) === P.same.ranges[0] && spread(P.same.b) === P.same.ranges[1],
-        ];
-        if (!Kit.check('Mean and range lab', ok)) return;
-
-        /* ---- State: every step keeps its own ---- */
-        var STEPS = ['level', 'share', 'range'];
-        var TOTAL = STEPS.length + 4;
-        var S = { tab: 'level', pi: 0, done: {}, kept: {}, cur: null };
-        var svg = $('scene');
-        var timer = null;
-        var GOLD = '#e8b33f';
-        var MINT = '#5fc79b';
-        var RED = '#b23434';
-        /* The reward: a tower of its own; one more gold coin for every finished task. */
-        var drawReward = Story.reward($('reward'), function (done) {
-          var h = '<path d="M16 90 H84" stroke="#0f2542" stroke-width="3" stroke-linecap="round"/>';
-          for (var i = 0; i < done; i += 1)
-            h +=
-              '<rect x="26" y="' +
-              (78 - i * 10) +
-              '" width="48" height="10" rx="4" fill="#e8b33f" stroke="#0f2542" stroke-width="1.4"/>';
-          return h;
-        });
-        function showReward() {
-          var n = Object.keys(S.done).length;
-          drawReward(n, TOTAL);
-          $('found').textContent =
-            n === TOTAL ? 'All ' + TOTAL + ' done. What a tower!' : n + ' of ' + TOTAL + ' done';
-        }
-        function key() {
-          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
-        }
-        function markDone() {
-          var k = key();
-          if (S.tab === 'free' || S.done[k]) return;
-          S.done[k] = true;
-          Kit.progress(Object.keys(S.done).length, TOTAL);
-          showReward();
-          drawPick();
-        }
-
-        /* ---- Drawing: numbers and our own words only ---- */
-        function text(x, y, s, o) {
-          o = o || {};
-          return (
-            '<text x="' +
-            x +
-            '" y="' +
-            y +
-            '" text-anchor="' +
-            (o.anchor || 'middle') +
-            '" font-family="' +
-            (o.fam || 'Jost') +
-            '" font-size="' +
-            (o.size || 15) +
-            '" fill="' +
-            (o.fill || INK) +
-            '">' +
-            Kit.esc(s) +
-            '</text>'
-          );
-        }
-        function path(d, col, w, extra) {
-          return (
-            '<path d="' +
-            d +
-            '" fill="none" stroke="' +
-            col +
-            '" stroke-width="' +
-            w +
-            '" stroke-linecap="round" stroke-linejoin="round"' +
-            (extra || '') +
-            '/>'
-          );
-        }
-        function dot(x, y, r, col) {
-          return (
-            '<circle class="ring" cx="' +
-            x +
-            '" cy="' +
-            y +
-            '" r="' +
-            r +
-            '" fill="' +
-            col +
-            '" stroke="#0f2542" stroke-width="1.5"/>'
-          );
-        }
-        function paint(html) {
-          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
-        }
-        function nextStep(tab) {
-          var act = $('act');
-          act.textContent = '';
-          act.appendChild(
-            button('Next step', 'primary wide', function () {
-              open(tab);
-            }),
-          );
-        }
-
-        function chips(label, list, fn) {
-          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
-          list.forEach(function (o) {
-            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
-          });
-          return box;
-        }
-
-        /* ---- Towers: every coin is one point ---- */
-        /** A tower of n coins, its bottom middle at x, y; the coin from `mint` up is green. */
-        function tower(x, y, n, w, h, fill) {
-          var out = '';
-          for (var i = 0; i < n; i += 1)
-            out +=
-              '<rect x="' +
-              (x - w / 2) +
-              '" y="' +
-              (y - (i + 1) * h) +
-              '" width="' +
-              w +
-              '" height="' +
-              h +
-              '" rx="' +
-              h * 0.4 +
-              '" fill="' +
-              (fill || GOLD) +
-              '" stroke="#0f2542" stroke-width="1.5"/>';
-          return out;
-        }
-        function title(s, col) {
-          return text(180, 28, s, { size: 18, fill: col || '#51607a' });
-        }
-        function ground(y) {
-          return path('M14 ' + y + ' H346', INK, 2.5);
-        }
-
-        /* ================= Step 1: move coins until the towers are level ================= */
-        function drawLevel() {
-          var st = S.cur;
-          var h =
-            title(
-              st.hand
-                ? 'One coin in your hand. Tap a short tower.'
-                : st.finished
-                  ? 'Five towers, all 5'
-                  : 'Tap a tall tower to take a coin.',
-            ) + ground(256);
-          st.v.forEach(function (n, i) {
-            var x = 44 + i * 68;
-            var body =
-              tower(x, 256, n, 50, 23, st.finished ? MINT : GOLD) +
-              text(x, 282, n, { size: 21, fill: n === LV.mean ? '#0e7a5b' : INK });
-            h += st.finished
-              ? body
-              : '<g' +
-                Kit.piece('tower', i, 'Tower ' + (i + 1) + ', ' + n + ' coins') +
-                '><rect class="ring" x="' +
-                (x - 32) +
-                '" y="42" width="64" height="248" rx="10" fill="' +
-                (st.hand ? '#fbf4e6' : '#f5f7fa') +
-                '" stroke="#c9a35b" stroke-dasharray="4 5"/>' +
-                body +
-                '</g>';
-          });
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.finished ? { cls: 'rel-ok', t: 'The mean is 5' } : 'Make all five the same',
-          );
-          $('hintline').textContent = st.finished ? '' : 'One coin is one point.';
-        }
-        function touchTower(i) {
-          var st = S.cur;
-          if (st.finished) return undefined;
-          if (!st.hand) {
-            if (st.v[i] <= LV.mean) {
-              return feedback(
-                st.v[i] === LV.mean
-                  ? 'This one looks good already.'
-                  : 'This tower is short. Take from a tall one.',
-                'bad',
-              );
-            }
-            st.v[i] -= 1;
-            st.hand = true;
-            feedback('Got one! Where does it go?', '');
-            return drawLevel();
-          }
-          if (st.v[i] >= LV.mean)
-            return feedback('This tower is high enough. Look for a short one.', 'bad');
-          st.v[i] += 1;
-          st.hand = false;
-          if (
-            st.v.every(function (n) {
-              return n === LV.mean;
-            })
-          ) {
-            st.finished = true;
-            markDone();
-            feedback('Level! No coin was lost, and every tower has 5. That is the mean.', 'good');
-            say(
-              'hadeer',
-              'happy',
-              'If every game was the same, I would score 5 points in each one.',
-            );
-            nextStep('share');
-          } else feedback('Nice. Keep going.', 'good');
-          return drawLevel();
-        }
-
-        /* ================= Step 2: add up, then divide ================= */
-        function drawShare() {
-          var st = S.cur;
-          var h = title('Eslam’s six games') + ground(236);
-          SH.v.forEach(function (n, i) {
-            var x = 40 + i * 56;
-            h += st.finished ? tower(x, 236, SH.mean, 42, 17, MINT) : tower(x, 236, n, 42, 17);
-            h += text(x, 260, st.finished ? SH.mean : n, {
-              size: 21,
-              fill: st.finished ? '#0e7a5b' : n ? INK : RED,
-            });
-          });
-          paint(
-            h +
-              text(180, 290, st.finished ? '36 ÷ 6 = 6' : st.q ? '36 points in all' : '', {
-                size: 19,
-                fill: '#8a6a24',
-              }),
-          );
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: 'Mean: 6 points a game' }
-              : st.q
-                ? '36 ÷ how many games?'
-                : 'How many points in all?',
-          );
-          $('hintline').textContent = '';
-        }
-        function shareAct() {
-          var st = S.cur;
-          if (st.finished) return nextStep('range');
-          $('act').textContent = '';
-          $('act').appendChild(
-            Story.pad({
-              before: st.q ? '36 ÷' : 'Total:',
-              after: st.q ? '' : 'points',
-              label: st.q ? 'Divide by' : 'The total number of points',
-              go: 'Check',
-              enter: function (n) {
-                if (!st.q) {
-                  if (n !== SH.total)
-                    return feedback('Add all six numbers: 4 + 9 + 0 + 6 + 11 + 6.', 'bad');
-                  st.q = 1;
-                  feedback('Yes, 36 points. Now share them between his games.', 'good');
-                  say('eslam', 'think', 'In one game I had zero. Does that game count?');
-                } else {
-                  if (n !== SH.v.length)
-                    return feedback(
-                      n === 5
-                        ? 'He played the game with 0 points too. It counts!'
-                        : 'Count the games, with the zero.',
-                      'bad',
-                    );
-                  st.finished = true;
-                  markDone();
-                  feedback('Yes. 36 ÷ 6 = 6. The zero is a game too.', 'good');
-                  say('aya', 'happy', 'Add up, then divide by how many. No need to move coins!');
-                }
-                drawShare();
-                return shareAct();
-              },
-            }),
-          );
-          return undefined;
-        }
-
-        /* ================= Step 3: the range ================= */
-        function drawRange() {
-          var st = S.cur;
-          var h = title('Hadeer’s five games') + ground(246);
-          RG.hadeer.forEach(function (n, i) {
-            var x = 44 + i * 68;
-            var hot = (i === 1 && st.q > 0) || (i === 4 && st.q > 1);
-            var body =
-              tower(x, 246, n, 50, 20, hot ? '#f08d7e' : GOLD) +
-              text(x, 272, n, { size: 21, fill: hot ? RED : INK });
-            h +=
-              st.q > 1
-                ? body
-                : '<g' +
-                  Kit.piece('tower', i, 'Game ' + (i + 1) + ', ' + n + ' points') +
-                  '><rect class="ring" x="' +
-                  (x - 32) +
-                  '" y="40" width="64" height="240" rx="10" fill="#f5f7fa" stroke="#c9a35b" stroke-dasharray="4 5"/>' +
-                  body +
-                  '</g>';
-          });
-          if (st.q > 1)
-            h +=
-              path('M86 66 H346 M290 146 H346', RED, 2, ' stroke-dasharray="7 6"') +
-              path('M338 70 V142', RED, 4);
-          paint(h + text(180, 296, st.q > 2 ? '9 − 5 = 4' : '', { size: 19, fill: '#8a6a24' }));
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: 'Range 4: more consistent' }
-              : ['Tap the highest tower', 'Now tap the lowest', '9 − 5 = ?', 'Eslam’s range is 11'][
-                  st.q
-                ],
-          );
-          $('hintline').textContent = '';
-        }
-        function pickGame(i) {
-          var st = S.cur;
-          var want = st.q ? 4 : 1;
-          if (st.q > 1) return undefined;
-          if (i !== want)
-            return feedback(
-              st.q
-                ? 'There is a lower one than ' + RG.hadeer[i] + '.'
-                : 'There is a higher one than ' + RG.hadeer[i] + '.',
-              'bad',
-            );
-          st.q += 1;
-          feedback(
-            st.q === 1 ? 'Yes, 9 is the highest.' : 'Yes, 5 is the lowest. Take it away.',
-            'good',
-          );
-          drawRange();
-          return rangeAct();
-        }
-        function rangeAct() {
-          var st = S.cur;
-          if (st.finished) return nextStep('practice');
-          $('act').textContent = '';
-          if (st.q === 2)
-            $('act').appendChild(
-              Story.pad({
-                before: 'Range:',
-                after: 'points',
-                label: 'The range',
-                go: 'Check',
-                enter: function (n) {
-                  if (n !== RG.own)
-                    return feedback(
-                      n === 14 ? 'Take away, do not add.' : 'Highest take away lowest: 9 − 5.',
-                      'bad',
-                    );
-                  st.q = 3;
-                  feedback('Yes, the range is 4.', 'good');
-                  say('eslam', 'happy', 'My range is 11. Bigger is better, right?');
-                  drawRange();
-                  return rangeAct();
-                },
-              }),
-            );
-          else if (st.q === 3)
-            $('act').appendChild(
-              chips(
-                'Who is more consistent?',
+          title: 'Level it, then compare',
+          intro: 'The mean shares equally. The range shows how spread out the values are.',
+          level: [
+            {
+              title: 'Goals in 4 games',
+              y: 'Goals',
+              names: ['Game 1', 'Game 2', 'Game 3', 'Game 4'],
+              v: [7, 2, 4, 3],
+              max: 8,
+            },
+            {
+              title: 'Goals in 5 games',
+              y: 'Goals',
+              names: ['G 1', 'G 2', 'G 3', 'G 4', 'G 5'],
+              v: [6, 0, 4, 3, 2],
+              max: 8,
+              end: 'The game with 0 goals counts too.',
+            },
+          ],
+          end: 'You can compare two groups fairly.',
+          how: [
+            'For every question',
+            'Mean: total ÷ how many. A 0 counts too.',
+            'Range: largest − smallest.',
+            'Smaller range: more consistent. Larger range: more varied.',
+          ],
+          words: [
+            ['Mean', 'Share the total equally'],
+            ['Range', 'Largest value − smallest value'],
+            ['On average', 'Compare the means, not the totals'],
+            ['Consistent', 'Small range: the values are close together'],
+            ['Varied', 'Large range: the values are spread out'],
+          ],
+          compare: [
+            {
+              q: 'Find the mean of each team.',
+              eq: 'A: 5, 6, 3, 2, 4\nB: 1, 0, 2, 7, 0, 8',
+              parts: ['A: ', 4, ', B: ', 3],
+              why: [
+                [[20, 18], 'Those are the totals. Divide by the number of games.'],
+                [[4, 4.5], 'B played 6 games. The games with 0 count too.'],
+                [[4, 3.6], 'B played 6 games, not 5.'],
+              ],
+              no: 'Add each team, then divide by its number of games.',
+              hint: 'A: 20 goals in 5 games. B: 18 goals in 6 games.',
+              ok: '20 ÷ 5 = 4 and 18 ÷ 6 = 3. A scores more on average.',
+            },
+            {
+              q: 'Find the range of each team.',
+              eq: 'A: 5, 6, 3, 2, 4\nB: 1, 0, 2, 7, 0, 8',
+              parts: ['A: ', 4, ', B: ', 8],
+              why: [
+                [[1, 7], 'Use the largest and the smallest, not the first and the last.'],
+                [[4, 7], 'The smallest value of B is 0.'],
+                [[6, 8], '6 is the largest value of A. Take away the smallest.'],
+              ],
+              no: 'Largest − smallest.',
+              hint: 'A goes from 2 to 6. B goes from 0 to 8.',
+              ok: '6 − 2 = 4 and 8 − 0 = 8.',
+            },
+            {
+              q: 'The range of A is 4 and the range of B is 8. Whose scores are more varied?',
+              options: ['A', 'B', 'The same'],
+              a: 1,
+              why: [
+                'A small range means that the scores are close together.',
+                '',
+                'The ranges are different.',
+              ],
+              hint: 'Varied means spread out.',
+              ok: 'B has the larger range, so its scores change more.',
+            },
+          ],
+          practice: [
+            {
+              q: '10 girls have 240 points in total and 14 boys have 322. Find the means.',
+              parts: ['Girls: ', 24, ', boys: ', 23],
+              why: [
+                [[23, 24], 'You have them the wrong way round.'],
+                [[240, 322], 'Those are the totals. The groups have different sizes.'],
+              ],
+              no: '240 ÷ 10, and 322 ÷ 14.',
+              hint: '14 × 23 = 322.',
+              ok: 'The boys have the bigger total, but the girls did better on average.',
+            },
+            {
+              q: 'Which class has the most varied ages?',
+              pic: [
+                'table',
                 [
-                  ['hadeer', 'Hadeer, range 4'],
-                  ['eslam', 'Eslam, range 11'],
+                  ['Class', 'People', 'Mean age', 'Range', 'Oldest'],
+                  ['French', 18, 34, 22, 45],
+                  ['German', 25, 38, 31, 63],
+                  ['Arabic', 30, 27, 44, 62],
                 ],
-                function (v) {
-                  if (v !== 'hadeer')
-                    return feedback(
-                      'A large range means very different games. That is varied.',
-                      'bad',
-                    );
-                  st.finished = true;
-                  markDone();
-                  feedback('Yes. A small range: her games are close together.', 'good');
-                  say('eslam', 'calm', 'OK. I am the surprise player.');
-                  drawRange();
-                  return nextStep('practice');
+                'Ages in three classes',
+                ['3.3'],
+              ],
+              options: ['French', 'German', 'Arabic'],
+              a: 2,
+              why: [
+                'It has the smallest range.',
+                'It has the oldest person. Look at the range.',
+                '',
+              ],
+              hint: 'Varied: look at the range.',
+              ok: 'The range of Arabic is 44 years, the largest.',
+            },
+            {
+              q: 'How old is the youngest person in French, and in Arabic?',
+              pic: [
+                'table',
+                [
+                  ['Class', 'People', 'Mean age', 'Range', 'Oldest'],
+                  ['French', 18, 34, 22, 45],
+                  ['German', 25, 38, 31, 63],
+                  ['Arabic', 30, 27, 44, 62],
+                ],
+                'Ages in three classes',
+                ['1.3', '1.4', '3.3', '3.4'],
+              ],
+              parts: ['French: ', 23, ', Arabic: ', 18],
+              why: [
+                [[67, 106], 'You added. The youngest is the oldest − the range.'],
+                [[22, 44], 'Those are the ranges.'],
+              ],
+              no: 'Range = oldest − youngest.',
+              hint: 'French: 45 − ? = 22.',
+              ok: '45 − 22 = 23 and 62 − 44 = 18.',
+            },
+            {
+              q: 'Golf: the lower score is better. Find the means.',
+              eq: 'Ali: 70, 66, 72, 68\nSara: 69, 71, 70, 70',
+              parts: ['Ali: ', 69, ', Sara: ', 70],
+              why: [
+                [[276, 280], 'Those are the totals. Divide by 4.'],
+                [[70, 69], 'You have them the wrong way round.'],
+              ],
+              no: 'Add the four scores, then divide by 4.',
+              hint: 'The totals are 276 and 280.',
+              ok: '276 ÷ 4 = 69 and 280 ÷ 4 = 70.',
+            },
+            {
+              q: 'In golf, the lower score is better. Ali has mean 69 and range 6. Sara has mean 70 and range 2. What is true?',
+              options: [
+                'Ali is better on average, Sara is more consistent',
+                'Sara is better on average and more consistent',
+                'Ali is better on average and more consistent',
+              ],
+              a: 0,
+              why: [
+                '',
+                '70 is higher than 69. In golf that is worse.',
+                'His range is larger, so he is less consistent.',
+              ],
+              hint: 'Mean for “better”, range for “consistent”.',
+              ok: '69 is lower than 70, and a range of 2 is smaller than 6.',
+            },
+            {
+              q: 'Temperatures in °C. Find the mean and the range.',
+              eq: '−3, 1, −4, 2, −6',
+              neg: true,
+              parts: ['Mean: ', -2, ', range: ', 8],
+              why: [
+                [[-2, 4], '2 − (−6) is 2 + 6.'],
+                [[2, 8], 'The total is −10, so the mean is negative.'],
+                [[-10, 8], 'That is the total. Divide by 5.'],
+                [[-2, -8], 'A range is never negative.'],
+              ],
+              no: 'Add them all, then divide by 5. Range: 2 − (−6).',
+              hint: '−3 + 1 − 4 + 2 − 6 = −10.',
+              ok: '−10 ÷ 5 = −2, and 2 − (−6) = 8.',
+            },
+            {
+              q: 'The mean of five numbers is 8. Four of them are 6, 9, 7 and 10. What is the fifth?',
+              parts: [8],
+              why: [
+                [[32], 'That is the total of the four.'],
+                [[40], 'That is the total of all five. Take away the four.'],
+              ],
+              hint: 'The total of all five must be 5 × 8.',
+              ok: '40 − 32 = 8.',
+            },
+            {
+              q: 'Two groups have the same mean. What do you know?',
+              options: [
+                'They have the same values',
+                'They have the same range',
+                'They are the same on average',
+              ],
+              a: 2,
+              why: [
+                '4, 4, 4 and 0, 4, 8 have the same mean.',
+                '4, 4, 4 and 0, 4, 8 have the same mean, but not the same range.',
+                '',
+              ],
+              hint: 'Compare 4, 4, 4 with 0, 4, 8.',
+              ok: 'The mean says nothing about how the values are spread.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Charts.pictures,
+            steps: [
+              Charts.levelStep(
+                {
+                  id: 'level',
+                  tab: 'Level',
+                  how: [
+                    'What to look for',
+                    'You only move goals. The total stays the same.',
+                    'When all the bars are level, that height is the mean.',
+                    'So mean = total ÷ how many.',
+                  ],
                 },
+                DATA.level,
               ),
-            );
-          return undefined;
-        }
-
-        /* ================= Practice ================= */
-        function card(x, name, lines) {
-          var h =
-            '<rect x="' +
-            x +
-            '" y="44" width="158" height="200" rx="16" fill="#f5f7fa" stroke="#dce2ea" stroke-width="2"/>' +
-            text(x + 79, 80, name, { size: 21 });
-          lines.forEach(function (l, i) {
-            h += text(x + 79, 124 + i * 40, l[0], { size: l[1] || 20, fill: l[2] || INK });
-          });
-          return h;
-        }
-        var CHALLENGE = [
-          {
-            goal: 'Who scores more points in a game, on average?',
-            hello: ['eslam', 'happy', '48 points against 40. Easy, right?'],
-            draw: function (st) {
-              return (
-                card(14, 'Player A', [
-                  ['48 points', 24],
-                  ['8 games', 20],
-                  st.finished ? ['48 ÷ 8 = 6', 20, '#0e7a5b'] : [''],
-                ]) +
-                card(188, 'Player B', [
-                  ['40 points', 24],
-                  ['5 games', 20],
-                  st.finished ? ['40 ÷ 5 = 8', 20, '#0e7a5b'] : [''],
-                ])
-              );
-            },
-            chips: [
-              ['a', 'Player A'],
-              ['b', 'Player B'],
-              ['same', 'The same'],
-            ],
-            ans: 'b',
-            wrong: function (v) {
-              return v === 'a'
-                ? 'A has the bigger total, but A played more games. Divide!'
-                : '48 ÷ 8, and 40 ÷ 5. Are they the same?';
-            },
-            right: 'Yes. 40 ÷ 5 = 8 a game, and 48 ÷ 8 is only 6.',
-            hint: 'Divide each total by its own number of games.',
-          },
-          {
-            goal: 'Find the range of the temperatures.',
-            hello: ['hadeer', 'happy', 'Four hot days: 31, 27, 40 and 29 degrees.'],
-            draw: function (st) {
-              return (
-                title('Temperature in °C') +
-                ground(246) +
-                P.hot.v
-                  .map(function (n, i) {
-                    var x = 60 + i * 80;
-                    var hot = st.finished && (n === 40 || n === 27);
-                    return (
-                      '<rect x="' +
-                      (x - 24) +
-                      '" y="' +
-                      (246 - n * 4.6) +
-                      '" width="48" height="' +
-                      n * 4.6 +
-                      '" rx="6" fill="' +
-                      (hot ? '#f08d7e' : GOLD) +
-                      '" stroke="#0f2542" stroke-width="1.5"/>' +
-                      text(x, 272, n, { size: 21, fill: hot ? RED : INK })
-                    );
-                  })
-                  .join('')
-              );
-            },
-            pad: { before: 'Range:', after: '°C', label: 'The range', ans: P.hot.ans },
-            wrong: function (n) {
-              return n === 2
-                ? 'That is the first take away the last. Use the largest and the smallest.'
-                : 'Which day is the hottest? Which one is the coolest?';
-            },
-            right: '40 − 27 = 13',
-            hint: 'Largest take away smallest.',
-          },
-          {
-            goal: 'You must not be late. Which bus do you take?',
-            hello: [
-              'aya',
-              'think',
-              'Both buses are 5 minutes late on average. Does it matter which one I take?',
-            ],
-            draw: function () {
-              return (
-                card(14, 'Bus A', [
-                  ['4, 6, 5, 5', 22],
-                  ['mean 5', 20],
-                  ['range 2', 20, RED],
-                ]) +
-                card(188, 'Bus B', [
-                  ['0, 9, 2, 9', 22],
-                  ['mean 5', 20],
-                  ['range 9', 20, RED],
-                ]) +
-                text(180, 276, 'minutes late', { size: 17, fill: '#51607a' })
-              );
-            },
-            chips: [
-              ['a', 'Bus A'],
-              ['b', 'Bus B'],
-              ['same', 'It does not matter'],
-            ],
-            ans: 'a',
-            wrong: function (v) {
-              return v === 'b'
-                ? 'Bus B can be 9 minutes late. You never know!'
-                : 'The means are the same. Now look at the ranges.';
-            },
-            right: 'Yes. The smaller range: bus A is more consistent.',
-            hint: 'Same mean? Then compare the ranges.',
-          },
-          {
-            goal: 'Who scores more on average?',
-            hello: [
-              'hadeer',
-              'think',
-              'Careful, two words and two jobs. Who scores more on average?',
-            ],
-            draw: function () {
-              return (
-                card(14, 'Omar', [
-                  ['mean 20', 24],
-                  ['range 12', 24],
-                ]) +
-                card(188, 'Talia', [
-                  ['mean 16', 24],
-                  ['range 3', 24],
-                ])
-              );
-            },
-            chips: [
-              ['mean', 'Omar: the higher mean'],
-              ['small', 'Talia: the smaller range'],
-              ['large', 'Omar: the larger range'],
-            ],
-            ans: 'mean',
-            wrong: function (v) {
-              return v === 'small'
-                ? 'That tells you Talia is more consistent. Who scores more?'
-                : 'Omar, yes. But the range is not the reason.';
-            },
-            right: 'Yes. "On average" is the job of the mean.',
-            hint: 'The mean: how much. The range: how different.',
-          },
-        ];
-        function drawPractice() {
-          paint(CHALLENGE[S.pi].draw(S.cur));
-          $('eq').textContent = '';
-          $('hintline').textContent = '';
-          Kit.work(S.cur.lines, '');
-        }
-        function finishPractice() {
-          S.cur.finished = true;
-          markDone();
-          say(
-            ['eslam', 'hadeer', 'aya', 'hadeer'][S.pi],
-            'happy',
-            [
-              'So a big total can trick me. Next one?',
-              '13 degrees of difference. Next one?',
-              'Bus A, please! Next one?',
-              'You are ready. How fast are you?',
-            ][S.pi],
-          );
-          var act = $('act');
-          act.textContent = '';
-          act.appendChild(
-            S.pi < 3
-              ? button('Next challenge', 'primary wide', function () {
-                  S.pi += 1;
-                  load();
-                })
-              : button('Test your speed', 'primary wide', function () {
-                  open('free');
-                }),
-          );
-          drawPractice();
-        }
-        function practiceAct() {
-          var st = S.cur;
-          var c = CHALLENGE[S.pi];
-          $('act').textContent = '';
-          if (st.finished) return finishPractice();
-          function answer(v, ans, text) {
-            if (v !== ans) return feedback(c.wrong(v), 'bad');
-            feedback(text, 'good');
-            return finishPractice();
-          }
-          $('act').appendChild(
-            c.pad
-              ? Story.pad({
-                  before: c.pad.before,
-                  after: c.pad.after,
-                  label: c.pad.label,
-                  go: 'Check',
-                  enter: function (n) {
-                    if (n === c.pad.ans) st.lines = [{ row: c.right }];
-                    return answer(n, c.pad.ans, 'Yes: ' + c.right + '.');
-                  },
-                })
-              : chips(c.goal, c.chips, function (v) {
-                  return answer(v, c.ans, c.right);
-                }),
-          );
-          return undefined;
-        }
-
-        /* ================= Your turn: five reaction times, their mean and range ================= */
-        var G = DATA.speed;
-        function stopClock() {
-          clearTimeout(timer);
-          timer = null;
-        }
-        function drawFree() {
-          var st = S.cur;
-          var col = st.state === 'go' ? '#2fa36f' : st.state === 'wait' ? '#d2584a' : '#dce2ea';
-          var h =
-            '<g' +
-            Kit.piece('light', 'l', st.state === 'go' ? 'Green: tap now' : 'The light') +
-            '><rect x="14" y="14" width="332" height="112" rx="18" fill="' +
-            col +
-            '" stroke="#0f2542" stroke-width="2"/>' +
-            text(
-              180,
-              82,
-              st.state === 'go'
-                ? 'Tap!'
-                : st.state === 'wait'
-                  ? 'Wait for green …'
-                  : st.over
-                    ? 'Five times, done'
-                    : 'Press start',
-              { size: 28, fill: st.state === 'idle' ? INK : '#ffffff' },
-            ) +
-            '</g>' +
-            ground(262);
-          st.v.forEach(function (n, i) {
-            var x = 44 + i * 68;
-            h +=
-              '<rect x="' +
-              (x - 24) +
-              '" y="' +
-              (262 - n * 1.1) +
-              '" width="48" height="' +
-              n * 1.1 +
-              '" rx="6" fill="' +
-              GOLD +
-              '" stroke="#0f2542" stroke-width="1.5"/>' +
-              text(x, 284, n, { size: 19 });
-          });
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.over
-              ? { cls: 'rel-ok', t: 'Mean ' + Math.round(mean(st.v)) + ', range ' + spread(st.v) }
-              : 'Time ' + (st.v.length + 1) + ' of ' + G.rounds,
-          );
-          $('hintline').textContent = 'In hundredths of a second: 100 is one second.';
-        }
-        function lightTap() {
-          var st = S.cur;
-          if (st.state === 'idle') return undefined;
-          if (st.state === 'wait') {
-            stopClock();
-            st.state = 'idle';
-            feedback('Too early! Wait until it is green.', 'bad');
-          } else {
-            stopClock();
-            var n = Math.max(1, Math.min(G.most, Math.round((Date.now() - st.t0) / 10)));
-            st.v.push(n);
-            st.state = 'idle';
-            feedback(n + ' hundredths of a second.', 'good');
-            if (st.v.length === G.rounds) {
-              st.over = true;
-              say(
-                'aya',
-                'happy',
-                spread(st.v) <= 10
-                  ? 'A small range! You are fast in the same way every time. Consistent!'
-                  : 'Your range is ' +
-                      spread(st.v) +
-                      ', so your times are varied. Can you make it smaller?',
-              );
-            }
-          }
-          drawFree();
-          return freeAct();
-        }
-        function startLight() {
-          var st = S.cur;
-          st.state = 'wait';
-          feedback('', '');
-          drawFree();
-          freeAct();
-          timer = setTimeout(
-            function () {
-              st.state = 'go';
-              st.t0 = Date.now();
-              drawFree();
-            },
-            G.wait[0] + Math.random() * (G.wait[1] - G.wait[0]),
-          );
-        }
-        function freeAct() {
-          var st = S.cur;
-          var act = $('act');
-          act.textContent = '';
-          if (st.over) act.appendChild(button('Play again', 'primary wide', again));
-          else if (st.state === 'idle')
-            act.appendChild(button(st.v.length ? 'Next try' : 'Start', 'primary wide', startLight));
-        }
-
-        /* ================= Steps ================= */
-        var GOALS = {
-          level: 'Move coins until all five towers are the same.',
-          share: 'Find the mean of six games the short way.',
-          range: 'Find the range, then say who is more consistent.',
-          free: 'Five tries. Is your mean low? Is your range small?',
-        };
-        var HELLO = {
-          level: ['hadeer', 'happy', 'My points in five games. What if every game was the same?'],
-          share: ['eslam', 'happy', 'My turn! One game was a disaster, but look at the 11.'],
-          range: ['aya', 'think', 'How different are Hadeer’s games? Let us measure.'],
-          free: ['eslam', 'happy', 'Red means wait. Green means tap! How fast are you?'],
-        };
-        var FRESH = {
-          level: function () {
-            return { v: LV.start.slice(), hand: false, finished: false };
-          },
-          share: function () {
-            return { q: 0, finished: false };
-          },
-          range: function () {
-            return { q: 0, finished: false };
-          },
-          practice: function () {
-            return { lines: [], finished: false };
-          },
-          free: function () {
-            return { v: [], state: 'idle', t0: 0, over: false };
-          },
-        };
-        function drawPick() {
-          var box = $('pick');
-          box.textContent = '';
-          CHALLENGE.forEach(function (c, i) {
-            var b = button(
-              String(i + 1),
-              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
-              function () {
-                S.pi = i;
-                load();
+              {
+                id: 'compare',
+                tab: 'Compare',
+                how: [
+                  'Compare two groups',
+                  'The mean tells who has more on average.',
+                  'The range tells who is more consistent.',
+                  'Use the means when the groups have different sizes.',
+                ],
+                rounds: DATA.compare,
               },
-              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
-            );
-            b.setAttribute('aria-pressed', String(i === S.pi));
-            box.appendChild(b);
-          });
-          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
-        }
-        function load() {
-          Story.stop();
-          stopClock();
-          if (!S.kept[key()]) S.kept[key()] = FRESH[S.tab]();
-          S.cur = S.kept[key()];
-          if (S.tab === 'free') S.cur.state = 'idle';
-          $('act').textContent = '';
-          feedback('', '');
-          Kit.work([], '');
-          var hello = S.tab === 'practice' ? CHALLENGE[S.pi].hello : HELLO[S.tab];
-          say(hello[0], hello[1], hello[2]);
-          $('goal').textContent = S.tab === 'practice' ? CHALLENGE[S.pi].goal : GOALS[S.tab];
-          showReward();
-          drawPick();
-          if (S.tab === 'level') {
-            drawLevel();
-            if (S.cur.finished) nextStep('share');
-          } else if (S.tab === 'share') {
-            drawShare();
-            shareAct();
-          } else if (S.tab === 'range') {
-            drawRange();
-            rangeAct();
-          } else if (S.tab === 'practice') {
-            drawPractice();
-            practiceAct();
-          } else {
-            drawFree();
-            freeAct();
-          }
-        }
-        function again() {
-          S.kept[key()] = null;
-          load();
-        }
-        $('hint').addEventListener('click', function () {
-          say(
-            'aya',
-            'think',
-            S.tab === 'practice'
-              ? CHALLENGE[S.pi].hint
-              : {
-                  level: 'The 7 and the 8 have too many. The 3 and the 2 need some.',
-                  share: S.cur.q
-                    ? 'There are six numbers. The zero is one of them.'
-                    : '4 + 9 = 13, and 0 more, and 6 more …',
-                  range: 'Highest take away lowest.',
-                  free: 'Look at the colour only, and relax your finger.',
-                }[S.tab],
-          );
-        });
-        $('again').addEventListener('click', again);
-
-        /* ---- Hands ---- */
-        Kit.pieces(svg, 'tower', {
-          tap: function (id) {
-            if (S.tab === 'level') touchTower(Number(id));
-            else pickGame(Number(id));
-          },
-          drop: function () {},
-        });
-        Kit.pieces(svg, 'light', { tap: lightTap, drop: lightTap });
-
-        var open = Kit.tabs(function (tab) {
-          S.tab = tab;
-          load();
-        });
-        Story.askReset($('reset'), function () {
-          S.done = {};
-          S.kept = {};
-          S.pi = 0;
-          open('level');
-        });
-        open('level');
+            ],
+          }),
+        );
       })();
     </script>
   </body>

@@ -158,3 +158,22 @@ test('a plain lab gets the plain part, and never together with a story', () => {
   const both = quiet.replace('<script>', '<!-- lab-kit: story aya --><script>');
   assert.throws(() => buildLab(both, '', '', undefined, plain), /not both/);
 });
+
+test('a plain lab may add the drawings of its chapter', () => {
+  const quiet = src.replace(
+    '<script>',
+    '<!-- lab-kit: plain --><!-- lab-kit: with charts --><script>',
+  );
+  const plain = {
+    css: '',
+    js: 'var Lab = {};',
+    extras: { charts: { css: '.d{}', js: 'var Charts = {};' } },
+  };
+  const out = buildLab(quiet, '', 'var Kit = {};', undefined, plain);
+  assert.match(out, /var Lab = \{\};\n\s*var Charts = \{\};/);
+  assert.match(out, /\.d\{\}/);
+  assert.throws(
+    () => buildLab(quiet, '', '', undefined, { css: '', js: '' }),
+    /no kit part charts/,
+  );
+});

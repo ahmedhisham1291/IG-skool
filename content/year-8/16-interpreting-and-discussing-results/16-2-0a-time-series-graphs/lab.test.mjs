@@ -1,57 +1,42 @@
-// The lab "Time series graphs: draw and read" (towers to a graph, the steepest piece, the trend).
-//   node --test content/year-8/16-interpreting-and-discussing-results/16-2-0a-time-series-graphs/lab.test.mjs
-// Fails when the lab breaks a lab rule or when any answer the lab accepts is wrong.
+// The lab "Time series graphs: draw and read": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import { checkLab, range } from '../../../../tooling/labs/plain-check.mjs';
 
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
-const steps = (l) => l.slice(1).map((v, i) => v - l[i]);
+const hand = {
+  'read 1': (q) => [q.pic[1].v[1]],
+  'practice 1': (q) => [q.pic[1].v[3]],
+  'practice 6': (q) => [(q.pic[1].v[2] + q.pic[1].v[3]) / 2],
+  'practice 7': [40 - 29, 40 * 0.8],
+  'practice 8': [(35 / 5) * 2, (35 / 5) * 3],
+  // The choices in words, read and decided one by one.
+  'read 2': '2025 and 2026',
+  'read 3': '2024 and 2025',
+  'read 4': 'The number grows',
+  'practice 2': 'February and March',
+  'practice 3': 'July and August',
+  'practice 4': 'It falls to July, then rises again',
+  'practice 5': '2020 to 2024',
+};
 
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-});
-
-test('step 1: five days, and every tower fits the axis', () => {
-  assert.equal(data.late.v.length, data.days.length);
-  assert.ok(Math.max(...data.late.v) <= data.late.max);
-});
-
-test('step 2: the biggest rise is Sunday to Monday, the biggest change is the fall at the end', () => {
-  const d = steps(data.song.v);
-  assert.deepEqual(d, [15, 10, 10, -30]);
-  assert.equal(d.indexOf(Math.max(...d)), data.song.rise);
-  assert.equal(d.indexOf(-30), data.song.most);
-  assert.ok(d.every((v, i) => i === data.song.most || Math.abs(v) < 30));
-});
-
-test('step 3: every trend goes one way over the whole time, with one step the other way', () => {
-  for (const t of data.trends) {
-    assert.equal(Math.sign(t.v[4] - t.v[0]), t.way, t.name);
-    assert.equal(steps(t.v).filter((d) => Math.sign(d) === -t.way).length, 1, t.name);
-    assert.ok(Math.max(...t.v) <= t.max);
-  }
-});
-
-test('practice: the axis fits, Tuesday is 35, and the heights do not give the order away', () => {
-  const { join, scale, read } = data.practice;
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  const steps = (v) => v.slice(1).map((x, i) => x - v[i]);
+  const bikes = steps(data.read[0].pic[1].v);
+  assert.equal(bikes.indexOf(Math.max(...bikes)), 4);
+  assert.equal(bikes.filter((s) => s === 0).length, 1);
+  assert.equal(bikes[3], 0);
+  const skates = steps(data.practice[0].pic[1].v);
+  assert.equal(skates.indexOf(Math.min(...skates)), 1);
+  const v = data.practice[0].pic[1].v;
   assert.deepEqual(
-    scale.opts.filter((m) => m >= Math.max(...scale.v) && m < 2 * Math.max(...scale.v)),
-    [scale.ans],
+    v.slice(1).flatMap((x, i) => (x === 3 * v[i] ? [i] : [])),
+    [6],
+    'only July to August is three times',
   );
-  assert.equal(data.days[read.day], 'Tue');
-  assert.equal(read.v[read.day], 35);
-  assert.notDeepEqual(
-    [...join].sort((p, q) => p - q),
-    join,
-  );
-});
-
-test('the lab reports progress over its seven tasks', () => {
-  assert.match(html, /var TOTAL = STEPS\.length \+ 4;/);
-  assert.match(html, /Kit\.progress\(Object\.keys\(S\.done\)\.length, TOTAL\)/);
+  const price = steps(data.practice[4].pic[1].v).map(Math.abs);
+  assert.equal(price.indexOf(Math.max(...price)), 4);
+  assert.deepEqual(data.want, data.table[1].slice(1));
+  assert.equal(range(data.want), 25);
 });

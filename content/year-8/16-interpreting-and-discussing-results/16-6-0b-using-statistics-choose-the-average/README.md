@@ -11,7 +11,6 @@ One-topic lesson L8-16.6b (docs/adr/0112): Find the mode, median and mean, also 
   (docs/adr/0116). Every number is worked out and checked in `video-rich/lib/data.js`; the page stops if
   one changes. All script, drawings and animation are our own work; fonts Jost and Inter (SIL Open Font
   License 1.1) from npm; the voice is one take in the owner's designed voice, recorded on his account.
-- Lab: "One list, three averages" (`lab.src.html`, built by `tooling/labs/kit.mjs`): three averages of a list,
-  a frequency table, the best average for three jobs, four challenges and the secret lists.
+- Lab: `lab.src.html`, a plain lab (docs/adr/0156), "Mode, median or mean?". Steps: Order, Table; then practice questions of every type in the workbook exercise, with the special cases. Our own numbers and words.
 
 All questions, solutions and texts are our own work, written from the topic and standard facts.
