@@ -1,57 +1,41 @@
-// The lab "The rope and the paint" (exact answers and working backwards).
-//   node --test content/year-8/107-shapes-and-measurements/7-1-0b-exact-answers-and-working-backwards/lab.test.mjs
-// Fails when the lab breaks a lab rule or when any answer the lab accepts is wrong.
+// The lab "Exact answers and working backwards": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import { checkLab } from '../../../../tooling/labs/plain-check.mjs';
 
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
+const dp = (v, n = 1) => Number(v.toFixed(n));
+const sf = (v, n = 3) => Number(v.toPrecision(n));
+const { PI, sqrt } = Math;
+const area = (r) => PI * r * r;
+const round = (r) => 2 * PI * r;
 
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-});
+const hand = {
+  'exact 1': (q) => [2 * q.pic[1].r, q.pic[1].r ** 2],
+  'exact 2': (q) => [2 * q.pic[1].r, q.pic[1].r ** 2],
+  'back 1': [dp(22 / PI), dp(22 / PI / 2)],
+  'back 2': [dp(60 / PI), dp(sqrt(60 / PI))],
+  'practice 1': [24, 12 ** 2],
+  'practice 2': [15 / 2],
+  'practice 3': [sqrt(169)],
+  'practice 4': [dp((9.4 / PI / 2) * 10, 0)],
+  'practice 5': [dp(2 * sqrt(52.4 / PI), 2)],
+  'practice 6': [dp(area(20.6 / PI / 2), 0)],
+  'practice 7': [round(4) / round(1), area(4) / area(1)],
+  // The choices in words, read and decided one by one.
+  'practice 8': 'They halved, but they need the square root',
+  'practice 9': '13.0 cm',
+};
 
-test('the lab reports progress over its seven tasks', () => {
-  assert.match(html, /var TOTAL = STEPS\.length \+ 4;/);
-  assert.match(html, /Kit\.progress\(Object\.keys\(S\.done\)\.length, TOTAL\)/);
-});
-
-const cut = (n) => Math.floor(n * 1000) / 1000;
-const near = (n) => Number(n.toFixed(1));
-
-test('step 1: 2.5 m is the longest rope for 20 m²', () => {
-  const { area, r, uses, over, digits } = data.rope;
-  assert.equal(cut(Math.sqrt(area / Math.PI)), digits);
-  assert.equal(near(digits), r);
-  assert.equal(near(Math.PI * r ** 2), uses);
-  assert.equal(near(Math.PI * (r + 0.1) ** 2), over);
-  assert.ok(uses < area && over > area);
-});
-
-test('step 2: every key shows the right digits', () => {
-  const [a, b, c] = data.keys;
-  assert.deepEqual(a.shows, [a.from / Math.PI, Math.sqrt(a.from / Math.PI)].map(cut));
-  assert.deepEqual(b.shows, [b.from / Math.PI, b.from / Math.PI / 2].map(cut));
-  const r = Math.sqrt(c.from / Math.PI);
-  assert.deepEqual(c.shows, [r * r, r, 2 * r, 2 * r * Math.PI].map(cut));
-});
-
-test('step 3 and practice', () => {
-  const { d, r, A, r2, C2, A2 } = data.exact;
-  assert.deepEqual([d / 2, (d / 2) ** 2, 2 * r2, r2 ** 2], [r, A, C2, A2]);
-  const { rug, pi, bed, more } = data.practice;
-  assert.equal(near(Math.sqrt(rug.A / Math.PI)), rug.r);
-  assert.equal(pi.r ** 2, pi.A);
-  assert.equal(near((bed.C / Math.PI / 2) ** 2 * Math.PI), bed.A);
-  assert.equal(near((bed.C / Math.PI) ** 2 * Math.PI), bed.wrong);
-  assert.equal(near(more.k * Math.PI), more.value);
-  assert.ok(more.value > more.area);
-});
-
-test('the wet paint: a wrong 7 in the browser test is never right', () => {
-  for (const r of data.wet.r) assert.ok(![r, 2 * r, r * r].includes(7));
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  assert.equal(dp(sqrt(75 / PI), 2), 4.89);
+  assert.equal(dp(75 / PI / 2), 11.9);
+  assert.equal(dp(area(11.9), 0), 445);
+  assert.equal(dp(40.8 / PI), 13);
+  const [c, a, big] = data.grow;
+  assert.equal(2 * c.want, 14);
+  assert.equal(a.want ** 2, 36);
+  assert.equal(big.want ** 2, 9 * big.r ** 2);
+  for (const t of data.grow) assert.ok(t.r < t.want && t.want <= t.max);
 });

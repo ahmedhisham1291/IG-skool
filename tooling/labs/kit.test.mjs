@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { portraits, share } from './cast.mjs';
 import { buildLab } from './kit.mjs';
 import { labProblems } from './labs.mjs';
+import { namelessBoxes } from './plain-check.mjs';
 
 const src =
   '<!doctype html><html lang="en"><head><title>t</title><!-- lab-kit: css --></head>' +
@@ -176,4 +177,24 @@ test('a plain lab may add the drawings of its chapter', () => {
     () => buildLab(quiet, '', '', undefined, { css: '', js: '' }),
     /no kit part charts/,
   );
+});
+
+test('boxes without names are found: their values pass in any order', () => {
+  const any = [
+    [8, ' cm, ', 10, ' cm, ', 6, ' cm'],
+    [9, ', ', 18, ', ', 27],
+    [2, ' + ', 23, ' = 25'],
+    ['*x* = ', 13, ' or ', -13],
+  ];
+  const fixed = [
+    ['Mean: ', 14, ', median: ', 9],
+    [3, ' : ', 7],
+    ['1, 3, ', 5, ', 9, ', 15, ', 45'],
+    [100, ' cm\n', 1000, ' mm'],
+    [25, '(', 4, ' − π)'],
+    ['2', { v: 4, up: 1 }, ' × 3', { v: 2, up: 1 }],
+    [7],
+  ];
+  for (const parts of any) assert.equal(namelessBoxes(parts), true, JSON.stringify(parts));
+  for (const parts of fixed) assert.equal(namelessBoxes(parts), false, JSON.stringify(parts));
 });

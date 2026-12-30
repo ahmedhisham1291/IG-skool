@@ -7,14 +7,6 @@ One-topic lesson L9-7.2b (docs/adr/0112): Write a shaded area in terms of π, fa
 - Pictures: 31 of the 37 questions carry a figure (docs/adr/0135). The other 6 are words and numbers: 3 factorise a number expression, 3 ask what the rule does when the radius grows.
 - Chapter exam: 4 bank questions of this lesson.
 - Video: `video-rich/` (rich 2D look; docs/adr/0116), voiced from one kept take.
-- Lab: `lab.src.html` (docs/adr/0113, docs/adr/0133), "Gold for every tile". One idea: do the work for some sizes, see the pattern, then use one rule.
-
-| Lab step | What the kid does |
-| --- | --- |
-| One tile | Finds the side, the square and the circle: 900 − 225π |
-| Outside | Takes the biggest number outside the bracket and divides both parts |
-| Pull | Pulls the tile bigger, watches the number outside, and finds r² |
-| Practice | A giant tile, a gate, a square that is too small, a bracket mistake |
-| Cat | Paints six tiles before the cat walks through the gold |
+- Lab: `lab.src.html`, a plain lab (docs/adr/0156), "Find the rule". Steps: Try, Factorise; then practice questions of every type in the workbook exercise, with the special cases. Our own numbers and words.
 
 All questions, solutions and texts are our own work, written from the topic and standard facts.

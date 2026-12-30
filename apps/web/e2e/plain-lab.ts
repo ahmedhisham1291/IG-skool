@@ -90,6 +90,7 @@ const shown = (text: string) =>
     .replace(/\[\[([^[\]/]*)\/([^[\]]*)\]\]/g, '$1$2')
     .replace(/\*([a-z])\*/g, '$1')
     .replace(/(\d) (?=(?:mm|cm|m|km)(?![a-z]))/g, '$1\u00a0')
+    .replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')
     .replace(/(\d) : (?=[\da-z])/g, '$1\u00a0:\u00a0');
 
 /** Types values into the gaps and presses Check. */
@@ -98,7 +99,9 @@ async function fill(lab: PlainLab, values: number[]) {
   for (const [i, v] of values.entries()) {
     if (values.length > 1) await slots.nth(i).tap();
     while ((await slots.nth(i).textContent()) !== '?') await lab.tap('Delete');
-    for (const c of String(v)) {
+    // 0.000001 is typed in full, not as 1e-6.
+    const typed = String(v).includes('e') ? v.toFixed(20).replace(/0+$/, '') : String(v);
+    for (const c of typed) {
       await lab.tap({ '.': 'Decimal point', '-': 'Minus' }[c] ?? c);
     }
   }

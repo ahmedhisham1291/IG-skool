@@ -418,123 +418,57 @@
         }
       }
 
-      /* The story part of the lab kit (docs/adr/0133): the goal with its reward, bigger faces, the number
-         pad. Added after kit.css for a lab with a story marker. */
-      .quest {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin: 0 0 12px;
-        padding: 0 0 12px;
-        border-bottom: 1px solid var(--line);
+      /* The plain part of the lab kit (docs/adr/0156): one task, one drawing, live numbers, practice.
+         Added after kit.css for a lab with the marker "lab-kit: plain". */
+      .intro {
+        margin-bottom: 12px;
       }
-      .quest svg {
-        flex: 0 0 72px;
-        width: 72px;
-        height: 72px;
+      .task {
+        margin: 0 0 8px;
       }
-      .quest p {
-        margin: 0;
-      }
-      .quest .goal {
-        font-family: var(--font);
-        font-size: 18px;
-        line-height: 24px;
-      }
-      .quest .count {
-        font-size: 14px;
-        line-height: 20px;
-      }
-      .arc {
-        transition: stroke-dashoffset 600ms ease-out;
-      }
-      .dot {
-        transition: transform 600ms ease-out;
-        transform-box: view-box;
-      }
-      .say svg {
-        flex-basis: 56px;
-        width: 56px;
-        height: 56px;
-        border-radius: 50%;
-        background: #e9eef4;
-      }
-      .say .bubble {
-        min-height: 62px;
-      }
-      .quest ~ .chips {
-        display: grid;
-        grid-auto-flow: column;
-        grid-auto-columns: minmax(44px, 1fr);
-        gap: 6px;
-      }
-      .quest ~ .chips .btn {
-        padding: 8px 0;
-        font-size: 14px;
-        text-align: center;
-      }
-      /* A finished choice keeps its size: the tick sits in the corner. */
-      .quest ~ .chips .btn.done {
-        position: relative;
-        background: var(--success-soft);
-      }
-      .quest ~ .chips .btn.done::after {
-        content: '✓' / '';
-        position: absolute;
-        top: 0;
-        right: 6px;
+      .task .n {
+        display: block;
         font-size: 13px;
         line-height: 18px;
-        color: var(--success);
+        color: var(--brass-deep);
       }
-      .work {
-        font-size: 18px;
-        line-height: 28px;
-      }
-      .pad {
-        display: grid;
-        gap: 8px;
-      }
-      .pad .screen {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 4px 6px;
-        margin: 0;
+      .task .q {
+        display: block;
         font-family: var(--font);
-        font-size: 18px;
-        line-height: 28px;
+        font-size: 19px;
+        line-height: 27px;
+        font-weight: 500;
       }
-      .pad .screen output {
-        min-width: 64px;
-        padding: 2px 6px;
-        border-bottom: 2px solid var(--brass);
-        font-size: 26px;
-        line-height: 32px;
+      sup {
+        font-size: 0.66em;
+        line-height: 0;
+        vertical-align: 0.55em;
+      }
+      .frac {
+        display: inline-block;
+        vertical-align: middle;
         text-align: center;
+        line-height: 1.15;
+        margin: 0 2px;
+        font-size: 0.86em;
       }
-      .pad .unit {
-        padding: 8px 10px;
+      .frac > span {
+        display: block;
+        padding: 0 3px;
       }
-      .pad .keys {
-        display: grid;
-        grid-template-columns: repeat(6, minmax(44px, 1fr));
-        gap: 6px;
+      .frac > span + span {
+        border-top: 1.5px solid currentColor;
       }
-      .pad .keys .btn {
-        padding: 8px 0;
-        font-size: 20px;
-        text-align: center;
+      .eqline {
+        line-height: 38px;
       }
-      .moves {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
+      .eqline:empty {
+        display: none;
       }
-      .moves .btn {
-        text-align: center;
+      .scene {
+        max-width: 480px;
+        margin: 0 auto;
       }
-      /* Only the pieces take a finger: a grid line or a label drawn over one never stops it. */
       .scene * {
         pointer-events: none;
       }
@@ -542,93 +476,277 @@
       .scene .drag * {
         pointer-events: all;
       }
-    </style>
-    <style>
-      .scene .lifted {
+      .scene text {
+        font-family: var(--read);
+      }
+      .board {
+        display: grid;
+        gap: 6px;
+        width: 100%;
+        margin: 8px auto 0;
+        max-width: 480px;
+      }
+      .board:empty {
+        display: none;
+      }
+      .tile {
+        min-height: 44px;
+        min-width: 0;
+        padding: 6px 2px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+        font-family: var(--font);
+        font-size: 18px;
+        line-height: 24px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .tile > span {
+        max-width: 100%;
+      }
+      button.tile[aria-pressed='true'],
+      .tile.on {
+        background: #e8f1fa;
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .tile.gold {
+        background: #f7edd9;
+        border-color: var(--brass);
+      }
+      .tile.good {
+        background: var(--success-soft);
+        border-color: var(--success);
+        color: var(--success);
+      }
+      .tile.bad {
+        background: var(--danger-soft);
+        border-color: var(--danger);
+        color: var(--danger);
+      }
+      .tile.dim {
+        background: var(--paper);
+        color: #6b7890;
+      }
+      .tile.bare {
+        border-color: transparent;
+        background: transparent;
+      }
+      .tile.word {
+        font-family: var(--read);
+        font-size: 14px;
+        line-height: 19px;
+      }
+      .tile:disabled {
+        cursor: default;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .metrics.even {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .metrics:empty {
+        display: none;
+      }
+      .metric {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 8px 10px;
+        min-width: 0;
+      }
+      .metric .k,
+      .metric .f {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-family: var(--font);
+        font-size: 22px;
+        line-height: 30px;
+      }
+      .metric.blue .v {
+        color: var(--sky-deep);
+      }
+      .metric.gold .v {
+        color: var(--brass-deep);
+      }
+      .metric.ok {
+        background: var(--success-soft);
+        border-color: var(--success);
+      }
+      .pick {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+        gap: 6px;
+        margin: 0 0 12px;
+      }
+      .pick .btn {
+        padding: 8px 0;
+        text-align: center;
+        position: relative;
+        min-width: 0;
+      }
+      .pick .btn.done {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .pick .btn.done::after {
+        content: '✓' / '';
+        position: absolute;
+        top: 0;
+        right: 5px;
+        font-size: 12px;
+        line-height: 18px;
+      }
+      .act .btn {
+        text-align: center;
+      }
+      .act .btn.option {
+        text-align: left;
+        font-family: var(--read);
+        font-size: 16px;
+        line-height: 24px;
+      }
+      .act .btn.wrong {
+        background: var(--danger-soft);
+        border-color: var(--danger);
+        color: var(--danger);
+      }
+      .act .btn.right {
+        background: var(--success-soft);
+        border-color: var(--success);
+        color: var(--success);
         opacity: 1;
       }
+      .move {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .move output {
+        font-family: var(--font);
+        font-size: 18px;
+        min-width: 96px;
+        text-align: center;
+      }
+      .move .btn {
+        padding: 10px 6px;
+        white-space: nowrap;
+        text-align: center;
+      }
+      .screen {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 4px 5px;
+        font-family: var(--font);
+        font-size: 22px;
+        line-height: 32px;
+      }
+      /* A line break between two gaps. */
+      .screen .break {
+        flex-basis: 100%;
+        height: 0;
+      }
+      .slot {
+        min-width: 56px;
+        min-height: 44px;
+        padding: 4px 6px;
+        border: 1px solid var(--line);
+        border-bottom: 2px solid var(--brass);
+        border-radius: 10px 10px 4px 4px;
+        background: var(--surface);
+        font-family: var(--font);
+        font-size: 23px;
+        line-height: 32px;
+        text-align: center;
+      }
+      .slot.up {
+        min-width: 44px;
+        font-size: 17px;
+        margin: 0 2px 18px -3px;
+      }
+      .slot[aria-pressed='true'] {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .keys {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(44px, 1fr));
+        gap: 6px;
+      }
+      .keys .btn {
+        padding: 8px 0;
+        font-size: 20px;
+        text-align: center;
+      }
+      .actions .btn {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+      .how {
+        margin: 0;
+        padding-left: 22px;
+      }
+      .how li {
+        padding: 3px 0;
+      }
+
+      .data {
+        width: 100%;
+        max-width: 480px;
+        margin: 8px auto 0;
+        border-collapse: collapse;
+        font-size: 14px;
+        line-height: 20px;
+        text-align: center;
+      }
+      .data caption {
+        font-family: var(--font);
+        font-size: 15px;
+        padding-bottom: 4px;
+      }
+      .data th,
+      .data td {
+        border: 1px solid var(--line);
+        padding: 5px 3px;
+        font-weight: 400;
+      }
+      .data th,
+      .data td {
+        overflow-wrap: normal;
+      }
+      .data th {
+        font-size: 13px;
+        background: var(--paper);
+        color: var(--muted);
+      }
+      .data td.on {
+        background: #f7edd9;
+      }
+
+      /* Styles of the units part of the plain lab kit (kit/units.js): none of its own so far. */
     </style>
   </head>
   <body>
     <header>
       <div class="bar">
-        <div class="brand">Converting units<small>Learner 9, Chapter 7</small></div>
-        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+        <div class="brand">Converting large and small units<small>Learner 9, Chapter 7</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
       </div>
     </header>
-    <main>
-      <h1>The hungry alien</h1>
-      <p class="intro">
-        Pull the point to change the units, choose multiply or divide, and serve six orders before
-        the alien flies away.
-      </p>
-
-      <div class="tabs" role="tablist" aria-label="Lab steps">
-        <button class="tab" role="tab" data-tab="large" aria-selected="true">
-          <span class="n">Step 1</span>Large</button
-        ><button class="tab" role="tab" data-tab="small" aria-selected="false">
-          <span class="n">Step 2</span>Small</button
-        ><button class="tab" role="tab" data-tab="sort" aria-selected="false">
-          <span class="n">Step 3</span>× or ÷</button
-        ><button class="tab" role="tab" data-tab="practice" aria-selected="false">
-          <span class="n">Try it</span>Practice</button
-        ><button class="tab" role="tab" data-tab="free" aria-selected="false">
-          <span class="n">Your turn</span>Alien
-        </button>
-      </div>
-
-      <div class="layout">
-        <section class="card stage" aria-label="Drawing">
-          <div class="say" id="say" aria-live="polite"></div>
-          <p class="eqline" id="eq" aria-live="polite"></p>
-          <svg
-            class="scene"
-            id="scene"
-            viewBox="0 0 360 300"
-            role="group"
-            aria-label="The unit machine"
-          ></svg>
-          <p class="hintline" id="hintline"></p>
-          <p class="feedback" id="feedback" aria-live="polite"></p>
-          <div class="act" id="act"></div>
-          <div class="actions">
-            <button type="button" class="btn" id="hint">Hint</button>
-            <button type="button" class="btn" id="again">Start this one again</button>
-          </div>
-        </section>
-
-        <section class="card" aria-label="Controls">
-          <div data-panel="large"><h2>Pull the point right</h2></div>
-          <div data-panel="small" hidden><h2>Pull the point left</h2></div>
-          <div data-panel="sort" hidden><h2>Choose the way</h2></div>
-          <div data-panel="practice" hidden>
-            <h2>Practice <span class="count" id="count"></span></h2>
-            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
-          </div>
-          <div data-panel="free" hidden><h2>Feed the alien</h2></div>
-          <div class="quest">
-            <svg id="reward" role="img"></svg>
-            <div>
-              <p class="goal" id="goal"></p>
-              <p class="count" id="found"></p>
-            </div>
-          </div>
-          <div class="work" id="work" aria-label="Working"></div>
-        </section>
-      </div>
-
-      <section class="card ref" aria-label="Words and rules">
-        <h2>Words and rules</h2>
-        <ul>
-          <li><b>First</b><span class="f">What is ONE unit equal to?</span></li>
-          <li><b>Large → smaller</b><span class="f">multiply, the number gets larger</span></li>
-          <li><b>Small → larger</b><span class="f">divide, the number gets smaller</span></li>
-          <li><b>Two steps</b><span class="f">kg → g → mg</span></li>
-          <li><b>A time</b><span class="f">the smallest is the fastest</span></li>
-        </ul>
-      </section>
-    </main>
-
+    <main id="lab"></main>
     <script>
       /* The lab kit: what every lesson lab shares (the shell, the characters, dragging, the working,
          the self-check and the progress report). Inserted by tooling/labs/kit.mjs; a lab uses `Kit`. */
@@ -1034,1197 +1152,1224 @@
         };
       })();
 
-      var LabCast = {
-        nadeen: {
-          name: 'Nadeen',
-          box: '-60 -276 120 120',
-          start:
-            '<g transform="scale(1,1)"><path d="M -12.2 -103.3 L -15.4 -57.1 L -15.4 -8.5" fill="none" stroke="#0A1A30" stroke-width="22.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -12.2 -103.3 L -15.4 -57.1 L -15.4 -8.5" fill="none" stroke="#2b2b33" stroke-width="17.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-18.9" cy="-5.6" rx="13.6" ry="8" fill="#2b2b33" stroke="#0A1A30" stroke-width="3"/><path d="M -31.6 -2.2 h 25.4" stroke="#3F5BC4" stroke-width="3.5" stroke-linecap="round"/><path d="M 12.2 -103.3 L 15.4 -57.1 L 15.4 -8.5" fill="none" stroke="#0A1A30" stroke-width="22.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 12.2 -103.3 L 15.4 -57.1 L 15.4 -8.5" fill="none" stroke="#2b2b33" stroke-width="17.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="18.9" cy="-5.6" rx="13.6" ry="8" fill="#2b2b33" stroke="#0A1A30" stroke-width="3"/><path d="M 6.2 -2.2 h 25.4" stroke="#3F5BC4" stroke-width="3.5" stroke-linecap="round"/><g transform="rotate(0 0 -103.3)"><path d="M -28.7 -98.3 L 28.7 -98.3 L 45.7 -68.6 Q 0 -61.6 -45.7 -68.6 Z" fill="#8C99AB" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -13.9 -90.3 L -19.2 -70.6" fill="none" stroke="#6d7785" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 0 -90.3 L 0 -70.6" fill="none" stroke="#6d7785" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 13.9 -90.3 L 19.2 -70.6" fill="none" stroke="#6d7785" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(0 0 -180.2)"><circle cx="0" cy="-280.2" r="16" fill="#2A1C14" stroke="#0A1A30" stroke-width="3.5"/><path d="M -9.6 -281.8 Q 0 -293.7 8.8 -284.2 M -5.6 -274.6 Q 3.2 -281.8 8.8 -275.4" fill="none" stroke="#665c56" stroke-width="2.5" stroke-linecap="round"/><rect x="-12" y="-268.7" width="23.9" height="9" rx="4.5" fill="#3F5BC4" stroke="#0A1A30" stroke-width="2.5"/><\/g><rect x="-8.6" y="-189.2" width="17.2" height="20" fill="#c29471" stroke="#0A1A30" stroke-width="3"/><path d="M -25.5 -175.2 q 25.5 -26 50.9 0" fill="#364da7" stroke="#0A1A30" stroke-width="3"/><path d="M -35.3 -165.2 Q -35.3 -177.2 -21.3 -177.2 L 21.3 -177.2 Q 35.3 -177.2 35.3 -165.2 L 27.7 -95.3 L -27.7 -95.3 Z" fill="#3F5BC4" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -29.7 -97.3 L 29.7 -97.3 L 29.7 -81.3 L -29.7 -81.3 Z" fill="#8C99AB" stroke="#0A1A30" stroke-width="3"/><path d="M 0 -169.2 L 0 -99.3" fill="none" stroke="#263776" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M -16.6 -125.3 h 33.2 l 6 26 h -45.2 Z" fill="none" stroke="#2c4089" stroke-width="3"/><path d="M -8 -173.2 L -10 -151.2" fill="none" stroke="#F5F7FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 8 -173.2 L 10 -151.2" fill="none" stroke="#F5F7FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(0 0 -180.2)"><clipPath id="hd',
-          moods: {
-            calm: '0"><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z"/><\/clipPath><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z" fill="#D8A47E"/><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl1"><path d="M -11.9 -219.1 C -15.3 -235.8 -23.8 -237.1 -27.3 -223.4 C -24.2 -206.7 -15.3 -206.7 -11.9 -219.1 Z"/><\/clipPath>\n      <path d="M -11.9 -219.1 C -15.3 -235.8 -23.8 -237.1 -27.3 -223.4 C -24.2 -206.7 -15.3 -206.7 -11.9 -219.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl1)"><circle cx="-19.6" cy="-220.1" r="7" fill="#4A3020"/><circle cx="-19.6" cy="-220.1" r="3.5" fill="#120C0A"/>\n      <circle cx="-17.1" cy="-222.9" r="2" fill="#fff"/><\/g><path d="M -11.9 -219.1 C -15.3 -235.8 -23.8 -237.1 -27.3 -223.4 C -24.2 -206.7 -15.3 -206.7 -11.9 -219.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.3 -227.7 l -5 -5 M -28.8 -223.2 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.2 -238.8 Q -19.6 -243.8 -9 -238.8" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><clipPath id="cl2"><path d="M 11.9 -219.1 C 15.3 -235.8 23.8 -237.1 27.3 -223.4 C 24.2 -206.7 15.3 -206.7 11.9 -219.1 Z"/><\/clipPath>\n      <path d="M 11.9 -219.1 C 15.3 -235.8 23.8 -237.1 27.3 -223.4 C 24.2 -206.7 15.3 -206.7 11.9 -219.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl2)"><circle cx="19.6" cy="-220.1" r="7" fill="#4A3020"/><circle cx="19.6" cy="-220.1" r="3.5" fill="#120C0A"/>\n      <circle cx="22" cy="-222.9" r="2" fill="#fff"/><\/g><path d="M 11.9 -219.1 C 15.3 -235.8 23.8 -237.1 27.3 -223.4 C 24.2 -206.7 15.3 -206.7 11.9 -219.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.3 -227.7 l 5 -5 M 28.8 -223.2 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 9 -238.8 Q 19.6 -243.8 30.2 -238.8" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><path d="M 0 -213.3 Q 2 -207.8 0 -204.8 M -4.5 -205.8 Q 0 -202.8 4.5 -205.8" fill="none" stroke="#a0795d" stroke-width="3" stroke-linecap="round"/><ellipse cx="-28.2" cy="-205.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><ellipse cx="28.2" cy="-205.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><path d="M -5.6 -196.4 Q 0 -192.4 5.6 -196.4" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M -4.1 -191.2 Q 0 -188.7 4.1 -191.2" fill="none" stroke="#C0566A" stroke-width="3" stroke-linecap="round" opacity="0.7',
-            happy:
-              '3"><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z"/><\/clipPath><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z" fill="#D8A47E"/><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl4"><path d="M -11.9 -219.1 C -15.3 -235.8 -23.8 -237.1 -27.3 -223.4 C -24.2 -206.7 -15.3 -206.7 -11.9 -219.1 Z"/><\/clipPath>\n      <path d="M -11.9 -219.1 C -15.3 -235.8 -23.8 -237.1 -27.3 -223.4 C -24.2 -206.7 -15.3 -206.7 -11.9 -219.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl4)"><circle cx="-19.6" cy="-220.1" r="7" fill="#4A3020"/><circle cx="-19.6" cy="-220.1" r="3.5" fill="#120C0A"/>\n      <circle cx="-17.1" cy="-222.9" r="2" fill="#fff"/><\/g><path d="M -11.9 -219.1 C -15.3 -235.8 -23.8 -237.1 -27.3 -223.4 C -24.2 -206.7 -15.3 -206.7 -11.9 -219.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.3 -227.7 l -5 -5 M -28.8 -223.2 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.2 -237.8 Q -19.6 -242.8 -9 -237.8" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><clipPath id="cl5"><path d="M 11.9 -219.1 C 15.3 -235.8 23.8 -237.1 27.3 -223.4 C 24.2 -206.7 15.3 -206.7 11.9 -219.1 Z"/><\/clipPath>\n      <path d="M 11.9 -219.1 C 15.3 -235.8 23.8 -237.1 27.3 -223.4 C 24.2 -206.7 15.3 -206.7 11.9 -219.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl5)"><circle cx="19.6" cy="-220.1" r="7" fill="#4A3020"/><circle cx="19.6" cy="-220.1" r="3.5" fill="#120C0A"/>\n      <circle cx="22" cy="-222.9" r="2" fill="#fff"/><\/g><path d="M 11.9 -219.1 C 15.3 -235.8 23.8 -237.1 27.3 -223.4 C 24.2 -206.7 15.3 -206.7 11.9 -219.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.3 -227.7 l 5 -5 M 28.8 -223.2 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 9 -237.8 Q 19.6 -242.8 30.2 -237.8" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><path d="M 0 -213.3 Q 2 -207.8 0 -204.8 M -4.5 -205.8 Q 0 -202.8 4.5 -205.8" fill="none" stroke="#a0795d" stroke-width="3" stroke-linecap="round"/><ellipse cx="-28.2" cy="-205.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><ellipse cx="28.2" cy="-205.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><path d="M -10.3 -199.4 Q 0 -188.7 10.3 -199.4" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M -4.1 -191.2 Q 0 -188.7 4.1 -191.2" fill="none" stroke="#C0566A" stroke-width="3" stroke-linecap="round" opacity="0.7',
-            think:
-              '6"><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z"/><\/clipPath><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z" fill="#D8A47E"/><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl7"><path d="M -11.9 -219.1 C -15.3 -235.8 -23.8 -237.1 -27.3 -223.4 C -24.2 -206.7 -15.3 -206.7 -11.9 -219.1 Z"/><\/clipPath>\n      <path d="M -11.9 -219.1 C -15.3 -235.8 -23.8 -237.1 -27.3 -223.4 C -24.2 -206.7 -15.3 -206.7 -11.9 -219.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl7)"><circle cx="-17.5" cy="-223.2" r="7" fill="#4A3020"/><circle cx="-17.5" cy="-223.2" r="3.5" fill="#120C0A"/>\n      <circle cx="-15" cy="-226" r="2" fill="#fff"/><\/g><path d="M -11.9 -219.1 C -15.3 -235.8 -23.8 -237.1 -27.3 -223.4 C -24.2 -206.7 -15.3 -206.7 -11.9 -219.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.3 -227.7 l -5 -5 M -28.8 -223.2 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.2 -233.8 Q -19.6 -238.8 -9 -233.8" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><clipPath id="cl8"><path d="M 11.9 -219.1 C 15.3 -235.8 23.8 -237.1 27.3 -223.4 C 24.2 -206.7 15.3 -206.7 11.9 -219.1 Z"/><\/clipPath>\n      <path d="M 11.9 -219.1 C 15.3 -235.8 23.8 -237.1 27.3 -223.4 C 24.2 -206.7 15.3 -206.7 11.9 -219.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl8)"><circle cx="21.7" cy="-223.2" r="7" fill="#4A3020"/><circle cx="21.7" cy="-223.2" r="3.5" fill="#120C0A"/>\n      <circle cx="24.1" cy="-226" r="2" fill="#fff"/><\/g><path d="M 11.9 -219.1 C 15.3 -235.8 23.8 -237.1 27.3 -223.4 C 24.2 -206.7 15.3 -206.7 11.9 -219.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.3 -227.7 l 5 -5 M 28.8 -223.2 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 9 -242.7 Q 19.6 -248.8 30.1 -244.9" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><path d="M 0 -213.3 Q 2 -207.8 0 -204.8 M -4.5 -205.8 Q 0 -202.8 4.5 -205.8" fill="none" stroke="#a0795d" stroke-width="3" stroke-linecap="round"/><ellipse cx="-28.2" cy="-205.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><ellipse cx="28.2" cy="-205.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><path d="M -7.2 -194.4 Q 2.1 -191.4 8.2 -202.4" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round',
-            wow: '9"><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z"/><\/clipPath><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z" fill="#D8A47E"/><path d="M 38 -221 L 37.8 -215.5 L 37.3 -210.9 L 36.4 -206.6 L 35.2 -202.6 L 33.6 -198.9 L 31.6 -195.4 L 29.3 -192.3 L 26.7 -189.4 L 23.9 -186.8 L 21 -184.5 L 17.8 -182.5 L 14.6 -180.9 L 11.3 -179.6 L 7.9 -178.7 L 4.3 -178.2 L 0 -178 L -4.3 -178.2 L -7.9 -178.7 L -11.3 -179.6 L -14.6 -180.9 L -17.8 -182.5 L -21 -184.5 L -23.9 -186.8 L -26.7 -189.4 L -29.3 -192.3 L -31.6 -195.4 L -33.6 -198.9 L -35.2 -202.6 L -36.4 -206.6 L -37.3 -210.9 L -37.8 -215.5 L -38 -221 L -37.8 -225.2 L -37.3 -229.4 L -36.4 -233.5 L -35.1 -237.5 L -33.5 -241.3 L -31.6 -244.9 L -29.4 -248.3 L -26.9 -251.4 L -24.1 -254.2 L -21.1 -256.8 L -17.9 -258.9 L -14.5 -260.7 L -11 -262.1 L -7.4 -263.2 L -3.7 -263.8 L 0 -264 L 3.7 -263.8 L 7.4 -263.2 L 11 -262.1 L 14.5 -260.7 L 17.9 -258.9 L 21.1 -256.8 L 24.1 -254.2 L 26.9 -251.4 L 29.4 -248.3 L 31.6 -244.9 L 33.5 -241.3 L 35.1 -237.5 L 36.4 -233.5 L 37.3 -229.4 L 37.8 -225.2 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl10"><path d="M -11.9 -218.8 C -15.3 -239.2 -23.8 -240.8 -27.3 -224.1 C -24.2 -203.8 -15.3 -203.8 -11.9 -218.8 Z"/><\/clipPath>\n      <path d="M -11.9 -218.8 C -15.3 -239.2 -23.8 -240.8 -27.3 -224.1 C -24.2 -203.8 -15.3 -203.8 -11.9 -218.8 Z" fill="#fff"/>\n      <g clip-path="url(#cl10)"><circle cx="-19.6" cy="-220.1" r="6" fill="#4A3020"/><circle cx="-19.6" cy="-220.1" r="3" fill="#120C0A"/>\n      <circle cx="-17.5" cy="-222.5" r="1.7" fill="#fff"/><\/g><path d="M -11.9 -218.8 C -15.3 -239.2 -23.8 -240.8 -27.3 -224.1 C -24.2 -203.8 -15.3 -203.8 -11.9 -218.8 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.3 -229.4 l -5 -5 M -28.8 -224.9 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.2 -246.8 Q -19.6 -251.8 -9 -246.8" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><clipPath id="cl11"><path d="M 11.9 -218.8 C 15.3 -239.2 23.8 -240.8 27.3 -224.1 C 24.2 -203.8 15.3 -203.8 11.9 -218.8 Z"/><\/clipPath>\n      <path d="M 11.9 -218.8 C 15.3 -239.2 23.8 -240.8 27.3 -224.1 C 24.2 -203.8 15.3 -203.8 11.9 -218.8 Z" fill="#fff"/>\n      <g clip-path="url(#cl11)"><circle cx="19.6" cy="-220.1" r="6" fill="#4A3020"/><circle cx="19.6" cy="-220.1" r="3" fill="#120C0A"/>\n      <circle cx="21.7" cy="-222.5" r="1.7" fill="#fff"/><\/g><path d="M 11.9 -218.8 C 15.3 -239.2 23.8 -240.8 27.3 -224.1 C 24.2 -203.8 15.3 -203.8 11.9 -218.8 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.3 -229.4 l 5 -5 M 28.8 -224.9 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 9 -246.8 Q 19.6 -251.8 30.2 -246.8" fill="none" stroke="#2A1C14" stroke-width="5" stroke-linecap="round"/><path d="M 0 -213.3 Q 2 -207.8 0 -204.8 M -4.5 -205.8 Q 0 -202.8 4.5 -205.8" fill="none" stroke="#a0795d" stroke-width="3" stroke-linecap="round"/><ellipse cx="-28.2" cy="-205.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><ellipse cx="28.2" cy="-205.5" rx="3.6" ry="3" fill="#E07A7A" opacity="0.38"/><ellipse cx="0" cy="-194.4" rx="3.9" ry="4.1" fill="#5A1E2A" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round',
-          },
-          end: '"/><path d="M -42 -221 L -39 -239.9 L -36 -245.6 L -33 -249.5 L -30 -252.6 L -27 -255.1 L -24 -257.1 L -21 -258.8 L -18 -260.2 L -15 -261.4 L -12 -262.3 L -9 -263.1 L -6 -263.6 L -3 -263.9 L 0 -264 L 3 -263.9 L 6 -263.6 L 9 -263.1 L 12 -262.3 L 15 -261.4 L 18 -260.2 L 21 -258.8 L 24 -257.1 L 27 -255.1 L 30 -252.6 L 33 -249.5 L 36 -245.6 L 39 -239.9 L 42 -221 L 39 -221 L 36.2 -235.2 L 33.4 -238.9 L 30.6 -239.8 L 27.9 -240.3 L 25.1 -240.7 L 22.3 -241.1 L 19.5 -241.4 L 16.7 -241.7 L 13.9 -242 L 11.1 -242.1 L 8.4 -242.3 L 5.6 -242.4 L 2.8 -242.5 L 0 -242.5 L -2.8 -242.5 L -5.6 -242.4 L -8.4 -242.3 L -11.1 -242.1 L -13.9 -242 L -16.7 -241.7 L -19.5 -241.4 L -22.3 -241.1 L -25.1 -240.7 L -27.9 -240.3 L -30.6 -239.8 L -33.4 -238.9 L -36.2 -235.2 L -39 -221 Z" fill="#2A1C14" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -19 -244.8 Q 0 -257 12 -251.3" fill="none" stroke="#6a605b" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/><\/g><path d="M -28.5 -167.2 L -37.7 -123.8 L -41.9 -84" fill="none" stroke="#0A1A30" stroke-width="20.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M -28.5 -167.2 L -37.7 -123.8 L -41.9 -84" fill="none" stroke="#d8a47e" stroke-width="15.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M -28.5 -167.2 L -37.7 -123.8 L -41.4 -88" fill="none" stroke="#0A1A30" stroke-width="26.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M -28.5 -167.2 L -37.7 -123.8 L -41.4 -88" fill="none" stroke="#3f5bc4" stroke-width="21.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-42.6" cy="-77.3" r="9.6" fill="#d8a47e" stroke="#0A1A30" stroke-width="2.5"/><path d="M 28.5 -167.2 L 37.7 -123.8 L 41.9 -84" fill="none" stroke="#0A1A30" stroke-width="20.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 28.5 -167.2 L 37.7 -123.8 L 41.9 -84" fill="none" stroke="#d8a47e" stroke-width="15.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 28.5 -167.2 L 37.7 -123.8 L 41.4 -88" fill="none" stroke="#0A1A30" stroke-width="26.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 28.5 -167.2 L 37.7 -123.8 L 41.4 -88" fill="none" stroke="#3f5bc4" stroke-width="21.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42.6" cy="-77.3" r="9.6" fill="#d8a47e" stroke="#0A1A30" stroke-width="2.5"/><\/g><\/g>',
-        },
-        hussein: {
-          name: 'Hussein',
-          box: '-60 -248 120 120',
-          start:
-            '<g transform="scale(1,1)"><path d="M -11.6 -88.1 L -14.4 -48.6 L -14.4 -7.3" fill="none" stroke="#0A1A30" stroke-width="21.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M -11.6 -88.1 L -14.4 -48.6 L -14.4 -7.3" fill="none" stroke="#cf9468" stroke-width="16.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M -11.4 -92.1 L -13.6 -59.7" fill="none" stroke="#0A1A30" stroke-width="30.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M -11.4 -92.1 L -13.6 -59.7" fill="none" stroke="#0f2542" stroke-width="25.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M -14.4 -13.1 L -14.4 -7.3" fill="none" stroke="#0A1A30" stroke-width="20.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M -14.4 -13.1 L -14.4 -7.3" fill="none" stroke="#ffffff" stroke-width="15.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-17.3" cy="-4.8" rx="11.6" ry="6.8" fill="#c9a35b" stroke="#0A1A30" stroke-width="3"/><path d="M -28.2 -1.9 h 21.7" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/><path d="M 11.6 -88.1 L 14.4 -48.6 L 14.4 -7.3" fill="none" stroke="#0A1A30" stroke-width="21.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 11.6 -88.1 L 14.4 -48.6 L 14.4 -7.3" fill="none" stroke="#cf9468" stroke-width="16.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 11.4 -92.1 L 13.6 -59.7" fill="none" stroke="#0A1A30" stroke-width="30.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 11.4 -92.1 L 13.6 -59.7" fill="none" stroke="#0f2542" stroke-width="25.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 14.4 -13.1 L 14.4 -7.3" fill="none" stroke="#0A1A30" stroke-width="20.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 14.4 -13.1 L 14.4 -7.3" fill="none" stroke="#ffffff" stroke-width="15.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="17.3" cy="-4.8" rx="11.6" ry="6.8" fill="#c9a35b" stroke="#0A1A30" stroke-width="3"/><path d="M 6.5 -1.9 h 21.7" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/><g transform="rotate(0 0 -88.1)"><rect x="-8.2" y="-163" width="16.4" height="20" fill="#ba855e" stroke="#0A1A30" stroke-width="3"/><path d="M -33.7 -139 Q -33.7 -151 -19.7 -151 L 19.7 -151 Q 33.7 -151 33.7 -139 L 26.4 -80.1 L -26.4 -80.1 Z" fill="#4B5563" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -28.4 -82.1 L 28.4 -82.1 L 28.4 -66.1 L -28.4 -66.1 Z" fill="#0F2542" stroke="#0A1A30" stroke-width="3"/><path d="M -30.7 -125.5 L 30.7 -125.5" stroke="#C9A35B" stroke-width="7.1"/><path d="M -10.2 -150 q 10.2 16 20.3 0" fill="#ba855e" stroke="#0A1A30" stroke-width="3"/><g transform="rotate(0 0 -154)"><ellipse cx="-40" cy="-190.6" rx="6" ry="8" fill="#be8860" stroke="#0A1A30" stroke-width="3"/><ellipse cx="40" cy="-190.6" rx="6" ry="8" fill="#be8860" stroke="#0A1A30" stroke-width="3"/><clipPath id="hd',
-          moods: {
-            calm: '12"><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z"/><\/clipPath><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z" fill="#CF9468"/><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl13"><path d="M -10.1 -192.1 C -13.6 -208.5 -22.3 -209.8 -25.8 -196.3 C -22.7 -180 -13.6 -180 -10.1 -192.1 Z"/><\/clipPath>\n      <path d="M -10.1 -192.1 C -13.6 -208.5 -22.3 -209.8 -25.8 -196.3 C -22.7 -180 -13.6 -180 -10.1 -192.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl13)"><circle cx="-17.9" cy="-193.2" r="7" fill="#3A2416"/><circle cx="-17.9" cy="-193.2" r="3.5" fill="#120C0A"/>\n      <circle cx="-15.5" cy="-196" r="2" fill="#fff"/><\/g><path d="M -10.1 -192.1 C -13.6 -208.5 -22.3 -209.8 -25.8 -196.3 C -22.7 -180 -13.6 -180 -10.1 -192.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -28.8 -211.5 Q -17.9 -214.5 -7.1 -211.5" fill="none" stroke="#15121A" stroke-width="5" stroke-linecap="round"/><clipPath id="cl14"><path d="M 10.1 -192.1 C 13.6 -208.5 22.3 -209.8 25.8 -196.3 C 22.7 -180 13.6 -180 10.1 -192.1 Z"/><\/clipPath>\n      <path d="M 10.1 -192.1 C 13.6 -208.5 22.3 -209.8 25.8 -196.3 C 22.7 -180 13.6 -180 10.1 -192.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl14)"><circle cx="17.9" cy="-193.2" r="7" fill="#3A2416"/><circle cx="17.9" cy="-193.2" r="3.5" fill="#120C0A"/>\n      <circle cx="20.4" cy="-196" r="2" fill="#fff"/><\/g><path d="M 10.1 -192.1 C 13.6 -208.5 22.3 -209.8 25.8 -196.3 C 22.7 -180 13.6 -180 10.1 -192.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 7.1 -211.5 Q 17.9 -214.5 28.8 -211.5" fill="none" stroke="#15121A" stroke-width="5" stroke-linecap="round"/><path d="M 0 -195.7 L 2 -182.1 Q 0 -177.1 0 -178.1 M -4.5 -179.1 Q -1.8 -176.1 0 -177.1" fill="none" stroke="#876044" stroke-width="3" stroke-linecap="round"/><ellipse cx="-27.5" cy="-178.9" rx="3.5" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="27.5" cy="-178.9" rx="3.5" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -5.3 -170.7 Q 0 -166.7 5.3 -170.7" fill="none',
-            happy:
-              '15"><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z"/><\/clipPath><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z" fill="#CF9468"/><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl16"><path d="M -10.1 -192.1 C -13.6 -208.5 -22.3 -209.8 -25.8 -196.3 C -22.7 -180 -13.6 -180 -10.1 -192.1 Z"/><\/clipPath>\n      <path d="M -10.1 -192.1 C -13.6 -208.5 -22.3 -209.8 -25.8 -196.3 C -22.7 -180 -13.6 -180 -10.1 -192.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl16)"><circle cx="-17.9" cy="-193.2" r="7" fill="#3A2416"/><circle cx="-17.9" cy="-193.2" r="3.5" fill="#120C0A"/>\n      <circle cx="-15.5" cy="-196" r="2" fill="#fff"/><\/g><path d="M -10.1 -192.1 C -13.6 -208.5 -22.3 -209.8 -25.8 -196.3 C -22.7 -180 -13.6 -180 -10.1 -192.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -28.8 -210.5 Q -17.9 -213.5 -7.1 -210.5" fill="none" stroke="#15121A" stroke-width="5" stroke-linecap="round"/><clipPath id="cl17"><path d="M 10.1 -192.1 C 13.6 -208.5 22.3 -209.8 25.8 -196.3 C 22.7 -180 13.6 -180 10.1 -192.1 Z"/><\/clipPath>\n      <path d="M 10.1 -192.1 C 13.6 -208.5 22.3 -209.8 25.8 -196.3 C 22.7 -180 13.6 -180 10.1 -192.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl17)"><circle cx="17.9" cy="-193.2" r="7" fill="#3A2416"/><circle cx="17.9" cy="-193.2" r="3.5" fill="#120C0A"/>\n      <circle cx="20.4" cy="-196" r="2" fill="#fff"/><\/g><path d="M 10.1 -192.1 C 13.6 -208.5 22.3 -209.8 25.8 -196.3 C 22.7 -180 13.6 -180 10.1 -192.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 7.1 -210.5 Q 17.9 -213.5 28.8 -210.5" fill="none" stroke="#15121A" stroke-width="5" stroke-linecap="round"/><path d="M 0 -195.7 L 2 -182.1 Q 0 -177.1 0 -178.1 M -4.5 -179.1 Q -1.8 -176.1 0 -177.1" fill="none" stroke="#876044" stroke-width="3" stroke-linecap="round"/><ellipse cx="-27.5" cy="-178.9" rx="3.5" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="27.5" cy="-178.9" rx="3.5" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -9.6 -173.7 Q 0 -163.7 9.6 -173.7" fill="none',
-            think:
-              '18"><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z"/><\/clipPath><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z" fill="#CF9468"/><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl19"><path d="M -10.1 -192.1 C -13.6 -208.5 -22.3 -209.8 -25.8 -196.3 C -22.7 -180 -13.6 -180 -10.1 -192.1 Z"/><\/clipPath>\n      <path d="M -10.1 -192.1 C -13.6 -208.5 -22.3 -209.8 -25.8 -196.3 C -22.7 -180 -13.6 -180 -10.1 -192.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl19)"><circle cx="-15.8" cy="-196.1" r="7" fill="#3A2416"/><circle cx="-15.8" cy="-196.1" r="3.5" fill="#120C0A"/>\n      <circle cx="-13.4" cy="-198.9" r="2" fill="#fff"/><\/g><path d="M -10.1 -192.1 C -13.6 -208.5 -22.3 -209.8 -25.8 -196.3 C -22.7 -180 -13.6 -180 -10.1 -192.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -28.8 -206.5 Q -17.9 -209.5 -7.1 -206.5" fill="none" stroke="#15121A" stroke-width="5" stroke-linecap="round"/><clipPath id="cl20"><path d="M 10.1 -192.1 C 13.6 -208.5 22.3 -209.8 25.8 -196.3 C 22.7 -180 13.6 -180 10.1 -192.1 Z"/><\/clipPath>\n      <path d="M 10.1 -192.1 C 13.6 -208.5 22.3 -209.8 25.8 -196.3 C 22.7 -180 13.6 -180 10.1 -192.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl20)"><circle cx="20.1" cy="-196.1" r="7" fill="#3A2416"/><circle cx="20.1" cy="-196.1" r="3.5" fill="#120C0A"/>\n      <circle cx="22.5" cy="-198.9" r="2" fill="#fff"/><\/g><path d="M 10.1 -192.1 C 13.6 -208.5 22.3 -209.8 25.8 -196.3 C 22.7 -180 13.6 -180 10.1 -192.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 7.2 -215.4 Q 17.9 -219.5 28.7 -217.7" fill="none" stroke="#15121A" stroke-width="5" stroke-linecap="round"/><path d="M 0 -195.7 L 2 -182.1 Q 0 -177.1 0 -178.1 M -4.5 -179.1 Q -1.8 -176.1 0 -177.1" fill="none" stroke="#876044" stroke-width="3" stroke-linecap="round"/><ellipse cx="-27.5" cy="-178.9" rx="3.5" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="27.5" cy="-178.9" rx="3.5" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -6.7 -168.7 Q 1.9 -165.7 7.7 -176.7" fill="none',
-            wow: '21"><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z"/><\/clipPath><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z" fill="#CF9468"/><path d="M 37 -194 L 36.8 -189.9 L 36.3 -185.8 L 35.3 -181.8 L 33.9 -177.9 L 32.2 -174.2 L 30.1 -170.7 L 27.7 -167.4 L 25 -164.3 L 22.1 -161.5 L 19.1 -159.1 L 15.9 -157 L 12.8 -155.2 L 9.6 -153.8 L 6.4 -152.8 L 3.2 -152.2 L 0 -152 L -3.2 -152.2 L -6.4 -152.8 L -9.6 -153.8 L -12.8 -155.2 L -15.9 -157 L -19.1 -159.1 L -22.1 -161.5 L -25 -164.3 L -27.7 -167.4 L -30.1 -170.7 L -32.2 -174.2 L -33.9 -177.9 L -35.3 -181.8 L -36.3 -185.8 L -36.8 -189.9 L -37 -194 L -36.8 -198.1 L -36.3 -202.2 L -35.4 -206.2 L -34.2 -210.1 L -32.6 -213.8 L -30.8 -217.3 L -28.6 -220.6 L -26.2 -223.7 L -23.5 -226.5 L -20.6 -228.9 L -17.4 -231 L -14.2 -232.8 L -10.7 -234.2 L -7.2 -235.2 L -3.6 -235.8 L 0 -236 L 3.6 -235.8 L 7.2 -235.2 L 10.7 -234.2 L 14.2 -232.8 L 17.4 -231 L 20.6 -228.9 L 23.5 -226.5 L 26.2 -223.7 L 28.6 -220.6 L 30.8 -217.3 L 32.6 -213.8 L 34.2 -210.1 L 35.4 -206.2 L 36.3 -202.2 L 36.8 -198.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl22"><path d="M -10.1 -191.9 C -13.6 -211.9 -22.3 -213.5 -25.8 -197 C -22.7 -177.1 -13.6 -177.1 -10.1 -191.9 Z"/><\/clipPath>\n      <path d="M -10.1 -191.9 C -13.6 -211.9 -22.3 -213.5 -25.8 -197 C -22.7 -177.1 -13.6 -177.1 -10.1 -191.9 Z" fill="#fff"/>\n      <g clip-path="url(#cl22)"><circle cx="-17.9" cy="-193.2" r="6" fill="#3A2416"/><circle cx="-17.9" cy="-193.2" r="3" fill="#120C0A"/>\n      <circle cx="-15.9" cy="-195.5" r="1.7" fill="#fff"/><\/g><path d="M -10.1 -191.9 C -13.6 -211.9 -22.3 -213.5 -25.8 -197 C -22.7 -177.1 -13.6 -177.1 -10.1 -191.9 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -28.8 -219.5 Q -17.9 -222.5 -7.1 -219.5" fill="none" stroke="#15121A" stroke-width="5" stroke-linecap="round"/><clipPath id="cl23"><path d="M 10.1 -191.9 C 13.6 -211.9 22.3 -213.5 25.8 -197 C 22.7 -177.1 13.6 -177.1 10.1 -191.9 Z"/><\/clipPath>\n      <path d="M 10.1 -191.9 C 13.6 -211.9 22.3 -213.5 25.8 -197 C 22.7 -177.1 13.6 -177.1 10.1 -191.9 Z" fill="#fff"/>\n      <g clip-path="url(#cl23)"><circle cx="17.9" cy="-193.2" r="6" fill="#3A2416"/><circle cx="17.9" cy="-193.2" r="3" fill="#120C0A"/>\n      <circle cx="20" cy="-195.5" r="1.7" fill="#fff"/><\/g><path d="M 10.1 -191.9 C 13.6 -211.9 22.3 -213.5 25.8 -197 C 22.7 -177.1 13.6 -177.1 10.1 -191.9 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 7.1 -219.5 Q 17.9 -222.5 28.8 -219.5" fill="none" stroke="#15121A" stroke-width="5" stroke-linecap="round"/><path d="M 0 -195.7 L 2 -182.1 Q 0 -177.1 0 -178.1 M -4.5 -179.1 Q -1.8 -176.1 0 -177.1" fill="none" stroke="#876044" stroke-width="3" stroke-linecap="round"/><ellipse cx="-27.5" cy="-178.9" rx="3.5" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="27.5" cy="-178.9" rx="3.5" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="0" cy="-168.7" rx="3.7" ry="3.8" fill="#5A1E2A',
-          },
-          end: '" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M -43 -194 L -39.9 -216.6 L -36.9 -223.9 L -33.8 -229.4 L -30.7 -234 L -27.6 -238.1 L -24.6 -241.8 L -21.5 -245.2 L -18.4 -248.2 L -15.4 -250.8 L -12.3 -253 L -9.2 -254.8 L -6.1 -256.1 L -3.1 -256.9 L 0 -257.1 L 3.1 -256.9 L 6.1 -256.1 L 9.2 -254.8 L 12.3 -253 L 15.4 -250.8 L 18.4 -248.2 L 21.5 -245.2 L 24.6 -241.8 L 27.6 -238.1 L 30.7 -234 L 33.8 -229.4 L 36.9 -223.9 L 39.9 -216.6 L 43 -194 L 38 -194 L 35.3 -209.9 L 32.6 -211.5 L 29.9 -212.4 L 27.1 -212.9 L 24.4 -213.3 L 21.7 -213.6 L 19 -213.9 L 16.3 -214.2 L 13.6 -214.5 L 10.9 -214.7 L 8.1 -214.8 L 5.4 -214.9 L 2.7 -215 L 0 -215 L -2.7 -215 L -5.4 -214.9 L -8.1 -214.8 L -10.9 -214.7 L -13.6 -214.5 L -16.3 -214.2 L -19 -213.9 L -21.7 -213.6 L -24.4 -213.3 L -27.1 -212.9 L -29.9 -212.4 L -32.6 -211.5 L -35.3 -209.9 L -38 -194 Z" fill="#2A1C14" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -19.5 -231.2 Q 0 -250.1 12.3 -242" fill="none" stroke="#6a605b" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/><path d="M -16.3 -216.2 Q -14.3 -231.2 -20.3 -242.2" fill="none" stroke="#6e655f" stroke-width="2.5" stroke-linecap="round"/><\/g><path d="M -27.2 -141 L -35 -104.1 L -38.6 -70.1" fill="none" stroke="#0A1A30" stroke-width="19.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M -27.2 -141 L -35 -104.1 L -38.6 -70.1" fill="none" stroke="#cf9468" stroke-width="14.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M -27.2 -141 L -35 -104.1 L -38.1 -74.9" fill="none" stroke="#0A1A30" stroke-width="24.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M -27.2 -141 L -35 -104.1 L -38.1 -74.9" fill="none" stroke="#4b5563" stroke-width="19.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M -37.7 -79 L -38.1 -74.9" fill="none" stroke="#424b57" stroke-width="17.6" stroke-linecap="butt" stroke-linejoin="round"/><circle cx="-39.3" cy="-63.8" r="9.1" fill="#cf9468" stroke="#0A1A30" stroke-width="2.5"/><path d="M 27.2 -141 L 35 -104.1 L 38.6 -70.1" fill="none" stroke="#0A1A30" stroke-width="19.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 27.2 -141 L 35 -104.1 L 38.6 -70.1" fill="none" stroke="#cf9468" stroke-width="14.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 27.2 -141 L 35 -104.1 L 38.1 -74.9" fill="none" stroke="#0A1A30" stroke-width="24.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 27.2 -141 L 35 -104.1 L 38.1 -74.9" fill="none" stroke="#4b5563" stroke-width="19.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 37.7 -79 L 38.1 -74.9" fill="none" stroke="#424b57" stroke-width="17.6" stroke-linecap="butt" stroke-linejoin="round"/><circle cx="39.3" cy="-63.8" r="9.1" fill="#cf9468" stroke="#0A1A30" stroke-width="2.5"/><\/g><\/g>',
-        },
-        rehab: {
-          name: 'Rehab',
-          box: '-60 -262 120 120',
-          start:
-            '<g transform="scale(1,1)"><path d="M -12.1 -96.3 L -15.2 -53.2 L -15.2 -8" fill="none" stroke="#0A1A30" stroke-width="22.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M -12.1 -96.3 L -15.2 -53.2 L -15.2 -8" fill="none" stroke="#0f2542" stroke-width="17.1" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-18.4" cy="-5.2" rx="12.7" ry="7.5" fill="#ffffff" stroke="#0A1A30" stroke-width="3"/><path d="M -30.2 -2.1 h 23.7" stroke="#9B2D4A" stroke-width="3.5" stroke-linecap="round"/><path d="M 12.1 -96.3 L 15.2 -53.2 L 15.2 -8" fill="none" stroke="#0A1A30" stroke-width="22.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M 12.1 -96.3 L 15.2 -53.2 L 15.2 -8" fill="none" stroke="#0f2542" stroke-width="17.1" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="18.4" cy="-5.2" rx="12.7" ry="7.5" fill="#ffffff" stroke="#0A1A30" stroke-width="3"/><path d="M 6.5 -2.1 h 23.7" stroke="#9B2D4A" stroke-width="3.5" stroke-linecap="round"/><g transform="rotate(0 0 -96.3)"><path d="M -28.6 -91.3 L 28.6 -91.3 L 45.6 -20.8 Q 0 -13.8 -45.6 -20.8 Z" fill="#0F2542" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><rect x="-8.6" y="-177" width="17.1" height="20" fill="#a16a48" stroke="#0A1A30" stroke-width="3"/><path d="M -35.2 -153 Q -35.2 -165 -21.2 -165 L 21.2 -165 Q 35.2 -165 35.2 -153 L 27.6 -88.3 L -27.6 -88.3 Z" fill="#F2E6D0" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -29.6 -90.3 L 29.6 -90.3 L 29.6 -74.3 L -29.6 -74.3 Z" fill="#0F2542" stroke="#0A1A30" stroke-width="3"/><path d="M -10.6 -164 q 10.6 16 21.2 0" fill="#a16a48" stroke="#0A1A30" stroke-width="3"/><g transform="rotate(0 0 -168)"><path d="M -48 -216.4 C -51 -178.6 -55.4 -166 -55.4 -151.3 Q -33.2 -134.5 0 -131.1 Q 33.2 -134.5 55.4 -151.3 C 55.4 -166 51 -178.6 48 -216.4 Z" fill="#9B2D4A" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -30.5 -157.6 Q -11.1 -142.9 13.8 -140" fill="none" stroke="#7f253d" stroke-width="3" stroke-linecap="round"/><clipPath id="hd',
-          moods: {
-            calm: '24"><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z"/><\/clipPath><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z" fill="#B37650"/><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl25"><path d="M -12.2 -206.1 C -15.7 -222 -24.4 -222.5 -28 -208.4 C -24.8 -194 -15.7 -194 -12.2 -206.1 Z"/><\/clipPath>\n      <path d="M -12.2 -206.1 C -15.7 -222 -24.4 -222.5 -28 -208.4 C -24.8 -194 -15.7 -194 -12.2 -206.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl25)"><circle cx="-20.1" cy="-207.2" r="7" fill="#2A1A10"/><circle cx="-20.1" cy="-207.2" r="3.5" fill="#120C0A"/>\n      <circle cx="-17.6" cy="-210" r="2" fill="#fff"/><\/g><path d="M -12.2 -206.1 C -15.7 -222 -24.4 -222.5 -28 -208.4 C -24.8 -194 -15.7 -194 -12.2 -206.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.9 -214.6 l -5 -5 M -29.4 -210.1 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -29.9 -224.5 Q -20.1 -227.5 -10.2 -224.5" fill="none" stroke="#2A1C14" stroke-width="6" stroke-linecap="round"/><clipPath id="cl26"><path d="M 12.2 -206.1 C 15.7 -222 24.4 -222.5 28 -208.4 C 24.8 -194 15.7 -194 12.2 -206.1 Z"/><\/clipPath>\n      <path d="M 12.2 -206.1 C 15.7 -222 24.4 -222.5 28 -208.4 C 24.8 -194 15.7 -194 12.2 -206.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl26)"><circle cx="20.1" cy="-207.2" r="7" fill="#2A1A10"/><circle cx="20.1" cy="-207.2" r="3.5" fill="#120C0A"/>\n      <circle cx="22.5" cy="-210" r="2" fill="#fff"/><\/g><path d="M 12.2 -206.1 C 15.7 -222 24.4 -222.5 28 -208.4 C 24.8 -194 15.7 -194 12.2 -206.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.9 -214.6 l 5 -5 M 29.4 -210.1 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 10.2 -224.5 Q 20.1 -227.5 29.9 -224.5" fill="none" stroke="#2A1C14" stroke-width="6" stroke-linecap="round"/><path d="M 0 -200.4 Q 2 -195.1 0 -192.1 M -5 -193.1 Q 0 -190.1 5 -193.1" fill="none" stroke="#7d5338" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29" cy="-192.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29" cy="-192.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -7.1 -184.7 Q 0 -180.7 7.1 -184.7" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M -5.1 -178 Q 0 -174.9 5.1 -178" fill="none" stroke="#A84458" stroke-width="3" stroke-linecap="round" opacity="0.7',
-            happy:
-              '27"><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z"/><\/clipPath><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z" fill="#B37650"/><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl28"><path d="M -12.2 -206.1 C -15.7 -222 -24.4 -222.5 -28 -208.4 C -24.8 -194 -15.7 -194 -12.2 -206.1 Z"/><\/clipPath>\n      <path d="M -12.2 -206.1 C -15.7 -222 -24.4 -222.5 -28 -208.4 C -24.8 -194 -15.7 -194 -12.2 -206.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl28)"><circle cx="-20.1" cy="-207.2" r="7" fill="#2A1A10"/><circle cx="-20.1" cy="-207.2" r="3.5" fill="#120C0A"/>\n      <circle cx="-17.6" cy="-210" r="2" fill="#fff"/><\/g><path d="M -12.2 -206.1 C -15.7 -222 -24.4 -222.5 -28 -208.4 C -24.8 -194 -15.7 -194 -12.2 -206.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.9 -214.6 l -5 -5 M -29.4 -210.1 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -29.9 -223.5 Q -20.1 -226.5 -10.2 -223.5" fill="none" stroke="#2A1C14" stroke-width="6" stroke-linecap="round"/><clipPath id="cl29"><path d="M 12.2 -206.1 C 15.7 -222 24.4 -222.5 28 -208.4 C 24.8 -194 15.7 -194 12.2 -206.1 Z"/><\/clipPath>\n      <path d="M 12.2 -206.1 C 15.7 -222 24.4 -222.5 28 -208.4 C 24.8 -194 15.7 -194 12.2 -206.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl29)"><circle cx="20.1" cy="-207.2" r="7" fill="#2A1A10"/><circle cx="20.1" cy="-207.2" r="3.5" fill="#120C0A"/>\n      <circle cx="22.5" cy="-210" r="2" fill="#fff"/><\/g><path d="M 12.2 -206.1 C 15.7 -222 24.4 -222.5 28 -208.4 C 24.8 -194 15.7 -194 12.2 -206.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.9 -214.6 l 5 -5 M 29.4 -210.1 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 10.2 -223.5 Q 20.1 -226.5 29.9 -223.5" fill="none" stroke="#2A1C14" stroke-width="6" stroke-linecap="round"/><path d="M 0 -200.4 Q 2 -195.1 0 -192.1 M -5 -193.1 Q 0 -190.1 5 -193.1" fill="none" stroke="#7d5338" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29" cy="-192.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29" cy="-192.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -12.9 -187.7 Q 0 -174.9 12.9 -187.7" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M -5.1 -178 Q 0 -174.9 5.1 -178" fill="none" stroke="#A84458" stroke-width="3" stroke-linecap="round" opacity="0.7',
-            think:
-              '30"><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z"/><\/clipPath><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z" fill="#B37650"/><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl31"><path d="M -12.2 -206.1 C -15.7 -222 -24.4 -222.5 -28 -208.4 C -24.8 -194 -15.7 -194 -12.2 -206.1 Z"/><\/clipPath>\n      <path d="M -12.2 -206.1 C -15.7 -222 -24.4 -222.5 -28 -208.4 C -24.8 -194 -15.7 -194 -12.2 -206.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl31)"><circle cx="-18" cy="-210.1" r="7" fill="#2A1A10"/><circle cx="-18" cy="-210.1" r="3.5" fill="#120C0A"/>\n      <circle cx="-15.5" cy="-212.9" r="2" fill="#fff"/><\/g><path d="M -12.2 -206.1 C -15.7 -222 -24.4 -222.5 -28 -208.4 C -24.8 -194 -15.7 -194 -12.2 -206.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.9 -214.6 l -5 -5 M -29.4 -210.1 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -29.9 -219.5 Q -20.1 -222.5 -10.2 -219.5" fill="none" stroke="#2A1C14" stroke-width="6" stroke-linecap="round"/><clipPath id="cl32"><path d="M 12.2 -206.1 C 15.7 -222 24.4 -222.5 28 -208.4 C 24.8 -194 15.7 -194 12.2 -206.1 Z"/><\/clipPath>\n      <path d="M 12.2 -206.1 C 15.7 -222 24.4 -222.5 28 -208.4 C 24.8 -194 15.7 -194 12.2 -206.1 Z" fill="#fff"/>\n      <g clip-path="url(#cl32)"><circle cx="22.2" cy="-210.1" r="7" fill="#2A1A10"/><circle cx="22.2" cy="-210.1" r="3.5" fill="#120C0A"/>\n      <circle cx="24.7" cy="-212.9" r="2" fill="#fff"/><\/g><path d="M 12.2 -206.1 C 15.7 -222 24.4 -222.5 28 -208.4 C 24.8 -194 15.7 -194 12.2 -206.1 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.9 -214.6 l 5 -5 M 29.4 -210.1 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 10.3 -228.5 Q 20.1 -232.5 29.9 -230.6" fill="none" stroke="#2A1C14" stroke-width="6" stroke-linecap="round"/><path d="M 0 -200.4 Q 2 -195.1 0 -192.1 M -5 -193.1 Q 0 -190.1 5 -193.1" fill="none" stroke="#7d5338" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29" cy="-192.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29" cy="-192.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><path d="M -9 -182.7 Q 2.6 -179.7 10.3 -190.7" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round',
-            wow: '33"><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z"/><\/clipPath><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z" fill="#B37650"/><path d="M 39 -208 L 38.9 -200.7 L 38.4 -195.8 L 37.7 -191.5 L 36.7 -187.7 L 35.5 -184.2 L 33.9 -181 L 32.1 -178.2 L 30 -175.7 L 27.7 -173.4 L 25 -171.5 L 22.1 -169.8 L 18.9 -168.4 L 15.3 -167.4 L 11.4 -166.6 L 6.8 -166.2 L 0 -166 L -6.8 -166.2 L -11.4 -166.6 L -15.3 -167.4 L -18.9 -168.4 L -22.1 -169.8 L -25 -171.5 L -27.7 -173.4 L -30 -175.7 L -32.1 -178.2 L -33.9 -181 L -35.5 -184.2 L -36.7 -187.7 L -37.7 -191.5 L -38.4 -195.8 L -38.9 -200.7 L -39 -208 L -38.8 -212.1 L -38.3 -216.2 L -37.3 -220.2 L -36 -224.1 L -34.4 -227.8 L -32.4 -231.3 L -30.1 -234.6 L -27.6 -237.7 L -24.7 -240.5 L -21.7 -242.9 L -18.4 -245 L -14.9 -246.8 L -11.3 -248.2 L -7.6 -249.2 L -3.8 -249.8 L 0 -250 L 3.8 -249.8 L 7.6 -249.2 L 11.3 -248.2 L 14.9 -246.8 L 18.4 -245 L 21.7 -242.9 L 24.7 -240.5 L 27.6 -237.7 L 30.1 -234.6 L 32.4 -231.3 L 34.4 -227.8 L 36 -224.1 L 37.3 -220.2 L 38.3 -216.2 L 38.8 -212.1 Z" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl34"><path d="M -12.2 -205.9 C -15.7 -225.2 -24.4 -225.8 -28 -208.7 C -24.8 -191.1 -15.7 -191.1 -12.2 -205.9 Z"/><\/clipPath>\n      <path d="M -12.2 -205.9 C -15.7 -225.2 -24.4 -225.8 -28 -208.7 C -24.8 -191.1 -15.7 -191.1 -12.2 -205.9 Z" fill="#fff"/>\n      <g clip-path="url(#cl34)"><circle cx="-20.1" cy="-207.2" r="6" fill="#2A1A10"/><circle cx="-20.1" cy="-207.2" r="3" fill="#120C0A"/>\n      <circle cx="-18" cy="-209.5" r="1.7" fill="#fff"/><\/g><path d="M -12.2 -205.9 C -15.7 -225.2 -24.4 -225.8 -28 -208.7 C -24.8 -191.1 -15.7 -191.1 -12.2 -205.9 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -25.9 -216.2 l -5 -5 M -29.4 -211.7 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -29.9 -232.5 Q -20.1 -235.5 -10.2 -232.5" fill="none" stroke="#2A1C14" stroke-width="6" stroke-linecap="round"/><clipPath id="cl35"><path d="M 12.2 -205.9 C 15.7 -225.2 24.4 -225.8 28 -208.7 C 24.8 -191.1 15.7 -191.1 12.2 -205.9 Z"/><\/clipPath>\n      <path d="M 12.2 -205.9 C 15.7 -225.2 24.4 -225.8 28 -208.7 C 24.8 -191.1 15.7 -191.1 12.2 -205.9 Z" fill="#fff"/>\n      <g clip-path="url(#cl35)"><circle cx="20.1" cy="-207.2" r="6" fill="#2A1A10"/><circle cx="20.1" cy="-207.2" r="3" fill="#120C0A"/>\n      <circle cx="22.2" cy="-209.5" r="1.7" fill="#fff"/><\/g><path d="M 12.2 -205.9 C 15.7 -225.2 24.4 -225.8 28 -208.7 C 24.8 -191.1 15.7 -191.1 12.2 -205.9 Z" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 25.9 -216.2 l 5 -5 M 29.4 -211.7 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 10.2 -232.5 Q 20.1 -235.5 29.9 -232.5" fill="none" stroke="#2A1C14" stroke-width="6" stroke-linecap="round"/><path d="M 0 -200.4 Q 2 -195.1 0 -192.1 M -5 -193.1 Q 0 -190.1 5 -193.1" fill="none" stroke="#7d5338" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29" cy="-192.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="29" cy="-192.9" rx="3.7" ry="2.9" fill="#E07A7A" opacity="0.38"/><ellipse cx="0" cy="-182.7" rx="4.9" ry="5.1" fill="#5A1E2A" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round',
-          },
-          end: '"/><path d="M -49 -211 a 49 53 0 1 0 98 0 a 49 53 0 1 0 -98 0 Z M -33.5 -202.5 a 33.5 39.1 0 1 0 67.1 0 a 33.5 39.1 0 1 0 -67.1 0 Z" fill="#9B2D4A" fill-rule="evenodd" stroke="#0A1A30" stroke-width="3.5"/><ellipse cx="0" cy="-202.5" rx="37" ry="42.6" fill="none" stroke="#7c243b" stroke-width="4"/><path d="M -19.5 -249.2 Q 0 -255 21.5 -245.8" fill="none" stroke="#b15b72" stroke-width="3" stroke-linecap="round"/><\/g><path d="M -28.4 -155 L -36.9 -114.7 L -40.8 -77.6" fill="none" stroke="#0A1A30" stroke-width="20.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -28.4 -155 L -36.9 -114.7 L -40.8 -77.6" fill="none" stroke="#b37650" stroke-width="15.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -28.4 -155 L -36.9 -114.7 L -40.3 -82.8" fill="none" stroke="#0A1A30" stroke-width="25.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -28.4 -155 L -36.9 -114.7 L -40.3 -82.8" fill="none" stroke="#f2e6d0" stroke-width="20.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M -39.8 -87.2 L -40.3 -82.8" fill="none" stroke="#d5cab7" stroke-width="18.2" stroke-linecap="butt" stroke-linejoin="round"/><circle cx="-41.5" cy="-70.9" r="9.5" fill="#b37650" stroke="#0A1A30" stroke-width="2.5"/><path d="M 28.4 -155 L 36.9 -114.7 L 40.8 -77.6" fill="none" stroke="#0A1A30" stroke-width="20.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 28.4 -155 L 36.9 -114.7 L 40.8 -77.6" fill="none" stroke="#b37650" stroke-width="15.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 28.4 -155 L 36.9 -114.7 L 40.3 -82.8" fill="none" stroke="#0A1A30" stroke-width="25.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 28.4 -155 L 36.9 -114.7 L 40.3 -82.8" fill="none" stroke="#f2e6d0" stroke-width="20.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 39.8 -87.2 L 40.3 -82.8" fill="none" stroke="#d5cab7" stroke-width="18.2" stroke-linecap="butt" stroke-linejoin="round"/><circle cx="41.5" cy="-70.9" r="9.5" fill="#b37650" stroke="#0A1A30" stroke-width="2.5"/><\/g><\/g>',
-        },
-      };
-      /* The story part of the lab kit (docs/adr/0133): the kids of the lesson's video in the speech
-         bubble, the reward arc, a number pad, a short tween and a Reset that asks once. Added after
-         kit.js for a lab with a story marker; LabCast holds the portraits. */
-      var Story = (function () {
+      /* The plain part of the lab kit (docs/adr/0156). A lab gives its texts, its questions (plain data,
+         checked again by its own test) and the drawings of its steps; `Lab.run` makes the page. */
+      var Lab = (function () {
         'use strict';
+        var $ = Kit.$;
+        var make = Kit.make;
+        var S;
+        var L;
+        var ui = {};
+        var from = null;
 
-        /** One line from a kid of the video. mood: calm, happy, think or wow. */
-        function say(who, mood, text) {
-          var kid = LabCast[who];
-          var box = Kit.$('say');
-          var bubble = Kit.make('p', { cls: 'bubble' }, [Kit.make('b', {}, [kid.name + ':']), ' ']);
-          var words = Kit.make('span');
-          Kit.show(words, text);
-          bubble.appendChild(words);
-          box.textContent = '';
-          // The portrait is a constant drawing chosen by two fixed keys; nothing else goes into markup.
-          box.insertAdjacentHTML(
-            'afterbegin',
-            '<svg viewBox="' +
-              kid.box +
-              '" aria-hidden="true">' +
-              kid.start +
-              kid.moods[mood] +
-              kid.end +
-              '</svg>',
-          );
-          box.appendChild(bubble);
+        /* ---- Text: x^{2} is a power, [[1/2]] a fraction, *x* an italic letter ---- */
+        function text(target, content) {
+          target.textContent = '';
+          String(content === undefined || content === null ? '' : content)
+            .replace(/(\d) (?=(?:mm|cm|m|km)(?![a-z]))/g, '$1\u00a0')
+            .replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')
+            .replace(/(\d) : (?=[\d*])/g, '$1\u00a0:\u00a0')
+            .split(/(\n|\^\{[^{}]*\}|\[\[[^[\]]*\]\]|\*[a-z]\*)/)
+            .forEach(function (bit) {
+              if (!bit) return;
+              if (bit === '\n') target.appendChild(make('br'));
+              else if (bit.slice(0, 2) === '^{') {
+                target.appendChild(text(make('sup'), bit.slice(2, -1)));
+              } else if (bit.slice(0, 2) === '[[') {
+                var p = bit.slice(2, -2).split('/');
+                var f = make('span', { cls: 'frac' });
+                p.forEach(function (t) {
+                  f.appendChild(text(make('span'), t));
+                });
+                target.appendChild(f);
+              } else if (/^\*[a-z]\*$/.test(bit)) target.appendChild(make('i', {}, [bit[1]]));
+              else target.appendChild(document.createTextNode(bit));
+            });
+          return target;
+        }
+        /** The same text for a spoken label. */
+        function plain(content) {
+          return String(content)
+            .replace(/\^\{([^{}]*)\}/g, ' to the power $1')
+            .replace(/\[\[([^[\]/]*)\/([^[\]/]*)\]\]/g, '$1 over $2')
+            .replace(/\*([a-z])\*/g, '$1');
+        }
+        /** A number as a kid reads it: a true minus sign, thin groups from 10 000 up. */
+        function num(n) {
+          var p = String(Math.abs(n)).split('.');
+          if (Math.abs(n) >= 10000) p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009');
+          return (n < 0 ? '−' : '') + p.join('.');
         }
 
-        /** The reward: a thin brass arc from 12 o'clock with a dot at its end, round the lab's picture. */
-        function reward(svg, picture) {
-          var R = 46;
-          var round = 2 * Math.PI * R;
-          svg.setAttribute('viewBox', '0 0 100 100');
-          svg.appendChild(
-            Kit.el('circle', { cx: 50, cy: 50, r: R, fill: 'none', stroke: '#dce2ea' }, ''),
+        /* ---- The parts a step draws with ---- */
+        ui.text = text;
+        ui.num = num;
+        ui.task = function (small, words) {
+          var t = $('task');
+          t.textContent = '';
+          t.appendChild(text(make('span', { cls: 'n' }), small));
+          t.appendChild(text(make('span', { cls: 'q' }), words));
+        };
+        ui.eq = function (words) {
+          text($('eq'), words);
+        };
+        /** The drawing: only numbers and escaped text may be in the markup. */
+        ui.scene = function (height, markup, label) {
+          var s = $('scene');
+          s.style.display = 'block';
+          s.setAttribute('viewBox', '0 0 360 ' + height);
+          s.setAttribute('aria-label', label || 'Drawing');
+          s.innerHTML = markup;
+        };
+        ui.line = function (words) {
+          text($('hintline'), words);
+        };
+        ui.say = function (words, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          text(f, words);
+        };
+        ui.metrics = function (list) {
+          var box = $('metrics');
+          box.className = 'metrics' + (list.length % 2 ? '' : ' even');
+          list.forEach(function (m) {
+            box.appendChild(
+              make('div', { cls: 'metric ' + (m[3] || '') }, [
+                text(make('div', { cls: 'k' }), m[0]),
+                text(make('div', { cls: 'v' }), m[1]),
+                text(make('div', { cls: 'f' }), m[2]),
+              ]),
+            );
+          });
+        };
+        /** Tiles in a grid: { t: text, tap: fn, on: pressed, cls, label, off }. */
+        ui.board = function (tiles, cols, more) {
+          var box = make('div', {
+            cls: 'board',
+            style: 'grid-template-columns:repeat(' + cols + ',minmax(0,1fr))',
+          });
+          tiles.forEach(function (t) {
+            var e = make(t.tap ? 'button' : 'div', { cls: 'tile ' + (t.cls || '') });
+            if (t.tap) {
+              e.type = 'button';
+              e.disabled = !!t.off;
+              if (t.on !== undefined) e.setAttribute('aria-pressed', t.on ? 'true' : 'false');
+              e.setAttribute('aria-label', t.label || plain(t.t));
+              e.addEventListener('click', function () {
+                t.tap();
+                draw();
+              });
+            }
+            e.appendChild(text(make('span'), t.t));
+            box.appendChild(e);
+          });
+          $(more || 'boards').appendChild(box);
+        };
+        function button(words, cls, fn, label) {
+          var b = Kit.button('', cls, fn, label);
+          text(b, words);
+          return b;
+        }
+        ui.act = function (words, cls, fn, label) {
+          var b = button(
+            words,
+            cls,
+            function () {
+              fn();
+              draw();
+            },
+            label,
           );
-          var arc = Kit.el('circle', {
-            class: 'arc',
-            cx: 50,
-            cy: 50,
-            r: R,
-            fill: 'none',
-            stroke: '#c9a35b',
-            'stroke-width': 4,
-            'stroke-dasharray': round,
-            transform: 'rotate(-90 50 50)',
+          $('act').appendChild(b);
+          return b;
+        };
+        ui.button = function (words, fn) {
+          var b = button(words, 'primary', function () {
+            fn();
+            draw();
           });
-          var dot = Kit.el('circle', { class: 'dot', cx: 50, cy: 4, r: 4, fill: '#c9a35b' });
-          dot.style.transformOrigin = '50px 50px';
-          var art = Kit.el('g', {});
-          [art, arc, dot].forEach(function (e) {
-            svg.appendChild(e);
+          $('actions').appendChild(b);
+          return b;
+        };
+        /** One row: moves [[sign, spoken label, fn, off]], half on each side of the text. */
+        ui.mover = function (moves, words) {
+          var row = make('div', { cls: 'move', role: 'group', 'aria-label': 'Change it' });
+          moves.forEach(function (m, i) {
+            if (i === moves.length / 2)
+              row.appendChild(text(make('output', { 'aria-live': 'polite' }), words));
+            var b = button(
+              m[0],
+              '',
+              function () {
+                m[2]();
+                draw();
+              },
+              m[1],
+            );
+            b.disabled = !!m[3];
+            row.appendChild(b);
           });
-          return function (done, total) {
-            arc.style.strokeDashoffset = round * (1 - done / total);
-            dot.style.transform = 'rotate(' + (360 * done) / total + 'deg)';
-            dot.style.display = done ? '' : 'none';
-            art.innerHTML = picture(done, total);
-            svg.setAttribute('aria-label', done + ' of ' + total + ' done');
+          $('act').appendChild(row);
+        };
+        ui.pick = function (count, at, isDone, word, go) {
+          // More than six do not fit in one row at 44 points.
+          $('pick').style.gridTemplateColumns = count > 6 ? 'repeat(5, minmax(0, 1fr))' : '';
+          $('pick').style.gridAutoFlow = count > 6 ? 'row' : '';
+          for (var i = 0; i < count; i += 1) addPick(i, at, isDone(i), word, go);
+        };
+        function addPick(n, at, done, word, go) {
+          var b = Kit.button(
+            String(n + 1),
+            (n === at ? 'chosen ' : '') + (done ? 'done' : ''),
+            function () {
+              go(n);
+              draw();
+            },
+            word + ' ' + (n + 1) + (done ? ', done' : ''),
+          );
+          b.setAttribute('aria-pressed', n === at ? 'true' : 'false');
+          $('pick').appendChild(b);
+        }
+        /** The step is finished: what it showed, and the way on. */
+        ui.done = function (words) {
+          ui.say(words, 'good');
+          var i = ids().indexOf(S.tab);
+          var next = L.steps[i + 1] || { id: 'practice', tab: 'Practice' };
+          ui.button('Next: ' + next.tab, function () {
+            open(next.id);
+          });
+        };
+
+        /* ---- A question. kind: slots (numbers typed into parts), one (options), many (tiles) ---- */
+        function slots(q) {
+          return (q.parts || [])
+            .filter(function (p) {
+              return typeof p !== 'string';
+            })
+            .map(function (p) {
+              return typeof p === 'number' ? { v: p } : p;
+            });
+        }
+        function same(a, b) {
+          return (
+            a.length === b.length &&
+            a.every(function (v, i) {
+              return v === b[i];
+            })
+          );
+        }
+        function sorted(a) {
+          return a.slice().sort(function (x, y) {
+            return x - y;
+          });
+        }
+        function rightSlots(q, values) {
+          var order = q.any
+            ? sorted
+            : function (v) {
+                return v;
+              };
+          return [
+            slots(q).map(function (p) {
+              return p.v;
+            }),
+          ]
+            .concat(q.also || [])
+            .some(function (w) {
+              return same(order(w), order(values));
+            });
+        }
+        function reasonOf(q, values) {
+          var hit = (q.why || []).filter(function (w) {
+            return same(q.any ? sorted(w[0]) : w[0], q.any ? sorted(values) : values);
+          })[0];
+          return hit ? hit[1] : q.no || 'Not yet. Try again, or press Hint.';
+        }
+        function freshQ(q) {
+          return {
+            typed: slots(q).map(function () {
+              return '';
+            }),
+            at: 0,
+            sel: [],
+            tried: null,
+            note: '',
+            kind: '',
+            done: false,
           };
         }
-
-        /**
-         * A number pad inside the page, so the phone's keyboard never covers the picture. o.before and
-         * o.after are the words round the number, o.go the button, o.label what the number is, o.enter(n)
-         * gets it. With o.units (a list) the kid also chooses the unit, and o.enter(n, unit) gets both. The
-         * next digit after an answer starts a new number.
-         */
-        function pad(o) {
-          var text = '';
-          var fresh = false;
-          var out = Kit.make('output', { 'aria-label': o.label, 'aria-live': 'polite' }, ['?']);
-          var go = Kit.button(o.go, 'primary wide', function () {
-            fresh = true;
-            o.enter(Number(text), unit);
-          });
-          var unit = null;
-          function ready() {
-            go.disabled = !/\d/.test(text) || !!(o.units && !unit);
-          }
-          function put(value) {
-            text = value;
-            out.textContent = text || '?';
-            ready();
-          }
-          var units = (o.units || []).map(function (u) {
-            var b = Kit.button(u, 'unit', function () {
-              unit = u;
-              units.forEach(function (other) {
-                other.classList.toggle('chosen', other === b);
-                other.setAttribute('aria-pressed', String(other === b));
-              });
-              ready();
-            });
-            b.setAttribute('aria-pressed', 'false');
-            return b;
-          });
-          function key(k) {
-            if (k === 'del') return put(fresh ? '' : text.slice(0, -1));
-            var base = fresh ? '' : text;
-            fresh = false;
-            if (k === '.' && base.indexOf('.') >= 0) return undefined;
-            if (base.replace('.', '').length >= 4) return undefined;
-            return put((base === '0' && k !== '.' ? '' : base) + (k === '.' && !base ? '0.' : k));
-          }
-          var keys = Kit.make('div', { cls: 'keys', role: 'group', 'aria-label': 'Number pad' });
-          '1234567890'.split('').forEach(function (d) {
-            keys.appendChild(Kit.button(d, '', key.bind(null, d)));
-          });
-          keys.appendChild(Kit.button('.', '', key.bind(null, '.'), 'Decimal point'));
-          keys.appendChild(Kit.button('⌫', '', key.bind(null, 'del'), 'Delete the last digit'));
-          var box = Kit.make('div', { cls: 'pad' }, [
-            Kit.make('div', { cls: 'screen' }, [o.before + ' ', out, ' ' + o.after].concat(units)),
-            keys,
-            go,
-          ]);
-          box.addEventListener('keydown', function (e) {
-            if (/^[0-9.]$/.test(e.key)) key(e.key);
-            else if (e.key === 'Backspace') key('del');
-          });
-          put('');
-          return box;
+        function judge(q, st, ok, why) {
+          st.done = ok;
+          st.note = ok ? '' : why;
+          st.kind = ok ? 'good' : 'bad';
+          if (S.tab === 'practice' && ok) Kit.progress(count(S.practice.list), L.practice.length);
         }
-
-        var running = 0;
-        /** Moves a number from one value to another in ms and draws each step; a new tween ends the old. */
-        function tween(from, to, ms, draw, done) {
-          running += 1;
-          var me = running;
-          if (Kit.reduced || from === to) {
-            draw(to);
-            if (done) done();
+        function valueOf(t) {
+          return Number(t.replace('−', '-'));
+        }
+        function drawSlots(q, st) {
+          var list = slots(q);
+          var row = make('div', { cls: 'screen' });
+          var boxes = [];
+          var check;
+          var n = 0;
+          q.parts.forEach(function (p) {
+            // Between two gaps with names the comma would start a line: a space is enough.
+            // A line break in the text starts a new line of the row.
+            if (typeof p === 'string') {
+              p.split('\n').forEach(function (line, k) {
+                if (k) row.appendChild(make('i', { cls: 'break' }));
+                if (line)
+                  row.appendChild(text(make('span'), line.replace(/, (?=[A-Za-z])/g, ' \u00a0')));
+              });
+              return undefined;
+            }
+            var i = n;
+            n += 1;
+            if (list.length === 1 || st.done) {
+              boxes[i] = make('output', {
+                cls: 'slot' + (p.up ? ' up' : ''),
+                'aria-live': 'polite',
+                'aria-label': 'Your answer',
+              });
+            } else {
+              boxes[i] = Kit.button('', '', function () {
+                st.at = i;
+                show();
+              });
+              boxes[i].className = 'slot' + (p.up ? ' up' : '');
+            }
+            return row.appendChild(boxes[i]);
+          });
+          function full() {
+            return st.typed.every(function (t) {
+              return /\d/.test(t);
+            });
+          }
+          function show() {
+            boxes.forEach(function (b, i) {
+              b.textContent = st.typed[i] || '?';
+              if (b.tagName === 'BUTTON') {
+                b.setAttribute('aria-pressed', i === st.at ? 'true' : 'false');
+                b.setAttribute('aria-label', 'Box ' + (i + 1) + ': ' + (st.typed[i] || 'empty'));
+              }
+            });
+            if (check) check.disabled = !full();
+          }
+          $('act').appendChild(row);
+          show();
+          if (st.done) return;
+          var keys = make('div', { cls: 'keys', role: 'group', 'aria-label': 'Number pad' });
+          var type = function (t) {
+            st.typed[st.at] = t;
+            st.note = '';
+            ui.say('');
+            show();
+          };
+          '1234567890'
+            .split('')
+            .concat(q.neg ? '−' : '.')
+            .forEach(function (c) {
+              keys.appendChild(
+                Kit.button(
+                  c,
+                  '',
+                  function () {
+                    var t = st.typed[st.at];
+                    if (c === '−') return type(t[0] === '−' ? t.slice(1) : '−' + t);
+                    if (t.length > 7 || (c === '.' && t.indexOf('.') >= 0)) return undefined;
+                    return type(t + c);
+                  },
+                  { '−': 'Minus', '.': 'Decimal point' }[c] || c,
+                ),
+              );
+            });
+          keys.appendChild(
+            Kit.button(
+              '⌫',
+              '',
+              function () {
+                type(st.typed[st.at].slice(0, -1));
+              },
+              'Delete',
+            ),
+          );
+          $('act').appendChild(keys);
+          check = Kit.button('Check', 'primary', function () {
+            var v = st.typed.map(valueOf);
+            judge(q, st, rightSlots(q, v), reasonOf(q, v));
+            draw();
+            $('feedback').scrollIntoView({ block: 'nearest' });
+          });
+          $('actions').appendChild(check);
+          show();
+        }
+        function drawOne(q, st) {
+          q.options.forEach(function (o, i) {
+            var cls =
+              'wide option' +
+              (st.done && i === q.a ? ' right' : st.tried === i && !st.done ? ' wrong' : '');
+            var b = ui.act(o, cls, function () {
+              st.tried = i;
+              judge(
+                q,
+                st,
+                i === q.a,
+                (q.why && q.why[i]) || q.no || 'Not yet. Try again, or press Hint.',
+              );
+            });
+            b.disabled = st.done;
+          });
+        }
+        function drawMany(q, st) {
+          ui.board(
+            q.options.map(function (o, i) {
+              var on = st.sel.indexOf(i) >= 0;
+              var right = q.a.indexOf(i) >= 0;
+              return {
+                t: o,
+                on: on,
+                off: st.done,
+                cls:
+                  (st.done && right ? 'good' : st.tried === i ? 'bad' : '') +
+                  (q.words ? ' word' : ''),
+                tap: function () {
+                  st.note = '';
+                  st.tried = null;
+                  if (on) st.sel.splice(st.sel.indexOf(i), 1);
+                  else st.sel.push(i);
+                },
+              };
+            }),
+            q.cols || 4,
+          );
+          if (st.done) return;
+          var check = Kit.button('Check', 'primary', function () {
+            var extra = st.sel.filter(function (i) {
+              return q.a.indexOf(i) < 0;
+            });
+            var missing = q.a.length - (st.sel.length - extra.length);
+            st.tried = extra.length ? extra[0] : null;
+            judge(
+              q,
+              st,
+              !extra.length && !missing,
+              extra.length
+                ? (q.why && q.why[q.options[extra[0]]]) ||
+                    plain(q.options[extra[0]]) + ' does not belong. ' + (q.no || '')
+                : missing === 1
+                  ? 'So far so good. One is missing.'
+                  : 'So far so good. ' + missing + ' are missing.',
+            );
+            draw();
+            $('feedback').scrollIntoView({ block: 'nearest' });
+          });
+          check.disabled = !st.sel.length;
+          $('actions').appendChild(check);
+        }
+        function count(list) {
+          return list.filter(function (q) {
+            return q.done;
+          }).length;
+        }
+        /** A list of questions: the practice, or a guided step. */
+        function drawList(list, st, word, end) {
+          var q = list[st.at];
+          var s = st.list[st.at];
+          ui.pick(
+            list.length,
+            st.at,
+            function (i) {
+              return st.list[i].done;
+            },
+            word,
+            function (i) {
+              st.at = i;
+            },
+          );
+          ui.task(
+            word + ' ' + (st.at + 1) + ' · ' + count(st.list) + ' of ' + list.length + ' done',
+            q.q,
+          );
+          if (q.eq) ui.eq(q.eq);
+          if (q.pic) L.pictures[q.pic[0]](ui, q.pic.slice(1), s);
+          if (q.options) (Array.isArray(q.a) ? drawMany : drawOne)(q, s);
+          else drawSlots(q, s);
+          if (!s.done) {
+            if (s.note) ui.say(s.note, s.kind);
+            $('actions').appendChild(
+              Kit.button('Hint', '', function () {
+                s.note = q.hint;
+                s.kind = '';
+                draw();
+                $('feedback').scrollIntoView({ block: 'nearest' });
+              }),
+            );
             return;
           }
-          var t0 = null;
-          requestAnimationFrame(function step(now) {
-            if (me !== running) return;
-            if (t0 === null) t0 = now;
-            var k = Math.min(1, (now - t0) / ms);
-            draw(k === 1 ? to : from + (to - from) * (1 - Math.pow(1 - k, 3)));
-            if (k < 1) requestAnimationFrame(step);
-            else if (done) done();
+          var left = st.list
+            .map(function (x, i) {
+              return x.done ? -1 : i;
+            })
+            .filter(function (i) {
+              return i >= 0;
+            });
+          if (!left.length) return end('Correct. ' + q.ok);
+          ui.say('Correct. ' + q.ok, 'good');
+          ui.button('Next ' + word.toLowerCase(), function () {
+            st.at =
+              left.filter(function (i) {
+                return i > st.at;
+              })[0] || left[0];
           });
         }
-        function stop() {
-          running += 1;
-        }
 
-        /** Reset clears the whole lab, so it asks once; any other tap takes the question back. */
-        function askReset(button, clear) {
-          var asked = false;
-          function set(on) {
-            asked = on;
-            button.textContent = on ? 'Clear all?' : 'Reset';
-            button.setAttribute(
-              'aria-label',
-              on ? 'Clear the whole lab? Tap again to clear it' : 'Reset the lab',
+        /* ---- The page ---- */
+        function ids() {
+          return L.steps.map(function (s) {
+            return s.id;
+          });
+        }
+        function shell() {
+          var main = $('lab');
+          main.appendChild(text(make('h1'), L.title));
+          main.appendChild(text(make('p', { cls: 'intro' }), L.intro));
+          var tabs = make('div', { cls: 'tabs', role: 'tablist', 'aria-label': 'Lab steps' });
+          L.steps.concat({ id: 'practice', tab: 'Practice' }).forEach(function (s, i) {
+            var t = make('button', { cls: 'tab', role: 'tab', type: 'button', 'data-tab': s.id }, [
+              make('span', { cls: 'n' }, [s.id === 'practice' ? 'Try it' : 'Step ' + (i + 1)]),
+              s.tab,
+            ]);
+            t.addEventListener('click', function () {
+              open(s.id);
+            });
+            tabs.appendChild(t);
+          });
+          main.appendChild(tabs);
+          var card = make('section', { cls: 'card stage', 'aria-label': 'Task and drawing' });
+          card.appendChild(
+            make('div', { cls: 'pick', id: 'pick', role: 'group', 'aria-label': 'Choose one' }),
+          );
+          card.appendChild(make('p', { cls: 'task', id: 'task', 'aria-live': 'polite' }));
+          card.appendChild(make('p', { cls: 'eqline', id: 'eq', 'aria-live': 'polite' }));
+          card.appendChild(
+            Kit.el('svg', {
+              class: 'scene',
+              id: 'scene',
+              viewBox: '0 0 360 200',
+              role: 'group',
+              'aria-label': 'Drawing',
+            }),
+          );
+          card.appendChild(make('div', { id: 'boards' }));
+          card.appendChild(make('p', { cls: 'hintline', id: 'hintline' }));
+          card.appendChild(make('div', { cls: 'act', id: 'act' }));
+          card.appendChild(make('p', { cls: 'feedback', id: 'feedback', 'aria-live': 'polite' }));
+          card.appendChild(make('div', { cls: 'actions', id: 'actions' }));
+          card.appendChild(make('div', { cls: 'metrics', id: 'metrics', 'aria-live': 'polite' }));
+          var how = make('section', { cls: 'card', 'aria-label': 'How to do it' }, [
+            make('h2', { id: 'howtitle' }),
+            make('ol', { cls: 'how', id: 'how' }),
+          ]);
+          main.appendChild(make('div', { cls: 'layout' }, [card, how]));
+          var ul = make('ul');
+          L.words.forEach(function (w) {
+            ul.appendChild(
+              make('li', {}, [text(make('b'), w[0]), text(make('span', { cls: 'f' }), w[1])]),
             );
-          }
-          document.addEventListener('click', function (e) {
-            if (e.target !== button) set(false);
-            else if (asked) {
-              set(false);
-              clear();
-            } else set(true);
           });
-          set(false);
+          main.appendChild(
+            make('section', { cls: 'card ref', 'aria-label': 'Words and rules' }, [
+              make('h2', {}, ['Words and rules']),
+              ul,
+            ]),
+          );
         }
-
-        /** A whole number from lo to hi, both included. */
-        function between(lo, hi) {
-          return lo + Math.floor(Math.random() * (hi - lo + 1));
+        function fresh() {
+          var s = { tab: L.steps[0].id };
+          var list = function (qs) {
+            return { at: 0, list: qs.map(freshQ) };
+          };
+          L.steps.forEach(function (x) {
+            s[x.id] = x.rounds ? list(x.rounds) : x.start();
+          });
+          s.practice = list(L.practice);
+          return s;
+        }
+        function draw() {
+          ['pick', 'boards', 'act', 'actions', 'metrics', 'eq', 'hintline'].forEach(function (id) {
+            $(id).textContent = '';
+          });
+          $('scene').style.display = 'none';
+          ui.say('');
+          var step = L.steps.filter(function (s) {
+            return s.id === S.tab;
+          })[0];
+          if (!step) {
+            drawList(L.practice, S.practice, 'Question', function (words) {
+              ui.say(words + ' All ' + L.practice.length + ' done. ' + L.end, 'good');
+            });
+          } else if (step.rounds) {
+            drawList(step.rounds, S[step.id], 'Task', function (words) {
+              ui.done(words + (step.end ? ' ' + step.end : ''));
+            });
+          } else step.draw(ui, S[step.id]);
+          $('pick').hidden = !$('pick').childNodes.length;
+          var how = step ? step.how : L.how;
+          text($('howtitle'), how[0]);
+          $('how').textContent = '';
+          how.slice(1).forEach(function (t) {
+            $('how').appendChild(text(make('li'), t));
+          });
+        }
+        function open(tab) {
+          S.tab = tab;
+          document.querySelectorAll('.tab').forEach(function (t) {
+            t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+          });
+          draw();
+          window.scrollTo(0, 0);
+        }
+        /* Reset asks first: a second press within four seconds clears the lab. */
+        function resetAsks() {
+          var b = $('reset');
+          var asked = 0;
+          b.addEventListener('click', function () {
+            if (!asked) {
+              b.textContent = 'Clear all?';
+              asked = setTimeout(function () {
+                asked = 0;
+                b.textContent = 'Reset';
+              }, 4000);
+              return;
+            }
+            clearTimeout(asked);
+            asked = 0;
+            b.textContent = 'Reset';
+            S = fresh();
+            open(S.tab);
+            Kit.progress(0, L.practice.length);
+          });
+        }
+        /** options from a range, and the right tiles by their text. */
+        function ready(q) {
+          if (q.range) {
+            q.options = [];
+            for (var v = q.range[0]; v <= q.range[1]; v += 1) q.options.push(String(v));
+          }
+          if (Array.isArray(q.a))
+            q.a = q.a.map(function (t) {
+              return q.options.indexOf(String(t));
+            });
+        }
+        /** A table: the first row is the head; on: "row.column" cells to mark. */
+        function sheet(ui, rows, title, on) {
+          var t = make('table', { cls: 'data' });
+          if (title) t.appendChild(text(make('caption'), title));
+          rows.forEach(function (r, i) {
+            var tr = make('tr');
+            r.forEach(function (c, j) {
+              var mark = on && on.indexOf(i + '.' + j) >= 0 ? { cls: 'on' } : {};
+              tr.appendChild(
+                text(make(i && j ? 'td' : 'th', mark), typeof c === 'number' ? num(c) : c),
+              );
+            });
+            t.appendChild(tr);
+          });
+          $('boards').appendChild(t);
+        }
+        /** The table as a picture of a question: ['table', rows, title, cells to mark at the end]. */
+        function table(ui, a, st) {
+          sheet(ui, a[0], a[1], st.done ? a[2] : null);
+        }
+        /** The end of one task of a step: on to the next open one, or to the next step. */
+        function finish(ui, s, count, ok, words, word) {
+          var left = [];
+          for (var i = 0; i < count; i += 1) if (!ok(i)) left.push(i);
+          if (!left.length) return ui.done(words);
+          ui.say(words, 'good');
+          return ui.button('Next ' + word, function () {
+            s.at = left[0];
+          });
+        }
+        function run(lab) {
+          L = lab;
+          L.practice.forEach(ready);
+          L.steps.forEach(function (s) {
+            (s.rounds || []).forEach(ready);
+          });
+          shell();
+          S = fresh();
+          resetAsks();
+          /* A piece that a step makes with Kit.piece('h', id, label) is dragged or tapped. */
+          var act = function (kind) {
+            return function (p, id, start) {
+              var step = L.steps.filter(function (s) {
+                return s.id === S.tab;
+              })[0];
+              if (!step || !step[kind === 'tap' ? 'tap' : 'drag']) return;
+              if (kind === 'tap') step.tap(S[step.id], p);
+              else {
+                if (!from) from = JSON.parse(JSON.stringify(S[step.id]));
+                step.drag(S[step.id], id, p.x - start.x, start.y - p.y, from);
+                if (kind === 'drop') from = null;
+              }
+              draw();
+            };
+          };
+          Kit.pieces($('scene'), 'h', {
+            tap: act('tap'),
+            move: act('move'),
+            drop: act('drop'),
+            cancel: function () {
+              from = null;
+            },
+          });
+          open(S.tab);
+          Kit.progress(0, L.practice.length);
+        }
+        /* ---- Drawings that several labs share: numbers and escaped text only ---- */
+        var C = {
+          ink: '#0f2542',
+          line: '#dce2ea',
+          blue: '#1c6fb7',
+          tile: '#e8f1fa',
+          gold: '#c9a35b',
+          deep: '#8a6a24',
+          red: '#c23b3b',
+          green: '#0e7a5b',
+          mute: '#51607a',
+        };
+        function word(x, y, t, colour, size, anchor) {
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" font-size="' +
+            (size || 15) +
+            '" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-opacity="0.85" text-anchor="' +
+            (anchor || 'middle') +
+            '" fill="' +
+            (colour || C.ink) +
+            '">' +
+            Kit.esc(t) +
+            '</text>'
+          );
+        }
+        /** n dots in equal rows; the dots left over stand apart, in red. */
+        function dots(n, rows) {
+          var cols = Math.floor(n / rows);
+          var over = n - rows * cols;
+          var g = Math.min(30, 330 / Math.max(cols, over), 150 / (rows + (over ? 1.5 : 0)));
+          var x = 180 - ((cols - 1) * g) / 2;
+          var y = 84 - ((rows - 1 + (over ? 1.5 : 0)) * g) / 2;
+          var m = '';
+          for (var i = 0; i < n; i += 1) {
+            var left = i >= rows * cols;
+            var k = left ? i - rows * cols : i % cols;
+            var row = left ? rows + 0.5 : Math.floor(i / cols);
+            m +=
+              '<circle cx="' +
+              (x + k * g) +
+              '" cy="' +
+              (y + row * g) +
+              '" r="' +
+              g * 0.36 +
+              '" fill="' +
+              (left ? C.red : C.blue) +
+              '"/>';
+          }
+          return m;
+        }
+        /** A number line: o = { min, max, step, marks: [[value, colour, text]], hops: [[a, b, colour, side]] }. */
+        function numberLine(o, y) {
+          var at = function (v) {
+            return Math.round((22 + ((v - o.min) / (o.max - o.min)) * 316) * 10) / 10;
+          };
+          var late = '';
+          var m = '<path d="M10 ' + y + 'H350" stroke="' + C.ink + '" stroke-width="1.5"/>';
+          for (var v = o.min; v <= o.max; v += o.step) {
+            m +=
+              '<path d="M' +
+              at(v) +
+              ' ' +
+              (y - 4) +
+              'v8" stroke="' +
+              C.ink +
+              '" stroke-width="1.5"/>';
+            if (!o.every || Math.round((v - o.min) / o.step) % o.every === 0)
+              late += word(at(v), y + 20, num(v), C.mute, 12);
+          }
+          (o.hops || []).forEach(function (h) {
+            var up = h[3] || -1;
+            var w = Math.abs(at(h[1]) - at(h[0])) / 2;
+            m +=
+              '<path d="M' +
+              at(h[0]) +
+              ' ' +
+              (y + up * 5) +
+              'Q' +
+              (at(h[0]) + at(h[1])) / 2 +
+              ' ' +
+              (y + up * Math.min(64, 18 + w * 1.2)) +
+              ' ' +
+              at(h[1]) +
+              ' ' +
+              (y + up * 5) +
+              '" fill="none" stroke="' +
+              h[2] +
+              '" stroke-width="2"/>';
+          });
+          m += late;
+          (o.marks || []).forEach(function (k) {
+            m +=
+              '<circle cx="' +
+              at(k[0]) +
+              '" cy="' +
+              y +
+              '" r="8" fill="' +
+              k[1] +
+              '" stroke="' +
+              C.ink +
+              '" stroke-width="1.5"/>';
+            if (k[2]) m += word(at(k[0]), y - (o.hops && o.hops.length ? 34 : 16), k[2], C.ink, 15);
+          });
+          return m;
+        }
+        /** Two sets of primes and what they share. */
+        function venn(names, left, both, right, piece) {
+          var put = function (list, cx, side) {
+            return list
+              .map(function (p, i) {
+                var cols = list.length > 3 ? 2 : 1;
+                var rows = Math.ceil(list.length / cols);
+                var x = cx + (cols === 2 ? (i % 2 ? 26 : -26) : 0);
+                var y = 108 + (Math.floor(i / cols) - (rows - 1) / 2) * 52;
+                return (
+                  '<g' +
+                  (piece && side !== 'both'
+                    ? Kit.piece('h', side + i, 'Prime ' + p + ', ' + side)
+                    : '') +
+                  '><circle cx="' +
+                  x +
+                  '" cy="' +
+                  y +
+                  '" r="26" fill="transparent"/><circle class="ring" cx="' +
+                  x +
+                  '" cy="' +
+                  y +
+                  '" r="17" fill="' +
+                  (side === 'both' ? '#f0dfba' : '#fff') +
+                  '" stroke="' +
+                  (side === 'both' ? C.deep : C.blue) +
+                  '" stroke-width="1.5"/>' +
+                  word(x, y + 6, String(p), C.ink, 17) +
+                  '</g>'
+                );
+              })
+              .join('');
+          };
+          return (
+            '<circle cx="132" cy="108" r="92" fill="#e8f1fa" fill-opacity=".7" stroke="' +
+            C.blue +
+            '" stroke-width="1.5"/><circle cx="228" cy="108" r="92" fill="#e8f1fa" fill-opacity=".7" stroke="' +
+            C.blue +
+            '" stroke-width="1.5"/>' +
+            word(40, 18, names[0], C.blue, 18) +
+            word(320, 18, names[1], C.blue, 18) +
+            put(left, 84, 'left') +
+            put(both, 180, 'both') +
+            put(right, 276, 'right')
+          );
+        }
+        /** A pyramid of numbers, top row first; each number is made from the two below it. */
+        function pyramid(rows) {
+          var h = 44;
+          var w = 74;
+          return rows
+            .map(function (r, i) {
+              return r
+                .map(function (t, j) {
+                  var x = 180 + (j - (r.length - 1) / 2) * w;
+                  var ask = t === '?';
+                  return (
+                    '<rect x="' +
+                    (x - w / 2 + 1) +
+                    '" y="' +
+                    (6 + i * h) +
+                    '" width="' +
+                    (w - 2) +
+                    '" height="' +
+                    (h - 2) +
+                    '" rx="8" fill="' +
+                    (ask ? '#f7edd9' : '#fff') +
+                    '" stroke="' +
+                    (ask ? C.gold : C.line) +
+                    '" stroke-width="1.5"/>' +
+                    word(
+                      x,
+                      33 + i * h,
+                      typeof t === 'number' ? num(t) : t,
+                      ask ? C.deep : C.ink,
+                      18,
+                    )
+                  );
+                })
+                .join('');
+            })
+            .join('');
         }
 
         return {
-          say: say,
-          reward: reward,
-          pad: pad,
-          tween: tween,
-          stop: stop,
-          askReset: askReset,
-          between: between,
+          run: run,
+          finish: finish,
+          sheet: sheet,
+          table: table,
+          num: num,
+          text: text,
+          C: C,
+          word: word,
+          dots: dots,
+          numberLine: numberLine,
+          venn: venn,
+          pyramid: pyramid,
         };
+      })();
+
+      /* The unit part of the plain lab kit (docs/adr/0156): a ladder of prefixes, every rung 1000 times the
+         one below. Marker "lab-kit: with units". */
+      var Units = (function () {
+        'use strict';
+        var C = Lab.C;
+        var word = Lab.word;
+        var RUNGS = [
+          ['T', 'tera', 12],
+          ['G', 'giga', 9],
+          ['M', 'mega', 6],
+          ['k', 'kilo', 3],
+          ['', '', 0],
+          ['m', 'milli', -3],
+          ['µ', 'micro', -6],
+          ['n', 'nano', -9],
+        ];
+        /** A number written out, in groups of three, from whole digits and a power of ten: 36 × 10^5. */
+        function long(digits, power) {
+          var s = String(digits);
+          if (power >= 0) s += '0'.repeat(power);
+          else {
+            s = s.padStart(1 - power, '0');
+            s = s.slice(0, power) + '.' + s.slice(power);
+            s = s.replace(/\.?0+$/, '');
+          }
+          var p = s.split('.');
+          p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009');
+          if (p[1]) p[1] = p[1].replace(/(\d{3})(?=\d)/g, '$1\u2009');
+          return p.join('.');
+        }
+        /**
+         * Go up and down the ladder: tasks [{ q, digits, power, from, want, unit, name, ok }]: the amount is
+         * digits × 10^power of the unit on rung `from`; done on rung `want`. one: how the first power is said.
+         */
+        function ladderStep(base, d) {
+          return Object.assign(
+            {
+              start: function () {
+                return {
+                  at: 0,
+                  v: d.map(function (t) {
+                    return t.from;
+                  }),
+                };
+              },
+              draw: function (ui, s) {
+                var t = d[s.at];
+                var v = s.v[s.at];
+                var ok = function (k) {
+                  return s.v[k] === d[k].want;
+                };
+                var rung = RUNGS[v];
+                var now = long(t.digits, t.power + RUNGS[t.from][2] - rung[2]);
+                ui.pick(d.length, s.at, ok, 'Amount', function (k) {
+                  s.at = k;
+                });
+                ui.task('Your task', t.q);
+                ui.eq(now + ' ' + rung[0] + t.unit);
+                var m = '';
+                RUNGS.forEach(function (r, i) {
+                  var y = 6 + i * 25;
+                  var here = i === v;
+                  m +=
+                    '<rect x="60" y="' +
+                    y +
+                    '" width="240" height="25" fill="' +
+                    (here ? '#cfe2f3' : '#fff') +
+                    '" stroke="' +
+                    (here ? C.blue : '#dce2ea') +
+                    '"/>' +
+                    word(72, y + 18, r[0] + t.unit, here ? C.blue : C.ink, 15, 'start') +
+                    word(
+                      125,
+                      y + 18,
+                      r[1] + (r[1] ? t.name : t.name),
+                      here ? C.blue : C.mute,
+                      14,
+                      'start',
+                    ) +
+                    word(276, y + 18, r[2] ? '10' : '1', here ? C.blue : C.mute, 14, 'end');
+                  if (r[2])
+                    m += word(
+                      278,
+                      y + 11,
+                      (r[2] < 0 ? '−' : '') + Math.abs(r[2]),
+                      here ? C.blue : C.mute,
+                      10,
+                      'start',
+                    );
+                });
+                ui.scene(212, m, 'A ladder of units');
+                var go = function (k) {
+                  return function () {
+                    s.v[s.at] += k;
+                  };
+                };
+                ui.mover(
+                  [
+                    ['↑', 'Bigger unit', go(-1), v === 0],
+                    ['↓', 'Smaller unit', go(1), v === RUNGS.length - 1],
+                  ],
+                  '1 step = 1000',
+                );
+                if (ok(s.at)) return Lab.finish(ui, s, d.length, ok, t.ok, 'amount');
+                return undefined;
+              },
+            },
+            base,
+          );
+        }
+        return { pictures: { table: Lab.table }, ladderStep: ladderStep, long: long };
       })();
     </script>
 
     <script>
       (function () {
         'use strict';
-        var $ = Kit.$;
-        var say = Story.say;
-        var feedback = Kit.feedback;
-        var button = Kit.button;
-        var INK = '#0f2542';
         var DATA = Kit.data({
-          large: {
-            digits: '24',
-            off: 0,
-            start: 1,
-            target: 7,
-            from: '2.4',
-            unit: 'Mm',
-            base: 'm',
-            to: '2 400 000',
-          },
-          small: {
-            digits: '36000',
-            off: 4,
-            start: 9,
-            target: 3,
-            from: '36 000',
-            unit: 'µm',
-            base: 'm',
-            to: '0.036',
-          },
-          sort: [
-            ['µg', 'g', 'div'],
-            ['kL', 'L', 'mul'],
-            ['m', 'Gm', 'div'],
-            ['g', 'mg', 'mul'],
-          ],
-          practice: {
-            cl: { from: 650, to: 6.5 },
-            kg: { from: 0.0008, g: 0.8, mg: 800 },
-            slip: { from: 5000, to: '0.005' },
-            ns: [40, 15, 75],
-          },
-          alien: { rounds: 6, puffs: 3 },
-          orders: [
-            [3, 'kg', 'g', 'of cheese'],
-            [4000, 'mL', 'L', 'of juice'],
-            [0.5, 'kg', 'g', 'of moon dust'],
-            [2, 'L', 'mL', 'of soup'],
-            [7000, 'g', 'kg', 'of rice'],
-            [6, 'm', 'cm', 'of pasta'],
-            [250, 'cm', 'm', 'of bread'],
-            [9, 'g', 'mg', 'of pepper'],
-            [1500, 'mg', 'g', 'of salt'],
-            [8, 'km', 'm', 'of string cheese'],
-            [300, 'cL', 'L', 'of milk'],
-            [0.25, 'L', 'mL', 'of honey'],
-          ],
-        });
-
-        /* ---- The maths: worked out, never typed twice ---- */
-        var POWER = { T: 12, G: 9, M: 6, k: 3, h: 2, c: -2, m: -3, µ: -6, n: -9 };
-        function powerOf(unit) {
-          return unit.length === 1 ? 0 : POWER[unit.charAt(0)];
-        }
-        /** What a number of one unit is in another unit, without the errors of computer decimals. */
-        function change(n, from, to) {
-          return Number((n * Math.pow(10, powerOf(from) - powerOf(to))).toPrecision(12));
-        }
-        function words(s) {
-          return s.length < 5 ? s : s.replace(/\B(?=(\d{3})+$)/g, ' ');
-        }
-        /** The number that the digits show when the point stands after cell k. */
-        function reading(d, k) {
-          var a = '';
-          var b = '';
-          for (var i = 0; i < 9; i += 1) {
-            var c = i >= d.off && i < d.off + d.digits.length ? d.digits.charAt(i - d.off) : '0';
-            if (i < k) a += c;
-            else b += c;
-          }
-          b = b.replace(/0+$/, '');
-          a = a.replace(/^0+(?=\d)/, '') || '0';
-          return words(a) + (b ? '.' + b : '');
-        }
-        var L = DATA.large;
-        var M = DATA.small;
-        var P = DATA.practice;
-        var ok = [
-          reading(L, L.start) === L.from &&
-            reading(L, L.target) === L.to &&
-            L.target - L.start === powerOf(L.unit),
-          reading(M, M.start) === M.from &&
-            reading(M, M.target) === M.to &&
-            M.target - M.start === powerOf(M.unit),
-          DATA.sort.every(function (q) {
-            return powerOf(q[0]) > powerOf(q[1]) === (q[2] === 'mul');
-          }),
-          change(P.cl.from, 'cL', 'L') === P.cl.to &&
-            change(P.kg.from, 'kg', 'g') === P.kg.g &&
-            change(P.kg.from, 'kg', 'mg') === P.kg.mg,
-          String(change(P.slip.from, 'µm', 'm')) === P.slip.to,
-          DATA.orders.every(function (q) {
-            return String(change(q[0], q[1], q[2])).replace('.', '').length <= 4;
-          }),
-        ];
-        if (!Kit.check('Converting units lab', ok)) return;
-
-        /* ---- State: every step keeps its own ---- */
-        var STEPS = ['large', 'small', 'sort'];
-        var TOTAL = STEPS.length + 4;
-        var S = { tab: 'large', pi: 0, done: {}, kept: {}, cur: null };
-        var svg = $('scene');
-        var GREEN = '#0e7a5b';
-        var SKY = '#1c6fb7';
-        var BROWN = '#8a6a24';
-        function shape(d, fill, extra) {
-          return (
-            '<path d="' +
-            d +
-            '" fill="' +
-            fill +
-            '" stroke="#0f2542" stroke-width="2" stroke-linejoin="round"' +
-            (extra || '') +
-            '/>'
-          );
-        }
-        function ringOf(x, y, r) {
-          return (
-            'M' +
-            (x - r) +
-            ' ' +
-            y +
-            ' a' +
-            r +
-            ' ' +
-            r +
-            ' 0 1 0 ' +
-            2 * r +
-            ' 0 a' +
-            r +
-            ' ' +
-            r +
-            ' 0 1 0 ' +
-            -2 * r +
-            ' 0 Z'
-          );
-        }
-        function box(x, y, w, h, fill, line) {
-          return (
-            '<rect x="' +
-            x +
-            '" y="' +
-            y +
-            '" width="' +
-            w +
-            '" height="' +
-            h +
-            '" rx="14" fill="' +
-            fill +
-            '" stroke="' +
-            line +
-            '" stroke-width="2"/>'
-          );
-        }
-        function card(id, x, y, w, words, good, size) {
-          return (
-            '<g' +
-            Kit.piece('pick', id, words) +
-            '>' +
-            box(x, y, w, 62, good ? '#dff1e6' : '#ffffff', good ? GREEN : INK) +
-            text(x + w / 2, y + 41, words, { size: size || 28, fill: good ? GREEN : INK }) +
-            '</g>'
-          );
-        }
-        /* The reward: the lab's own picture, filled one task at a time. */
-        var drawReward = Story.reward($('reward'), function (done) {
-          var h = '';
-          for (var i = 0; i < TOTAL; i += 1) {
-            var x = i < 4 ? 20 + i * 20 : 30 + (i - 4) * 20;
-            var y = i < 4 ? 40 : 60;
-            h +=
-              '<circle cx="' +
-              x +
-              '" cy="' +
-              y +
-              '" r="8" fill="' +
-              (i < done ? '#fce7b0' : '#ffffff') +
-              '" stroke="' +
-              (i < done ? '#8a6a24' : '#9aa6b5') +
-              '" stroke-width="2"/>';
-            if (i < done)
-              h +=
-                '<circle cx="' +
-                (x - 2) +
-                '" cy="' +
-                (y - 2) +
-                '" r="2" fill="#8a6a24"/><circle cx="' +
-                (x + 3) +
-                '" cy="' +
-                (y + 2) +
-                '" r="1.5" fill="#8a6a24"/>';
-          }
-          return h;
-        });
-        function showReward() {
-          var n = Object.keys(S.done).length;
-          drawReward(n, TOTAL);
-          $('found').textContent =
-            n === TOTAL
-              ? 'All ' + TOTAL + ' done. The poster is ready!'
-              : n + ' of ' + TOTAL + ' done';
-        }
-        function key() {
-          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
-        }
-        function markDone() {
-          var k = key();
-          if (S.tab === 'free' || S.done[k]) return;
-          S.done[k] = true;
-          Kit.progress(Object.keys(S.done).length, TOTAL);
-          showReward();
-          drawPick();
-        }
-
-        /* ---- Drawing: numbers and our own words only ---- */
-        function text(x, y, s, o) {
-          o = o || {};
-          return (
-            '<text x="' +
-            x +
-            '" y="' +
-            y +
-            '" text-anchor="' +
-            (o.anchor || 'middle') +
-            '" font-family="' +
-            (o.fam || 'Jost') +
-            '" font-size="' +
-            (o.size || 15) +
-            '" fill="' +
-            (o.fill || INK) +
-            '">' +
-            Kit.esc(s) +
-            '</text>'
-          );
-        }
-        function path(d, col, w, extra) {
-          return (
-            '<path d="' +
-            d +
-            '" fill="none" stroke="' +
-            col +
-            '" stroke-width="' +
-            w +
-            '" stroke-linecap="round" stroke-linejoin="round"' +
-            (extra || '') +
-            '/>'
-          );
-        }
-        function dot(x, y, r, col) {
-          return (
-            '<circle class="ring" cx="' +
-            x +
-            '" cy="' +
-            y +
-            '" r="' +
-            r +
-            '" fill="' +
-            col +
-            '" stroke="#0f2542" stroke-width="1.5"/>'
-          );
-        }
-        function paint(html) {
-          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
-        }
-        function nextStep(tab) {
-          var act = $('act');
-          act.textContent = '';
-          act.appendChild(
-            button('Next step', 'primary wide', function () {
-              open(tab);
-            }),
-          );
-        }
-
-        function chips(label, list, fn) {
-          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
-          list.forEach(function (o) {
-            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
-          });
-          return box;
-        }
-
-        /** A number pad with one right answer: p = [before, after, label, answer]. */
-        function ask(p, wrong, right, done) {
-          return Story.pad({
-            before: p[0],
-            after: p[1],
-            label: p[2],
-            go: 'Check',
-            enter: function (n) {
-              if (n !== p[3]) return feedback(wrong(n), 'bad');
-              feedback('Yes: ' + right, 'good');
-              S.cur.lines = [{ row: right }];
-              return done();
+          title: 'Up divides, down multiplies',
+          intro: 'A smaller unit needs a bigger number.',
+          ladder: [
+            {
+              q: 'Write 4.2 Mm in metres.',
+              digits: 42,
+              power: -1,
+              from: 2,
+              want: 4,
+              unit: 'm',
+              name: 'metre',
+              ok: '4.2 × 1000 × 1000 = 4 200 000 m. Down the ladder you multiply.',
             },
-          });
-        }
-        function put(node) {
-          $('act').textContent = '';
-          if (node) $('act').appendChild(node);
-        }
-        /* ================= Steps 1 and 2: pull the point ================= */
-        var CELL = { x: 18, y: 118, w: 36, h: 56 };
-        function pointX(k) {
-          return CELL.x + k * CELL.w;
-        }
-        function drawPoint() {
-          var st = S.cur;
-          var d = S.tab === 'large' ? L : M;
-          var h =
-            text(180, 40, d.from + ' ' + d.unit, { size: 30 }) +
-            text(180, 76, d === L ? '1 Mm = 1 000 000 m' : '1 000 000 µm = 1 m', {
-              size: 21,
-              fill: SKY,
-            });
-          for (var i = 0; i < 9; i += 1) {
-            var own = i >= d.off && i < d.off + d.digits.length;
-            var zero =
-              !own &&
-              ((i < st.k && i >= d.off) ||
-                (i >= st.k && i < d.off) ||
-                (i === st.k - 1 && i < d.off));
-            var lost = own && i >= st.k && /^0+$/.test(d.digits.slice(i - d.off));
-            h +=
-              '<rect x="' +
-              (pointX(i) + 2) +
-              '" y="' +
-              CELL.y +
-              '" width="' +
-              (CELL.w - 4) +
-              '" height="' +
-              CELL.h +
-              '" rx="8" fill="' +
-              (own ? '#e3f0fa' : '#f5f7fa') +
-              '" stroke="#dce2ea" stroke-width="1.5"/>';
-            if (own || zero)
-              h += text(
-                pointX(i) + CELL.w / 2,
-                CELL.y + 40,
-                own ? d.digits.charAt(i - d.off) : '0',
-                { size: 32, fill: lost ? '#9aa6b5' : own ? INK : BROWN },
-              );
-          }
-          var moved = Math.abs(st.k - d.start);
-          var x = pointX(st.k);
-          if (moved)
-            h +=
-              path(
-                'M' + pointX(d.start) + ' 204 Q' + (pointX(d.start) + x) / 2 + ' 230 ' + x + ' 204',
-                BROWN,
-                3,
-              ) +
-              text((pointX(d.start) + x) / 2, 246, moved + (moved === 1 ? ' place' : ' places'), {
-                size: 20,
-                fill: BROWN,
-              });
-          h += st.finished
-            ? dot(x, 172, 7, '#c23b3b')
-            : '<g' +
-              Kit.piece('point', 'p', 'The decimal point. Pull it, or tap to move it one place.') +
-              '><circle cx="' +
-              x +
-              '" cy="172" r="26" fill="transparent"/>' +
-              dot(x, 172, 12, '#c23b3b') +
-              '</g>';
-          paint(h);
-          Kit.show($('eq'), {
-            cls: st.finished ? 'rel-ok' : '',
-            t:
-              (st.finished ? d.from + ' ' + d.unit + ' = ' : '') +
-              reading(d, st.k) +
-              ' ' +
-              (st.finished ? d.base : ''),
-          });
-          $('hintline').textContent = st.finished
-            ? ''
-            : 'Pull the red point, one place for each zero of one million.';
-        }
-        function pointTo(k, drop) {
-          var st = S.cur;
-          if ((S.tab !== 'large' && S.tab !== 'small') || st.finished) return;
-          var d = S.tab === 'large' ? L : M;
-          st.k = Math.max(1, Math.min(9, Math.round(k)));
-          if (drop && st.k !== d.start) {
-            if (st.k === d.target) {
-              st.finished = true;
-              markDone();
-              feedback('Yes: ' + d.from + ' ' + d.unit + ' = ' + d.to + ' ' + d.base + '.', 'good');
-              if (d === L)
-                say('nadeen', 'happy', 'Six zeros, six places. And the number gets larger!');
-              else
-                say(
-                  'hussein',
-                  'happy',
-                  'Six places to the left. The number gets smaller this time.',
-                );
-            } else if (st.k < d.start !== d.target < d.start)
-              feedback(
-                d === L
-                  ? 'That is the wrong way: a metre is much smaller than a megametre, so we need more metres.'
-                  : 'That is the wrong way: a metre is much larger than a micrometre, so we need fewer metres.',
-                'bad',
-              );
-            else
-              feedback(
-                Math.abs(st.k - d.start) +
-                  ' places. One million has more zeros than that' +
-                  (Math.abs(st.k - d.start) > 6 ? '? No, it has 6.' : '.'),
-                'bad',
-              );
-          }
-          drawPoint();
-          pointAct();
-        }
-        function pointAct() {
-          return S.cur.finished ? nextStep(S.tab === 'large' ? 'small' : 'sort') : put(null);
-        }
-
-        /* ================= Step 3: multiply or divide ================= */
-        function drawSort() {
-          var st = S.cur;
-          var h = '';
-          DATA.sort.forEach(function (q, i) {
-            var y = 18 + i * 68;
-            var on = i === st.q && !st.finished;
-            h += box(
-              20,
-              y,
-              320,
-              58,
-              i < st.q ? '#dff1e6' : on ? '#fff7e6' : '#f5f7fa',
-              i < st.q ? GREEN : on ? BROWN : '#dce2ea',
-            );
-            h +=
-              text(110, y + 39, q[0] + ' → ' + q[1], { size: 27 }) +
-              text(
-                262,
-                y + 39,
-                i < st.q ? (q[2] === 'mul' ? '× multiply' : '÷ divide') : on ? '?' : '',
-                { size: 25, fill: i < st.q ? GREEN : BROWN },
-              );
-          });
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: 'Large to small ×, small to large ÷' }
-              : DATA.sort[st.q][0] + ' to ' + DATA.sort[st.q][1],
-          );
-          $('hintline').textContent = '';
-        }
-        function sortAct() {
-          var st = S.cur;
-          if (st.finished) return nextStep('practice');
-          var q = DATA.sort[st.q];
-          return put(
-            chips(
-              'Multiply or divide',
-              [
-                ['mul', '× multiply'],
-                ['div', '÷ divide'],
+            {
+              q: 'Write 45 000 µg in grams.',
+              digits: 45,
+              power: 3,
+              from: 6,
+              want: 4,
+              unit: 'g',
+              name: 'gram',
+              ok: '45 000 ÷ 1000 ÷ 1000 = 0.045 g. Up the ladder you divide.',
+            },
+            {
+              q: 'A cell is 0.000 03 m long. Which unit gives a number that is easy to read?',
+              digits: 3,
+              power: -5,
+              from: 4,
+              want: 6,
+              unit: 'm',
+              name: 'metre',
+              ok: '30 µm. With mm it is still 0.03, and with nm it is 30 000.',
+            },
+          ],
+          end: 'You can change large and small units, both ways.',
+          how: [
+            'For every question',
+            'What is 1 of the unit?',
+            'To a smaller unit: multiply. To a bigger one: divide.',
+            'Check: is the number bigger or smaller, as it must be?',
+          ],
+          words: [
+            ['To a smaller unit', 'Multiply: more of them'],
+            ['To a bigger unit', 'Divide: fewer of them'],
+            ['1 light year', 'A distance: about 9.46 × 10^{15} m'],
+            ['Bytes', '1 MB = 1024 KB, 1 GB = 1024 MB'],
+            ['Standard form', 'One digit before the point, not 0'],
+          ],
+          one: [
+            {
+              q: 'First say what 1 unit is. Change 23.5 km to metres.',
+              parts: ['1 km = ', 1000, ' m\n23.5 km = ', 23500, ' m'],
+              why: [
+                [[1000, 0.0235], 'A smaller unit needs a bigger number: multiply.'],
+                [[100, 2350], 'Kilo is 1000.'],
               ],
-              function (v) {
-                if (v !== q[2])
-                  return feedback(
-                    q[2] === 'mul'
-                      ? 'The new unit is smaller. We need more of them.'
-                      : 'The new unit is larger. We need fewer of them.',
-                    'bad',
-                  );
-                feedback(
-                  'Yes: the new unit is ' +
-                    (v === 'mul' ? 'smaller, so we need more.' : 'larger, so we need fewer.'),
-                  'good',
-                );
-                st.q += 1;
-                if (st.q === DATA.sort.length) {
-                  st.finished = true;
-                  markDone();
-                  say(
-                    'rehab',
-                    'happy',
-                    'Now I ask only one question: is the new unit larger or smaller?',
-                  );
-                }
-                drawSort();
-                return sortAct();
+              no: '1000, then 23.5 × 1000.',
+              hint: 'Kilo is 1000.',
+              ok: '23.5 × 1000 = 23 500.',
+            },
+            {
+              q: 'Now up. Change 64 000 mL to litres.',
+              parts: [1000, ' mL = 1 L\n64 000 mL = ', 64, ' L'],
+              why: [
+                [[1000, 64000000], 'A bigger unit needs a smaller number: divide.'],
+                [[100, 640], 'Milli is one thousandth.'],
+              ],
+              no: '1000, then 64 000 ÷ 1000.',
+              hint: 'Milli is one thousandth.',
+              ok: '64 000 ÷ 1000 = 64.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Change 840 cm to metres.',
+              parts: [8.4, ' m'],
+              why: [
+                [[0.84], 'Centi is one hundredth, not one thousandth.'],
+                [[84000], 'A metre is bigger than a centimetre: divide.'],
+              ],
+              hint: '100 cm = 1 m.',
+              ok: '840 ÷ 100 = 8.4.',
+            },
+            {
+              q: 'Change 0.7 hL to litres.',
+              parts: [70, ' L'],
+              why: [
+                [[700], 'Hecto is 100, not 1000.'],
+                [[0.007], 'A litre is smaller than a hectolitre: multiply.'],
+              ],
+              hint: '1 hL = 100 L.',
+              ok: '0.7 × 100 = 70.',
+            },
+            {
+              q: 'Change 2.5 Gg to grams.',
+              parts: ['2.5 × 10', { v: 9, up: 1 }, ' g'],
+              why: [
+                [[6], 'That is mega.'],
+                [[10], '2.5 stays in front, so the power is only from giga.'],
+                [[12], 'That is tera.'],
+              ],
+              hint: 'Giga is 10^{9}.',
+              ok: '2 500 000 000 g.',
+            },
+            {
+              q: 'Jupiter is about 778 000 000 000 m from the Sun. Write it in gigametres.',
+              parts: [778, ' Gm'],
+              why: [
+                [[0.778], 'That is in terametres.'],
+                [[778000], 'That is in megametres.'],
+                [[7.78], 'Divide by 1 000 000 000.'],
+              ],
+              hint: '1 Gm = 1 000 000 000 m.',
+              ok: 'Take off 9 zeros.',
+            },
+            {
+              q: 'A virus is 0.000 000 2 m long. Which one is the same length?',
+              options: ['200 nm', '20 nm', '2 µm', '200 µm'],
+              a: 0,
+              why: ['', '20 nm = 0.000 000 02 m.', '2 µm = 0.000 002 m.', '200 µm = 0.0002 m.'],
+              hint: 'In µm it is 0.2.',
+              ok: '0.2 µm = 200 nm.',
+            },
+            {
+              q: 'A star is 4.2 light years away. 1 light year is 9.46 × 10^{15} m. Write the distance in metres, to 3 significant figures.',
+              parts: [3.97, ' × 10', { v: 16, up: 1 }, ' m'],
+              why: [
+                [[39.7, 15], 'In standard form there is one digit before the point.'],
+                [[3.97, 15], '39.7 becomes 3.97, so the power goes up by 1.'],
+                [[2.25, 15], 'Multiply by 4.2, do not divide.'],
+              ],
+              no: '4.2 × 9.46, then write it in standard form.',
+              hint: '4.2 × 9.46 = 39.732.',
+              ok: '39.732 × 10^{15} = 3.97 × 10^{16}.',
+            },
+            {
+              q: 'Which list of files is in order, from the smallest?',
+              options: [
+                '15 KB, 870 KB, 36.5 MB, 4.1 TB',
+                '4.1 TB, 15 KB, 36.5 MB, 870 KB',
+                '15 KB, 36.5 MB, 870 KB, 4.1 TB',
+              ],
+              a: 0,
+              why: [
+                '',
+                'This is only by the numbers. Look at the units first.',
+                '870 KB is less than 1 MB.',
+              ],
+              hint: 'KB, MB, then GB and TB.',
+              ok: 'First the units, then the numbers.',
+            },
+            {
+              q: '1 GB = 1024 MB. How many photos of 4 MB fit on a card of 8 GB?',
+              parts: [2048, ' photos'],
+              why: [
+                [[256], 'That is for 1 GB.'],
+                [[2000], 'Here 1 GB is 1024 MB, not 1000 MB.'],
+                [[32768], 'Divide by 4, do not multiply.'],
+              ],
+              hint: '8 × 1024 = 8192 MB.',
+              ok: '8192 ÷ 4 = 2048.',
+            },
+            {
+              q: 'Three runs of a computer: 0.09 s, 95 ms and 80 000 µs. Which one is the fastest?',
+              options: ['0.09 s', '95 ms', '80 000 µs'],
+              a: 2,
+              why: ['0.09 s = 90 ms.', '95 ms is the slowest.', ''],
+              hint: 'Write all three in ms.',
+              ok: '80 000 µs = 80 ms. The smallest time is the fastest.',
+            },
+            {
+              q: 'A ship has a mass of 450 kt when it is full and 60 kt when it is empty. Full, it holds 3 000 000 barrels of oil. Find the mass of 1 barrel in kilograms.',
+              parts: [130, ' kg'],
+              why: [
+                [[0.13], 'That is in tonnes.'],
+                [[150], 'Take away the empty ship first.'],
+                [[170], 'Take the empty ship away, do not add it.'],
+              ],
+              hint: 'The oil: 390 kt = 390 000 t = 390 000 000 kg.',
+              ok: '390 000 000 ÷ 3 000 000 = 130.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Units.pictures,
+            steps: [
+              Units.ladderStep(
+                {
+                  id: 'ladder',
+                  tab: 'Ladder',
+                  how: [
+                    'What to look for',
+                    'Down one step: the unit is smaller, the number × 1000.',
+                    'Up one step: the unit is bigger, the number ÷ 1000.',
+                    'The amount itself never changes.',
+                  ],
+                },
+                DATA.ladder,
+              ),
+              {
+                id: 'one',
+                tab: 'One unit',
+                how: [
+                  'Two steps',
+                  'Write what 1 unit is.',
+                  'Then multiply or divide.',
+                  'Ask: should the number be bigger or smaller?',
+                ],
+                rounds: DATA.one,
               },
-            ),
-          );
-        }
-
-        /* ================= The four challenges ================= */
-        var CHALLENGE = [
-          {
-            goal: 'This bottle holds 650 cL. How many litres is that?',
-            hello: [
-              'hussein',
-              'happy',
-              'A bottle for the whole team! But the label is in centilitres.',
             ],
-            draw: function (st) {
-              return (
-                shape(
-                  'M150 60 h60 v34 q34 14 34 50 v108 q0 14 -14 14 h-100 q-14 0 -14 -14 v-108 q0 -36 34 -50 Z',
-                  '#dceaf5',
-                ) +
-                shape('M117 160 h126 v92 q0 13 -13 13 h-100 q-13 0 -13 -13 Z', '#5aa5dc') +
-                shape('M146 40 h68 v22 h-68 Z', '#c9a35b') +
-                text(180, 220, st.finished ? '6.5 L' : '650 cL', { size: 30, fill: '#ffffff' })
-              );
-            },
-            pad: ['650 cL =', 'L', 'The number of litres in 650 centilitres', P.cl.to],
-            wrong: function (n) {
-              return n === 65
-                ? 'One more place.'
-                : n === 0.65
-                  ? 'One place too many. There are 100 cL in a litre.'
-                  : 'There are 100 cL in 1 L. So divide by 100.';
-            },
-            right: '650 ÷ 100 = 6.5 L',
-            hint: '100 cL = 1 L',
-            bye: ['hussein', 'Six and a half litres. We need more cups! Next one?'],
-          },
-          {
-            goal: 'A butterfly has a mass of 0.0008 kg. How many milligrams is that?',
-            hello: ['nadeen', 'think', 'From kg to mg is a long way. Shall we go in two steps?'],
-            draw: function (st) {
-              var wing = function (d) {
-                return shape(
-                  'M180 92 q' +
-                    d * 60 +
-                    ' -70 ' +
-                    d * 84 +
-                    ' -14 q' +
-                    d * 4 +
-                    ' 40 ' +
-                    d * -60 +
-                    ' 34 q' +
-                    d * 40 +
-                    ' 20 ' +
-                    d * 14 +
-                    ' 42 q' +
-                    d * -26 +
-                    ' 12 ' +
-                    d * -38 +
-                    ' -40 Z',
-                  '#e9a65a',
-                );
-              };
-              return (
-                wing(1) +
-                wing(-1) +
-                path('M180 66 V136 M180 66 l-12 -20 M180 66 l12 -20', INK, 4) +
-                text(180, 196, '0.0008 kg  →  0.8 g  →  ' + (st.finished ? '800' : '?') + ' mg', {
-                  size: 22,
-                  fill: st.finished ? GREEN : INK,
-                }) +
-                text(180, 236, '× 1000, and × 1000', { size: 21, fill: BROWN })
-              );
-            },
-            pad: ['0.8 g =', 'mg', 'The number of milligrams in 0.0008 kilograms', P.kg.mg],
-            wrong: function (n) {
-              return n === 80 || n === 8
-                ? 'Count again: 1000 has three zeros.'
-                : '0.8 × 1000. Move the point 3 places.';
-            },
-            right: '0.8 × 1000 = 800 mg',
-            hint: 'The first step is done: 0.8 g. There are 1000 mg in 1 g.',
-            bye: ['nadeen', 'Two small steps, and no lost zeros. Next one?'],
-          },
-          {
-            goal: 'Hussein changes 5000 µm to metres. Tap the right answer.',
-            hello: [
-              'hussein',
-              'think',
-              'I multiplied again. My little bead is now longer than the way to the Moon!',
-            ],
-            draw: function (st) {
-              return (
-                shape(ringOf(180, 46, 24), '#d9707a') +
-                shape(ringOf(180, 46, 7), '#ffffff') +
-                card('mul', 40, 96, 280, '5 000 000 000 m', false, 27) +
-                card('kilo', 40, 166, 280, '5 m', false, 27) +
-                card('div', 40, 236, 280, '0.005 m', st.finished, 27)
-              );
-            },
-            tapAns: 'div',
-            wrong: function (v) {
-              return v === 'mul'
-                ? 'Small to large: do not multiply.'
-                : 'That is ÷ 1000. But 1 m = 1 000 000 µm.';
-            },
-            right: '5000 ÷ 1 000 000 = 0.005 m',
-            hint: 'It is a small bead. Which answer makes sense?',
-            bye: ['hussein', 'Half a centimetre. Now it fits on a string! Next one?'],
-          },
-          {
-            goal: 'Three robots open a door. Tap the fastest one.',
-            hello: [
-              'nadeen',
-              'think',
-              'I always want the big number to win. But look at the unit!',
-            ],
-            draw: function (st) {
-              return (
-                [0, 1, 2]
-                  .map(function (i) {
-                    var x = 22 + i * 110;
-                    var n = P.ns[i];
-                    return (
-                      shape('M' + (x + 18) + ' 50 h60 v46 h-60 Z', '#b7bec8') +
-                      dot(x + 36, 70, 5, INK) +
-                      dot(x + 60, 70, 5, INK) +
-                      path('M' + (x + 38) + ' 86 h20 M' + (x + 48) + ' 50 v-16', INK, 3) +
-                      dot(x + 48, 30, 5, '#c23b3b') +
-                      card(
-                        'r' + n,
-                        x,
-                        116,
-                        96,
-                        n + ' ns',
-                        st.finished && n === Math.min.apply(null, P.ns),
-                        26,
-                      )
-                    );
-                  })
-                  .join('') + text(180, 226, 'ns: nanoseconds, a time', { size: 21, fill: SKY })
-              );
-            },
-            tapAns: 'r15',
-            wrong: function (v) {
-              return v === 'r75'
-                ? 'This one needs the most time. It is the slowest.'
-                : 'There is one that needs less time.';
-            },
-            right: '15 ns is the smallest time.',
-            hint: 'Who is ready first?',
-            bye: ['nadeen', 'Small time, fast robot. Now quickly: somebody hungry just landed!'],
-          },
-        ];
-
-        /* ================= Your turn: six orders for an alien ================= */
-        function nextOrder(st) {
-          return st.list[st.round];
-        }
-        function mix() {
-          return DATA.orders
-            .map(function (q) {
-              return [Math.random(), q];
-            })
-            .sort(function (a, b) {
-              return a[0] - b[0];
-            })
-            .slice(0, DATA.alien.rounds)
-            .map(function (q) {
-              return q[1];
-            });
-        }
-        /** The alien: rounder after every wrong order; after three it flies away. */
-        function alien(puffs, over) {
-          var r = 40 + puffs * 12;
-          var y = over && puffs === DATA.alien.puffs ? 84 : 200 - r;
-          var h =
-            path('M160 ' + (y - r + 6) + ' l-12 -20 M200 ' + (y - r + 6) + ' l12 -20', INK, 3) +
-            dot(148, y - r - 16, 5, '#c9a35b') +
-            dot(212, y - r - 16, 5, '#c9a35b');
-          h +=
-            '<ellipse cx="180" cy="' +
-            y +
-            '" rx="' +
-            (r + 6) +
-            '" ry="' +
-            r +
-            '" fill="#8fd19e" stroke="#0f2542" stroke-width="2"/>';
-          [156, 180, 204].forEach(function (x) {
-            h +=
-              '<circle cx="' +
-              x +
-              '" cy="' +
-              (y - 10) +
-              '" r="9" fill="#ffffff" stroke="#0f2542" stroke-width="2"/><circle cx="' +
-              x +
-              '" cy="' +
-              (y - 9) +
-              '" r="4" fill="#0f2542"/>';
-          });
-          return (
-            h +
-            (puffs
-              ? '<circle cx="180" cy="' + (y + 16) + '" r="6" fill="#0f2542"/>'
-              : path('M166 ' + (y + 10) + ' q14 14 28 0', INK, 3))
-          );
-        }
-        function drawAlien() {
-          var st = S.cur;
-          var h =
-            alien(st.puffs, st.over) +
-            '<rect x="0" y="202" width="360" height="98" fill="#f5e8cf"/><rect x="0" y="198" width="360" height="8" fill="#8a6a24"/>';
-          for (var i = 0; i < DATA.alien.rounds; i += 1)
-            h += dot(
-              105 + i * 30,
-              282,
-              8,
-              st.done[i] === undefined ? '#ffffff' : st.done[i] ? '#0e7a5b' : '#c23b3b',
-            );
-          if (st.over)
-            h += text(
-              180,
-              246,
-              st.puffs < DATA.alien.puffs ? 'Thank you, Earth!' : 'Too much! It floats away…',
-              { size: 25, fill: st.puffs < DATA.alien.puffs ? GREEN : SKY },
-            );
-          else {
-            var q = nextOrder(st);
-            h += text(180, 246, words(String(q[0])) + ' ' + q[1] + ' ' + q[3], { size: 27 });
-          }
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.over
-              ? { cls: 'rel-ok', t: st.right + ' of ' + st.round + ' orders right' }
-              : 'Order ' + (st.round + 1) + ' of ' + DATA.alien.rounds,
-          );
-          $('hintline').textContent = '';
-        }
-        function alienAct() {
-          var st = S.cur;
-          if (st.over) return put(button('Play again', 'primary wide', again));
-          var q = nextOrder(st);
-          var a = change(q[0], q[1], q[2]);
-          return put(
-            Story.pad({
-              before: words(String(q[0])) + ' ' + q[1] + ' =',
-              after: q[2],
-              label: 'The same amount in ' + q[2],
-              go: 'Serve',
-              enter: function (n) {
-                var good = n === a;
-                st.done[st.round] = good;
-                st.round += 1;
-                if (good) st.right += 1;
-                else st.puffs += 1;
-                feedback(
-                  (good ? 'Yum! ' : 'Burp! ') +
-                    words(String(q[0])) +
-                    ' ' +
-                    q[1] +
-                    ' = ' +
-                    words(String(a)) +
-                    ' ' +
-                    q[2] +
-                    '.',
-                  good ? 'good' : 'bad',
-                );
-                st.over = st.round === DATA.alien.rounds || st.puffs === DATA.alien.puffs;
-                if (st.over)
-                  say(
-                    'hussein',
-                    st.puffs < DATA.alien.puffs ? 'happy' : 'wow',
-                    !st.puffs
-                      ? 'Six perfect orders. It wants to move in with us!'
-                      : st.puffs < DATA.alien.puffs
-                        ? 'It is a little round now, but very happy.'
-                        : 'We gave it the wrong amounts, and now it is a balloon! Again?',
-                  );
-                drawAlien();
-                return alienAct();
-              },
-            }),
-          );
-        }
-
-        var STEP = {
-          large: {
-            goal: 'Change 2.4 Mm to metres.',
-            hello: [
-              'nadeen',
-              'happy',
-              'One megametre is one million metres. So we multiply by one million.',
-            ],
-            draw: drawPoint,
-            act: pointAct,
-            hint: 'One million has 6 zeros. A metre is smaller, so we need more of them.',
-            fresh: function () {
-              return { k: L.start, finished: false };
-            },
-          },
-          small: {
-            goal: 'Change 36 000 µm to metres.',
-            hello: [
-              'hussein',
-              'think',
-              'A small unit to a large one. Which way does the point go now?',
-            ],
-            draw: drawPoint,
-            act: pointAct,
-            hint: 'Divide by one million: 6 places to the left.',
-            fresh: function () {
-              return { k: M.start, finished: false };
-            },
-          },
-          sort: {
-            goal: 'Do we multiply or divide?',
-            hello: ['rehab', 'happy', 'Do not work it out. Only choose the way!'],
-            draw: drawSort,
-            act: sortAct,
-            hint: 'Is the new unit larger or smaller?',
-            fresh: function () {
-              return { q: 0, finished: false };
-            },
-          },
-          free: {
-            goal: 'Serve the right amount.',
-            hello: [
-              'rehab',
-              'wow',
-              'It has three eyes and one very big mouth. Be careful with the units!',
-            ],
-            draw: drawAlien,
-            act: alienAct,
-            hint: 'kilo: 1000. milli: 1000 in one. centi: 100 in one.',
-            fresh: function () {
-              return { list: mix(), done: [], round: 0, right: 0, puffs: 0, over: false };
-            },
-          },
-        };
-
-        /* ================= Practice ================= */
-        function drawPractice() {
-          paint(CHALLENGE[S.pi].draw(S.cur));
-          $('eq').textContent = '';
-          $('hintline').textContent = '';
-          Kit.work(S.cur.lines, '');
-        }
-        function finishPractice() {
-          var c = CHALLENGE[S.pi];
-          var last = S.pi === CHALLENGE.length - 1;
-          S.cur.finished = true;
-          markDone();
-          say(c.bye[0], 'happy', c.bye[1]);
-          $('act').textContent = '';
-          $('act').appendChild(
-            button(last ? 'Feed the alien' : 'Next challenge', 'primary wide', function () {
-              if (last) return open('free');
-              S.pi += 1;
-              return load();
-            }),
-          );
-          drawPractice();
-        }
-        /** One tap on a drawn choice of the open challenge; what it is worth is the challenge's own rule. */
-        function tapPractice(id) {
-          var c = CHALLENGE[S.pi];
-          if (S.tab !== 'practice' || S.cur.finished || !c.tapAns) return undefined;
-          if (id !== c.tapAns) return feedback(c.wrong(id), 'bad');
-          feedback(c.right, 'good');
-          return finishPractice();
-        }
-        function practiceAct() {
-          var c = CHALLENGE[S.pi];
-          $('act').textContent = '';
-          if (S.cur.finished) return finishPractice();
-          if (c.pad) $('act').appendChild(ask(c.pad, c.wrong, c.right, finishPractice));
-          else if (c.chips)
-            $('act').appendChild(
-              chips(c.goal, c.chips, function (v) {
-                if (v !== c.ans) return feedback(c.wrong(v), 'bad');
-                feedback(c.right, 'good');
-                return finishPractice();
-              }),
-            );
-          return undefined;
-        }
-        /* ================= Steps ================= */
-        function drawPick() {
-          var box = $('pick');
-          box.textContent = '';
-          CHALLENGE.forEach(function (c, i) {
-            var b = button(
-              String(i + 1),
-              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
-              function () {
-                S.pi = i;
-                load();
-              },
-              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
-            );
-            b.setAttribute('aria-pressed', String(i === S.pi));
-            box.appendChild(b);
-          });
-          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
-        }
-        function load() {
-          Story.stop();
-          var step = STEP[S.tab];
-          if (!S.kept[key()]) S.kept[key()] = step ? step.fresh() : { lines: [], finished: false };
-          S.cur = S.kept[key()];
-          $('act').textContent = '';
-          feedback('', '');
-          Kit.work([], '');
-          var c = step || CHALLENGE[S.pi];
-          say(c.hello[0], c.hello[1], c.hello[2]);
-          $('goal').textContent = c.goal;
-          showReward();
-          drawPick();
-          (step ? step.draw : drawPractice)();
-          (step ? step.act : practiceAct)();
-        }
-        function again() {
-          S.kept[key()] = null;
-          load();
-        }
-        $('hint').addEventListener('click', function () {
-          var c = STEP[S.tab] || CHALLENGE[S.pi];
-          say('rehab', 'think', typeof c.hint === 'function' ? c.hint(S.cur) : c.hint);
-        });
-        $('again').addEventListener('click', again);
-
-        /* ---- Hands ---- */
-        Kit.pieces(svg, 'point', {
-          tap: function () {
-            pointTo(S.cur.k + (S.tab === 'large' ? 1 : -1), true);
-          },
-          move: function (p) {
-            pointTo((p.x - CELL.x) / CELL.w, false);
-          },
-          drop: function (p) {
-            pointTo((p.x - CELL.x) / CELL.w, true);
-          },
-          cancel: function () {
-            drawPoint();
-          },
-        });
-
-        Kit.pieces(svg, 'pick', { tap: tapPractice, drop: function () {} });
-
-        var open = Kit.tabs(function (tab) {
-          S.tab = tab;
-          load();
-        });
-        Story.askReset($('reset'), function () {
-          S.done = {};
-          S.kept = {};
-          S.pi = 0;
-          open(STEPS[0]);
-        });
-        open(STEPS[0]);
+          }),
+        );
       })();
     </script>
   </body>

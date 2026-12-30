@@ -1,54 +1,62 @@
-// The lab "The hungry alien" (converting large and small units).
-//   node --test content/year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units/lab.test.mjs
-// Fails when the lab breaks a lab rule or when any answer the lab accepts is wrong.
+// The lab "Converting large and small units": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import { checkLab } from '../../../../tooling/labs/plain-check.mjs';
 
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
+const POWER = { T: 12, G: 9, M: 6, K: 3, k: 3, h: 2, '': 0, c: -2, m: -3, µ: -6, n: -9 };
+/** A number of one unit in another one, without the small mistakes of powers below 0. */
+const change = (v, from, to) => {
+  const p = POWER[from] - POWER[to];
+  return Number((p >= 0 ? v * 10 ** p : v / 10 ** -p).toPrecision(12));
+};
+const RUNGS = ['T', 'G', 'M', 'k', '', 'm', 'µ', 'n'];
+/** An amount such as "36.5 MB" or "0.000 03 m" in its unit without a prefix. */
+const plain = (text) => {
+  const [, n, unit] = /^([\d. ]*\d) ?(\D+)$/.exec(text);
+  return change(Number(n.replaceAll(' ', '')), unit.length > 1 ? unit[0] : '', '');
+};
+const rising = (list) =>
+  list
+    .split(', ')
+    .map(plain)
+    .every((v, i, all) => !i || v > all[i - 1]);
+const ladder = (t, says) => {
+  const [from, want] = [t.from, t.want].map((i) => RUNGS[i]);
+  assert.equal(change(t.digits * 10 ** t.power, from, want), says);
+};
 
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-});
+const hand = {
+  'one 1': [change(1, 'k', ''), change(23.5, 'k', '')],
+  'one 2': [change(1, '', 'm'), change(64000, 'm', '')],
+  'practice 1': [change(840, 'c', '')],
+  'practice 2': [change(0.7, 'h', '')],
+  'practice 3': [POWER.G],
+  'practice 4': [change(778000000000, '', 'G')],
+  'practice 6': () => {
+    const [digits, power] = (4.2 * 9.46e15).toExponential(2).split('e+').map(Number);
+    return [digits, power];
+  },
+  'practice 8': [(8 * 1024) / 4],
+  'practice 10': [(change(450 - 60, 'k', '') * 1000) / 3000000],
+  // The choices in words, read and decided one by one.
+  'practice 5': '200 nm',
+  'practice 7': '15 KB, 870 KB, 36.5 MB, 4.1 TB',
+  'practice 9': '80 000 µs',
+};
 
-test('the lab reports progress over its seven tasks', () => {
-  assert.match(html, /var TOTAL = STEPS\.length \+ 4;/);
-  assert.match(html, /Kit\.progress\(Object\.keys\(S\.done\)\.length, TOTAL\)/);
-});
-
-const POWER = { T: 12, G: 9, M: 6, k: 3, h: 2, c: -2, m: -3, µ: -6, n: -9 };
-const power = (unit) => (unit.length === 1 ? 0 : POWER[unit[0]]);
-const change = (n, from, to) => Number((n * 10 ** (power(from) - power(to))).toPrecision(12));
-const plain = (s) => Number(s.replaceAll(' ', ''));
-
-test('the point: 2.4 Mm is 2 400 000 m and 36 000 µm is 0.036 m', () => {
-  for (const d of [data.large, data.small]) {
-    assert.equal(change(plain(d.from), d.unit, d.base), plain(d.to));
-    assert.equal(d.target - d.start, power(d.unit));
-  }
-});
-
-test('multiply from a large unit, divide from a small one', () => {
-  for (const [from, to, way] of data.sort)
-    assert.equal(way, change(1, from, to) > 1 ? 'mul' : 'div');
-});
-
-test('practice: 6.5 L, 800 mg, 0.005 m, 15 ns', () => {
-  const { cl, kg, slip, ns } = data.practice;
-  assert.equal(change(cl.from, 'cL', 'L'), cl.to);
-  assert.deepEqual([change(kg.from, 'kg', 'g'), change(kg.from, 'kg', 'mg')], [kg.g, kg.mg]);
-  assert.equal(change(slip.from, 'µm', 'm'), plain(slip.to));
-  assert.equal(Math.min(...ns), 15);
-});
-
-test('every order can be typed (at most 4 digits), and 1 is never right', () => {
-  assert.ok(data.orders.length >= data.alien.rounds);
-  for (const [n, from, to] of data.orders) {
-    const answer = change(n, from, to);
-    assert.ok(String(answer).replace('.', '').length <= 4 && answer !== 1);
-  }
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  assert.deepEqual(
+    data.practice[4].options.map((o) => plain(o) === plain('0.000 000 2 m')),
+    [true, false, false, false],
+  );
+  assert.deepEqual(data.practice[6].options.filter(rising), [
+    data.practice[6].options[data.practice[6].a],
+  ]);
+  const times = data.practice[8].options.map(plain);
+  assert.equal(times.indexOf(Math.min(...times)), data.practice[8].a);
+  ladder(data.ladder[0], 4200000);
+  ladder(data.ladder[1], 0.045);
+  ladder(data.ladder[2], 30);
 });

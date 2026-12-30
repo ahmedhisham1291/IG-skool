@@ -1,47 +1,58 @@
-// The lab "Gold for every tile" (shaded areas in terms of pi).
-//   node --test content/year-8/107-shapes-and-measurements/7-2-0b-shaded-areas-in-terms-of-pi/lab.test.mjs
-// Fails when the lab breaks a lab rule or when any answer the lab accepts is wrong.
+// The lab "Shaded areas in terms of π": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import { checkLab } from '../../../../tooling/labs/plain-check.mjs';
 
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
+const dp = (v, n = 1) => Number(v.toFixed(n));
+const sf = (v, n = 3) => Number(v.toPrecision(n));
+const { PI } = Math;
+/** The coloured area of a drawing, measured from its own pieces: a white piece is a hole. */
+const drawn = ({ pieces }) =>
+  pieces.reduce((sum, p) => {
+    const size =
+      p[0] === 'arc'
+        ? (PI * p[3] ** 2 * (p[5] - p[4])) / 360
+        : Math.abs(
+            p[1].reduce((t, [x, y], i) => {
+              const [u, v] = p[1][(i + 1) % p[1].length];
+              return t + x * v - u * y;
+            }, 0),
+          ) / 2;
+    return sum + (p.at(-1) === 'white' ? -size : size);
+  }, 0);
+/** a − bπ with the biggest common factor taken out: only b itself leaves a bare π. */
+const taken = (a, b) => {
+  assert.equal(a % b, 0);
+  return [b, a / b];
+};
 
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-});
+const hand = {
+  'factor 1': [10 * 10, 5 * 5],
+  'factor 2': () => taken(100, 25),
+  'practice 1': () => taken((2 * 6) ** 2, 6 ** 2),
+  'practice 2': () => taken(72, 9),
+  'practice 4': [16 / 2, 16 / (16 / 2)],
+  'practice 5': [6 ** 2 - 4 ** 2],
+  'practice 6': (q) => [dp(drawn(q.pic[1]))],
+  'practice 8': [2 * Math.sqrt(49)],
+  'practice 9': () => taken(10 ** 2, 5 ** 2),
+  // The choices in words, read and decided one by one.
+  'practice 3': '*r*^{2}(4 − π)',
+  'practice 7': 'B',
+};
 
-test('the lab reports progress over its seven tasks', () => {
-  assert.match(html, /var TOTAL = STEPS\.length \+ 4;/);
-  assert.match(html, /Kit\.progress\(Object\.keys\(S\.done\)\.length, TOTAL\)/);
-});
-
-const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} is not ${b}`);
-const tileGold = (r) => (2 * r) ** 2 - Math.PI * r ** 2;
-const gateGold = (r) => (Math.PI * r ** 2) / 2 - (2 * r * r) / 2;
-
-test('one tile: 900 − 225π = 225(4 − π)', () => {
-  const { r, side, square, k } = data.tile;
-  assert.deepEqual([2 * r, side ** 2, r ** 2], [side, square, k]);
-  close(tileGold(r), k * (4 - Math.PI));
-  close(tileGold(data.pull.ask), data.pull.k * (4 - Math.PI));
-});
-
-test('practice: 1600, 200, 3600 and 64(π − 2)', () => {
-  const { tile, gate, slip, pick } = data.practice;
-  close(tileGold(tile.r), tile.k * (4 - Math.PI));
-  close(gateGold(gate.r), gate.k * (Math.PI - 2));
-  assert.equal((2 * slip.r) ** 2, slip.square);
-  close(pick.k * Math.PI - pick.tri, pick.k * (Math.PI - 2));
-});
-
-test('the cat: whole numbers, and never the wrong 7 of the browser test', () => {
-  for (const r of data.cat.r) {
-    close(gateGold(r), (r * r * (Math.PI - 2)) / 2);
-    assert.ok(Number.isInteger((r * r) / 2) && ![r * r, (r * r) / 2].includes(7));
-  }
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  // What is written is what is drawn.
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} ${b}`);
+  near(drawn(data.factor[0].pic[1]), 25 * (4 - PI));
+  near(drawn(data.practice[3].pic[1]), 8 * (PI - 2));
+  near(drawn(data.practice[4].pic[1]), 20 * PI);
+  near(drawn(data.practice[8].pic[1]), 25 * (4 - PI));
+  const { pieces } = data.practice[6].pic[1];
+  assert.equal(dp(drawn({ pieces: pieces.slice(0, 2) })), 13.7);
+  assert.equal(dp(drawn({ pieces: pieces.slice(2) })), 18.3);
+  assert.equal(Math.hypot(6, 8), 10);
+  for (const t of data.tries) assert.ok(t.ok.includes(`(${4 * t.long} − π)`));
 });

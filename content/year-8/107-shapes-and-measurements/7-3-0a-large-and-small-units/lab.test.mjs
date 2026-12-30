@@ -1,51 +1,55 @@
-// The lab "The sleeping mummy" (large and small units).
-//   node --test content/year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units/lab.test.mjs
-// Fails when the lab breaks a lab rule or when any answer the lab accepts is wrong.
+// The lab "Large and small units": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import { checkLab } from '../../../../tooling/labs/plain-check.mjs';
 
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
+const POWER = { T: 12, G: 9, M: 6, K: 3, k: 3, h: 2, '': 0, c: -2, m: -3, µ: -6, n: -9 };
+/** A number of one unit in another one, without the small mistakes of powers below 0. */
+const change = (v, from, to) => {
+  const p = POWER[from] - POWER[to];
+  return Number((p >= 0 ? v * 10 ** p : v / 10 ** -p).toPrecision(12));
+};
+const RUNGS = ['T', 'G', 'M', 'k', '', 'm', 'µ', 'n'];
+/** An amount such as "36.5 MB" or "0.000 03 m" in its unit without a prefix. */
+const plain = (text) => {
+  const [, n, unit] = /^([\d. ]*\d) ?(\D+)$/.exec(text);
+  return change(Number(n.replaceAll(' ', '')), unit.length > 1 ? unit[0] : '', '');
+};
+const rising = (list) =>
+  list
+    .split(', ')
+    .map(plain)
+    .every((v, i, all) => !i || v > all[i - 1]);
+const ladder = (t, says) => {
+  const [from, want] = [t.from, t.want].map((i) => RUNGS[i]);
+  assert.equal(change(t.digits * 10 ** t.power, from, want), says);
+};
 
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-});
+const hand = {
+  'power 1': [POWER.G],
+  'power 3': [change(1, '', 'c'), change(1, '', 'm')],
+  'practice 1': [change(1, 'M', '')],
+  'practice 4': (t) => ['1 m has 1000 mm', '1 mm = 10^{−3} m'].includes(t),
+  'practice 6': [POWER.k + POWER.k],
+  'practice 8': [change(1, 'm', 'n')],
+  // The choices in words, read and decided one by one.
+  'power 2': '1 mg = 0.001 g',
+  'practice 2': '4 nL, 4 mL, 4 cL, 4 L, 4 TL',
+  'practice 3': '7 µg',
+  'practice 5': 'No, it is 1000 kW',
+  'practice 7': 'kL: length',
+};
 
-test('the lab reports progress over its seven tasks', () => {
-  assert.match(html, /var TOTAL = STEPS\.length \+ 4;/);
-  assert.match(html, /Kit\.progress\(Object\.keys\(S\.done\)\.length, TOTAL\)/);
-});
-
-const POWER = { T: 12, G: 9, M: 6, k: 3, h: 2, c: -2, m: -3, µ: -6, n: -9 };
-const power = (unit) => (unit === 't' ? 6 : unit.length === 1 ? 0 : POWER[unit[0]]);
-
-test('every prefix has its letter and its power, and five are asked', () => {
-  for (const [letter, e] of Object.values(data.prefix)) assert.equal(POWER[letter], e);
-  assert.deepEqual([...data.known, ...data.ask].sort(), Object.keys(data.prefix).sort());
-});
-
-test('the journey: each stop is 1000 times the one before', () => {
-  data.stops.forEach(([unit, e], i) => {
-    assert.equal(power(unit), e);
-    if (i) assert.equal(e - data.stops[i - 1][1], 3);
-  });
-  const { start, first, second, kmInMm, umInM } = data.travel;
-  assert.deepEqual(
-    [start, first, second].map((i) => data.stops[i][0]),
-    ['m', 'Mm', 'µm'],
-  );
-  assert.equal(10 ** (power('Mm') - power('km')), kmInMm);
-  assert.equal(-power('µm'), umInM);
-});
-
-test('label and practice: 10⁶ L, 1000 kg, 7 nm is the smallest, 1000 µg', () => {
-  assert.equal(data.label.e, power('ML'));
-  assert.equal(data.practice.tonne.kg, 10 ** (power('t') - power('kg')));
-  assert.equal(data.practice.tonne.power, power('Mg'));
-  assert.equal(['Mm', 'cm', 'nm', 'mm'].sort((a, b) => power(a) - power(b))[0], 'nm');
-  assert.equal(data.practice.ug, Math.round(10 ** (power('mg') - power('µg'))));
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  assert.deepEqual(data.practice[1].options.filter(rising), [
+    data.practice[1].options[data.practice[1].a],
+  ]);
+  assert.equal(change(1, 'M', 'k'), 1000);
+  assert.equal(change(1, 'm', ''), 0.001);
+  ladder(data.ladder[0], 1e-6);
+  ladder(data.ladder[1], 1e6);
+  ladder(data.ladder[2], 1e9);
+  assert.equal(change(1, RUNGS[data.ladder[0].want], ''), 1e6);
 });

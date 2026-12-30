@@ -153,6 +153,27 @@ export const numbers = (text) =>
   (text.replaceAll('−', '-').match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
 
 /**
+ * True when nothing on the screen says which value goes in which box: "[8] cm, [10] cm, [6] cm".
+ * A kid may then type them in any order (owner's rule, 30 Dec 2026). A name, a number, a colon, a
+ * bracket or another unit next to a box gives it its own place.
+ */
+export function namelessBoxes(parts) {
+  const texts = [''];
+  for (const p of parts) {
+    if (typeof p === 'string') texts[texts.length - 1] += p;
+    else if (p.up) return false;
+    else texts.push('');
+  }
+  if (texts.length < 3) return false;
+  const bare = (t) => t.replace(/\b(and|or)\b|[,+×\s]/g, '');
+  const unit = bare(texts.at(-1).split('=')[0]);
+  return texts.slice(1, -1).every((t) => bare(t) === unit);
+}
+
+/** A number as it is typed: 0.000001, never 1e-6. */
+const padText = (v) => (String(v).includes('e') ? v.toFixed(20).replace(/0+$/, '') : String(v));
+
+/**
  * hand: { 'practice 3': [18] } for numbers, 'the text' for one right option, or a function that says
  * for the text of a tile whether it belongs. Returns the places it checked by reading.
  */
@@ -168,15 +189,22 @@ export function checkLab(url, hand = {}) {
     const mine = hand[q.place];
     left.delete(q.place);
     if (q.parts) {
+      assert.ok(
+        q.any || !namelessBoxes(q.parts),
+        `${at}: boxes without names pass in any order (any: true)`,
+      );
       const want = slotsOf(q);
       const order = q.any ? (v) => [...v].sort((a, b) => a - b) : (v) => v;
       for (const [wrong] of q.why ?? []) {
         assert.equal(wrong.length, want.length, `${at}: a mistake fills every gap`);
         assert.ok(!q.neg || wrong.every(Number.isInteger), `${at}: ${wrong} can be typed`);
         assert.ok(q.neg || wrong.every((v) => v >= 0), `${at}: ${wrong} can be typed`);
+        // The number pad takes 8 signs.
+        for (const v of wrong) assert.ok(padText(v).length <= 8, `${at}: ${v} fits the pad`);
         assert.notDeepEqual(order(wrong), order(want), `${at}: a mistake is not the answer`);
       }
       for (const v of want) {
+        assert.ok(padText(v).length <= 8, `${at}: ${v} fits the pad`);
         assert.ok(v >= 0 || q.neg, `${at}: the pad has a minus`);
         assert.ok(Number.isInteger(v) || !q.neg, `${at}: the pad has a point`);
       }

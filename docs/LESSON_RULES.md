@@ -330,6 +330,8 @@ The lab is the most important thing in the app: elegant, exactly the book's less
 [`labs/WORKBOOK_MAP.md`](labs/WORKBOOK_MAP.md) and the tools in `tooling/labs/make/`. Read it before you start a lab and follow it in
 order: the sheet of the exercise, the draft, the number test, the touch test, looking at every view, the quality bar, the release.
 
+- **Any order is right** when a question asks for several values and does not say which goes where (owner's rule, 30 Dec 2026), in
+  every lab, quiz and exam. If the order matters, the box or the question says it.
 - A lab stays under 300 KB. Its texts and numbers are plain data in `Kit.data({...})`, and an answer that nobody checked fails the test.
 - Waits in a touch test cost nothing (`page.waitForTimeout` passes the lab's own time at once); before you check something that comes
   after an animation or a chance delay, call `passTimeUntil` ([ADR 0149](adr/0149-lab-tests-pass-the-labs-own-time.md)).

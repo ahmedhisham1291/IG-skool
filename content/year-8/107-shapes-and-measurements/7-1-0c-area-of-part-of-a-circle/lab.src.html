@@ -9,1076 +9,242 @@
     />
     <title>Area of part of a circle lab</title>
     <!-- lab-kit: css -->
-    <style>
-      .scene .lifted {
-        opacity: 1;
-      }
-    </style>
   </head>
   <body>
     <header>
       <div class="bar">
-        <div class="brand">Part of a circle<small>Learner 9, Chapter 7</small></div>
-        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+        <div class="brand">Area of part of a circle<small>Learner 9, Chapter 7</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
       </div>
     </header>
-    <main>
-      <h1>The pizza offer</h1>
-      <p class="intro">
-        Cut the pizza, put lights round the table, and serve six hungry customers before the cat
-        does.
-      </p>
-
-      <div class="tabs" role="tablist" aria-label="Lab steps">
-        <button class="tab" role="tab" data-tab="cut" aria-selected="true">
-          <span class="n">Step 1</span>Cut</button
-        ><button class="tab" role="tab" data-tab="edge" aria-selected="false">
-          <span class="n">Step 2</span>Edge</button
-        ><button class="tab" role="tab" data-tab="pi" aria-selected="false">
-          <span class="n">Step 3</span>With π</button
-        ><button class="tab" role="tab" data-tab="practice" aria-selected="false">
-          <span class="n">Try it</span>Practice</button
-        ><button class="tab" role="tab" data-tab="free" aria-selected="false">
-          <span class="n">Your turn</span>Cat
-        </button>
-      </div>
-
-      <div class="layout">
-        <section class="card stage" aria-label="Drawing">
-          <div class="say" id="say" aria-live="polite"></div>
-          <p class="eqline" id="eq" aria-live="polite"></p>
-          <svg
-            class="scene"
-            id="scene"
-            viewBox="0 0 360 300"
-            role="group"
-            aria-label="The circle"
-          ></svg>
-          <p class="hintline" id="hintline"></p>
-          <p class="feedback" id="feedback" aria-live="polite"></p>
-          <div class="act" id="act"></div>
-          <div class="actions">
-            <button type="button" class="btn" id="hint">Hint</button>
-            <button type="button" class="btn" id="again">Start this one again</button>
-          </div>
-        </section>
-
-        <section class="card" aria-label="Controls">
-          <div data-panel="cut"><h2>A half and a quarter</h2></div>
-          <div data-panel="edge" hidden><h2>All the way round</h2></div>
-          <div data-panel="pi" hidden><h2>Area and perimeter</h2></div>
-          <div data-panel="practice" hidden>
-            <h2>Practice <span class="count" id="count"></span></h2>
-            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
-          </div>
-          <div data-panel="free" hidden><h2>Serve before the cat</h2></div>
-          <div class="quest">
-            <svg id="reward" role="img"></svg>
-            <div>
-              <p class="goal" id="goal"></p>
-              <p class="count" id="found"></p>
-            </div>
-          </div>
-          <div class="work" id="work" aria-label="Working"></div>
-        </section>
-      </div>
-
-      <section class="card ref" aria-label="Words and rules">
-        <h2>Words and rules</h2>
-        <ul>
-          <li><b>Semicircle</b><span class="f">1/2 × π × r²</span></li>
-          <li><b>Quarter-circle</b><span class="f">1/4 × π × r²</span></li>
-          <li><b>Diameter given?</b><span class="f">Halve it first</span></li>
-          <li>
-            <b>Perimeter of a semicircle</b
-            ><span class="f">Half of the circumference + the diameter</span>
-          </li>
-          <li><b>8π + 16</b><span class="f">Stop there: 16 has no π</span></li>
-        </ul>
-      </section>
-    </main>
-
+    <main id="lab"></main>
     <!-- lab-kit: js -->
-    <!-- lab-kit: story yassin youssef hadeer -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with circles -->
     <script>
       (function () {
         'use strict';
-        var $ = Kit.$;
-        var say = Story.say;
-        var feedback = Kit.feedback;
-        var button = Kit.button;
-        var INK = '#0f2542';
         var DATA = Kit.data({
-          cut: { r: 10, whole: 100, half: 50, quarter: 25, step: 30, start: 330 },
-          edge: { d: 4, arc: 6.28, all: 10.3, only: 6.3, round: 16.6 },
-          pi: { d: 12, r: 6, A: 18, arc: 6, all: 12 },
-          practice: {
-            est: { r: 9.7, near: 10, ans: 150 },
-            quarter: { r: 5, ans: 19.6, half: 39.3 },
-            slip: { r: 10, wrong: 78.5, ans: 157.1, whole: 314.2 },
-            more: { half: 6, quarter: 9, a: 56.5, b: 63.6 },
-          },
-          cat: { r: [4, 6, 8, 10, 12, 20], rounds: 6, lost: 3 },
+          title: 'A part, and its whole edge',
+          intro: 'A part of a circle has straight edges too.',
+          edge: [
+            {
+              q: 'Which edges make the perimeter of this semicircle?',
+              r: 6,
+              part: 0.5,
+              edges: [
+                ['arc', 'Half the circle line', '6π', 'on'],
+                ['x', 'The whole circle line', '12π', 'Only half of the circle line is there.'],
+                ['d', 'The diameter', '12', 'on'],
+                ['y', 'The radius', '6', 'The straight edge goes all the way across.'],
+              ],
+              total: '6π + 12 cm',
+              ok: '6π + 12 stays like this. 12 has no π, so it is not 18π. As a decimal: 30.8 cm.',
+            },
+            {
+              q: 'Now a quarter of a circle. How many straight edges does it have?',
+              r: 8,
+              part: 0.25,
+              edges: [
+                ['arc', 'A quarter of the circle line', '4π', 'on'],
+                ['r1', 'The first radius', '8', 'on'],
+                ['r2', 'The second radius', '8', 'on'],
+                ['x', 'The diameter', '16', 'There is no line all the way across.'],
+              ],
+              total: '4π + 16 cm',
+              ok: 'Two radii: 4π + 16 = 28.6 cm.',
+            },
+            {
+              q: 'Three quarters of a circle. Tap its edges.',
+              r: 4,
+              part: 0.75,
+              edges: [
+                ['x', 'A quarter of the circle line', '2π', 'That is the part that is missing.'],
+                ['arc', 'Three quarters of the circle line', '6π', 'on'],
+                ['r1', 'The first radius', '4', 'on'],
+                ['r2', 'The second radius', '4', 'on'],
+              ],
+              total: '6π + 8 cm',
+              ok: 'Again two radii: 6π + 8 = 26.8 cm.',
+            },
+          ],
+          end: 'You can find the area and the perimeter of parts of a circle.',
+          how: [
+            'For every question',
+            'Find the radius.',
+            'Area: whole circle, then the part.',
+            'Perimeter: the part of the circle line plus the straight edges.',
+          ],
+          words: [
+            ['Semicircle', 'Half: area ½ × π × *r*^{2}'],
+            ['Quarter circle', 'Area ¼ × π × *r*^{2}'],
+            ['Semicircle edge', 'Half the circumference + the diameter'],
+            ['Quarter edge', 'A quarter of the circumference + two radii'],
+            ['6π + 12', 'Cannot be added to one number of π'],
+          ],
+          area: [
+            {
+              q: 'First the whole circle, then half of it. Use 1 decimal place.',
+              pic: ['circle', { r: 10, part: 0.5 }],
+              parts: ['Whole: ', 314.2, ' cm²\nHalf: ', 157.1, ' cm²'],
+              why: [
+                [[62.8, 31.4], 'That is the length of the line. Use *r* × *r*.'],
+                [[314.2, 314.2], 'Now halve it.'],
+              ],
+              no: 'π × 10 × 10, then ÷ 2.',
+              hint: 'π × 100.',
+              ok: '314.159… ÷ 2 = 157.079…',
+            },
+            {
+              q: 'Find the area to 1 decimal place.',
+              pic: ['circle', { r: 6, part: 0.25 }],
+              parts: [28.3, ' cm²'],
+              why: [
+                [[113.1], 'That is the whole circle.'],
+                [[56.5], 'That is half of the circle.'],
+                [[9.4], 'That is the length of the round edge.'],
+              ],
+              hint: 'π × 36 ÷ 4.',
+              ok: '36π ÷ 4 = 9π = 28.274…',
+            },
+            {
+              q: 'Now the diameter is given. Find the area to 1 decimal place.',
+              pic: ['circle', { r: 7, part: 0.5, d: true }],
+              parts: [77, ' cm²'],
+              why: [
+                [[307.9], '14 cm is the diameter. Halve it first.'],
+                [[153.9], 'That is the whole circle.'],
+                [[22], 'That is the length of the round edge.'],
+              ],
+              hint: 'The radius is 7 cm.',
+              ok: '49π ÷ 2 = 76.969…',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find the area and the perimeter to 1 decimal place.',
+              pic: ['circle', { r: 7.5, part: 0.5 }],
+              parts: ['Area ', 88.4, ' cm²\nPerimeter ', 38.6, ' cm'],
+              why: [
+                [[88.4, 23.6], 'Add the straight edge, 15 cm.'],
+                [[88.4, 31.1], 'The straight edge is the diameter, 15 cm.'],
+                [[176.7, 38.6], 'Halve the area.'],
+                [[88.4, 62.1], 'Only half of the circumference.'],
+              ],
+              no: '½ × π × 7.5^{2}, and π × 7.5 + 15.',
+              hint: 'The diameter is 15 cm.',
+              ok: '88.357… and 23.561… + 15.',
+            },
+            {
+              q: 'Find the perimeter to 1 decimal place.',
+              pic: ['circle', { r: 9, part: 0.5, d: true, unit: 'm' }],
+              parts: [46.3, ' m'],
+              why: [
+                [[28.3], 'Add the straight edge, 18 m.'],
+                [[74.5], 'Only half of the circumference.'],
+                [[37.3], 'The straight edge is 18 m, not 9 m.'],
+                [[127.2], 'That is the area.'],
+              ],
+              hint: 'π × 18 ÷ 2 + 18.',
+              ok: '28.274… + 18 = 46.274…',
+            },
+            {
+              q: 'Find the perimeter to 1 decimal place.',
+              pic: ['circle', { r: 9, part: 0.25 }],
+              parts: [32.1, ' cm'],
+              why: [
+                [[14.1], 'Add the two straight edges.'],
+                [[23.1], 'There are two straight edges, not one.'],
+                [[63.6], 'That is the area.'],
+              ],
+              hint: '2 × π × 9 ÷ 4 + 9 + 9.',
+              ok: '14.137… + 18 = 32.137…',
+            },
+            {
+              q: 'Write the perimeter of a semicircle with radius 5 cm in terms of π.',
+              options: ['5π + 10', '15π', '10π + 10', '5π + 5'],
+              a: 0,
+              why: [
+                '',
+                '10 has no π, so you cannot add it to 5π.',
+                'Only half of the circumference.',
+                'The straight edge is the diameter, 10 cm.',
+              ],
+              hint: 'Half of 10π, and the diameter.',
+              ok: 'The round edge is 5π and the straight edge is 10.',
+            },
+            {
+              q: 'Find the area to 1 decimal place.',
+              pic: ['circle', { r: 4, part: 0.75, unit: 'm' }],
+              parts: [37.7, ' m²'],
+              why: [
+                [[50.3], 'That is the whole circle.'],
+                [[12.6], 'That is the quarter that is missing.'],
+                [[18.8], 'That is the length of the round edge.'],
+              ],
+              hint: '¾ of 16π.',
+              ok: '12π = 37.699…',
+            },
+            {
+              q: 'Which area is bigger: a semicircle with radius 5 cm, or a quarter circle with radius 7 cm?',
+              options: ['The semicircle', 'The quarter circle', 'They are the same'],
+              a: 0,
+              why: ['', '49π ÷ 4 = 12.25π.', '25π ÷ 2 = 12.5π and 49π ÷ 4 = 12.25π.'],
+              hint: 'Work out both in terms of π.',
+              ok: '12.5π is a little more than 12.25π.',
+            },
+            {
+              q: 'Which perimeter is longer: a semicircle with radius 8 cm, or three quarters of a circle with radius 6 cm?',
+              options: ['The semicircle', 'The three quarters', 'They are the same'],
+              a: 0,
+              why: ['', '9π + 12 = 40.3 cm.', '8π + 16 and 9π + 12 are not equal.'],
+              hint: '8π + 16, and 9π + 12.',
+              ok: '41.1 cm is longer than 40.3 cm.',
+            },
+            {
+              q: 'Backwards: a semicircle has an area of 50 cm². Find its radius to 1 decimal place.',
+              parts: [5.6, ' cm'],
+              why: [
+                [[4], 'The whole circle is 100 cm². Double it first.'],
+                [[31.8], 'That is *r*^{2}. Now the square root.'],
+                [[2.8], '50 cm² is half of the circle: double it, do not halve it.'],
+              ],
+              hint: 'The whole circle: 100 cm².',
+              ok: '√(100 ÷ π) = 5.641…',
+            },
+          ],
         });
-
-        /* ---- The maths: worked out, never typed twice ---- */
-        function dp(n, d) {
-          var k = Math.pow(10, d);
-          return Math.round(n * k) / k;
-        }
-        var C = DATA.cut;
-        var E = DATA.edge;
-        var Q = DATA.pi;
-        var P = DATA.practice;
-        var G = DATA.cat;
-        var ok = [
-          C.r * C.r === C.whole &&
-            C.whole / 2 === C.half &&
-            C.whole / 4 === C.quarter &&
-            360 % C.step === 0,
-          Math.floor((Math.PI * E.d * 100) / 2) / 100 === E.arc &&
-            dp((Math.PI * E.d) / 2 + E.d, 1) === E.all,
-          dp((Math.PI * E.d) / 2, 1) === E.only && dp(Math.PI * E.d + E.d, 1) === E.round,
-          Q.d / 2 === Q.r && (Q.r * Q.r) / 2 === Q.A && Q.d / 2 === Q.arc && Q.all === Q.d,
-          Math.round(P.est.r) === P.est.near && (3 * P.est.near * P.est.near) / 2 === P.est.ans,
-          dp((Math.PI * P.quarter.r * P.quarter.r) / 4, 1) === P.quarter.ans &&
-            dp((Math.PI * P.quarter.r * P.quarter.r) / 2, 1) === P.quarter.half,
-          dp((Math.PI * P.slip.r * P.slip.r) / 2, 1) === P.slip.ans &&
-            dp((Math.PI * P.slip.r * P.slip.r) / 4, 1) === P.slip.wrong &&
-            dp(Math.PI * P.slip.r * P.slip.r, 1) === P.slip.whole,
-          dp((Math.PI * P.more.half * P.more.half) / 2, 1) === P.more.a &&
-            dp((Math.PI * P.more.quarter * P.more.quarter) / 4, 1) === P.more.b &&
-            P.more.b > P.more.a,
-          G.r.every(function (r) {
-            return (r * r) % 4 === 0;
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Circles.pictures,
+            steps: [
+              Circles.edgeStep(
+                {
+                  id: 'edge',
+                  tab: 'Edge',
+                  how: [
+                    'What to look for',
+                    'Walk once round the shape with your finger.',
+                    'A part of the circle line, and the straight edges.',
+                    'Keep π and add the plain numbers beside it.',
+                  ],
+                },
+                DATA.edge,
+              ),
+              {
+                id: 'area',
+                tab: 'Area',
+                how: [
+                  'Two steps',
+                  'The area of the whole circle.',
+                  'Then the part: ÷ 2 or ÷ 4.',
+                  'Is the diameter given? Halve it first.',
+                ],
+                rounds: DATA.area,
+              },
+            ],
           }),
-        ];
-        if (!Kit.check('Area of part of a circle lab', ok)) return;
-
-        /* ---- State: every step keeps its own ---- */
-        var STEPS = ['cut', 'edge', 'pi'];
-        var TOTAL = STEPS.length + 4;
-        var S = { tab: 'cut', pi: 0, done: {}, kept: {}, cur: null };
-        var svg = $('scene');
-        var GREEN = '#0e7a5b';
-        var SKY = '#1c6fb7';
-        /** A point on a circle, the angle in degrees, anticlockwise from the right. */
-        function at(x, y, r, deg) {
-          var a = (deg * Math.PI) / 180;
-          return [dp(x + r * Math.cos(a), 1), dp(y - r * Math.sin(a), 1)];
-        }
-        function arcOf(x, y, r, a0, a1) {
-          return (
-            'M' +
-            at(x, y, r, a0).join(' ') +
-            ' A' +
-            r +
-            ' ' +
-            r +
-            ' 0 ' +
-            (a1 - a0 > 180 ? 1 : 0) +
-            ' 0 ' +
-            at(x, y, r, a1).join(' ')
-          );
-        }
-        /** A part of a circle from a0 to a1 degrees, filled. */
-        function part(x, y, r, a0, a1, fill, extra) {
-          var d =
-            a1 - a0 >= 360
-              ? 'M' +
-                (x - r) +
-                ' ' +
-                y +
-                ' a' +
-                r +
-                ' ' +
-                r +
-                ' 0 1 0 ' +
-                2 * r +
-                ' 0 a' +
-                r +
-                ' ' +
-                r +
-                ' 0 1 0 ' +
-                -2 * r +
-                ' 0 Z'
-              : arcOf(x, y, r, a0, a1) + ' L' + x + ' ' + y + ' Z';
-          return (
-            '<path d="' +
-            d +
-            '" fill="' +
-            fill +
-            '" stroke="#0f2542" stroke-width="2" stroke-linejoin="round"' +
-            (extra || '') +
-            '/>'
-          );
-        }
-        /** A part of a pizza: crust, cheese, and the olives that lie inside it. */
-        function pizza(x, y, r, a0, a1) {
-          var h =
-            part(x, y, r, a0, a1, '#c98f46') +
-            part(x, y, r * 0.88, a0, a1, '#f3c95f', ' stroke-opacity="0"');
-          for (var i = 0; i < 14; i += 1) {
-            var deg = (i * 67 + 14) % 360;
-            if (deg < a0 + 12 || deg > a1 - 12) continue;
-            var q = at(x, y, r * (i % 2 ? 0.66 : 0.4), deg);
-            h +=
-              '<circle cx="' +
-              q[0] +
-              '" cy="' +
-              q[1] +
-              '" r="' +
-              dp(r * 0.075, 1) +
-              '" fill="' +
-              (i % 3 ? '#b5342c' : '#3a7d44') +
-              '"/>';
-          }
-          return h;
-        }
-        /* The reward: the lab's own picture, filled one task at a time. */
-        var drawReward = Story.reward($('reward'), function (done) {
-          var h = '';
-          for (var i = 0; i < TOTAL; i += 1) {
-            var a = (2 * Math.PI * i) / TOTAL - Math.PI / 2;
-            var b = (2 * Math.PI * (i + 1)) / TOTAL - Math.PI / 2;
-            var q = function (t) {
-              return (50 + 30 * Math.cos(t)).toFixed(1) + ' ' + (50 + 30 * Math.sin(t)).toFixed(1);
-            };
-            h +=
-              '<path d="M50 50 L' +
-              q(a) +
-              ' A30 30 0 0 1 ' +
-              q(b) +
-              ' Z" fill="' +
-              (i < done ? '#f3c95f' : '#ffffff') +
-              '" stroke="#0f2542" stroke-width="1"/>';
-          }
-          return h;
-        });
-        function showReward() {
-          var n = Object.keys(S.done).length;
-          drawReward(n, TOTAL);
-          $('found').textContent =
-            n === TOTAL
-              ? 'All ' + TOTAL + ' done. Everybody has pizza!'
-              : n + ' of ' + TOTAL + ' done';
-        }
-        function key() {
-          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
-        }
-        function markDone() {
-          var k = key();
-          if (S.tab === 'free' || S.done[k]) return;
-          S.done[k] = true;
-          Kit.progress(Object.keys(S.done).length, TOTAL);
-          showReward();
-          drawPick();
-        }
-
-        /* ---- Drawing: numbers and our own words only ---- */
-        function text(x, y, s, o) {
-          o = o || {};
-          return (
-            '<text x="' +
-            x +
-            '" y="' +
-            y +
-            '" text-anchor="' +
-            (o.anchor || 'middle') +
-            '" font-family="' +
-            (o.fam || 'Jost') +
-            '" font-size="' +
-            (o.size || 15) +
-            '" fill="' +
-            (o.fill || INK) +
-            '">' +
-            Kit.esc(s) +
-            '</text>'
-          );
-        }
-        function path(d, col, w, extra) {
-          return (
-            '<path d="' +
-            d +
-            '" fill="none" stroke="' +
-            col +
-            '" stroke-width="' +
-            w +
-            '" stroke-linecap="round" stroke-linejoin="round"' +
-            (extra || '') +
-            '/>'
-          );
-        }
-        function dot(x, y, r, col) {
-          return (
-            '<circle class="ring" cx="' +
-            x +
-            '" cy="' +
-            y +
-            '" r="' +
-            r +
-            '" fill="' +
-            col +
-            '" stroke="#0f2542" stroke-width="1.5"/>'
-          );
-        }
-        function paint(html) {
-          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
-        }
-        function nextStep(tab) {
-          var act = $('act');
-          act.textContent = '';
-          act.appendChild(
-            button('Next step', 'primary wide', function () {
-              open(tab);
-            }),
-          );
-        }
-
-        function chips(label, list, fn) {
-          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
-          list.forEach(function (o) {
-            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
-          });
-          return box;
-        }
-
-        /** A number pad with one right answer: p = [before, after, label, answer]. */
-        function ask(p, wrong, right, done) {
-          return Story.pad({
-            before: p[0],
-            after: p[1],
-            label: p[2],
-            go: 'Check',
-            enter: function (n) {
-              if (n !== p[3]) return feedback(wrong(n), 'bad');
-              feedback('Yes: ' + right, 'good');
-              S.cur.lines = [{ row: right }];
-              return done();
-            },
-          });
-        }
-        function put(node) {
-          $('act').textContent = '';
-          if (node) $('act').appendChild(node);
-        }
-        /* ================= Step 1: cut a half, then a quarter ================= */
-        var CX = { x: 180, y: 148, r: 104 };
-        var CUTS = [
-          {
-            deg: 180,
-            name: 'semicircle',
-            goal: 'Make a semicircle',
-            pad: [
-              'Area:',
-              'π cm²',
-              'The number in front of π in the area of the semicircle',
-              C.half,
-            ],
-            right: '100π ÷ 2 = 50π',
-            wrong: function (n) {
-              return n === 100
-                ? 'That is the whole pizza.'
-                : n === 25
-                  ? 'That is a quarter. We have a half.'
-                  : 'Half of 100 is…';
-            },
-          },
-          {
-            deg: 90,
-            name: 'quarter-circle',
-            goal: 'Now a quarter-circle',
-            pad: [
-              'Area:',
-              'π cm²',
-              'The number in front of π in the area of the quarter-circle',
-              C.quarter,
-            ],
-            right: '100π ÷ 4 = 25π',
-            wrong: function (n) {
-              return n === 50 ? 'That is the semicircle.' : 'Share 100 by 4.';
-            },
-          },
-        ];
-        function drawCut() {
-          var st = S.cur;
-          var h =
-            part(CX.x, CX.y, CX.r, 0, 360, '#f5f7fa', ' stroke-dasharray="6 7"') +
-            pizza(CX.x, CX.y, CX.r, 0, st.deg);
-          if (!st.made) {
-            var q = at(CX.x, CX.y, CX.r, st.deg);
-            h +=
-              '<g' +
-              Kit.piece(
-                'knife',
-                'k',
-                'The knife. Drag it round the pizza, or tap to cut a little more.',
-              ) +
-              '><circle cx="' +
-              q[0] +
-              '" cy="' +
-              q[1] +
-              '" r="29" fill="transparent"/>' +
-              dot(q[0], q[1], 13, '#c9a35b') +
-              '</g>';
-          }
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: 'Whole circle first, then the part' }
-              : st.made
-                ? 'The whole pizza is 100π cm²'
-                : CUTS[st.q].goal,
-          );
-          $('hintline').textContent = st.made ? '' : 'Drag the brass dot round the edge.';
-        }
-        function cutTo(deg, drop) {
-          var st = S.cur;
-          if (S.tab !== 'cut' || st.made) return;
-          st.deg = Math.max(C.step, Math.min(330, Math.round(deg / C.step) * C.step));
-          if (drop) {
-            var want = CUTS[st.q];
-            if (st.deg === want.deg) {
-              st.made = true;
-              feedback('Yes: a ' + want.name + '. Now its area.', 'good');
-              cutAct();
-            } else
-              feedback(
-                st.deg > want.deg
-                  ? 'That is more than ' + (st.q ? 'a quarter.' : 'a half.')
-                  : 'That is less than ' + (st.q ? 'a quarter.' : 'a half.'),
-                'bad',
-              );
-          }
-          drawCut();
-        }
-        function cutAct() {
-          var st = S.cur;
-          if (st.finished) return nextStep('edge');
-          if (!st.made) return put(null);
-          var c = CUTS[st.q];
-          return put(
-            ask(c.pad, c.wrong, c.right, function () {
-              if (st.q === 1) {
-                st.finished = true;
-                markDone();
-                say('yassin', 'happy', 'Whole pizza first, then my part. I like the word whole!');
-              } else {
-                st.q = 1;
-                st.made = false;
-                say('youssef', 'think', 'The other half is for Hadeer. Now cut only a quarter.');
-              }
-              drawCut();
-              return cutAct();
-            }),
-          );
-        }
-
-        /* ================= Step 2: the edge of the table ================= */
-        function drawEdge() {
-          var st = S.cur;
-          var x = 180;
-          var y = 196;
-          var r = 130;
-          var h = part(x, y, r, 0, 180, '#e0b57f');
-          // Every line carries its own bulb: that is what the finger taps.
-          var line = function (id, d, bulb, name, col) {
-            var on = st.on[id];
-            var g =
-              '<circle cx="' +
-              bulb[0] +
-              '" cy="' +
-              bulb[1] +
-              '" r="29" fill="transparent"/><circle class="ring" cx="' +
-              bulb[0] +
-              '" cy="' +
-              bulb[1] +
-              '" r="13" fill="' +
-              (on ? '#ffe08a' : '#ffffff') +
-              '" stroke="#0f2542" stroke-width="2"/>';
-            return (
-              path(d, on ? col : INK, on ? 10 : 3, id === 'in' ? ' stroke-dasharray="7 7"' : '') +
-              (st.lit ? '' : '<g' + Kit.piece('edge', id, name) + '>' + g + '</g>')
-            );
-          };
-          h +=
-            line(
-              'in',
-              'M180 194 V68',
-              [180, 124],
-              'The line in the middle of the table',
-              '#c23b3b',
-            ) +
-            line(
-              'arc',
-              arcOf(x, y, r, 0, 180),
-              at(x, y, r, 45),
-              'The curved part of the edge',
-              '#c23b3b',
-            ) +
-            line('flat', 'M50 196 H310', [100, 196], 'The straight side', SKY);
-          h += text(180, 236, '4 m', { size: 22 });
-          if (st.lit) h += text(180, 32, 'half of C = 6.28…', { size: 20, fill: '#c23b3b' });
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: '6.28… + 4 = 10.3 m' }
-              : st.lit
-                ? 'Curved part + straight side'
-                : 'Which lines need lights?',
-          );
-          $('hintline').textContent = st.lit
-            ? ''
-            : 'Tap the lamp of every line that is on the edge.';
-        }
-        function edgeTap(id) {
-          var st = S.cur;
-          if (S.tab !== 'edge' || st.lit) return;
-          if (id === 'in')
-            return void feedback(
-              'That line is on the table, not on the edge. Somebody will put a pizza on it!',
-              'bad',
-            );
-          st.on[id] = true;
-          if (st.on.arc && st.on.flat) {
-            st.lit = true;
-            feedback(
-              'Two parts: the curved one and the straight one. Now, how long together?',
-              'good',
-            );
-            edgeAct();
-          } else
-            feedback(
-              id === 'arc'
-                ? 'The curved part shines. Is the edge finished?'
-                : 'The straight side shines. Is the edge finished?',
-              'good',
-            );
-          drawEdge();
-        }
-        function edgeAct() {
-          var st = S.cur;
-          if (st.finished) return nextStep('pi');
-          if (!st.lit) return put(null);
-          return put(
-            ask(
-              ['Lights:', 'm', 'The perimeter of the table, to 1 decimal place', E.all],
-              function (n) {
-                return n === E.only
-                  ? 'That is only the curved part. Add the straight side.'
-                  : n === E.round
-                    ? 'Take only half of the circumference.'
-                    : n === 10.2
-                      ? 'Look at the next digit: 10.28…'
-                      : '6.28… and the diameter, 4.';
-              },
-              '6.28… + 4 = 10.28…, so 10.3',
-              function () {
-                st.finished = true;
-                markDone();
-                say('hadeer', 'happy', 'This time I bought enough lights. No dark side!');
-                drawEdge();
-                return edgeAct();
-              },
-            ),
-          );
-        }
-
-        /* ================= Step 3: area and perimeter in terms of pi ================= */
-        var PIS = [
-          {
-            pad: ['A =', 'π cm²', 'The number in front of π in the area', Q.A],
-            right: '6² = 36, and half of 36 is 18',
-            wrong: function (n) {
-              return n === 36
-                ? 'That is the whole circle.'
-                : n === 72
-                  ? '12 is the diameter. Halve it first.'
-                  : 'r = 6. Square it, then take half.';
-            },
-          },
-          {
-            pad: ['Curved part:', 'π cm', 'The number in front of π in the curved part', Q.arc],
-            right: 'half of 12π is 6π',
-            wrong: function (n) {
-              return n === 12 ? 'That is the whole circumference.' : 'C = 12π. Take half.';
-            },
-          },
-          {
-            pad: ['P = 6π +', 'cm', 'The number to add for the straight side', Q.all],
-            right: 'P = 6π + 12',
-            wrong: function (n) {
-              return n === 6
-                ? '6 is the radius. The straight side is the whole diameter.'
-                : 'How long is the straight side?';
-            },
-          },
-        ];
-        function drawPi() {
-          var st = S.cur;
-          var h = part(180, 190, 130, 0, 180, st.q === 0 ? '#f7dfa8' : '#f5f7fa');
-          if (st.q >= 1) h += path(arcOf(180, 190, 130, 0, 180), '#c23b3b', 8);
-          if (st.q >= 2) h += path('M50 190 H310', SKY, 8);
-          h += text(180, 224, '12 cm', { size: 24 });
-          if (st.q > 0) h += text(180, 150, 'A = 18π', { size: 24, fill: GREEN });
-          if (st.q > 1) h += text(180, 40, '6π', { size: 24, fill: '#c23b3b' });
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: 'P = 6π + 12 cm. Stop there!' }
-              : [
-                  'Area of the semicircle',
-                  'Now the edge: the curved part',
-                  'And the straight side',
-                ][st.q],
-          );
-          $('hintline').textContent = '';
-        }
-        function piAct() {
-          var st = S.cur;
-          if (st.finished) return nextStep('practice');
-          var c = PIS[st.q];
-          return put(
-            ask(c.pad, c.wrong, c.right, function () {
-              if (st.q === PIS.length - 1) {
-                st.finished = true;
-                markDone();
-                say('youssef', 'happy', '6π + 12 is not 18π. Pizza with cheese is not two pizzas!');
-              } else st.q += 1;
-              drawPi();
-              return piAct();
-            }),
-          );
-        }
-
-        /* ================= The four challenges ================= */
-        var CHALLENGE = [
-          {
-            goal: 'Estimate the area of the stage. Use r ≈ 10 and π ≈ 3.',
-            hello: [
-              'youssef',
-              'think',
-              'A half-round stage, 9.7 m from the middle to the edge. No calculator! About how big is it?',
-            ],
-            draw: function (st) {
-              return (
-                part(180, 180, 120, 0, 180, '#e0b57f') +
-                path('M180 180 H300', SKY, 4) +
-                text(240, 210, st.finished ? 'r ≈ 10' : '9.7 m', { size: 22 }) +
-                text(180, 130, st.finished ? '≈ 150 m²' : '?', { size: 26 })
-              );
-            },
-            pad: ['About', 'm²', 'The estimate of the area', P.est.ans],
-            wrong: function (n) {
-              return n === 300
-                ? 'That is the whole circle.'
-                : n === 75
-                  ? 'That is a quarter-circle.'
-                  : '10² = 100. Times 3. Then half.';
-            },
-            right: 'half of 3 × 100 is 150',
-            hint: 'Square the 10 first.',
-            bye: ['youssef', 'The accurate area is 147.8 m². We were close! Next one?'],
-          },
-          {
-            goal: 'A quarter-circle garden: r = 5 m. Area, to 1 decimal place?',
-            hello: [
-              'hadeer',
-              'happy',
-              'My grandfather waters this corner. The water turns only a quarter of the way.',
-            ],
-            draw: function (st) {
-              return (
-                part(90, 250, 200, 0, 90, st.finished ? '#bfe5cf' : '#dff1e6') +
-                text(190, 278, '5 m', { size: 22 }) +
-                text(170, 180, st.finished ? '19.6 m²' : 'A = ?', { size: 24 })
-              );
-            },
-            pad: ['A =', 'm²', 'The area of the quarter-circle', P.quarter.ans],
-            wrong: function (n) {
-              return n === P.quarter.half
-                ? 'That is a semicircle.'
-                : n === 78.5
-                  ? 'That is the whole circle. Now share it by 4.'
-                  : '5² = 25. Times π, then ÷ 4.';
-            },
-            right: '25 × π ÷ 4 = 19.63…, so 19.6',
-            hint: '25 × π = 78.539…',
-            bye: ['hadeer', 'And Grandfather is dry. Next one?'],
-          },
-          {
-            goal: 'Yassin says 78.5 cm². Find the right area, to 1 decimal place.',
-            hello: [
-              'yassin',
-              'think',
-              'Half a pizza, so I took half of 10. That is 5, and π × 5² = 78.5. Why is it so small?',
-            ],
-            draw: function (st) {
-              return (
-                pizza(180, 190, 130, 0, 180) +
-                text(180, 226, 'r = 10 cm', { size: 22 }) +
-                (st.finished
-                  ? '<rect x="110" y="110" width="140" height="40" rx="12" fill="#ffffff"/>' +
-                    text(180, 138, '157.1 cm²', { size: 24, fill: GREEN })
-                  : part(180, 190, 65, 0, 360, 'none', ' stroke-dasharray="6 6"'))
-              );
-            },
-            pad: ['A =', 'cm²', 'The area of half of the pizza', P.slip.ans],
-            wrong: function (n) {
-              return n === P.slip.wrong
-                ? 'That is his answer. It is a small whole pizza, not half of this one.'
-                : n === P.slip.whole
-                  ? 'That is the whole pizza. Take half.'
-                  : 'π × 10², and then half.';
-            },
-            right: '314.159… ÷ 2 = 157.1',
-            hint: 'Keep the radius 10. Halve at the end.',
-            bye: ['yassin', 'Twice as much pizza! This is my favourite mistake. Next one?'],
-          },
-          {
-            goal: 'Which one is bigger? Tap it.',
-            hello: [
-              'yassin',
-              'think',
-              'Half or quarter? Last time I was too fast. Now I work it out!',
-            ],
-            draw: function (st) {
-              return (
-                '<g' +
-                Kit.piece('pick', 'half', 'The semicircle with a radius of 6 cm') +
-                '><rect x="6" y="50" width="168" height="200" fill="transparent"/>' +
-                part(90, 190, 78, 0, 180, '#f7dfa8') +
-                text(90, 218, 'r = 6 cm', { size: 20 }) +
-                (st.finished ? text(90, 246, '56.5 cm²', { size: 20 }) : '') +
-                '</g>' +
-                '<g' +
-                Kit.piece('pick', 'quarter', 'The quarter-circle with a radius of 9 cm') +
-                '><rect x="186" y="50" width="168" height="200" fill="transparent"/>' +
-                part(212, 190, 117, 0, 90, st.finished ? '#bfe5cf' : '#f7dfa8') +
-                text(270, 218, 'r = 9 cm', { size: 20 }) +
-                (st.finished ? text(270, 246, '63.6 cm²', { size: 20, fill: GREEN }) : '') +
-                '</g>'
-              );
-            },
-            tapAns: 'quarter',
-            wrong: function () {
-              return 'Semicircle: 36 ÷ 2 = 18, so 18π. Quarter: 81 ÷ 4 = 20.25. Compare!';
-            },
-            right: '20.25π is more than 18π.',
-            hint: 'Square each radius first. Then share by 2 or by 4.',
-            bye: [
-              'yassin',
-              'The quarter wins again! Quick, customers are coming, and so is the cat.',
-            ],
-          },
-        ];
-
-        /* ================= Your turn: six customers and one cat ================= */
-        function order() {
-          return {
-            r: G.r[Math.floor(Math.random() * G.r.length)],
-            ask: ['half', 'quarter', 'arc'][Math.floor(Math.random() * 3)],
-          };
-        }
-        function read(q) {
-          var r = q.r;
-          if (q.ask === 'half')
-            return {
-              t: 'Area of the semicircle?',
-              unit: 'π cm²',
-              ans: (r * r) / 2,
-              why: r + '² = ' + r * r + ', and half is ' + (r * r) / 2,
-            };
-          if (q.ask === 'quarter')
-            return {
-              t: 'Area of the quarter-circle?',
-              unit: 'π cm²',
-              ans: (r * r) / 4,
-              why: r + '² = ' + r * r + ', and a quarter is ' + (r * r) / 4,
-            };
-          return {
-            t: 'Curved part of the semicircle?',
-            unit: 'π cm',
-            ans: r,
-            why: 'C = ' + 2 * r + 'π, and half is ' + r + 'π',
-          };
-        }
-        function cat(x, y, near) {
-          var s = 1 + near * 0.12;
-          return (
-            '<g transform="translate(' +
-            x +
-            ' ' +
-            y +
-            ') scale(' +
-            s +
-            ')" stroke="#0f2542" stroke-width="2" stroke-linejoin="round"><path d="M22 0 q26 -6 20 -34" fill="none" stroke="#6b7785" stroke-width="7"/><ellipse cx="0" cy="-16" rx="26" ry="18" fill="#8d99a6"/><path d="M-34 -34 l-4 -20 l12 8 h12 l12 -8 l-4 20 q-14 12 -28 0 Z" fill="#8d99a6"/><circle cx="-27" cy="-36" r="2.5" fill="#0f2542"/><circle cx="-14" cy="-36" r="2.5" fill="#0f2542"/>' +
-            (near > 1 ? '<path d="M-24 -28 q4 5 8 0" fill="none"/>' : '') +
-            '</g>'
-          );
-        }
-        function drawCat() {
-          var st = S.cur;
-          var q = st.q;
-          var h =
-            '<rect y="246" width="360" height="54" fill="#c98f56"/><path d="M0 246 H360" stroke="#0f2542" stroke-width="2"/>';
-          var won = st.lost < G.lost;
-          if (st.over)
-            h += text(180, 90, won ? 'All served!' : 'The cat is full!', {
-              size: 28,
-              fill: won ? GREEN : SKY,
-            });
-          else {
-            var quarter = q.ask === 'quarter';
-            h +=
-              text(180, 34, read(q).t, { size: 21 }) +
-              (quarter ? pizza(80, 210, 120, 0, 90) : pizza(130, 190, 105, 0, 180));
-            if (q.ask === 'arc') h += path(arcOf(130, 190, 105, 0, 180), '#c23b3b', 6);
-            h +=
-              (quarter ? path('M80 210 H200', SKY, 4) : path('M130 190 H235', SKY, 4)) +
-              text(quarter ? 140 : 182, quarter ? 234 : 214, 'r = ' + q.r + ' cm', { size: 19 });
-          }
-          h += cat(st.lost === G.lost ? 200 : 318 - st.lost * 18, 262, st.lost);
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.over
-              ? { cls: 'rel-ok', t: st.right + ' of ' + st.round + ' served' }
-              : 'Customer ' + (st.round + 1) + ' of ' + G.rounds,
-          );
-          $('hintline').textContent = st.over
-            ? ''
-            : 'Type the number in front of π. A wrong one feeds the cat.';
-        }
-        function catAct() {
-          var st = S.cur;
-          if (st.over) return put(button('Play again', 'primary wide', again));
-          var q = read(st.q);
-          return put(
-            Story.pad({
-              before: q.unit === 'π cm' ? 'Length:' : 'Area:',
-              after: q.unit,
-              label: 'The number in front of π',
-              go: 'Serve',
-              enter: function (n) {
-                var good = n === q.ans;
-                st.round += 1;
-                if (good) st.right += 1;
-                else st.lost += 1;
-                feedback((good ? 'Yes: ' : 'Miaow! ') + q.why + '.', good ? 'good' : 'bad');
-                st.over = st.round === G.rounds || st.lost === G.lost;
-                if (st.over)
-                  say(
-                    'youssef',
-                    st.lost < G.lost ? 'happy' : 'wow',
-                    !st.lost
-                      ? 'Six pizzas, no mistakes, and one very sad cat.'
-                      : st.lost < G.lost
-                        ? 'Everybody is happy, and the cat had a small dinner.'
-                        : 'The cat cannot walk any more. He says thank you! Again?',
-                  );
-                else st.q = order();
-                drawCat();
-                return catAct();
-              },
-            }),
-          );
-        }
-
-        var STEP = {
-          cut: {
-            goal: 'Cut the part, then find its area. The radius is 10 cm.',
-            hello: [
-              'yassin',
-              'happy',
-              'The whole pizza has an area of 100π cm². First, cut me a half!',
-            ],
-            draw: drawCut,
-            act: cutAct,
-            hint: function (st) {
-              return st.made
-                ? ['100 ÷ 2', '100 ÷ 4'][st.q]
-                : [
-                    'The two straight edges make one straight line.',
-                    'The two straight edges make a square corner.',
-                  ][st.q];
-            },
-            fresh: function () {
-              return { q: 0, deg: C.start, made: false, finished: false };
-            },
-          },
-          edge: {
-            goal: 'Put lights all the way round the table.',
-            hello: [
-              'hadeer',
-              'think',
-              'Last time one side stayed dark. Which lines are on the edge?',
-            ],
-            draw: drawEdge,
-            act: edgeAct,
-            hint: function (st) {
-              return st.lit ? '6.28… + 4' : 'Go round the table with your finger.';
-            },
-            fresh: function () {
-              return { on: {}, lit: false, finished: false };
-            },
-          },
-          pi: {
-            goal: 'Leave π in the answers.',
-            hello: ['youssef', 'happy', 'This semicircle is 12 cm across. No calculator today!'],
-            draw: drawPi,
-            act: piAct,
-            hint: function (st) {
-              return ['6 × 6, then half', 'half of 12π', 'the whole straight side'][st.q];
-            },
-            fresh: function () {
-              return { q: 0, finished: false };
-            },
-          },
-          free: {
-            goal: 'Six customers. A right answer serves the pizza.',
-            hello: [
-              'yassin',
-              'wow',
-              'Customers! And the cat is on the counter. Be quick, but be right!',
-            ],
-            draw: drawCat,
-            act: catAct,
-            hint: 'Square the radius. A semicircle: ÷ 2. A quarter-circle: ÷ 4.',
-            fresh: function () {
-              return { q: order(), round: 0, right: 0, lost: 0, over: false };
-            },
-          },
-        };
-
-        /* ================= Practice ================= */
-        function drawPractice() {
-          paint(CHALLENGE[S.pi].draw(S.cur));
-          $('eq').textContent = '';
-          $('hintline').textContent = '';
-          Kit.work(S.cur.lines, '');
-        }
-        function finishPractice() {
-          var c = CHALLENGE[S.pi];
-          var last = S.pi === CHALLENGE.length - 1;
-          S.cur.finished = true;
-          markDone();
-          say(c.bye[0], 'happy', c.bye[1]);
-          $('act').textContent = '';
-          $('act').appendChild(
-            button(last ? 'Serve before the cat' : 'Next challenge', 'primary wide', function () {
-              if (last) return open('free');
-              S.pi += 1;
-              return load();
-            }),
-          );
-          drawPractice();
-        }
-        /** One tap on a drawn choice of the open challenge; what it is worth is the challenge's own rule. */
-        function tapPractice(id) {
-          var c = CHALLENGE[S.pi];
-          if (S.tab !== 'practice' || S.cur.finished || !c.tapAns) return undefined;
-          if (id !== c.tapAns) return feedback(c.wrong(id), 'bad');
-          feedback(c.right, 'good');
-          return finishPractice();
-        }
-        function practiceAct() {
-          var c = CHALLENGE[S.pi];
-          $('act').textContent = '';
-          if (S.cur.finished) return finishPractice();
-          if (c.pad) $('act').appendChild(ask(c.pad, c.wrong, c.right, finishPractice));
-          else if (c.chips)
-            $('act').appendChild(
-              chips(c.goal, c.chips, function (v) {
-                if (v !== c.ans) return feedback(c.wrong(v), 'bad');
-                feedback(c.right, 'good');
-                return finishPractice();
-              }),
-            );
-          return undefined;
-        }
-        /* ================= Steps ================= */
-        function drawPick() {
-          var box = $('pick');
-          box.textContent = '';
-          CHALLENGE.forEach(function (c, i) {
-            var b = button(
-              String(i + 1),
-              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
-              function () {
-                S.pi = i;
-                load();
-              },
-              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
-            );
-            b.setAttribute('aria-pressed', String(i === S.pi));
-            box.appendChild(b);
-          });
-          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
-        }
-        function load() {
-          Story.stop();
-          var step = STEP[S.tab];
-          if (!S.kept[key()]) S.kept[key()] = step ? step.fresh() : { lines: [], finished: false };
-          S.cur = S.kept[key()];
-          $('act').textContent = '';
-          feedback('', '');
-          Kit.work([], '');
-          var c = step || CHALLENGE[S.pi];
-          say(c.hello[0], c.hello[1], c.hello[2]);
-          $('goal').textContent = c.goal;
-          showReward();
-          drawPick();
-          (step ? step.draw : drawPractice)();
-          (step ? step.act : practiceAct)();
-        }
-        function again() {
-          S.kept[key()] = null;
-          load();
-        }
-        $('hint').addEventListener('click', function () {
-          var c = STEP[S.tab] || CHALLENGE[S.pi];
-          say('hadeer', 'think', typeof c.hint === 'function' ? c.hint(S.cur) : c.hint);
-        });
-        $('again').addEventListener('click', again);
-
-        /* ---- Hands ---- */
-        function angleOf(p) {
-          var a = (Math.atan2(CX.y - p.y, p.x - CX.x) * 180) / Math.PI;
-          return a < 0 ? a + 360 : a;
-        }
-        Kit.pieces(svg, 'knife', {
-          tap: function () {
-            cutTo(S.cur.deg <= C.step ? 330 : S.cur.deg - C.step, true);
-          },
-          move: function (p) {
-            cutTo(angleOf(p), false);
-          },
-          drop: function (p) {
-            cutTo(angleOf(p), true);
-          },
-          cancel: function () {
-            drawCut();
-          },
-        });
-        Kit.pieces(svg, 'edge', { tap: edgeTap, drop: function () {} });
-
-        Kit.pieces(svg, 'pick', { tap: tapPractice, drop: function () {} });
-
-        var open = Kit.tabs(function (tab) {
-          S.tab = tab;
-          load();
-        });
-        Story.askReset($('reset'), function () {
-          S.done = {};
-          S.kept = {};
-          S.pi = 0;
-          open(STEPS[0]);
-        });
-        open(STEPS[0]);
+        );
       })();
     </script>
   </body>
