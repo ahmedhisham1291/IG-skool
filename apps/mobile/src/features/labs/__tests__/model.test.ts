@@ -4,6 +4,7 @@ import {
   LAB_PAGE_CSP,
   LAB_VIEWPORT,
   hasLab,
+  labName,
   labNavigation,
   labPage,
   labTitle,
@@ -17,9 +18,14 @@ describe('the bundled labs', () => {
   it('carries every lab the shared list names, and nothing else', () => {
     for (const slug of LAB_SLUGS) expect(labPage(slug)).toMatch(/^<!doctype html>/i);
     expect(hasLab(SLUG)).toBe(true);
+    expect(labName('y8-no-such-lab')).toBeNull();
     for (const slug of ['y8-no-such-lab', '__proto__', 'toString', '', null, undefined]) {
       expect(hasLab(slug)).toBe(false);
     }
+  });
+
+  it('knows the title of each lab without its page', () => {
+    for (const slug of LAB_SLUGS) expect(labName(slug)).toBe(labTitle(labPage(slug) ?? ''));
   });
 
   it('reads the lab title as text', () => {

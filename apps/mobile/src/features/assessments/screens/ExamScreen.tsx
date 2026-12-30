@@ -1,6 +1,6 @@
 import { isAppError } from '@ig-skool/shared';
 import { router } from 'expo-router';
-import { Send, TimerOff } from 'lucide-react-native';
+import { Send, TimerOff } from '@/ui/icons';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { showError } from '@/lib/errors';

@@ -14,6 +14,24 @@ export default defineConfig([
     dataModules: ['src/lib/db', 'src/lib/functions'],
   }),
   {
+    // The icon package's main entry loads all of its icons at the start (docs/adr/0152).
+    files: ['src/**/*.{ts,tsx}', 'app/**/*.{ts,tsx}'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'lucide-react-native',
+              message: "Take icons from '@/ui/icons', and add a new one there.",
+              allowTypeImports: true,
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     ignores: [
       'dist/**',
       '.screenshots/**',

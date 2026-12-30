@@ -5,7 +5,7 @@
 // package, which the content check uses to prove that every answer under content/ can be typed. On
 // a narrow window the keys move closer and reach nearer the edges so that all six still fit
 // (docs/adr/0081).
-import { ArrowLeft, ArrowRight, Delete } from 'lucide-react-native';
+import { ArrowLeft, ArrowRight, Delete } from '@/ui/icons';
 import type { LucideIcon } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';

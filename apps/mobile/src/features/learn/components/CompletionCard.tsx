@@ -1,7 +1,7 @@
 // Where the lesson stands: the steps left, or the closed arc and the grade once it is complete.
 // The arc closes once, over 600 ms, only when the lesson is completed during this visit.
 import { COMPLETION_WATCHED_PCT } from '@ig-skool/shared';
-import { Circle, CircleCheck } from 'lucide-react-native';
+import { Circle, CircleCheck } from '@/ui/icons';
 import { StyleSheet, View } from 'react-native';
 import { formatPercent, formatWatched } from '@/lib/format';
 import { strings } from '@/strings';

@@ -1,5 +1,5 @@
 // Gallery pages of the kit. Text here is sample content for the development gallery only.
-import { BookOpen, ChartLine, Inbox, Play, UserRound } from 'lucide-react-native';
+import { BookOpen, ChartLine, Inbox, Play, UserRound } from '@/ui/icons';
 import { useEffect } from 'react';
 import { View } from 'react-native';
 import { Arc } from '../components/Arc';

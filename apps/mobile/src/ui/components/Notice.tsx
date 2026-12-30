@@ -1,4 +1,4 @@
-import { CircleAlert, CircleCheck, Info } from 'lucide-react-native';
+import { CircleAlert, CircleCheck, Info } from '@/ui/icons';
 import { StyleSheet, View } from 'react-native';
 import { colors, layout, radius, space, type ColorToken } from '../theme';
 import { ErrorDetails, wordsOf, type ErrorWords } from './ErrorDetails';

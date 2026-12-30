@@ -1,7 +1,7 @@
 // In place of a one-topic lesson's own video while it is being made (docs/adr/0112), or of the
 // whole lesson while it is coming soon (docs/adr/0117): says so honestly and leads to the recap
 // item that covers the lesson, when there is one.
-import { Clapperboard } from 'lucide-react-native';
+import { Clapperboard } from '@/ui/icons';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
 import { Button, Icon, Text, space } from '@/ui';

@@ -457,3 +457,7 @@ Asked by the owner on 30 December 2026: sign-in freezes because of Cloudflare, a
 ## W431 A lesson's video starts by itself, and faster
 
 Asked by the owner on 30 December 2026: a tap on a lesson starts its video, with no second tap and a short wait (docs/adr/0151). Done when: the first stream plays once ready, never behind another screen; the token is asked for beside the lesson; CI is green.
+
+## W433 A lighter app
+
+Asked by the owner on 30 December 2026: the app is slow. The bundled labs and the PDF viewer are packed and unpacked when opened, and only the icons in use are loaded (docs/adr/0152). Done when: the phone's code is well under half of its 28 MB, every lab opens as before, the native fingerprint is unchanged and CI is green.

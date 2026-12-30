@@ -1,6 +1,6 @@
 // The teacher's home: a short summary of every kid they teach, then one row per class.
 import { useRouter } from 'expo-router';
-import { Presentation } from 'lucide-react-native';
+import { Presentation } from '@/ui/icons';
 import { View } from 'react-native';
 import { useCurrentName } from '@/features/auth';
 import { useFeature } from '@/lib/featureSwitches';

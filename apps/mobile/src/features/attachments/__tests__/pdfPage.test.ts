@@ -1,4 +1,5 @@
 import { version as installedPdfjs } from 'pdfjs-dist/package.json';
+import { unpack } from '@/lib/packed';
 import {
   buildPdfPage,
   MAX_PDF_BASE64,
@@ -31,8 +32,8 @@ describe('the bundled PDF page', () => {
 
   it('allows exactly its three scripts, by hash', async () => {
     expect(await sha(VIEWER_SCRIPT)).toBe(VIEWER_SCRIPT_SHA256);
-    expect(await sha(PDFJS_LIB)).toBe(PDFJS_LIB_SHA256);
-    expect(await sha(PDFJS_WORKER)).toBe(PDFJS_WORKER_SHA256);
+    expect(await sha(unpack(PDFJS_LIB))).toBe(PDFJS_LIB_SHA256);
+    expect(await sha(unpack(PDFJS_WORKER))).toBe(PDFJS_WORKER_SHA256);
     const scripts = /script-src ([^;]+)/.exec(PDF_PAGE_CSP)?.[1]?.split(' ');
     expect(scripts).toEqual([
       `'sha256-${PDFJS_WORKER_SHA256}'`,

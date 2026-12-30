@@ -9,7 +9,7 @@
 import { isAppError } from '@ig-skool/shared';
 import { useIsFocused } from 'expo-router';
 import { useVideoPlayer, VideoView, type SubtitleTrack, type VideoPlayer } from 'expo-video';
-import { Clock, Lock, VideoOff } from 'lucide-react-native';
+import { Clock, Lock, VideoOff } from '@/ui/icons';
 import { useEffect, useState, type ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 import { strings } from '@/strings';

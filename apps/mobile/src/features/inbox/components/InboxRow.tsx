@@ -1,5 +1,6 @@
 // One notification: what kind, its title and text, when; unread ones carry a dot.
 import type { NotificationKind, NotificationRow } from '@ig-skool/shared';
+import type { LucideIcon } from 'lucide-react-native';
 import {
   BookOpen,
   ClipboardCheck,
@@ -8,8 +9,7 @@ import {
   ShieldCheck,
   Smartphone,
   UserPlus,
-  type LucideIcon,
-} from 'lucide-react-native';
+} from '@/ui/icons';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
 import { Icon, Text, colors, fonts, layout, radius, space } from '@/ui';

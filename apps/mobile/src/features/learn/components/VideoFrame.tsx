@@ -2,7 +2,7 @@
 // a tablet (no wider than the kit's `mediaMaxWidth`), and what it shows when there is no
 // picture yet: a still with the play control, a loading shape, or a message with Retry.
 import type { LucideIcon } from 'lucide-react-native';
-import { Play } from 'lucide-react-native';
+import { Play } from '@/ui/icons';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';

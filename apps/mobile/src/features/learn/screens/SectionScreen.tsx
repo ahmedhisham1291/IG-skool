@@ -2,7 +2,7 @@
 // items in order, the chapter lab and the chapter exam (docs/adr/0112).
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { assessmentRoutes } from '@/features/assessments';
-import { BookOpen, SearchX } from 'lucide-react-native';
+import { BookOpen, SearchX } from '@/ui/icons';
 import { View } from 'react-native';
 import { strings } from '@/strings';
 import {

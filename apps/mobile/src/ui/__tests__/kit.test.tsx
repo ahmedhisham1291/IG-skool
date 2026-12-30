@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { BookOpen } from 'lucide-react-native';
+import { BookOpen } from '@/ui/icons';
 import {
   Arc,
   Button,

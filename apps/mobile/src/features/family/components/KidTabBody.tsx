@@ -1,6 +1,6 @@
 // The body under the kid page's switch: sections or attempts, with their own states.
 import type { AttemptHistoryRow, SectionProgressRow } from '@ig-skool/shared';
-import { BookOpen, ClipboardCheck } from 'lucide-react-native';
+import { BookOpen, ClipboardCheck } from '@/ui/icons';
 import type { ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import { EmptyState, ErrorState, SkeletonGroup, SkeletonRow } from '@/ui';

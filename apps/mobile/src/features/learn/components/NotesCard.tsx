@@ -2,7 +2,7 @@
 // card, by the one rule of packages/shared (`cardParts`). Each part's text stays untrusted Markdown
 // and goes through the same renderer as any notes; only the frame around it is drawn here.
 import { CARD_HEADINGS, plainMarkdown, type CardPart } from '@ig-skool/shared';
-import { AlertTriangle, Sigma } from 'lucide-react-native';
+import { AlertTriangle, Sigma } from '@/ui/icons';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';

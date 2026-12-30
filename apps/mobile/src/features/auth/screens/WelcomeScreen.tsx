@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
-import { ChartLine, PenLine, PlayCircle, type LucideIcon } from 'lucide-react-native';
+import type { LucideIcon } from 'lucide-react-native';
+import { ChartLine, PenLine, PlayCircle } from '@/ui/icons';
 import { StyleSheet, View } from 'react-native';
 import { env } from '@/lib/env';
 import { strings } from '@/strings';

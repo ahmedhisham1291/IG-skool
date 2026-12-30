@@ -1,7 +1,7 @@
 // What a figure in its column and a figure full screen share: the drawing that never throws, the line
 // of words in its place, and the slot for something that must stay in view, such as the exam timer.
 import { describeFigure, fitFigure, type DrawnFigure } from '@ig-skool/shared';
-import { ImageOff } from 'lucide-react-native';
+import { ImageOff } from '@/ui/icons';
 import { createContext, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { logger } from '@/lib/logger';

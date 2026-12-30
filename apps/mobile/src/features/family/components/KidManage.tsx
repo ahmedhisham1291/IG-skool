@@ -1,5 +1,5 @@
 // The account actions at the end of a child's page; removing asks once and names the child.
-import { PencilLine, UserMinus } from 'lucide-react-native';
+import { PencilLine, UserMinus } from '@/ui/icons';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';

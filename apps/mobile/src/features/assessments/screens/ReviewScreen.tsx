@@ -2,7 +2,7 @@
 // worked solutions. Before that (an exam with attempts left) it says why and offers one next step.
 import { isAppError } from '@ig-skool/shared';
 import { router } from 'expo-router';
-import { CircleCheck } from 'lucide-react-native';
+import { CircleCheck } from '@/ui/icons';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { showError } from '@/lib/errors';

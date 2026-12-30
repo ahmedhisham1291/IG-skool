@@ -1,5 +1,5 @@
 import { Tabs } from 'expo-router';
-import { BookOpen, ChartLine, Inbox, UserRound } from 'lucide-react-native';
+import { BookOpen, ChartLine, Inbox, UserRound } from '@/ui/icons';
 import { useInboxTabOptions } from '@/features/inbox';
 import { strings } from '@/strings';
 import { TabIcon, tabBarOptions } from '@/ui';

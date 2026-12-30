@@ -2,7 +2,7 @@
 // screen. It holds nothing of its own: it lists the lessons' labs, so it follows as labs are added.
 // A lab the app does not carry is left out, as on the lesson screen.
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { FlaskConical } from 'lucide-react-native';
+import { FlaskConical } from '@/ui/icons';
 import { StyleSheet, View } from 'react-native';
 import { idParam } from '@/lib/routeParams';
 import { toViewState, type ViewState } from '@/lib/viewState';

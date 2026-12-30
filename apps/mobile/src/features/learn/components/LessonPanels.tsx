@@ -8,7 +8,7 @@ import {
   type ImageUrlResponse,
   type LessonMistake,
 } from '@ig-skool/shared';
-import { AlertTriangle, FileText, ListChecks } from 'lucide-react-native';
+import { AlertTriangle, FileText, ListChecks } from '@/ui/icons';
 import { StyleSheet, View } from 'react-native';
 import { formatPercent } from '@/lib/format';
 import { strings } from '@/strings';

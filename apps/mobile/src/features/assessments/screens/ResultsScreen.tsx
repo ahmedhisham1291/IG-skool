@@ -1,7 +1,7 @@
 // After a quiz or an exam: the grade in the arc, the numbers, and the way to the solutions.
 import { isAppError } from '@ig-skool/shared';
 import { router } from 'expo-router';
-import { Send } from 'lucide-react-native';
+import { Send } from '@/ui/icons';
 import { StyleSheet, View } from 'react-native';
 import { showError } from '@/lib/errors';
 import { formatPercent } from '@/lib/format';

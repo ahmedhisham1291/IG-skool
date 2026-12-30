@@ -2,7 +2,7 @@
 // sign in (adr 0025). The code is shown with the time it has left; it is never stored or logged.
 // The parent shares it, or uses it on this phone, which signs the parent out here first.
 import { formatKidCode } from '@ig-skool/shared';
-import { KeyRound } from 'lucide-react-native';
+import { KeyRound } from '@/ui/icons';
 import { useState } from 'react';
 import { Share, StyleSheet, View } from 'react-native';
 import { useHandOverToKid } from '@/features/auth';

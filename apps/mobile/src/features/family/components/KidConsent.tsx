@@ -1,7 +1,7 @@
 // The guardian consent kept for this child: who gave it and when, and its words on request.
 // A child IG-Skool added at the parent's request says so (docs/adr/0130).
 import type { KidConsent as Consent } from '@ig-skool/shared';
-import { ChevronDown, ChevronUp, ShieldCheck } from 'lucide-react-native';
+import { ChevronDown, ChevronUp, ShieldCheck } from '@/ui/icons';
 import { useState } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { formatDay } from '@/lib/format';

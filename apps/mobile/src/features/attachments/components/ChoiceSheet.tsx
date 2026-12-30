@@ -1,5 +1,5 @@
 // A bottom sheet with one choice among grouped rows: a lesson by section, a class or a kid.
-import { Check } from 'lucide-react-native';
+import { Check } from '@/ui/icons';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Icon, Sheet, Text, colors, layout, space } from '@/ui';
 

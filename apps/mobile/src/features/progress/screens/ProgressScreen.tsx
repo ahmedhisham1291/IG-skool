@@ -2,7 +2,7 @@
 // its book (each book once, docs/adr/0118), then every quiz and exam attempt, newest first.
 import type { AttemptHistoryRow } from '@ig-skool/shared';
 import { useRouter } from 'expo-router';
-import { ChartLine, ListChecks } from 'lucide-react-native';
+import { ChartLine, ListChecks } from '@/ui/icons';
 import { StyleSheet, View } from 'react-native';
 import {
   countsText,

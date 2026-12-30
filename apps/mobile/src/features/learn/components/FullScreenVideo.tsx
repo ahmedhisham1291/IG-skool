@@ -5,7 +5,7 @@
 // it under), above everything on the stage, with a generous touch area; Android's back button and the screen reader's escape gesture also close.
 import { StatusBar } from 'expo-status-bar';
 import { VideoView, type VideoPlayer } from 'expo-video';
-import { X } from 'lucide-react-native';
+import { X } from '@/ui/icons';
 import type { ReactNode } from 'react';
 import { Modal, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

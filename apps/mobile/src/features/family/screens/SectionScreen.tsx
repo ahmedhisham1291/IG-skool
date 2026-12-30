@@ -12,7 +12,7 @@ import {
   CirclePlay,
   ClipboardCheck,
   Hourglass,
-} from 'lucide-react-native';
+} from '@/ui/icons';
 import { View } from 'react-native';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';

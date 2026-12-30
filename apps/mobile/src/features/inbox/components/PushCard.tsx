@@ -1,5 +1,5 @@
 // The offer inside the inbox, for anyone who said "Not now" or turned push off in the phone.
-import { BellRing } from 'lucide-react-native';
+import { BellRing } from '@/ui/icons';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
 import { Button, Card, Icon, Text, space } from '@/ui';

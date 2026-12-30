@@ -1,7 +1,7 @@
 // A chapter's list (docs/adr/0112): its lessons in book order with each recap item where it sits
 // (after the lessons it covers), then the chapter lab when any lesson has its own lab, then the
 // chapter exam. Used inside an open chapter of the Learn page and on the chapter screen.
-import { FlaskConical, PlayCircle } from 'lucide-react-native';
+import { FlaskConical, PlayCircle } from '@/ui/icons';
 import { View } from 'react-native';
 import { strings } from '@/strings';
 import { Notice, Row, Text } from '@/ui';

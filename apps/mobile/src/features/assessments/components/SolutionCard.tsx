@@ -1,5 +1,5 @@
 // Feedback after an answer and the worked solution.
-import { CircleCheck, CircleX } from 'lucide-react-native';
+import { CircleCheck, CircleX } from '@/ui/icons';
 import { StyleSheet, View } from 'react-native';
 import type { ClientFigure, MarkFeedback } from '@ig-skool/shared';
 import { strings } from '@/strings';

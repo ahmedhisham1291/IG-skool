@@ -5,7 +5,7 @@
 // mini player on, the video keeps playing in a corner while the kid reads below it (docs/adr/0073).
 import { isAppError, type ImageUrlResponse } from '@ig-skool/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Hourglass, SearchX } from 'lucide-react-native';
+import { Hourglass, SearchX } from '@/ui/icons';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { assessmentRoutes, useFreshQuestions } from '@/features/assessments';

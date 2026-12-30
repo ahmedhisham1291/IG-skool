@@ -5,7 +5,7 @@
 // light and dark pictures. The top left corner is the resize handle: a 44-point target drawn as
 // a quiet corner bracket that follows the window's rounded corner. The screen reader gets the
 // same: actions to move the window to a corner, and the handle as an adjustable size.
-import { Pause, Play, X } from 'lucide-react-native';
+import { Pause, Play, X } from '@/ui/icons';
 import type { LucideIcon } from 'lucide-react-native';
 import {
   Pressable,

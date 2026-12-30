@@ -1,5 +1,5 @@
 // An exam in progress: the timer, one question, the keypad, and the way between questions.
-import { ChevronLeft, Flag, LayoutGrid } from 'lucide-react-native';
+import { ChevronLeft, Flag, LayoutGrid } from '@/ui/icons';
 import type { LucideIcon } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';

@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { LogOut, ShieldCheck, UserRound } from 'lucide-react-native';
+import { LogOut, ShieldCheck, UserRound } from '@/ui/icons';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { SECURITY_ROUTES, useCurrentName, useSignOut } from '@/features/auth';
