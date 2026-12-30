@@ -1,5 +1,5 @@
 // A chapter's list (docs/adr/0112): its lessons in book order with each recap item where it sits
-// (after the lessons it covers), then the chapter lab when any lesson has its own lab, then the
+// (after the lessons it covers), then the chapter lab when the chapter has any lab, then the
 // chapter exam. Used inside an open chapter of the Learn page and on the chapter screen.
 import { FlaskConical, PlayCircle } from '@/ui/icons';
 import { View } from 'react-native';
@@ -14,11 +14,6 @@ export interface ChapterListProps {
   onOpenLesson: (lessonId: string) => void;
   onOpenChapterLab: (sectionId: string) => void;
   onOpenUnitTest: (assessmentId: string) => void;
-}
-
-/** The one-topic lessons of a chapter that have a lab of their own, in order. */
-export function chapterLabs(section: OutlineSection): OutlineLesson[] {
-  return section.lessons.filter((l) => l.kind === 'lesson' && l.labSlug !== null);
 }
 
 function RecapRow({ recap, onOpen }: { recap: OutlineLesson; onOpen: (id: string) => void }) {
@@ -42,7 +37,7 @@ export function ChapterList({
   onOpenUnitTest,
 }: ChapterListProps) {
   const words = strings.learn;
-  const labs = chapterLabs(section);
+  const labs = section.labs;
   let number = 0;
   return (
     <View>

@@ -296,6 +296,15 @@ export function sampleChapterOutline(open = true): Outline {
       [sampleId(100), 'y8-1-3-square-cube-roots'],
       [sampleId(102), 'y8-1-4-indices'],
     ]),
+    chapterLabs: [
+      {
+        sectionId: sampleId(10),
+        title: 'Fractions and decimals',
+        slug: 'y8-1-3-square-cube-roots',
+      },
+      { sectionId: sampleId(10), title: 'A lesson still hidden', slug: 'y8-1-1-0a-factors' },
+      { sectionId: sampleId(10), title: 'Standard form', slug: 'y8-1-4-indices' },
+    ],
     covers: [100, 101, 102, 103, 104, 105].map((n) => ({
       recapId: sampleId(106),
       lessonId: sampleId(n),

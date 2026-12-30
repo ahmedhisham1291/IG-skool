@@ -12,6 +12,17 @@ export const kidOutlineAnswer = z.object({
   placements: z.array(lessonPlacementRow),
   unit_tests: z.array(unitTestProgressRow),
   labs: z.array(z.object({ id: z.string(), lab_slug: z.string() })),
+  /** Every lab of each chapter, hidden lessons included (docs/adr/0157); a kept or older answer has none. */
+  chapter_labs: z
+    .array(
+      z.object({
+        section_id: z.string(),
+        lab_position: z.number(),
+        title: z.string(),
+        lab_slug: z.string(),
+      }),
+    )
+    .optional(),
   covers: z.array(z.object({ recap_id: z.string(), lesson_id: z.string() })),
   /** The lessons open to every kid (docs/adr/0127). */
   free_lessons: z.array(z.string()),

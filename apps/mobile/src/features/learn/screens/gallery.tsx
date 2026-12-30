@@ -485,6 +485,7 @@ export const learnGallery: GalleryEntry[] = [
         onBack={noop}
         onRetry={noop}
         carries={() => true}
+        sample="ready"
       />
     ),
   },

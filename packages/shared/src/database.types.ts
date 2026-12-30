@@ -3902,6 +3902,15 @@ export type Database = {
           kid_id: string;
         }[];
       };
+      chapter_labs: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          lab_position: number;
+          lab_slug: string;
+          section_id: string;
+          title: string;
+        }[];
+      };
       check_rate_limit: { Args: { key: string; max: number; window_s: number }; Returns: boolean };
       claim_notification_events: {
         Args: { p_limit?: number };

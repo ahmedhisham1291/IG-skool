@@ -445,7 +445,6 @@ Asked by the owner on 27 December 2026: one chapter at a time, finished complete
 
 Asked by the owner on 27 December 2026 after an outside look at ig-skool.com: `/.well-known/security.txt` (RFC 9116) names where to report a flaw and points to `SECURITY.md`; `/robots.txt` lets a search engine read the four public pages while the web is open to parents and nothing else. Both are served by name without the proxy. Done when: both answer 200 as plain text, every other path under `/.well-known/` still goes through the guard, and CI is green.
 
-
 ## W426 Lock in the admin-RPC guards with an abuse test
 
 Asked by the owner on 27 December 2026 after the production security review of the 42 SECURITY DEFINER functions the Supabase linter (0029) flags. Finding: it is by design and cannot be tightened safely. `anon` can call none of them (130_security_pass); the sensitive `admin_*` ones guard themselves with `require_admin()`/`is_admin()` and refuse a non-admin; and the helpers run with the caller's rights (SECURITY INVOKER) or inside invoker functions, so revoking the `authenticated` execute grant breaks the admin panel and many flows (CI confirmed across six test files). So no grant change is made. A new abuse test (`131_admin_rpc_guards`) proves the admin RPCs refuse a signed-in editor and parent and serve an admin, so a future change that drops a guard fails CI. Done when CI is green.
@@ -517,3 +516,7 @@ Asked by the owner on 30 December 2026: lesson labs should look and teach like t
 Asked by the owner on 30 December 2026: remake the lab of every lesson but the recaps, from Learner 8 chapter 1 to Learner 9 chapter 15, and make the missing ones. One pull request a chapter. Done when: every lesson has a plain lab that covers its workbook exercise.
 
 Order changed by the owner on 30 December 2026: Learner 8 chapter 16 (W439) and chapter 15 (W440) come after chapter 1, because their lessons already have videos. Then Learner 8 chapters 12 (W441) and 13, and Learner 9 chapters 7 and 15, for the same reason. The chapter lab stays the list of the lesson labs (owner, 30 December 2026).
+
+## W460 The chapter lab holds every lab
+
+Asked by the owner on 30 December 2026: in the chapter lab each title is written once, and every lab of the chapter is there, also when its lesson is still hidden (docs/adr/0157). Done when: the list is live, the lessons themselves stay hidden, and CI is green.

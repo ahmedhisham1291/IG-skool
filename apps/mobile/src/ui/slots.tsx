@@ -14,6 +14,8 @@ export interface SlotProps {
   classFiles: { classId: string };
   /** The Lab tab of a lesson, for the lab the lesson names. */
   lessonLab: { slug: string };
+  /** One lab in a chapter's list of labs, under its lesson's title. */
+  labRow: { slug: string; title: string; number: number; last: boolean };
 }
 
 export type SlotName = keyof SlotProps;
