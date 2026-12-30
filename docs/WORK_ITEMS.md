@@ -495,3 +495,7 @@ Asked by the owner on 30 December 2026: a short round of the questions a kid got
 ## W441 Find a lesson
 
 Asked by the owner on 30 December 2026: type a topic and go straight to the lesson (docs/adr/0161). Done when: a word of a title or a chapter finds the lesson while typing, also offline, and CI is green.
+
+## W442 Saved lessons
+
+Asked by the owner on 30 December 2026: mark a lesson to revise before an exam (docs/adr/0162). Done when: the bookmark is on every lesson, the list is on the kid's home and follows the kid to another phone, nobody else reads it, and CI is green.

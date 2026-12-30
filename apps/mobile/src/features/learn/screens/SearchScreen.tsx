@@ -4,13 +4,13 @@ import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
-import { EmptyState, ErrorState, Input, Row, Screen, SkeletonGroup, SkeletonRow } from '@/ui';
-import { PlayCircle, SearchX } from '@/ui/icons';
-import { lessonLine } from '../components/OutlineRows';
+import { EmptyState, ErrorState, Input, Screen, SkeletonGroup, SkeletonRow } from '@/ui';
+import { SearchX } from '@/ui/icons';
+import { LessonHits } from '../components/LessonHits';
 import { useOutline } from '../hooks/useLearn';
 import type { Outline } from '../model/outline';
 import { learnRoutes } from '../model/routes';
-import { findLessons, plainWords, type LessonHit } from '../model/search';
+import { findLessons, plainWords } from '../model/search';
 
 const words = strings.learn.search;
 
@@ -21,31 +21,6 @@ export interface SearchViewProps {
   onBack: () => void;
   /** For the gallery. */
   initial?: string;
-}
-
-function HitRow({
-  hit,
-  last,
-  onOpen,
-}: {
-  hit: LessonHit;
-  last: boolean;
-  onOpen: SearchViewProps['onOpen'];
-}) {
-  const { lesson, section, book } = hit;
-  const locked = lesson.state === 'locked';
-  const place = strings.learn.chapterInBook(book, section.number, section.title);
-  return (
-    <Row
-      icon={lesson.kind === 'recap' ? PlayCircle : undefined}
-      title={lesson.title}
-      subtitle={lesson.kind === 'recap' ? place : [place, lessonLine(lesson)]}
-      quiet={lesson.comingSoon}
-      onPress={locked ? undefined : () => onOpen(lesson.id)}
-      last={last}
-      testID={`hit-${lesson.id}`}
-    />
-  );
 }
 
 function Hits({
@@ -63,9 +38,7 @@ function Hits({
     return <EmptyState icon={SearchX} title={words.none.title} body={words.none.body} />;
   return (
     <View accessibilityLiveRegion="polite">
-      {hits.map((hit, i) => (
-        <HitRow key={hit.lesson.id} hit={hit} last={i === hits.length - 1} onOpen={onOpen} />
-      ))}
+      <LessonHits hits={hits} onOpen={onOpen} />
     </View>
   );
 }

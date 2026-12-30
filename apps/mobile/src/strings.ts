@@ -510,6 +510,18 @@ export const strings = {
       allDoneBody: 'Open a section to review a lesson or try an exam again.',
       arc: 'Lesson progress',
     },
+    /** Lessons a kid marked to come back to (docs/adr/0162). */
+    saved: {
+      title: 'Saved lessons',
+      count: (n: number) => (n === 1 ? '1 lesson' : `${n} lessons`),
+      save: 'Save this lesson',
+      remove: 'Remove from saved lessons',
+      failed: 'We could not change your saved lessons. Try again.',
+      empty: {
+        title: 'No saved lessons',
+        body: 'Tap the bookmark beside a lesson’s title to find it here before an exam.',
+      },
+    },
     /** Finding a lesson by its words (docs/adr/0161). */
     search: {
       title: 'Find a lesson',
