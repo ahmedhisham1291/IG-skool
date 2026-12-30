@@ -103,3 +103,7 @@
 - Option not taken: a keyset page inside the function. It is many statements at many moments, and
   the caller holds the whole list in either case. It is the way to go when the list itself is too
   large for one answer (about 150 bytes a kid).
+
+## Addendum, 30 December 2026
+
+The kid's outline is no longer read in pages: `kid_outline()` answers it as one value (docs/adr/0153).

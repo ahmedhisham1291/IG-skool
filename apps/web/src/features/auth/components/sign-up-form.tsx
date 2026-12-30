@@ -37,7 +37,7 @@ function SignUpForm({
 }: SignUpFormProps) {
   const t = strings.auth.signUp;
   const { run, pending, result } = useServerAction(action, failureOfThrow, { exclusive: true });
-  const captcha = useStepCaptcha(siteKey);
+  const captcha = useStepCaptcha(siteKey, { early: true });
   const schema = useMemo(() => signUpSchema(whatsappOn), [whatsappOn]);
   const form = useForm<SignUpInput>({
     resolver: zodResolver(schema, undefined, { raw: true }),

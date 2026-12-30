@@ -2,7 +2,13 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { logger } from '@/lib/logger';
 import { strings } from '@/strings';
 import { CaptchaView } from '../components/CaptchaView';
-import { PASS_LIFE_MS, PASS_TIMEOUT_MS, TAP_TIMEOUT_MS, useCaptcha } from '../hooks/useCaptcha';
+import {
+  PASS_LIFE_MS,
+  PASS_TIMEOUT_MS,
+  TAP_TIMEOUT_MS,
+  useCaptcha,
+  useEarlyPass,
+} from '../hooks/useCaptcha';
 import { captchaConfig } from '../model/captcha';
 
 /** Out of sight unless a tap is asked for, so it is looked for among the hidden ones too. */
@@ -157,6 +163,20 @@ describe('CaptchaView', () => {
       expect(state!.ready).toBe(true);
     });
 
+    it("names Cloudflare's number for a check it refused", async () => {
+      const log = jest.spyOn(logger, 'error').mockImplementation(() => undefined);
+      const data = '{"source":"igs-captcha","type":"reason","code":"600010"}';
+      for (let i = 0; i < 4 && web(); i++) {
+        await act(() => web()!.props.onMessage({ nativeEvent: { url: config!.pageUrl, data } }));
+        await say('expired');
+        await wait(15_000);
+      }
+      expect(screen.getByText('Cloudflare 600010')).toBeTruthy();
+      expect(screen.getByText(/RC-101/)).toBeTruthy();
+      expect(log).toHaveBeenCalledWith('captcha.refused', { reason: '600010' });
+      log.mockRestore();
+    });
+
     it('is loaded again too when the form is sent while it had given up', async () => {
       for (let i = 0; i < 4 && web(); i++) {
         await fail();
@@ -297,6 +317,50 @@ describe('CaptchaView', () => {
       await wait(PASS_TIMEOUT_MS);
       expect(screen.getByText('Blocked: https://x.example.com')).toBeTruthy();
       log.mockRestore();
+    });
+
+    describe('fetched early', () => {
+      function Early({ onState }: { onState: (s: ReturnType<typeof useCaptcha>) => void }) {
+        const captcha = useCaptcha(config);
+        useEarlyPass(captcha);
+        onState(captcha);
+        return <CaptchaView captcha={captcha} />;
+      }
+      beforeEach(async () => {
+        await screen.unmount();
+        await render(<Early onState={(s) => (state = s)} />);
+      });
+
+      it('is used by the press at once, and once', async () => {
+        await pass();
+        const run = jest.fn();
+        await act(() => state!.withPass(run));
+        expect(run.mock.calls).toEqual([['a pass']]);
+        await act(() => state!.withPass(run));
+        expect(run).toHaveBeenCalledTimes(1);
+        await pass();
+        expect(run).toHaveBeenCalledTimes(2);
+      });
+
+      it('is waited for by a press that comes first, with its whole time', async () => {
+        const run = jest.fn();
+        await wait(PASS_TIMEOUT_MS - 1000);
+        await act(() => state!.withPass(run));
+        expect(state!.round).toBe(1);
+        await wait(PASS_TIMEOUT_MS - 1000);
+        await pass();
+        expect(run.mock.calls).toEqual([['a pass']]);
+      });
+
+      it('fails without a word, and the press tries again', async () => {
+        await wait(PASS_TIMEOUT_MS);
+        expect(web()).toBeNull();
+        expect(state!.failure).toBeNull();
+        await act(() => state!.withPass(jest.fn()));
+        expect(web()).toBeTruthy();
+        await wait(PASS_TIMEOUT_MS);
+        expect(screen.getByText(strings.auth.captcha.stuck)).toBeTruthy();
+      });
     });
 
     it('never gives up on a pass that has arrived', async () => {

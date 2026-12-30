@@ -59,12 +59,13 @@ export function useSessionGate(): GateResult {
   const secondStep = useQuery({
     queryKey: authKeys.secondStep(userId),
     queryFn: fetchSecondStep,
-    enabled: signedIn && adult,
+    // Beside the profile, not after it, when the session says whose it is (docs/adr/0153).
+    enabled: signedIn && (role === undefined ? session?.kid === false : adult),
   });
   const kidSession = useQuery({
     queryKey: authKeys.kidSession(userId),
     queryFn: isRegisteredKidSession,
-    enabled: signedIn && kid,
+    enabled: signedIn && (role === undefined ? session?.kid === true : kid),
     staleTime: 30_000,
     refetchInterval: KID_CHECK_MS,
   });

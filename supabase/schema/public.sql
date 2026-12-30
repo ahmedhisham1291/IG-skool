@@ -3168,6 +3168,49 @@ $$;
 ALTER FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."kid_outline"("p_kid" "uuid") RETURNS "jsonb"
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select jsonb_build_object(
+    'subjects', (
+      select coalesce(jsonb_agg(to_jsonb(t) order by t.subject_position, t.subject_title, t.subject_id), '[]')
+      from public.kid_subject_progress(p_kid) t),
+    'sections', (
+      select coalesce(jsonb_agg(to_jsonb(t) order by t.section_position, t.section_title, t.section_id), '[]')
+      from public.kid_section_progress(p_kid) t),
+    'lessons', (
+      select coalesce(jsonb_agg(to_jsonb(t) order by t.subject_position, t.section_position,
+        t.lesson_position, t.lesson_title, t.lesson_id), '[]')
+      from public.kid_lesson_progress(p_kid) t),
+    'placements', (
+      select coalesce(jsonb_agg(to_jsonb(t) order by t.section_id, t.position, t.lesson_id), '[]')
+      from public.kid_lesson_placements(p_kid) t),
+    'unit_tests', (
+      select coalesce(jsonb_agg(to_jsonb(t) order by t.subject_position, t.section_position,
+        t.section_id, t.assessment_id), '[]')
+      from public.kid_unit_test_progress(p_kid) t),
+    'labs', (
+      select coalesce(jsonb_agg(jsonb_build_object('id', l.id, 'lab_slug', l.lab_slug) order by l.id), '[]')
+      from public.lessons l where l.lab_slug is not null),
+    'covers', (
+      select coalesce(jsonb_agg(jsonb_build_object('recap_id', c.recap_id, 'lesson_id', c.lesson_id)
+        order by c.recap_id, c.lesson_id), '[]')
+      from public.lesson_recap_covers c),
+    'free_lessons', (
+      select coalesce(jsonb_agg(l.id order by l.id), '[]') from public.lessons l where l.is_free),
+    'free_period', (select s.value from public.app_settings s where s.key = 'free_period')
+  )
+$$;
+
+
+ALTER FUNCTION "public"."kid_outline"("p_kid" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."kid_outline"("p_kid" "uuid") IS 'What the phone''s lesson list of one kid is made of, in one answer: the rows of the kid_* progress functions, lab names, recap covers, free lessons and the free_period setting. RLS of the caller applies (docs/adr/0153).';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."lesson_placements" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "lesson_id" "uuid" NOT NULL,
@@ -10171,6 +10214,12 @@ GRANT ALL ON FUNCTION "public"."kid_lesson_placements"("p_kid" "uuid") TO "servi
 REVOKE ALL ON FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject" "uuid") TO "service_role";
 GRANT ALL ON FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."kid_outline"("p_kid" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."kid_outline"("p_kid" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."kid_outline"("p_kid" "uuid") TO "service_role";
 
 
 

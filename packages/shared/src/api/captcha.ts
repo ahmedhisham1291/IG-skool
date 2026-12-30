@@ -21,6 +21,13 @@ export const captchaMessage = z.discriminatedUnion('type', [
   z.strictObject({ source: z.literal(CAPTCHA_MESSAGE_SOURCE), type: z.literal('interactive') }),
   // The tap has come and Cloudflare is checking it. An app without this type ignores it.
   z.strictObject({ source: z.literal(CAPTCHA_MESSAGE_SOURCE), type: z.literal('tapped') }),
+  // Cloudflare's own number for a failed check, sent just before `expired`. An app without this type
+  // ignores it. Digits only: it is shown to the person, for support.
+  z.strictObject({
+    source: z.literal(CAPTCHA_MESSAGE_SOURCE),
+    type: z.literal('reason'),
+    code: z.string().regex(/^\d{1,8}$/),
+  }),
 ]);
 export type CaptchaMessage = z.infer<typeof captchaMessage>;
 

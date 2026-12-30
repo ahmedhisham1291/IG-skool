@@ -50,7 +50,7 @@ Under every error message the website and the phone app show a short code, for e
 | CD-102 | The code is older than 10 minutes or was used | Ask for a new one |
 | CD-103 | Too many wrong codes for a second step or a message | Wait 10 minutes, ask for a new code |
 | CD-104 | 3 wrong email codes: locked for 15 minutes | Wait; `audit_log`, `email_code.locked`. Often without mistakes of theirs: someone else is guessing |
-| RC-101 | The robot check was not passed or its pass is too old | Tick it again; another browser, no blocker |
+| RC-101 | The robot check was not passed or its pass is too old. In the phone app with "Cloudflare" and a number under it: Cloudflare refused the check on that phone; the number is in its list of client-side error codes | Tick it again; another browser, no blocker |
 | RC-201 | The robot check cannot work: our secret is wrong or missing, or Cloudflare is down. Also, without letters on the website: the check gave no answer within 25 seconds | Turnstile secret in Supabase Auth (Attack protection) **and** in the function secret `TURNSTILE_SECRET_KEY`: both must belong to the site key of the website; then cloudflarestatus.com |
 | EM-201 | An email could not be sent | `RESEND_API_KEY`, `EMAIL_FROM`, the domain and the daily limit at Resend |
 | NT-101 | The device has no connection | Their internet; another network |

@@ -73,9 +73,9 @@ async function claimWrongSlots(ctx: PublicCtx, claims: Claim[]): Promise<void> {
 
 /** Gives the slots back: the code matched, so it was no wrong guess. */
 async function releaseWrongSlots(ctx: PublicCtx, claims: Claim[]): Promise<void> {
-  for (const { key: name, limit } of claims) {
-    await ctx.store.releaseRateLimit(name, limit.windowS);
-  }
+  await Promise.all(
+    claims.map(({ key: name, limit }) => ctx.store.releaseRateLimit(name, limit.windowS)),
+  );
 }
 
 /**
@@ -116,7 +116,8 @@ async function bestEffort(ctx: PublicCtx, step: string, run: () => Promise<void>
  * each step is logged when it fails and the kid still gets the tokens. That is safe for
  * revokeSessions too: from the moment kid_sessions names the new session, every other session
  * of the kid is weak (strong_session() and the shared guard), so it reaches nothing but the
- * kid's own profile row, and its tokens run out on their own.
+ * kid's own profile row, and its tokens run out on their own. The steps do not depend on each other
+ * and the kid waits for them, so they run together.
  */
 async function afterSignIn(
   ctx: PublicCtx,
@@ -124,17 +125,19 @@ async function afterSignIn(
   match: KidCodeMatch,
   sessionId: string,
 ): Promise<void> {
-  await bestEffort(ctx, 'release_limits', () => releaseWrongSlots(ctx, claims));
-  await bestEffort(ctx, 'revoke_sessions', () => ctx.store.revokeSessions(match.kid_id, sessionId));
-  await bestEffort(ctx, 'audit', () =>
-    ctx.store.audit({
-      actor_id: match.kid_id,
-      action: 'kid_session.sign_in',
-      entity: 'kid_sessions',
-      entity_id: match.kid_id,
-      data: { parent_id: match.parent_id },
-    }),
-  );
+  await Promise.all([
+    bestEffort(ctx, 'release_limits', () => releaseWrongSlots(ctx, claims)),
+    bestEffort(ctx, 'revoke_sessions', () => ctx.store.revokeSessions(match.kid_id, sessionId)),
+    bestEffort(ctx, 'audit', () =>
+      ctx.store.audit({
+        actor_id: match.kid_id,
+        action: 'kid_session.sign_in',
+        entity: 'kid_sessions',
+        entity_id: match.kid_id,
+        data: { parent_id: match.parent_id },
+      }),
+    ),
+  ]);
 }
 
 /** Ends a session whose tokens the kid never gets; a failure is logged, the token never. */

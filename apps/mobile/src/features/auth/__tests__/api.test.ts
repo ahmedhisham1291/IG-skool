@@ -124,7 +124,7 @@ describe('second step (adr 0026)', () => {
     expect(mockCallFunction).toHaveBeenCalledWith('two-step-state', {}, expect.anything());
   });
 
-  it('makes a parent session the one session, then reads it as strong (docs/adr/0132)', async () => {
+  it('makes a parent session the one session, which is then the strong one (docs/adr/0132)', async () => {
     const state = {
       strong: false,
       methods: { whatsapp: null, totp: false },
@@ -146,7 +146,7 @@ describe('second step (adr 0026)', () => {
       },
     );
     await expect(fetchSecondStep()).resolves.toMatchObject({ strong: true, required: false });
-    expect(calls).toEqual(['two-step-state', 'parent-session', 'two-step-state']);
+    expect(calls).toEqual(['two-step-state', 'parent-session']);
     // Neither strong nor able to become so: an error with a way out, never a waiting screen.
     answer({ ...state, can_claim: false });
     await expect(fetchSecondStep()).rejects.toMatchObject({ code: 'weak_session' });

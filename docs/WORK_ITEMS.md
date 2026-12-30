@@ -460,6 +460,12 @@ Asked by the owner on 30 December 2026: a tap on a lesson starts its video, with
 
 ## W433 A lighter app
 
+Asked by the owner on 30 December 2026: the app is slow. The bundled labs and the PDF viewer are packed and unpacked when opened, and only the icons in use are loaded (docs/adr/0152). Done when: the phone's code is well under half of its 28 MB, every lab opens as before, the native fingerprint is unchanged and CI is green.
+
+## W434 The app opens faster
+
+Asked by the owner on 30 December 2026: opening the app is slow. The lesson list is one request (`kid_outline`), the checks at the start run together, and the last list shows while the fresh one loads (docs/adr/0153). Done when: the list is the same for every kind of caller as before, no session enters that did not before, and CI is green.
+
 Asked by the owner on 30 December 2026: the app is slow. The bundled labs and the PDF viewer are packed and unpacked when opened, and only the icons in use are loaded (docs/adr/0154). Done when: the phone's code is well under half of its 28 MB, every lab opens as before, the native fingerprint is unchanged and CI is green.
 
 ## W432 A new logo for the app and the website

@@ -2,6 +2,7 @@
 import type { AuthChangeEvent, Session } from '@supabase/supabase-js';
 import {
   AppError,
+  KID_AUTH_DOMAIN,
   emailCodeRequest,
   emailCodeSession,
   emailCodeStarted,
@@ -17,7 +18,9 @@ import { check, client, unwrap } from './client';
 import { forgetSpentCode, startSession, startSessionOnce } from './spentCode';
 
 function toInfo(session: Session | null): SessionInfo | null {
-  return session ? { userId: session.user.id } : null;
+  if (!session) return null;
+  const { id, email } = session.user;
+  return email ? { userId: id, kid: email.endsWith(`@${KID_AUTH_DOMAIN}`) } : { userId: id };
 }
 
 /**

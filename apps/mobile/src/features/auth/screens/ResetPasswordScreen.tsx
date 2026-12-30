@@ -20,7 +20,7 @@ import { CaptchaView } from '../components/CaptchaView';
 import { NewPasswordFields } from '../components/NewPasswordFields';
 import { ResendButton } from '../components/ResendButton';
 import { useZodForm } from '../components/useZodForm';
-import { useCaptcha } from '../hooks/useCaptcha';
+import { useCaptcha, useEarlyPass } from '../hooks/useCaptcha';
 import { useCooldown } from '../hooks/useCooldown';
 import { useResetPassword, useSendResetCode, useWhatsappSignIn } from '../hooks/useAuthActions';
 import { authMessage } from '../model/messages';
@@ -223,6 +223,7 @@ export function ResetPasswordScreen() {
   const cooldown = useCooldown();
   const error = newestError(send, reset);
   const captcha = useCaptcha();
+  useEarlyPass(captcha);
   const words = strings.auth.reset;
   return (
     <ResetPasswordView

@@ -78,6 +78,29 @@ describe('useSessionGate', () => {
     expect(result.current.kidReplaced).toBe(false);
   });
 
+  it("checks a kid's session beside the profile, and waits for both (docs/adr/0153)", async () => {
+    useSessionStore.setState({ ready: true, session: { userId: 'u1', kid: true } });
+    let answer: (p: OwnProfile) => void = () => undefined;
+    mockProfile.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+    mockKidSession.mockResolvedValue(true);
+    const { result } = await renderHook(() => useSessionGate(), { wrapper });
+    await waitFor(() => expect(mockKidSession).toHaveBeenCalledTimes(1));
+    expect(result.current.gate.status).toBe('loading');
+    answer(profile('kid'));
+    await waitFor(() => expect(routeFor(result.current.gate)).toBe(ROUTES.kidHome));
+    expect(mockKidSession).toHaveBeenCalledTimes(1);
+  });
+
+  it("asks for an adult's second step beside the profile, and never for a kid's", async () => {
+    useSessionStore.setState({ ready: true, session: { userId: 'u1', kid: false } });
+    mockProfile.mockReturnValue(new Promise(() => undefined));
+    mockSecondStep.mockReturnValue(new Promise(() => undefined));
+    const { result } = await renderHook(() => useSessionGate(), { wrapper });
+    await waitFor(() => expect(mockSecondStep).toHaveBeenCalledTimes(1));
+    expect(mockKidSession).not.toHaveBeenCalled();
+    expect(result.current.gate.status).toBe('loading');
+  });
+
   it('marks a kid session that another device replaced, and never lets it in', async () => {
     useSessionStore.setState({ ready: true, session: { userId: 'u1' } });
     mockProfile.mockResolvedValue(profile('kid'));

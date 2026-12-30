@@ -9,7 +9,7 @@ import { NewPasswordFields } from '../components/NewPasswordFields';
 import { ResendButton } from '../components/ResendButton';
 import { useZodForm } from '../components/useZodForm';
 import { useAuthFlowStore } from '../hooks/sessionStore';
-import { useCaptcha } from '../hooks/useCaptcha';
+import { useCaptcha, useEarlyPass } from '../hooks/useCaptcha';
 import { useCooldown } from '../hooks/useCooldown';
 import { useResendEmail, useVerifyEmail } from '../hooks/useAuthActions';
 import { authMessage, passwordRefused } from '../model/messages';
@@ -105,6 +105,7 @@ export function EmailCodeScreen() {
   const resend = useResendEmail();
   const cooldown = useCooldown(true);
   const captcha = useCaptcha();
+  useEarlyPass(captcha);
   // The password is needed on this screen only.
   useEffect(() => () => setPending(null), [setPending]);
   const [refusedCode, setRefusedCode] = useState<string | null>(null);

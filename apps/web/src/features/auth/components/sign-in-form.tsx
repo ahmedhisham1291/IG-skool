@@ -75,7 +75,7 @@ function SignInForm({
   const failure = result && !result.ok ? result : initialFailure;
   const unconfirmed =
     failure && typeof failure !== 'string' && failure.failure === 'email_unconfirmed';
-  const captcha = useStepCaptcha(siteKey);
+  const captcha = useStepCaptcha(siteKey, { early: true });
   const submit = (values: SignInFormResult) =>
     captcha.withPass((captchaToken) => void run({ ...values, captchaToken }));
 
