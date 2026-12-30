@@ -480,6 +480,24 @@ export const strings = {
   dates: {
     months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   },
+  /** The study reminder a parent chooses (docs/adr/0164). */
+  reminder: {
+    title: 'Study reminder',
+    off: 'Off',
+    everyDay: 'Every day',
+    at: (days: string, time: string) => `${days} at ${time}`,
+    body: (name: string) => `Choose when ${name}'s phone says it is time to study.`,
+    days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    shortDays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+    earlier: 'Half an hour earlier',
+    later: 'Half an hour later',
+    hint: 'A change reaches the phone the next time the app is opened there. Notifications must be allowed on that phone.',
+    save: 'Save reminder',
+    saveOff: 'Save with no reminder',
+    saved: 'Reminder saved',
+    turnedOff: 'Reminder turned off',
+    push: { title: 'Time for maths', body: 'Your next lesson is waiting.' },
+  },
   /** Questions a kid got wrong in a quiz, asked again (docs/adr/0160). */
   practice: {
     title: 'Practise my mistakes',

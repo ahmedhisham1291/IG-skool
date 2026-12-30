@@ -503,3 +503,7 @@ Asked by the owner on 30 December 2026: mark a lesson to revise before an exam (
 ## W443 A weekly goal
 
 Asked by the owner on 30 December 2026: a reason to come back each week (docs/adr/0163). Done when: the kid's home shows the week's lessons against the kid's own goal and the weeks in a row, the kid can change the goal, and CI is green.
+
+## W444 A study reminder
+
+Asked by the owner on 30 December 2026: a gentle notification at a time the parent chooses (docs/adr/0164). Done when: a parent sets days and a time for their own kid, the kid's phone reminds without a connection, a tap opens the lessons, and CI is green.

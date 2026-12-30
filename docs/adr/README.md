@@ -150,3 +150,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0161](0161-find-a-lesson.md) | A kid finds a lesson by typing a word of its title or chapter; the phone searches the list it already has, and nothing typed leaves it |
 | [0162](0162-saved-lessons.md) | A kid saves lessons to come back to: `saved_lessons`, written under RLS, read by the kid alone |
 | [0163](0163-a-weekly-goal.md) | A weekly goal of finished lessons with weeks in a row, counted on the phone; only the goal is stored, in `study_plans` |
+| [0164](0164-a-study-reminder.md) | A parent chooses days and a time for a study reminder; the kid's phone plans it as local notifications |

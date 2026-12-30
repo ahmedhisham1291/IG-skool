@@ -12,6 +12,7 @@ import { labsGallery } from '@/features/labs';
 import { learnGallery } from '@/features/learn';
 import { practiceGallery } from '@/features/practice';
 import { progressGallery } from '@/features/progress';
+import { reminderGallery } from '@/features/reminder';
 import { settingsGallery } from '@/features/settings';
 import { teachingGallery } from '@/features/teaching';
 import { kitGallery, type GalleryEntry } from '@/ui';
@@ -26,6 +27,7 @@ export const gallery: GalleryEntry[] = [
   ...practiceGallery,
   ...progressGallery,
   ...familyGallery,
+  ...reminderGallery,
   ...inboxGallery,
   ...settingsGallery,
   ...teachingGallery,

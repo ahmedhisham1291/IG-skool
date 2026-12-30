@@ -5923,6 +5923,35 @@ $$;
 ALTER FUNCTION "public"."set_recap_covers"("p_recap" "uuid", "p_lessons" "uuid"[]) OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."set_study_reminder"("p_kid" "uuid", "p_days" integer[], "p_minute" integer) RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.assert_strong_user();
+  if p_kid is null or not (public.is_parent_of(p_kid) or public.is_admin()) then
+    raise exception 'not allowed to change this kid''s reminder' using errcode = '42501';
+  end if;
+  if p_days is null or p_minute is null or cardinality(p_days) > 7
+    or exists (select 1 from unnest(p_days) d where d is null or d not between 0 and 6)
+    or p_minute not between 420 and 1260 or p_minute % 30 <> 0 then
+    raise exception 'not a reminder' using errcode = '22023';
+  end if;
+  insert into public.study_plans as sp (kid_id, reminder_days, reminder_minute)
+  values (p_kid, (select coalesce(array_agg(distinct d::smallint order by d::smallint), '{}') from unnest(p_days) d), p_minute)
+  on conflict (kid_id) do update
+    set reminder_days = excluded.reminder_days, reminder_minute = excluded.reminder_minute, updated_at = now();
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_study_reminder"("p_kid" "uuid", "p_days" integer[], "p_minute" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."set_study_reminder"("p_kid" "uuid", "p_days" integer[], "p_minute" integer) IS 'A parent chooses when their kid is reminded to study; no day turns it off (docs/adr/0164).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."set_updated_at"() RETURNS "trigger"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
@@ -7688,6 +7717,10 @@ CREATE TABLE IF NOT EXISTS "public"."study_plans" (
     "kid_id" "uuid" NOT NULL,
     "weekly_goal" smallint DEFAULT 3 NOT NULL,
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "reminder_days" smallint[] DEFAULT '{}'::smallint[] NOT NULL,
+    "reminder_minute" smallint DEFAULT 1080 NOT NULL,
+    CONSTRAINT "study_plans_reminder_days_check" CHECK ((("reminder_days" <@ ARRAY[(0)::smallint, (1)::smallint, (2)::smallint, (3)::smallint, (4)::smallint, (5)::smallint, (6)::smallint]) AND ("cardinality"("reminder_days") <= 7))),
+    CONSTRAINT "study_plans_reminder_minute_check" CHECK (((("reminder_minute" >= 420) AND ("reminder_minute" <= 1260)) AND ((("reminder_minute")::integer % 30) = 0))),
     CONSTRAINT "study_plans_weekly_goal_check" CHECK ((("weekly_goal" >= 1) AND ("weekly_goal" <= 14)))
 );
 
@@ -7695,7 +7728,7 @@ CREATE TABLE IF NOT EXISTS "public"."study_plans" (
 ALTER TABLE "public"."study_plans" OWNER TO "postgres";
 
 
-COMMENT ON TABLE "public"."study_plans" IS 'What a kid plans to study (docs/adr/0163). No row: the default. Written by set_weekly_goal().';
+COMMENT ON TABLE "public"."study_plans" IS 'What a kid plans to study: the weekly goal (docs/adr/0163) and the parent''s reminder (docs/adr/0164). No row: the defaults. Written by set_weekly_goal() and set_study_reminder().';
 
 
 
@@ -10941,6 +10974,12 @@ GRANT ALL ON FUNCTION "public"."set_notification_prefs"("p_push" boolean, "p_wee
 
 REVOKE ALL ON FUNCTION "public"."set_recap_covers"("p_recap" "uuid", "p_lessons" "uuid"[]) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_recap_covers"("p_recap" "uuid", "p_lessons" "uuid"[]) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."set_study_reminder"("p_kid" "uuid", "p_days" integer[], "p_minute" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."set_study_reminder"("p_kid" "uuid", "p_days" integer[], "p_minute" integer) TO "authenticated";
+GRANT ALL ON FUNCTION "public"."set_study_reminder"("p_kid" "uuid", "p_days" integer[], "p_minute" integer) TO "service_role";
 
 
 

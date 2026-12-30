@@ -1,5 +1,7 @@
 // What a tapped push does: which screen opens and which notification is marked read.
 import type { Href } from 'expo-router';
+import { learnRoutes } from '@/features/learn';
+import { isStudyReminder } from '@/features/reminder';
 import { readPushData } from './rows';
 import { inboxRoutes, notificationTarget } from './targets';
 import type { InboxRole } from './types';
@@ -11,6 +13,8 @@ export interface PushAction {
 }
 
 export function pushAction(role: InboxRole, data: unknown): PushAction {
+  if (isStudyReminder(data))
+    return { href: role === 'kid' ? learnRoutes.home : inboxRoutes[role], notificationId: null };
   const push = readPushData(data);
   if (!push) return { href: inboxRoutes[role], notificationId: null };
   return {
