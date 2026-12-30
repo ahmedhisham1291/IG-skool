@@ -8,7 +8,6 @@ One-topic lesson L8-16.5c (docs/adr/0112): Choose a time series graph, scatter g
 - Video: `video-rich/`, a rich 2D video in the Year 8 tone (Rehab, Omar and Hussein), rendered by
   `tooling/rich-video` from its kept voice take (docs/adr/0116). Every number is worked out in
   `video-rich/lib/data.js`. Script, drawings and animation are our own work.
-- Lab: `lab.src.html` (built into `lab.html`), "Fix the slides": three slides, four challenges and a
-  reaction game; `lab.test.mjs` works out every answer.
+- Lab: `lab.src.html`, a plain lab (docs/adr/0156), "Change, link or group?". Steps: Choose, Groups; then practice questions of every type in the workbook exercise, with the special cases. Our own numbers and words.
 
 All questions, solutions and texts are our own work, written from the topic and standard facts.

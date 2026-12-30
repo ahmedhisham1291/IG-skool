@@ -1,66 +1,46 @@
-// The lab "Stem-and-leaf diagrams: the best average" (mean, a mean for every row, one very different value).
-//   node --test content/year-8/16-interpreting-and-discussing-results/16-3-0b-stem-and-leaf-diagrams-the-best-average/lab.test.mjs
-// Fails when the lab breaks a lab rule or when any answer the lab accepts is wrong.
+// The lab "Stem-and-leaf diagrams: the best average": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import {
+  checkLab,
+  leaves,
+  mean,
+  median,
+  modes,
+  numbers,
+  sum,
+} from '../../../../tooling/labs/plain-check.mjs';
 
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
-const total = (v) => v.reduce((s, x) => s + x, 0);
-const mean = (v) => total(v) / v.length;
-const median = (v) => {
-  const s = [...v].sort((a, b) => a - b);
-  const m = Math.floor(s.length / 2);
-  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+const hand = {
+  'mean 1': (q) => [sum(leaves(q.pic)), mean(leaves(q.pic))],
+  'mean 2': (q) => [mean(leaves(q.pic))],
+  'practice 1': (q) => [mean(leaves(q.pic)), median(leaves(q.pic))],
+  'practice 2': (q) => [leaves(q.pic).filter((v) => v < 180).length],
+  'practice 3': (q) => [leaves(q.pic).filter((v) => v >= 190).length * 10],
+  'practice 4': (q) => [mean(leaves(q.pic)), median(leaves(q.pic))],
+  // The choices in words, read and decided one by one.
+  'mean 3': 'How many values there are',
+  'practice 5': 'The median',
+  'practice 6': 'The mean',
+  'practice 7': 'The mode',
+  'practice 8': 'No, most times are much shorter',
 };
 
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-});
-
-test('step 1: eight boxes, 192 cherries, mean 24', () => {
-  assert.equal(data.boxes.length, 8);
-  assert.equal(total(data.boxes), 192);
-  assert.equal(mean(data.boxes), data.mean);
-});
-
-test('step 2: the row means are 15, 24 and 42, and their mean is 27; row 4 has one box, row 2 five', () => {
-  const row = (s) => data.boxes.filter((v) => Math.floor(v / 10) === s);
-  assert.deepEqual([1, 2, 4].map(row).map(mean), data.wrong.rows);
-  assert.equal(mean(data.wrong.rows), data.wrong.ans);
-  assert.deepEqual([row(4).length, row(2).length, row(3).length], [1, 5, 0]);
-});
-
-test('step 3: the mean is 25 only at 60, and the median never moves', () => {
-  const { still, start, goal, max } = data.pull;
-  const at = (v) => [...still, v];
-  assert.equal(mean(at(start)), 18);
-  for (let v = 20; v <= max; v += 5) {
-    assert.equal(mean(at(v)) === data.pull.mean, v === goal);
-    assert.equal(median(at(v)), data.pull.median);
-  }
-});
-
-test('practice: 27 and 32, 40%, seven values with no key, 125 cm', () => {
-  const { low, part, lost, tall } = data.practice;
-  assert.deepEqual([mean(low.v), median(low.v)], [low.mean, low.median]);
-  assert.equal((100 * part.v.filter((x) => x > part.over).length) / part.v.length, part.ans);
-  assert.ok(part.v.includes(part.over));
-  assert.equal(lost.rows.flat().length, lost.count);
-  assert.deepEqual([total(tall.v), mean(tall.v)], [tall.total, tall.ans]);
-});
-
-test('the game: every flash fits on its grid', () => {
-  assert.ok(data.flash.most <= 48 && data.flash.least > 10);
-  // The largest error has a stem of at most 4, so the diagram of the errors fits.
-  assert.ok(data.flash.limit - data.flash.least < 50);
-});
-
-test('the lab reports progress over its seven tasks', () => {
-  assert.match(html, /var TOTAL = STEPS\.length \+ 4;/);
-  assert.match(html, /Kit\.progress\(Object\.keys\(S\.done\)\.length, TOTAL\)/);
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  assert.equal(leaves(data.practice[0].pic).length, 10);
+  assert.equal(sum(leaves(data.practice[0].pic)), 1800);
+  assert.deepEqual(leaves(data.practice[3].pic), numbers(data.practice[4].eq));
+  assert.equal(mean(numbers(data.practice[5].eq)), 44);
+  assert.deepEqual(modes(numbers(data.practice[7].eq)), [60]);
+  assert.equal(median(numbers(data.practice[7].eq)), 21);
+  // Each task of the moving value has one place, and the medians are as it says.
+  const place = data.tasks.map((t) => t.mean * 5 - sum(data.fixed));
+  assert.deepEqual(place, [35, 60, 0]);
+  assert.ok(place.every((x) => x >= 0 && x <= data.max));
+  assert.deepEqual(
+    place.map((x) => median([...data.fixed, x])),
+    [17, 17, 16],
+  );
 });

@@ -17,7 +17,7 @@ export function readLab(url) {
 /** Every question of the lab, with its place: "practice 3". */
 export function questions(data) {
   return Object.entries(data).flatMap(([name, list]) =>
-    Array.isArray(list) && list[0]?.q
+    Array.isArray(list) && list[0]?.q && (list[0].parts || list[0].options || list[0].range)
       ? list.map((q, i) => ({ ...q, place: `${name} ${i + 1}` }))
       : [],
   );
@@ -30,6 +30,8 @@ const slotsOf = (q) =>
 const ALLOWED = /^[\d\s.+\-*/()=;ABC]*$/;
 /** A sum as a kid reads it, worked out; undefined when it is not a plain sum. */
 export function value(text) {
+  // A list of numbers is not a sum.
+  if (/\d, /.test(text)) return undefined;
   const js = text
     .replaceAll('\u2009', '')
     .replaceAll(/(\d) (?=\d{3}\b)/g, '$1')
@@ -100,6 +102,52 @@ export function checksItself(q) {
   return undefined;
 }
 
+const PIC = {
+  bars: (o) => {
+    const sets = Array.isArray(o.v[0]) ? o.v : [o.v];
+    const n = o.edges ? o.edges.length - 1 : o.names.length;
+    const tops = o.stack ? sets[0].map((_, i) => sets.reduce((t, s) => t + s[i], 0)) : sets.flat();
+    return sets.every((s) => s.length === n) && tops.every((v) => v >= (o.min ?? 0) && v <= o.max);
+  },
+  lines: (o) => {
+    const sets = Array.isArray(o.v[0]) ? o.v : [o.v];
+    return sets.every(
+      (s) => s.length === o.names.length && s.every((v) => v >= (o.min ?? 0) && v <= o.max),
+    );
+  },
+  pies: (o) =>
+    o.pies.every((p) => p.parts.reduce((t, s) => t + s[1], 0) === (o.unit === '%' ? 100 : 360)),
+  stem: (o) => o.rows.every((r, i) => !i || r[0] === o.rows[i - 1][0] + 1),
+  table: (rows) => rows.every((r) => r.length === rows[0].length),
+};
+/** A drawing says what it can say: a pie is full, a bar is inside its axis, a table has no hole. */
+export function soundPicture(pic) {
+  return !pic || !PIC[pic[0]] || PIC[pic[0]](pic[1]);
+}
+/** The values of a stem-and-leaf picture, read with its key. */
+export function leaves(pic) {
+  const { rows, key } = pic[1];
+  const one = parseFloat(key[2]) / (key[0] * 10 + key[1]);
+  return rows.flatMap(([s, l]) => l.map((x) => Math.round((s * 10 + x) * one * 100) / 100));
+}
+export const sum = (list) => list.reduce((a, b) => a + b, 0);
+export const mean = (list) => Math.round((sum(list) / list.length) * 1e6) / 1e6;
+export const range = (list) => Math.round((Math.max(...list) - Math.min(...list)) * 1e6) / 1e6;
+export function median(list) {
+  const s = [...list].sort((a, b) => a - b);
+  const h = (s.length - 1) / 2;
+  return Math.round(((s[Math.floor(h)] + s[Math.ceil(h)]) / 2) * 1e6) / 1e6;
+}
+/** Every value that comes most often; none when all come equally often. */
+export function modes(list) {
+  const n = (v) => list.filter((x) => x === v).length;
+  const top = Math.max(...list.map(n));
+  return top === 1 ? [] : [...new Set(list.filter((v) => n(v) === top))];
+}
+/** The numbers of a line of text. */
+export const numbers = (text) =>
+  (text.replaceAll('−', '-').match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+
 /**
  * hand: { 'practice 3': [18] } for numbers, 'the text' for one right option, or a function that says
  * for the text of a tile whether it belongs. Returns the places it checked by reading.
@@ -112,6 +160,7 @@ export function checkLab(url, hand = {}) {
   for (const q of questions(data)) {
     const at = `${q.place}: ${q.q}`;
     assert.ok(q.hint && q.ok, `${at} has a hint and an ending`);
+    assert.ok(soundPicture(q.pic), `${at}: the drawing is possible`);
     const mine = hand[q.place];
     left.delete(q.place);
     if (q.parts) {
@@ -129,7 +178,8 @@ export function checkLab(url, hand = {}) {
       }
       const self = checksItself(q);
       assert.notEqual(self, false, `${at}: ${want} is wrong`);
-      if (mine) assert.deepEqual(order(want), order(mine), at);
+      if (mine)
+        assert.deepEqual(order(want), order(typeof mine === 'function' ? mine(q) : mine), at);
       else if (self === undefined) open.push(at);
       continue;
     }

@@ -7,6 +7,7 @@
 // kit/story.css and kit/story.js (`Story`) and the portraits of the kids it names (cast.mjs):
 //   <!-- lab-kit: story yassin youssef hadeer -->
 // A plain lab (docs/adr/0156) adds <!-- lab-kit: plain --> instead: kit/plain.css and kit/plain.js (`Lab`).
+//   <!-- lab-kit: with charts -->   after it: kit/charts.css and kit/charts.js (`Charts`), for a chapter of charts
 //
 //   node tooling/labs/kit.mjs           write every lab.html from its lab.src.html
 //   node tooling/labs/kit.mjs --check   CI: fail when a lab.html is not what its source builds to
@@ -23,7 +24,9 @@ const DIRS = ['content'];
 const NOTE =
   '<!-- Built by tooling/labs/kit.mjs from lab.src.html and the lab kit: edit those. -->';
 
+const EXTRAS = ['charts'];
 const PLAIN = '<!-- lab-kit: plain -->';
+const WITH = /<!-- lab-kit: with ([a-z]+) -->/;
 const STORY = /<!-- lab-kit: story((?: [a-z]+)+) -->/;
 
 /** The lab page with the kit put in place of its markers. */
@@ -37,7 +40,11 @@ export function buildLab(
   const told = STORY.exec(source);
   const quiet = source.includes(PLAIN);
   if (told && quiet) throw new Error('a lab is plain or tells a story, not both');
-  const src = source.replace(STORY, '').replace(PLAIN, '');
+  // Drawings that a chapter needs: kit/<name>.css and kit/<name>.js, only for a plain lab.
+  const extra = WITH.exec(source)?.[1];
+  if (extra && !(quiet && plain.extras?.[extra])) throw new Error(`no kit part ${extra} here`);
+  const more = extra ? plain.extras[extra] : { css: '', js: '' };
+  const src = source.replace(STORY, '').replace(PLAIN, '').replace(WITH, '');
   if (STORY.test(src)) throw new Error('needs at most one <!-- lab-kit: story ... --> marker');
   for (const marker of ['css', 'js']) {
     const count = src.split(`<!-- lab-kit: ${marker} -->`).length - 1;
@@ -50,12 +57,12 @@ export function buildLab(
       .map((l) => (l ? pad + l : l))
       .join('\n');
   const cast = told ? JSON.stringify(portraits(told[1].trim().split(' '))) : '';
-  const allCss = told ? `${css}\n${story.css}` : quiet ? `${css}\n${plain.css}` : css;
+  const allCss = told ? `${css}\n${story.css}` : quiet ? `${css}\n${plain.css}\n${more.css}` : css;
   // The portraits are drawings from this repository; "</" is written so that no tag can close.
   const allJs = told
     ? `${js}\nvar LabCast = ${cast.replaceAll('</', '<\\/')};\n${story.js}`
     : quiet
-      ? `${js}\n${plain.js}`
+      ? `${js}\n${plain.js}\n${more.js}`
       : js;
   return src
     .replace(
@@ -99,6 +106,14 @@ async function main() {
   const plain = {
     css: readFileSync(join(HERE, 'kit', 'plain.css'), 'utf8'),
     js: readFileSync(join(HERE, 'kit', 'plain.js'), 'utf8'),
+    extras: Object.fromEntries(
+      EXTRAS.map((name) => [
+        name,
+        Object.fromEntries(
+          ['css', 'js'].map((t) => [t, readFileSync(join(HERE, 'kit', `${name}.${t}`), 'utf8')]),
+        ),
+      ]),
+    ),
   };
   const stale = [];
   const sources = DIRS.flatMap((d) => findSources(join(ROOT, d))).sort();

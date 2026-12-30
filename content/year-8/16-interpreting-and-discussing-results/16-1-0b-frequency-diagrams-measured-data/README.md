@@ -11,8 +11,6 @@ One-topic lesson L8-16.1b (docs/adr/0112): Group measured data in classes that m
   worked out in `video-rich/lib/data.js`. Script, drawings and animation are our own work; fonts Jost and
   Inter (SIL Open Font License 1.1) from npm; the voice is one take in the owner's designed voice,
   recorded on his account.
-- Lab: `lab.src.html` (built into `lab.html`), "Close the crack": drag the wall shut, read the signs, stack
-  twelve times into a diagram, four challenges, and a real stopwatch. All its data are ours;
-  `lab.test.mjs` works out every answer.
+- Lab: `lab.src.html`, a plain lab (docs/adr/0156), "Is the end in or out?". Steps: Sort, Ends, Draw; then practice questions of every type in the workbook exercise, with the special cases. Our own numbers and words.
 
 All questions, solutions and texts are our own work, written from the topic and standard facts.

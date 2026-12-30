@@ -1,55 +1,42 @@
-// The lab "Using statistics: the mean and the range" (level towers, add up and divide, the range).
-//   node --test content/year-8/16-interpreting-and-discussing-results/16-6-0a-comparing-with-averages-and-range/lab.test.mjs
-// Fails when the lab breaks a lab rule or when any answer the lab accepts is wrong.
+// The lab "Using statistics: the mean and the range": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import { checkLab, mean, numbers, range, sum } from '../../../../tooling/labs/plain-check.mjs';
 
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
-const total = (v) => v.reduce((s, x) => s + x, 0);
-const mean = (v) => total(v) / v.length;
-const range = (v) => Math.max(...v) - Math.min(...v);
+/** The two lists of a line such as "A: 1, 2 B: 3, 4". */
+const teams = (eq) => eq.split('\n').map((t) => numbers(t));
 
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-});
+const hand = {
+  'compare 1': (q) => teams(q.eq).map(mean),
+  'compare 2': (q) => teams(q.eq).map(range),
+  'practice 1': [240 / 10, 322 / 14],
+  'practice 3': [45 - 22, 62 - 44],
+  'practice 4': (q) => teams(q.eq).map(mean),
+  'practice 6': (q) => [mean(numbers(q.eq)), range(numbers(q.eq))],
+  'practice 7': [5 * 8 - (6 + 9 + 7 + 10)],
+  // The choices in words, read and decided one by one.
+  'compare 3': 'B',
+  'practice 2': 'Arabic',
+  'practice 5': 'Ali is better on average, Sara is more consistent',
+  'practice 8': 'They are the same on average',
+};
 
-test('step 1: the towers can be made level, at 5', () => {
-  assert.equal(mean(data.level.start), data.level.mean);
-});
-
-test('step 2: 36 points in six games, one of them zero, mean 6', () => {
-  const { v, total: sum, mean: m } = data.share;
-  assert.deepEqual([total(v), v.length, mean(v)], [sum, 6, m]);
-  assert.equal(v.filter((x) => x === 0).length, 1);
-});
-
-test('step 3: the second game is the highest, the fifth the lowest, range 4', () => {
-  const v = data.range.hadeer;
-  assert.deepEqual([v.indexOf(Math.max(...v)), v.indexOf(Math.min(...v))], [1, 4]);
-  assert.equal(range(v), data.range.own);
-  assert.ok(data.range.other > data.range.own);
-});
-
-test('practice: B is better on average, range 13, equal means, the higher mean', () => {
-  const { totals, hot, same, words } = data.practice;
-  assert.ok(totals.a[0] > totals.b[0]);
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  assert.deepEqual(teams(data.practice[3].eq).map(range), [6, 2]);
+  const rows = data.practice[1].pic[1].slice(1);
   assert.deepEqual(
-    [totals.a[0] / totals.a[1], totals.b[0] / totals.b[1]],
-    [totals.meanA, totals.meanB],
+    rows.map((r) => r[3]),
+    [22, 31, 44],
   );
-  assert.ok(totals.meanB > totals.meanA);
-  assert.equal(range(hot.v), hot.ans);
-  assert.deepEqual([mean(same.a), mean(same.b)], [same.mean, same.mean]);
-  assert.deepEqual([range(same.a), range(same.b)], same.ranges);
-  assert.ok(words.means[0] > words.means[1] && words.ranges[0] > words.ranges[1]);
-});
-
-test('the lab reports progress over its seven tasks', () => {
-  assert.match(html, /var TOTAL = STEPS\.length \+ 4;/);
-  assert.match(html, /Kit\.progress\(Object\.keys\(S\.done\)\.length, TOTAL\)/);
+  // The bars can be made level with whole goals.
+  assert.deepEqual(
+    data.level.map((l) => mean(l.v)),
+    [4, 3],
+  );
+  assert.deepEqual(
+    data.level.map((l) => sum(l.v)),
+    [16, 15],
+  );
 });

@@ -9,7 +9,6 @@ One-topic lesson L8-16.2a (docs/adr/0112): Draw and read a time series graph and
   rendered by `tooling/rich-video` from its kept voice take (docs/adr/0116). Towers of blocks become the
   points and the line of the graph. Every number is worked out in `video-rich/lib/data.js`. Script,
   drawings and animation are our own work.
-- Lab: `lab.src.html` (built into `lab.html`), "The late list": towers, the steepest piece, the trend
-  arrow, four challenges and a tapping game; `lab.test.mjs` works out every answer.
+- Lab: `lab.src.html`, a plain lab (docs/adr/0156), "Follow it through time". Steps: Draw, Read; then practice questions of every type in the workbook exercise, with the special cases. Our own numbers and words.
 
 All questions, solutions and texts are our own work, written from the topic and standard facts.

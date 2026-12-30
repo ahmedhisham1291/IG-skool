@@ -487,3 +487,5 @@ Asked by the owner on 30 December 2026: lesson labs should look and teach like t
 ## W438 Plain labs, chapter by chapter
 
 Asked by the owner on 30 December 2026: remake the lab of every lesson but the recaps, from Learner 8 chapter 1 to Learner 9 chapter 15, and make the missing ones. One pull request a chapter. Done when: every lesson has a plain lab that covers its workbook exercise.
+
+Order changed by the owner on 30 December 2026: Learner 8 chapter 16 (W439) and chapter 15 (W440) come after chapter 1, because their lessons already have videos.

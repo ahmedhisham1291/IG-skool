@@ -13,7 +13,6 @@ One-topic lesson L8-16.4a (docs/adr/0112): Compare two pie charts: the proportio
   the page stops if one changes. All script, drawings and animation are our own work; fonts
   Jost and Inter (SIL Open Font License 1.1) from npm; the voice is one take in the owner's
   designed voice, recorded on his account.
-- Lab: "The sneaky sector" (`lab.src.html`, built by `tooling/labs/kit.mjs`): one sector in two clubs,
-  from the angle to the number, proportion against number, four challenges and Sector eye.
+- Lab: `lab.src.html`, a plain lab (docs/adr/0156), "Same slice, same number?". Steps: Total, One pie, Two pies; then practice questions of every type in the workbook exercise, with the special cases. Our own numbers and words.
 
 All questions, solutions and texts are our own work, written from the topic and standard facts.

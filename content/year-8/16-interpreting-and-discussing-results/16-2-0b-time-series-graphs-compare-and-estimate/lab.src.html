@@ -9,1219 +9,371 @@
     />
     <title>Time series graphs: compare and estimate lab</title>
     <!-- lab-kit: css -->
-    <style>
-      .scene .lifted {
-        opacity: 1;
-      }
-    </style>
   </head>
   <body>
     <header>
       <div class="bar">
-        <div class="brand">Compare and estimate<small>Learner 8, Chapter 16</small></div>
-        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+        <div class="brand">
+          Time series graphs: compare and estimate<small>Learner 8, Chapter 16</small>
+        </div>
+        <button type="button" class="btn" id="reset">Reset</button>
       </div>
     </header>
-    <main>
-      <h1>Run the kiosk</h1>
-      <p class="intro">
-        A beach kiosk needs a clever manager. Read two lines at once, estimate, decide, and then run
-        the kiosk yourself.
-      </p>
-
-      <div class="tabs" role="tablist" aria-label="Lab steps">
-        <button class="tab" role="tab" data-tab="two" aria-selected="true">
-          <span class="n">Step 1</span>Two lines
-        </button>
-        <button class="tab" role="tab" data-tab="between" aria-selected="false">
-          <span class="n">Step 2</span>Between
-        </button>
-        <button class="tab" role="tab" data-tab="decide" aria-selected="false">
-          <span class="n">Step 3</span>Decide
-        </button>
-        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
-          <span class="n">Try it</span>Practice
-        </button>
-        <button class="tab" role="tab" data-tab="free" aria-selected="false">
-          <span class="n">Your turn</span>Kiosk
-        </button>
-      </div>
-
-      <div class="layout">
-        <section class="card stage" aria-label="Drawing">
-          <div class="say" id="say" aria-live="polite"></div>
-          <p class="eqline" id="eq" aria-live="polite"></p>
-          <svg
-            class="scene"
-            id="scene"
-            viewBox="0 0 360 300"
-            role="group"
-            aria-label="The time series graph"
-          ></svg>
-          <p class="hintline" id="hintline"></p>
-          <p class="feedback" id="feedback" aria-live="polite"></p>
-          <div class="act" id="act"></div>
-          <div class="actions">
-            <button type="button" class="btn" id="hint">Hint</button>
-            <button type="button" class="btn" id="again">Start this one again</button>
-          </div>
-        </section>
-
-        <section class="card" aria-label="Controls">
-          <div data-panel="two"><h2>Kites and umbrellas</h2></div>
-          <div data-panel="between" hidden><h2>How heavy was the ice?</h2></div>
-          <div data-panel="decide" hidden><h2>Is it enough for next week?</h2></div>
-          <div data-panel="practice" hidden>
-            <h2>Practice <span class="count" id="count"></span></h2>
-            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
-          </div>
-          <div data-panel="free" hidden><h2>You are the manager</h2></div>
-          <div class="quest">
-            <svg id="reward" role="img"></svg>
-            <div>
-              <p class="goal" id="goal"></p>
-              <p class="count" id="found"></p>
-            </div>
-          </div>
-          <div class="work" id="work" aria-label="Working"></div>
-        </section>
-      </div>
-
-      <section class="card ref" aria-label="Words and rules">
-        <h2>Words and rules</h2>
-        <ul>
-          <li><b>Two lines</b><span class="f">Two sets of data on one graph</span></li>
-          <li><b>Key</b><span class="f">Says which line is which</span></li>
-          <li><b>Where the lines meet</b><span class="f">The two values are the same</span></li>
-          <li><b>Between two points</b><span class="f">An estimate, so say “about”</span></li>
-          <li><b>Trend</b><span class="f">Helps you decide, but it is no promise</span></li>
-          <li><b>The highest point</b><span class="f">Only the highest we measured</span></li>
-        </ul>
-      </section>
-    </main>
-
+    <main id="lab"></main>
     <!-- lab-kit: js -->
-    <!-- lab-kit: story aya mahmoud noha -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with charts -->
     <script>
       (function () {
         'use strict';
-        var $ = Kit.$;
-        var say = Story.say;
-        var feedback = Kit.feedback;
-        var button = Kit.button;
-        var INK = '#0f2542';
         var DATA = Kit.data({
-          kites: [40, 35, 25, 15, 10],
-          umbrellas: [5, 15, 25, 30, 40],
-          max: 45,
-          ice: { mins: [0, 10, 20, 30], g: [60, 40, 28, 22], at: 15, ans: 34, near: 1 },
-          left: { kites: 14, umbrellas: 35 },
-          practice: {
-            hot: {
-              t: [8, 10, 12, 14, 16],
-              c: [14, 19, 22, 21, 18],
-              extra: { 9: 17, 11: 21, 13: 24, 15: 20 },
-            },
-            points: { opts: [2, 8, 200], ans: 8 },
-            clubs: { swim: [14, 20, 27, 33], run: [22, 18, 21, 19], week: 4, ans: 14 },
-            gap: { a: [20, 26, 24, 31, 28], b: [16, 14, 21, 24, 26], ans: 1 },
-          },
-          free: { start: [18, 24, 28], step: 6, wobble: 5, rounds: 5, max: 80 },
-        });
-
-        /* ---- The maths: worked out, never typed twice ---- */
-        function half(a, b) {
-          return (a + b) / 2;
-        }
-        function gaps(a, b) {
-          return a.map(function (v, i) {
-            return Math.abs(v - b[i]);
-          });
-        }
-        function top(list) {
-          return list.indexOf(Math.max.apply(null, list));
-        }
-        var P = DATA.practice;
-        var K1 = DATA.kites;
-        var U1 = DATA.umbrellas;
-        var ICE = DATA.ice;
-        var MEET = K1.findIndex(function (v, i) {
-          return v === U1[i];
-        });
-        var ok = [
-          MEET === 2,
-          half(ICE.g[1], ICE.g[2]) === ICE.ans,
-          half(ICE.mins[1], ICE.mins[2]) === ICE.at,
-          DATA.left.kites > K1[4] && DATA.left.umbrellas < U1[4],
-          P.clubs.swim[3] - P.clubs.run[3] === P.clubs.ans,
-          top(gaps(P.gap.a, P.gap.b)) === P.gap.ans,
-          P.hot.extra[13] > Math.max.apply(null, P.hot.c),
-        ];
-        if (!Kit.check('Compare and estimate lab', ok)) return;
-
-        /* ---- State: every step keeps its own ---- */
-        var STEPS = ['two', 'between', 'decide'];
-        var TOTAL = STEPS.length + 4;
-        var S = { tab: 'two', pi: 0, done: {}, kept: {}, cur: null };
-        var svg = $('scene');
-        /* The reward: the kiosk gets one more drink on its shelves for every finished task. */
-        var drawReward = Story.reward($('reward'), function (done) {
-          var h =
-            '<rect x="14" y="30" width="72" height="60" rx="4" fill="#fbf4e6" stroke="#0f2542" stroke-width="1.5"/><path d="M8 30 L18 10 H82 L92 30 Z" fill="#c8504f" stroke="#0f2542" stroke-width="1.5"/><path d="M14 60 H86" stroke="#a8713a" stroke-width="4"/>';
-          for (var i = 0; i < done; i += 1) {
-            var x = i < 4 ? 22 + i * 16 : 30 + (i - 4) * 16;
-            var y = i < 4 ? 40 : 71;
-            h +=
-              '<rect x="' +
-              x +
-              '" y="' +
-              y +
-              '" width="11" height="18" rx="2" fill="' +
-              (i % 2 ? '#8b4a1f' : '#4a9bd8') +
-              '" stroke="#0f2542" stroke-width="1"/>';
-          }
-          return h;
-        });
-        function showReward() {
-          var n = Object.keys(S.done).length;
-          drawReward(n, TOTAL);
-          $('found').textContent =
-            n === TOTAL
-              ? 'All ' + TOTAL + ' done. The kiosk is ready!'
-              : n + ' of ' + TOTAL + ' done';
-        }
-        function key() {
-          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
-        }
-        function markDone() {
-          var k = key();
-          if (S.tab === 'free' || S.done[k]) return;
-          S.done[k] = true;
-          Kit.progress(Object.keys(S.done).length, TOTAL);
-          showReward();
-          drawPick();
-        }
-
-        /* ---- Drawing: numbers and our own words only ---- */
-        function text(x, y, s, o) {
-          o = o || {};
-          return (
-            '<text x="' +
-            x +
-            '" y="' +
-            y +
-            '" text-anchor="' +
-            (o.anchor || 'middle') +
-            '" font-family="' +
-            (o.fam || 'Jost') +
-            '" font-size="' +
-            (o.size || 15) +
-            '" fill="' +
-            (o.fill || INK) +
-            '">' +
-            Kit.esc(s) +
-            '</text>'
-          );
-        }
-        function path(d, col, w, extra) {
-          return (
-            '<path d="' +
-            d +
-            '" fill="none" stroke="' +
-            col +
-            '" stroke-width="' +
-            w +
-            '" stroke-linecap="round" stroke-linejoin="round"' +
-            (extra || '') +
-            '/>'
-          );
-        }
-        function dot(x, y, r, col) {
-          return (
-            '<circle class="ring" cx="' +
-            x +
-            '" cy="' +
-            y +
-            '" r="' +
-            r +
-            '" fill="' +
-            col +
-            '" stroke="#0f2542" stroke-width="1.5"/>'
-          );
-        }
-        /** Axes with even steps: o.x, y, w, h, the ends x0, x1, y0, y1, the numbers xt, yt, the names. */
-        function axes(o) {
-          function X(v) {
-            return o.x + ((v - o.x0) / (o.x1 - o.x0)) * o.w;
-          }
-          function Y(v) {
-            return o.y - ((v - o.y0) / (o.y1 - o.y0)) * o.h;
-          }
-          var h = '';
-          o.yt.forEach(function (v) {
-            h +=
-              path('M' + o.x + ' ' + Y(v) + ' h' + o.w, '#dce2ea', 1) +
-              text(o.x - 6, Y(v) + 4.5, v, {
-                anchor: 'end',
-                fam: 'Inter',
-                size: 12,
-                fill: '#51607a',
-              });
-          });
-          o.xt.forEach(function (v) {
-            h +=
-              path('M' + X(v) + ' ' + o.y + ' v5', INK, 1.5) +
-              text(X(v), o.y + 19, o.xn ? o.xn[v - 1] : v, { size: 14 });
-          });
-          h += path('M' + o.x + ' ' + (o.y - o.h - 6) + ' V' + o.y + ' h' + (o.w + 6), INK, 1.8);
-          h += text(o.x + o.w / 2, o.y + 37, o.across, { fam: 'Inter', size: 13 });
-          h +=
-            '<g transform="translate(' +
-            (o.x - 34) +
-            ' ' +
-            (o.y - o.h / 2) +
-            ') rotate(-90)">' +
-            text(0, 0, o.up, { fam: 'Inter', size: 13 }) +
-            '</g>';
-          if (o.title) h += text(o.x + o.w / 2, o.y - o.h - 14, o.title, { size: 15 });
-          return { X: X, Y: Y, html: h };
-        }
-        function range(a, b, step) {
-          var out = [];
-          for (var v = a; v <= b; v += step) out.push(v);
-          return out;
-        }
-        function paint(html) {
-          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
-        }
-        function nextStep(tab) {
-          var act = $('act');
-          act.textContent = '';
-          act.appendChild(
-            button('Next step', 'primary wide', function () {
-              open(tab);
-            }),
-          );
-        }
-
-        function chips(label, list, fn) {
-          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
-          list.forEach(function (o) {
-            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
-          });
-          return box;
-        }
-
-        var BLUE = '#1c6fb7';
-        var BROWN = '#8b4a1f';
-        /* A graph; o.x1 is the last number of the time axis. */
-        function graph(o) {
-          return axes({
-            x: 48,
-            y: 238,
-            w: 300,
-            h: o.h || 178,
-            x0: o.x0,
-            x1: o.x1,
-            y0: 0,
-            y1: o.max,
-            xt: o.xt,
-            yt: range(0, o.max, o.step),
-            across: o.across || 'Week',
-            up: o.up,
-          });
-        }
-        function line(a, xs, v, col, faint) {
-          var h = '';
-          v.forEach(function (y, i) {
-            if (i)
-              h += path(
-                'M' + a.X(xs[i - 1]) + ' ' + a.Y(v[i - 1]) + ' L' + a.X(xs[i]) + ' ' + a.Y(y),
-                col,
-                3.5,
-              );
-          });
-          v.forEach(function (y, i) {
-            h += dot(a.X(xs[i]), a.Y(y), 5.5, col);
-          });
-          return faint ? '<g opacity="0.35">' + h + '</g>' : h;
-        }
-        function keyRow(list) {
-          return list
-            .map(function (k, i) {
-              var x = 70 + i * 140;
-              return (
-                path('M' + x + ' 26 h26', k[1], 4) +
-                dot(x + 13, 26, 5, k[1]) +
-                text(x + 34, 31, k[0], { anchor: 'start', size: 16 })
-              );
-            })
-            .join('');
-        }
-        var W5 = [1, 2, 3, 4, 5];
-
-        /* ================= Step 1: two lines, a key, and where they meet ================= */
-        function drawTwo() {
-          var st = S.cur;
-          var a = graph({
-            x0: 0.4,
-            x1: 5.6,
-            max: DATA.max,
-            step: 5,
-            xt: W5,
-            up: 'Sold in the week',
-          });
-          var h = '';
-          if (st.finished)
-            h +=
-              '<rect x="' +
-              (a.X(3) - 22) +
-              '" y="52" width="44" height="210" rx="10" fill="#fbf4e6" stroke="#c9a35b" stroke-width="2"/>';
-          h += a.html + line(a, W5, K1, BLUE);
-          if (st.right) {
-            h += line(a, W5, st.v, BROWN);
-            if (!st.finished && st.key)
-              W5.forEach(function (w) {
-                h +=
-                  '<g' +
-                  Kit.piece('week', w, 'Week ' + w) +
-                  '><rect class="ring" x="' +
-                  (a.X(w) - 25) +
-                  '" y="52" width="50" height="210" rx="10" fill="transparent" stroke="#c9a35b" stroke-dasharray="4 5"/></g>';
-              });
-          } else
-            st.v.forEach(function (v, i) {
-              h +=
-                '<g' +
-                Kit.piece(
-                  'pt',
-                  i,
-                  'Week ' + (i + 1) + ': ' + v + ' umbrellas. Drag up, or tap to add 5.',
-                ) +
-                '><rect x="' +
-                (a.X(i + 1) - 27) +
-                '" y="' +
-                (a.Y(v) - 27) +
-                '" width="54" height="54" fill="transparent"/>' +
-                dot(a.X(i + 1), a.Y(v), 10, v === U1[i] ? '#9bd0a0' : '#f0d48f') +
-                '</g>';
-            });
-          if (st.key)
-            h += keyRow([
-              ['Kites', BLUE],
-              ['Umbrellas', BROWN],
-            ]);
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: 'Week 3: both ' + K1[MEET] }
-              : st.key
-                ? 'Tap the week they meet'
-                : st.right
-                  ? 'Which line is which?'
-                  : 'Points: ' + U1.join(', '),
-          );
-          $('hintline').textContent = st.right
-            ? 'Two sets of data on one graph.'
-            : 'The kites are ready. Drag the umbrella points up, week by week.';
-        }
-        function setPoint(i, v, drop) {
-          var st = S.cur;
-          if (st.right) return;
-          st.v[i] = Math.max(0, Math.min(DATA.max, Math.round(v / 5) * 5));
-          if (drop) {
-            if (String(st.v) === String(U1)) {
-              st.right = true;
-              feedback('All five points are right. Now there are two lines.', 'good');
-              say('mahmoud', 'think', 'Nice! But which line is which? I cannot tell.');
-              twoAct();
-            } else if (st.v[i] === U1[i])
-              feedback('Week ' + (i + 1) + ': ' + U1[i] + '. Right.', 'good');
-            else
-              feedback(
-                'Week ' + (i + 1) + ' should be ' + U1[i] + '. Now it is ' + st.v[i] + '.',
-                '',
-              );
-          }
-          drawTwo();
-        }
-        function twoAct() {
-          var st = S.cur;
-          if (st.finished) return nextStep('between');
-          $('act').textContent = '';
-          if (st.right && !st.key)
-            $('act').appendChild(
-              button('Add a key', 'primary wide', function () {
-                st.key = true;
-                feedback('Now everybody can read it.', 'good');
-                say('aya', 'happy', 'In which week did the kiosk sell the same number of both?');
-                $('act').textContent = '';
-                drawTwo();
-              }),
-            );
-          return undefined;
-        }
-        function week(w) {
-          var st = S.cur;
-          if (S.tab === 'practice') return gapWeek(w);
-          if (st.finished) return undefined;
-          var i = w - 1;
-          if (i !== MEET)
-            return feedback(
-              'Week ' + w + ': ' + K1[i] + ' kites and ' + U1[i] + ' umbrellas. Not the same.',
-              'bad',
-            );
-          st.finished = true;
-          markDone();
-          feedback('Yes. The lines meet in week 3, so both values are ' + K1[MEET] + '.', 'good');
-          say('noha', 'happy', 'Summer is ending. Kites go down, umbrellas go up!');
-          drawTwo();
-          return nextStep('between');
-        }
-
-        /* ================= Step 2: between two points ================= */
-        function iceAt(m) {
-          var i = Math.min(2, Math.floor(m / 10));
-          return ICE.g[i] + ((ICE.g[i + 1] - ICE.g[i]) * (m - ICE.mins[i])) / 10;
-        }
-        function drawBetween() {
-          var st = S.cur;
-          var a = graph({
-            x0: 0,
-            x1: 32,
-            max: 60,
-            step: 5,
-            xt: ICE.mins,
-            across: 'Time (minutes)',
-            up: 'Mass of the ice (g)',
-          });
-          var x = a.X(st.m);
-          var y = a.Y(iceAt(st.m));
-          var h =
-            a.html +
-            path('M' + x + ' 238 V' + y + ' H48', '#0e7a5b', 2.5, ' stroke-dasharray="6 6"') +
-            line(a, ICE.mins, ICE.g, BLUE) +
-            dot(x, y, 6, '#ffffff') +
-            '<g' +
-            Kit.piece(
-              'reader',
-              'r',
-              'The marker is at ' + st.m + ' minutes. Drag it along, or tap to move it 5 minutes.',
-            ) +
-            '><rect x="' +
-            (x - 28) +
-            '" y="212" width="56" height="56" fill="transparent"/><path class="ring" d="M' +
-            x +
-            ' 230 l13 20 h-26 Z" fill="#f0d48f" stroke="#0f2542" stroke-width="1.8" stroke-linejoin="round"/></g>';
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: '15 minutes: about ' + ICE.ans + ' g' }
-              : 'Marker: ' + st.m + ' minutes',
-          );
-          $('hintline').textContent =
-            'Aya weighed the ice every 10 minutes. Nobody weighed it at 15.';
-        }
-        function moveTo(p) {
-          var st = S.cur;
-          st.m = Math.max(0, Math.min(30, Math.round((((p.x - 48) / 300) * 32) / 1)));
-          drawBetween();
-        }
-        function betweenAct() {
-          var st = S.cur;
-          if (st.finished) return nextStep('decide');
-          $('act').textContent = '';
-          $('act').appendChild(
-            Story.pad({
-              before: 'At 15 minutes: about',
-              after: 'g',
-              label: 'The mass at 15 minutes',
-              go: 'Check',
-              enter: function (n) {
-                if (Math.abs(n - ICE.ans) > ICE.near)
-                  return feedback(
-                    n === 40 || n === 28
-                      ? 'That is a point she measured. We want half way between.'
-                      : 'Put the marker on 15. Go up to the line, then across. It is half way between 40 and 28.',
-                    'bad',
-                  );
-                st.m = ICE.at;
-                st.finished = true;
-                markDone();
-                feedback(
-                  'Yes. Half way between 40 and 28 is (40 + 28) ÷ 2 = 34. It is an estimate, so we say “about”.',
-                  'good',
-                );
-                say('mahmoud', 'wow', 'And now it is just water. I will drink the data!');
-                drawBetween();
-                return nextStep('decide');
-              },
-            }),
-          );
-          return undefined;
-        }
-
-        /* ================= Step 3: decide with the trend ================= */
-        var ITEMS = [
-          { n: 'kites', v: K1, left: DATA.left.kites, ans: 'yes' },
-          { n: 'umbrellas', v: U1, left: DATA.left.umbrellas, ans: 'no' },
-        ];
-        function drawDecide() {
-          var st = S.cur;
-          var it = ITEMS[Math.min(st.q, 1)];
-          var a = graph({
-            x0: 0.4,
-            x1: 6.6,
-            max: DATA.max,
-            step: 5,
-            xt: [1, 2, 3, 4, 5, 6],
-            up: 'Sold in the week',
-          });
-          var h =
-            a.html +
-            keyRow([
-              ['Kites', BLUE],
-              ['Umbrellas', BROWN],
-            ]);
-          h +=
-            line(a, W5, K1, BLUE, !st.finished && st.q === 1) +
-            line(a, W5, U1, BROWN, !st.finished && st.q === 0);
-          if (!st.finished) {
-            h +=
-              path(
-                'M48 ' + a.Y(it.left) + ' H' + a.X(6.6),
-                '#0e7a5b',
-                2.5,
-                ' stroke-dasharray="7 6"',
-              ) +
-              text(a.X(5.15), a.Y(it.left) + (it.ans === 'yes' ? -7 : 17), it.left + ' left', {
-                anchor: 'start',
-                size: 15,
-                fill: '#0e7a5b',
-              }) +
-              text(a.X(6), a.Y(it.ans === 'yes' ? 6 : 40), '?', {
-                size: 30,
-                fill: it.ans === 'yes' ? BLUE : BROWN,
-              });
-          }
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: 'Buy umbrellas, not kites' }
-              : it.left + ' ' + it.n + ' left. Enough?',
-          );
-          $('hintline').textContent = 'Week 6 is next week. Look at the trend.';
-        }
-        function decideAct() {
-          var st = S.cur;
-          if (st.finished) return nextStep('practice');
-          $('act').textContent = '';
-          $('act').appendChild(
-            chips(
-              'Is it enough?',
-              [
-                ['yes', 'Probably enough'],
-                ['no', 'Probably not enough'],
-              ],
-              function (v) {
-                var it = ITEMS[st.q];
-                if (v !== it.ans)
-                  return feedback(
-                    'Last week it sold ' +
-                      it.v[4] +
-                      ', and the trend is ' +
-                      (it.ans === 'yes' ? 'down' : 'up') +
-                      '. Compare that with ' +
-                      it.left +
-                      '.',
-                    'bad',
-                  );
-                feedback(
-                  it.ans === 'yes'
-                    ? 'Yes. It sold 10 last week, and the trend is down. 14 is probably enough.'
-                    : 'Right. It sold 40 last week, and the trend is up. 35 is probably not enough.',
-                  'good',
-                );
-                st.q += 1;
-                if (st.q < 2) return drawDecide();
-                st.finished = true;
-                markDone();
-                say('aya', 'calm', 'Probably! A trend helps, but it is not a promise.');
-                drawDecide();
-                return nextStep('practice');
-              },
-            ),
-          );
-          return undefined;
-        }
-
-        /* ================= Practice ================= */
-        var HOT = P.hot;
-        var W4 = [1, 2, 3, 4];
-        /* A wavy day: the true shape that the points should show. */
-        function wave(x) {
-          return 20 + 9 * Math.sin(x * 0.9) + 5 * Math.sin(x * 2.1);
-        }
-        var CHALLENGE = [
-          {
-            goal: 'Find a time that was hotter than the highest point. Tap the question marks.',
-            hello: ['noha', 'happy', '12:00 was the hottest time. I am sure!'],
-            draw: function (st) {
-              var a = graph({
-                x0: 7.3,
-                x1: 16.7,
-                max: 30,
-                step: 5,
-                xt: HOT.t,
-                across: 'Hour of the day',
-                up: 'Temperature (°C)',
-              });
-              var h = a.html + line(a, HOT.t, HOT.c, BLUE);
-              Object.keys(HOT.extra).forEach(function (k) {
-                var v = HOT.extra[k];
-                h += st.seen[k]
-                  ? dot(a.X(Number(k)), a.Y(v), 7, v > 22 ? '#c8504f' : '#f0d48f') +
-                    text(a.X(Number(k)), a.Y(v) - 13, v + '°', {
-                      size: 15,
-                      fill: v > 22 ? '#b23434' : '#51607a',
-                    })
-                  : '<g' +
-                    Kit.piece('look', k, 'Look at ' + k + ':00') +
-                    '><rect x="' +
-                    (a.X(Number(k)) - 24) +
-                    '" y="168" width="48" height="52" fill="transparent"/><circle class="ring" cx="' +
-                    a.X(Number(k)) +
-                    '" cy="194" r="16" fill="#fbf4e6" stroke="#8a6a24" stroke-width="1.8"/>' +
-                    text(a.X(Number(k)), 200, '?', { size: 18, fill: '#8a6a24' }) +
-                    '</g>';
-              });
-              return h;
-            },
-            hint: 'Look between 12:00 and 14:00.',
-          },
-          {
-            goal: 'How many points show the shape best?',
-            hello: [
-              'aya',
-              'think',
-              'The grey line is what really happened. How many points should I plot?',
+          title: 'Two lines, one graph',
+          intro: 'Compare two lines at the same time. Between points, only estimate.',
+          long: [
+            'January',
+            'February',
+            'March',
+            'April',
+            'May',
+            'June',
+            'July',
+            'August',
+            'September',
+            'October',
+            'November',
+            'December',
+          ],
+          towns: {
+            title: 'Temperature in two towns',
+            y: '°C',
+            names: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
+            v: [
+              [-12, -9, 1, 10, 15, 19, 21, 18, 14, 10, -1, -8],
+              [16, 15, 13, 10, 7, 5, 4, 5, 8, 10, 13, 15],
             ],
-            draw: function (st) {
-              var a = graph({
-                x0: 0,
-                x1: 8,
-                max: 35,
-                step: 5,
-                xt: range(0, 8, 1),
-                across: 'Hour',
-                up: 'Wind (km/h)',
-              });
-              var d = '';
-              for (var i = 0; i <= 80; i += 1)
-                d += (i ? ' L' : 'M') + a.X(i / 10) + ' ' + a.Y(wave(i / 10));
-              var h = a.html + path(d, '#b9c6d8', 7);
-              if (!st.max) return h;
-              var xs = [];
-              for (var k = 0; k < st.max; k += 1) xs.push((8 * k) / (st.max - 1));
-              if (st.max > 100)
-                return (
-                  h +
-                  xs
-                    .map(function (x) {
-                      return dot(a.X(x), a.Y(wave(x)), 5, '#c23b3b');
-                    })
-                    .join('')
-                );
-              return h + line(a, xs, xs.map(wave), st.max === P.points.ans ? BLUE : '#c23b3b');
-            },
-            hint: 'Enough to show the shape, and not too many to draw.',
+            min: -15,
+            max: 25,
+            step: 5,
+            key: ['North', 'South'],
+            height: 240,
           },
-          {
-            goal: 'Compare the two lines in week 4.',
-            hello: ['mahmoud', 'calm', 'In week 4, how many more kids went swimming than running?'],
-            draw: function (st) {
-              var a = graph({ x0: 0.4, x1: 4.6, max: 35, step: 5, xt: W4, up: 'Kids' });
-              var h =
-                a.html +
-                keyRow([
-                  ['Swimming', BLUE],
-                  ['Running', BROWN],
-                ]);
-              [P.clubs.swim, P.clubs.run].forEach(function (v, k) {
-                var col = k ? BROWN : BLUE;
-                h += line(a, W4, v, col);
-                v.forEach(function (y, i) {
-                  h += text(
-                    a.X(i + 1),
-                    a.Y(y) + (y >= (k ? P.clubs.swim : P.clubs.run)[i] ? -12 : 23),
-                    y,
-                    { size: 15, fill: col },
-                  );
-                });
-              });
-              if (st.finished)
-                h += path(
-                  'M' + a.X(4) + ' ' + (a.Y(33) + 10) + ' V' + (a.Y(19) - 10),
-                  '#0e7a5b',
-                  5,
-                );
-              return h;
+          tasks: [
+            {
+              q: 'Find a month when both towns have the same temperature.',
+              at: [3, 9],
+              ok: 'Where the lines meet, the values are the same.',
+              no: 'The two numbers are not the same. Go to where the lines meet.',
             },
-            pad: { before: 'More swimmers:', label: 'How many more swimmers', ans: P.clubs.ans },
-            wrong: function (n) {
-              return n === 52
-                ? 'You added them. How many MORE?'
-                : n === 6
-                  ? 'That is week 3. Find week 4.'
-                  : 'Read both lines at week 4, then take away.';
+            {
+              q: 'Find the month with the biggest difference.',
+              at: [0],
+              ok: 'In January the difference is 28 °C: from −12 to 16.',
+              no: 'The lines are further apart in another month.',
             },
-            right: '33 − 19 = ' + P.clubs.ans,
-            hint: 'Stay on week 4. Read the top line, then the other one.',
-          },
-          {
-            goal: 'Tap the week with the biggest gap between the lines.',
-            hello: [
-              'aya',
-              'happy',
-              'Cats against dogs in the park. In which week was the gap the biggest?',
-            ],
-            draw: function (st) {
-              var a = graph({
-                x0: 0.4,
-                x1: 5.6,
-                max: 35,
-                step: 5,
-                xt: W5,
-                up: 'Animals in the park',
-              });
-              var h = '';
-              if (st.finished)
-                h +=
-                  '<rect x="' +
-                  (a.X(P.gap.ans + 1) - 22) +
-                  '" y="52" width="44" height="210" rx="10" fill="#e3f6ef" stroke="#0e7a5b" stroke-width="2"/>';
-              h +=
-                a.html +
-                keyRow([
-                  ['Cats', BLUE],
-                  ['Dogs', BROWN],
-                ]) +
-                line(a, W5, P.gap.a, BLUE) +
-                line(a, W5, P.gap.b, BROWN);
-              if (!st.finished)
-                W5.forEach(function (w) {
-                  h +=
-                    '<g' +
-                    Kit.piece('week', w, 'Week ' + w) +
-                    '><rect class="ring" x="' +
-                    (a.X(w) - 25) +
-                    '" y="52" width="50" height="210" rx="10" fill="transparent" stroke="#c9a35b" stroke-dasharray="4 5"/></g>';
-                });
-              return h;
+            {
+              q: 'When is North warmer than South by the most?',
+              at: [6],
+              ok: 'In July: 21 °C and 4 °C, a difference of 17 °C.',
+              no: 'Blue must be above gold, with the biggest space between them.',
             },
-            hint: 'Where are the two points of one week the furthest apart?',
-          },
-        ];
-        function look(k) {
-          var st = S.cur;
-          if (S.pi !== 0 || st.finished || st.seen[k]) return undefined;
-          st.seen[k] = true;
-          var v = HOT.extra[k];
-          if (v <= 22) {
-            feedback('At ' + k + ':00 it was ' + v + '°. Not hotter than 22°. Look again.', '');
-            return drawPractice();
-          }
-          feedback(
-            'At ' +
-              k +
-              ':00 it was ' +
-              v +
-              '°! The highest point was only the highest one we measured.',
-            'good',
-          );
-          return finishPractice();
-        }
-        function gapWeek(w) {
-          var st = S.cur;
-          if (S.pi !== 3 || st.finished) return undefined;
-          var g = gaps(P.gap.a, P.gap.b);
-          if (w - 1 !== P.gap.ans)
-            return feedback(
-              'Week ' + w + ': the gap is ' + g[w - 1] + '. There is a bigger one.',
-              'bad',
-            );
-          st.finished = true;
-          feedback('Yes, week 2: 26 − 14 = 12.', 'good');
-          return finishPractice();
-        }
-        function drawPractice() {
-          paint(CHALLENGE[S.pi].draw(S.cur));
-          $('eq').textContent = '';
-          $('hintline').textContent = '';
-          Kit.work(S.cur.lines, '');
-        }
-        function finishPractice() {
-          S.cur.finished = true;
-          markDone();
-          say(
-            ['noha', 'aya', 'mahmoud', 'aya'][S.pi],
-            S.pi ? 'happy' : 'wow',
-            [
-              'Oh! Hotter than my point. Next one?',
-              'Correct! Next one?',
-              'Correct! Next one?',
-              'You are ready. Take the keys of the kiosk!',
-            ][S.pi],
-          );
-          var act = $('act');
-          act.textContent = '';
-          act.appendChild(
-            S.pi < 3
-              ? button('Next challenge', 'primary wide', function () {
-                  S.pi += 1;
-                  load();
-                })
-              : button('Run the kiosk', 'primary wide', function () {
-                  open('free');
-                }),
-          );
-          drawPractice();
-        }
-        function practiceAct() {
-          var st = S.cur;
-          var c = CHALLENGE[S.pi];
-          var act = $('act');
-          act.textContent = '';
-          if (st.finished) return finishPractice();
-          if (c.pad)
-            act.appendChild(
-              Story.pad({
-                before: c.pad.before,
-                after: '',
-                label: c.pad.label,
-                go: 'Check',
-                enter: function (n) {
-                  if (n !== c.pad.ans) return feedback(c.wrong(n), 'bad');
-                  st.lines = [{ row: c.right }];
-                  feedback('Yes: ' + c.right + '.', 'good');
-                  return finishPractice();
-                },
-              }),
-            );
-          else if (S.pi === 1)
-            act.appendChild(
-              chips(
-                'How many points',
-                P.points.opts.map(function (m) {
-                  return [m, m + ' points'];
-                }),
-                function (m) {
-                  st.max = m;
-                  if (m !== P.points.ans) {
-                    drawPractice();
-                    return feedback(
-                      m === 2
-                        ? 'Two points hide everything that happened in between!'
-                        : 'You would draw until next year.',
-                      'bad',
-                    );
-                  }
-                  feedback('Yes. 8 points show the shape, and you can draw them.', 'good');
-                  return finishPractice();
-                },
-              ),
-            );
-          return undefined;
-        }
-
-        /* ================= Your turn: order drinks for next week, then see what happens ================= */
-        var F = DATA.free;
-        function nextSale(st) {
-          var last = st.v[st.v.length - 1];
-          var turn = st.v.length >= 6 ? -1 : 1;
-          var w = Math.floor(Math.random() * (2 * F.wobble + 1)) - F.wobble;
-          return Math.max(4, Math.min(F.max - 6, last + turn * F.step + w));
-        }
-        function drawFree() {
-          var st = S.cur;
-          var n = st.v.length;
-          var weeks = range(1, 8, 1);
-          var a = graph({
-            x0: 0.4,
-            x1: 8.6,
-            max: F.max,
-            step: 10,
-            xt: weeks,
-            up: 'Lemonades sold',
-          });
-          var h = a.html;
-          h += line(a, weeks.slice(0, n), st.v, BLUE);
-          st.orders.forEach(function (o, i) {
-            h += path('M' + (a.X(i + 4) - 13) + ' ' + a.Y(o) + ' h26', '#0e7a5b', 4);
-          });
-          if (!st.over) {
-            var x = a.X(n + 1);
-            h +=
-              '<g' +
-              Kit.piece(
-                'order',
-                'o',
-                'Order ' + st.o + ' lemonades. Drag up or down, or tap to add 2.',
-              ) +
-              '><rect x="' +
-              (x - 27) +
-              '" y="' +
-              (a.Y(st.o) - 30) +
-              '" width="54" height="' +
-              Math.max(60, 268 - a.Y(st.o)) +
-              '" fill="transparent"/><rect x="' +
-              (x - 14) +
-              '" y="' +
-              a.Y(st.o) +
-              '" width="28" height="' +
-              (238 - a.Y(st.o)) +
-              '" rx="3" fill="#9bd0a0" fill-opacity="0.6" stroke="#0e7a5b" stroke-width="2" stroke-dasharray="5 4"/>' +
-              path('M' + (x - 17) + ' ' + a.Y(st.o) + ' h34', '#0e7a5b', 7) +
-              text(x, a.Y(st.o) - 12, st.o, { size: 17, fill: '#0e7a5b' }) +
-              '</g>';
-          }
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.over
-              ? { cls: 'rel-ok', t: st.happy + ' happy customers' }
-              : 'Order for week ' + (n + 1) + ': ' + st.o,
-          );
-          $('hintline').textContent = st.over
-            ? st.waste + ' lemonades too many, ' + st.thirst + ' thirsty customers.'
-            : 'Drag the green bar to the number you want to order.';
-          Kit.work(st.over ? [] : [{ row: 'Sold so far: ' + st.v.join(', ') }], '');
-        }
-        function freeAct() {
-          var st = S.cur;
-          var act = $('act');
-          act.textContent = '';
-          act.appendChild(
-            st.over
-              ? button('Five new weeks', 'primary wide', again)
-              : button('Open the kiosk', 'primary wide', function () {
-                  var sale = nextSale(st);
-                  var more = st.o - sale;
-                  st.v.push(sale);
-                  st.orders.push(st.o);
-                  st.happy += Math.min(st.o, sale);
-                  if (more > 0) st.waste += more;
-                  else st.thirst -= more;
-                  feedback(
-                    sale +
-                      ' customers came. ' +
-                      (more > 8
-                        ? more + ' lemonades are left. There is one in your bag!'
-                        : more >= 0
-                          ? 'Great order: only ' + more + ' left.'
-                          : -more + ' went home thirsty.'),
-                    more >= 0 && more <= 8 ? 'good' : '',
-                  );
-                  if (st.orders.length === F.rounds) {
-                    st.over = true;
-                    say(
-                      'noha',
-                      'happy',
-                      'The last weeks were colder, so the trend turned. No promise, remember?',
-                    );
-                  } else if (st.v.length === 7)
-                    say('mahmoud', 'wow', 'It got cold! Fewer people want lemonade now.');
-                  else say('aya', 'happy', 'Look at the new point. What is the trend now?');
-                  drawFree();
-                  freeAct();
-                }),
-          );
-        }
-
-        /* ================= Steps ================= */
-        var GOALS = {
-          two: 'Draw the umbrella line, add a key, and find the week the lines meet.',
-          between: 'Estimate the mass of the ice at 15 minutes.',
-          decide: 'Use the trend to decide. Twice!',
-          free: 'Order lemonade for five weeks. Not too much, not too little.',
-        };
-        var HELLO = {
-          two: [
-            'aya',
-            'happy',
-            'One graph, two lines. The kites are ready. Can you add the umbrellas?',
+          ],
+          end: 'You can compare two lines, estimate, and use a trend with care.',
+          how: [
+            'For every question',
+            'Compare the two lines at the same time.',
+            'Halfway between two points: add the values and divide by 2.',
+            'A trend helps you to guess. It is not a promise.',
+          ],
+          words: [
+            ['Key', 'Tells you which line is which'],
+            ['Lines meet', 'The values are the same at that time'],
+            ['Estimate', 'Between two points nobody measured: say “about”'],
+            ['Season', 'A pattern that comes again every year'],
+            ['Prediction', 'What the trend tells you. It can be wrong'],
           ],
           between: [
-            'mahmoud',
-            'think',
-            'I forgot to weigh the ice at 15 minutes. Can we still find out?',
+            {
+              q: 'A cup of tea gets cold. About how hot is it after 7.5 minutes?',
+              pic: [
+                'lines',
+                {
+                  title: 'A cup of tea',
+                  y: '°C',
+                  x: 'Minutes',
+                  names: ['0', '5', '10', '15', '20'],
+                  v: [90, 70, 58, 50, 45],
+                  max: 100,
+                  step: 20,
+                  hi: 1,
+                },
+              ],
+              eq: '5 min: 70 °C, 10 min: 58 °C',
+              parts: ['about ', 64, ' °C'],
+              why: [
+                [[70], 'That is after 5 minutes.'],
+                [[58], 'That is after 10 minutes.'],
+                [[128], 'You added. Now divide by 2.'],
+                [[12], 'That is the difference. Go halfway between the two.'],
+              ],
+              hint: '7.5 is halfway between 5 and 10.',
+              ok: '(70 + 58) ÷ 2 = 64.',
+            },
+            {
+              q: 'How much does it cool in the first 5 minutes, and in the last 5?',
+              pic: [
+                'lines',
+                {
+                  title: 'A cup of tea',
+                  y: '°C',
+                  x: 'Minutes',
+                  names: ['0', '5', '10', '15', '20'],
+                  v: [90, 70, 58, 50, 45],
+                  max: 100,
+                  step: 20,
+                  hi: [0, 3],
+                },
+              ],
+              eq: '90, 70, 58, 50, 45',
+              parts: ['First: ', 20, ' °C, last: ', 5, ' °C'],
+              why: [
+                [[70, 45], 'Those are the temperatures. How much did they change?'],
+                [[5, 20], 'You have them the wrong way round.'],
+              ],
+              hint: '90 − 70, and 50 − 45.',
+              ok: 'It cools by less and less: 20, 12, 8, 5.',
+            },
+            {
+              q: 'The room is 20 °C. What happens after 20 minutes?',
+              options: [
+                'It cools by 5 °C every 5 minutes for ever',
+                'It cools more and more slowly',
+                'It gets warm again',
+              ],
+              a: 1,
+              why: ['Then it would become colder than the room.', '', 'Nothing heats it.'],
+              hint: 'Look at the falls: 20, 12, 8, 5.',
+              ok: 'The fall gets smaller each time, and it stops near 20 °C.',
+            },
           ],
-          decide: ['noha', 'think', 'What should the kiosk buy for next week?'],
-          free: ['mahmoud', 'happy', 'You are the manager now. How many lemonades for week 4?'],
-        };
-        var FRESH = {
-          two: function () {
-            return { v: [0, 0, 0, 0, 0], right: false, key: false, finished: false };
-          },
-          between: function () {
-            return { m: 5, finished: false };
-          },
-          decide: function () {
-            return { q: 0, finished: false };
-          },
-          practice: function () {
-            return { seen: {}, max: 0, lines: [], finished: false };
-          },
-          free: function () {
-            return {
-              v: F.start.slice(),
-              orders: [],
-              o: 30,
-              happy: 0,
-              waste: 0,
-              thirst: 0,
-              over: false,
-            };
-          },
-        };
-        function drawPick() {
-          var box = $('pick');
-          box.textContent = '';
-          CHALLENGE.forEach(function (c, i) {
-            var b = button(
-              String(i + 1),
-              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
-              function () {
-                S.pi = i;
-                load();
+          predict: [
+            {
+              q: 'In which season are there most visitors, every year?',
+              pic: [
+                'lines',
+                {
+                  title: 'Visitors to a park',
+                  y: 'Thousands',
+                  x: 'Seasons of 3 years',
+                  names: ['A', 'W', 'Sp', 'Su', 'A', 'W', 'Sp', 'Su', 'A', 'W', 'Sp'],
+                  v: [470, 400, 180, 250, 440, 330, 200, 260, 400, 300, 160],
+                  max: 500,
+                  step: 100,
+                },
+              ],
+              options: ['Autumn (A)', 'Winter (W)', 'Summer (Su)'],
+              a: 0,
+              why: ['', 'Winter is second each time.', 'Summer is much lower.'],
+              hint: 'Look for the peaks.',
+              ok: 'Every year has its peak in autumn: 470, 440, 400.',
+            },
+            {
+              q: 'Autumn had 470, then 440, then 400 thousand visitors. What is your best guess for next autumn?',
+              options: ['About 370 thousand', 'About 470 thousand', 'About 160 thousand'],
+              a: 0,
+              why: [
+                '',
+                'The autumns get lower each year.',
+                'That is the last spring. Autumn is always much higher.',
+              ],
+              hint: 'Look at the autumns only: which way do they go?',
+              ok: 'The peak falls by 30 or 40 each year, so a little below 400.',
+            },
+            {
+              q: 'Why can this guess be wrong?',
+              options: [
+                'Because the graph has a mistake',
+                'Because something new can change the trend',
+                'Because a trend is always wrong',
+              ],
+              a: 1,
+              why: ['The graph is fine.', '', 'A trend is often useful. It is just not a promise.'],
+              hint: 'What if the park builds a new ride?',
+              ok: 'A new ride, bad weather or a new price can change it.',
+            },
+          ],
+          practice: [
+            {
+              q: 'In which year did both teams have the same points?',
+              pic: [
+                'lines',
+                {
+                  title: 'Points of two teams',
+                  y: 'Points',
+                  x: 'Year',
+                  names: ['2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+                  v: [
+                    [22, 24, 23, 27, 30, 34, 38, 41],
+                    [43, 38, 36, 31, 30, 27, 26, 25],
+                  ],
+                  min: 0,
+                  max: 50,
+                  step: 10,
+                  key: ['Reds', 'Blues'],
+                },
+              ],
+              options: ['2020', '2022', '2024'],
+              a: 1,
+              why: ['In 2020 the Blues have many more.', '', 'In 2024 the Reds have many more.'],
+              hint: 'Where do the lines meet?',
+              ok: 'Both have 30 points.',
+            },
+            {
+              q: 'In 2025 the Reds have 41 points and the Blues have 25. What is the difference?',
+              parts: [16, ' points'],
+              why: [[[66], 'You added. The difference means subtract.']],
+              no: 'Work out 41 − 25.',
+              hint: '41 − 25 = ?',
+              ok: '41 − 25 = 16.',
+            },
+            {
+              q: 'What is the trend of the Blues?',
+              pic: [
+                'lines',
+                {
+                  title: 'Points of two teams',
+                  y: 'Points',
+                  x: 'Year',
+                  names: ['2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+                  v: [
+                    [22, 24, 23, 27, 30, 34, 38, 41],
+                    [43, 38, 36, 31, 30, 27, 26, 25],
+                  ],
+                  min: 0,
+                  max: 50,
+                  step: 10,
+                  key: ['Reds', 'Blues'],
+                },
+              ],
+              options: [
+                'It rises',
+                'It falls quickly, then more slowly',
+                'It falls more and more quickly',
+              ],
+              a: 1,
+              why: [
+                'That is the other line. Look at the key.',
+                '',
+                'The last falls are only 1 point.',
+              ],
+              hint: 'The dashed line: how steep is it at the end?',
+              ok: 'It loses 5 points at first and only 1 at the end.',
+            },
+            {
+              q: 'A team needs more than 46 points to go up. The Reds had 34, 38 and 41. Will they do it next year?',
+              options: [
+                'Yes, for sure',
+                'Probably not: they need 6 more, and gained 3 or 4 a year',
+                'No, their points are falling',
+              ],
+              a: 1,
+              why: [
+                'A trend is not a promise, and 41 + 4 is only 45.',
+                '',
+                'Their points are rising.',
+              ],
+              hint: 'How much did they gain each year?',
+              ok: 'About 44 or 45 is likely. It is possible to get more, but not likely.',
+            },
+            {
+              q: 'The Blues go down with fewer than 20 points. They had 27, 26 and 25. What do you think?',
+              options: ['They will probably stay', 'They will go down', 'They will have 0 points'],
+              a: 0,
+              why: [
+                '',
+                'They lose about 1 point a year, and 24 is more than 20.',
+                'The fall is slow.',
+              ],
+              hint: 'What comes after 27, 26, 25?',
+              ok: 'About 24 points is likely, and that is enough.',
+            },
+            {
+              q: 'Work out the range of each town over the year.',
+              eq: 'North: −12 to 21 °C\nSouth: 4 to 16 °C',
+              neg: true,
+              parts: ['North: ', 33, ' °C, South: ', 12, ' °C'],
+              why: [
+                [[9, 12], '21 − (−12) is 21 + 12.'],
+                [[33, 20], 'Subtract: 16 − 4.'],
+              ],
+              no: 'Range = highest − lowest.',
+              hint: '21 − (−12) = 21 + 12.',
+              ok: '21 − (−12) = 33 and 16 − 4 = 12.',
+            },
+            {
+              q: 'North has a range of 33 °C and South has a range of 12 °C. Which town has the more consistent temperature?',
+              options: ['North', 'South', 'We cannot tell'],
+              a: 1,
+              why: ['A big range means that it changes a lot.', '', 'The range tells you.'],
+              hint: 'Consistent means that it does not change much.',
+              ok: 'A smaller range is more consistent.',
+            },
+            {
+              q: 'It is −9 °C in the middle of February and 1 °C in the middle of March. Estimate the temperature halfway between.',
+              neg: true,
+              parts: ['about ', -4, ' °C'],
+              why: [
+                [[-5], '(−9 + 1) ÷ 2 = −8 ÷ 2.'],
+                [[5], '−9 + 1 is −8, not 10.'],
+                [[4], 'Check the sign: it is still below 0.'],
+                [[-8], 'Now divide by 2.'],
+              ],
+              hint: '(−9 + 1) ÷ 2.',
+              ok: '−8 ÷ 2 = −4.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Charts.pictures,
+            steps: [
+              Charts.scanStep(
+                {
+                  id: 'move',
+                  tab: 'Compare',
+                  how: [
+                    'How to compare',
+                    'Look at the key: solid blue is North, dashed gold is South.',
+                    'Read both lines in the same month.',
+                    'Close together: nearly the same. Far apart: a big difference.',
+                  ],
+                },
+                { chart: DATA.towns, long: DATA.long, unit: ' °C', tasks: DATA.tasks },
+              ),
+              {
+                id: 'between',
+                tab: 'Between',
+                how: [
+                  'Between two points',
+                  'Nobody measured there, so you estimate.',
+                  'Halfway: add the two values and divide by 2.',
+                  'Always say “about”.',
+                ],
+                rounds: DATA.between,
               },
-              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
-            );
-            b.setAttribute('aria-pressed', String(i === S.pi));
-            box.appendChild(b);
-          });
-          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
-        }
-        function load() {
-          Story.stop();
-          if (!S.kept[key()]) S.kept[key()] = FRESH[S.tab]();
-          S.cur = S.kept[key()];
-          $('act').textContent = '';
-          feedback('', '');
-          Kit.work([], '');
-          var hello = S.tab === 'practice' ? CHALLENGE[S.pi].hello : HELLO[S.tab];
-          say(hello[0], hello[1], hello[2]);
-          $('goal').textContent = S.tab === 'practice' ? CHALLENGE[S.pi].goal : GOALS[S.tab];
-          showReward();
-          drawPick();
-          if (S.tab === 'two') {
-            drawTwo();
-            twoAct();
-          } else if (S.tab === 'between') {
-            drawBetween();
-            betweenAct();
-          } else if (S.tab === 'decide') {
-            drawDecide();
-            decideAct();
-          } else if (S.tab === 'practice') {
-            drawPractice();
-            practiceAct();
-          } else {
-            drawFree();
-            freeAct();
-          }
-        }
-        function again() {
-          S.kept[key()] = null;
-          load();
-        }
-        $('hint').addEventListener('click', function () {
-          say(
-            'aya',
-            'think',
-            S.tab === 'practice'
-              ? CHALLENGE[S.pi].hint
-              : {
-                  two: S.cur.key
-                    ? 'Where do the two lines touch?'
-                    : 'Week 1 is ' + U1[0] + ' umbrellas, week 2 is ' + U1[1] + ', and so on.',
-                  between: '15 is half way between 10 and 20. So the mass is half way too.',
-                  decide: 'Is the line going up or down? Then look at the last point.',
-                  free: 'The number went up by about 6 each week. Order a little more than that.',
-                }[S.tab],
-          );
-        });
-        $('again').addEventListener('click', again);
-
-        /* ---- Hands ---- */
-        Kit.pieces(svg, 'pt', {
-          tap: function (id) {
-            var i = Number(id);
-            setPoint(i, S.cur.v[i] >= DATA.max ? 0 : S.cur.v[i] + 5, true);
-          },
-          move: function (p, id) {
-            setPoint(Number(id), ((238 - p.y) / 178) * DATA.max, false);
-          },
-          drop: function (p, id) {
-            setPoint(Number(id), ((238 - p.y) / 178) * DATA.max, true);
-          },
-          cancel: function () {
-            drawTwo();
-          },
-        });
-        Kit.pieces(svg, 'week', {
-          tap: function (id) {
-            week(Number(id));
-          },
-          drop: function () {},
-        });
-        Kit.pieces(svg, 'reader', {
-          tap: function () {
-            S.cur.m = S.cur.m >= 30 ? 0 : Math.floor(S.cur.m / 5) * 5 + 5;
-            drawBetween();
-          },
-          move: moveTo,
-          drop: moveTo,
-          cancel: function () {
-            drawBetween();
-          },
-        });
-        Kit.pieces(svg, 'look', {
-          tap: function (id) {
-            look(id);
-          },
-          drop: function () {},
-        });
-        function order(p) {
-          S.cur.o = Math.max(0, Math.min(F.max, Math.round((((238 - p.y) / 178) * F.max) / 2) * 2));
-          drawFree();
-        }
-        Kit.pieces(svg, 'order', {
-          tap: function () {
-            S.cur.o = S.cur.o >= F.max ? 0 : S.cur.o + 2;
-            drawFree();
-          },
-          move: order,
-          drop: order,
-          cancel: function () {
-            drawFree();
-          },
-        });
-
-        var open = Kit.tabs(function (tab) {
-          S.tab = tab;
-          load();
-        });
-        Story.askReset($('reset'), function () {
-          S.done = {};
-          S.kept = {};
-          S.pi = 0;
-          open('two');
-        });
-        open('two');
+              {
+                id: 'predict',
+                tab: 'Predict',
+                how: [
+                  'Guess what comes next',
+                  'Compare the same season each year.',
+                  'Follow the trend one more step.',
+                  'Say why it could be wrong.',
+                ],
+                rounds: DATA.predict,
+              },
+            ],
+          }),
+        );
       })();
     </script>
   </body>

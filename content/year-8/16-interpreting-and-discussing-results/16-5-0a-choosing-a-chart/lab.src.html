@@ -9,1424 +9,359 @@
     />
     <title>Choosing a chart: comparing and sharing lab</title>
     <!-- lab-kit: css -->
-    <style>
-      .scene .lifted {
-        opacity: 1;
-      }
-    </style>
   </head>
   <body>
     <header>
       <div class="bar">
-        <div class="brand">Comparing and sharing<small>Learner 8, Chapter 16</small></div>
-        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+        <div class="brand">
+          Choosing a chart: comparing and sharing<small>Learner 8, Chapter 16</small>
+        </div>
+        <button type="button" class="btn" id="reset">Reset</button>
       </div>
     </header>
-    <main>
-      <h1>The snack stall</h1>
-      <p class="intro">
-        Two classes voted for a snack. The votes stay the same, but every question needs its own
-        chart. Build all four!
-      </p>
-
-      <div class="tabs" role="tablist" aria-label="Lab steps">
-        <button class="tab" role="tab" data-tab="bars" aria-selected="true">
-          <span class="n">Step 1</span>Pull
-        </button>
-        <button class="tab" role="tab" data-tab="split" aria-selected="false">
-          <span class="n">Step 2</span>Split
-        </button>
-        <button class="tab" role="tab" data-tab="stack" aria-selected="false">
-          <span class="n">Step 3</span>Stack
-        </button>
-        <button class="tab" role="tab" data-tab="share" aria-selected="false">
-          <span class="n">Step 4</span>Slice
-        </button>
-        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
-          <span class="n">Try it</span>Practice
-        </button>
-        <button class="tab" role="tab" data-tab="free" aria-selected="false">
-          <span class="n">Your turn</span>Vote
-        </button>
-      </div>
-
-      <div class="layout">
-        <section class="card stage" aria-label="Drawing">
-          <div class="say" id="say" aria-live="polite"></div>
-          <p class="eqline" id="eq" aria-live="polite"></p>
-          <svg
-            class="scene"
-            id="scene"
-            viewBox="0 0 360 300"
-            role="group"
-            aria-label="The chart of the snack votes"
-          ></svg>
-          <p class="hintline" id="hintline"></p>
-          <p class="feedback" id="feedback" aria-live="polite"></p>
-          <div class="act" id="act"></div>
-          <div class="actions">
-            <button type="button" class="btn" id="hint">Hint</button>
-            <button type="button" class="btn" id="again">Start this one again</button>
-          </div>
-        </section>
-
-        <section class="card" aria-label="Controls">
-          <div data-panel="bars"><h2>Which snack got the most votes?</h2></div>
-          <div data-panel="split" hidden><h2>Which class likes ice cream more?</h2></div>
-          <div data-panel="stack" hidden><h2>Each part, and the total?</h2></div>
-          <div data-panel="share" hidden><h2>What share did each snack get?</h2></div>
-          <div data-panel="practice" hidden>
-            <h2>Practice <span class="count" id="count"></span></h2>
-            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
-          </div>
-          <div data-panel="free" hidden><h2>Your own votes, four charts</h2></div>
-          <div class="quest">
-            <svg id="reward" role="img"></svg>
-            <div>
-              <p class="goal" id="goal"></p>
-              <p class="count" id="found"></p>
-            </div>
-          </div>
-          <div class="work" id="work" aria-label="Working"></div>
-        </section>
-      </div>
-
-      <section class="card ref" aria-label="Words and rules">
-        <h2>Words and rules</h2>
-        <ul>
-          <li><b>Bar chart</b><span class="f">Compare categories; gaps between the bars</span></li>
-          <li>
-            <b>Dual bar chart</b><span class="f">Compare two sets, side by side, with a key</span>
-          </li>
-          <li>
-            <b>Compound bar chart</b><span class="f">Each part and the total in one bar</span>
-          </li>
-          <li><b>Pie chart</b><span class="f">The parts of one whole: the share</span></li>
-          <li><b>Categorical data</b><span class="f">Data made of names, like snacks</span></li>
-          <li><b>Justify</b><span class="f">Give a reason for your choice</span></li>
-        </ul>
-      </section>
-    </main>
-
+    <main id="lab"></main>
     <!-- lab-kit: js -->
-    <!-- lab-kit: story hussein rehab omar -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with charts -->
     <script>
       (function () {
         'use strict';
-        var $ = Kit.$;
-        var say = Story.say;
-        var feedback = Kit.feedback;
-        var button = Kit.button;
-        var INK = '#0f2542';
         var DATA = Kit.data({
-          snacks: ['Popcorn', 'Juice', 'Pizza', 'Ice cream'],
-          a: [5, 3, 6, 2],
-          b: [3, 1, 8, 8],
-          max: 16,
-          degrees: 10,
-          practice: {
-            tools: [
-              { q: 'What share of her day does Rehab spend asleep?', ans: 'pie' },
-              { q: 'Which of six sports is the most popular?', ans: 'bar' },
-              { q: 'Hot and cold drinks each day: each part, and the total?', ans: 'compound' },
-              { q: 'Boys and girls in each year group: compare them side by side.', ans: 'dual' },
-            ],
-            read: { low: 6, top: 13, ans: 7 },
-            pets: [6, 9, 4, 7],
-            reasons: 1,
-          },
-          free: { each: 8, crowd: 10 },
-        });
-
-        /* ---- The maths: worked out, never typed twice ---- */
-        function sum(list) {
-          return list.reduce(function (p, q) {
-            return p + q;
-          }, 0);
-        }
-        function both(a, b) {
-          return a.map(function (v, i) {
-            return v + b[i];
-          });
-        }
-        var P = DATA.practice;
-        var TOTALS = both(DATA.a, DATA.b);
-        var ALL = sum(TOTALS);
-        var BEST = TOTALS.indexOf(Math.max.apply(null, TOTALS));
-        var ICE = 3;
-        var ok = [
-          ALL * DATA.degrees === 360,
-          TOTALS.every(function (v) {
-            return v <= DATA.max;
-          }),
-          TOTALS.lastIndexOf(TOTALS[BEST]) === BEST,
-          DATA.b[ICE] > DATA.a[ICE],
-          P.read.low + P.read.ans === P.read.top,
-        ];
-        if (!Kit.check('Comparing and sharing lab', ok)) return;
-
-        /* ---- State: every step keeps its own ---- */
-        var STEPS = ['bars', 'split', 'stack', 'share'];
-        var TOTAL = STEPS.length + 4;
-        var S = { tab: 'bars', pi: 0, done: {}, kept: {}, cur: null };
-        var svg = $('scene');
-        /* The reward: a pizza, one more slice for every finished task. */
-        var drawReward = Story.reward($('reward'), function (done) {
-          var h = '<circle cx="50" cy="50" r="44" fill="#f5f7fa" stroke="#dce2ea"/>';
-          for (var i = 0; i < done; i += 1) {
-            var m = ((i + 0.5) * Math.PI) / 4;
-            h +=
-              '<path d="' +
-              wedge(50, 50, 40, i * 45, 45) +
-              '" fill="#f0c96a" stroke="#0f2542" stroke-width="1.5"/><circle cx="' +
-              (50 + 25 * Math.sin(m)) +
-              '" cy="' +
-              (50 - 25 * Math.cos(m)) +
-              '" r="5.5" fill="#c8504f"/>';
-          }
-          return h;
-        });
-        function showReward() {
-          var n = Object.keys(S.done).length;
-          drawReward(n, TOTAL);
-          $('found').textContent =
-            n === TOTAL
-              ? 'All ' + TOTAL + ' done. You made a whole pizza!'
-              : n + ' of ' + TOTAL + ' done';
-        }
-        function key() {
-          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
-        }
-        function markDone() {
-          var k = key();
-          if (S.tab === 'free' || S.done[k]) return;
-          S.done[k] = true;
-          Kit.progress(Object.keys(S.done).length, TOTAL);
-          showReward();
-          drawPick();
-        }
-
-        /* ---- Drawing: numbers and our own words only ---- */
-        function text(x, y, s, o) {
-          o = o || {};
-          return (
-            '<text x="' +
-            x +
-            '" y="' +
-            y +
-            '" text-anchor="' +
-            (o.anchor || 'middle') +
-            '" font-family="' +
-            (o.fam || 'Jost') +
-            '" font-size="' +
-            (o.size || 15) +
-            '" fill="' +
-            (o.fill || INK) +
-            '">' +
-            Kit.esc(s) +
-            '</text>'
-          );
-        }
-        function path(d, col, w, extra) {
-          return (
-            '<path d="' +
-            d +
-            '" fill="none" stroke="' +
-            col +
-            '" stroke-width="' +
-            w +
-            '" stroke-linecap="round" stroke-linejoin="round"' +
-            (extra || '') +
-            '/>'
-          );
-        }
-        function dot(x, y, r, col) {
-          return (
-            '<circle class="ring" cx="' +
-            x +
-            '" cy="' +
-            y +
-            '" r="' +
-            r +
-            '" fill="' +
-            col +
-            '" stroke="#0f2542" stroke-width="1.5"/>'
-          );
-        }
-        function paint(html) {
-          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
-        }
-        function nextStep(tab) {
-          var act = $('act');
-          act.textContent = '';
-          act.appendChild(
-            button('Next step', 'primary wide', function () {
-              open(tab);
-            }),
-          );
-        }
-
-        function chips(label, list, fn) {
-          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
-          list.forEach(function (o) {
-            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
-          });
-          return box;
-        }
-
-        /* A slice of a circle: from the angle `from` (0 is up, clockwise), `ang` degrees wide. */
-        function rim(cx, cy, r, deg) {
-          var m = (deg * Math.PI) / 180;
-          return [cx + r * Math.sin(m), cy - r * Math.cos(m)];
-        }
-        function wedge(cx, cy, r, from, ang) {
-          if (ang >= 360)
-            return 'M' + cx + ' ' + (cy - r) + ' a' + r + ' ' + r + ' 0 1 1 -0.01 0 Z';
-          var p = rim(cx, cy, r, from);
-          var q = rim(cx, cy, r, from + ang);
-          return (
-            'M' +
-            cx +
-            ' ' +
-            cy +
-            ' L' +
-            p[0] +
-            ' ' +
-            p[1] +
-            ' A' +
-            r +
-            ' ' +
-            r +
-            ' 0 ' +
-            (ang > 180 ? 1 : 0) +
-            ' 1 ' +
-            q[0] +
-            ' ' +
-            q[1] +
-            ' Z'
-          );
-        }
-        var BLUE = '#bbd9f0';
-        var GOLD = '#f0d48f';
-        var SLICE = ['#f0d48f', '#9bd0a0', '#e9a5a4', '#bbd9f0'];
-        /* The axes: four snacks with gaps, votes from 0 to 16. */
-        var G = { x: 44, y: 238, w: 308, h: 184 };
-        var COL = G.w / 4;
-        function X(i) {
-          return G.x + COL * (i + 0.5);
-        }
-        function Y(v) {
-          return G.y - (v / DATA.max) * G.h;
-        }
-        function frame(names) {
-          var h = '';
-          for (var v = 0; v <= DATA.max; v += 2)
-            h +=
-              path('M' + G.x + ' ' + Y(v) + ' h' + G.w, '#dce2ea', 1) +
-              text(G.x - 6, Y(v) + 4.5, v, {
-                anchor: 'end',
-                fam: 'Inter',
-                size: 12,
-                fill: '#51607a',
-              });
-          names.forEach(function (n, i) {
-            h += text(X(i), G.y + 20, n, { size: 15 });
-          });
-          h += path('M' + G.x + ' ' + (G.y - G.h - 6) + ' V' + G.y + ' h' + G.w, INK, 1.8);
-          return (
-            h +
-            '<g transform="translate(12 ' +
-            (G.y - G.h / 2) +
-            ') rotate(-90)">' +
-            text(0, 0, 'Votes', { fam: 'Inter', size: 13 }) +
-            '</g>'
-          );
-        }
-        function keyRow() {
-          return (
-            '<rect x="116" y="10" width="18" height="18" rx="3" fill="' +
-            BLUE +
-            '" stroke="#0f2542"/>' +
-            text(140, 25, '8A', { anchor: 'start' }) +
-            '<rect x="206" y="10" width="18" height="18" rx="3" fill="' +
-            GOLD +
-            '" stroke="#0f2542"/>' +
-            text(230, 25, '8B', { anchor: 'start' })
-          );
-        }
-        function bar(x, w, from, to, col) {
-          return to <= from
-            ? ''
-            : '<rect class="ring" x="' +
-                (x - w / 2) +
-                '" y="' +
-                Y(to) +
-                '" width="' +
-                w +
-                '" height="' +
-                (Y(from) - Y(to)) +
-                '" fill="' +
-                col +
-                '" stroke="#0f2542" stroke-width="1.8"/>';
-        }
-        /* The touch area of one snack: its whole column. */
-        function column(kind, i, label, html) {
-          return (
-            '<g' +
-            Kit.piece(kind, i, label) +
-            '><rect x="' +
-            (X(i) - 36) +
-            '" y="' +
-            (G.y - G.h - 6) +
-            '" width="72" height="' +
-            (G.h + 30) +
-            '" fill="transparent"/>' +
-            html +
-            '</g>'
-          );
-        }
-        function num(x, v, s, col) {
-          return text(x, Y(v) - 7, s, { size: 17, fill: col || INK });
-        }
-
-        /* ================= Step 1: pull the bars up ================= */
-        function drawBars() {
-          var st = S.cur;
-          var h = frame(DATA.snacks);
-          DATA.snacks.forEach(function (n, i) {
-            var v = st.v[i];
-            var good = v === TOTALS[i];
-            var gold = st.finished && i === BEST;
-            h += column(
-              'bar',
-              i,
-              st.right ? 'The bar of ' + n : n + ': ' + v + ' votes. Drag it up, or tap to add 1.',
-              bar(X(i), 46, 0, v, gold ? GOLD : good ? '#9bd0a0' : BLUE) +
-                (st.right
-                  ? ''
-                  : path('M' + (X(i) - 23) + ' ' + Y(v) + ' h46', '#8a6a24', 7) +
-                    path('M' + (X(i) - 6) + ' ' + (Y(v) - 13) + ' l6 -6 l6 6', '#8a6a24', 2.5)) +
-                (v ? num(X(i), v + (st.right ? 0 : 1.7), v) : ''),
-            );
-          });
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: 'Pizza got the most votes' }
-              : st.right
-                ? 'Tap the tallest bar'
-                : 'Votes: ' + TOTALS.join(', '),
-          );
-          $('hintline').textContent = st.right
-            ? 'Snacks are names, so there is a gap between the bars.'
-            : 'Popcorn ' +
-              TOTALS[0] +
-              ', juice ' +
-              TOTALS[1] +
-              ', pizza ' +
-              TOTALS[2] +
-              ', ice cream ' +
-              TOTALS[3] +
-              '. Drag each bar up.';
-        }
-        function setBar(i, v, drop) {
-          var st = S.cur;
-          if (st.right) return;
-          st.v[i] = Math.max(0, Math.min(DATA.max, Math.round(v)));
-          if (drop) {
-            if (String(st.v) === String(TOTALS)) {
-              st.right = true;
-              feedback('All four bars are right. Now you can see who wins!', 'good');
-              say('hussein', 'happy', 'Now it is easy. Which snack got the most votes?');
-            } else if (st.v[i] === TOTALS[i])
-              feedback(DATA.snacks[i] + ': ' + TOTALS[i] + ' votes. Right.', 'good');
-            else
-              feedback(
-                DATA.snacks[i] + ' got ' + TOTALS[i] + ' votes. This bar is at ' + st.v[i] + '.',
-                '',
-              );
-          }
-          drawBars();
-        }
-        function tallest(i) {
-          var st = S.cur;
-          if (st.finished) return;
-          if (i !== BEST) {
-            feedback(
-              DATA.snacks[i] + ' got ' + TOTALS[i] + ' votes. Is there a taller bar?',
-              'bad',
-            );
-            return;
-          }
-          st.finished = true;
-          markDone();
-          feedback('Yes: pizza, ' + TOTALS[BEST] + ' votes. A bar chart compares.', 'good');
-          say('hussein', 'happy', 'You only had to look. That is the job of a bar chart!');
-          nextStep('split');
-          drawBars();
-        }
-
-        /* ================= Step 2: split the bars ================= */
-        function drawSplit() {
-          var st = S.cur;
-          var h = frame(DATA.snacks) + keyRow();
-          DATA.snacks.forEach(function (n, i) {
-            var t = TOTALS[i];
-            if (st.cut[i])
-              h +=
-                bar(X(i) - 15, 30, 0, DATA.a[i], BLUE) +
-                bar(X(i) + 15, 30, 0, DATA.b[i], GOLD) +
-                num(X(i) - 15, DATA.a[i], DATA.a[i]) +
-                num(X(i) + 15, DATA.b[i], DATA.b[i]);
-            else
-              h += column(
-                'cut',
-                i,
-                n + ': ' + t + ' votes. Tap to split it into 8A and 8B.',
-                bar(X(i), 46, 0, t, '#dce2ea') +
-                  path(
-                    'M' + X(i) + ' ' + (Y(t) + 3) + ' V' + G.y,
-                    '#8a6a24',
-                    2,
-                    ' stroke-dasharray="6 6"',
-                  ) +
-                  num(X(i), t, t),
-              );
-          });
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: '8B: ' + DATA.b[ICE] + ', 8A: ' + DATA.a[ICE] }
-              : all(st.cut)
-                ? 'Look at ice cream'
-                : 'Tap a bar to split it',
-          );
-          $('hintline').textContent = all(st.cut)
-            ? 'Two bars for every snack, side by side, and a key.'
-            : 'One bar hides who voted. Split all four.';
-        }
-        function all(list) {
-          return list.every(Boolean);
-        }
-        function cut(i) {
-          var st = S.cur;
-          if (st.cut[i]) return;
-          st.cut[i] = true;
-          feedback(
-            DATA.snacks[i] + ': ' + DATA.a[i] + ' from 8A and ' + DATA.b[i] + ' from 8B.',
-            'good',
-          );
-          if (all(st.cut)) say('rehab', 'think', 'So, which class likes ice cream more, 8A or 8B?');
-          drawSplit();
-          splitAct();
-        }
-        function splitAct() {
-          var st = S.cur;
-          if (st.finished) return nextStep('stack');
-          $('act').textContent = '';
-          if (all(st.cut))
-            $('act').appendChild(
-              chips(
-                'Which class?',
-                [
-                  ['a', '8A'],
-                  ['b', '8B'],
+          title: 'Which chart answers it?',
+          intro: 'Start with the question. Then choose the chart that shows the answer at once.',
+          charts: [
+            [
+              'Dual bars',
+              'bars',
+              {
+                title: 'Votes for a club',
+                y: 'Votes',
+                names: ['Chess', 'Drama', 'Robots'],
+                v: [
+                  [6, 10, 4],
+                  [9, 3, 13],
                 ],
-                function (v) {
-                  if (v === 'a')
-                    return feedback(
-                      'Look at the key. The 8A bar for ice cream is only at ' + DATA.a[ICE] + '.',
-                      'bad',
-                    );
-                  st.finished = true;
-                  markDone();
-                  feedback('Yes, 8B. A dual bar chart compares two sets, side by side.', 'good');
-                  say('rehab', 'happy', 'Dual means two: two bars for every snack!');
-                  drawSplit();
-                  return nextStep('stack');
-                },
-              ),
-            );
-          return undefined;
-        }
-
-        /* ================= Step 3: stack them ================= */
-        function drawStack(at, held) {
-          var st = S.cur;
-          var h = frame(DATA.snacks) + keyRow();
-          DATA.snacks.forEach(function (n, i) {
-            var a = DATA.a[i];
-            var b = DATA.b[i];
-            if (st.up[i]) {
-              h +=
-                bar(X(i), 40, 0, a, BLUE) +
-                bar(X(i), 40, a, a + b, GOLD) +
-                (st.finished ? num(X(i), a + b, a + b, '#0e7a5b') : '');
-              return;
-            }
-            h += bar(X(i) - 15, 30, 0, a, BLUE);
-            var hgt = Y(0) - Y(b);
-            var here = held === String(i) && at;
-            h += column(
-              'stack',
-              i,
-              n + ': put the 8B bar on top of the 8A bar',
-              here
-                ? '<rect x="' +
-                    (at[0] - 15) +
-                    '" y="' +
-                    (at[1] - hgt / 2) +
-                    '" width="30" height="' +
-                    hgt +
-                    '" fill="' +
-                    GOLD +
-                    '" stroke="#0f2542" stroke-width="1.8"/>'
-                : bar(X(i) + 15, 30, 0, b, GOLD),
-            );
-          });
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? {
-                  cls: 'rel-ok',
-                  t: 'Pizza: ' + DATA.a[BEST] + ' + ' + DATA.b[BEST] + ' = ' + TOTALS[BEST],
-                }
-              : all(st.up)
-                ? 'Read the top of the pizza bar'
-                : 'Put 8B on top of 8A',
-          );
-          $('hintline').textContent = all(st.up)
-            ? 'The top of the whole bar is the total.'
-            : 'Drag each gold bar onto the blue bar, or tap it.';
-        }
-        function stack(i) {
-          var st = S.cur;
-          if (st.up[i]) return;
-          st.up[i] = true;
-          feedback(
-            DATA.snacks[i] + ': ' + DATA.a[i] + ' from 8A, then ' + DATA.b[i] + ' more from 8B.',
-            'good',
-          );
-          if (all(st.up))
-            say('omar', 'think', 'How many votes did pizza get in total? Read the top!');
-          drawStack();
-          stackAct();
-        }
-        function stackAct() {
-          var st = S.cur;
-          if (st.finished) return nextStep('share');
-          $('act').textContent = '';
-          if (all(st.up))
-            $('act').appendChild(
-              Story.pad({
-                before: 'Pizza, total:',
-                after: '',
-                label: 'The total for pizza',
-                go: 'Check',
-                enter: function (n) {
-                  if (n !== TOTALS[BEST])
-                    return feedback(
-                      n === DATA.b[BEST]
-                        ? 'That is only the gold part, from 8B. Read the top of the whole bar.'
-                        : n === DATA.a[BEST]
-                          ? 'That is only the blue part, from 8A. Read the top of the whole bar.'
-                          : 'Go from the top of the pizza bar across to the numbers.',
-                      'bad',
-                    );
-                  st.finished = true;
-                  markDone();
-                  feedback(
-                    'Yes, ' +
-                      TOTALS[BEST] +
-                      '. A compound bar chart shows the parts and the total.',
-                    'good',
-                  );
-                  say('omar', 'happy', 'The parts and the total, all in one bar!');
-                  drawStack();
-                  return nextStep('share');
-                },
-              }),
-            );
-          return undefined;
-        }
-
-        /* ================= Step 4: cut the pie ================= */
-        var PIE = { x: 180, y: 152, r: 112 };
-        function drawShare() {
-          var st = S.cur;
-          var h =
-            '<circle cx="' +
-            PIE.x +
-            '" cy="' +
-            PIE.y +
-            '" r="' +
-            PIE.r +
-            '" fill="#f5f7fa" stroke="#0f2542" stroke-width="1.8"/>';
-          for (var d = 0; d < 360; d += DATA.degrees) {
-            var p = rim(PIE.x, PIE.y, PIE.r, d);
-            var q = rim(PIE.x, PIE.y, PIE.r - (d % 90 ? 7 : 13), d);
-            h += path('M' + p[0] + ' ' + p[1] + ' L' + q[0] + ' ' + q[1], '#51607a', 1.2);
-          }
-          var from = 0;
-          TOTALS.forEach(function (v, i) {
-            var ang = i < st.i || st.finished ? v * DATA.degrees : i === st.i ? st.ang : 0;
-            if (!ang) return;
-            h +=
-              '<path d="' +
-              wedge(PIE.x, PIE.y, PIE.r, from, ang) +
-              '" fill="' +
-              SLICE[i] +
-              '" stroke="#0f2542" stroke-width="1.8" stroke-linejoin="round"/>';
-            if (ang >= 30) {
-              var m = rim(PIE.x, PIE.y, PIE.r * 0.62, from + ang / 2);
-              h +=
-                text(m[0], m[1], DATA.snacks[i], { size: 14 }) +
-                text(m[0], m[1] + 17, ang + '°', { size: 15 });
-            }
-            from += ang;
-          });
-          if (!st.finished) {
-            var e = rim(PIE.x, PIE.y, PIE.r, from);
-            h +=
-              path('M' + PIE.x + ' ' + PIE.y + ' L' + e[0] + ' ' + e[1], '#8a6a24', 3.5) +
-              '<g' +
-              Kit.piece(
-                'knife',
-                'k',
-                DATA.snacks[st.i] + ': ' + st.ang + ' degrees. Drag round, or tap to add 10.',
-              ) +
-              '><circle cx="' +
-              e[0] +
-              '" cy="' +
-              e[1] +
-              '" r="27" fill="transparent"/>' +
-              dot(e[0], e[1], 13, '#f0d48f') +
-              '</g>';
-          }
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: 'The whole pie: 360°' }
-              : DATA.snacks[st.i] + ': ' + TOTALS[st.i] + ' of ' + ALL + ' votes',
-          );
-          $('hintline').textContent = st.finished
-            ? '80° + 40° + 140° + 100° = 360°. The parts make one whole.'
-            : ALL + ' votes fill 360°, so one vote is 360° ÷ ' + ALL + ' = ' + DATA.degrees + '°.';
-        }
-        function turnTo(p) {
-          var st = S.cur;
-          if (st.finished) return;
-          var from = sum(TOTALS.slice(0, st.i)) * DATA.degrees;
-          var deg = (Math.atan2(p.x - PIE.x, PIE.y - p.y) * 180) / Math.PI;
-          var ang = (((deg - from) % 360) + 360) % 360;
-          var room = 360 - from;
-          if (ang > room) ang = ang > room + from / 2 ? 0 : room;
-          st.ang = Math.round(ang / DATA.degrees) * DATA.degrees;
-          drawShare();
-        }
-        function shareAct() {
-          var st = S.cur;
-          if (st.finished) return nextStep('practice');
-          $('act').textContent = '';
-          $('act').appendChild(
-            button('Cut here', 'primary wide', function () {
-              var want = TOTALS[st.i] * DATA.degrees;
-              if (st.ang !== want)
-                return feedback(
-                  DATA.snacks[st.i] +
-                    ' has ' +
-                    TOTALS[st.i] +
-                    ' votes, and one vote is ' +
-                    DATA.degrees +
-                    '°. Your slice is ' +
-                    st.ang +
-                    '°.',
-                  'bad',
-                );
-              var said =
-                DATA.snacks[st.i] +
-                ': ' +
-                TOTALS[st.i] +
-                ' × ' +
-                DATA.degrees +
-                '° = ' +
-                want +
-                '°.';
-              st.i += 1;
-              st.ang = 0;
-              if (st.i < 3) {
-                feedback(said, 'good');
-                return drawShare();
-              }
-              st.finished = true;
-              markDone();
-              feedback(
-                said + ' The rest, 100°, is ice cream. A pie chart shows the share.',
-                'good',
-              );
-              say('omar', 'happy', 'I knew it. I can keep one pie!');
-              drawShare();
-              return nextStep('practice');
-            }),
-          );
-          return undefined;
-        }
-
-        /* ================= Practice ================= */
-        var TOOLS = [
-          ['bar', 'Bar chart', 'comparing categories'],
-          ['dual', 'Dual bar chart', 'comparing two sets side by side'],
-          ['compound', 'Compound bar chart', 'each part and the total'],
-          ['pie', 'Pie chart', 'the parts of one whole'],
-        ];
-        function mini(x, y, w, h, col) {
-          return (
-            '<rect x="' +
-            x +
-            '" y="' +
-            (62 - h) +
-            '" width="' +
-            w +
-            '" height="' +
-            h +
-            '" fill="' +
-            col +
-            '" stroke="#0f2542" stroke-width="1.5"/>'
-          );
-        }
-        var ICON = {
-          bar: mini(6, 0, 18, 30, BLUE) + mini(34, 0, 18, 50, BLUE) + mini(62, 0, 18, 20, BLUE),
-          dual:
-            mini(6, 0, 15, 30, BLUE) +
-            mini(21, 0, 15, 44, GOLD) +
-            mini(50, 0, 15, 50, BLUE) +
-            mini(65, 0, 15, 24, GOLD),
-          compound:
-            mini(12, 0, 22, 24, BLUE) +
-            '<rect x="12" y="16" width="22" height="22" fill="' +
-            GOLD +
-            '" stroke="#0f2542" stroke-width="1.5"/>' +
-            mini(52, 0, 22, 34, BLUE) +
-            '<rect x="52" y="12" width="22" height="16" fill="' +
-            GOLD +
-            '" stroke="#0f2542" stroke-width="1.5"/>',
-          pie:
-            '<path d="' +
-            wedge(43, 36, 28, 0, 130) +
-            '" fill="' +
-            GOLD +
-            '" stroke="#0f2542" stroke-width="1.5"/><path d="' +
-            wedge(43, 36, 28, 130, 230) +
-            '" fill="' +
-            BLUE +
-            '" stroke="#0f2542" stroke-width="1.5"/>',
-        };
-        var PETS = ['Cat', 'Dog', 'Bird', 'Fish'];
-        function smallAxes(x) {
-          return path('M' + x + ' 84 V220 h150', INK, 1.8);
-        }
-        var REASON = [
-          'because it looks nice',
-          'because it shows the parts of one whole',
-          'because it is my favourite',
-        ];
-        var CHALLENGE = [
-          {
-            goal: 'Four questions. Pick the chart that answers each one.',
-            hello: ['rehab', 'think', 'Start with the question. Which chart answers it?'],
-            draw: function (st) {
-              return TOOLS.map(function (t, i) {
-                var x = 20 + (i % 2) * 165;
-                var y = 30 + Math.floor(i / 2) * 128;
-                var used = P.tools.slice(0, st.q).some(function (q) {
-                  return q.ans === t[0];
-                });
-                return (
-                  '<rect x="' +
-                  x +
-                  '" y="' +
-                  y +
-                  '" width="155" height="112" rx="12" fill="' +
-                  (used ? '#e3f6ef' : '#f5f7fa') +
-                  '" stroke="#dce2ea"/><g transform="translate(' +
-                  (x + 34) +
-                  ' ' +
-                  (y + 14) +
-                  ')">' +
-                  ICON[t[0]] +
-                  '</g>' +
-                  text(x + 77, y + 100, t[1], { size: 14 })
-                );
-              }).join('');
-            },
-            hint: 'Compare names? Two sets? Parts and a total? Or a share of one whole?',
-          },
-          {
-            goal: 'Read one part of a compound bar.',
-            hello: [
-              'hussein',
-              'calm',
-              'Blue goes up to 6. The whole bar goes up to 13. How many are gold?',
-            ],
-            draw: function (st) {
-              var h = frame(['Juice sold', '', '', '']).replace(/>Votes</, '>Cups<');
-              var x = X(0) + 6;
-              return (
-                h +
-                bar(x, 52, 0, P.read.low, BLUE) +
-                bar(x, 52, P.read.low, P.read.top, GOLD) +
-                path(
-                  'M' + (x + 28) + ' ' + Y(P.read.low) + ' h60',
-                  '#1c6fb7',
-                  2,
-                  ' stroke-dasharray="5 5"',
-                ) +
-                path(
-                  'M' + (x + 28) + ' ' + Y(P.read.top) + ' h60',
-                  '#8a6a24',
-                  2,
-                  ' stroke-dasharray="5 5"',
-                ) +
-                text(x + 98, Y(P.read.low) + 6, P.read.low, {
-                  size: 20,
-                  anchor: 'start',
-                  fill: '#1c6fb7',
-                }) +
-                text(x + 98, Y(P.read.top) + 6, P.read.top, {
-                  size: 20,
-                  anchor: 'start',
-                  fill: '#8a6a24',
-                }) +
-                text(x + 150, Y(9.2), st.finished ? 'gold: ' + P.read.ans : 'gold: ?', {
-                  size: 22,
-                  anchor: 'start',
-                }) +
-                text(x + 150, Y(2.6), 'blue: ' + P.read.low, {
-                  size: 22,
-                  anchor: 'start',
-                  fill: '#1c6fb7',
-                })
-              );
-            },
-            pad: { before: 'Gold cups:', label: 'The gold part', ans: P.read.ans },
-            wrong: function (n) {
-              return n === P.read.top
-                ? 'The top is the total: blue and gold together. Take the blue part away.'
-                : n === P.read.low
-                  ? 'That is the blue part. How much more is there to the top?'
-                  : 'Start at 6 and count up to 13.';
-            },
-            right: P.read.top + ' − ' + P.read.low + ' = ' + P.read.ans,
-            hint: 'The gold part starts at 6, not at 0.',
-          },
-          {
-            goal: 'One of these charts makes no sense. Tap it.',
-            hello: [
-              'hussein',
-              'think',
-              'Our class counted its pets. One of these charts is wrong. Which one?',
-            ],
-            draw: function (st) {
-              var y = function (v) {
-                return 220 - v * 13;
-              };
-              var h = '';
-              var line = '';
-              [0, 1].forEach(function (k) {
-                var x0 = 20 + k * 170;
-                var one = smallAxes(x0);
-                P.pets.forEach(function (v, i) {
-                  var x = x0 + 22 + i * 36;
-                  if (k)
-                    one +=
-                      '<rect x="' +
-                      (x - 12) +
-                      '" y="' +
-                      y(v) +
-                      '" width="24" height="' +
-                      v * 13 +
-                      '" fill="' +
-                      BLUE +
-                      '" stroke="#0f2542" stroke-width="1.5"/>';
-                  else line += (i ? ' L' : 'M') + x + ' ' + y(v);
-                  one += text(x, 240, PETS[i], { size: 14 });
-                });
-                if (!k) {
-                  one += path(line, '#c23b3b', 3.5);
-                  P.pets.forEach(function (v, i) {
-                    one += dot(x0 + 22 + i * 36, y(v), 6, '#c23b3b');
-                  });
-                  if (st.finished)
-                    one += text(x0 + 84, 80, 'half a cat, half a dog?', {
-                      size: 13,
-                      fill: '#b23434',
-                    });
-                }
-                h +=
-                  '<g' +
-                  Kit.piece(
-                    'odd',
-                    k,
-                    k ? 'Chart B, bars with gaps' : 'Chart A, dots joined with a line',
-                  ) +
-                  '><rect class="ring" x="' +
-                  (x0 - 8) +
-                  '" y="40" width="166" height="214" rx="12" fill="' +
-                  (st.finished && k ? '#e3f6ef' : '#ffffff') +
-                  '" stroke="#dce2ea" stroke-width="2"/>' +
-                  one +
-                  text(x0 + 6, 62, k ? 'B' : 'A', { size: 20, fill: '#8a6a24' }) +
-                  '</g>';
-              });
-              return h;
-            },
-            hint: 'What is halfway between a cat and a dog?',
-          },
-          {
-            goal: 'Justify: give a real reason.',
-            hello: [
-              'omar',
-              'happy',
-              'I choose a pie chart to show how we spent the money. Finish my sentence!',
-            ],
-            draw: function (st) {
-              var parts = [180, 120, 60];
-              var names = ['Food', 'Games', 'Prizes'];
-              var from = 0;
-              var h = text(180, 28, 'How we spent the money', { size: 17 });
-              parts.forEach(function (d, i) {
-                var m = rim(180, 158, 66, from + d / 2);
-                h +=
-                  '<path d="' +
-                  wedge(180, 158, 108, from, d) +
-                  '" fill="' +
-                  SLICE[i] +
-                  '" stroke="#0f2542" stroke-width="1.8"/>' +
-                  text(m[0], m[1] + 5, names[i], { size: 17 });
-                from += d;
-              });
-              return (
-                h +
-                (st.finished
-                  ? '<circle cx="180" cy="158" r="112" fill="none" stroke="#0e7a5b" stroke-width="5"/>'
-                  : '')
-              );
-            },
-            hint: 'A reason says what the chart shows, not that you like it.',
-          },
-        ];
-        function odd(k) {
-          var st = S.cur;
-          if (S.pi !== 2 || st.finished) return;
-          if (k === '1')
-            return feedback(
-              'B is fine: one bar for each pet, with gaps. Look at the other one.',
-              'bad',
-            );
-          st.finished = true;
-          feedback('Yes, A. Pets are names, so there is nothing between a cat and a dog.', 'good');
-          return finishPractice();
-        }
-        function drawPractice() {
-          paint(CHALLENGE[S.pi].draw(S.cur));
-          $('eq').textContent = '';
-          $('hintline').textContent = '';
-          Kit.work(S.cur.lines, '');
-        }
-        function finishPractice() {
-          S.cur.finished = true;
-          markDone();
-          say(
-            ['rehab', 'hussein', 'hussein', 'omar'][S.pi],
-            'happy',
-            S.pi === 3
-              ? 'Now that is a real reason. Your turn to run the vote!'
-              : 'Correct! Next one?',
-          );
-          var act = $('act');
-          act.textContent = '';
-          act.appendChild(
-            S.pi < 3
-              ? button('Next challenge', 'primary wide', function () {
-                  S.pi += 1;
-                  load();
-                })
-              : button('Run your own vote', 'primary wide', function () {
-                  open('free');
-                }),
-          );
-          drawPractice();
-        }
-        function practiceAct() {
-          var st = S.cur;
-          var c = CHALLENGE[S.pi];
-          var act = $('act');
-          act.textContent = '';
-          if (st.finished) return finishPractice();
-          if (c.pad)
-            act.appendChild(
-              Story.pad({
-                before: c.pad.before,
-                after: '',
-                label: c.pad.label,
-                go: 'Check',
-                enter: function (n) {
-                  if (n !== c.pad.ans) return feedback(c.wrong(n), 'bad');
-                  st.lines = [{ row: c.right }];
-                  feedback('Yes: ' + c.right + '.', 'good');
-                  return finishPractice();
-                },
-              }),
-            );
-          else if (S.pi === 0) {
-            act.appendChild(Kit.make('p', {}, ['“' + P.tools[st.q].q + '”']));
-            act.appendChild(chips('The chart', TOOLS, tool));
-          } else if (S.pi === 3) {
-            act.appendChild(Kit.make('p', {}, ['“A pie chart, ...”']));
-            act.appendChild(
-              chips(
-                'The reason',
-                REASON.map(function (r, i) {
-                  return [i, r];
-                }),
-                function (i) {
-                  if (i !== P.reasons)
-                    return feedback(
-                      'That does not say what the chart shows. Try another reason.',
-                      'bad',
-                    );
-                  feedback('Yes. The money is one whole, and the slices are its parts.', 'good');
-                  return finishPractice();
-                },
-              ),
-            );
-          }
-          return undefined;
-        }
-        function tool(t) {
-          var st = S.cur;
-          var info = TOOLS.filter(function (x) {
-            return x[0] === t;
-          })[0];
-          if (t !== P.tools[st.q].ans)
-            return feedback('That chart is for ' + info[2] + '. Is that the question here?', 'bad');
-          st.lines.push({ row: info[1] + ': ' + info[2] });
-          st.q += 1;
-          feedback('Yes: ' + info[2] + '.', 'good');
-          if (st.q === P.tools.length) return finishPractice();
-          drawPractice();
-          return practiceAct();
-        }
-
-        /* ================= Your turn: vote, and look at it in four ways ================= */
-        var F = DATA.free;
-        function drawFree() {
-          var st = S.cur;
-          var tot = both(st.a, st.b);
-          var n = sum(tot);
-          var h = '';
-          if (st.view === 'pie') {
-            var from = 0;
-            h =
-              '<circle cx="180" cy="152" r="116" fill="#f5f7fa" stroke="#dce2ea" stroke-width="2"/>';
-            tot.forEach(function (v, i) {
-              if (!v) return;
-              var ang = (v / n) * 360;
-              var m = rim(180, 152, 74, from + ang / 2);
-              h +=
-                '<path d="' +
-                wedge(180, 152, 116, from, ang) +
-                '" fill="' +
-                SLICE[i] +
-                '" stroke="#0f2542" stroke-width="1.8"/>';
-              if (ang >= 28)
-                h += text(ang >= 360 ? 180 : m[0], ang >= 360 ? 152 : m[1] + 5, DATA.snacks[i], {
-                  size: 14,
-                });
-              from += ang;
-            });
-          } else {
-            h = frame(DATA.snacks) + (st.view === 'bar' ? '' : keyRow());
-            tot.forEach(function (v, i) {
-              var a = st.a[i];
-              var b = st.b[i];
-              h += column(
-                'vote',
-                i,
-                DATA.snacks[i] + ': ' + v + ' votes. Tap to vote.',
-                st.view === 'bar'
-                  ? bar(X(i), 46, 0, v, '#9bd0a0') + num(X(i), v, v)
-                  : st.view === 'dual'
-                    ? bar(X(i) - 15, 30, 0, a, BLUE) +
-                      bar(X(i) + 15, 30, 0, b, GOLD) +
-                      num(X(i) - 15, a, a) +
-                      num(X(i) + 15, b, b)
-                    : bar(X(i), 40, 0, a, BLUE) + bar(X(i), 40, a, v, GOLD) + num(X(i), v, v),
-              );
-            });
-          }
-          paint(h);
-          Kit.show(
-            $('eq'),
-            n +
-              ' votes, ' +
-              { bar: 'compared', dual: 'side by side', compound: 'parts and total', pie: 'shared' }[
-                st.view
-              ],
-          );
-          $('hintline').textContent =
-            st.view === 'pie'
-              ? 'The circle is always full: it shows shares, not how many votes.'
-              : 'Tap a snack to give it a vote from ' + (st.who === 'a' ? '8A.' : '8B.');
-        }
-        function vote(i, who) {
-          var list = S.cur[who];
-          if (list[i] >= F.each) return false;
-          list[i] += 1;
-          return true;
-        }
-        function freeAct() {
-          var st = S.cur;
-          var act = $('act');
-          act.textContent = '';
-          act.appendChild(
-            chips(
-              'Pick a chart',
-              TOOLS.map(function (t) {
-                return [t[0], t[1]];
-              }),
-              function (v) {
-                st.view = v;
-                drawFree();
+                max: 14,
+                step: 2,
+                key: ['8A', '8B'],
               },
-            ),
-          );
-          act.appendChild(
-            chips(
-              'Who is voting?',
-              [
-                ['a', '8A votes'],
-                ['b', '8B votes'],
-              ],
-              function (v) {
-                st.who = v;
-                drawFree();
+            ],
+            [
+              'Compound bars',
+              'bars',
+              {
+                title: 'Votes for a club',
+                y: 'Votes',
+                names: ['Chess', 'Drama', 'Robots'],
+                v: [
+                  [6, 10, 4],
+                  [9, 3, 13],
+                ],
+                stack: true,
+                max: 20,
+                step: 5,
+                key: ['8A', '8B'],
               },
-            ),
-          );
-          act.appendChild(
-            button('A crowd votes!', 'wide', function () {
-              var left = F.crowd;
-              for (var k = 0; k < 200 && left; k += 1)
-                if (vote(Math.floor(Math.random() * 4), Math.random() < 0.5 ? 'a' : 'b')) left -= 1;
-              say('omar', 'wow', left ? 'The box is full!' : 'Look how the chart changes!');
-              drawFree();
-            }),
-          );
-        }
-
-        /* ================= Steps ================= */
-        var GOALS = {
-          bars: 'Pull every bar up to its votes, then tap the winner.',
-          split: 'Split every bar into 8A and 8B, then answer the question.',
-          stack: 'Put the gold bar on top of the blue bar, then read the total.',
-          share: 'Cut a slice for every snack. One vote is 10°.',
-          free: 'Give votes, then look at them in all four charts.',
-        };
-        var HELLO = {
-          bars: [
-            'hussein',
-            'think',
-            'What should our stall buy? I can only see a list of numbers.',
+            ],
+            [
+              'Pie of 8A',
+              'pies',
+              {
+                pies: [
+                  {
+                    name: 'Votes of class 8A',
+                    parts: [
+                      ['Chess', 108],
+                      ['Drama', 180],
+                      ['Robots', 72],
+                    ],
+                  },
+                ],
+              },
+            ],
           ],
-          split: ['rehab', 'think', 'The bars show the totals. But who wants the ice cream?'],
-          stack: ['omar', 'calm', 'I want the parts AND the total. Can one bar show both?'],
-          share: ['omar', 'happy', 'Now my favourite: a pie! How big is each part of the whole?'],
-          free: ['rehab', 'happy', 'You run the vote now. Tap a snack to vote for it!'],
-        };
-        var FRESH = {
-          bars: function () {
-            return { v: [0, 0, 0, 0], right: false, finished: false };
-          },
-          split: function () {
-            return { cut: [false, false, false, false], finished: false };
-          },
-          stack: function () {
-            return { up: [false, false, false, false], finished: false };
-          },
-          share: function () {
-            return { i: 0, ang: 0, finished: false };
-          },
-          practice: function () {
-            return { q: 0, lines: [], finished: false };
-          },
-          free: function () {
-            return { a: [1, 1, 1, 1], b: [1, 1, 1, 1], view: 'bar', who: 'a' };
-          },
-        };
-        function drawPick() {
-          var box = $('pick');
-          box.textContent = '';
-          CHALLENGE.forEach(function (c, i) {
-            var b = button(
-              String(i + 1),
-              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
-              function () {
-                S.pi = i;
-                load();
+          asks: [
+            {
+              q: 'Which class gave Robots more votes?',
+              a: 0,
+              ok: 'In a dual bar chart the two bars stand side by side, so you compare them at once.',
+              why: [
+                '',
+                'Here 8B does not start at 0, so it is hard to compare the two parts.',
+                'This pie shows only one class.',
+              ],
+            },
+            {
+              q: 'Which club has the most votes in total?',
+              a: 1,
+              ok: 'In a compound bar chart the whole bar is the total: Robots, with 17.',
+              why: ['You must add two bars in your head.', '', 'This pie shows only one class.'],
+            },
+            {
+              q: 'Did half of 8A choose Drama?',
+              a: 2,
+              ok: 'A pie chart shows the share of the whole: Drama is half of the circle.',
+              why: [
+                'You see the 10 votes, but not that they are half.',
+                'You see the totals, not the share of 8A.',
+                '',
+              ],
+            },
+          ],
+          end: 'You can choose a chart and say why.',
+          how: [
+            'For every question',
+            'What is the question: compare, total or share?',
+            'Compare: dual bars. Total: compound bars. Share: pie.',
+            'Give a real reason.',
+          ],
+          words: [
+            ['Bar chart', 'Compare things that are names, with gaps'],
+            ['Dual bar chart', 'Two bars side by side: compare two groups'],
+            ['Compound bar chart', 'Parts on top of each other: see the total'],
+            ['Pie chart', 'The parts of one whole: see the share'],
+            ['Justify', 'Say why this chart answers the question'],
+          ],
+          read: [
+            {
+              q: 'How many rings did shop B sell?',
+              pic: [
+                'bars',
+                {
+                  title: 'Sold in two shops',
+                  y: 'Items',
+                  names: ['Rings', 'Bracelets', 'Watches'],
+                  v: [
+                    [8, 14, 5],
+                    [12, 3, 9],
+                  ],
+                  stack: true,
+                  max: 20,
+                  step: 4,
+                  key: ['Shop A', 'Shop B'],
+                },
+              ],
+              parts: [12, ' rings'],
+              why: [
+                [[20], '20 is the total of both shops. Shop B is only the upper part.'],
+                [[8], 'That is shop A, the lower part.'],
+              ],
+              hint: 'The upper part goes from 8 to 20.',
+              ok: '20 − 8 = 12.',
+            },
+            {
+              q: 'How many bracelets were sold altogether?',
+              pic: [
+                'bars',
+                {
+                  title: 'Sold in two shops',
+                  y: 'Items',
+                  names: ['Rings', 'Bracelets', 'Watches'],
+                  v: [
+                    [8, 14, 5],
+                    [12, 3, 9],
+                  ],
+                  stack: true,
+                  max: 20,
+                  step: 4,
+                  key: ['Shop A', 'Shop B'],
+                },
+              ],
+              parts: [17, ' bracelets'],
+              why: [
+                [[14], 'That is shop A only.'],
+                [[3], 'That is shop B only.'],
+                [[31], 'The top is already the total. Do not add 14 again.'],
+              ],
+              hint: 'Read the top of the whole bar: a little above 16.',
+              ok: 'The top of the bar is the total: 14 + 3 = 17.',
+            },
+            {
+              q: 'The same data, side by side. How many more bracelets did shop A sell than shop B?',
+              pic: [
+                'bars',
+                {
+                  title: 'Sold in two shops',
+                  y: 'Items',
+                  names: ['Rings', 'Bracelets', 'Watches'],
+                  v: [
+                    [8, 14, 5],
+                    [12, 3, 9],
+                  ],
+                  max: 16,
+                  step: 2,
+                  key: ['Shop A', 'Shop B'],
+                },
+              ],
+              parts: [11, ' more'],
+              why: [
+                [[17], 'You added. “How many more” means subtract.'],
+                [[14], 'That is shop A. Take away shop B.'],
+              ],
+              hint: 'One bar is 14 high. The other is 3 high.',
+              ok: '14 − 3 = 11. Here it is easy to compare the two shops.',
+            },
+          ],
+          practice: [
+            {
+              q: 'You want to compare how many adults and how many children came on Friday and on Saturday. Which chart?',
+              options: ['Pie chart', 'Dual bar chart', 'Time series graph'],
+              a: 1,
+              why: [
+                'A pie shows one whole. You have two days to compare.',
+                '',
+                'Two days are not a change over a long time.',
+              ],
+              hint: 'Two groups, side by side.',
+              ok: 'The bars for adults and children stand next to each other for each day.',
+            },
+            {
+              q: 'You want to see which day had the most people in total, and also the parts. Which chart?',
+              options: ['Compound bar chart', 'Pie chart', 'Scatter graph'],
+              a: 0,
+              why: [
+                '',
+                'A pie shows shares, not totals.',
+                'A scatter graph needs two measurements for each person.',
+              ],
+              hint: 'In which chart is the total one whole bar?',
+              ok: 'The whole bar is the total, and you see the parts in it.',
+            },
+            {
+              q: 'A shop sold five makes of motorbike. You want to show the share of each make. Which chart?',
+              options: ['Pie chart', 'Stem-and-leaf diagram', 'Dual bar chart'],
+              a: 0,
+              why: ['', 'It is for lists of numbers.', 'There is only one shop.'],
+              hint: 'Share means a part of the whole.',
+              ok: 'All the motorbikes are the whole, and each make is a part.',
+            },
+            {
+              q: 'Which reason is a good one for a dual bar chart?',
+              options: [
+                'It looks good',
+                'You can compare the two classes for each club',
+                'It has two colours',
+              ],
+              a: 1,
+              why: [
+                'Say what the chart shows.',
+                '',
+                'Many charts have two colours. What do you see in it?',
+              ],
+              hint: 'Which one says what you can see?',
+              ok: 'A good reason says which question the chart answers.',
+            },
+            {
+              q: 'A student joins the votes for Chess, Drama and Robots with a line. What is wrong?',
+              options: [
+                'A line needs more points',
+                'There is nothing between Chess and Drama',
+                'Nothing is wrong',
+              ],
+              a: 1,
+              why: ['More points do not help.', '', 'What would the middle of the line mean?'],
+              hint: 'What is halfway between Chess and Drama?',
+              ok: 'Clubs are names, not times. A line means nothing here.',
+            },
+            {
+              q: 'In which chart is it hard to compare Shop B for rings and for watches?',
+              pic: [
+                'bars',
+                {
+                  title: 'Sold in two shops',
+                  y: 'Items',
+                  names: ['Rings', 'Bracelets', 'Watches'],
+                  v: [
+                    [8, 14, 5],
+                    [12, 3, 9],
+                  ],
+                  stack: true,
+                  max: 20,
+                  step: 4,
+                  key: ['Shop A', 'Shop B'],
+                },
+              ],
+              options: ['In this compound bar chart', 'In a dual bar chart', 'In both'],
+              a: 0,
+              why: ['', 'There every bar starts at 0.', 'In one of them every bar starts at 0.'],
+              hint: 'Where do the upper parts start?',
+              ok: 'The upper parts start at different heights: at 8 and at 5.',
+            },
+            {
+              q: 'Here 12 students chose Tennis. How many chose Football?',
+              pic: [
+                'pies',
+                {
+                  pies: [
+                    {
+                      name: 'Favourite sport',
+                      parts: [
+                        ['Tennis', 90],
+                        ['Football', 180],
+                        ['Hockey', 90],
+                      ],
+                    },
+                  ],
+                },
+              ],
+              parts: [24, ' students'],
+              why: [
+                [[180], 'That is the angle.'],
+                [[12], 'That is Tennis. The sector of Football is bigger.'],
+                [[48], 'That is the whole class.'],
+              ],
+              hint: 'How many times as big is the sector?',
+              ok: 'The sector is twice as big: 2 × 12 = 24.',
+            },
+            {
+              q: 'For which data is a pie chart a bad idea?',
+              options: [
+                'How 30 students come to school',
+                'The temperature on five days',
+                'How a family spends its money',
+              ],
+              a: 1,
+              why: [
+                'All the students are the whole, so a pie works.',
+                '',
+                'All the money is the whole, so a pie works.',
+              ],
+              hint: 'Do the parts add up to a whole?',
+              ok: 'Five temperatures do not add up to one whole. Use a time series graph.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Charts.pictures,
+            steps: [
+              Charts.chooseStep(
+                {
+                  id: 'choose',
+                  tab: 'Choose',
+                  how: [
+                    'How to choose',
+                    'Read the question.',
+                    'Look at each chart: do you see the answer at once?',
+                    'The same data can need another chart for another question.',
+                  ],
+                },
+                { charts: DATA.charts, asks: DATA.asks },
+              ),
+              {
+                id: 'read',
+                tab: 'Read',
+                how: [
+                  'Read a compound bar',
+                  'The lower part starts at 0.',
+                  'The upper part starts where the lower one ends.',
+                  'The top is the total.',
+                ],
+                rounds: DATA.read,
               },
-              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
-            );
-            b.setAttribute('aria-pressed', String(i === S.pi));
-            box.appendChild(b);
-          });
-          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
-        }
-        function load() {
-          Story.stop();
-          if (!S.kept[key()]) S.kept[key()] = FRESH[S.tab]();
-          S.cur = S.kept[key()];
-          $('act').textContent = '';
-          feedback('', '');
-          Kit.work([], '');
-          var hello = S.tab === 'practice' ? CHALLENGE[S.pi].hello : HELLO[S.tab];
-          say(hello[0], hello[1], hello[2]);
-          $('goal').textContent = S.tab === 'practice' ? CHALLENGE[S.pi].goal : GOALS[S.tab];
-          showReward();
-          drawPick();
-          if (S.tab === 'bars') {
-            drawBars();
-            if (S.cur.finished) nextStep('split');
-          } else if (S.tab === 'split') {
-            drawSplit();
-            splitAct();
-          } else if (S.tab === 'stack') {
-            drawStack();
-            stackAct();
-          } else if (S.tab === 'share') {
-            drawShare();
-            shareAct();
-          } else if (S.tab === 'practice') {
-            drawPractice();
-            practiceAct();
-          } else {
-            drawFree();
-            freeAct();
-          }
-        }
-        $('hint').addEventListener('click', function () {
-          say(
-            'omar',
-            'think',
-            S.tab === 'practice'
-              ? CHALLENGE[S.pi].hint
-              : {
-                  bars: S.cur.right
-                    ? 'Do not read the numbers. Just look for the tallest bar.'
-                    : 'Popcorn got 8 votes. So its bar goes up to 8.',
-                  split: 'Tap a bar. It opens into two: blue is 8A, gold is 8B.',
-                  stack: 'The gold bar starts where the blue bar ends.',
-                  share: 'Popcorn has 8 votes. 8 × 10° = 80°.',
-                  free: 'Give one snack a lot of votes, then look at the pie chart.',
-                }[S.tab],
-          );
-        });
-        $('again').addEventListener('click', function () {
-          S.kept[key()] = null;
-          load();
-        });
-
-        /* ---- Hands ---- */
-        function votesAt(p) {
-          return ((G.y - p.y) / G.h) * DATA.max;
-        }
-        Kit.pieces(svg, 'bar', {
-          tap: function (id) {
-            var i = Number(id);
-            if (S.cur.right) tallest(i);
-            else setBar(i, S.cur.v[i] >= DATA.max ? 0 : S.cur.v[i] + 1, true);
-          },
-          move: function (p, id) {
-            setBar(Number(id), votesAt(p), false);
-          },
-          drop: function (p, id) {
-            setBar(Number(id), votesAt(p), true);
-          },
-          cancel: function () {
-            drawBars();
-          },
-        });
-        Kit.pieces(svg, 'cut', {
-          tap: function (id) {
-            cut(Number(id));
-          },
-          drop: function () {},
-        });
-        Kit.pieces(svg, 'stack', {
-          tap: function (id) {
-            stack(Number(id));
-          },
-          move: function (p, id) {
-            drawStack([p.x, p.y], id);
-          },
-          drop: function (p, id) {
-            if (Math.abs(p.x - X(Number(id))) < COL / 2) stack(Number(id));
-            else {
-              feedback('Put it on the blue bar of the same snack.', '');
-              drawStack();
-            }
-          },
-          cancel: function () {
-            drawStack();
-          },
-        });
-        Kit.pieces(svg, 'knife', {
-          tap: function () {
-            S.cur.ang += DATA.degrees;
-            if (S.cur.ang > 360 - sum(TOTALS.slice(0, S.cur.i)) * DATA.degrees) S.cur.ang = 0;
-            drawShare();
-          },
-          move: function (p) {
-            turnTo(p);
-          },
-          drop: function (p) {
-            turnTo(p);
-          },
-          cancel: function () {
-            drawShare();
-          },
-        });
-        Kit.pieces(svg, 'odd', {
-          tap: function (id) {
-            odd(id);
-          },
-          drop: function () {},
-        });
-        Kit.pieces(svg, 'vote', {
-          tap: function (id) {
-            if (!vote(Number(id), S.cur.who))
-              feedback('That is the most votes one class can give.', '');
-            else feedback('', '');
-            drawFree();
-          },
-          drop: function () {},
-        });
-
-        var open = Kit.tabs(function (tab) {
-          S.tab = tab;
-          load();
-        });
-        Story.askReset($('reset'), function () {
-          S.done = {};
-          S.kept = {};
-          S.pi = 0;
-          open('bars');
-        });
-        open('bars');
+            ],
+          }),
+        );
       })();
     </script>
   </body>
