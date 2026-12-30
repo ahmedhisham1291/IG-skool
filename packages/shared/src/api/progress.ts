@@ -19,6 +19,7 @@ export const PROGRESS_RPC = {
   kidUnitTests: 'kid_unit_test_progress',
   kidPlacements: 'kid_lesson_placements',
   kidOutline: 'kid_outline',
+  kidMistakes: 'kid_mistakes',
 } as const;
 
 /** Most rows one kid_attempt_history call returns; the function refuses more. */

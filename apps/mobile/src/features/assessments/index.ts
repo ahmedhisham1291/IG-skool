@@ -4,6 +4,13 @@
 export { assessmentRoutes } from './model/routes';
 // Whether a quiz or exam draws new questions on each try: the lesson's quiz panel says so there.
 export { useFreshQuestions } from './hooks/useFreshQuestions';
+// Practice of earlier mistakes asks its questions with the quiz's own parts (docs/adr/0160).
+export { QuizView, type QuizViewProps } from './screens/QuizScreen';
+export { useQuestionRound } from './hooks/useQuestionRound';
+export { QuestionImagesProvider } from './hooks/useQuestionImages';
+export { PlayerError, PlayerLoading } from './components/PlayerStates';
+export { PlayerHeader } from './components/PlayerHeader';
+export * as assessmentSamples from './screens/samples';
 export { ExamRoute, QuizRoute, ResultsRoute, ReviewRoute } from './screens/routes';
 export { assessmentsGallery } from './screens/gallery';
 // The kid's layout mounts it: exam submissions queued on the phone are sent when the app opens.

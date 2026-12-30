@@ -487,3 +487,7 @@ Asked by the owner on 30 December 2026: lesson labs should look and teach like t
 ## W438 Plain labs, chapter by chapter
 
 Asked by the owner on 30 December 2026: remake the lab of every lesson but the recaps, from Learner 8 chapter 1 to Learner 9 chapter 15, and make the missing ones. One pull request a chapter. Done when: every lesson has a plain lab that covers its workbook exercise.
+
+## W440 Practise my mistakes
+
+Asked by the owner on 30 December 2026: a short round of the questions a kid got wrong (docs/adr/0160). Done when: a kid can put a missed quiz question right without taking the quiz again, no grade changes, no key of another question can be read, and CI is green.

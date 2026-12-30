@@ -480,6 +480,26 @@ export const strings = {
   dates: {
     months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   },
+  /** Questions a kid got wrong in a quiz, asked again (docs/adr/0160). */
+  practice: {
+    title: 'Practise my mistakes',
+    waiting: (n: number) => (n === 1 ? '1 question to try again' : `${n} questions to try again`),
+    from: (lesson: string) => `From ${lesson}`,
+    finish: 'Finish',
+    done: {
+      title: (right: number, total: number) => `${right} of ${total} put right`,
+      allRight: 'Those questions are off your list. Your quiz grades stay as they are.',
+      someLeft: 'The ones you missed stay on your list for another try.',
+      arc: 'Put right',
+      another: 'Another round',
+      back: 'Back to Learn',
+    },
+    empty: {
+      title: 'Nothing to put right',
+      body: 'Questions you miss in a quiz wait here until you get them right.',
+    },
+    gone: 'This question is not on your list any more. Go back and start a new round.',
+  },
   learn: {
     continue: {
       resume: 'Continue lesson',
