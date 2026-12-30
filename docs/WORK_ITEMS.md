@@ -515,6 +515,10 @@ Asked by the owner on 30 December 2026: ask for a store rating after a good exam
 
 Asked by the owner on 30 December 2026: highlight the round of missed questions in its own colour, link each question to its lesson, and correct every word in the app (docs/adr/0168). Done when: the card is on the kid's home in both themes, a question opens its lesson and the round waits, the texts of the apps, emails, legal pages and lessons were checked, and CI is green.
 
+## W471 System beside Light and Dark
+
+Asked by the owner on 31 December 2026: the app may follow the phone's own look (docs/adr/0169). Done when: System is in the settings of every role, a change of the phone never interrupts an exam, a video or a form, and CI is green. It needs a new build.
+
 ## W437 A plain lab for the area of a parallelogram
 
 Asked by the owner on 30 December 2026: lesson labs should look and teach like the recap labs (docs/adr/0156). Done when: the lab of L8-15.2a is replaced, its number test and its touch test pass, CI is green and the update is out.

@@ -81,7 +81,8 @@ export function buildConfig(vars: BuildVars): ExpoConfig {
     // every release").
     version: '1.1.0',
     orientation: 'portrait',
-    userInterfaceStyle: 'light',
+    // The app reads the phone's look for "System" (docs/adr/0169); its own colours do the rest.
+    userInterfaceStyle: 'automatic',
     icon: './assets/images/icon.png',
     backgroundColor: PAPER,
     ios: {

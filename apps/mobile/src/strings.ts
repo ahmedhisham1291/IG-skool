@@ -483,9 +483,10 @@ export const strings = {
   /** The light and the dark theme (docs/adr/0166). */
   appearance: {
     title: 'Appearance',
+    system: 'System',
     light: 'Light',
     dark: 'Dark',
-    hint: 'The app restarts to change its look.',
+    hint: 'System follows your phone. The app restarts to change its look.',
     later: 'The new look shows the next time you open the app.',
     failed: 'We could not keep this choice on your phone. Try again.',
   },

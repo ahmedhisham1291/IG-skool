@@ -13,6 +13,7 @@ import { ObserveInteractiveMarker, ObserveRoot, startObserve } from '@/lib/obser
 import { queryClient } from '@/lib/queryClient';
 import { useScreenProtection } from '@/lib/screenProtection';
 import '@/slots';
+import { useFollowPhone } from '@/features/appearance';
 import { strings } from '@/strings';
 import { CircleAlert } from '@/ui/icons';
 import { EmptyState, Screen, ToastHost, colors, fontAssets, isDark } from '@/ui';
@@ -34,6 +35,7 @@ const navigation = {
 };
 
 function RootLayout() {
+  useFollowPhone();
   useScreenProtection();
   useDeviceIntegrityWarning();
   const [fontsLoaded, fontError] = useFonts(fontAssets);

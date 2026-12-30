@@ -3,7 +3,7 @@
 // starts the app again (docs/adr/0166), so a style sheet may read `colors` when it is made.
 
 import type { TextStyle } from 'react-native';
-import { readAppearance } from '@/lib/appearance';
+import { readAppearance, themeOf } from '@/lib/appearance';
 
 export const palette = {
   ink: '#0F2542',
@@ -143,8 +143,9 @@ export const darkColors: Record<ColorToken, string> = {
   skeleton: '#1E2F49',
 };
 
-/** Whether the app started in the dark theme. */
-export const isDark = readAppearance() === 'dark';
+/** The theme the app started in. */
+export const currentTheme = themeOf(readAppearance());
+export const isDark = currentTheme === 'dark';
 
 /** Read these in components. */
 export const colors: Record<ColorToken, string> = isDark ? darkColors : lightColors;
