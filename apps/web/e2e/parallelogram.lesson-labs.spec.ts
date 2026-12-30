@@ -1,5 +1,5 @@
 // The lesson lab Area of a parallelogram (L8-15.2a), played by touch: slide a triangle, lean the
-// shape, match the units, find a missing base, and the six questions with their usual mistakes.
+// shape, match the units, find a missing base, and the eight questions with their usual mistakes.
 import { expect, test, type Page } from '@playwright/test';
 
 import { touchDragTo } from './lab-helpers';
@@ -59,7 +59,7 @@ test('units and a missing base', async ({ page }) => {
   await lab.fits();
 });
 
-test('the six questions, wrong then right, and Reset asks first', async ({ page }) => {
+test('the eight questions, wrong then right, and Reset asks first', async ({ page }) => {
   const lab = await openPlainLab(page, SLUG);
   await lab.step('practice');
   const questions = [
@@ -69,6 +69,8 @@ test('the six questions, wrong then right, and Reset asks first', async ({ page 
     [135, 'same mistake', 13.5],
     [252, 'You multiplied', 7],
     [0.9, 'divided by 20', 9],
+    [10, 'its unit is not m', 0.1],
+    [1500, 'its unit is not km', 2400],
   ] as const;
   for (const [i, [wrong, why, right]] of questions.entries()) {
     await lab.tap('Hint');
@@ -77,13 +79,13 @@ test('the six questions, wrong then right, and Reset asks first', async ({ page 
     await lab.answer(right, 'Correct');
     if (i < questions.length - 1) await lab.tap('Next question');
   }
-  await expect(lab.feedback).toContainText('All 6 done');
-  await lab.ends(6);
+  await expect(lab.feedback).toContainText('All 8 done');
+  await lab.ends(8);
   await lab.step('slide');
   await lab.step('practice');
-  await expect(lab.feedback).toContainText('All 6 done');
+  await expect(lab.feedback).toContainText('All 8 done');
   await lab.tap('Reset');
-  await expect(lab.feedback).toContainText('All 6 done');
+  await expect(lab.feedback).toContainText('All 8 done');
   await lab.tap('Clear all?');
   await expect(page.locator('#eq')).toHaveText('Area = ?');
 });

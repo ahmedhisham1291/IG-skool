@@ -1,57 +1,72 @@
-// The lab "Wrap the present" (surface area of a triangular prism).
-//   node --test content/year-8/15-distance-area-and-volume/15-4-0a-surface-area-of-a-triangular-prism/lab.test.mjs
-// Fails when the lab breaks a lab rule or when any answer the lab accepts is wrong.
+// The lab "Surface area of a triangular prism": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import { checkLab, sum, value } from '../../../../tooling/labs/plain-check.mjs';
 
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
+const round = (v) => Math.round(v * 1e6) / 1e6;
+/** The area inside a line of corners, measured without a formula for the shape. */
+const measured = (p) =>
+  Math.abs(
+    p.reduce((t, [x, y], i) => t + x * p[(i + 1) % p.length][1] - p[(i + 1) % p.length][0] * y, 0),
+  ) / 2;
+/** The front of a prism: a triangle, or a house with walls r. */
+const end = ({ b, h, a = b / 2, r = 0 }) =>
+  round(
+    measured(
+      r
+        ? [
+            [0, 0],
+            [b, 0],
+            [b, r],
+            [a, r + h],
+            [0, r],
+          ]
+        : [
+            [0, 0],
+            [b, 0],
+            [a, h],
+          ],
+    ),
+  );
+/** Two ends, and one rectangle for each side of the triangle. */
+const surface = (p) => {
+  const a = p.a ?? p.b / 2;
+  return round(2 * end(p) + (p.b + Math.hypot(a, p.h) + Math.hypot(p.b - a, p.h)) * p.l);
+};
+/** The sloping side is drawn as long as it says (to 2%). */
+const slopes = (p) =>
+  assert.ok(Math.abs(Math.hypot(p.a ?? p.b / 2, p.h) - p.s) < 0.02 * p.s, `slope ${p.s}`);
 
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-});
+const hand = {
+  'work 1': [2, 3],
+  'work 2': (q) => [2 * end(q.pic[1]), surface(q.pic[1]) - 2 * end(q.pic[1])],
+  'practice 1': (q) => [surface(q.pic[1])],
+  'practice 2': (q) => [surface(q.pic[1])],
+  'practice 5': (q) => [surface(q.pic[1]) - q.pic[1].b * q.pic[1].l],
+  'practice 6': (q) => [surface(q.pic[1])],
+  'practice 7': [2 * (2 * 4 + 2 * 6 + 4 * 6)],
+  // The choices in words, read and decided one by one.
+  'practice 3': 'The volume',
+  'practice 4': 'Yes, both have 216 cm²',
+  'practice 8': 'About 10 000 cm²',
+};
 
-test('the lab reports progress over its seven tasks', () => {
-  assert.match(html, /var TOTAL = STEPS\.length \+ 4;/);
-  assert.match(html, /Kit\.progress\(Object\.keys\(S\.done\)\.length, TOTAL\)/);
-});
-
-/** The surface area of a prism, l long, whose end has sides p, q, r and is half of b by h. */
-const surface = (p, q, r, b, h, l) => 2 * 0.5 * b * h + (p + q + r) * l;
-
-test('step 2: 108, 90, 48, together 384', () => {
-  const { b, h, s, l, A, B, D, total } = data.box;
-  assert.equal(Math.hypot(b / 2, h), s);
-  assert.deepEqual([b * l, s * l, 0.5 * b * h], [A, B, D]);
-  assert.equal(surface(b, s, s, b, h, l), total);
-});
-
-test('step 3: a right-angled end, 540', () => {
-  const { a, b, c, l, A, B, C, D, total } = data.right;
-  assert.equal(Math.hypot(a, b), c);
-  assert.deepEqual([b * l, a * l, c * l, 0.5 * a * b], [A, B, C, D]);
-  assert.equal(surface(a, b, c, a, b, l), total);
-});
-
-test('practice: 280 and not 196, the cube needs more, 228', () => {
-  const { missing, cube, iso } = data.practice;
-  const m = surface(missing.a, missing.b, missing.c, missing.a, missing.b, missing.l);
-  assert.equal(m, missing.total);
-  assert.equal(m - 0.5 * missing.a * missing.b, missing.wrong);
-  assert.equal(6 * cube.edge ** 2, cube.cube);
-  assert.equal(surface(cube.a, cube.b, cube.c, cube.a, cube.b, cube.l), cube.prism);
-  assert.ok(cube.cube > cube.prism);
-  assert.equal(Math.hypot(iso.b / 2, iso.h), iso.s);
-  assert.equal(surface(iso.b, iso.s, iso.s, iso.b, iso.h, iso.l), iso.total);
-});
-
-test('the party: right-angled ends with whole areas', () => {
-  for (const [a, b, c] of data.party.sides) {
-    assert.equal(Math.hypot(a, b), c);
-    assert.ok(Number.isInteger(0.5 * a * b));
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  assert.equal(6 * 6 ** 2, 216);
+  assert.equal(surface({ b: 8, h: 6, a: 0, l: 7 }), 216);
+  assert.equal(Math.round(surface({ b: 98, h: 79, a: 0, l: 8 }) / 1000), 10);
+  for (const q of [data.work[1], data.practice[0], data.practice[4]]) slopes(q.pic[1]);
+  for (const t of data.parts) {
+    const n = t.net;
+    const a = n.a ?? n.b / 2;
+    assert.deepEqual([Math.hypot(a, n.h), Math.hypot(n.b - a, n.h)], [n.s1, n.s2], 'the net folds');
+    assert.equal(sum(t.parts.map((p) => p[3])), surface(n));
+    assert.ok(t.ok.includes(`${surface(n)} cm²`));
+    assert.deepEqual(
+      t.parts.map((p) => value(p[2].split(' = ')[0].replace('½', '0.5'))),
+      t.parts.map((p) => p[3]),
+    );
   }
 });

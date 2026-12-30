@@ -24,7 +24,7 @@ const DIRS = ['content'];
 const NOTE =
   '<!-- Built by tooling/labs/kit.mjs from lab.src.html and the lab kit: edit those. -->';
 
-const EXTRAS = ['charts'];
+const EXTRAS = ['charts', 'shapes'];
 const PLAIN = '<!-- lab-kit: plain -->';
 const WITH = /<!-- lab-kit: with ([a-z]+) -->/;
 const STORY = /<!-- lab-kit: story((?: [a-z]+)+) -->/;

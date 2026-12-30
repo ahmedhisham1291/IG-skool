@@ -1,55 +1,62 @@
-// The lab "The juice stand" (compound prisms, the same volume, whole cubes).
-//   node --test content/year-8/15-distance-area-and-volume/15-3-0c-compound-prisms-and-equal-volumes/lab.test.mjs
-// Fails when the lab breaks a lab rule or when any answer the lab accepts is wrong.
+// The lab "Compound prisms and equal volumes": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import { checkLab, sum, value } from '../../../../tooling/labs/plain-check.mjs';
 
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
+const round = (v) => Math.round(v * 1e6) / 1e6;
+/** The area inside a line of corners, measured without a formula for the shape. */
+const measured = (p) =>
+  Math.abs(
+    p.reduce((t, [x, y], i) => t + x * p[(i + 1) % p.length][1] - p[(i + 1) % p.length][0] * y, 0),
+  ) / 2;
+/** The front of a prism: a triangle, or a house with walls r. */
+const end = ({ b, h, a = b / 2, r = 0 }) =>
+  round(
+    measured(
+      r
+        ? [
+            [0, 0],
+            [b, 0],
+            [b, r],
+            [a, r + h],
+            [0, r],
+          ]
+        : [
+            [0, 0],
+            [b, 0],
+            [a, h],
+          ],
+    ),
+  );
+const volume = (p) => round(end(p) * p.l);
 
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-});
+const hand = {
+  'work 1': (q) => [end(q.pic[1]), volume(q.pic[1])],
+  'work 2': [7 * 6 * 6 - 210],
+  'same 1': [(30 * 8) / 12],
+  'same 2': [Math.floor(240 / 4 ** 3)],
+  'practice 1': (q) => [volume(q.pic[1])],
+  'practice 2': (q) => [volume(q.pic[1])],
+  'practice 3': [(2 * (480 / 8 - 8 * 5)) / 8],
+  'practice 4': [(2 * ((6 * 10 * 8) / 2 / 12)) / 8],
+  'practice 6': [Math.floor(180 / 3 ** 3)],
+  'practice 7': [2 * ((4 * 3 * 5) / 2)],
+  // The choices in words, read and decided one by one.
+  'practice 5': 'Not always: the end can be smaller',
+  'practice 8': 'They used a box, and counted the empty corners',
+};
 
-test('the lab reports progress over its seven tasks', () => {
-  assert.match(html, /var TOTAL = STEPS\.length \+ 4;/);
-  assert.match(html, /Kit\.progress\(Object\.keys\(S\.done\)\.length, TOTAL\)/);
-});
-
-const volume = (w, h, t, l) => (w * h + 0.5 * w * t) * l;
-const wedge = (b, h, l) => 0.5 * b * h * l;
-
-test('the three steps: 300, 60 and the same 60', () => {
-  const { cut, front, same } = data;
-  assert.equal(cut.w * cut.h * cut.l, cut.body);
-  assert.equal(wedge(cut.w, cut.t, cut.l), cut.roof);
-  assert.equal(volume(cut.w, cut.h, cut.t, cut.l), cut.total);
-  assert.equal((front.a * front.h + 0.5 * front.b * front.h) * front.l, front.total);
-  assert.equal(wedge(same.b, same.h, same.l), same.v);
-  assert.equal(wedge(same.b, same.h2, same.l2), same.v);
-});
-
-test('practice: 200 and not the box, A, 3 whole cubes, 88 and not 128', () => {
-  const { roof, pick, cubes, slip } = data.practice;
-  assert.equal(volume(roof.w, roof.h, roof.t, roof.l), roof.total);
-  assert.ok(roof.box > roof.total);
-  assert.equal(wedge(...pick.yes.slice(0, 3)), wedge(...pick.first.slice(0, 3)));
-  assert.notEqual(wedge(...pick.no.slice(0, 3)), wedge(...pick.first.slice(0, 3)));
-  assert.ok(cubes.n * cubes.e ** 3 <= cubes.v && (cubes.n + 1) * cubes.e ** 3 > cubes.v);
-  assert.equal(volume(slip.w, slip.h, slip.t, slip.l), slip.total);
-  assert.equal((slip.w * slip.h + slip.w * slip.t) * slip.l, slip.wrong);
-});
-
-test('the stand: every carton has a whole volume of at most four digits', () => {
-  const { w, least, most } = data.stand;
-  for (const a of w)
-    for (let h = least; h <= most; h += 1)
-      for (let t = least; t <= most; t += 1) {
-        const v = volume(a, h, t, 10);
-        assert.ok(Number.isInteger(v) && v < 10000);
-      }
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  assert.equal(volume(data.practice[2].pic[1]), 480, 'the drawing has the hidden height');
+  assert.equal(volume(data.practice[7].pic[1]), 520);
+  for (const t of data.parts) {
+    assert.equal(sum(t.parts.map((p) => p[3])), end(t.house));
+    assert.ok(t.ok.includes(`${volume(t.house)} cm³`));
+    assert.deepEqual(
+      t.parts.map((p) => value(p[2].split(' = ')[0].replace('½', '0.5'))),
+      t.parts.map((p) => p[3]),
+    );
+  }
 });

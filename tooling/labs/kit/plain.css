@@ -234,6 +234,11 @@ button.tile[aria-pressed='true'],
   font-size: 22px;
   line-height: 32px;
 }
+/* A line break between two gaps. */
+.screen .break {
+  flex-basis: 100%;
+  height: 0;
+}
 .slot {
   min-width: 56px;
   min-height: 44px;
@@ -276,4 +281,37 @@ button.tile[aria-pressed='true'],
 }
 .how li {
   padding: 3px 0;
+}
+
+.data {
+  width: 100%;
+  max-width: 480px;
+  margin: 8px auto 0;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+}
+.data caption {
+  font-family: var(--font);
+  font-size: 15px;
+  padding-bottom: 4px;
+}
+.data th,
+.data td {
+  border: 1px solid var(--line);
+  padding: 5px 3px;
+  font-weight: 400;
+}
+.data th,
+.data td {
+  overflow-wrap: normal;
+}
+.data th {
+  font-size: 13px;
+  background: var(--paper);
+  color: var(--muted);
+}
+.data td.on {
+  background: #f7edd9;
 }

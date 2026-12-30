@@ -9,1102 +9,250 @@
     />
     <title>Volume of a triangular prism lab</title>
     <!-- lab-kit: css -->
-    <style>
-      .scene .lifted {
-        opacity: 1;
-      }
-    </style>
   </head>
   <body>
     <header>
       <div class="bar">
-        <div class="brand">Volume of a prism<small>Learner 8, Chapter 15</small></div>
-        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+        <div class="brand">Volume of a triangular prism<small>Learner 8, Chapter 15</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
       </div>
     </header>
-    <main>
-      <h1>The cheese shop</h1>
-      <p class="intro">
-        Cut a block of cheese, find out how much is in each piece, and serve the customers before
-        the mouse does.
-      </p>
-
-      <div class="tabs" role="tablist" aria-label="Lab steps">
-        <button class="tab" role="tab" data-tab="cut" aria-selected="true">
-          <span class="n">Step 1</span>Cut</button
-        ><button class="tab" role="tab" data-tab="grow" aria-selected="false">
-          <span class="n">Step 2</span>Length</button
-        ><button class="tab" role="tab" data-tab="units" aria-selected="false">
-          <span class="n">Step 3</span>Units</button
-        ><button class="tab" role="tab" data-tab="practice" aria-selected="false">
-          <span class="n">Try it</span>Practice</button
-        ><button class="tab" role="tab" data-tab="free" aria-selected="false">
-          <span class="n">Your turn</span>Shop
-        </button>
-      </div>
-
-      <div class="layout">
-        <section class="card stage" aria-label="Drawing">
-          <div class="say" id="say" aria-live="polite"></div>
-          <p class="eqline" id="eq" aria-live="polite"></p>
-          <svg
-            class="scene"
-            id="scene"
-            viewBox="0 0 360 300"
-            role="group"
-            aria-label="The cheese"
-          ></svg>
-          <p class="hintline" id="hintline"></p>
-          <p class="feedback" id="feedback" aria-live="polite"></p>
-          <div class="act" id="act"></div>
-          <div class="actions">
-            <button type="button" class="btn" id="hint">Hint</button>
-            <button type="button" class="btn" id="again">Start this one again</button>
-          </div>
-        </section>
-
-        <section class="card" aria-label="Controls">
-          <div data-panel="cut"><h2>Cut the block in half</h2></div>
-          <div data-panel="grow" hidden><h2>Area times length</h2></div>
-          <div data-panel="units" hidden><h2>The right height, the same unit</h2></div>
-          <div data-panel="practice" hidden>
-            <h2>Practice <span class="count" id="count"></span></h2>
-            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
-          </div>
-          <div data-panel="free" hidden><h2>Open the shop</h2></div>
-          <div class="quest">
-            <svg id="reward" role="img"></svg>
-            <div>
-              <p class="goal" id="goal"></p>
-              <p class="count" id="found"></p>
-            </div>
-          </div>
-          <div class="work" id="work" aria-label="Working"></div>
-        </section>
-      </div>
-
-      <section class="card ref" aria-label="Words and rules">
-        <h2>Words and rules</h2>
-        <ul>
-          <li>
-            <b>Cross-section</b><span class="f">The same 2D shape all through the prism</span>
-          </li>
-          <li><b>Area of the triangle</b><span class="f">1/2 × base × height</span></li>
-          <li><b>Volume</b><span class="f">Area of cross-section × length</span></li>
-          <li><b>Height</b><span class="f">Perpendicular to the base</span></li>
-          <li><b>Units</b><span class="f">The same unit for every length first</span></li>
-          <li><b>Half a cuboid</b><span class="f">Cut a cuboid from corner to corner</span></li>
-        </ul>
-      </section>
-    </main>
-
+    <main id="lab"></main>
     <!-- lab-kit: js -->
-    <!-- lab-kit: story noha ahmed talia -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with shapes -->
     <script>
       (function () {
         'use strict';
-        var $ = Kit.$;
-        var say = Story.say;
-        var feedback = Kit.feedback;
-        var button = Kit.button;
-        var INK = '#0f2542';
         var DATA = Kit.data({
-          cut: { b: 6, h: 4, l: 10, box: 240, half: 120 },
-          grow: { b: 6, h: 5, area: 15, start: 2, most: 10, goal: 105, l: 7 },
-          units: { b: 8, h: 5, slope: 6.4, mm: 70, l: 7, area: 20, v: 140 },
-          practice: {
-            right: { a: 5, b: 12, c: 13, l: 4, v: 120 },
-            ramp: { b: 4, h: 1, l: 3, v: 6 },
-            slip: { b: 9, h: 4, mm: 60, l: 6, wrong: 1080, v: 108 },
-            bigger: { p: [10, 3, 4, 60], q: [5, 4, 7, 70] },
-          },
-          shop: { b: [2, 4, 6, 8, 10], h: [3, 4, 5, 7, 9], l: [2, 5, 6, 10], rounds: 6, wedges: 3 },
-        });
-
-        /* ---- The maths: worked out, never typed twice ---- */
-        function area(b, h) {
-          return (b * h) / 2;
-        }
-        function volume(b, h, l) {
-          return area(b, h) * l;
-        }
-        var C = DATA.cut;
-        var W = DATA.grow;
-        var U = DATA.units;
-        var P = DATA.practice;
-        var G = DATA.shop;
-        var ok = [
-          C.b * C.h * C.l === C.box && volume(C.b, C.h, C.l) === C.half && 2 * C.half === C.box,
-          area(W.b, W.h) === W.area && W.area * W.l === W.goal && W.l <= W.most && W.l !== W.start,
-          U.mm / 10 === U.l && area(U.b, U.h) === U.area && U.area * U.l === U.v,
-          Math.abs(Math.sqrt(Math.pow(U.b / 2, 2) + U.h * U.h) - U.slope) < 0.05,
-          P.right.a * P.right.a + P.right.b * P.right.b === P.right.c * P.right.c &&
-            volume(P.right.a, P.right.b, P.right.l) === P.right.v,
-          volume(P.ramp.b, P.ramp.h, P.ramp.l) === P.ramp.v,
-          area(P.slip.b, P.slip.h) * P.slip.mm === P.slip.wrong &&
-            volume(P.slip.b, P.slip.h, P.slip.mm / 10) === P.slip.v,
-          [P.bigger.p, P.bigger.q].every(function (r) {
-            return volume(r[0], r[1], r[2]) === r[3];
-          }),
-          P.bigger.q[3] > P.bigger.p[3],
-        ];
-        if (!Kit.check('Volume of a prism lab', ok)) return;
-
-        /* ---- State: every step keeps its own ---- */
-        var STEPS = ['cut', 'grow', 'units'];
-        var TOTAL = STEPS.length + 4;
-        var S = { tab: 'cut', pi: 0, done: {}, kept: {}, cur: null };
-        var svg = $('scene');
-        var CHEESE = '#f7dc8a';
-        var RED = '#b23434';
-        var GREEN = '#0e7a5b';
-        var SKY = '#1c6fb7';
-        /** A solid with the front face pts (clockwise) pushed back by e; hidden faces are left out. */
-        function solid(pts, e, fill, side) {
-          var face = function (list, col) {
-            return (
-              '<path d="M' +
-              list
-                .map(function (q) {
-                  return q.join(' ');
-                })
-                .join(' L') +
-              ' Z" fill="' +
-              col +
-              '" stroke="#0f2542" stroke-width="2" stroke-linejoin="round"/>'
-            );
-          };
-          var h = '';
-          pts.forEach(function (p, i) {
-            var q = pts[(i + 1) % pts.length];
-            if ((q[1] - p[1]) * e[0] - (q[0] - p[0]) * e[1] > 0)
-              h += face([p, q, [q[0] + e[0], q[1] + e[1]], [p[0] + e[0], p[1] + e[1]]], side);
-          });
-          return h + face(pts, fill);
-        }
-        /** The triangle with its base from x to x + w on y, its top at part a of the base, h high. */
-        function tri(x, y, w, h, a) {
-          return [
-            [x, y],
-            [x + a * w, y - h],
-            [x + w, y],
-          ];
-        }
-        /** The dashed perpendicular height with its right angle. */
-        function up(x, y, h, label, o) {
-          o = o || {};
-          return (
-            path('M' + x + ' ' + y + ' V' + (y - h), o.col || SKY, 2, ' stroke-dasharray="6 5"') +
-            path('M' + x + ' ' + (y - 10) + ' h10 v10', o.col || SKY, 1.5) +
-            text(x + (o.dx || -8), y - h * 0.3, label, {
-              anchor: o.anchor || 'end',
-              size: o.size || 18,
-              fill: o.col || SKY,
-            })
-          );
-        }
-        /* The reward: the lab's own picture, filled one task at a time. */
-        var drawReward = Story.reward($('reward'), function (done) {
-          var h = '';
-          for (var i = 0; i < done; i += 1)
-            h +=
-              '<path d="M50 50 L' +
-              (50 + 34 * Math.cos((i * 2 * Math.PI) / TOTAL)) +
-              ' ' +
-              (50 + 34 * Math.sin((i * 2 * Math.PI) / TOTAL)) +
-              ' A34 34 0 0 1 ' +
-              (50 + 34 * Math.cos(((i + 1) * 2 * Math.PI) / TOTAL)) +
-              ' ' +
-              (50 + 34 * Math.sin(((i + 1) * 2 * Math.PI) / TOTAL)) +
-              ' Z" fill="#f7dc8a" stroke="#0f2542"/>';
-          return h;
-        });
-        function showReward() {
-          var n = Object.keys(S.done).length;
-          drawReward(n, TOTAL);
-          $('found').textContent =
-            n === TOTAL
-              ? 'All ' + TOTAL + ' done. The shop is open!'
-              : n + ' of ' + TOTAL + ' done';
-        }
-        function key() {
-          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
-        }
-        function markDone() {
-          var k = key();
-          if (S.tab === 'free' || S.done[k]) return;
-          S.done[k] = true;
-          Kit.progress(Object.keys(S.done).length, TOTAL);
-          showReward();
-          drawPick();
-        }
-
-        /* ---- Drawing: numbers and our own words only ---- */
-        function text(x, y, s, o) {
-          o = o || {};
-          return (
-            '<text x="' +
-            x +
-            '" y="' +
-            y +
-            '" text-anchor="' +
-            (o.anchor || 'middle') +
-            '" font-family="' +
-            (o.fam || 'Jost') +
-            '" font-size="' +
-            (o.size || 15) +
-            '" fill="' +
-            (o.fill || INK) +
-            '">' +
-            Kit.esc(s) +
-            '</text>'
-          );
-        }
-        function path(d, col, w, extra) {
-          return (
-            '<path d="' +
-            d +
-            '" fill="none" stroke="' +
-            col +
-            '" stroke-width="' +
-            w +
-            '" stroke-linecap="round" stroke-linejoin="round"' +
-            (extra || '') +
-            '/>'
-          );
-        }
-        function dot(x, y, r, col) {
-          return (
-            '<circle class="ring" cx="' +
-            x +
-            '" cy="' +
-            y +
-            '" r="' +
-            r +
-            '" fill="' +
-            col +
-            '" stroke="#0f2542" stroke-width="1.5"/>'
-          );
-        }
-        function paint(html) {
-          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
-        }
-        function nextStep(tab) {
-          var act = $('act');
-          act.textContent = '';
-          act.appendChild(
-            button('Next step', 'primary wide', function () {
-              open(tab);
-            }),
-          );
-        }
-
-        function chips(label, list, fn) {
-          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
-          list.forEach(function (o) {
-            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
-          });
-          return box;
-        }
-
-        /** A number pad with one right answer: p = [before, after, label, answer]. */
-        function ask(p, wrong, right, done) {
-          return Story.pad({
-            before: p[0],
-            after: p[1],
-            label: p[2],
-            go: 'Check',
-            enter: function (n) {
-              if (n !== p[3]) return feedback(wrong(n), 'bad');
-              feedback('Yes: ' + right, 'good');
-              S.cur.lines = [{ row: right }];
-              return done();
+          title: 'The same end, all the way',
+          intro: 'Volume of a prism = area of the end × length.',
+          vary: [
+            {
+              q: 'Make it longer, until the volume is 48 cm³.',
+              p: { b: 4, h: 3, a: 1, l: 2 },
+              vary: 'l',
+              min: 1,
+              max: 12,
+              want: 48,
+              ok: 'The end stays 6 cm². So 6 × 8 = 48.',
             },
-          });
-        }
-        function put(node) {
-          $('act').textContent = '';
-          if (node) $('act').appendChild(node);
-        }
-        /* ================= Step 1: a cuboid cut from corner to corner ================= */
-        var BX = { x: 40, y: 246, w: 150, h: 100, e: [130, -76] };
-        function drawCut() {
-          var st = S.cur;
-          var x = BX.x;
-          var y = BX.y;
-          var tl = [x, y - BX.h];
-          var tr = [x + BX.w, y - BX.h];
-          var br = [x + BX.w, y];
-          var bl = [x, y];
-          var h = '';
-          if (st.done) {
-            var off = function (q) {
-              return [q[0] + 24, q[1] - 34];
-            };
-            h +=
-              solid([tl, tr, br].map(off), BX.e, '#fbe9b4', '#e9c765') +
-              solid([bl, tl, br], BX.e, CHEESE, '#e9c765');
-          } else {
-            h +=
-              solid([tl, tr, br, bl], BX.e, CHEESE, '#e9c765') +
-              path('M' + tl.join(' ') + ' L' + br.join(' '), RED, 2, ' stroke-dasharray="7 6"');
-            h +=
-              '<g' +
-              Kit.piece('knife', 'k', 'The knife. Drag it along the red line, or tap to cut.') +
-              '><circle cx="' +
-              st.x +
-              '" cy="' +
-              st.y +
-              '" r="30" fill="transparent"/><g transform="translate(' +
-              st.x +
-              ' ' +
-              st.y +
-              ')" stroke="#0f2542" stroke-width="2" stroke-linejoin="round"><path d="M0 0 L46 -18 Q34 -34 14 -22 Z" fill="#dfe6ee"/><rect x="44" y="-34" width="30" height="11" rx="5" transform="rotate(-20 44 -30)" fill="#8a5a36"/></g>' +
-              dot(st.x, st.y, 5, RED) +
-              '</g>';
-          }
-          h +=
-            text(x + BX.w / 2, y + 26, '6 cm', { size: 19 }) +
-            text(x - 6, y - 40, '4 cm', { anchor: 'end', size: 17 }) +
-            text(x + BX.w + 76, y - 24, '10 cm', { anchor: 'start', size: 19 });
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: '1/2 of 240 = 120 cm³' }
-              : 'Whole block: 6 × 4 × 10 = 240 cm³',
-          );
-          $('hintline').textContent = st.done ? '' : 'Drag the knife along the red line.';
-        }
-        function cutTo(p, drop) {
-          var st = S.cur;
-          if (S.tab !== 'cut' || st.done) return;
-          var k = Math.max(0, Math.min(1, (p.x - BX.x) / BX.w));
-          st.x = BX.x + k * BX.w;
-          st.y = BX.y - BX.h + k * BX.h;
-          if (drop && k > 0.85) {
-            st.done = true;
-            feedback('Two pieces, exactly the same. Each one is a triangular prism.', 'good');
-            say('ahmed', 'happy', 'One for me and one for you! How much cheese is that each?');
-            cutAct();
-          } else if (drop) feedback('Cut all the way to the other corner.', '');
-          drawCut();
-        }
-        function cutAct() {
-          if (S.cur.finished) return nextStep('grow');
-          if (!S.cur.done) return put(null);
-          return put(
-            ask(
-              ['One piece:', 'cm³', 'The volume of one piece', C.half],
-              function (n) {
-                return n === C.box
-                  ? '240 is the whole block. You have one of two equal pieces.'
-                  : 'Half of 240.';
-              },
-              '240 ÷ 2 = 120',
-              function () {
-                S.cur.finished = true;
-                markDone();
-                say(
-                  'talia',
-                  'happy',
-                  'So 1/2 × 6 × 4 × 10. The half is there because we cut the block!',
-                );
-                drawCut();
-                return nextStep('grow');
-              },
-            ),
-          );
-        }
-
-        /* ================= Step 2: name the cross-section, then pull the prism longer ================= */
-        var PX = { x: 34, y: 236, w: 108, h: 90, a: 0.5, dx: 19, dy: -8 };
-        function drawGrow() {
-          var st = S.cur;
-          var h = '';
-          for (var i = st.l; i > 0; i -= 1) {
-            var x = PX.x + (i - 1) * PX.dx;
-            var y = PX.y + (i - 1) * PX.dy;
-            h += solid(
-              tri(x, y, PX.w, PX.h, PX.a),
-              [PX.dx, PX.dy],
-              i === 1 ? CHEESE : '#fbe9b4',
-              '#e9c765',
-            );
-          }
-          h +=
-            up(PX.x + PX.w / 2, PX.y, PX.h, '5', { dx: -6 }) +
-            text(PX.x + PX.w / 2, PX.y + 24, '6 cm', { size: 18 });
-          if (!st.named) {
-            h =
-              '<g' +
-              Kit.piece('face', 'long', 'The long side face') +
-              '>' +
-              h +
-              '</g><g' +
-              Kit.piece('face', 'tri', 'The triangle at the front') +
-              '>' +
-              solid(tri(PX.x, PX.y, PX.w, PX.h, PX.a), [0, 0], CHEESE, CHEESE) +
-              '</g>';
-          } else {
-            var hx = PX.x + PX.w + st.l * PX.dx;
-            var hy = PX.y + st.l * PX.dy;
-            h += text(
-              PX.x + PX.w + (st.l * PX.dx) / 2 + 12,
-              PX.y + (st.l * PX.dy) / 2 + 24,
-              st.l + ' cm',
-              { anchor: 'start', size: 19, fill: '#8a6a24' },
-            );
-            if (!st.finished)
-              h +=
-                '<g' +
-                Kit.piece(
-                  'pull',
-                  'p',
-                  'The end of the cheese. Drag it, or tap to make it 1 cm longer.',
-                ) +
-                '><circle cx="' +
-                hx +
-                '" cy="' +
-                hy +
-                '" r="29" fill="transparent"/>' +
-                dot(hx, hy, 13, '#c9a35b') +
-                '</g>';
-          }
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: '15 × 7 = 105 cm³' }
-              : st.named
-                ? '15 cm² × ' + st.l + ' cm = ' + 15 * st.l + ' cm³'
-                : 'Where is the cross-section?',
-          );
-          $('hintline').textContent = st.finished
-            ? ''
-            : st.named
-              ? 'Drag the brass dot. We need 105 cm³.'
-              : 'Tap the shape that stays the same all the way through.';
-        }
-        function nameFace(id) {
-          var st = S.cur;
-          if (S.tab !== 'grow' || st.named) return;
-          if (id !== 'tri')
-            return void feedback(
-              'Cut the cheese anywhere across: which shape do you see? Not this one.',
-              'bad',
-            );
-          st.named = true;
-          feedback('Yes, the triangle. Its area is 1/2 × 6 × 5 = 15 cm².', 'good');
-          say(
-            'talia',
-            'happy',
-            'Every slice is this triangle, 1 cm thick. That is 15 cm³ for each slice.',
-          );
-          drawGrow();
-        }
-        function pullTo(l, drop) {
-          var st = S.cur;
-          if (S.tab !== 'grow' || st.finished) return;
-          st.l = Math.max(1, Math.min(W.most, Math.round(l)));
-          if (drop) {
-            if (st.l === W.l) {
-              st.finished = true;
-              markDone();
-              feedback('Yes: seven slices of 15 cm³ make 105 cm³.', 'good');
-              say('noha', 'happy', 'Volume is the area of the cross-section, times the length.');
-              nextStep('units');
-            } else
-              feedback(
-                st.l < W.l ? 'Too small. Make it longer.' : 'Too much cheese! Make it shorter.',
-                'bad',
-              );
-          }
-          drawGrow();
-        }
-
-        /* ================= Step 3: the height, the unit, then the volume ================= */
-        function drawUnits() {
-          var st = S.cur;
-          var x = 50;
-          var y = 222;
-          var w = 140;
-          var h = solid(tri(x, y, w, 88, 0.5), [120, -50], CHEESE, '#e9c765');
-          var tag = function (id, cx, cy, s, name) {
-            var on = st.q === 0;
-            return (
-              '<g' +
-              (on ? Kit.piece('tag', id, name) : '') +
-              '><rect x="' +
-              (cx - 40) +
-              '" y="' +
-              (cy - 23) +
-              '" width="80" height="46" fill="transparent"/><rect class="ring" x="' +
-              (cx - 34) +
-              '" y="' +
-              (cy - 16) +
-              '" width="68" height="32" rx="9" fill="#ffffff" stroke="' +
-              (on ? '#8a6a24' : '#dce2ea') +
-              '" stroke-width="1.5"/>' +
-              text(cx, cy + 6, s, { size: 17, fill: id === 'h' ? SKY : INK }) +
-              '</g>'
-            );
-          };
-          h +=
-            path('M120 222 V134', SKY, 2, ' stroke-dasharray="6 5"') +
-            path('M120 212 h10 v10', SKY, 1.5);
-          h +=
-            tag('h', 120, 188, '5 cm', 'The dashed line, 5 cm') +
-            tag('s', 56, 146, '6.4 cm', 'The sloping side, 6.4 cm');
-          h +=
-            text(120, 246, '8 cm', { size: 19 }) +
-            text(268, 232, st.q > 1 ? '70 mm = 7 cm' : '70 mm', {
-              size: 19,
-              fill: st.q > 1 ? GREEN : RED,
-            });
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: '20 × 7 = 140 cm³' }
-              : ['Tap the height of the triangle', 'The length is in mm!', 'Area, then volume'][
-                  st.q
+            {
+              q: 'Change the height of the triangle, until the volume is 60 cm³.',
+              p: { b: 6, h: 2, a: 2, l: 5 },
+              vary: 'h',
+              min: 1,
+              max: 8,
+              want: 60,
+              ok: 'Twice the height: twice the end triangle, and twice the volume.',
+            },
+            {
+              q: 'Move the top corner sideways 3 times. What happens to the volume?',
+              p: { b: 6, h: 4, a: 0, l: 5 },
+              vary: 'a',
+              min: 0,
+              max: 6,
+              moves: 3,
+              ok: 'Nothing changes: the base and the height stay the same. Only the slopes change.',
+            },
+          ],
+          end: 'You can find the volume of a triangular prism.',
+          how: [
+            'For every question',
+            'Make the units the same.',
+            'End triangle: ½ × base × height.',
+            'Multiply by the length. The answer is in cubic units.',
+          ],
+          words: [
+            ['Prism', 'The same cross-section all the way along'],
+            ['Cross-section', 'The end: here a triangle'],
+            ['Volume', 'Area of the cross-section × length'],
+            ['In one line', '½ × *b* × *h* × *l*'],
+            ['Litres', '1000 cm³ = 1 litre'],
+          ],
+          work: [
+            {
+              q: 'First the end triangle, then the volume.',
+              pic: ['prism', { b: 4, h: 6, a: 1, l: 10 }],
+              parts: ['Triangle: ', 12, ' cm²\nVolume: ', 120, ' cm³'],
+              why: [
+                [[24, 240], 'A triangle needs the half.'],
+                [[12, 22], 'Multiply by the length, do not add.'],
+                [[12, 12], 'That is the triangle. Now × 10.'],
+              ],
+              no: '½ × 4 × 6, then × 10.',
+              hint: '½ × 4 × 6 = ?',
+              ok: '12 × 10 = 120.',
+            },
+            {
+              q: 'One length is not needed. Find the volume.',
+              pic: ['prism', { b: 8, h: 5, a: 5, l: 20, s: 7 }],
+              parts: [400, ' cm³'],
+              why: [
+                [[560], 'You used the sloping side, 7. The height is at a right angle.'],
+                [[800], 'You forgot the half.'],
+                [[20], 'That is the triangle. Now × 20.'],
+              ],
+              hint: 'The height has the right-angle mark.',
+              ok: '½ × 8 × 5 = 20, and 20 × 20 = 400.',
+            },
+            {
+              q: 'Ali works out ½ × 8 × 6 first and then × 5. Sara works out 8 × 6 × 5 first and then halves. Who is right?',
+              options: ['Only Ali', 'Only Sara', 'Both: they get 120'],
+              a: 2,
+              why: ['Try the way of Sara: 240 ÷ 2.', 'Try the way of Ali: 24 × 5.', ''],
+              hint: 'Work out both.',
+              ok: '24 × 5 = 120 and 240 ÷ 2 = 120. The order does not matter.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find the volume.',
+              pic: ['prism', { b: 9, h: 6, a: 0, l: 4, unit: 'm' }],
+              parts: [108, ' m³'],
+              why: [
+                [[216], 'You forgot the half.'],
+                [[27], 'That is the triangle. Now × 4.'],
+                [[19], 'You added the lengths.'],
+              ],
+              hint: '½ × 9 × 6 = 27.',
+              ok: '27 × 4 = 108.',
+            },
+            {
+              q: 'Look at the units. Find the volume in cm³.',
+              pic: ['prism', { b: 8, h: 5, a: 3, l: 3, t: { l: '30 mm' } }],
+              parts: [60, ' cm³'],
+              why: [
+                [[600], '30 mm is 3 cm.'],
+                [[120], 'You forgot the half.'],
+              ],
+              hint: '30 mm = 3 cm.',
+              ok: '20 × 3 = 60.',
+            },
+            {
+              q: 'Find the volume in mm³.',
+              pic: [
+                'table',
+                [
+                  ['Base', 'Height', 'Length'],
+                  ['0.8 cm', '10 mm', '15 mm'],
                 ],
-          );
-          $('hintline').textContent = '';
-        }
-        function tagTap(id) {
-          var st = S.cur;
-          if (S.tab !== 'units' || st.q !== 0) return;
-          if (id === 's')
-            return void feedback(
-              'That side slopes. The height goes straight up from the base, at a right angle.',
-              'bad',
-            );
-          st.q = 1;
-          feedback('Yes, 5 cm. It is perpendicular to the base.', 'good');
-          say('noha', 'think', 'Two lengths are in cm and one is in mm. Change it first.');
-          drawUnits();
-          unitsAct();
-        }
-        function unitsAct() {
-          var st = S.cur;
-          if (st.finished) return nextStep('practice');
-          if (st.q === 0) return put(null);
-          if (st.q === 1)
-            return put(
-              ask(
-                ['70 mm =', 'cm', 'The length in centimetres', U.l],
-                function () {
-                  return '10 mm make 1 cm.';
+                'A small prism',
+              ],
+              parts: [600, ' mm³'],
+              why: [
+                [[60], '0.8 cm is 8 mm.'],
+                [[1200], 'You forgot the half.'],
+              ],
+              hint: '0.8 cm = 8 mm.',
+              ok: '½ × 8 × 10 = 40, and 40 × 15 = 600.',
+            },
+            {
+              q: 'Find the volume in m³.',
+              pic: [
+                'table',
+                [
+                  ['Base', 'Height', 'Length'],
+                  ['1.2 m', '0.5 m', '80 cm'],
+                ],
+                'A big prism',
+              ],
+              parts: [0.24, ' m³'],
+              why: [
+                [[24], '80 cm is 0.8 m.'],
+                [[0.48], 'You forgot the half.'],
+              ],
+              hint: '80 cm = 0.8 m.',
+              ok: '½ × 1.2 × 0.5 = 0.3, and 0.3 × 0.8 = 0.24.',
+            },
+            {
+              q: 'How many litres of water does this tank hold?',
+              pic: ['prism', { b: 40, h: 30, a: 0, l: 50 }],
+              parts: [30, ' litres'],
+              why: [
+                [[30000], 'Those are cm³. 1000 cm³ are 1 litre.'],
+                [[60], 'You forgot the half.'],
+                [[300], '30 000 ÷ 1000, not ÷ 100.'],
+              ],
+              hint: '½ × 40 × 30 × 50 = 30 000 cm³.',
+              ok: '30 000 ÷ 1000 = 30.',
+            },
+            {
+              q: 'A ramp of concrete. 1 m³ has a mass of 2400 kg. What is the mass of the ramp?',
+              pic: [
+                'prism',
+                { b: 3, h: 0.5, a: 0, l: 1.2, t: { b: '3 m', h: '50 cm', l: '1.2 m' } },
+              ],
+              parts: [2160, ' kg'],
+              why: [
+                [[4320], 'You forgot the half.'],
+                [[216000], '50 cm is 0.5 m.'],
+                [[0.9], 'That is the volume in m³. Now × 2400.'],
+              ],
+              hint: '½ × 3 × 0.5 × 1.2 = 0.9 m³.',
+              ok: '0.9 × 2400 = 2160.',
+            },
+            {
+              q: 'You double the base, the height and the length. How many times as big is the volume?',
+              parts: [8, ' times'],
+              why: [
+                [[2], 'All three lengths are doubled.'],
+                [[6], 'Multiply: 2 × 2 × 2.'],
+                [[4], 'That is only two of the three lengths.'],
+              ],
+              hint: '2 × 2 × 2.',
+              ok: '2 × 2 × 2 = 8.',
+            },
+            {
+              q: 'A student writes: 10 × 9 × 30 ÷ 2 = 1350 cm³ for this prism. What went wrong?',
+              pic: ['prism', { b: 10, h: 8, a: 4.12, l: 30, s: 9 }],
+              options: [
+                'The slope was used as the height',
+                'The half was forgotten',
+                'Nothing, it is correct',
+              ],
+              a: 0,
+              why: [
+                '',
+                'They did divide by 2.',
+                'Look for the right angle: which length is the height?',
+              ],
+              hint: 'The 9 is near which length in the drawing?',
+              ok: 'The height is 8 cm: 10 × 8 × 30 ÷ 2 = 1200 cm³.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Object.assign({ table: Lab.table }, Shapes.pictures),
+            steps: [
+              Shapes.varyStep(
+                {
+                  id: 'change',
+                  tab: 'Change',
+                  how: [
+                    'What to look for',
+                    'The end is the same all the way along.',
+                    'Longer prism: more of the same slices.',
+                    'Volume = end triangle × length.',
+                  ],
                 },
-                '70 mm = 7 cm.',
-                function () {
-                  st.q = 2;
-                  drawUnits();
-                  return unitsAct();
-                },
+                DATA.vary,
               ),
-            );
-          return put(
-            ask(
-              ['Volume:', 'cm³', 'The volume of the prism', U.v],
-              function (n) {
-                return n === 1400
-                  ? 'Use 7 cm for the length, not 70.'
-                  : n === 280
-                    ? 'That is the whole box. Keep the half.'
-                    : n === 20
-                      ? '20 cm² is the area. Now times the length.'
-                      : 'First 1/2 × 8 × 5. Then times 7.';
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Two steps',
+                  'End triangle: ½ × base × height.',
+                  'Then × length.',
+                  'The sloping side is not needed.',
+                ],
+                rounds: DATA.work,
               },
-              '1/2 × 8 × 5 = 20, 20 × 7 = 140',
-              function () {
-                st.finished = true;
-                markDone();
-                say('ahmed', 'happy', 'Right height, one unit, and the half. Perfect!');
-                drawUnits();
-                return nextStep('practice');
-              },
-            ),
-          );
-        }
-
-        /* ================= The four challenges ================= */
-        function wedge(x, y, k, r, name, o) {
-          o = o || {};
-          var w = r[0] * k;
-          return (
-            solid(
-              tri(x, y, w, r[1] * k, 0.5),
-              [r[2] * k * 0.75, -r[2] * k * 0.35],
-              o.fill || CHEESE,
-              '#e9c765',
-            ) +
-            text(x + w / 2, y + 22, r[0] + ' cm', { size: 16 }) +
-            text(x + w / 2, y + 46, 'height ' + r[1] + ' cm', { size: 16, fill: SKY }) +
-            text(x + w / 2, y + 70, 'length ' + r[2] + ' cm', { size: 16, fill: '#8a6a24' }) +
-            text(x + w / 2, 60, name, { size: 20 })
-          );
-        }
-        var CHALLENGE = [
-          {
-            goal: 'Work out the volume. One length is not needed.',
-            hello: [
-              'talia',
-              'think',
-              'This triangle has a right angle. So which two sides are the base and the height?',
             ],
-            draw: function () {
-              return (
-                solid(
-                  [
-                    [50, 220],
-                    [50, 100],
-                    [150, 220],
-                  ],
-                  [130, -50],
-                  CHEESE,
-                  '#e9c765',
-                ) +
-                path('M50 206 h14 v14', INK, 1.5) +
-                text(100, 244, '5 cm', { size: 19 }) +
-                text(44, 168, '12 cm', { anchor: 'end', size: 16 }) +
-                text(80, 124, '13 cm', { anchor: 'start', size: 17 }) +
-                text(226, 214, '4 cm', { anchor: 'start', size: 19 })
-              );
-            },
-            pad: ['Volume:', 'cm³', 'The volume of the prism', P.right.v],
-            wrong: function (n) {
-              return n === 240
-                ? 'Keep the half: the cross-section is a triangle.'
-                : n === 130 || n === 312
-                  ? '13 cm is the sloping side. Use the two sides at the right angle.'
-                  : 'Area: 1/2 × 5 × 12. Then times 4.';
-            },
-            right: '1/2 × 5 × 12 = 30, 30 × 4 = 120',
-            hint: 'The right angle is between 5 cm and 12 cm.',
-            bye: ['talia', 'The 13 was only there to trick us. Next one?'],
-          },
-          {
-            goal: 'A ramp for the cheese van. Work out its volume.',
-            hello: [
-              'ahmed',
-              'happy',
-              'The ramp lies on its side, but it is still a prism. Find the triangle first!',
-            ],
-            draw: function () {
-              return (
-                solid(
-                  [
-                    [40, 220],
-                    [200, 180],
-                    [200, 220],
-                  ],
-                  [90, -60],
-                  '#cde4f5',
-                  '#9cc7e6',
-                ) +
-                path('M186 220 v-14 h14', INK, 1.5) +
-                text(120, 246, '4 m', { size: 19 }) +
-                text(207, 207, '1 m', { anchor: 'start', size: 18, fill: INK }) +
-                text(256, 206, '3 m', { anchor: 'start', size: 19 })
-              );
-            },
-            pad: ['Volume:', 'm³', 'The volume of the ramp', P.ramp.v],
-            wrong: function (n) {
-              return n === 12
-                ? 'That is a full block. The ramp is half of it.'
-                : 'The triangle has base 4 m and height 1 m. The length is 3 m.';
-            },
-            right: '1/2 × 4 × 1 = 2, 2 × 3 = 6',
-            hint: 'The area of the triangle is 2 m².',
-            bye: ['ahmed', 'The van is up, and the cheese is safe. Next one?'],
-          },
-          {
-            goal: 'What went wrong in this work?',
-            hello: [
-              'noha',
-              'think',
-              'I got 1080 cm³ for one small cheese. That is too much! Can you help me find my slip?',
-            ],
-            draw: function (st) {
-              return (
-                '<rect x="20" y="40" width="320" height="220" rx="12" fill="#f5f7fa" stroke="#dce2ea" stroke-width="2"/>' +
-                text(180, 76, 'base 9 cm, height 4 cm, length 60 mm', {
-                  size: 17,
-                  fill: '#51607a',
-                }) +
-                text(180, 124, 'area = 1/2 × 9 × 4 = 18 cm²', { size: 20 }) +
-                text(180, 166, st.finished ? 'volume = 18 × 6' : 'volume = 18 × 60', {
-                  size: 20,
-                  fill: st.finished ? GREEN : INK,
-                }) +
-                text(180, 208, st.finished ? '= 108 cm³' : '= 1080 cm³', {
-                  size: 20,
-                  fill: st.finished ? GREEN : INK,
-                })
-              );
-            },
-            chips: [
-              ['half', 'The half is missing'],
-              ['unit', 'mm and cm are mixed'],
-              ['slope', 'The sloping side was used'],
-            ],
-            ans: 'unit',
-            wrong: function (v) {
-              return v === 'half'
-                ? 'Look at the first line: the half is there.'
-                : 'The height is given as 4 cm. That is right.';
-            },
-            right: 'Yes. 60 mm is 6 cm, so the volume is 18 × 6 = 108 cm³.',
-            hint: 'Read the units of the three lengths.',
-            bye: ['noha', '108, not 1080. Thank you! I look at the units first now. Next one?'],
-          },
-          {
-            goal: 'Tap the piece with MORE cheese.',
-            hello: ['ahmed', 'think', 'I am very hungry. Which piece has more cheese in it?'],
-            draw: function (st) {
-              return (
-                '<g' +
-                Kit.piece('pick', 'p', 'Piece A') +
-                '><rect x="6" y="36" width="168" height="250" fill="transparent"/>' +
-                wedge(20, 200, 9, P.bigger.p, st.finished ? 'A: 60 cm³' : 'A') +
-                '</g>' +
-                '<g' +
-                Kit.piece('pick', 'q', 'Piece B') +
-                '><rect x="186" y="36" width="168" height="250" fill="transparent"/>' +
-                wedge(214, 200, 11, P.bigger.q, st.finished ? 'B: 70 cm³' : 'B', {
-                  fill: st.finished ? '#bfe5cf' : CHEESE,
-                }) +
-                '</g>'
-              );
-            },
-            tapAns: 'q',
-            wrong: function () {
-              return 'A is wider, but work out both volumes. A: 1/2 × 10 × 3 × 4.';
-            },
-            right: 'Yes. A is 15 × 4 = 60 cm³, and B is 10 × 7 = 70 cm³.',
-            hint: 'Two areas first: 1/2 × 10 × 3 and 1/2 × 5 × 4.',
-            bye: ['ahmed', 'B for me! Now let us open the shop.'],
-          },
-        ];
-
-        /* ================= Your turn: a wrong price, and the mouse takes a wedge ================= */
-        function any(list) {
-          return list[Math.floor(Math.random() * list.length)];
-        }
-        function order() {
-          return { b: any(G.b), h: any(G.h), l: any(G.l), mm: Math.random() < 0.34 };
-        }
-        function mouse(x, y) {
-          return (
-            '<g transform="translate(' +
-            x +
-            ' ' +
-            y +
-            ')" stroke="#0f2542" stroke-width="2"><path d="M20 -8 q22 6 26 -12" fill="none"/><ellipse cx="0" cy="-12" rx="24" ry="13" fill="#b9c1cc"/><circle cx="-14" cy="-26" r="8" fill="#e7bfc6"/><circle cx="-20" cy="-15" r="2" fill="#0f2542"/><circle cx="-25" cy="-10" r="2.5" fill="#d2584a"/></g>'
-          );
-        }
-        function drawShop() {
-          var st = S.cur;
-          var q = st.q;
-          var h = '';
-          if (st.over)
-            h += text(
-              180,
-              90,
-              st.left === 3
-                ? 'The mouse went home hungry!'
-                : st.left
-                  ? 'Shop closed. Well done!'
-                  : 'The mouse had a party.',
-              { size: 22, fill: st.left ? GREEN : RED },
-            );
-          else {
-            h +=
-              solid(tri(28, 158, 92, 74, 0.5), [70, -34], CHEESE, '#e9c765') +
-              path('M74 158 V84', SKY, 2, ' stroke-dasharray="6 5"');
-            h +=
-              text(210, 70, 'base ' + q.b + ' cm', { anchor: 'start', size: 19 }) +
-              text(210, 102, 'height ' + q.h + ' cm', { anchor: 'start', size: 19, fill: SKY }) +
-              text(210, 134, 'length ' + (q.mm ? q.l * 10 + ' mm' : q.l + ' cm'), {
-                anchor: 'start',
-                size: 19,
-                fill: q.mm ? RED : '#8a6a24',
-              });
-          }
-          h += path('M10 270 H350', '#b9814b', 7);
-          for (var i = 0; i < st.left; i += 1)
-            h += solid(tri(24 + i * 62, 265, 38, 30, 0.5), [14, -7], CHEESE, '#e9c765');
-          h += mouse(st.left < G.wedges ? 40 + st.left * 62 + 20 : 316, 266);
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.over
-              ? { cls: 'rel-ok', t: st.right + ' of ' + st.round + ' orders right' }
-              : 'Order ' + (st.round + 1) + ' of ' + G.rounds,
-          );
-          $('hintline').textContent = st.over ? '' : 'A wrong volume, and the mouse takes a wedge.';
-        }
-        function shopAct() {
-          var st = S.cur;
-          if (st.over) return put(button('Play again', 'primary wide', again));
-          var q = st.q;
-          var ans = volume(q.b, q.h, q.l);
-          var line =
-            '1/2 × ' +
-            q.b +
-            ' × ' +
-            q.h +
-            ' = ' +
-            area(q.b, q.h) +
-            ', ' +
-            area(q.b, q.h) +
-            ' × ' +
-            q.l +
-            ' = ' +
-            ans;
-          return put(
-            Story.pad({
-              before: 'Volume:',
-              after: 'cm³',
-              label: 'The volume of the cheese',
-              go: 'Check',
-              enter: function (n) {
-                st.round += 1;
-                if (n === ans) st.right += 1;
-                else st.left -= 1;
-                feedback(
-                  (n === ans ? 'Yes: ' : 'No: ') +
-                    line +
-                    (n === ans ? '.' : '. The mouse takes a wedge!'),
-                  n === ans ? 'good' : 'bad',
-                );
-                st.over = st.round === G.rounds || !st.left;
-                if (st.over)
-                  say(
-                    'talia',
-                    st.left ? 'happy' : 'wow',
-                    st.left === 3
-                      ? 'Every order right. The mouse is asking for a job!'
-                      : st.left
-                        ? 'We still have cheese, and one happy mouse.'
-                        : 'The mouse says: thank you, best shop in town! Again?',
-                  );
-                else st.q = order();
-                drawShop();
-                return shopAct();
-              },
-            }),
-          );
-        }
-
-        var STEP = {
-          cut: {
-            goal: 'Cut the block, then find the volume of one piece.',
-            hello: [
-              'noha',
-              'happy',
-              'This block of cheese is a cuboid. Cut it from corner to corner!',
-            ],
-            draw: drawCut,
-            act: cutAct,
-            hint: function (st) {
-              return st.done
-                ? 'The two pieces are equal, and together they are 240 cm³.'
-                : 'Start at the top left corner and go down to the right.';
-            },
-            fresh: function () {
-              return { x: BX.x, y: BX.y - BX.h, done: false, finished: false };
-            },
-          },
-          grow: {
-            goal: 'Make a prism of 105 cm³.',
-            hello: [
-              'talia',
-              'think',
-              'If you cut this cheese anywhere across, one shape comes back every time. Which one?',
-            ],
-            draw: drawGrow,
-            act: function () {
-              return S.cur.finished ? nextStep('units') : put(null);
-            },
-            hint: function (st) {
-              return st.named ? '15 × ? = 105' : 'Look at the front.';
-            },
-            fresh: function () {
-              return { named: false, l: W.start, finished: false };
-            },
-          },
-          units: {
-            goal: 'Choose the height, make the units the same, find the volume.',
-            hello: ['ahmed', 'think', 'So many lengths on this one! Which line is the height?'],
-            draw: drawUnits,
-            act: unitsAct,
-            hint: function (st) {
-              return [
-                'The height makes a right angle with the base.',
-                '10 mm make 1 cm.',
-                '1/2 × 8 × 5 = 20 cm².',
-              ][st.q];
-            },
-            fresh: function () {
-              return { q: 0, finished: false };
-            },
-          },
-          free: {
-            goal: 'Six orders. Find each volume, or the mouse takes a wedge.',
-            hello: [
-              'talia',
-              'wow',
-              'Customers! And a mouse is looking at our cheese. Be careful with the units.',
-            ],
-            draw: drawShop,
-            act: shopAct,
-            hint: '1/2 × base × height, then times the length. Everything in cm.',
-            fresh: function () {
-              return { q: order(), round: 0, right: 0, left: G.wedges, over: false };
-            },
-          },
-        };
-
-        /* ================= Practice ================= */
-        function drawPractice() {
-          paint(CHALLENGE[S.pi].draw(S.cur));
-          $('eq').textContent = '';
-          $('hintline').textContent = '';
-          Kit.work(S.cur.lines, '');
-        }
-        function finishPractice() {
-          var c = CHALLENGE[S.pi];
-          var last = S.pi === CHALLENGE.length - 1;
-          S.cur.finished = true;
-          markDone();
-          say(c.bye[0], 'happy', c.bye[1]);
-          $('act').textContent = '';
-          $('act').appendChild(
-            button(last ? 'Open the shop' : 'Next challenge', 'primary wide', function () {
-              if (last) return open('free');
-              S.pi += 1;
-              return load();
-            }),
-          );
-          drawPractice();
-        }
-        /** One tap on a drawn choice of the open challenge; what it is worth is the challenge's own rule. */
-        function tapPractice(id) {
-          var c = CHALLENGE[S.pi];
-          if (S.tab !== 'practice' || S.cur.finished || !c.tapAns) return undefined;
-          if (id !== c.tapAns) return feedback(c.wrong(id), 'bad');
-          feedback(c.right, 'good');
-          return finishPractice();
-        }
-        function practiceAct() {
-          var c = CHALLENGE[S.pi];
-          $('act').textContent = '';
-          if (S.cur.finished) return finishPractice();
-          if (c.pad) $('act').appendChild(ask(c.pad, c.wrong, c.right, finishPractice));
-          else if (c.chips)
-            $('act').appendChild(
-              chips(c.goal, c.chips, function (v) {
-                if (v !== c.ans) return feedback(c.wrong(v), 'bad');
-                feedback(c.right, 'good');
-                return finishPractice();
-              }),
-            );
-          return undefined;
-        }
-        /* ================= Steps ================= */
-        function drawPick() {
-          var box = $('pick');
-          box.textContent = '';
-          CHALLENGE.forEach(function (c, i) {
-            var b = button(
-              String(i + 1),
-              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
-              function () {
-                S.pi = i;
-                load();
-              },
-              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
-            );
-            b.setAttribute('aria-pressed', String(i === S.pi));
-            box.appendChild(b);
-          });
-          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
-        }
-        function load() {
-          Story.stop();
-          var step = STEP[S.tab];
-          if (!S.kept[key()]) S.kept[key()] = step ? step.fresh() : { lines: [], finished: false };
-          S.cur = S.kept[key()];
-          $('act').textContent = '';
-          feedback('', '');
-          Kit.work([], '');
-          var c = step || CHALLENGE[S.pi];
-          say(c.hello[0], c.hello[1], c.hello[2]);
-          $('goal').textContent = c.goal;
-          showReward();
-          drawPick();
-          (step ? step.draw : drawPractice)();
-          (step ? step.act : practiceAct)();
-        }
-        function again() {
-          S.kept[key()] = null;
-          load();
-        }
-        $('hint').addEventListener('click', function () {
-          var c = STEP[S.tab] || CHALLENGE[S.pi];
-          say('noha', 'think', typeof c.hint === 'function' ? c.hint(S.cur) : c.hint);
-        });
-        $('again').addEventListener('click', again);
-
-        /* ---- Hands ---- */
-        Kit.pieces(svg, 'knife', {
-          tap: function () {
-            cutTo({ x: BX.x + BX.w }, true);
-          },
-          move: function (p) {
-            cutTo(p, false);
-          },
-          drop: function (p) {
-            cutTo(p, true);
-          },
-          cancel: function () {
-            drawCut();
-          },
-        });
-        Kit.pieces(svg, 'face', { tap: nameFace, drop: function () {} });
-        Kit.pieces(svg, 'tag', { tap: tagTap, drop: function () {} });
-        Kit.pieces(svg, 'pull', {
-          tap: function () {
-            pullTo(S.cur.l === W.most ? 1 : S.cur.l + 1, true);
-          },
-          move: function (p) {
-            pullTo((p.x - PX.x - PX.w) / PX.dx, false);
-          },
-          drop: function (p) {
-            pullTo((p.x - PX.x - PX.w) / PX.dx, true);
-          },
-          cancel: function () {
-            drawGrow();
-          },
-        });
-
-        Kit.pieces(svg, 'pick', { tap: tapPractice, drop: function () {} });
-
-        var open = Kit.tabs(function (tab) {
-          S.tab = tab;
-          load();
-        });
-        Story.askReset($('reset'), function () {
-          S.done = {};
-          S.kept = {};
-          S.pi = 0;
-          open(STEPS[0]);
-        });
-        open(STEPS[0]);
+          }),
+        );
       })();
     </script>
   </body>

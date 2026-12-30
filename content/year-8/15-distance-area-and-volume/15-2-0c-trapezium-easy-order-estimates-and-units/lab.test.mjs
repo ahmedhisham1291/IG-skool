@@ -1,64 +1,53 @@
-// The lab "The boat yard" (easy order, estimates and units for a trapezium).
-//   node --test content/year-8/15-distance-area-and-volume/15-2-0c-trapezium-easy-order-estimates-and-units/lab.test.mjs
-// Fails when the lab breaks a lab rule or when any answer the lab accepts is wrong.
+// The lab "Trapezium: easy order, estimates and units": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import { checkLab, sum } from '../../../../tooling/labs/plain-check.mjs';
 
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
+const round = (v) => Math.round(v * 1e6) / 1e6;
+/** The area inside a line of corners, measured without a formula for the shape. */
+const measured = (p) =>
+  Math.abs(
+    p.reduce((t, [x, y], i) => t + x * p[(i + 1) % p.length][1] - p[(i + 1) % p.length][0] * y, 0),
+  ) / 2;
+/** A trapezium, measured from its corners. */
+const area = ({ a, b, h, k = (b - a) / 2 }) =>
+  measured([
+    [0, 0],
+    [b, 0],
+    [k + a, h],
+    [k, h],
+  ]);
 
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-});
+const hand = {
+  'estimate 1': (q) => [q.pic[1].a, q.pic[1].b, q.pic[1].h].map((v) => Number(v.toPrecision(1))),
+  'estimate 2': [((8 + 10) / 2) * 6],
+  'units 1': (q) => [area(q.pic[1])],
+  'units 2': [15 * 10 * 10],
+  'practice 1': (q) => [area(q.pic[1])],
+  'practice 4': [(2 * (3600 / 100)) / (5 + 7)],
+  'practice 5': (q) => [sum(q.pic[1].polys.map((p) => measured(p[0])))],
+  'practice 6': (q) => [sum(q.pic[1].polys.map((p) => measured(p[0])))],
+  'practice 8': [round(((0.6 + 0.8) / 2) * 0.5)],
+  // The choices in words, read and decided one by one.
+  'estimate 3': 'The half was forgotten',
+  'practice 2': 'The half was taken twice',
+  'practice 3': '14.5 cm²',
+  'practice 7': '[[1/4]] m²',
+};
 
-test('the lab reports progress over its seven tasks', () => {
-  assert.match(html, /var TOTAL = STEPS\.length \+ 4;/);
-  assert.match(html, /Kit\.progress\(Object\.keys\(S\.done\)\.length, TOTAL\)/);
-});
-
-const area = (a, b, h) => 0.5 * (a + b) * h;
-const near = (x, y) => assert.ok(Math.abs(x - y) < 1e-9, `${x} ${y}`);
-
-test('step 1: 34, 21 and 13.5, and the even number is the easy one', () => {
-  for (const { a, b, h, easy, area: right } of data.halve) {
-    assert.equal(area(a, b, h), right);
-    assert.equal(easy, (a + b) % 2 === 0 ? 's' : h % 2 === 0 ? 'h' : 'n');
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  assert.equal(round(area(data.estimate[0].pic[1])), 59.295);
+  assert.equal(round(2 * area(data.estimate[0].pic[1])), 118.59);
+  assert.equal(area(data.practice[1].pic[1]), 40);
+  assert.equal(round(area(data.practice[2].pic[1])), 14.5);
+  assert.equal(area(data.practice[3].pic[1]), 36);
+  assert.equal(area(data.practice[6].pic[1]), 0.25);
+  for (const t of data.halves) {
+    const s = t.a + t.b;
+    const best = s % 2 === 0 ? 'sum' : t.h % 2 === 0 ? 'height' : 'end';
+    assert.equal(t.best, best);
   }
-});
-
-test('step 2: about 25, exactly 24.24', () => {
-  const { nums, round, about, exact, twice, small } = data.guess;
-  nums.forEach((n, i) => assert.equal(Number(n.toPrecision(1)), round[i]));
-  assert.equal(area(...round), about);
-  near(area(...nums), exact);
-  near(2 * exact, twice);
-  near(exact / 10, small);
-});
-
-test('step 3: 30 and not 300', () => {
-  const { a, b, mm, h, area: right, wrong } = data.units;
-  assert.equal(mm / 10, h);
-  assert.equal(area(a, b, h), right);
-  assert.equal(area(a, b, mm), wrong);
-});
-
-test('practice: 15.405, 35, 10, and halving twice is wrong', () => {
-  const { sail, flag, two, once } = data.practice;
-  near(area(sail.a, sail.b, sail.h), sail.exact);
-  const guess = area(...[sail.a, sail.b, sail.h].map((n) => Number(n.toPrecision(1))));
-  assert.equal(guess, sail.about);
-  for (const other of [sail.twice, sail.other])
-    assert.ok(Math.abs(other - guess) > 10 * Math.abs(sail.exact - guess));
-  assert.equal(area(flag.mm / 10, flag.b, flag.h), flag.area);
-  assert.equal((two.base * two.mm) / 10 - area(two.a, two.b, two.h), two.diff);
-  assert.equal(area(once.a, once.b, once.h), once.area);
-  assert.equal(((once.a + once.b) / 2) * (once.h / 2), once.wrong);
-});
-
-test('the sea: more pieces than waves', () => {
-  assert.ok(data.sea.waves < data.sea.rounds && data.sea.least > 1);
+  assert.deepEqual(data.halves.map(area), [36, 30, 22.5]);
 });

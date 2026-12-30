@@ -14,10 +14,14 @@ export function readLab(url) {
   return { html, data: new Function(`return ${found[1]}`)() };
 }
 
+/** A step's own tasks have a text too, but nothing to type or choose. */
+const isQuestion = (t) =>
+  Boolean(t.options || t.range || (t.parts && !t.parts.some(Array.isArray)));
+
 /** Every question of the lab, with its place: "practice 3". */
 export function questions(data) {
   return Object.entries(data).flatMap(([name, list]) =>
-    Array.isArray(list) && list[0]?.q && (list[0].parts || list[0].options || list[0].range)
+    Array.isArray(list) && list[0]?.q && isQuestion(list[0])
       ? list.map((q, i) => ({ ...q, place: `${name} ${i + 1}` }))
       : [],
   );
@@ -89,7 +93,7 @@ export function checksItself(q) {
       return p.up ? `^{${want[i]}}` : `${want[i]}`.replace('-', '−');
     })
     .join('');
-  const lines = filled.split(/, | and | {2,}/).filter((s) => s.includes('='));
+  const lines = filled.split(/, | and |\n| {2,}/).filter((s) => s.includes('='));
   const read = lines.map((s) => holds(s));
   if (read.length && !read.includes(undefined)) return read.every(Boolean);
   // A sum with a gap: 6^{?} × 6^{4} = 6^{9}.

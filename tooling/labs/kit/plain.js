@@ -260,8 +260,14 @@ var Lab = (function () {
     var n = 0;
     q.parts.forEach(function (p) {
       // Between two gaps with names the comma would start a line: a space is enough.
-      if (typeof p === 'string')
-        return row.appendChild(text(make('span'), p.replace(/, (?=[A-Za-z])/g, ' \u00a0')));
+      // A line break in the text starts a new line of the row.
+      if (typeof p === 'string') {
+        p.split('\n').forEach(function (line, k) {
+          if (k) row.appendChild(make('i', { cls: 'break' }));
+          if (line) row.appendChild(text(make('span'), line.replace(/, (?=[A-Za-z])/g, ' \u00a0')));
+        });
+        return undefined;
+      }
       var i = n;
       n += 1;
       if (list.length === 1 || st.done) {
@@ -598,6 +604,24 @@ var Lab = (function () {
         return q.options.indexOf(String(t));
       });
   }
+  /** A table: the first row is the head; on: "row.column" cells to mark. */
+  function sheet(ui, rows, title, on) {
+    var t = make('table', { cls: 'data' });
+    if (title) t.appendChild(text(make('caption'), title));
+    rows.forEach(function (r, i) {
+      var tr = make('tr');
+      r.forEach(function (c, j) {
+        var mark = on && on.indexOf(i + '.' + j) >= 0 ? { cls: 'on' } : {};
+        tr.appendChild(text(make(i && j ? 'td' : 'th', mark), typeof c === 'number' ? num(c) : c));
+      });
+      t.appendChild(tr);
+    });
+    $('boards').appendChild(t);
+  }
+  /** The table as a picture of a question: ['table', rows, title, cells to mark at the end]. */
+  function table(ui, a, st) {
+    sheet(ui, a[0], a[1], st.done ? a[2] : null);
+  }
   /** The end of one task of a step: on to the next open one, or to the next step. */
   function finish(ui, s, count, ok, words, word) {
     var left = [];
@@ -825,6 +849,8 @@ var Lab = (function () {
   return {
     run: run,
     finish: finish,
+    sheet: sheet,
+    table: table,
     num: num,
     text: text,
     C: C,

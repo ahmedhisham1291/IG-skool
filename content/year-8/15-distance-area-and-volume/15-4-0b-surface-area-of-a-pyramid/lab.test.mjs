@@ -1,59 +1,40 @@
-// The lab "The gold pyramid" (surface area of a pyramid).
-//   node --test content/year-8/15-distance-area-and-volume/15-4-0b-surface-area-of-a-pyramid/lab.test.mjs
-// Fails when the lab breaks a lab rule or when any answer the lab accepts is wrong.
+// The lab "Surface area of a pyramid": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import { checkLab, sum } from '../../../../tooling/labs/plain-check.mjs';
 
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
+/** All the faces of a pyramid: b the side of the base, h the height of a face. */
+const whole = ({ b, h, three }) => (three ? 4 * ((b * h) / 2) : b * b + 4 * ((b * h) / 2));
 
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-});
+const hand = {
+  'work 1': (q) => [q.pic[1].b ** 2, whole(q.pic[1]) - q.pic[1].b ** 2],
+  'practice 1': (q) => [whole(q.pic[1])],
+  'practice 2': (q) => [whole(q.pic[1])],
+  'practice 3': [(2 * ((132 - 36) / 4)) / 6],
+  'practice 4': [(2 * ((6 * 36) / 4)) / 12],
+  'practice 5': (q) => [whole(q.pic[1]) - q.pic[1].b ** 2],
+  'practice 6': (q) => [whole(q.pic[1])],
+  'practice 8': [2 * (9 * 6 + 9 * 4 + 6 * 4)],
+  // The choices in words, read and decided one by one.
+  'work 2': '5 cm, along the face',
+  'practice 7': '1 square and 4 triangles, one on each side',
+};
 
-test('the lab reports progress over its seven tasks', () => {
-  assert.match(html, /var TOTAL = STEPS\.length \+ 4;/);
-  assert.match(html, /Kit\.progress\(Object\.keys\(S\.done\)\.length, TOTAL\)/);
-});
-
-const tri = (b, h) => 0.5 * b * h;
-const square = (b, f) => b * b + 4 * tri(b, f);
-
-test('steps 1 and 2: 15 cm is on the face, 864 and not 756', () => {
-  const { b, up, f, A, B, total, wrong } = data.big;
-  assert.equal(Math.hypot(b / 2, up), f);
-  assert.deepEqual([b * b, tri(b, f)], [A, B]);
-  assert.equal(square(b, f), total);
-  assert.equal(square(b, up), wrong);
-});
-
-test('step 3: four equal triangles 28, taller sides 43', () => {
-  const { b, h, f, face, same, side, total } = data.three;
-  assert.equal(tri(b, h), face);
-  assert.equal(4 * face, same);
-  assert.equal(tri(b, f), side);
-  assert.equal(face + 3 * side, total);
-});
-
-test('practice: 161, 5 cm, 28, the cube needs more', () => {
-  const { base, back, letter, more } = data.practice;
-  assert.equal(square(base.b, base.f), base.total);
-  assert.equal(4 * tri(base.b, base.f), base.four);
-  assert.equal(square(back.b, back.f), back.total);
-  assert.equal(square(letter.x, 3 * letter.x), letter.total);
-  assert.equal(square(1, 3), letter.k);
-  assert.equal(square(more.b, more.f), more.pyramid);
-  assert.equal(6 * more.edge ** 2, more.cube);
-  assert.ok(more.cube > more.pyramid);
-});
-
-test('the mummy: every area is a whole number', () => {
-  assert.ok(data.mummy.least > Math.max(...data.mummy.b) / 2, 'every face reaches the point');
-  for (const b of data.mummy.b)
-    for (let f = data.mummy.least; f <= data.mummy.most; f += 1)
-      assert.ok(Number.isInteger(tri(b, f)));
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  const two = data.work[1].pic[1];
+  assert.equal(Math.hypot(two.v, two.b / 2), two.h, 'the two heights belong together');
+  assert.equal(whole(two), 144);
+  assert.equal(whole(data.practice[3].pic[1]), 216);
+  const solids = [...data.work, ...data.practice].flatMap((q) => (q.pic ? [q.pic[1]] : []));
+  for (const p of [...solids, ...data.parts.map((t) => t.net)]) {
+    // A square pyramid stands when its face is higher than half the base; four equal faces need
+    // a triangle whose sides are long enough to close: all its angles below 90 degrees.
+    assert.ok(p.h > p.b / 2, `base ${p.b}, face ${p.h}`);
+  }
+  for (const t of data.parts) {
+    assert.equal(sum(t.parts.map((p) => p[3])), whole(t.net));
+    assert.ok(t.ok.includes(`${whole(t.net)} cm²`));
+  }
 });

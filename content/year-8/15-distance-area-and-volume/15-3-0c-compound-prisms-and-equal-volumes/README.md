@@ -7,14 +7,6 @@ One-topic lesson L8-15.3c (docs/adr/0112): Work out the volume of a compound pri
 - Pictures: 8 questions carry a figure (docs/adr/0135); the measures stay in the words too.
 - Chapter exam: 2 bank questions of this lesson in 1 slot of the chapter's `unit-test.json` (2 written for it).
 - Video: `video-rich/` (rich 2D look; docs/adr/0116), voiced from one kept take.
-- Lab: `lab.src.html` (docs/adr/0113, docs/adr/0133), "The juice stand". One idea: take a solid apart into simple parts, and a volume can keep its size while the shape changes.
-
-| Lab step | What the kid does |
-| --- | --- |
-| Cut | Lifts the roof off a carton, finds two volumes and adds them |
-| Front | A step with a ramp: two areas first, then times the length once |
-| Same | Pulls a lower prism until it holds as much as the first one: twice as long |
-| Practice | A carton, a prism with the same volume, whole cubes from melted wax, a missing half |
-| Bees | Works out six cartons before three bees find the juice |
+- Lab: `lab.src.html`, a plain lab (docs/adr/0156), "Split it, then add". Steps: Split, Work out, Same; then practice questions of every type in the workbook exercise, with the special cases. Our own numbers and words.
 
 All questions, solutions and texts are our own work, written from the topic and standard facts.
