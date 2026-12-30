@@ -31,6 +31,7 @@ import {
   sampleSoonOutline,
 } from '../model/samples';
 import { ChapterLabView } from './ChapterLabScreen';
+import { GoalView } from './GoalScreen';
 import { LearnView } from './LearnScreen';
 import { LessonView } from './LessonScreen';
 import { miniPlayerGallery } from './miniPlayerGallery';
@@ -577,6 +578,40 @@ export const learnGallery: GalleryEntry[] = [
         ),
       }),
   },
+  {
+    id: 'learn-lines',
+    title: 'Home, with its lines',
+    group: g,
+    render: () => (
+      <LearnView
+        title={title}
+        state={{ status: 'ready', data: sampleOutline() }}
+        onRetry={noop}
+        onOpenLesson={noop}
+        onOpenSection={noop}
+        goal={{ state: { goal: 3, done: 2, reached: false, streak: 2 }, onOpen: noop }}
+        saved={{ count: 4, onOpen: noop }}
+        onSearch={noop}
+      />
+    ),
+  },
+  ...([2, 3] as const).map((done) => ({
+    id: done === 3 ? 'goal-reached' : 'goal-week',
+    title: done === 3 ? 'This week, goal reached' : 'This week',
+    group: g,
+    render: () => (
+      <GoalView
+        state={{
+          status: 'ready',
+          data: { goal: 3, done, reached: done === 3, streak: done === 3 ? 4 : 0 },
+        }}
+        error={null}
+        onGoal={noop}
+        onRetry={noop}
+        onBack={noop}
+      />
+    ),
+  })),
   {
     id: 'lesson-saved',
     title: 'Lesson, saved to come back to',

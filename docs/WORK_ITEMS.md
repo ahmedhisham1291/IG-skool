@@ -492,6 +492,10 @@ Asked by the owner on 30 December 2026: type a topic and go straight to the less
 
 Asked by the owner on 30 December 2026: mark a lesson to revise before an exam (docs/adr/0162). Done when: the bookmark is on every lesson, the list is on the kid's home and follows the kid to another phone, nobody else reads it, and CI is green.
 
+## W453 A weekly goal
+
+Asked by the owner on 30 December 2026: a reason to come back each week (docs/adr/0163). Done when: the kid's home shows the week's lessons against the kid's own goal and the weeks in a row, the kid can change the goal, and CI is green.
+
 ## W437 A plain lab for the area of a parallelogram
 
 Asked by the owner on 30 December 2026: lesson labs should look and teach like the recap labs (docs/adr/0156). Done when: the lab of L8-15.2a is replaced, its number test and its touch test pass, CI is green and the update is out.

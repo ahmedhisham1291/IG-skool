@@ -25,14 +25,17 @@ import {
 } from '@/ui';
 import { ContinueCard } from '../components/ContinueCard';
 import { ChapterList } from '../components/ChapterList';
+import { GoalRow } from '../components/GoalRow';
 import { CountsArc, countsText } from '../components/OutlineRows';
 import { sectionCounts, sumCounts } from '../model/chapter';
 import { useOpenParts } from '@/lib/openPartsStore';
 import { chapterKey, isOpen, type OpenState } from '@/lib/openParts';
+import { useGoalState } from '../hooks/useGoal';
 import { useOutline } from '../hooks/useLearn';
 import { useSavedLessons } from '../hooks/useSaved';
 import { useRefreshOnFocus } from '@/lib/refreshOnFocus';
 import { toViewState, type ViewState } from '@/lib/viewState';
+import type { GoalState } from '../model/goal';
 import type { Outline, OutlineSection } from '../model/outline';
 import { learnRoutes } from '../model/routes';
 
@@ -44,6 +47,8 @@ export interface LearnViewProps {
   onOpenSection: (sectionId: string) => void;
   /** Opens the search; left out, there is no line for it. */
   onSearch?: () => void;
+  /** The week's goal; left out until it is known. */
+  goal?: { state: GoalState; onOpen: () => void };
   /** How many lessons the kid saved, and where they are; none, no line. */
   saved?: { count: number; onOpen: () => void };
   /** Quiz questions waiting to be put right (docs/adr/0160); none, no row. */
@@ -125,8 +130,9 @@ function OutlineBody(props: Omit<LearnViewProps, 'title' | 'state'> & { outline:
       {outline.open ? null : (
         <Notice message={outline.someOpen ? words.lockedSomeNotice : words.lockedNotice} />
       )}
-      {props.onSearch || props.saved || props.mistakes ? (
+      {props.goal || props.onSearch || props.saved || props.mistakes ? (
         <View>
+          {props.goal ? <GoalRow {...props.goal} /> : null}
           {props.onSearch ? (
             <Row
               icon={Search}
@@ -199,6 +205,7 @@ export function LearnScreen() {
   const name = useCurrentName();
   const outline = useOutline();
   const saved = useSavedLessons(outline.data);
+  const week = useGoalState(outline.data);
   const { open, toggle } = useOpenParts(useCurrentUserId());
   return (
     <LearnView
@@ -211,6 +218,7 @@ export function LearnScreen() {
       onOpenUnitTest={(id) => router.push(assessmentRoutes.exam(id))}
       openParts={open}
       onToggle={toggle}
+      goal={week ? { state: week, onOpen: () => router.push(learnRoutes.goal) } : undefined}
       saved={{
         count: saved.length,
         onOpen: () => router.push(learnRoutes.saved),

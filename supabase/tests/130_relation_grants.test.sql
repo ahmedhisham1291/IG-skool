@@ -57,6 +57,7 @@ select set_eq(
     'questions SELECT', 'questions INSERT', 'questions UPDATE', 'questions DELETE',
     'saved_lessons SELECT', 'saved_lessons DELETE',
     'sections SELECT', 'sections INSERT', 'sections UPDATE', 'sections DELETE',
+    'study_plans SELECT',
     'subjects SELECT', 'subjects INSERT', 'subjects UPDATE', 'subjects DELETE',
     'subscriptions SELECT',
     'v_attempt_history SELECT',
