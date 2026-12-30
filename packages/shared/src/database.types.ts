@@ -2998,17 +2998,23 @@ export type Database = {
       study_plans: {
         Row: {
           kid_id: string;
+          reminder_days: number[];
+          reminder_minute: number;
           updated_at: string;
           weekly_goal: number;
         };
         ComputedFields: never;
         Insert: {
           kid_id: string;
+          reminder_days?: number[];
+          reminder_minute?: number;
           updated_at?: string;
           weekly_goal?: number;
         };
         Update: {
           kid_id?: string;
+          reminder_days?: number[];
+          reminder_minute?: number;
           updated_at?: string;
           weekly_goal?: number;
         };
@@ -4542,6 +4548,10 @@ export type Database = {
         }[];
       };
       set_recap_covers: { Args: { p_lessons: string[]; p_recap: string }; Returns: number };
+      set_study_reminder: {
+        Args: { p_days: number[]; p_kid: string; p_minute: number };
+        Returns: undefined;
+      };
       set_weekly_goal: { Args: { p_goal: number }; Returns: number };
       setting_int: {
         Args: { p_default: number; p_key: string; p_max: number; p_min: number };
