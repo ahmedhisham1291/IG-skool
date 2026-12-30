@@ -132,7 +132,7 @@ export const strings = {
     // A parent's new account (docs/adr/0122).
     signUp: {
       title: 'Create a parent account',
-      body: "Follow your children's progress here. Their accounts belong to yours.",
+      body: 'Follow your children’s progress here. Their accounts belong to yours.',
       email: 'Email',
       password: 'Password',
       submit: 'Create account',
@@ -165,7 +165,7 @@ export const strings = {
       refused: 'This account cannot sign in here. Students use the IG-Skool app on their phone.',
       replaced: 'You were signed out because this account was opened on another device.',
       link_invalid:
-        'That link has expired or was already used. Choose "Forgot password?" to get a code by email.',
+        'That link has expired or was already used. Choose “Forgot password?” to get a code by email.',
       parents_closed:
         'Parent accounts are not open on the website yet. Keep the email: its link still works, so try it again later.',
       password_saved: 'Your password is saved. Sign in with it to continue.',
@@ -186,7 +186,7 @@ export const strings = {
       lost: `Lost your phone or authenticator app? Write to ${CONTACT_EMAIL} to reset your second step. Staff can also ask an admin.`,
       replaceNumber: 'I no longer have this number',
       lostNumber:
-        'No longer have this number? Sign out, choose "Forgot password?" and take the code by email. You can then add your new number.',
+        'No longer have this number? Sign out, choose “Forgot password?” and take the code by email. You can then add your new number.',
     },
     setup: {
       title: 'Add a second step',
@@ -511,8 +511,8 @@ export const strings = {
       chapterBody: (free: boolean, lessons: number, changes: number) => {
         const all = `This chapter has ${lessons} ${lessons === 1 ? 'lesson' : 'lessons'}; ${changes} will change.`;
         return free
-          ? `${all} The chapter's exam is free too while every lesson in it is free.`
-          : `${all} Only children who have Pro will open them, and the chapter's exam.`;
+          ? `${all} The chapter’s exam is free too while every lesson in it is free.`
+          : `${all} Only children who have Pro will open them, and the chapter’s exam.`;
       },
       chapterConfirm: (free: boolean, lessons: number) =>
         `Make ${lessons} ${lessons === 1 ? 'lesson' : 'lessons'} ${free ? 'Free' : 'Pro'}`,
@@ -561,7 +561,7 @@ export const strings = {
       editSubject: 'Edit subject',
       renameSection: 'Rename section',
       save: 'Save changes',
-      deleteTitle: (title: string) => `Delete "${title}"?`,
+      deleteTitle: (title: string) => `Delete “${title}”?`,
       deleteSubject: (sections: string, lessons: string) =>
         `The subject and everything in it (${sections}, ${lessons}) are removed for every student, with their progress. This cannot be undone.`,
       deleteSection: (lessons: string) =>
@@ -802,7 +802,7 @@ export const strings = {
       saved: 'Question saved',
       notSaved: (reason: string) => `The question was not saved. ${reason}`,
       delete: 'Delete question',
-      deleteTitle: (stem: string) => `Delete "${stem}"?`,
+      deleteTitle: (stem: string) => `Delete “${stem}”?`,
       deleteBody:
         'The question, its answer key and its image are removed from the bank. This cannot be undone.',
       deleteInUse: (count: number) =>
@@ -949,7 +949,7 @@ export const strings = {
       save: 'Save',
       saved: 'Saved',
       delete: 'Delete',
-      deleteTitle: (title: string) => `Delete "${title}"?`,
+      deleteTitle: (title: string) => `Delete “${title}”?`,
       deleteBody: 'The questions stay in the bank. This cannot be undone.',
       deleteHasAttempts:
         'Students have taken this already, so it cannot be deleted. Unpublish it instead.',
@@ -985,11 +985,11 @@ export const strings = {
       fileHint: 'A .json file of up to 1 MB. The format is in docs/LESSON_PACK.md.',
       check: 'Choose file',
       import: 'Import lesson',
-      imported: (title: string) => `Imported "${title}" as a draft lesson`,
+      imported: (title: string) => `Imported “${title}” as a draft lesson`,
       openLesson: 'Open content',
       summary: (questions: number, quiz: boolean, exam: boolean) =>
         `${questions} ${questions === 1 ? 'question' : 'questions'}${quiz ? ', a quiz' : ''}${exam ? ', an exam' : ''}`,
-      ready: (title: string) => `"${title}" is ready to import`,
+      ready: (title: string) => `“${title}” is ready to import`,
       problems: (count: number) =>
         `${count === 1 ? 'One problem' : `${count} problems`} in the file. Fix ${count === 1 ? 'it' : 'them'} and choose the file again.`,
       notJson: 'This file is not JSON. Export a pack from the panel to see the format.',
@@ -998,24 +998,24 @@ export const strings = {
       noFile: 'Choose a pack file.',
       pictures: 'Pictures',
       picturesHint: (count: number) =>
-        `The notes show ${count === 1 ? '1 picture' : `${count} pictures`}. Choose ${count === 1 ? 'its file' : 'their files'} from the pack's diagrams folder.`,
+        `The notes show ${count === 1 ? '1 picture' : `${count} pictures`}. Choose ${count === 1 ? 'its file' : 'their files'} from the pack’s diagrams folder.`,
       choosePictures: 'Choose pictures',
       picturesListLabel: 'Pictures the notes show',
       pictureReady: 'Ready',
       pictureMissing: 'Not chosen',
       pictureWrongType: 'Wrong type or over 2 MB',
       pictureLinkName: (file: string) =>
-        `A picture link names "${file}": use diagrams/ and a file name of lower-case letters, digits and hyphens ending in .png, .jpg or .webp.`,
+        `A picture link names “${file}”: use diagrams/ and a file name of lowercase letters, digits and hyphens ending in .png, .jpg or .webp.`,
       pictureLinkLine: (file: string) =>
-        `The picture link to "${file}" must sit on a line of its own.`,
+        `The picture link to “${file}” must sit on a line of its own.`,
       pictureLinkAlt: (file: string) =>
-        `The picture "${file}" needs a description of 1 to 200 characters.`,
+        `The picture “${file}” needs a description of 1 to 200 characters.`,
       pictureLinkCount: 'The notes link more than 30 pictures.',
       picturesTooLarge: 'The pictures are larger than 1.9 MB together.',
       noPictures: 'Choose every picture the notes show, each a PNG, JPEG or WebP.',
       picturesRefused: 'The pictures do not match the notes. Choose them again and check the list.',
       figuresOff:
-        'Nothing was imported: a question of this pack has a picture drawn from data, and "Pictures in questions" is off in Settings.',
+        'Nothing was imported: a question of this pack has a picture drawn from data, and “Pictures in questions” is off in Settings.',
       pictureStoreFailed:
         'The pictures could not be saved, so nothing was imported. Try again in a moment.',
       exportTitle: 'Export a lesson',
@@ -1079,7 +1079,7 @@ export const strings = {
     admin: {
       edit: 'Edit class',
       delete: 'Delete class',
-      deleteTitle: (name: string) => `Delete "${name}"?`,
+      deleteTitle: (name: string) => `Delete “${name}”?`,
       deleteBody:
         'The class and its attachments are removed. Students keep their accounts and their progress.',
       membersHeading: 'Students',
@@ -1234,7 +1234,7 @@ export const strings = {
     openLabel: (name: string) => `Open ${name}`,
     remove: 'Remove',
     removeLabel: (name: string) => `Remove ${name}`,
-    removeTitle: (name: string) => `Remove "${name}"?`,
+    removeTitle: (name: string) => `Remove “${name}”?`,
     removeBody: 'Students no longer see it. A file is deleted for good.',
     cancel: 'Cancel',
     link: 'Link',
@@ -1380,7 +1380,7 @@ export const strings = {
       nameHint: 'Shown to their classes and in the panel.',
       failures: {
         conflict:
-          'This address already has an account. If it is a teacher who lost the link, they can use "Forgot password?" on the sign-in page.',
+          'This address already has an account. If it is a teacher who lost the link, they can use “Forgot password?” on the sign-in page.',
       } as Partial<Record<ErrorCode, string>>,
     },
     inviteParent: {
@@ -1390,7 +1390,7 @@ export const strings = {
       nameHint: 'Shown to them in the app and to you here.',
       failures: {
         conflict:
-          'This address already has an account, or somebody has started to sign up with it. A parent who lost the way in can use "Forgot password?" on the sign-in page.',
+          'This address already has an account, or somebody has started to sign up with it. A parent who lost the way in can use “Forgot password?” on the sign-in page.',
       } as Partial<Record<ErrorCode, string>>,
     },
     // "Add a child", under a parent or to the admin's own account (docs/adr/0130).
@@ -1498,7 +1498,7 @@ export const strings = {
       resendInvite: 'Resend invite',
       resendInviteHint: 'Emails a new invitation link. The old link stops working.',
       resendInviteUsed:
-        'They have already opened their invitation, so it cannot be sent again. Ask them to use "Forgot password?" on the sign-in page.',
+        'They have already opened their invitation, so it cannot be sent again. Ask them to use “Forgot password?” on the sign-in page.',
       resetTwoStep: 'Reset second step',
       resetTwoStepHint:
         'Only after you have checked who they are. They set it up again at the next sign-in, and we email them.',
@@ -1815,7 +1815,7 @@ export const strings = {
       },
       {
         title: 'I forgot my password',
-        body: 'Choose "Forgot password?" on the sign-in page. We email a code to your address, and you set a new password with it.',
+        body: 'Choose “Forgot password?” on the sign-in page. We email a code to your address, and you set a new password with it.',
       },
       {
         title: 'I lost my phone or my authenticator app',
@@ -1827,7 +1827,7 @@ export const strings = {
       },
       {
         title: 'I want to delete an account',
-        body: 'In the phone app, open Settings and choose "Delete family account", or remove one child from their page.',
+        body: 'In the phone app, open Settings and choose “Delete family account”, or remove one child from their page.',
       },
     ],
   },
@@ -1836,7 +1836,7 @@ export const strings = {
   front: {
     metaTitle: 'IG-Skool: maths for Year 7 to Year 12',
     metaDescription:
-      "Maths for Year 7 to Year 12: video lessons, notes, quizzes and exams on the phone. Parents follow every child's progress.",
+      'Maths for Year 7 to Year 12: video lessons, notes, quizzes and exams on the phone. Parents follow every child’s progress.',
     title: 'Maths for Year\u00a07 to Year\u00a012, one lesson at a time',
     body: 'Your children learn in the IG-Skool phone app. You follow their progress here.',
     signUp: 'Create a parent account',
@@ -1848,7 +1848,7 @@ export const strings = {
       items: [
         {
           title: 'All your children in one place',
-          body: "One account for the family. See each child's lessons, quizzes and exams as they finish them.",
+          body: 'One account for the family. See each child’s lessons, quizzes and exams as they finish them.',
         },
         {
           title: 'You decide who signs in',
@@ -2071,7 +2071,7 @@ export const strings = {
       'content-lesson-withdrawn': 'Content, a withdrawn lesson',
       'content-preview': 'Content, student preview',
       'content-preview-card': 'Content, student preview of a revision card',
-      'content-preview-recap-card': "Content, student preview of a recap's revision card",
+      'content-preview-recap-card': 'Content, student preview of a recap’s revision card',
       'lesson-loading': 'Lesson page, loading',
       'lesson-lab': 'Lesson page, lab',
       'lesson-lab-none': 'Lesson page, no lab',
@@ -2178,7 +2178,7 @@ export const strings = {
       offlineTitle: 'You are offline',
       offlineBody: 'Check your internet connection, then try again.',
       dialogOpen: 'Delete lesson',
-      dialogTitle: 'Delete "Area of a circle"?',
+      dialogTitle: 'Delete “Area of a circle”?',
       dialogBody:
         'The lesson, its notes and its quiz are removed for every student. This cannot be undone.',
       dialogConfirm: 'Delete lesson',

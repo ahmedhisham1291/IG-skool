@@ -511,6 +511,10 @@ Asked by the owner on 30 December 2026: a dark look for studying at night (docs/
 
 Asked by the owner on 30 December 2026: ask for a store rating after a good exam result, parents only (docs/adr/0167). Done when: the system's sheet is asked for as a parent leaves a good result, seldom, never for a kid, and CI is green. It needs a new build.
 
+## W470 Fix my mistakes stands out, and every word right
+
+Asked by the owner on 30 December 2026: highlight the round of missed questions in its own colour, link each question to its lesson, and correct every word in the app (docs/adr/0168). Done when: the card is on the kid's home in both themes, a question opens its lesson and the round waits, the texts of the apps, emails, legal pages and lessons were checked, and CI is green.
+
 ## W437 A plain lab for the area of a parallelogram
 
 Asked by the owner on 30 December 2026: lesson labs should look and teach like the recap labs (docs/adr/0156). Done when: the lab of L8-15.2a is replaced, its number test and its touch test pass, CI is green and the update is out.

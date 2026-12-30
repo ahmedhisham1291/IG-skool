@@ -2,7 +2,9 @@
 import type { GalleryEntry } from '@/ui';
 import { Screen } from '@/ui';
 import { strings } from '@/strings';
-import { PracticeRowView } from '../components/PracticeRow';
+import { assessmentSamples, QuizView } from '@/features/assessments';
+import { LessonLink } from '../components/LessonLink';
+import { PracticeCardView } from '../components/PracticeCard';
 import { PracticeDoneView, PracticeEmptyView } from './PracticeScreen';
 
 const noop = () => undefined;
@@ -10,13 +12,42 @@ const group = 'Practice';
 
 export const practiceGallery: GalleryEntry[] = [
   {
-    id: 'practice-row',
+    id: 'practice-card',
     group,
-    title: 'Home line',
+    title: 'Home card',
     render: () => (
       <Screen title={strings.home.greeting('Omar', 19)}>
-        <PracticeRowView count={4} onOpen={noop} />
+        <PracticeCardView count={4} onOpen={noop} />
       </Screen>
+    ),
+  },
+  {
+    id: 'practice-question',
+    group,
+    title: 'A question with the way to its lesson',
+    render: () => (
+      <QuizView
+        title={strings.practice.title}
+        source={<LessonLink title="Circumference of a circle" onOpen={noop} />}
+        question={assessmentSamples.SAMPLE_QUESTIONS[0]!}
+        number={1}
+        total={4}
+        answered={0}
+        draft={{ choice: 'b' }}
+        result={undefined}
+        keyboard={false}
+        onSelect={noop}
+        onChangeText={noop}
+        onKey={noop}
+        onKeyboard={noop}
+        onCheck={noop}
+        checking={false}
+        error={null}
+        isLast={false}
+        onNext={noop}
+        onFinish={noop}
+        onClose={noop}
+      />
     ),
   },
   {

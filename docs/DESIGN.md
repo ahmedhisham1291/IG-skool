@@ -23,6 +23,7 @@ Components use token names, never a hex value. The values here are the light the
 | `brass` | `#C9A35B` | The accent: the arc, achievements, the active tab mark. As text only on ink |
 | `brass-deep` | `#8A6A24` | Brass-coloured text and icons on light surfaces |
 | `brass-soft` | `#FAF4E6` | Behind a revision card's formula box, with a brass hairline; its text is `ink` (14:1). The card's "Watch out" is `danger-soft` with a 3-point `danger` side line, its heading `danger` (4.5:1) |
+| `highlight-surface` | `#EAD9B4` | The one highlighted card of a screen ("Fix my mistakes"), with a brass hairline and a brass disc; its text is `ink`. Dark theme: `#4A3D20` |
 | `sky` | `#3498DB` | Information and links on ink, the timer arc |
 | `sky-deep` | `#1C6FB7` | Links and information on light surfaces |
 | `success`, `success-soft` | `#0E7A5B`, `#E3F6EF` | Correct, done. On ink use `#6EE7B7` |

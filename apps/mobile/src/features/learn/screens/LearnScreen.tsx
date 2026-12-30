@@ -9,7 +9,7 @@ import { BookOpen, Bookmark, Search } from '@/ui/icons';
 import { View } from 'react-native';
 import { assessmentRoutes } from '@/features/assessments';
 import { useCurrentName, useCurrentUserId } from '@/features/auth';
-import { PracticeRow } from '@/features/practice';
+import { PracticeCard } from '@/features/practice';
 import { strings } from '@/strings';
 import {
   EmptyState,
@@ -51,7 +51,7 @@ export interface LearnViewProps {
   goal?: { state: GoalState; onOpen: () => void };
   /** How many lessons the kid saved, and where they are; none, no line. */
   saved?: { count: number; onOpen: () => void };
-  /** Quiz questions waiting to be put right (docs/adr/0160); none, no row. */
+  /** The highlighted card of quiz questions to put right (docs/adr/0160, 0168); none, no card. */
   mistakes?: ReactNode;
   /** The chapter lab and the chapter exam; the gallery and some tests leave them out. */
   onOpenChapterLab?: (sectionId: string) => void;
@@ -127,10 +127,11 @@ function OutlineBody(props: Omit<LearnViewProps, 'title' | 'state'> & { outline:
       {outline.open || outline.next ? (
         <ContinueCard target={outline.next} onOpen={onOpenLesson} />
       ) : null}
+      {props.mistakes}
       {outline.open ? null : (
         <Notice message={outline.someOpen ? words.lockedSomeNotice : words.lockedNotice} />
       )}
-      {props.goal || props.onSearch || props.saved || props.mistakes ? (
+      {props.goal || props.onSearch || props.saved ? (
         <View>
           {props.goal ? <GoalRow {...props.goal} /> : null}
           {props.onSearch ? (
@@ -152,7 +153,6 @@ function OutlineBody(props: Omit<LearnViewProps, 'title' | 'state'> & { outline:
               testID="saved-row"
             />
           ) : null}
-          {props.mistakes}
         </View>
       ) : null}
       {outline.books.map((book) => {
@@ -224,7 +224,7 @@ export function LearnScreen() {
         onOpen: () => router.push(learnRoutes.saved),
       }}
       onSearch={() => router.push(learnRoutes.search)}
-      mistakes={<PracticeRow />}
+      mistakes={<PracticeCard />}
     />
   );
 }

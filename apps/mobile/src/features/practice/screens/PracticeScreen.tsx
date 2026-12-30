@@ -1,4 +1,4 @@
-// "Practise my mistakes" (docs/adr/0160): a round of the questions the kid last got wrong, asked and
+// "Fix my mistakes" (docs/adr/0160): a round of the questions the kid last got wrong, asked and
 // marked like a quiz, then how many were put right. No grade changes.
 import { isAppError, type PracticeDrawn, type ShownError } from '@ig-skool/shared';
 import { router } from 'expo-router';
@@ -17,6 +17,7 @@ import { showError } from '@/lib/errors';
 import { strings } from '@/strings';
 import { Arc, Button, EmptyState, Screen, Text, space } from '@/ui';
 import { CircleCheck } from '@/ui/icons';
+import { LessonLink } from '../components/LessonLink';
 import { useMarkPractice, usePracticeRound } from '../hooks/usePractice';
 
 const words = strings.practice;
@@ -32,6 +33,11 @@ function answerMessage(error: unknown): ShownError {
     return showError(error, { message: words.gone });
   }
   return showError(error);
+}
+
+export interface PracticeScreenProps {
+  /** The route opens the lesson: this feature does not know the lesson screens. */
+  onOpenLesson: (lessonId: string) => void;
 }
 
 export function PracticeEmptyView({ onClose }: { onClose: () => void }) {
@@ -82,7 +88,12 @@ export function PracticeDoneView({ right, total, more, onAnother, onClose }: Pra
   );
 }
 
-function Round({ drawn, onAnother }: { drawn: PracticeDrawn; onAnother: () => void }) {
+interface RoundProps extends PracticeScreenProps {
+  drawn: PracticeDrawn;
+  onAnother: () => void;
+}
+
+function Round({ drawn, onAnother, onOpenLesson }: RoundProps) {
   const [finished, setFinished] = useState(false);
   const mark = useMarkPractice();
   const q = useQuestionRound(drawn.questions, [], mark, answerMessage);
@@ -107,7 +118,10 @@ function Round({ drawn, onAnother }: { drawn: PracticeDrawn; onAnother: () => vo
       questions={[asked]}
     >
       <QuizView
-        title={words.from(asked.lesson_title)}
+        title={words.title}
+        source={
+          <LessonLink title={asked.lesson_title} onOpen={() => onOpenLesson(asked.lesson_id)} />
+        }
         finishLabel={words.finish}
         question={q.question}
         number={q.number}
@@ -132,7 +146,7 @@ function Round({ drawn, onAnother }: { drawn: PracticeDrawn; onAnother: () => vo
   );
 }
 
-export function PracticeScreen() {
+export function PracticeScreen({ onOpenLesson }: PracticeScreenProps) {
   const round = usePracticeRound();
   if (round.error && !round.isFetching) {
     return (
@@ -149,7 +163,12 @@ export function PracticeScreen() {
   if (!round.data || round.isFetching) return <PlayerLoading title={words.title} onClose={leave} />;
   if (round.data.questions.length === 0) return <PracticeEmptyView onClose={leave} />;
   return (
-    <Round key={round.dataUpdatedAt} drawn={round.data} onAnother={() => void round.refetch()} />
+    <Round
+      key={round.dataUpdatedAt}
+      drawn={round.data}
+      onAnother={() => void round.refetch()}
+      onOpenLesson={onOpenLesson}
+    />
   );
 }
 

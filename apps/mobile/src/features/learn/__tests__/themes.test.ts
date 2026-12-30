@@ -4,6 +4,8 @@ import { contrastOver } from '../model/contrast';
 
 const TEXT: [ColorToken, ColorToken[]][] = [
   ['text', ['paper', 'surface', 'formulaSurface', 'warningSurface', 'successSoft', 'dangerSoft']],
+  ['text', ['highlightSurface']],
+  ['onLight', ['brass']],
   ['textMuted', ['paper', 'surface']],
   ['link', ['paper', 'surface']],
   ['danger', ['paper', 'surface', 'dangerSoft']],

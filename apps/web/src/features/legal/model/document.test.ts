@@ -131,7 +131,7 @@ describe('legal documents', () => {
 
   it('names the identifier of the phone a parent signs in on', () => {
     expect(documentTexts(privacyPolicy).join(' ')).toMatch(
-      /When a parent signs in in the phone app, we also keep a scrambled form of a random identifier/,
+      /When a parent signs in through the phone app, we also keep a scrambled form of a random identifier/,
     );
   });
 

@@ -5,6 +5,7 @@ import { Clock, VideoOff } from '@/ui/icons';
 import type { ReactNode } from 'react';
 import { formatClock } from '@/lib/format';
 import type { ViewState } from '@/lib/viewState';
+import { PracticeCardView } from '@/features/practice';
 import { strings } from '@/strings';
 import { Slot, samplePictureUri, type GalleryEntry, type SlotSample } from '@/ui';
 import { PlayerToolbar } from '../components/PlayerToolbar';
@@ -148,6 +149,7 @@ const learn = (state: Parameters<typeof LearnView>[0]['state'], openParts: OpenS
     onOpenChapterLab={noop}
     onOpenUnitTest={noop}
     openParts={openParts}
+    mistakes={<PracticeCardView count={4} onOpen={noop} />}
     onToggle={noop}
   />
 );
