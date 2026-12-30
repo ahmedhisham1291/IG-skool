@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Ratios with different units lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Ratios with different units<small>Learner 8, Chapter 12</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with ratios -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Same units first',
+          intro: 'A ratio compares numbers only when their units are the same.',
+          same: [
+            {
+              q: 'Which unit gives whole numbers for both?',
+              given: ['400 m', '1 km'],
+              units: [
+                ['m', [400, 1000], ''],
+                ['km', [0.4, 1], 'It is not wrong, but 0.4 is a decimal. Find an easier unit.'],
+              ],
+              best: 0,
+              ok: '400 : 1000 = 2 : 5. The smaller unit gives whole numbers.',
+            },
+            {
+              q: 'Which unit gives whole numbers for both?',
+              given: ['3 m', '45 cm'],
+              units: [
+                ['m', [3, 0.45], 'It is not wrong, but 0.45 is a decimal. Find an easier unit.'],
+                ['cm', [300, 45], ''],
+              ],
+              best: 1,
+              ok: '300 : 45 = 20 : 3. Not 3 : 45!',
+            },
+            {
+              q: 'Which unit is easy for both?',
+              given: ['1 minute', '36 seconds'],
+              units: [
+                [
+                  'minutes',
+                  [1, 0.6],
+                  'It is not wrong, but 0.6 is a decimal. Find an easier unit.',
+                ],
+                ['seconds', [60, 36], ''],
+              ],
+              best: 1,
+              ok: '60 : 36 = 5 : 3. A minute has 60 seconds, not 100.',
+            },
+          ],
+          end: 'You can compare amounts with different units.',
+          how: [
+            'For every question',
+            'Change everything to the smallest unit.',
+            'Leave the units out.',
+            'Simplify.',
+          ],
+          words: [
+            ['Same units', 'Change first, then simplify'],
+            ['Length', '1 km = 1000 m, 1 m = 100 cm, 1 cm = 10 mm'],
+            ['Mass', '1 t = 1000 kg, 1 kg = 1000 g, 1 g = 1000 mg'],
+            ['Time', '1 hour = 60 minutes, 1 minute = 60 seconds'],
+            ['The answer', 'A ratio has no units'],
+          ],
+          work: [
+            {
+              q: 'Write the ratio 1.25 t : 500 kg in its simplest form.',
+              parts: ['1.25 t = ', 1250, ' kg\nRatio: ', 5, ' : ', 2],
+              why: [
+                [[125, 1, 4], '1 t is 1000 kg.'],
+                [[1250, 25, 10], 'Right so far. 5 still divides both.'],
+                [[1250, 2, 5], 'Keep the order: 1.25 t comes first.'],
+              ],
+              no: 'First 1.25 × 1000. Then simplify with 500.',
+              hint: '1250 : 500. 250 divides both.',
+              ok: '1250 : 500, both ÷ 250.',
+            },
+            {
+              q: 'Write the ratio 600 m : 1.2 km : 90 m in its simplest form.',
+              parts: [20, ' : ', 40, ' : ', 3],
+              why: [
+                [[60, 120, 9], 'Right so far. 3 still divides all of them.'],
+                [[200, 400, 30], 'Right so far. 10 still divides all of them.'],
+                [[100, 2, 15], '1.2 km is 1200 m.'],
+              ],
+              no: 'Metres first: 600 : 1200 : 90.',
+              hint: '30 divides 600, 1200 and 90.',
+              ok: '600 : 1200 : 90, all ÷ 30.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Simplify 750 g : 2 kg.',
+              parts: [3, ' : ', 8],
+              why: [
+                [[375, 1], '2 kg is 2000 g.'],
+                [[75, 200], 'Right so far. 25 still divides both.'],
+                [[15, 40], 'Right so far. 5 still divides both.'],
+                [[8, 3], 'Keep the order.'],
+              ],
+              hint: '750 : 2000.',
+              ok: '750 : 2000, both ÷ 250.',
+            },
+            {
+              q: 'Simplify $1.40 : 80 cents.',
+              parts: [7, ' : ', 4],
+              why: [
+                [[70, 40], 'Right so far. 10 still divides both.'],
+                [[14, 8], 'Right so far. 2 still divides both.'],
+                [[4, 7], 'Keep the order.'],
+              ],
+              hint: '$1.40 is 140 cents.',
+              ok: '140 : 80, both ÷ 20.',
+            },
+            {
+              q: 'A recipe has 400 g of nuts and 1 kg of dates. Omar writes the ratio 400 : 1. What went wrong?',
+              options: ['The units are different', 'The order is wrong', 'Nothing, it is correct'],
+              a: 0,
+              why: ['', 'Nuts come first in both.', 'That means 400 times as many nuts as dates.'],
+              hint: 'Write both in grams.',
+              ok: '400 : 1000 = 2 : 5.',
+            },
+            {
+              q: 'Simplify half an hour : 2 minutes : 40 seconds.',
+              parts: [45, ' : ', 3, ' : ', 1],
+              why: [
+                [[90, 6, 2], 'Right so far. 2 still divides all of them.'],
+                [[30, 2, 40], 'Those are still different units. Use seconds.'],
+                [[15, 1, 20], 'The units are different. Use seconds.'],
+              ],
+              hint: 'In seconds: 1800 : 120 : 40.',
+              ok: '1800 : 120 : 40, all ÷ 40.',
+            },
+            {
+              q: 'Simplify 56 cm : 64 mm : 0.8 m.',
+              parts: [35, ' : ', 4, ' : ', 50],
+              why: [
+                [[280, 32, 400], 'Right so far. 8 still divides all of them.'],
+                [[70, 8, 100], 'Right so far. 2 still divides all of them.'],
+                [[140, 16, 200], 'Right so far. 4 still divides all of them.'],
+                [[35, 4, 5], '0.8 m is 800 mm.'],
+              ],
+              hint: 'In mm: 560 : 64 : 800.',
+              ok: '560 : 64 : 800, all ÷ 16.',
+            },
+            {
+              q: '350 g of butter, 450 g of sugar and 1.3 kg of flour. Mona says 7 : 9 : 26. Ziad says 35 : 45 : 13. Who is right?',
+              options: ['Mona', 'Ziad', 'Nobody'],
+              a: 0,
+              why: [
+                '',
+                '1.3 kg is 1300 g, not 130 g.',
+                'In grams: 350 : 450 : 1300. Divide by 50.',
+              ],
+              hint: '350 : 450 : 1300.',
+              ok: 'All three ÷ 50.',
+            },
+            {
+              q: 'Three routes take 50 minutes, 1[[1/2]] hours and 1 hour 20 minutes. Write the ratio.',
+              parts: [5, ' : ', 9, ' : ', 8],
+              why: [
+                [[5, 15, 12], 'An hour has 60 minutes, not 100.'],
+                [[50, 90, 80], 'Now simplify.'],
+                [[1, 3, 2], '1 hour 20 minutes is 80 minutes, not 100.'],
+              ],
+              hint: 'In minutes: 50 : 90 : 80.',
+              ok: '50 : 90 : 80, all ÷ 10.',
+            },
+            {
+              q: 'Two cups hold 480 ml. Five mugs hold 1.5 litres. How much does one of each hold?',
+              parts: ['Cup: ', 240, ' ml\nMug: ', 300, ' ml'],
+              why: [
+                [[480, 1500], 'That is all the cups and all the mugs.'],
+                [[240, 0.3], 'The mug in ml, please: 1.5 litres is 1500 ml.'],
+                [[240, 30], '1.5 litres is 1500 ml, not 150 ml.'],
+              ],
+              no: '480 ÷ 2, and 1500 ÷ 5.',
+              hint: '1.5 litres = 1500 ml.',
+              ok: 'One mug holds more, and the ratio is 4 : 5.',
+            },
+            {
+              q: 'Hana types 18 words in 45 seconds. Adam types 12 words in 36 seconds. Who is faster?',
+              parts: ['Hana: ', 2.5, ' seconds for a word\nAdam: ', 3, ' seconds for a word'],
+              why: [
+                [[0.4, 3], 'Hana: seconds ÷ words, 45 ÷ 18.'],
+                [[27, 24], 'Divide, do not subtract.'],
+                [[3, 2.5], 'Hana is first: 45 ÷ 18.'],
+              ],
+              no: 'Seconds ÷ words, for both.',
+              hint: '45 ÷ 18 and 36 ÷ 12.',
+              ok: 'Hana needs less time for a word, so she is faster.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Ratios.pictures,
+            steps: [
+              Ratios.unitStep(
+                {
+                  id: 'same',
+                  tab: 'Units',
+                  how: [
+                    'Which unit?',
+                    'Both amounts in the same unit.',
+                    'The smaller unit gives whole numbers.',
+                    'Then leave the unit out and simplify.',
+                  ],
+                },
+                DATA.same,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Two steps',
+                  'Change to the smaller unit.',
+                  'Simplify.',
+                  'With three amounts: all three in the same unit.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

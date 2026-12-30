@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Comparing proportions lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Comparing proportions<small>Learner 8, Chapter 12</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with ratios -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Make them equally big',
+          intro: 'Two mixes are easy to compare when they have the same number of parts.',
+          mix: [
+            {
+              q: 'Which mix has the greater part of blue? Repeat the mixes until both have the same number of parts.',
+              a: [1, 3],
+              b: [2, 4],
+              names: ['Mix A', 'Mix B'],
+              ok: 'In equal mixes B has more blue than A. [[1/4]] is less than [[1/3]].',
+            },
+            {
+              q: 'These two are close. Which one has the greater part of blue?',
+              a: [2, 3],
+              b: [3, 5],
+              names: ['Mix A', 'Mix B'],
+              ok: 'In 40 parts, A has 16 blue and B has 15. So A has a little more.',
+            },
+            {
+              q: 'B has more blue parts. Is it a stronger blue?',
+              a: [3, 4],
+              b: [6, 8],
+              names: ['Mix A', 'Mix B'],
+              ok: 'No. Both are the same: 3 : 4 = 6 : 8.',
+            },
+          ],
+          end: 'You can compare two mixes and give the reason.',
+          how: [
+            'For every question',
+            'Change each ratio into a fraction of the whole.',
+            'Use the same bottom number, or decimals.',
+            'Compare, and answer the question: darker or lighter?',
+          ],
+          words: [
+            ['Proportion', 'A fraction of the whole'],
+            ['Compare', 'Common denominator, decimals or percentages'],
+            ['Darker', 'The greater proportion of colour'],
+            ['Lighter', 'The greater proportion of white'],
+            ['Different totals', 'More things can still be a smaller proportion'],
+          ],
+          shade: [
+            {
+              q: 'White and red: Ali mixes 3 : 12 and Sara mixes 4 : 12. How much red for 1 white?',
+              parts: ['Ali 1 : ', 4, '\nSara 1 : ', 3],
+              why: [
+                [[12, 12], 'Divide by the first number: 3 for Ali, 4 for Sara.'],
+                [[9, 8], 'Divide, do not subtract.'],
+                [[3, 4], 'Ali: 12 ÷ 3.'],
+              ],
+              no: '12 ÷ 3 for Ali and 12 ÷ 4 for Sara.',
+              hint: '12 ÷ 3 and 12 ÷ 4.',
+              ok: 'Ali has more red for each white, so his paint is darker.',
+            },
+            {
+              q: 'Yellow and white: Lemon is 4 : 3 and Sun is 7 : 5. Write the white part with the bottom 84.',
+              parts: ['Lemon: ', 36, ' of 84\nSun: ', 35, ' of 84'],
+              why: [
+                [[48, 49], 'That is the yellow part.'],
+                [[3, 5], 'Lemon: [[3/7]] of 84. Sun: [[5/12]] of 84.'],
+                [[63, 60], 'Lemon has 4 + 3 parts, not 4.'],
+              ],
+              no: 'Lemon is [[3/7]] white, Sun is [[5/12]] white.',
+              hint: '84 ÷ 7 × 3 and 84 ÷ 12 × 5.',
+              ok: 'Lemon has more white, so it is the lighter yellow.',
+            },
+          ],
+          practice: [
+            {
+              q: 'White and red paint. Which one is the darker red?',
+              options: ['2 : 6', '3 : 12', 'They are the same'],
+              a: 1,
+              why: ['2 : 6 is only 3 red for 1 white.', '', '2 : 6 = 1 : 3 and 3 : 12 = 1 : 4.'],
+              hint: 'How much red for 1 white?',
+              ok: '3 : 12 = 1 : 4, so 4 red for 1 white.',
+            },
+            {
+              q: 'Blue and white paint. Which one is the lighter blue?',
+              options: ['3 : 5', '5 : 7', 'They are the same'],
+              a: 0,
+              why: [
+                '',
+                '5 : 7 has [[7/12]] = 0.583… white. That is less.',
+                '[[5/8]] and [[7/12]] are not equal.',
+              ],
+              hint: 'Lighter: more white. Compare [[5/8]] and [[7/12]].',
+              ok: '[[5/8]] = [[15/24]] and [[7/12]] = [[14/24]].',
+            },
+            {
+              q: 'Orange and pineapple juice: Gamal mixes 1 : 4 and Mai mixes 2 : 9. Whose drink has the greater proportion of pineapple?',
+              options: ['Gamal', 'Mai', 'They are the same'],
+              a: 1,
+              why: [
+                '[[4/5]] = [[44/55]], but Mai has [[45/55]].',
+                '',
+                'The bottom numbers are 5 and 11.',
+              ],
+              hint: '[[4/5]] and [[9/11]]: use the bottom 55.',
+              ok: '[[9/11]] = [[45/55]] is more than [[4/5]] = [[44/55]].',
+            },
+            {
+              q: 'Laila has 20 magazines and 8 books. Yara has 35 magazines and 14 books. Who has the greater proportion of magazines?',
+              options: ['Laila', 'Yara', 'They are the same'],
+              a: 2,
+              why: ['Simplify both ratios.', 'She has more magazines, but also more books.', ''],
+              hint: 'Simplify 20 : 8 and 35 : 14.',
+              ok: 'Both are 5 : 2, so [[5/7]] of the things are magazines.',
+            },
+            {
+              q: 'One shop has 18 coats and 42 jumpers. Another has 25 coats and 60 jumpers. Which has the greater proportion of coats?',
+              options: ['The first shop', 'The second shop', 'They are the same'],
+              a: 0,
+              why: [
+                '',
+                'It has more coats, but [[25/85]] is only 0.294…',
+                '3 : 7 and 5 : 12 are not equal.',
+              ],
+              hint: '18 of 60 and 25 of 85.',
+              ok: '[[18/60]] = 0.3, and [[25/85]] = 0.294…',
+            },
+            {
+              q: 'In class A, 12 of 30 students walk to school. In class B, 11 of 25 walk. Write both as percentages.',
+              parts: ['A: ', 40, '%\nB: ', 44, '%'],
+              why: [
+                [[12, 11], 'Those are the numbers of students.'],
+                [[36, 33], '12 of 30: 12 ÷ 30 = 0.4.'],
+              ],
+              no: 'A: 12 ÷ 30. B: 11 ÷ 25.',
+              hint: '12 ÷ 30 = 0.4 and 11 ÷ 25 = 0.44.',
+              ok: 'B has fewer students who walk, but the greater proportion.',
+            },
+            {
+              q: 'Sugar, milk and flour: cake A is 2 : 1 : 3 and cake B is 3 : 2 : 5. Which cake has the greater proportion of sugar?',
+              options: ['Cake A', 'Cake B', 'They are the same'],
+              a: 0,
+              why: [
+                '',
+                '3 is more than 2, but cake B has 10 parts.',
+                'A has [[2/6]] and B has [[3/10]].',
+              ],
+              hint: 'Add all three numbers for each cake.',
+              ok: '[[2/6]] = 0.333… and [[3/10]] = 0.3.',
+            },
+            {
+              q: 'Blue and white: A is 2 : 5 and B is 3 : 8. A student says: “B is darker, because 3 is more than 2.” What went wrong?',
+              options: [
+                'They must compare fractions of the whole',
+                'They must compare the white parts only',
+                'Nothing, it is correct',
+              ],
+              a: 0,
+              why: [
+                '',
+                'The white parts alone are not enough either.',
+                'A has [[2/7]] = 0.285… and B has [[3/11]] = 0.272…',
+              ],
+              hint: 'What fraction is blue in each one?',
+              ok: '[[2/7]] = [[22/77]] and [[3/11]] = [[21/77]], so A is darker.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Ratios.pictures,
+            steps: [
+              Ratios.mixStep(
+                {
+                  id: 'mix',
+                  tab: 'Mixes',
+                  how: [
+                    'What to look for',
+                    'Repeat a mix: its colour does not change.',
+                    'Stop when both bars have the same number of parts.',
+                    'Then count the coloured parts.',
+                  ],
+                },
+                DATA.mix,
+              ),
+              {
+                id: 'shade',
+                tab: 'Work out',
+                how: [
+                  'Two ways',
+                  'Write both as 1 : *n*, when that is easy.',
+                  'Or write both as fractions with the same bottom number.',
+                  'Lighter means more white.',
+                ],
+                rounds: DATA.shade,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

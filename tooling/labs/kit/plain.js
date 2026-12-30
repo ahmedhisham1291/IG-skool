@@ -14,6 +14,7 @@ var Lab = (function () {
     target.textContent = '';
     String(content === undefined || content === null ? '' : content)
       .replace(/(\d) (?=(?:mm|cm|m|km)(?![a-z]))/g, '$1\u00a0')
+      .replace(/(\d) : (?=[\d*])/g, '$1\u00a0:\u00a0')
       .split(/(\n|\^\{[^{}]*\}|\[\[[^[\]]*\]\]|\*[a-z]\*)/)
       .forEach(function (bit) {
         if (!bit) return;

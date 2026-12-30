@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Sharing in the same ratio lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Sharing in the same ratio<small>Learner 8, Chapter 12</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with ratios -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'What is fair?',
+          intro: 'People often share in the ratio of what they paid or worked.',
+          fair: [
+            {
+              q: 'Nour paid $20 and Omar paid $30 for a game. They sell it for $100. Which way is fair?',
+              names: ['Nour', 'Omar'],
+              head: 'Paid ($)',
+              gave: [20, 30],
+              unit: 'dollar',
+              get: 100,
+              ok: 'Both get 2 dollars for every dollar they paid. The ratio 20 : 30 is 2 : 3.',
+            },
+            {
+              q: 'Three friends earn $240 together. Which way is fair?',
+              names: ['Ali', 'Mona', 'Karim'],
+              head: 'Hours',
+              gave: [5, 3, 4],
+              unit: 'hour',
+              get: 240,
+              ok: 'Everyone gets 20 dollars for every hour. The shares are 100, 60 and 80.',
+            },
+          ],
+          end: 'You can share in the ratio of payments, hours or ages.',
+          how: [
+            'For every question',
+            'Write the ratio in the order of the names.',
+            'Simplify it: the numbers get easier.',
+            'Share the new amount in this ratio.',
+          ],
+          words: [
+            ['Same ratio', 'Use what each person paid, worked or is old'],
+            ['Simplify first', '12 000 : 18 000 is 2 : 3'],
+            ['Profit', 'What you get − what you paid'],
+            ['Loss', 'What you paid − what you get'],
+            ['Ages change', 'Next year the ratio is different'],
+          ],
+          work: [
+            {
+              q: 'They pay $12 000, $18 000 and $30 000 for a shop. Write the ratio.',
+              parts: [2, ' : ', 3, ' : ', 5],
+              why: [
+                [[12, 18, 30], 'Right so far. 6 still divides all of them.'],
+                [[4, 6, 10], 'Right so far. 2 still divides all of them.'],
+                [[6, 9, 15], 'Right so far. 3 still divides all of them.'],
+              ],
+              no: 'Divide all three by 6000.',
+              hint: '12 : 18 : 30, then ÷ 6.',
+              ok: 'All three ÷ 6000.',
+            },
+            {
+              q: 'They sell the shop for $80 000 and share it in the ratio 2 : 3 : 5. What does the third person get?',
+              parts: [40000, ' dollars'],
+              why: [
+                [[8000], 'That is one part. The third person has 5.'],
+                [[30000], 'That is what they paid.'],
+                [[16000], 'Divide by all 10 parts, not by 5.'],
+              ],
+              hint: '80 000 ÷ 10 = 8000.',
+              ok: '5 × 8000 = 40 000.',
+            },
+            {
+              q: 'The third person paid $30 000 and gets $40 000. What is the profit?',
+              parts: [10000, ' dollars'],
+              why: [
+                [[70000], 'Subtract, do not add.'],
+                [[20000], 'That is the profit of all three together.'],
+              ],
+              hint: 'What you get − what you paid.',
+              ok: '40 000 − 30 000 = 10 000.',
+            },
+          ],
+          practice: [
+            {
+              q: 'They earn $500 and share it in the ratio of their hours. How much does Hana get?',
+              pic: [
+                'table',
+                [
+                  ['Name', 'Hours'],
+                  ['Zain', 6],
+                  ['Hana', 10],
+                  ['Adam', 4],
+                  ['Sami', 5],
+                ],
+                'Hours of work',
+              ],
+              parts: [200, ' dollars'],
+              why: [
+                [[125], 'Those are equal shares.'],
+                [[20], 'That is for one hour. Hana worked 10.'],
+                [[50], 'Divide by all 25 hours, not by 10.'],
+              ],
+              hint: '6 + 10 + 4 + 5 = 25 hours.',
+              ok: '500 ÷ 25 = 20, and 10 × 20 = 200.',
+            },
+            {
+              q: 'Children of 5, 7, 9 and 11 years share $4800 in the ratio of their ages. How much does the oldest get?',
+              parts: [1650, ' dollars'],
+              why: [
+                [[1200], 'Those are equal shares.'],
+                [[150], 'That is one part. The oldest has 11.'],
+                [[750], 'That is the youngest.'],
+              ],
+              hint: '5 + 7 + 9 + 11 = 32, and 4800 ÷ 32 = 150.',
+              ok: '11 × 150 = 1650.',
+            },
+            {
+              q: 'Every year, 180 oranges are shared in the ratio of the ages. This year the children are 2, 5 and 8. How many does the youngest get now, and how many in 5 years?',
+              parts: ['Now: ', 24, '\nIn 5 years: ', 42],
+              why: [
+                [[24, 24], 'In 5 years the ages are 7, 10 and 13.'],
+                [[24, 84], 'All the children get older, not only the youngest.'],
+                [[24, 29], 'Not 5 oranges more. Work it out with the ages 7, 10 and 13.'],
+              ],
+              no: 'Now: 180 ÷ 15 × 2. Then use the ages 7, 10 and 13.',
+              hint: 'Parts now: 15. Parts in 5 years: 30.',
+              ok: '2 × 12 = 24 and 7 × 6 = 42: 18 more.',
+            },
+            {
+              q: 'Tarek pays $15 000, Laila pays $65 000 and Dina pays the rest of a $130 000 house. Write the ratio.',
+              parts: [3, ' : ', 13, ' : ', 10],
+              why: [
+                [[15, 65, 50], 'Right so far. 5 still divides all of them.'],
+                [[3, 13, 26], 'Dina pays only the rest: 130 000 − 80 000.'],
+              ],
+              hint: 'Dina pays 50 000.',
+              ok: '15 : 65 : 50, all ÷ 5.',
+            },
+            {
+              q: 'They sell the house for $208 000 and share it 3 : 13 : 10. What is the profit of Dina, who paid $50 000?',
+              parts: [30000, ' dollars'],
+              why: [
+                [[80000], 'That is what she gets. Take away what she paid.'],
+                [[78000], 'That is the profit of all three together.'],
+                [[26000], 'Those are equal shares of the profit.'],
+              ],
+              hint: 'One part: 208 000 ÷ 26 = 8000.',
+              ok: '10 × 8000 = 80 000, and 80 000 − 50 000 = 30 000.',
+            },
+            {
+              q: 'Three friends pay $1200, $900 and $1500 for a boat. They sell it for $2400. How much does each one get?',
+              parts: [800, ', ', 600, ', ', 1000],
+              why: [
+                [[800, 800, 800], 'Those are equal shares.'],
+                [[400, 300, 500], 'That is what each one loses.'],
+              ],
+              no: 'The ratio is 4 : 3 : 5. Then 2400 ÷ 12.',
+              hint: '4 : 3 : 5 has 12 parts, and 2400 ÷ 12 = 200.',
+              ok: '4 × 200, 3 × 200 and 5 × 200.',
+            },
+            {
+              q: 'The boat again: they paid $1200, $900 and $1500, and got $800, $600 and $1000. Who lost the least money?',
+              options: ['The first one', 'The second one', 'The third one'],
+              a: 1,
+              why: [
+                'The first one lost 1200 − 800 = 400.',
+                '',
+                'The third one lost 1500 − 1000 = 500.',
+              ],
+              hint: 'Paid − got, for each one.',
+              ok: '900 − 600 = 300 dollars.',
+            },
+            {
+              q: 'Two people work 4 hours and 6 hours. Tomorrow both work 2 hours more. Is the ratio still 2 : 3?',
+              options: ['Yes', 'No, it is 3 : 4', 'No, it is 4 : 5'],
+              a: 1,
+              why: [
+                'Adding the same number changes a ratio. Only multiplying keeps it.',
+                '',
+                'Now it is 6 hours and 8 hours.',
+              ],
+              hint: '6 : 8.',
+              ok: '6 : 8 = 3 : 4.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Object.assign({}, Ratios.pictures),
+            steps: [
+              Ratios.fairStep(
+                {
+                  id: 'fair',
+                  tab: 'Fair',
+                  how: [
+                    'What to look for',
+                    'Look at the last column of the table.',
+                    'Fair: everyone gets the same for each dollar or hour.',
+                    'That is sharing in the same ratio.',
+                  ],
+                },
+                DATA.fair,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three steps',
+                  'Write and simplify the ratio.',
+                  'Share the new amount.',
+                  'Profit = what you get − what you paid.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
