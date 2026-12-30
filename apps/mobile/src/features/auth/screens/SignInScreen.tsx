@@ -45,14 +45,12 @@ export interface SignInViewProps {
   validateOnMount?: boolean;
   /** A parent may type the WhatsApp number in place of the email (docs/adr/0131). */
   whatsappOn?: boolean;
-  /** The Turnstile widget while Turnstile is on, and whether its pass is ready. */
+  /** The robot check while a request waits for it. */
   captcha?: ReactNode;
-  captchaReady?: boolean;
 }
 
 interface FormSlots {
   captcha?: ReactNode;
-  captchaReady?: boolean;
 }
 
 /** The student sign-in: one code from a parent, nothing else (adr 0025). */
@@ -62,7 +60,6 @@ function KidForm({
   initial,
   validateOnMount,
   captcha,
-  captchaReady = true,
 }: {
   onSubmit: SignInViewProps['onKidSubmit'];
   submitting: boolean;
@@ -77,7 +74,7 @@ function KidForm({
   const submit = (value = code) => {
     setTouched(true);
     const result = kidSignInSchema.safeParse({ code: value });
-    if (result.success && captchaReady && !submitting) onSubmit(result.data.code);
+    if (result.success && !submitting) onSubmit(result.data.code);
   };
   return (
     <View style={styles.form}>
@@ -96,12 +93,7 @@ function KidForm({
         {words.kidCodeHelp}
       </Text>
       {captcha}
-      <Button
-        label={words.submit}
-        onPress={() => submit()}
-        loading={submitting}
-        disabled={!captchaReady}
-      />
+      <Button label={words.submit} onPress={() => submit()} loading={submitting} />
     </View>
   );
 }
@@ -114,7 +106,6 @@ function AdultForm({
   validateOnMount,
   whatsappOn = false,
   captcha,
-  captchaReady = true,
 }: {
   onSubmit: SignInViewProps['onAdultSubmit'];
   submitting: boolean;
@@ -127,9 +118,8 @@ function AdultForm({
   const schema = useMemo(() => adultSignInSchema(whatsappOn), [whatsappOn]);
   const form = useZodForm(schema, { identifier: initial ?? '', password: '' }, validateOnMount);
   const errors = form.formState.errors;
-  const blocked = submitting || !captchaReady;
   // The keyboard's Go key submits too, and it knows nothing of a disabled button.
-  const submit = () => void form.handleSubmit((values) => blocked || onSubmit(values))();
+  const submit = () => void form.handleSubmit((values) => submitting || onSubmit(values))();
   return (
     <View style={styles.form}>
       <Controller
@@ -168,7 +158,7 @@ function AdultForm({
       />
       <Button label={words.forgot} variant="text" onPress={onForgot} />
       {captcha}
-      <Button label={words.submit} onPress={submit} loading={submitting} disabled={blocked} />
+      <Button label={words.submit} onPress={submit} loading={submitting} disabled={submitting} />
     </View>
   );
 }
@@ -212,7 +202,6 @@ export function SignInView(props: SignInViewProps) {
           initial={props.initial?.code}
           validateOnMount={props.validateOnMount}
           captcha={props.captcha}
-          captchaReady={props.captchaReady}
         />
       ) : (
         <AdultForm
@@ -224,7 +213,6 @@ export function SignInView(props: SignInViewProps) {
           validateOnMount={props.validateOnMount}
           whatsappOn={props.whatsappOn}
           captcha={props.captcha}
-          captchaReady={props.captchaReady}
         />
       )}
     </Screen>
@@ -244,16 +232,19 @@ export function SignInScreen() {
   const whatsappOn = useWhatsappSignIn();
   const active = who === 'kid' ? kid : adult;
   const signInKid = (code: string) =>
-    kid.mutate({ code, captchaToken: captcha.token }, { onSettled: captcha.renew });
+    captcha.withPass((captchaToken) =>
+      kid.mutate({ code, captchaToken }, { onSettled: captcha.renew }),
+    );
 
-  // "Use on this phone" from the parent's app: sign the child in as soon as a pass is ready.
+  // "Use on this phone" from the parent's app: sign the child in at once.
   useEffect(() => {
-    if (!handoverCode || !captcha.ready || kid.isPending) return;
+    if (!handoverCode || kid.isPending) return;
     setHandoverCode(null);
     signInKid(handoverCode);
   });
 
   const changeWho = (next: Who) => {
+    captcha.cancel();
     kid.reset();
     adult.reset();
     setWho(next);
@@ -264,20 +255,22 @@ export function SignInScreen() {
       onWhoChange={changeWho}
       onKidSubmit={signInKid}
       onAdultSubmit={(values) =>
-        adult.mutate(
-          { ...values, captchaToken: captcha.token },
-          {
-            onSettled: captcha.renew,
-            onError: (error) => {
-              if (authReason(error) !== 'email_not_confirmed') return;
-              if (values.identifier.kind !== 'email') return;
-              setPendingSignUp({ email: values.identifier.email, password: values.password });
-              router.push(ROUTES.emailCode);
+        captcha.withPass((captchaToken) =>
+          adult.mutate(
+            { ...values, captchaToken },
+            {
+              onSettled: captcha.renew,
+              onError: (error) => {
+                if (authReason(error) !== 'email_not_confirmed') return;
+                if (values.identifier.kind !== 'email') return;
+                setPendingSignUp({ email: values.identifier.email, password: values.password });
+                router.push(ROUTES.emailCode);
+              },
             },
-          },
+          ),
         )
       }
-      submitting={active.isPending}
+      submitting={active.isPending || captcha.waiting}
       error={active.error ? authMessage(active.error, who) : null}
       notice={notice ? NOTICES[notice] : null}
       onForgot={() => router.push(ROUTES.resetPassword)}
@@ -286,7 +279,6 @@ export function SignInScreen() {
       whatsappOn={whatsappOn}
       initial={handoverCode ? { code: handoverCode } : undefined}
       captcha={<CaptchaView captcha={captcha} />}
-      captchaReady={captcha.ready}
     />
   );
 }

@@ -1,0 +1,28 @@
+# 0150 The robot check runs when a form is sent, out of sight
+
+- Status: accepted
+- Date: 2026-12-30
+- Work item: W430
+- Changes: 0021 (when the widget loads and what is seen; what the server checks stays)
+
+## Context
+
+The owner reported that sign-in freezes and is slow because of Cloudflare, and asked that people do not see the check. Turnstile's work can hold up the page's main thread for seconds on WebKit (iPhone, Safari; several reports in Cloudflare's community, 2025 and 2026). We ran it when a form opened, so just as people typed; again after every try, a successful one too; and every 4.5 minutes on an idle phone screen. The phone's button was off until a pass came, and on the website a check that hung had no end.
+
+## Decision
+
+- The widget loads when a form is sent, never before. The button is busy while it runs, and the request goes with the pass by itself. Nothing loads after the pass is used.
+- The widget is rendered with `appearance: 'interaction-only'`; the phone keeps its WebView out of sight too. The box shows only when Cloudflare asks for a tap.
+- The website has the phone's limits: 25 seconds, or 5 minutes once a tap is asked for. Then the button works again and a message with RC-201 says to press it again.
+- The widgets stay in "Managed" mode. The server's checks and limits are unchanged: no pass, no request.
+
+## Options considered
+
+- "Non-interactive" or "Invisible" mode: nobody ever sees a box, but Cloudflare can then not ask a suspicious visitor for a tap, and a real person it doubts has no way through.
+- No robot check: parents sign in with a password alone (0132), so no.
+
+## Consequences
+
+- A press takes a second or more longer, where the check used to run before it. The work itself is Cloudflare's: on WebKit the page can still stall for that time, behind a busy button.
+- A phone with an app older than this one opens the same `/captcha` page: it still runs the check when the screen opens, without the box unless a tap is asked for.
+- Not measured on a real phone.

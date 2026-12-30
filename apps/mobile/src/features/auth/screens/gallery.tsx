@@ -137,7 +137,6 @@ export const authGallery: GalleryEntry[] = [
         {...signIn}
         who="kid"
         captcha={<CaptchaRetry error={ROBOT_CHECK_STUCK} onRetry={noop} />}
-        captchaReady={false}
       />
     ),
   },

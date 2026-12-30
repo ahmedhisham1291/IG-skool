@@ -256,7 +256,6 @@ export const strings = {
     emailNotConfirmed: 'Confirm your email first. We sent you a 6-digit code.',
     captcha: {
       label: 'Robot check by Cloudflare',
-      wait: 'Checking that you are not a robot. This takes a second.',
       tap: 'Tap the box to show you are not a robot.',
       failed: 'The robot check did not load. Check your internet, then load it again.',
       stuck: 'The robot check did not finish. Load it again.',

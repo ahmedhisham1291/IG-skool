@@ -7,8 +7,6 @@
 
 import * as React from 'react';
 
-import { cn } from '@/lib/utils';
-
 const SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
 interface TurnstileApi {
@@ -19,6 +17,7 @@ interface TurnstileApi {
       action?: string;
       theme: 'light';
       size: 'flexible';
+      appearance: 'interaction-only';
       callback: (token: string) => void;
       'expired-callback': () => void;
       'error-callback': () => void;
@@ -27,7 +26,6 @@ interface TurnstileApi {
       'after-interactive-callback': () => void;
     },
   ): string;
-  reset(id: string): void;
   remove(id: string): void;
 }
 
@@ -45,12 +43,14 @@ function loadTurnstile(): Promise<TurnstileApi> {
     const script = document.createElement('script');
     script.src = SCRIPT_URL;
     script.async = true;
-    script.onload = () =>
-      window.turnstile ? resolve(window.turnstile) : reject(new Error('turnstile'));
-    script.onerror = () => {
+    // A failed load is forgotten, so the next widget loads the script again.
+    const fail = () => {
       loading = null;
+      script.remove();
       reject(new Error('turnstile'));
     };
+    script.onload = () => (window.turnstile ? resolve(window.turnstile) : fail());
+    script.onerror = fail;
     document.head.appendChild(script);
   });
   return loading;
@@ -66,8 +66,8 @@ export interface TurnstileProps {
   onInteractive?: () => void;
   /** The tap is done: Cloudflare checks it now. */
   onTapped?: () => void;
-  /** Change it to get a fresh pass (each pass works once). */
-  resetKey?: number;
+  /** Cloudflare's script did not load, so no pass will come. */
+  onLoadError?: () => void;
   className?: string;
   label: string;
 }
@@ -78,7 +78,7 @@ function Turnstile({
   onToken,
   onInteractive,
   onTapped,
-  resetKey = 0,
+  onLoadError,
   className,
   label,
 }: TurnstileProps) {
@@ -96,6 +96,10 @@ function Turnstile({
   React.useEffect(() => {
     onTappedRef.current = onTapped;
   }, [onTapped]);
+  const onLoadErrorRef = React.useRef(onLoadError);
+  React.useEffect(() => {
+    onLoadErrorRef.current = onLoadError;
+  }, [onLoadError]);
 
   React.useEffect(() => {
     let cancelled = false;
@@ -107,6 +111,8 @@ function Turnstile({
           action,
           theme: 'light',
           size: 'flexible',
+          // Out of sight unless Cloudflare asks for a tap (docs/adr/0150).
+          appearance: 'interaction-only',
           callback: (token) => onTokenRef.current(token),
           'expired-callback': () => onTokenRef.current(null),
           'error-callback': () => onTokenRef.current(null),
@@ -116,7 +122,11 @@ function Turnstile({
           'after-interactive-callback': () => onTappedRef.current?.(),
         });
       })
-      .catch(() => onTokenRef.current(null));
+      .catch(() => {
+        if (cancelled) return;
+        onTokenRef.current(null);
+        onLoadErrorRef.current?.();
+      });
     return () => {
       cancelled = true;
       if (widget.current) window.turnstile?.remove(widget.current);
@@ -124,20 +134,8 @@ function Turnstile({
     };
   }, [siteKey, action]);
 
-  React.useEffect(() => {
-    if (resetKey === 0 || !widget.current) return;
-    onTokenRef.current(null);
-    window.turnstile?.reset(widget.current);
-  }, [resetKey]);
-
   return (
-    <div
-      ref={box}
-      role="group"
-      aria-label={label}
-      data-testid="turnstile"
-      className={cn('min-h-[65px]', className)}
-    />
+    <div ref={box} role="group" aria-label={label} data-testid="turnstile" className={className} />
   );
 }
 

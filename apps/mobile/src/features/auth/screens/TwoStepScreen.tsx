@@ -37,7 +37,6 @@ export interface TwoStepViewProps {
   numberOnly?: boolean;
   /** The Turnstile widget for a WhatsApp send while Turnstile is on. */
   captcha?: ReactNode;
-  captchaReady?: boolean;
 }
 
 export function TwoStepView(props: TwoStepViewProps) {
@@ -77,12 +76,7 @@ export function TwoStepView(props: TwoStepViewProps) {
       {props.locked ? (
         <Button label={words.backToSignIn} onPress={props.onSignOut} />
       ) : whatsapp && !props.codeSent ? (
-        <Button
-          label={words.send}
-          onPress={props.onSend}
-          loading={props.sending}
-          disabled={props.captchaReady === false}
-        />
+        <Button label={words.send} onPress={props.onSend} loading={props.sending} />
       ) : (
         <View style={styles.form}>
           <CodeStep
@@ -138,23 +132,25 @@ export function TwoStepScreen() {
       methods={methods}
       method={method}
       onMethodChange={(next) => {
+        captcha.cancel();
         verify.reset();
         setChosen(next);
       }}
       maskedPhone={sentTo ?? step?.maskedPhone ?? null}
       codeSent={sentTo !== null}
       onSend={() => {
-        if (!captcha.ready) return;
-        send.mutate(captcha.token, {
-          onSuccess: (masked) => {
-            setSentTo(masked);
-            cooldown.start();
-            toast.show(strings.auth.emailCode.sent, 'success');
-          },
-          onSettled: captcha.renew,
-        });
+        captcha.withPass((captchaToken) =>
+          send.mutate(captchaToken, {
+            onSuccess: (masked) => {
+              setSentTo(masked);
+              cooldown.start();
+              toast.show(strings.auth.emailCode.sent, 'success');
+            },
+            onSettled: captcha.renew,
+          }),
+        );
       }}
-      sending={send.isPending}
+      sending={send.isPending || captcha.waiting}
       resendIn={cooldown.left}
       onVerify={(code) => verify.mutate({ method: method === 'app' ? 'totp' : 'whatsapp', code })}
       verifying={verify.isPending}
@@ -168,7 +164,6 @@ export function TwoStepScreen() {
         gate.status === 'signedIn' && gate.role === 'parent' && !!step?.hasPhone && !step.hasTotp
       }
       captcha={<CaptchaView captcha={captcha} />}
-      captchaReady={captcha.ready}
     />
   );
 }

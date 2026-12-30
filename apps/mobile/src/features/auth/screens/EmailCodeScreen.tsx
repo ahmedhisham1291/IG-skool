@@ -132,19 +132,20 @@ export function EmailCodeScreen() {
       submitting={verify.isPending || captcha.waiting}
       error={error ? authMessage(error) : null}
       onResend={() =>
-        captcha.ready &&
-        resend.mutate(
-          { email, captchaToken: captcha.token },
-          {
-            onSettled: captcha.renew,
-            onSuccess: () => {
-              cooldown.start();
-              toast.show(strings.auth.emailCode.sent, 'success');
+        captcha.withPass((captchaToken) =>
+          resend.mutate(
+            { email, captchaToken },
+            {
+              onSettled: captcha.renew,
+              onSuccess: () => {
+                cooldown.start();
+                toast.show(strings.auth.emailCode.sent, 'success');
+              },
             },
-          },
+          ),
         )
       }
-      resending={resend.isPending}
+      resending={resend.isPending || captcha.waiting}
       resendIn={cooldown.left}
       onBack={router.canGoBack() ? () => router.back() : undefined}
       captcha={<CaptchaView captcha={captcha} />}

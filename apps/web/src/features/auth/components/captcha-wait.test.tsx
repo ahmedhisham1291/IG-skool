@@ -4,6 +4,7 @@ import type { ReactElement } from 'react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import { strings } from '@/strings';
+import { PASS_TIMEOUT_MS } from '../hooks/use-step-captcha';
 import { EmailCodeStep } from './email-code-step';
 import { ResetRequestForm } from './reset-request-form';
 import { SignInForm } from './sign-in-form';
@@ -28,7 +29,7 @@ afterEach(() => {
 const type = (label: string, value: string) =>
   fireEvent.change(screen.getByLabelText(label), { target: { value } });
 
-const cases: [string, ReactElement, () => void, string][] = [
+const cases: [string, ReactElement, () => void][] = [
   [
     'sign in',
     <SignInForm key="in" action={action} siteKey={SITE_KEY} forgotHref="/forgot" />,
@@ -37,7 +38,6 @@ const cases: [string, ReactElement, () => void, string][] = [
       type(t.signIn.password, 'any words here');
       fireEvent.click(screen.getByRole('button', { name: t.signIn.submit }));
     },
-    t.signIn.captchaWait,
   ],
   [
     'ask for a reset code',
@@ -49,7 +49,6 @@ const cases: [string, ReactElement, () => void, string][] = [
       onSent={vi.fn()}
     />,
     () => fireEvent.click(screen.getByRole('button', { name: t.reset.submit })),
-    t.reset.captchaWait,
   ],
   [
     'confirm the email',
@@ -65,21 +64,57 @@ const cases: [string, ReactElement, () => void, string][] = [
       const submit = screen.queryByRole('button', { name: t.emailCode.submit });
       if (submit) fireEvent.click(submit);
     },
-    t.emailCode.captchaWait,
   ],
 ];
 
-it.each(cases)('%s: asks for the tap instead of a wait', async (_name, form, send, wait) => {
+const widgetOptions = (call = 0) => renderWidget.mock.calls[call]![1];
+
+it.each(cases)(
+  '%s: loads no check until the form is sent, then sends once',
+  async (_n, form, send) => {
+    render(form);
+    await act(async () => undefined);
+    expect(renderWidget).not.toHaveBeenCalled();
+    send();
+    await waitFor(() => expect(renderWidget).toHaveBeenCalledTimes(1));
+    expect(widgetOptions()).toMatchObject({ appearance: 'interaction-only' });
+    expect(action).not.toHaveBeenCalled();
+    await act(async () => widgetOptions().callback?.('a pass'));
+    expect(action).toHaveBeenCalledTimes(1);
+    expect(action).toHaveBeenCalledWith(expect.objectContaining({ captchaToken: 'a pass' }));
+    expect(screen.queryByTestId('turnstile')).toBeNull();
+  },
+);
+
+it.each(cases)('%s: asks for the tap only when Cloudflare does', async (_name, form, send) => {
   render(form);
-  await waitFor(() => expect(renderWidget).toHaveBeenCalledTimes(1));
-  const widget = renderWidget.mock.calls[0]![1];
   send();
-  expect(await screen.findByText(wait)).toBeTruthy();
-  act(() => widget['before-interactive-callback']?.());
-  expect(screen.getByText(TAP)).toBeTruthy();
-  expect(screen.queryByText(wait)).toBeNull();
-  // The tap did not come: the widget starts over.
-  act(() => widget['timeout-callback']?.());
-  expect(screen.getByText(wait)).toBeTruthy();
+  await waitFor(() => expect(renderWidget).toHaveBeenCalledTimes(1));
   expect(screen.queryByText(TAP)).toBeNull();
+  act(() => widgetOptions()['before-interactive-callback']?.());
+  expect(screen.getByText(TAP)).toBeTruthy();
+  // The tap did not come: the widget starts over.
+  act(() => widgetOptions()['timeout-callback']?.());
+  expect(screen.queryByText(TAP)).toBeNull();
+});
+
+it('gives the button back when the check never answers, and tries again on the next press', async () => {
+  const [, form, send] = cases[0]!;
+  render(form);
+  vi.useFakeTimers();
+  try {
+    send();
+    await act(async () => vi.advanceTimersByTimeAsync(100));
+    expect(renderWidget).toHaveBeenCalledTimes(1);
+    await act(async () => vi.advanceTimersByTimeAsync(PASS_TIMEOUT_MS));
+    expect(screen.getByText(t.signIn.captchaStuck)).toBeTruthy();
+    expect(screen.getByText(/RC-201/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: t.signIn.submit }));
+    await act(async () => vi.advanceTimersByTimeAsync(100));
+    expect(renderWidget).toHaveBeenCalledTimes(2);
+    await act(async () => widgetOptions(1).callback?.('a pass'));
+    expect(action).toHaveBeenCalledTimes(1);
+  } finally {
+    vi.useRealTimers();
+  }
 });

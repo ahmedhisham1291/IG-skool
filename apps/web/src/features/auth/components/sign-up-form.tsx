@@ -1,14 +1,13 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
 import { useServerAction } from '@/lib/use-server-action';
 import { strings } from '@/strings';
 import { Button } from '@/ui/button';
 import { TextField } from '@/ui/field';
-import { Notice } from '@/ui/notice';
 import { PasswordInput, strengthFor } from '@/ui/password-input';
 import { useStepCaptcha } from '../hooks/use-step-captcha';
 import { failureOfThrow, type AuthResult, type ShownFailure } from '../model/failures';
@@ -39,7 +38,6 @@ function SignUpForm({
   const t = strings.auth.signUp;
   const { run, pending, result } = useServerAction(action, failureOfThrow, { exclusive: true });
   const captcha = useStepCaptcha(siteKey);
-  const [waiting, setWaiting] = useState(false);
   const schema = useMemo(() => signUpSchema(whatsappOn), [whatsappOn]);
   const form = useForm<SignUpInput>({
     resolver: zodResolver(schema, undefined, { raw: true }),
@@ -53,16 +51,11 @@ function SignUpForm({
   const errors = form.formState.errors;
   const failure = result && !result.ok ? result : initialFailure;
 
-  const submit = async (values: SignUpInput) => {
-    if (!captcha.ready) {
-      setWaiting(true);
-      return;
-    }
-    setWaiting(false);
-    const answer = await run({ ...values, captchaToken: captcha.token });
-    captcha.renew();
-    if (answer?.ok) onSent(values.email.trim(), values.password);
-  };
+  const submit = (values: SignUpInput) =>
+    captcha.withPass(async (captchaToken) => {
+      const answer = await run({ ...values, captchaToken });
+      if (answer?.ok) onSent(values.email.trim(), values.password);
+    });
 
   return (
     <form noValidate onSubmit={form.handleSubmit(submit)} className="flex flex-col">
@@ -105,12 +98,7 @@ function SignUpForm({
         />
       </div>
       <StepCaptcha captcha={captcha} action="sign-up" />
-      {waiting && !captcha.ready ? (
-        <Notice tone="info" className="mt-4">
-          {captcha.needsTap ? strings.auth.signIn.captchaTap : t.captchaWait}
-        </Notice>
-      ) : null}
-      <Button type="submit" size="lg" block loading={pending} className="mt-8">
+      <Button type="submit" size="lg" block loading={pending || captcha.waiting} className="mt-8">
         {t.submit}
       </Button>
       <p className="mt-4 text-text-muted type-body">{t.agree}</p>

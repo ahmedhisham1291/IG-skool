@@ -58,11 +58,11 @@ function NumberForm({
     mode: 'onTouched',
     defaultValues: { phone: '' },
   });
-  const submit = async ({ phone }: PhoneInput) => {
-    const answer = await run({ phone, captchaToken: captcha.token });
-    captcha.renew();
-    if (answer?.ok) onSent(phone);
-  };
+  const submit = ({ phone }: PhoneInput) =>
+    captcha.withPass(async (captchaToken) => {
+      const answer = await run({ phone, captchaToken });
+      if (answer?.ok) onSent(phone);
+    });
   return (
     <form noValidate onSubmit={form.handleSubmit(submit)} className="flex flex-col">
       <FailureNotice failure={result && !result.ok ? result : null} />
@@ -76,14 +76,7 @@ function NumberForm({
         {...form.register('phone')}
       />
       <StepCaptcha captcha={captcha} action="password-reset" />
-      <Button
-        type="submit"
-        size="lg"
-        block
-        loading={pending}
-        disabled={!captcha.ready}
-        className="mt-8"
-      >
+      <Button type="submit" size="lg" block loading={pending || captcha.waiting} className="mt-8">
         {strings.auth.reset.submit}
       </Button>
     </form>

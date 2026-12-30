@@ -52,17 +52,16 @@ function EmailCodeStep({
 
   const check = (code: string) =>
     captcha.withPass((captchaToken) => {
-      void checked.run({ email, code, password, captchaToken }).then(captcha.renew);
+      void checked.run({ email, code, password, captchaToken });
     });
 
-  async function sendAgain() {
-    const answer = await sent.run({ email, captchaToken: captcha.token });
-    captcha.renew();
-    if (answer?.ok) {
+  const sendAgain = () =>
+    captcha.withPass(async (captchaToken) => {
+      const answer = await sent.run({ email, captchaToken });
+      if (!answer?.ok) return;
       checked.reset();
       start();
-    }
-  }
+    });
 
   return (
     <div>
@@ -75,23 +74,18 @@ function EmailCodeStep({
       ) : null}
       <CodeForm
         submitLabel={t.submit}
-        pending={checked.pending}
+        pending={checked.pending || captcha.waiting}
         failure={failure}
         onSubmit={check}
       />
-      {captcha.waiting ? (
-        <Notice tone="info" className="mt-4">
-          {captcha.needsTap ? strings.auth.signIn.captchaTap : t.captchaWait}
-        </Notice>
-      ) : null}
       <p className="mt-6 text-text-muted type-body">{t.nothing}</p>
       <StepCaptcha captcha={captcha} action="email-code" />
       <Button
         type="button"
         variant="tertiary"
         className="mt-2"
-        disabled={remainingMs > 0 || sent.pending || checked.pending || !captcha.ready}
-        onClick={() => void sendAgain()}
+        disabled={remainingMs > 0 || sent.pending || checked.pending || captcha.waiting}
+        onClick={sendAgain}
       >
         {remainingMs > 0 ? t.resendIn(formatCountdown(remainingMs)) : t.resend}
       </Button>

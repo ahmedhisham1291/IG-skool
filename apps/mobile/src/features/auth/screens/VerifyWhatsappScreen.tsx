@@ -38,7 +38,6 @@ export interface VerifyWhatsappViewProps {
   hideAuthenticator?: boolean;
   /** The Turnstile widget for a send while Turnstile is on. */
   captcha?: ReactNode;
-  captchaReady?: boolean;
 }
 
 function NumberStep(props: VerifyWhatsappViewProps) {
@@ -71,12 +70,7 @@ function NumberStep(props: VerifyWhatsappViewProps) {
         )}
       />
       {props.captcha}
-      <Button
-        label={words.send}
-        onPress={submit}
-        loading={props.sending}
-        disabled={props.captchaReady === false}
-      />
+      <Button label={words.send} onPress={submit} loading={props.sending} />
     </View>
   );
 }
@@ -137,7 +131,7 @@ export function VerifyWhatsappScreen() {
   const setPendingPhone = useAuthFlowStore((s) => s.setPendingPhone);
   // The number typed at sign-up gets its code by itself, once.
   useEffect(() => {
-    if (!pendingPhone || !captcha.ready) return;
+    if (!pendingPhone) return;
     setPendingPhone(null);
     setup.send(pendingPhone);
   });
@@ -146,11 +140,11 @@ export function VerifyWhatsappScreen() {
     <VerifyWhatsappView
       sentTo={setup.sentTo}
       onSendCode={(phone) => setup.send(phone)}
-      sending={setup.start.isPending && setup.sentTo === null}
+      sending={setup.sending && setup.sentTo === null}
       onVerify={(code) => verify.mutate(code)}
       verifying={verify.isPending}
       onResend={setup.resend}
-      resending={setup.start.isPending && setup.sentTo !== null}
+      resending={setup.sending && setup.sentTo !== null}
       resendIn={setup.cooldown.left}
       onChangeNumber={() => {
         setup.reset();
@@ -161,7 +155,6 @@ export function VerifyWhatsappScreen() {
       onBack={replacing ? () => router.replace(ROUTES.twoStep) : undefined}
       error={error ? stepMessage(error) : null}
       captcha={<CaptchaView captcha={captcha} />}
-      captchaReady={captcha.ready}
     />
   );
 }

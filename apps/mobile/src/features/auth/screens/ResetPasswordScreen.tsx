@@ -229,21 +229,22 @@ export function ResetPasswordScreen() {
       sentTo={sentTo}
       whatsappOn={useWhatsappSignIn()}
       onSendCode={(to) =>
-        captcha.ready &&
         !send.isPending &&
-        send.mutate(
-          { to, captchaToken: captcha.token },
-          {
-            onSettled: captcha.renew,
-            onSuccess: () => {
-              setSentTo(to);
-              cooldown.start();
-              toast.show(to.kind === 'email' ? words.sentNeutral : words.sentNeutralWhatsapp);
+        captcha.withPass((captchaToken) =>
+          send.mutate(
+            { to, captchaToken },
+            {
+              onSettled: captcha.renew,
+              onSuccess: () => {
+                setSentTo(to);
+                cooldown.start();
+                toast.show(to.kind === 'email' ? words.sentNeutral : words.sentNeutralWhatsapp);
+              },
             },
-          },
+          ),
         )
       }
-      sending={send.isPending}
+      sending={send.isPending || (captcha.waiting && !reset.isPending)}
       onSave={(values) =>
         sentTo &&
         captcha.withPass((captchaToken) =>
@@ -263,7 +264,11 @@ export function ResetPasswordScreen() {
       saving={reset.isPending || captcha.waiting}
       resendIn={cooldown.left}
       error={error ? authMessage(error) : null}
-      onBack={() => (sentTo ? setSentTo(null) : router.back())}
+      onBack={() => {
+        captcha.cancel();
+        if (sentTo) setSentTo(null);
+        else router.back();
+      }}
       captcha={<CaptchaView captcha={captcha} />}
     />
   );
