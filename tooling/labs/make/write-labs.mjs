@@ -15,7 +15,14 @@ if (!draft || !chapter || !book) {
   console.error('write-labs.mjs <draft.js> <chapter folder> "<Book, Chapter N>" [kit part]');
   process.exit(2);
 }
-const NAMES = { charts: 'Charts', shapes: 'Shapes', ratios: 'Ratios', chances: 'Chances' };
+const NAMES = {
+  charts: 'Charts',
+  shapes: 'Shapes',
+  ratios: 'Ratios',
+  chances: 'Chances',
+  circles: 'Circles',
+  units: 'Units',
+};
 if (part && !NAMES[part])
   throw new Error(`no kit part ${part}: add it here and to EXTRAS in kit.mjs`);
 

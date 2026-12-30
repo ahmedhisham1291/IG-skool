@@ -82,6 +82,7 @@
             {
               q: 'One part is $12. Find the shares for 5 : 1 : 2.',
               parts: [60, ', ', 12, ', ', 24],
+              any: true,
               why: [
                 [[17, 13, 14], 'Multiply by 12, do not add.'],
                 [[32, 32, 32], 'Those are equal shares.'],
@@ -103,11 +104,11 @@
                   ['Ines', 5],
                 ],
               ],
-              parts: [24, ', ', 48, ', ', 60],
+              parts: ['Gina: ', 24, ' dollars\nHany: ', 48, ' dollars\nInes: ', 60, ' dollars'],
               why: [
                 [[44, 44, 44], 'Those are equal shares.'],
                 [[66, 33, 26.4], 'Multiply one part by 2, 4 and 5. Do not divide 132 by them.'],
-                [[60, 48, 24], 'Keep the order: 2 parts come first.'],
+                [[60, 48, 24], 'Gina has 2 parts, the fewest. So she pays the least.'],
               ],
               hint: '132 ÷ 11 = 12.',
               ok: 'Check: 24 + 48 + 60 = 132.',

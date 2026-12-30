@@ -107,9 +107,9 @@ Which pages of the owner's two workbooks a lab is made from. The method is in
 | 5.5 | 75 to 78 | `5-5-0a-finding-the-hypotenuse`<br>`5-5-0b-finding-a-shorter-side` | squares on the three sides | the longest side or a short one, is it right-angled, isosceles, ladder problems |
 | 6.1 | 78 to 79 | `6-1-0a-testing-predictions` | take a sample and compare | which sample is fair, why a prediction fails |
 | 6.2 | 79 to 82 | `6-2-0a-biased-samples`<br>`6-2-0b-biased-questions`<br>`6-2-0c-a-sample-in-proportion`<br>`6-2-0d-misleading-conclusions` | change the question or the sample | leading questions, when and where people are asked |
-| 7.1 | 82 to 87 | `7-1-0a-the-area-of-a-circle`<br>`7-1-0b-exact-answers-and-working-backwards`<br>`7-1-0c-area-of-part-of-a-circle` | a circle cut into slices | diameter given, exact answers with π, backwards, part of a circle |
-| 7.2 | 87 to 93 | `7-2-0a-areas-of-compound-shapes`<br>`7-2-0b-shaded-areas-in-terms-of-pi` | put parts on or take them away | overlap, shaded part, answers with π |
-| 7.3 | 93 to 98 | `7-3-0a-large-and-small-units`<br>`7-3-0b-converting-large-and-small-units` | steps of 1000 on a ladder | tonnes, light and data units, standard form |
+| 7.1 | 82 to 87 | `7-1-0a-the-area-of-a-circle`<br>`7-1-0b-exact-answers-and-working-backwards`<br>`7-1-0c-area-of-part-of-a-circle` | done: play it | done: `list-questions.mjs` |
+| 7.2 | 87 to 93 | `7-2-0a-areas-of-compound-shapes`<br>`7-2-0b-shaded-areas-in-terms-of-pi` | done: play it | done: `list-questions.mjs` |
+| 7.3 | 93 to 98 | `7-3-0a-large-and-small-units`<br>`7-3-0b-converting-large-and-small-units` | done: play it | done: `list-questions.mjs` |
 | 8.1 | 98 to 101 | `8-1-0a-terminating-or-recurring`<br>`8-1-0b-recurring-decimals-to-fractions` | prime factors of the denominator | which end and which repeat |
 | 8.2 | 101 to 105 | `8-2-0a-fractions-and-the-order-of-operations` | do the brackets first, then see | powers of fractions, mixed numbers |
 | 8.3 | 105 to 108 | `8-3-0a-cancelling-before-multiplying` | a rectangle cut both ways | cancel first, mixed numbers, smaller than both |

@@ -7,14 +7,6 @@ One-topic lesson L9-7.2a (docs/adr/0112): Split a compound shape with circle par
 - Pictures: every question carries a figure (docs/adr/0135).
 - Chapter exam: 8 bank questions of this lesson.
 - Video: `video-rich/` (rich 2D look; docs/adr/0116), voiced from one kept take.
-- Lab: `lab.src.html` (docs/adr/0113, docs/adr/0133), "Foil for the robot". One idea: divide a new shape into shapes you know, then add the parts and subtract the holes.
-
-| Lab step | What the kid does |
-| --- | --- |
-| Divide | Chooses the cut that gives a rectangle and a semicircle, then finds both areas and the total |
-| Arm | Finds the missing length of an L, then its area, with no corner counted twice |
-| Hole | Decides to add or subtract a round window |
-| Practice | An estimate, two round ends, an added hole, a square with a hole against a circle |
-| Foil | Covers six new parts before the foil tears three times |
+- Lab: `lab.src.html`, a plain lab (docs/adr/0156), "Add a part, take away a hole". Steps: Parts, Lengths; then practice questions of every type in the workbook exercise, with the special cases. Our own numbers and words.
 
 All questions, solutions and texts are our own work, written from the topic and standard facts.

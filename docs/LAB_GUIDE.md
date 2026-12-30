@@ -103,6 +103,11 @@ run([
 | Choose one | `options`, and `a` the place of the right one, from 0. `why` is a list as long as `options`, with `''` at the right one |
 | Choose several | `options`, and `a` a list of the right texts. `why` is an object: the wrong text and its reason |
 
+**Order of the answers** (owner's rule, 30 December 2026): when nothing on the screen says which value goes in which box, every order is
+right: write `any: true`. When the order matters, say it on the screen: give each box its name (`'Gina: ', 24, ' dollars\nHany: ', 48`).
+`checkLab` fails on boxes without names that lack `any`. The same holds for a list in a quiz: say the order in the question, or accept every
+order.
+
 With gaps, `why` is `[[[values], 'reason'], ...]` and `no` is what any other wrong answer gets. Also: `any: true` (any order),
 `also` (other right answers), `neg: true` (a minus key; that pad has no decimal point), `eq` (a sum shown big), `pic` (a picture:
 `['table', rows, title, cells to mark]`, or one of the kit part).
@@ -119,6 +124,8 @@ write a space: `24 000`.
 | `with shapes`, `Shapes` | flat shapes, trapezia, prisms, pyramids, nets; `groupStep`, `joinStep`, `halfStep`, `varyStep`, `partsStep` |
 | `with ratios`, `Ratios` | bars of equal blocks; `simplifyStep`, `unitStep`, `dealStep`, `fairStep`, `groupStep`, `mixStep` |
 | `with chances`, `Chances` | tables and trees; `barStep`, `gridStep`, `treeStep`, `trialStep` |
+| `with circles`, `Circles` | circles, parts of circles and compound shapes (`draw`: a white piece is a hole); `sliceStep`, `growStep`, `edgeStep`, `signStep`, `tryStep` |
+| `with units`, `Units` | a ladder of units, T to n; `ladderStep` |
 
 The comment above each step in `tooling/labs/kit/<part>.js` says what its data is. **A chapter with its own kind of drawing gets a
 new part**, not code copied into its labs: `kit/<name>.js` and `.css`, the name in `EXTRAS` of `kit.mjs` and in `NAMES` of

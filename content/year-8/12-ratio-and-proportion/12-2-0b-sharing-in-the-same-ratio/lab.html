@@ -1168,6 +1168,7 @@
           target.textContent = '';
           String(content === undefined || content === null ? '' : content)
             .replace(/(\d) (?=(?:mm|cm|m|km)(?![a-z]))/g, '$1\u00a0')
+            .replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')
             .replace(/(\d) : (?=[\d*])/g, '$1\u00a0:\u00a0')
             .split(/(\n|\^\{[^{}]*\}|\[\[[^[\]]*\]\]|\*[a-z]\*)/)
             .forEach(function (bit) {
@@ -2695,7 +2696,14 @@
             },
             {
               q: 'Three friends pay $1200, $900 and $1500 for a boat. They sell it for $2400. How much does each one get?',
-              parts: [800, ', ', 600, ', ', 1000],
+              parts: [
+                'Paid $1200, gets ',
+                800,
+                '\nPaid $900, gets ',
+                600,
+                '\nPaid $1500, gets ',
+                1000,
+              ],
               why: [
                 [[800, 800, 800], 'Those are equal shares.'],
                 [[400, 300, 500], 'That is what each one loses.'],

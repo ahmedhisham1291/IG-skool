@@ -1,52 +1,53 @@
-// The lab "Foil for the robot" (areas of compound shapes).
-//   node --test content/year-8/107-shapes-and-measurements/7-2-0a-areas-of-compound-shapes/lab.test.mjs
-// Fails when the lab breaks a lab rule or when any answer the lab accepts is wrong.
+// The lab "Areas of compound shapes": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import { checkLab, readLab, sum } from '../../../../tooling/labs/plain-check.mjs';
 
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
+const dp = (v, n = 1) => Number(v.toFixed(n));
+const sf = (v, n = 3) => Number(v.toPrecision(n));
+const { PI } = Math;
+/** The coloured area of a drawing, measured from its own pieces: a white piece is a hole. */
+const drawn = ({ pieces }) =>
+  pieces.reduce((sum, p) => {
+    const size =
+      p[0] === 'arc'
+        ? (PI * p[3] ** 2 * (p[5] - p[4])) / 360
+        : Math.abs(
+            p[1].reduce((t, [x, y], i) => {
+              const [u, v] = p[1][(i + 1) % p[1].length];
+              return t + x * v - u * y;
+            }, 0),
+          ) / 2;
+    return sum + (p.at(-1) === 'white' ? -size : size);
+  }, 0);
+const { data: lab } = readLab(new URL('./lab.html', import.meta.url));
 
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-});
+const hand = {
+  'missing 1': [9 - 4, 8 - 3],
+  'missing 2': () => [dp(drawn(lab.missing[0].pic[1]), 6)],
+  'practice 1': (q) => [drawn(q.pic[1])],
+  'practice 2': (q) => [drawn(q.pic[1])],
+  'practice 3': (q) => [dp(drawn(q.pic[1]))],
+  'practice 5': [6 * 6 + (3 * 3 ** 2) / 2],
+  'practice 6': (q) => [dp(drawn(q.pic[1]), 0)],
+  'practice 7': (q) => [sf(drawn(q.pic[1]))],
+  'practice 8': [dp(2 * 80 + 2 * PI * 35, 0)],
+  'practice 9': [dp(80 * 2 * (40 - 35) + PI * (40 ** 2 - 35 ** 2), 0)],
+  'practice 10': [(2 * (12 ** 2 - 82 - 5 * 4 - 6 * 3)) / 8],
+  // The choices in words, read and decided one by one.
+  'practice 4': '7 cm is the diameter, not the radius',
+};
 
-test('the lab reports progress over its seven tasks', () => {
-  assert.match(html, /var TOTAL = STEPS\.length \+ 4;/);
-  assert.match(html, /Kit\.progress\(Object\.keys\(S\.done\)\.length, TOTAL\)/);
-});
-
-const near = (n) => Number(n.toFixed(1));
-const disc = (r) => Math.PI * r ** 2;
-
-test('steps 1 to 3: 657.1, 166 and 286.9', () => {
-  const { body, arm, plate } = data;
-  assert.equal(body.w * body.h, body.A);
-  assert.deepEqual(
-    [near(disc(body.w / 2) / 2), near(body.A + disc(body.w / 2) / 2)],
-    [body.B, body.total],
-  );
-  assert.equal(arm.w * arm.h - (arm.w - arm.a) * (arm.h - arm.b), arm.total);
-  assert.equal(arm.wrong - arm.total, arm.a * arm.b, 'the corner, counted twice');
-  assert.deepEqual(
-    [near(disc(plate.r)), near(plate.s ** 2 - disc(plate.r))],
-    [plate.circle, plate.left],
-  );
-});
-
-test('practice: 30, 88.3, 274.2, the square needs more', () => {
-  const { near: e, ends, face, more } = data.practice;
-  assert.equal(e.W * e.H + (3 * (e.H / 2) ** 2) / 2, e.ans);
-  assert.equal(near(e.w * e.h + disc(e.h / 2) / 2), 29.8);
-  assert.equal(near(ends.w * ends.h + disc(ends.h / 2)), ends.ans);
-  assert.equal(near(disc(face.r) - face.w * face.h), face.ans);
-  assert.deepEqual(
-    [near(more.s ** 2 - disc(more.r)), near(disc(more.R))],
-    [more.square, more.disc],
-  );
-  assert.ok(more.square > more.disc);
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  assert.equal(dp(drawn(data.practice[3].pic[1])), 108.5);
+  assert.equal(dp(70 + PI * 49, 0), 224);
+  assert.equal(dp(drawn(data.practice[4].pic[1]), 2), 46.85);
+  for (const t of data.signs) {
+    const total = sum(t.parts.map((p) => (p[3] === '+' ? p[2] : -p[2])));
+    assert.ok(Math.abs(total - drawn(t.pic)) < 1e-5, t.q);
+    assert.ok(t.ok.includes(`${dp(total)} cm²`), t.ok);
+    for (const p of t.parts) assert.ok(p[1].endsWith(`= ${dp(p[2])}`), p[1]);
+  }
 });

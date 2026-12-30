@@ -26,7 +26,7 @@ outside the repository for the take and the mp4 (neither is ever committed).
 | Lab: pictures of every view | `node tooling/labs/make/look.mjs $L/lab.html $V/look` |
 | Build the lab and run its number test | `bash tooling/lessons/build-lab.sh $L` |
 | Walk the lab by touch at 360 px and at tablet size | `bash tooling/lessons/walk-lab.sh gold-pyramid` (the name of `apps/web/e2e/<name>.lesson-labs.spec.ts`) |
-| The same for a lab that draws its orders by chance | `bash tooling/lessons/walk-lab.sh hungry-alien 12` (12: the length of its longest list) |
+| The same for a lab that draws its orders by chance | `bash tooling/lessons/walk-lab.sh shapes-measurements 12` (12: the length of its longest list) |
 | All local checks before a push | `bash tooling/lessons/precheck.sh` |
 | May I merge? | `bash tooling/lessons/gate.sh <head sha> <commit production must contain>` |
 | Merge | `bash tooling/lessons/merge.sh <pr> <head sha> <commit production must contain>` |

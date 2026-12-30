@@ -1,50 +1,46 @@
-// The lab "The pizza offer" (area of part of a circle).
-//   node --test content/year-8/107-shapes-and-measurements/7-1-0c-area-of-part-of-a-circle/lab.test.mjs
-// Fails when the lab breaks a lab rule or when any answer the lab accepts is wrong.
+// The lab "Area of part of a circle": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import { checkLab, sum } from '../../../../tooling/labs/plain-check.mjs';
 
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
+const dp = (v, n = 1) => Number(v.toFixed(n));
+const sf = (v, n = 3) => Number(v.toPrecision(n));
+const { PI, sqrt } = Math;
+const area = (r) => PI * r * r;
+const round = (r) => 2 * PI * r;
+const part = (p) => dp(area(p.r) * p.part);
+/** The round edge and two radii (in a semicircle they make the diameter). */
+const edge = (p) => dp(round(p.r) * p.part + 2 * p.r);
 
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-});
+const hand = {
+  'area 1': (q) => [dp(area(q.pic[1].r)), dp(area(q.pic[1].r) / 2)],
+  'area 2': (q) => [part(q.pic[1])],
+  'area 3': (q) => [part(q.pic[1])],
+  'practice 1': (q) => [part(q.pic[1]), edge(q.pic[1])],
+  'practice 2': (q) => [edge(q.pic[1])],
+  'practice 3': (q) => [edge(q.pic[1])],
+  'practice 5': (q) => [part(q.pic[1])],
+  'practice 8': [dp(sqrt((2 * 50) / PI))],
+  // The choices in words, read and decided one by one.
+  'practice 4': '5π + 10',
+  'practice 6': 'The semicircle',
+  'practice 7': 'The semicircle',
+};
 
-test('the lab reports progress over its seven tasks', () => {
-  assert.match(html, /var TOTAL = STEPS\.length \+ 4;/);
-  assert.match(html, /Kit\.progress\(Object\.keys\(S\.done\)\.length, TOTAL\)/);
-});
-
-const near = (n) => Number(n.toFixed(1));
-const half = (r) => (Math.PI * r ** 2) / 2;
-const quarter = (r) => (Math.PI * r ** 2) / 4;
-
-test('steps 1 to 3: 50π, 25π, 10.3 m, 18π and 6π + 12', () => {
-  const { cut, edge, pi } = data;
-  assert.deepEqual([cut.r ** 2, cut.whole / 2, cut.whole / 4], [cut.whole, cut.half, cut.quarter]);
-  const arc = (Math.PI * edge.d) / 2;
-  assert.deepEqual(
-    [near(arc), near(arc + edge.d), near(2 * arc + edge.d)],
-    [edge.only, edge.all, edge.round],
-  );
-  assert.deepEqual([(pi.d / 2) ** 2 / 2, pi.d / 2, pi.d], [pi.A, pi.arc, pi.all]);
-});
-
-test('practice: 150, 19.6, 157.1, the quarter is bigger', () => {
-  const { est, quarter: q, slip, more } = data.practice;
-  assert.equal((3 * Math.round(est.r) ** 2) / 2, est.ans);
-  assert.equal(near(half(est.r)), 147.8);
-  assert.deepEqual([near(quarter(q.r)), near(half(q.r))], [q.ans, q.half]);
-  assert.deepEqual([near(half(slip.r)), near(Math.PI * (slip.r / 2) ** 2)], [slip.ans, slip.wrong]);
-  assert.deepEqual([near(half(more.half)), near(quarter(more.quarter))], [more.a, more.b]);
-  assert.ok(more.b > more.a);
-});
-
-test('the cat: every answer is a whole number of π, and never 1', () => {
-  for (const r of data.cat.r) assert.ok(Number.isInteger(r ** 2 / 4) && r > 1);
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  assert.ok(area(5) / 2 > area(7) / 4);
+  assert.equal(edge({ r: 8, part: 0.5 }), 41.1);
+  assert.equal(edge({ r: 6, part: 0.75 }), 40.3);
+  for (const t of data.edge) {
+    // The edges that count add up to the total that is said, with π and without.
+    const on = t.edges.filter((e) => e[3] === 'on').map((e) => e[2]);
+    const pi = sum(on.filter((e) => e.endsWith('π')).map((e) => parseFloat(e)));
+    const plain = sum(on.filter((e) => !e.endsWith('π')).map(Number));
+    assert.equal(t.total, `${pi}π + ${plain} cm`);
+    assert.equal(pi, 2 * t.r * t.part);
+    assert.equal(plain, 2 * t.r);
+    assert.ok(t.ok.includes(`${edge(t)} cm`), t.ok);
+  }
 });

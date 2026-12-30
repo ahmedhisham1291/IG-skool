@@ -1166,6 +1166,7 @@
           target.textContent = '';
           String(content === undefined || content === null ? '' : content)
             .replace(/(\d) (?=(?:mm|cm|m|km)(?![a-z]))/g, '$1\u00a0')
+            .replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')
             .replace(/(\d) : (?=[\d*])/g, '$1\u00a0:\u00a0')
             .split(/(\n|\^\{[^{}]*\}|\[\[[^[\]]*\]\]|\*[a-z]\*)/)
             .forEach(function (bit) {
@@ -2128,6 +2129,7 @@
             {
               q: 'Write the first four multiples of 9.',
               parts: [9, ', ', 18, ', ', 27, ', ', 36],
+              any: true,
               why: [
                 [[1, 3, 9, 18], '1 and 3 are factors of 9. The first multiple is 9.'],
                 [[18, 27, 36, 45], 'The first multiple is 9 × 1 = 9.'],

@@ -7,14 +7,6 @@ One-topic lesson L9-7.3b (docs/adr/0112): Change large and small units to the ba
 - Pictures: none. Every question here is about numbers and units; no shape, diagram or drawing is asked about (docs/adr/0135).
 - Chapter exam: 8 bank questions of this lesson.
 - Video: `video-rich/` (rich 2D look; docs/adr/0116), voiced from one kept take.
-- Lab: `lab.src.html` (docs/adr/0113, docs/adr/0133), "The hungry alien". One idea: is the new unit smaller (multiply) or larger (divide)?
-
-| Lab step | What the kid does |
-| --- | --- |
-| Large | Pulls the decimal point 6 places to the right: 2.4 Mm to metres |
-| Small | Pulls it 6 places to the left: 36 000 µm to metres |
-| × or ÷ | Chooses the way for four changes of unit |
-| Practice | cL to L, kg to mg in two steps, a multiply mistake, the fastest robot |
-| Alien | Serves six orders in the right unit |
+- Lab: `lab.src.html`, a plain lab (docs/adr/0156), "Up divides, down multiplies". Steps: Ladder, One unit; then practice questions of every type in the workbook exercise, with the special cases. Our own numbers and words.
 
 All questions, solutions and texts are our own work, written from the topic and standard facts.

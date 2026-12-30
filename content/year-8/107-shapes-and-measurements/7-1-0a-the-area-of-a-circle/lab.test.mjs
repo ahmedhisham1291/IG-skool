@@ -1,52 +1,36 @@
-// The lab "Area of a circle" (one topic: A = πr², from the radius or the diameter).
-//   node --test pilots/labs/7-1-area-of-a-circle/lab.test.mjs
-// Fails when the lab breaks a lab rule or when any challenge's numbers are wrong.
+// The lab "The area of a circle": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import { checkLab } from '../../../../tooling/labs/plain-check.mjs';
 
-// The built page (node tooling/labs/kit.mjs writes it from lab.src.html and the kit).
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-// The lab's numbers: the object literal given to Kit.data in its script, read without running it.
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
-const radius = (c) => c.r ?? c.d / 2;
-const facts = (c) => {
-  const r = radius(c);
-  return [r * r, (Math.round(Math.PI * r * r * 10) / 10).toFixed(1)];
+const dp = (v, n = 1) => Number(v.toFixed(n));
+const sf = (v, n = 3) => Number(v.toPrecision(n));
+const { PI, sqrt } = Math;
+const area = (r) => PI * r * r;
+const round = (r) => 2 * PI * r;
+
+const hand = {
+  'work 1': (q) => [q.pic[1].r ** 2, dp(3.14 * q.pic[1].r ** 2, 2)],
+  'work 2': (q) => [q.pic[1].r, dp(3.142 * q.pic[1].r ** 2, 2)],
+  'practice 1': (q) => [sf(area(q.pic[1].r))],
+  'practice 2': (q) => [sf(area(q.pic[1].r))],
+  'practice 5': (q) => [dp(area(q.pic[1].r)), dp(round(q.pic[1].r))],
+  'practice 7': [dp(area(40 / 10))],
+  'practice 8': [area(12 / 2) / area(6 / 2)],
+  // The choices in words, read and decided one by one.
+  'practice 3': 'The diameter was used as the radius',
+  'practice 4': 'The circumference',
+  'practice 6': '75.4 cm²',
+  'practice 9': 'One of 30 cm',
 };
 
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-  assert.match(html, /<html lang="en">/);
-});
-
-test('the areas are the video lesson and book facts', () => {
-  // pilots/circle-area-rich/script.md: fountain r = 3 m, 9π, 28.3 m²; feteer 30 cm across, r = 15,
-  // 225π, 706.9 cm² (Omar's 30 as radius gives 900π, four times too big); sprinkler r = 6 m, 36π,
-  // 113.1 m². The book's worked example: diameter 7 m, r = 3.5, 38.5 m².
-  assert.deepEqual(facts(data.steps.fountain), [9, '28.3']);
-  assert.deepEqual(facts(data.steps.feteer), [225, '706.9']);
-  assert.equal(data.steps.feteer.d ** 2 / radius(data.steps.feteer) ** 2, 4);
-  assert.deepEqual(data.practice.map(facts), [
-    [36, '113.1'],
-    [12.25, '38.5'],
-    [16, '50.3'],
-    [25, '78.5'],
-  ]);
-  assert.deepEqual(data.slices, [8, 16, 32]);
-});
-
-test('every radius can be reached by the handle on its grid', () => {
-  for (const c of [data.steps.fountain, data.steps.feteer, ...data.practice]) {
-    const steps = radius(c) / (c.grid / 2);
-    assert.ok(Number.isInteger(steps) && steps >= 1, JSON.stringify(c));
-  }
-});
-
-test('the lab reports progress over all its challenges', () => {
-  assert.match(html, /var TOTAL = 3 \+ DATA\.practice\.length;/);
-  assert.match(html, /Kit\.progress\(doneCount\(\), TOTAL\)/);
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  assert.equal(sf(area(3.4)), 36.3);
+  assert.equal(sf(area(3.4 / 2)), 9.08);
+  assert.equal(sf(PI * 3.4), 10.7);
+  assert.equal(dp(area(4.9)), 75.4);
+  assert.ok(2 * area(10) < area(15));
+  for (const t of data.slices) assert.ok(t.ok.includes(`${t.r ** 2}π cm²`));
 });

@@ -9,1123 +9,263 @@
     />
     <title>Exact answers and working backwards lab</title>
     <!-- lab-kit: css -->
-    <style>
-      .scene .lifted {
-        opacity: 1;
-      }
-    </style>
   </head>
   <body>
     <header>
       <div class="bar">
-        <div class="brand">Exact and backwards<small>Learner 9, Chapter 7</small></div>
-        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+        <div class="brand">
+          Exact answers and working backwards<small>Learner 9, Chapter 7</small>
+        </div>
+        <button type="button" class="btn" id="reset">Reset</button>
       </div>
     </header>
-    <main>
-      <h1>The rope and the paint</h1>
-      <p class="intro">
-        Find the right rope for one tin of paint, press the keys in the right order, and help Omar
-        out of the wet circle.
-      </p>
-
-      <div class="tabs" role="tablist" aria-label="Lab steps">
-        <button class="tab" role="tab" data-tab="rope" aria-selected="true">
-          <span class="n">Step 1</span>Rope</button
-        ><button class="tab" role="tab" data-tab="keys" aria-selected="false">
-          <span class="n">Step 2</span>Keys</button
-        ><button class="tab" role="tab" data-tab="exact" aria-selected="false">
-          <span class="n">Step 3</span>Exact</button
-        ><button class="tab" role="tab" data-tab="practice" aria-selected="false">
-          <span class="n">Try it</span>Practice</button
-        ><button class="tab" role="tab" data-tab="free" aria-selected="false">
-          <span class="n">Your turn</span>Wet paint
-        </button>
-      </div>
-
-      <div class="layout">
-        <section class="card stage" aria-label="Drawing">
-          <div class="say" id="say" aria-live="polite"></div>
-          <p class="eqline" id="eq" aria-live="polite"></p>
-          <svg
-            class="scene"
-            id="scene"
-            viewBox="0 0 360 300"
-            role="group"
-            aria-label="The circle"
-          ></svg>
-          <p class="hintline" id="hintline"></p>
-          <p class="feedback" id="feedback" aria-live="polite"></p>
-          <div class="act" id="act"></div>
-          <div class="actions">
-            <button type="button" class="btn" id="hint">Hint</button>
-            <button type="button" class="btn" id="again">Start this one again</button>
-          </div>
-        </section>
-
-        <section class="card" aria-label="Controls">
-          <div data-panel="rope"><h2>How long is the rope?</h2></div>
-          <div data-panel="keys" hidden><h2>Undo it, key by key</h2></div>
-          <div data-panel="exact" hidden><h2>Leave π in</h2></div>
-          <div data-panel="practice" hidden>
-            <h2>Practice <span class="count" id="count"></span></h2>
-            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
-          </div>
-          <div data-panel="free" hidden><h2>Help Omar out</h2></div>
-          <div class="quest">
-            <svg id="reward" role="img"></svg>
-            <div>
-              <p class="goal" id="goal"></p>
-              <p class="count" id="found"></p>
-            </div>
-          </div>
-          <div class="work" id="work" aria-label="Working"></div>
-        </section>
-      </div>
-
-      <section class="card ref" aria-label="Words and rules">
-        <h2>Words and rules</h2>
-        <ul>
-          <li><b>In terms of π</b><span class="f">Leave π in: 14π cm</span></li>
-          <li><b>Area to radius</b><span class="f">÷ π, then √</span></li>
-          <li><b>Circumference to radius</b><span class="f">÷ π, then ÷ 2</span></li>
-          <li><b>Area to circumference</b><span class="f">÷ π, √, × 2, × π</span></li>
-          <li><b>Rounding</b><span class="f">Only at the end</span></li>
-        </ul>
-      </section>
-    </main>
-
+    <main id="lab"></main>
     <!-- lab-kit: js -->
-    <!-- lab-kit: story rehab omar layla -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with circles -->
     <script>
       (function () {
         'use strict';
-        var $ = Kit.$;
-        var say = Story.say;
-        var feedback = Kit.feedback;
-        var button = Kit.button;
-        var INK = '#0f2542';
         var DATA = Kit.data({
-          rope: {
-            area: 20,
-            start: 1.2,
-            least: 0.5,
-            most: 3.2,
-            r: 2.5,
-            uses: 19.6,
-            over: 21.2,
-            digits: 2.523,
-          },
-          keys: [
-            { from: 20, unit: 'm²', steps: ['div', 'root'], shows: [6.366, 2.523] },
-            { from: 40, unit: 'm', steps: ['div', 'half'], shows: [12.732, 6.366] },
+          title: 'Leave π, or undo it',
+          intro: 'In terms of π means: π stays in the answer.',
+          grow: [
             {
-              from: 100,
-              unit: 'cm²',
-              steps: ['div', 'root', 'twice', 'times'],
-              shows: [31.83, 5.641, 11.283, 35.449],
+              q: 'Make the circumference 14π cm.',
+              r: 2,
+              want: 7,
+              max: 8,
+              look: 'C',
+              ok: 'Radius 7, because 2 × 7 = 14. From 14π you find the radius at once.',
+            },
+            {
+              q: 'Make the area 36π cm².',
+              r: 2,
+              want: 6,
+              max: 8,
+              look: 'A',
+              ok: 'Radius 6, because 6 × 6 = 36. Undo squaring with a square root.',
+            },
+            {
+              q: 'The area is 9π cm². Make the circle 9 times as big in area.',
+              r: 3,
+              want: 9,
+              max: 10,
+              look: 'A',
+              ok: 'The area is 81π. The radius is only 3 times as big, because 3 × 3 = 9.',
             },
           ],
-          exact: { d: 14, r: 7, A: 49, r2: 3, C2: 6, A2: 9 },
-          practice: {
-            rug: { A: 10, r: 1.8, sq: 3.2 },
-            pi: { A: 121, r: 11 },
-            bed: { C: 30, A: 71.6, wrong: 286.5 },
-            more: { k: 20, area: 60, value: 62.8 },
-          },
-          wet: { r: [2, 3, 4, 5, 6, 8, 9, 10], rounds: 6, splashes: 3 },
-        });
-
-        /* ---- The maths: worked out, never typed twice ---- */
-        function dp(n, d) {
-          var k = Math.pow(10, d);
-          return Math.round(n * k) / k;
-        }
-        /** The first digits, cut and not rounded, as a calculator shows them. */
-        function cut(n) {
-          return Math.floor(n * 1000) / 1000;
-        }
-        function areaOf(r) {
-          return Math.PI * r * r;
-        }
-        var KEYS = {
-          div: [
-            '÷ π',
-            function (n) {
-              return n / Math.PI;
-            },
+          end: 'You can give exact answers and work backwards.',
+          how: [
+            'For every question',
+            'From the circumference: ÷ π gives the diameter.',
+            'From the area: ÷ π, then the square root, gives the radius.',
+            'Is the radius or the diameter asked? Round only at the end.',
           ],
-          root: [
-            '√',
-            function (n) {
-              return Math.sqrt(n);
-            },
+          words: [
+            ['In terms of π', 'π stays: 25π, not 78.5'],
+            ['From *C*', '*d* = *C* ÷ π'],
+            ['From *A*', '*r* = √(*A* ÷ π)'],
+            ['Exact', 'Nothing is rounded'],
+            ['Radius × 3', 'Circumference × 3, area × 9'],
           ],
-          half: [
-            '÷ 2',
-            function (n) {
-              return n / 2;
-            },
-          ],
-          twice: [
-            '× 2',
-            function (n) {
-              return n * 2;
-            },
-          ],
-          times: [
-            '× π',
-            function (n) {
-              return n * Math.PI;
-            },
-          ],
-        };
-        var R = DATA.rope;
-        var X = DATA.exact;
-        var P = DATA.practice;
-        var G = DATA.wet;
-        var ok = [
-          dp(Math.sqrt(R.area / Math.PI), 1) === R.r &&
-            cut(Math.sqrt(R.area / Math.PI)) === R.digits,
-          dp(areaOf(R.r), 1) === R.uses &&
-            dp(areaOf(R.r + 0.1), 1) === R.over &&
-            R.uses < R.area &&
-            R.over > R.area,
-          DATA.keys.every(function (q) {
-            var n = q.from;
-            return q.steps.every(function (id, i) {
-              n = KEYS[id][1](n);
-              return cut(n) === q.shows[i];
-            });
-          }),
-          X.d / 2 === X.r && X.r * X.r === X.A && 2 * X.r2 === X.C2 && X.r2 * X.r2 === X.A2,
-          dp(Math.sqrt(P.rug.A / Math.PI), 1) === P.rug.r && dp(P.rug.A / Math.PI, 1) === P.rug.sq,
-          Math.sqrt(P.pi.A) === P.pi.r,
-          dp(areaOf(P.bed.C / Math.PI / 2), 1) === P.bed.A &&
-            dp(areaOf(P.bed.C / Math.PI), 1) === P.bed.wrong,
-          dp(P.more.k * Math.PI, 1) === P.more.value && P.more.value > P.more.area,
-        ];
-        if (!Kit.check('Exact answers and working backwards lab', ok)) return;
-
-        /* ---- State: every step keeps its own ---- */
-        var STEPS = ['rope', 'keys', 'exact'];
-        var TOTAL = STEPS.length + 4;
-        var S = { tab: 'rope', pi: 0, done: {}, kept: {}, cur: null };
-        var svg = $('scene');
-        var GREEN = '#0e7a5b';
-        var SKY = '#1c6fb7';
-        var PAINT = '#f0b254';
-        function disc(x, y, r, fill, extra) {
-          return (
-            '<circle cx="' +
-            x +
-            '" cy="' +
-            y +
-            '" r="' +
-            r +
-            '" fill="' +
-            fill +
-            '" stroke="#0f2542" stroke-width="2"' +
-            (extra || '') +
-            '/>'
-          );
-        }
-        /** A tin of paint, `level` 0 to 1 full, its bottom at (x, y). */
-        function tin(x, y, level, words) {
-          var h = 84;
-          var top = y - h * Math.max(0, Math.min(1, level));
-          return (
-            '<path d="M' +
-            (x - 27) +
-            ' ' +
-            (y - h) +
-            ' q27 -40 54 0" fill="none" stroke="#0f2542" stroke-width="2"/>' +
-            '<rect x="' +
-            (x - 30) +
-            '" y="' +
-            (y - h) +
-            '" width="60" height="' +
-            h +
-            '" rx="5" fill="#ffffff"/><rect x="' +
-            (x - 30) +
-            '" y="' +
-            top +
-            '" width="60" height="' +
-            (y - top) +
-            '" rx="4" fill="' +
-            PAINT +
-            '"/>' +
-            '<rect x="' +
-            (x - 30) +
-            '" y="' +
-            (y - h) +
-            '" width="60" height="' +
-            h +
-            '" rx="5" fill="none" stroke="#0f2542" stroke-width="2"/>' +
-            text(x, y + 22, words, { size: 18 })
-          );
-        }
-        /* The reward: the lab's own picture, filled one task at a time. */
-        var drawReward = Story.reward($('reward'), function (done) {
-          var h = '';
-          for (var i = 0; i < TOTAL; i += 1) {
-            var a = (2 * Math.PI * i) / TOTAL - Math.PI / 2;
-            var b = (2 * Math.PI * (i + 1)) / TOTAL - Math.PI / 2;
-            var q = function (t) {
-              return (50 + 30 * Math.cos(t)).toFixed(1) + ' ' + (50 + 30 * Math.sin(t)).toFixed(1);
-            };
-            h +=
-              '<path d="M50 50 L' +
-              q(a) +
-              ' A30 30 0 0 1 ' +
-              q(b) +
-              ' Z" fill="' +
-              (i < done ? '#f0b254' : '#ffffff') +
-              '" stroke="#0f2542" stroke-width="1"/>';
-          }
-          return h;
-        });
-        function showReward() {
-          var n = Object.keys(S.done).length;
-          drawReward(n, TOTAL);
-          $('found').textContent =
-            n === TOTAL
-              ? 'All ' + TOTAL + ' done. The game can start!'
-              : n + ' of ' + TOTAL + ' done';
-        }
-        function key() {
-          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
-        }
-        function markDone() {
-          var k = key();
-          if (S.tab === 'free' || S.done[k]) return;
-          S.done[k] = true;
-          Kit.progress(Object.keys(S.done).length, TOTAL);
-          showReward();
-          drawPick();
-        }
-
-        /* ---- Drawing: numbers and our own words only ---- */
-        function text(x, y, s, o) {
-          o = o || {};
-          return (
-            '<text x="' +
-            x +
-            '" y="' +
-            y +
-            '" text-anchor="' +
-            (o.anchor || 'middle') +
-            '" font-family="' +
-            (o.fam || 'Jost') +
-            '" font-size="' +
-            (o.size || 15) +
-            '" fill="' +
-            (o.fill || INK) +
-            '">' +
-            Kit.esc(s) +
-            '</text>'
-          );
-        }
-        function path(d, col, w, extra) {
-          return (
-            '<path d="' +
-            d +
-            '" fill="none" stroke="' +
-            col +
-            '" stroke-width="' +
-            w +
-            '" stroke-linecap="round" stroke-linejoin="round"' +
-            (extra || '') +
-            '/>'
-          );
-        }
-        function dot(x, y, r, col) {
-          return (
-            '<circle class="ring" cx="' +
-            x +
-            '" cy="' +
-            y +
-            '" r="' +
-            r +
-            '" fill="' +
-            col +
-            '" stroke="#0f2542" stroke-width="1.5"/>'
-          );
-        }
-        function paint(html) {
-          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
-        }
-        function nextStep(tab) {
-          var act = $('act');
-          act.textContent = '';
-          act.appendChild(
-            button('Next step', 'primary wide', function () {
-              open(tab);
-            }),
-          );
-        }
-
-        function chips(label, list, fn) {
-          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
-          list.forEach(function (o) {
-            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
-          });
-          return box;
-        }
-
-        /** A number pad with one right answer: p = [before, after, label, answer]. */
-        function ask(p, wrong, right, done) {
-          return Story.pad({
-            before: p[0],
-            after: p[1],
-            label: p[2],
-            go: 'Check',
-            enter: function (n) {
-              if (n !== p[3]) return feedback(wrong(n), 'bad');
-              feedback('Yes: ' + right, 'good');
-              S.cur.lines = [{ row: right }];
-              return done();
-            },
-          });
-        }
-        function put(node) {
-          $('act').textContent = '';
-          if (node) $('act').appendChild(node);
-        }
-        /* ================= Step 1: the rope, longer and shorter ================= */
-        var RX = { x: 150, y: 148, u: 44 };
-        function drawRope() {
-          var st = S.cur;
-          var a = areaOf(st.r);
-          var over = a > R.area;
-          var px = RX.x + st.r * RX.u;
-          var h = disc(
-            RX.x,
-            RX.y,
-            st.r * RX.u,
-            over ? '#fbeaea' : PAINT,
-            over ? ' stroke-dasharray="7 6"' : '',
-          );
-          h +=
-            path('M' + RX.x + ' ' + RX.y + ' H' + px, '#8a5f3c', 5) +
-            dot(RX.x, RX.y, 6, INK) +
-            text(RX.x + (st.r * RX.u) / 2, RX.y - 20, st.r.toFixed(1) + ' m', { size: 19 });
-          h += tin(324, 200, 1 - a / R.area, over ? 'empty!' : R.area + ' m²');
-          if (!st.done)
-            h +=
-              '<g' +
-              Kit.piece(
-                'rope',
-                'r',
-                'The end of the rope. Drag it, or tap to make it 0.1 m longer.',
-              ) +
-              '><circle cx="' +
-              px +
-              '" cy="' +
-              RX.y +
-              '" r="29" fill="transparent"/>' +
-              dot(px, RX.y, 13, '#c9a35b') +
-              '</g>';
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.done
-              ? { cls: 'rel-ok', t: 'r = √(20 ÷ π) = 2.523…' }
-              : 'Area = ' + a.toFixed(1) + ' m²',
-          );
-          $('hintline').textContent = st.done
-            ? ''
-            : 'Drag the brass dot. Use all the paint you can, but do not run out.';
-        }
-        function ropeTo(r, drop) {
-          var st = S.cur;
-          if (S.tab !== 'rope' || st.done) return;
-          st.r = dp(Math.max(R.least, Math.min(R.most, r)), 1);
-          if (drop) {
-            var a = areaOf(st.r).toFixed(1);
-            if (st.r === R.r) {
-              st.done = true;
-              st.finished = true;
-              markDone();
-              feedback('Yes: 19.6 m². With 2.6 m you need 21.2 m², and the tin is empty.', 'good');
-              say(
-                'rehab',
-                'happy',
-                'You tried and tried. The formula finds it at once: 20 ÷ π, then the square root!',
-              );
-              nextStep('keys');
-            } else
-              feedback(
-                st.r > R.r
-                  ? 'You need ' + a + ' m². The tin covers only 20.'
-                  : 'Only ' + a + ' m². There is paint left.',
-                'bad',
-              );
-          }
-          drawRope();
-        }
-        function ropeAct() {
-          if (S.cur.finished) return nextStep('keys');
-          return put(
-            chips(
-              'The rope',
-              [
-                [-0.1, '0.1 m shorter'],
-                [0.1, '0.1 m longer'],
+          exact: [
+            {
+              q: 'Write both in terms of π.',
+              pic: ['circle', { r: 4 }],
+              parts: ['C = ', 8, 'π cm\nA = ', 16, 'π cm²'],
+              why: [
+                [[4, 16], 'The circumference is π × diameter.'],
+                [[8, 8], 'The area is 4 × 4, not 4 × 2.'],
+                [[16, 8], 'You changed them round.'],
               ],
-              function (d) {
-                ropeTo(S.cur.r + d, true);
-              },
-            ),
-          );
-        }
-
-        /* ================= Step 2: the calculator keys in order ================= */
-        var ASKS = [
-          { goal: 'Area 20 m². Find the radius.', done: 'r = 2.5 m (1 d.p.)' },
-          { goal: 'Circumference 40 m. Find the radius.', done: 'r = 6.4 m (1 d.p.)' },
-          { goal: 'Area 100 cm². Find the circumference.', done: 'C = 35.4 cm (1 d.p.)' },
-        ];
-        function drawKeys() {
-          var st = S.cur;
-          var q = DATA.keys[st.q];
-          var h = text(180, 34, ASKS[st.q].goal, { size: 20 });
-          h +=
-            '<rect x="40" y="52" width="280" height="66" rx="12" fill="#e8efe6" stroke="#0f2542" stroke-width="2"/>' +
-            text(304, 96, st.k ? q.shows[st.k - 1] + '…' : q.from, { anchor: 'end', size: 32 });
-          var names =
-            st.q === 0
-              ? ['A', 'r²', 'r']
-              : st.q === 1
-                ? ['C', 'd', 'r']
-                : ['A', 'r²', 'r', 'd', 'C'];
-          var gap = 300 / (names.length - 1 + 0.6);
-          names.forEach(function (n, i) {
-            var x = 40 + i * gap;
-            if (i)
-              h +=
-                path('M' + (x - gap + 24) + ' 190 H' + (x - 24), i <= st.k ? GREEN : '#c3ccd8', 3) +
-                text(x - gap / 2, 176, i <= st.k ? KEYS[q.steps[i - 1]][0] : '?', {
-                  size: 17,
-                  fill: i <= st.k ? GREEN : '#51607a',
-                });
-            h +=
-              disc(x, 190, 21, i === st.k ? '#ffe08a' : i < st.k ? '#dff1e6' : '#ffffff') +
-              text(x, 196, n, { size: 19 });
-          });
-          paint(
-            h +
-              (st.k === q.steps.length
-                ? text(180, 262, ASKS[st.q].done, { size: 24, fill: GREEN })
-                : ''),
-          );
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: 'Undo it step by step. Round at the end.' }
-              : 'You are at ' + names[st.k],
-          );
-          $('hintline').textContent = '';
-        }
-        function keyTap(id) {
-          var st = S.cur;
-          var q = DATA.keys[st.q];
-          var want = q.steps[st.k];
-          if (id !== want) {
-            var why = {
-              div:
-                st.q === 1 ? 'C = πd. Undo the × π to find d.' : 'A = π × r². First undo the × π.',
-              root:
-                id === 'half'
-                  ? 'Half does not undo a square. r² = r × r.'
-                  : 'You have r². How do you undo a square?',
-              half: 'You have the diameter. The radius is only half of it.',
-              twice: 'You have the radius. First make the diameter.',
-              times: 'C = π × d. You have d.',
-            }[want];
-            return feedback(why, 'bad');
-          }
-          st.k += 1;
-          feedback(
-            'Yes: ' +
-              KEYS[id][0] +
-              ' gives ' +
-              q.shows[st.k - 1] +
-              '… ' +
-              (st.k < q.steps.length ? 'Do not round yet.' : 'Now round.'),
-            'good',
-          );
-          if (st.k === q.steps.length && st.q === DATA.keys.length - 1) {
-            st.finished = true;
-            markDone();
-            say('layla', 'happy', 'Four keys, and not one square root forgotten!');
-          }
-          drawKeys();
-          return keysAct();
-        }
-        function keysAct() {
-          var st = S.cur;
-          if (st.finished) return nextStep('exact');
-          if (st.k === DATA.keys[st.q].steps.length)
-            return put(
-              button('Next one', 'primary wide', function () {
-                st.q += 1;
-                st.k = 0;
-                feedback('', '');
-                drawKeys();
-                keysAct();
-              }),
-            );
-          return put(
-            chips(
-              'The next key',
-              Object.keys(KEYS).map(function (id) {
-                return [id, KEYS[id][0]];
-              }),
-              keyTap,
-            ),
-          );
-        }
-
-        /* ================= Step 3: in terms of pi ================= */
-        var EXACT = [
-          {
-            pad: ['C =', 'π cm', 'The number in front of π in the circumference', X.d],
-            right: 'C = π × 14 = 14π cm',
-            wrong: function (n) {
-              return n === 7
-                ? 'C uses the diameter, not the radius.'
-                : n === 44
-                  ? 'That is worked out. Leave π in: only the number in front of it.'
-                  : 'C = π × d, and d is 14.';
+              no: '2 × 4 for the circumference, 4 × 4 for the area.',
+              hint: 'The diameter is 8 cm.',
+              ok: '2 × 4 = 8 and 4 × 4 = 16.',
             },
-          },
-          {
-            pad: ['A =', 'π cm²', 'The number in front of π in the area', X.A],
-            right: 'A = π × 7² = 49π cm²',
-            wrong: function (n) {
-              return n === 196
-                ? '14 is the diameter. Halve it first.'
-                : n === 14
-                  ? '7² is 7 × 7, not 7 × 2.'
-                  : 'r = 7. What is 7 × 7?';
+            {
+              q: 'Now the diameter is given. Write both in terms of π.',
+              pic: ['circle', { r: 9, d: true }],
+              parts: ['C = ', 18, 'π cm\nA = ', 81, 'π cm²'],
+              why: [
+                [[36, 81], '18 cm is the diameter already.'],
+                [[18, 324], 'For the area, halve the diameter first.'],
+                [[9, 81], 'The circumference is π × 18.'],
+              ],
+              no: 'π × 18, and π × 9 × 9.',
+              hint: 'The radius is 9 cm.',
+              ok: 'C = 18π and A = 81π.',
             },
-          },
-          {
-            pad: ['C =', 'π m', 'The number in front of π in the circumference', X.C2],
-            right: 'd = 6, so C = 6π m',
-            wrong: function (n) {
-              return n === 3
-                ? '3 is the radius. C = π × d.'
-                : n === 9
-                  ? 'That is for the area.'
-                  : 'The diameter is 2 × 3.';
+          ],
+          back: [
+            {
+              q: 'The circumference is 22 cm. Find the diameter and the radius to 1 decimal place.',
+              parts: ['*d* = ', 7, ' cm\n*r* = ', 3.5, ' cm'],
+              why: [
+                [[3.5, 7], '*C* ÷ π gives the diameter.'],
+                [[69.1, 34.6], 'Undo × π: divide.'],
+                [[11, 5.5], 'Divide by π, not by 2.'],
+              ],
+              no: '22 ÷ π, then ÷ 2.',
+              hint: '22 ÷ π = 7.002…',
+              ok: '7.002… ÷ 2 = 3.501…',
             },
-          },
-          {
-            pad: ['A =', 'π m²', 'The number in front of π in the area', X.A2],
-            right: 'A = π × 3² = 9π m²',
-            wrong: function (n) {
-              return n === 6 ? '3² is 3 × 3, not 3 × 2.' : 'A = π × 3².';
+            {
+              q: 'The area is 60 m². Find *r*^{2} and *r* to 1 decimal place.',
+              parts: ['*r*^{2} = ', 19.1, '\n*r* = ', 4.4, ' m'],
+              why: [
+                [[19.1, 9.5], 'Use the square root, not ÷ 2.'],
+                [[19.1, 19.1], 'That is *r*^{2}. Now the square root.'],
+                [[188.5, 13.7], 'Undo × π: divide.'],
+              ],
+              no: '60 ÷ π, then the square root.',
+              hint: '60 ÷ π = 19.098…',
+              ok: '√19.098… = 4.370…',
             },
-          },
-        ];
-        function drawExact() {
-          var st = S.cur;
-          var one = st.q < 2;
-          var cx = 180;
-          var cy = 146;
-          var h = disc(cx, cy, one ? 118 : 84, st.q % 2 ? '#fbe3bb' : '#eef5fa');
-          if (one && st.q === 0)
-            h += path('M62 146 H298', SKY, 4) + text(cx, 132, '14 cm', { size: 24 });
-          else if (one)
-            h +=
-              path('M62 146 H298', SKY, 4) +
-              dot(cx, cy, 6, INK) +
-              text(cx, 132, '14 cm', { size: 24 }) +
-              text(cx, 186, 'r = ?', { size: 20, fill: '#8a6a24' });
-          else
-            h +=
-              path('M180 146 H264', SKY, 4) +
-              dot(cx, cy, 6, INK) +
-              text(222, 132, '3 m', { size: 24 });
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: 'π stays in the answer: exact' }
-              : [
-                  'Circumference, in terms of π',
-                  'Area, in terms of π',
-                  'Now a radius. Circumference?',
-                  'Area of the same circle?',
-                ][st.q],
-          );
-          $('hintline').textContent = '';
-        }
-        function exactAct() {
-          var st = S.cur;
-          if (st.finished) return nextStep('practice');
-          var c = EXACT[st.q];
-          return put(
-            ask(c.pad, c.wrong, c.right, function () {
-              st.q += 1;
-              if (st.q === EXACT.length) {
-                st.q = EXACT.length - 1;
-                st.finished = true;
-                markDone();
-                say('omar', 'happy', 'No calculator, no rounding. My favourite answers!');
-              }
-              drawExact();
-              return exactAct();
-            }),
-          );
-        }
-
-        /* ================= The four challenges ================= */
-        function round(words, lines, fill) {
-          return (
-            disc(110, 146, 88, fill || '#fbe3bb') +
-            text(110, 152, words, { size: 22 }) +
-            lines
-              .map(function (l, i) {
-                return text(214, 104 + i * 40, l, { anchor: 'start', size: 19 });
-              })
-              .join('')
-          );
-        }
-        var CHALLENGE = [
-          {
-            goal: 'The rug is 10 m². Find its radius, to 1 decimal place.',
-            hello: [
-              'layla',
-              'think',
-              'A round rug for our tent. I need a rope for it. This time I will not stop too early!',
-            ],
-            draw: function (st) {
-              return round(
-                '10 m²',
-                [
-                  'r² = 10 ÷ π',
-                  st.finished ? 'r = 1.784…' : 'r = ?',
-                  st.finished ? 'r = 1.8 m' : '',
+          ],
+          practice: [
+            {
+              q: 'A circle is 24 mm across. Write both in terms of π.',
+              parts: ['C = ', 24, 'π mm\nA = ', 144, 'π mm²'],
+              why: [
+                [[48, 144], '24 mm is the diameter already.'],
+                [[24, 576], 'For the area, halve the diameter first.'],
+                [[12, 144], 'The circumference is π × diameter.'],
+              ],
+              hint: 'The radius is 12 mm.',
+              no: 'π × 24, and π × 12 × 12.',
+              ok: 'C = 24π and A = 144π.',
+            },
+            {
+              q: 'The circumference is 15π cm. Find the radius.',
+              parts: [7.5, ' cm'],
+              why: [
+                [[15], 'That is the diameter.'],
+                [[30], 'Halve it, do not double it.'],
+                [[2.4], 'π is gone already: 15π ÷ π = 15.'],
+              ],
+              hint: '15π ÷ π = 15 is the diameter.',
+              ok: '15 ÷ 2 = 7.5.',
+            },
+            {
+              q: 'The area is 169π m². Find the radius.',
+              parts: [13, ' m'],
+              why: [
+                [[84.5], 'Use the square root, not ÷ 2.'],
+                [[169], 'That is *r*^{2}.'],
+                [[26], 'That is the diameter.'],
+              ],
+              hint: 'Which number times itself is 169?',
+              ok: '√169 = 13.',
+            },
+            {
+              q: 'A coin has a circumference of 9.4 cm. Find its radius to the nearest millimetre.',
+              parts: [15, ' mm'],
+              why: [
+                [[1.5], 'That is in cm. Write it in mm.'],
+                [[30], 'That is the diameter.'],
+                [[3], 'That is the diameter in cm.'],
+              ],
+              hint: '9.4 ÷ π = 2.992… cm is the diameter.',
+              ok: '1.496… cm is about 15 mm.',
+            },
+            {
+              q: 'A round floor has an area of 52.4 m². Find its diameter to the nearest centimetre.',
+              parts: [8.17, ' m'],
+              why: [
+                [[4.08], 'That is the radius.'],
+                [[8.16], 'Do not round the radius first. Keep all its digits.'],
+                [[16.68], 'That is *r*^{2}. Now the square root, then × 2.'],
+              ],
+              hint: '√(52.4 ÷ π) = 4.084…',
+              ok: '2 × 4.08405… = 8.168…',
+            },
+            {
+              q: 'A badge has a circumference of 20.6 cm. Find its area to the nearest square centimetre.',
+              parts: [34, ' cm²'],
+              why: [
+                [[135], 'You used the diameter as the radius.'],
+                [[21], 'Square the radius first.'],
+              ],
+              hint: 'First the radius: 20.6 ÷ π ÷ 2 = 3.278…',
+              ok: 'π × 3.278…^{2} = 33.769…',
+            },
+            {
+              q: 'The radii of two circles are in the ratio 1 : 4. Find the ratio of the circumferences and of the areas.',
+              parts: ['Circumferences 1 : ', 4, '\nAreas 1 : ', 16],
+              why: [
+                [[4, 4], 'The area uses the radius twice.'],
+                [[4, 8], '4 × 4, not 4 × 2.'],
+                [[16, 4], 'You changed them round.'],
+              ],
+              no: 'Try radius 1 and radius 4.',
+              hint: '2π and 8π, π and 16π.',
+              ok: '4 for a length, 4 × 4 for an area.',
+            },
+            {
+              q: 'The area is 75 cm². A student writes: *r* = 75 ÷ π ÷ 2 = 11.9 cm. What went wrong?',
+              options: [
+                'They halved, but they need the square root',
+                'They must multiply by π',
+                'Nothing, it is correct',
+              ],
+              a: 0,
+              why: ['', 'Dividing by π is right.', 'Check: π × 11.9^{2} is about 445.'],
+              hint: 'How do you undo squaring?',
+              ok: '√(75 ÷ π) = 4.89 cm.',
+            },
+            {
+              q: 'Only estimate. The circumference is 40.8 cm. Which one is the diameter?',
+              options: ['13.0 cm', '6.5 cm', '128.2 cm'],
+              a: 0,
+              why: ['', 'That is the radius.', 'The diameter is shorter than the way round.'],
+              hint: 'Divide 40 by about 3.',
+              ok: '40.8 ÷ π = 12.98…',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Circles.pictures,
+            steps: [
+              Circles.growStep(
+                {
+                  id: 'grow',
+                  tab: 'Radius',
+                  how: [
+                    'What to look for',
+                    'Change the radius and read both lines.',
+                    'The circumference grows by 2π each time.',
+                    'The area grows faster: it uses the radius twice.',
+                  ],
+                },
+                DATA.grow,
+              ),
+              {
+                id: 'exact',
+                tab: 'Exact',
+                how: [
+                  'Leave π in',
+                  'Work out the number in front of π.',
+                  'Circumference: the diameter.',
+                  'Area: radius × radius.',
                 ],
-                '#f6d9d2',
-              );
-            },
-            pad: ['r =', 'm', 'The radius of the rug', P.rug.r],
-            wrong: function (n) {
-              return n === P.rug.sq || n === 3.1
-                ? 'That is r². Now the square root.'
-                : n === 1.7
-                  ? 'Look at the next digit: 1.78…'
-                  : 'Use a calculator: 10 ÷ π, then √.';
-            },
-            right: '√(10 ÷ π) = 1.784…, so 1.8',
-            hint: '10 ÷ π = 3.183… Keep all the digits.',
-            bye: ['layla', 'Not 3.2 metres. The rug stays inside the tent! Next one?'],
-          },
-          {
-            goal: 'The area is 121π cm². No calculator! Find the radius.',
-            hello: ['omar', 'happy', 'π is on both sides, so it goes away. What is left?'],
-            draw: function (st) {
-              return round(
-                '121π cm²',
-                [
-                  'πr² = 121π',
-                  st.finished ? 'r² = 121' : 'r² = ?',
-                  st.finished ? 'r = 11 cm' : 'r = ?',
+                rounds: DATA.exact,
+              },
+              {
+                id: 'back',
+                tab: 'Back',
+                how: [
+                  'Undo the formula',
+                  'First divide by π.',
+                  'From the circumference: that is the diameter.',
+                  'From the area: that is *r*^{2}. Take the square root.',
                 ],
-                '#e3f0fa',
-              );
-            },
-            pad: ['r =', 'cm', 'The radius', P.pi.r],
-            wrong: function (n) {
-              return n === 121
-                ? 'That is r². Which number times itself is 121?'
-                : n === 60.5
-                  ? 'Half does not undo a square.'
-                  : 'Which number times itself is 121?';
-            },
-            right: '11 × 11 = 121',
-            hint: 'It is a bit more than 10.',
-            bye: ['omar', 'Eleven! And my calculator is still sleeping. Next one?'],
-          },
-          {
-            goal: 'The fence round the pond is 30 m. Find the area, to 1 decimal place.',
-            hello: [
-              'rehab',
-              'think',
-              'From C to d, from d to r, from r to A. And I will round only at the end.',
-            ],
-            draw: function (st) {
-              return round(
-                st.finished ? '71.6 m²' : 'A = ?',
-                ['C = 30 m', 'd = 9.549…', st.finished ? 'r = 4.774…' : 'r = ?'],
-                '#cfe8f7',
-              );
-            },
-            pad: ['A =', 'm²', 'The area of the pond', P.bed.A],
-            wrong: function (n) {
-              return n === P.bed.wrong
-                ? 'You used the diameter. Halve it first.'
-                : n === 72.4 || n === 70.9 || n === 69.4
-                  ? 'Very close! You rounded r too early.'
-                  : 'Halve 9.549…, square it, then × π.';
-            },
-            right: 'π × 4.774…² = 71.6',
-            hint: 'r = 9.549… ÷ 2. Keep all the digits.',
-            bye: ['rehab', 'All the digits stayed until the end. The ducks are proud! Next one?'],
-          },
-          {
-            goal: 'Which circle is bigger? Tap it.',
-            hello: ['omar', 'think', '20π or 60? 60 is more than 20. So 60 wins. Or not?'],
-            draw: function (st) {
-              return (
-                '<g' +
-                Kit.piece('pick', 'pi', 'The circle with an area of 20π cm²') +
-                '>' +
-                disc(92, 140, 78, st.finished ? '#bfe5cf' : '#fbe3bb') +
-                text(92, 147, '20π cm²', { size: 24 }) +
-                (st.finished ? text(92, 250, '62.8 cm²', { size: 21, fill: GREEN }) : '') +
-                '</g>' +
-                '<g' +
-                Kit.piece('pick', 'sixty', 'The circle with an area of 60 cm²') +
-                '>' +
-                disc(268, 140, 78, '#fbe3bb') +
-                text(268, 147, '60 cm²', { size: 24 }) +
-                '</g>'
-              );
-            },
-            tapAns: 'pi',
-            wrong: function () {
-              return '20π means 20 × π, and π is more than 3.';
-            },
-            right: '20 × 3.14… = 62.8…, and that is more than 60.',
-            hint: 'Work out 20 × 3 first.',
-            bye: ['omar', 'Oh! π is small, but it is not nothing. Now, about this wet paint…'],
-          },
-        ];
-
-        /* ================= Your turn: six stones out of the wet circle ================= */
-        function stone() {
-          return {
-            r: G.r[Math.floor(Math.random() * G.r.length)],
-            ask: ['C', 'A', 'rA', 'rC'][Math.floor(Math.random() * 4)],
-          };
-        }
-        /** The question, the pad, the answer and the reason for a stone. */
-        function read(q) {
-          var r = q.r;
-          return {
-            C: {
-              t: 'd = ' + 2 * r + ' cm. Circumference?',
-              pad: ['C =', 'π cm'],
-              ans: 2 * r,
-              why: 'C = πd = ' + 2 * r + 'π',
-            },
-            A: {
-              t: 'r = ' + r + ' cm. Area?',
-              pad: ['A =', 'π cm²'],
-              ans: r * r,
-              why: r + ' × ' + r + ' = ' + r * r,
-            },
-            rA: {
-              t: 'A = ' + r * r + 'π cm². Radius?',
-              pad: ['r =', 'cm'],
-              ans: r,
-              why: 'the square root of ' + r * r + ' is ' + r,
-            },
-            rC: {
-              t: 'C = ' + 2 * r + 'π cm. Radius?',
-              pad: ['r =', 'cm'],
-              ans: r,
-              why: 'd = ' + 2 * r + ', so r = ' + r,
-            },
-          }[q.ask];
-        }
-        function drawWet() {
-          var st = S.cur;
-          var h =
-            '<ellipse cx="80" cy="196" rx="230" ry="82" fill="' +
-            PAINT +
-            '" stroke="#ffffff" stroke-width="5"/>';
-          for (var i = 0; i < G.rounds; i += 1)
-            h +=
-              '<ellipse cx="' +
-              (92 + i * 43) +
-              '" cy="224" rx="18" ry="9" fill="' +
-              (i < st.right ? '#dff1e6' : '#c9d3df') +
-              '" stroke="#0f2542" stroke-width="1.5"/>';
-          var x = st.right ? 92 + (st.right - 1) * 43 : 42;
-          var y = 222;
-          h +=
-            '<g stroke="#0f2542" stroke-width="2"><path d="M' +
-            (x - 5) +
-            ' ' +
-            y +
-            ' v-22 M' +
-            (x + 5) +
-            ' ' +
-            y +
-            ' v-22" stroke-width="7"/><rect x="' +
-            (x - 12) +
-            '" y="' +
-            (y - 52) +
-            '" width="24" height="32" rx="7" fill="#3498db"/><circle cx="' +
-            x +
-            '" cy="' +
-            (y - 66) +
-            '" r="14" fill="#a8693d"/><path d="M' +
-            (x - 14) +
-            ' ' +
-            (y - 68) +
-            ' q14 -24 28 0 q-14 -8 -28 0 Z" fill="#1d1a26"/></g>';
-          for (var k = 0; k < st.splashes; k += 1)
-            h +=
-              '<circle cx="' +
-              (x - 6 + k * 6) +
-              '" cy="' +
-              (y - 44 + (k % 2) * 12) +
-              '" r="5" fill="' +
-              PAINT +
-              '" stroke="#8a6a24" stroke-width="1"/>';
-          h += st.over
-            ? text(180, 60, st.right === G.rounds ? 'He is out!' : 'He is orange now!', {
-                size: 28,
-                fill: st.right === G.rounds ? GREEN : SKY,
-              })
-            : text(180, 60, read(st.q).t, { size: 24 });
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.over
-              ? { cls: 'rel-ok', t: st.right + ' of ' + G.rounds + ' stones' }
-              : 'Stone ' + (st.right + 1) + ' of ' + G.rounds,
-          );
-          $('hintline').textContent = st.over
-            ? ''
-            : 'A right answer: one stone. A wrong one: a splash.';
-        }
-        function wetAct() {
-          var st = S.cur;
-          if (st.over) return put(button('Play again', 'primary wide', again));
-          var q = read(st.q);
-          return put(
-            Story.pad({
-              before: q.pad[0],
-              after: q.pad[1],
-              label: 'The answer',
-              go: 'Check',
-              enter: function (n) {
-                var good = n === q.ans;
-                if (good) st.right += 1;
-                else st.splashes += 1;
-                feedback((good ? 'Yes: ' : 'Splash! ') + q.why + '.', good ? 'good' : 'bad');
-                st.over = st.right === G.rounds || st.splashes === G.splashes;
-                if (st.over)
-                  say(
-                    'omar',
-                    st.right === G.rounds ? 'happy' : 'wow',
-                    st.right < G.rounds
-                      ? 'Orange shirt, orange shoes. I look like a carrot! Again?'
-                      : st.splashes
-                        ? 'I am out! Only my shirt will remember it.'
-                        : 'Out, and clean! My mother will not believe it.',
-                  );
-                else st.q = stone();
-                drawWet();
-                return wetAct();
+                rounds: DATA.back,
               },
-            }),
-          );
-        }
-
-        var STEP = {
-          rope: {
-            goal: 'One tin covers 20 m². Find the longest rope, to 0.1 m.',
-            hello: [
-              'omar',
-              'happy',
-              'I hold the rope in the middle, and you pull. How long can it be for one tin?',
             ],
-            draw: drawRope,
-            act: ropeAct,
-            hint: function (st) {
-              return st.r > R.r
-                ? 'Too long. Go back a bit.'
-                : 'Try a longer rope, and look at the tin.';
-            },
-            fresh: function () {
-              return { r: R.start, done: false, finished: false };
-            },
-          },
-          keys: {
-            goal: 'Tap the keys in the right order.',
-            hello: ['layla', 'think', 'Now without trying. Which key comes first?'],
-            draw: drawKeys,
-            act: keysAct,
-            hint: function (st) {
-              return st.finished
-                ? 'All done!'
-                : 'Look at the row of letters. How do you get to the next one?';
-            },
-            fresh: function () {
-              return { q: 0, k: 0, finished: false };
-            },
-          },
-          exact: {
-            goal: 'Type only the number in front of π.',
-            hello: [
-              'rehab',
-              'happy',
-              'In terms of π, we do not need a calculator. π stays in the answer!',
-            ],
-            draw: drawExact,
-            act: exactAct,
-            hint: function (st) {
-              return ['π × d', 'Halve 14, then square it.', '2 × 3', '3 × 3'][st.q];
-            },
-            fresh: function () {
-              return { q: 0, finished: false };
-            },
-          },
-          free: {
-            goal: 'Answer right, and Omar gets one stone nearer to the edge.',
-            hello: [
-              'omar',
-              'wow',
-              'Hello? I am in the middle, and the paint is wet. Help me out, stone by stone!',
-            ],
-            draw: drawWet,
-            act: wetAct,
-            hint: 'C = πd and A = πr². For a radius, go backwards.',
-            fresh: function () {
-              return { q: stone(), right: 0, splashes: 0, over: false };
-            },
-          },
-        };
-
-        /* ================= Practice ================= */
-        function drawPractice() {
-          paint(CHALLENGE[S.pi].draw(S.cur));
-          $('eq').textContent = '';
-          $('hintline').textContent = '';
-          Kit.work(S.cur.lines, '');
-        }
-        function finishPractice() {
-          var c = CHALLENGE[S.pi];
-          var last = S.pi === CHALLENGE.length - 1;
-          S.cur.finished = true;
-          markDone();
-          say(c.bye[0], 'happy', c.bye[1]);
-          $('act').textContent = '';
-          $('act').appendChild(
-            button(last ? 'Help Omar out' : 'Next challenge', 'primary wide', function () {
-              if (last) return open('free');
-              S.pi += 1;
-              return load();
-            }),
-          );
-          drawPractice();
-        }
-        /** One tap on a drawn choice of the open challenge; what it is worth is the challenge's own rule. */
-        function tapPractice(id) {
-          var c = CHALLENGE[S.pi];
-          if (S.tab !== 'practice' || S.cur.finished || !c.tapAns) return undefined;
-          if (id !== c.tapAns) return feedback(c.wrong(id), 'bad');
-          feedback(c.right, 'good');
-          return finishPractice();
-        }
-        function practiceAct() {
-          var c = CHALLENGE[S.pi];
-          $('act').textContent = '';
-          if (S.cur.finished) return finishPractice();
-          if (c.pad) $('act').appendChild(ask(c.pad, c.wrong, c.right, finishPractice));
-          else if (c.chips)
-            $('act').appendChild(
-              chips(c.goal, c.chips, function (v) {
-                if (v !== c.ans) return feedback(c.wrong(v), 'bad');
-                feedback(c.right, 'good');
-                return finishPractice();
-              }),
-            );
-          return undefined;
-        }
-        /* ================= Steps ================= */
-        function drawPick() {
-          var box = $('pick');
-          box.textContent = '';
-          CHALLENGE.forEach(function (c, i) {
-            var b = button(
-              String(i + 1),
-              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
-              function () {
-                S.pi = i;
-                load();
-              },
-              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
-            );
-            b.setAttribute('aria-pressed', String(i === S.pi));
-            box.appendChild(b);
-          });
-          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
-        }
-        function load() {
-          Story.stop();
-          var step = STEP[S.tab];
-          if (!S.kept[key()]) S.kept[key()] = step ? step.fresh() : { lines: [], finished: false };
-          S.cur = S.kept[key()];
-          $('act').textContent = '';
-          feedback('', '');
-          Kit.work([], '');
-          var c = step || CHALLENGE[S.pi];
-          say(c.hello[0], c.hello[1], c.hello[2]);
-          $('goal').textContent = c.goal;
-          showReward();
-          drawPick();
-          (step ? step.draw : drawPractice)();
-          (step ? step.act : practiceAct)();
-        }
-        function again() {
-          S.kept[key()] = null;
-          load();
-        }
-        $('hint').addEventListener('click', function () {
-          var c = STEP[S.tab] || CHALLENGE[S.pi];
-          say('rehab', 'think', typeof c.hint === 'function' ? c.hint(S.cur) : c.hint);
-        });
-        $('again').addEventListener('click', again);
-
-        /* ---- Hands ---- */
-        Kit.pieces(svg, 'rope', {
-          tap: function () {
-            ropeTo(S.cur.r + 0.1, true);
-          },
-          move: function (p) {
-            ropeTo((p.x - RX.x) / RX.u, false);
-          },
-          drop: function (p) {
-            ropeTo((p.x - RX.x) / RX.u, true);
-          },
-          cancel: function () {
-            drawRope();
-          },
-        });
-
-        Kit.pieces(svg, 'pick', { tap: tapPractice, drop: function () {} });
-
-        var open = Kit.tabs(function (tab) {
-          S.tab = tab;
-          load();
-        });
-        Story.askReset($('reset'), function () {
-          S.done = {};
-          S.kept = {};
-          S.pi = 0;
-          open(STEPS[0]);
-        });
-        open(STEPS[0]);
+          }),
+        );
       })();
     </script>
   </body>
