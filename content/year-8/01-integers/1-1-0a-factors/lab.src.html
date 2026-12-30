@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Factors lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Factors<small>Learner 8, Chapter 1</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Find every factor',
+          intro: 'A factor divides a number exactly, with nothing left over.',
+          numbers: [12, 20, 16],
+          end: 'You can find every factor of a number.',
+          how: [
+            'For every question',
+            'Start with 1 × the number.',
+            'Test 2, 3, 4 and so on, in order.',
+            'Write both numbers of each pair. Stop when they meet.',
+          ],
+          words: [
+            ['Factor', 'Divides the number exactly: 3 is a factor of 12'],
+            ['Factor pair', 'Two factors that multiply to the number: 3 × 4 = 12'],
+            ['Every number', 'Has the factors 1 and itself'],
+            [
+              'A square number',
+              'Has one pair with the same number twice: 4 × 4 = 16. Write 4 once',
+            ],
+          ],
+          list: [
+            {
+              q: 'Tap all the factors of 20.',
+              range: [1, 20],
+              cols: 5,
+              a: [1, 2, 4, 5, 10, 20],
+              no: 'Divide 20 by it: is there something left over?',
+              hint: 'Go in pairs: 1 × 20, 2 × ?, 4 × ?',
+              ok: 'The pairs are 1 × 20, 2 × 10 and 4 × 5.',
+            },
+            {
+              q: 'Tap all the factors of 25.',
+              range: [1, 25],
+              cols: 5,
+              a: [1, 5, 25],
+              no: 'Divide 25 by it: is there something left over?',
+              hint: '1 × 25, then try 2, 3, 4, 5.',
+              ok: '1 × 25 and 5 × 5. The 5 is one factor, not two.',
+            },
+            {
+              q: 'Some of these are factors of 42. Tap them all.',
+              options: ['2', '3', '4', '6', '7', '8', '9', '12', '14', '20', '21', '28'],
+              a: [2, 3, 6, 7, 14, 21],
+              why: {
+                4: '42 ÷ 4 = 10 remainder 2. So 4 is not a factor.',
+                8: '42 ÷ 8 = 5 remainder 2. So 8 is not a factor.',
+                12: '42 ÷ 12 = 3 remainder 6. So 12 is not a factor.',
+                28: '28 is not a factor. Only one of them would fit in 42, with 14 left over.',
+              },
+              no: 'It leaves a remainder.',
+              hint: 'Find a pair, then tap both numbers: 2 × 21, 3 × ?, 6 × ?',
+              ok: '2 × 21, 3 × 14 and 6 × 7. The only others are 1 and 42.',
+            },
+          ],
+          gaps: [
+            {
+              q: 'A student halved 40 again and again: 40, 20, 10, 5. Which factors are missing? Tap all four.',
+              options: ['1', '2', '3', '4', '6', '8', '12', '15'],
+              a: [1, 2, 4, 8],
+              why: { 3: '40 ÷ 3 leaves 1 over.', 6: '40 ÷ 6 leaves 4 over.' },
+              no: '40 does not divide by it exactly.',
+              hint: 'Each factor has a partner. Which number goes with 40? With 20?',
+              ok: 'The partners: 1 × 40, 2 × 20, 4 × 10, 8 × 5. Halving misses factors.',
+            },
+            {
+              q: 'The factors of 45 in order. Fill the two gaps.',
+              parts: ['1, 3, ', 5, ', 9, ', 15, ', 45'],
+              why: [[[15, 5], 'Right numbers, but write them in order.']],
+              no: 'Use the pairs: 3 × ? = 45 and 9 × ? = 45.',
+              hint: '3 has a partner and 9 has a partner. 3 × ? = 45.',
+              ok: '1 × 45, 3 × 15 and 5 × 9.',
+            },
+            {
+              q: 'How many factors does 36 have?',
+              parts: [9],
+              why: [
+                [[10], 'You counted 6 twice. 6 × 6 gives one factor.'],
+                [[8], 'Count again. Did you use 1 and 36, and the 6 from 6 × 6?'],
+                [[7], 'Two are missing. Did you use 1 and 36?'],
+              ],
+              no: 'List the pairs: 1 × 36, 2 × 18, and so on.',
+              hint: 'There are five pairs. One pair has the same number twice.',
+              ok: '1, 2, 3, 4, 6, 9, 12, 18, 36: nine factors. A square number has an odd number of factors.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Tap all the factors of 15.',
+              range: [1, 15],
+              cols: 5,
+              a: [1, 3, 5, 15],
+              no: '15 does not divide by it exactly.',
+              hint: 'There are two pairs. One is 1 × 15.',
+              ok: '1 × 15 and 3 × 5.',
+            },
+            {
+              q: 'Complete the factor pair of 54.',
+              parts: ['54 = 3 × ', 18],
+              why: [
+                [[27], '27 goes with 2. Divide 54 by 3.'],
+                [[162], 'You multiplied. Divide 54 by 3.'],
+              ],
+              hint: '54 ÷ 3 = ?',
+              ok: '3 × 18 = 54, so 3 and 18 are both factors.',
+            },
+            {
+              q: 'Which of these are factors of 56? Tap them all.',
+              options: ['3', '4', '6', '7', '8', '12', '14', '16', '28'],
+              cols: 3,
+              a: [4, 7, 8, 14, 28],
+              why: {
+                16: '16 × 3 = 48 and 16 × 4 = 64. It misses 56.',
+                6: '6 × 9 = 54. That leaves 2 over.',
+              },
+              no: 'It leaves a remainder.',
+              hint: 'Use pairs: 7 × 8, 4 × ?, 2 × ?',
+              ok: '4 × 14, 7 × 8 and 2 × 28.',
+            },
+            {
+              q: 'How many factors does 24 have?',
+              parts: [8],
+              why: [
+                [[6], 'Two are missing. Did you count 1 and 24?'],
+                [[4], 'There are four pairs. Count both numbers of each pair.'],
+              ],
+              no: 'List the pairs: 1 × 24, 2 × 12, and so on.',
+              hint: 'There are four pairs.',
+              ok: '1, 2, 3, 4, 6, 8, 12, 24.',
+            },
+            {
+              q: 'How many factors does 64 have?',
+              parts: [7],
+              why: [
+                [[8], 'You counted 8 twice. 8 × 8 gives one factor.'],
+                [[5], 'Did you count 1 and 64?'],
+              ],
+              no: 'List the pairs: 1 × 64, 2 × 32, 4 × 16, 8 × 8.',
+              hint: '64 is a square number: 8 × 8.',
+              ok: '1, 2, 4, 8, 16, 32, 64: an odd number, because 64 is square.',
+            },
+            {
+              q: '9 is a factor of some of these. Tap them all.',
+              options: ['27', '39', '63', '72', '89', '108'],
+              cols: 3,
+              a: [27, 63, 72, 108],
+              why: {
+                39: '39 ÷ 9 = 4 remainder 3.',
+                89: '89 ends in 9, but 89 ÷ 9 = 9 remainder 8.',
+              },
+              hint: 'Is the number in the 9 times table? 108 = 9 × 12.',
+              ok: '9 × 3, 9 × 7, 9 × 8 and 9 × 12.',
+            },
+            {
+              q: 'What is the biggest factor of 75, apart from 75?',
+              parts: [25],
+              why: [
+                [[15], '15 is a factor, but there is a bigger one. What goes with 3?'],
+                [[37.5], 'A factor is a whole number.'],
+                [[5], '5 is a factor, but there is a bigger one.'],
+              ],
+              hint: 'It is the partner of the smallest factor after 1.',
+              ok: '3 × 25 = 75. The smallest factor after 1 is 3, so its partner is the biggest.',
+            },
+            {
+              q: 'A student writes the factors of 60: 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60. Is the list complete?',
+              options: [
+                'Yes, it is complete',
+                'No, 8 is missing',
+                'No, 7 is missing',
+                'No, 25 is missing',
+              ],
+              a: 0,
+              why: [
+                '',
+                '60 ÷ 8 = 7 remainder 4. So 8 is not a factor.',
+                '7 × 8 = 56 and 7 × 9 = 63. So 7 is not a factor.',
+                '25 × 2 = 50 and 25 × 3 = 75. So 25 is not a factor.',
+              ],
+              hint: 'Check the pairs: 1 × 60, 2 × 30, 3 × 20, and so on, until they meet.',
+              ok: 'Six pairs: 1 × 60, 2 × 30, 3 × 20, 4 × 15, 5 × 12, 6 × 10. After 6 the pairs turn round.',
+            },
+            {
+              q: 'What is the smallest number with exactly 3 factors?',
+              parts: [4],
+              why: [
+                [[3], '3 has two factors: 1 and 3.'],
+                [[9], '9 has three factors, 1, 3 and 9, but there is a smaller number.'],
+                [[6], '6 has four factors: 1, 2, 3 and 6.'],
+              ],
+              hint: 'An odd number of factors means a square number.',
+              ok: '4 has the factors 1, 2 and 4.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            steps: [
+              {
+                id: 'pairs',
+                tab: 'Pairs',
+                how: [
+                  'What to look for',
+                  'A full rectangle means a factor pair.',
+                  'Red dots are left over: not a factor.',
+                  'Stop when the pairs turn round.',
+                ],
+                start: function () {
+                  return { at: 0, r: [1, 1, 1], seen: [[1], [1], [1]] };
+                },
+                draw: function (ui, s) {
+                  var n = DATA.numbers[s.at];
+                  var r = s.r[s.at];
+                  var seen = s.seen[s.at];
+                  var all = [];
+                  for (var i = 1; i * i <= n; i += 1) if (n % i === 0) all.push(i);
+                  var ok = function (k) {
+                    var m = DATA.numbers[k];
+                    var c = 0;
+                    for (var j = 1; j * j <= m; j += 1) if (m % j === 0) c += 1;
+                    return s.seen[k].length === c;
+                  };
+                  ui.pick(3, s.at, ok, 'Number', function (k) {
+                    s.at = k;
+                  });
+                  ui.task(
+                    'Your task',
+                    'Change the rows. Find all ' +
+                      all.length +
+                      ' full rectangles with ' +
+                      n +
+                      ' dots.',
+                  );
+                  ui.eq(
+                    n % r
+                      ? n + ' ÷ ' + r + ' = ' + Math.floor(n / r) + ' remainder ' + (n % r)
+                      : r + ' × ' + n / r + ' = ' + n,
+                  );
+                  ui.scene(170, Lab.dots(n, r), n + ' dots in ' + r + ' rows');
+                  var go = function (d) {
+                    return function () {
+                      var k = r + d;
+                      s.r[s.at] = k;
+                      if (n % k === 0 && k * k <= n && seen.indexOf(k) < 0) seen.push(k);
+                    };
+                  };
+                  ui.mover(
+                    [
+                      ['−', 'Fewer rows', go(-1), r === 1],
+                      ['+', 'More rows', go(1), r * r > n],
+                    ],
+                    r + (r === 1 ? ' row' : ' rows'),
+                  );
+                  ui.board(
+                    all.map(function (k) {
+                      return seen.indexOf(k) >= 0
+                        ? { t: k + ' × ' + n / k, cls: 'good' }
+                        : { t: '?', cls: 'dim' };
+                    }),
+                    all.length,
+                  );
+                  if (n % r)
+                    ui.say(
+                      'Left over: ' + (n % r) + '. So ' + r + ' is not a factor of ' + n + '.',
+                    );
+                  else if (r * r > n)
+                    ui.say('This is ' + n / r + ' × ' + r + ' turned round. You can stop here.');
+                  if (seen.length === all.length) {
+                    var f = [];
+                    for (var q = 1; q <= n; q += 1) if (n % q === 0) f.push(q);
+                    var words =
+                      'The factors of ' +
+                      n +
+                      ': ' +
+                      f.join(', ') +
+                      '.' +
+                      (Math.sqrt(n) % 1 ? '' : ' 4 × 4 gives one factor, so write 4 once.');
+                    var left = [0, 1, 2].filter(function (k) {
+                      return !ok(k);
+                    });
+                    if (left.length) {
+                      ui.say(words, 'good');
+                      ui.button('Next number', function () {
+                        s.at = left[0];
+                      });
+                    } else ui.done(words);
+                  }
+                },
+              },
+              {
+                id: 'list',
+                tab: 'List',
+                how: [
+                  'Find them all',
+                  'Work in pairs, in order: 1, 2, 3, 4 and so on.',
+                  'Tap both numbers of a pair.',
+                  'Do not forget 1 and the number itself.',
+                ],
+                rounds: DATA.list,
+              },
+              {
+                id: 'gaps',
+                tab: 'Gaps',
+                how: [
+                  'Is a factor missing?',
+                  'Every factor has a partner.',
+                  'A square number has one factor with no other partner.',
+                  'So square numbers have an odd number of factors.',
+                ],
+                rounds: DATA.gaps,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

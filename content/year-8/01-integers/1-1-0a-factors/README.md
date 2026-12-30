@@ -10,4 +10,5 @@ One-topic lesson L8-1.1a (docs/adr/0112): find every factor of a number, in pair
 - Notes are a revision card; three common mistakes; the quiz has 8 slots of 3 alternatives on
   factors only (docs/adr/0115). `fmp-02-count-factors-36` came from the old lesson, as the map
   places it.
-- No lab yet.
+- Lab: `lab.src.html`, a plain lab (docs/adr/0156), "Find every factor". Steps: Pairs, List, Gaps; then 0 practice questions of
+  every type in the workbook exercise, with the special cases. Our own numbers and words.

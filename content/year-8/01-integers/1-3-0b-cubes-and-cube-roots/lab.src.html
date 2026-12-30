@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Cubes and cube roots lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Cubes and cube roots<small>Learner 8, Chapter 1</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Cubes keep the sign',
+          intro: 'Cubing means a number times itself, times itself again.',
+          find: [64, -27, -125],
+          end: 'You can find cubes and cube roots, positive and negative.',
+          how: [
+            'For every question',
+            'A cube has the same sign as the number.',
+            'So every number has exactly one cube root.',
+            'Check: multiply it three times.',
+          ],
+          words: [
+            ['Cube', '4^{3} = 4 × 4 × 4 = 64, and (−4)^{3} = −64'],
+            ['∛', 'Cube root: ∛64 = 4 and ∛(−64) = −4'],
+            ['*x*^{3} = 64', 'One solution only: 4'],
+            ['Know these', '1, 8, 27, 64, 125, 216, 343, 512, 729, 1000'],
+            ['Square and cube', '64 = 8^{2} and 64 = 4^{3}'],
+          ],
+          roots: [
+            {
+              q: 'Find the cube root.',
+              eq: '∛(−8)',
+              neg: true,
+              parts: [-2],
+              why: [
+                [[2], '2 × 2 × 2 = 8, not −8.'],
+                [[-4], '(−4)^{3} = −64.'],
+              ],
+              hint: '? × ? × ? = −8.',
+              ok: '−2 × −2 × −2 = −8.',
+            },
+            {
+              q: 'Find the cube root.',
+              eq: '∛343',
+              neg: true,
+              parts: [7],
+              why: [
+                [[-7], '(−7)^{3} = −343.'],
+                [[9], '9^{3} = 729.'],
+                [[6], '6^{3} = 216.'],
+              ],
+              hint: '7 × 7 = 49. Then 49 × 7.',
+              ok: '49 × 7 = 343.',
+            },
+            {
+              q: 'Which one is not possible?',
+              options: ['∛(−64)', '√(−64)', '−√64'],
+              a: 1,
+              why: [
+                'It is possible: (−4)^{3} = −64.',
+                '',
+                'It is possible: √64 = 8, so −√64 = −8.',
+              ],
+              hint: 'Can a square be negative? Can a cube?',
+              ok: 'A square is never negative, but a cube can be.',
+            },
+          ],
+          solve: [
+            {
+              q: 'Solve it. How many solutions are there?',
+              eq: '*x*^{3} = 216',
+              options: ['*x* = 6 only', '*x* = 6 or −6', '*x* = 72'],
+              a: 0,
+              why: ['', '(−6)^{3} = −216, not 216.', 'Do not divide by 3. ? × ? × ? = 216.'],
+              hint: 'Work out (−6)^{3}.',
+              ok: '6 × 6 × 6 = 216. A cube equation has one solution.',
+            },
+            {
+              q: 'First get *x*^{3} on its own.',
+              eq: '*x*^{3} + 27 = 0',
+              neg: true,
+              parts: ['*x* = ', -3],
+              why: [
+                [[3], '3^{3} + 27 = 54, not 0.'],
+                [[-9], 'Do not divide by 3. ? × ? × ? = −27.'],
+              ],
+              hint: '*x*^{3} = −27.',
+              ok: '(−3)^{3} = −27, and −27 + 27 = 0.',
+            },
+            {
+              q: 'Solve it.',
+              eq: '*x*^{3} − 125 = 0',
+              neg: true,
+              parts: ['*x* = ', 5],
+              why: [[[-5], '(−5)^{3} = −125, and −125 − 125 = −250.']],
+              no: '*x*^{3} = 125. ? × ? × ? = 125.',
+              hint: '*x*^{3} = 125.',
+              ok: '5 × 5 × 5 = 125.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Work it out.',
+              eq: '(−7)^{3}',
+              neg: true,
+              parts: [-343],
+              why: [
+                [[343], 'Three negatives: the answer is negative.'],
+                [[-21], 'That is −7 × 3.'],
+                [[49], 'That is (−7)^{2}. Multiply by −7 once more.'],
+              ],
+              hint: '−7 × −7 = 49. Then 49 × −7.',
+              ok: '49 × −7 = −343.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '(−2)^{2} + (−2)^{3}',
+              neg: true,
+              parts: [-4],
+              why: [
+                [[12], '(−2)^{3} = −8, not 8.'],
+                [[-12], '(−2)^{2} = 4, not −4.'],
+                [[4], '4 + −8 is below 0.'],
+                [[-10], 'Powers are not × : (−2)^{3} = −8.'],
+              ],
+              hint: '(−2)^{2} = 4 and (−2)^{3} = −8.',
+              ok: '4 + −8 = −4.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '∛(−512)',
+              neg: true,
+              parts: [-8],
+              why: [[[8], '8^{3} = 512, not −512.']],
+              no: '? × ? × ? = −512.',
+              hint: '8 × 8 = 64. Then 64 × 8.',
+              ok: '−8 × −8 × −8 = −512.',
+            },
+            {
+              q: 'Solve it.',
+              eq: '*x*^{3} + 1000 = 0',
+              neg: true,
+              parts: ['*x* = ', -10],
+              why: [
+                [[10], '10^{3} + 1000 = 2000, not 0.'],
+                [[-100], '(−100)^{3} is much bigger. ? × ? × ? = −1000.'],
+              ],
+              hint: '*x*^{3} = −1000.',
+              ok: '(−10)^{3} = −1000.',
+            },
+            {
+              q: 'You are told that 17^{3} = 4913. Solve it without a calculator.',
+              eq: '*x*^{3} + 4913 = 0',
+              neg: true,
+              parts: ['*x* = ', -17],
+              why: [[[17], '17^{3} + 4913 is not 0.']],
+              no: 'Use the fact: 17^{3} = 4913.',
+              hint: '*x*^{3} = −4913.',
+              ok: '(−17)^{3} = −4913.',
+            },
+            {
+              q: 'Is *x* = −4 a solution?',
+              eq: '*x*^{3} − *x* = −60',
+              options: ['Yes', 'No, the answer is −68', 'No, the answer is 60'],
+              a: 0,
+              why: ['', '−64 − (−4) is −64 + 4.', '(−4)^{3} is −64, not 64.'],
+              hint: '(−4)^{3} = −64. Then take away −4.',
+              ok: '−64 − (−4) = −64 + 4 = −60.',
+            },
+            {
+              q: 'Try 0, 1, 2 and 3 for *x*. Which number works?',
+              eq: '*x*^{3} + *x* = 10',
+              neg: true,
+              parts: ['*x* = ', 2],
+              why: [
+                [[3], '27 + 3 = 30.'],
+                [[1], '1 + 1 = 2.'],
+              ],
+              no: 'Cube the number, then add the number.',
+              hint: 'For 1: 1 + 1 = 2. Too small.',
+              ok: '8 + 2 = 10.',
+            },
+            {
+              q: 'Tap the numbers that are a square and also a cube.',
+              options: ['1', '16', '27', '64', '100', '125', '729'],
+              cols: 4,
+              a: [1, 64, 729],
+              why: {
+                16: '16 = 4^{2}, but it is not a cube.',
+                27: '27 = 3^{3}, but it is not a square.',
+                100: '100 = 10^{2}, but it is not a cube.',
+                125: '125 = 5^{3}, but it is not a square.',
+              },
+              hint: '64 = 8^{2} = 4^{3}. There are two more.',
+              ok: '1 = 1^{2} = 1^{3}, 64 = 8^{2} = 4^{3}, 729 = 27^{2} = 9^{3}.',
+            },
+            {
+              q: 'A student writes: *x*^{4} = 81, so *x*^{2} = 9, so *x* = 3. One solution is missing. Find both.',
+              neg: true,
+              any: true,
+              parts: ['*x* = ', 3, ' or *x* = ', -3],
+              why: [
+                [[3, 3], 'That is the same number twice.'],
+                [[9, -9], '9^{4} = 6561. You need *x*^{2} = 9.'],
+              ],
+              hint: '*x*^{2} = 9 has two solutions.',
+              ok: '(−3)^{4} = 81 too: four negatives make a positive.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            steps: [
+              {
+                id: 'cube',
+                tab: 'Cube',
+                how: [
+                  'What to look for',
+                  'Move *n* and watch both answers.',
+                  'The square loses the sign. The cube keeps it.',
+                  'So only one number works each time.',
+                ],
+                start: function () {
+                  return { at: 0, n: 1, got: [false, false, false] };
+                },
+                draw: function (ui, s) {
+                  var t = DATA.find[s.at];
+                  var hit = Math.pow(s.n, 3) === t;
+                  if (hit) s.got[s.at] = true;
+                  var ok = function (k) {
+                    return s.got[k];
+                  };
+                  ui.pick(3, s.at, ok, 'Cube', function (k) {
+                    s.at = k;
+                    s.n = 1;
+                  });
+                  ui.task('Your task', 'Find the number with the cube ' + ui.num(t) + '.');
+                  var b = s.n < 0 ? '(' + ui.num(s.n) + ')' : String(s.n);
+                  ui.eq(b + '^{3} = ' + ui.num(Math.pow(s.n, 3)));
+                  ui.scene(
+                    80,
+                    Lab.numberLine(
+                      { min: -6, max: 6, step: 1, marks: [[s.n, Lab.C.blue, '']] },
+                      40,
+                    ),
+                    'Number line from −6 to 6',
+                  );
+                  var go = function (d) {
+                    return function () {
+                      s.n += d;
+                    };
+                  };
+                  ui.mover(
+                    [
+                      ['−', 'One less', go(-1), s.n === -6],
+                      ['+', 'One more', go(1), s.n === 6],
+                    ],
+                    '*n* = ' + ui.num(s.n),
+                  );
+                  ui.metrics([
+                    ['Square', ui.num(s.n * s.n), ui.num(s.n) + ' × ' + ui.num(s.n), ''],
+                    [
+                      'Cube',
+                      ui.num(Math.pow(s.n, 3)),
+                      ui.num(s.n * s.n) + ' × ' + ui.num(s.n),
+                      ok(s.at) && hit ? 'ok' : 'blue',
+                    ],
+                  ]);
+                  if (!hit) {
+                    if (Math.pow(-s.n, 3) === t)
+                      ui.say('The size is right, but the sign is not.', 'bad');
+                    return;
+                  }
+                  var words = [
+                    'Only 4 works: (−4)^{3} = −64.',
+                    'A negative number has a negative cube: (−3)^{3} = −27.',
+                    '(−5)^{3} = −125. The cube keeps the sign.',
+                  ][s.at];
+                  var left = [0, 1, 2].filter(function (k) {
+                    return !ok(k);
+                  });
+                  if (left.length) {
+                    ui.say(words, 'good');
+                    ui.button('Next cube', function () {
+                      s.at = left[0];
+                      s.n = 1;
+                    });
+                  } else ui.done(words);
+                },
+              },
+              {
+                id: 'root',
+                tab: 'Root',
+                how: [
+                  'The cube root ∛',
+                  'Ask: which number, three times, makes this?',
+                  'A negative number has a negative cube root.',
+                  'A negative number has no square root.',
+                ],
+                rounds: DATA.roots,
+              },
+              {
+                id: 'solve',
+                tab: 'Solve',
+                how: [
+                  'Solve *x*^{3} = a number',
+                  'Get *x*^{3} on its own.',
+                  'There is always one solution.',
+                  'It has the same sign as the number.',
+                ],
+                rounds: DATA.solve,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

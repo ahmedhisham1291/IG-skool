@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Highest common factor lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Highest common factor<small>Learner 8, Chapter 1</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'What do they share?',
+          intro: 'The highest common factor (HCF) is the biggest number that divides both.',
+          pairs: [
+            { n: [12, 18], l: [2, 2, 3], r: [2, 3, 3] },
+            { n: [40, 28], l: [2, 2, 2, 5], r: [2, 2, 7] },
+            { n: [15, 28], l: [3, 5], r: [2, 2, 7] },
+          ],
+          end: 'You can find the HCF of any numbers.',
+          how: [
+            'For every question',
+            'Write both numbers as primes.',
+            'Take only the primes they share.',
+            'The HCF is never bigger than the smaller number.',
+          ],
+          words: [
+            ['HCF', 'Highest common factor: the biggest number that divides both'],
+            ['From primes', 'Multiply the primes that are in both numbers'],
+            ['From powers', 'Take each shared prime with the smaller index'],
+            ['No shared primes', 'The HCF is 1'],
+            ['One divides the other', 'The HCF is the smaller number: HCF of 9 and 27 is 9'],
+          ],
+          powers: [
+            {
+              q: 'Take the smaller index of each shared prime.',
+              eq: '2^{3} × 3^{2} and 2^{2} × 3^{4}',
+              parts: ['HCF = 2', { v: 2, up: 1 }, ' × 3', { v: 2, up: 1 }],
+              why: [
+                [
+                  [3, 4],
+                  'Those are the bigger indices. The first number has only two 3s to share.',
+                ],
+                [[3, 2], 'Look at 2 again: the second number has only two 2s.'],
+              ],
+              no: 'How many 2s do both have? How many 3s?',
+              hint: 'Both have at least two 2s. How many 3s do both have?',
+              ok: '4 × 9 = 36.',
+            },
+            {
+              q: 'Be careful: 5 is only in one of them.',
+              eq: '180 = 2^{2} × 3^{2} × 5 and 168 = 2^{3} × 3 × 7',
+              parts: ['HCF = ', 12],
+              why: [
+                [[60], '5 is not in 168, so they do not share it.'],
+                [[36], '168 has only one 3.'],
+                [[24], '180 has only two 2s.'],
+                [[2520], 'That is the LCM. The HCF divides both numbers.'],
+              ],
+              hint: 'They share two 2s and one 3.',
+              ok: '2^{2} × 3 = 12.',
+            },
+            {
+              q: 'What is the HCF?',
+              eq: '2^{3} × 5 and 3^{2} × 7',
+              parts: ['HCF = ', 1],
+              why: [[[0], '0 does not divide any number. Which number divides every number?']],
+              no: 'Which primes do they share?',
+              hint: 'They share no primes. But one number divides everything.',
+              ok: 'They share no primes, so only 1 divides both.',
+            },
+          ],
+          use: [
+            {
+              q: 'You share 48 pens and 36 pencils into equal bags, with none left. What is the biggest number of bags?',
+              parts: [12, ' bags'],
+              why: [
+                [[6], '6 bags work, but you can make more.'],
+                [[144], 'That is the LCM. You cannot have more bags than pencils.'],
+                [[4], '4 bags work, but you can make more.'],
+              ],
+              hint: 'The number of bags divides 48 and 36.',
+              ok: 'The HCF of 48 and 36 is 12: each bag gets 4 pens and 3 pencils.',
+            },
+            {
+              q: 'What is the HCF of 9 and 27?',
+              parts: [9],
+              why: [
+                [[3], '3 divides both, but there is a bigger one.'],
+                [[27], '27 does not divide 9.'],
+              ],
+              hint: 'Does 9 divide 27?',
+              ok: '27 = 9 × 3, so the smaller number is the HCF.',
+            },
+            {
+              q: 'What is the HCF of 24, 36 and 60?',
+              parts: [12],
+              why: [
+                [[6], '6 divides all three, but there is a bigger one.'],
+                [[4], '4 divides all three, but there is a bigger one.'],
+              ],
+              hint: 'Find the HCF of 24 and 36. Does it divide 60?',
+              ok: '12 × 2, 12 × 3 and 12 × 5.',
+            },
+          ],
+          practice: [
+            {
+              q: 'What is the HCF of 16 and 24?',
+              parts: [8],
+              why: [
+                [[4], '4 divides both, but there is a bigger one.'],
+                [[48], 'That is the LCM. The HCF cannot be bigger than 16.'],
+              ],
+              hint: 'List the factors of 16. Which is the biggest that divides 24?',
+              ok: '16 = 8 × 2 and 24 = 8 × 3.',
+            },
+            {
+              q: 'Use the primes to find the HCF of 360 and 756.',
+              eq: '360 = 2^{3} × 3^{2} × 5, 756 = 2^{2} × 3^{3} × 7',
+              parts: ['HCF = ', 36],
+              why: [
+                [[7560], 'That is the LCM. Take only the shared primes.'],
+                [[6], 'They share more than one 2 and more than one 3.'],
+                [[216], 'Take the smaller index each time.'],
+              ],
+              hint: 'They share 2^{2} and 3^{2}.',
+              ok: '2^{2} × 3^{2} = 4 × 9 = 36.',
+            },
+            {
+              q: 'What is the HCF of 84 and 126?',
+              parts: [42],
+              why: [
+                [[21], '21 divides both, but both are even too.'],
+                [[14], '14 divides both, but there is a bigger one.'],
+                [[6], '6 divides both, but there is a bigger one.'],
+                [[252], 'That is the LCM.'],
+              ],
+              hint: '84 = 2^{2} × 3 × 7 and 126 = 2 × 3^{2} × 7.',
+              ok: '2 × 3 × 7 = 42.',
+            },
+            {
+              q: 'What is the HCF of 13 and 52?',
+              parts: [13],
+              why: [
+                [[1], '13 is prime, but it can still divide 52. Try it.'],
+                [[52], '52 does not divide 13.'],
+              ],
+              hint: '13 × 4 = ?',
+              ok: '52 = 13 × 4.',
+            },
+            {
+              q: 'What is the HCF of 25 and 36?',
+              parts: [1],
+              why: [
+                [[5], '5 does not divide 36.'],
+                [[900], 'That is the LCM.'],
+                [[0], 'The HCF is never 0. Which number divides every number?'],
+              ],
+              hint: '25 = 5^{2} and 36 = 2^{2} × 3^{2}. Do they share a prime?',
+              ok: 'They share no primes, so the HCF is 1. Two square numbers can do that.',
+            },
+            {
+              q: 'A student finds the HCF of 18 and 24: 2^{3} × 3^{2} = 72. How can you see at once that it is wrong?',
+              options: ['72 is even', '72 is bigger than 18', '72 is not prime'],
+              a: 1,
+              why: ['The HCF can be even. Here it is 6.', '', 'The HCF does not have to be prime.'],
+              hint: 'Can 72 divide 18?',
+              ok: 'A factor of 18 cannot be bigger than 18. The student took the bigger indices.',
+            },
+            {
+              q: 'What is the HCF of 30, 45 and 105?',
+              parts: [15],
+              why: [
+                [[5], '5 divides all three. Does 3 divide them too?'],
+                [[3], '3 divides all three. Does 5 divide them too?'],
+                [[30], '30 does not divide 45.'],
+              ],
+              hint: 'Do 3 and 5 both divide all three?',
+              ok: '15 × 2, 15 × 3 and 15 × 7.',
+            },
+            {
+              q: 'A floor is 240 cm by 180 cm. Square tiles cover it exactly. What is the longest side a tile can have?',
+              parts: [60, ' cm'],
+              why: [
+                [[30], '30 cm tiles fit, but bigger ones fit too.'],
+                [[20], '20 cm tiles fit, but bigger ones fit too.'],
+                [[720], 'That is bigger than the floor.'],
+              ],
+              hint: 'The side must divide 240 and 180.',
+              ok: '240 = 60 × 4 and 180 = 60 × 3, so you need 12 tiles.',
+            },
+            {
+              q: 'The HCF of 2^{3} × 5^{2} and 2^{*n*} × 5 is 20. What is *n*?',
+              parts: ['*n* = ', 2],
+              why: [
+                [[1], 'Then the HCF is 2 × 5 = 10.'],
+                [[3], 'Then the HCF is 2^{3} × 5 = 40.'],
+                [[4], 'Then the HCF is 2^{3} × 5 = 40.'],
+              ],
+              hint: '20 = 2^{2} × 5.',
+              ok: '2^{2} × 5 = 20.',
+            },
+          ],
+        });
+        var split = function (p) {
+          var r = p.r.slice();
+          return p.l.filter(function (v) {
+            var i = r.indexOf(v);
+            if (i >= 0) r.splice(i, 1);
+            return i >= 0;
+          }).length;
+        };
+        Lab.run(
+          Object.assign({}, DATA, {
+            steps: [
+              {
+                id: 'match',
+                tab: 'Match',
+                how: [
+                  'How it works',
+                  'Each circle holds the primes of one number.',
+                  'If both have a prime, tap it: the pair moves to the middle.',
+                  'Multiply the middle: that is the HCF.',
+                ],
+                start: function () {
+                  return { at: 0, both: [[], [], []], fin: [false, false, false], no: '' };
+                },
+                tap: function (s, id) {
+                  var p = DATA.pairs[s.at];
+                  var rest = this.rest(p, s.both[s.at]);
+                  var left = id.slice(0, 4) === 'left';
+                  var v = (left ? rest[0] : rest[1])[Number(id.replace(/\D/g, ''))];
+                  if ((left ? rest[1] : rest[0]).indexOf(v) >= 0) {
+                    s.both[s.at].push(v);
+                    s.no = '';
+                  } else
+                    s.no = 'There is no ' + v + ' left on the other side, so they do not share it.';
+                },
+                rest: function (p, both) {
+                  return [p.l, p.r].map(function (list) {
+                    var a = list.slice();
+                    both.forEach(function (v) {
+                      a.splice(a.indexOf(v), 1);
+                    });
+                    return a;
+                  });
+                },
+                draw: function (ui, s) {
+                  var p = DATA.pairs[s.at];
+                  var both = s.both[s.at];
+                  var rest = this.rest(p, both);
+                  var hcf = both.reduce(function (a, b) {
+                    return a * b;
+                  }, 1);
+                  var fin = s.fin[s.at];
+                  var ok = function (k) {
+                    return s.fin[k];
+                  };
+                  ui.pick(3, s.at, ok, 'Pair', function (k) {
+                    s.at = k;
+                    s.no = '';
+                  });
+                  ui.task(
+                    'Your task',
+                    fin
+                      ? 'The middle shows what they share.'
+                      : 'Tap the primes that ' + p.n[0] + ' and ' + p.n[1] + ' share.',
+                  );
+                  ui.eq(
+                    fin
+                      ? 'HCF = ' +
+                          (both.length
+                            ? both.join(' × ') + (both.length > 1 ? ' = ' + hcf : '')
+                            : '1')
+                      : 'HCF = ?',
+                  );
+                  ui.scene(
+                    212,
+                    Lab.venn([String(p.n[0]), String(p.n[1])], rest[0], both, rest[1], !fin),
+                    'Primes of ' + p.n[0] + ' and ' + p.n[1],
+                  );
+                  if (!fin) {
+                    ui.act('No more pairs', 'wide', function () {
+                      if (both.length === split(p)) {
+                        s.fin[s.at] = true;
+                        s.no = '';
+                      } else s.no = 'There is still a prime in both circles. Look again.';
+                    });
+                    if (s.no) ui.say(s.no, 'bad');
+                    return;
+                  }
+                  var words = [
+                    '6 is the biggest number that divides 12 and 18.',
+                    'They share two 2s, so the HCF is 4. The third 2 of 40 has no partner.',
+                    'They share no primes. Only 1 divides both, so the HCF is 1.',
+                  ][s.at];
+                  var left = [0, 1, 2].filter(function (k) {
+                    return !ok(k);
+                  });
+                  if (left.length) {
+                    ui.say(words, 'good');
+                    ui.button('Next pair', function () {
+                      s.at = left[0];
+                    });
+                  } else ui.done(words);
+                },
+              },
+              {
+                id: 'powers',
+                tab: 'Powers',
+                how: [
+                  'With index form',
+                  'Look at one prime at a time.',
+                  'Take the smaller index: that many are in both.',
+                  'A prime in only one number is not shared.',
+                ],
+                rounds: DATA.powers,
+              },
+              {
+                id: 'use',
+                tab: 'Use it',
+                how: [
+                  'When do you need the HCF?',
+                  'You share things into equal groups.',
+                  'Nothing is left over.',
+                  'You want the biggest group or the most groups.',
+                ],
+                rounds: DATA.use,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -1,6 +1,10 @@
 // How a child plays a plain lab (docs/adr/0156): one task, one drawing, a number pad, Check. Every
 // view is checked on the way: no small control, no sideways scroll, no console message.
+import { runInNewContext } from 'node:vm';
+
 import { expect, type Page } from '@playwright/test';
+
+import { LAB_PAGES } from '../src/features/labs/model/pages.generated';
 
 import { type Lab, openLab, smallTargets } from './lab-helpers';
 
@@ -58,4 +62,108 @@ export async function openPlainLab(page: Page, slug: string): Promise<PlainLab> 
       expect(lab.problems).toEqual([]);
     },
   };
+}
+
+/* ---- The questions of a lab made with the plain kit, read from its own data ---- */
+type Part = string | number | { v: number; up?: number };
+interface Question {
+  q: string;
+  parts?: Part[];
+  any?: boolean;
+  options?: string[];
+  range?: [number, number];
+  a?: number | (string | number)[];
+  why?: [number[], string][] | string[] | Record<string, string>;
+}
+
+export function questionsOf(slug: string, name: string): Question[] {
+  const found = /Kit\.data\((\{[\s\S]*?\})\);\n/.exec(LAB_PAGES[slug] ?? '');
+  if (!found) throw new Error(`${slug} has no data`);
+  const data = runInNewContext(`(${found[1]})`) as Record<string, Question[]>;
+  return data[name] ?? [];
+}
+
+/** A text as the page shows it: a power without its signs, a fraction as its two numbers. */
+const shown = (text: string) =>
+  text
+    .replace(/\^\{([^{}]*)\}/g, '$1')
+    .replace(/\[\[([^[\]/]*)\/([^[\]]*)\]\]/g, '$1$2')
+    .replace(/\*([a-z])\*/g, '$1')
+    .replace(/(\d) (?=(?:mm|cm|m|km)(?![a-z]))/g, '$1\u00a0');
+
+/** Types values into the gaps and presses Check. */
+async function fill(lab: PlainLab, values: number[]) {
+  const slots = lab.page.locator('.slot');
+  for (const [i, v] of values.entries()) {
+    if (values.length > 1) await slots.nth(i).tap();
+    while ((await slots.nth(i).textContent()) !== '?') await lab.tap('Delete');
+    for (const c of String(v)) {
+      await lab.tap({ '.': 'Decimal point', '-': 'Minus' }[c] ?? c);
+    }
+  }
+  await lab.tap('Check');
+}
+
+/** Plays a list of questions: the hint, every usual mistake with its reason, the right answer. */
+export async function playQuestions(lab: PlainLab, slug: string, name: string, next: string) {
+  const list = questionsOf(slug, name);
+  expect(list.length).toBeGreaterThan(1);
+  for (const [i, q] of list.entries()) {
+    await expect(lab.page.locator('#task .q')).toHaveText(shown(q.q));
+    await lab.fits();
+    await lab.tap('Hint');
+    await expect(lab.feedback).not.toBeEmpty();
+    if (q.parts) {
+      for (const [values, reason] of (q.why ?? []) as [number[], string][]) {
+        await fill(lab, values);
+        await expect(lab.feedback).toHaveText(shown(reason));
+      }
+      const right = q.parts.flatMap((p) =>
+        typeof p === 'string' ? [] : [typeof p === 'number' ? p : p.v],
+      );
+      await fill(lab, q.any ? right.reverse() : right);
+    } else if (Array.isArray(q.a)) {
+      const texts =
+        q.options ??
+        Array.from({ length: (q.range?.[1] ?? 0) - (q.range?.[0] ?? 0) + 1 }, (_, k) =>
+          String(k + (q.range?.[0] ?? 0)),
+        );
+      const tile = (t: string) => lab.page.locator('#boards .tile').nth(texts.indexOf(t));
+      for (const [t, reason] of Object.entries((q.why ?? {}) as Record<string, string>)) {
+        await tile(t).tap();
+        await lab.tap('Check');
+        await expect(lab.feedback).toHaveText(shown(reason));
+        await tile(t).tap();
+      }
+      for (const [k, t] of q.a.entries()) {
+        await tile(String(t)).tap();
+        if (k === q.a.length - 2) {
+          await lab.tap('Check');
+          await expect(lab.feedback).toContainText('One is missing');
+        }
+      }
+      await lab.tap('Check');
+    } else {
+      const why = (q.why ?? []) as string[];
+      const option = lab.page.locator('#act .option');
+      for (const [k, reason] of why.entries()) {
+        if (k === q.a) continue;
+        await option.nth(k).tap();
+        await expect(lab.feedback).toHaveText(shown(reason));
+      }
+      await option.nth(q.a ?? 0).tap();
+    }
+    await expect(lab.feedback).toContainText('Correct.');
+    await lab.fits();
+    if (i < list.length - 1) await lab.tap(next);
+  }
+}
+
+/** The practice of a lab to its end, with the progress it reports. */
+export async function playPractice(lab: PlainLab, slug: string) {
+  await lab.step('practice');
+  await playQuestions(lab, slug, 'practice', 'Next question');
+  const all = questionsOf(slug, 'practice').length;
+  await expect(lab.feedback).toContainText(`All ${all} done`);
+  await lab.ends(all);
 }

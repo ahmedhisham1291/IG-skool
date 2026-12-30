@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Multiples lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Multiples<small>Learner 8, Chapter 1</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Jump in equal steps',
+          intro: 'The multiples of 6 are 6, 12, 18 and so on: the 6 times table.',
+          jumps: [
+            { by: 6, to: 42, max: 60 },
+            { by: 9, to: 63, max: 72 },
+            { by: 7, to: 50, max: 63 },
+          ],
+          end: 'You can list multiples and test any number.',
+          how: [
+            'For every question',
+            'Multiples: multiply by 1, 2, 3, 4 and so on.',
+            'To test a number, divide. Nothing left over means yes.',
+            'Do not mix them up: factors are small, multiples go on for ever.',
+          ],
+          words: [
+            ['Multiple', 'A number in the times table: 18 is a multiple of 6'],
+            ['The first multiple', 'The number itself: 6 × 1 = 6'],
+            ['Test', '84 ÷ 7 = 12 exactly, so 84 is a multiple of 7'],
+            ['Common multiple', 'In both times tables: 24 is a multiple of 6 and of 8'],
+          ],
+          grid: [
+            {
+              q: 'Tap all the multiples of 8 up to 48.',
+              range: [1, 48],
+              cols: 6,
+              a: [8, 16, 24, 32, 40, 48],
+              why: {
+                1: '1 is a factor of 8, not a multiple.',
+                2: '2 is a factor of 8, not a multiple.',
+                4: '4 is a factor of 8, not a multiple.',
+              },
+              no: 'Count in 8s: 8, 16, and so on.',
+              hint: 'Start at 8 and add 8 each time.',
+              ok: '8 × 1 to 8 × 6.',
+            },
+            {
+              q: 'Tap all the multiples of 7 up to 48.',
+              range: [1, 48],
+              cols: 6,
+              a: [7, 14, 21, 28, 35, 42],
+              why: { 1: '1 is a factor of 7, not a multiple.' },
+              no: 'Count in 7s: 7, 14, and so on.',
+              hint: 'Start at 7 and add 7 each time.',
+              ok: '7 × 1 to 7 × 6. The next one is 49.',
+            },
+            {
+              q: 'Tap the numbers that are multiples of 6 and also of 8.',
+              range: [1, 48],
+              cols: 6,
+              a: [24, 48],
+              no: 'It must be in both times tables.',
+              hint: 'Say the 8 times table. Which numbers does 6 divide?',
+              ok: '24 and 48 are common multiples of 6 and 8. 24 is the lowest.',
+            },
+          ],
+          test: [
+            {
+              q: 'Is 91 a multiple of 7?',
+              options: ['Yes: 91 ÷ 7 = 13', 'No: 91 is not in the times table up to 12 × 7'],
+              a: 0,
+              why: ['', 'The table does not stop at 12 × 7 = 84. Add one more 7.'],
+              hint: '7 × 10 = 70. How much more to 91?',
+              ok: '70 + 21 = 91, and 21 = 3 × 7.',
+            },
+            {
+              q: 'What is left over when you divide 100 by 6?',
+              parts: ['100 ÷ 6 = 16 remainder ', 4],
+              why: [[[0], '6 × 16 = 96, not 100.']],
+              no: '6 × 16 = 96. How much more to 100?',
+              hint: '6 × 16 = 96.',
+              ok: 'There is a remainder, so 100 is not a multiple of 6.',
+            },
+            {
+              q: 'What is the first multiple of 7 after 100?',
+              parts: [105],
+              why: [
+                [[98], '98 is a multiple of 7, but it is before 100.'],
+                [[107], '107 ÷ 7 leaves 2 over. Do not just add 7 to 100.'],
+                [[112], '112 is a multiple of 7, but there is one before it.'],
+              ],
+              hint: '7 × 14 = 98.',
+              ok: '98 + 7 = 105 = 7 × 15.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Write the first four multiples of 9.',
+              parts: [9, ', ', 18, ', ', 27, ', ', 36],
+              why: [
+                [[1, 3, 9, 18], '1 and 3 are factors of 9. The first multiple is 9.'],
+                [[18, 27, 36, 45], 'The first multiple is 9 × 1 = 9.'],
+              ],
+              no: 'Start at 9 and add 9 each time.',
+              hint: '9 × 1, 9 × 2, 9 × 3, 9 × 4.',
+              ok: '9 × 1 to 9 × 4.',
+            },
+            {
+              q: 'Tap the multiples of 4.',
+              options: ['14', '28', '34', '52', '60', '74'],
+              cols: 3,
+              a: [28, 52, 60],
+              why: {
+                14: '14 ends in 4, but 14 ÷ 4 leaves 2 over.',
+                34: '34 ends in 4, but 34 ÷ 4 leaves 2 over.',
+                74: '74 ends in 4, but 74 ÷ 4 leaves 2 over.',
+              },
+              hint: 'Halve it twice. Is the answer whole?',
+              ok: '4 × 7, 4 × 13 and 4 × 15.',
+            },
+            {
+              q: 'What is the 12th multiple of 15?',
+              parts: [180],
+              why: [
+                [[27], 'You added. The 12th multiple is 15 × 12.'],
+                [[165], 'That is the 11th. The first multiple is 15 itself.'],
+                [[195], 'That is the 13th.'],
+              ],
+              hint: 'The 2nd multiple is 15 × 2.',
+              ok: '15 × 12 = 180.',
+            },
+            {
+              q: 'Which number is a factor of 12 and also a multiple of 12?',
+              parts: [12],
+              why: [
+                [[1], '1 is a factor of 12, but not a multiple of 12.'],
+                [[24], '24 is a multiple of 12, but not a factor of 12.'],
+                [[6], '6 is a factor of 12, but not a multiple of 12.'],
+              ],
+              hint: 'What is 12 × 1?',
+              ok: '12 × 1 = 12. Every number is its own factor and its own multiple.',
+            },
+            {
+              q: 'What is the biggest multiple of 8 below 100?',
+              parts: [96],
+              why: [
+                [[88], '88 is a multiple of 8, but add one more 8.'],
+                [[98], '98 ÷ 8 leaves 2 over.'],
+                [[104], '104 is above 100.'],
+                [[92], '92 ÷ 8 leaves 4 over.'],
+              ],
+              hint: '8 × 12 = ?',
+              ok: '8 × 12 = 96. The next one, 104, is too big.',
+            },
+            {
+              q: 'Tap the common multiples of 4 and 10.',
+              options: ['8', '10', '20', '30', '40', '44'],
+              cols: 3,
+              a: [20, 40],
+              why: {
+                10: '10 is not in the 4 times table.',
+                30: '30 ÷ 4 leaves 2 over.',
+                44: '44 ÷ 10 leaves 4 over.',
+                8: '8 is not in the 10 times table.',
+              },
+              hint: 'It must end in 0, and divide by 4.',
+              ok: '20 = 4 × 5 = 10 × 2, and 40 = 4 × 10 = 10 × 4.',
+            },
+            {
+              q: 'A student writes: the multiples of 6 are 1, 2, 3 and 6. What went wrong?',
+              options: [
+                'They wrote the factors of 6',
+                'They forgot 4 and 5',
+                'Nothing, it is correct',
+              ],
+              a: 0,
+              why: [
+                '',
+                '4 and 5 do not go with 6. Think: are multiples bigger or smaller?',
+                '6 × 1 = 6 is the smallest multiple. So 1, 2 and 3 cannot be multiples.',
+              ],
+              hint: 'What is 6 × 2? Is it in the list?',
+              ok: 'The multiples are 6, 12, 18, 24 and so on. They never stop.',
+            },
+            {
+              q: 'A number between 50 and 70 is a multiple of 3 and of 5. What is it?',
+              parts: [60],
+              why: [
+                [[45], '45 is a multiple of both, but it is below 50.'],
+                [[75], '75 is a multiple of both, but it is above 70.'],
+                [[55], '55 is a multiple of 5, but not of 3.'],
+                [[65], '65 is a multiple of 5, but not of 3.'],
+                [[51], '51 is a multiple of 3, but not of 5.'],
+              ],
+              hint: 'A multiple of 3 and 5 is a multiple of 15.',
+              ok: '60 = 3 × 20 = 5 × 12.',
+            },
+            {
+              q: 'Do not work it out: 2 × 7 × 13 is a multiple of which numbers? Tap them all.',
+              options: ['2', '7', '9', '13', '14', '26', '27'],
+              a: [2, 7, 13, 14, 26],
+              why: {
+                9: '9 is 2 + 7. Here the numbers are multiplied.',
+                27: '27 is not made from 2, 7 and 13.',
+              },
+              hint: 'It is a multiple of 2, of 7, and also of 2 × 7.',
+              ok: '14 = 2 × 7 and 26 = 2 × 13 are inside it too. The number is 182.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            steps: [
+              {
+                id: 'jumps',
+                tab: 'Jumps',
+                how: [
+                  'What to look for',
+                  'Each jump has the same size.',
+                  'You land only on multiples.',
+                  'If you jump over a number, it is not a multiple.',
+                ],
+                start: function () {
+                  return { at: 0, n: [0, 0, 0], no: false };
+                },
+                draw: function (ui, s) {
+                  var j = DATA.jumps[s.at];
+                  var n = s.n[s.at];
+                  var can = j.to % j.by === 0;
+                  var ok = function (k) {
+                    return k < 2 ? s.n[k] * DATA.jumps[k].by === DATA.jumps[k].to : s.no === 'yes';
+                  };
+                  var hops = [];
+                  for (var i = 0; i < n; i += 1) hops.push([i * j.by, (i + 1) * j.by, Lab.C.blue]);
+                  ui.pick(3, s.at, ok, 'Task', function (k) {
+                    s.at = k;
+                  });
+                  ui.task(
+                    'Your task',
+                    'Jump in ' +
+                      j.by +
+                      's from 0. ' +
+                      (can ? 'Land on ' + j.to + '.' : 'Can you land on ' + j.to + '?'),
+                  );
+                  ui.eq(n + ' × ' + j.by + ' = ' + n * j.by);
+                  ui.scene(
+                    130,
+                    Lab.numberLine(
+                      {
+                        min: 0,
+                        max: j.max,
+                        step: j.by,
+                        hops: hops,
+                        marks: [
+                          [j.to, '#f0dfba', String(j.to)],
+                          [n * j.by, Lab.C.blue],
+                        ],
+                      },
+                      88,
+                    ),
+                    'Number line from 0 to ' + j.max,
+                  );
+                  var go = function (d) {
+                    return function () {
+                      s.n[s.at] = n + d;
+                      if (s.no !== 'yes') s.no = false;
+                    };
+                  };
+                  ui.mover(
+                    [
+                      ['−', 'One jump back', go(-1), n === 0],
+                      ['+', 'One jump more', go(1), (n + 1) * j.by > j.max],
+                    ],
+                    n + (n === 1 ? ' jump' : ' jumps'),
+                  );
+                  if (!can && s.no !== 'yes') {
+                    ui.act('It cannot land on ' + j.to, 'wide', function () {
+                      s.no = n * j.by > j.to - j.by && n ? 'yes' : 'early';
+                    });
+                    if (s.no === 'early')
+                      ui.say('Jump closer first. Show that you jump over ' + j.to + '.', 'bad');
+                  }
+                  if (!ok(s.at)) return;
+                  var words = can
+                    ? j.to +
+                      ' = ' +
+                      n +
+                      ' × ' +
+                      j.by +
+                      ', so ' +
+                      j.to +
+                      ' is a multiple of ' +
+                      j.by +
+                      '.'
+                    : 'You land on 49 and 56 and jump over 50. So 50 is not a multiple of 7.';
+                  var left = [0, 1, 2].filter(function (k) {
+                    return !ok(k);
+                  });
+                  if (left.length) {
+                    ui.say(words, 'good');
+                    ui.button('Next task', function () {
+                      s.at = left[0];
+                    });
+                  } else ui.done(words);
+                },
+              },
+              {
+                id: 'grid',
+                tab: 'Grid',
+                how: [
+                  'Find them all',
+                  'Start with the number itself.',
+                  'Add the same number again and again.',
+                  'Look at the pattern they make.',
+                ],
+                rounds: DATA.grid,
+              },
+              {
+                id: 'test',
+                tab: 'Test',
+                how: [
+                  'Test a big number',
+                  'Divide by the number.',
+                  'Nothing left over: it is a multiple.',
+                  'Something left over: it is not.',
+                ],
+                rounds: DATA.test,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

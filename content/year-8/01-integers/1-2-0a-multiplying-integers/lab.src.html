@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Multiplying integers lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Multiplying integers<small>Learner 8, Chapter 1</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Which sign?',
+          intro: 'Multiply the sizes first. Then find the sign.',
+          by: -4,
+          from: 3,
+          to: -3,
+          end: 'You can multiply any integers.',
+          how: [
+            'For every question',
+            'Multiply the sizes.',
+            'Count the negative numbers.',
+            'Even: the answer is positive. Odd: it is negative.',
+          ],
+          words: [
+            ['Integer', 'A whole number: positive, negative or 0'],
+            ['Different signs', 'Negative answer: −3 × 4 = −12'],
+            ['Same signs', 'Positive answer: −3 × −4 = 12'],
+            ['Three or more numbers', 'Count the negatives. Odd: negative. Even: positive'],
+            ['A square', 'Never negative: (−6)^{2} = 36'],
+          ],
+          signs: [
+            {
+              q: 'Tap every multiplication with a positive answer.',
+              options: ['−3 × −7', '−6 × 4', '(−5)^{2}', '8 × −2', '−9 × −2', '3 × 6'],
+              cols: 2,
+              a: ['−3 × −7', '(−5)^{2}', '−9 × −2', '3 × 6'],
+              why: {
+                '−6 × 4': '−6 × 4 has different signs, so it is −24.',
+                '8 × −2': '8 × −2 has different signs, so it is −16.',
+              },
+              hint: '(−5)^{2} means −5 × −5.',
+              ok: 'Same signs give a positive answer. A square always has the same signs.',
+            },
+            {
+              q: 'Now three numbers. Tap every one with a negative answer.',
+              options: ['−2 × −3 × −4', '−2 × 3 × −4', '2 × −3 × 4', '−1 × −1 × −1'],
+              cols: 2,
+              a: ['−2 × −3 × −4', '2 × −3 × 4', '−1 × −1 × −1'],
+              why: { '−2 × 3 × −4': 'It has two negatives. That is even, so the answer is 24.' },
+              hint: 'Count the negatives in each one.',
+              ok: 'One or three negatives: odd, so the answer is negative.',
+            },
+          ],
+          pyramids: [
+            {
+              q: 'Each number is the product of the two below it. Find the top.',
+              pic: ['pyramid', [['?'], [-6, 5]]],
+              neg: true,
+              parts: [-30],
+              why: [
+                [[30], 'The signs are different, so the answer is negative.'],
+                [[-1], 'You added. Multiply the two numbers.'],
+              ],
+              hint: '−6 × 5 = ?',
+              ok: '−6 × 5 = −30.',
+            },
+            {
+              q: 'Now all of it. Find the top number.',
+              pic: ['pyramid', [['?'], ['', ''], [2, -3, -5]]],
+              neg: true,
+              parts: [-90],
+              why: [
+                [[90], 'The middle row is −6 and 15. Different signs.'],
+                [[30], 'The −3 is used twice. Work out the middle row first.'],
+                [[-30], 'The −3 is used twice. Work out the middle row first.'],
+              ],
+              hint: 'Middle row: 2 × −3 = −6 and −3 × −5 = 15.',
+              ok: '−6 × 15 = −90.',
+            },
+            {
+              q: 'Work backwards. Find the missing number.',
+              pic: ['pyramid', [[-48], [-6, '?']]],
+              neg: true,
+              parts: [8],
+              why: [
+                [[-8], '−6 × −8 = 48. You need −48.'],
+                [[-42], 'You added. The two numbers multiply to −48.'],
+              ],
+              hint: '−6 × ? = −48.',
+              ok: '−6 × 8 = −48.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Work it out.',
+              eq: '−7 × 6',
+              neg: true,
+              parts: [-42],
+              why: [
+                [[42], 'Different signs give a negative answer.'],
+                [[-1], 'You added. This is × .'],
+              ],
+              hint: '7 × 6 = 42. Same signs or different signs?',
+              ok: 'Different signs: negative.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '−12 × −4',
+              neg: true,
+              parts: [48],
+              why: [
+                [[-48], 'Same signs give a positive answer.'],
+                [[-16], 'You added. This is × .'],
+              ],
+              hint: '12 × 4 = 48. Same signs or different signs?',
+              ok: 'Same signs: positive.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '(−9)^{2}',
+              neg: true,
+              parts: [81],
+              why: [
+                [[-81], '−9 × −9 has the same signs, so it is positive.'],
+                [[-18], '(−9)^{2} is −9 × −9, not −9 × 2.'],
+                [[18], '(−9)^{2} is −9 × −9, not 9 × 2.'],
+              ],
+              hint: 'Write it as −9 × −9.',
+              ok: '−9 × −9 = 81. A square is never negative.',
+            },
+            {
+              q: 'Brackets first.',
+              eq: '(3 + −8) × −4',
+              neg: true,
+              parts: [20],
+              why: [
+                [[-20], '3 + −8 = −5. Then −5 × −4: same signs.'],
+                [[35], 'Do the bracket first: 3 + −8.'],
+                [[-44], '3 + −8 is −5, not 11.'],
+                [[44], '3 + −8 is −5, not −11.'],
+              ],
+              hint: '3 + −8 = −5.',
+              ok: '−5 × −4 = 20.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '−2 × −3 × −5',
+              neg: true,
+              parts: [-30],
+              why: [
+                [[30], 'There are three negatives. That is odd.'],
+                [[-10], 'You added.'],
+              ],
+              hint: '−2 × −3 = 6. Then 6 × −5.',
+              ok: '6 × −5 = −30. Three negatives is odd, so it is negative.',
+            },
+            {
+              q: 'Estimate: round each number to the nearest integer first.',
+              eq: '−3.9 × −7.1',
+              neg: true,
+              parts: [28],
+              why: [
+                [[-28], 'Right size. But same signs give a positive answer.'],
+                [[21], '3.9 is nearer to 4 than to 3.'],
+              ],
+              hint: '−3.9 is about −4, and −7.1 is about −7.',
+              ok: '−4 × −7 = 28. The exact answer is 27.69.',
+            },
+            {
+              q: 'Two integers multiply to −10. Tap every pair that works.',
+              options: ['1 and −10', '−1 and 10', '2 and −5', '−2 and −5', '−2 and 5', '2 and 5'],
+              cols: 2,
+              a: ['1 and −10', '−1 and 10', '2 and −5', '−2 and 5'],
+              why: { '−2 and −5': '−2 × −5 = 10, not −10.', '2 and 5': '2 × 5 = 10, not −10.' },
+              hint: 'The signs must be different.',
+              ok: 'Four pairs: for each pair of sizes, either number can be the negative one.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '(−3)^{2} + (−4)^{2} − (−5)^{2}',
+              neg: true,
+              parts: [0],
+              why: [
+                [[50], '(−5)^{2} = 25, and you take it away.'],
+                [[-50], 'Squares are positive: 9, 16 and 25.'],
+                [[-32], '(−3)^{2} is 9, not −9.'],
+              ],
+              hint: 'The three squares are 9, 16 and 25.',
+              ok: '9 + 16 − 25 = 0.',
+            },
+            {
+              q: 'You multiply −1 by itself: (−1)^{20}, and then (−1)^{21}. What do you get?',
+              neg: true,
+              parts: ['(−1)^{20} = ', 1, ', (−1)^{21} = ', -1],
+              why: [
+                [[-1, 1], 'Turn it round: 20 is even.'],
+                [[-20, -21], 'Do not multiply by 20. It is −1 × −1 × −1 and so on.'],
+              ],
+              no: 'Is the number of negatives even or odd?',
+              hint: '−1 × −1 = 1. So every two of them make 1.',
+              ok: 'Even number of negatives: 1. Odd: −1.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            steps: [
+              {
+                id: 'pattern',
+                tab: 'Pattern',
+                how: [
+                  'What to look for',
+                  'Each time the first number goes down by 1, the answer goes up by 4.',
+                  'The pattern does not stop at 0.',
+                  'So a negative times a negative is positive.',
+                ],
+                start: function () {
+                  return { n: DATA.from, ask: '', bad: null };
+                },
+                draw: function (ui, s) {
+                  var by = DATA.by;
+                  var rows = [];
+                  for (var v = DATA.from; v >= s.n; v -= 1)
+                    rows.push({
+                      t: ui.num(v) + ' × ' + ui.num(by) + ' = ' + ui.num(v * by),
+                      cls: v === s.n ? 'on' : v < 0 ? 'good' : '',
+                    });
+                  var end = s.n === DATA.to;
+                  ui.task(
+                    'Your task',
+                    end ? 'Below 0 the answers are positive.' : 'What comes next in the pattern?',
+                  );
+                  ui.scene(
+                    96,
+                    Lab.numberLine(
+                      {
+                        min: -16,
+                        max: 16,
+                        step: 4,
+                        marks: [[s.n * by, Lab.C.blue, ui.num(s.n * by)]],
+                        hops: s.n < DATA.from ? [[(s.n + 1) * by, s.n * by, Lab.C.deep]] : [],
+                      },
+                      62,
+                    ),
+                    'Number line from −16 to 16',
+                  );
+                  ui.board(rows, 1);
+                  if (end)
+                    return ui.done(
+                      '−1 × −4 = 4, −2 × −4 = 8, −3 × −4 = 12. A negative times a negative is positive.',
+                    );
+                  var next = (s.n - 1) * by;
+                  ui.line(ui.num(s.n - 1) + ' × ' + ui.num(by) + ' = ?');
+                  var picks = [next, s.n * by - 4]
+                    .concat(next ? -next : 4)
+                    .filter(function (x, i, a) {
+                      return a.indexOf(x) === i;
+                    });
+                  picks.sort(function (a, b) {
+                    return a - b;
+                  });
+                  ui.board(
+                    picks.map(function (x) {
+                      return {
+                        t: ui.num(x),
+                        cls: s.bad === x ? 'bad' : '',
+                        tap: function () {
+                          if (x === next) {
+                            s.n -= 1;
+                            s.bad = null;
+                          } else s.bad = x;
+                        },
+                      };
+                    }),
+                    picks.length,
+                    'act',
+                  );
+                  if (s.bad !== null)
+                    ui.say('Look at the answers: each one is 4 more than the one before.', 'bad');
+                  return undefined;
+                },
+              },
+              {
+                id: 'signs',
+                tab: 'Signs',
+                how: [
+                  'The sign rule',
+                  'Same signs: positive.',
+                  'Different signs: negative.',
+                  'More than two numbers: count the negatives.',
+                ],
+                rounds: DATA.signs,
+              },
+              {
+                id: 'pyramid',
+                tab: 'Pyramid',
+                how: [
+                  'How a pyramid works',
+                  'Multiply two numbers next to each other.',
+                  'Write the answer above them.',
+                  'To go down, ask: what times this makes that?',
+                ],
+                rounds: DATA.pyramids,
+              },
+            ],
+            pictures: {
+              pyramid: function (ui, a) {
+                ui.scene(a[0].length * 44 + 10, Lab.pyramid(a[0]), 'Multiplication pyramid');
+              },
+            },
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

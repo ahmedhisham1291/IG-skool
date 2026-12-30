@@ -6,6 +6,7 @@
 // A lab that tells a story with the kids of its video adds a third one after them; it then also gets
 // kit/story.css and kit/story.js (`Story`) and the portraits of the kids it names (cast.mjs):
 //   <!-- lab-kit: story yassin youssef hadeer -->
+// A plain lab (docs/adr/0156) adds <!-- lab-kit: plain --> instead: kit/plain.css and kit/plain.js (`Lab`).
 //
 //   node tooling/labs/kit.mjs           write every lab.html from its lab.src.html
 //   node tooling/labs/kit.mjs --check   CI: fail when a lab.html is not what its source builds to
@@ -22,12 +23,21 @@ const DIRS = ['content'];
 const NOTE =
   '<!-- Built by tooling/labs/kit.mjs from lab.src.html and the lab kit: edit those. -->';
 
+const PLAIN = '<!-- lab-kit: plain -->';
 const STORY = /<!-- lab-kit: story((?: [a-z]+)+) -->/;
 
 /** The lab page with the kit put in place of its markers. */
-export function buildLab(source, css, js, story = { css: '', js: '' }) {
+export function buildLab(
+  source,
+  css,
+  js,
+  story = { css: '', js: '' },
+  plain = { css: '', js: '' },
+) {
   const told = STORY.exec(source);
-  const src = source.replace(STORY, '');
+  const quiet = source.includes(PLAIN);
+  if (told && quiet) throw new Error('a lab is plain or tells a story, not both');
+  const src = source.replace(STORY, '').replace(PLAIN, '');
   if (STORY.test(src)) throw new Error('needs at most one <!-- lab-kit: story ... --> marker');
   for (const marker of ['css', 'js']) {
     const count = src.split(`<!-- lab-kit: ${marker} -->`).length - 1;
@@ -40,9 +50,13 @@ export function buildLab(source, css, js, story = { css: '', js: '' }) {
       .map((l) => (l ? pad + l : l))
       .join('\n');
   const cast = told ? JSON.stringify(portraits(told[1].trim().split(' '))) : '';
-  const allCss = told ? `${css}\n${story.css}` : css;
+  const allCss = told ? `${css}\n${story.css}` : quiet ? `${css}\n${plain.css}` : css;
   // The portraits are drawings from this repository; "</" is written so that no tag can close.
-  const allJs = told ? `${js}\nvar LabCast = ${cast.replaceAll('</', '<\\/')};\n${story.js}` : js;
+  const allJs = told
+    ? `${js}\nvar LabCast = ${cast.replaceAll('</', '<\\/')};\n${story.js}`
+    : quiet
+      ? `${js}\n${plain.js}`
+      : js;
   return src
     .replace(
       '<!-- lab-kit: css -->',
@@ -82,11 +96,15 @@ async function main() {
     css: readFileSync(join(HERE, 'kit', 'story.css'), 'utf8'),
     js: readFileSync(join(HERE, 'kit', 'story.js'), 'utf8'),
   };
+  const plain = {
+    css: readFileSync(join(HERE, 'kit', 'plain.css'), 'utf8'),
+    js: readFileSync(join(HERE, 'kit', 'plain.js'), 'utf8'),
+  };
   const stale = [];
   const sources = DIRS.flatMap((d) => findSources(join(ROOT, d))).sort();
   for (const src of sources) {
     const target = join(dirname(src), 'lab.html');
-    const built = await format(buildLab(readFileSync(src, 'utf8'), css, js, story), target);
+    const built = await format(buildLab(readFileSync(src, 'utf8'), css, js, story, plain), target);
     let current = null;
     try {
       current = readFileSync(target, 'utf8');

@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Multiplying powers lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Multiplying powers<small>Learner 8, Chapter 1</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Join the powers',
+          intro: 'Same base: count all the numbers together.',
+          base: 3,
+          goals: [{ sum: 7 }, { sum: 6, equal: true }, { sum: 4, zero: true }],
+          end: 'You can multiply powers, even when the bases look different.',
+          how: [
+            'For every question',
+            'Same base? Add the indices. Keep the base.',
+            'A power of a power: multiply the indices.',
+            'Different bases: change one, or work them out.',
+          ],
+          words: [
+            ['Multiply', '3^{2} × 3^{4} = 3^{6}: add the indices'],
+            ['A hidden index', '3 = 3^{1}'],
+            ['Power of a power', '(3^{2})^{4} = 3^{8}: multiply the indices'],
+            ['Change the base', '9 = 3^{2}, so 9^{4} = 3^{8}'],
+            ['Different bases', '2^{3} × 5^{2}: you cannot join them'],
+          ],
+          again: [
+            {
+              q: 'Write (5^{3})^{2} as one power.',
+              pic: ['groups', 5, 3, 2],
+              parts: ['5', { v: 6, up: 1 }],
+              why: [
+                [[5], 'You added. There are 2 rows of 3.'],
+                [[9], 'Do not square the index. There are 2 rows of 3.'],
+                [[32], 'Join the two numbers? No: 2 rows of 3.'],
+              ],
+              hint: 'Count all the 5s.',
+              ok: '5^{3} × 5^{3} = 5^{6}: 2 × 3 = 6.',
+            },
+            {
+              q: 'Write (7^{2})^{4} as one power.',
+              pic: ['groups', 7, 2, 4],
+              parts: ['7', { v: 8, up: 1 }],
+              why: [
+                [[6], 'You added. There are 4 rows of 2.'],
+                [[16], 'There are 4 rows of 2.'],
+              ],
+              hint: 'Count all the 7s.',
+              ok: '4 × 2 = 8.',
+            },
+            {
+              q: 'Now without the picture. (10^{5})^{3} is which power?',
+              parts: ['10', { v: 15, up: 1 }],
+              why: [
+                [[8], 'You added. It is 10^{5} × 10^{5} × 10^{5}.'],
+                [[125], 'Multiply the indices: 5 × 3.'],
+              ],
+              hint: '10^{5} × 10^{5} × 10^{5}.',
+              ok: '5 + 5 + 5 = 15, or 5 × 3 = 15.',
+            },
+          ],
+          change: [
+            {
+              q: '9 = 3^{2}. Write 9^{4} as a power of 3.',
+              parts: ['9^{4} = 3', { v: 8, up: 1 }],
+              why: [
+                [[6], 'You added. It is 4 rows of 2.'],
+                [[4], 'That is 3^{4} = 81 = 9^{2}. You need 9^{4}.'],
+                [[12], '9 is 3 × 3: two 3s, not three.'],
+              ],
+              no: 'How many 3s are in each 9?',
+              hint: '9^{4} = (3^{2})^{4}.',
+              ok: '(3^{2})^{4} = 3^{8}.',
+            },
+            {
+              q: 'Write 8^{2} as a power of 2.',
+              parts: ['8^{2} = 2', { v: 6, up: 1 }],
+              why: [
+                [[5], 'You added. 8 = 2^{3}, so 8^{2} = 2^{3} × 2^{3}.'],
+                [[4], '8 is 2 × 2 × 2: three 2s.'],
+                [[3], 'That is 8. You need 8 × 8.'],
+              ],
+              hint: '8 = 2^{3}.',
+              ok: '(2^{3})^{2} = 2^{6} = 64.',
+            },
+            {
+              q: 'Write 125^{3} as a power of 5.',
+              parts: ['125^{3} = 5', { v: 9, up: 1 }],
+              why: [
+                [[6], 'You added. (5^{3})^{3} is 3 rows of 3.'],
+                [[3], 'That is 125. You need 125^{3}.'],
+                [[27], 'Multiply the indices: 3 × 3.'],
+              ],
+              hint: '125 = 5^{3}.',
+              ok: '(5^{3})^{3} = 5^{9}.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Write it as one power.',
+              eq: '7^{2} × 7^{6}',
+              parts: ['7', { v: 8, up: 1 }],
+              why: [[[12], 'You multiplied the indices. Count the 7s: 2 and 6.']],
+              hint: 'Two 7s and six 7s.',
+              ok: '2 + 6 = 8.',
+            },
+            {
+              q: 'Write it as one power.',
+              eq: '4 × 4^{5}',
+              parts: ['4', { v: 6, up: 1 }],
+              why: [[[5], 'The first 4 counts too: it is 4^{1}.']],
+              hint: '4 = 4^{1}.',
+              ok: '4^{1} × 4^{5} = 4^{6}.',
+            },
+            {
+              q: 'Find the missing index.',
+              eq: '6^{?} × 6^{4} = 6^{9}',
+              parts: ['6', { v: 5, up: 1 }],
+              why: [
+                [[13], '13 + 4 is 17. You need ? + 4 = 9.'],
+                [[2.25], 'Add, do not multiply: ? + 4 = 9.'],
+              ],
+              hint: '? + 4 = 9.',
+              ok: '5 + 4 = 9.',
+            },
+            {
+              q: 'Find the missing index.',
+              eq: '13^{?} × 13^{3} = 13^{3}',
+              parts: ['13', { v: 0, up: 1 }],
+              why: [
+                [[1], '13^{1} × 13^{3} = 13^{4}.'],
+                [[3], '3 + 3 = 6.'],
+              ],
+              hint: '? + 3 = 3.',
+              ok: '13^{0} = 1, and × 1 changes nothing.',
+            },
+            {
+              q: 'A student writes 5^{3} × 5^{2} = 25^{5}. What is correct?',
+              options: ['5^{5}', '25^{6}', '5^{6}'],
+              a: 0,
+              why: [
+                '',
+                'Keep the base: it is still 5s that you multiply.',
+                'Add the indices, do not multiply them.',
+              ],
+              hint: 'Write out all the 5s.',
+              ok: 'Five 5s. The base stays 5.',
+            },
+            {
+              q: 'The bases are different, so work it out.',
+              eq: '2^{3} × 3^{2}',
+              parts: [72],
+              why: [
+                [[7776], 'You cannot join different bases to 6^{5}.'],
+                [[36], '2^{3} is 8 and 3^{2} is 9.'],
+              ],
+              hint: '2^{3} = 8 and 3^{2} = 9.',
+              ok: '8 × 9 = 72.',
+            },
+            {
+              q: '3^{4} = 81. Write 81^{3} as a power of 3.',
+              parts: ['81^{3} = 3', { v: 12, up: 1 }],
+              why: [
+                [[7], 'You added. It is (3^{4})^{3}.'],
+                [[64], 'Multiply the indices: 4 × 3.'],
+              ],
+              hint: '81^{3} = (3^{4})^{3}.',
+              ok: '4 × 3 = 12.',
+            },
+            {
+              q: 'Write 4^{3} × 2^{5} as one power of 2.',
+              parts: ['2', { v: 11, up: 1 }],
+              why: [
+                [[8], 'Change 4^{3} first: 4 = 2^{2}.'],
+                [[10], '4^{3} is 2^{6}, not 2^{5}.'],
+                [[30], 'Add the indices in the end: 6 + 5.'],
+              ],
+              hint: '4^{3} = (2^{2})^{3} = 2^{6}.',
+              ok: '2^{6} × 2^{5} = 2^{11}.',
+            },
+            {
+              q: '12^{4} = 20 736. Write its square root as a power of 12.',
+              parts: ['√(12^{4}) = 12', { v: 2, up: 1 }],
+              why: [
+                [[4], 'That is 20 736. You need its square root.'],
+                [[8], 'That is its square. You need the square root.'],
+              ],
+              hint: '12^{?} × 12^{?} = 12^{4}, with the same index twice.',
+              ok: '12^{2} × 12^{2} = 12^{4}, so the root is 12^{2} = 144.',
+            },
+          ],
+        });
+        var row = function (base, k, cls) {
+          var out = [];
+          for (var i = 0; i < k; i += 1) out.push({ t: String(base), cls: cls });
+          return out;
+        };
+        Lab.run(
+          Object.assign({}, DATA, {
+            steps: [
+              {
+                id: 'join',
+                tab: 'Join',
+                how: [
+                  'What to look for',
+                  'Count the blue 3s, then the gold 3s.',
+                  'Together they make one longer multiplication.',
+                  'So you add the indices. The base stays 3.',
+                ],
+                start: function () {
+                  return { at: 0, m: 2, n: 3, ok: [false, false, false] };
+                },
+                draw: function (ui, s) {
+                  var g = DATA.goals[s.at];
+                  var b = DATA.base;
+                  var hit =
+                    s.m + s.n === g.sum &&
+                    (!g.equal || s.m === s.n) &&
+                    (!g.zero || s.m === 0 || s.n === 0);
+                  if (hit) s.ok[s.at] = true;
+                  var ok = function (k) {
+                    return s.ok[k];
+                  };
+                  ui.pick(3, s.at, ok, 'Goal', function (k) {
+                    s.at = k;
+                  });
+                  ui.task(
+                    'Your task',
+                    [
+                      'Make 3^{7}.',
+                      'Make 3^{6} with two equal indices.',
+                      'Make 3^{4}, and use the index 0.',
+                    ][s.at],
+                  );
+                  ui.eq(
+                    b +
+                      '^{' +
+                      s.m +
+                      '} × ' +
+                      b +
+                      '^{' +
+                      s.n +
+                      '} = ' +
+                      b +
+                      '^{' +
+                      (s.m + s.n) +
+                      '}',
+                  );
+                  var tiles = row(b, s.m, 'on').concat(row(b, s.n, 'gold'));
+                  if (!tiles.length) tiles = [{ t: '1', cls: 'dim' }];
+                  ui.board(tiles, 6);
+                  var go = function (w, d) {
+                    return function () {
+                      s[w] += d;
+                    };
+                  };
+                  ui.mover(
+                    [
+                      ['−', 'First index one less', go('m', -1), s.m === 0],
+                      ['+', 'First index one more', go('m', 1), s.m === 6],
+                    ],
+                    'Blue ' + b + '^{' + s.m + '}',
+                  );
+                  ui.mover(
+                    [
+                      ['−', 'Second index one less', go('n', -1), s.n === 0],
+                      ['+', 'Second index one more', go('n', 1), s.n === 6],
+                    ],
+                    'Gold ' + b + '^{' + s.n + '}',
+                  );
+                  if (!hit) return;
+                  var words = [
+                    s.m + ' + ' + s.n + ' = 7. You add the indices, and the base stays 3.',
+                    '3^{3} × 3^{3} = 3^{6}. So (3^{3})^{2} = 3^{6} too.',
+                    '3^{0} = 1, so 3^{0} × 3^{4} = 3^{4}.',
+                  ][s.at];
+                  var left = [0, 1, 2].filter(function (k) {
+                    return !ok(k);
+                  });
+                  if (left.length) {
+                    ui.say(words, 'good');
+                    ui.button('Next goal', function () {
+                      s.at = left[0];
+                    });
+                  } else ui.done(words);
+                },
+              },
+              {
+                id: 'again',
+                tab: 'Again',
+                how: [
+                  'A power of a power',
+                  '(5^{3})^{2} means 5^{3} × 5^{3}.',
+                  'That is 2 rows of 3.',
+                  'So you multiply the indices.',
+                ],
+                rounds: DATA.again,
+              },
+              {
+                id: 'change',
+                tab: 'Base',
+                how: [
+                  'Change the base',
+                  '4, 8, 9, 27 and 125 are powers of smaller numbers.',
+                  'Write 9 as 3^{2} first.',
+                  'Then it is a power of a power.',
+                ],
+                rounds: DATA.change,
+              },
+            ],
+            pictures: {
+              groups: function (ui, a) {
+                for (var i = 0; i < a[2]; i += 1)
+                  ui.board(row(a[0], a[1], i % 2 ? 'gold' : 'on'), Math.max(4, a[1]));
+              },
+            },
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

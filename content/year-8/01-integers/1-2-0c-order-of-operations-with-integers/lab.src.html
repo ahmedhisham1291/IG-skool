@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Order of operations with integers lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          Order of operations with integers<small>Learner 8, Chapter 1</small>
+        </div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'What comes first?',
+          intro: 'Brackets, then powers, then × and ÷ from the left, then + and −.',
+          sums: [
+            [
+              { t: ['3', '+', '−5', '×', '2'], a: 3, why: { 1: '× comes before + .' } },
+              { t: ['3', '+', '−10'], a: 1 },
+              { t: ['−7'] },
+            ],
+            [
+              {
+                t: ['−24', '÷', '4', '×', '−2'],
+                a: 1,
+                why: { 3: '× and ÷ are equal. Start from the left.' },
+              },
+              { t: ['−6', '×', '−2'], a: 1 },
+              { t: ['12'] },
+            ],
+            [
+              {
+                t: ['−2', '×', '(5', '−', '9)', '+', '6'],
+                a: 3,
+                why: { 1: 'Brackets first.', 5: 'Brackets first.' },
+              },
+              { t: ['−2', '×', '−4', '+', '6'], a: 1, why: { 3: '× comes before + .' } },
+              { t: ['8', '+', '6'], a: 1 },
+              { t: ['14'] },
+            ],
+            [
+              {
+                t: ['10', '−', '2', '×', '(−3)^{2}'],
+                a: 4,
+                why: {
+                  1: 'The power comes first.',
+                  3: 'The power comes first: only −3 is squared.',
+                },
+              },
+              { t: ['10', '−', '2', '×', '9'], a: 3, why: { 1: '× comes before − .' } },
+              { t: ['10', '−', '18'], a: 1 },
+              { t: ['−8'] },
+            ],
+          ],
+          end: 'You can work out long sums with negative numbers.',
+          how: [
+            'For every question',
+            'Brackets.',
+            'Powers.',
+            '× and ÷, from left to right.',
+            '+ and −, from left to right.',
+          ],
+          words: [
+            ['Order', 'Brackets, powers, × and ÷, then + and −'],
+            ['× and ÷', 'Equal: go from left to right'],
+            ['(−5)^{2}', '−5 × −5 = 25'],
+            ['−5^{2}', '−(5 × 5) = −25: only the 5 is squared'],
+            ['Moving brackets', 'Fine when everything is × . Not with ÷ or −'],
+          ],
+          squares: [
+            {
+              q: 'With brackets: the minus is squared too.',
+              eq: '(−6)^{2}',
+              neg: true,
+              parts: [36],
+              why: [
+                [[-36], '−6 × −6 has the same signs.'],
+                [[-12], 'That is −6 × 2.'],
+                [[12], 'That is 6 × 2.'],
+              ],
+              hint: '−6 × −6.',
+              ok: '−6 × −6 = 36.',
+            },
+            {
+              q: 'No brackets: only the 6 is squared.',
+              eq: '−6^{2}',
+              neg: true,
+              parts: [-36],
+              why: [
+                [[36], 'There are no brackets. Square 6 first, then put the minus.'],
+                [[-12], 'That is −6 × 2.'],
+              ],
+              hint: '6^{2} = 36. The minus stays in front.',
+              ok: '−(6 × 6) = −36.',
+            },
+            {
+              q: 'Both together.',
+              eq: '(−4)^{2} − 4^{2}',
+              neg: true,
+              parts: [0],
+              why: [
+                [[32], '4^{2} = 16, and you take it away.'],
+                [[-32], '(−4)^{2} is 16, not −16.'],
+              ],
+              hint: '(−4)^{2} = 16 and 4^{2} = 16.',
+              ok: '16 − 16 = 0.',
+            },
+          ],
+          move: [
+            {
+              q: 'All × : do the brackets matter? Work out both.',
+              neg: true,
+              parts: ['−2 × (−5 × −3) = ', -30, ' (−2 × −5) × −3 = ', -30],
+              why: [
+                [[30, 30], 'Three negatives: the answer is negative.'],
+                [[30, -30], 'Check the first one: −2 × 15.'],
+                [[-30, 30], 'Check the second one: 10 × −3.'],
+              ],
+              hint: '−5 × −3 = 15 and −2 × −5 = 10.',
+              ok: 'The same. With only × you can move the brackets.',
+            },
+            {
+              q: 'Now ÷ : do the brackets matter? Work out both.',
+              neg: true,
+              parts: ['−40 ÷ (−10 ÷ −2) = ', -8, ' (−40 ÷ −10) ÷ −2 = ', -2],
+              why: [
+                [[8, -2], 'Check the first one: −40 ÷ 5.'],
+                [[-8, 2], 'Check the second one: 4 ÷ −2.'],
+                [[-2, -2], 'Do the bracket first: −10 ÷ −2 = 5.'],
+              ],
+              hint: '−10 ÷ −2 = 5 and −40 ÷ −10 = 4.',
+              ok: 'Not the same. With ÷ you cannot move the brackets.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Work it out.',
+              eq: '(4 + −9) × 3',
+              neg: true,
+              parts: [-15],
+              why: [
+                [[-23], 'Brackets first: 4 + −9.'],
+                [[15], '4 + −9 is −5, not 5.'],
+                [[39], '4 + −9 is −5, not 13.'],
+              ],
+              hint: '4 + −9 = −5.',
+              ok: '−5 × 3 = −15.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '(−2 + −5) × −6',
+              neg: true,
+              parts: [42],
+              why: [
+                [[-42], '−7 × −6 has the same signs.'],
+                [[-18], '−2 + −5 is −7, not 3.'],
+                [[28], 'Brackets first: −2 + −5.'],
+                [[18], '−2 + −5 is −7, not −3.'],
+              ],
+              hint: '−2 + −5 = −7.',
+              ok: '−7 × −6 = 42.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '20 − 4 × −3',
+              neg: true,
+              parts: [32],
+              why: [
+                [[-48], '× comes before − . Do 4 × −3 first.'],
+                [[8], '4 × −3 = −12, and 20 − −12 is 20 + 12.'],
+              ],
+              hint: '4 × −3 = −12.',
+              ok: '20 − (−12) = 20 + 12 = 32.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '−36 ÷ 6 × −2',
+              neg: true,
+              parts: [12],
+              why: [
+                [[3], 'You did × first. × and ÷ are equal, so start from the left.'],
+                [[-12], '−6 × −2 has the same signs.'],
+              ],
+              hint: 'From the left: −36 ÷ 6 first.',
+              ok: '−6 × −2 = 12.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '−30 ÷ (2 − 8)',
+              neg: true,
+              parts: [5],
+              why: [
+                [[-5], '2 − 8 = −6, and −30 ÷ −6 has the same signs.'],
+                [[-23], 'Brackets first: 2 − 8.'],
+              ],
+              hint: '2 − 8 = −6.',
+              ok: '−30 ÷ −6 = 5.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '5 − (−2)^{3}',
+              neg: true,
+              parts: [13],
+              why: [
+                [[-3], '(−2)^{3} = −8, and 5 − −8 is 5 + 8.'],
+                [[11], '(−2)^{3} is −2 × −2 × −2, not −2 × 3.'],
+                [[343], 'The power comes before the − .'],
+              ],
+              hint: '(−2)^{3} = −8.',
+              ok: '5 − (−8) = 5 + 8 = 13.',
+            },
+            {
+              q: 'Look carefully: are there brackets?',
+              eq: '−3^{2} + 10',
+              neg: true,
+              parts: [1],
+              why: [
+                [[19], 'No brackets: only the 3 is squared, so it is −9.'],
+                [[4], '3^{2} is 3 × 3, not 3 × 2.'],
+                [[49], 'The power comes before + .'],
+              ],
+              hint: '−3^{2} = −9.',
+              ok: '−9 + 10 = 1.',
+            },
+            {
+              q: 'Estimate: round to the nearest integer first.',
+              eq: '(−7.8)^{2} ÷ −1.9',
+              neg: true,
+              parts: [-32],
+              why: [
+                [[32], 'Right size. 64 ÷ −2 has different signs.'],
+                [[8], '(−8)^{2} is 64, not −16.'],
+                [[16], 'Do the power first: (−8)^{2} = 64.'],
+              ],
+              hint: '(−8)^{2} ÷ −2.',
+              ok: '64 ÷ −2 = −32.',
+            },
+            {
+              q: 'Where must the brackets go to make 24?',
+              eq: '−2 × 3 − 15 = 24',
+              options: ['(−2 × 3) − 15', '−2 × (3 − 15)', 'No brackets are needed'],
+              a: 1,
+              why: ['−6 − 15 = −21.', '', 'Without brackets it is −6 − 15 = −21.'],
+              hint: 'Try each one.',
+              ok: '3 − 15 = −12, and −2 × −12 = 24.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            steps: [
+              {
+                id: 'first',
+                tab: 'First',
+                how: [
+                  'The order',
+                  'Brackets.',
+                  'Powers.',
+                  '× and ÷, from left to right.',
+                  '+ and −, from left to right.',
+                ],
+                start: function () {
+                  return { at: 0, n: [0, 0, 0, 0], bad: null };
+                },
+                draw: function (ui, s) {
+                  var sum = DATA.sums[s.at];
+                  var n = s.n[s.at];
+                  var ok = function (k) {
+                    return s.n[k] === DATA.sums[k].length - 1;
+                  };
+                  var now = sum[n];
+                  ui.pick(4, s.at, ok, 'Sum', function (k) {
+                    s.at = k;
+                    s.bad = null;
+                  });
+                  ui.task(
+                    'Your task',
+                    ok(s.at)
+                      ? 'Read it again, line by line.'
+                      : 'Tap the sign or the power that you do ' + (n ? 'next.' : 'first.'),
+                  );
+                  sum.slice(0, n).forEach(function (l) {
+                    ui.board([{ t: l.t.join(' ').replace(/\( /g, '('), cls: 'bare dim' }], 1);
+                  });
+                  ui.board(
+                    now.t.map(function (t, i) {
+                      var live = /^[+−×÷]$/.test(t) || t.indexOf('^') > 0;
+                      return {
+                        t: t,
+                        cls: (live ? 'gold' : 'bare') + (s.bad === i ? ' bad' : ''),
+                        label:
+                          t.indexOf('^') > 0 ? 'Work out the power' : t + ' after ' + now.t[i - 1],
+                        tap:
+                          live && now.t.length > 1
+                            ? function () {
+                                if (i === now.a) {
+                                  s.n[s.at] += 1;
+                                  s.bad = null;
+                                } else s.bad = i;
+                              }
+                            : null,
+                      };
+                    }),
+                    now.t.length,
+                  );
+                  if (s.bad !== null) ui.say(now.why[s.bad], 'bad');
+                  if (!ok(s.at)) return;
+                  var words = [
+                    '× before +, so 3 + −10 = −7.',
+                    '× and ÷ from the left: −6 × −2 = 12.',
+                    'Brackets, then ×, then +.',
+                    'The power, then ×, then −.',
+                  ][s.at];
+                  var left = [0, 1, 2, 3].filter(function (k) {
+                    return !ok(k);
+                  });
+                  if (left.length) {
+                    ui.say(words, 'good');
+                    ui.button('Next sum', function () {
+                      s.at = left[0];
+                    });
+                  } else ui.done(words);
+                },
+              },
+              {
+                id: 'squares',
+                tab: 'Squares',
+                how: [
+                  'Is the minus squared?',
+                  '(−6)^{2} means −6 × −6 = 36.',
+                  '−6^{2} means −(6 × 6) = −36.',
+                  'Look for the brackets.',
+                ],
+                rounds: DATA.squares,
+              },
+              {
+                id: 'move',
+                tab: 'Brackets',
+                how: [
+                  'Can you move brackets?',
+                  'With only × : yes.',
+                  'With ÷ : no.',
+                  'If you are not sure, work out both.',
+                ],
+                rounds: DATA.move,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
