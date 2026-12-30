@@ -151,7 +151,7 @@ The owner renamed the app to "IG-Skool" (a hyphen, two letters o). It was "IG Sk
 
 ## Before every release
 
-1. `version` in `apps/mobile/app.config.ts` raised for any native change; the build number is raised by EAS.
+1. `version` in `apps/mobile/app.config.ts` raised for any native change, and always once the App Store has released it (1.0.0 went live on 29 December 2026); the build number is raised by EAS.
 2. CI green on `main`; preview build checked on one iPhone and one Android phone.
 3. The review family still signs in, and its lessons still play (step 7).
 4. "What's new" written; privacy answers still true (a new data type or provider means new answers and a new privacy policy version).

@@ -79,6 +79,12 @@ First release:
 First release of IG-Skool: a first set of maths lessons for Years 8 and 9 with videos, notes, labs and quizzes with worked solutions, two timed chapter exams, and a parent area.
 ```
 
+Version 1.1.0:
+
+```
+Lesson videos now start by themselves. The app opens faster and signing in is quicker. New app icon.
+```
+
 Later releases: one or two plain sentences on what changed for the user, for example "Lessons now remember where you stopped in the video." No marketing words, no emoji.
 
 ## Screenshots

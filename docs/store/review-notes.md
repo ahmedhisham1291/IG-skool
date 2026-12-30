@@ -11,7 +11,7 @@ You need only ONE device. Please start as the parent.
 On the sign-in screen choose "Parent".
 Email: review@ig-skool.com
 Password: <review parent password>
-No code is asked for this account. A short robot check runs above the button; if it shows a box, tap it once.
+No code is asked for this account. A short robot check runs out of sight; if a box shows, tap it once, and if the app says "RC-101", press Sign in again.
 
 2. CHILD ACCOUNT (the demo child "<first name>", in the parent's family)
 Signed in as the parent: Family tab > the child > "Code for a new device" > "Show a code" > "Use on this phone" > confirm. The parent is signed out and the child is signed in on the same device.

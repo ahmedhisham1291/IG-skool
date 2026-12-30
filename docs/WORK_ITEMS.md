@@ -471,3 +471,7 @@ Asked by the owner on 30 December 2026: the app is slow. The bundled labs and th
 ## W432 A new logo for the app and the website
 
 Asked by the owner on 30 December 2026: the new logo, a gold integral sign with a pearl in orbit, replaces the arc as the mark of the app and the website (docs/adr/0152). Done when: the app icon (light, dark, tinted, Android), the splash, the mark beside the name in both apps, the front page, the favicon and the Google Play pictures show it; the arc is left for progress; CI is green.
+
+## W435 Version 1.1.0
+
+Asked by the owner on 30 December 2026: a new build for the stores. Version 1.0.0 is live, so the next one is 1.1.0; its "What's new" text is in docs/store/listing.md. Done when: the iPhone build is on TestFlight and the Android bundle is made.

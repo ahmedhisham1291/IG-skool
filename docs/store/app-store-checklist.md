@@ -158,7 +158,7 @@ Read in the code on 27 December 2026. One phone or iPad is enough:
 
 1. **Parent**: "Parent" on the sign-in screen, email and password. No code is asked: the email was confirmed when the owner made the account.
 2. **Student**: a student has no password, and a code lives 10 minutes, so no code can be put in the notes. The reviewer makes one: Family tab, the child, "Code for a new device", "Show a code", then "Use on this phone". That signs the parent out and the student in on the same device.
-3. **Robot check** (Cloudflare Turnstile, mode Managed): on every sign-in, parent or student. It normally passes by itself; Cloudflare may ask for one tap. It can block everyone, the reviewer included, if the build lacks the production site key, if https://ig-skool.com/captcha does not open, or if the widget does not list the hostname ig-skool.com. A sign-in on the new build proves all three.
+3. **Robot check** (Cloudflare Turnstile, mode Non-interactive on production, docs/adr/0150): on every sign-in, parent or student. It normally passes by itself; Cloudflare may ask for one tap. It can block everyone, the reviewer included, if the build lacks the production site key, if https://ig-skool.com/captcha does not open, or if the widget does not list the hostname ig-skool.com. A sign-in on the new build proves all three.
 
 **Keep out of the review family while the app is in review.** A parent has one live session in total, app and website together, and a child one device: if you sign in as the review parent, the reviewer is signed out. Do not change its password either. A child gets at most 3 codes in 15 minutes and 10 a day.
 
