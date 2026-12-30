@@ -508,6 +508,10 @@ Asked by the owner on 30 December 2026: a parent sees the weak topics and goes t
 
 Asked by the owner on 30 December 2026: a dark look for studying at night (docs/adr/0166). Done when: Light and Dark are in the settings of every role, both themes keep AA contrast, no new build is needed, and CI is green.
 
+## W457 A rating request for parents
+
+Asked by the owner on 30 December 2026: ask for a store rating after a good exam result, parents only (docs/adr/0167). Done when: the system's sheet is asked for as a parent leaves a good result, seldom, never for a kid, and CI is green. It needs a new build.
+
 ## W437 A plain lab for the area of a parallelogram
 
 Asked by the owner on 30 December 2026: lesson labs should look and teach like the recap labs (docs/adr/0156). Done when: the lab of L8-15.2a is replaced, its number test and its touch test pass, CI is green and the update is out.

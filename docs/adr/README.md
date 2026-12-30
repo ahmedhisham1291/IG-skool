@@ -153,3 +153,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0164](0164-a-study-reminder.md) | A parent chooses days and a time for a study reminder; the kid's phone plans it as local notifications |
 | [0165](0165-where-a-child-needs-help.md) | A child's page names up to three lessons with the most open mistakes, for the parent |
 | [0166](0166-a-dark-theme.md) | The phone has a light and a dark theme, chosen in the settings; a change starts the app again |
+| [0167](0167-asking-for-a-rating.md) | A parent is asked for a rating with the system's sheet after a good exam result, seldom; it needs a new build |
