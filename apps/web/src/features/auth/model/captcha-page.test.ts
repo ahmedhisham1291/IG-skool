@@ -44,6 +44,19 @@ it('renders the widget with the key and hands each pass to the app', () => {
   expect(posted()).toEqual([message('token', { token: 'a pass' })]);
 });
 
+it("takes the app's own key from the address, and only something shaped like one", () => {
+  const keyFor = (search: string) => {
+    window.history.replaceState(null, '', `/captcha${search}`);
+    renderWidget.mockClear();
+    document.head.innerHTML = '';
+    return widgetOptions().sitekey;
+  };
+  expect(keyFor('?sitekey=0x4AAAAAAA_app-key')).toBe('0x4AAAAAAA_app-key');
+  expect(keyFor('?sitekey=%22%3E%3Cscript%3E')).toBe(KEY);
+  expect(keyFor('?sitekey=short')).toBe(KEY);
+  expect(keyFor('')).toBe(KEY);
+});
+
 it('tells the app when Cloudflare asks for a tap and when it is done', () => {
   const options = widgetOptions();
   options['before-interactive-callback']?.();

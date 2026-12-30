@@ -25,10 +25,15 @@ const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (c) => ENTITIES[c]
 /** A value inside the script: no "<" may end the script element. */
 const literal = (value: unknown) => JSON.stringify(value).replaceAll('<', '\\u003c');
 
-/** The page's script, in the JavaScript of old WebViews: nothing compiles it. */
+/**
+ * The page's script, in the JavaScript of old WebViews: nothing compiles it. The phone app may name
+ * its own site key in the address (hostname-bound, public; the shape of `turnstileSiteKeySchema`).
+ * The script reads it, so that nothing of the address is ever written into the page.
+ */
 export function captchaScript(siteKey: string): string {
   return `(function () {
   var errors = 0;
+  var asked = /[?&]sitekey=([0-9A-Za-z_-]{8,64})(?:&|$)/.exec(window.location.search);
   function post(type, extra) {
     var app = window.ReactNativeWebView;
     if (!app) return;
@@ -43,7 +48,7 @@ export function captchaScript(siteKey: string): string {
   script.onload = function () {
     if (!window.turnstile) return expired();
     window.turnstile.render(document.getElementById('check'), {
-      sitekey: ${literal(siteKey)},
+      sitekey: asked ? asked[1] : ${literal(siteKey)},
       action: 'app',
       theme: 'light',
       size: 'flexible',
