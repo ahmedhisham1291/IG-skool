@@ -484,6 +484,10 @@ Asked by the owner on 30 December 2026: sign-in still loads for a long time in 1
 
 Asked by the owner on 30 December 2026: a short round of the questions a kid got wrong (docs/adr/0160). Done when: a kid can put a missed quiz question right without taking the quiz again, no grade changes, no key of another question can be read, and CI is green.
 
+## W451 Find a lesson
+
+Asked by the owner on 30 December 2026: type a topic and go straight to the lesson (docs/adr/0161). Done when: a word of a title or a chapter finds the lesson while typing, also offline, and CI is green.
+
 ## W437 A plain lab for the area of a parallelogram
 
 Asked by the owner on 30 December 2026: lesson labs should look and teach like the recap labs (docs/adr/0156). Done when: the lab of L8-15.2a is replaced, its number test and its touch test pass, CI is green and the update is out.

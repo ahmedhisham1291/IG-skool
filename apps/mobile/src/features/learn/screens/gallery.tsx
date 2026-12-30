@@ -34,6 +34,7 @@ import { ChapterLabView } from './ChapterLabScreen';
 import { LearnView } from './LearnScreen';
 import { LessonView } from './LessonScreen';
 import { miniPlayerGallery } from './miniPlayerGallery';
+import { SearchView } from './SearchScreen';
 import { SectionView } from './SectionScreen';
 import { storeLearnGallery } from './storeGallery';
 import { watermarkGallery } from './watermarkGallery';
@@ -571,6 +572,26 @@ export const learnGallery: GalleryEntry[] = [
         ),
       }),
   },
+  ...(
+    [
+      ['search-empty', 'Find a lesson', ''],
+      ['search-hits', 'Find a lesson, with results', 'ratio'],
+      ['search-none', 'Find a lesson, nothing found', 'giraffe'],
+    ] as const
+  ).map(([id, screenTitle, initial]) => ({
+    id,
+    title: screenTitle,
+    group: g,
+    render: () => (
+      <SearchView
+        state={{ status: 'ready', data: sampleOutline() }}
+        initial={initial}
+        onRetry={noop}
+        onOpen={noop}
+        onBack={noop}
+      />
+    ),
+  })),
   ...watermarkGallery,
   ...miniPlayerGallery,
 ];

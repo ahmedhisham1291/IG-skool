@@ -510,6 +510,16 @@ export const strings = {
       allDoneBody: 'Open a section to review a lesson or try an exam again.',
       arc: 'Lesson progress',
     },
+    /** Finding a lesson by its words (docs/adr/0161). */
+    search: {
+      title: 'Find a lesson',
+      label: 'Lesson or topic',
+      hint: 'Type a word, such as "fractions" or "area".',
+      none: {
+        title: 'No lesson found',
+        body: 'Try one word of the topic, or check the spelling.',
+      },
+    },
     sectionArc: (title: string) => `${title} progress`,
     sectionSubtitle: (done: number, total: number) =>
       `${done} of ${total} ${total === 1 ? 'lesson' : 'lessons'} done`,

@@ -147,3 +147,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0155](0155-a-light-robot-check-and-fewer-waits-at-sign-in.md) | Sign-in waits less: the early robot check survives the turn from student to parent, `/captcha` is a small page without a framework, the phone claims its session beside the question, and the website runs in Frankfurt |
 | [0156](0156-plain-labs.md) | A lesson's lab is plain, like the recap labs: one task above one drawing, live numbers, practice questions of every type in the workbook exercise; no story, no characters |
 | [0160](0160-practise-my-mistakes.md) | A kid practises the quiz questions they last got wrong until each is right: `practice-mistakes`, `practice_answers`, no grade changes |
+| [0161](0161-find-a-lesson.md) | A kid finds a lesson by typing a word of its title or chapter; the phone searches the list it already has, and nothing typed leaves it |
