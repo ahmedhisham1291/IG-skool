@@ -45,9 +45,12 @@ export function makeSpec(
       const { caller, learning } = ctx;
       const { videos, signer } = getVideo();
       if (!signer) throw new AppError('not_configured', 'Video is not set up.');
-      if (!(await learning.canAccessLesson(caller.id, body.lesson_id)))
-        throw new AppError('forbidden', 'No access to this lesson.');
-      const video = await videos.getVideo(body.lesson_id);
+      // Read together, so the kid waits for one trip to the database, not two.
+      const [allowed, video] = await Promise.all([
+        learning.canAccessLesson(caller.id, body.lesson_id),
+        videos.getVideo(body.lesson_id),
+      ]);
+      if (!allowed) throw new AppError('forbidden', 'No access to this lesson.');
       const playbackId = video?.mux_playback_id;
       if (!video || video.status !== 'ready' || !playbackId)
         throw new AppError('conflict', 'The lesson has no ready video.');

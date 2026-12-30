@@ -32,6 +32,7 @@ import { VideoComing } from '../components/VideoComing';
 import { VideoFrame, VideoLoading } from '../components/VideoFrame';
 import { useLesson, useOutline } from '../hooks/useLearn';
 import { useMiniPlayer, type FloatingTop } from '../hooks/useMiniPlayer';
+import { usePlaybackAhead } from '../hooks/usePlayback';
 import { idParam } from '@/lib/routeParams';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import {
@@ -227,6 +228,8 @@ export function LessonScreen() {
   const mini = useMiniPlayer(miniOn);
 
   const found = outline.data ? findLesson(outline.data, lessonId) : null;
+  const open = found?.lesson;
+  usePlaybackAhead(lessonId, !!open && open.state !== 'locked' && !open.comingSoon);
   const base = lessonId ? toViewState(lesson) : null;
   const notFound =
     !base ||

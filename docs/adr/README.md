@@ -139,3 +139,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0148](0148-equal-amounts-in-another-unit.md) | `45 mg` is right for 0.045 g: one table of units, the key rewritten in the typed unit and marked by the same rules; not where the question names its unit (`unit_asked`) |
 | [0149](0149-lab-tests-pass-the-labs-own-time.md) | In the lab tests a wait passes the lab's own time at once (Playwright's clock) instead of sleeping, six workers share the tests, and the CI job keeps its name and one step |
 | [0150](0150-robot-check-on-demand-and-out-of-sight.md) | The robot check runs when a form is sent and shows only when Cloudflare asks for a tap; the website gives up after 25 seconds like the phone; the widgets stay in Managed mode |
+| [0151](0151-lesson-video-starts-by-itself.md) | A lesson's video starts by itself from the saved place, unless the kid has gone elsewhere; its token is asked for beside the lesson, in one call |

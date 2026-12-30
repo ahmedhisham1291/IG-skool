@@ -151,9 +151,16 @@ describe('playback', () => {
     expect(resumePosition(192, null)).toBe(189);
   });
 
-  it('plans the first source to resume paused, and a renewed one to carry on', () => {
-    const base = { lastPositionS: 192, durationS: 520, currentTime: 300, playing: true };
-    expect(planSource({ ...base, first: true })).toEqual({ seekTo: 189, play: false });
+  it('plans the first source to resume and play, and a renewed one to carry on', () => {
+    const base = {
+      autoplay: true,
+      lastPositionS: 192,
+      durationS: 520,
+      currentTime: 300,
+      playing: true,
+    };
+    expect(planSource({ ...base, first: true })).toEqual({ seekTo: 189, play: true });
+    expect(planSource({ ...base, first: true, autoplay: false }).play).toBe(false);
     expect(planSource({ ...base, first: false })).toEqual({ seekTo: 300, play: true });
     expect(planSource({ ...base, first: false, playing: false })).toEqual({
       seekTo: 300,
