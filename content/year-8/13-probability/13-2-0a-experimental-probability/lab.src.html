@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Experimental probability lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Experimental probability<small>Learner 8, Chapter 13</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with chances -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Throw it many times',
+          intro: 'Experimental probability = how often it happened ÷ number of throws.',
+          trial: [
+            {
+              q: 'The computer throws a fair dice. Throw 10 times and look. Then go on to 1000.',
+              seed: 427626,
+              real: 0.166667,
+              fair: 0.167,
+              name: 'Sixes',
+              word: 'throws',
+              after: [
+                [10, 5],
+                [1000, 167],
+              ],
+              ok: 'After 10 throws it was 0.5. After 1000 it is 0.167, very near [[1/6]].',
+            },
+            {
+              q: 'A spinner has 4 equal parts. Is it fair? Spin it 1000 times and count red.',
+              seed: 530573,
+              real: 0.4,
+              fair: 0.25,
+              name: 'Red',
+              word: 'spins',
+              after: [
+                [10, 3],
+                [1000, 397],
+              ],
+              ok: 'After 10 spins 0.3 looked fine. After 1000 it is 0.397, far from 0.25, so the spinner is probably biased.',
+            },
+          ],
+          end: 'You can compare an experiment with the theory.',
+          how: [
+            'For every question',
+            'Experimental: frequency ÷ all throws.',
+            'Theoretical: from equally likely outcomes.',
+            'Compare them. Many throws tell more than a few.',
+          ],
+          words: [
+            ['Frequency', 'How many times it happened'],
+            ['Experimental', 'Frequency ÷ number of throws'],
+            ['Theoretical', 'From equally likely outcomes'],
+            ['Biased', 'Not fair'],
+            ['More throws', 'Usually nearer to the theoretical probability'],
+          ],
+          work: [
+            {
+              q: 'A spinner lands on blue 36 times in 80 spins. Find the experimental probability of blue.',
+              parts: [0.45],
+              why: [
+                [[0.36], 'Divide by 80, not by 100.'],
+                [[0.55], 'That is not blue.'],
+                [[36], 'That is the frequency. Divide it by 80.'],
+              ],
+              hint: '36 ÷ 80.',
+              ok: '36 ÷ 80 = 0.45.',
+            },
+            {
+              q: 'A spinner has 5 equal parts. Find the experimental probability of an odd number.',
+              pic: [
+                'table',
+                [
+                  ['Score', 1, 2, 3, 4, 5],
+                  ['Times', 84, 76, 92, 68, 80],
+                ],
+                '400 spins',
+              ],
+              parts: [0.64],
+              why: [
+                [[0.6], 'That is the theoretical probability.'],
+                [[0.36], 'That is an even number.'],
+                [[256], 'That is the frequency. Divide it by 400.'],
+              ],
+              hint: '84 + 92 + 80 = 256.',
+              ok: '256 ÷ 400 = 0.64.',
+            },
+            {
+              q: 'And what is the theoretical probability of an odd number on this spinner?',
+              parts: [0.6],
+              why: [
+                [[0.64], 'That is from the experiment.'],
+                [[0.5], 'There are three odd numbers, but only two even ones.'],
+              ],
+              hint: '3 of the 5 equal parts.',
+              ok: '3 ÷ 5 = 0.6. The experiment, 0.64, is near it.',
+            },
+          ],
+          practice: [
+            {
+              q: 'A dice has 3 red, 2 blue and 1 white face. Find the experimental probability of blue.',
+              pic: [
+                'table',
+                [
+                  ['Colour', 'Red', 'Blue', 'White'],
+                  ['Times', 57, 42, 21],
+                ],
+                '120 throws',
+              ],
+              parts: [0.35],
+              why: [
+                [[0.42], 'Divide by 120, not by 100.'],
+                [[0.475], 'That is red.'],
+              ],
+              hint: '42 ÷ 120.',
+              ok: '42 ÷ 120 = 0.35. In theory it is [[2/6]] = 0.333…',
+            },
+            {
+              q: 'A dice has 3 red, 2 blue and 1 white face. How many times do you expect blue in 120 throws?',
+              parts: [40, ' times'],
+              why: [
+                [[42], 'That is what happened. What does the theory say?'],
+                [[20], 'Blue has 2 faces.'],
+                [[60], 'That is red.'],
+              ],
+              hint: '[[2/6]] of 120.',
+              ok: '120 ÷ 6 × 2 = 40.',
+            },
+            {
+              q: 'Three coins are thrown 500 times: 2 heads come 183 times. In 500 more throws they come 201 times. Combine the results.',
+              parts: [0.384],
+              why: [
+                [[0.768], 'There are 1000 throws together.'],
+                [[0.366], 'That is only the first 500.'],
+                [[0.402], 'That is only the second 500.'],
+              ],
+              hint: '183 + 201 = 384.',
+              ok: '384 ÷ 1000 = 0.384. The theory says [[3/8]] = 0.375.',
+            },
+            {
+              q: 'You throw a coin 10 times and get 7 heads. Is the coin biased?',
+              options: ['You cannot say yet', 'Yes', 'No'],
+              a: 0,
+              why: [
+                '',
+                '7 of 10 can easily happen with a fair coin.',
+                'It can be. 10 throws are too few to know.',
+              ],
+              hint: 'Are 10 throws many?',
+              ok: 'Throw it many more times first.',
+            },
+            {
+              q: 'A spinner has 4 equal parts. What do these results tell you?',
+              pic: [
+                'table',
+                [
+                  ['Part', 'A', 'B', 'C', 'D'],
+                  ['Times', 52, 48, 20, 80],
+                ],
+                '200 spins',
+              ],
+              options: ['It is probably biased', 'It is probably fair', 'D has a bigger part'],
+              a: 0,
+              why: ['', '20 and 80 are far from 50.', 'The parts are equal.'],
+              hint: 'How many do you expect for each part?',
+              ok: 'You expect about 50 for each part.',
+            },
+            {
+              q: 'A dice has 10 faces. Some are green. In 400 throws, green comes 118 times. How many faces are probably green?',
+              parts: [3, ' faces'],
+              why: [
+                [[0.295], 'That is the probability. How many of the 10 faces is that?'],
+                [[118], 'That is the frequency.'],
+                [[4], '118 ÷ 400 is nearer to 0.3 than to 0.4.'],
+                [[2], '118 ÷ 400 is nearer to 0.3 than to 0.2.'],
+              ],
+              hint: '118 ÷ 400 = 0.295.',
+              ok: '0.295 is near 0.3, so 3 of 10 faces.',
+            },
+            {
+              q: 'Backwards: the experimental probability of a six was 0.15 in 200 throws. How many sixes were there?',
+              parts: [30, ' sixes'],
+              why: [
+                [[15], '0.15 is 15 in 100 throws. There were 200.'],
+                [[33.3], 'That is what the theory says.'],
+              ],
+              hint: '0.15 × 200.',
+              ok: '0.15 × 200 = 30.',
+            },
+            {
+              q: 'Three students find the probability of a cup landing on its side. Whose result is the best to use?',
+              pic: [
+                'table',
+                [
+                  ['Name', 'Throws', 'Result'],
+                  ['Hana', 20, '0.55'],
+                  ['Ziad', 100, '0.42'],
+                  ['Nour', 600, '0.39'],
+                ],
+                '',
+              ],
+              options: ['Hana', 'Ziad', 'Nour'],
+              a: 2,
+              why: ['Only 20 throws.', 'More throws are better.', ''],
+              hint: 'Who threw it most often?',
+              ok: 'A cup has no theoretical probability, so many throws are the only way.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Object.assign({}, Chances.pictures),
+            steps: [
+              Chances.trialStep(
+                {
+                  id: 'trial',
+                  tab: 'Trial',
+                  how: [
+                    'What to look for',
+                    'The first points jump up and down.',
+                    'With more throws the line gets calm.',
+                    'Red is the theory. Does the line end near it?',
+                  ],
+                },
+                DATA.trial,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Two probabilities',
+                  'Experimental: add the frequencies, ÷ all throws.',
+                  'Theoretical: count the equal parts.',
+                  'They are near, but not the same.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Lists and tree diagrams lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Lists and tree diagrams<small>Learner 8, Chapter 13</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with chances -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Follow every path',
+          intro: 'A tree shows all the outcomes, so you do not forget one.',
+          tree: [
+            {
+              q: 'You throw two coins. Tap every outcome with exactly one head.',
+              levels: [
+                ['H', 'T'],
+                ['H', 'T'],
+              ],
+              once: false,
+              all: 4,
+              hit: ['HT', 'TH'],
+              no: 'Count the heads: exactly one.',
+              ok: 'HT and TH are two outcomes: [[2/4]] = [[1/2]].',
+            },
+            {
+              q: 'Now three coins. Tap every outcome with exactly two heads.',
+              levels: [
+                ['H', 'T'],
+                ['H', 'T'],
+                ['H', 'T'],
+              ],
+              once: false,
+              all: 8,
+              hit: ['HHT', 'HTH', 'THH'],
+              no: 'Count the heads: exactly two.',
+              ok: 'One more coin doubles the outcomes. P = [[3/8]].',
+            },
+            {
+              q: 'You put the cards 2, 5 and 8 in a line. Tap every even number.',
+              levels: [
+                ['2', '5', '8'],
+                ['2', '5', '8'],
+                ['2', '5', '8'],
+              ],
+              once: true,
+              all: 6,
+              hit: ['258', '528', '582', '852'],
+              no: 'The last digit must be even.',
+              ok: 'Each card is used once, so the branches get fewer: 3 × 2 × 1 = 6. P(even) = [[4/6]] = [[2/3]].',
+            },
+          ],
+          end: 'You can list all the outcomes and find probabilities.',
+          how: [
+            'For every question',
+            'List in order: start with the first choice, then change the last one.',
+            'How many? Multiply the branches.',
+            'Is a card used again, or only once?',
+          ],
+          words: [
+            ['Tree diagram', 'A branch for each choice, then again'],
+            ['One path', 'One outcome'],
+            ['How many', 'Multiply: 2 × 2 × 2 = 8'],
+            ['Used once', '3 cards in a line: 3 × 2 × 1 = 6'],
+            ['At least one', '1 − P(none)'],
+          ],
+          list: [
+            {
+              q: 'You put the cards 3, 4 and 6 in a line. Which number is next in the list? 346, 364, …',
+              options: ['436', '463', '634'],
+              a: 0,
+              why: ['', '436 comes before 463.', 'First all the numbers that start with 4.'],
+              hint: 'Now start with 4. Then the smaller card.',
+              ok: '346, 364, 436, 463, 634, 643.',
+            },
+            {
+              q: 'You take two of the cards 2, 3, 5 and 8 to make a 2-digit number. How many numbers can you make?',
+              parts: [12, ' numbers'],
+              why: [
+                [[16], 'The first card is gone: only 3 are left for the second digit.'],
+                [[7], 'Multiply, do not add.'],
+                [[6], '23 and 32 are two different numbers.'],
+                [[8], '4 for the first digit, then 3 for the second.'],
+              ],
+              hint: '4 choices, then 3 choices.',
+              ok: '4 × 3 = 12.',
+            },
+            {
+              q: 'How many of these 12 numbers have the digit 3?',
+              pic: [
+                'table',
+                [
+                  ['2..', '3..', '5..', '8..'],
+                  [23, 32, 52, 82],
+                  [25, 35, 53, 83],
+                  [28, 38, 58, 85],
+                ],
+                'All the numbers',
+              ],
+              parts: [6, ' of 12'],
+              why: [
+                [[3], 'The 3 can be the second digit too.'],
+                [[7], 'Count again: 23, 32, 35, 38, 53, 83.'],
+              ],
+              hint: 'In the column 3.., and once in each other column.',
+              ok: '[[6/12]] = [[1/2]].',
+            },
+          ],
+          practice: [
+            {
+              q: 'A spinner has three equal parts: red, green and blue. You spin twice. How many outcomes are there?',
+              pic: [
+                'tree',
+                [
+                  ['R', 'G', 'B'],
+                  ['R', 'G', 'B'],
+                ],
+                false,
+              ],
+              parts: [9, ' outcomes'],
+              why: [
+                [[6], 'Multiply: 3 × 3.'],
+                [[3], 'That is one spin.'],
+              ],
+              hint: 'Count the ends of the tree.',
+              ok: '3 × 3 = 9.',
+            },
+            {
+              q: 'You spin a spinner with R, G and B twice. How many of the 9 outcomes have green on at least one spin?',
+              parts: [5, ' of 9'],
+              why: [
+                [[6], 'GG is one outcome. Do not count it twice.'],
+                [[4], 'GG has green too.'],
+                [[1], 'Green on both spins is only one of them.'],
+              ],
+              hint: 'RG, GR, …',
+              ok: 'RG, GR, GG, GB and BG.',
+            },
+            {
+              q: 'The same two spins of R, G and B. How many of the 9 outcomes do not have green on both spins?',
+              parts: [8, ' of 9'],
+              why: [
+                [[4], 'That is no green at all. One green is fine here.'],
+                [[1], 'That is green on both spins.'],
+              ],
+              hint: 'Only GG does not fit.',
+              ok: '9 − 1 = 8.',
+            },
+            {
+              q: 'A student says: two coins have 3 outcomes: two heads, two tails, one of each. So P(one of each) = [[1/3]]. What went wrong?',
+              options: [
+                'One of each can happen in two ways',
+                'There are 6 outcomes',
+                'Nothing, it is correct',
+              ],
+              a: 0,
+              why: ['', '2 × 2 = 4 outcomes.', 'HT and TH are different.'],
+              hint: 'Draw the tree.',
+              ok: 'HH, HT, TH, TT: [[2/4]] = [[1/2]].',
+            },
+            {
+              q: 'You throw three coins. Find the probability of at least one head.',
+              options: ['[[7/8]]', '[[3/8]]', '[[1/2]]'],
+              a: 0,
+              why: ['', 'That is exactly one head.', 'That is for one coin.'],
+              hint: 'Only TTT has no head.',
+              ok: '1 − [[1/8]] = [[7/8]].',
+            },
+            {
+              q: 'You take three of the cards 2, 3, 5 and 8 to make a 3-digit number. How many numbers can you make?',
+              parts: [24, ' numbers'],
+              why: [
+                [[12], 'That is for 2 digits. Two cards are left for the third one.'],
+                [[64], 'Each card can be used only once.'],
+                [[9], 'Multiply, do not add.'],
+              ],
+              hint: '4 × 3 × 2.',
+              ok: '4 × 3 × 2 = 24.',
+            },
+            {
+              q: 'The cards 2, 3, 5 and 8 make 24 numbers with three digits. How many are not multiples of 5?',
+              parts: [18, ' of 24'],
+              why: [
+                [[6], 'Those are the multiples of 5.'],
+                [[12], 'Only the last digit counts.'],
+                [[23], 'Many of them end in 5.'],
+              ],
+              hint: 'With 5 at the end: 3 × 2 = 6 numbers.',
+              ok: '24 − 6 = 18, so [[18/24]] = [[3/4]].',
+            },
+            {
+              q: 'With three of the cards 2, 3, 5 and 8 you make 24 numbers. A student says that all four cards make more. Is this right?',
+              options: ['No, there are 24 again', 'Yes, there are 96', 'Yes, there are 48'],
+              a: 0,
+              why: [
+                '',
+                'Only one card is left for the last digit: × 1.',
+                'Only one card is left for the last digit: × 1.',
+              ],
+              hint: '4 × 3 × 2 × ?',
+              ok: '4 × 3 × 2 × 1 = 24.',
+            },
+            {
+              q: 'You take a card from 2, 3, 5 and 8, put it back and take a second one. How many 2-digit numbers can you make?',
+              parts: [16, ' numbers'],
+              why: [
+                [[12], 'Now 22 and 33 are possible too.'],
+                [[8], 'Multiply, do not add.'],
+              ],
+              hint: '4 choices, then 4 choices again.',
+              ok: '4 × 4 = 16.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Object.assign({}, Chances.pictures),
+            steps: [
+              Chances.treeStep(
+                {
+                  id: 'tree',
+                  tab: 'Tree',
+                  how: [
+                    'How to read a tree',
+                    'Start on the left and follow the lines.',
+                    'The end of each path is one outcome.',
+                    'Count the ends that fit.',
+                  ],
+                },
+                DATA.tree,
+              ),
+              {
+                id: 'list',
+                tab: 'List',
+                how: [
+                  'In order',
+                  'Keep the first digit, change the others.',
+                  'Then take the next first digit.',
+                  'Every start has the same number of outcomes.',
+                ],
+                rounds: DATA.list,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

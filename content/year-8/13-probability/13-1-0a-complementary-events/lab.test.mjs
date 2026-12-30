@@ -1,54 +1,49 @@
-// The lab "The prize wheel" (one topic: complementary events as a slice and the rest of a wheel).
-//   node --test content/year-8/13-probability/13-1-0a-complementary-events/lab.test.mjs
-// Fails when the lab breaks a lab rule (tooling/labs) or when any challenge's numbers are wrong.
+// The lab "Complementary events": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import { checkLab, isPrime, upTo } from '../../../../tooling/labs/plain-check.mjs';
 
-// The built page (node tooling/labs/kit.mjs writes it from lab.src.html and the kit).
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-// The lab's numbers: the object literal given to Kit.data in its script, read without running it.
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
-const all = [...Object.values(data.steps), ...data.practice];
-const size = (c, names) =>
-  c.slices.filter(([n]) => names.includes(n)).reduce((s, [, v]) => s + v, 0);
+/** What is left of 1. */
+const rest = (...p) => Math.round((1 - p.reduce((a, b) => a + b, 0)) * 1e6) / 1e6;
+const EVENTS = {
+  even: (n) => n % 2 === 0,
+  odd: (n) => n % 2 === 1,
+  'less than 3': (n) => n < 3,
+  'more than 3': (n) => n > 3,
+  prime: isPrime,
+  'not prime': (n) => !isPrime(n),
+};
 
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-  assert.match(html, /<html lang="en">/);
-  assert.match(html, /<h1>[^<]+<\/h1>/);
-});
+const hand = {
+  'three 1': [100 - 10 - 25],
+  'three 2': [100 - 65],
+  'practice 1': [rest(0.18)],
+  'practice 2': [100 - 12.5],
+  'practice 5': [rest(0.3, 0.25)],
+  // Each face of the dice is in exactly one of the two events.
+  'practice 6': (t) => {
+    const [a, b] = t
+      .toLowerCase()
+      .split(', ')
+      .map((e) => EVENTS[e]);
+    return upTo(6).every((n) => a(n) !== b(n));
+  },
+  'practice 8': [rest(0.2) / 2],
+  // The choices in words, read and decided one by one.
+  'three 3': 'When a draw is possible',
+  'practice 3': '[[7/10]]',
+  'practice 4': '0.07 is 7 hundredths, not 7 tenths',
+  'practice 7': '[[1/4]]',
+};
 
-test('every wheel is whole, and the answer is what stays on it', () => {
-  for (const c of all) {
-    assert.equal(
-      c.slices.reduce((s, [, v]) => s + v, 0),
-      100,
-      c.ask,
-    );
-    const rest = c.slices.map(([n]) => n).filter((n) => !c.lift.includes(n));
-    const answer = 100 - size(c, c.lift);
-    assert.equal(size(c, rest), answer);
-    assert.equal(c.options.filter((v) => v === answer).length, 1, c.ask);
-    assert.equal(new Set(c.options).size, 4);
-    // Only slices whose number is shown are taken away, so the kid can work the answer out.
-    for (const [n, , shown] of c.slices) if (c.lift.includes(n)) assert.equal(shown, 1);
-    // "not A" is everything but A.
-    if (c.ask.startsWith('not ')) assert.deepEqual(c.lift, [c.ask.slice(4)]);
-  }
-});
-
-test('the steps use the lesson facts, the practice uses new ones', () => {
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  for (const t of data.bar) assert.ok(t.want > 0 && t.want < t.cells);
   assert.deepEqual(
-    all.map((c) => 100 - size(c, c.lift)),
-    [85, 30, 85, 38, 76, 40, 60, 72],
+    data.bar.map((t) => t.want / t.cells),
+    [0.35, 0.15, 3 / 8],
   );
-});
-
-test('the lab reports progress over all its challenges', () => {
-  assert.match(html, /var TOTAL = STEP_KEYS\.length \+ DATA\.practice\.length;/);
-  assert.match(html, /Kit\.progress\(doneCount\(\), TOTAL\)/);
+  assert.equal(rest(0.07), 0.93);
+  assert.equal(rest(1 / 2, 1 / 4), 1 / 4);
 });

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Equally likely outcomes lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Equally likely outcomes<small>Learner 8, Chapter 13</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with chances -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Count the cells',
+          intro: 'A table shows every outcome of two things together.',
+          grid: [
+            {
+              q: 'You take one card from each set and add. Tap every total of 5.',
+              side: [1, 2, 3],
+              top: [1, 2, 3, 4],
+              cells: [
+                [2, 3, 4, 5],
+                [3, 4, 5, 6],
+                [4, 5, 6, 7],
+              ],
+              all: 12,
+              hit: ['0.3', '1.2', '2.1'],
+              no: 'This total is not 5.',
+              ok: '3 of 12 cells, so P(5) = [[3/12]] = [[1/4]].',
+            },
+            {
+              q: 'A spinner is red, yellow or green (R, Y, G). You spin twice. Tap every outcome with at least one R.',
+              side: ['R', 'Y', 'G'],
+              top: ['R', 'Y', 'G'],
+              cells: [
+                ['RR', 'RY', 'RG'],
+                ['YR', 'YY', 'YG'],
+                ['GR', 'GY', 'GG'],
+              ],
+              all: 9,
+              hit: ['0.0', '0.1', '0.2', '1.0', '2.0'],
+              no: 'There is no R in this outcome.',
+              ok: '“At least one” means one or two: [[5/9]]. RY and YR are two outcomes.',
+            },
+            {
+              q: 'Two dice with four faces are multiplied. Tap every product of 4.',
+              side: [1, 2, 3, 4],
+              top: [1, 2, 3, 4],
+              cells: [
+                [1, 2, 3, 4],
+                [2, 4, 6, 8],
+                [3, 6, 9, 12],
+                [4, 8, 12, 16],
+              ],
+              all: 16,
+              hit: ['0.3', '1.1', '3.0'],
+              no: 'This product is not 4.',
+              ok: 'P(4) = [[3/16]]. The product 16 has only one cell: products are not equally likely.',
+            },
+          ],
+          end: 'You can show outcomes in a table and find probabilities.',
+          how: [
+            'For every question',
+            'Rows × columns: the number of all outcomes.',
+            'Count the cells that fit.',
+            'Probability = cells that fit over all cells.',
+          ],
+          words: [
+            ['Outcome', 'One cell of the table'],
+            ['All outcomes', 'Rows × columns'],
+            ['At least one', 'One or more'],
+            ['(2, 3) and (3, 2)', 'Two different outcomes'],
+            ['Totals', 'Not equally likely: count the cells'],
+          ],
+          count: [
+            {
+              q: 'A spinner has the numbers 1 to 5. You spin it and throw a coin. How many outcomes are there?',
+              parts: [10, ' outcomes'],
+              why: [
+                [[7], 'Multiply, do not add: each number goes with a head and a tail.'],
+                [[5], 'Do not forget the coin.'],
+                [[25], 'The coin has 2 sides, not 5.'],
+              ],
+              hint: '5 columns and 2 rows.',
+              ok: '5 × 2 = 10.',
+            },
+            {
+              q: 'The same spinner and coin. How many of the 10 outcomes are a head and an even number?',
+              parts: [2, ' of 10'],
+              why: [
+                [[5], 'Those are all the heads.'],
+                [[4], 'Those are all the even numbers. Only with a head.'],
+                [[3], 'Even numbers from 1 to 5: only 2 and 4.'],
+              ],
+              hint: 'H2, H4, …',
+              ok: 'H2 and H4: [[2/10]] = [[1/5]].',
+            },
+            {
+              q: 'How many of the 10 outcomes are a head but not a 4?',
+              parts: [4, ' of 10'],
+              why: [
+                [[5], 'H4 does not fit.'],
+                [[8], 'The tails do not fit.'],
+                [[9], 'Only heads.'],
+              ],
+              hint: 'All the heads, without H4.',
+              ok: 'H1, H2, H3 and H5: [[4/10]] = [[2/5]].',
+            },
+          ],
+          practice: [
+            {
+              q: 'Two fair dice are thrown and added. How many of the 36 outcomes have the most likely total?',
+              pic: [
+                'table',
+                [
+                  ['+', 1, 2, 3, 4, 5, 6],
+                  [1, 2, 3, 4, 5, 6, 7],
+                  [2, 3, 4, 5, 6, 7, 8],
+                  [3, 4, 5, 6, 7, 8, 9],
+                  [4, 5, 6, 7, 8, 9, 10],
+                  [5, 6, 7, 8, 9, 10, 11],
+                  [6, 7, 8, 9, 10, 11, 12],
+                ],
+                'Totals',
+              ],
+              parts: ['Total ', 7, ': ', 6, ' of 36'],
+              why: [
+                [[12, 1], '12 is the biggest total, not the most likely one.'],
+                [[6, 5], 'One other total comes more often.'],
+                [[8, 5], 'One other total comes more often.'],
+              ],
+              no: 'Look at the diagonals of the table.',
+              hint: 'The longest diagonal.',
+              ok: 'P(7) = [[6/36]] = [[1/6]].',
+            },
+            {
+              q: 'Two dice are thrown and multiplied. How many of the 36 outcomes give more than 20?',
+              pic: [
+                'table',
+                [
+                  ['×', 1, 2, 3, 4, 5, 6],
+                  [1, 1, 2, 3, 4, 5, 6],
+                  [2, 2, 4, 6, 8, 10, 12],
+                  [3, 3, 6, 9, 12, 15, 18],
+                  [4, 4, 8, 12, 16, 20, 24],
+                  [5, 5, 10, 15, 20, 25, 30],
+                  [6, 6, 12, 18, 24, 30, 36],
+                ],
+                'Products',
+              ],
+              parts: [6, ' of 36'],
+              why: [
+                [[8], '20 is not more than 20.'],
+                [[4], 'Count every cell: 24 and 30 come twice.'],
+              ],
+              hint: '24, 24, 25, 30, 30, 36.',
+              ok: '[[6/36]] = [[1/6]].',
+            },
+            {
+              q: 'Two dice are multiplied. How many of the 36 products are odd?',
+              parts: [9, ' of 36'],
+              why: [
+                [[18], 'Odd × even is even.'],
+                [[27], 'Those are the even products.'],
+                [[6], 'Both dice can be 1, 3 or 5: that is 3 × 3.'],
+              ],
+              hint: 'Only odd × odd is odd.',
+              ok: '3 × 3 = 9, so [[9/36]] = [[1/4]].',
+            },
+            {
+              q: 'Two dice are thrown. You take the difference. How many of the 36 outcomes have a difference of 2?',
+              parts: [8, ' of 36'],
+              why: [
+                [[4], '1 and 3 is one outcome, 3 and 1 is another one.'],
+                [[6], 'That is for the difference 0.'],
+                [[10], 'That is for the difference 1.'],
+              ],
+              hint: '1 and 3, 2 and 4, 3 and 5, 4 and 6, and the same the other way round.',
+              ok: '4 × 2 = 8, so [[8/36]] = [[2/9]].',
+            },
+            {
+              q: 'A student says: two dice have 11 totals, from 2 to 12, so P(12) = [[1/11]]. What went wrong?',
+              options: [
+                'The totals are not equally likely',
+                'There are 12 totals',
+                'Nothing, it is correct',
+              ],
+              a: 0,
+              why: ['', 'A total of 1 is not possible.', '7 comes in 6 cells, but 12 in only one.'],
+              hint: 'In how many cells of the table is 12?',
+              ok: 'Count cells: P(12) = [[1/36]].',
+            },
+            {
+              q: 'You take one letter of TEN and one letter of NINE. How many of the 12 outcomes have the same letter twice?',
+              pic: [
+                'table',
+                [
+                  ['', 'N', 'I', 'N', 'E'],
+                  ['T', '', '', '', ''],
+                  ['E', '', '', '', ''],
+                  ['N', '', '', '', ''],
+                ],
+                'TEN and NINE',
+              ],
+              parts: [3, ' of 12'],
+              why: [
+                [[2], 'NINE has two cards with N. Count both.'],
+                [[1], 'Look at the N of TEN too.'],
+              ],
+              hint: 'E with E, and N with each N.',
+              ok: 'E and E once, N and N twice: [[3/12]] = [[1/4]].',
+            },
+            {
+              q: 'A spinner has the numbers 1 to 7. You spin it and throw a coin. Find the probability of a tail and a number more than 4.',
+              options: ['[[3/14]]', '[[3/7]]', '[[4/14]]'],
+              a: 0,
+              why: ['', 'Do not forget the coin.', '4 is not more than 4.'],
+              hint: '7 × 2 outcomes. T5, T6, T7.',
+              ok: '3 of 14 outcomes.',
+            },
+            {
+              q: 'You spin a spinner with R, Y and G twice. Find the probability of no R at all.',
+              options: ['[[4/9]]', '[[2/3]]', '[[5/9]]'],
+              a: 0,
+              why: ['', 'That is for one spin.', 'That is at least one R.'],
+              hint: 'YY, YG, …',
+              ok: 'YY, YG, GY and GG. Or 1 − [[5/9]].',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Object.assign({}, Chances.pictures),
+            steps: [
+              Chances.gridStep(
+                {
+                  id: 'grid',
+                  tab: 'Table',
+                  how: [
+                    'How to read the table',
+                    'The side is the first, the top is the second.',
+                    'Every cell is one outcome, and all are equally likely.',
+                    'Count the cells that fit.',
+                  ],
+                },
+                DATA.grid,
+              ),
+              {
+                id: 'count',
+                tab: 'Count',
+                how: [
+                  'Without a drawing',
+                  'All outcomes: multiply the two numbers.',
+                  'List the ones that fit.',
+                  'Read again: and, but not, at least.',
+                ],
+                rounds: DATA.count,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
