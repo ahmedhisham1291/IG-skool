@@ -1,49 +1,47 @@
-// The lab "Two make one" (area of a trapezium).
-//   node --test content/year-8/15-distance-area-and-volume/15-2-0b-area-of-a-trapezium/lab.test.mjs
-// Fails when the lab breaks a lab rule or when any answer the lab accepts is wrong.
+// The lab "Area of a trapezium": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import { checkLab } from '../../../../tooling/labs/plain-check.mjs';
 
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
+/** The area inside a line of corners, measured without a formula for the shape. */
+const measured = (p) =>
+  Math.abs(
+    p.reduce((t, [x, y], i) => t + x * p[(i + 1) % p.length][1] - p[(i + 1) % p.length][0] * y, 0),
+  ) / 2;
+/** A trapezium, measured from its corners. */
+const area = ({ a, b, h, k = (b - a) / 2 }) =>
+  measured([
+    [0, 0],
+    [b, 0],
+    [k + a, h],
+    [k, h],
+  ]);
 
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-});
+const hand = {
+  'steps 1': (q) => [q.pic[1].a + q.pic[1].b, (q.pic[1].a + q.pic[1].b) / 2, area(q.pic[1])],
+  'steps 2': (q) => [area(q.pic[1])],
+  'practice 1': (q) => [area(q.pic[1])],
+  'practice 2': (q) => [area(q.pic[1])],
+  'practice 4': [(2 * 84) / (9 + 12)],
+  'practice 5': [(2 * 45) / 6 - 4],
+  'practice 6': (q) => [Math.round(area(q.pic[1]) * 250)],
+  'practice 7': (q) => [measured(q.pic[1].polys[0][0]) - measured(q.pic[1].polys[1][0])],
+  // The choices in words, read and decided one by one.
+  'steps 3': '3, 9 and 4',
+  'practice 3': 'The half is missing',
+  'practice 8': 'A parallelogram, 35 cm²',
+};
 
-test('the lab reports progress over its seven tasks', () => {
-  assert.match(html, /var TOTAL = STEPS\.length \+ 4;/);
-  assert.match(html, /Kit\.progress\(Object\.keys\(S\.done\)\.length, TOTAL\)/);
-});
-
-const area = (a, b, h) => 0.5 * (a + b) * h;
-
-test('the three steps: 18, 30 and 56', () => {
-  const { join, sides, lines } = data;
-  assert.equal(join.a + join.b, join.base);
-  assert.equal(join.base * join.h, join.both);
-  assert.equal(area(join.a, join.b, join.h), join.one);
-  assert.equal(area(sides.a, sides.b, sides.h), sides.area);
-  assert.equal(Math.hypot(sides.b - sides.a, sides.h), sides.slope);
-  assert.equal(area(lines.a, lines.b, lines.h), lines.area);
-});
-
-test('practice: 30, 16.5, 27.5 and not 60, 39', () => {
-  const { plain, half, slip, pair } = data.practice;
-  for (const r of [plain, half, slip]) assert.equal(area(r.a, r.b, r.h), r.area);
-  assert.equal(0.5 * slip.a * slip.b * slip.h, slip.wrong);
-  assert.ok(slip.wrong > slip.b * slip.h && slip.area < slip.b * slip.h);
-  assert.equal((pair.base * pair.h) / 2, pair.one);
-});
-
-test('the show: every stage can exist and has a whole area', () => {
-  for (const [d, h, slope] of data.show.shapes) {
-    assert.equal(Math.hypot(d, h), slope);
-    for (let a = data.show.least; a <= data.show.most; a += 1)
-      assert.ok(Number.isInteger(area(a, a + d, h)), `${a} ${d} ${h}`);
-  }
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  assert.equal(area(data.practice[2].pic[1]), 30);
+  assert.equal(area(data.practice[3].pic[1]), 84, 'the drawing has the hidden height');
+  assert.equal(area(data.practice[4].pic[1]), 45, 'the drawing has the hidden side');
+  assert.equal(area({ a: 7, b: 7, h: 5, k: 0 }), 35);
+  const p = data.steps[2].pic[1];
+  assert.equal(area(p), 24);
+  assert.equal(Math.hypot(p.b - p.k - p.a, p.h), p.s, 'the sloping side is drawn as it says');
+  // Two of them make the parallelogram of the first step.
+  for (const t of data.join) assert.equal(2 * area(t), (t.a + t.b) * t.h);
 });

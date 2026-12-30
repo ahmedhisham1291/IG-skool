@@ -1,52 +1,70 @@
-// The lab "The cheese shop" (volume of a triangular prism).
-//   node --test content/year-8/15-distance-area-and-volume/15-3-0a-volume-of-a-triangular-prism/lab.test.mjs
-// Fails when the lab breaks a lab rule or when any answer the lab accepts is wrong.
+// The lab "Volume of a triangular prism": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import { checkLab } from '../../../../tooling/labs/plain-check.mjs';
 
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
+const round = (v) => Math.round(v * 1e6) / 1e6;
+/** The area inside a line of corners, measured without a formula for the shape. */
+const measured = (p) =>
+  Math.abs(
+    p.reduce((t, [x, y], i) => t + x * p[(i + 1) % p.length][1] - p[(i + 1) % p.length][0] * y, 0),
+  ) / 2;
+/** The front of a prism: a triangle, or a house with walls r. */
+const end = ({ b, h, a = b / 2, r = 0 }) =>
+  round(
+    measured(
+      r
+        ? [
+            [0, 0],
+            [b, 0],
+            [b, r],
+            [a, r + h],
+            [0, r],
+          ]
+        : [
+            [0, 0],
+            [b, 0],
+            [a, h],
+          ],
+    ),
+  );
+const volume = (p) => round(end(p) * p.l);
+/** The sloping side is drawn as long as it says (to 2%). */
+const slopes = (p) =>
+  assert.ok(Math.abs(Math.hypot(p.a ?? p.b / 2, p.h) - p.s) < 0.02 * p.s, `slope ${p.s}`);
+const reach = (t) => {
+  const at = Array.from({ length: t.max - t.min + 1 }, (_, i) => t.min + i).filter(
+    (v) => volume({ ...t.p, [t.vary]: v }) === t.want,
+  );
+  assert.equal(at.length, 1, t.q);
+};
 
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-});
+const hand = {
+  'work 1': (q) => [end(q.pic[1]), volume(q.pic[1])],
+  'work 2': (q) => [volume(q.pic[1])],
+  'practice 1': (q) => [volume(q.pic[1])],
+  'practice 2': (q) => [volume(q.pic[1])],
+  'practice 3': [(8 * 10 * 15) / 2],
+  'practice 4': [round((1.2 * 0.5 * 0.8) / 2)],
+  'practice 5': (q) => [volume(q.pic[1]) / 1000],
+  'practice 6': (q) => [volume(q.pic[1]) * 2400],
+  'practice 7': [2 ** 3],
+  // The choices in words, read and decided one by one.
+  'work 3': 'Both: they get 120',
+  'practice 8': 'The slope was used as the height',
+};
 
-test('the lab reports progress over its seven tasks', () => {
-  assert.match(html, /var TOTAL = STEPS\.length \+ 4;/);
-  assert.match(html, /Kit\.progress\(Object\.keys\(S\.done\)\.length, TOTAL\)/);
-});
-
-const volume = (b, h, l) => 0.5 * b * h * l;
-
-test('the three steps: 120, 105 and 140 cubic centimetres', () => {
-  const { cut, grow, units } = data;
-  assert.equal(cut.b * cut.h * cut.l, cut.box);
-  assert.equal(volume(cut.b, cut.h, cut.l), cut.half);
-  assert.equal(volume(grow.b, grow.h, grow.l), grow.goal);
-  assert.equal(volume(units.b, units.h, units.mm / 10), units.v);
-  assert.equal(Math.hypot(units.b / 2, units.h).toFixed(1), String(units.slope));
-});
-
-test('practice: 120, 6, 108 and not 1080, B has more', () => {
-  const { right, ramp, slip, bigger } = data.practice;
-  assert.equal(Math.hypot(right.a, right.b), right.c);
-  assert.equal(volume(right.a, right.b, right.l), right.v);
-  assert.equal(volume(ramp.b, ramp.h, ramp.l), ramp.v);
-  assert.equal(volume(slip.b, slip.h, slip.mm / 10), slip.v);
-  assert.equal(volume(slip.b, slip.h, slip.mm), slip.wrong);
-  for (const [b, h, l, v] of [bigger.p, bigger.q]) assert.equal(volume(b, h, l), v);
-  assert.ok(bigger.q[3] > bigger.p[3]);
-});
-
-test('the shop: every order has a whole answer of at most four digits', () => {
-  for (const b of data.shop.b)
-    for (const h of data.shop.h)
-      for (const l of data.shop.l) {
-        const v = volume(b, h, l);
-        assert.ok(Number.isInteger(v) && v < 10000, `${b} ${h} ${l}`);
-      }
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  assert.equal((8 * 6 * 5) / 2, 120);
+  assert.equal(volume(data.practice[7].pic[1]), 1200);
+  assert.equal((10 * 9 * 30) / 2, 1350);
+  for (const q of [data.work[1], data.practice[7]]) slopes(q.pic[1]);
+  // Each target is reached at one whole number between the ends of the buttons.
+  for (const t of data.vary.filter((v) => v.want)) reach(t);
+  assert.deepEqual(
+    data.vary.map((t) => t.want),
+    [48, 60, undefined],
+  );
 });

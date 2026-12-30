@@ -14,6 +14,6 @@ One-topic lesson L8-15.2a (docs/adr/0112): Work out the area of a parallelogram 
 | Lean | Pushes the top sideways (the area stays), then makes two shapes with one area |
 | Units | A base in cm and a height in mm: sees the wrong shape drawn, then changes the unit |
 | Base | Changes the base until the area fits, three times: base = area ÷ height |
-| Practice | Six questions: on a grid, with a sloping side, height outside, a mistake to fix, a missing base, a missing base with mixed units |
+| Practice | Eight questions: on a grid, with a sloping side, height outside, a mistake to fix, a missing base, a missing base with mixed units, a part of a metre, a piece of land in km and miles |
 
 All questions, solutions and texts are our own work, written from the topic and standard facts.

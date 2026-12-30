@@ -9,1024 +9,227 @@
     />
     <title>A missing length from a volume lab</title>
     <!-- lab-kit: css -->
-    <style>
-      .scene .lifted {
-        opacity: 1;
-      }
-    </style>
   </head>
   <body>
     <header>
       <div class="bar">
-        <div class="brand">A missing length<small>Learner 8, Chapter 15</small></div>
-        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+        <div class="brand">A missing length from a volume<small>Learner 8, Chapter 15</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
       </div>
     </header>
-    <main>
-      <h1>The sand wall</h1>
-      <p class="intro">
-        The bucket tells you the volume. Work backwards to the length, the height or the base, and
-        finish the wall before the wave comes.
-      </p>
-
-      <div class="tabs" role="tablist" aria-label="Lab steps">
-        <button class="tab" role="tab" data-tab="fill" aria-selected="true">
-          <span class="n">Step 1</span>Length</button
-        ><button class="tab" role="tab" data-tab="lift" aria-selected="false">
-          <span class="n">Step 2</span>Height</button
-        ><button class="tab" role="tab" data-tab="fix" aria-selected="false">
-          <span class="n">Step 3</span>Check</button
-        ><button class="tab" role="tab" data-tab="practice" aria-selected="false">
-          <span class="n">Try it</span>Practice</button
-        ><button class="tab" role="tab" data-tab="free" aria-selected="false">
-          <span class="n">Your turn</span>Wave
-        </button>
-      </div>
-
-      <div class="layout">
-        <section class="card stage" aria-label="Drawing">
-          <div class="say" id="say" aria-live="polite"></div>
-          <p class="eqline" id="eq" aria-live="polite"></p>
-          <svg
-            class="scene"
-            id="scene"
-            viewBox="0 0 360 300"
-            role="group"
-            aria-label="The sand wall"
-          ></svg>
-          <p class="hintline" id="hintline"></p>
-          <p class="feedback" id="feedback" aria-live="polite"></p>
-          <div class="act" id="act"></div>
-          <div class="actions">
-            <button type="button" class="btn" id="hint">Hint</button>
-            <button type="button" class="btn" id="again">Start this one again</button>
-          </div>
-        </section>
-
-        <section class="card" aria-label="Controls">
-          <div data-panel="fill"><h2>Slices from the bucket</h2></div>
-          <div data-panel="lift" hidden><h2>Find the area, then the height</h2></div>
-          <div data-panel="fix" hidden><h2>Put the answer back in</h2></div>
-          <div data-panel="practice" hidden>
-            <h2>Practice <span class="count" id="count"></span></h2>
-            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
-          </div>
-          <div data-panel="free" hidden><h2>Beat the wave</h2></div>
-          <div class="quest">
-            <svg id="reward" role="img"></svg>
-            <div>
-              <p class="goal" id="goal"></p>
-              <p class="count" id="found"></p>
-            </div>
-          </div>
-          <div class="work" id="work" aria-label="Working"></div>
-        </section>
-      </div>
-
-      <section class="card ref" aria-label="Words and rules">
-        <h2>Words and rules</h2>
-        <ul>
-          <li><b>Volume</b><span class="f">Area of cross-section × length</span></li>
-          <li><b>Length</b><span class="f">Volume ÷ area</span></li>
-          <li><b>Area</b><span class="f">Volume ÷ length</span></li>
-          <li><b>Height or base</b><span class="f">1/2 × base × height = area</span></li>
-          <li><b>Keep the half</b><span class="f">Double the area, then divide</span></li>
-          <li><b>Check</b><span class="f">Put your answer back into the volume</span></li>
-        </ul>
-      </section>
-    </main>
-
+    <main id="lab"></main>
     <!-- lab-kit: js -->
-    <!-- lab-kit: story yassir hana mohamed -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with shapes -->
     <script>
       (function () {
         'use strict';
-        var $ = Kit.$;
-        var say = Story.say;
-        var feedback = Kit.feedback;
-        var button = Kit.button;
-        var INK = '#0f2542';
         var DATA = Kit.data({
-          fill: { v: 72, b: 6, h: 4, area: 12, l: 6, slices: 3 },
-          lift: { v: 120, l: 8, area: 15, b: 6, h: 5, most: 10, b2: 10, h2: 3 },
-          fix: { v: 210, l: 7, area: 30, b: 12, wrong: 2.5, h: 5 },
-          practice: {
-            area: { v: 135, l: 9, area: 15 },
-            length: { v: 60, b: 5, h: 6, area: 15, l: 4 },
-            base: { v: 54, l: 6, area: 9, h: 3, b: 6 },
-            fits: { v: 80, l: 10, area: 8, yes: [4, 4], no: [4, 2] },
-          },
-          wave: { b: [2, 4, 6, 8, 10], h: [2, 3, 5, 7], l: [3, 4, 5, 6, 9], rounds: 6, waves: 3 },
-        });
-
-        /* ---- The maths: worked out, never typed twice ---- */
-        function area(b, h) {
-          return (b * h) / 2;
-        }
-        var F = DATA.fill;
-        var L = DATA.lift;
-        var X = DATA.fix;
-        var P = DATA.practice;
-        var G = DATA.wave;
-        var ok = [
-          area(F.b, F.h) === F.area && F.v / F.area === F.l && F.slices < F.l,
-          L.v / L.l === L.area && area(L.b, L.h) === L.area && area(L.b2, L.h2) === L.area,
-          X.v / X.l === X.area && area(X.b, X.h) === X.area && X.b * X.wrong === X.area,
-          P.area.v / P.area.l === P.area.area,
-          area(P.length.b, P.length.h) === P.length.area &&
-            P.length.v / P.length.area === P.length.l,
-          P.base.v / P.base.l === P.base.area && area(P.base.b, P.base.h) === P.base.area,
-          P.fits.v / P.fits.l === P.fits.area &&
-            area(P.fits.yes[0], P.fits.yes[1]) === P.fits.area &&
-            area(P.fits.no[0], P.fits.no[1]) !== P.fits.area,
-        ];
-        if (!Kit.check('A missing length lab', ok)) return;
-
-        /* ---- State: every step keeps its own ---- */
-        var STEPS = ['fill', 'lift', 'fix'];
-        var TOTAL = STEPS.length + 4;
-        var S = { tab: 'fill', pi: 0, done: {}, kept: {}, cur: null };
-        var svg = $('scene');
-        var CHEESE = '#f7dc8a';
-        var RED = '#b23434';
-        var GREEN = '#0e7a5b';
-        var SKY = '#1c6fb7';
-        /** A solid with the front face pts (clockwise) pushed back by e; hidden faces are left out. */
-        function solid(pts, e, fill, side) {
-          var face = function (list, col) {
-            return (
-              '<path d="M' +
-              list
-                .map(function (q) {
-                  return q.join(' ');
-                })
-                .join(' L') +
-              ' Z" fill="' +
-              col +
-              '" stroke="#0f2542" stroke-width="2" stroke-linejoin="round"/>'
-            );
-          };
-          var h = '';
-          pts.forEach(function (p, i) {
-            var q = pts[(i + 1) % pts.length];
-            if ((q[1] - p[1]) * e[0] - (q[0] - p[0]) * e[1] > 0)
-              h += face([p, q, [q[0] + e[0], q[1] + e[1]], [p[0] + e[0], p[1] + e[1]]], side);
-          });
-          return h + face(pts, fill);
-        }
-        /** The triangle with its base from x to x + w on y, its top at part a of the base, h high. */
-        function tri(x, y, w, h, a) {
-          return [
-            [x, y],
-            [x + a * w, y - h],
-            [x + w, y],
-          ];
-        }
-        /** The dashed perpendicular height with its right angle. */
-        function up(x, y, h, label, o) {
-          o = o || {};
-          return (
-            path('M' + x + ' ' + y + ' V' + (y - h), o.col || SKY, 2, ' stroke-dasharray="6 5"') +
-            path('M' + x + ' ' + (y - 10) + ' h10 v10', o.col || SKY, 1.5) +
-            text(x + (o.dx || -8), y - h * 0.3, label, {
-              anchor: o.anchor || 'end',
-              size: o.size || 18,
-              fill: o.col || SKY,
-            })
-          );
-        }
-        /* The reward: the lab's own picture, filled one task at a time. */
-        var drawReward = Story.reward($('reward'), function (done) {
-          var h = '';
-          for (var i = 0; i < done; i += 1)
-            h +=
-              '<path d="M' +
-              (14 + i * 9) +
-              ' 68 l9 -' +
-              (24 + (i % 2) * 6) +
-              ' l9 ' +
-              (24 + (i % 2) * 6) +
-              ' Z" fill="#f0d48f" stroke="#0f2542"/>';
-          return (
-            h +
-            '<path d="M12 72 q9 -6 19 0 t19 0 t19 0 t19 0" fill="none" stroke="#3498db" stroke-width="3"/>'
-          );
-        });
-        function showReward() {
-          var n = Object.keys(S.done).length;
-          drawReward(n, TOTAL);
-          $('found').textContent =
-            n === TOTAL
-              ? 'All ' + TOTAL + ' done. The wall is ready!'
-              : n + ' of ' + TOTAL + ' done';
-        }
-        function key() {
-          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
-        }
-        function markDone() {
-          var k = key();
-          if (S.tab === 'free' || S.done[k]) return;
-          S.done[k] = true;
-          Kit.progress(Object.keys(S.done).length, TOTAL);
-          showReward();
-          drawPick();
-        }
-
-        /* ---- Drawing: numbers and our own words only ---- */
-        function text(x, y, s, o) {
-          o = o || {};
-          return (
-            '<text x="' +
-            x +
-            '" y="' +
-            y +
-            '" text-anchor="' +
-            (o.anchor || 'middle') +
-            '" font-family="' +
-            (o.fam || 'Jost') +
-            '" font-size="' +
-            (o.size || 15) +
-            '" fill="' +
-            (o.fill || INK) +
-            '">' +
-            Kit.esc(s) +
-            '</text>'
-          );
-        }
-        function path(d, col, w, extra) {
-          return (
-            '<path d="' +
-            d +
-            '" fill="none" stroke="' +
-            col +
-            '" stroke-width="' +
-            w +
-            '" stroke-linecap="round" stroke-linejoin="round"' +
-            (extra || '') +
-            '/>'
-          );
-        }
-        function dot(x, y, r, col) {
-          return (
-            '<circle class="ring" cx="' +
-            x +
-            '" cy="' +
-            y +
-            '" r="' +
-            r +
-            '" fill="' +
-            col +
-            '" stroke="#0f2542" stroke-width="1.5"/>'
-          );
-        }
-        function paint(html) {
-          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
-        }
-        function nextStep(tab) {
-          var act = $('act');
-          act.textContent = '';
-          act.appendChild(
-            button('Next step', 'primary wide', function () {
-              open(tab);
-            }),
-          );
-        }
-
-        function chips(label, list, fn) {
-          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
-          list.forEach(function (o) {
-            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
-          });
-          return box;
-        }
-
-        /** A number pad with one right answer: p = [before, after, label, answer]. */
-        function ask(p, wrong, right, done) {
-          return Story.pad({
-            before: p[0],
-            after: p[1],
-            label: p[2],
-            go: 'Check',
-            enter: function (n) {
-              if (n !== p[3]) return feedback(wrong(n), 'bad');
-              feedback('Yes: ' + right, 'good');
-              S.cur.lines = [{ row: right }];
-              return done();
+          title: 'Work backwards',
+          intro: 'You know the volume. One length is missing.',
+          vary: [
+            {
+              q: 'The volume must be 90 cm³. Find the length.',
+              p: { b: 5, h: 4, a: 2, l: 3 },
+              vary: 'l',
+              min: 1,
+              max: 12,
+              want: 90,
+              ok: 'The end is 10 cm², so length = 90 ÷ 10 = 9 cm.',
             },
-          });
-        }
-        function put(node) {
-          $('act').textContent = '';
-          if (node) $('act').appendChild(node);
-        }
-        var SAND = '#f3dca0';
-        var SHADE = '#dfbd72';
-        function bucket(x, y, k, s) {
-          return (
-            '<g transform="translate(' +
-            x +
-            ' ' +
-            y +
-            ')" stroke="#0f2542" stroke-width="2" stroke-linejoin="round"><path d="M-36 -64 Q0 -96 36 -64" fill="none"/><path d="M-36 -64 H36 L26 0 H-26 Z" fill="#ffffff"/>' +
-            (k > 0
-              ? '<path d="M' +
-                (-26 - 10 * k) +
-                ' ' +
-                -64 * k +
-                ' H' +
-                (26 + 10 * k) +
-                ' L26 0 H-26 Z" fill="' +
-                SAND +
-                '"/>'
-              : '') +
-            '</g>' +
-            text(x, y + 24, s, { size: 18, fill: '#8a6a24' })
-          );
-        }
-
-        /* ================= Step 1: every centimetre of wall takes 12 cm³ out of the bucket ================= */
-        var WX = { x: 26, y: 250, w: 102, h: 68, dx: 20, dy: -9 };
-        function drawFill() {
-          var st = S.cur;
-          var h = '';
-          var n = st.finished ? F.l : st.n;
-          for (var i = n; i > 0; i -= 1)
-            h += solid(
-              tri(WX.x + (i - 1) * WX.dx, WX.y + (i - 1) * WX.dy, WX.w, WX.h, 0.5),
-              [WX.dx, WX.dy],
-              i === 1 ? SAND : '#f9ecc6',
-              SHADE,
-            );
-          h +=
-            up(WX.x + WX.w / 2, WX.y, WX.h, '4', { dx: -6, size: 17 }) +
-            text(WX.x + WX.w / 2, WX.y + 24, '6 cm', { size: 18 });
-          h += bucket(304, 130, (F.v - n * F.area) / F.v, F.v - n * F.area + ' cm³');
-          if (n < F.slices) {
-            var x = WX.x + WX.w + n * WX.dx + 44;
-            var y = WX.y + n * WX.dy - 10;
-            h +=
-              '<g' +
-              Kit.piece('spot', 's', 'Put the next slice here') +
-              '><circle cx="' +
-              x +
-              '" cy="' +
-              y +
-              '" r="29" fill="transparent"/><circle class="ring" cx="' +
-              x +
-              '" cy="' +
-              y +
-              '" r="20" fill="#fbf4e6" stroke="#8a6a24" stroke-width="2" stroke-dasharray="5 4"/>' +
-              text(x, y + 8, '+', { size: 26, fill: '#8a6a24' }) +
-              '</g>';
-          }
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: '72 ÷ 12 = 6 cm' }
-              : n + ' cm of wall: ' + n + ' × 12 = ' + n * F.area + ' cm³',
-          );
-          $('hintline').textContent = n < F.slices ? 'Tap the plus: 1 cm more wall.' : '';
-        }
-        function addSlice() {
-          var st = S.cur;
-          if (S.tab !== 'fill' || st.n >= F.slices) return;
-          st.n += 1;
-          feedback('Each 1 cm slice takes 12 cm³ out of the bucket.', '');
-          if (st.n === F.slices) {
-            say(
-              'yassir',
-              'think',
-              'Three slices, and the bucket is half full. How long will the whole wall be?',
-            );
-            fillAct();
-          }
-          drawFill();
-        }
-        function fillAct() {
-          if (S.cur.finished) return nextStep('lift');
-          if (S.cur.n < F.slices) return put(null);
-          return put(
-            ask(
-              ['Length:', 'cm', 'The length of the whole wall', F.l],
-              function (n) {
-                return n === 3
-                  ? 'That is the wall so far. There is still sand in the bucket.'
-                  : n > 72
-                    ? 'Working backwards needs a division.'
-                    : 'How many times does 12 go into 72?';
-              },
-              '72 ÷ 12 = 6',
-              function () {
-                S.cur.finished = true;
-                markDone();
-                say(
-                  'yassir',
-                  'happy',
-                  'The bucket is empty and the wall is 6 cm long. Length is volume ÷ area!',
-                );
-                drawFill();
-                return nextStep('lift');
-              },
-            ),
-          );
-        }
-
-        /* ================= Step 2: area first, then lift the top until the area is right ================= */
-        function drawLift() {
-          var st = S.cur;
-          var b = st.second ? L.b2 : L.b;
-          var x = 180 - b * 13;
-          var y = 246;
-          var px = 19;
-          var h =
-            '<rect x="20" y="14" width="150" height="30" rx="9" fill="#fbf4e6"/>' +
-            text(95, 35, 'area = ' + (st.known ? '15 cm²' : '?'), { size: 18, fill: '#8a6a24' }) +
-            text(340, 35, 'V = 120, length 8 cm', { anchor: 'end', size: 16, fill: '#51607a' });
-          h +=
-            solid(tri(x, y, b * 26, st.h * px, 0.5), [0, 0], SAND, SAND) +
-            up(180, y, st.h * px, st.h + ' cm', { dx: 7, anchor: 'start', size: 15 }) +
-            text(180, y + 26, b + ' cm', { size: 19 });
-          if (st.known && !st.reached)
-            h +=
-              '<g' +
-              Kit.piece('top', 't', 'The top of the triangle. Drag it, or tap to lift it 1 cm.') +
-              '><circle cx="180" cy="' +
-              (y - st.h * px) +
-              '" r="29" fill="transparent"/>' +
-              dot(180, y - st.h * px, 13, '#c9a35b') +
-              '</g>';
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: 'Two triangles, both 15 cm²' }
-              : st.known
-                ? '1/2 × ' + b + ' × ' + st.h + ' = ' + area(b, st.h) + ' cm²'
-                : '120 ÷ 8 = ?',
-          );
-          $('hintline').textContent =
-            st.known && !st.reached ? 'Drag the top until the area is 15 cm².' : '';
-        }
-        function liftTo(v, drop) {
-          var st = S.cur;
-          if (S.tab !== 'lift' || !st.known || st.reached) return;
-          var b = st.second ? L.b2 : L.b;
-          var goal = st.second ? L.h2 : L.h;
-          st.h = Math.max(1, Math.min(L.most, Math.round(v)));
-          if (drop) {
-            if (st.h !== goal)
-              feedback(
-                b * st.h === L.area
-                  ? 'Half of ' + b + ' × ' + st.h + ' is only 7.5.'
-                  : 'Now it is ' + area(b, st.h) + ' cm². We need 15.',
-                'bad',
-              );
-            else if (!st.second) {
-              st.second = true;
-              st.h = 7;
-              feedback('Yes: 1/2 × 6 × 5 = 15. Now try a base of 10 cm.', 'good');
-              say(
-                'mohamed',
-                'think',
-                'Same area, another base. Will the height be bigger or smaller?',
-              );
-            } else {
-              st.reached = true;
-              st.finished = true;
-              markDone();
-              feedback('Yes: 1/2 × 10 × 3 = 15. More than one triangle can work.', 'good');
-              say(
-                'mohamed',
-                'happy',
-                'A wider base needs a lower top. Both walls use the same sand!',
-              );
-              nextStep('fix');
-            }
-          }
-          drawLift();
-        }
-        function liftAct() {
-          var st = S.cur;
-          if (st.finished) return nextStep('fix');
-          if (st.known) return put(null);
-          return put(
-            ask(
-              ['Area:', 'cm²', 'The area of the triangle', L.area],
-              function (n) {
-                return n === 960
-                  ? 'Do not multiply again. Work backwards: divide.'
-                  : 'Area is volume ÷ length.';
-              },
-              '120 ÷ 8 = 15',
-              function () {
-                st.known = true;
-                put(null);
-                say('hana', 'happy', 'The triangle must be 15 cm². Lift its top until it fits!');
-                return drawLift();
-              },
-            ),
-          );
-        }
-
-        /* ================= Step 3: test an answer by putting it back ================= */
-        function drawFix() {
-          var st = S.cur;
-          var h = text(180, 26, 'volume 210 cm³, length 7 cm, base 12 cm', {
-            size: 17,
-            fill: '#51607a',
-          });
-          var low = !st.finished;
-          h +=
-            solid(
-              tri(60, 236, 180, low ? 62 : 124, 0.5),
-              [84, -34],
-              low ? '#f9ecc6' : SAND,
-              SHADE,
-            ) +
-            up(150, 236, low ? 62 : 124, low ? '2.5 cm' : '5 cm', {
-              dx: 7,
-              anchor: 'start',
-              size: 15,
-              col: low ? RED : GREEN,
-            }) +
-            text(150, 262, '12 cm', { size: 19 }) +
-            text(290, 236, '7 cm', { anchor: 'start', size: 19 });
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: '1/2 × 12 × 5 = 30 cm²' }
-              : st.q
-                ? '1/2 × 12 × h = 30'
-                : '1/2 × 12 × 2.5 × 7 = 105, not 210!',
-          );
-          $('hintline').textContent = '';
-        }
-        function fixAct() {
-          var st = S.cur;
-          if (st.finished) return nextStep('practice');
-          if (!st.q)
-            return put(
-              chips(
-                'What was forgotten?',
-                [
-                  ['half', 'The half of the triangle'],
-                  ['len', 'The length'],
-                ],
-                function (v) {
-                  if (v === 'len')
-                    return feedback('210 ÷ 7 = 30 is right, so the length was used.', 'bad');
-                  st.q = 1;
-                  feedback(
-                    'Yes. 30 ÷ 12 = 2.5 forgets the half, so the wall is half as big.',
-                    'good',
-                  );
-                  say(
-                    'hana',
-                    'happy',
-                    'That is it! Checking saved me. So what is the real height?',
-                  );
-                  drawFix();
-                  return fixAct();
+            {
+              q: 'The volume must be 126 cm³. Find the height.',
+              p: { b: 7, h: 2, a: 3, l: 6 },
+              vary: 'h',
+              min: 1,
+              max: 8,
+              want: 126,
+              ok: 'The end must be 126 ÷ 6 = 21 cm². And ½ × 7 × 6 = 21, so the height is 6 cm.',
+            },
+            {
+              q: 'The volume must be 80 cm³. Find the base.',
+              p: { b: 2, h: 5, a: 1, l: 4 },
+              vary: 'b',
+              min: 1,
+              max: 10,
+              want: 80,
+              ok: 'The end must be 80 ÷ 4 = 20 cm². And ½ × 8 × 5 = 20, so the base is 8 cm.',
+            },
+          ],
+          end: 'You can find any missing length of a prism.',
+          how: [
+            'For every question',
+            'Volume ÷ length = end triangle.',
+            'Volume ÷ end triangle = length.',
+            'Base or height missing: double the triangle first, then divide.',
+          ],
+          words: [
+            ['Length', 'Volume ÷ area of the end'],
+            ['Area of the end', 'Volume ÷ length'],
+            ['Height', '2 × area ÷ base'],
+            ['Base', '2 × area ÷ height'],
+            ['Check', 'Put your answer back: ½ × *b* × *h* × *l*'],
+          ],
+          work: [
+            {
+              q: 'The volume is 150 cm³. Find the length.',
+              pic: ['prism', { b: 6, h: 5, a: 2, l: 10, t: { l: '?' } }],
+              parts: ['Triangle: ', 15, ' cm²\nLength: ', 10, ' cm'],
+              why: [
+                [[30, 5], 'A triangle needs the half.'],
+                [[15, 2250], 'Working backwards: divide.'],
+              ],
+              no: '½ × 6 × 5, then 150 ÷ your answer.',
+              hint: '½ × 6 × 5 = 15.',
+              ok: '150 ÷ 15 = 10.',
+            },
+            {
+              q: 'The volume is 300 mm³ and the length is 12 mm. Find the area of the end triangle.',
+              pic: ['prism', { b: 10, h: 5, a: 3, l: 12, t: { b: '', h: '', l: '12 mm' } }],
+              parts: [25, ' mm²'],
+              why: [
+                [[3600], 'Working backwards: divide.'],
+                [[50], 'No half here: volume = area × length.'],
+                [[12.5], 'No half here: volume = area × length.'],
+              ],
+              hint: '? × 12 = 300.',
+              ok: '300 ÷ 12 = 25.',
+            },
+            {
+              q: 'The volume is 189 cm³. Find the height of the triangle.',
+              pic: ['prism', { b: 7, h: 6, a: 3, l: 9, t: { h: '?' } }],
+              parts: ['Triangle: ', 21, ' cm²\nHeight: ', 6, ' cm'],
+              why: [
+                [[21, 3], 'You forgot the half: ½ × 7 × *h* = 21.'],
+                [[27, 7.7], 'Divide by the length first: 189 ÷ 9.'],
+              ],
+              no: '189 ÷ 9 first. Then ½ × 7 × *h* is that number.',
+              hint: '189 ÷ 9 = 21. Then 7 × *h* = 42.',
+              ok: '2 × 21 ÷ 7 = 6.',
+            },
+          ],
+          practice: [
+            {
+              q: 'The volume is 216 cm³. Find the base.',
+              pic: ['prism', { b: 6, h: 8, a: 2, l: 9, t: { b: '?' } }],
+              parts: [6, ' cm'],
+              why: [
+                [[3], 'You forgot the half: ½ × *b* × 8 = 24.'],
+                [[24], 'That is the area of the triangle.'],
+                [[27], 'Divide by the length first: 216 ÷ 9.'],
+              ],
+              hint: '216 ÷ 9 = 24. Then *b* × 8 = 48.',
+              ok: '48 ÷ 8 = 6.',
+            },
+            {
+              q: 'One of these fits a volume of 96 cm³. Which one?',
+              options: [
+                'End 16 cm², length 6 cm',
+                'End 12 cm², length 9 cm',
+                'End 18 cm², length 5 cm',
+              ],
+              a: 0,
+              why: ['', '12 × 9 = 108.', '18 × 5 = 90.'],
+              hint: 'Multiply the end by the length.',
+              ok: '16 × 6 = 96.',
+            },
+            {
+              q: 'The volume is 60 cm³ and the end is 15 cm². Find the length in mm.',
+              parts: [40, ' mm'],
+              why: [
+                [[4], 'That is in cm. The question asks for mm.'],
+                [[900], 'Working backwards: divide.'],
+              ],
+              hint: '60 ÷ 15 = 4 cm.',
+              ok: '4 cm = 40 mm.',
+            },
+            {
+              q: 'The volume is 224 cm³ and the length is 8 cm. Which triangle can be the end?',
+              options: [
+                'Base 7 cm, height 8 cm',
+                'Base 7 cm, height 4 cm',
+                'Base 4 cm, height 7 cm',
+              ],
+              a: 0,
+              why: ['', '½ × 7 × 4 = 14, but you need 28.', '½ × 4 × 7 = 14, but you need 28.'],
+              hint: 'The end must be 224 ÷ 8 = 28 cm².',
+              ok: '½ × 7 × 8 = 28.',
+            },
+            {
+              q: 'Another prism has the same volume, 224 cm³, and the same length, 8 cm. Its base is 14 cm. Find its height.',
+              parts: [4, ' cm'],
+              why: [
+                [[2], 'You forgot the half: ½ × 14 × *h* = 28.'],
+                [[28], 'That is the area of the end.'],
+                [[8], 'Then the end would be 56 cm².'],
+              ],
+              hint: 'The end is 28 cm², so 14 × *h* = 56.',
+              ok: 'Twice the base, half the height: the same area.',
+            },
+            {
+              q: 'A trough holds 24 litres. The end triangle is 400 cm². How long is it?',
+              parts: [60, ' cm'],
+              why: [
+                [[0.06], 'Change litres to cm³: 24 000 cm³.'],
+                [[600], '24 000 ÷ 400: check the zeros.'],
+                [[6], '24 000 ÷ 400: check the zeros.'],
+              ],
+              hint: '24 litres = 24 000 cm³.',
+              ok: '24 000 ÷ 400 = 60.',
+            },
+            {
+              q: 'A prism has the volume 180 cm³, base 9 cm and height 4 cm. A student writes 180 ÷ 36 = 5 cm for the length. What went wrong?',
+              options: ['The half was forgotten', 'They must multiply', 'Nothing, it is correct'],
+              a: 0,
+              why: ['', 'Dividing is right.', 'Check: ½ × 9 × 4 × 5 = 90, not 180.'],
+              hint: 'Put 5 back: ½ × 9 × 4 × 5 = ?',
+              ok: 'The end is 18 cm², so the length is 180 ÷ 18 = 10 cm.',
+            },
+            {
+              q: 'The volume is 756 mm³, the height is 9 mm and the length is 2.4 cm. Find the base in mm.',
+              pic: ['prism', { b: 7, h: 9, a: 2, l: 24, t: { b: '?', h: '9 mm', l: '2.4 cm' } }],
+              parts: [7, ' mm'],
+              why: [
+                [[70], '2.4 cm is 24 mm.'],
+                [[3.5], 'You forgot the half.'],
+                [[31.5], 'That is the area of the triangle.'],
+              ],
+              hint: '756 ÷ 24 = 31.5. Then *b* × 9 = 63.',
+              ok: '63 ÷ 9 = 7.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Shapes.pictures,
+            steps: [
+              Shapes.varyStep(
+                {
+                  id: 'find',
+                  tab: 'Find',
+                  how: [
+                    'What to look for',
+                    'Change the length until the volume fits.',
+                    'Then look: how could you find it at once?',
+                    'Volume ÷ what you know.',
+                  ],
                 },
+                DATA.vary,
               ),
-            );
-          return put(
-            ask(
-              ['Height:', 'cm', 'The height of the triangle', X.h],
-              function (n) {
-                return n === X.wrong
-                  ? 'That is the first answer. 1/2 × 12 is 6, so 6 × h = 30.'
-                  : 'Half of 12 is 6. So 6 × h = 30.';
+              {
+                id: 'work',
+                tab: 'Divide',
+                how: [
+                  'Undo the multiplying',
+                  'Volume = triangle × length.',
+                  'So divide the volume by the one you know.',
+                  'For a base or height, double the triangle first.',
+                ],
+                rounds: DATA.work,
               },
-              '6 × 5 = 30, and 30 × 7 = 210',
-              function () {
-                st.finished = true;
-                markDone();
-                say('hana', 'happy', 'Put back in: 210 cm³, exactly the bucket. Now I am sure.');
-                drawFix();
-                return nextStep('practice');
-              },
-            ),
-          );
-        }
-
-        /* ================= The four challenges ================= */
-        function wall(o) {
-          return (
-            solid(tri(50, 220, 140, 96, 0.5), [120, -50], o.fill || SAND, SHADE) +
-            text(120, 40, 'volume ' + o.v, { size: 20, fill: '#8a6a24' }) +
-            (o.h ? up(120, 220, 96, o.h, { dx: 6, anchor: 'start', size: 15 }) : '') +
-            text(120, 246, o.b || '', { size: 19 }) +
-            text(262, 226, o.l, { anchor: 'start', size: 19 }) +
-            (o.a ? text(120, 196, o.a, { size: 18, fill: RED }) : '')
-          );
-        }
-        var CHALLENGE = [
-          {
-            goal: 'Work out the area of the cross-section.',
-            hello: [
-              'yassir',
-              'think',
-              'We know the volume and the length. The triangle is a mystery.',
             ],
-            draw: function (st) {
-              return wall({ v: '135 cm³', l: '9 cm', a: st.finished ? '15 cm²' : '? cm²' });
-            },
-            pad: ['Area:', 'cm²', 'The area of the cross-section', P.area.area],
-            wrong: function (n) {
-              return n === 1215
-                ? 'That is 135 × 9. Work backwards: divide.'
-                : 'Area is volume ÷ length.';
-            },
-            right: '135 ÷ 9 = 15',
-            hint: '9 × 10 = 90, and 45 more.',
-            bye: ['yassir', 'Mystery solved: 15 cm². Next one?'],
-          },
-          {
-            goal: 'How long is this wall?',
-            hello: ['mohamed', 'think', 'Now the triangle is known. First its area, then divide.'],
-            draw: function (st) {
-              return wall({ v: '60 cm³', b: '5 cm', h: '6 cm', l: st.finished ? '4 cm' : '? cm' });
-            },
-            pad: ['Length:', 'cm', 'The length of the wall', P.length.l],
-            wrong: function (n) {
-              return n === 2
-                ? 'You divided by 30. The triangle is half of that.'
-                : 'Area: 1/2 × 5 × 6. Then 60 ÷ area.';
-            },
-            right: '1/2 × 5 × 6 = 15, 60 ÷ 15 = 4',
-            hint: 'The area is 15 cm².',
-            bye: ['mohamed', '4 cm. A short wall, but a strong one! Next one?'],
-          },
-          {
-            goal: 'Find the base of the triangle.',
-            hello: [
-              'hana',
-              'think',
-              'A big ramp of sand. The volume is 54 m³, and the base is missing.',
-            ],
-            draw: function (st) {
-              return wall({ v: '54 m³', b: st.finished ? '6 m' : '? m', h: '3 m', l: '6 m' });
-            },
-            pad: ['Base:', 'm', 'The base of the triangle', P.base.b],
-            wrong: function (n) {
-              return n === 3
-                ? 'Check it: 1/2 × 3 × 3 is 4.5, not 9. Keep the half.'
-                : n === 9
-                  ? '9 m² is the area. Now find the base.'
-                  : 'First 54 ÷ 6. That is the area.';
-            },
-            right: '54 ÷ 6 = 9, 1/2 × 6 × 3 = 9',
-            hint: '1/2 × b × 3 = 9. So b × 3 = 18.',
-            bye: ['hana', '6 metres, and the check works too. Next one?'],
-          },
-          {
-            goal: 'The volume is 80 cm³ and the length is 10 cm. Tap the triangle that fits.',
-            hello: ['yassir', 'think', 'Two moulds, one wall. Which mould did the team use?'],
-            draw: function (st) {
-              var one = function (id, cx, r, name) {
-                return (
-                  '<g' +
-                  Kit.piece('pick', id, name) +
-                  '><rect x="' +
-                  (cx - 84) +
-                  '" y="40" width="168" height="230" fill="transparent"/>' +
-                  solid(
-                    tri(cx - 60, 200, 120, r[1] * 30, 0.5),
-                    [0, 0],
-                    st.finished && id === 'yes' ? '#bfe5cf' : SAND,
-                    SAND,
-                  ) +
-                  up(cx, 200, r[1] * 30, r[1] + ' cm', { dx: 6, anchor: 'start', size: 15 }) +
-                  text(cx, 228, r[0] + ' cm', { size: 19 }) +
-                  '</g>'
-                );
-              };
-              return (
-                one('no', 92, P.fits.no, 'The low triangle') +
-                one('yes', 268, P.fits.yes, 'The high triangle') +
-                (st.finished ? text(268, 262, '8 cm²', { size: 19, fill: GREEN }) : '')
-              );
-            },
-            tapAns: 'yes',
-            wrong: function () {
-              return '1/2 × 4 × 2 is 4 cm². But 80 ÷ 10 is 8.';
-            },
-            right: 'Yes: 80 ÷ 10 = 8, and 1/2 × 4 × 4 = 8.',
-            hint: 'Find the area first: 80 ÷ 10.',
-            bye: ['yassir', 'You are ready. Look, a wave is coming!'],
-          },
-        ];
-
-        /* ================= Your turn: three wrong answers and the wave reaches the wall ================= */
-        function any(list) {
-          return list[Math.floor(Math.random() * list.length)];
-        }
-        function job() {
-          var q = { b: any(G.b), h: any(G.h), l: any(G.l), ask: any(['l', 'a', 'h', 'b']) };
-          q.a = area(q.b, q.h);
-          q.v = q.a * q.l;
-          return q;
-        }
-        function drawWave() {
-          var st = S.cur;
-          var q = st.q;
-          var h = '';
-          if (st.over)
-            h += text(
-              180,
-              70,
-              st.hits < G.waves ? 'The wall is still standing!' : 'Splash! The wall is gone.',
-              { size: 23, fill: st.hits < G.waves ? GREEN : SKY },
-            );
-          else {
-            var rows = [['volume', q.v + ' cm³']];
-            if (q.ask === 'l') rows.push(['area', q.a + ' cm²'], ['length', '?']);
-            else if (q.ask === 'a') rows.push(['length', q.l + ' cm'], ['area', '?']);
-            else if (q.ask === 'h')
-              rows.push(['length', q.l + ' cm'], ['base', q.b + ' cm'], ['height', '?']);
-            else rows.push(['length', q.l + ' cm'], ['height', q.h + ' cm'], ['base', '?']);
-            rows.forEach(function (r, i) {
-              h +=
-                text(170, 40 + i * 32, r[0], { anchor: 'end', size: 20, fill: '#51607a' }) +
-                text(190, 40 + i * 32, r[1], {
-                  anchor: 'start',
-                  size: 22,
-                  fill: r[1] === '?' ? RED : INK,
-                });
-            });
-          }
-          h += '<rect x="0" y="272" width="360" height="28" fill="#f3e6c4"/>';
-          var n = st.over && st.hits < G.waves ? G.rounds : st.round;
-          if (st.hits < G.waves)
-            for (var i = Math.max(n, 1); i > 0; i -= 1)
-              h += solid(
-                tri(28 + (i - 1) * 14, 276 - (i - 1) * 5, 66, 46, 0.5),
-                [14, -5],
-                i === 1 ? SAND : '#f9ecc6',
-                SHADE,
-              );
-          var wx = 300 - st.hits * 84;
-          h +=
-            '<path d="M360 300 V214 Q' +
-            (wx + 40) +
-            ' 196 ' +
-            wx +
-            ' 222 Q' +
-            (wx + 30) +
-            ' 226 ' +
-            (wx + 14) +
-            ' 262 Q' +
-            wx +
-            ' 290 ' +
-            (wx - 24) +
-            ' 300 Z" fill="#8ec5ee" stroke="#1c6fb7" stroke-width="2"/><circle cx="' +
-            (wx + 34) +
-            '" cy="236" r="3" fill="#0f2542"/><circle cx="' +
-            (wx + 52) +
-            '" cy="236" r="3" fill="#0f2542"/><path d="M' +
-            (wx + 36) +
-            ' 246 q7 7 14 0" fill="none" stroke="#0f2542" stroke-width="2"/>';
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.over
-              ? { cls: 'rel-ok', t: st.right + ' of ' + st.round + ' answers right' }
-              : 'Wall ' + (st.round + 1) + ' of ' + G.rounds,
-          );
-          $('hintline').textContent = st.over ? '' : 'A wrong answer, and the wave comes closer.';
-        }
-        function waveAct() {
-          var st = S.cur;
-          if (st.over) return put(button('Play again', 'primary wide', again));
-          var q = st.q;
-          var ans = q[q.ask];
-          var line =
-            q.ask === 'l'
-              ? q.v + ' ÷ ' + q.a + ' = ' + q.l
-              : q.v +
-                ' ÷ ' +
-                q.l +
-                ' = ' +
-                q.a +
-                (q.ask === 'a' ? '' : ', 1/2 × ' + q.b + ' × ' + q.h + ' = ' + q.a);
-          return put(
-            Story.pad({
-              before: { l: 'Length:', a: 'Area:', h: 'Height:', b: 'Base:' }[q.ask],
-              after: q.ask === 'a' ? 'cm²' : 'cm',
-              label: 'The missing number',
-              go: 'Check',
-              enter: function (n) {
-                st.round += 1;
-                if (n === ans) st.right += 1;
-                else st.hits += 1;
-                feedback(
-                  (n === ans ? 'Yes: ' : 'No: ') +
-                    line +
-                    (n === ans ? '.' : '. The wave comes closer!'),
-                  n === ans ? 'good' : 'bad',
-                );
-                st.over = st.round === G.rounds || st.hits === G.waves;
-                if (st.over)
-                  say(
-                    'mohamed',
-                    st.hits < G.waves ? 'happy' : 'wow',
-                    !st.hits
-                      ? 'Six out of six! The wave went home.'
-                      : st.hits < G.waves
-                        ? 'My feet are wet, but the wall is fine!'
-                        : 'Splash! Good thing there is a lot of sand. Again?',
-                  );
-                else st.q = job();
-                drawWave();
-                return waveAct();
-              },
-            }),
-          );
-        }
-
-        var STEP = {
-          fill: {
-            goal: 'The bucket holds 72 cm³. How long will the wall be?',
-            hello: [
-              'yassir',
-              'happy',
-              'All of this sand goes into one wall. Each slice is 1 cm thick. Start building!',
-            ],
-            draw: drawFill,
-            act: fillAct,
-            hint: 'The triangle is 1/2 × 6 × 4 = 12 cm².',
-            fresh: function () {
-              return { n: 1, finished: false };
-            },
-          },
-          lift: {
-            goal: 'Find the area, then find two triangles that fit.',
-            hello: ['mohamed', 'think', 'This wall is 8 cm long and uses 120 cm³. How high is it?'],
-            draw: drawLift,
-            act: liftAct,
-            hint: function (st) {
-              return !st.known
-                ? 'Area is volume ÷ length.'
-                : st.second
-                  ? '1/2 × 10 is 5. And 5 × ? = 15.'
-                  : '1/2 × 6 is 3. And 3 × ? = 15.';
-            },
-            fresh: function () {
-              return { known: false, second: false, h: 2, reached: false, finished: false };
-            },
-          },
-          fix: {
-            goal: 'Find the slip, then the right height.',
-            hello: [
-              'hana',
-              'think',
-              'I got a height of 2.5 cm. I put it back in to check, and the sand does not fit!',
-            ],
-            draw: drawFix,
-            act: fixAct,
-            hint: function (st) {
-              return st.q ? '6 × h = 30.' : '210 ÷ 7 = 30 cm². Then I did 30 ÷ 12.';
-            },
-            fresh: function () {
-              return { q: 0, finished: false };
-            },
-          },
-          free: {
-            goal: 'Six walls. Find each missing number before the wave comes.',
-            hello: ['mohamed', 'wow', 'The wave is coming! Volume first, then work backwards.'],
-            draw: drawWave,
-            act: waveAct,
-            hint: 'Volume ÷ length is the area. Volume ÷ area is the length. For a height or a base, keep the half.',
-            fresh: function () {
-              return { q: job(), round: 0, right: 0, hits: 0, over: false };
-            },
-          },
-        };
-
-        /* ================= Practice ================= */
-        function drawPractice() {
-          paint(CHALLENGE[S.pi].draw(S.cur));
-          $('eq').textContent = '';
-          $('hintline').textContent = '';
-          Kit.work(S.cur.lines, '');
-        }
-        function finishPractice() {
-          var c = CHALLENGE[S.pi];
-          var last = S.pi === CHALLENGE.length - 1;
-          S.cur.finished = true;
-          markDone();
-          say(c.bye[0], 'happy', c.bye[1]);
-          $('act').textContent = '';
-          $('act').appendChild(
-            button(last ? 'Beat the wave' : 'Next challenge', 'primary wide', function () {
-              if (last) return open('free');
-              S.pi += 1;
-              return load();
-            }),
-          );
-          drawPractice();
-        }
-        /** One tap on a drawn choice of the open challenge; what it is worth is the challenge's own rule. */
-        function tapPractice(id) {
-          var c = CHALLENGE[S.pi];
-          if (S.tab !== 'practice' || S.cur.finished || !c.tapAns) return undefined;
-          if (id !== c.tapAns) return feedback(c.wrong(id), 'bad');
-          feedback(c.right, 'good');
-          return finishPractice();
-        }
-        function practiceAct() {
-          var c = CHALLENGE[S.pi];
-          $('act').textContent = '';
-          if (S.cur.finished) return finishPractice();
-          if (c.pad) $('act').appendChild(ask(c.pad, c.wrong, c.right, finishPractice));
-          else if (c.chips)
-            $('act').appendChild(
-              chips(c.goal, c.chips, function (v) {
-                if (v !== c.ans) return feedback(c.wrong(v), 'bad');
-                feedback(c.right, 'good');
-                return finishPractice();
-              }),
-            );
-          return undefined;
-        }
-        /* ================= Steps ================= */
-        function drawPick() {
-          var box = $('pick');
-          box.textContent = '';
-          CHALLENGE.forEach(function (c, i) {
-            var b = button(
-              String(i + 1),
-              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
-              function () {
-                S.pi = i;
-                load();
-              },
-              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
-            );
-            b.setAttribute('aria-pressed', String(i === S.pi));
-            box.appendChild(b);
-          });
-          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
-        }
-        function load() {
-          Story.stop();
-          var step = STEP[S.tab];
-          if (!S.kept[key()]) S.kept[key()] = step ? step.fresh() : { lines: [], finished: false };
-          S.cur = S.kept[key()];
-          $('act').textContent = '';
-          feedback('', '');
-          Kit.work([], '');
-          var c = step || CHALLENGE[S.pi];
-          say(c.hello[0], c.hello[1], c.hello[2]);
-          $('goal').textContent = c.goal;
-          showReward();
-          drawPick();
-          (step ? step.draw : drawPractice)();
-          (step ? step.act : practiceAct)();
-        }
-        function again() {
-          S.kept[key()] = null;
-          load();
-        }
-        $('hint').addEventListener('click', function () {
-          var c = STEP[S.tab] || CHALLENGE[S.pi];
-          say('hana', 'think', typeof c.hint === 'function' ? c.hint(S.cur) : c.hint);
-        });
-        $('again').addEventListener('click', again);
-
-        /* ---- Hands ---- */
-        Kit.pieces(svg, 'spot', { tap: addSlice, drop: function () {} });
-        Kit.pieces(svg, 'top', {
-          tap: function () {
-            liftTo(S.cur.h === L.most ? 1 : S.cur.h + 1, true);
-          },
-          move: function (p) {
-            liftTo((246 - p.y) / 19, false);
-          },
-          drop: function (p) {
-            liftTo((246 - p.y) / 19, true);
-          },
-          cancel: function () {
-            drawLift();
-          },
-        });
-
-        Kit.pieces(svg, 'pick', { tap: tapPractice, drop: function () {} });
-
-        var open = Kit.tabs(function (tab) {
-          S.tab = tab;
-          load();
-        });
-        Story.askReset($('reset'), function () {
-          S.done = {};
-          S.kept = {};
-          S.pi = 0;
-          open(STEPS[0]);
-        });
-        open(STEPS[0]);
+          }),
+        );
       })();
     </script>
   </body>

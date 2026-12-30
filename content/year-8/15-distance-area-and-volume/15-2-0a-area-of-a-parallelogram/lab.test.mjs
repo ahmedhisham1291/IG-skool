@@ -72,8 +72,12 @@ test('step 4: every missing base is a whole number the handle reaches, and not t
   }
 });
 
-test('practice: the six answers', () => {
-  assert.equal(data.practice.length, 6);
+test('practice: the eight answers', () => {
+  assert.equal(data.practice.length, 8);
+  assert.equal(q.part.raw / 100, q.part.h);
+  assert.equal(Math.round(measured(q.part.b, q.part.h, q.part.k) * 1000) / 1000, 0.1);
+  assert.equal((q.land.raw / 5) * 8, q.land.h);
+  assert.equal(measured(q.land.b, q.land.h, q.land.k), 2400);
   assert.equal(measured(q.grid.b, q.grid.h, q.grid.k), 18);
   assert.equal(measured(q.slope.b, q.slope.h, q.slope.k), 36);
   assert.equal(Math.hypot(q.slope.h, q.slope.k), q.slope.s);

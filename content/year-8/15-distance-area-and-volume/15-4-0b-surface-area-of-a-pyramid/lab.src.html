@@ -9,1143 +9,243 @@
     />
     <title>Surface area of a pyramid lab</title>
     <!-- lab-kit: css -->
-    <style>
-      .scene .lifted {
-        opacity: 1;
-      }
-    </style>
   </head>
   <body>
     <header>
       <div class="bar">
         <div class="brand">Surface area of a pyramid<small>Learner 8, Chapter 15</small></div>
-        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+        <button type="button" class="btn" id="reset">Reset</button>
       </div>
     </header>
-    <main>
-      <h1>The gold pyramid</h1>
-      <p class="intro">
-        Measure on the face, open the pyramid out flat, and cover it with gold. Quietly, please: the
-        mummy is sleeping.
-      </p>
-
-      <div class="tabs" role="tablist" aria-label="Lab steps">
-        <button class="tab" role="tab" data-tab="height" aria-selected="true">
-          <span class="n">Step 1</span>Height</button
-        ><button class="tab" role="tab" data-tab="sum" aria-selected="false">
-          <span class="n">Step 2</span>Add</button
-        ><button class="tab" role="tab" data-tab="three" aria-selected="false">
-          <span class="n">Step 3</span>Three</button
-        ><button class="tab" role="tab" data-tab="practice" aria-selected="false">
-          <span class="n">Try it</span>Practice</button
-        ><button class="tab" role="tab" data-tab="free" aria-selected="false">
-          <span class="n">Your turn</span>Mummy
-        </button>
-      </div>
-
-      <div class="layout">
-        <section class="card stage" aria-label="Drawing">
-          <div class="say" id="say" aria-live="polite"></div>
-          <p class="eqline" id="eq" aria-live="polite"></p>
-          <svg
-            class="scene"
-            id="scene"
-            viewBox="0 0 360 300"
-            role="group"
-            aria-label="The pyramid"
-          ></svg>
-          <p class="hintline" id="hintline"></p>
-          <p class="feedback" id="feedback" aria-live="polite"></p>
-          <div class="act" id="act"></div>
-          <div class="actions">
-            <button type="button" class="btn" id="hint">Hint</button>
-            <button type="button" class="btn" id="again">Start this one again</button>
-          </div>
-        </section>
-
-        <section class="card" aria-label="Controls">
-          <div data-panel="height"><h2>On the face or inside?</h2></div>
-          <div data-panel="sum" hidden><h2>One square, four triangles</h2></div>
-          <div data-panel="three" hidden><h2>A triangle for a base</h2></div>
-          <div data-panel="practice" hidden>
-            <h2>Practice <span class="count" id="count"></span></h2>
-            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
-          </div>
-          <div data-panel="free" hidden><h2>Do not wake the mummy</h2></div>
-          <div class="quest">
-            <svg id="reward" role="img"></svg>
-            <div>
-              <p class="goal" id="goal"></p>
-              <p class="count" id="found"></p>
-            </div>
-          </div>
-          <div class="work" id="work" aria-label="Working"></div>
-        </section>
-      </div>
-
-      <section class="card ref" aria-label="Words and rules">
-        <h2>Words and rules</h2>
-        <ul>
-          <li><b>Square-based</b><span class="f">1 square and 4 triangles: 5 faces</span></li>
-          <li><b>Triangular-based</b><span class="f">4 triangles: 4 faces</span></li>
-          <li><b>A triangle</b><span class="f">1/2 × base × the height on the face</span></li>
-          <li><b>Not this one</b><span class="f">The height straight up inside</span></li>
-          <li><b>Add</b><span class="f">The base and all the sides</span></li>
-          <li>
-            <b>Backwards</b
-            ><span class="f">Take away the base, share by 4, then find the height</span>
-          </li>
-        </ul>
-      </section>
-    </main>
-
+    <main id="lab"></main>
     <!-- lab-kit: js -->
-    <!-- lab-kit: story mahmoud aya noha -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with shapes -->
     <script>
       (function () {
         'use strict';
-        var $ = Kit.$;
-        var say = Story.say;
-        var feedback = Kit.feedback;
-        var button = Kit.button;
-        var INK = '#0f2542';
         var DATA = Kit.data({
-          big: { b: 18, up: 12, f: 15, A: 324, B: 135, total: 864, wrong: 756 },
-          three: { b: 4, h: 3.5, f: 6, face: 7, same: 28, side: 12, total: 43 },
-          practice: {
-            base: { b: 7, f: 8, four: 112, total: 161 },
-            back: { b: 4, total: 56, rest: 40, one: 10, f: 5 },
-            letter: { k: 7, x: 2, total: 28 },
-            more: { b: 6, f: 7, pyramid: 120, edge: 5, cube: 150 },
-          },
-          mummy: { b: [2, 4, 6, 8, 10], least: 6, most: 12, rounds: 6, wakes: 3 },
+          title: 'Base and triangles',
+          intro: 'A pyramid has a base, and triangles that meet at the top.',
+          parts: [
+            {
+              q: 'Tap every face. The base is 6 cm and each triangle is 5 cm high.',
+              net: {
+                kind: 'pyramid',
+                b: 6,
+                h: 5,
+                lines: [[6, 0, 6, -5]],
+                marks: [
+                  [3, 0, '6', 0, -9],
+                  [6, -2.5, '5', 11, 0],
+                ],
+              },
+              parts: [
+                ['A', 'A', '6 × 6 = 36', 36],
+                ['B', 'B', '½ × 6 × 5 = 15', 15],
+                ['C', 'C', '½ × 6 × 5 = 15', 15],
+                ['D', 'D', '½ × 6 × 5 = 15', 15],
+                ['E', 'E', '½ × 6 × 5 = 15', 15],
+              ],
+              ok: '36 + 4 × 15 = 96 cm². The four triangles are the same.',
+            },
+            {
+              q: 'Now the base is a triangle too. All four faces are the same. Tap them.',
+              net: {
+                kind: 'pyramid',
+                three: true,
+                b: 8,
+                h: 7,
+                lines: [[8, 0, 8, -7]],
+                marks: [
+                  [4, 0, '8', 0, 10],
+                  [8, -3.5, '7', 11, 0],
+                ],
+              },
+              parts: [
+                ['A', 'A', '½ × 8 × 7 = 28', 28],
+                ['B', 'B', '½ × 8 × 7 = 28', 28],
+                ['C', 'C', '½ × 8 × 7 = 28', 28],
+                ['D', 'D', '½ × 8 × 7 = 28', 28],
+              ],
+              ok: '4 × 28 = 112 cm². A triangular-based pyramid has only four faces.',
+            },
+          ],
+          end: 'You can find the surface area of a pyramid.',
+          how: [
+            'For every question',
+            'Base first: a square or a triangle.',
+            'One triangle: ½ × side × height of the face.',
+            'Multiply by the number of triangles, and add the base.',
+          ],
+          words: [
+            ['Square-based pyramid', '5 faces: 1 square and 4 triangles'],
+            ['Triangular-based pyramid', '4 faces: all triangles'],
+            ['Height of a face', 'Along the sloping face, from the side to the top'],
+            ['Height of the pyramid', 'Straight up inside. Not for the faces'],
+            ['Surface area', 'Base + all the triangles'],
+          ],
+          work: [
+            {
+              q: 'Base, then the four triangles together.',
+              pic: ['pyramid', { b: 10, h: 12 }],
+              parts: ['Base: ', 100, ' cm²\nTriangles: ', 240, ' cm²'],
+              why: [
+                [[100, 60], 'That is one triangle. There are four.'],
+                [[100, 480], 'A triangle needs the half.'],
+                [[40, 240], 'The base is a square: 10 × 10.'],
+              ],
+              no: '10 × 10, then 4 × ½ × 10 × 12.',
+              hint: 'One triangle: ½ × 10 × 12 = 60.',
+              ok: '100 + 240 = 340 cm² in total.',
+            },
+            {
+              q: 'Two heights are drawn. Which one do you need for the triangles?',
+              pic: ['pyramid', { b: 8, h: 5, v: 3 }],
+              options: ['5 cm, along the face', '3 cm, straight up inside', 'Both'],
+              a: 0,
+              why: [
+                '',
+                'That is the height of the pyramid. It does not lie on a face.',
+                'A triangle has only one height for its base.',
+              ],
+              hint: 'Which line lies on the blue triangle?',
+              ok: '64 + 4 × ½ × 8 × 5 = 144 cm².',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find the surface area.',
+              pic: ['pyramid', { b: 4, h: 6 }],
+              parts: [64, ' cm²'],
+              why: [
+                [[48], 'You forgot the base.'],
+                [[112], 'A triangle needs the half.'],
+                [[28], 'There are four triangles.'],
+              ],
+              hint: '16 + 4 × 12.',
+              ok: '16 + 48 = 64.',
+            },
+            {
+              q: 'All four faces are the same. Find the surface area.',
+              pic: ['pyramid', { three: true, b: 14, h: 12, unit: 'm' }],
+              parts: [336, ' m²'],
+              why: [
+                [[84], 'That is one face. There are four.'],
+                [[672], 'A triangle needs the half.'],
+                [[252], 'The face below counts too: four faces.'],
+                [[532], 'The base is a triangle, not a square.'],
+              ],
+              hint: 'One face: ½ × 14 × 12 = 84.',
+              ok: '4 × 84 = 336.',
+            },
+            {
+              q: 'A square-based pyramid has a base of 6 cm and a surface area of 132 cm². Find the height of a triangle face.',
+              parts: [8, ' cm'],
+              why: [
+                [[4], 'You forgot the half: ½ × 6 × *h* = 24.'],
+                [[24], 'That is the area of one triangle.'],
+                [[11], 'Take away the base first: 132 − 36.'],
+              ],
+              hint: '132 − 36 = 96, and 96 ÷ 4 = 24.',
+              ok: '½ × 6 × 8 = 24.',
+            },
+            {
+              q: 'A pyramid with four equal faces has the same surface area as a cube with edges of 6 cm. Its base side is 12 cm. Find the height of a face.',
+              pic: ['pyramid', { three: true, b: 12, h: 9, t: { h: '?' } }],
+              parts: [9, ' cm'],
+              why: [
+                [[4.5], 'You forgot the half: ½ × 12 × *h* = 54.'],
+                [[54], 'That is the area of one face.'],
+                [[36], 'The cube: 6 × 36 = 216.'],
+              ],
+              hint: 'Cube: 6 × 36 = 216. One face: 216 ÷ 4 = 54.',
+              ok: '½ × 12 × 9 = 54.',
+            },
+            {
+              q: 'A paper tent is a square-based pyramid without the bottom. Base 9 cm, faces 10 cm high. How much paper?',
+              pic: ['pyramid', { b: 9, h: 10 }],
+              parts: [180, ' cm²'],
+              why: [
+                [[261], 'That is with the bottom, 81 cm².'],
+                [[360], 'A triangle needs the half.'],
+                [[45], 'That is one triangle.'],
+              ],
+              hint: 'Only four triangles.',
+              ok: '4 × 45 = 180.',
+            },
+            {
+              q: 'Look at the units. Find the surface area in cm².',
+              pic: ['pyramid', { b: 5, h: 8, t: { b: '50 mm', h: '8 cm' } }],
+              parts: [105, ' cm²'],
+              why: [
+                [[3300], '50 mm is 5 cm.'],
+                [[80], 'You forgot the base.'],
+                [[185], 'A triangle needs the half.'],
+                [[45], 'There are four triangles.'],
+              ],
+              hint: '50 mm = 5 cm.',
+              ok: '25 + 4 × 20 = 105.',
+            },
+            {
+              q: 'Which net folds into a square-based pyramid?',
+              options: [
+                '1 square and 4 triangles, one on each side',
+                '2 squares and 4 triangles',
+                '1 square and 3 triangles',
+              ],
+              a: 0,
+              why: [
+                '',
+                'A pyramid has only one base.',
+                'The square has 4 sides, so it needs 4 triangles.',
+              ],
+              hint: 'How many sides does a square have?',
+              ok: 'One triangle for each side of the square.',
+            },
+            {
+              q: 'A pyramid with four equal faces, base 14 m and face height 12 m, has 336 m². A cuboid is 9 m by 6 m by 4 m. Is the surface of the pyramid bigger?',
+              parts: ['Cuboid: ', 228, ' m²'],
+              why: [
+                [[216], 'That is the volume.'],
+                [[114], 'There are two of each face.'],
+              ],
+              hint: '2 × (9 × 6 + 9 × 4 + 6 × 4).',
+              ok: '2 × (54 + 36 + 24) = 228, so the pyramid has the bigger surface.',
+            },
+          ],
         });
-
-        /* ---- The maths: worked out, never typed twice ---- */
-        /** The surface area of a square-based pyramid: side b, the height f of a face. */
-        function gold(b, f) {
-          return b * b + 2 * b * f;
-        }
-        var B = DATA.big;
-        var T = DATA.three;
-        var P = DATA.practice;
-        var G = DATA.mummy;
-        var ok = [
-          (B.b / 2) * (B.b / 2) + B.up * B.up === B.f * B.f,
-          B.b * B.b === B.A &&
-            (B.b * B.f) / 2 === B.B &&
-            gold(B.b, B.f) === B.total &&
-            gold(B.b, B.up) === B.wrong,
-          (T.b * T.h) / 2 === T.face &&
-            4 * T.face === T.same &&
-            (T.b * T.f) / 2 === T.side &&
-            T.face + 3 * T.side === T.total,
-          2 * P.base.b * P.base.f === P.base.four && gold(P.base.b, P.base.f) === P.base.total,
-          gold(P.back.b, P.back.f) === P.back.total &&
-            P.back.total - P.back.b * P.back.b === P.back.rest &&
-            P.back.rest / 4 === P.back.one &&
-            (P.back.b * P.back.f) / 2 === P.back.one,
-          gold(P.letter.x, 3 * P.letter.x) === P.letter.total &&
-            P.letter.k * P.letter.x * P.letter.x === P.letter.total,
-          gold(P.more.b, P.more.f) === P.more.pyramid &&
-            6 * P.more.edge * P.more.edge === P.more.cube,
-          G.b.every(function (b) {
-            return b % 2 === 0;
-          }),
-        ];
-        if (!Kit.check('Surface area of a pyramid lab', ok)) return;
-
-        /* ---- State: every step keeps its own ---- */
-        var STEPS = ['height', 'sum', 'three'];
-        var TOTAL = STEPS.length + 4;
-        var S = { tab: 'height', pi: 0, done: {}, kept: {}, cur: null };
-        var svg = $('scene');
-        var GOLD = '#f0cf72';
-        var SHADE = '#d9ae45';
-        var RED = '#b23434';
-        var GREEN = '#0e7a5b';
-        var SKY = '#1c6fb7';
-        /** A solid with the front face pts (clockwise) pushed back by e; hidden faces are left out. */
-        function solid(pts, e, fill, side) {
-          var face = function (list, col) {
-            return (
-              '<path d="M' +
-              list
-                .map(function (q) {
-                  return q.join(' ');
-                })
-                .join(' L') +
-              ' Z" fill="' +
-              col +
-              '" stroke="#0f2542" stroke-width="2" stroke-linejoin="round"/>'
-            );
-          };
-          var h = '';
-          pts.forEach(function (p, i) {
-            var q = pts[(i + 1) % pts.length];
-            if ((q[1] - p[1]) * e[0] - (q[0] - p[0]) * e[1] > 0)
-              h += face([p, q, [q[0] + e[0], q[1] + e[1]], [p[0] + e[0], p[1] + e[1]]], side);
-          });
-          return h + face(pts, fill);
-        }
-        /** The triangle with its base from x to x + w on y, its top at part a of the base, h high. */
-        function tri(x, y, w, h, a) {
-          return [
-            [x, y],
-            [x + a * w, y - h],
-            [x + w, y],
-          ];
-        }
-        /** The dashed perpendicular height with its right angle. */
-        function up(x, y, h, label, o) {
-          o = o || {};
-          return (
-            path('M' + x + ' ' + y + ' V' + (y - h), o.col || SKY, 2, ' stroke-dasharray="6 5"') +
-            path('M' + x + ' ' + (y - 10) + ' h10 v10', o.col || SKY, 1.5) +
-            text(x + (o.dx || -8), y - h * 0.3, label, {
-              anchor: o.anchor || 'end',
-              size: o.size || 18,
-              fill: o.col || SKY,
-            })
-          );
-        }
-        function flat(pts, fill, extra) {
-          return (
-            '<path d="M' +
-            pts
-              .map(function (q) {
-                return q.join(' ');
-              })
-              .join(' L') +
-            ' Z" fill="' +
-            fill +
-            '" stroke="#0f2542" stroke-width="2" stroke-linejoin="round"' +
-            (extra || '') +
-            '/>'
-          );
-        }
-        /** A square-based pyramid: w wide on the paper, t high, its front left corner at (x, y). */
-        function pyramid(x, y, w, t, front) {
-          var d = [w * 0.42, -w * 0.26];
-          var top = [x + w / 2 + d[0] / 2, y - t + d[1] / 2];
-          var a = [x, y];
-          var b = [x + w, y];
-          var c = [x + w + d[0], y + d[1]];
-          return {
-            top: top,
-            front: [x + w / 2, y],
-            mid: [x + w / 2 + d[0] / 2, y + d[1] / 2],
-            svg: flat([b, c, top], SHADE) + flat([a, b, top], front || GOLD),
-          };
-        }
-        /* The reward: the lab's own picture, filled one task at a time. */
-        var drawReward = Story.reward($('reward'), function (done) {
-          var h = '';
-          var rows = [
-            [0, 1],
-            [1, 1],
-            [2, 1],
-            [3, 1],
-            [0, 2],
-            [1, 2],
-            [0, 3],
-          ];
-          for (var i = 0; i < TOTAL; i += 1) {
-            var r = rows[i];
-            h +=
-              '<rect x="' +
-              (18 + r[0] * 16 + (r[1] - 1) * 12) +
-              '" y="' +
-              (72 - r[1] * 16) +
-              '" width="' +
-              (r[1] === 2 ? 20 : r[1] === 3 ? 16 : 16) +
-              '" height="16" fill="' +
-              (i < done ? '#f0cf72' : '#ffffff') +
-              '" stroke="#0f2542" stroke-width="1"/>';
-          }
-          return h;
-        });
-        function showReward() {
-          var n = Object.keys(S.done).length;
-          drawReward(n, TOTAL);
-          $('found').textContent =
-            n === TOTAL
-              ? 'All ' + TOTAL + ' done. The museum is open!'
-              : n + ' of ' + TOTAL + ' done';
-        }
-        function key() {
-          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
-        }
-        function markDone() {
-          var k = key();
-          if (S.tab === 'free' || S.done[k]) return;
-          S.done[k] = true;
-          Kit.progress(Object.keys(S.done).length, TOTAL);
-          showReward();
-          drawPick();
-        }
-
-        /* ---- Drawing: numbers and our own words only ---- */
-        function text(x, y, s, o) {
-          o = o || {};
-          return (
-            '<text x="' +
-            x +
-            '" y="' +
-            y +
-            '" text-anchor="' +
-            (o.anchor || 'middle') +
-            '" font-family="' +
-            (o.fam || 'Jost') +
-            '" font-size="' +
-            (o.size || 15) +
-            '" fill="' +
-            (o.fill || INK) +
-            '">' +
-            Kit.esc(s) +
-            '</text>'
-          );
-        }
-        function path(d, col, w, extra) {
-          return (
-            '<path d="' +
-            d +
-            '" fill="none" stroke="' +
-            col +
-            '" stroke-width="' +
-            w +
-            '" stroke-linecap="round" stroke-linejoin="round"' +
-            (extra || '') +
-            '/>'
-          );
-        }
-        function dot(x, y, r, col) {
-          return (
-            '<circle class="ring" cx="' +
-            x +
-            '" cy="' +
-            y +
-            '" r="' +
-            r +
-            '" fill="' +
-            col +
-            '" stroke="#0f2542" stroke-width="1.5"/>'
-          );
-        }
-        function paint(html) {
-          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
-        }
-        function nextStep(tab) {
-          var act = $('act');
-          act.textContent = '';
-          act.appendChild(
-            button('Next step', 'primary wide', function () {
-              open(tab);
-            }),
-          );
-        }
-
-        function chips(label, list, fn) {
-          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
-          list.forEach(function (o) {
-            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
-          });
-          return box;
-        }
-
-        /** A number pad with one right answer: p = [before, after, label, answer]. */
-        function ask(p, wrong, right, done) {
-          return Story.pad({
-            before: p[0],
-            after: p[1],
-            label: p[2],
-            go: 'Check',
-            enter: function (n) {
-              if (n !== p[3]) return feedback(wrong(n), 'bad');
-              feedback('Yes: ' + right, 'good');
-              S.cur.lines = [{ row: right }];
-              return done();
-            },
-          });
-        }
-        function put(node) {
-          $('act').textContent = '';
-          if (node) $('act').appendChild(node);
-        }
-        /* ================= Step 1: which height lies on the face? ================= */
-        function drawHeight() {
-          var st = S.cur;
-          var p = pyramid(70, 236, 170, 150, st.done ? '#ffe08a' : GOLD);
-          var h = p.svg;
-          var tag = function (id, cx, cy, s, name, col) {
-            return (
-              '<g' +
-              (st.done ? '' : Kit.piece('tag', id, name)) +
-              '><rect x="' +
-              (cx - 48) +
-              '" y="' +
-              (cy - 29) +
-              '" width="96" height="58" fill="transparent"/><rect class="ring" x="' +
-              (cx - 34) +
-              '" y="' +
-              (cy - 16) +
-              '" width="68" height="32" rx="9" fill="#ffffff" stroke="' +
-              (st.done ? '#dce2ea' : '#8a6a24') +
-              '" stroke-width="1.5"/>' +
-              text(cx, cy + 6, s, { size: 17, fill: col }) +
-              '</g>'
-            );
-          };
-          if (!st.done)
-            h += path(
-              'M' + p.top.join(' ') + ' L' + p.mid.join(' '),
-              RED,
-              4,
-              ' stroke-dasharray="7 6"',
-            );
-          h += path('M' + p.top.join(' ') + ' L' + p.front.join(' '), SKY, 4);
-          h += tag('side', 155, 262, '18 cm', 'The side of the base, 18 cm', INK);
-          if (!st.done)
-            h +=
-              tag('in', 262, 150, '12 cm', 'The red line, straight up inside, 12 cm', RED) +
-              path('M228 150 H' + (p.mid[0] + 4), RED, 1.5);
-          h += tag(
-            'face',
-            92,
-            150,
-            '15 cm',
-            'The blue line, up the middle of the face, 15 cm',
-            SKY,
-          );
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.done
-              ? { cls: 'rel-ok', t: 'Measure on the face: 15 cm' }
-              : 'Which is the height of the triangle?',
-          );
-          $('hintline').textContent = st.done
-            ? ''
-            : 'Red: straight up inside. Blue: up the middle of the front face.';
-        }
-        function tagTap(id) {
-          var st = S.cur;
-          if (S.tab !== 'height' || st.done) return;
-          if (id === 'in')
-            return void feedback(
-              'That stick is inside the pyramid. You cannot glue gold on it!',
-              'bad',
-            );
-          if (id === 'side')
-            return void feedback('That is the base of the triangle. We need its height.', 'bad');
-          st.done = true;
-          st.finished = true;
-          markDone();
-          feedback('Yes. The gold lies on the face, so we measure on the face.', 'good');
-          say(
-            'aya',
-            'happy',
-            'I used the stick once, and my gold was too short. The face is longer than the stick!',
-          );
-          drawHeight();
-          nextStep('sum');
-        }
-
-        /* ================= Step 2: the net opens, three calculations ================= */
-        function netOf(cx, cy, s, t) {
-          var a = s / 2;
-          return {
-            A: [
-              [cx - a, cy - a],
-              [cx + a, cy - a],
-              [cx + a, cy + a],
-              [cx - a, cy + a],
-            ],
-            B: [
-              [cx - a, cy + a],
-              [cx + a, cy + a],
-              [cx, cy + a + t],
-            ],
-            C: [
-              [cx + a, cy - a],
-              [cx + a, cy + a],
-              [cx + a + t, cy],
-            ],
-            D: [
-              [cx - a, cy - a],
-              [cx + a, cy - a],
-              [cx, cy - a - t],
-            ],
-            E: [
-              [cx - a, cy - a],
-              [cx - a, cy + a],
-              [cx - a - t, cy],
-            ],
-          };
-        }
-        function middle(p) {
-          return [
-            p.reduce(function (m, q) {
-              return m + q[0];
-            }, 0) / p.length,
-            p.reduce(function (m, q) {
-              return m + q[1];
-            }, 0) / p.length,
-          ];
-        }
-        function drawNet(N, words, lit) {
-          return Object.keys(N)
-            .map(function (id) {
-              var m = middle(N[id]);
-              return (
-                flat(N[id], lit(id) ? '#ffe08a' : id === 'A' ? '#f7e6b4' : GOLD) +
-                text(m[0], m[1] + 6, words(id), { size: String(words(id)).length > 2 ? 17 : 20 })
-              );
-            })
-            .join('');
-        }
-        function drawSum() {
-          var st = S.cur;
-          var N = netOf(180, 138, 92, 77);
-          var h = drawNet(
-            N,
-            function (id) {
-              return id === 'A' ? (st.q > 0 ? B.A : 'A') : st.q > 1 ? B.B : id;
-            },
-            function (id) {
-              return st.q === 0 ? id === 'A' : st.q === 1 && id === 'B';
-            },
-          );
-          h += text(180, 292, 'base side 18 cm, height of a face 15 cm', {
-            size: 17,
-            fill: '#51607a',
-          });
-          paint(h);
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: 'Surface area = 864 cm²' }
-              : ['Face A: the base', 'Face B: a triangle', 'A + 4 × B'][st.q],
-          );
-          $('hintline').textContent = '';
-        }
-        var SUMS = [
-          {
-            pad: ['A:', 'cm²', 'The area of the square base', B.A],
-            right: '18 × 18 = 324',
-            wrong: function (n) {
-              return n === 36 || n === 72
-                ? 'Area, not the way round: 18 × 18.'
-                : '18 × 18. Try 20 × 18, then take away 2 × 18.';
-            },
-          },
-          {
-            pad: ['B:', 'cm²', 'The area of one triangle', B.B],
-            right: '1/2 × 18 × 15 = 135',
-            wrong: function (n) {
-              return n === 270
-                ? 'Take half: it is a triangle.'
-                : n === 108
-                  ? '12 is inside. Use the 15 on the face.'
-                  : 'Half of 18 is 9. Then 9 × 15.';
-            },
-          },
-          {
-            pad: ['Total:', 'cm²', 'The surface area', B.total],
-            right: '324 + 4 × 135 = 864',
-            wrong: function (n) {
-              return n === 540
-                ? 'That is the four triangles. Look under the pyramid!'
-                : n === 459
-                  ? 'There are four triangles: B, C, D and E.'
-                  : '4 × 135 = 540. Then add the base.';
-            },
-          },
-        ];
-        function sumAct() {
-          var st = S.cur;
-          if (st.finished) return nextStep('three');
-          var c = SUMS[st.q];
-          return put(
-            ask(c.pad, c.wrong, c.right, function () {
-              st.q += 1;
-              if (st.q === SUMS.length) {
-                st.finished = true;
-                markDone();
-                say(
-                  'noha',
-                  'happy',
-                  'Five letters, five faces. And I did not forget the base this time!',
-                );
-              } else
-                say(
-                  'noha',
-                  'think',
-                  [
-                    '',
-                    'Now a triangle. Its height is on the face.',
-                    'C, D and E are the same as B. So how much is it all together?',
-                  ][st.q],
-                );
-              drawSum();
-              return sumAct();
-            }),
-          );
-        }
-
-        /* ================= Step 3: a triangular-based pyramid, first with equal faces, then with taller sides ================= */
-        function drawThree() {
-          var st = S.cur;
-          var tall = st.q > 1;
-          var t = tall ? 120 : 70;
-          var cx = 180;
-          var cy = 124;
-          var a = [cx - 40, cy + 23];
-          var b = [cx + 40, cy + 23];
-          var c = [cx, cy - 47];
-          var out = function (p, q, len) {
-            var m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
-            var d = [m[0] - cx, m[1] - cy];
-            var k = len / Math.sqrt(d[0] * d[0] + d[1] * d[1]);
-            return [m[0] + d[0] * k, m[1] + d[1] * k];
-          };
-          var N = {
-            A: [a, b, c],
-            B: [a, b, out(a, b, t)],
-            C: [b, c, out(b, c, t)],
-            D: [c, a, out(c, a, t)],
-          };
-          var h = drawNet(
-            N,
-            function (id) {
-              return st.q === 0 ? '' : st.q === 1 ? '7' : id === 'A' ? '7' : st.q > 2 ? '12' : '?';
-            },
-            function () {
-              return false;
-            },
-          );
-          paint(
-            h +
-              text(
-                180,
-                292,
-                tall ? 'sides: base 4 cm, height 6 cm' : 'every face: base 4 cm, height 3.5 cm',
-                { size: 17, fill: '#51607a' },
-              ),
-          );
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: '7 + 3 × 12 = 43 cm²' }
-              : [
-                  'How many faces?',
-                  '1/2 × 4 × 3.5 = 7 cm² each',
-                  'Taller sides! One side = ?',
-                  '7 + 3 × 12 = ?',
-                ][st.q],
-          );
-          $('hintline').textContent = '';
-        }
-        var THREES = [
-          {
-            pad: ['Faces:', '', 'The number of faces', 4],
-            right: '1 base and 3 sides make 4',
-            wrong: function (n) {
-              return n === 3 ? 'Count the base too.' : 'Count the triangles in the net.';
-            },
-          },
-          {
-            pad: ['Surface area:', 'cm²', 'The surface area when all faces are the same', T.same],
-            right: '4 × 7 = 28',
-            wrong: function (n) {
-              return n === 21
-                ? 'The base is a face too: four triangles.'
-                : 'Every face is 7 cm², and there are four.';
-            },
-          },
-          {
-            pad: ['One side:', 'cm²', 'The area of one taller side', T.side],
-            right: '1/2 × 4 × 6 = 12',
-            wrong: function (n) {
-              return n === 24 ? 'Take half: it is a triangle.' : '1/2 × 4 × 6.';
-            },
-          },
-          {
-            pad: ['Surface area:', 'cm²', 'The surface area with taller sides', T.total],
-            right: '7 + 3 × 12 = 43',
-            wrong: function (n) {
-              return n === 48
-                ? 'The base did not change: it is still 7 cm².'
-                : n === 36
-                  ? 'Do not forget the base.'
-                  : 'The base is 7. The three sides are 12 each.';
-            },
-          },
-        ];
-        function threeAct() {
-          var st = S.cur;
-          if (st.finished) return nextStep('practice');
-          var c = THREES[st.q];
-          return put(
-            ask(c.pad, c.wrong, c.right, function () {
-              st.q += 1;
-              if (st.q === 2)
-                say(
-                  'mahmoud',
-                  'think',
-                  'Now the three sides are taller, and the base is the same as before. Careful!',
-                );
-              if (st.q === THREES.length) {
-                st.finished = true;
-                markDone();
-                say('mahmoud', 'happy', 'Always ask first: which faces are the same?');
-              }
-              drawThree();
-              return threeAct();
-            }),
-          );
-        }
-
-        /* ================= The four challenges ================= */
-        var CHALLENGE = [
-          {
-            goal: 'Mahmoud needs gold for every face. How much?',
-            hello: [
-              'mahmoud',
-              'think',
-              'Four triangles, 28 each. That is 112 cm². But when I lift the pyramid, something is not gold!',
-            ],
-            draw: function (st) {
-              return (
-                drawNet(
-                  netOf(180, 136, 66, 75),
-                  function (id) {
-                    return id === 'A' ? (st.finished ? '49' : '?') : '28';
-                  },
-                  function (id) {
-                    return id === 'A' && !st.finished;
-                  },
-                ) +
-                text(180, 284, 'base side 7 cm, height of a face 8 cm', {
-                  size: 17,
-                  fill: '#51607a',
-                })
-              );
-            },
-            pad: ['All faces:', 'cm²', 'The surface area', P.base.total],
-            wrong: function (n) {
-              return n === 112
-                ? 'That is his answer. What is under the pyramid?'
-                : 'The base is 7 × 7. Add it to 112.';
-            },
-            right: '112 + 49 = 161',
-            hint: 'The base is a square with sides of 7 cm.',
-            bye: ['mahmoud', 'The base! Nobody looks there, only the cleaner. Next one?'],
-          },
-          {
-            goal: 'Work backwards: how high is each sloping face?',
-            hello: [
-              'aya',
-              'think',
-              'The surface area is 56 cm², and the base side is 4 cm. Now go back, step by step.',
-            ],
-            draw: function (st) {
-              var p = pyramid(40, 200, 110, 110);
-              return (
-                p.svg +
-                path('M' + p.top.join(' ') + ' L' + p.front.join(' '), SKY, 3) +
-                text(95, 224, '4 cm', { size: 18 }) +
-                text(64, 134, st.finished ? '5 cm' : '?', { anchor: 'end', size: 20, fill: SKY }) +
-                text(232, 80, 'total 56', { anchor: 'start', size: 20 }) +
-                text(232, 116, 'base 16', { anchor: 'start', size: 20 }) +
-                text(232, 152, st.finished ? '4 sides 40' : '4 sides ?', {
-                  anchor: 'start',
-                  size: 20,
-                }) +
-                text(232, 188, st.finished ? '1 side 10' : '1 side ?', {
-                  anchor: 'start',
-                  size: 20,
-                })
-              );
-            },
-            pad: ['Height:', 'cm', 'The height of a sloping face', P.back.f],
-            wrong: function (n) {
-              return n === 10
-                ? '10 cm² is the area of one triangle. Now 1/2 × 4 × h = 10.'
-                : n === 2.5
-                  ? 'Keep the half: 1/2 × 4 is 2, and 2 × h = 10.'
-                  : '56 − 16 = 40. Share it by 4 triangles.';
-            },
-            right: '40 ÷ 4 = 10, and 2 × 5 = 10',
-            hint: '56 − 16, then ÷ 4.',
-            bye: ['aya', 'Forwards and backwards. We can do both! Next one?'],
-          },
-          {
-            goal: 'Use the formula.',
-            hello: [
-              'noha',
-              'happy',
-              'In my pyramids every face is three times as high as the base side x. So the surface area is always 7x².',
-            ],
-            draw: function (st) {
-              return (
-                text(180, 90, 'S = x² + 6x² = 7x²', { size: 28 }) +
-                text(180, 150, st.finished ? 'x = 2: 7 × 4 = 28 cm²' : 'x = 2', {
-                  size: 28,
-                  fill: st.finished ? GREEN : SKY,
-                }) +
-                pyramid(150, 270, 46, 88).svg
-              );
-            },
-            pad: ['S =', 'cm²', 'The surface area', P.letter.total],
-            wrong: function (n) {
-              return n === 196
-                ? 'Square the 2 first, then times 7. Not (7 × 2)².'
-                : n === 14
-                  ? 'x² is 2 × 2, not 2.'
-                  : 'x² = 2 × 2 = 4.';
-            },
-            right: '7 × 2 × 2 = 28',
-            hint: 'First x²: 2 × 2.',
-            bye: ['noha', 'One formula for all my pyramids. Next one?'],
-          },
-          {
-            goal: 'Which one needs MORE gold? Tap it.',
-            hello: [
-              'mahmoud',
-              'think',
-              'The pyramid is higher than the cube. So it needs more gold. Or not?',
-            ],
-            draw: function (st) {
-              return (
-                '<g' +
-                Kit.piece('pick', 'pyr', 'The pyramid') +
-                '><rect x="4" y="40" width="172" height="240" fill="transparent"/>' +
-                pyramid(22, 200, 100, 110).svg +
-                text(82, 228, 'side 6, face 7 cm', { size: 17 }) +
-                (st.finished ? text(82, 262, '120 cm²', { size: 21 }) : '') +
-                '</g>' +
-                '<g' +
-                Kit.piece('pick', 'cube', 'The cube') +
-                '><rect x="186" y="40" width="172" height="240" fill="transparent"/>' +
-                solid(
-                  [
-                    [208, 200],
-                    [208, 116],
-                    [292, 116],
-                    [292, 200],
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Shapes.pictures,
+            steps: [
+              Shapes.partsStep(
+                {
+                  id: 'net',
+                  tab: 'Net',
+                  how: [
+                    'How to read a net',
+                    'The base is in the middle.',
+                    'Each side of the base has one triangle.',
+                    'Add them all, and do not forget the base.',
                   ],
-                  [36, -26],
-                  st.finished ? '#bfe5cf' : GOLD,
-                  SHADE,
-                ) +
-                text(262, 228, 'edge 5 cm', { size: 17 }) +
-                (st.finished ? text(262, 262, '150 cm²', { size: 21, fill: GREEN }) : '') +
-                '</g>'
-              );
-            },
-            tapAns: 'cube',
-            wrong: function () {
-              return 'Pyramid: 36 + 4 × 21. Cube: 6 × 25. Compare them!';
-            },
-            right: 'Yes: 6 × 25 = 150 for the cube, and 36 + 84 = 120 for the pyramid.',
-            hint: 'A cube has six faces. Each one is 5 × 5.',
-            bye: ['mahmoud', 'The cube wins! Now quietly: the mummy is sleeping.'],
-          },
-        ];
-
-        /* ================= Your turn: every wrong area wakes the mummy a little more ================= */
-        function piece() {
-          return {
-            b: G.b[Math.floor(Math.random() * G.b.length)],
-            f: G.least + Math.floor(Math.random() * (G.most - G.least + 1)),
-            ask: ['one', 'four', 'all'][Math.floor(Math.random() * 3)],
-          };
-        }
-        function answerOf(q) {
-          var one = (q.b * q.f) / 2;
-          if (q.ask === 'one') return [one, '1/2 × ' + q.b + ' × ' + q.f + ' = ' + one];
-          if (q.ask === 'four') return [4 * one, '4 × ' + one + ' = ' + 4 * one];
-          return [gold(q.b, q.f), q.b * q.b + ' + 4 × ' + one + ' = ' + gold(q.b, q.f)];
-        }
-        function mummy(wakes) {
-          var h =
-            '<g stroke="#0f2542" stroke-width="2" stroke-linejoin="round"><path d="M246 286 L236 206 Q236 176 272 172 Q308 176 308 206 L298 286 Z" fill="#8a5a36"/><rect x="250" y="184" width="44" height="96" rx="20" fill="#f3ead2"/>';
-          h +=
-            '<path d="M251 214 l42 8 M251 232 l42 -6 M252 248 l41 8 M254 266 l38 -6" fill="none" stroke="#c9b98c"/></g>';
-          if (!wakes)
-            return (
-              h +
-              path('M262 206 h7 M275 206 h7', INK, 3) +
-              text(318, 178, 'z', { size: 20, fill: '#51607a' }) +
-              text(332, 160, 'z', { size: 26, fill: '#51607a' })
-            );
-          h +=
-            '<circle cx="265" cy="205" r="5" fill="#ffffff" stroke="#0f2542" stroke-width="1.5"/><circle cx="265" cy="205" r="2" fill="#0f2542"/>';
-          h +=
-            wakes > 1
-              ? '<circle cx="280" cy="205" r="5" fill="#ffffff" stroke="#0f2542" stroke-width="1.5"/><circle cx="280" cy="205" r="2" fill="#0f2542"/>'
-              : path('M276 206 h7', INK, 3);
-          return (
-            h +
-            (wakes > 2
-              ? path('M264 215 q8 9 16 0', INK, 2.5) +
-                path('M250 236 q-26 -4 -30 -34', '#f3ead2', 9)
-              : '')
-          );
-        }
-        function drawMummy() {
-          var st = S.cur;
-          var q = st.q;
-          var h = '';
-          if (st.over)
-            h += text(130, 90, st.wakes < G.wakes ? 'Shhh. Well done!' : 'Hello, mummy!', {
-              size: 26,
-              fill: st.wakes < G.wakes ? GREEN : SKY,
-            });
-          else {
-            var p = pyramid(40, 166, 104, 104);
-            h +=
-              p.svg +
-              path('M' + p.top.join(' ') + ' L' + p.front.join(' '), SKY, 3) +
-              text(92, 190, q.b + ' cm', { size: 19 }) +
-              text(54, 104, q.f + ' cm', { anchor: 'end', size: 19, fill: SKY }) +
-              text(
-                16,
-                228,
-                { one: 'ONE triangle', four: 'the four triangles', all: 'all five faces' }[q.ask],
-                { anchor: 'start', size: 21, fill: '#8a6a24' },
-              );
-          }
-          h += path('M10 290 H350', '#b9814b', 7);
-          paint(h + mummy(st.wakes));
-          Kit.show(
-            $('eq'),
-            st.over
-              ? { cls: 'rel-ok', t: st.right + ' of ' + st.round + ' areas right' }
-              : 'Pyramid ' + (st.round + 1) + ' of ' + G.rounds,
-          );
-          $('hintline').textContent = st.over
-            ? ''
-            : 'Not drawn to scale. A wrong area makes a noise.';
-        }
-        function mummyAct() {
-          var st = S.cur;
-          if (st.over) return put(button('Play again', 'primary wide', again));
-          var a = answerOf(st.q);
-          return put(
-            Story.pad({
-              before: 'Area:',
-              after: 'cm²',
-              label: 'The area',
-              go: 'Check',
-              enter: function (n) {
-                st.round += 1;
-                if (n === a[0]) st.right += 1;
-                else st.wakes += 1;
-                feedback(
-                  (n === a[0] ? 'Yes: ' : 'No: ') +
-                    a[1] +
-                    (n === a[0] ? '.' : '. The mummy moves!'),
-                  n === a[0] ? 'good' : 'bad',
-                );
-                st.over = st.round === G.rounds || st.wakes === G.wakes;
-                if (st.over)
-                  say(
-                    'noha',
-                    st.wakes < G.wakes ? 'happy' : 'wow',
-                    !st.wakes
-                      ? 'Six gold pyramids, and not one sound!'
-                      : st.wakes < G.wakes
-                        ? 'He opened an eye, looked at the gold, and went back to sleep.'
-                        : 'He is awake, and he only wants to say hello! Again?',
-                  );
-                else st.q = piece();
-                drawMummy();
-                return mummyAct();
+                },
+                DATA.parts,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'In two parts',
+                  'The base.',
+                  'One triangle, times how many there are.',
+                  'Use the height that lies on the face.',
+                ],
+                rounds: DATA.work,
               },
-            }),
-          );
-        }
-
-        var STEP = {
-          height: {
-            goal: 'Find the height that lies on the face.',
-            hello: [
-              'aya',
-              'think',
-              'I want to cover this face with gold. Its base is 18 cm. Which line is the height of the triangle?',
             ],
-            draw: drawHeight,
-            act: function () {
-              return S.cur.finished ? nextStep('sum') : put(null);
-            },
-            hint: 'The gold is on the outside. So measure on the outside.',
-            fresh: function () {
-              return { done: false, finished: false };
-            },
-          },
-          sum: {
-            goal: 'Find A, B and the surface area.',
-            hello: [
-              'noha',
-              'happy',
-              'Open it, and give every face a letter. A is the base. Start there!',
-            ],
-            draw: drawSum,
-            act: sumAct,
-            hint: function (st) {
-              return ['18 × 18', '9 × 15', '324 + 540', 'All done!'][st.q];
-            },
-            fresh: function () {
-              return { q: 0, finished: false };
-            },
-          },
-          three: {
-            goal: 'A pyramid with a triangle for its base.',
-            hello: [
-              'mahmoud',
-              'happy',
-              'This one stands on a triangle. How many faces does it have?',
-            ],
-            draw: drawThree,
-            act: threeAct,
-            hint: function (st) {
-              return [
-                'The base, and one side on every edge of it.',
-                '7 + 7 + 7 + 7',
-                'Half of 24.',
-                '12 + 12 + 12 + 7',
-                'All done!',
-              ][st.q];
-            },
-            fresh: function () {
-              return { q: 0, finished: false };
-            },
-          },
-          free: {
-            goal: 'Six pyramids. Read what is asked, find the area, do not wake him.',
-            hello: [
-              'noha',
-              'wow',
-              'Shhh! Every wrong area makes a noise. Read the question each time.',
-            ],
-            draw: drawMummy,
-            act: mummyAct,
-            hint: 'One triangle: 1/2 × side × height on the face. All faces: four of them, and the square.',
-            fresh: function () {
-              return { q: piece(), round: 0, right: 0, wakes: 0, over: false };
-            },
-          },
-        };
-
-        /* ================= Practice ================= */
-        function drawPractice() {
-          paint(CHALLENGE[S.pi].draw(S.cur));
-          $('eq').textContent = '';
-          $('hintline').textContent = '';
-          Kit.work(S.cur.lines, '');
-        }
-        function finishPractice() {
-          var c = CHALLENGE[S.pi];
-          var last = S.pi === CHALLENGE.length - 1;
-          S.cur.finished = true;
-          markDone();
-          say(c.bye[0], 'happy', c.bye[1]);
-          $('act').textContent = '';
-          $('act').appendChild(
-            button(last ? 'Do not wake the mummy' : 'Next challenge', 'primary wide', function () {
-              if (last) return open('free');
-              S.pi += 1;
-              return load();
-            }),
-          );
-          drawPractice();
-        }
-        /** One tap on a drawn choice of the open challenge; what it is worth is the challenge's own rule. */
-        function tapPractice(id) {
-          var c = CHALLENGE[S.pi];
-          if (S.tab !== 'practice' || S.cur.finished || !c.tapAns) return undefined;
-          if (id !== c.tapAns) return feedback(c.wrong(id), 'bad');
-          feedback(c.right, 'good');
-          return finishPractice();
-        }
-        function practiceAct() {
-          var c = CHALLENGE[S.pi];
-          $('act').textContent = '';
-          if (S.cur.finished) return finishPractice();
-          if (c.pad) $('act').appendChild(ask(c.pad, c.wrong, c.right, finishPractice));
-          else if (c.chips)
-            $('act').appendChild(
-              chips(c.goal, c.chips, function (v) {
-                if (v !== c.ans) return feedback(c.wrong(v), 'bad');
-                feedback(c.right, 'good');
-                return finishPractice();
-              }),
-            );
-          return undefined;
-        }
-        /* ================= Steps ================= */
-        function drawPick() {
-          var box = $('pick');
-          box.textContent = '';
-          CHALLENGE.forEach(function (c, i) {
-            var b = button(
-              String(i + 1),
-              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
-              function () {
-                S.pi = i;
-                load();
-              },
-              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
-            );
-            b.setAttribute('aria-pressed', String(i === S.pi));
-            box.appendChild(b);
-          });
-          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
-        }
-        function load() {
-          Story.stop();
-          var step = STEP[S.tab];
-          if (!S.kept[key()]) S.kept[key()] = step ? step.fresh() : { lines: [], finished: false };
-          S.cur = S.kept[key()];
-          $('act').textContent = '';
-          feedback('', '');
-          Kit.work([], '');
-          var c = step || CHALLENGE[S.pi];
-          say(c.hello[0], c.hello[1], c.hello[2]);
-          $('goal').textContent = c.goal;
-          showReward();
-          drawPick();
-          (step ? step.draw : drawPractice)();
-          (step ? step.act : practiceAct)();
-        }
-        function again() {
-          S.kept[key()] = null;
-          load();
-        }
-        $('hint').addEventListener('click', function () {
-          var c = STEP[S.tab] || CHALLENGE[S.pi];
-          say('mahmoud', 'think', typeof c.hint === 'function' ? c.hint(S.cur) : c.hint);
-        });
-        $('again').addEventListener('click', again);
-
-        /* ---- Hands ---- */
-        Kit.pieces(svg, 'tag', { tap: tagTap, drop: function () {} });
-
-        Kit.pieces(svg, 'pick', { tap: tapPractice, drop: function () {} });
-
-        var open = Kit.tabs(function (tab) {
-          S.tab = tab;
-          load();
-        });
-        Story.askReset($('reset'), function () {
-          S.done = {};
-          S.kept = {};
-          S.pi = 0;
-          open(STEPS[0]);
-        });
-        open(STEPS[0]);
+          }),
+        );
       })();
     </script>
   </body>

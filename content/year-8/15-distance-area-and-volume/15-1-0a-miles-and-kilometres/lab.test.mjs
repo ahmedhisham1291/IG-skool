@@ -1,49 +1,46 @@
-// The lab "Miles and kilometres" (groups of 5 miles and 8 km, and the race to the ice cream).
-//   node --test content/year-8/15-distance-area-and-volume/15-1-0a-miles-and-kilometres/lab.test.mjs
-// Fails when the lab breaks a lab rule or when any answer the lab accepts is wrong.
+// The lab "Miles and kilometres": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import { checkLab } from '../../../../tooling/labs/plain-check.mjs';
 
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
-const km = (miles) => (miles / 5) * 8;
-const miles = (n) => (n / 8) * 5;
+const km = (m) => Math.round((m / 5) * 8 * 1e6) / 1e6;
+const miles = (k) => Math.round((k / 8) * 5 * 1e6) / 1e6;
+/** Every order of the three places, there and back. */
+const road = { HA: 30, HB: 50, HC: 45, AB: 25, AC: 60, BC: 20 };
+const way = (p) => [...p].slice(1).reduce((t, c, i) => t + (road[p[i] + c] ?? road[c + p[i]]), 0);
+const shortest = Math.min(...['HABCH', 'HACBH', 'HBACH', 'HBCAH', 'HCABH', 'HCBAH'].map(way));
 
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-});
+const hand = {
+  'flow 1': [24 / 8, miles(24)],
+  'flow 2': [35 / 5, km(35)],
+  'practice 1': [miles(64)],
+  'practice 2': [km(3500)],
+  'practice 3': [miles(136)],
+  'practice 4': [km(12)],
+  'practice 7': [km(27400 - 12400)],
+  'practice 8': [(km(27400 - 12400) * 5) / 100],
+  'practice 9': () => [shortest, km(shortest)],
+  'practice 10': [(2000 / 10) * 3, 20 / 5 + 600 / 600],
+  // The choices in words, read and decided one by one.
+  'flow 3': '÷ 8, then × 5',
+  'sense 1': '6 miles',
+  'sense 2': 'No, her father goes further',
+  'sense 3': '3 miles an hour',
+  'practice 5': '17[[1/2]] miles',
+  'practice 6': '104 km = 65 miles',
+};
 
-test('the three steps: 30 miles, 88 km and 25 miles', () => {
-  const { road, back, stop } = data;
-  assert.equal(road.groups * 5, road.miles);
-  assert.equal(km(road.miles), road.km);
-  assert.equal(back.groups * 8, back.km);
-  assert.equal(miles(back.km), back.miles);
-  assert.equal(km(stop.miles), stop.km);
-  assert.ok(Math.abs(stop.km - stop.miles) > stop.near, 'stopping at 25 km is not accepted');
-});
-
-test('practice: 90 miles, the zoo is further, 56 km, 11.2 km', () => {
-  const { castle, further, meter, fifths } = data.practice;
-  assert.equal(miles(castle.km), castle.miles);
-  assert.equal(km(further.miles), further.same);
-  assert.ok(further.same > further.km && further.miles < further.km);
-  assert.equal(meter.to - meter.from, meter.miles);
-  assert.equal(km(meter.miles), meter.km);
-  assert.ok(Math.abs(km(fifths.miles) - fifths.km) < 1e-9);
-});
-
-test('the race: every sign has a whole answer', () => {
-  for (const m of data.race.miles) assert.ok(m % 5 === 0 && Number.isInteger(km(m)), `${m}`);
-  for (const k of data.race.km) assert.ok(k % 8 === 0 && Number.isInteger(miles(k)), `${k}`);
-  assert.ok(data.race.scoops < data.race.rounds);
-});
-
-test('the lab reports progress over its seven tasks', () => {
-  assert.match(html, /var TOTAL = STEPS\.length \+ 4;/);
-  assert.match(html, /Kit\.progress\(Object\.keys\(S\.done\)\.length, TOTAL\)/);
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  assert.ok(km(6) > 6);
+  assert.equal(km(20), 32);
+  assert.ok(km(3) > 4);
+  assert.ok(miles(136) > 80);
+  assert.equal(miles(28), 17.5);
+  assert.equal(miles(104), 65);
+  assert.deepEqual(
+    data.tasks.map((t) => t.n),
+    [20 / 5, 56 / 8, 25 / 5],
+  );
 });

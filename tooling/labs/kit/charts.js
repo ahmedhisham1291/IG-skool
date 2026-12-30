@@ -363,24 +363,7 @@ var Charts = (function () {
     });
     return { m: m, h: 224 };
   }
-  /** A table: the first row is the head; on: "row.column" cells to mark. */
-  function table(ui, rows, title, on) {
-    var t = Kit.make('table', { cls: 'data' });
-    if (title) t.appendChild(ui.text(Kit.make('caption'), title));
-    rows.forEach(function (r, i) {
-      var tr = Kit.make('tr');
-      r.forEach(function (c, j) {
-        tr.appendChild(
-          ui.text(
-            Kit.make(i && j ? 'td' : 'th', on && on.indexOf(i + '.' + j) >= 0 ? { cls: 'on' } : {}),
-            typeof c === 'number' ? num(c) : c,
-          ),
-        );
-      });
-      t.appendChild(tr);
-    });
-    document.getElementById('boards').appendChild(t);
-  }
+  var table = Lab.sheet;
   function put(ui, c, label) {
     ui.scene(c.h, c.m, label);
   }
@@ -404,9 +387,7 @@ var Charts = (function () {
     scatter: function (ui, a) {
       put(ui, scatter(a[0]), say(a[0], 'scatter graph'));
     },
-    table: function (ui, a, st) {
-      table(ui, a[0], a[1], st.done ? a[2] : null);
-    },
+    table: Lab.table,
   };
 
   /* ---- Steps where the kid builds or changes a chart ---- */

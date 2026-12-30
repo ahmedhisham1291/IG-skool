@@ -244,6 +244,17 @@
             { id: 'mistake', b: 9, h: 1.5, k: 1, mm: 15, unit: 'cm', find: 'area' },
             { id: 'base', area: 42, h: 6, k: 2, unit: 'cm', find: 'base' },
             { id: 'both', area: 18, h: 2, k: 1, mm: 20, unit: 'cm', find: 'base' },
+            { id: 'part', b: 0.5, h: 0.2, k: 0.1, unit: 'm', find: 'area', high: '20 cm', raw: 20 },
+            {
+              id: 'land',
+              b: 60,
+              h: 40,
+              k: 20,
+              unit: 'km',
+              find: 'area',
+              high: '25 miles',
+              raw: 25,
+            },
           ],
         });
 
@@ -340,6 +351,14 @@
           both: {
             q: 'The area is 18 cm². How long is the base, in cm?',
             hint: 'Change 20 mm to cm first. Then divide the area by the height.',
+          },
+          part: {
+            q: 'What is the area in m²? Look at the units.',
+            hint: 'Use metres: 20 cm = 0.2 m. Then 0.5 × 0.2.',
+          },
+          land: {
+            q: 'A piece of land. What is its area in km²? 5 miles is about 8 km.',
+            hint: '25 miles is 5 groups of 5 miles, and each group is 8 km.',
           },
         };
 
@@ -1042,6 +1061,10 @@
           if (c.find === 'area') {
             if (c.s && v === b * c.s)
               return [b + ' × ' + c.s + ' uses the sloping side, in red. Use the height.', true];
+            if (c.raw && v === b * c.raw)
+              return [
+                'You used ' + c.raw + ', but its unit is not ' + c.unit + '. Change it first.',
+              ];
             if (c.mm && v === b * c.mm)
               return ['That is the same mistake: ' + c.mm + ' is in mm. Change it to cm.'];
             if (v === area(c) / 2) return ['Do not halve. Half is for a triangle.'];
@@ -1062,7 +1085,11 @@
         }
         function solution(c) {
           var b = baseOf(c);
-          var first = c.mm ? c.mm + ' mm = ' + c.h + ' cm. ' : '';
+          var first = c.high
+            ? c.high + ' = ' + c.h + ' ' + c.unit + '. '
+            : c.mm
+              ? c.mm + ' mm = ' + c.h + ' cm. '
+              : '';
           return (
             'Correct. ' +
             first +
@@ -1081,7 +1108,7 @@
             ? frame(10 + U, 210, U)
             : frame((out ? 330 : 360) / 2 - (w * u) / 2, 100 + (c.h * u) / 2 - 8, u);
           svg.setAttribute('viewBox', onGrid ? '0 40 360 210' : '0 0 360 200');
-          var high = c.mm ? c.mm + ' mm' : c.h + ' ' + c.unit;
+          var high = c.high ? c.high : c.mm ? c.mm + ' mm' : c.h + ' ' + c.unit;
           var m =
             (onGrid ? grid() : '') +
             poly(P, corners(0, b, c.h, c.k), st.done ? '#e3f6ef' : TILE, st.done ? GREEN : INK);

@@ -9,998 +9,286 @@
     />
     <title>Miles and kilometres lab</title>
     <!-- lab-kit: css -->
-    <style>
-      .scene .lifted {
-        opacity: 1;
-      }
-    </style>
   </head>
   <body>
     <header>
       <div class="bar">
         <div class="brand">Miles and kilometres<small>Learner 8, Chapter 15</small></div>
-        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+        <button type="button" class="btn" id="reset">Reset</button>
       </div>
     </header>
-    <main>
-      <h1>Race to the beach</h1>
-      <p class="intro">
-        The signs are in miles, the coach counts kilometres, and the ice cream is melting. Fill the
-        road with groups and get there in time.
-      </p>
-
-      <div class="tabs" role="tablist" aria-label="Lab steps">
-        <button class="tab" role="tab" data-tab="road" aria-selected="true">
-          <span class="n">Step 1</span>Road</button
-        ><button class="tab" role="tab" data-tab="back" aria-selected="false">
-          <span class="n">Step 2</span>Back</button
-        ><button class="tab" role="tab" data-tab="stop" aria-selected="false">
-          <span class="n">Step 3</span>Stop</button
-        ><button class="tab" role="tab" data-tab="practice" aria-selected="false">
-          <span class="n">Try it</span>Practice</button
-        ><button class="tab" role="tab" data-tab="free" aria-selected="false">
-          <span class="n">Your turn</span>Race
-        </button>
-      </div>
-
-      <div class="layout">
-        <section class="card stage" aria-label="Drawing">
-          <div class="say" id="say" aria-live="polite"></div>
-          <p class="eqline" id="eq" aria-live="polite"></p>
-          <svg
-            class="scene"
-            id="scene"
-            viewBox="0 0 360 300"
-            role="group"
-            aria-label="The road"
-          ></svg>
-          <p class="hintline" id="hintline"></p>
-          <p class="feedback" id="feedback" aria-live="polite"></p>
-          <div class="act" id="act"></div>
-          <div class="actions">
-            <button type="button" class="btn" id="hint">Hint</button>
-            <button type="button" class="btn" id="again">Start this one again</button>
-          </div>
-        </section>
-
-        <section class="card" aria-label="Controls">
-          <div data-panel="road"><h2>Fill the road with groups</h2></div>
-          <div data-panel="back" hidden><h2>Which group fits?</h2></div>
-          <div data-panel="stop" hidden><h2>Stop at the right place</h2></div>
-          <div data-panel="practice" hidden>
-            <h2>Practice <span class="count" id="count"></span></h2>
-            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
-          </div>
-          <div data-panel="free" hidden><h2>Save the ice cream</h2></div>
-          <div class="quest">
-            <svg id="reward" role="img"></svg>
-            <div>
-              <p class="goal" id="goal"></p>
-              <p class="count" id="found"></p>
-            </div>
-          </div>
-          <div class="work" id="work" aria-label="Working"></div>
-        </section>
-      </div>
-
-      <section class="card ref" aria-label="Words and rules">
-        <h2>Words and rules</h2>
-        <ul>
-          <li><b>One group</b><span class="f">5 miles is about 8 km</span></li>
-          <li><b>Miles to km</b><span class="f">÷ 5, then × 8. In one step: × 8/5</span></li>
-          <li><b>Km to miles</b><span class="f">÷ 8, then × 5. In one step: × 5/8</span></li>
-          <li><b>Longer</b><span class="f">1 mile is longer than 1 km</span></li>
-          <li><b>1 km</b><span class="f">About 5/8 of a mile</span></li>
-          <li>
-            <b>To compare</b><span class="f">Change one distance, so both have the same unit</span>
-          </li>
-        </ul>
-      </section>
-    </main>
-
+    <main id="lab"></main>
     <!-- lab-kit: js -->
-    <!-- lab-kit: story rehab omar layla -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with shapes -->
     <script>
       (function () {
         'use strict';
-        var $ = Kit.$;
-        var say = Story.say;
-        var feedback = Kit.feedback;
-        var button = Kit.button;
-        var INK = '#0f2542';
         var DATA = Kit.data({
-          road: { miles: 30, groups: 6, km: 48 },
-          back: { km: 88, groups: 11, miles: 55 },
-          stop: { miles: 25, km: 40, start: 0, most: 80, near: 1 },
-          practice: {
-            castle: { km: 144, miles: 90 },
-            further: { miles: 60, km: 90, same: 96 },
-            meter: { from: 264, to: 299, miles: 35, km: 56 },
-            fifths: { miles: 7, km: 11.2 },
-          },
-          race: {
-            miles: [15, 25, 30, 35, 40, 45, 60, 65, 70, 75, 80, 95],
-            km: [16, 32, 80, 88, 104, 112, 128, 144, 160],
-            rounds: 6,
-            scoops: 3,
-          },
-        });
-
-        /* ---- The maths: worked out, never typed twice ---- */
-        function toKm(miles) {
-          return (miles * 8) / 5;
-        }
-        function toMiles(km) {
-          return (km * 5) / 8;
-        }
-        var R = DATA.road;
-        var B = DATA.back;
-        var T = DATA.stop;
-        var P = DATA.practice;
-        var G = DATA.race;
-        var whole = function (n) {
-          return n % 1 === 0;
-        };
-        var ok = [
-          R.miles / 5 === R.groups && toKm(R.miles) === R.km,
-          B.km / 8 === B.groups && toMiles(B.km) === B.miles,
-          toKm(T.miles) === T.km && T.km < T.most,
-          toMiles(P.castle.km) === P.castle.miles,
-          toKm(P.further.miles) === P.further.same && P.further.same > P.further.km,
-          P.meter.to - P.meter.from === P.meter.miles && toKm(P.meter.miles) === P.meter.km,
-          toKm(P.fifths.miles) === P.fifths.km,
-          G.miles.map(toKm).every(whole) && G.km.map(toMiles).every(whole),
-        ];
-        if (!Kit.check('Miles and kilometres lab', ok)) return;
-
-        /* ---- State: every step keeps its own ---- */
-        var STEPS = ['road', 'back', 'stop'];
-        var TOTAL = STEPS.length + 4;
-        var S = { tab: 'road', pi: 0, done: {}, kept: {}, cur: null };
-        var svg = $('scene');
-        var BLUE = '#cde4f5';
-        var GOLD = '#f6e3ae';
-        var RED = '#b23434';
-        var GREEN = '#0e7a5b';
-        /* The reward: the lab's own picture, filled one task at a time. */
-        var drawReward = Story.reward($('reward'), function (done) {
-          var h = '<rect x="10" y="60" width="80" height="16" rx="3" fill="#51607a"/>';
-          for (var i = 0; i < TOTAL; i += 1)
-            h +=
-              '<rect x="' +
-              (13 + i * 11) +
-              '" y="66" width="8" height="4" fill="' +
-              (i < done ? '#f0d48f' : '#8a96a8') +
-              '"/>';
-          return h + '<circle cx="70" cy="34" r="' + (6 + done) + '" fill="#f6ce6b"/>';
-        });
-        function showReward() {
-          var n = Object.keys(S.done).length;
-          drawReward(n, TOTAL);
-          $('found').textContent =
-            n === TOTAL
-              ? 'All ' + TOTAL + ' done. We are at the beach!'
-              : n + ' of ' + TOTAL + ' done';
-        }
-        function key() {
-          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
-        }
-        function markDone() {
-          var k = key();
-          if (S.tab === 'free' || S.done[k]) return;
-          S.done[k] = true;
-          Kit.progress(Object.keys(S.done).length, TOTAL);
-          showReward();
-          drawPick();
-        }
-
-        /* ---- Drawing: numbers and our own words only ---- */
-        function text(x, y, s, o) {
-          o = o || {};
-          return (
-            '<text x="' +
-            x +
-            '" y="' +
-            y +
-            '" text-anchor="' +
-            (o.anchor || 'middle') +
-            '" font-family="' +
-            (o.fam || 'Jost') +
-            '" font-size="' +
-            (o.size || 15) +
-            '" fill="' +
-            (o.fill || INK) +
-            '">' +
-            Kit.esc(s) +
-            '</text>'
-          );
-        }
-        function path(d, col, w, extra) {
-          return (
-            '<path d="' +
-            d +
-            '" fill="none" stroke="' +
-            col +
-            '" stroke-width="' +
-            w +
-            '" stroke-linecap="round" stroke-linejoin="round"' +
-            (extra || '') +
-            '/>'
-          );
-        }
-        function dot(x, y, r, col) {
-          return (
-            '<circle class="ring" cx="' +
-            x +
-            '" cy="' +
-            y +
-            '" r="' +
-            r +
-            '" fill="' +
-            col +
-            '" stroke="#0f2542" stroke-width="1.5"/>'
-          );
-        }
-        function paint(html) {
-          svg.innerHTML = '<rect width="360" height="300" fill="#ffffff"/>' + html;
-        }
-        function nextStep(tab) {
-          var act = $('act');
-          act.textContent = '';
-          act.appendChild(
-            button('Next step', 'primary wide', function () {
-              open(tab);
-            }),
-          );
-        }
-
-        function chips(label, list, fn) {
-          var box = Kit.make('div', { cls: 'chips', role: 'group', 'aria-label': label });
-          list.forEach(function (o) {
-            box.appendChild(button(o[1], '', fn.bind(null, o[0])));
-          });
-          return box;
-        }
-
-        /** A number pad with one right answer: p = [before, after, label, answer]. */
-        function ask(p, wrong, right, done) {
-          return Story.pad({
-            before: p[0],
-            after: p[1],
-            label: p[2],
-            go: 'Check',
-            enter: function (n) {
-              if (n !== p[3]) return feedback(wrong(n), 'bad');
-              feedback('Yes: ' + right, 'good');
-              S.cur.lines = [{ row: right }];
-              return done();
+          title: 'Five miles, eight kilometres',
+          intro: 'A mile is longer than a kilometre: 5 miles is about 8 km.',
+          tasks: [
+            {
+              q: 'How many kilometres are 20 miles? Add groups.',
+              n: 4,
+              ok: '20 miles is 4 groups of 5, so 4 × 8 = 32 km.',
             },
-          });
-        }
-        function put(node) {
-          $('act').textContent = '';
-          if (node) $('act').appendChild(node);
-        }
-        function coach(x, y) {
-          return (
-            '<g transform="translate(' +
-            x +
-            ' ' +
-            y +
-            ')" stroke="#0f2542" stroke-width="2"><rect x="-34" y="-36" width="68" height="30" rx="7" fill="#e58a5a"/>' +
-            '<rect x="-27" y="-30" width="13" height="12" rx="2" fill="#fff"/><rect x="-9" y="-30" width="13" height="12" rx="2" fill="#fff"/><rect x="9" y="-30" width="18" height="14" rx="2" fill="#fff"/>' +
-            '<circle cx="-18" cy="-5" r="7" fill="#51607a"/><circle cx="18" cy="-5" r="7" fill="#51607a"/></g>'
-          );
-        }
-        function sign(x, y, w, a, b, o) {
-          o = o || {};
-          return (
-            path('M' + x + ' ' + (y + 40) + ' V' + (y + 100), '#8a96a8', 7) +
-            '<rect class="ring" x="' +
-            (x - w / 2) +
-            '" y="' +
-            (y - 44) +
-            '" width="' +
-            w +
-            '" height="88" rx="12" fill="' +
-            (o.fill || '#1f7a57') +
-            '" stroke="#0f2542" stroke-width="2"/>' +
-            text(x, y - 10, a, { size: 19, fill: '#ffffff' }) +
-            text(x, y + 26, b, { size: 28, fill: '#ffffff' })
-          );
-        }
-        /** n groups on a road of all groups: 5 miles above, 8 km below. */
-        function groups(n, all, y) {
-          var w = 320 / all;
-          var h =
-            '<rect x="20" y="' +
-            y +
-            '" width="320" height="88" rx="6" fill="#eef2f7" stroke="#9fb0c6" stroke-dasharray="6 5"/>';
-          for (var i = 0; i < n; i += 1) {
-            var x = 20 + i * w;
-            h +=
-              '<rect x="' +
-              x +
-              '" y="' +
-              y +
-              '" width="' +
-              w +
-              '" height="44" fill="' +
-              GOLD +
-              '" stroke="#0f2542" stroke-width="1.5"/><rect x="' +
-              x +
-              '" y="' +
-              (y + 44) +
-              '" width="' +
-              w +
-              '" height="44" fill="' +
-              BLUE +
-              '" stroke="#0f2542" stroke-width="1.5"/>';
-            h +=
-              text(x + w / 2, y + 30, 5, { size: 22 }) + text(x + w / 2, y + 74, 8, { size: 22 });
-          }
-          return h;
-        }
-
-        /* ================= Step 1: miles to kilometres, one group at a time ================= */
-        function drawRoad() {
-          var st = S.cur;
-          var w = 320 / R.groups;
-          var h = text(180, 30, 'The beach: 30 miles', { size: 22 }) + groups(st.n, R.groups, 104);
-          h +=
-            text(20, 92, st.n * 5 + ' miles', { anchor: 'start', size: 19, fill: '#8a6a24' }) +
-            text(20, 218, st.n * 8 + ' km', { anchor: 'start', size: 19, fill: '#1c6fb7' });
-          if (st.n < R.groups) {
-            var x = 20 + st.n * w + w / 2;
-            h +=
-              '<g' +
-              Kit.piece('spot', 's', 'Put the next group here') +
-              '><rect x="' +
-              (x - w / 2) +
-              '" y="104" width="' +
-              w +
-              '" height="88" fill="transparent"/><circle class="ring" cx="' +
-              x +
-              '" cy="148" r="20" fill="#fbf4e6" stroke="#8a6a24" stroke-width="2" stroke-dasharray="5 4"/>' +
-              text(x, 156, '+', { size: 26, fill: '#8a6a24' }) +
-              '</g>';
-          }
-          paint(h + path('M20 284 H340', '#51607a', 8) + coach(42 + (st.n * 276) / R.groups, 281));
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: '30 miles is about 48 km' }
-              : 'One group: 5 miles is about 8 km',
-          );
-          $('hintline').textContent = st.n < R.groups ? 'Tap the plus until the road is full.' : '';
-        }
-        function addGroup() {
-          var st = S.cur;
-          if (S.tab !== 'road' || st.n >= R.groups) return;
-          st.n += 1;
-          feedback(
-            st.n + ' groups: ' + st.n * 5 + ' miles, ' + st.n * 8 + ' km.',
-            st.n === R.groups ? 'good' : '',
-          );
-          if (st.n === R.groups) {
-            say('omar', 'happy', 'The road is full. So how many kilometres is it?');
-            roadAct();
-          }
-          drawRoad();
-        }
-        function roadAct() {
-          if (S.cur.finished) return nextStep('back');
-          if (S.cur.n < R.groups) return put(null);
-          return put(
-            ask(
-              ['30 miles is about', 'km', 'The distance in kilometres', R.km],
-              function (n) {
-                return n === 30
-                  ? 'A kilometre is shorter, so you need more than 30 of them.'
-                  : 'Six groups, and each one is 8 km long.';
-              },
-              '6 × 8 = 48',
-              function () {
-                S.cur.finished = true;
-                markDone();
-                say(
-                  'layla',
-                  'happy',
-                  '30 ÷ 5 = 6 groups, and 6 × 8 = 48. No need to draw them next time!',
-                );
-                drawRoad();
-                return nextStep('back');
-              },
-            ),
-          );
-        }
-
-        /* ================= Step 2: kilometres to miles, first choose the group ================= */
-        function drawBack() {
-          var st = S.cur;
-          var h = text(180, 30, 'The way home: 88 km', { size: 22 });
-          if (st.group) h += groups(B.groups, B.groups, 104);
-          else
-            h +=
-              '<rect x="20" y="104" width="320" height="88" rx="6" fill="#eef2f7" stroke="#9fb0c6" stroke-dasharray="6 5"/>' +
-              text(180, 156, st.tried ? 'miles go in fives' : '?', {
-                size: st.tried ? 20 : 34,
-                fill: '#8a6a24',
-              });
-          h +=
-            path('M20 230 V216 H340 V230', '#1c6fb7', 2) +
-            text(180, 248, '88 km', { size: 20, fill: '#1c6fb7' });
-          paint(h + path('M20 288 H340', '#51607a', 8));
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: '88 km is about 55 miles' }
-              : st.group
-                ? '88 ÷ 8 = 11 groups'
-                : 'Make groups of 5 or groups of 8?',
-          );
-          $('hintline').textContent = '';
-        }
-        function backAct() {
-          var st = S.cur;
-          if (st.finished) return nextStep('stop');
-          if (!st.group)
-            return put(
-              chips(
-                'What size are the groups?',
-                [
-                  ['5', 'Groups of 5'],
-                  ['8', 'Groups of 8'],
-                ],
-                function (v) {
-                  if (v === '5') {
-                    st.tried = true;
-                    drawBack();
-                    return feedback(
-                      'Look at the unit: 88 is in kilometres. One group is 8 km long.',
-                      'bad',
-                    );
-                  }
-                  st.group = true;
-                  feedback('Yes. Kilometres go in groups of 8, and 11 groups fit.', 'good');
-                  say('rehab', 'happy', 'Eleven groups. Now, how many miles is each one worth?');
-                  drawBack();
-                  return backAct();
-                },
-              ),
-            );
-          return put(
-            ask(
-              ['88 km is about', 'miles', 'The distance in miles', B.miles],
-              function (n) {
-                return n === 11
-                  ? '11 is the number of groups. Each one is 5 miles.'
-                  : n > 88
-                    ? 'A mile is longer, so there are fewer miles than km.'
-                    : 'Eleven groups of 5 miles.';
-              },
-              '11 × 5 = 55',
-              function () {
-                st.finished = true;
-                markDone();
-                say('omar', 'happy', 'First look at the unit, then choose the group. Got it!');
-                drawBack();
-                return nextStep('stop');
-              },
-            ),
-          );
-        }
-
-        /* ================= Step 3: the coach counts kilometres; stop it at 25 miles ================= */
-        function xOf(km) {
-          return 20 + km * 4;
-        }
-        function drawStop() {
-          var st = S.cur;
-          var h =
-            sign(84, 60, 124, 'Ice cream', '25 miles') +
-            path('M16 200 H344', '#51607a', 10) +
-            text(20, 262, 'kilometres', { anchor: 'start', size: 16, fill: '#1c6fb7' });
-          for (var k = 0; k <= T.most; k += 5) {
-            h += path('M' + xOf(k) + ' 208 V' + (k % 10 ? 216 : 222), '#1c6fb7', 2);
-            if (k % 20 === 0) h += text(xOf(k), 242, k, { size: 18, fill: '#1c6fb7' });
-          }
-          if (st.reached)
-            h +=
-              path('M20 278 H180', '#8a6a24', 6) +
-              text(192, 284, '5 groups', { anchor: 'start', size: 18, fill: '#8a6a24' });
-          var x = Math.max(36, xOf(st.km));
-          h += st.reached
-            ? coach(x, 196)
-            : '<g' +
-              Kit.piece('coach', 'c', 'The coach. Drag it, or tap to drive 5 km.') +
-              '><rect x="' +
-              (x - 40) +
-              '" y="150" width="80" height="54" fill="transparent"/>' +
-              coach(x, 196) +
-              '</g>';
-          paint(h + path('M' + xOf(st.km) + ' 194 V208', RED, 4));
-          Kit.show(
-            $('eq'),
-            st.finished
-              ? { cls: 'rel-ok', t: '1 km is about 5/8 of a mile' }
-              : 'The coach: ' + st.km + ' km',
-          );
-          $('hintline').textContent = st.reached
-            ? ''
-            : 'Drag the coach. The red mark shows the km.';
-        }
-        function coachTo(km, drop) {
-          var st = S.cur;
-          if (S.tab !== 'stop' || st.reached) return;
-          st.km = Math.max(0, Math.min(T.most, Math.round(km)));
-          if (drop) {
-            if (Math.abs(st.km - T.km) <= T.near) {
-              st.km = T.km;
-              st.reached = true;
-              feedback('Yes: 25 ÷ 5 = 5 groups, and 5 × 8 = 40 km.', 'good');
-              say('layla', 'happy', 'Perfect stop! Two scoops, please.');
-              stopAct();
-            } else if (st.km === T.miles)
-              feedback('25 km is too short. The sign says 25 miles, and miles are longer.', 'bad');
-            else
-              feedback(
-                st.km < T.km
-                  ? 'Not there yet. How many km is 25 miles?'
-                  : 'Too far! We drove past the ice cream.',
-                'bad',
-              );
-          }
-          drawStop();
-        }
-        function stopAct() {
-          var st = S.cur;
-          if (st.finished) return nextStep('practice');
-          if (!st.reached) return put(null);
-          return put(
-            chips(
-              'What part of a mile is 1 km?',
-              [
-                ['a', '1 km is about 5/8 of a mile'],
-                ['b', '1 km is about 8/5 of a mile'],
+            {
+              q: 'How many miles are 56 km? Change the groups.',
+              n: 7,
+              ok: '56 km is 7 groups of 8, so 7 × 5 = 35 miles.',
+            },
+            {
+              q: 'Go to 25 miles. Is the number of kilometres bigger or smaller?',
+              n: 5,
+              ok: '25 miles is 40 km. For the same road, the number of kilometres is always bigger.',
+            },
+          ],
+          end: 'You can change miles to kilometres and back.',
+          how: [
+            'For every question',
+            'Miles to km: ÷ 5, then × 8.',
+            'km to miles: ÷ 8, then × 5.',
+            'Check: the number of km must be bigger.',
+          ],
+          words: [
+            ['One group', '5 miles = about 8 km'],
+            ['Miles to km', '÷ 5, then × 8'],
+            ['km to miles', '÷ 8, then × 5'],
+            ['Which is further?', 'Change both to the same unit'],
+            ['Feet to metres', '10 feet = about 3 metres'],
+          ],
+          flow: [
+            {
+              q: 'Change 24 km to miles.',
+              parts: ['24 ÷ 8 = ', 3, ', × 5 = ', 15],
+              why: [
+                [[3, 24], '3 groups of 5 miles: 3 × 5.'],
+                [[3, 8], 'Multiply by 5, do not add.'],
               ],
-              function (v) {
-                if (v === 'b')
-                  return feedback(
-                    '8/5 is more than 1, but a kilometre is shorter than a mile.',
-                    'bad',
-                  );
-                st.finished = true;
-                markDone();
-                feedback('Right. So km to miles is × 5/8, and miles to km is × 8/5.', 'good');
-                drawStop();
-                return nextStep('practice');
+              no: 'First ÷ 8, then × 5.',
+              hint: 'How many groups of 8 are in 24?',
+              ok: '24 km is about 15 miles.',
+            },
+            {
+              q: 'Change 35 miles to kilometres.',
+              parts: ['35 ÷ 5 = ', 7, ', × 8 = ', 56],
+              why: [
+                [[7, 35], '7 groups of 8 km: 7 × 8.'],
+                [[7, 15], 'Multiply by 8, do not add.'],
+              ],
+              no: 'First ÷ 5, then × 8.',
+              hint: 'How many groups of 5 are in 35?',
+              ok: '35 miles is about 56 km.',
+            },
+            {
+              q: 'You want to change kilometres to miles. What do you do?',
+              options: ['÷ 8, then × 5', '÷ 5, then × 8', '× 8, then × 5'],
+              a: 0,
+              why: ['', 'That is for miles to kilometres.', 'That makes the number much bigger.'],
+              hint: 'Kilometres come in groups of 8.',
+              ok: 'Kilometres come in groups of 8, and each group is 5 miles.',
+            },
+          ],
+          sense: [
+            {
+              q: 'Which is further?',
+              options: ['6 miles', '6 km', 'They are the same'],
+              a: 0,
+              why: ['', '1 km is shorter than 1 mile.', '1 mile is about 1.6 km.'],
+              hint: 'Which one is longer: 1 mile or 1 km?',
+              ok: 'A mile is longer, so 6 miles is further.',
+            },
+            {
+              q: 'Mona lives 20 km from school. Her father drives 20 miles to work. She says: “We travel the same distance.” Is she right?',
+              options: ['Yes', 'No, her father goes further', 'No, Mona goes further'],
+              a: 1,
+              why: [
+                'The numbers are the same, but the units are not.',
+                '',
+                'A kilometre is shorter than a mile.',
+              ],
+              hint: '20 miles is 4 groups of 5.',
+              ok: '20 miles is about 32 km.',
+            },
+            {
+              q: 'One person walks at 3 miles an hour, another at 4 km an hour. Who is faster?',
+              options: ['3 miles an hour', '4 km an hour'],
+              a: 0,
+              why: [
+                '',
+                '4 is bigger than 3, but the units are different. 3 miles is about 4.8 km.',
+              ],
+              hint: '1 mile is about 1.6 km. So 3 miles is about ?',
+              ok: '3 × 1.6 = 4.8 km an hour.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Change 64 km to miles.',
+              parts: [40, ' miles'],
+              why: [
+                [[102.4], 'That is for miles to km. The number of miles must be smaller.'],
+                [[8], 'That is the number of groups. Now × 5.'],
+                [[320], 'Divide by 8 first.'],
+              ],
+              hint: '64 ÷ 8 = 8.',
+              ok: '8 × 5 = 40.',
+            },
+            {
+              q: 'Change 3500 miles to kilometres.',
+              parts: [5600, ' km'],
+              why: [
+                [[700], 'That is the number of groups. Now × 8.'],
+                [[560], 'Check the zeros: 3500 ÷ 5 = 700.'],
+                [[2187.5], 'That is for km to miles. The number of km must be bigger.'],
+              ],
+              hint: '35 ÷ 5 = 7, so 3500 ÷ 5 = 700.',
+              ok: '700 × 8 = 5600.',
+            },
+            {
+              q: 'Which is further, 136 km or 80 miles? Change the kilometres to miles first.',
+              parts: ['136 km = ', 85, ' miles'],
+              why: [
+                [[17], 'That is the number of groups. Now × 5.'],
+                [[217.6], 'That is for miles to km.'],
+              ],
+              hint: '136 ÷ 8 = 17.',
+              ok: '17 × 5 = 85 miles, so 136 km is further than 80 miles.',
+            },
+            {
+              q: 'Now it does not divide exactly. Change 12 miles to kilometres.',
+              parts: [19.2, ' km'],
+              why: [
+                [[2.4], 'That is 12 ÷ 5. Now × 8.'],
+                [[7.5], 'That is for km to miles.'],
+                [[16], '12 ÷ 5 is 2.4, not 2.'],
+              ],
+              hint: '12 ÷ 5 = 2.4.',
+              ok: '2.4 × 8 = 19.2.',
+            },
+            {
+              q: 'Change 28 km to miles.',
+              options: ['17[[1/2]] miles', '44[[4/5]] miles', '3[[1/2]] miles'],
+              a: 0,
+              why: [
+                '',
+                'That is for miles to km. The number of miles must be smaller.',
+                'That is the number of groups. Now × 5.',
+              ],
+              hint: '28 ÷ 8 = 3.5 groups.',
+              ok: '3.5 × 5 = 17.5 = 17[[1/2]].',
+            },
+            {
+              q: 'Use two of these numbers: 104, 65, 90, 144. Which pair is the same distance?',
+              options: ['65 km = 104 miles', '104 km = 65 miles', '144 miles = 90 km'],
+              a: 1,
+              why: ['The number of km must be bigger.', '', 'The number of km must be bigger.'],
+              hint: 'Which number must be the kilometres?',
+              ok: '104 ÷ 8 = 13 and 13 × 5 = 65.',
+            },
+            {
+              q: 'A car shows 12 400 miles when Karim buys it and 27 400 miles when he sells it. How many kilometres did he drive?',
+              parts: [24000, ' km'],
+              why: [
+                [[15000], 'Those are miles. Change them to km.'],
+                [[43840], 'First subtract: how far did he drive?'],
+                [[9375], 'That is for km to miles.'],
+              ],
+              hint: '27 400 − 12 400 = 15 000 miles.',
+              ok: '15 000 ÷ 5 = 3000, and 3000 × 8 = 24 000.',
+            },
+            {
+              q: 'The car loses 5 cents for each of the 24 000 km. How many dollars does it lose?',
+              parts: [1200, ' dollars'],
+              why: [
+                [[120000], 'Those are cents. 100 cents are 1 dollar.'],
+                [[4800], 'Multiply by 5 cents, do not divide by 5.'],
+                [[12000], 'Check the zeros: 120 000 ÷ 100.'],
+              ],
+              hint: '24 000 × 5 cents = 120 000 cents.',
+              ok: '120 000 cents = 1200 dollars.',
+            },
+            {
+              q: 'A driver starts at Home, visits A, B and C once, and comes back Home. How long is the shortest route?',
+              pic: [
+                'table',
+                [
+                  ['Miles', 'A', 'B', 'C'],
+                  ['Home', 30, 50, 45],
+                  ['A', '', 25, 60],
+                  ['B', '', '', 20],
+                ],
+                'Distances in miles',
+                ['1.1', '2.2', '3.3', '1.3'],
+              ],
+              parts: [120, ' miles = ', 192, ' km'],
+              why: [
+                [[160, 256], 'That is a longer route. Try Home, A, B, C, Home.'],
+                [[180, 288], 'That is the longest route. Try Home, A, B, C, Home.'],
+                [[75, 120], 'The driver must come back Home from C.'],
+                [[120, 75], 'The number of km must be bigger.'],
+              ],
+              no: 'Try each order: A B C, A C B and B A C.',
+              hint: 'Home, A, B, C, Home: 30 + 25 + 20 + 45.',
+              ok: '30 + 25 + 20 + 45 = 120 miles, and 120 ÷ 5 × 8 = 192 km.',
+            },
+            {
+              q: 'A walk is 20 km long and climbs 2000 feet. Take 1 hour for every 5 km and 1 hour for every 600 m up. 10 feet is about 3 m. How long is the walk?',
+              parts: ['Climb: ', 600, ' m\nTime: ', 5, ' hours'],
+              why: [
+                [[600, 4], 'Add 1 hour for the climb.'],
+                [[6000, 14], '2000 feet is 200 groups of 10 feet.'],
+                [[2000, 5], 'Change the feet to metres first.'],
+              ],
+              no: 'First the climb in metres: 2000 ÷ 10 × 3.',
+              hint: '20 km takes 4 hours. The climb is 2000 ÷ 10 × 3 metres.',
+              ok: '4 hours for the 20 km and 1 hour for the 600 m.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Object.assign({ table: Lab.table }, Shapes.pictures),
+            steps: [
+              Shapes.groupStep(
+                {
+                  id: 'groups',
+                  tab: 'Groups',
+                  how: [
+                    'What to look for',
+                    'One group is 5 miles and about 8 km.',
+                    'Count the groups.',
+                    'Then multiply by 5 for miles, or by 8 for km.',
+                  ],
+                },
+                { tasks: DATA.tasks },
+              ),
+              {
+                id: 'flow',
+                tab: 'Rule',
+                how: [
+                  'The rule',
+                  'Miles to km: ÷ 5, then × 8.',
+                  'km to miles: ÷ 8, then × 5.',
+                  'The first step finds the number of groups.',
+                ],
+                rounds: DATA.flow,
               },
-            ),
-          );
-        }
-
-        /* ================= The four challenges ================= */
-        function meter(y, label, n) {
-          var h = text(20, y + 28, label, { anchor: 'start', size: 18, fill: '#51607a' });
-          String(n)
-            .split('')
-            .forEach(function (d, i) {
-              h +=
-                '<rect x="' +
-                (150 + i * 40) +
-                '" y="' +
-                y +
-                '" width="36" height="44" rx="5" fill="#0f2542"/>' +
-                text(168 + i * 40, y + 32, d, { size: 26, fill: '#ffffff' });
-            });
-          return h + text(280, y + 30, 'miles', { anchor: 'start', size: 18 });
-        }
-        var CHALLENGE = [
-          {
-            goal: 'The castle is 144 km away. How many miles?',
-            hello: [
-              'layla',
-              'think',
-              'A castle! 144 kilometres. My uncle wants to know it in miles.',
-            ],
-            draw: function (st) {
-              return (
-                sign(180, 92, 190, 'Castle', '144 km') +
-                text(180, 240, st.finished ? '144 ÷ 8 = 18, 18 × 5 = 90' : 'How many miles?', {
-                  size: 22,
-                  fill: st.finished ? GREEN : INK,
-                })
-              );
-            },
-            pad: ['144 km is about', 'miles', 'The distance in miles', P.castle.miles],
-            wrong: function (n) {
-              return n > 144
-                ? 'Miles are longer, so there are fewer of them.'
-                : n === 18
-                  ? '18 is the number of groups. Each one is 5 miles.'
-                  : 'Kilometres go in groups of 8. How many groups?';
-            },
-            right: '18 × 5 = 90',
-            hint: '144 ÷ 8 = 18.',
-            bye: ['layla', '90 miles! He says: too far for one ice cream. Next one?'],
-          },
-          {
-            goal: 'Which place is further away? Tap its sign.',
-            hello: ['rehab', 'think', '90 is more than 60. But look at the units before you tap!'],
-            draw: function (st) {
-              return (
-                '<g' +
-                Kit.piece('pick', 'zoo', 'The zoo, 60 miles') +
-                '>' +
-                sign(94, 100, 148, 'Zoo', '60 miles', { fill: st.finished ? GREEN : '#2c6ea6' }) +
-                '</g>' +
-                '<g' +
-                Kit.piece('pick', 'farm', 'The farm, 90 km') +
-                '>' +
-                sign(266, 100, 148, 'Farm', '90 km', { fill: '#2c6ea6' }) +
-                '</g>' +
-                (st.finished
-                  ? text(180, 250, '60 miles is about 96 km', { size: 22, fill: GREEN })
-                  : '')
-              );
-            },
-            tapAns: 'zoo',
-            wrong: function () {
-              return 'Not the same unit! Change 60 miles into km first, then compare.';
-            },
-            right: 'Yes: 60 miles is about 96 km, and 96 is more than 90.',
-            hint: '60 ÷ 5 = 12 groups. How many km is that?',
-            bye: ['rehab', 'The zoo is further, and it has lions. Next one?'],
-          },
-          {
-            goal: 'How many kilometres did the car travel?',
-            hello: [
-              'omar',
-              'think',
-              'This counter shows every mile our car has travelled. It is called a milometer.',
-            ],
-            draw: function (st) {
-              return (
-                meter(50, 'morning', P.meter.from) +
-                meter(124, 'evening', P.meter.to) +
-                text(
-                  180,
-                  230,
-                  st.finished ? '35 miles is about 56 km' : 'evening − morning = miles today',
-                  { size: 19, fill: st.finished ? GREEN : '#51607a' },
-                )
-              );
-            },
-            pad: ['The car travelled', 'km', 'The distance in kilometres', P.meter.km],
-            wrong: function (n) {
-              return n === 35
-                ? '35 is right, but it is in miles. Now change it into km.'
-                : 'First take the morning number away from the evening number.';
-            },
-            right: '299 − 264 = 35 miles, 7 × 8 = 56 km',
-            hint: '299 − 264 = 35 miles. Now make groups of 5.',
-            bye: ['omar', '56 km, and most of it was me asking: are we there yet? Next one?'],
-          },
-          {
-            goal: '7 miles does not divide by 5 exactly. How many km is it?',
-            hello: ['layla', 'think', 'One full group, and a part of another one. Type a decimal!'],
-            draw: function (st) {
-              var h =
-                '<rect x="20" y="80" width="200" height="56" fill="' +
-                GOLD +
-                '" stroke="#0f2542" stroke-width="2"/><rect x="20" y="136" width="200" height="56" fill="' +
-                BLUE +
-                '" stroke="#0f2542" stroke-width="2"/><rect x="220" y="80" width="80" height="56" fill="' +
-                GOLD +
-                '" stroke="#0f2542" stroke-width="2"/><rect x="220" y="136" width="80" height="56" fill="' +
-                BLUE +
-                '" stroke="#0f2542" stroke-width="2"/>';
-              return (
-                h +
-                text(120, 116, '5 miles', { size: 21 }) +
-                text(120, 172, '8 km', { size: 21 }) +
-                text(260, 116, '2 miles', { size: 18 }) +
-                text(260, 172, st.finished ? '3.2 km' : '? km', {
-                  size: 20,
-                  fill: st.finished ? GREEN : RED,
-                }) +
-                text(
-                  180,
-                  240,
-                  st.finished ? '11.2 km is 11 and 1/5 km' : '2 miles is 2/5 of a group',
-                  { size: 20, fill: '#51607a' },
-                )
-              );
-            },
-            pad: ['7 miles is about', 'km', 'The distance in kilometres', P.fifths.km],
-            wrong: function (n) {
-              return n === 10
-                ? 'Two more miles is more than two more km.'
-                : 'One group is 8 km. Then find 2/5 of 8 km.';
-            },
-            right: '7 ÷ 5 = 1.4, 1.4 × 8 = 11.2',
-            hint: '1/5 of 8 is 1.6. So 2/5 of 8 is 3.2.',
-            bye: ['layla', 'You are ready. Quick, the ice cream is melting!'],
-          },
-        ];
-
-        /* ================= Your turn: a wrong sign, and one scoop melts ================= */
-        function any(list) {
-          return list[Math.floor(Math.random() * list.length)];
-        }
-        function newSign() {
-          return Math.random() < 0.5
-            ? { n: any(G.miles), from: 'miles', to: 'km' }
-            : { n: any(G.km), from: 'km', to: 'miles' };
-        }
-        function drawRace() {
-          var st = S.cur;
-          var h = '';
-          if (st.over)
-            h +=
-              text(130, 80, st.scoops ? 'You saved' : 'All melted!', {
-                size: 26,
-                fill: st.scoops ? GREEN : RED,
-              }) +
-              text(
-                130,
-                114,
-                st.scoops
-                  ? st.scoops + (st.scoops === 1 ? ' scoop!' : ' scoops!')
-                  : 'Ice cream soup.',
-                { size: 26, fill: st.scoops ? GREEN : RED },
-              );
-          else h += sign(120, 80, 190, 'Next stop', st.q.n + ' ' + st.q.from);
-          h += path('M264 150 L292 226 L320 150 Z', '#0f2542', 2, ' style="fill:#e3b371"');
-          for (var i = 0; i < st.scoops; i += 1)
-            h +=
-              '<circle cx="292" cy="' +
-              (134 - i * 34) +
-              '" r="26" fill="' +
-              ['#f7b9c4', '#fff3cf', '#b9803f'][i] +
-              '" stroke="#0f2542" stroke-width="2"/>';
-          if (st.scoops < G.scoops)
-            h +=
-              '<ellipse cx="292" cy="246" rx="' +
-              (16 + (G.scoops - st.scoops) * 12) +
-              '" ry="8" fill="#f7b9c4"/>';
-          paint(
-            h + path('M10 288 H350', '#51607a', 8) + coach(50 + (st.round * 180) / G.rounds, 285),
-          );
-          Kit.show(
-            $('eq'),
-            st.over
-              ? { cls: 'rel-ok', t: st.right + ' of ' + st.round + ' signs right' }
-              : 'Sign ' + (st.round + 1) + ' of ' + G.rounds,
-          );
-          $('hintline').textContent = st.over
-            ? ''
-            : 'Change it into ' + st.q.to + '. A wrong answer melts one scoop.';
-        }
-        function raceAct() {
-          var st = S.cur;
-          if (st.over) return put(button('Play again', 'primary wide', again));
-          var q = st.q;
-          var a = q.from === 'miles' ? 5 : 8;
-          var ans = (q.n / a) * (13 - a);
-          var line =
-            q.n + ' ÷ ' + a + ' = ' + q.n / a + ', ' + q.n / a + ' × ' + (13 - a) + ' = ' + ans;
-          return put(
-            Story.pad({
-              before: q.n + ' ' + q.from + ' is about',
-              after: q.to,
-              label: 'The distance in ' + q.to,
-              go: 'Check',
-              enter: function (n) {
-                st.round += 1;
-                if (n === ans) st.right += 1;
-                else st.scoops -= 1;
-                feedback(
-                  (n === ans ? 'Yes: ' : 'No: ') + line + (n === ans ? '.' : '. One scoop melts!'),
-                  n === ans ? 'good' : 'bad',
-                );
-                st.over = st.round === G.rounds || !st.scoops;
-                if (st.over)
-                  say(
-                    'omar',
-                    st.scoops ? 'happy' : 'wow',
-                    st.scoops === 3
-                      ? 'Three scoops, and not one drop on the road!'
-                      : st.scoops
-                        ? 'We are at the beach, and there is ice cream left!'
-                        : 'Ice cream soup! It still tastes good. Again?',
-                  );
-                else st.q = newSign();
-                drawRace();
-                return raceAct();
+              {
+                id: 'sense',
+                tab: 'Compare',
+                how: [
+                  'Which is further?',
+                  '1 mile is about 1.6 km.',
+                  'Same number: the miles are further.',
+                  'Different numbers: change to the same unit.',
+                ],
+                rounds: DATA.sense,
               },
-            }),
-          );
-        }
-
-        var STEP = {
-          road: {
-            goal: 'Fill 30 miles with groups. How many km is it?',
-            hello: [
-              'omar',
-              'happy',
-              'The beach is 30 miles away. One group is 5 miles, and that is about 8 km.',
             ],
-            draw: drawRoad,
-            act: roadAct,
-            hint: 'One group is 5 miles, and 30 ÷ 5 = 6.',
-            fresh: function () {
-              return { n: 1, finished: false };
-            },
-          },
-          back: {
-            goal: 'Change 88 km into miles.',
-            hello: ['rehab', 'think', 'The way home is 88 km. Fives or eights?'],
-            draw: drawBack,
-            act: backAct,
-            hint: function (st) {
-              return st.group ? '11 × 5 = ?' : 'How long is one group in kilometres?';
-            },
-            fresh: function () {
-              return { group: false, tried: false, finished: false };
-            },
-          },
-          stop: {
-            goal: 'Stop the coach after 25 miles.',
-            hello: [
-              'layla',
-              'happy',
-              'Ice cream in 25 miles! But the coach counts kilometres. Where do we stop?',
-            ],
-            draw: drawStop,
-            act: stopAct,
-            hint: function (st) {
-              return st.reached
-                ? 'Which is shorter, 1 km or 1 mile?'
-                : '25 ÷ 5 = 5 groups. Each group is 8 km.';
-            },
-            fresh: function () {
-              return { km: T.start, reached: false, finished: false };
-            },
-          },
-          free: {
-            goal: 'Six signs. Change the unit each time, or a scoop melts.',
-            hello: [
-              'omar',
-              'wow',
-              'It is so hot! Read the signs, fast, before the ice cream melts.',
-            ],
-            draw: drawRace,
-            act: raceAct,
-            hint: 'Look at the unit first. Miles: groups of 5. Kilometres: groups of 8.',
-            fresh: function () {
-              return { q: newSign(), round: 0, right: 0, scoops: G.scoops, over: false };
-            },
-          },
-        };
-
-        /* ================= Practice ================= */
-        function drawPractice() {
-          paint(CHALLENGE[S.pi].draw(S.cur));
-          $('eq').textContent = '';
-          $('hintline').textContent = '';
-          Kit.work(S.cur.lines, '');
-        }
-        function finishPractice() {
-          var c = CHALLENGE[S.pi];
-          var last = S.pi === CHALLENGE.length - 1;
-          S.cur.finished = true;
-          markDone();
-          say(c.bye[0], 'happy', c.bye[1]);
-          $('act').textContent = '';
-          $('act').appendChild(
-            button(last ? 'Save the ice cream' : 'Next challenge', 'primary wide', function () {
-              if (last) return open('free');
-              S.pi += 1;
-              return load();
-            }),
-          );
-          drawPractice();
-        }
-        /** One tap on a drawn choice of the open challenge; what it is worth is the challenge's own rule. */
-        function tapPractice(id) {
-          var c = CHALLENGE[S.pi];
-          if (S.tab !== 'practice' || S.cur.finished || !c.tapAns) return undefined;
-          if (id !== c.tapAns) return feedback(c.wrong(id), 'bad');
-          feedback(c.right, 'good');
-          return finishPractice();
-        }
-        function practiceAct() {
-          var c = CHALLENGE[S.pi];
-          $('act').textContent = '';
-          if (S.cur.finished) return finishPractice();
-          if (c.pad) $('act').appendChild(ask(c.pad, c.wrong, c.right, finishPractice));
-          else if (c.chips)
-            $('act').appendChild(
-              chips(c.goal, c.chips, function (v) {
-                if (v !== c.ans) return feedback(c.wrong(v), 'bad');
-                feedback(c.right, 'good');
-                return finishPractice();
-              }),
-            );
-          return undefined;
-        }
-        /* ================= Steps ================= */
-        function drawPick() {
-          var box = $('pick');
-          box.textContent = '';
-          CHALLENGE.forEach(function (c, i) {
-            var b = button(
-              String(i + 1),
-              (i === S.pi ? 'chosen ' : '') + (S.done['p' + i] ? 'done' : ''),
-              function () {
-                S.pi = i;
-                load();
-              },
-              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
-            );
-            b.setAttribute('aria-pressed', String(i === S.pi));
-            box.appendChild(b);
-          });
-          $('count').textContent = S.pi + 1 + ' of ' + CHALLENGE.length;
-        }
-        function load() {
-          Story.stop();
-          var step = STEP[S.tab];
-          if (!S.kept[key()]) S.kept[key()] = step ? step.fresh() : { lines: [], finished: false };
-          S.cur = S.kept[key()];
-          $('act').textContent = '';
-          feedback('', '');
-          Kit.work([], '');
-          var c = step || CHALLENGE[S.pi];
-          say(c.hello[0], c.hello[1], c.hello[2]);
-          $('goal').textContent = c.goal;
-          showReward();
-          drawPick();
-          (step ? step.draw : drawPractice)();
-          (step ? step.act : practiceAct)();
-        }
-        function again() {
-          S.kept[key()] = null;
-          load();
-        }
-        $('hint').addEventListener('click', function () {
-          var c = STEP[S.tab] || CHALLENGE[S.pi];
-          say('rehab', 'think', typeof c.hint === 'function' ? c.hint(S.cur) : c.hint);
-        });
-        $('again').addEventListener('click', again);
-
-        /* ---- Hands ---- */
-        Kit.pieces(svg, 'spot', { tap: addGroup, drop: function () {} });
-        Kit.pieces(svg, 'coach', {
-          tap: function () {
-            coachTo(S.cur.km + 5, true);
-          },
-          move: function (p) {
-            coachTo((p.x - 20) / 4, false);
-          },
-          drop: function (p) {
-            coachTo((p.x - 20) / 4, true);
-          },
-          cancel: function () {
-            drawStop();
-          },
-        });
-
-        Kit.pieces(svg, 'pick', { tap: tapPractice, drop: function () {} });
-
-        var open = Kit.tabs(function (tab) {
-          S.tab = tab;
-          load();
-        });
-        Story.askReset($('reset'), function () {
-          S.done = {};
-          S.kept = {};
-          S.pi = 0;
-          open(STEPS[0]);
-        });
-        open(STEPS[0]);
+          }),
+        );
       })();
     </script>
   </body>
