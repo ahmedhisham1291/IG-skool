@@ -2995,6 +2995,61 @@ export type Database = {
         };
         Relationships: [];
       };
+      study_plans: {
+        Row: {
+          kid_id: string;
+          updated_at: string;
+          weekly_goal: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          kid_id: string;
+          updated_at?: string;
+          weekly_goal?: number;
+        };
+        Update: {
+          kid_id?: string;
+          updated_at?: string;
+          weekly_goal?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'study_plans_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'study_plans_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'study_plans_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'study_plans_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'study_plans_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: true;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
+        ];
+      };
       subjects: {
         Row: {
           created_at: string;
@@ -4487,6 +4542,7 @@ export type Database = {
         }[];
       };
       set_recap_covers: { Args: { p_lessons: string[]; p_recap: string }; Returns: number };
+      set_weekly_goal: { Args: { p_goal: number }; Returns: number };
       setting_int: {
         Args: { p_default: number; p_key: string; p_max: number; p_min: number };
         Returns: number;

@@ -15,6 +15,7 @@ export { sectionCounts } from './model/chapter';
 export { unitTestLine } from './components/UnitTestRow';
 export type { OutlineUnitTest } from './model/unitTest';
 export { ChapterLabScreen } from './screens/ChapterLabScreen';
+export { GoalScreen } from './screens/GoalScreen';
 export { LearnScreen } from './screens/LearnScreen';
 export { LessonScreen } from './screens/LessonScreen';
 /** Sends video progress the server has not confirmed yet (docs/adr/0071); kid area only. */
