@@ -28,6 +28,7 @@ import { CompletionCard } from '../components/CompletionCard';
 import { MistakesPanel, NotesPanel, QuizPanel, RecapPanel } from '../components/LessonPanels';
 import { LessonLayout } from '../components/LessonLayout';
 import { LessonVideo } from '../components/LessonVideo';
+import { SaveButton } from '../components/SaveButton';
 import { VideoComing } from '../components/VideoComing';
 import { VideoFrame, VideoLoading } from '../components/VideoFrame';
 import { useLesson, useOutline } from '../hooks/useLearn';
@@ -66,6 +67,8 @@ export interface LessonViewProps {
   onOpenLesson: (lessonId: string) => void;
   /** Links to the pictures in the notes, when already at hand (the gallery). */
   notePictures?: ImageUrlResponse;
+  /** Saves the lesson to come back to, or takes it off the list (docs/adr/0162). */
+  save?: ReactNode;
   /** The Files tab: the lesson's attachments. Without it (switched off) the tab is not shown. */
   files?: ReactNode;
   /** The Lab tab: the lesson's bundled lab. Without it (no lab in this app) the tab is not shown. */
@@ -105,7 +108,12 @@ function LessonLead(props: LessonViewProps & { lesson: LessonDetail; soon: boole
   return (
     <>
       <View style={styles.head}>
-        <Text variant="title">{lesson.title}</Text>
+        <View style={styles.titleRow}>
+          <Text variant="title" style={styles.title}>
+            {lesson.title}
+          </Text>
+          {props.save}
+        </View>
         {lesson.summary ? (
           <Text variant="bodyLarge" tone="textMuted">
             {lesson.summary}
@@ -280,6 +288,7 @@ export function LessonScreen() {
       onStartQuiz={(id) => router.push(assessmentRoutes.quiz(id))}
       freshQuiz={freshQuiz}
       onOpenLesson={(id) => router.push(learnRoutes.lesson(id))}
+      save={detail ? <SaveButton lessonId={detail.id} /> : undefined}
       files={
         filesOn && lessonId && hasSlot('lessonFiles') ? (
           <Slot name="lessonFiles" lessonId={lessonId} />
@@ -290,4 +299,8 @@ export function LessonScreen() {
   );
 }
 
-const styles = StyleSheet.create({ head: { gap: space(2) } });
+const styles = StyleSheet.create({
+  head: { gap: space(2) },
+  titleRow: { flexDirection: 'row', alignItems: 'flex-start', gap: space(2) },
+  title: { flex: 1 },
+});

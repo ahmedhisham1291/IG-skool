@@ -5,7 +5,7 @@
 // nothing else, each once, from every subject (docs/adr/0118): no subject title is a heading.
 import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
-import { BookOpen, Search } from '@/ui/icons';
+import { BookOpen, Bookmark, Search } from '@/ui/icons';
 import { View } from 'react-native';
 import { assessmentRoutes } from '@/features/assessments';
 import { useCurrentName, useCurrentUserId } from '@/features/auth';
@@ -30,6 +30,7 @@ import { sectionCounts, sumCounts } from '../model/chapter';
 import { useOpenParts } from '@/lib/openPartsStore';
 import { chapterKey, isOpen, type OpenState } from '@/lib/openParts';
 import { useOutline } from '../hooks/useLearn';
+import { useSavedLessons } from '../hooks/useSaved';
 import { useRefreshOnFocus } from '@/lib/refreshOnFocus';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import type { Outline, OutlineSection } from '../model/outline';
@@ -43,6 +44,8 @@ export interface LearnViewProps {
   onOpenSection: (sectionId: string) => void;
   /** Opens the search; left out, there is no line for it. */
   onSearch?: () => void;
+  /** How many lessons the kid saved, and where they are; none, no line. */
+  saved?: { count: number; onOpen: () => void };
   /** Quiz questions waiting to be put right (docs/adr/0160); none, no row. */
   mistakes?: ReactNode;
   /** The chapter lab and the chapter exam; the gallery and some tests leave them out. */
@@ -122,7 +125,7 @@ function OutlineBody(props: Omit<LearnViewProps, 'title' | 'state'> & { outline:
       {outline.open ? null : (
         <Notice message={outline.someOpen ? words.lockedSomeNotice : words.lockedNotice} />
       )}
-      {props.onSearch || props.mistakes ? (
+      {props.onSearch || props.saved || props.mistakes ? (
         <View>
           {props.onSearch ? (
             <Row
@@ -131,6 +134,16 @@ function OutlineBody(props: Omit<LearnViewProps, 'title' | 'state'> & { outline:
               onPress={props.onSearch}
               last
               testID="search-row"
+            />
+          ) : null}
+          {props.saved && props.saved.count > 0 ? (
+            <Row
+              icon={Bookmark}
+              title={words.saved.title}
+              subtitle={words.saved.count(props.saved.count)}
+              onPress={props.saved.onOpen}
+              last
+              testID="saved-row"
             />
           ) : null}
           {props.mistakes}
@@ -185,6 +198,7 @@ export function LearnScreen() {
   useRefreshOnFocus();
   const name = useCurrentName();
   const outline = useOutline();
+  const saved = useSavedLessons(outline.data);
   const { open, toggle } = useOpenParts(useCurrentUserId());
   return (
     <LearnView
@@ -197,6 +211,10 @@ export function LearnScreen() {
       onOpenUnitTest={(id) => router.push(assessmentRoutes.exam(id))}
       openParts={open}
       onToggle={toggle}
+      saved={{
+        count: saved.length,
+        onOpen: () => router.push(learnRoutes.saved),
+      }}
       onSearch={() => router.push(learnRoutes.search)}
       mistakes={<PracticeRow />}
     />

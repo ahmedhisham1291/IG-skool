@@ -7622,6 +7622,20 @@ COMMENT ON TABLE "public"."rate_limits" IS 'Fixed-window counters for check_rate
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."saved_lessons" (
+    "kid_id" "uuid" DEFAULT "auth"."uid"() NOT NULL,
+    "lesson_id" "uuid" NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL
+);
+
+
+ALTER TABLE "public"."saved_lessons" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."saved_lessons" IS 'Lessons a kid marked to come back to (docs/adr/0162). The kid''s own rows only; a kid''s list ends with the profile.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."storage_deletions" (
     "bucket" "text" NOT NULL,
     "path" "text" NOT NULL,
@@ -8077,6 +8091,11 @@ ALTER TABLE ONLY "public"."rate_limits"
 
 
 
+ALTER TABLE ONLY "public"."saved_lessons"
+    ADD CONSTRAINT "saved_lessons_pkey" PRIMARY KEY ("kid_id", "lesson_id");
+
+
+
 ALTER TABLE ONLY "public"."sections"
     ADD CONSTRAINT "sections_pkey" PRIMARY KEY ("id");
 
@@ -8372,6 +8391,10 @@ CREATE INDEX "questions_tags_idx" ON "public"."questions" USING "gin" ("tags");
 
 
 CREATE INDEX "rate_limits_window_start_idx" ON "public"."rate_limits" USING "btree" ("window_start");
+
+
+
+CREATE INDEX "saved_lessons_lesson_idx" ON "public"."saved_lessons" USING "btree" ("lesson_id");
 
 
 
@@ -8969,6 +8992,16 @@ ALTER TABLE ONLY "public"."questions"
 
 
 
+ALTER TABLE ONLY "public"."saved_lessons"
+    ADD CONSTRAINT "saved_lessons_kid_id_fkey" FOREIGN KEY ("kid_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."saved_lessons"
+    ADD CONSTRAINT "saved_lessons_lesson_id_fkey" FOREIGN KEY ("lesson_id") REFERENCES "public"."lessons"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."sections"
     ADD CONSTRAINT "sections_subject_id_fkey" FOREIGN KEY ("subject_id") REFERENCES "public"."subjects"("id") ON DELETE CASCADE;
 
@@ -9433,6 +9466,21 @@ CREATE POLICY "questions: editor update" ON "public"."questions" FOR UPDATE TO "
 ALTER TABLE "public"."rate_limits" ENABLE ROW LEVEL SECURITY;
 
 
+ALTER TABLE "public"."saved_lessons" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "saved_lessons: a kid saves a live lesson" ON "public"."saved_lessons" FOR INSERT TO "authenticated" WITH CHECK ((("kid_id" = ( SELECT "auth"."uid"() AS "uid")) AND (( SELECT "public"."current_app_role"() AS "current_app_role") = 'kid'::"public"."app_role") AND "public"."lesson_is_live"("lesson_id")));
+
+
+
+CREATE POLICY "saved_lessons: own delete" ON "public"."saved_lessons" FOR DELETE TO "authenticated" USING (("kid_id" = ( SELECT "auth"."uid"() AS "uid")));
+
+
+
+CREATE POLICY "saved_lessons: own read" ON "public"."saved_lessons" FOR SELECT TO "authenticated" USING (("kid_id" = ( SELECT "auth"."uid"() AS "uid")));
+
+
+
 ALTER TABLE "public"."sections" ENABLE ROW LEVEL SECURITY;
 
 
@@ -9616,6 +9664,10 @@ CREATE POLICY "strong_session" ON "public"."questions" AS RESTRICTIVE TO "authen
 
 
 CREATE POLICY "strong_session" ON "public"."rate_limits" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."saved_lessons" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
 
@@ -11251,6 +11303,15 @@ GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE "public"."questions" TO "authenticate
 
 
 GRANT ALL ON TABLE "public"."rate_limits" TO "service_role";
+
+
+
+GRANT ALL ON TABLE "public"."saved_lessons" TO "service_role";
+GRANT SELECT,DELETE ON TABLE "public"."saved_lessons" TO "authenticated";
+
+
+
+GRANT INSERT("lesson_id") ON TABLE "public"."saved_lessons" TO "authenticated";
 
 
 

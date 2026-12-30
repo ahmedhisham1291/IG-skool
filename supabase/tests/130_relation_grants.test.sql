@@ -55,6 +55,7 @@ select set_eq(
     'push_tokens SELECT', 'push_tokens DELETE',
     'question_keys SELECT', 'question_keys INSERT', 'question_keys UPDATE', 'question_keys DELETE',
     'questions SELECT', 'questions INSERT', 'questions UPDATE', 'questions DELETE',
+    'saved_lessons SELECT', 'saved_lessons DELETE',
     'sections SELECT', 'sections INSERT', 'sections UPDATE', 'sections DELETE',
     'subjects SELECT', 'subjects INSERT', 'subjects UPDATE', 'subjects DELETE',
     'subscriptions SELECT',
@@ -86,7 +87,9 @@ select set_eq(
     'consents.text_version SELECT', 'consents.accepted_at SELECT', 'consents.method SELECT',
     'consents.text_sha256 SELECT',
     'notifications.read_at UPDATE',
-    'profiles.display_name UPDATE'
+    'profiles.display_name UPDATE',
+    -- A kid writes only which lesson; the kid and the time are the server's (adr 0162).
+    'saved_lessons.lesson_id INSERT'
   ],
   'signed-in users hold exactly the reviewed column privileges'
 );
