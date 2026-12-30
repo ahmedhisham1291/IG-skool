@@ -31,6 +31,9 @@ export interface AssessmentQuestion {
   slot: number | null;
 }
 
+/** A question without its place in an assessment. */
+export type QuestionContent = Omit<AssessmentQuestion, 'position' | 'marks' | 'slot'>;
+
 export interface QuestionKey {
   question_id: string;
   answer_key: unknown;
@@ -110,7 +113,25 @@ export interface WatchWrite {
 export type WatchOutcome =
   { outcome: 'ok'; progress: Progress } | { outcome: 'forbidden' | 'no_video' };
 
+/** open_mistakes() in SQL: a quiz question the kid last answered wrong (docs/adr/0160). */
+export interface Mistake {
+  question_id: string;
+  lesson_id: string;
+  /** The attempt it was missed in: its pictures are read through it. */
+  attempt_id: string;
+  marks: number;
+  missed_at: string;
+  practised_at: string | null;
+}
+
 export interface LearningStore {
+  /** The kid's open mistakes, in no order. */
+  listMistakes(kidId: string): Promise<Mistake[]>;
+  /** Questions by id, outside any assessment. */
+  getQuestions(questionIds: string[]): Promise<Map<string, QuestionContent>>;
+  lessonTitles(lessonIds: string[]): Promise<Map<string, string>>;
+  /** Stores the latest practice answer of the kid to the question. */
+  recordPractice(kidId: string, questionId: string, isCorrect: boolean, at: Date): Promise<void>;
   getAssessment(id: string): Promise<Assessment | null>;
   /** The published quiz of a lesson, if any (completion, adr 0112). */
   getLessonQuiz(lessonId: string): Promise<Assessment | null>;

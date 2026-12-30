@@ -146,3 +146,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0154](0154-large-texts-packed-and-icons-one-by-one.md) | The phone keeps the lab pages and the PDF viewer packed and unpacks one when it opens; icons come from `@/ui/icons`, each from its own file: 28 MB of code became 11 |
 | [0155](0155-a-light-robot-check-and-fewer-waits-at-sign-in.md) | Sign-in waits less: the early robot check survives the turn from student to parent, `/captcha` is a small page without a framework, the phone claims its session beside the question, and the website runs in Frankfurt |
 | [0156](0156-plain-labs.md) | A lesson's lab is plain, like the recap labs: one task above one drawing, live numbers, practice questions of every type in the workbook exercise; no story, no characters |
+| [0160](0160-practise-my-mistakes.md) | A kid practises the quiz questions they last got wrong until each is right: `practice-mistakes`, `practice_answers`, no grade changes |

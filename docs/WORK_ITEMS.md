@@ -480,6 +480,10 @@ Asked by the owner on 30 December 2026: a new build for the stores. Version 1.0.
 
 Asked by the owner on 30 December 2026: sign-in still loads for a long time in 1.1.0. The early robot check is kept when a person turns to "Parent", its page is light, the calls after the password go together and the website runs in Frankfurt (docs/adr/0155). Done when: a parent's press uses the pass fetched as the screen opened, the page sends the same messages as before, and CI is green.
 
+## W450 Practise my mistakes
+
+Asked by the owner on 30 December 2026: a short round of the questions a kid got wrong (docs/adr/0160). Done when: a kid can put a missed quiz question right without taking the quiz again, no grade changes, no key of another question can be read, and CI is green.
+
 ## W437 A plain lab for the area of a parallelogram
 
 Asked by the owner on 30 December 2026: lesson labs should look and teach like the recap labs (docs/adr/0156). Done when: the lab of L8-15.2a is replaced, its number test and its touch test pass, CI is green and the update is out.
