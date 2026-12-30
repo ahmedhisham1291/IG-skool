@@ -25,6 +25,9 @@ function CaptchaBridge({ siteKey }: { siteKey: string }) {
       action="app"
       label={strings.auth.signIn.captcha}
       onInteractive={() => post({ source: CAPTCHA_MESSAGE_SOURCE, type: 'interactive' })}
+      onReason={(code) => {
+        if (/^\d{1,8}$/.test(code)) post({ source: CAPTCHA_MESSAGE_SOURCE, type: 'reason', code });
+      }}
       onTapped={() => post({ source: CAPTCHA_MESSAGE_SOURCE, type: 'tapped' })}
       onToken={(token) =>
         post(

@@ -260,6 +260,7 @@ export const strings = {
       failed: 'The robot check did not load. Check your internet, then load it again.',
       stuck: 'The robot check did not finish. Load it again.',
       blocked: (address: string) => `Blocked: ${address}`,
+      reason: (code: string) => `Cloudflare ${code}`,
       retry: 'Load the robot check again',
     },
     webOnly: {

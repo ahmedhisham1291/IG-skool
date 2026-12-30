@@ -20,7 +20,7 @@ interface TurnstileApi {
       appearance: 'interaction-only';
       callback: (token: string) => void;
       'expired-callback': () => void;
-      'error-callback': () => void;
+      'error-callback': (code?: string) => void;
       'timeout-callback': () => void;
       'before-interactive-callback': () => void;
       'after-interactive-callback': () => void;
@@ -66,6 +66,8 @@ export interface TurnstileProps {
   onInteractive?: () => void;
   /** The tap is done: Cloudflare checks it now. */
   onTapped?: () => void;
+  /** Cloudflare's number for a failed check, just before `onToken(null)`. */
+  onReason?: (code: string) => void;
   /** Cloudflare's script did not load, so no pass will come. */
   onLoadError?: () => void;
   className?: string;
@@ -78,6 +80,7 @@ function Turnstile({
   onToken,
   onInteractive,
   onTapped,
+  onReason,
   onLoadError,
   className,
   label,
@@ -96,6 +99,10 @@ function Turnstile({
   React.useEffect(() => {
     onTappedRef.current = onTapped;
   }, [onTapped]);
+  const onReasonRef = React.useRef(onReason);
+  React.useEffect(() => {
+    onReasonRef.current = onReason;
+  }, [onReason]);
   const onLoadErrorRef = React.useRef(onLoadError);
   React.useEffect(() => {
     onLoadErrorRef.current = onLoadError;
@@ -115,7 +122,10 @@ function Turnstile({
           appearance: 'interaction-only',
           callback: (token) => onTokenRef.current(token),
           'expired-callback': () => onTokenRef.current(null),
-          'error-callback': () => onTokenRef.current(null),
+          'error-callback': (code) => {
+            if (code) onReasonRef.current?.(String(code));
+            onTokenRef.current(null);
+          },
           // The tap was asked for and did not come in Cloudflare's time.
           'timeout-callback': () => onTokenRef.current(null),
           'before-interactive-callback': () => onInteractiveRef.current?.(),

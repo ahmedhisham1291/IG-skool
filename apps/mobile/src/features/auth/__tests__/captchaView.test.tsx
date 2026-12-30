@@ -163,6 +163,20 @@ describe('CaptchaView', () => {
       expect(state!.ready).toBe(true);
     });
 
+    it("names Cloudflare's number for a check it refused", async () => {
+      const log = jest.spyOn(logger, 'error').mockImplementation(() => undefined);
+      const data = '{"source":"igs-captcha","type":"reason","code":"600010"}';
+      for (let i = 0; i < 4 && web(); i++) {
+        await act(() => web()!.props.onMessage({ nativeEvent: { url: config!.pageUrl, data } }));
+        await say('expired');
+        await wait(15_000);
+      }
+      expect(screen.getByText('Cloudflare 600010')).toBeTruthy();
+      expect(screen.getByText(/RC-101/)).toBeTruthy();
+      expect(log).toHaveBeenCalledWith('captcha.refused', { reason: '600010' });
+      log.mockRestore();
+    });
+
     it('is loaded again too when the form is sent while it had given up', async () => {
       for (let i = 0; i < 4 && web(); i++) {
         await fail();

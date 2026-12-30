@@ -49,6 +49,8 @@ export interface Captcha {
   failure: ShownError | null;
   /** A frame inside the page was refused; `address` is a scheme and host only. */
   blocked: (address: string) => void;
+  /** Cloudflare's number for the check that is about to fail. */
+  because: (reason: string) => void;
   /** Runs with a pass: now, or as soon as the widget has one. The latest call wins. */
   withPass: (run: (token: string | undefined) => void) => void;
   /** A call of `withPass` waits for the widget. */
@@ -73,12 +75,17 @@ export const TAP_TIMEOUT_MS = 300_000;
  */
 export const PASS_LIFE_MS = 270_000;
 
-function shownFailure(code: ErrorCode, blockedAddress: string | null): ShownError {
+function shownFailure(
+  code: ErrorCode,
+  blockedAddress: string | null,
+  reason: string | null,
+): ShownError {
   const words = strings.auth.captcha;
   const message = code === 'network' || code === 'unavailable' ? words.failed : words.stuck;
   const shown = showError(new AppError(code, 'captcha'), { message });
   // Signed out, no log leaves the phone (docs/adr/0105), so the screen names what was refused.
-  return blockedAddress ? { ...shown, help: words.blocked(blockedAddress) } : shown;
+  if (blockedAddress) return { ...shown, help: words.blocked(blockedAddress) };
+  return reason ? { ...shown, help: words.reason(reason) } : shown;
 }
 
 const APP_CAPTCHA = captchaConfig(env.webUrl, env.turnstile?.siteKey ?? null);
@@ -94,6 +101,7 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
   const [wanted, setWanted] = useState(false);
   const [failure, setFailure] = useState<ShownError | null>(null);
   const blockedAddress = useRef<string | null>(null);
+  const reason = useRef<string | null>(null);
   const failures = useRef(0);
   /** The widget was loaded ahead: its failure is nobody's yet. */
   const early = useRef(false);
@@ -104,6 +112,7 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
     nextRound.current = null;
     failures.current = 0;
     blockedAddress.current = null;
+    reason.current = null;
     setFailure(null);
   }, []);
   useEffect(() => startOver, [startOver]);
@@ -154,7 +163,7 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
     queued.current = null;
     setWaiting(false);
     if (early.current) return setWanted(false);
-    setFailure(shownFailure(code, blockedAddress.current));
+    setFailure(shownFailure(code, blockedAddress.current, reason.current));
   }, []);
   const fail = useCallback(
     (code: ErrorCode) => {
@@ -176,6 +185,10 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
   const blocked = useCallback((address: string) => {
     blockedAddress.current = address;
     logger.error('captcha.frame_blocked', { where: address });
+  }, []);
+  const because = useCallback((code: string) => {
+    reason.current = code;
+    logger.error('captcha.refused', { reason: code });
   }, []);
   const isOn = stable !== null;
   const isWaitingForPass = isOn && wanted && token === null && failure === null;
@@ -228,6 +241,7 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
     slow: needsTap && slowRound === round,
     failure,
     blocked,
+    because,
     withPass,
     waiting,
   };
