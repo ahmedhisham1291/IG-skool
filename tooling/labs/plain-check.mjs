@@ -1,0 +1,174 @@
+// Checks the questions of a plain lab (docs/adr/0156) without the lab's own code: used by every
+// lab.test.mjs. A sum in a question is read and worked out again, a solution is put back into its
+// equation, and a gap is filled and both sides compared. What cannot be read that way must be worked
+// out by the lab's test (`hand`), so that no answer goes in unchecked.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+import { labProblems } from './labs.mjs';
+
+export function readLab(url) {
+  const html = readFileSync(url, 'utf8');
+  const found = /Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html);
+  assert.ok(found, 'the lab has its data');
+  return { html, data: new Function(`return ${found[1]}`)() };
+}
+
+/** Every question of the lab, with its place: "practice 3". */
+export function questions(data) {
+  return Object.entries(data).flatMap(([name, list]) =>
+    Array.isArray(list) && list[0]?.q
+      ? list.map((q, i) => ({ ...q, place: `${name} ${i + 1}` }))
+      : [],
+  );
+}
+const slotsOf = (q) =>
+  (q.parts ?? [])
+    .filter((p) => typeof p !== 'string')
+    .map((p) => (typeof p === 'number' ? p : p.v));
+
+const ALLOWED = /^[\d\s.+\-*/()=;ABC]*$/;
+/** A sum as a kid reads it, worked out; undefined when it is not a plain sum. */
+export function value(text) {
+  const js = text
+    .replaceAll('\u2009', '')
+    .replaceAll(/(\d) (?=\d{3}\b)/g, '$1')
+    .replaceAll('−', '-')
+    .replaceAll('×', '*')
+    .replaceAll('÷', '/')
+    .replaceAll(/(\d+)\[\[([^[\]/]+)\/([^[\]]+)\]\]/g, '($1+($2)/($3))')
+    .replaceAll(/\[\[([^[\]/]+)\/([^[\]]+)\]\]/g, '(($1)/($2))')
+    .replaceAll(/√\(([^()]*)\)|√(\d+)/g, (_, a, b) => `A(${a ?? b})`)
+    .replaceAll(/∛\(([^()]*)\)|∛(\d+)/g, (_, a, b) => `B(${a ?? b})`)
+    // -5^{2} squares only the 5; (-5)^{2} squares it all.
+    .replaceAll(/(\([^()]*\)|[\d.]+)\^\{([^{}]*)\}/g, 'C($1,$2)')
+    .replaceAll(/(\([^()]*C\([^()]*\)\))\^\{([^{}]*)\}/g, 'C($1,$2)');
+  if (!ALLOWED.test(js.replaceAll(',', '')) || !/\d/.test(js) || js.includes('=')) return undefined;
+  try {
+    const out = new Function(
+      'A',
+      'B',
+      'C',
+      `return ${js.replaceAll(/(^|[^\d)\s])\s*-\s*-/g, '$1- -').replaceAll('--', '- -')}`,
+    )(
+      Math.sqrt,
+      (v) => Math.round(Math.cbrt(v) * 1e9) / 1e9,
+      (a, b) => a ** b,
+    );
+    return Number.isFinite(out) ? out : undefined;
+  } catch {
+    return undefined;
+  }
+}
+const near = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
+/** Both sides of an equation, or of a chain of them, are equal; undefined when it cannot be read. */
+export function holds(text) {
+  const sides = text.split('=').map((s) => value(s.trim()));
+  if (sides.length < 2 || sides.includes(undefined)) return undefined;
+  return sides.every((v) => near(v, sides[0]));
+}
+const written = (n) => (n < 0 ? `(−${Math.abs(n)})` : String(n));
+
+/** Whether the right answer checks by itself: true, false, or undefined when it cannot tell. */
+export function checksItself(q) {
+  const want = slotsOf(q);
+  if (!want.length) return undefined;
+  if (/estimate/i.test(q.q)) return undefined;
+  const letter = /\*([a-z])\*/.exec(q.eq ?? '')?.[0];
+  if (letter && /=/.test(q.eq)) {
+    return want.every((v) => holds(q.eq.replaceAll(letter, written(v))) === true);
+  }
+  // The answer filled into its own line: "54 = 3 × " and 18, or 2^{4} × 3^{3}.
+  let i = -1;
+  const filled = q.parts
+    .map((p) => {
+      if (typeof p === 'string') return p;
+      i += 1;
+      return p.up ? `^{${want[i]}}` : `${want[i]}`.replace('-', '−');
+    })
+    .join('');
+  const lines = filled.split(/, | and | {2,}/).filter((s) => s.includes('='));
+  const read = lines.map((s) => holds(s));
+  if (read.length && !read.includes(undefined)) return read.every(Boolean);
+  // A sum with a gap: 6^{?} × 6^{4} = 6^{9}.
+  if (q.eq?.includes('?') && want.length === 1) return holds(q.eq.replace('?', String(want[0])));
+  const sum = q.eq ? value(q.eq) : undefined;
+  if (sum !== undefined && q.parts.every((p) => typeof p !== 'string' || !/=/.test(p))) {
+    const mine = value(filled);
+    if (mine !== undefined) return near(sum, mine);
+  }
+  return undefined;
+}
+
+/**
+ * hand: { 'practice 3': [18] } for numbers, 'the text' for one right option, or a function that says
+ * for the text of a tile whether it belongs. Returns the places it checked by reading.
+ */
+export function checkLab(url, hand = {}) {
+  const { html, data } = readLab(url);
+  assert.deepEqual(labProblems(html), []);
+  const left = new Set(Object.keys(hand));
+  const open = [];
+  for (const q of questions(data)) {
+    const at = `${q.place}: ${q.q}`;
+    assert.ok(q.hint && q.ok, `${at} has a hint and an ending`);
+    const mine = hand[q.place];
+    left.delete(q.place);
+    if (q.parts) {
+      const want = slotsOf(q);
+      const order = q.any ? (v) => [...v].sort((a, b) => a - b) : (v) => v;
+      for (const [wrong] of q.why ?? []) {
+        assert.equal(wrong.length, want.length, `${at}: a mistake fills every gap`);
+        assert.ok(!q.neg || wrong.every(Number.isInteger), `${at}: ${wrong} can be typed`);
+        assert.ok(q.neg || wrong.every((v) => v >= 0), `${at}: ${wrong} can be typed`);
+        assert.notDeepEqual(order(wrong), order(want), `${at}: a mistake is not the answer`);
+      }
+      for (const v of want) {
+        assert.ok(v >= 0 || q.neg, `${at}: the pad has a minus`);
+        assert.ok(Number.isInteger(v) || !q.neg, `${at}: the pad has a point`);
+      }
+      const self = checksItself(q);
+      assert.notEqual(self, false, `${at}: ${want} is wrong`);
+      if (mine) assert.deepEqual(order(want), order(mine), at);
+      else if (self === undefined) open.push(at);
+      continue;
+    }
+    const texts = q.range
+      ? Array.from({ length: q.range[1] - q.range[0] + 1 }, (_, i) => String(q.range[0] + i))
+      : q.options;
+    assert.equal(new Set(texts).size, texts.length, `${at}: no option comes twice`);
+    if (Array.isArray(q.a)) {
+      const right = q.a.map(String);
+      for (const t of [...right, ...Object.keys(q.why ?? {})])
+        assert.ok(texts.includes(t), `${at}: ${t} is a tile`);
+      for (const t of Object.keys(q.why ?? {})) assert.ok(!right.includes(t), `${at}: ${t}`);
+      if (typeof mine === 'function')
+        assert.deepEqual(
+          right,
+          texts.filter((t) => mine(t)),
+          at,
+        );
+      else open.push(at);
+    } else {
+      assert.equal(q.why.length, texts.length, `${at}: every option has its reason`);
+      texts.forEach((_, i) => assert.equal(q.why[i] === '', i === q.a, `${at}: reason ${i + 1}`));
+      if (typeof mine === 'string') assert.equal(texts[q.a], mine, at);
+      else open.push(at);
+    }
+  }
+  assert.deepEqual([...left], [], 'every place in hand is a question');
+  assert.deepEqual(open, [], 'every answer is checked');
+  return data;
+}
+
+/* ---- Small number facts, worked out the long way, for the tests ---- */
+export const upTo = (n, from = 1) => Array.from({ length: n - from + 1 }, (_, i) => from + i);
+export const factors = (n) => upTo(n).filter((d) => n % d === 0);
+export const isPrime = (n) => factors(n).length === 2;
+export const hcf = (...list) =>
+  Math.max(...factors(list[0]).filter((d) => list.every((n) => n % d === 0)));
+export const lcm = (...list) => {
+  let m = Math.max(...list);
+  while (list.some((n) => m % n)) m += 1;
+  return m;
+};

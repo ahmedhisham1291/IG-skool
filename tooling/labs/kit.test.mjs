@@ -146,3 +146,15 @@ test('texts that share a start and an end are kept once', () => {
   assert.deepEqual(share(['abXcd', 'abYYcd']), ['ab', ['X', 'YY'], 'cd']);
   assert.deepEqual(share(['aa', 'aaa']), ['aa', ['', 'a'], '']);
 });
+
+test('a plain lab gets the plain part, and never together with a story', () => {
+  const quiet = src.replace('<script>', '<!-- lab-kit: plain --><script>');
+  const plain = { css: '.q{}', js: 'var Lab = {};' };
+  const out = buildLab(quiet, 'p{}', 'var Kit = {};', undefined, plain);
+  assert.match(out, /\.q\{\}/);
+  assert.match(out, /var Kit = \{\};\n\s*var Lab = \{\};/);
+  assert.doesNotMatch(out, /lab-kit: plain/);
+  assert.doesNotMatch(buildLab(src, '', '', undefined, plain), /var Lab/);
+  const both = quiet.replace('<script>', '<!-- lab-kit: story aya --><script>');
+  assert.throws(() => buildLab(both, '', '', undefined, plain), /not both/);
+});

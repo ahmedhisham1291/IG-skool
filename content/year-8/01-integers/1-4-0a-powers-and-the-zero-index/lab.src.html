@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Powers and the zero index lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Powers and the zero index<small>Learner 8, Chapter 1</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'What does the small number do?',
+          intro: 'In 2^{5}, five 2s are multiplied together.',
+          make: [
+            { b: 2, n: 5 },
+            { b: 3, n: 4 },
+            { b: 5, n: 0 },
+          ],
+          end: 'You can read, write and work out powers.',
+          how: [
+            'For every question',
+            'The index counts the numbers in the multiplication.',
+            '2^{5} is 2 × 2 × 2 × 2 × 2, not 2 × 5.',
+            'Any number except 0, to the power 0, is 1.',
+          ],
+          words: [
+            ['Power', '2^{5} = 2 × 2 × 2 × 2 × 2 = 32'],
+            ['Index', 'The small number: in 2^{5} it is 5'],
+            ['Base', 'The number you multiply: in 2^{5} it is 2'],
+            ['Power 1', '7^{1} = 7'],
+            ['Power 0', '7^{0} = 1'],
+          ],
+          zero: [
+            {
+              q: 'Each step divides by 4. What is 4^{0}?',
+              eq: '4^{3} = 64, 4^{2} = 16, 4^{1} = 4',
+              parts: ['4^{0} = ', 1],
+              why: [[[0], 'Follow the pattern: 4 ÷ 4 is not 0.']],
+              no: 'Divide by 4 once more.',
+              hint: '4 ÷ 4 = ?',
+              ok: '64, 16, 4, 1: divide by 4 each time.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '9^{0} + 9^{1}',
+              parts: [10],
+              why: [
+                [[9], '9^{0} is 1, not 0.'],
+                [[18], '9^{0} is 1, not 9.'],
+                [[2], '9^{1} is 9.'],
+              ],
+              hint: '9^{0} = 1 and 9^{1} = 9.',
+              ok: '1 + 9 = 10.',
+            },
+            {
+              q: 'Add them up.',
+              eq: '3^{0} + 3^{1} + 3^{2}',
+              parts: [13],
+              why: [
+                [[12], '3^{0} is 1, not 0.'],
+                [[10], '3^{2} is 9, not 6.'],
+                [[9], '3^{0} is 1 and 3^{2} is 9.'],
+              ],
+              hint: '1 + 3 + 9.',
+              ok: '1 + 3 + 9 = 13.',
+            },
+          ],
+          compare: [
+            {
+              q: 'Work out both.',
+              parts: ['2^{4} = ', 16, ' and 4^{2} = ', 16],
+              why: [
+                [[8, 8], 'You multiplied 2 × 4. A power is repeated multiplying.'],
+                [[8, 16], '2^{4} is 2 × 2 × 2 × 2.'],
+              ],
+              hint: '2 × 2 × 2 × 2, and 4 × 4.',
+              ok: 'They are equal. Is that always so?',
+            },
+            {
+              q: 'Now 3 and 4. Work out both.',
+              parts: ['3^{4} = ', 81, ' and 4^{3} = ', 64],
+              why: [
+                [[12, 12], 'You multiplied 3 × 4. A power is repeated multiplying.'],
+                [[64, 81], 'You have them the wrong way round.'],
+                [[81, 81], '4^{3} is 4 × 4 × 4.'],
+              ],
+              hint: '3 × 3 × 3 × 3, and 4 × 4 × 4.',
+              ok: 'Not equal. 2^{4} = 4^{2} was a special case.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Write it as one power.',
+              eq: '7 × 7 × 7 × 7',
+              parts: ['7', { v: 4, up: 1 }],
+              why: [
+                [[28], 'Do not multiply 7 × 4. Count the 7s.'],
+                [[7], 'The index counts the 7s.'],
+                [[3], 'Count the 7s, not the × signs.'],
+              ],
+              hint: 'How many 7s are there?',
+              ok: 'Four 7s.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '5^{3}',
+              parts: [125],
+              why: [
+                [[15], 'That is 5 × 3. You need 5 × 5 × 5.'],
+                [[25], 'That is 5^{2}. Multiply by 5 once more.'],
+                [[243], 'That is 3^{5}.'],
+              ],
+              hint: '5 × 5 = 25. Then × 5.',
+              ok: '25 × 5 = 125.',
+            },
+            {
+              q: 'You know that 2^{5} = 32. What is 2^{7}?',
+              parts: [128],
+              why: [
+                [[64], 'That is 2^{6}. Double it once more.'],
+                [[14], 'That is 2 × 7.'],
+                [[34], 'Do not add 2. Double it twice.'],
+              ],
+              hint: 'From 2^{5} to 2^{7} you double two times.',
+              ok: '32 × 2 × 2 = 128.',
+            },
+            {
+              q: 'Write 1000 as a power of 10.',
+              parts: ['1000 = 10', { v: 3, up: 1 }],
+              why: [
+                [[100], '10 × 100 = 1000, but the index counts the 10s.'],
+                [[4], 'Count the zeros, not the digits.'],
+              ],
+              hint: 'How many zeros?',
+              ok: '10 × 10 × 10.',
+            },
+            {
+              q: 'Write 64 as a power in two ways.',
+              parts: ['64 = 2', { v: 6, up: 1 }, ' = 4', { v: 3, up: 1 }],
+              why: [
+                [[32, 16], 'Those are for × . How many 2s do you multiply to get 64?'],
+                [[5, 3], '2^{5} = 32. Double once more.'],
+              ],
+              no: 'Double from 2: 2, 4, 8 and so on. Count.',
+              hint: '2, 4, 8, 16, 32, 64: count them.',
+              ok: 'Each 4 is two 2s, so six 2s are three 4s.',
+            },
+            {
+              q: 'A student writes 2^{6} = 12. What went wrong?',
+              options: ['They multiplied 2 × 6', 'They added 2 + 6', 'Nothing, it is correct'],
+              a: 0,
+              why: ['', '2 + 6 = 8, not 12.', '2^{6} has six 2s multiplied together.'],
+              hint: 'How did they get 12?',
+              ok: '2^{6} = 2 × 2 × 2 × 2 × 2 × 2 = 64.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '(−3)^{0} + 6^{0}',
+              neg: true,
+              parts: [2],
+              why: [
+                [[0], 'Any number except 0, to the power 0, is 1.'],
+                [[3], 'Each one is 1, not the number.'],
+              ],
+              hint: 'What is each one?',
+              ok: '1 + 1 = 2. A negative number to the power 0 is 1 too.',
+            },
+            {
+              q: 'Add them. Then find the pattern: the sum is one less than which power of 2?',
+              eq: '2^{0} + 2^{1} + 2^{2} + 2^{3} + 2^{4}',
+              parts: ['Sum = ', 31, ' = 2', { v: 5, up: 1 }, ' − 1'],
+              why: [
+                [[30, 5], '2^{0} is 1, not 0.'],
+                [[31, 4], '2^{4} = 16. Too small.'],
+              ],
+              no: '1 + 2 + 4 + 8 + 16, then add 1.',
+              hint: '1 + 2 + 4 + 8 + 16 = ?',
+              ok: '32 − 1 = 31.',
+            },
+            {
+              q: 'Does the same pattern work for 4? Is 4^{0} + 4^{1} + 4^{2} equal to 4^{3} − 1?',
+              options: ['Yes', 'No: 21 is not 63', 'No: 20 is not 63'],
+              a: 1,
+              why: ['Work out both sides.', '', '4^{0} is 1, not 0.'],
+              hint: '1 + 4 + 16, and 64 − 1.',
+              ok: '1 + 4 + 16 = 21, but 64 − 1 = 63. The pattern is special for 2.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            steps: [
+              {
+                id: 'grow',
+                tab: 'Grow',
+                how: [
+                  'What to look for',
+                  'One more in the index: multiply once more.',
+                  'One less: divide once.',
+                  'So index 0 gives 1, not 0.',
+                ],
+                start: function () {
+                  return { at: 0, n: [2, 2, 3], ok: [false, false, false] };
+                },
+                draw: function (ui, s) {
+                  var m = DATA.make[s.at];
+                  var n = s.n[s.at];
+                  var v = Math.pow(m.b, n);
+                  var want = Math.pow(m.b, m.n);
+                  if (v === want) s.ok[s.at] = true;
+                  var ok = function (k) {
+                    return s.ok[k];
+                  };
+                  ui.pick(3, s.at, ok, 'Power', function (k) {
+                    s.at = k;
+                  });
+                  ui.task('Your task', 'Change the index until ' + m.b + '^{?} = ' + want + '.');
+                  ui.eq(m.b + '^{' + n + '} = ' + v);
+                  var tiles = [{ t: '1', cls: 'dim' }];
+                  for (var i = 0; i < n; i += 1) tiles.push({ t: '× ' + m.b, cls: 'on' });
+                  ui.board(tiles, 6);
+                  var go = function (d) {
+                    return function () {
+                      s.n[s.at] = n + d;
+                    };
+                  };
+                  ui.mover(
+                    [
+                      ['−', 'Index one less', go(-1), n === 0],
+                      ['+', 'Index one more', go(1), n === 6],
+                    ],
+                    'Index ' + n,
+                  );
+                  ui.metrics([
+                    ['Power', m.b + '^{' + n + '}', 'index ' + n, 'gold'],
+                    [
+                      'Value',
+                      String(v),
+                      n === 0
+                        ? 'no ' + m.b + 's at all'
+                        : n + (n === 1 ? ' time' : ' times') + ' × ' + m.b,
+                      v === want ? 'ok' : 'blue',
+                    ],
+                  ]);
+                  if (v !== want) return;
+                  var words = [
+                    'Five 2s multiplied make 32. That is not 2 × 5 = 10.',
+                    'Four 3s multiplied make 81.',
+                    'Divide by 5 each time: 125, 25, 5, 1. So 5^{0} = 1, not 0.',
+                  ][s.at];
+                  var left = [0, 1, 2].filter(function (k) {
+                    return !ok(k);
+                  });
+                  if (left.length) {
+                    ui.say(words, 'good');
+                    ui.button('Next power', function () {
+                      s.at = left[0];
+                    });
+                  } else ui.done(words);
+                },
+              },
+              {
+                id: 'zero',
+                tab: 'Zero',
+                how: [
+                  'The index 0',
+                  'Go down: divide by the base each time.',
+                  'The step after 4 is 4 ÷ 4 = 1.',
+                  'It works for every base except 0.',
+                ],
+                rounds: DATA.zero,
+              },
+              {
+                id: 'compare',
+                tab: 'Compare',
+                how: [
+                  'Can you swap them?',
+                  '2^{4} and 4^{2} are equal.',
+                  'Try other numbers before you believe it.',
+                  'One example that fails is enough.',
+                ],
+                rounds: DATA.compare,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

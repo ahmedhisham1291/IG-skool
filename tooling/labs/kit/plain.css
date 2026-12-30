@@ -1,0 +1,279 @@
+/* The plain part of the lab kit (docs/adr/0156): one task, one drawing, live numbers, practice.
+   Added after kit.css for a lab with the marker "lab-kit: plain". */
+.intro {
+  margin-bottom: 12px;
+}
+.task {
+  margin: 0 0 8px;
+}
+.task .n {
+  display: block;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--brass-deep);
+}
+.task .q {
+  display: block;
+  font-family: var(--font);
+  font-size: 19px;
+  line-height: 27px;
+  font-weight: 500;
+}
+sup {
+  font-size: 0.66em;
+  line-height: 0;
+  vertical-align: 0.55em;
+}
+.frac {
+  display: inline-block;
+  vertical-align: middle;
+  text-align: center;
+  line-height: 1.15;
+  margin: 0 2px;
+  font-size: 0.86em;
+}
+.frac > span {
+  display: block;
+  padding: 0 3px;
+}
+.frac > span + span {
+  border-top: 1.5px solid currentColor;
+}
+.eqline {
+  line-height: 38px;
+}
+.eqline:empty {
+  display: none;
+}
+.scene {
+  max-width: 480px;
+  margin: 0 auto;
+}
+.scene * {
+  pointer-events: none;
+}
+.scene .drag,
+.scene .drag * {
+  pointer-events: all;
+}
+.scene text {
+  font-family: var(--read);
+}
+.board {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  margin: 8px auto 0;
+  max-width: 480px;
+}
+.board:empty {
+  display: none;
+}
+.tile {
+  min-height: 44px;
+  min-width: 0;
+  padding: 6px 2px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 24px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tile > span {
+  max-width: 100%;
+}
+button.tile[aria-pressed='true'],
+.tile.on {
+  background: #e8f1fa;
+  border-color: var(--sky-deep);
+  box-shadow: inset 0 0 0 1px var(--sky-deep);
+}
+.tile.gold {
+  background: #f7edd9;
+  border-color: var(--brass);
+}
+.tile.good {
+  background: var(--success-soft);
+  border-color: var(--success);
+  color: var(--success);
+}
+.tile.bad {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.tile.dim {
+  background: var(--paper);
+  color: #6b7890;
+}
+.tile.bare {
+  border-color: transparent;
+  background: transparent;
+}
+.tile.word {
+  font-family: var(--read);
+  font-size: 14px;
+  line-height: 19px;
+}
+.tile:disabled {
+  cursor: default;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.metrics.even {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.metrics:empty {
+  display: none;
+}
+.metric {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 8px 10px;
+  min-width: 0;
+}
+.metric .k,
+.metric .f {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+.metric .v {
+  font-family: var(--font);
+  font-size: 22px;
+  line-height: 30px;
+}
+.metric.blue .v {
+  color: var(--sky-deep);
+}
+.metric.gold .v {
+  color: var(--brass-deep);
+}
+.metric.ok {
+  background: var(--success-soft);
+  border-color: var(--success);
+}
+.pick {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.pick .btn {
+  padding: 8px 0;
+  text-align: center;
+  position: relative;
+  min-width: 0;
+}
+.pick .btn.done {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.pick .btn.done::after {
+  content: '✓' / '';
+  position: absolute;
+  top: 0;
+  right: 5px;
+  font-size: 12px;
+  line-height: 18px;
+}
+.act .btn {
+  text-align: center;
+}
+.act .btn.option {
+  text-align: left;
+  font-family: var(--read);
+  font-size: 16px;
+  line-height: 24px;
+}
+.act .btn.wrong {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.act .btn.right {
+  background: var(--success-soft);
+  border-color: var(--success);
+  color: var(--success);
+  opacity: 1;
+}
+.move {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.move output {
+  font-family: var(--font);
+  font-size: 18px;
+  min-width: 96px;
+  text-align: center;
+}
+.move .btn {
+  padding: 10px 6px;
+  white-space: nowrap;
+  text-align: center;
+}
+.screen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 5px;
+  font-family: var(--font);
+  font-size: 22px;
+  line-height: 32px;
+}
+.slot {
+  min-width: 56px;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-bottom: 2px solid var(--brass);
+  border-radius: 10px 10px 4px 4px;
+  background: var(--surface);
+  font-family: var(--font);
+  font-size: 23px;
+  line-height: 32px;
+  text-align: center;
+}
+.slot.up {
+  min-width: 44px;
+  font-size: 17px;
+  margin: 0 2px 18px -3px;
+}
+.slot[aria-pressed='true'] {
+  border-color: var(--sky-deep);
+  box-shadow: inset 0 0 0 1px var(--sky-deep);
+}
+.keys {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(44px, 1fr));
+  gap: 6px;
+}
+.keys .btn {
+  padding: 8px 0;
+  font-size: 20px;
+  text-align: center;
+}
+.actions .btn {
+  flex: 1 1 auto;
+  text-align: center;
+}
+.how {
+  margin: 0;
+  padding-left: 22px;
+}
+.how li {
+  padding: 3px 0;
+}

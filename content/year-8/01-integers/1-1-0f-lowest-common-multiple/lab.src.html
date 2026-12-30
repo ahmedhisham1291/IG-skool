@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Lowest common multiple lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Lowest common multiple<small>Learner 8, Chapter 1</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Where do they meet?',
+          intro: 'The lowest common multiple (LCM) is the first number in both times tables.',
+          jumps: [
+            { by: [4, 6], max: 36 },
+            { by: [6, 9], max: 36 },
+            { by: [5, 15], max: 45 },
+          ],
+          end: 'You can find the LCM of any numbers.',
+          how: [
+            'For every question',
+            'Small numbers: list the multiples of the bigger one.',
+            'Big numbers: use the primes, each with the bigger index.',
+            'The LCM is never smaller than the bigger number.',
+          ],
+          words: [
+            ['LCM', 'Lowest common multiple: the first number in both times tables'],
+            ['From primes', 'Take every prime you need for each number, but share where you can'],
+            ['From powers', 'Take every prime with the bigger index'],
+            ['No shared primes', 'The LCM is the two numbers multiplied: 7 × 9 = 63'],
+            ['One divides the other', 'The LCM is the bigger number: LCM of 6 and 24 is 24'],
+          ],
+          primes: [
+            {
+              q: 'Multiply every prime in the picture once. That is the LCM of 12 and 18.',
+              pic: ['venn', ['12', '18'], [2], [2, 3], [3]],
+              parts: ['LCM = ', 36],
+              why: [
+                [[6], 'That is only the middle: the HCF.'],
+                [[216], 'The middle is shared, so use it once.'],
+                [[72], 'Count the primes again: 2, then 2 and 3, then 3.'],
+              ],
+              hint: '2 × 2 × 3 × 3 = ?',
+              ok: '2 × (2 × 3) × 3 = 36.',
+            },
+            {
+              q: 'Find the LCM of 30 and 42.',
+              pic: ['venn', ['30', '42'], [5], [2, 3], [7]],
+              parts: ['LCM = ', 210],
+              why: [
+                [[6], 'That is only the middle: the HCF.'],
+                [[1260], 'You used 2 and 3 twice. Use the middle once.'],
+                [[35], 'You forgot the middle.'],
+              ],
+              hint: '5 × 2 × 3 × 7 = ?',
+              ok: '5 × (2 × 3) × 7 = 210 = 30 × 7 = 42 × 5.',
+            },
+            {
+              q: 'Now with powers: take the bigger index of each prime.',
+              eq: '2^{2} × 3^{3} and 2^{4} × 3',
+              parts: ['LCM = 2', { v: 4, up: 1 }, ' × 3', { v: 3, up: 1 }],
+              why: [
+                [[2, 1], 'Those are the smaller indices: the HCF.'],
+                [[6, 4], 'You added the indices. Take the bigger one.'],
+              ],
+              no: 'Which index of 2 is bigger? Which index of 3?',
+              hint: 'To hold 2^{4}, you need four 2s.',
+              ok: '2^{4} × 3^{3} holds both numbers, and nothing extra.',
+            },
+          ],
+          practice: [
+            {
+              q: 'What is the LCM of 8 and 12?',
+              parts: [24],
+              why: [
+                [[4], 'That is the HCF. The LCM is at least 12.'],
+                [[96], '96 is a common multiple, but there is a smaller one.'],
+                [[48], '48 is a common multiple, but there is a smaller one.'],
+              ],
+              hint: 'Go up in 12s: 12, 24, 36. Which is the first that 8 divides?',
+              ok: '24 = 8 × 3 = 12 × 2.',
+            },
+            {
+              q: 'What is the LCM of 7 and 9?',
+              parts: [63],
+              why: [
+                [[1], 'That is the HCF.'],
+                [[126], '126 is a common multiple, but there is a smaller one.'],
+                [[16], 'You added.'],
+              ],
+              hint: 'They share no primes.',
+              ok: 'They share no primes, so multiply: 7 × 9.',
+            },
+            {
+              q: 'What is the LCM of 6 and 24?',
+              parts: [24],
+              why: [
+                [[144], '144 is a common multiple, but there is a much smaller one.'],
+                [[6], '6 is not a multiple of 24.'],
+                [[48], '48 is a common multiple, but there is a smaller one.'],
+              ],
+              hint: 'Is 24 in the 6 times table?',
+              ok: '24 is already a multiple of 6.',
+            },
+            {
+              q: 'Use the primes to find the LCM of 45 and 75.',
+              eq: '45 = 3^{2} × 5, 75 = 3 × 5^{2}',
+              parts: ['LCM = ', 225],
+              why: [
+                [[15], 'That is the HCF.'],
+                [[3375], 'That is 45 × 75. They share 3 and 5, so there is a smaller one.'],
+                [[675], 'Take 3^{2}, not 3^{3}.'],
+              ],
+              hint: 'Take 3^{2} and 5^{2}.',
+              ok: '9 × 25 = 225 = 45 × 5 = 75 × 3.',
+            },
+            {
+              q: 'Find the LCM of 90 and 84.',
+              eq: '90 = 2 × 3^{2} × 5, 84 = 2^{2} × 3 × 7',
+              parts: ['LCM = ', 1260],
+              why: [
+                [[6], 'That is the HCF.'],
+                [[7560], 'That is 90 × 84. There is a smaller one.'],
+                [[630], 'You need 2^{2} for 84.'],
+              ],
+              hint: '2^{2} × 3^{2} × 5 × 7.',
+              ok: '4 × 9 × 5 × 7 = 1260.',
+            },
+            {
+              q: 'Two buses leave together at 9:00. One goes every 12 minutes, the other every 20 minutes. After how many minutes do they leave together again?',
+              parts: [60, ' minutes'],
+              why: [
+                [[240], 'They do leave together then, but also earlier.'],
+                [[4], 'That is the HCF. Bus times are multiples of 12 and 20.'],
+                [[32], 'You added. Look for a common multiple.'],
+                [[120], 'They do leave together then, but also earlier.'],
+              ],
+              hint: 'Bus 2: 20, 40, 60. Which is a multiple of 12?',
+              ok: 'At 10:00. The first bus has gone 5 times and the second 3 times.',
+            },
+            {
+              q: 'What is the LCM of 4, 6 and 10?',
+              parts: [60],
+              why: [
+                [[240], '240 is a common multiple, but there is a smaller one.'],
+                [[12], '10 does not divide 12.'],
+                [[120], '120 is a common multiple, but there is a smaller one.'],
+                [[30], '4 does not divide 30.'],
+              ],
+              hint: 'The LCM of 4 and 6 is 12. Now 12 and 10.',
+              ok: '60 = 4 × 15 = 6 × 10 = 10 × 6.',
+            },
+            {
+              q: 'A student says: the LCM of 16 and 9 is 1. What is the truth?',
+              options: [
+                'It is correct',
+                'The HCF is 1, the LCM is 144',
+                'The HCF is 144, the LCM is 1',
+              ],
+              a: 1,
+              why: [
+                '1 is not a multiple of 16.',
+                '',
+                'Turn it round: factors are small, multiples are big.',
+              ],
+              hint: 'Is 1 in the 16 times table?',
+              ok: 'They share no primes, so the HCF is 1 and the LCM is 16 × 9 = 144.',
+            },
+            {
+              q: 'The HCF of two numbers is 4 and their LCM is 60. Neither number is 4. What are they?',
+              any: true,
+              parts: [12, ' and ', 20],
+              why: [
+                [[4, 60], 'That works, but the question says neither number is 4.'],
+                [[15, 4], 'The HCF of 4 and 15 is 1.'],
+                [[6, 10], 'Their HCF is 2 and their LCM is 30.'],
+              ],
+              no: 'Both must be multiples of 4 and divide 60.',
+              hint: 'Multiples of 4 that divide 60: 4, 12, 20, 60.',
+              ok: '12 × 20 = 240 = 4 × 60. HCF × LCM is always the product of the two numbers.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            steps: [
+              {
+                id: 'jumps',
+                tab: 'Jumps',
+                how: [
+                  'What to look for',
+                  'Blue and gold jump along the same line.',
+                  'Move the one that is behind.',
+                  'The first place where they meet is the LCM.',
+                ],
+                start: function () {
+                  return {
+                    at: 0,
+                    n: [
+                      [0, 0],
+                      [0, 0],
+                      [0, 0],
+                    ],
+                    ok: [false, false, false],
+                  };
+                },
+                draw: function (ui, s) {
+                  var j = DATA.jumps[s.at];
+                  var n = s.n[s.at];
+                  var a = n[0] * j.by[0];
+                  var b = n[1] * j.by[1];
+                  var lcm = Math.max(j.by[0], j.by[1]);
+                  while (lcm % j.by[0] || lcm % j.by[1]) lcm += 1;
+                  if (a === lcm && b === lcm) s.ok[s.at] = true;
+                  var ok = function (k) {
+                    return s.ok[k];
+                  };
+                  var hops = [];
+                  for (var i = 0; i < n[0]; i += 1)
+                    hops.push([i * j.by[0], (i + 1) * j.by[0], Lab.C.blue, -1]);
+                  for (var k = 0; k < n[1]; k += 1)
+                    hops.push([k * j.by[1], (k + 1) * j.by[1], Lab.C.deep, 1]);
+                  ui.pick(3, s.at, ok, 'Pair', function (v) {
+                    s.at = v;
+                  });
+                  ui.task(
+                    'Your task',
+                    'Blue jumps in ' +
+                      j.by[0] +
+                      's, gold in ' +
+                      j.by[1] +
+                      's. Where do they first meet?',
+                  );
+                  ui.scene(
+                    180,
+                    Lab.numberLine(
+                      {
+                        min: 0,
+                        max: j.max,
+                        step: s.at === 0 ? 2 : s.at === 1 ? 3 : 5,
+                        every: s.at === 0 ? 2 : 1,
+                        hops: hops,
+                        marks: [
+                          [a, '#9fc3e4'],
+                          [b, '#f0dfba'],
+                        ],
+                      },
+                      84,
+                    ),
+                    'Number line from 0 to ' + j.max,
+                  );
+                  var go = function (w) {
+                    return function () {
+                      n[w] += 1;
+                    };
+                  };
+                  var over = Math.max(a, b) > lcm;
+                  ui.board(
+                    [
+                      {
+                        t: 'Blue + ' + j.by[0],
+                        tap: go(0),
+                        off: a + j.by[0] > j.max || s.ok[s.at],
+                        label: 'Blue jumps ' + j.by[0],
+                      },
+                      {
+                        t: 'Gold + ' + j.by[1],
+                        tap: go(1),
+                        off: b + j.by[1] > j.max || s.ok[s.at],
+                        label: 'Gold jumps ' + j.by[1],
+                        cls: 'gold',
+                      },
+                    ],
+                    2,
+                    'act',
+                  );
+                  ui.metrics([
+                    ['Blue', String(a), n[0] + ' × ' + j.by[0], 'blue'],
+                    ['Gold', String(b), n[1] + ' × ' + j.by[1], 'gold'],
+                  ]);
+                  if (s.ok[s.at]) {
+                    var words =
+                      'They first meet at ' +
+                      lcm +
+                      '. The LCM of ' +
+                      j.by[0] +
+                      ' and ' +
+                      j.by[1] +
+                      ' is ' +
+                      lcm +
+                      (s.at === 2
+                        ? ', because 15 is already a multiple of 5.'
+                        : ', not ' + j.by[0] * j.by[1] + '.');
+                    var left = [0, 1, 2].filter(function (v) {
+                      return !ok(v);
+                    });
+                    if (left.length) {
+                      ui.say(words, 'good');
+                      ui.button('Next pair', function () {
+                        s.at = left[0];
+                      });
+                    } else ui.done(words);
+                  } else if (over) {
+                    ui.say(
+                      'One of them jumped past the first meeting place. Start again, and always move the one behind.',
+                      'bad',
+                    );
+                    ui.button('Start again', function () {
+                      s.n[s.at] = [0, 0];
+                    });
+                  }
+                },
+              },
+              {
+                id: 'primes',
+                tab: 'Primes',
+                how: [
+                  'With primes',
+                  'Put the shared primes in the middle.',
+                  'Multiply everything you see, once.',
+                  'With powers: take the bigger index.',
+                ],
+                rounds: DATA.primes,
+              },
+            ],
+            pictures: {
+              venn: function (ui, a) {
+                ui.scene(
+                  212,
+                  Lab.venn(a[0], a[1], a[2], a[3]),
+                  'Primes of ' + a[0][0] + ' and ' + a[0][1],
+                );
+              },
+            },
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

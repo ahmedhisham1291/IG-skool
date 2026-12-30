@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Dividing powers lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Dividing powers<small>Learner 8, Chapter 1</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Cancel the powers',
+          intro: 'Same base: each number below cancels one above.',
+          cancel: [
+            { b: 2, m: 5, n: 2 },
+            { b: 7, m: 6, n: 4 },
+            { b: 3, m: 4, n: 4 },
+          ],
+          end: 'You can divide powers, even when the bases look different.',
+          how: [
+            'For every question',
+            'Same base? Subtract the indices. Keep the base.',
+            'With × and ÷ together, go from left to right.',
+            'Different bases: change one first.',
+          ],
+          words: [
+            ['Divide', '2^{5} ÷ 2^{2} = 2^{3}: subtract the indices'],
+            ['A hidden index', '8 = 8^{1}, so 8^{6} ÷ 8 = 8^{5}'],
+            ['Same power', '3^{4} ÷ 3^{4} = 3^{0} = 1'],
+            ['Change the base', '4^{5} ÷ 2^{3} = 2^{10} ÷ 2^{3} = 2^{7}'],
+          ],
+          missing: [
+            {
+              q: 'Find the missing index.',
+              eq: '6^{8} ÷ 6^{?} = 6^{3}',
+              parts: ['6', { v: 5, up: 1 }],
+              why: [[[11], 'You added. 8 − ? = 3.']],
+              no: '8 − ? = 3.',
+              hint: '8 − ? = 3.',
+              ok: '8 − 5 = 3.',
+            },
+            {
+              q: 'Now the first index is missing.',
+              eq: '6^{?} ÷ 6^{2} = 6^{7}',
+              parts: ['6', { v: 9, up: 1 }],
+              why: [
+                [[5], 'Then 5 − 2 = 3. You need ? − 2 = 7.'],
+                [[14], 'Subtract, do not divide: ? − 2 = 7.'],
+              ],
+              no: '? − 2 = 7.',
+              hint: '? − 2 = 7.',
+              ok: '9 − 2 = 7.',
+            },
+            {
+              q: 'First join the top, then divide.',
+              eq: '[[3^{5} × 3^{4}/3^{6}]]',
+              parts: ['3', { v: 3, up: 1 }],
+              why: [
+                [[14], 'Add on the top: 5 + 4 = 9. Then subtract 6.'],
+                [[15], 'Subtract the 6: it is below the line.'],
+              ],
+              no: 'Top: 5 + 4. Then subtract 6.',
+              hint: 'The top is 3^{9}.',
+              ok: '3^{9} ÷ 3^{6} = 3^{3} = 27.',
+            },
+          ],
+          change: [
+            {
+              q: 'Write 4^{5} ÷ 2^{3} as a power of 2.',
+              parts: ['2', { v: 7, up: 1 }],
+              why: [
+                [[2], 'The bases are different. Change 4^{5} first.'],
+                [[4], '4^{5} is 2^{10}, not 2^{7}.'],
+              ],
+              no: '4^{5} = (2^{2})^{5}.',
+              hint: '4^{5} = (2^{2})^{5} = 2^{10}.',
+              ok: '2^{10} ÷ 2^{3} = 2^{7}.',
+            },
+            {
+              q: 'Write 9^{3} ÷ 3^{4} as a power of 3.',
+              parts: ['3', { v: 2, up: 1 }],
+              why: [
+                [[1], '9^{3} is 3^{6}, not 3^{5}.'],
+                [[10], 'You added. This is ÷ .'],
+              ],
+              no: '9^{3} = (3^{2})^{3}.',
+              hint: '9^{3} = (3^{2})^{3} = 3^{6}.',
+              ok: '3^{6} ÷ 3^{4} = 3^{2} = 9.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Write it as one power.',
+              eq: '8^{6} ÷ 8',
+              parts: ['8', { v: 5, up: 1 }],
+              why: [
+                [[6], 'The 8 counts: it is 8^{1}.'],
+                [[7], 'You added. This is ÷ .'],
+              ],
+              hint: '8 = 8^{1}.',
+              ok: '6 − 1 = 5.',
+            },
+            {
+              q: 'Work out the value.',
+              eq: '5^{9} ÷ 5^{7}',
+              parts: [25],
+              why: [
+                [[2], 'The index is 2. What is 5^{2}?'],
+                [[10], '5^{2} is 5 × 5.'],
+                [[1], 'Keep the base: 5^{2}, not 1^{2}.'],
+              ],
+              hint: '5^{9−7} = 5^{2}.',
+              ok: '5^{2} = 25. No big numbers needed.',
+            },
+            {
+              q: 'Work out the value.',
+              eq: '12^{5} ÷ 12^{5}',
+              parts: [1],
+              why: [
+                [[0], 'The index is 0, but 12^{0} is not 0.'],
+                [[12], 'The index is 0, not 1.'],
+              ],
+              hint: 'What is any number divided by itself?',
+              ok: '12^{0} = 1.',
+            },
+            {
+              q: 'A student writes 8^{6} ÷ 8^{2} = 8^{3}. What is correct?',
+              options: ['8^{4}', '1^{4}', '8^{8}'],
+              a: 0,
+              why: [
+                '',
+                'Keep the base: the 8s do not become 1s.',
+                'That is for × . Here it is ÷ .',
+              ],
+              hint: 'Cancel two 8s from six 8s.',
+              ok: '6 − 2 = 4. Subtract the indices, do not divide them.',
+            },
+            {
+              q: 'Find the missing index.',
+              eq: '11^{?} ÷ 11^{4} = 11^{4}',
+              parts: ['11', { v: 8, up: 1 }],
+              why: [
+                [[0], '0 − 4 is not 4.'],
+                [[16], 'Subtract, do not divide: ? − 4 = 4.'],
+                [[1], '? − 4 = 4.'],
+              ],
+              hint: '? − 4 = 4.',
+              ok: '8 − 4 = 4.',
+            },
+            {
+              q: 'Go from left to right.',
+              eq: '2^{6} ÷ 2^{3} × 2',
+              parts: ['2', { v: 4, up: 1 }],
+              why: [
+                [[2], 'You did × first. Go from the left: ÷ first.'],
+                [[3], 'The last 2 counts too: 2 = 2^{1}.'],
+              ],
+              hint: '2^{6} ÷ 2^{3} = 2^{3}.',
+              ok: '2^{3} × 2^{1} = 2^{4}.',
+            },
+            {
+              q: 'Write 4^{4} ÷ 2^{5} as a power of 2.',
+              parts: ['2', { v: 3, up: 1 }],
+              why: [
+                [[1], '4^{4} is 2^{8}, not 2^{6}.'],
+                [[13], 'You added. This is ÷ .'],
+              ],
+              no: 'Change 4^{4} first: 4 = 2^{2}.',
+              hint: '4^{4} = 2^{8}.',
+              ok: '2^{8} ÷ 2^{5} = 2^{3} = 8.',
+            },
+            {
+              q: 'Write 25^{3} ÷ 5^{4} as a power of 5.',
+              parts: ['5', { v: 2, up: 1 }],
+              why: [
+                [[1], '25^{3} is 5^{6}, not 5^{5}.'],
+                [[10], 'You added. This is ÷ .'],
+              ],
+              no: 'Change 25^{3} first: 25 = 5^{2}.',
+              hint: '25^{3} = 5^{6}.',
+              ok: '5^{6} ÷ 5^{4} = 5^{2} = 25.',
+            },
+            {
+              q: 'Write 27^{2} ÷ 3^{6} as a power of 3.',
+              parts: ['3', { v: 0, up: 1 }],
+              why: [
+                [[1], 'The value is 1. But which index gives 1?'],
+                [[12], 'You added. This is ÷ .'],
+              ],
+              no: 'Change 27^{2} first: 27 = 3^{3}.',
+              hint: '27^{2} = 3^{6}.',
+              ok: '3^{6} ÷ 3^{6} = 3^{0} = 1.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            steps: [
+              {
+                id: 'cancel',
+                tab: 'Cancel',
+                how: [
+                  'What to look for',
+                  'A 2 below cancels a 2 above, because 2 ÷ 2 = 1.',
+                  'Count what is left on top.',
+                  'So you subtract the indices.',
+                ],
+                start: function () {
+                  return { at: 0, c: [0, 0, 0] };
+                },
+                draw: function (ui, s) {
+                  var d = DATA.cancel[s.at];
+                  var c = s.c[s.at];
+                  var ok = function (k) {
+                    return s.c[k] === DATA.cancel[k].n;
+                  };
+                  var left = d.m - d.n;
+                  ui.pick(3, s.at, ok, 'Division', function (k) {
+                    s.at = k;
+                  });
+                  ui.task(
+                    'Your task',
+                    ok(s.at)
+                      ? 'Count what is left on top.'
+                      : 'Tap each ' + d.b + ' below the line to cancel it.',
+                  );
+                  ui.eq(
+                    d.b +
+                      '^{' +
+                      d.m +
+                      '} ÷ ' +
+                      d.b +
+                      '^{' +
+                      d.n +
+                      '} = ' +
+                      (ok(s.at) ? d.b + '^{' + left + '}' : '?'),
+                  );
+                  var top = [];
+                  var low = [];
+                  for (var i = 0; i < d.m; i += 1)
+                    top.push({ t: i < c ? '1' : String(d.b), cls: i < c ? 'dim' : 'on' });
+                  for (var j = 0; j < d.n; j += 1) {
+                    (function (k) {
+                      low.push({
+                        t: k < c ? '1' : String(d.b),
+                        cls: k < c ? 'dim' : 'gold',
+                        label: 'Cancel the ' + d.b,
+                        tap:
+                          k < c
+                            ? null
+                            : function () {
+                                s.c[s.at] = c + 1;
+                              },
+                      });
+                    })(j);
+                  }
+                  ui.board(top, 6);
+                  ui.board([{ t: '÷', cls: 'bare' }], 1);
+                  ui.board(low, 6);
+                  if (!ok(s.at)) return;
+                  var words = [
+                    'Three 2s are left: 5 − 2 = 3. You subtract the indices.',
+                    'Two 7s are left: 6 − 4 = 2.',
+                    'Only 1s are left, so 3^{4} ÷ 3^{4} = 1. And 4 − 4 = 0, so 3^{0} = 1.',
+                  ][s.at];
+                  var rest = [0, 1, 2].filter(function (k) {
+                    return !ok(k);
+                  });
+                  if (rest.length) {
+                    ui.say(words, 'good');
+                    ui.button('Next division', function () {
+                      s.at = rest[0];
+                    });
+                  } else ui.done(words);
+                },
+              },
+              {
+                id: 'missing',
+                tab: 'Missing',
+                how: [
+                  'Find a missing index',
+                  'Write it as a subtraction: 8 − ? = 3.',
+                  'With a fraction: join the top first.',
+                  'Then subtract the bottom.',
+                ],
+                rounds: DATA.missing,
+              },
+              {
+                id: 'change',
+                tab: 'Base',
+                how: [
+                  'Change the base',
+                  'Write 4 as 2^{2}, 9 as 3^{2}, 27 as 3^{3}.',
+                  'Multiply the indices.',
+                  'Now the bases match: subtract.',
+                ],
+                rounds: DATA.change,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

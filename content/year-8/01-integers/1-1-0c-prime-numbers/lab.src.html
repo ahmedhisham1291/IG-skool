@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Prime numbers lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Prime numbers<small>Learner 8, Chapter 1</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Prime or not?',
+          intro: 'A prime number has exactly two factors: 1 and itself.',
+          dots: [7, 9, 11, 15],
+          top: 48,
+          end: 'You can test any number up to 120 with only 2, 3, 5 and 7.',
+          how: [
+            'For every question',
+            'Is it 1? Not prime.',
+            'Is it even, and not 2? Not prime.',
+            'Try 3, 5, 7 and 11. If one divides it, it is not prime.',
+          ],
+          words: [
+            ['Prime number', 'Exactly two factors: 1 and itself'],
+            ['1', 'Not prime: it has only one factor'],
+            ['2', 'The only even prime'],
+            ['Primes below 30', '2, 3, 5, 7, 11, 13, 17, 19, 23, 29'],
+            ['Test', 'Divide by primes only. Stop when prime × prime is bigger than the number'],
+          ],
+          test: [
+            {
+              q: 'Test 91. Which prime divides it?',
+              eq: '91 = ? × 13',
+              parts: [7],
+              no: 'Try it: does it times 13 give 91?',
+              hint: '7 × 13 = 70 + 21.',
+              ok: '7 × 13 = 91. So 91 looks prime, but it is not.',
+            },
+            {
+              q: 'You want to test 97. Which primes are enough to try?',
+              options: ['Only 2', '2, 3, 5 and 7', 'All the primes up to 97'],
+              a: 1,
+              why: [
+                '97 is odd, but odd numbers can have factors too, like 9 = 3 × 3.',
+                '',
+                'That works, but it is far too long. 11 × 11 = 121 is already bigger than 97.',
+              ],
+              hint: 'Stop when prime × prime is bigger than 97.',
+              ok: '11 × 11 = 121 is bigger than 97, so you can stop after 7.',
+            },
+            {
+              q: 'So is 97 prime?',
+              eq: '97 ÷ 3 = 32 remainder 1, 97 ÷ 7 = 13 remainder 6',
+              options: ['Yes', 'No'],
+              a: 0,
+              why: ['', 'Which number divides it? Not 2, 3, 5 or 7.'],
+              hint: 'It does not end in 0 or 5, and it is not even.',
+              ok: '2, 3, 5 and 7 all leave a remainder, so 97 is prime.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Tap all the prime numbers.',
+              options: ['1', '2', '9', '15', '17', '21', '23', '27', '29'],
+              cols: 3,
+              a: [2, 17, 23, 29],
+              why: {
+                1: '1 has only one factor. A prime has exactly two.',
+                9: '9 = 3 × 3.',
+                15: '15 = 3 × 5.',
+                21: '21 = 3 × 7.',
+                27: '27 = 3 × 9.',
+              },
+              hint: 'Odd does not mean prime. And one prime is even.',
+              ok: 'Each has only two factors.',
+            },
+            {
+              q: 'How many factors does 31 have?',
+              parts: [2],
+              why: [
+                [[1], 'It has 1 and one more.'],
+                [[0], 'Every number has the factor 1.'],
+              ],
+              hint: '31 is prime.',
+              ok: '1 and 31. Every prime has exactly two.',
+            },
+            {
+              q: 'Why is 1 not a prime number?',
+              options: [
+                'Because it is odd',
+                'Because it has only one factor',
+                'Because it is too small',
+              ],
+              a: 1,
+              why: [
+                '3 is odd too, and 3 is prime.',
+                '',
+                'Size does not matter. Count the factors of 1.',
+              ],
+              hint: 'Count its factors.',
+              ok: 'A prime needs exactly two different factors.',
+            },
+            {
+              q: 'What is the next prime after 31?',
+              parts: [37],
+              why: [
+                [[33], '33 = 3 × 11.'],
+                [[35], '35 = 5 × 7.'],
+                [[32], '32 is even.'],
+                [[41], '41 is prime, but there is one before it.'],
+              ],
+              hint: 'Try 33, then 35, then the next odd number.',
+              ok: '33 = 3 × 11 and 35 = 5 × 7, so 37 is next.',
+            },
+            {
+              q: '51 is not prime. Complete it.',
+              parts: ['51 = 3 × ', 17],
+              no: 'What is 51 ÷ 3?',
+              hint: '3 × 10 = 30. Then 21 more.',
+              ok: '5 + 1 = 6 divides by 3, so 51 does too. That is a quick test.',
+            },
+            {
+              q: 'Tap all the prime numbers.',
+              options: ['49', '57', '59', '61', '63', '67', '87', '91'],
+              a: [59, 61, 67],
+              why: {
+                49: '49 = 7 × 7.',
+                57: '57 = 3 × 19. Its digits add to 12, so 3 divides it.',
+                63: '63 = 7 × 9.',
+                87: '87 = 3 × 29. Its digits add to 15, so 3 divides it.',
+                91: '91 = 7 × 13.',
+              },
+              hint: 'Test each one with 3 and with 7.',
+              ok: '2, 3, 5 and 7 do not divide any of them.',
+            },
+            {
+              q: 'Two prime numbers add to 25. What are they?',
+              any: true,
+              parts: [2, ' + ', 23, ' = 25'],
+              why: [
+                [[12, 13], '12 is not prime.'],
+                [[5, 20], '20 is not prime.'],
+                [[10, 15], 'They are not prime.'],
+              ],
+              no: 'Both must be prime, and add to 25.',
+              hint: 'Odd + odd is even. So one of them must be even.',
+              ok: '25 is odd, so one prime must be even. That is 2.',
+            },
+            {
+              q: 'Is 221 prime? Try 11, 13 and 17 too.',
+              options: ['Yes, it is prime', 'No, 13 divides it', 'No, 11 divides it'],
+              a: 1,
+              why: [
+                'Try 13: 13 × 10 = 130, and 91 more is 13 × 7.',
+                '',
+                '11 × 20 = 220, so 1 is left over.',
+              ],
+              hint: '13 × 17 = ?',
+              ok: '221 = 13 × 17. For bigger numbers, try bigger primes.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            steps: [
+              {
+                id: 'dots',
+                tab: 'Dots',
+                how: [
+                  'What to look for',
+                  'Can the dots make a full rectangle with more than one row?',
+                  'If yes, the number is not prime.',
+                  'If only one row works, it is prime.',
+                ],
+                start: function () {
+                  return { at: 0, r: [1, 1, 1, 1], ans: [null, null, null, null] };
+                },
+                draw: function (ui, s) {
+                  var n = DATA.dots[s.at];
+                  var r = s.r[s.at];
+                  var f = 2;
+                  while (f * f <= n && n % f) f += 1;
+                  var prime = f * f > n;
+                  var ok = function (k) {
+                    return s.ans[k] === 'right';
+                  };
+                  ui.pick(4, s.at, ok, 'Number', function (k) {
+                    s.at = k;
+                  });
+                  ui.task(
+                    'Your task',
+                    'Is ' + n + ' prime? Try to make a rectangle with 2 rows or more.',
+                  );
+                  ui.eq(
+                    n % r
+                      ? n + ' ÷ ' + r + ' = ' + Math.floor(n / r) + ' remainder ' + (n % r)
+                      : r + ' × ' + n / r + ' = ' + n,
+                  );
+                  ui.scene(170, Lab.dots(n, r), n + ' dots in ' + r + ' rows');
+                  var go = function (d) {
+                    return function () {
+                      s.r[s.at] = r + d;
+                      if (!ok(s.at)) s.ans[s.at] = null;
+                    };
+                  };
+                  ui.mover(
+                    [
+                      ['−', 'Fewer rows', go(-1), r === 1],
+                      ['+', 'More rows', go(1), r * r > n],
+                    ],
+                    r + (r === 1 ? ' row' : ' rows'),
+                  );
+                  if (!ok(s.at)) {
+                    var say = function (yes) {
+                      return function () {
+                        s.ans[s.at] = yes === prime ? 'right' : 'wrong';
+                      };
+                    };
+                    ui.act('Prime', '', say(true));
+                    ui.act('Not prime', '', say(false));
+                    if (s.ans[s.at] === 'wrong')
+                      ui.say(
+                        prime
+                          ? 'Show it: which rows make a full rectangle? None do.'
+                          : 'Look for a full rectangle. Try more rows.',
+                        'bad',
+                      );
+                    return;
+                  }
+                  var words = prime
+                    ? n + ' makes only one row. Its factors are 1 and ' + n + ': prime.'
+                    : n + ' = ' + f + ' × ' + n / f + '. It has more than two factors: not prime.';
+                  var left = [0, 1, 2, 3].filter(function (k) {
+                    return !ok(k);
+                  });
+                  if (left.length) {
+                    ui.say(words, 'good');
+                    ui.button('Next number', function () {
+                      s.at = left[0];
+                    });
+                  } else ui.done(words + ' Odd numbers are not always prime.');
+                },
+              },
+              {
+                id: 'sieve',
+                tab: 'Sieve',
+                how: [
+                  'What to look for',
+                  'Cross out the multiples of 2, but keep 2.',
+                  'Do the same for the next number that is left.',
+                  'What stays is prime.',
+                ],
+                start: function () {
+                  return { one: false, used: [], last: null };
+                },
+                draw: function (ui, s) {
+                  var gone = function (v, used) {
+                    return (
+                      (v === 1 && s.one) ||
+                      used.some(function (k) {
+                        return v > k && v % k === 0;
+                      })
+                    );
+                  };
+                  var done =
+                    s.one &&
+                    [2, 3, 5].every(function (k) {
+                      return s.used.indexOf(k) >= 0;
+                    });
+                  ui.task(
+                    done ? 'Done' : s.one ? 'Part 2 of 2' : 'Part 1 of 2',
+                    done
+                      ? 'Only the primes are left.'
+                      : s.one
+                        ? 'Cross out multiples until only primes are left.'
+                        : '1 has only one factor, so it is not prime. Tap 1 to cross it out.',
+                  );
+                  var tiles = [];
+                  for (var v = 1; v <= DATA.top; v += 1) {
+                    (function (n) {
+                      var g = gone(n, s.used);
+                      tiles.push({
+                        t: String(n),
+                        cls: g ? 'dim bare' : done ? 'good' : '',
+                        tap:
+                          n === 1 && !s.one
+                            ? function () {
+                                s.one = true;
+                              }
+                            : null,
+                        label: '1, cross it out',
+                      });
+                    })(v);
+                  }
+                  if (s.one && !done) {
+                    ui.board(
+                      [2, 3, 4, 5, 7].map(function (k) {
+                        var used = s.used.indexOf(k) >= 0;
+                        return {
+                          t: '× ' + k,
+                          label: 'Cross out multiples of ' + k,
+                          off: used,
+                          on: used,
+                          tap: function () {
+                            var c = 0;
+                            for (var n = 1; n <= DATA.top; n += 1)
+                              if (!gone(n, s.used) && gone(n, s.used.concat(k))) c += 1;
+                            s.used.push(k);
+                            s.last = [k, c];
+                          },
+                        };
+                      }),
+                      5,
+                    );
+                    if (s.last)
+                      ui.say(
+                        s.last[1]
+                          ? 'Multiples of ' +
+                              s.last[0] +
+                              ': ' +
+                              s.last[1] +
+                              ' more numbers are gone.'
+                          : s.last[0] === 4
+                            ? 'Nothing new. Multiples of 4 are multiples of 2 too.'
+                            : 'Nothing new here. The other multiples of 7 are gone, and 7 × 7 = 49 is too big.',
+                      );
+                  }
+                  ui.board(tiles, 6);
+                  if (done)
+                    ui.done(
+                      '2, 3 and 5 were enough, because 7 × 7 = 49 is bigger than 48. There are 15 primes up to 48.',
+                    );
+                },
+              },
+              {
+                id: 'test',
+                tab: 'Test',
+                how: [
+                  'Test one number',
+                  'Try 2, 3, 5, 7, 11 and so on: only primes.',
+                  'If one divides it, it is not prime.',
+                  'Stop when prime × prime is bigger than your number.',
+                ],
+                rounds: DATA.test,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

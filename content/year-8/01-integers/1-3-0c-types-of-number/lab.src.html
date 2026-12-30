@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Types of number lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Types of number<small>Learner 8, Chapter 1</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Where does it live?',
+          intro:
+            'Natural numbers are inside the integers. Integers are inside the rational numbers.',
+          end: 'You can name every type a number has.',
+          how: [
+            'For every question',
+            'Work the number out first: [[12/3]] is 4.',
+            'Natural: 0, 1, 2, 3 and so on.',
+            'Integer: whole, and it may be negative. Rational: it can be a fraction.',
+          ],
+          words: [
+            ['Natural numbers', '0, 1, 2, 3 and so on'],
+            ['Integers', 'All whole numbers: −2, −1, 0, 1, 2 and so on'],
+            ['Rational numbers', 'Every number you can write as a fraction of integers'],
+            ['One number, many types', '5 is natural, an integer and rational'],
+          ],
+          sort: [
+            {
+              q: 'Tap the smallest box that 7 lives in.',
+              pic: ['sets', '7', 0],
+              options: [
+                'Natural numbers',
+                'Integers, but not natural',
+                'Rational, but not integers',
+              ],
+              a: 0,
+              why: [
+                '',
+                '7 is an integer, but it also fits in a smaller box.',
+                '7 is rational, but it also fits in a smaller box.',
+              ],
+              hint: 'Do you use 7 to count?',
+              ok: '7 is natural. So it is an integer and rational too.',
+            },
+            {
+              q: 'Tap the smallest box that −4 lives in.',
+              pic: ['sets', '−4', 1],
+              options: [
+                'Natural numbers',
+                'Integers, but not natural',
+                'Rational, but not integers',
+              ],
+              a: 1,
+              why: [
+                'Natural numbers are not negative.',
+                '',
+                '−4 is rational, but it also fits in a smaller box.',
+              ],
+              hint: 'It is whole, but it is negative.',
+              ok: '−4 is an integer. It is rational too: −4 = [[−4/1]].',
+            },
+            {
+              q: 'Tap the smallest box that [[3/4]] lives in.',
+              pic: ['sets', '3/4', 2],
+              options: [
+                'Natural numbers',
+                'Integers, but not natural',
+                'Rational, but not integers',
+              ],
+              a: 2,
+              why: [
+                '[[3/4]] is between 0 and 1. It is not whole.',
+                '[[3/4]] is not a whole number.',
+                '',
+              ],
+              hint: 'Is it whole?',
+              ok: 'It is a fraction, so it is rational. It is not an integer.',
+            },
+            {
+              q: 'Be careful. Where does [[12/3]] live?',
+              pic: ['sets', '12/3', 0],
+              options: [
+                'Natural numbers',
+                'Integers, but not natural',
+                'Rational, but not integers',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Work it out first. Is it negative?',
+                'It looks like a fraction. Work it out first: 12 ÷ 3.',
+              ],
+              hint: '12 ÷ 3 = ?',
+              ok: '[[12/3]] = 4, a natural number.',
+            },
+          ],
+          write: [
+            {
+              q: 'Show that 5 is rational: write it as a fraction.',
+              parts: ['5 = ', 5, ' over 1'],
+              no: 'What divided by 1 makes 5?',
+              hint: '? ÷ 1 = 5.',
+              ok: '5 = [[5/1]]. Every integer is rational.',
+            },
+            {
+              q: 'Show that −0.7 is rational.',
+              neg: true,
+              parts: ['−0.7 = ', -7, ' over 10'],
+              why: [[[7], 'Do not lose the minus.']],
+              no: '0.7 is seven tenths.',
+              hint: '0.7 is seven tenths.',
+              ok: '−0.7 = [[−7/10]].',
+            },
+            {
+              q: 'Show that 3[[1/4]] is rational.',
+              parts: ['3[[1/4]] = ', 13, ' over 4'],
+              why: [
+                [[4], 'How many quarters are in 3? Then add 1.'],
+                [[12], '3 is 12 quarters. Add one more quarter.'],
+                [[31], 'Do not join the digits. 3 is 12 quarters.'],
+              ],
+              hint: '3 is 12 quarters.',
+              ok: '12 quarters and 1 quarter: [[13/4]].',
+            },
+          ],
+          practice: [
+            {
+              q: 'Tap all the natural numbers.',
+              options: ['0', '−3', '15', '2.5', '[[8/2]]', '−[[1/2]]'],
+              cols: 3,
+              a: ['0', '15', '[[8/2]]'],
+              why: {
+                '−3': '−3 is negative, so it is not natural.',
+                2.5: '2.5 is not whole.',
+                '−[[1/2]]': 'It is negative and not whole.',
+              },
+              hint: 'Work out [[8/2]] first.',
+              ok: '[[8/2]] = 4, so it is natural too.',
+            },
+            {
+              q: 'Tap all the integers.',
+              options: ['−12', '0.5', '0', '99', '−[[6/3]]', '3[[1/2]]'],
+              cols: 3,
+              a: ['−12', '0', '99', '−[[6/3]]'],
+              why: { 0.5: '0.5 is not whole.', '3[[1/2]]': '3[[1/2]] is not whole.' },
+              hint: 'Integers are whole. They can be negative.',
+              ok: '−[[6/3]] = −2, so it is an integer.',
+            },
+            {
+              q: 'Tap all the rational numbers.',
+              options: ['−8', '0', '[[5/9]]', '1.25'],
+              cols: 4,
+              a: ['−8', '0', '[[5/9]]', '1.25'],
+              hint: 'Can you write each as a fraction?',
+              ok: 'All of them: [[−8/1]], [[0/1]], [[5/9]] and [[5/4]].',
+            },
+            {
+              q: 'Which statement is true about −999?',
+              options: [
+                'It is natural and an integer',
+                'It is an integer and rational',
+                'It is only rational',
+              ],
+              a: 1,
+              why: [
+                'It is negative, so it is not natural.',
+                '',
+                'It is whole, so it is an integer too.',
+              ],
+              hint: 'Is it whole? Is it negative?',
+              ok: 'It is whole, so it is an integer. Every integer is rational.',
+            },
+            {
+              q: 'Which statement is false?',
+              options: [
+                'Every natural number is an integer',
+                'Every integer is rational',
+                'Every rational number is an integer',
+              ],
+              a: 2,
+              why: [
+                'It is true: the natural box is inside the integer box.',
+                'It is true: 5 = [[5/1]] and −3 = [[−3/1]].',
+                '',
+              ],
+              hint: 'Try to find one number that breaks it.',
+              ok: '[[1/2]] is rational, but it is not an integer. One example is enough.',
+            },
+            {
+              q: 'What is the smallest natural number, and the biggest negative integer?',
+              neg: true,
+              parts: ['Smallest natural: ', 0, ' Biggest negative: ', -1],
+              why: [
+                [[1, -1], 'There is a natural number below 1.'],
+                [[0, -999], 'Bigger means more to the right on the number line.'],
+              ],
+              no: 'Think of the number line around 0.',
+              hint: 'Look on both sides of 0 on the number line.',
+              ok: '0 is natural, and −1 is the first integer to its left.',
+            },
+            {
+              q: 'What type is 18 ÷ −6? Tap the smallest box.',
+              options: ['Natural', 'Integer, but not natural', 'Rational, but not an integer'],
+              a: 1,
+              why: ['Different signs: the answer is negative.', '', '18 ÷ 6 is exact.'],
+              hint: 'Work it out first.',
+              ok: '18 ÷ −6 = −3.',
+            },
+            {
+              q: '0.333… goes on for ever. Is it rational?',
+              options: [
+                'Yes, it is [[1/3]]',
+                'No, because it never ends',
+                'No, because it is not whole',
+              ],
+              a: 0,
+              why: [
+                '',
+                'It never ends, but it repeats. Work out 1 ÷ 3.',
+                'Rational numbers do not have to be whole.',
+              ],
+              hint: '1 ÷ 3 = ?',
+              ok: 'It can be written as a fraction of integers, so it is rational.',
+            },
+            {
+              q: 'How many integers are between −2.5 and 3.5?',
+              parts: [6],
+              why: [
+                [[5], 'Did you count 0?'],
+                [[7], 'Start at −2, not at −3.'],
+                [[4], 'Count the negative ones and 0 too.'],
+              ],
+              hint: 'Start at −2 and go up to 3.',
+              ok: '−2, −1, 0, 1, 2, 3.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            steps: [
+              {
+                id: 'sort',
+                tab: 'Sort',
+                how: [
+                  'How the boxes work',
+                  'A small box is inside a bigger one.',
+                  'Work the number out first.',
+                  'A number in a small box is also in every box around it.',
+                ],
+                rounds: DATA.sort,
+              },
+              {
+                id: 'write',
+                tab: 'Fractions',
+                how: [
+                  'Is it rational?',
+                  'Try to write it as a fraction.',
+                  'Top and bottom must be integers.',
+                  'If you can, it is rational.',
+                ],
+                rounds: DATA.write,
+              },
+            ],
+            pictures: {
+              sets: function (ui, a, st) {
+                var box = function (x, y, w, h, t, on) {
+                  return (
+                    '<rect x="' +
+                    x +
+                    '" y="' +
+                    y +
+                    '" width="' +
+                    w +
+                    '" height="' +
+                    h +
+                    '" rx="16" fill="' +
+                    (on ? '#e3f6ef' : '#fff') +
+                    '" stroke="' +
+                    (on ? Lab.C.green : Lab.C.blue) +
+                    '" stroke-width="1.5"/>' +
+                    Lab.word(x + 14, y + 22, t, on ? Lab.C.green : Lab.C.blue, 14, 'start')
+                  );
+                };
+                var at = [
+                  [180, 146],
+                  [180, 58 + 24],
+                  [180, 40],
+                ][a[1]];
+                ui.scene(
+                  196,
+                  box(8, 6, 344, 184, 'Rational', st.done && a[1] === 2) +
+                    box(40, 48, 280, 134, 'Integers', st.done && a[1] === 1) +
+                    box(80, 96, 200, 78, 'Natural', st.done && a[1] === 0) +
+                    (st.done
+                      ? '<circle cx="' +
+                        (at[0] + (a[1] === 0 ? 0 : 70)) +
+                        '" cy="' +
+                        (at[1] - 5) +
+                        '" r="' +
+                        (a[1] === 0 ? 20 : 14) +
+                        '" fill="#f0dfba" stroke="' +
+                        Lab.C.deep +
+                        '" stroke-width="1.5"/>' +
+                        Lab.word(at[0] + (a[1] === 0 ? 0 : 70), at[1], a[0], Lab.C.ink, 13)
+                      : ''),
+                  'Natural numbers inside integers inside rational numbers',
+                );
+              },
+            },
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
