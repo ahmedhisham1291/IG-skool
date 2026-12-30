@@ -1,0 +1,214 @@
+# How to make a lesson lab
+
+The whole method, so that any agent makes the same lab with the same quality. The owner approved this style on
+30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Learner 8 chapters 1, 12, 13, 15 and 16 were made with
+it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
+wins, and you correct this page in the same pull request.
+
+What the owner asked for, in short: like the recap labs, elegant and clear, no stories. Real questions of the kind the
+workbook asks, all the corner cases and difficult cases, and a kid who knows at once what to do.
+
+## 1. Before you start
+
+1. `CLAUDE.md`, the [Lab rules](LESSON_RULES.md#lab), this page. Then play three finished labs and read their source:
+   - `15-2-0a-area-of-a-parallelogram`: the approved model of the look (its own code, older than the kit)
+   - `12-2-0a-sharing-in-a-ratio`: the model of how to write one today
+   - `16-4-0b-pie-charts-find-the-total`: a step built round a drawing
+2. **The two workbooks**, Learner 8 and Learner 9, are the owner's PDFs. The owner attaches them to the chat; they are not
+   in this public repository and nothing from them may be. No books: stop and ask.
+3. **What to do next**: `node tooling/labs/make/progress.mjs` shows the chapters, `progress.mjs 2` the lessons of one. The
+   order is the owner's (`docs/WORK_ITEMS.md`, W438). One chapter is one branch and one pull request.
+4. The [workbook map](labs/WORKBOOK_MAP.md) gives the pages and the lesson folders of each exercise. Learner 9 is in the
+   folders `101-` to `115-`.
+
+## 2. Read the exercise and write the sheet
+
+`bash tooling/labs/make/workbook.sh <PDF> 12.2 <folder outside the repository>` writes the text and the page pictures of
+one exercise. Read the text **and look at the pictures**: the text loses every drawing and mixes up fractions.
+
+Then write the sheet, in your own folder. One line for each question of the exercise, from Focus through Practice to
+Challenge:
+
+| Column | What goes in |
+| --- | --- |
+| Number and kind | "7: share by hours worked, four people, from a table" |
+| The idea or the trap | "add the hours first; order of the names" |
+| Lesson | which of the exercise's lessons it belongs to; each question belongs to exactly one |
+| Our question | the same kind and difficulty, **our own numbers, names and words** |
+
+Every line of the sheet ends up in a lab: as a step, a task or a practice question. Kinds that repeat are asked once.
+Then add the cases that the book leaves out but kids get wrong: a zero, a minus, mixed units, an answer that is not whole,
+a shape upside down, a length that is not needed, working backwards, a student's mistake to find.
+
+**"The same questions as the book" means the same kinds, in the same order, at the same difficulty.** It never means
+the book's numbers, names, sentences or drawings: the books belong to their publisher and this repository and the app are
+public. When a kind needs special numbers (a sum that divides exactly, two mixes that are close), find other numbers
+that do the same job.
+
+## 3. The shape of every lab
+
+| Part | Rule |
+| --- | --- |
+| Step 1 | Something to move, tap, build or turn. 2 or 3 tasks. The kid **finds** the idea; the rule is said afterwards |
+| Step 2, sometimes 3 | 2 or 3 worked questions with the gaps in the line of working, one idea each |
+| Practice | 8 to 10 questions: easy, then every kind on the sheet, then the special cases |
+| How | One title and 3 short lines for each step, and for the practice |
+| Words | 5 pairs: a key word or rule, and a few words |
+
+A question has one short line that says what to do. It has a **hint** (the next move, never the answer), an **ok** line (why
+it is right, in one line) and, for the 2 to 4 usual mistakes, **why** (what the kid did, and what to do). Write the usual mistakes
+by doing each question wrong on purpose: forgot the half, took it twice, added, stopped too early, wrong order, wrong unit.
+
+Language: a 12-year-old whose first language is not English. Short sentences, one idea in each, plain words, the book's key
+words. No exclamation marks, no praise words, no story. "A student writes" for a mistake to find. Names are the kids' first
+names of the app. No Arabic words in English letters. Each practice question stands alone, because a kid can jump to it: never "the
+same spinner" without saying which.
+
+## 4. Write the labs of a chapter in one draft
+
+Write one draft file outside the repository, with a block for each lesson, then let the tool make the pages:
+
+```sh
+node tooling/labs/make/write-labs.mjs ../draft.js content/year-8/12-ratio-and-proportion "Learner 8, Chapter 12" ratios
+npx prettier --write content/year-8/12-*/*/lab.src.html
+node tooling/labs/kit.mjs
+```
+
+```js
+//// 12-2-0a-sharing-in-a-ratio
+var DATA = Kit.data({
+  title: 'Every block holds the same',
+  intro: 'To share in a ratio, find out how much one part is.',
+  deal: [ { q: 'Share 24 sweets in the ratio 3 : 1 : 2.', r: [3, 1, 2], names: ['Ali', 'Mona', 'Karim'], total: 24, ok: '...' } ],
+  work: [ /* questions */ ],
+  practice: [ /* questions */ ],
+  end: 'You can share any amount in a ratio.',
+  how: ['For every question', '...', '...', '...'],
+  words: [['Parts', 'Add all the numbers in the ratio']],
+});
+run([
+  Ratios.dealStep({ id: 'deal', tab: 'Deal', how: ['What to look for', '...', '...', '...'] }, DATA.deal),
+  { id: 'work', tab: 'Work out', how: ['Three steps', '...', '...', '...'], rounds: DATA.work },
+]);
+```
+
+`Kit.data({...})` holds **plain data only**: no function, no sum, no variable. The tests read it. After the first run, change
+`lab.src.html` itself. Never edit `lab.html`.
+
+### The kinds of question
+
+| Kind | Fields |
+| --- | --- |
+| Type the answer | `parts`: texts and numbers in the order they are read. A number is a gap and its right answer: `['1.25 t = ', 1250, ' kg\nRatio: ', 5, ' : ', 2]`. `\n` starts a new line. `{ v: 3, up: 1 }` is a gap for a power |
+| Choose one | `options`, and `a` the place of the right one, from 0. `why` is a list as long as `options`, with `''` at the right one |
+| Choose several | `options`, and `a` a list of the right texts. `why` is an object: the wrong text and its reason |
+
+With gaps, `why` is `[[[values], 'reason'], ...]` and `no` is what any other wrong answer gets. Also: `any: true` (any order),
+`also` (other right answers), `neg: true` (a minus key; that pad has no decimal point), `eq` (a sum shown big), `pic` (a picture:
+`['table', rows, title, cells to mark]`, or one of the kit part).
+
+Text signs: `^{2}` a power, `[[3/4]]` a fraction, `*x*` an italic letter. Use `×`, `÷`, `−` and `°`, never `x`, `/`, `-`. From 10 000 up
+write a space: `24 000`.
+
+### Which step for which maths
+
+| Kit part | Steps and pictures |
+| --- | --- |
+| `Lab` (always there) | `numberLine`, `dots`, `venn`, `pyramid`, `table`; `ui.board` tiles, `ui.mover` buttons, `ui.scene` a drawing, `ui.metrics` live numbers |
+| `with charts`, `Charts` | bars, lines, pies, stem-and-leaf, scatter, tables; `sortStep`, `drawStep`, `scanStep`, `stemStep`, `outlierStep`, `totalStep`, `copyStep`, `chooseStep`, `axisStep`, `levelStep`, `orderStep` |
+| `with shapes`, `Shapes` | flat shapes, trapezia, prisms, pyramids, nets; `groupStep`, `joinStep`, `halfStep`, `varyStep`, `partsStep` |
+| `with ratios`, `Ratios` | bars of equal blocks; `simplifyStep`, `unitStep`, `dealStep`, `fairStep`, `groupStep`, `mixStep` |
+| `with chances`, `Chances` | tables and trees; `barStep`, `gridStep`, `treeStep`, `trialStep` |
+
+The comment above each step in `tooling/labs/kit/<part>.js` says what its data is. **A chapter with its own kind of drawing gets a
+new part**, not code copied into its labs: `kit/<name>.js` and `.css`, the name in `EXTRAS` of `kit.mjs` and in `NAMES` of
+`make/write-labs.mjs`, a row in this table. `ratios.js` is the one to copy. A step is `{ start(), draw(ui, s), tap, drag }`: `start` gives
+its state, `draw` draws it all again after every tap, `Lab.finish` ends a task. Give every button a spoken name.
+
+A drawing is made from its real numbers, never by eye. What moves is what the kid must notice.
+
+## 5. The number test
+
+`lab.test.mjs` beside each lab. `checkLab` reads the lab's data, puts each answer back into its question, and fails when an answer
+is not proved. See what it cannot read, and work that out in `hand`:
+
+```sh
+node tooling/labs/make/list-questions.mjs content/year-8/12-ratio-and-proportion 12-2-0a
+```
+
+- In `hand`, **work the answer out from the question's numbers**, by another way than the lab's text when there is one (an area
+  from the corners of the drawing, a probability by listing all the outcomes). Never copy the answer in, except for a choice in words, which
+  you decide by reading it again.
+- Test the step's tasks too: the goal can be reached, exactly once; the numbers in its `ok` text are right.
+- Test that the thing can exist: a pyramid that stands, a net that folds, a sloping side as long as it says, a hidden length that
+  the drawing really has.
+- **Change one number of the lab once: the test must fail.** Then put it back.
+
+`node --test content/year-8/<chapter>/*/lab.test.mjs tooling/labs/*.test.mjs`
+
+## 6. The touch test
+
+One spec for a chapter, `apps/web/e2e/<name>.lesson-labs.spec.ts`; copy `ratio-proportion.lesson-labs.spec.ts`. The questions
+play themselves from the lab's data (`playQuestions`, `playPractice`): the hint, every usual mistake with its reason, the right answer. You
+write only the moving steps, with a wrong move first. It takes the place of the old story specs of these lessons: find them with `grep -l`
+for the lab slugs, and remove a spec only when it names no other lab. Raise the number in `labs.spec.ts` when a lab is new.
+
+```sh
+node tooling/labs/labs.mjs                                  # packs the labs into both apps; commit, never print
+bash tooling/lessons/walk-lab.sh ratio-proportion           # 360 points and tablet size
+```
+
+When you change `plain.js` or `plain.css`, walk the specs of **all** plain chapters.
+
+## 7. Look at every view
+
+```sh
+node tooling/labs/make/look.mjs content/year-8/<chapter>/<lesson>/lab.html <folder outside the repository>
+node tooling/labs/make/look.mjs <same lab.html> <folder> "0:0:Longer*6" "0:2:Move right*3"
+```
+
+The first makes sheets of every tab, task and question; the second shows a step after some taps. **Open the pictures and look at each
+view**: the tests passed while all of these were wrong.
+
+- A label on a line, on another label, or cut off; a label nearer to the wrong side
+- A drawing that does not show what the text says, or a shape that looks impossible
+- A unit or a comma alone on a new line: use `\n` in `parts`; a ratio or a sum broken in two
+- `*V*` or another sign shown as typed
+- `3 : 1 : 2 = 6 parts`: an equals sign between things that are not equal
+- An English sentence that nobody would say; read all of them once more, slowly
+- The answer already on the screen, in the drawing or in the question before
+
+## 8. Quality bar
+
+Say yes to each before the pull request. This is what makes two labs by two agents the same.
+
+- [ ] A kid of 12 knows within three seconds what to do on every view
+- [ ] Step 1 is something to move, and the kid finds the idea there
+- [ ] Every line of the sheet is in a lab; at least 3 special cases in each practice; one mistake to find
+- [ ] Every question has a hint, an ok line and reasons for its usual mistakes
+- [ ] No number, name, sentence or drawing from the book
+- [ ] Every answer proved or worked out again; one changed number made the test fail
+- [ ] Played by touch at both sizes; every view looked at
+- [ ] The lesson's README has its Lab line: title, steps, "Our own numbers and words"
+
+## 9. Release
+
+1. `bash tooling/lessons/precheck.sh`: all lines `ok`.
+2. Rebase on `origin/main`, push, and **check that the branch on GitHub is your commit** (`git ls-remote origin <branch>`): a quiet push can
+   fail. Open the pull request with `gh api` (`CLAUDE.md`, "How to work").
+3. `bash tooling/lessons/gate.sh <head sha> <commit production must contain> 20`. Merge only on `GO`, squash, with the head's sha.
+4. The rest goes by itself: test server, app update for test, then "Publish lessons to production" and "App update: update production".
+   Follow both to the end. When another pull request merged after yours, its release carries your labs: check that its commit contains yours.
+5. A check that fails on main in a file you did not touch: read the log first. A time limit that passed on your branch may be run once more
+   (`gh run rerun <id> --failed`). Never change a limit or a test to get green.
+6. Tell the owner in a few lines: what is live, what was not tried (a real phone), and which of the lessons kids do not see yet. A kid sees a
+   lesson only when it has a video, notes, a quiz and a lab ([ADR 0137](adr/0137-complete-lessons-only.md)).
+   When you work in a chat with the owner, a private page with the chapter's labs to play is a good way to show them.
+
+## 10. Never
+
+- Never commit or paste a page, a picture, a sentence or a list of numbers of the workbooks
+- Never change a recap lab; never delete an old lab from history: a new one replaces the file
+- Never edit `lab.html` or a `*.generated.ts` file, and never print one
+- Never bring back a story, a character, a timer, points or confetti
+- Never say a lab is finished when its views were not looked at

@@ -4,6 +4,7 @@ IG-Skool (working name) is a learning app for maths in Egyptian IG schools, from
 
 Read this file first, then your work item in `docs/WORK_ITEMS.md`.
 For any lesson, video, quiz, lab or exam work, read `docs/LESSON_RULES.md` before you start, and add any new lesson rule from the owner to that file the same day.
+For a lab, follow `docs/LAB_GUIDE.md` from start to end; `docs/labs/WORKBOOK_MAP.md` says which pages of the owner's workbooks it comes from.
 
 ## How to work
 

@@ -515,7 +515,7 @@ Asked by the owner on 30 December 2026: lesson labs should look and teach like t
 
 Asked by the owner on 30 December 2026: remake the lab of every lesson but the recaps, from Learner 8 chapter 1 to Learner 9 chapter 15, and make the missing ones. One pull request a chapter. Done when: every lesson has a plain lab that covers its workbook exercise.
 
-Order changed by the owner on 30 December 2026: Learner 8 chapter 16 (W439) and chapter 15 (W440) come after chapter 1, because their lessons already have videos. Then Learner 8 chapters 12 (W441) and 13, and Learner 9 chapters 7 and 15, for the same reason. The chapter lab stays the list of the lesson labs (owner, 30 December 2026).
+Order changed by the owner on 30 December 2026: Learner 8 chapter 16 (W439) and chapter 15 (W440) come after chapter 1, because their lessons already have videos. Then Learner 8 chapters 12 (W441) and 13, and Learner 9 chapters 7 and 15, for the same reason. The chapter lab stays the list of the lesson labs (owner, 30 December 2026). How: [`docs/LAB_GUIDE.md`](LAB_GUIDE.md), written for every agent (W461, asked by the owner on 30 December 2026: any agent makes the same labs with the same quality, from the same books). What is done: `node tooling/labs/make/progress.mjs`.
 
 ## W460 The chapter lab holds every lab
 

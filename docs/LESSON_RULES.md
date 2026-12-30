@@ -60,7 +60,7 @@ Model of the look and method: copy the `video-rich/` folder and `lab.src.html` o
   Shapes must be possible too: a pyramid with base side 18 cm and face height 7 cm cannot stand.
 - Anything wrong that you find is fixed, not only noted. Cost and repeated work are no reason to leave a fault.
 - The books are the owner's own PDFs and are not in this public repository. In the workspace of chapters 15 and 16 the text was in
-  `/home/claude/books/` and the PDFs with the uploads. Look at the pages as images (`pdftoppm -r 110 -png`): the text loses the
+  `/home/claude/books/` and the PDFs with the uploads. The two workbooks for the labs: `labs/WORKBOOK_MAP.md`. Look at the pages as images (`pdftoppm -r 110 -png`): the text loses the
   diagrams. If you have no book, stop and ask for it. Never write a lesson from memory.
 
 ## Structure
@@ -326,14 +326,17 @@ The lab is the most important thing in the app: elegant, exactly the book's less
 - **The picture answers.** A usual mistake gets its own reason, in one or two short sentences, and is shown in the drawing where it can be. Hint gives the next move, never the answer.
 - **On the phone**: zoom and swipe-back are off and only the X closes it. So everything must work at 360 points wide without zoom: targets of 44 points, no sideways scroll, no hidden button, a number pad in the page, nothing lost when the kid changes step, Reset asks first.
 
-How to build it ([ADR 0113](adr/0113-lesson-lab-kit.md), [ADR 0133](adr/0133-lab-story-kit.md), rules in [`CONTENT_AGENT_BRIEF.md`](CONTENT_AGENT_BRIEF.md#8-labs)):
+**How to build it, step by step: [`LAB_GUIDE.md`](LAB_GUIDE.md)**, with the pages of each exercise in
+[`labs/WORKBOOK_MAP.md`](labs/WORKBOOK_MAP.md) and the tools in `tooling/labs/make/`. Read it before you start a lab and follow it in
+order: the sheet of the exercise, the draft, the number test, the touch test, looking at every view, the quality bar, the release.
 
-1. Copy `lab.src.html` and `lab.test.mjs` of a chapter 1 lab, such as `1-1-0e-highest-common-factor`. Keep the markers `lab-kit: css`, `lab-kit: js` and `lab-kit: plain`. The plain kit (`tooling/labs/kit/plain.js`, `Lab.run`) makes the page: the tabs, the number pad, tiles, options, hints, reasons and practice. A lab writes its texts, its questions and the drawing of its own step. A chapter of charts adds `lab-kit: with charts` (`Charts`: bars, lines, pies, stem-and-leaf, tables, and the steps that build them); a chapter of solids adds `lab-kit: with shapes` (`Shapes`: trapezia, prisms, pyramids and nets drawn from their real lengths), a chapter of ratios `lab-kit: with ratios` (`Ratios`: bars of equal blocks to simplify, share and compare), a chapter of probability `lab-kit: with chances` (`Chances`: an event and its opposite, grids and trees of outcomes, trials). Never edit `lab.html`: it is made from the source.
-2. Put all texts and numbers in `Kit.data({...})` as plain data. `lab.test.mjs` calls `checkLab`: it reads each sum, fills in each gap and puts each solution back; what it cannot read, the test works out in `hand`. An answer that nobody checked fails the test. Change one number once: the test must fail.
-3. `build-lab.sh` makes `lab.html` and the three generated files (`pages.generated.ts` in both apps, `slugs.generated.ts`). Commit them. Never print them in a terminal: they are huge. A lab stays under 300 KB; one with a story is about 150 KB.
-4. Add your lab to its chapter's spec, as in `apps/web/e2e/integers.lesson-labs.spec.ts` (helpers in `plain-lab.ts`; every question is played from the lab's own data, with each of its mistakes): it plays every step **by touch**, with a wrong and a right answer. Waits cost nothing (`page.waitForTimeout` passes the lab's own time at once); before you check something that comes after an animation or a chance delay, call `passTimeUntil` ([ADR 0149](adr/0149-lab-tests-pass-the-labs-own-time.md)). Raise the lab count in `apps/web/e2e/labs.spec.ts`.
-5. `walk-lab.sh` runs it at 360 px and at tablet size. **A lab with random orders is tested with every order forced, at phone and tablet size**: `walk-lab.sh <name> <number of orders>`. (A test that met only some orders by luck turned main red.) Take screenshots of each step and **look** at them: a test once passed while a drawing was mirrored.
-6. Labs are inside the app. After the merge the app update goes to test, then to production by itself. A lab that is not in a production update is not on any phone.
+- A lab stays under 300 KB. Its texts and numbers are plain data in `Kit.data({...})`, and an answer that nobody checked fails the test.
+- Waits in a touch test cost nothing (`page.waitForTimeout` passes the lab's own time at once); before you check something that comes
+  after an animation or a chance delay, call `passTimeUntil` ([ADR 0149](adr/0149-lab-tests-pass-the-labs-own-time.md)).
+- A plain lab has no chance in it: throws and random orders come from a fixed seed. An older lab with random orders is tested with every
+  order forced, at phone and tablet size: `walk-lab.sh <name> <number of orders>`. (A test that met only some orders by luck turned main red.)
+- Labs are inside the app. After the merge the app update goes to test, then to production by itself. A lab that is not in a production
+  update is not on any phone.
 
 ## Words and names
 
@@ -406,6 +409,7 @@ Before you merge:
 
 Newest first. Add one line per new rule, with its date.
 
+- 30 Dec 2026: every agent makes labs the same way, from `LAB_GUIDE.md`: same books, same kinds of question, same checks, same quality
 - 30 Dec 2026: every lesson's lab is plain, like the recap labs: no story, one clear task, every question type of the workbook exercise with the hard cases; it replaces the old lab
 - 28 Dec 2026: a lab with random orders is tested with every order forced, at phone and tablet size; a merge needs all 13 checks by name
 - 28 Dec 2026: stories may use religious and seasonal words such as Eid and Ramadan; religion is still not the topic of a lesson
