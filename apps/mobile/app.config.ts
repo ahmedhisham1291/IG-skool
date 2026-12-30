@@ -77,7 +77,9 @@ export function buildConfig(vars: BuildVars): ExpoConfig {
     name,
     slug: 'ig-skool',
     scheme: 'igskool',
-    version: '1.0.0',
+    // The App Store takes no new build under a version it has released (docs/RELEASE.md, "Before
+    // every release").
+    version: '1.1.0',
     orientation: 'portrait',
     userInterfaceStyle: 'light',
     icon: './assets/images/icon.png',
