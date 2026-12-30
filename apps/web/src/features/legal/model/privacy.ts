@@ -72,7 +72,7 @@ export const privacyPolicy: LegalDocument = {
           'When a parent signs in on our website, we keep a cookie in that browser with a random identifier, for a year. It names nobody and is not used to follow anyone: it lets us tell the parent when somebody signs in to their account from a new browser. We store it only in a scrambled form.',
         ),
         p(
-          'When a parent signs in in the phone app, we also keep a scrambled form of a random identifier that the app creates for that phone (not a hardware or advertising identifier), for the same reason: it lets us tell the parent when somebody signs in to their account from a new phone. We keep it until a sign-in on another phone replaces it or the account is deleted.',
+          'When a parent signs in through the phone app, we also keep a scrambled form of a random identifier that the app creates for that phone (not a hardware or advertising identifier), for the same reason: it lets us tell the parent when somebody signs in to their account from a new phone. We keep it until a sign-in on another phone replaces it or the account is deleted.',
         ),
         p(
           'If something fails on our servers, in the web panel, or in the phone app while an adult is signed in, an error report goes to our error-report service (Sentry). A report holds the name of the error, a short error code, the app version and the role of the signed-in person (for example "parent"). It holds no names, usernames, email addresses, account identifiers or messages. Like any online service, Sentry sees the IP address the report comes from. The phone app sends no error reports while a child is signed in.',

@@ -34,7 +34,7 @@ a first name and a school year**; everything else about a kid is learning data t
 | Data | Where | Why | Kept | Who reads it |
 | --- | --- | --- | --- | --- |
 | Attempts, answers, marks, feedback | `attempts`, `attempt_answers` | Grades, reviews | Until the kid is deleted | The kid, the parent, the kid's teachers, admin; written by functions only |
-| Practice of missed questions (right or wrong, and when) | `practice_answers` | Practise my mistakes | Until the kid is deleted | Functions only; the kid, the parent, the kid's teachers and admin read how many are open |
+| Practice of missed questions (right or wrong, and when) | `practice_answers` | Master My Mistakes | Until the kid is deleted | Functions only; the kid, the parent, the kid's teachers and admin read how many are open |
 | Saved lessons (which, and when) | `saved_lessons` | The kid's list to come back to | Until the kid removes one or is deleted | The kid only |
 | Weekly goal (a number of lessons), study reminder (days and a time) | `study_plans` | The goal on the kid's home; the reminder on the kid's phone | Until the kid is deleted | The kid, the parent, the kid's teachers, admin |
 | Video progress, completion | `lesson_progress` | Completion rule, "continue" | Until the kid is deleted | Same as above |

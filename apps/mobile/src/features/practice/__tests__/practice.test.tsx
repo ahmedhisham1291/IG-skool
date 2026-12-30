@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { assessmentSamples } from '@/features/assessments';
 import { strings } from '@/strings';
 import { drawRound, fetchMistakes, markPractice } from '../api/practice';
-import { PracticeRow } from '../components/PracticeRow';
+import { PracticeCard } from '../components/PracticeCard';
 import { PracticeScreen } from '../screens/PracticeScreen';
 
 const mockPush = jest.fn();
@@ -22,6 +22,7 @@ jest.mock('expo-router', () => ({
 jest.mock('@/features/auth', () => ({ useCurrentUserId: () => 'kid-1' }));
 
 const words = strings.practice;
+const openLesson = jest.fn();
 const { SAMPLE_QUESTIONS, SAMPLE_MARKED } = assessmentSamples;
 const question = SAMPLE_QUESTIONS[0]!;
 const drawn: PracticeDrawn = {
@@ -53,11 +54,13 @@ beforeEach(() => {
 
 it('asks a missed question, marks it and counts what was put right', async () => {
   jest.mocked(markPractice).mockResolvedValue(marked(true));
-  await render(<PracticeScreen />, { wrapper });
+  await render(<PracticeScreen onOpenLesson={openLesson} />, { wrapper });
   await fireEvent.press(
     await screen.findByRole('radio', { name: strings.assessments.choice('B') }),
   );
-  expect(screen.getByText(words.from('Circles'))).toBeTruthy();
+  // The way to the lesson of this question; the round stays as it is.
+  await press(words.lesson('Circles'));
+  expect(openLesson).toHaveBeenCalledWith(drawn.questions[0]!.lesson_id);
   await press(strings.assessments.quiz.check);
   await fireEvent.press(await screen.findByRole('button', { name: words.finish }));
   expect(markPractice).toHaveBeenCalledWith(question.question_id, { choice: 'b' });
@@ -69,7 +72,7 @@ it('asks a missed question, marks it and counts what was put right', async () =>
 
 it('says when a question is no longer on the list', async () => {
   jest.mocked(markPractice).mockRejectedValue(new AppError('not_found'));
-  await render(<PracticeScreen />, { wrapper });
+  await render(<PracticeScreen onOpenLesson={openLesson} />, { wrapper });
   await fireEvent.press(
     await screen.findByRole('radio', { name: strings.assessments.choice('B') }),
   );
@@ -79,24 +82,24 @@ it('says when a question is no longer on the list', async () => {
 
 it('is calm when nothing is left, and offers Retry when it cannot load', async () => {
   jest.mocked(drawRound).mockResolvedValue({ total: 0, questions: [] });
-  const { unmount } = await render(<PracticeScreen />, { wrapper });
+  const { unmount } = await render(<PracticeScreen onOpenLesson={openLesson} />, { wrapper });
   expect(await screen.findByText(words.empty.title)).toBeTruthy();
   await unmount();
   jest.mocked(drawRound).mockRejectedValue(new AppError('network'));
-  await render(<PracticeScreen />, { wrapper });
+  await render(<PracticeScreen onOpenLesson={openLesson} />, { wrapper });
   expect(await screen.findByTestId('player-error')).toBeTruthy();
 });
 
-it('shows the home line only with something to practise, and opens the round', async () => {
-  const { unmount } = await render(<PracticeRow />, { wrapper });
-  expect(screen.queryByTestId('practice-row')).toBeNull();
+it('shows the home card only with something to put right, and opens the round', async () => {
+  const { unmount } = await render(<PracticeCard />, { wrapper });
+  expect(screen.queryByTestId('practice-card')).toBeNull();
   await unmount();
   jest.mocked(fetchMistakes).mockResolvedValue([
     { lesson_id: 'l1', lesson_title: 'Circles', mistakes: 2 },
     { lesson_id: 'l2', lesson_title: 'Ratio', mistakes: 1 },
   ]);
-  await render(<PracticeRow />, { wrapper });
+  await render(<PracticeCard />, { wrapper });
   expect(await screen.findByText(words.waiting(3))).toBeTruthy();
-  await fireEvent.press(screen.getByTestId('practice-row'));
+  await fireEvent.press(screen.getByTestId('practice-card'));
   expect(mockPush).toHaveBeenCalledWith('/kid/practice');
 });

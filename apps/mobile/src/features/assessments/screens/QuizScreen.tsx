@@ -1,4 +1,5 @@
 import { isAppError } from '@ig-skool/shared';
+import type { ReactNode } from 'react';
 import { BookOpenCheck } from '@/ui/icons';
 import { showError } from '@/lib/errors';
 import { strings } from '@/strings';
@@ -32,6 +33,8 @@ export interface QuizViewProps {
   title: string;
   /** The button after the last question; the quiz opens its results. */
   finishLabel?: string;
+  /** A line above the question: where it comes from. */
+  source?: ReactNode;
   question: AttemptQuestion;
   number: number;
   total: number;
@@ -101,6 +104,7 @@ export function QuizView(p: QuizViewProps) {
           />
         }
       />
+      {p.source}
       <QuestionBody question={question} number={p.number} total={p.total}>
         {keypad ? (
           <AnswerBox

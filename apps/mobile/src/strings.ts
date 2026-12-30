@@ -49,13 +49,13 @@ export const strings = {
     unavailable: 'Our service is being updated. Please try again in a few minutes.',
     network: 'No connection. Check your internet and try again.',
     internal:
-      'Something went wrong on our side, and we do not know yet what. Try again in a moment.',
+      'Something went wrong on our side, and we do not yet know what. Try again in a moment.',
   } satisfies Record<ErrorCode, string>,
   /** What stands with an error message (docs/ERROR_CODES.md). */
   errorNotes: {
     code: (code: string) => `Code: ${code}`,
     /** The address has a line of its own, so that it never breaks at its hyphen. */
-    help: `If it goes on, send the code below to\n${CONTACT_EMAIL}`,
+    help: `If it keeps happening, send the code below to\n${CONTACT_EMAIL}`,
     signUpDown: 'Our sign-up service is being updated. Please try again in a few minutes.',
     waitMinutes: (minutes: number) =>
       `Too many tries. Wait ${minutes} ${minutes === 1 ? 'minute' : 'minutes'} and try again.`,
@@ -143,7 +143,7 @@ export const strings = {
         'You were signed out. This happens when the account is opened on another device or its password changes.',
       noAccount: 'New here? Create a parent account',
       codeInvalid:
-        "That code didn't work. Codes last 10 minutes and work once. Ask your parent for a new one.",
+        'That code did not work. Codes last 10 minutes and work once. Ask your parent for a new one.',
       failedAdult: 'That email or password is not right. Check both and try again.',
     },
     signUp: {
@@ -310,7 +310,7 @@ export const strings = {
     signOutConfirm: 'Sign out of IG-Skool on this device?',
     signOutCancel: 'Stay signed in',
     kidSignOutConfirm: 'Sign out?',
-    kidSignOutBody: "You'll need a new code from your parent to sign in again.",
+    kidSignOutBody: 'You will need a new code from your parent to sign in again.',
   },
   assessments: {
     pictureOf: (n: number) => `The picture for question ${n}`,
@@ -392,7 +392,7 @@ export const strings = {
       rules: [
         'The timer starts when you tap Start exam and keeps running if you leave the app.',
         'Answer in any order. Flag a question to come back to it.',
-        'Your answers are sent when you submit, or by themselves when time is up.',
+        'Your answers are sent when you submit, or automatically when time is up.',
       ],
       /** The rule on solutions for the last attempt, and for an earlier one (get-attempt-review). */
       solutionsLast: 'Solutions appear after you submit.',
@@ -434,7 +434,7 @@ export const strings = {
       submittingBody:
         'Your answers are saved on this phone. We keep sending them until they arrive.',
       submitFailed:
-        'Your answers are saved on this phone. They are sent by themselves when the app opens again, or send them now.',
+        'Your answers are saved on this phone. They are sent automatically when the app opens again, or send them now.',
       retrySubmit: 'Send answers',
       refusedTitle: 'Your exam was not handed in',
       refusedBody:
@@ -485,7 +485,7 @@ export const strings = {
     title: 'Appearance',
     light: 'Light',
     dark: 'Dark',
-    hint: 'The app starts again to change its look.',
+    hint: 'The app restarts to change its look.',
     later: 'The new look shows the next time you open the app.',
     failed: 'We could not keep this choice on your phone. Try again.',
   },
@@ -495,7 +495,7 @@ export const strings = {
     off: 'Off',
     everyDay: 'Every day',
     at: (days: string, time: string) => `${days} at ${time}`,
-    body: (name: string) => `Choose when ${name}'s phone says it is time to study.`,
+    body: (name: string) => `Choose when ${name}’s phone says it is time to study.`,
     days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
     shortDays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
     earlier: 'Half an hour earlier',
@@ -509,9 +509,11 @@ export const strings = {
   },
   /** Questions a kid got wrong in a quiz, asked again (docs/adr/0160). */
   practice: {
-    title: 'Practise my mistakes',
+    title: 'Master My Mistakes',
     waiting: (n: number) => (n === 1 ? '1 question to try again' : `${n} questions to try again`),
-    from: (lesson: string) => `From ${lesson}`,
+    /** Above each question: opens the lesson it comes from. */
+    lesson: (title: string) => `Lesson: ${title}`,
+    lessonHint: 'Opens the lesson. Your round waits here.',
     finish: 'Finish',
     done: {
       title: (right: number, total: number) => `${right} of ${total} put right`,
@@ -565,7 +567,7 @@ export const strings = {
     search: {
       title: 'Find a lesson',
       label: 'Lesson or topic',
-      hint: 'Type a word, such as "fractions" or "area".',
+      hint: 'Type a word, such as “fractions” or “area”.',
       none: {
         title: 'No lesson found',
         body: 'Try one word of the topic, or check the spelling.',
@@ -811,7 +813,7 @@ export const strings = {
       line: (lessons: string, pct: string | null) =>
         pct === null ? `${lessons}, no grade yet` : `${lessons}, average ${pct}`,
       arc: 'Lessons completed',
-      open: (name: string) => `Open ${name}'s progress`,
+      open: (name: string) => `Open ${name}’s progress`,
     },
     activity: {
       never: 'Not started yet',
@@ -887,7 +889,7 @@ export const strings = {
         mistakes: (n: number) =>
           n === 1 ? '1 quiz question to put right' : `${n} quiz questions to put right`,
         hint: (name: string) =>
-          `${name} can try these again with "Practise my mistakes" on their own phone.`,
+          `${name} can try these again with “Master My Mistakes” on their own phone.`,
       },
       manage: 'Manage',
       edit: 'Edit details',
@@ -924,7 +926,7 @@ export const strings = {
         noneHint: 'Show a code for a new device to sign your child in.',
         failed: 'We could not check the device.',
         signOut: 'Sign out this device',
-        confirmTitle: (name: string) => `Sign out ${name}'s device?`,
+        confirmTitle: (name: string) => `Sign out ${name}’s device?`,
         confirmBody: (name: string) =>
           `Use this for a lost or shared device. ${name} needs a new code from you to sign in again.`,
         keep: 'Keep signed in',
@@ -1007,7 +1009,7 @@ export const strings = {
       lose: 'What is deleted',
       cannotUndo: 'This cannot be undone. Nothing can be recovered afterwards.',
       type: 'Type DELETE to confirm',
-      typeHint: 'Capitals or not, it is the same.',
+      typeHint: 'Capital or small letters both work.',
       submit: 'Delete family account',
       deleted: 'Your family account is deleted',
     },

@@ -1,5 +1,5 @@
-// Practise my mistakes (docs/adr/0160): quiz questions the kid last got wrong, asked again.
-export { PracticeRow } from './components/PracticeRow';
+// Master My Mistakes (docs/adr/0160): quiz questions the kid last got wrong, asked again.
+export { PracticeCard, PracticeCardView } from './components/PracticeCard';
 export { useMistakes } from './hooks/usePractice';
 export { PracticeScreen } from './screens/PracticeScreen';
 export { practiceGallery } from './screens/gallery';
