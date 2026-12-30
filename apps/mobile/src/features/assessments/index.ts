@@ -6,6 +6,7 @@ export { assessmentRoutes } from './model/routes';
 export { useFreshQuestions } from './hooks/useFreshQuestions';
 // Practice of earlier mistakes asks its questions with the quiz's own parts (docs/adr/0160).
 export { QuizView, type QuizViewProps } from './screens/QuizScreen';
+export { useAttemptReview } from './hooks/useAttempts';
 export { useQuestionRound } from './hooks/useQuestionRound';
 export { QuestionImagesProvider } from './hooks/useQuestionImages';
 export { PlayerError, PlayerLoading } from './components/PlayerStates';

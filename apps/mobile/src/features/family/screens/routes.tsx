@@ -1,7 +1,8 @@
 // Route entries of the parent's child pages: read and check the ids in the address, then show
 // the screen. A malformed id goes back to the family home.
 import { Redirect, useLocalSearchParams } from 'expo-router';
-import { ReviewScreen } from '@/features/assessments';
+import { ReviewScreen, useAttemptReview } from '@/features/assessments';
+import { useRatingAfter } from '@/features/rating';
 import { idParam } from '@/lib/routeParams';
 import { useBack } from '../hooks/useBack';
 import { familyRoutes } from '../model/routes';
@@ -43,6 +44,8 @@ export function SectionRoute() {
 
 function KidReview({ kidId, attemptId }: { kidId: string; attemptId: string }) {
   const back = useBack(familyRoutes.kid(kidId));
+  // A good result is the moment to ask for a rating, once the parent has read it (docs/adr/0167).
+  useRatingAfter(useAttemptReview(attemptId).data?.attempt);
   return <ReviewScreen attemptId={attemptId} onBack={back} />;
 }
 
