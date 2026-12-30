@@ -89,7 +89,8 @@ const shown = (text: string) =>
     .replace(/\^\{([^{}]*)\}/g, '$1')
     .replace(/\[\[([^[\]/]*)\/([^[\]]*)\]\]/g, '$1$2')
     .replace(/\*([a-z])\*/g, '$1')
-    .replace(/(\d) (?=(?:mm|cm|m|km)(?![a-z]))/g, '$1\u00a0');
+    .replace(/(\d) (?=(?:mm|cm|m|km)(?![a-z]))/g, '$1\u00a0')
+    .replace(/(\d) : (?=[\da-z])/g, '$1\u00a0:\u00a0');
 
 /** Types values into the gaps and presses Check. */
 async function fill(lab: PlainLab, values: number[]) {

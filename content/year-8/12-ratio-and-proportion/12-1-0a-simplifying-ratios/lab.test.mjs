@@ -1,53 +1,45 @@
-// The lab "Simplifying ratios" (one topic: two or three numbers, by the highest common factor or
-// in stages). Fails when the lab breaks a lab rule or when any challenge's numbers are wrong.
+// The lab "Simplifying ratios": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import { checkLab, hcf } from '../../../../tooling/labs/plain-check.mjs';
 
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
-const all = [...Object.values(data.steps), ...data.practice];
-const pack = JSON.parse(readFileSync(new URL('./pack.json', import.meta.url), 'utf8'));
-
-// The biggest number that divides every number, found by trying each one (not the lab's way).
-function most(list) {
-  let best = 1;
-  for (let k = 2; k <= Math.min(...list); k += 1) if (list.every((v) => v % k === 0)) best = k;
-  return best;
-}
-const simplest = (list) => list.map((v) => v / most(list)).join(':');
-
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-  assert.match(html, /<html lang="en">/);
-  assert.match(html, /<h1>[^<]+<\/h1>/);
-});
-
-test('every challenge has the answer it should', () => {
-  assert.deepEqual(
-    all.map((c) => simplest(c.n)),
-    ['2:3', '2:3:5', '4:10:3', '5:7', '4:7', '4:9:7', '6:10:5', '9:5', '3:2'],
-  );
-});
-
-test('the bags fit on the table, and a wrong start leaves the third kind over', () => {
-  for (const c of all) {
-    assert.ok(most(c.n) >= 2 && most(c.n) <= data.maxBags, simplest(c.n));
-    assert.equal(c.names.length, c.n.length);
-    if (!c.start) continue;
-    assert.ok(c.n[0] % c.start === 0 && c.n[1] % c.start === 0 && c.n[2] % c.start !== 0);
+/** A ratio in its simplest form, from numbers with up to three decimal places. */
+const simplest = (...r) => {
+  const w = r.map((v) => Math.round(v * 1000));
+  const h = w.reduce((a, b) => hcf(a, b));
+  return w.map((v) => v / h);
+};
+/** The buttons of the first step lead to the end, and the end is the simplest form. */
+const reaches = (t) => {
+  assert.deepEqual(simplest(...t.r), t.end);
+  let now = t.r.map((v) => Math.round(v * 1000) / 1000);
+  while (!now.every(Number.isInteger)) {
+    assert.ok(t.ten, t.q);
+    now = now.map((v) => Math.round(v * 10000) / 1000);
   }
-});
+  for (const k of t.ops) while (now.every((v) => v % k === 0)) now = now.map((v) => v / k);
+  assert.deepEqual(now, t.end);
+};
 
-test('a challenge is never a question of the quiz or the exam', () => {
-  const stems = pack.questions.map((q) => q.stem_md).join('\n');
-  for (const c of all) assert.ok(!stems.includes(`{${c.n.join(':')}}`), c.n.join(':'));
-});
+const hand = {
+  'work 1': simplest(15, 35),
+  'work 2': simplest(48, 36),
+  'work 3': simplest(18, 12, 30),
+  'practice 1': simplest(6, 24),
+  'practice 2': simplest(500, 20),
+  'practice 4': simplest(24, 32, 8),
+  'practice 6': simplest(20, 12),
+  'practice 7': (t) => String(simplest(...t.split(' : ').map(Number))) === '3,4',
+  'practice 8': [(5 * 40) / 8],
+  // The choices in words, read and decided one by one.
+  'practice 3': 'Yes',
+  'practice 5': 'All three numbers need the same division',
+};
 
-test('the lab reports progress over all its challenges', () => {
-  assert.match(html, /var TOTAL = STEP_KEYS\.length \+ DATA\.practice\.length;/);
-  assert.match(html, /Kit\.progress\(doneCount\(\), TOTAL\)/);
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  data.make.forEach(reaches);
+  assert.equal(hcf(9, 16), 1);
+  assert.deepEqual(simplest(8, 12, 6), [4, 6, 3]);
 });

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Changing a ratio into a fraction lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          Changing a ratio into a fraction<small>Learner 8, Chapter 12</small>
+        </div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with ratios -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Parts of the whole',
+          intro: 'The ratio 2 : 3 means: 2 of every 5 are blue.',
+          bags: [
+            {
+              q: 'Blue and gold counters are in the ratio 2 : 3. Make a bag of 20 counters.',
+              r: [2, 3],
+              names: ['Blue', 'Gold'],
+              want: 20,
+              ok: '4 groups: 8 blue and 12 gold. Blue is always [[2/5]] of the bag.',
+            },
+            {
+              q: 'The ratio is 3 : 4. The bag has more than 30 counters, but fewer than 40.',
+              r: [3, 4],
+              names: ['Blue', 'Gold'],
+              want: 35,
+              ok: 'The total is always a multiple of 7. Between 30 and 40 there is only 35.',
+            },
+            {
+              q: 'The ratio is 1 : 5, and there are 3 blue counters. Make the bag.',
+              r: [1, 5],
+              names: ['Blue', 'Gold'],
+              want: 18,
+              ok: '3 groups of 6 are 18 counters. Blue is [[1/6]], not [[1/5]].',
+            },
+          ],
+          end: 'You can change ratios into fractions, and back.',
+          how: [
+            'For every question',
+            'Add the numbers in the ratio: the bottom of the fraction.',
+            'One number of the ratio is the top.',
+            'How many? Fraction × total.',
+          ],
+          words: [
+            ['Whole', 'Add all the parts of the ratio'],
+            ['Fraction', 'One part number over the whole'],
+            ['How many', 'Fraction × total'],
+            ['Total', 'A multiple of the number of parts'],
+            ['Back to a ratio', '[[3/8]] blue leaves 5 of 8: blue : other is 3 : 5'],
+          ],
+          frac: [
+            {
+              q: 'Tennis balls and footballs are in the ratio 5 : 4. What fraction are tennis balls?',
+              options: ['[[5/9]]', '[[5/4]]', '[[4/5]]'],
+              a: 0,
+              why: [
+                '',
+                'More than 1 is not possible for a part.',
+                'That compares the two parts. The bottom must be all of them.',
+              ],
+              hint: 'All the parts: 5 + 4.',
+              ok: '5 of every 9 balls.',
+            },
+            {
+              q: 'A club has 60 members. Boys and girls are in the ratio 7 : 5. How many boys are there?',
+              parts: [35, ' boys'],
+              why: [
+                [[25], 'Those are the girls.'],
+                [[5], 'That is one part. Boys are 7 parts.'],
+                [[30], 'That is half. The ratio is not 1 : 1.'],
+              ],
+              hint: 'Boys are [[7/12]] of 60.',
+              ok: '60 ÷ 12 × 7 = 35.',
+            },
+            {
+              q: 'Now backwards. [[3/8]] of the counters are blue and the rest are white. Write blue : white.',
+              parts: [3, ' : ', 5],
+              why: [
+                [[3, 8], '8 is all the counters, not the white ones.'],
+                [[5, 3], 'Keep the order: blue first.'],
+              ],
+              no: 'How many of 8 are white?',
+              hint: '8 − 3 are white.',
+              ok: '3 of 8 are blue, 5 of 8 are white.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Onions and potatoes are in the ratio 1 : 7. What fraction are potatoes?',
+              options: ['[[7/8]]', '[[1/7]]', '[[1/8]]'],
+              a: 0,
+              why: ['', 'That compares the two parts.', 'Those are the onions.'],
+              hint: 'All the parts: 1 + 7.',
+              ok: '7 of every 8.',
+            },
+            {
+              q: 'A bag has 30 pieces of fruit: banana and apricot in the ratio 7 : 3. How many apricots are there?',
+              parts: [9, ' apricots'],
+              why: [
+                [[21], 'Those are the bananas.'],
+                [[3], 'That is one part: 30 ÷ 10. Apricots are 3 parts.'],
+                [[10], 'Divide by all 10 parts, not by 3.'],
+              ],
+              hint: 'Apricots are [[3/10]] of 30.',
+              ok: '30 ÷ 10 × 3 = 9.',
+            },
+            {
+              q: 'Boys and girls are in the ratio 3 : 5. How many children can there be?',
+              options: ['42', '40', '35', '56'],
+              a: ['40', '56'],
+              why: { 42: '42 ÷ 8 is not a whole number.', 35: '35 ÷ 8 is not a whole number.' },
+              hint: 'The total is a multiple of 3 + 5.',
+              ok: '40 and 56 are multiples of 8.',
+            },
+            {
+              q: 'Men and women are in the ratio 5 : 6. There are more than 40 but fewer than 50 adults. How many are there?',
+              parts: [44, ' adults'],
+              why: [
+                [[45], '45 is a multiple of 5, but you need a multiple of 11.'],
+                [[42], '42 is a multiple of 6, but you need a multiple of 11.'],
+                [[48], '48 is a multiple of 6, but you need a multiple of 11.'],
+              ],
+              hint: '5 + 6 = 11.',
+              ok: '4 × 11 = 44.',
+            },
+            {
+              q: '[[2/7]] of the discs are films. The rest are music. Write music : films.',
+              parts: [5, ' : ', 2],
+              why: [
+                [[2, 5], 'Read the order again: music first.'],
+                [[7, 2], '7 is all the discs.'],
+                [[2, 7], '7 is all the discs. How many are music?'],
+              ],
+              hint: '7 − 2 are music.',
+              ok: '5 of 7 are music, 2 of 7 are films.',
+            },
+            {
+              q: 'Concrete is cement, sand and stones in the ratio 1 : 3 : 5. How many kg of sand are in 2.7 tonnes?',
+              parts: [900, ' kg'],
+              why: [
+                [[0.9], 'That is in tonnes.'],
+                [[300], 'That is the cement.'],
+                [[1500], 'Those are the stones.'],
+                [[90], '2.7 tonnes is 2700 kg.'],
+              ],
+              hint: 'Sand is [[3/9]] = [[1/3]] of 2700 kg.',
+              ok: '2700 ÷ 9 × 3 = 900.',
+            },
+            {
+              q: 'Boys and girls are in the ratio 3 : 5. There are 12 boys. How many children are there?',
+              parts: [32, ' children'],
+              why: [
+                [[20], 'Those are the girls. Add the boys.'],
+                [[96], '12 boys are 3 parts, not one part.'],
+                [[4.5], '12 is only the boys, not all the children.'],
+              ],
+              hint: '12 ÷ 3 = 4 groups of 8.',
+              ok: '4 × 8 = 32.',
+            },
+            {
+              q: 'Women and men are in the ratio ? : 5. There are 32 adults, and more men than women. How many women are there?',
+              parts: [12, ' women'],
+              why: [
+                [[3], 'That is the number in the ratio. Each part is 4 people.'],
+                [[20], 'Those are the men.'],
+                [[16], 'Then there are not more men than women.'],
+              ],
+              hint: 'Try 1, 2, 3 and 4 for the ?. Which sum divides 32?',
+              ok: '3 + 5 = 8, and 32 ÷ 8 = 4. So 3 × 4 = 12.',
+            },
+            {
+              q: 'Red and white paint are in the ratio 2 : 3. A student says [[2/3]] of the paint is red. What went wrong?',
+              options: [
+                '3 is only the white paint',
+                'It must be [[3/2]]',
+                'Nothing, it is correct',
+              ],
+              a: 0,
+              why: [
+                '',
+                'More than 1 is not possible for a part.',
+                'Then red would be more than half, but there is more white.',
+              ],
+              hint: 'How many parts are there in total?',
+              ok: 'Red is 2 of 5 parts: [[2/5]].',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Ratios.pictures,
+            steps: [
+              Ratios.groupStep(
+                {
+                  id: 'bags',
+                  tab: 'Groups',
+                  how: [
+                    'What to look for',
+                    'Every row is one group of the ratio.',
+                    'The total grows in steps of one group.',
+                    'The fraction of each colour stays the same.',
+                  ],
+                },
+                DATA.bags,
+              ),
+              {
+                id: 'frac',
+                tab: 'Fraction',
+                how: [
+                  'From ratio to fraction',
+                  'Bottom: all the parts together.',
+                  'Top: the parts you want.',
+                  'Back: the rest of the parts is the other number.',
+                ],
+                rounds: DATA.frac,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

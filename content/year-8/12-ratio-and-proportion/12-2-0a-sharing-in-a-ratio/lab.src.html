@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Sharing in a ratio lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Sharing in a ratio<small>Learner 8, Chapter 12</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with ratios -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Every block holds the same',
+          intro: 'To share in a ratio, find out how much one part is.',
+          deal: [
+            {
+              q: 'Share 24 sweets in the ratio 3 : 1 : 2. Give rounds until none are left.',
+              r: [3, 1, 2],
+              names: ['Ali', 'Mona', 'Karim'],
+              total: 24,
+              ok: '4 rounds, because 24 ÷ 6 = 4. So one part is 4, and the shares are 12, 4 and 8.',
+            },
+            {
+              q: 'Share 45 sweets in the ratio 2 : 3 : 4.',
+              r: [2, 3, 4],
+              names: ['Ali', 'Mona', 'Karim'],
+              total: 45,
+              ok: '5 rounds, because 45 ÷ 9 = 5. The shares are 10, 15 and 20.',
+            },
+            {
+              q: 'The angles of a triangle are in the ratio 1 : 3 : 5. They add up to 180°. Find them.',
+              r: [1, 3, 5],
+              names: ['Angle A', 'Angle B', 'Angle C'],
+              total: 180,
+              unit: '°',
+              many: 5,
+              ok: '180 ÷ 9 = 20. The angles are 20°, 60° and 100°.',
+            },
+          ],
+          end: 'You can share any amount in a ratio.',
+          how: [
+            'For every question',
+            'Add the numbers in the ratio: all the parts.',
+            'Divide the amount by the parts: one part.',
+            'Multiply for each share. Check: the shares add up to the amount.',
+          ],
+          words: [
+            ['Parts', 'Add all the numbers in the ratio'],
+            ['One part', 'Amount ÷ number of parts'],
+            ['Each share', 'Its number × one part'],
+            ['Check', 'The shares add up to the amount'],
+            ['Angles', 'Triangle 180°, quadrilateral 360°'],
+          ],
+          work: [
+            {
+              q: 'Share $96 in the ratio 5 : 1 : 2. First one part.',
+              parts: ['Parts: ', 8, '\nOne part: ', 12, ' dollars'],
+              why: [
+                [[10, 9.6], 'Add the numbers: 5 + 1 + 2.'],
+                [[3, 32], 'There are three people, but 8 parts.'],
+                [[8, 768], 'Divide 96 by the parts.'],
+              ],
+              no: 'Add 5 + 1 + 2. Then 96 ÷ that number.',
+              hint: '5 + 1 + 2 = 8.',
+              ok: '96 ÷ 8 = 12.',
+            },
+            {
+              q: 'One part is $12. Find the shares for 5 : 1 : 2.',
+              parts: [60, ', ', 12, ', ', 24],
+              why: [
+                [[17, 13, 14], 'Multiply by 12, do not add.'],
+                [[32, 32, 32], 'Those are equal shares.'],
+                [[5, 1, 2], 'Those are the parts. Each part is 12 dollars.'],
+              ],
+              no: 'Each number × 12.',
+              hint: '5 × 12, 1 × 12 and 2 × 12.',
+              ok: 'Check: 60 + 12 + 24 = 96.',
+            },
+          ],
+          practice: [
+            {
+              q: 'A bill of $132 is shared in the ratio 2 : 4 : 5. Find the shares.',
+              pic: [
+                'rows',
+                [
+                  ['Gina', 2],
+                  ['Hany', 4],
+                  ['Ines', 5],
+                ],
+              ],
+              parts: [24, ', ', 48, ', ', 60],
+              why: [
+                [[44, 44, 44], 'Those are equal shares.'],
+                [[66, 33, 26.4], 'Multiply one part by 2, 4 and 5. Do not divide 132 by them.'],
+                [[60, 48, 24], 'Keep the order: 2 parts come first.'],
+              ],
+              hint: '132 ÷ 11 = 12.',
+              ok: 'Check: 24 + 48 + 60 = 132.',
+            },
+            {
+              q: 'A club has 180 members. Men, women and children are in the ratio 4 : 3 : 8. How many children are there?',
+              parts: [96, ' children'],
+              why: [
+                [[12], 'That is one part. Children are 8 parts.'],
+                [[48], 'Those are the men.'],
+                [[60], 'Those are equal shares.'],
+                [[22.5], 'Divide by all the parts, 15, not by 8.'],
+              ],
+              hint: '180 ÷ 15 = 12.',
+              ok: '8 × 12 = 96.',
+            },
+            {
+              q: 'The angles of a quadrilateral are in the ratio 1 : 3 : 6 : 2. How much bigger is the largest angle than the smallest?',
+              parts: [150, '°'],
+              why: [
+                [[180], 'That is the largest angle. Take away the smallest.'],
+                [[75], 'The angles of a quadrilateral add up to 360°.'],
+                [[5], 'Those are parts. One part is 30°.'],
+              ],
+              hint: '360 ÷ 12 = 30.',
+              ok: '6 − 1 = 5 parts, and 5 × 30 = 150.',
+            },
+            {
+              q: 'A student shares $60 in the ratio 3 : 2. They write 60 ÷ 3 = 20 and 60 ÷ 2 = 30. What went wrong?',
+              options: [
+                'They must divide by all 5 parts',
+                'The order is wrong',
+                'Nothing, it is correct',
+              ],
+              a: 0,
+              why: ['', 'Changing the order does not help.', '20 + 30 is only 50.'],
+              hint: 'Do 20 and 30 add up to 60?',
+              ok: '60 ÷ 5 = 12, so the shares are 36 and 24.',
+            },
+            {
+              q: '63 shapes: triangles, squares and circles in the ratio 4 : 1 : 2. 15 are taken out. Now the ratio is 3 : 1 : 2. How many triangles were there, and how many now?',
+              parts: ['First: ', 36, '\nNow: ', 24],
+              why: [
+                [[36, 21], 'Do not take all 15 from the triangles.'],
+                [[36, 31.5], 'Now there are only 48 shapes.'],
+                [[36, 27], 'Now the ratio is 3 : 1 : 2, with 6 parts.'],
+              ],
+              no: 'First 63 ÷ 7. Then there are 63 − 15 = 48 shapes, in 6 parts.',
+              hint: '63 ÷ 7 = 9, and 48 ÷ 6 = 8.',
+              ok: '4 × 9 = 36 and 3 × 8 = 24.',
+            },
+            {
+              q: '20 coins: 50 cents, 25 cents and 10 cents in the ratio 2 : 3 : 5. How much money is it?',
+              parts: [4.5, ' dollars'],
+              why: [
+                [[2.25], 'Two coins in each part: 4, 6 and 10 coins.'],
+                [[450], 'Those are cents.'],
+                [[17], 'Multiply each number of coins by its own value.'],
+              ],
+              hint: 'There are 4, 6 and 10 coins.',
+              ok: '200 + 150 + 100 = 450 cents.',
+            },
+            {
+              q: 'Paint is blue, yellow and white in the ratio 0.6 : 1.3 : 0.1. How many ml of yellow are in 2 litres?',
+              parts: [1300, ' ml'],
+              why: [
+                [[130], '2 litres is 2000 ml.'],
+                [[600], 'That is the blue.'],
+                [[1.3], 'That is in litres. Write it in ml.'],
+              ],
+              hint: '6 : 13 : 1 has 20 parts, and 2000 ÷ 20 = 100.',
+              ok: '13 × 100 = 1300.',
+            },
+            {
+              q: 'Now backwards. Money is shared in the ratio 2 : 3 : 5. The smallest share is $14. How much money is it in total?',
+              parts: [70, ' dollars'],
+              why: [
+                [[140], '14 dollars is 2 parts, not one part.'],
+                [[28], 'Find one part first: 14 ÷ 2.'],
+                [[7], 'That is one part. There are 10.'],
+              ],
+              hint: '2 parts are 14, so one part is 7.',
+              ok: '10 × 7 = 70.',
+            },
+            {
+              q: 'Sara and Omar share money in the ratio 3 : 5. Omar gets $18 more than Sara. How much does Sara get?',
+              pic: [
+                'rows',
+                [
+                  ['Sara', 3],
+                  ['Omar', 5],
+                ],
+              ],
+              parts: [27, ' dollars'],
+              why: [
+                [[6.75], '18 dollars is only the difference, not all the money.'],
+                [[45], 'That is what Omar gets.'],
+                [[9], 'That is one part. Sara has 3.'],
+                [[54], '18 dollars is 2 parts, not one part.'],
+              ],
+              hint: 'The difference is 2 parts, so one part is 9.',
+              ok: '3 × 9 = 27, and 5 × 9 = 45.',
+            },
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Ratios.pictures,
+            steps: [
+              Ratios.dealStep(
+                {
+                  id: 'deal',
+                  tab: 'Deal',
+                  how: [
+                    'What to look for',
+                    'In one round, every block gets 1.',
+                    'Count the rounds: that is one part.',
+                    'Rounds = amount ÷ number of blocks.',
+                  ],
+                },
+                DATA.deal,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three steps',
+                  'Add the parts.',
+                  'Divide: one part.',
+                  'Multiply for each share.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
