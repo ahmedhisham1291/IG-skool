@@ -24,6 +24,7 @@ import {
   storeSections,
   sampleUnitTest,
 } from '../model/samples';
+import { WeakTopicsView } from '../components/WeakTopics';
 import { DeviceCodeView } from './DeviceCodeScreen';
 import { EditKidView, type EditKidViewProps } from './EditKidScreen';
 import { FamilyHomeView } from './FamilyHomeScreen';
@@ -152,6 +153,24 @@ const manyKids = Array.from({ length: MAX_KIDS_PER_FAMILY }, (_, i) => ({
 }));
 
 export const familyGallery: GalleryEntry[] = [
+  {
+    id: 'parent-kid-weak',
+    title: 'Child, needs practice',
+    group: g,
+    render: () =>
+      kidPage({
+        weak: (
+          <WeakTopicsView
+            name="Laila"
+            topics={[
+              { lessonId: 'l1', title: 'Dividing by decimals', mistakes: 4, sectionId: 's1' },
+              { lessonId: 'l2', title: 'Area of a circle', mistakes: 1, sectionId: 's2' },
+            ]}
+            onOpen={noop}
+          />
+        ),
+      }),
+  },
   {
     id: 'parent-home',
     title: 'Family home',

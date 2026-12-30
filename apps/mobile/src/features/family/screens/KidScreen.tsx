@@ -24,6 +24,7 @@ import { KidManage } from '../components/KidManage';
 import { KidSummaryCard } from '../components/KidSummaryCard';
 import { KidTabBody, type KidTabState } from '../components/KidTabBody';
 import { TimeSpent } from '../components/TimeSpent';
+import { WeakTopics } from '../components/WeakTopics';
 import { useBack } from '../hooks/useBack';
 import {
   useKid,
@@ -56,6 +57,8 @@ export interface KidViewProps {
   onDeviceCode: () => void;
   onEdit: () => void;
   onRemove: () => void;
+  /** Where the child needs help (docs/adr/0165). */
+  weak?: ReactNode;
   /** When the child is reminded to study (docs/adr/0164). */
   reminder?: ReactNode;
   /** The signed-in device section (KidDevice). */
@@ -77,6 +80,7 @@ export function KidView(props: KidViewProps) {
       onBack={props.onBack}
     >
       <KidSummaryCard kid={props.kid} onDeviceCode={props.onDeviceCode} />
+      {props.weak}
       {props.timeSpent ? <TimeSpent state={props.timeSpent} /> : null}
       <View style={styles.group}>
         <Segmented
@@ -185,6 +189,13 @@ export function KidScreen({ kidId }: { kidId: string }) {
           consent={consent.data}
           onDeviceCode={() => router.push(familyRoutes.deviceCode(kidId))}
           onEdit={() => router.push(familyRoutes.edit(kidId))}
+          weak={
+            <WeakTopics
+              kidId={kidId}
+              name={kidName(kid)}
+              onOpen={(sectionId) => router.push(familyRoutes.section(kidId, sectionId))}
+            />
+          }
           reminder={<ReminderRow kidId={kidId} name={kidName(kid)} />}
           device={<KidDeviceSection kidId={kidId} name={kidName(kid)} />}
           removing={remove.isPending}
