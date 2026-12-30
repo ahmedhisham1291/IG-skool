@@ -26,3 +26,7 @@ The owner reported that sign-in freezes and is slow because of Cloudflare, and a
 - A press takes a second or more longer, where the check used to run before it. The work itself is Cloudflare's: on WebKit the page can still stall for that time, behind a busy button.
 - A phone with an app older than this one opens the same `/captcha` page: it still runs the check when the screen opens, without the box unless a tap is asked for.
 - Not measured on a real phone.
+
+## Addendum, 30 December 2026: "Non-interactive"
+
+With the change live, the owner was still asked for the tick at every sign-in: in "Managed" mode Cloudflare decides that, and no setting of ours hides a box it asks for. So the widgets are to be in "Non-interactive" mode, set by the owner in the Cloudflare dashboard; the option above was turned down on the guess that few people would be asked. The server's check stays the same. A real person whom Cloudflare doubts gets no box now: the check fails and the app offers to load it again. No update of the app is needed for this.

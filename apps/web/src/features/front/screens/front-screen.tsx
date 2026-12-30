@@ -3,8 +3,7 @@ import Link from 'next/link';
 import { LEGAL_LINKS } from '@/features/legal';
 import { ROUTES } from '@/lib/access/routes';
 import { strings } from '@/strings';
-import { Arc } from '@/ui/arc';
-import { BrandMark } from '@/ui/brand-mark';
+import { BrandMark, BrandSymbol } from '@/ui/brand-mark';
 import { Button } from '@/ui/button';
 import { ConstructionLines } from '@/ui/construction-lines';
 
@@ -76,7 +75,7 @@ function FrontScreen({ stores }: FrontScreenProps) {
               </Button>
             </div>
           </div>
-          <Arc value={0.72} size={240} onInk decorative className="hidden lg:inline-flex" />
+          <BrandSymbol size={320} className="hidden lg:block" />
         </div>
       </header>
       <main

@@ -3168,23 +3168,6 @@ $$;
 ALTER FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_subject" "uuid") OWNER TO "postgres";
 
 
-CREATE TABLE IF NOT EXISTS "public"."lesson_placements" (
-    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
-    "lesson_id" "uuid" NOT NULL,
-    "section_id" "uuid" NOT NULL,
-    "position" integer DEFAULT 0 NOT NULL,
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    CONSTRAINT "lesson_placements_position_check" CHECK ((("position" >= 0) AND ("position" <= 100000)))
-);
-
-
-ALTER TABLE "public"."lesson_placements" OWNER TO "postgres";
-
-
-COMMENT ON TABLE "public"."lesson_placements" IS 'A lesson shown in a second unit of its own subject, besides its home unit (lessons.section_id). Never a copy: progress, attempts and grades stay on the one lesson (W181).';
-
-
-
 CREATE OR REPLACE FUNCTION "public"."kid_outline"("p_kid" "uuid") RETURNS "jsonb"
     LANGUAGE "sql" STABLE
     SET "search_path" TO ''
@@ -3225,6 +3208,23 @@ ALTER FUNCTION "public"."kid_outline"("p_kid" "uuid") OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."kid_outline"("p_kid" "uuid") IS 'What the phone''s lesson list of one kid is made of, in one answer: the rows of the kid_* progress functions, lab names, recap covers, free lessons and the free_period setting. RLS of the caller applies (docs/adr/0153).';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."lesson_placements" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "lesson_id" "uuid" NOT NULL,
+    "section_id" "uuid" NOT NULL,
+    "position" integer DEFAULT 0 NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "lesson_placements_position_check" CHECK ((("position" >= 0) AND ("position" <= 100000)))
+);
+
+
+ALTER TABLE "public"."lesson_placements" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."lesson_placements" IS 'A lesson shown in a second unit of its own subject, besides its home unit (lessons.section_id). Never a copy: progress, attempts and grades stay on the one lesson (W181).';
 
 
 

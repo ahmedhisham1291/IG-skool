@@ -1,5 +1,5 @@
 // Large texts bundled with the app (the labs, the PDF viewer) are kept packed, as gzip in base64, and
-// unpacked when they are opened (docs/adr/0152). As plain strings they were most of the app's code:
+// unpacked when they are opened (docs/adr/0154). As plain strings they were most of the app's code:
 // the phone's engine keeps a text with one character outside ASCII at two bytes a character.
 import { gunzipSync, strFromU8 } from 'fflate';
 

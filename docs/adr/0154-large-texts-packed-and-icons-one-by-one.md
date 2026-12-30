@@ -1,4 +1,4 @@
-# 0152 Large bundled texts are packed, and icons come one by one
+# 0154 Large bundled texts are packed, and icons come one by one
 
 - Status: accepted
 - Date: 2026-12-30

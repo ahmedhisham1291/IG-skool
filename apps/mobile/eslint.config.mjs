@@ -14,7 +14,7 @@ export default defineConfig([
     dataModules: ['src/lib/db', 'src/lib/functions'],
   }),
   {
-    // The icon package's main entry loads all of its icons at the start (docs/adr/0152).
+    // The icon package's main entry loads all of its icons at the start (docs/adr/0154).
     files: ['src/**/*.{ts,tsx}', 'app/**/*.{ts,tsx}'],
     rules: {
       '@typescript-eslint/no-restricted-imports': [
