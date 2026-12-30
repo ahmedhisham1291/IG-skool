@@ -30,3 +30,7 @@ The owner reported that sign-in freezes and is slow because of Cloudflare, and a
 ## Addendum, 30 December 2026: "Non-interactive"
 
 With the change live, the owner was still asked for the tick at every sign-in: in "Managed" mode Cloudflare decides that, and no setting of ours hides a box it asks for. So the widgets are to be in "Non-interactive" mode, set by the owner in the Cloudflare dashboard; the option above was turned down on the guess that few people would be asked. The server's check stays the same. A real person whom Cloudflare doubts gets no box now: the check fails and the app offers to load it again. No update of the app is needed for this.
+
+## Addendum, 30 December 2026: the first pass is fetched early
+
+The owner then found the wait after the press too long. So on the phone the sign-in, sign-up, code and reset screens fetch the first pass out of sight as they open: the widget runs in the WebView's own process there and holds nothing up. The website's sign-in, sign-up and reset forms do the same, but not on WebKit (Safari, every iPhone browser), where the work can stall the page while a person types. A pass fetched early is used for one request, kept 4.5 minutes and not fetched again by itself; when it fails nobody is told and the press fetches one. The phone's `/captcha` page preloads Cloudflare's script.

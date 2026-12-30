@@ -20,7 +20,7 @@ import {
 } from '@/ui';
 import { CaptchaView } from '../components/CaptchaView';
 import { useZodForm } from '../components/useZodForm';
-import { useCaptcha } from '../hooks/useCaptcha';
+import { useCaptcha, useEarlyPass } from '../hooks/useCaptcha';
 import { useAuthFlowStore, type SignOutNotice } from '../hooks/sessionStore';
 import { useAdultSignIn, useKidSignIn, useWhatsappSignIn } from '../hooks/useAuthActions';
 import { authMessage, authReason } from '../model/messages';
@@ -229,6 +229,7 @@ export function SignInScreen() {
   const handoverCode = useAuthFlowStore((s) => s.handoverCode);
   const setHandoverCode = useAuthFlowStore((s) => s.setHandoverCode);
   const captcha = useCaptcha();
+  useEarlyPass(captcha);
   const whatsappOn = useWhatsappSignIn();
   const active = who === 'kid' ? kid : adult;
   const signInKid = (code: string) =>

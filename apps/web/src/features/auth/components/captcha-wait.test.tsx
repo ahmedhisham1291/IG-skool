@@ -18,6 +18,8 @@ const renderWidget = vi.fn<(el: HTMLElement, options: Options) => string>(() => 
 const action = vi.fn(async () => ({ ok: true as const, data: undefined }));
 
 beforeEach(() => {
+  // An iPhone or Safari, where nothing is loaded early.
+  vi.stubGlobal('GestureEvent', class {});
   vi.stubGlobal('turnstile', { render: renderWidget, reset: vi.fn(), remove: vi.fn() });
 });
 afterEach(() => {
@@ -96,6 +98,21 @@ it.each(cases)('%s: asks for the tap only when Cloudflare does', async (_name, f
   // The tap did not come: the widget starts over.
   act(() => widgetOptions()['timeout-callback']?.());
   expect(screen.queryByText(TAP)).toBeNull();
+});
+
+it('elsewhere has the pass ready before the press, for one request', async () => {
+  vi.unstubAllGlobals();
+  vi.stubGlobal('turnstile', { render: renderWidget, remove: vi.fn() });
+  const [, form, send] = cases[0]!;
+  render(form);
+  await waitFor(() => expect(renderWidget).toHaveBeenCalledTimes(1));
+  await act(async () => widgetOptions().callback?.('an early pass'));
+  expect(screen.queryByTestId('turnstile')).toBeNull();
+  expect(action).not.toHaveBeenCalled();
+  send();
+  await waitFor(() => expect(action).toHaveBeenCalledTimes(1));
+  expect(action).toHaveBeenCalledWith(expect.objectContaining({ captchaToken: 'an early pass' }));
+  expect(renderWidget).toHaveBeenCalledTimes(1);
 });
 
 it('gives the button back when the check never answers, and tries again on the next press', async () => {

@@ -18,7 +18,7 @@ function StepCaptcha({ captcha, action = 'whatsapp-code' }: { captcha: Captcha; 
     const error = { message: t.captchaStuck, code: displayCode('captcha_unavailable') };
     return <ErrorNotice error={error} className="mt-6" />;
   }
-  if (!captcha.siteKey || !captcha.waiting) return null;
+  if (!captcha.siteKey || !captcha.loading) return null;
   return (
     <>
       <Turnstile

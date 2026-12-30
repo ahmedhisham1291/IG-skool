@@ -37,7 +37,7 @@ function ResetRequestForm({
 }: ResetRequestFormProps) {
   const t = strings.auth.reset;
   const { run, pending, result } = useServerAction(action, failureOfThrow, { exclusive: true });
-  const captcha = useStepCaptcha(siteKey);
+  const captcha = useStepCaptcha(siteKey, { early: true });
   const form = useForm<ResetRequestInput>({
     resolver: zodResolver(resetRequestSchema),
     mode: 'onTouched',

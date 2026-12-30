@@ -11,7 +11,7 @@ import { NewPasswordFields } from '../components/NewPasswordFields';
 import { OrDivider } from '../components/OrDivider';
 import { useZodForm } from '../components/useZodForm';
 import { useAuthFlowStore } from '../hooks/sessionStore';
-import { useCaptcha } from '../hooks/useCaptcha';
+import { useCaptcha, useEarlyPass } from '../hooks/useCaptcha';
 import { useOAuthSignIn, useSignUp, useWhatsappSignIn } from '../hooks/useAuthActions';
 import { authMessage } from '../model/messages';
 import type { OAuthProvider } from '../api/oauth';
@@ -171,6 +171,7 @@ export function SignUpScreen() {
   const error = signUp.error ?? oauth.error;
   const setPendingPhone = useAuthFlowStore((s) => s.setPendingPhone);
   const captcha = useCaptcha();
+  useEarlyPass(captcha);
   const whatsappOn = useWhatsappSignIn();
   return (
     <SignUpView

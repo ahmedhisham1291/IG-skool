@@ -20,7 +20,7 @@ import { forgetSpentCode, startSession, startSessionOnce } from './spentCode';
 function toInfo(session: Session | null): SessionInfo | null {
   if (!session) return null;
   const { id, email } = session.user;
-  return email?.endsWith(`@${KID_AUTH_DOMAIN}`) ? { userId: id, kid: true } : { userId: id };
+  return email ? { userId: id, kid: email.endsWith(`@${KID_AUTH_DOMAIN}`) } : { userId: id };
 }
 
 /**

@@ -1,6 +1,8 @@
 // The Turnstile pass of one form. While Turnstile is off (no site key or web address), every
 // request goes without one. The widget loads only when a request asks for a pass (`withPass`), so
-// nobody waits for it, or sees it, while filling in a form (docs/adr/0150).
+// nobody waits for it, or sees it, while filling in a form (docs/adr/0150). `useEarlyPass` fetches the
+// first pass out of sight as a screen opens, so that the press need not wait for it; when that fails
+// nobody is told, and the press fetches one as usual.
 // A widget that does not load is loaded again by itself a few times, then `failure` offers Retry.
 // One that loads and never answers offers it after PASS_TIMEOUT_MS, or after TAP_TIMEOUT_MS once
 // Cloudflare has asked the person for a tap: no endless spinner. While that long time runs, the
@@ -31,6 +33,8 @@ export interface Captcha {
   reload: () => void;
   /** Forgets a request that still waits for its pass. */
   cancel: () => void;
+  /** Fetches a pass nobody waits for yet, if none is at hand. */
+  warm: () => void;
   /** The widget did not load or did not work: another round follows after a pause. */
   fail: (code: ErrorCode) => void;
   /** Cloudflare asks the person for a tap: this round gets the time a person needs. */
@@ -91,6 +95,8 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
   const [failure, setFailure] = useState<ShownError | null>(null);
   const blockedAddress = useRef<string | null>(null);
   const failures = useRef(0);
+  /** The widget was loaded ahead: its failure is nobody's yet. */
+  const early = useRef(false);
   const nextRound = useRef<ReturnType<typeof setTimeout> | null>(null);
   const queued = useRef<((token: string | undefined) => void) | null>(null);
   const startOver = useCallback(() => {
@@ -114,12 +120,21 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
     },
     [startOver],
   );
-  const reload = useCallback(() => {
+  const load = useCallback(() => {
     startOver();
     setTokenState(null);
     setWanted(true);
     setRound((n) => n + 1);
   }, [startOver]);
+  const reload = useCallback(() => {
+    early.current = false;
+    load();
+  }, [load]);
+  const warm = useCallback(() => {
+    if (!stable || early.current) return;
+    early.current = true;
+    load();
+  }, [stable, load]);
   const renew = useCallback(() => {
     setTokenState(null);
     // Another request may wait for a pass of its own already: its widget goes on.
@@ -138,6 +153,7 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
     // What waited for a pass is let go, so its button is a button again; nothing typed is lost.
     queued.current = null;
     setWaiting(false);
+    if (early.current) return setWanted(false);
     setFailure(shownFailure(code, blockedAddress.current));
   }, []);
   const fail = useCallback(
@@ -169,7 +185,8 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
     if (!isWaitingForPass) return;
     const timer = setTimeout(() => giveUp('captcha_unavailable'), limit);
     return () => clearTimeout(timer);
-  }, [isWaitingForPass, round, limit, giveUp]);
+    // `waiting`: the time counts again from the press for a widget loaded ahead.
+  }, [isWaitingForPass, round, limit, waiting, giveUp]);
   useEffect(() => {
     if (!needsTap) return;
     const timer = setTimeout(() => setSlowRound(round), PASS_TIMEOUT_MS);
@@ -189,6 +206,7 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
       return run(token);
     }
     queued.current = run;
+    early.current = false;
     setWaiting(true);
     if (!wanted || failure) reload();
   };
@@ -202,6 +220,7 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
     renew,
     reload,
     cancel,
+    warm,
     fail,
     asksForTap,
     tapped,
@@ -212,4 +231,9 @@ export function useCaptcha(config: CaptchaConfig | null = APP_CAPTCHA): Captcha 
     withPass,
     waiting,
   };
+}
+
+/** Fetches the first pass as the screen opens, once. For the screens a person comes to in order to send. */
+export function useEarlyPass({ warm }: Captcha): void {
+  useEffect(() => warm(), [warm]);
 }

@@ -53,8 +53,9 @@ async function claimSession(): Promise<void> {
 export async function fetchSecondStep(): Promise<SecondStep> {
   let state = await fetchState();
   if (state.can_claim) {
+    // A session that could be claimed and was is the parent's one, strong session: not asked again.
     await claimSession();
-    state = await fetchState();
+    state = { ...state, strong: true, can_replace_number: false };
   }
   // Nothing could be asked of this person, so there is no screen to send them to.
   if (!state.strong && !state.second_step_required) throw new AppError('weak_session');

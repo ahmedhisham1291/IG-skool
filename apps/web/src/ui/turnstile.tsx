@@ -7,7 +7,7 @@
 
 import * as React from 'react';
 
-const SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+import { TURNSTILE_SCRIPT_URL } from './turnstile-script';
 
 interface TurnstileApi {
   render(
@@ -41,7 +41,7 @@ function loadTurnstile(): Promise<TurnstileApi> {
   if (window.turnstile) return Promise.resolve(window.turnstile);
   loading ??= new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = SCRIPT_URL;
+    script.src = TURNSTILE_SCRIPT_URL;
     script.async = true;
     // A failed load is forgotten, so the next widget loads the script again.
     const fail = () => {
