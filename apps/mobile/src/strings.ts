@@ -872,6 +872,14 @@ export const strings = {
       progress: 'Progress',
       attempts: 'Attempts',
       files: 'Files',
+      /** The lessons a child still gets questions wrong in (docs/adr/0165). */
+      weak: {
+        title: 'Needs practice',
+        mistakes: (n: number) =>
+          n === 1 ? '1 quiz question to put right' : `${n} quiz questions to put right`,
+        hint: (name: string) =>
+          `${name} can try these again with "Practise my mistakes" on their own phone.`,
+      },
       manage: 'Manage',
       edit: 'Edit details',
       remove: (name: string) => `Remove ${name}`,
