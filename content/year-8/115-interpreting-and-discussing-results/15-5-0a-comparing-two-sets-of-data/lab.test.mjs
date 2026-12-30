@@ -1,76 +1,65 @@
-// The lab "Comparing two sets of data" (one topic: numbers or proportions, and the chart that fits).
-//   node --test content/year-8/115-interpreting-and-discussing-results/15-5-0a-comparing-two-sets-of-data/lab.test.mjs
-// Fails when the lab breaks a lab rule or when any answer the lab accepts is wrong.
+// The lab "Comparing two sets of data": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import { checkLab, median, sum } from '../../../../tooling/labs/plain-check.mjs';
 
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
-
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-});
-
-const sum = (v) => v.reduce((a, b) => a + b, 0);
-
-test('the classes have 20 and 40 students, and every bar fits the scale', () => {
-  assert.equal(sum(data.a), 20);
-  assert.equal(sum(data.b), 40);
-  assert.ok(Math.max(...data.a, ...data.b) <= 20);
-});
-
-test('the percentages: 50, 30, 20 and 40, 35, 25, all in steps of 5', () => {
-  assert.deepEqual(
-    data.a.map((x) => (x / 20) * 100),
-    data.pa,
+/** The values of one side: the stem, then the leaf; `unit` is what one leaf step is worth. */
+const side = (q, name, unit = 1) =>
+  q.pic[1].stems.flatMap((s, i) =>
+    q.pic[1][name][i].map((l) =>
+      Number(((s * 10 ** String(l).length + Number(l)) * unit).toFixed(6)),
+    ),
   );
+
+const hand = {
+  'read 1': (q) => q.pic[1].v.map(sum),
+  'read 2': [24 / 4, 40 / 4],
+  'read 3': (q) => [0, 1].map((i) => sum(q.pic[1].v.map((part) => part[i]))),
+  'practice 2': [(60 * 90) / 360, (100 * 90) / 360],
+  'practice 3': [(100 * 18) / 45, (100 * 21) / 60],
+  'practice 6': (q) => [median(side(q, 'left')), median(side(q, 'right'))],
+  'practice 10': [(100 * 30) / 300, (100 * 20) / 100],
+  // The choices in words, read and decided one by one.
+  'practice 1': 'Two lines over time on one grid',
+  'practice 4': 'The two groups cannot be compared',
+  'practice 5': 'A: 0 to 10, B: 20 to 30',
+  'practice 7': 'A',
+  'practice 8': 'Test 1 went better, and its results are closer together',
+  'practice 9': 'Two frequency polygons',
+};
+
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  // Both charts of a task show the same data.
+  const { charts, asks } = data.look;
+  const [e, f] = charts[0][2].v;
   assert.deepEqual(
-    data.b.map((x) => (x * 100) / 40),
-    data.pb,
+    charts[1][2].v,
+    e.map((n, i) => [(100 * n) / sum(e), (100 * f[i]) / sum(f)]),
   );
+  assert.equal(f[1] - e[1], 8);
+  const inClasses = (v, edges) =>
+    edges.slice(1).map((end, i) => v.filter((x) => x >= edges[i] && x < end).length);
+  const [leaves, polygons] = asks[2].charts.map((c) => c[2]);
+  const teams = ['left', 'right'].map((name) => side({ pic: ['', leaves] }, name));
+  assert.deepEqual(teams.map(median), [25, 23]);
   assert.deepEqual(
-    [data.pa, data.pb],
-    [
-      [50, 30, 20],
-      [40, 35, 25],
-    ],
+    polygons.v,
+    teams.map((t) => inClasses(t, polygons.edges)),
   );
-  for (const p of data.pb) assert.equal(p % 5, 0);
-});
-
-test('9B has more football players, 9A has the bigger share', () => {
-  assert.equal(data.more, data.b[0] > data.a[0] ? 'b' : 'a');
-  assert.equal(data.share, data.pa[0] > data.pb[0] ? 'a' : 'b');
-  assert.notEqual(data.more, data.share);
-});
-
-test('the questions: percentages and shares are proportions, the rest are numbers', () => {
-  for (const q of data.sort)
-    assert.equal(q.ans, /percentage|share/.test(q.t) ? 'prop' : 'num', q.t);
-  assert.equal(new Set(data.sort.map((q) => q.ans)).size, 2);
-});
-
-test('the jobs: each chart is used once, for the data it fits', () => {
-  const fits = {
-    poly: /grouped/,
-    stem: /every single/,
-    scatter: /height and the arm span/,
-    time: /every month/,
-    comp: /total/,
-  };
-  assert.deepEqual(data.jobs.map((j) => j.ans).sort(), Object.keys(fits).sort());
-  for (const j of data.jobs)
-    assert.deepEqual(
-      Object.keys(fits).filter((k) => fits[k].test(j.t)),
-      [j.ans],
-    );
-});
-
-test('the lab reports progress over its six tasks', () => {
-  assert.match(html, /var TASKS = \['dual', 'percent', 'number', 'share', 'sort', 'chart'\];/);
-  assert.match(html, /Kit\.progress\(doneCount\(\), TOTAL\)/);
+  const [heights, scatter] = asks[3].charts.map((c) => c[2]);
+  assert.deepEqual(
+    heights.v,
+    [0, 1].map((k) =>
+      inClasses(
+        scatter.dots.map((p) => p[k]),
+        heights.edges,
+      ),
+    ),
+  );
+  for (const a of asks) assert.equal(a.why[a.a], '');
+  const [a, b] = data.practice[4].pic[1].v;
+  assert.equal(a.indexOf(Math.max(...a)), 0);
+  assert.equal(b.indexOf(Math.max(...b)), 2);
 });

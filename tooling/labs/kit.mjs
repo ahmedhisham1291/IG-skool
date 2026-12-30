@@ -8,6 +8,7 @@
 //   <!-- lab-kit: story yassin youssef hadeer -->
 // A plain lab (docs/adr/0156) adds <!-- lab-kit: plain --> instead: kit/plain.css and kit/plain.js (`Lab`).
 //   <!-- lab-kit: with charts -->   after it: kit/charts.css and kit/charts.js (`Charts`), for a chapter of charts
+//   <!-- lab-kit: with charts pairs -->   two parts, when the second one builds on the first
 //
 //   node tooling/labs/kit.mjs           write every lab.html from its lab.src.html
 //   node tooling/labs/kit.mjs --check   CI: fail when a lab.html is not what its source builds to
@@ -24,9 +25,9 @@ const DIRS = ['content'];
 const NOTE =
   '<!-- Built by tooling/labs/kit.mjs from lab.src.html and the lab kit: edit those. -->';
 
-const EXTRAS = ['charts', 'shapes', 'ratios', 'chances', 'circles', 'units'];
+const EXTRAS = ['charts', 'shapes', 'ratios', 'chances', 'circles', 'units', 'pairs'];
 const PLAIN = '<!-- lab-kit: plain -->';
-const WITH = /<!-- lab-kit: with ([a-z]+) -->/;
+const WITH = /<!-- lab-kit: with ([a-z]+(?: [a-z]+)*) -->/;
 const STORY = /<!-- lab-kit: story((?: [a-z]+)+) -->/;
 
 /** The lab page with the kit put in place of its markers. */
@@ -41,9 +42,14 @@ export function buildLab(
   const quiet = source.includes(PLAIN);
   if (told && quiet) throw new Error('a lab is plain or tells a story, not both');
   // Drawings that a chapter needs: kit/<name>.css and kit/<name>.js, only for a plain lab.
-  const extra = WITH.exec(source)?.[1];
-  if (extra && !(quiet && plain.extras?.[extra])) throw new Error(`no kit part ${extra} here`);
-  const more = extra ? plain.extras[extra] : { css: '', js: '' };
+  // Several names: a later part may use an earlier one (`with charts pairs`).
+  const names = WITH.exec(source)?.[1].split(' ') ?? [];
+  for (const name of names)
+    if (!(quiet && plain.extras?.[name])) throw new Error(`no kit part ${name} here`);
+  const more = {
+    css: names.map((name) => plain.extras[name].css).join('\n'),
+    js: names.map((name) => plain.extras[name].js).join('\n'),
+  };
   const src = source.replace(STORY, '').replace(PLAIN, '').replace(WITH, '');
   if (STORY.test(src)) throw new Error('needs at most one <!-- lab-kit: story ... --> marker');
   for (const marker of ['css', 'js']) {

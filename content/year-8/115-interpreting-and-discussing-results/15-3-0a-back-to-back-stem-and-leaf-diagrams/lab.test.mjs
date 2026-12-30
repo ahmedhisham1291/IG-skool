@@ -1,59 +1,71 @@
-// The lab "Back-to-back stem-and-leaf" (one topic: build, read and compare a back-to-back stem-and-leaf diagram).
-//   node --test content/year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams/lab.test.mjs
-// Fails when the lab breaks a lab rule or when any answer the lab accepts is wrong.
+// The lab "Back-to-back stem-and-leaf diagrams": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import {
+  checkLab,
+  mean,
+  median,
+  modes,
+  range,
+  sum,
+} from '../../../../tooling/labs/plain-check.mjs';
 
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
-
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-});
-
-const sorted = (v) => [...v].sort((a, b) => a - b);
-
-test('nine values a side, at most three leaves in a row, one mode each', () => {
-  for (const side of [data.left, data.right]) {
-    assert.equal(side.values.length, 9);
-    for (const stem of data.stems)
-      assert.ok(side.values.filter((x) => Math.floor(x / 10) === stem).length <= 3);
-    assert.ok(side.values.every((x) => data.stems.includes(Math.floor(x / 10))));
-    const twice = sorted(side.values).filter((x, i, v) => x === v[i - 1]);
-    assert.deepEqual(twice, [side.mode]);
-  }
-});
-
-test('the medians 28 and 23, the ranges 23 and 33', () => {
-  assert.equal(sorted(data.left.values)[4], 28);
-  assert.equal(sorted(data.right.values)[4], 23);
-  assert.deepEqual([data.left.median, data.right.median], [28, 23]);
-  assert.equal(sorted(data.left.values)[8] - sorted(data.left.values)[0], 23); // 40 − 17
-  assert.equal(sorted(data.right.values)[8] - sorted(data.right.values)[0], 33); // 45 − 12
-  assert.deepEqual([data.left.range, data.right.range], [23, 33]);
-});
-
-test('the key: 4 | 2 on the left is 24', () => {
-  assert.equal(data.key.stem * 10 + data.key.leaf, 24);
-  assert.equal(data.key.ans, 24);
-  assert.equal(data.key.options.filter((o) => o === 24).length, 1);
-  assert.equal(data.left.values.filter((x) => x === 24).length, 1);
-});
-
-test('the lower median is faster; the smaller range is more consistent', () => {
-  assert.equal(data.faster, data.left.median < data.right.median ? 'left' : 'right');
-  assert.equal(data.steadier, data.left.range < data.right.range ? 'left' : 'right');
-  assert.notEqual(data.faster, data.steadier);
-});
-
-test('the lab reports progress over its seven tasks', () => {
-  assert.match(
-    html,
-    /var TASKS = \['build', 'key', 'mode', 'median', 'range', 'faster', 'steadier'\];/,
+/** The values of one side: the stem, then the leaf; `unit` is what one leaf step is worth. */
+const side = (q, name, unit = 1) =>
+  q.pic[1].stems.flatMap((s, i) =>
+    q.pic[1][name][i].map((l) =>
+      Number(((s * 10 ** String(l).length + Number(l)) * unit).toFixed(6)),
+    ),
   );
-  assert.match(html, /Kit\.progress\(doneCount\(\), TOTAL\)/);
+
+const hand = {
+  'read 1': (q) => [Math.min(...side(q, 'left'))],
+  'read 2': (q) => [median(side(q, 'left')), median(side(q, 'right'))],
+  'practice 1': (q) => [Math.min(...side(q, 'left', 0.1))],
+  'practice 2': (q) => [median(side(q, 'left', 0.1)), median(side(q, 'right', 0.1))],
+  'practice 4': (q) => [range(side(q, 'left')), range(side(q, 'right'))],
+  'practice 5': (q) => [mean(side(q, 'left'))],
+  'practice 6': (q) => {
+    const all = side(q, 'left');
+    return [(100 * all.filter((g) => g < 700).length) / all.length];
+  },
+  'practice 8': [168 - 33],
+  'practice 9': [2 * 145 - 144],
+  // The choices in words, read and decided one by one.
+  'read 3': 'More visitors in May on average, and the spread is nearly the same',
+  'practice 3': '9 7 5 2 | 3',
+  'practice 7': 'The mode',
+  'practice 10': 'Middle, it sells more on an average day',
+};
+
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  const [first, both] = data.read;
+  assert.equal(side(both, 'left').length, 9);
+  assert.equal(side(both, 'right').length, 9);
+  assert.equal(range(side(first, 'left')), 25);
+  assert.equal(range(side(first, 'right')), 28);
+  // Leaves are written from the stem outwards, so each side goes up.
+  for (const q of [...data.read, ...data.practice].filter((x) => x.pic))
+    for (const name of ['left', 'right']) {
+      const v = side(q, name);
+      assert.deepEqual(
+        v,
+        [...v].sort((a, b) => a - b),
+        q.q,
+      );
+    }
+  const { values, stems, right } = data.build;
+  assert.deepEqual(
+    values,
+    [...values].sort((a, b) => a - b),
+  );
+  assert.ok(values.every((v) => stems.includes(Math.floor(v / 10))));
+  assert.equal(right.flat().length, 10);
+  assert.deepEqual(modes(values), [24]);
+  assert.equal(side(data.practice[1], 'left').length, 7);
+  assert.equal(side(data.practice[1], 'right').length, 7);
+  assert.equal(side(data.practice[5], 'left').length, 10);
+  assert.equal(sum(side(data.practice[4], 'left')), 132);
 });

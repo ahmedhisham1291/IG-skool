@@ -1,95 +1,77 @@
-// The lab "Scatter graphs" (one topic: plotting, correlation, the line of best fit and estimates).
-//   node --test content/year-8/115-interpreting-and-discussing-results/15-2-0a-scatter-graphs/lab.test.mjs
-// Fails when the lab breaks a lab rule or when any answer the lab accepts is wrong.
+// The lab "Scatter graphs": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labProblems } from '../../../../tooling/labs/labs.mjs';
+import { checkLab, sum } from '../../../../tooling/labs/plain-check.mjs';
 
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
+/** The least sum of squares that any line can have. */
+const best = (points) => {
+  const [mx, my] = [0, 1].map((k) => sum(points.map((p) => p[k])) / points.length);
+  const m =
+    sum(points.map(([x, y]) => (x - mx) * (y - my))) / sum(points.map(([x]) => (x - mx) ** 2));
+  return { m, off: sum(points.map(([x, y]) => (y - my - m * (x - mx)) ** 2)) };
+};
+const at = (o, x) => o.line[0] + ((o.line[1] - o.line[0]) * (x - o.from)) / (o.to - o.from);
+const slope = (q) => Math.sign(best(q.pic[1].dots).m);
 
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-});
+const hand = {
+  'read 1': (q) => [at(q.pic[1], 10)],
+  'practice 2': (q) => [at(q.pic[1], 15)],
+  'practice 3': (q) => {
+    const { line, from, to } = q.pic[1];
+    return [from + ((12 - line[0]) * (to - from)) / (line[1] - line[0])];
+  },
+  'practice 6': (q) => [q.pic[1].dots.filter(([x, y]) => x + y <= 20).length],
+  'practice 7': (q) => q.pic[1].map((r) => sum(r.slice(1)) / 5),
+  'practice 9': (q) => [(q.pic[1].line[1] - q.pic[1].line[0]) / 5, q.pic[1].line[0]],
+  // The choices in words, read and decided one by one.
+  'read 2': 'Better in art, worse in science',
+  'read 3': 'None',
+  'practice 1': 'Negative',
+  'practice 4': 'Negative',
+  'practice 5': 'The rain changes both',
+  'practice 8': '(3, 40)',
+  'practice 10': 'No, 60 is far outside the data',
+};
 
-const points = [...data.team.given, ...data.team.plot.map((p) => p.at)];
-const sum = (v) => v.reduce((a, b) => a + b, 0);
-/** Pearson's r and the least squares line of a list of points. */
-function fit(pts) {
-  const mx = sum(pts.map((p) => p[0])) / pts.length;
-  const my = sum(pts.map((p) => p[1])) / pts.length;
-  const xy = sum(pts.map(([x, y]) => (x - mx) * (y - my)));
-  const xx = sum(pts.map(([x]) => (x - mx) ** 2));
-  const yy = sum(pts.map(([, y]) => (y - my) ** 2));
-  return { r: xy / Math.sqrt(xx * yy), at: (x) => my + (xy / xx) * (x - mx) };
-}
-const drawn = (x) => data.line.c + data.line.m * x;
-
-test('the eight players fit the grid, and no point to plot reads the same both ways', () => {
-  assert.equal(points.length, 8);
-  assert.equal(new Set(points.map((p) => p[0])).size, 8);
-  for (const [x, y] of points) assert.ok(x >= 0 && x <= 10 && y >= 0 && y <= 20 && x !== y);
-  assert.ok(!points.some(([x]) => x === data.estimate.x)); // Malak is not on the graph
-});
-
-test('the line of best fit is close to the least squares line, with points on both sides', () => {
-  const f = fit(points);
-  assert.ok(f.r > 0.95);
-  for (const x of [1, 9]) assert.ok(Math.abs(f.at(x) - drawn(x)) < 0.5);
-  assert.ok(points.some(([x, y]) => y > drawn(x)) && points.some(([x, y]) => y < drawn(x)));
-});
-
-test('every line the lab accepts has points on both sides', () => {
-  const accepted = [];
-  for (let a = 0; a <= 20; a += 1)
-    for (let b = 0; b <= 20; b += 1) {
-      const at = (x) => a + ((b - a) * x) / 10;
-      const gaps = points.map(([x, y]) => y - at(x));
-      const near = [1, 9].every((x) => Math.abs(at(x) - drawn(x)) <= data.line.near);
-      const sides = [gaps.filter((g) => g > 0.01).length, gaps.filter((g) => g < -0.01).length];
-      if (near && Math.min(...sides) >= data.line.side) accepted.push([a, b]);
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  for (const t of data.fits) {
+    const { dots, out, from, to, max } = t.chart;
+    const points = dots.filter((_, i) => i !== out);
+    const off = ([a, b]) =>
+      sum(points.map(([x, y]) => (y - a - ((b - a) * (x - from)) / (to - from)) ** 2));
+    assert.ok(off(t.start) > t.fit, 'it does not start finished');
+    // The ends move in steps: some place fits, and every place that fits has points on both sides.
+    const good = [];
+    for (let a = t.start[0] % t.by; a <= max; a += t.by)
+      for (let b = t.start[1] % t.by; b <= max; b += t.by)
+        if (off([a, b]) <= t.fit) good.push([a, b]);
+    assert.ok(good.length > 0, t.q);
+    for (const line of good) {
+      const above = points.filter(([x, y]) => y > at({ line, from, to }, x) + 1e-9).length;
+      assert.ok(above >= 3 && above <= points.length - 3, `${t.q} ${line}: ${above} above`);
     }
-  assert.deepEqual(accepted, [
-    [3, 19],
-    [3, 20],
-    [4, 18],
-    [4, 19],
-    [5, 18],
-  ]);
-});
-
-test('the estimate at 6 hours is 13, inside the data; 25 hours is outside', () => {
-  assert.equal(drawn(6), 13);
-  assert.equal(Math.round(fit(points).at(6)), 13);
-  assert.equal(data.estimate.ans, 13);
-  assert.equal(data.estimate.options.filter((o) => o === 13).length, 1);
-  const xs = points.map((p) => p[0]);
-  assert.deepEqual([Math.min(...xs), Math.max(...xs)], [1, 9]);
-  assert.ok(drawn(25) > 20); // more than all 20 throws: the line cannot be used there
-});
-
-test('the types and strengths of correlation', () => {
-  for (const g of data.graphs) {
-    const { r } = fit(g.pts);
-    assert.equal(g.type, Math.abs(r) < 0.25 ? 'none' : r > 0 ? 'pos' : 'neg', g.t);
-    if (g.strength === 'strong') assert.ok(Math.abs(r) > 0.95, g.t);
-    if (g.strength === 'weak') assert.ok(Math.abs(r) > 0.4 && Math.abs(r) < 0.8, g.t);
-    for (const [x, y] of g.pts) assert.ok(x >= (g.xmin ?? 0) && x <= g.xmax && y <= g.ymax);
   }
-  assert.deepEqual(
-    data.graphs.map((g) => g.type),
-    ['neg', 'none', 'pos'],
+  assert.ok(best(data.fits[0].chart.dots).m > 0);
+  assert.ok(best(data.fits[1].chart.dots).m < 0);
+  assert.equal(slope(data.read[1]), -1);
+  assert.equal(slope(data.practice[0]), -1);
+  // No line does much better than a flat one.
+  const loose = data.read[2].pic[1].dots;
+  const flat = sum(loose.map(([, y]) => (y - sum(loose.map((p) => p[1])) / loose.length) ** 2));
+  assert.ok(best(loose).off > 0.9 * flat, 'no correlation');
+  for (const q of [data.read[0], data.practice[1], data.practice[2], data.practice[8]]) {
+    const o = q.pic[1];
+    const off = sum(o.dots.map(([x, y]) => (y - at(o, x)) ** 2));
+    assert.ok(off <= 1.6 * best(o.dots).off, `${q.q}: the line fits`);
+    if (o.cross) assert.ok(Math.abs(at(o, o.cross[0]) - o.cross[1]) < 1e-9);
+  }
+  // Without the strange flat the others lie close to a line.
+  const flats = data.practice[7].pic[1].dots;
+  const without = (i) => best(flats.filter((_, k) => k !== i)).off;
+  assert.equal(
+    flats.findIndex(([x, y]) => x === 3 && y === 40),
+    flats.map((_, i) => without(i)).indexOf(Math.min(...flats.map((_, i) => without(i)))),
   );
-  assert.ok(fit(data.beach.pts).r > 0.95);
-});
-
-test('the lab reports progress over its seven tasks', () => {
-  assert.match(
-    html,
-    /var TASKS = \['plot', 'type', 'strength', 'fit', 'est', 'outside', 'cause'\];/,
-  );
-  assert.match(html, /Kit\.progress\(doneCount\(\), TOTAL\)/);
 });

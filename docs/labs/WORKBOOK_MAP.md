@@ -135,7 +135,8 @@ Which pages of the owner's two workbooks a lab is made from. The method is in
 | 14.1 | 175 to 179 | `14-1-0a-volume-of-any-prism`<br>`14-1-0b-volume-of-a-cylinder` | the end all the way (`Shapes`) | density, a missing length, not a prism |
 | 14.2 | 179 to 182 | `14-2-0a-surface-area-of-a-cylinder`<br>`14-2-0b-surface-area-of-a-triangular-prism`<br>`14-2-0c-surface-area-of-a-pyramid` | a net (`Shapes`); a cylinder opens to a rectangle | open tins, exact with π, height of a face with Pythagoras |
 | 14.3 | 182 to 185 | `14-3-0a-planes-of-symmetry` | a plane that cuts the solid | diagonal planes, how many, prisms with regular ends |
-| 15.1 | 185 to 190 | `15-1-0a-frequency-polygons` | points in the middle of each bar (`Charts`) | two polygons compared, unequal totals |
-| 15.2 | 190 to 195 | `15-2-0a-scatter-graphs` | a line of best fit you turn (`Charts`) | no link, outlier, read outside the data |
-| 15.3 | 195 to 200 | `15-3-0a-back-to-back-stem-and-leaf-diagrams` | leaves on both sides (`Charts`) | left side read outwards, compare median and range |
-| 15.4 | 200 to 206 | `15-4-0a-statistics-for-grouped-data` | the middle of each class stands for it | estimated mean, modal class, class of the median, range as an estimate |
+| 15.1 | 185 to 190 | `15-1-0a-frequency-polygons` | done: play it | done: `list-questions.mjs` |
+| 15.2 | 190 to 195 | `15-2-0a-scatter-graphs` | done: play it | done: `list-questions.mjs` |
+| 15.3 | 195 to 200 | `15-3-0a-back-to-back-stem-and-leaf-diagrams` | done: play it | done: `list-questions.mjs` |
+| 15.4 | 200 to 206 | `15-4-0a-statistics-for-grouped-data` | done: play it | done: `list-questions.mjs` |
+| 15.5 | 206 to 207 | `15-5-0a-comparing-two-sets-of-data` | done: play it (the book has a project here, no exercise; the lab follows the lesson) | done: `list-questions.mjs` |

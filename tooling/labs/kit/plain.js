@@ -13,7 +13,9 @@ var Lab = (function () {
   function text(target, content) {
     target.textContent = '';
     String(content === undefined || content === null ? '' : content)
-      .replace(/(\d) (?=(?:mm|cm|m|km)(?![a-z]))/g, '$1\u00a0')
+      .replace(/(\d) (?=(?:mm|cm|m|km|g|kg|s|L|mL)(?![a-z]))/g, '$1\u00a0')
+      .replace(/ ([<>≤≥]) /g, '\u00a0$1\u00a0')
+      .replace(/(\([−\d.]+), (?=[−\d.]+\))/g, '$1,\u00a0')
       .replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')
       .replace(/(\d) : (?=[\d*])/g, '$1\u00a0:\u00a0')
       .split(/(\n|\^\{[^{}]*\}|\[\[[^[\]]*\]\]|\*[a-z]\*)/)

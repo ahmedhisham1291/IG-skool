@@ -731,7 +731,7 @@ var Charts = (function () {
                 : num(v) +
                     ' is ' +
                     Math.floor(v / 10) +
-                    ' tens and ' +
+                    (v < 20 ? ' ten and ' : ' tens and ') +
                     (v % 10) +
                     '. The stem is the tens.',
               'bad',
@@ -1307,6 +1307,7 @@ var Charts = (function () {
     );
   }
   return {
+    axes: axes,
     pictures: pictures,
     sortStep: sortStep,
     drawStep: drawStep,
