@@ -4000,7 +4000,11 @@ export type Database = {
       };
       kid_mistakes: {
         Args: { p_kid: string };
-        Returns: { lesson_id: string; lesson_title: string; mistakes: number }[];
+        Returns: {
+          lesson_id: string;
+          lesson_title: string;
+          mistakes: number;
+        }[];
       };
       kid_outline: { Args: { p_kid: string }; Returns: Json };
       kid_section_progress: {
