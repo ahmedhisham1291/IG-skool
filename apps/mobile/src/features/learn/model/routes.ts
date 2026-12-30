@@ -4,6 +4,7 @@ import type { Href } from 'expo-router';
 
 export const learnRoutes = {
   home: '/kid' as Href,
+  goal: '/kid/goal' as Href,
   saved: '/kid/saved' as Href,
   search: '/kid/search' as Href,
   section: (sectionId: string) => `/kid/section/${encodeURIComponent(sectionId)}` as Href,

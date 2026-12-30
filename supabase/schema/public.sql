@@ -5937,6 +5937,33 @@ $$;
 ALTER FUNCTION "public"."set_updated_at"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."set_weekly_goal"("p_goal" integer) RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_kid uuid := public.assert_strong_user();
+begin
+  if public.current_app_role() is distinct from 'kid' then
+    raise exception 'only a kid sets their own goal' using errcode = '42501';
+  end if;
+  if p_goal is null or p_goal not between 1 and 14 then
+    raise exception 'a goal is 1 to 14 lessons' using errcode = '22023';
+  end if;
+  insert into public.study_plans as sp (kid_id, weekly_goal) values (v_kid, p_goal)
+  on conflict (kid_id) do update set weekly_goal = excluded.weekly_goal, updated_at = now();
+  return p_goal;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_weekly_goal"("p_goal" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."set_weekly_goal"("p_goal" integer) IS 'A kid sets how many lessons they want to finish in a week (docs/adr/0163).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."setting_int"("p_key" "text", "p_default" integer, "p_min" integer, "p_max" integer) RETURNS integer
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -7657,6 +7684,21 @@ COMMENT ON COLUMN "public"."storage_deletions"."failed_at" IS 'When storage-clea
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."study_plans" (
+    "kid_id" "uuid" NOT NULL,
+    "weekly_goal" smallint DEFAULT 3 NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "study_plans_weekly_goal_check" CHECK ((("weekly_goal" >= 1) AND ("weekly_goal" <= 14)))
+);
+
+
+ALTER TABLE "public"."study_plans" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."study_plans" IS 'What a kid plans to study (docs/adr/0163). No row: the default. Written by set_weekly_goal().';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."subscriptions" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "parent_id" "uuid" NOT NULL,
@@ -8103,6 +8145,11 @@ ALTER TABLE ONLY "public"."sections"
 
 ALTER TABLE ONLY "public"."storage_deletions"
     ADD CONSTRAINT "storage_deletions_pkey" PRIMARY KEY ("bucket", "path");
+
+
+
+ALTER TABLE ONLY "public"."study_plans"
+    ADD CONSTRAINT "study_plans_pkey" PRIMARY KEY ("kid_id");
 
 
 
@@ -9007,6 +9054,11 @@ ALTER TABLE ONLY "public"."sections"
 
 
 
+ALTER TABLE ONLY "public"."study_plans"
+    ADD CONSTRAINT "study_plans_kid_id_fkey" FOREIGN KEY ("kid_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."subscriptions"
     ADD CONSTRAINT "subscriptions_parent_id_fkey" FOREIGN KEY ("parent_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
@@ -9679,6 +9731,10 @@ CREATE POLICY "strong_session" ON "public"."storage_deletions" AS RESTRICTIVE TO
 
 
 
+CREATE POLICY "strong_session" ON "public"."study_plans" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
 CREATE POLICY "strong_session" ON "public"."subjects" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
@@ -9736,6 +9792,13 @@ CREATE POLICY "strong_session_update" ON "public"."app_settings" AS RESTRICTIVE 
 
 
 CREATE POLICY "strong_session_update" ON "public"."profiles" AS RESTRICTIVE FOR UPDATE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+ALTER TABLE "public"."study_plans" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "study_plans: kid, parent, teacher, admin read" ON "public"."study_plans" FOR SELECT TO "authenticated" USING (( SELECT "public"."can_see_kid"("study_plans"."kid_id") AS "can_see_kid"));
 
 
 
@@ -10887,6 +10950,12 @@ GRANT ALL ON FUNCTION "public"."set_updated_at"() TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."set_weekly_goal"("p_goal" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."set_weekly_goal"("p_goal" integer) TO "authenticated";
+GRANT ALL ON FUNCTION "public"."set_weekly_goal"("p_goal" integer) TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."setting_int"("p_key" "text", "p_default" integer, "p_min" integer, "p_max" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."setting_int"("p_key" "text", "p_default" integer, "p_min" integer, "p_max" integer) TO "service_role";
 
@@ -11316,6 +11385,11 @@ GRANT INSERT("lesson_id") ON TABLE "public"."saved_lessons" TO "authenticated";
 
 
 GRANT ALL ON TABLE "public"."storage_deletions" TO "service_role";
+
+
+
+GRANT ALL ON TABLE "public"."study_plans" TO "service_role";
+GRANT SELECT ON TABLE "public"."study_plans" TO "authenticated";
 
 
 

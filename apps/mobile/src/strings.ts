@@ -510,6 +510,18 @@ export const strings = {
       allDoneBody: 'Open a section to review a lesson or try an exam again.',
       arc: 'Lesson progress',
     },
+    /** The weekly goal (docs/adr/0163). */
+    goal: {
+      title: 'This week',
+      done: (done: number, goal: number) =>
+        `${done} of ${goal} ${goal === 1 ? 'lesson' : 'lessons'} finished`,
+      reached: 'Goal reached. Well done.',
+      streak: (weeks: number) => `${weeks} weeks in a row`,
+      count: (done: number, goal: number) => `${done}/${goal}`,
+      arc: 'Lessons finished this week',
+      choose: 'Lessons a week',
+      hint: 'A week begins on Sunday. Pick a goal you can keep: small and steady works best.',
+    },
     /** Lessons a kid marked to come back to (docs/adr/0162). */
     saved: {
       title: 'Saved lessons',

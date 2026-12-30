@@ -7,6 +7,7 @@ export const learnKeys = {
   kid: (kidId: string) => ['learn', kidId] as const,
   outline: (kidId: string) => ['learn', kidId, 'outline'] as const,
   lesson: (kidId: string, lessonId: string) => ['learn', kidId, 'lesson', lessonId] as const,
+  goal: (kidId: string) => ['learn', kidId, 'goal'] as const,
   saved: (kidId: string) => ['learn', kidId, 'saved'] as const,
   playback: (kidId: string, lessonId: string) => ['learn', kidId, 'playback', lessonId] as const,
 };
