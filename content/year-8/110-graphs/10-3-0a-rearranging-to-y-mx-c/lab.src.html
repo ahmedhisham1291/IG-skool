@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Rearranging to y = mx + c lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Rearranging to y = mx + c<small>Level 9, Chapter 10</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers graphs curves -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'First y alone, then read',
+          intro:
+            'You can read the gradient and the intercept only when *y* stands alone: *y* = *mx* + *c*.',
+          words: [
+            ['*m*', 'the gradient: how steep'],
+            ['*c*', 'where the line crosses the *y*-axis'],
+            ['Parallel', 'the same gradient'],
+            ['Every term', 'divide all of them, not only one'],
+          ],
+          turn: [
+            {
+              q: 'Get *y* alone.',
+              lines: [
+                {
+                  eq: '4*x* + *y* = 9',
+                  tiles: [
+                    ['Subtract 4*x*', ''],
+                    ['Subtract 9', 'Then 4*x* still stands next to *y*.'],
+                    ['Divide by 4', '*y* has no 4 in front.'],
+                  ],
+                },
+              ],
+              end: '*y* = −4*x* + 9',
+              ok: 'Gradient −4, intercept 9. The sign belongs to the number.',
+            },
+            {
+              q: 'Get *y* alone. Which way is right?',
+              lines: [
+                {
+                  eq: '3*y* = 6*x* − 12',
+                  tiles: [
+                    ['Subtract 3', '3 is multiplied with *y*. The opposite is to divide.'],
+                    [
+                      'Divide only 6*x* by 3',
+                      'Both sides stay equal only when you divide every term.',
+                    ],
+                    ['Divide every term by 3', ''],
+                  ],
+                },
+              ],
+              end: '*y* = 2*x* − 4',
+              ok: 'Gradient 2, intercept −4. The 12 is divided too.',
+            },
+            {
+              q: 'Two steps now.',
+              lines: [
+                {
+                  eq: '2*x* + 5*y* = 20',
+                  tiles: [
+                    ['Divide only 5*y* by 5', 'First move the *x* term, or divide every term.'],
+                    ['Subtract 2*x*', ''],
+                    ['Subtract 20', 'Then 2*x* still stands next to 5*y*.'],
+                  ],
+                },
+                {
+                  eq: '5*y* = −2*x* + 20',
+                  tiles: [
+                    ['Divide every term by 5', ''],
+                    ['Subtract 5', '5 is multiplied with *y*. The opposite is to divide.'],
+                  ],
+                },
+              ],
+              end: '*y* = −[[2/5]]*x* + 4',
+              ok: 'A gradient can be a fraction: down 2 for every 5 across.',
+            },
+            {
+              q: 'Here *y* has a minus.',
+              lines: [
+                {
+                  eq: '6*x* − 2*y* = 8',
+                  tiles: [
+                    ['Subtract 6*x*', ''],
+                    ['Add 6*x*', '6*x* is added on the left. The opposite is to subtract.'],
+                  ],
+                },
+                {
+                  eq: '−2*y* = −6*x* + 8',
+                  tiles: [
+                    ['Divide every term by 2', 'Then you have −*y*. Divide by −2.'],
+                    ['Divide every term by −2', ''],
+                  ],
+                },
+              ],
+              end: '*y* = 3*x* − 4',
+              ok: 'Dividing by −2 changes every sign.',
+            },
+          ],
+          same: [
+            {
+              q: 'Which gradient does the line have?',
+              groups: ['Gradient 5', 'Gradient −5'],
+              items: [
+                ['2*y* = 10*x* + 3', 0, 'Divide by 2: 10*x* becomes 5*x*.'],
+                ['5*x* + *y* = 6', 1, '*y* = −5*x* + 6.'],
+                ['*y* − 5*x* = 2', 0, '*y* = 5*x* + 2.'],
+                ['10*x* + 2*y* = 7', 1, '2*y* = −10*x* + 7.'],
+                ['15*x* − 3*y* = 4', 0, '−3*y* = −15*x* + 4. Divide by −3.'],
+              ],
+              ok: 'Lines in the same group are parallel: they never meet.',
+            },
+          ],
+          work: [
+            {
+              q: 'Read the gradient and the intercept.',
+              eq: '5*y* = 10*x* + 15',
+              parts: ['Gradient: ', 2, '\nIntercept: ', 3],
+              why: [
+                [[10, 15], '*y* does not stand alone yet. Divide by 5.'],
+                [[2, 15], 'Divide every term, the 15 too.'],
+                [[3, 2], 'The gradient is the number in front of *x*.'],
+              ],
+              hint: 'Divide every term by 5.',
+              ok: '*y* = 2*x* + 3.',
+            },
+            {
+              q: 'Read the gradient and the intercept. The gradient is a fraction.',
+              eq: '3*x* + 2*y* = 14',
+              parts: ['Gradient: −', 3, { v: 2, low: 1 }, '\nIntercept: ', 7],
+              why: [
+                [[2, 3, 7], 'Divide −3*x* by 2.'],
+                [[3, 2, 14], 'Divide every term, the 14 too.'],
+              ],
+              hint: '2*y* = −3*x* + 14.',
+              ok: '*y* = −[[3/2]]*x* + 7.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Read the gradient and the intercept.',
+              eq: '*y* + 3*x* = 8',
+              neg: true,
+              parts: ['Gradient: ', -3, '\nIntercept: ', 8],
+              why: [
+                [[3, 8], 'Subtract 3*x* on both sides: the sign changes.'],
+                [[8, -3], 'The gradient is the number in front of *x*.'],
+              ],
+              hint: '*y* = −3*x* + 8.',
+              ok: 'The line goes down.',
+            },
+            {
+              q: 'Read the gradient and the intercept.',
+              eq: '4*y* = 8*x* − 20',
+              neg: true,
+              parts: ['Gradient: ', 2, '\nIntercept: ', -5],
+              why: [
+                [[8, -20], '*y* does not stand alone yet.'],
+                [[2, -20], 'Divide every term by 4.'],
+                [[2, 5], 'Keep the minus of the 20.'],
+              ],
+              hint: 'Divide every term by 4.',
+              ok: '*y* = 2*x* − 5.',
+            },
+            {
+              q: 'Read the gradient and the intercept.',
+              eq: '*x* + 4*y* = 20',
+              parts: ['Gradient: −', 1, { v: 4, low: 1 }, '\nIntercept: ', 5],
+              why: [
+                [[4, 1, 5], 'Divide −*x* by 4.'],
+                [[1, 4, 20], 'Divide the 20 too.'],
+              ],
+              hint: '4*y* = −*x* + 20.',
+              ok: '*y* = −[[1/4]]*x* + 5.',
+            },
+            {
+              q: 'Read the gradient and the intercept.',
+              eq: '5*x* − *y* = 4',
+              neg: true,
+              parts: ['Gradient: ', 5, '\nIntercept: ', -4],
+              why: [
+                [[-5, 4], 'That is −*y* = −5*x* + 4 without the minus of *y*. Change every sign.'],
+                [[5, 4], 'Change the sign of the 4 too.'],
+              ],
+              hint: '−*y* = −5*x* + 4. Now change every sign.',
+              ok: '*y* = 5*x* − 4.',
+            },
+            {
+              q: 'Which line is parallel to *y* = 3*x* + 1?',
+              options: ['3*x* + *y* = 1', '*x* − 3*y* = 6', '6*x* − 2*y* = 5', '2*y* = 3*x* + 2'],
+              a: 2,
+              why: [
+                'Its gradient is −3.',
+                'Its gradient is [[1/3]].',
+                '',
+                'Its gradient is [[3/2]].',
+              ],
+              hint: 'Get *y* alone in every one. Which gradient is 3?',
+              ok: '−2*y* = −6*x* + 5, so *y* = 3*x* − 2.5.',
+            },
+            {
+              q: 'A student changes this to *y* = 3*x* + 4. What is right?',
+              eq: '3*y* = 9*x* + 4',
+              options: [
+                'The student is right',
+                '*y* = 9*x* + [[4/3]]',
+                '*y* = 3*x* + [[4/3]]',
+                '*y* = 3*x* + 12',
+              ],
+              a: 2,
+              why: [
+                'What happens to the 4 when you divide by 3?',
+                'Divide 9*x* by 3 too.',
+                '',
+                'Divide by 3, do not multiply.',
+              ],
+              hint: 'Divide every term by 3.',
+              ok: 'Every term is divided, also the one without *x*.',
+            },
+            {
+              q: 'What do these two lines do?',
+              eq: '2*y* = 4*x* + 6\n*y* − 2*x* = 3',
+              options: [
+                'They are parallel, but not the same',
+                'They are the same line',
+                'They cross once',
+              ],
+              a: 1,
+              why: [
+                'Look at the intercepts too.',
+                '',
+                'They cross only when the gradients are different.',
+              ],
+              hint: 'Get *y* alone in both.',
+              ok: 'Both are *y* = 2*x* + 3.',
+            },
+            {
+              q: 'Find the crossing with the *y*-axis.',
+              eq: '2*x* + 7*y* = 28',
+              parts: ['(0, ', 4, ')'],
+              why: [
+                [[14], 'That is the crossing with the *x*-axis.'],
+                [[28], 'Divide 28 by 7.'],
+              ],
+              hint: '7*y* = −2*x* + 28.',
+              ok: 'The intercept is 28 ÷ 7 = 4.',
+            },
+            {
+              q: 'Which equation belongs to this line?',
+              pic: ['graph', { x: [-3, 3, 1, 1], y: [-8, 6, 1, 2], lines: [{ m: 3, c: -2 }] }],
+              options: ['3*x* + *y* = 2', '*y* − 3*x* = 2', '*x* − 3*y* = 2', '3*x* − *y* = 2'],
+              a: 3,
+              why: [
+                'Its gradient is −3: it goes down.',
+                'Its intercept is 2, not −2.',
+                'Its gradient is [[1/3]].',
+                '',
+              ],
+              hint: 'Read the line: intercept −2, up 3 for 1 across.',
+              ok: '*y* = 3*x* − 2 is the same as 3*x* − *y* = 2.',
+            },
+            {
+              q: 'Read the gradient and the intercept.',
+              eq: '7 − *y* = 2*x*',
+              neg: true,
+              parts: ['Gradient: ', -2, '\nIntercept: ', 7],
+              why: [
+                [[2, 7], '*y* = 7 − 2*x*: the 2 has a minus.'],
+                [[7, -2], 'The gradient is the number in front of *x*.'],
+                [[2, -7], 'That is −*y* = 2*x* − 7. Change every sign.'],
+              ],
+              hint: 'Add *y*, then subtract 2*x*.',
+              ok: '*y* = −2*x* + 7.',
+            },
+          ],
+          end: 'You can read the gradient from any form.',
+          how: [
+            'For every question',
+            'Move the *x* term to the other side.',
+            'Divide every term.',
+            'Read *m* and *c* with their signs.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Curves.pictures,
+            steps: [
+              Curves.turnStep(
+                {
+                  id: 'turn',
+                  tab: 'Turn',
+                  how: [
+                    'What to look for',
+                    'What stands next to *y*? Take it away.',
+                    'What stands in front of *y*? Divide by it.',
+                    'Do it with every term.',
+                  ],
+                },
+                DATA.turn,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'same',
+                  tab: 'Sort',
+                  how: [
+                    'What to look for',
+                    'Get *y* alone in your head.',
+                    'Read the number in front of *x*.',
+                    'Do not forget its sign.',
+                  ],
+                },
+                DATA.same,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  '*x* means 1*x*.',
+                  'Change every sign when you divide by a negative number.',
+                  'Same gradient: parallel.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

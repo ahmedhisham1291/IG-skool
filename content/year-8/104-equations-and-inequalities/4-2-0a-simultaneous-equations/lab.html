@@ -3536,7 +3536,10 @@
                   .filter(function (r) {
                     return r[0] !== null;
                   });
-                ui.eq(g.xn + ': ' + (g.xl ? g.xl[Math.round((v.x - g.x[0]) / g.x[2])] : num(v.x)));
+                ui.eq(
+                  (g.xn ? g.xn + ': ' : '*x* = ') +
+                    (g.xl ? g.xl[Math.round((v.x - g.x[0]) / g.x[2])] : num(v.x)),
+                );
                 show(
                   ui,
                   graph(

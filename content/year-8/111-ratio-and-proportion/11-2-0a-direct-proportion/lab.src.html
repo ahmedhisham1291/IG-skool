@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Direct proportion lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Direct proportion<small>Level 9, Chapter 11</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers proportions -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Both change in the same way',
+          intro:
+            'In direct proportion, when one amount is 3 times as large, the other one is 3 times as large too.',
+          words: [
+            ['Direct proportion', 'both × or ÷ by the same number'],
+            ['For one', 'divide first, then multiply'],
+            ['Constant', 'second ÷ first is always the same'],
+            ['Not proportional', 'a fixed charge, or adding the same'],
+          ],
+          same: [
+            {
+              q: '6 notebooks cost 15 dollars. What do 10 notebooks cost?',
+              names: ['Notebooks', 'Price'],
+              units: ['', 'dollars'],
+              from: [6, 15],
+              want: 10,
+              ops: [2, 3, 5],
+              ok: 'You cannot go from 6 to 10 in one step. For example, go through 2.',
+            },
+            {
+              q: '8 m of cable weigh 20 kg. What do 14 m weigh?',
+              names: ['Length', 'Weight'],
+              units: ['m', 'kg'],
+              from: [8, 20],
+              want: 14,
+              ops: [2, 4, 7],
+              ok: 'The way goes through 2 m, or through 1 m or 56 m.',
+            },
+            {
+              q: 'A machine fills 45 bottles in 3 minutes. How long does it need for 120 bottles?',
+              names: ['Time', 'Bottles'],
+              units: ['min', 'bottles'],
+              from: [3, 45],
+              want: 120,
+              swap: true,
+              ops: [2, 3, 5, 8],
+              ok: '15 bottles in 1 minute, 120 bottles in 8 minutes.',
+            },
+          ],
+          work: [
+            {
+              q: '5 kg of dates cost 8 dollars.',
+              parts: ['1 kg costs ', 1.6, ' dollars\n7 kg cost ', 11.2, ' dollars'],
+              why: [
+                [[0.625, 11.2], 'That is how many kg you get for 1 dollar.'],
+                [[1.6, 10], 'Do not add 2. Multiply 1.6 by 7.'],
+              ],
+              hint: '8 ÷ 5, then × 7.',
+              ok: 'First the price of one, then of seven.',
+            },
+            {
+              q: '*y* is directly proportional to *x*. When *x* = 4, *y* = 10.',
+              parts: [
+                '*y* ÷ *x* = ',
+                2.5,
+                '\nFor *x* = 6: *y* = ',
+                15,
+                '\nFor *y* = 35: *x* = ',
+                14,
+              ],
+              why: [
+                [[0.4, 15, 14], 'That is *x* ÷ *y*.'],
+                [[2.5, 12, 14], 'Do not add 2. Multiply 6 by 2.5.'],
+                [[2.5, 15, 87.5], 'To go back, divide by 2.5.'],
+              ],
+              hint: '10 ÷ 4, then 6 × 2.5, then 35 ÷ 2.5.',
+              ok: 'The rule is *y* = 2.5*x*.',
+            },
+          ],
+          practice: [
+            {
+              q: '4 tickets cost 26 dollars. What do 10 tickets cost?',
+              parts: [65, ' dollars'],
+              why: [
+                [[32], 'Do not add 6. Each ticket costs money.'],
+                [[260], 'That is 10 times the price of 4.'],
+                [[10.4], '10 tickets cost more than 4.'],
+              ],
+              hint: 'One ticket: 26 ÷ 4.',
+              ok: '6.50 × 10 = 65.',
+            },
+            {
+              q: '6 equal boxes hold 450 pins. How many pins do 4 boxes hold?',
+              parts: [300, ' pins'],
+              why: [
+                [[675], 'Fewer boxes hold fewer pins.'],
+                [[448], 'Do not subtract 2.'],
+                [[75], 'That is one box.'],
+              ],
+              hint: '450 ÷ 6 is for one box.',
+              ok: '75 × 4 = 300.',
+            },
+            {
+              q: 'Which bag is the better buy?',
+              eq: 'A: 300 g for 2.40 dollars\nB: 500 g for 3.75 dollars',
+              options: ['Bag A', 'Bag B', 'Both are equal'],
+              a: 1,
+              why: [
+                'A costs 0.80 dollars for 100 g. What does B cost for 100 g?',
+                '',
+                'Compare the price of 100 g.',
+              ],
+              hint: 'Find the price of 100 g.',
+              ok: 'B: 3.75 ÷ 5 = 0.75 dollars for 100 g. A: 0.80 dollars.',
+            },
+            {
+              q: 'Which table shows direct proportion?',
+              options: [
+                '2 → 5,  4 → 7,  6 → 9',
+                '2 → 12,  4 → 6,  6 → 4',
+                '2 → 4,  4 → 16,  6 → 36',
+                '2 → 7,  4 → 14,  6 → 21',
+              ],
+              a: 3,
+              why: [
+                'It adds 2 each time. From 2 to 4 is × 2, but 5 × 2 is not 7.',
+                'The second number gets smaller.',
+                'From 2 to 4 is × 2, but 4 × 2 is not 16.',
+                '',
+              ],
+              hint: 'Divide the second number by the first one.',
+              ok: '7 ÷ 2 = 14 ÷ 4 = 21 ÷ 6 = 3.5.',
+            },
+            {
+              q: 'You get 18 dollars for 15 euros. How many dollars do you get for 40 euros?',
+              parts: [48, ' dollars'],
+              why: [
+                [[43], 'Do not add 25. Multiply.'],
+                [[33.3], 'You divided by 1.2.'],
+                [[1.2], 'That is for 1 euro.'],
+              ],
+              hint: '18 ÷ 15 is for 1 euro.',
+              ok: '1.2 × 40 = 48.',
+            },
+            {
+              q: 'A taxi costs 3 dollars at the start and then 2 dollars for each km. Is the price directly proportional to the distance?',
+              options: [
+                'Yes: it goes up by 2 each time',
+                'No: 2 km cost 7 dollars, but 4 km cost 11',
+                'Yes: more km cost more',
+                'No: it goes down',
+              ],
+              a: 1,
+              why: [
+                'For 0 km you pay 3 dollars already. Double the km: does the price double?',
+                '',
+                'More for more is not enough. Double the km: does the price double?',
+                'It goes up.',
+              ],
+              hint: 'Compare 2 km and 4 km.',
+              ok: 'Double the distance is not double the price, because of the 3 dollars at the start.',
+            },
+            {
+              q: 'A car needs 8 L of petrol for 100 km. How far does it go with 30 L?',
+              parts: [375, ' km'],
+              why: [
+                [[240], '8 × 30 is not km. How far does 1 L go?'],
+                [[122], 'Do not add 22.'],
+                [[2.4], 'That is 8 × 0.3.'],
+              ],
+              hint: 'How far does 1 L go: 100 ÷ 8.',
+              ok: '12.5 × 30 = 375.',
+            },
+            {
+              q: 'A student writes: "3 pens cost 5 dollars, so 6 pens cost 8 dollars." What is right?',
+              options: [
+                '6 pens cost 10 dollars',
+                'The student is right',
+                '6 pens cost 2.50 dollars',
+                '6 pens cost 15 dollars',
+              ],
+              a: 0,
+              why: [
+                '',
+                'The student added 3. But 6 is 3 × 2.',
+                'More pens do not cost less.',
+                'That is 5 × 3. But 6 is 3 × 2.',
+              ],
+              hint: '6 pens are two times 3 pens.',
+              ok: 'Two times the pens, two times the price.',
+            },
+            {
+              q: 'A train goes 180 km in 2.5 hours, always at the same speed. How far does it go in 4 hours?',
+              parts: [288, ' km'],
+              why: [
+                [[181.5], 'Do not add 1.5. Multiply.'],
+                [[72], 'That is for 1 hour.'],
+                [[112.5], 'More time means more km.'],
+              ],
+              hint: '180 ÷ 2.5 is for 1 hour.',
+              ok: '72 × 4 = 288.',
+            },
+            {
+              q: '12 equal screws weigh 54 g. A bag of them weighs 360 g. How many screws are in the bag? Do not count the empty bag.',
+              parts: [80, ' screws'],
+              why: [
+                [[1620], 'That is the weight of 360 screws.'],
+                [[318], 'Do not subtract 42.'],
+                [[4.5], 'That is the weight of one screw.'],
+              ],
+              hint: 'One screw: 54 ÷ 12.',
+              ok: '360 ÷ 4.5 = 80.',
+            },
+          ],
+          end: 'You can solve a direct proportion problem.',
+          how: [
+            'For every question',
+            'Is it proportional? Double one: does the other double?',
+            'Find the amount for one, or a step that helps.',
+            'Then multiply.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Proportions.pictures,
+            steps: [
+              Proportions.sameStep(
+                {
+                  id: 'same',
+                  tab: 'Scale',
+                  how: [
+                    'What to look for',
+                    'Look for a number that goes into both.',
+                    'Divide first, then multiply.',
+                    'Always do the same on both sides.',
+                  ],
+                },
+                DATA.same,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Second ÷ first is always the same number.',
+                  'Multiply by it to go on.',
+                  'Divide by it to go back.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

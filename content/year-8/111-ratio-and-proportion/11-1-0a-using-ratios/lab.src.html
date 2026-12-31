@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Using ratios lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Using ratios<small>Level 9, Chapter 11</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers proportions -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'What does the number belong to?',
+          intro:
+            'A ratio has equal parts. Find out which parts the given amount is. Then you know one part.',
+          words: [
+            ['One part', 'the amount ÷ its number of parts'],
+            ['Total', 'all parts together'],
+            ['Difference', 'the parts that one has more'],
+            ['Join two ratios', 'make the shared letter equal'],
+          ],
+          block: [
+            {
+              q: 'Hana and Ziad share 54 shells in the ratio 4 : 5.',
+              r: [4, 5],
+              names: ['Hana', 'Ziad'],
+              unit: 'shells',
+              value: 54,
+              count: 9,
+              by: 1,
+              tiles: [
+                ['Only the 5 parts of Ziad', 'They share all of the shells.'],
+                ['All 9 parts', ''],
+                ['The 1 part that Ziad has more', 'They share all of the shells.'],
+              ],
+              ok: '54 ÷ 9 = 6. Hana gets 24, Ziad 30.',
+            },
+            {
+              q: 'A bus company has small and large buses in the ratio 3 : 7. There are 12 small buses.',
+              r: [3, 7],
+              names: ['Small', 'Large'],
+              unit: 'buses',
+              value: 12,
+              count: 3,
+              by: 1,
+              tiles: [
+                ['All 10 parts', '12 is only the number of small buses.'],
+                ['The 7 parts of large buses', '12 is the number of small buses.'],
+                ['The 3 parts of small buses', ''],
+              ],
+              ok: '12 ÷ 3 = 4. There are 28 large buses.',
+            },
+            {
+              q: 'A park has pine and palm trees in the ratio 8 : 5. There are 18 more pine trees than palm trees.',
+              r: [8, 5],
+              names: ['Pine', 'Palm'],
+              unit: 'trees',
+              value: 18,
+              count: 3,
+              by: 1,
+              tiles: [
+                [
+                  'The 8 parts of pine',
+                  '18 is not the number of pine trees. It is how many more there are.',
+                ],
+                ['The 3 parts that pine has more', ''],
+                ['All 13 parts', '18 is not the total.'],
+              ],
+              ok: '18 ÷ 3 = 6. There are 48 pine trees and 30 palm trees.',
+            },
+          ],
+          work: [
+            {
+              q: 'Three friends share 99 dollars in the ratio 5 : 2 : 4. How much does each one get?',
+              parts: ['5 parts: ', 45, '\n2 parts: ', 18, '\n4 parts: ', 36],
+              why: [
+                [[33, 33, 33], 'That is an equal share. Look at the ratio.'],
+                [[5, 2, 4], 'That is the number of parts. How much is one part?'],
+                [[36, 18, 45], 'Keep the order of the ratio.'],
+              ],
+              hint: '5 + 2 + 4 = 11 parts, and 99 ÷ 11.',
+              ok: '45 + 18 + 36 = 99.',
+            },
+            {
+              q: 'Join two ratios. The number for *b* must be the same in both.',
+              eq: '*a* : *b* = 2 : 3\n*b* : *c* = 4 : 5',
+              parts: ['*a* : *b* : *c* = ', 8, ' : ', 12, ' : ', 15],
+              why: [
+                [[2, 3, 5], '*b* is 3 in one ratio and 4 in the other. Make both 12.'],
+                [[2, 7, 5], 'Do not add the two numbers for *b*.'],
+                [[8, 12, 5], '4 : 5 is 12 : 15.'],
+              ],
+              hint: 'Multiply the first ratio by 4 and the second by 3.',
+              ok: '2 : 3 = 8 : 12 and 4 : 5 = 12 : 15.',
+            },
+          ],
+          practice: [
+            {
+              q: 'A farm has hens and ducks in the ratio 5 : 3. There are 40 hens. How many ducks are there?',
+              parts: [24, ' ducks'],
+              why: [
+                [[15], '40 is the hens, not the total.'],
+                [[20], 'That is half. The ratio is 5 : 3.'],
+                [[8], 'That is one part. The ducks have three.'],
+              ],
+              hint: '40 ÷ 5 is one part.',
+              ok: 'One part is 8, and 3 × 8 = 24.',
+            },
+            {
+              q: 'The angles of a triangle are in the ratio 3 : 4 : 5. How large is the largest angle?',
+              parts: [75, '°'],
+              why: [
+                [[15], 'That is one part. The largest angle has five.'],
+                [[150], 'All angles together are 180°, not 360°.'],
+                [[60], 'That is the angle with 4 parts.'],
+              ],
+              hint: '180 ÷ 12 is one part.',
+              ok: '45° + 60° + 75° = 180°.',
+            },
+            {
+              q: 'A map has the scale 1 : 25 000. Two bridges are 6 cm apart on the map. How far apart are the real bridges?',
+              parts: [1.5, ' km'],
+              why: [
+                [[150], '150 000 cm is 1500 m.'],
+                [[15], '150 000 cm is 1500 m, and that is 1.5 km.'],
+                [[1500], 'That is in metres.'],
+              ],
+              hint: '6 × 25 000 cm. Then 100 000 cm = 1 km.',
+              ok: '150 000 cm = 1500 m = 1.5 km.',
+            },
+            {
+              q: 'Red and white roses are in the ratio 7 : 4. There are 24 more red roses. How many roses are there in all?',
+              parts: [88, ' roses'],
+              why: [
+                [[56], 'These are the red ones. Add the white ones.'],
+                [[264], '24 is 3 parts, not one part.'],
+                [[24], 'That is only the difference.'],
+              ],
+              hint: '7 − 4 = 3 parts are 24 roses.',
+              ok: 'One part is 8, and there are 11 parts.',
+            },
+            {
+              q: 'Which team wins the larger part of its games?',
+              eq: 'A: wins to losses 2 : 3\nB: wins to losses 5 : 8',
+              options: ['Team B', 'Both win the same part', 'Team A'],
+              a: 2,
+              why: [
+                'B has more wins, but also far more losses. Compare 16 : 24 and 15 : 24.',
+                '2 : 3 = 16 : 24, and 5 : 8 = 15 : 24.',
+                '',
+              ],
+              hint: 'Make the losses equal: 24 parts.',
+              ok: '16 wins for 24 losses in A, and only 15 in B.',
+            },
+            {
+              q: 'Write 45 minutes to 2 hours as a ratio in its simplest form.',
+              parts: [3, ' : ', 8],
+              why: [
+                [[45, 2], 'Use the same unit: 2 hours are 120 minutes.'],
+                [[45, 120], 'The value is right. Now cancel by 15.'],
+                [[8, 3], 'Keep the order.'],
+              ],
+              hint: '45 : 120.',
+              ok: '45 ÷ 15 = 3 and 120 ÷ 15 = 8.',
+            },
+            {
+              q: 'A shelf has novels and comics in the ratio 4 : 9. What fraction of the books are comics?',
+              parts: [9, { v: 13, low: 1 }],
+              why: [
+                [[4, 9], 'That compares novels with comics. Compare comics with all.'],
+                [[9, 4], 'That compares comics with novels. Compare them with all.'],
+                [[4, 13], 'That is the fraction of novels.'],
+              ],
+              hint: 'How many parts are there in all?',
+              ok: '9 of 13 parts.',
+            },
+            {
+              q: 'A box has 50 balls, red and blue in the ratio 2 : 3. You add 10 red balls. What is the new ratio in its simplest form?',
+              parts: ['Red : blue = ', 1, ' : ', 1],
+              why: [
+                [[12, 3], 'Add 10 to the number of balls, not to the ratio.'],
+                [[2, 3], 'The blue balls stay the same, but the red ones do not.'],
+                [[3, 5], '50 was the old total. Compare red with blue.'],
+              ],
+              hint: '20 red and 30 blue. Then add.',
+              ok: '30 : 30 = 1 : 1.',
+            },
+            {
+              q: 'A necklace needs blue and white beads in the ratio 5 : 2. You have 60 blue and 30 white beads. How many beads can you use at most?',
+              parts: [84, ' beads'],
+              why: [
+                [[90], 'You cannot use all of the white beads: the ratio must fit.'],
+                [[105], 'For 30 white beads you need 75 blue ones.'],
+                [[24], 'These are the white beads. Add the blue ones.'],
+              ],
+              hint: 'How many white beads go with 60 blue ones?',
+              ok: '60 blue and 24 white beads. 6 white beads are left.',
+            },
+            {
+              q: 'Join the two ratios. Write the simplest form.',
+              eq: '*a* : *b* = 3 : 4\n*b* : *c* = 2 : 5',
+              parts: ['*a* : *b* : *c* = ', 3, ' : ', 4, ' : ', 10],
+              why: [
+                [[3, 4, 5], '*b* is 4 in one ratio and 2 in the other. Make both 4.'],
+                [[6, 8, 20], 'The value is right. Now cancel by 2.'],
+                [[3, 6, 5], 'Do not add the two numbers for *b*.'],
+              ],
+              hint: '2 : 5 = 4 : ?',
+              ok: '2 : 5 = 4 : 10, so 3 : 4 : 10.',
+            },
+          ],
+          end: 'You can use a ratio in a problem.',
+          how: [
+            'For every question',
+            'Which parts is the given amount?',
+            'Find one part.',
+            'Then find what is asked, with the same order.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Proportions.pictures,
+            steps: [
+              Proportions.blockStep(
+                {
+                  id: 'block',
+                  tab: 'Fill',
+                  how: [
+                    'What to look for',
+                    'Is the amount a part, the total or a difference?',
+                    'Fill the blocks until it fits.',
+                    'All blocks hold the same.',
+                  ],
+                },
+                DATA.block,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Total: add all parts.',
+                  'Difference: subtract the parts.',
+                  'Two ratios: make the shared number equal.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
