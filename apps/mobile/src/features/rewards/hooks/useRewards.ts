@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCurrentUserId } from '@/features/auth';
 import { rewardKeys } from '../api/keys';
 import { fetchRewards, giveGift, removeGift, saveGift } from '../api/rewards';
-import type { GiftDraft } from '../model/gift';
+import type { GiftDraft, GiftGoal } from '../model/gift';
 
 /** The points and the gift of the signed-in kid, or of `kid` for a parent. */
 export function useRewards(kid?: string) {
@@ -17,12 +17,12 @@ export function useRewards(kid?: string) {
 
 export type GiftChange = { do: 'save'; gift: GiftDraft } | { do: 'remove' } | { do: 'give' };
 
-export function useChangeGift(kidId: string) {
+export function useChangeGift(kidId: string, goal: GiftGoal) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (change: GiftChange) => {
-      if (change.do === 'save') return saveGift(kidId, change.gift);
-      return change.do === 'give' ? giveGift(kidId) : removeGift(kidId);
+      if (change.do === 'save') return saveGift(kidId, goal, change.gift);
+      return change.do === 'give' ? giveGift(kidId, goal) : removeGift(kidId, goal);
     },
     onSettled: () => queryClient.invalidateQueries({ queryKey: rewardKeys.points(kidId) }),
   });

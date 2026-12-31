@@ -4,11 +4,23 @@ import { StyleSheet, View } from 'react-native';
 import { useRefreshOnFocus } from '@/lib/refreshOnFocus';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
-import { ErrorState, Icon, Screen, Skeleton, SkeletonGroup, Text, space } from '@/ui';
-import { Flame } from '@/ui/icons';
+import {
+  Arc,
+  ErrorState,
+  HighlightCard,
+  Icon,
+  Screen,
+  Skeleton,
+  SkeletonGroup,
+  Text,
+  space,
+} from '@/ui';
+import { Flame, Gift } from '@/ui/icons';
 import { StreakRewards, nextReward } from '../components/StreakRewards';
 import { WeekDays } from '../components/WeekDays';
+import { useRewards } from '../hooks/useRewards';
 import { useStreak } from '../hooks/useStreak';
+import { giftProgress, openGift, type OpenGift } from '../model/gift';
 import { rewardRoutes } from '../model/routes';
 import type { StreakState } from '../model/streak';
 
@@ -16,11 +28,37 @@ const words = strings.rewards.streak;
 
 export interface StreakViewProps {
   state: ViewState<StreakState>;
+  /** The gift a parent promised for the streak. */
+  gift?: OpenGift | null;
   onRetry: () => void;
   onBack: () => void;
 }
 
-function Streak({ state }: { state: StreakState }) {
+/** What is left to the gift; once reached it stays reached, also when the streak has ended. */
+function StreakGift({ gift, days }: { gift: OpenGift; days: number }) {
+  return (
+    <HighlightCard
+      icon={Gift}
+      tone="brass"
+      title={words.giftTitle}
+      subtitle={
+        gift.reached
+          ? strings.rewards.points.reached(gift.title)
+          : words.gift(gift.target - days, gift.title)
+      }
+      trailing={
+        <Arc
+          progress={gift.reached ? 1 : giftProgress(days, gift.target)}
+          size={36}
+          accessibilityLabel={words.arc}
+        />
+      }
+      testID="streak-gift"
+    />
+  );
+}
+
+function Streak({ state, gift }: { state: StreakState; gift: OpenGift | null }) {
   const next = nextReward(state.days);
   return (
     <>
@@ -43,6 +81,7 @@ function Streak({ state }: { state: StreakState }) {
           </Text>
         ) : null}
       </View>
+      {gift ? <StreakGift gift={gift} days={state.days} /> : null}
       <View style={styles.week}>
         <Text variant="label">{words.thisWeek}</Text>
         <WeekDays week={state.week} />
@@ -61,7 +100,7 @@ function Streak({ state }: { state: StreakState }) {
   );
 }
 
-export function StreakView({ state, onRetry, onBack }: StreakViewProps) {
+export function StreakView({ state, gift = null, onRetry, onBack }: StreakViewProps) {
   return (
     <Screen title={words.title} onBack={onBack} testID="streak-screen">
       {state.status === 'loading' ? (
@@ -78,7 +117,7 @@ export function StreakView({ state, onRetry, onBack }: StreakViewProps) {
           retrying={state.retrying}
         />
       ) : null}
-      {state.status === 'ready' ? <Streak state={state.data} /> : null}
+      {state.status === 'ready' ? <Streak state={state.data} gift={gift} /> : null}
     </Screen>
   );
 }
@@ -87,9 +126,11 @@ export function StreakScreen() {
   const router = useRouter();
   useRefreshOnFocus();
   const streak = useStreak();
+  const { data: rewards } = useRewards();
   return (
     <StreakView
       state={toViewState(streak)}
+      gift={rewards ? openGift(rewards, 'streak') : null}
       onRetry={() => void streak.refetch()}
       onBack={() => (router.canGoBack() ? router.back() : router.replace(rewardRoutes.home))}
     />

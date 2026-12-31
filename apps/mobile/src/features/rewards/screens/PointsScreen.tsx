@@ -21,8 +21,17 @@ export interface PointsViewProps {
   onBack: () => void;
 }
 
+/** The gifts given so far, for points and for streaks, the newest first. */
+function givenGifts({ given, given_streak }: KidRewards) {
+  return [
+    ...given.map((one) => ({ ...one, line: words.total(one.points) })),
+    ...given_streak.map((one) => ({ ...one, line: strings.rewards.streak.days(one.days) })),
+  ].sort((a, b) => b.given_at.localeCompare(a.given_at));
+}
+
 function Points({ rewards }: { rewards: KidRewards }) {
-  const { points, gift, given } = rewards;
+  const { points, gift } = rewards;
+  const given = givenGifts(rewards);
   return (
     <>
       <View style={styles.lead}>
@@ -67,7 +76,7 @@ function Points({ rewards }: { rewards: KidRewards }) {
               key={one.id}
               icon={Gift}
               title={one.title}
-              subtitle={words.total(one.points)}
+              subtitle={one.line}
               last={i === given.length - 1}
             />
           ))}

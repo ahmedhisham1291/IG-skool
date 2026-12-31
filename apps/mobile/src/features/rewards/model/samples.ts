@@ -24,6 +24,15 @@ export const rewardSamples: Record<'onTheWay' | 'reached' | 'noGift', KidRewards
   onTheWay: {
     points: 340,
     gift: { title: '100 EGP', points: 500, reached_at: null },
+    streak_gift: { title: 'A football', days: 30, reached_at: null },
+    given_streak: [
+      {
+        id: '70000000-0000-4000-8000-000000000002',
+        title: 'Ice cream',
+        days: 7,
+        given_at: '2026-12-12T16:00:00Z',
+      },
+    ],
     given: [
       {
         id: '70000000-0000-4000-8000-000000000001',
@@ -37,8 +46,10 @@ export const rewardSamples: Record<'onTheWay' | 'reached' | 'noGift', KidRewards
     points: 510,
     gift: { title: '100 EGP', points: 500, reached_at: '2026-12-30T16:00:00Z' },
     given: [],
+    streak_gift: { title: 'A football', days: 12, reached_at: '2026-12-30T16:00:00Z' },
+    given_streak: [],
   },
-  noGift: { points: 80, gift: null, given: [] },
+  noGift: { points: 80, gift: null, given: [], streak_gift: null, given_streak: [] },
 };
 
 export const certificateSample: CertificateData = {

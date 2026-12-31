@@ -92,7 +92,7 @@ function textFor(app: string, ctx: EventContext, r: Recipient): { title: string;
     case 'gift_reached':
       return {
         title: 'Gift reached',
-        body: `${kidName(r)} has earned the points for the gift you promised.`,
+        body: `${kidName(r)} has earned the gift you promised.`,
       };
     default:
       return ACCOUNT_NOTICES[ctx.kind];

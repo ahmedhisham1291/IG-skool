@@ -1,18 +1,21 @@
-// The parent's sheet for a gift: promise or change one; once it is reached, say that it was given.
-import { GIFT_TITLE_MAX, type KidRewards } from '@ig-skool/shared';
+// The parent's sheet for a gift, for points or for a streak: promise or change one; once it is reached, say that it was given.
+import { GIFT_TITLE_MAX } from '@ig-skool/shared';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
 import { Button, Input, Notice, Sheet, space, type ErrorWords } from '@/ui';
 import type { GiftChange } from '../hooks/useRewards';
-import { fewestPoints, readGift } from '../model/gift';
+import { giftRange, readGift, type GiftGoal, type OpenGift } from '../model/gift';
 
 const words = strings.rewards.gift;
 
 export interface GiftSheetProps {
   visible: boolean;
   name: string;
-  rewards: KidRewards;
+  goal: GiftGoal;
+  /** The points or the days the child has now. */
+  have: number;
+  gift: OpenGift | null;
   onChange: (change: GiftChange) => void;
   /** Which button is at work. */
   working: GiftChange['do'] | null;
@@ -35,11 +38,13 @@ function GiveBody(props: GiftSheetProps) {
 }
 
 function PromiseBody(props: GiftSheetProps) {
-  const { points: have, gift } = props.rewards;
+  const { goal, have, gift } = props;
+  const own = words[goal];
   const [title, setTitle] = useState(gift?.title ?? '');
-  const [points, setPoints] = useState(gift ? String(gift.points) : '');
+  const [target, setTarget] = useState(gift ? String(gift.target) : '');
   const [tried, setTried] = useState(false);
-  const draft = readGift(title, points, have);
+  const draft = readGift(goal, title, target, have);
+  const { least, most } = giftRange(goal, have);
   const badTitle = tried && title.trim() === '';
   return (
     <View style={styles.body}>
@@ -52,13 +57,13 @@ function PromiseBody(props: GiftSheetProps) {
         error={badTitle ? words.titleMissing : undefined}
       />
       <Input
-        label={words.pointsLabel}
-        hint={words.pointsHint(props.name, have)}
-        value={points}
-        onChangeText={setPoints}
+        label={own.label}
+        hint={own.hint(props.name, have)}
+        value={target}
+        onChangeText={setTarget}
         keyboardType="number-pad"
         maxLength={5}
-        error={tried && !draft && !badTitle ? words.pointsWrong(fewestPoints(have)) : undefined}
+        error={tried && !draft && !badTitle ? words.wrong(least, most) : undefined}
       />
       {props.error ? <Notice tone="danger" message={props.error} /> : null}
       <Button
@@ -81,16 +86,17 @@ function PromiseBody(props: GiftSheetProps) {
 
 /** Mount it with a key per opening: it starts from the gift as it is. */
 export function GiftSheet(props: GiftSheetProps) {
-  const { gift } = props.rewards;
-  const reached = gift?.reached_at != null;
+  const { gift, goal } = props;
   return (
     <Sheet
       visible={props.visible}
       onClose={props.onClose}
-      title={reached ? words.reachedTitle : words.sheetTitle(props.name)}
-      description={reached ? words.reachedBody(props.name, gift.title) : words.body}
+      title={gift?.reached ? words.reachedTitle : words.sheetTitle(props.name)}
+      description={
+        gift?.reached ? words[goal].reachedBody(props.name, gift.title) : words[goal].body
+      }
     >
-      {reached ? <GiveBody {...props} /> : <PromiseBody {...props} />}
+      {gift?.reached ? <GiveBody {...props} /> : <PromiseBody {...props} />}
     </Sheet>
   );
 }

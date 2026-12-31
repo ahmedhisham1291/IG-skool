@@ -11,7 +11,7 @@ import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { ReminderRow } from '@/features/reminder';
 import { KidExamRow } from '@/features/learn';
-import { GiftRow, KidStreakRow } from '@/features/rewards';
+import { GiftRows, KidStreakRow } from '@/features/rewards';
 import { useFeature } from '@/lib/featureSwitches';
 import { StyleSheet, View } from 'react-native';
 import { showError } from '@/lib/errors';
@@ -198,7 +198,7 @@ export function KidScreen({ kidId }: { kidId: string }) {
             <View>
               <KidExamRow kidId={kidId} />
               <KidStreakRow kidId={kidId} />
-              <GiftRow kidId={kidId} name={kidName(kid)} />
+              <GiftRows kidId={kidId} name={kidName(kid)} />
             </View>
           }
           weak={

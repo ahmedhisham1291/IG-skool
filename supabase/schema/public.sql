@@ -2773,14 +2773,15 @@ COMMENT ON FUNCTION "public"."fresh_question_assessments"() IS 'Ids of the publi
 
 
 
-CREATE OR REPLACE FUNCTION "public"."give_gift"("p_kid" "uuid") RETURNS "void"
+CREATE OR REPLACE FUNCTION "public"."give_gift"("p_kid" "uuid", "p_streak" boolean DEFAULT false) RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
 begin
   perform public.assert_parent_of(p_kid);
   update public.gifts g set given_at = now()
-  where g.kid_id = p_kid and g.given_at is null and g.reached_at is not null;
+  where g.kid_id = p_kid and g.given_at is null and g.reached_at is not null
+    and (g.streak_days is not null) = coalesce(p_streak, false);
   if not found then
     raise exception 'no gift is reached' using errcode = '22023';
   end if;
@@ -2788,10 +2789,10 @@ end;
 $$;
 
 
-ALTER FUNCTION "public"."give_gift"("p_kid" "uuid") OWNER TO "postgres";
+ALTER FUNCTION "public"."give_gift"("p_kid" "uuid", "p_streak" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."give_gift"("p_kid" "uuid") IS 'A parent says that the reached gift was given, which spends its points (docs/adr/0171).';
+COMMENT ON FUNCTION "public"."give_gift"("p_kid" "uuid", "p_streak" boolean) IS 'A parent says that a reached gift was given; one for points spends its points (docs/adr/0171, 0181).';
 
 
 
@@ -3540,9 +3541,14 @@ begin
   return jsonb_build_object(
     'points', public.points_left(p_kid),
     'gift', (select jsonb_build_object('title', g.title, 'points', g.points, 'reached_at', g.reached_at)
-      from public.gifts g where g.kid_id = p_kid and g.given_at is null),
+      from public.gifts g where g.kid_id = p_kid and g.given_at is null and g.streak_days is null),
     'given', coalesce((select jsonb_agg(jsonb_build_object('id', x.id, 'title', x.title, 'points', x.points, 'given_at', x.given_at) order by x.given_at desc)
-      from (select * from public.gifts g where g.kid_id = p_kid and g.given_at is not null order by g.given_at desc limit 20) x), '[]'));
+      from (select * from public.gifts g where g.kid_id = p_kid and g.given_at is not null and g.streak_days is null order by g.given_at desc limit 20) x), '[]'),
+    -- Apart from the two above, which phones with an older app read as gifts for points.
+    'streak_gift', (select jsonb_build_object('title', g.title, 'days', g.streak_days, 'reached_at', g.reached_at)
+      from public.gifts g where g.kid_id = p_kid and g.given_at is null and g.streak_days is not null),
+    'given_streak', coalesce((select jsonb_agg(jsonb_build_object('id', x.id, 'title', x.title, 'days', x.streak_days, 'given_at', x.given_at) order by x.given_at desc)
+      from (select * from public.gifts g where g.kid_id = p_kid and g.given_at is not null and g.streak_days is not null order by g.given_at desc limit 20) x), '[]'));
 end;
 $$;
 
@@ -3550,7 +3556,7 @@ $$;
 ALTER FUNCTION "public"."kid_rewards"("p_kid" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."kid_rewards"("p_kid" "uuid") IS 'The points a kid can still spend, the promised gift and the last given ones (docs/adr/0171). For the kid, the parent and admins.';
+COMMENT ON FUNCTION "public"."kid_rewards"("p_kid" "uuid") IS 'The points a kid can still spend, the promised gifts and the last given ones (docs/adr/0171, 0181). For the kid, the parent and admins.';
 
 
 
@@ -4898,13 +4904,21 @@ CREATE OR REPLACE FUNCTION "public"."points_for_streak"() RETURNS "trigger"
     SET "search_path" TO ''
     AS $$
 declare
+  v_days integer := public.streak_with_today(new.kid_id);
   v_points integer;
+  v_gift uuid;
 begin
   select r.points into v_points
   from (values (3, 20), (7, 50), (14, 100), (30, 250), (60, 500), (100, 1000)) r (days, points)
-  where r.days = public.streak_with_today(new.kid_id);
+  where r.days = v_days;
   if found then
     perform public.award_points(new.kid_id, 'streak', (now() at time zone public.study_zone())::date::text, v_points);
+  end if;
+  update public.gifts g set reached_at = now()
+  where g.kid_id = new.kid_id and g.given_at is null and g.reached_at is null and g.streak_days <= v_days
+  returning g.id into v_gift;
+  if v_gift is not null then
+    perform public.raise_notification_event('gift_reached', v_gift);
   end if;
   return null;
 end;
@@ -5514,21 +5528,22 @@ COMMENT ON FUNCTION "public"."remember_hidden_content"() IS 'A lesson set back t
 
 
 
-CREATE OR REPLACE FUNCTION "public"."remove_gift"("p_kid" "uuid") RETURNS "void"
+CREATE OR REPLACE FUNCTION "public"."remove_gift"("p_kid" "uuid", "p_streak" boolean DEFAULT false) RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
 begin
   perform public.assert_parent_of(p_kid);
-  delete from public.gifts g where g.kid_id = p_kid and g.given_at is null;
+  delete from public.gifts g
+  where g.kid_id = p_kid and g.given_at is null and (g.streak_days is not null) = coalesce(p_streak, false);
 end;
 $$;
 
 
-ALTER FUNCTION "public"."remove_gift"("p_kid" "uuid") OWNER TO "postgres";
+ALTER FUNCTION "public"."remove_gift"("p_kid" "uuid", "p_streak" boolean) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."remove_gift"("p_kid" "uuid") IS 'A parent takes back the open gift; the kid keeps the points (docs/adr/0171).';
+COMMENT ON FUNCTION "public"."remove_gift"("p_kid" "uuid", "p_streak" boolean) IS 'A parent takes back an open gift; the kid keeps the points and the streak (docs/adr/0171, 0181).';
 
 
 
@@ -6488,11 +6503,13 @@ begin
     or p_points not between 50 and 20000 or p_points <= public.points_left(p_kid) then
     raise exception 'not a gift' using errcode = '22023';
   end if;
-  if exists (select 1 from public.gifts g where g.kid_id = p_kid and g.given_at is null and g.reached_at is not null) then
+  if exists (select 1 from public.gifts g where g.kid_id = p_kid and g.given_at is null
+    and g.reached_at is not null and g.streak_days is null) then
     raise exception 'the kid has reached this gift' using errcode = '22023';
   end if;
   insert into public.gifts as g (kid_id, title, points) values (p_kid, v_title, p_points)
-  on conflict (kid_id) where given_at is null do update set title = excluded.title, points = excluded.points;
+  on conflict (kid_id) where given_at is null and streak_days is null
+  do update set title = excluded.title, points = excluded.points;
 end;
 $$;
 
@@ -6558,6 +6575,38 @@ $$;
 
 
 ALTER FUNCTION "public"."set_recap_covers"("p_recap" "uuid", "p_lessons" "uuid"[]) OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."set_streak_gift"("p_kid" "uuid", "p_title" "text", "p_days" integer) RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_title text := btrim(p_title);
+  v_today date := (now() at time zone public.study_zone())::date;
+begin
+  perform public.assert_parent_of(p_kid);
+  if v_title is null or char_length(v_title) not between 1 and 60 or p_days is null
+    or p_days not between 3 and 365
+    or p_days <= greatest(public.streak_with_today(p_kid), public.streak_to(p_kid, v_today - 1)) then
+    raise exception 'not a gift' using errcode = '22023';
+  end if;
+  if exists (select 1 from public.gifts g where g.kid_id = p_kid and g.given_at is null
+    and g.reached_at is not null and g.streak_days is not null) then
+    raise exception 'the kid has reached this gift' using errcode = '22023';
+  end if;
+  insert into public.gifts as g (kid_id, title, streak_days) values (p_kid, v_title, p_days)
+  on conflict (kid_id) where given_at is null and streak_days is not null
+  do update set title = excluded.title, streak_days = excluded.streak_days;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_streak_gift"("p_kid" "uuid", "p_title" "text", "p_days" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."set_streak_gift"("p_kid" "uuid", "p_title" "text", "p_days" integer) IS 'A parent promises their kid a gift for a streak, or changes it until it is reached (docs/adr/0181).';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."set_study_reminder"("p_kid" "uuid", "p_days" integer[], "p_minute" integer) RETURNS "void"
@@ -6729,22 +6778,21 @@ $_$;
 ALTER FUNCTION "public"."storage_path_in_use"("p_bucket" "text", "p_path" "text") OWNER TO "postgres";
 
 
-CREATE OR REPLACE FUNCTION "public"."streak_with_today"("p_kid" "uuid") RETURNS integer
+CREATE OR REPLACE FUNCTION "public"."streak_to"("p_kid" "uuid", "p_last" "date") RETURNS integer
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
 declare
-  v_today date := (now() at time zone public.study_zone())::date;
   v_days date[] := array(select d.day from public.study_days_of(p_kid, public.study_zone()) d);
   v_first date := (select min(d) from unnest(v_days) d);
   v_missed integer := 0;
   v_count integer := 0;
 begin
-  if not (v_today = any (v_days)) then return 0; end if;
-  for i in 0 .. v_today - v_first loop
+  if v_first is null then return 0; end if;
+  for i in 0 .. p_last - v_first loop
     -- Read backwards, a week starts with its Saturday.
-    if extract(dow from v_today - i) = 6 then v_missed := 0; end if;
-    if (v_today - i) = any (v_days) then
+    if extract(dow from p_last - i) = 6 then v_missed := 0; end if;
+    if (p_last - i) = any (v_days) then
       v_count := v_count + 1;
     else
       v_missed := v_missed + 1;
@@ -6752,6 +6800,28 @@ begin
     end if;
   end loop;
   return v_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."streak_to"("p_kid" "uuid", "p_last" "date") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."streak_to"("p_kid" "uuid", "p_last" "date") IS 'How many study days the run of a kid that ends on a day has (docs/adr/0170, 0181). Service role only.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."streak_with_today"("p_kid" "uuid") RETURNS integer
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_today date := (now() at time zone public.study_zone())::date;
+begin
+  if not exists (select 1 from public.study_days_of(p_kid, public.study_zone()) d where d.day = v_today) then
+    return 0;
+  end if;
+  return public.streak_to(p_kid, v_today);
 end;
 $$;
 
@@ -8138,12 +8208,15 @@ CREATE TABLE IF NOT EXISTS "public"."gifts" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "kid_id" "uuid" NOT NULL,
     "title" "text" NOT NULL,
-    "points" integer NOT NULL,
+    "points" integer,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "reached_at" timestamp with time zone,
     "given_at" timestamp with time zone,
+    "streak_days" smallint,
     CONSTRAINT "gifts_check" CHECK ((("given_at" IS NULL) OR ("reached_at" IS NOT NULL))),
+    CONSTRAINT "gifts_one_goal_check" CHECK (("num_nonnulls"("points", "streak_days") = 1)),
     CONSTRAINT "gifts_points_check" CHECK ((("points" >= 50) AND ("points" <= 20000))),
+    CONSTRAINT "gifts_streak_days_check" CHECK ((("streak_days" >= 3) AND ("streak_days" <= 365))),
     CONSTRAINT "gifts_title_check" CHECK (((("char_length"("title") >= 1) AND ("char_length"("title") <= 60)) AND ("title" = "btrim"("title"))))
 );
 
@@ -8151,7 +8224,7 @@ CREATE TABLE IF NOT EXISTS "public"."gifts" (
 ALTER TABLE "public"."gifts" OWNER TO "postgres";
 
 
-COMMENT ON TABLE "public"."gifts" IS 'A gift a parent promised for points, and when it was reached and given (docs/adr/0171). Written by set_gift(), remove_gift() and give_gift().';
+COMMENT ON TABLE "public"."gifts" IS 'A gift a parent promised for points or for a streak, and when it was reached and given (docs/adr/0171, 0181). Written by set_gift(), set_streak_gift(), remove_gift() and give_gift().';
 
 
 
@@ -9216,7 +9289,11 @@ CREATE INDEX "gifts_kid_idx" ON "public"."gifts" USING "btree" ("kid_id", "given
 
 
 
-CREATE UNIQUE INDEX "gifts_one_open_idx" ON "public"."gifts" USING "btree" ("kid_id") WHERE ("given_at" IS NULL);
+CREATE UNIQUE INDEX "gifts_one_open_idx" ON "public"."gifts" USING "btree" ("kid_id") WHERE (("given_at" IS NULL) AND ("streak_days" IS NULL));
+
+
+
+CREATE UNIQUE INDEX "gifts_one_open_streak_idx" ON "public"."gifts" USING "btree" ("kid_id") WHERE (("given_at" IS NULL) AND ("streak_days" IS NOT NULL));
 
 
 
@@ -11358,9 +11435,9 @@ GRANT ALL ON FUNCTION "public"."fresh_question_assessments"() TO "service_role";
 
 
 
-REVOKE ALL ON FUNCTION "public"."give_gift"("p_kid" "uuid") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."give_gift"("p_kid" "uuid") TO "authenticated";
-GRANT ALL ON FUNCTION "public"."give_gift"("p_kid" "uuid") TO "service_role";
+REVOKE ALL ON FUNCTION "public"."give_gift"("p_kid" "uuid", "p_streak" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."give_gift"("p_kid" "uuid", "p_streak" boolean) TO "authenticated";
+GRANT ALL ON FUNCTION "public"."give_gift"("p_kid" "uuid", "p_streak" boolean) TO "service_role";
 
 
 
@@ -11909,9 +11986,9 @@ GRANT ALL ON FUNCTION "public"."remember_hidden_content"() TO "service_role";
 
 
 
-REVOKE ALL ON FUNCTION "public"."remove_gift"("p_kid" "uuid") FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."remove_gift"("p_kid" "uuid") TO "authenticated";
-GRANT ALL ON FUNCTION "public"."remove_gift"("p_kid" "uuid") TO "service_role";
+REVOKE ALL ON FUNCTION "public"."remove_gift"("p_kid" "uuid", "p_streak" boolean) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."remove_gift"("p_kid" "uuid", "p_streak" boolean) TO "authenticated";
+GRANT ALL ON FUNCTION "public"."remove_gift"("p_kid" "uuid", "p_streak" boolean) TO "service_role";
 
 
 
@@ -12097,6 +12174,12 @@ GRANT ALL ON FUNCTION "public"."set_recap_covers"("p_recap" "uuid", "p_lessons" 
 
 
 
+REVOKE ALL ON FUNCTION "public"."set_streak_gift"("p_kid" "uuid", "p_title" "text", "p_days" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."set_streak_gift"("p_kid" "uuid", "p_title" "text", "p_days" integer) TO "authenticated";
+GRANT ALL ON FUNCTION "public"."set_streak_gift"("p_kid" "uuid", "p_title" "text", "p_days" integer) TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."set_study_reminder"("p_kid" "uuid", "p_days" integer[], "p_minute" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_study_reminder"("p_kid" "uuid", "p_days" integer[], "p_minute" integer) TO "authenticated";
 GRANT ALL ON FUNCTION "public"."set_study_reminder"("p_kid" "uuid", "p_days" integer[], "p_minute" integer) TO "service_role";
@@ -12137,6 +12220,11 @@ GRANT ALL ON FUNCTION "public"."storage_cleanup_failed"("p_buckets" "text"[], "p
 
 REVOKE ALL ON FUNCTION "public"."storage_path_in_use"("p_bucket" "text", "p_path" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."storage_path_in_use"("p_bucket" "text", "p_path" "text") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."streak_to"("p_kid" "uuid", "p_last" "date") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."streak_to"("p_kid" "uuid", "p_last" "date") TO "service_role";
 
 
 

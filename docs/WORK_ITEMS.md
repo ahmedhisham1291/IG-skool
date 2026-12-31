@@ -559,6 +559,10 @@ Asked by the owner on 31 December 2026 (docs/adr/0178). Done when: a quiz questi
 
 Asked by the owner on 31 December 2026 (docs/adr/0179). Done when: a streak pays points at its milestones on top of the daily limit, each has a named badge, the streak screen shows the next reward, the points count towards the gift, and CI is green.
 
+## W496 A gift for a streak
+
+Asked by the owner on 31 December 2026 (docs/adr/0181). Done when: a parent promises, changes, takes back and gives a gift for days in a row, the kid sees the way to it on the streak screen, the parent is told when it is reached, the gift for points is untouched, and CI is green.
+
 ## W497 Every chapter and lesson listed
 
 Asked by the owner on 31 December 2026 (docs/adr/0182). Done when: kids and parents see every chapter and lesson, unfinished ones say "Coming Soon" and stay closed, every chapter shows its chapter lab and chapter exam in two colours, and CI is green.
