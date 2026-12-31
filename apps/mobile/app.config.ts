@@ -20,6 +20,8 @@ export interface BuildVars {
   EAS_PROJECT_ID?: string;
   /** Path of google-services.json on the build server (an EAS file variable). */
   GOOGLE_SERVICES_JSON?: string;
+  /** Path of the Expo Updates code-signing certificate (a .pem). Blank: updates go unsigned. */
+  CODE_SIGNING_CERTIFICATE?: string;
   APP_OBSERVE?: string;
 }
 
@@ -68,10 +70,25 @@ export function googleServicesOf(value: string | undefined): string | undefined 
   return path?.endsWith('.json') ? path : undefined;
 }
 
+/**
+ * The Expo Updates code-signing certificate path, or undefined (updates then go unsigned, as
+ * before). The certificate is public and is committed; the matching private key is a secret, is
+ * never committed, and signs each `eas update` (docs/SETUP.md, docs/adr/0179). Signing is added
+ * so that a leaked EXPO_TOKEN or a compromised Expo account cannot push an update the installed
+ * app will accept: the app verifies every update against the embedded certificate. Changing the
+ * certificate needs a new native build, so it is part of the fingerprint. Anything but a .pem
+ * path counts as missing, so a command run off the build server never fails on it.
+ */
+export function codeSigningOf(value: string | undefined): string | undefined {
+  const path = blank(value);
+  return path?.endsWith('.pem') ? path : undefined;
+}
+
 export function buildConfig(vars: BuildVars): ExpoConfig {
   const { name, bundleId } = identity(vars);
   const projectId = projectIdOf(vars.EAS_PROJECT_ID);
   const googleServicesFile = googleServicesOf(vars.GOOGLE_SERVICES_JSON);
+  const certificate = codeSigningOf(vars.CODE_SIGNING_CERTIFICATE);
   const observe = blank(vars.APP_OBSERVE) === 'on';
   return {
     name,
@@ -135,8 +152,20 @@ export function buildConfig(vars: BuildVars): ExpoConfig {
     // The runtime version is the fingerprint of the native side (docs/adr/0064): an update reaches
     // only builds whose native code and native config are the same as the code it was made from.
     runtimeVersion: { policy: 'fingerprint' },
+    // Updates are verified on the device against the embedded certificate once one is set, so a
+    // leaked EXPO_TOKEN or a compromised Expo account cannot push code the app will run
+    // (docs/adr/0179). Without a certificate they stay unsigned, as before.
     updates: projectId
-      ? { url: `https://u.expo.dev/${projectId}`, checkAutomatically: 'ON_LOAD' }
+      ? {
+          url: `https://u.expo.dev/${projectId}`,
+          checkAutomatically: 'ON_LOAD',
+          ...(certificate
+            ? {
+                codeSigningCertificate: certificate,
+                codeSigningMetadata: { keyid: 'main', alg: 'rsa-v1_5-sha256' },
+              }
+            : {}),
+        }
       : { enabled: false },
     extra: projectId ? { observe, eas: { projectId } } : { observe },
   };
@@ -149,5 +178,6 @@ export default (_context: ConfigContext): ExpoConfig =>
     APP_VARIANT: process.env.APP_VARIANT,
     EAS_PROJECT_ID: process.env.EAS_PROJECT_ID,
     GOOGLE_SERVICES_JSON: process.env.GOOGLE_SERVICES_JSON,
+    CODE_SIGNING_CERTIFICATE: process.env.CODE_SIGNING_CERTIFICATE,
     APP_OBSERVE: process.env.APP_OBSERVE,
   });

@@ -1,4 +1,4 @@
-import { buildConfig, googleServicesOf, identity } from '../../app.config';
+import { buildConfig, codeSigningOf, googleServicesOf, identity } from '../../app.config';
 
 describe('app config', () => {
   // docs/adr/0073: system picture-in-picture stays off; the username cannot follow the video there.
@@ -60,6 +60,30 @@ describe('app config', () => {
     expect(config.updates).toMatchObject({ url: `https://u.expo.dev/${id}` });
     expect(config.extra).toEqual({ observe: false, eas: { projectId: id } });
     expect(config.runtimeVersion).toEqual({ policy: 'fingerprint' });
+  });
+
+  // docs/adr/0179: updates are signed only when a certificate is given and updates are on, so a
+  // leaked EXPO_TOKEN or a compromised Expo account cannot push an update the app will accept.
+  it('signs updates only when a certificate is given and updates are on', () => {
+    const id = '00000000-0000-4000-8000-000000000000';
+    const cert = './certs/certificate.pem';
+    // Updates on, no certificate: unsigned, as before.
+    expect(buildConfig({ EAS_PROJECT_ID: id }).updates).not.toHaveProperty(
+      'codeSigningCertificate',
+    );
+    // A certificate but no project id: updates are off entirely, so there is nothing to sign.
+    expect(buildConfig({ CODE_SIGNING_CERTIFICATE: cert }).updates).toEqual({ enabled: false });
+    // Both: updates are signed against the certificate.
+    expect(buildConfig({ EAS_PROJECT_ID: id, CODE_SIGNING_CERTIFICATE: cert }).updates).toEqual({
+      url: `https://u.expo.dev/${id}`,
+      checkAutomatically: 'ON_LOAD',
+      codeSigningCertificate: cert,
+      codeSigningMetadata: { keyid: 'main', alg: 'rsa-v1_5-sha256' },
+    });
+    // Anything but a .pem path counts as missing, like google-services.json.
+    expect(codeSigningOf('  ')).toBeUndefined();
+    expect(codeSigningOf('/tmp/not-a-cert.txt')).toBeUndefined();
+    expect(codeSigningOf('./certs/certificate.pem')).toBe('./certs/certificate.pem');
   });
 
   // docs/adr/0101: the Firebase file of Android push comes from an EAS file variable on the build

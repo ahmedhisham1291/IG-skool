@@ -362,6 +362,32 @@ test values in the EAS environment `preview`. Then one new test build ("App buil
 `test`), installed from TestFlight. Actions, "App update", action `check` tests the token without
 sending anything.
 
+## Sign the over-the-air updates (W492)
+
+Code signing stops anyone who can publish an update — a leaked `EXPO_TOKEN`, a compromised Expo
+account — from pushing code the app will run: the app verifies every update against a certificate
+embedded in the build (docs/adr/0179). The code supports it already; signing turns on only once the
+certificate is in place. One-time steps, on a trusted machine:
+
+1. Generate the key pair and certificate from `apps/mobile`:
+   `npx expo-updates codesigning:generate --key-output-directory keys --certificate-output-directory certs --certificate-validity-duration-years 10 --certificate-common-name "IG-Skool"`.
+   This writes `keys/private-key.pem`, `keys/public-key.pem` and `certs/certificate.pem`.
+2. Commit **only** `apps/mobile/certs/certificate.pem` (it is public). The `keys/` folder and any
+   `*private-key*.pem` are git-ignored; never commit the private key.
+3. Store `keys/private-key.pem` where the release owner keeps signing material (a password manager
+   or an EAS secret). Losing it means no more signed updates for this certificate; leaking it
+   reopens the hole.
+4. Set the build variable `CODE_SIGNING_CERTIFICATE=./certs/certificate.pem` in the EAS environments
+   that ship updates (`preview` and `production`). With it blank, updates stay unsigned.
+5. Sign every publish: run `eas update` with `--private-key-path keys/private-key.pem`, or store the
+   key as an EAS secret so EAS signs. The key id is `main` and the algorithm `rsa-v1_5-sha256`
+   (`codeSigningMetadata` in `app.config.ts`); keep them in step if you rotate the key.
+6. The certificate is part of the fingerprint, so **run a new "App build"** (iOS and Android) and
+   release it. Only builds that carry the certificate verify updates; installs from before keep
+   accepting unsigned updates until they are replaced by the new store release.
+
+To rotate the key later, repeat steps 1–3 with a new certificate, commit it, and ship a new build.
+
 ## Tablets (W175)
 
 The app runs on iPads and Android tablets (owner's decision, 16 December 2026; ADR 0106). Checked without a device: unit tests of the width rule and of the video and screen columns at tablet sizes, and web renders of the six store screens at iPad 13-inch (upright and turned), iPad 11-inch, a 10-inch Android tablet turned and an iPad in split view (`pnpm --filter @ig-skool/mobile screenshots --tablet`, pictures in `apps/mobile/.screenshots/tablet/`). Still to check on a real iPad and a real Android tablet (Android 16 or later), signed in as a kid and as a parent:

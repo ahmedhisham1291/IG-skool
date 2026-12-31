@@ -27,6 +27,12 @@ apps/mobile/android/
 google-services.json
 *firebase-adminsdk*.json
 
+# Expo Updates code signing (docs/adr/0179): the certificate (certs/certificate.pem) is public
+# and committed; the private key is a secret and is never committed.
+private-key.pem
+*private-key*.pem
+apps/mobile/keys/
+
 # Environment files: commit only the .env.example files
 .env
 .env.*

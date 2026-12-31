@@ -568,3 +568,7 @@ Order changed by the owner on 30 December 2026: Learner 8 chapter 16 (W439) and 
 ## W460 The chapter lab holds every lab
 
 Asked by the owner on 30 December 2026: in the chapter lab each title is written once, and every lab of the chapter is there, also when its lesson is still hidden (docs/adr/0157). Done when: the list is live, the lessons themselves stay hidden, and CI is green.
+
+## W492 Sign over-the-air updates
+
+Asked by the owner on 31 December 2026, from a security review. Turn on Expo Updates code signing so a leaked `EXPO_TOKEN` or a compromised Expo account cannot push an update the app will run (docs/adr/0179). The certificate is public and committed; the private key is a secret and signs each `eas update` (steps in `docs/SETUP.md`). `app.config.ts` signs updates only when `CODE_SIGNING_CERTIFICATE` is set, so with it blank updates stay unsigned as before. Done when: `buildConfig` adds the certificate and metadata to `updates` behind the variable, the private key is git-ignored, the setup steps are written, and CI is green. A human must still generate the key, store it, embed the certificate in a new build, and set `--private-key-path` for `eas update`.
