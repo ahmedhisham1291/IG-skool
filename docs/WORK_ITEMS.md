@@ -551,6 +551,10 @@ Asked by the owner on 31 December 2026 (docs/adr/0176). Done when: a kid answers
 
 Asked by the owner on 31 December 2026 (docs/adr/0177). Done when: every chapter with a lab is shown with its chapter lab, its unfinished lessons and its exam stay hidden, and CI is green.
 
+## W491 A question that needed a hint
+
+Asked by the owner on 31 December 2026 (docs/adr/0178). Done when: a quiz question right only after a hint waits in Master My Mistakes, only a right answer without a hint takes it off, the kid is told, grades stay, and CI is green.
+
 ## W437 A plain lab for the area of a parallelogram
 
 Asked by the owner on 30 December 2026: lesson labs should look and teach like the recap labs (docs/adr/0156). Done when: the lab of L8-15.2a is replaced, its number test and its touch test pass, CI is green and the update is out.

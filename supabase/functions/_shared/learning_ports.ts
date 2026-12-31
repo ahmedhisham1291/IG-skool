@@ -162,7 +162,11 @@ export interface LearningStore {
   /** Questions by id, outside any assessment. */
   getQuestions(questionIds: string[]): Promise<Map<string, QuestionContent>>;
   lessonTitles(lessonIds: string[]): Promise<Map<string, string>>;
-  /** Stores the latest practice answer of the kid to the question. */
+  /** Notes that help was read in this attempt: once in the quiz, or for the next practice answer. */
+  recordHelp(attemptId: string, questionId: string, inPractice: boolean, at: Date): Promise<void>;
+  /** Whether help was read for this try outside the quiz; asking takes the note away. */
+  takePracticeHelp(attemptId: string, questionId: string): Promise<boolean>;
+  /** Stores the latest practice answer of the kid to the question; right only without help. */
   recordPractice(kidId: string, questionId: string, isCorrect: boolean, at: Date): Promise<void>;
   getAssessment(id: string): Promise<Assessment | null>;
   /** The published quiz of a lesson, if any (completion, adr 0112). */

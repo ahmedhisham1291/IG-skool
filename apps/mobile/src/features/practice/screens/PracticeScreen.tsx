@@ -93,7 +93,8 @@ function Round({ drawn, onAnother, onOpenLesson }: RoundProps) {
       questions={questions}
       mark={mark}
       goneMessage={words.gone}
-      onFinish={setRight}
+      helpedNote={words.helped}
+      onFinish={(all, helped) => setRight(all - helped)}
       onClose={leave}
       onOpenLesson={onOpenLesson}
     />

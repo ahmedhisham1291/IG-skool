@@ -2,7 +2,8 @@
 // two wrong options crossed out; step 2 is the method up to the answer. The answer itself is never
 // sent: what may be told is decided by questionHelp() in packages/shared, next to the marking engine.
 // Only for a question of the kid's own quiz attempt, open or handed in (Master My Mistakes and the
-// daily challenge ask through the attempt a question came from). Never for an exam. Nothing is stored.
+// daily challenge ask through the attempt a question came from). Never for an exam. That help was read is
+// noted, because a question that was right only with help goes to Master My Mistakes (docs/adr/0178).
 import { AppError, questionHelp } from '@ig-skool/shared';
 import type { z } from 'zod';
 import { mayReadClosed, requireKidAttempt } from '../_shared/attempts.ts';
@@ -36,8 +37,16 @@ export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
       ? question.options.flatMap((o: { id?: unknown }) => (typeof o?.id === 'string' ? [o.id] : []))
       : [];
     const help = questionHelp({ ...question, options }, key.answer_key, key.solution_md);
+    const text = help.steps[body.step - 1] ?? null;
+    if (text !== null || help.removed.length > 0) {
+      // Asked again after its answer in the quiz: a later try, in practice or the daily challenge.
+      const answered = (await learning.listAnswers(attempt.id)).some(
+        (a) => a.question_id === body.question_id,
+      );
+      await learning.recordHelp(attempt.id, body.question_id, answered, ctx.now());
+    }
     return {
-      text_md: help.steps[body.step - 1] ?? null,
+      text_md: text,
       removed: help.removed,
       more: body.step < help.steps.length,
     };

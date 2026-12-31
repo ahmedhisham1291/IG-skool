@@ -146,6 +146,26 @@ export class SupabaseLearningStore implements LearningStore {
     return new Map(rows.map((l) => [l.id, l.title]));
   }
 
+  async recordHelp(attemptId: string, questionId: string, inPractice: boolean, at: Date) {
+    const res = await this.db.from('question_help').upsert({
+      attempt_id: attemptId,
+      question_id: questionId,
+      in_practice: inPractice,
+      asked_at: at.toISOString(),
+    });
+    check(res, 'question_help.upsert');
+  }
+  async takePracticeHelp(attemptId: string, questionId: string): Promise<boolean> {
+    const res = await this.db
+      .from('question_help')
+      .delete()
+      .eq('attempt_id', attemptId)
+      .eq('question_id', questionId)
+      .eq('in_practice', true)
+      .select('question_id');
+    return ((check(res, 'question_help.delete') ?? []) as unknown[]).length > 0;
+  }
+
   async recordPractice(kidId: string, questionId: string, isCorrect: boolean, at: Date) {
     const res = await this.db.from('practice_answers').upsert({
       kid_id: kidId,

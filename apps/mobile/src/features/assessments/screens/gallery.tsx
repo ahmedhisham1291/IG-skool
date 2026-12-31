@@ -41,6 +41,7 @@ const noHelp: NonNullable<QuizViewProps['help']> = {
   step: 0,
   text: null,
   removed: [],
+  used: false,
   more: true,
   loading: false,
   error: null,

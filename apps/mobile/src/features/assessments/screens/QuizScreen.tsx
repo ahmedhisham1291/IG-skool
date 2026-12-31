@@ -39,6 +39,8 @@ export interface QuizViewProps {
   source?: ReactNode;
   /** Help before the answer; left out, the question offers none. */
   help?: HelpState;
+  /** Said after a right answer that needed help (docs/adr/0178). */
+  helpedNote?: string;
   onGiveUp?: () => void;
   question: AttemptQuestion;
   number: number;
@@ -153,6 +155,9 @@ export function QuizView(p: QuizViewProps) {
             marksAwarded={result.marks_awarded}
             maxMarks={result.max_marks}
           />
+          {result.is_correct && p.help?.used && p.helpedNote ? (
+            <Notice message={p.helpedNote} />
+          ) : null}
           <SolutionCard solution={result.solution_md} figure={result.solution_figure} />
         </>
       ) : null}
@@ -184,6 +189,7 @@ function QuizSession({ data }: { data: StartAttemptResponse }) {
       <QuizView
         title={data.attempt.title}
         help={help}
+        helpedNote={strings.assessments.help.toMistakes}
         onGiveUp={q.giveUp}
         question={q.question}
         number={q.number}

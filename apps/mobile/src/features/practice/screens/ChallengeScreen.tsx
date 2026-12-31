@@ -66,7 +66,7 @@ function Challenge({ drawn, onOpenLesson }: ChallengeScreenProps & { drawn: Chal
       questions={drawn.questions}
       mark={mark}
       goneMessage={words.gone}
-      onFinish={setRight}
+      onFinish={(all) => setRight(all)}
       onClose={leave}
       onOpenLesson={onOpenLesson}
     />

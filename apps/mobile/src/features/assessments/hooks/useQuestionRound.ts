@@ -57,8 +57,10 @@ export function useQuestionRound(
     number: state.index + 1,
     total: questions.length,
     answered: answeredCount(questions, state),
-    /** How many of the answers so far were right. */
-    right: Object.values(state.results).filter((r) => r.is_correct).length,
+    /** The questions answered right so far. */
+    right: Object.values(state.results)
+      .filter((r) => r.is_correct)
+      .map((r) => r.question_id),
     draft,
     result,
     keyboard,

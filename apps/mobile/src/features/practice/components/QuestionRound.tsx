@@ -34,7 +34,10 @@ export interface QuestionRoundProps {
   >;
   /** Said when the server no longer waits for an answer to the question. */
   goneMessage: string;
-  onFinish: (right: number) => void;
+  /** Said after a right answer that needed help. */
+  helpedNote?: string;
+  /** `helped`: how many of the right ones needed help. */
+  onFinish: (right: number, helped: number) => void;
   onClose: () => void;
   /** Left out in a test. */
   onOpenLesson?: (lessonId: string) => void;
@@ -59,6 +62,7 @@ export function QuestionRound(props: QuestionRoundProps) {
         ) : undefined
       }
       help={asked.attempt_id ? help : undefined}
+      helpedNote={props.helpedNote}
       onGiveUp={q.giveUp}
       finishLabel={strings.practice.finish}
       question={q.question}
@@ -77,7 +81,7 @@ export function QuestionRound(props: QuestionRoundProps) {
       error={q.error}
       isLast={q.isLast}
       onNext={q.next}
-      onFinish={() => props.onFinish(q.right)}
+      onFinish={() => props.onFinish(q.right.length, q.right.filter(help.usedFor).length)}
       onClose={props.onClose}
     />
   );
