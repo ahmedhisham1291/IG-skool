@@ -527,6 +527,10 @@ Asked by the owner on 31 December 2026 (docs/adr/0170). Done when: a kid sees th
 
 Asked by the owner on 31 December 2026 (docs/adr/0171). Done when: study earns points on the server, a parent promises, changes, takes back and gives a gift, is told when it is reached, the kid sees the points and the way to the gift, and CI is green.
 
+## W482 A daily challenge
+
+Asked by the owner on 31 December 2026 (docs/adr/0172). Done when: five questions of finished lessons are asked once a day, each is marked once with its solution and the way to its lesson, finishing them earns points and a day of the streak, and CI is green.
+
 ## W437 A plain lab for the area of a parallelogram
 
 Asked by the owner on 30 December 2026: lesson labs should look and teach like the recap labs (docs/adr/0156). Done when: the lab of L8-15.2a is replaced, its number test and its touch test pass, CI is green and the update is out.

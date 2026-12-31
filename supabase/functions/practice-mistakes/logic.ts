@@ -7,15 +7,9 @@
 // Nothing here touches an attempt, a grade or the completion of a lesson.
 import { AppError, PRACTICE_ROUND } from '@ig-skool/shared';
 import type { z } from 'zod';
-import { markOne, toMarkedAnswer, toPublicQuestion, withImageLinks } from '../_shared/attempts.ts';
-import { withSendableFigures, withSendableSolutions } from '../_shared/figures.ts';
 import type { Ctx, FunctionSpec } from '../_shared/handler.ts';
-import type {
-  AssessmentQuestion,
-  Mistake,
-  QuestionContent,
-  StoredAnswer,
-} from '../_shared/learning_ports.ts';
+import type { Mistake } from '../_shared/learning_ports.ts';
+import { markRound, sendRound } from '../_shared/rounds.ts';
 import { input, type output } from './schema.ts';
 
 type Input = z.infer<typeof input>;
@@ -30,35 +24,10 @@ function byNeed(a: Mistake, b: Mistake): number {
   return a.practised_at.localeCompare(b.practised_at);
 }
 
-function asked(content: QuestionContent, mistake: Mistake, position: number): AssessmentQuestion {
-  return { ...content, marks: mistake.marks, position, slot: null };
-}
-
 async function draw(ctx: Ctx): Promise<Output> {
-  const { learning, caller } = ctx;
-  const open = await learning.listMistakes(caller.id);
+  const open = await ctx.learning.listMistakes(ctx.caller.id);
   const round = [...open].sort(byNeed).slice(0, PRACTICE_ROUND);
-  const [contents, titles] = await Promise.all([
-    learning.getQuestions(round.map((m) => m.question_id)),
-    learning.lessonTitles([...new Set(round.map((m) => m.lesson_id))]),
-  ]);
-  const rows = round.flatMap((m) => {
-    const content = contents.get(m.question_id);
-    return content ? [{ mistake: m, content }] : [];
-  });
-  const questions = await withSendableFigures(
-    ctx,
-    'practice-mistakes',
-    rows.map((r, i) => asked(r.content, r.mistake, i + 1)),
-  );
-  const linked = await withImageLinks(learning, questions.map(toPublicQuestion), ctx.now());
-  return {
-    total: open.length,
-    questions: linked.map((q, i) => {
-      const { lesson_id, attempt_id } = rows[i]!.mistake;
-      return { ...q, lesson_id, lesson_title: titles.get(lesson_id) ?? '', attempt_id };
-    }),
-  };
+  return { total: open.length, questions: await sendRound(ctx, 'practice-mistakes', round) };
 }
 
 async function answer(ctx: Ctx, body: Extract<Input, { action: 'answer' }>): Promise<Output> {
@@ -66,26 +35,10 @@ async function answer(ctx: Ctx, body: Extract<Input, { action: 'answer' }>): Pro
   const mistake = (await learning.listMistakes(caller.id)).find(
     (m) => m.question_id === body.question_id,
   );
-  const content =
-    mistake && (await learning.getQuestions([body.question_id])).get(body.question_id);
-  if (!mistake || !content) throw new AppError('not_found', 'Not an open mistake.');
-  const question = asked(content, mistake, 1);
-  const keys = await withSendableSolutions(
-    ctx,
-    'practice-mistakes',
-    await learning.getKeys([question.question_id]),
-  );
-  const now = ctx.now();
-  const marked = markOne(question, keys, body.answer);
-  await learning.recordPractice(caller.id, question.question_id, marked.is_correct, now);
-  const given: StoredAnswer = {
-    attempt_id: mistake.attempt_id,
-    question_id: question.question_id,
-    answer: body.answer,
-    ...marked,
-    answered_at: now.toISOString(),
-  };
-  return { result: toMarkedAnswer(question, keys, given) };
+  const marked = mistake && (await markRound(ctx, 'practice-mistakes', mistake, body.answer));
+  if (!marked) throw new AppError('not_found', 'Not an open mistake.');
+  await learning.recordPractice(caller.id, body.question_id, marked.right, ctx.now());
+  return { result: marked.result };
 }
 
 export const spec: FunctionSpec<typeof input, Output> = {

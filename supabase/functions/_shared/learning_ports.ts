@@ -124,7 +124,25 @@ export interface Mistake {
   practised_at: string | null;
 }
 
+/** One of the five questions of a kid's daily challenge (docs/adr/0172). */
+export interface DailyQuestion {
+  question_id: string;
+  lesson_id: string;
+  attempt_id: string;
+  marks: number;
+  /** The day of the challenge, `2026-12-31`. */
+  day: string;
+  /** Null until it is answered. */
+  is_correct: boolean | null;
+}
+
 export interface LearningStore {
+  /** Today's challenge, drawn at the first call of the day; empty with too few questions. */
+  drawDaily(kidId: string): Promise<DailyQuestion[]>;
+  /** The question while it waits for an answer in the kid's latest challenge that asked it. */
+  openDaily(kidId: string, questionId: string): Promise<DailyQuestion | null>;
+  /** Stores the answer; false when the question was answered meanwhile. */
+  recordDaily(kidId: string, question: DailyQuestion, right: boolean, at: Date): Promise<boolean>;
   /** The kid's open mistakes, in no order. */
   listMistakes(kidId: string): Promise<Mistake[]>;
   /** Questions by id, outside any assessment. */

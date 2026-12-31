@@ -5,7 +5,7 @@ import { Clock, VideoOff } from '@/ui/icons';
 import type { ReactNode } from 'react';
 import { formatClock } from '@/lib/format';
 import type { ViewState } from '@/lib/viewState';
-import { PracticeCardView } from '@/features/practice';
+import { ChallengeRowView, PracticeCardView } from '@/features/practice';
 import { PointsRowView, StreakRowView, rewardSamples, streakSamples } from '@/features/rewards';
 import { strings } from '@/strings';
 import { Slot, samplePictureUri, type GalleryEntry, type SlotSample } from '@/ui';
@@ -152,6 +152,7 @@ const learn = (state: Parameters<typeof LearnView>[0]['state'], openParts: OpenS
     openParts={openParts}
     rewards={
       <>
+        <ChallengeRowView state={{ total: 5, answered: 0, right: 0 }} onOpen={noop} />
         <StreakRowView state={streakSamples.running} onOpen={noop} />
         <PointsRowView rewards={rewardSamples.onTheWay} onOpen={noop} />
       </>

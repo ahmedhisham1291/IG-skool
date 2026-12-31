@@ -1,0 +1,68 @@
+// A round of single questions outside an attempt: Master My Mistakes (docs/adr/0160) and the daily
+// challenge (docs/adr/0172). Each question comes from a quiz attempt of the kid, through which its
+// picture is read.
+import type { AnswerInput, PracticeQuestion } from '@ig-skool/shared';
+import { markOne, toMarkedAnswer, toPublicQuestion, withImageLinks } from './attempts.ts';
+import { withSendableFigures, withSendableSolutions } from './figures.ts';
+import type { Ctx } from './handler.ts';
+import type { AssessmentQuestion, QuestionContent } from './learning_ports.ts';
+
+export interface RoundItem {
+  question_id: string;
+  lesson_id: string;
+  attempt_id: string;
+  marks: number;
+}
+
+function asked(content: QuestionContent, item: RoundItem, position: number): AssessmentQuestion {
+  return { ...content, marks: item.marks, position, slot: null };
+}
+
+/** The questions as a kid gets them: no key and no solution, with their lesson. */
+export async function sendRound(
+  ctx: Ctx,
+  name: string,
+  items: readonly RoundItem[],
+): Promise<PracticeQuestion[]> {
+  const { learning } = ctx;
+  const [contents, titles] = await Promise.all([
+    learning.getQuestions(items.map((i) => i.question_id)),
+    learning.lessonTitles([...new Set(items.map((i) => i.lesson_id))]),
+  ]);
+  const rows = items.flatMap((item) => {
+    const content = contents.get(item.question_id);
+    return content ? [{ item, content }] : [];
+  });
+  const questions = await withSendableFigures(
+    ctx,
+    name,
+    rows.map((r, i) => asked(r.content, r.item, i + 1)),
+  );
+  const linked = await withImageLinks(learning, questions.map(toPublicQuestion), ctx.now());
+  return linked.map((q, i) => {
+    const { lesson_id, attempt_id } = rows[i]!.item;
+    return { ...q, lesson_id, lesson_title: titles.get(lesson_id) ?? '', attempt_id };
+  });
+}
+
+/** Marks one answer; null when the question is gone. Nothing is stored here. */
+export async function markRound(ctx: Ctx, name: string, item: RoundItem, given: AnswerInput) {
+  const { learning } = ctx;
+  const content = (await learning.getQuestions([item.question_id])).get(item.question_id);
+  if (!content) return null;
+  const question = asked(content, item, 1);
+  const keys = await withSendableSolutions(
+    ctx,
+    name,
+    await learning.getKeys([question.question_id]),
+  );
+  const marked = markOne(question, keys, given);
+  const result = toMarkedAnswer(question, keys, {
+    attempt_id: item.attempt_id,
+    question_id: question.question_id,
+    answer: given,
+    ...marked,
+    answered_at: ctx.now().toISOString(),
+  });
+  return { result, right: marked.is_correct };
+}
