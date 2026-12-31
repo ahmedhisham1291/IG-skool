@@ -162,3 +162,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0172](0172-daily-challenge.md) | Five questions a day from quizzes of finished lessons, the ones seen longest ago first; it earns points and a day of the streak, never a grade |
 | [0173](0173-help-before-the-answer.md) | A hint, then the method, then the answer: help on a quiz question is cut from its worked solution on the server and never holds the answer |
 | [0174](0174-school-exam-timetable.md) | A kid sets the date and the book of a school exam; the phone shares the lessons left over the days, three a day at most, and keeps the last days free |
+| [0175](0175-badges-and-certificates.md) | Badges are read from what is finished, nothing is stored; a finished chapter has a certificate that only the parent can share |

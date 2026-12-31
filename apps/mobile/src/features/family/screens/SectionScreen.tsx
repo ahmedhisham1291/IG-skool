@@ -1,11 +1,13 @@
 // The lessons of one section for one child: status and lesson grade, then the unit test (W66c).
 import {
+  chapterNumber,
   isComingSoonLesson,
   type LessonProgressRow,
   type SectionProgressRow,
   type UnitTestProgressRow,
 } from '@ig-skool/shared';
 import {
+  Award,
   BookOpen,
   CircleCheck,
   CircleDashed,
@@ -13,7 +15,9 @@ import {
   ClipboardCheck,
   Hourglass,
 } from '@/ui/icons';
+import { useState } from 'react';
 import { View } from 'react-native';
+import { CertificateSheet, latest } from '@/features/rewards';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import { EmptyState, ErrorState, Row, Screen, SkeletonGroup, SkeletonRow } from '@/ui';
@@ -51,6 +55,8 @@ export interface SectionViewProps {
   onBack: () => void;
   /** The section's end-of-unit test with the child's result, when it has one. */
   unitTest?: UnitTestProgressRow | null;
+  /** Opens the certificate of a finished chapter; left out before that. */
+  onCertificate?: () => void;
 }
 
 /** A lesson with nothing in it yet: quiet, no status and no grade (docs/adr/0117). */
@@ -95,9 +101,20 @@ export function SectionView({
   onRetry,
   onBack,
   unitTest,
+  onCertificate,
 }: SectionViewProps) {
   return (
     <Screen testID="kid-section" title={title} subtitle={subtitle} onBack={onBack}>
+      {onCertificate ? (
+        <Row
+          icon={Award}
+          title={strings.rewards.certificate.title}
+          subtitle={strings.rewards.certificate.row}
+          onPress={onCertificate}
+          last
+          testID="certificate-row"
+        />
+      ) : null}
       {state.status === 'loading' ? (
         <SkeletonGroup>
           <SkeletonRow />
@@ -168,17 +185,45 @@ export function SectionScreen({ kidId, sectionId }: { kidId: string; sectionId: 
     lessons.data && placements.data
       ? lessonsOf(lessons.data, sectionId, placements.data)
       : undefined;
+  const [open, setOpen] = useState(false);
+  // Only a chapter whose every lesson is finished has one, dated by the last of them.
+  const finishedAt =
+    section && section.lessons_total > 0 && section.lessons_completed >= section.lessons_total
+      ? latest((rows ?? []).map((row) => row.completed_at))
+      : null;
   return (
-    <SectionView
-      title={section ? chapterPlace(section) : ''}
-      subtitle={kid.kid ? kidName(kid.kid) : ''}
-      state={toViewState({ ...lessons, error: lessons.error ?? placements.error, data: rows })}
-      onRetry={() => {
-        void lessons.refetch();
-        void placements.refetch();
-      }}
-      onBack={back}
-      unitTest={unitTests.data?.find((row) => row.section_id === sectionId) ?? null}
-    />
+    <>
+      <SectionView
+        onCertificate={finishedAt ? () => setOpen(true) : undefined}
+        title={section ? chapterPlace(section) : ''}
+        subtitle={kid.kid ? kidName(kid.kid) : ''}
+        state={toViewState({ ...lessons, error: lessons.error ?? placements.error, data: rows })}
+        onRetry={() => {
+          void lessons.refetch();
+          void placements.refetch();
+        }}
+        onBack={back}
+        unitTest={unitTests.data?.find((row) => row.section_id === sectionId) ?? null}
+      />
+      <CertificateSheet
+        data={
+          open && finishedAt && section
+            ? {
+                name: kid.kid ? kidName(kid.kid) : '',
+                chapter: section.book
+                  ? strings.learn.chapter(
+                      chapterNumber(section.section_position),
+                      section.section_title,
+                    )
+                  : section.section_title,
+                book: section.book ?? null,
+                finishedAt,
+                examPct: section.avg_best_exam_pct,
+              }
+            : null
+        }
+        onClose={() => setOpen(false)}
+      />
+    </>
   );
 }

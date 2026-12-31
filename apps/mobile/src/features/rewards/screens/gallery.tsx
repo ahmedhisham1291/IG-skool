@@ -1,10 +1,11 @@
 // The rewards in the development gallery, with mock data only.
 import { Screen, StatStrip, type GalleryEntry } from '@/ui';
+import { CertificateView } from '../components/CertificateSheet';
 import { GiftRowView } from '../components/GiftRow';
 import { GiftSheet } from '../components/GiftSheet';
 import { PointsCellView } from '../components/Points';
 import { StreakCellView } from '../components/Streak';
-import { rewardSamples, streakSamples } from '../model/samples';
+import { certificateSample, rewardSamples, streakSamples } from '../model/samples';
 import { PointsView } from './PointsScreen';
 import { StreakView } from './StreakScreen';
 
@@ -135,6 +136,20 @@ export const rewardsGallery: GalleryEntry[] = [
           working={null}
           error={null}
           onClose={noop}
+        />
+      </Screen>
+    ),
+  },
+  {
+    id: 'certificate',
+    group,
+    title: 'Certificate, the parent shares it',
+    render: () => (
+      <Screen title="Omar">
+        <CertificateView
+          data={certificateSample}
+          onClose={noop}
+          share={{ onShare: noop, sharing: false, error: null }}
         />
       </Screen>
     ),

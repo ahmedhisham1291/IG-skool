@@ -3,6 +3,7 @@
 export { default as AlertTriangle } from 'lucide-react-native/icons/triangle-exclamation-point';
 export { default as ArrowLeft } from 'lucide-react-native/icons/arrow-left';
 export { default as ArrowRight } from 'lucide-react-native/icons/arrow-right';
+export { default as Award } from 'lucide-react-native/icons/award';
 export { default as BellRing } from 'lucide-react-native/icons/bell-ring';
 export { default as BookOpen } from 'lucide-react-native/icons/book-open';
 export { default as BookOpenCheck } from 'lucide-react-native/icons/book-open-check';
@@ -79,3 +80,4 @@ export { default as Users } from 'lucide-react-native/icons/users';
 export { default as VideoOff } from 'lucide-react-native/icons/video-off';
 export { default as WifiOff } from 'lucide-react-native/icons/wifi-off';
 export { default as X } from 'lucide-react-native/icons/x';
+export { default as Star } from 'lucide-react-native/icons/star';

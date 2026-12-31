@@ -36,6 +36,12 @@ export function formatDay(iso: string): string {
   return `${d.getDate()} ${strings.dates.months[d.getMonth()]}`;
 }
 
+/** "6 December 2026" in the device time zone. */
+export function formatFullDay(iso: string): string {
+  const d = new Date(iso);
+  return `${d.getDate()} ${strings.kit.calendar.month(strings.kit.calendar.months[d.getMonth()]!, d.getFullYear())}`;
+}
+
 /** "6 Dec, 18:00" in the device time zone. */
 export function formatDayTime(iso: string): string {
   const d = new Date(iso);
