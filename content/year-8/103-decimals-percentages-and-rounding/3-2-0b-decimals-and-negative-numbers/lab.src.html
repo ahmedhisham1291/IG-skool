@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Decimals and negative numbers lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Decimals and negative numbers<small>Learner 9, Chapter 3</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra powers -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Sign, digits, point',
+          intro:
+            'Do three small things one after the other: find the sign, work out the digits, put the decimal point.',
+          words: [
+            ['Same signs', 'the answer is positive'],
+            ['Different signs', 'the answer is negative'],
+            ['− × − × −', 'three minus signs: negative'],
+            ['÷ 0.4', '× 10 on both sides: ÷ 4'],
+          ],
+          sign: [
+            {
+              q: 'Only the sign. Do not work it out.',
+              groups: ['Negative', 'Positive'],
+              items: [
+                ['−6 × 0.3', 0, 'The signs are different.'],
+                ['−0.4 × (−15)', 1, 'The signs are the same.'],
+                ['12 ÷ (−0.4)', 0, 'The signs are different.'],
+                ['−24 ÷ (−0.12)', 1, 'The signs are the same.'],
+              ],
+              ok: '× and ÷ have the same rule.',
+            },
+            {
+              q: 'Now more than two numbers. Count the minus signs.',
+              groups: ['Negative', 'Positive'],
+              items: [
+                ['−3 × (−2) × (−0.5)', 0, 'Three minus signs: two make a plus, one is left.'],
+                ['−0.1 × 4 × (−7)', 1, 'Two minus signs make a plus.'],
+                ['(−0.2)^{2}', 1, '−0.2 × (−0.2): two minus signs.'],
+                ['(−0.2)^{3}', 0, 'Three minus signs.'],
+              ],
+              ok: 'An even number of minus signs: positive. An odd number: negative.',
+            },
+          ],
+          steps: [
+            {
+              q: 'Work out −16 ÷ 0.4.',
+              lines: ['−16 ÷ 0.4', '−160 ÷ 4', '−40'],
+              moves: [
+                [
+                  ['−16 ÷ 4', 'Both numbers × 10, not only 0.4.'],
+                  ['−160 ÷ 4', ''],
+                ],
+                [
+                  ['−40', ''],
+                  ['40', 'The signs are different.'],
+                ],
+              ],
+              ok: 'Dividing by 0.4 gives more than 16, with a minus.',
+            },
+            {
+              q: 'Work out −0.3 × (−0.07).',
+              lines: ['−0.3 × (−0.07)', '0.3 × 0.07', '0.021'],
+              moves: [
+                [
+                  ['0.3 × 0.07', ''],
+                  ['−(0.3 × 0.07)', 'Negative × negative is positive.'],
+                ],
+                [
+                  ['0.21', 'One and two decimal places are three.'],
+                  ['0.021', ''],
+                ],
+              ],
+              ok: '3 × 7 = 21, with three decimal places.',
+            },
+            {
+              q: 'Work out 9.6 ÷ (−0.12).',
+              lines: ['9.6 ÷ (−0.12)', '960 ÷ (−12)', '−80'],
+              moves: [
+                [
+                  ['96 ÷ (−12)', 'Both numbers × 100.'],
+                  ['960 ÷ (−12)', ''],
+                ],
+                [
+                  ['−8', '960 ÷ 12 = 80.'],
+                  ['−80', ''],
+                ],
+              ],
+              ok: 'Two decimal places in 0.12: × 100.',
+            },
+          ],
+          work: [
+            {
+              q: 'Work out −45 ÷ 0.15.',
+              parts: ['−45 × 100 = ', -4500, '\n0.15 × 100 = ', 15, '\nAnswer: ', -300],
+              neg: true,
+              why: [
+                [[-4500, 15, 300], 'The signs are different.'],
+                [[-450, 15, -30], 'Both numbers × 100.'],
+                [[-4500, 15, -30], '4500 ÷ 15 = 300.'],
+              ],
+              hint: '−4500 ÷ 15.',
+              ok: 'Check: −300 × 0.15 = −45.',
+            },
+            {
+              q: 'Work out 8 × (−0.7).',
+              cols: 2,
+              options: ['−56', '5.6', '−5.6', '−0.56'],
+              a: 2,
+              why: [
+                '8 × 7 = 56, but 0.7 is ten times smaller.',
+                'The signs are different.',
+                '',
+                '0.7 has one decimal place.',
+              ],
+              hint: 'Sign: −. Digits: 56. Point: one place.',
+              ok: 'Sign, digits, point: −5.6.',
+            },
+            {
+              q: 'Work out [[0.3 × (−40)/−0.2]].',
+              parts: ['Top: ', -12, '\nAnswer: ', 60],
+              neg: true,
+              why: [
+                [[12, -60], 'The top is negative.'],
+                [[-12, -60], 'Negative ÷ negative is positive.'],
+                [[-12, 6], '−12 ÷ (−0.2) is −120 ÷ (−2).'],
+                [[-120, 600], '3 × 40 = 120, so 0.3 × 40 = 12.'],
+              ],
+              hint: '−120 ÷ (−2).',
+              ok: 'Three signs one after the other: −, then +.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Work out −22 × 0.03.',
+              cols: 2,
+              options: ['−6.6', '0.66', '−0.66', '−0.066'],
+              a: 2,
+              why: [
+                '0.03 has two decimal places.',
+                'The signs are different.',
+                '',
+                '22 × 3 = 66, with two decimal places.',
+              ],
+              hint: '22 × 3 = 66.',
+              ok: 'Different signs, two decimal places.',
+            },
+            {
+              q: 'Work out −0.4 × (−15).',
+              parts: [6, ''],
+              neg: true,
+              why: [
+                [[-6], 'The signs are the same.'],
+                [[60], '4 × 15 = 60, and 0.4 is ten times smaller.'],
+                [[-60], 'The signs are the same, and 0.4 is ten times smaller than 4.'],
+              ],
+              hint: '4 × 15 = 60.',
+              ok: '60 ÷ 10 = 6, positive.',
+            },
+            {
+              q: 'Work out −25 ÷ 0.5.',
+              parts: [-50, ''],
+              neg: true,
+              why: [
+                [[50], 'The signs are different.'],
+                [[-5], '−250 ÷ 5.'],
+                [[-12], 'That is about × 0.5. Here you divide.'],
+              ],
+              hint: '−250 ÷ 5.',
+              ok: 'Dividing by a half is × 2.',
+            },
+            {
+              q: 'Work out 28 ÷ (−0.07).',
+              parts: [-400, ''],
+              neg: true,
+              why: [
+                [[400], 'The signs are different.'],
+                [[-40], 'Both numbers × 100.'],
+                [[-4], '28 ÷ 7 = 4, but you divide by 0.07.'],
+              ],
+              hint: '2800 ÷ (−7).',
+              ok: '−400 × (−0.07) = 28.',
+            },
+            {
+              q: 'Work out −24 ÷ (−0.12).',
+              parts: [200, ''],
+              neg: true,
+              why: [
+                [[-200], 'The signs are the same.'],
+                [[20], '−2400 ÷ (−12).'],
+                [[2], '24 ÷ 12 = 2, but you divide by 0.12.'],
+              ],
+              hint: '−2400 ÷ (−12).',
+              ok: 'The same signs: positive.',
+            },
+            {
+              q: 'Work out −6 × (−8) × (−0.5).',
+              parts: [-24, ''],
+              neg: true,
+              why: [
+                [[24], 'Three minus signs: negative.'],
+                [[-240], 'Half of 48.'],
+                [[-96], '× 0.5 is a half, not × 2.'],
+              ],
+              hint: '48 × (−0.5).',
+              ok: '−6 × (−8) = 48, and half of it is 24.',
+            },
+            {
+              q: 'Work out [[−320 × 0.6/−0.8]].',
+              parts: [240, ''],
+              neg: true,
+              why: [
+                [[-240], 'The top is negative, and below is negative too.'],
+                [[24], '−192 ÷ (−0.8) = −1920 ÷ (−8).'],
+                [[-24], 'Negative ÷ negative, and 1920 ÷ 8.'],
+              ],
+              hint: 'Top: −192.',
+              ok: '−1920 ÷ (−8) = 240.',
+            },
+            {
+              q: 'Tap everything that is −2.4.',
+              cols: 2,
+              options: [
+                '−0.6 × 4',
+                '0.3 × (−8)',
+                '−12 × (−0.2)',
+                '−4.8 ÷ 2',
+                '−0.24 ÷ 0.1',
+                '24 ÷ (−0.1)',
+              ],
+              a: ['−0.6 × 4', '0.3 × (−8)', '−4.8 ÷ 2', '−0.24 ÷ 0.1'],
+              why: { '−12 × (−0.2)': 'The same signs: +2.4.', '24 ÷ (−0.1)': 'That is −240.' },
+              hint: 'First throw out the positive ones.',
+              ok: 'Two products and two divisions.',
+            },
+            {
+              q: 'Find the missing number: −0.8 × ? = 4.',
+              parts: ['The number is ', -5],
+              neg: true,
+              why: [
+                [[5], '−0.8 × 5 is negative.'],
+                [[-50], '−0.8 × (−50) = 40.'],
+                [[-3], '4 ÷ 0.8, not 4 × 0.8.'],
+              ],
+              hint: '4 ÷ (−0.8).',
+              ok: '−0.8 × (−5) = 4.',
+            },
+            {
+              q: 'Work out (−0.3)^{2}.',
+              cols: 2,
+              options: ['−0.09', '0.9', '−0.6', '0.09'],
+              a: 3,
+              why: [
+                'Two minus signs make a plus.',
+                '0.3 × 0.3 has two decimal places.',
+                'It is −0.3 × (−0.3), not × 2.',
+                '',
+              ],
+              hint: '−0.3 × (−0.3).',
+              ok: 'A square is never negative.',
+            },
+            {
+              q: 'Work out −0.5 × 0.06.',
+              cols: 2,
+              options: ['0.03', '−0.3', '−0.03', '−0.003'],
+              a: 2,
+              why: [
+                'The signs are different.',
+                '5 × 6 = 30: three decimal places give 0.030.',
+                '',
+                '0.030 is 0.03.',
+              ],
+              hint: '5 × 6 = 30, three decimal places.',
+              ok: '−0.030 = −0.03.',
+            },
+            {
+              q: 'Which one is greater?',
+              cols: 2,
+              options: ['−8 × 0.1', '−8 × 0.9', 'They are equal'],
+              a: 0,
+              why: ['', 'That is −7.2, further to the left.', 'Work out both.'],
+              hint: 'Put −0.8 and −7.2 on a number line.',
+              ok: '−0.8 is greater than −7.2.',
+            },
+          ],
+          end: 'You can work with negative decimals.',
+          how: [
+            'For every question',
+            'Sign: count the minus signs.',
+            'Digits: work with whole numbers.',
+            'Point: count the places, or estimate.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Powers.pictures,
+            steps: [
+              Powers.placeStep(
+                {
+                  id: 'sign',
+                  tab: 'Sign',
+                  how: [
+                    'What to look for',
+                    'Same signs: positive.',
+                    'Different signs: negative.',
+                    'More numbers: count the minus signs.',
+                  ],
+                },
+                DATA.sign,
+              ),
+              Algebra.moveStep(
+                {
+                  id: 'steps',
+                  tab: 'Digits',
+                  how: [
+                    'What to look for',
+                    'Dividing: make the second number whole.',
+                    'Both numbers × 10 or × 100.',
+                    'Keep the sign.',
+                  ],
+                },
+                DATA.steps,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: ['Three steps', 'The sign.', 'The digits.', 'The decimal point.'],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -13,7 +13,7 @@ Which pages of the owner's two workbooks a lab is made from. The method is in
 - **The last two columns are a start, not the sheet.** Where a chapter is done, the lab itself is the record. For the
   others they are ideas from the topic; the workbook decides, and every kind of question in it must be covered.
 - **The learner's book of the year has the same section numbers.** Its text can be read page by page; the exercise
-  stands under "Exercise 13.2". Learner 8 chapters 2, 3, 11, 13 and 15 and Learner 9 chapters 1, 2, 4, 13 and 15 were compared
+  stands under "Exercise 13.2". Learner 8 chapters 2, 3, 11, 13 and 15 and Learner 9 chapters 1 to 4, 13 and 15 were compared
   with both books of their year. The other finished chapters were made from the workbook alone.
 - What is done today: `node tooling/labs/make/progress.mjs`.
 
@@ -96,10 +96,10 @@ Which pages of the owner's two workbooks a lab is made from. The method is in
 | 2.4 | 27 to 30 | `2-4-0a-expanding-two-brackets` | done: play it | done: `list-questions.mjs` |
 | 2.5 | 30 to 34 | `2-5-0a-algebraic-fractions` | done: play it | done: `list-questions.mjs` |
 | 2.6 | 34 to 38 | `2-6-0a-deriving-formulae`<br>`2-6-0b-rearranging-formulae` | done: play it | done: `list-questions.mjs` |
-| 3.1 | 38 to 42 | `3-1-0a-powers-of-10` | digits that move | negative powers, multiply to get smaller |
-| 3.2 | 42 to 46 | `3-2-0a-estimating-with-decimals`<br>`3-2-0b-decimals-and-negative-numbers` | whole numbers, then the point | estimate, dividing by less than 1 |
-| 3.3 | 46 to 51 | `3-3-0a-compound-percentages` | a multiplier again and again | up then down is not the start, more than two years |
-| 3.4 | 51 to 56 | `3-4-0a-upper-and-lower-bounds` | the part of the line that rounds to the number | upper bound is not in it, bounds of a sum and of an area |
+| 3.1 | 38 to 42 | `3-1-0a-powers-of-10` | done: play it | done: `list-questions.mjs` |
+| 3.2 | 42 to 46 | `3-2-0a-estimating-with-decimals`<br>`3-2-0b-decimals-and-negative-numbers` | done: play it | done: `list-questions.mjs` |
+| 3.3 | 46 to 51 | `3-3-0a-compound-percentages` | done: play it | done: `list-questions.mjs` |
+| 3.4 | 51 to 56 | `3-4-0a-upper-and-lower-bounds` | done: play it | done: `list-questions.mjs` |
 | 4.1 | 56 to 60 | `4-1-0a-the-unknown-on-both-sides`<br>`4-1-0b-equations-with-fractions` | done: play it | done: `list-questions.mjs` |
 | 4.2 | 60 to 64 | `4-2-0a-simultaneous-equations` | done: play it | done: `list-questions.mjs` |
 | 4.3 | 64 to 67 | `4-3-0a-solving-inequalities`<br>`4-3-0b-multiplying-by-a-negative`<br>`4-3-0c-solving-two-sided-inequalities` | done: play it | done: `list-questions.mjs` |

@@ -46,6 +46,7 @@ const EXTRAS = [
   'places',
   'powers',
   'products',
+  'changes',
 ];
 const PLAIN = '<!-- lab-kit: plain -->';
 const WITH = /<!-- lab-kit: with ([a-z]+(?: [a-z]+)*) -->/;

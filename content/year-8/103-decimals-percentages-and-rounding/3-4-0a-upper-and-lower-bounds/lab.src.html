@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Upper and lower bounds lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Upper and lower bounds<small>Learner 9, Chapter 3</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with changes -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'What was it before?',
+          intro:
+            'A rounded number hides the real one. The bounds say how small and how great the real number can be.',
+          words: [
+            ['Lower bound', 'the smallest it can be'],
+            ['Upper bound', 'where it stops'],
+            ['Whole numbers', 'they stop at the last one that fits'],
+            ['Any number', 'it is less than the upper bound: <'],
+          ],
+          bound: [
+            {
+              q: 'A whole number is rounded to the nearest 10. The answer is 80. Find its bounds.',
+              n: 80,
+              to: 10,
+              by: 1,
+              whole: true,
+              letter: 'x',
+              ok: '75, 76, … 84: ten whole numbers.',
+            },
+            {
+              q: 'Any number is rounded to the nearest whole number. The answer is 12. Find its bounds.',
+              n: 12,
+              to: 1,
+              by: 0.1,
+              letter: 'x',
+              ok: '12.49 fits too, but 12.5 rounds to 13. So we write < 12.5.',
+            },
+            {
+              q: 'Any number is rounded to the nearest 100. The answer is 300. Find its bounds.',
+              n: 300,
+              to: 100,
+              by: 10,
+              letter: 'x',
+              ok: 'Half of 100 below and half of 100 above.',
+            },
+          ],
+          work: [
+            {
+              q: 'A whole number is rounded to the nearest 10. The answer is 270.',
+              parts: ['Smallest: ', 265, '\nGreatest: ', 274, '\nHow many numbers: ', 10],
+              why: [
+                [[265, 275, 11], '275 rounds to 280.'],
+                [[266, 274, 9], '265 rounds up to 270.'],
+                [[265, 274, 9], 'Count 265 too.'],
+                [[260, 280, 21], 'These round to 260 and 280.'],
+              ],
+              hint: '5 below. Then the last one before 275.',
+              ok: 'Always ten of them.',
+            },
+            {
+              q: 'Any number *x* is rounded to the nearest whole number. The answer is 8.',
+              parts: ['', 7.5, ' ≤ *x* < ', 8.5],
+              why: [
+                [[7.5, 8.4], '8.45 rounds to 8 too.'],
+                [[7, 9], 'Half below and half above.'],
+                [[7.5, 8.49], '8.495 rounds to 8 too.'],
+                [[7.6, 8.5], '7.5 rounds up to 8.'],
+              ],
+              hint: 'Half of 1 is 0.5.',
+              ok: 'The sign < says: up to 8.5, but not 8.5.',
+            },
+            {
+              q: 'Any number *x* is rounded to the nearest 100. The answer is 1900.',
+              parts: ['', 1850, ' ≤ *x* < ', 1950],
+              why: [
+                [[1800, 2000], 'Half of 100 is 50.'],
+                [[1895, 1905], 'That is for the nearest 10.'],
+                [[1850, 1949], '1949.9 rounds to 1900 too.'],
+              ],
+              hint: '50 below and 50 above.',
+              ok: 'Half of what you round to.',
+            },
+          ],
+          practice: [
+            {
+              q: 'A number with one decimal place is rounded to the nearest whole number. The answer is 55.',
+              parts: ['Smallest: ', 54.5, '\nGreatest: ', 55.4],
+              why: [
+                [[54.5, 55.5], '55.5 rounds to 56.'],
+                [[54.6, 55.4], '54.5 rounds up to 55.'],
+                [[50, 59], 'That is not the nearest whole number.'],
+              ],
+              hint: '54.5, 54.6, …',
+              ok: 'Ten numbers again: 54.5 to 55.4.',
+            },
+            {
+              q: 'Any number *x* is rounded to the nearest 10. The answer is 4750.',
+              parts: ['', 4745, ' ≤ *x* < ', 4755],
+              why: [
+                [[4700, 4800], 'Half of 10 is 5.'],
+                [[4740, 4760], 'Half of 10 is 5.'],
+                [[4745, 4754], '4754.9 rounds to 4750 too.'],
+              ],
+              hint: '5 below and 5 above.',
+              ok: '4750 − 5 and 4750 + 5.',
+            },
+            {
+              q: 'Any number *x* is rounded to the nearest 100. The answer is 8000.',
+              parts: ['', 7950, ' ≤ *x* < ', 8050],
+              why: [
+                [[7500, 8500], 'That is for the nearest 1000.'],
+                [[7995, 8005], 'That is for the nearest 10.'],
+                [[7900, 8100], 'Half of 100 is 50.'],
+              ],
+              hint: '50 below and 50 above.',
+              ok: 'What counts is the 100, not the zeros of 8000.',
+            },
+            {
+              q: 'Any number is rounded to the nearest whole number. The answer is 24. Which one is right?',
+              cols: 2,
+              options: [
+                '23.5 < *x* ≤ 24.5',
+                '23.5 ≤ *x* < 24.5',
+                '23.5 ≤ *x* ≤ 24.4',
+                '23 ≤ *x* < 25',
+              ],
+              a: 1,
+              why: [
+                '23.5 rounds to 24, but 24.5 rounds to 25.',
+                '',
+                '24.45 rounds to 24 too.',
+                '23.1 rounds to 23.',
+              ],
+              hint: 'Try 23.5 and 24.5.',
+              ok: 'The lower bound is in, the upper bound is out.',
+            },
+            {
+              q: 'A rounded number has the range 155 ≤ *x* < 165. What was the answer, and what was it rounded to?',
+              parts: ['Answer: ', 160, '\nTo the nearest ', 10],
+              why: [
+                [[160, 5], 'From 155 to 165 it is 10.'],
+                [[155, 10], 'The answer is in the middle.'],
+                [[160, 1], 'From 155 to 165 it is 10.'],
+              ],
+              hint: 'The middle, and how long the range is.',
+              ok: '165 − 155 = 10.',
+            },
+            {
+              q: 'And the range 1550 ≤ *x* < 1650?',
+              parts: ['Answer: ', 1600, '\nTo the nearest ', 100],
+              why: [
+                [[1600, 50], 'From 1550 to 1650 it is 100.'],
+                [[1550, 100], 'The answer is in the middle.'],
+                [[1600, 10], 'From 1550 to 1650 it is 100.'],
+              ],
+              hint: 'The middle, and how long the range is.',
+              ok: '1650 − 1550 = 100.',
+            },
+            {
+              q: 'Tap all numbers that round to 60, to the nearest 10.',
+              cols: 2,
+              options: ['54.9', '55', '62.3', '64.99', '65'],
+              a: ['55', '62.3', '64.99'],
+              why: { 54.9: 'It is nearer to 50.', 65: 'It rounds up to 70.' },
+              hint: '55 ≤ *x* < 65.',
+              ok: '64.99 is still below 65.',
+            },
+            {
+              q: 'One bag of rice is 500 g, to the nearest 10 g. You buy two bags. What are the bounds for both together?',
+              parts: ['Lower: ', 990, ' g\nUpper: ', 1010, ' g'],
+              why: [
+                [[995, 1005], 'Each bag can be 5 g less: that is 10 g.'],
+                [[495, 505], 'That is one bag.'],
+                [[980, 1020], 'One bag is 5 g less, not 10 g.'],
+              ],
+              hint: 'One bag: 495 g to 505 g.',
+              ok: '2 × 495 and 2 × 505.',
+            },
+            {
+              q: 'A square has sides of 150 cm, to the nearest 10 cm. What are the bounds for its perimeter?',
+              parts: ['Lower: ', 580, ' cm\nUpper: ', 620, ' cm'],
+              why: [
+                [[595, 605], 'Each of the four sides can be 5 cm less.'],
+                [[145, 155], 'That is one side.'],
+                [[560, 640], 'One side is 5 cm less, not 10 cm.'],
+              ],
+              hint: '4 × 145 and 4 × 155.',
+              ok: 'A small error on each side adds up.',
+            },
+            {
+              q: 'A field is 7200 m^{2}, to the nearest 100 m^{2}.',
+              parts: ['Lower: ', 7150, ' m^{2}\nUpper: ', 7250, ' m^{2}'],
+              why: [
+                [[7100, 7300], 'Half of 100 is 50.'],
+                [[7195, 7205], 'That is for the nearest 10.'],
+                [[6700, 7700], 'That is for the nearest 1000.'],
+              ],
+              hint: '50 below and 50 above.',
+              ok: '7150 ≤ *A* < 7250.',
+            },
+            {
+              q: 'A pencil is 3.4 cm long, to the nearest 0.1 cm.',
+              parts: ['Lower: ', 3.35, ' cm\nUpper: ', 3.45, ' cm'],
+              why: [
+                [[3.3, 3.5], 'Half of 0.1 is 0.05.'],
+                [[2.9, 3.9], 'That is for the nearest whole number.'],
+                [[3.35, 3.44], '3.449 rounds to 3.4 too.'],
+              ],
+              hint: 'Half of 0.1.',
+              ok: 'Half of 0.1 is 0.05.',
+            },
+            {
+              q: 'For the answer 8 we write *x* < 8.5 and not *x* ≤ 8.5. Why?',
+              options: [
+                '8.5 rounds to 9',
+                '8.4 is the greatest number',
+                '8.5 is not a whole number',
+              ],
+              a: 0,
+              why: [
+                '',
+                '8.49 and 8.499 are greater, and they fit.',
+                'That is true, but it is not the reason.',
+              ],
+              hint: 'Round 8.5.',
+              ok: 'There is no greatest number that fits. So we say where it stops.',
+            },
+          ],
+          end: 'You can find the bounds of a rounded number.',
+          how: [
+            'For every question',
+            'What was it rounded to? Take half of that.',
+            'Below: lower bound. Above: upper bound.',
+            'The upper bound itself does not fit.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Changes.pictures,
+            steps: [
+              Changes.boundStep(
+                {
+                  id: 'bound',
+                  tab: 'Bounds',
+                  how: [
+                    'What to look for',
+                    'Move the mark and read what it rounds to.',
+                    'Down: the last one that fits.',
+                    'Up: where it changes.',
+                  ],
+                },
+                DATA.bound,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three steps',
+                  'Rounded to 10? Half of it is 5.',
+                  'Subtract and add.',
+                  'Any number: use < at the top.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

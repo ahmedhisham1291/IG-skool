@@ -156,6 +156,87 @@ var Places = (function () {
   }
 
   /**
+   * The same with any power of 10: tasks [{ q, n: '3.2', op: '×' | '÷', k: the index, hi, lo, ok }]. First what is the
+   * power the same as, then move the digits.
+   */
+  function powerStep(base, d) {
+    function way(t) {
+      return t.op === '×' ? t.k : -t.k;
+    }
+    return Object.assign(
+      {
+        start: start(d, function () {
+          return { same: false, k: 0 };
+        }),
+        draw: function (ui, s) {
+          var t = d[s.at];
+          var v = s.v[s.at];
+          var ok = function (i) {
+            return s.v[i].same && s.v[i].k === way(d[i]);
+          };
+          head(ui, s, d, ok, 'Number');
+          var to = way(t);
+          var many = num(Math.pow(10, Math.abs(to)));
+          var easy = (to < 0 ? '÷ ' : '× ') + many;
+          var power = '10^{' + num(t.k) + '}';
+          ui.eq(
+            num(Number(t.n)) +
+              ' ' +
+              t.op +
+              ' ' +
+              power +
+              (v.same ? '\n= ' + num(Number(t.n)) + ' ' + easy : '') +
+              (ok(s.at) ? ' = ' + num(moved(t.n, to)) : ''),
+          );
+          ui.scene(86, table(t.n, v.k, t.hi, t.lo), 'Place table with ' + moved(t.n, v.k));
+          if (ok(s.at)) return Lab.finish(ui, s, d.length, ok, t.ok, 'number');
+          if (!v.same) {
+            ui.line(t.op + ' ' + power + ' is the same as …');
+            var less = num(Math.pow(10, Math.abs(to) - 1));
+            var other = to < 0 ? '× ' : '÷ ';
+            var turned =
+              t.k < 0
+                ? power +
+                  ' is 1 over ' +
+                  many +
+                  '. ' +
+                  (t.op === '×' ? 'That makes it smaller.' : 'Many of them fit into 1.')
+                : power + ' is ' + many + ', and the sign here is ' + t.op + '.';
+            choose(
+              ui,
+              s,
+              [
+                [other + many, turned],
+                [easy, ''],
+                [(to < 0 ? '÷ ' : '× ') + less, 'Count the zeros: the index is ' + num(t.k) + '.'],
+              ],
+              3,
+              function () {
+                v.same = true;
+              },
+            );
+            return undefined;
+          }
+          var go = function (k) {
+            return function () {
+              v.k += k;
+            };
+          };
+          ui.mover(
+            [
+              ['←', 'Digits to the left', go(1), v.k >= Math.max(to, 0)],
+              ['→', 'Digits to the right', go(-1), v.k <= Math.min(to, 0)],
+            ],
+            'Move the digits',
+          );
+          return undefined;
+        },
+      },
+      base,
+    );
+  }
+
+  /**
    * Round to s significant figures: tap the first one, then the digit that decides, then the result. Tasks [{ q, n:
    * '0.05072', s, opts: [[number, reason]], ok }].
    */
@@ -251,6 +332,7 @@ var Places = (function () {
       typeof Decimals === 'undefined' ? {} : Decimals.pictures,
     ),
     moveStep: moveStep,
+    powerStep: powerStep,
     roundStep: roundStep,
   };
 })();
