@@ -292,6 +292,18 @@ Deno.test('send-notification: the parent hears of a kid and a code an admin made
   assert.ok(rows.every((r) => JSON.stringify(r.data) === JSON.stringify({ kid_id: IDS.kid1 })));
 });
 
+Deno.test('send-notification: a reached gift is news for the parent only', async () => {
+  const env = notifySetup();
+  const gift = '10000000-0000-4000-8000-00000000617f';
+  env.notify.gifts.set(gift, IDS.kid1);
+  env.notify.addEvent('gift_reached', gift);
+  assert.equal((await run(env)).notifications, 1);
+  assert.equal(inbox(env, IDS.kid1).length, 0);
+  const [row] = inbox(env, IDS.parent1);
+  assert.equal(row?.body, 'Laila has earned the points for the gift you promised.');
+  assert.deepEqual(row?.data, { kid_id: IDS.kid1 });
+});
+
 Deno.test(
   'send-notification: with the notifications switch off, nothing is sent and the queue is closed',
   async () => {

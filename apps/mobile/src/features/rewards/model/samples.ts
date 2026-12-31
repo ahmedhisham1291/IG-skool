@@ -1,3 +1,4 @@
+import type { KidRewards } from '@ig-skool/shared';
 import type { StreakState } from './streak';
 
 /** For the gallery and the tests. */
@@ -16,4 +17,25 @@ export const streakSamples: Record<'running' | 'none', StreakState> = {
     restLeft: 2,
     week: ['none', 'none', 'none', 'today', 'ahead', 'ahead', 'ahead'],
   },
+};
+
+export const rewardSamples: Record<'onTheWay' | 'reached' | 'noGift', KidRewards> = {
+  onTheWay: {
+    points: 340,
+    gift: { title: '100 EGP', points: 500, reached_at: null },
+    given: [
+      {
+        id: '70000000-0000-4000-8000-000000000001',
+        title: 'A trip to the cinema',
+        points: 300,
+        given_at: '2026-12-10T16:00:00Z',
+      },
+    ],
+  },
+  reached: {
+    points: 510,
+    gift: { title: '100 EGP', points: 500, reached_at: '2026-12-30T16:00:00Z' },
+    given: [],
+  },
+  noGift: { points: 80, gift: null, given: [] },
 };

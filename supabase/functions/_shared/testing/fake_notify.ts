@@ -92,9 +92,11 @@ export class FakeNotify implements NotifyStore {
   ]);
   /** Attempts at an exam whose lesson or chapter is hidden (adr 0137): told to nobody. */
   hiddenExams = new Set<string>();
-  /** Used kid sign-in codes and their kid. */
   /** The kid of a `kid_code_made` event, by its audit row. */
   adminCodes = new Map<string, string>();
+  /** The kid of an open gift. */
+  gifts = new Map<string, string>();
+  /** Used kid sign-in codes and their kid. */
   signIns = new Map<string, string>([[N.signInKid1, IDS.kid1]]);
   events: (NotificationEvent & {
     processed: boolean;
@@ -163,7 +165,8 @@ export class FakeNotify implements NotifyStore {
     if (
       event.kind === 'kid_signed_in' ||
       event.kind === 'kid_added' ||
-      event.kind === 'kid_code_made'
+      event.kind === 'kid_code_made' ||
+      event.kind === 'gift_reached'
     ) {
       const kidId = this.kidOf(event);
       return Promise.resolve(kidId ? { kind: event.kind, kid_id: kidId } : null);
@@ -186,6 +189,7 @@ export class FakeNotify implements NotifyStore {
 
   private kidOf(event: NotificationEvent): string | undefined {
     if (event.kind === 'kid_added') return event.entity_id;
+    if (event.kind === 'gift_reached') return this.gifts.get(event.entity_id);
     return (event.kind === 'kid_code_made' ? this.adminCodes : this.signIns).get(event.entity_id);
   }
 
@@ -215,7 +219,8 @@ export class FakeNotify implements NotifyStore {
     if (
       event.kind === 'kid_signed_in' ||
       event.kind === 'kid_added' ||
-      event.kind === 'kid_code_made'
+      event.kind === 'kid_code_made' ||
+      event.kind === 'gift_reached'
     ) {
       const kid = active.find((k) => k.id === this.kidOf(event));
       if (kid && this.parents.get(kid.parent_id)?.active)

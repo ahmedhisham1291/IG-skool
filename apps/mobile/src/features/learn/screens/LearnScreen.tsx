@@ -10,7 +10,7 @@ import { View } from 'react-native';
 import { assessmentRoutes } from '@/features/assessments';
 import { useCurrentName, useCurrentUserId } from '@/features/auth';
 import { PracticeCard } from '@/features/practice';
-import { StreakRow } from '@/features/rewards';
+import { PointsRow, StreakRow } from '@/features/rewards';
 import { strings } from '@/strings';
 import {
   EmptyState,
@@ -50,8 +50,8 @@ export interface LearnViewProps {
   onSearch?: () => void;
   /** The week's goal; left out until it is known. */
   goal?: { state: GoalState; onOpen: () => void };
-  /** The daily streak (docs/adr/0170). */
-  streak?: ReactNode;
+  /** The daily streak and the points (docs/adr/0170, 0171). */
+  rewards?: ReactNode;
   /** How many lessons the kid saved, and where they are; none, no line. */
   saved?: { count: number; onOpen: () => void };
   /** The highlighted card of quiz questions to put right (docs/adr/0160, 0168); none, no card. */
@@ -134,9 +134,9 @@ function OutlineBody(props: Omit<LearnViewProps, 'title' | 'state'> & { outline:
       {outline.open ? null : (
         <Notice message={outline.someOpen ? words.lockedSomeNotice : words.lockedNotice} />
       )}
-      {props.streak || props.goal || props.onSearch || props.saved ? (
+      {props.rewards || props.goal || props.onSearch || props.saved ? (
         <View>
-          {props.streak}
+          {props.rewards}
           {props.goal ? <GoalRow {...props.goal} /> : null}
           {props.onSearch ? (
             <Row
@@ -229,7 +229,12 @@ export function LearnScreen() {
       }}
       onSearch={() => router.push(learnRoutes.search)}
       mistakes={<PracticeCard />}
-      streak={<StreakRow />}
+      rewards={
+        <>
+          <StreakRow />
+          <PointsRow />
+        </>
+      }
     />
   );
 }

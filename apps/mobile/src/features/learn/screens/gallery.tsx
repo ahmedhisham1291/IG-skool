@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { formatClock } from '@/lib/format';
 import type { ViewState } from '@/lib/viewState';
 import { PracticeCardView } from '@/features/practice';
-import { StreakRowView, streakSamples } from '@/features/rewards';
+import { PointsRowView, StreakRowView, rewardSamples, streakSamples } from '@/features/rewards';
 import { strings } from '@/strings';
 import { Slot, samplePictureUri, type GalleryEntry, type SlotSample } from '@/ui';
 import { PlayerToolbar } from '../components/PlayerToolbar';
@@ -150,7 +150,12 @@ const learn = (state: Parameters<typeof LearnView>[0]['state'], openParts: OpenS
     onOpenChapterLab={noop}
     onOpenUnitTest={noop}
     openParts={openParts}
-    streak={<StreakRowView state={streakSamples.running} onOpen={noop} />}
+    rewards={
+      <>
+        <StreakRowView state={streakSamples.running} onOpen={noop} />
+        <PointsRowView rewards={rewardSamples.onTheWay} onOpen={noop} />
+      </>
+    }
     mistakes={<PracticeCardView count={4} onOpen={noop} />}
     onToggle={noop}
   />

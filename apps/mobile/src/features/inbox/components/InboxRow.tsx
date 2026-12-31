@@ -4,6 +4,7 @@ import type { LucideIcon } from 'lucide-react-native';
 import {
   BookOpen,
   ClipboardCheck,
+  Gift,
   KeyRound,
   Paperclip,
   ShieldCheck,
@@ -23,6 +24,7 @@ const KIND_ICON: Record<NotificationKind, LucideIcon> = {
   kid_signed_in: Smartphone,
   kid_added: UserPlus,
   kid_code_made: KeyRound,
+  gift_reached: Gift,
   password_changed: ShieldCheck,
   number_changed: ShieldCheck,
   email_changed: ShieldCheck,

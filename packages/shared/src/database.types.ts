@@ -1527,6 +1527,73 @@ export type Database = {
           },
         ];
       };
+      gifts: {
+        Row: {
+          created_at: string;
+          given_at: string | null;
+          id: string;
+          kid_id: string;
+          points: number;
+          reached_at: string | null;
+          title: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          given_at?: string | null;
+          id?: string;
+          kid_id: string;
+          points: number;
+          reached_at?: string | null;
+          title: string;
+        };
+        Update: {
+          created_at?: string;
+          given_at?: string | null;
+          id?: string;
+          kid_id?: string;
+          points?: number;
+          reached_at?: string | null;
+          title?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'gifts_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'gifts_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'gifts_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'gifts_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'gifts_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
+        ];
+      };
       kid_sessions: {
         Row: {
           device_id: string;
@@ -2439,6 +2506,67 @@ export type Database = {
           title?: string;
         };
         Relationships: [];
+      };
+      point_events: {
+        Row: {
+          earned_at: string;
+          kid_id: string;
+          kind: string;
+          points: number;
+          ref: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          earned_at?: string;
+          kid_id: string;
+          kind: string;
+          points: number;
+          ref: string;
+        };
+        Update: {
+          earned_at?: string;
+          kid_id?: string;
+          kind?: string;
+          points?: number;
+          ref?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'point_events_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'point_events_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'point_events_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'point_events_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'point_events_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
+        ];
       };
       practice_answers: {
         Row: {
@@ -3845,6 +3973,7 @@ export type Database = {
         }[];
       };
       assert_can_see_kid: { Args: { p_kid: string }; Returns: undefined };
+      assert_parent_of: { Args: { p_kid: string }; Returns: undefined };
       assert_strong_user: { Args: Record<PropertyKey, never>; Returns: string };
       assessment_is_live: { Args: { p_assessment: string }; Returns: boolean };
       attachment_may_add: {
@@ -3871,6 +4000,10 @@ export type Database = {
           p_valid: boolean;
         };
         Returns: boolean;
+      };
+      award_points: {
+        Args: { p_kid: string; p_kind: string; p_points: number; p_ref: string };
+        Returns: undefined;
       };
       can_access_lesson: { Args: { lesson: string; user: string }; Returns: boolean };
       can_access_section: { Args: { section: string; user: string }; Returns: boolean };
@@ -4028,6 +4161,7 @@ export type Database = {
           assessment_id: string;
         }[];
       };
+      give_gift: { Args: { p_kid: string }; Returns: undefined };
       grant_free_week: {
         Args: { p_kid: string; p_memory?: string[]; p_parent: string };
         Returns: string;
@@ -4160,6 +4294,7 @@ export type Database = {
         }[];
       };
       kid_outline: { Args: { p_kid: string }; Returns: Json };
+      kid_rewards: { Args: { p_kid: string }; Returns: Json };
       kid_section_progress: {
         Args: { p_kid: string; p_subject?: string };
         Returns: {
@@ -4388,6 +4523,7 @@ export type Database = {
       panel_idle_limit: { Args: Record<PropertyKey, never>; Returns: string };
       parent_second_step: { Args: Record<PropertyKey, never>; Returns: boolean };
       parent_session_proven: { Args: { p_parent: string; p_session: string }; Returns: boolean };
+      points_left: { Args: { p_kid: string }; Returns: number };
       prune_old_rows: { Args: Record<PropertyKey, never>; Returns: Json };
       prune_second_steps: { Args: Record<PropertyKey, never>; Returns: undefined };
       publish_content_lesson: { Args: { p_lesson_id: string }; Returns: string };
@@ -4459,6 +4595,7 @@ export type Database = {
       };
       release_rate_limit: { Args: { p_key: string; p_window_s: number }; Returns: undefined };
       remember_family_trials: { Args: { p_memory: string[]; p_parent: string }; Returns: number };
+      remove_gift: { Args: { p_kid: string }; Returns: undefined };
       remove_second_step: { Args: { p_method: string; p_user: string }; Returns: boolean };
       reorder_content: {
         Args: { p_ids: string[]; p_kind: string; p_parent?: string };
@@ -4555,6 +4692,7 @@ export type Database = {
       };
       session_proved_email: { Args: { p_session: string; p_user: string }; Returns: boolean };
       session_strength: { Args: { p_session: string; p_user: string }; Returns: string };
+      set_gift: { Args: { p_kid: string; p_points: number; p_title: string }; Returns: undefined };
       set_notification_prefs: {
         Args: { p_push?: boolean; p_weekly_email?: boolean };
         Returns: {
@@ -4583,6 +4721,7 @@ export type Database = {
       storage_cleanup_failed: { Args: { p_buckets: string[]; p_paths: string[] }; Returns: number };
       storage_path_in_use: { Args: { p_bucket: string; p_path: string }; Returns: boolean };
       strong_session: { Args: Record<PropertyKey, never>; Returns: boolean };
+      study_zone: { Args: Record<PropertyKey, never>; Returns: string };
       subject_progress_of_kids: {
         Args: { p_kids: string[] };
         Returns: {
