@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>The shape of a graph lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">The shape of a graph<small>Learner 8, Chapter 11</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with graphs -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Fast is steep, slow is gentle',
+          intro:
+            'Water runs into a glass at the same speed. In a narrow part it rises fast, in a wide part slowly.',
+          pour: [
+            {
+              q: 'This glass has the same width all the way up. Which graph does it give?',
+              w: [[70, 100]],
+              cups: 5,
+              tiles: [
+                ['A straight line', ''],
+                ['Steep, then gentle', 'Then it would get wider at the top.'],
+                ['Gentle, then steep', 'Then it would get narrower at the top.'],
+              ],
+              ok: 'Each cup lifts the water by the same amount.',
+            },
+            {
+              q: 'This glass is wide below and narrow above. Which graph does it give?',
+              w: [
+                [100, 50],
+                [40, 50],
+              ],
+              cups: 7,
+              tiles: [
+                ['A straight line', 'The width changes, so the line bends.'],
+                ['Steep, then gentle', 'Below it is wide. There the water rises slowly.'],
+                ['Gentle, then steep', ''],
+              ],
+              ok: 'In the narrow part each cup lifts the water more.',
+            },
+            {
+              q: 'This glass is narrow below and wide above. Which graph does it give?',
+              w: [
+                [40, 50],
+                [100, 50],
+              ],
+              cups: 7,
+              tiles: [
+                ['Steep, then gentle', ''],
+                ['Gentle, then steep', 'Below it is narrow. There the water rises fast.'],
+                ['Flat, then steep', 'The water rises from the first cup.'],
+              ],
+              ok: 'First it rises fast, then slowly.',
+            },
+          ],
+          work: [
+            {
+              q: 'A glass gets wider and wider towards the top. Which graph shows the height of the water?',
+              pic: [
+                'minis',
+                {
+                  x: 'time',
+                  y: 'height',
+                  list: ['gentle, then steep', 'up', 'steep, then gentle'],
+                },
+              ],
+              options: ['A', 'B', 'C'],
+              a: 2,
+              why: [
+                'That glass gets narrower.',
+                'That glass has the same width all the way up.',
+                '',
+              ],
+              hint: 'Is it narrow or wide at the start?',
+              ok: 'Narrow first: steep. Then wider and wider: more and more gentle.',
+            },
+            {
+              q: 'A bus starts, drives at the same speed, and stops. Which graph shows its speed?',
+              pic: [
+                'minis',
+                {
+                  x: 'time',
+                  y: 'speed',
+                  list: [
+                    'up',
+                    [
+                      [0, 0],
+                      [0.25, 0.8],
+                      [0.7, 0.8],
+                      [1, 0],
+                    ],
+                    [
+                      [0, 0.8],
+                      [0.3, 0],
+                      [0.7, 0],
+                      [1, 0.8],
+                    ],
+                  ],
+                },
+              ],
+              options: ['A', 'B', 'C'],
+              a: 1,
+              why: [
+                'This bus gets faster all the time.',
+                '',
+                'This bus is fast at the start and stands in the middle.',
+              ],
+              hint: 'The speed starts at 0 and ends at 0.',
+              ok: 'Up from 0, flat, and down to 0.',
+            },
+            {
+              q: 'The side of a square is 1, 2, 3, 4 cm. Find how much the area grows each time.',
+              pic: [
+                'table',
+                [
+                  ['Side (cm)', '1', '2', '3', '4'],
+                  ['Area (cm²)', '1', '4', '9', '16'],
+                ],
+              ],
+              parts: ['From 1 to 2: ', 3, '\nFrom 2 to 3: ', 5, '\nFrom 3 to 4: ', 7],
+              why: [
+                [[4, 9, 16], 'Those are the areas. Subtract them.'],
+                [[3, 3, 3], 'It does not grow by the same amount.'],
+              ],
+              hint: '4 − 1, 9 − 4, 16 − 9.',
+              ok: 'It grows more each time, so the graph is a curve that gets steeper.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Hot tea cools down in a cup: fast at first, then more and more slowly. Which graph is it?',
+              pic: [
+                'minis',
+                {
+                  x: 'time',
+                  y: 'temperature',
+                  list: ['down', 'falls slowly, then fast', 'falls fast, then slowly'],
+                },
+              ],
+              options: ['A', 'B', 'C'],
+              a: 2,
+              why: [
+                'It would cool by the same amount each minute.',
+                'Here it is slow at first.',
+                '',
+              ],
+              hint: 'Is it steep at the start or at the end?',
+              ok: 'Steep at the start, almost flat at the end.',
+            },
+            {
+              q: 'This vase is filled at the same speed. Which graph shows the height of the water?',
+              pic: [
+                'jar',
+                {
+                  w: [
+                    [36, 40],
+                    [110, 40],
+                    [36, 40],
+                  ],
+                },
+              ],
+              options: ['Steep, gentle, steep', 'Gentle, steep, gentle', 'A straight line'],
+              a: 0,
+              why: [
+                '',
+                'That vase is wide below and above.',
+                'The width changes, so the line bends.',
+              ],
+              hint: 'Go from the bottom to the top: narrow, wide, narrow.',
+              ok: 'Narrow is steep, wide is gentle.',
+            },
+            {
+              q: 'Two straight glasses are filled at the same speed. One is narrow, one is wide. Which line is steeper?',
+              options: ['The narrow glass', 'The wide glass', 'Both are the same'],
+              a: 0,
+              why: [
+                '',
+                'In a wide glass the water rises slowly.',
+                'The same water stands higher in a narrow glass.',
+              ],
+              hint: 'Pour the same cup into both. Where does it stand higher?',
+              ok: 'Both lines are straight. The narrow glass gives the steeper one.',
+            },
+            {
+              q: 'A square has the side *s*. Its perimeter is 4*s*. Which shape does the graph of the perimeter have?',
+              options: ['A straight line', 'A curve that gets steeper', 'A flat line'],
+              a: 0,
+              why: ['', 'That is the area.', 'The perimeter grows with *s*.'],
+              hint: 'For *s* = 1, 2, 3 it is 4, 8, 12.',
+              ok: 'It grows by 4 each time.',
+            },
+            {
+              q: 'A candle burns down at the same speed. Which graph shows its height?',
+              pic: ['minis', { x: 'time', y: 'height', list: ['down', 'up', 'flat'] }],
+              options: ['A', 'B', 'C'],
+              a: 0,
+              why: ['', 'A candle does not grow.', 'Then it would not burn.'],
+              hint: 'The same amount less each hour.',
+              ok: 'The same amount less each hour: a straight line down.',
+            },
+            {
+              q: 'Salma walks slowly to a shop, stays there, and runs home. Which graph shows her distance from home?',
+              pic: [
+                'minis',
+                {
+                  x: 'time',
+                  y: 'distance',
+                  list: [
+                    [
+                      [0, 0],
+                      [0.2, 0.8],
+                      [0.5, 0.8],
+                      [1, 0],
+                    ],
+                    [
+                      [0, 0],
+                      [0.55, 0.8],
+                      [0.8, 0.8],
+                      [1, 0],
+                    ],
+                    [
+                      [0, 0],
+                      [0.5, 0.8],
+                      [0.7, 0.8],
+                      [1, 1],
+                    ],
+                  ],
+                },
+              ],
+              options: ['A', 'B', 'C'],
+              a: 1,
+              why: [
+                'Here she runs to the shop and walks home.',
+                '',
+                'Here she does not come home.',
+              ],
+              hint: 'Slow is gentle, fast is steep.',
+              ok: 'Gentle up, flat, steep down to 0.',
+            },
+            {
+              q: 'A jar is filled at the same speed. Its graph is gentle first, then steep. Which jar is it?',
+              pic: [
+                'graph',
+                {
+                  x: [0, 6, 1],
+                  y: [0, 6, 1],
+                  bare: true,
+                  high: 120,
+                  xn: 'time',
+                  yn: 'height',
+                  lines: [
+                    {
+                      pts: [
+                        [0, 0],
+                        [4, 2],
+                        [6, 6],
+                      ],
+                    },
+                  ],
+                },
+              ],
+              options: [
+                'Narrow below, wide above',
+                'Wide below, narrow above',
+                'The same width all the way up',
+              ],
+              a: 1,
+              why: ['Then it is steep first.', '', 'Then it is one straight line.'],
+              hint: 'Gentle means wide.',
+              ok: 'It rises slowly in the wide part.',
+            },
+            {
+              q: 'Which graph shows the height of a person from 0 to 40 years?',
+              pic: [
+                'minis',
+                {
+                  x: 'age',
+                  y: 'height',
+                  list: [
+                    'up',
+                    [
+                      [0, 0.25],
+                      [0.2, 0.62],
+                      [0.42, 0.86],
+                      [0.5, 0.88],
+                      [1, 0.88],
+                    ],
+                    'hill',
+                  ],
+                },
+              ],
+              options: ['A', 'B', 'C'],
+              a: 1,
+              why: [
+                'Nobody grows for 40 years.',
+                '',
+                'A person does not get as small as a baby again.',
+              ],
+              hint: 'When does a person stop growing?',
+              ok: 'It rises, then it is flat.',
+            },
+            {
+              q: 'The graph of a filling bath has a flat part in the middle. What happened there?',
+              options: [
+                'The bath is wider there',
+                'The water was turned off',
+                'The water ran faster',
+              ],
+              a: 1,
+              why: ['Then it would still rise, but slowly.', '', 'Then it would be steeper.'],
+              hint: 'In a flat part the height does not change.',
+              ok: 'No water came in, and none went out.',
+            },
+            {
+              q: 'A ball rolls down a hill, faster and faster. Which graph shows its speed?',
+              pic: ['minis', { x: 'time', y: 'speed', list: ['down', 'up', 'flat'] }],
+              options: ['A', 'B', 'C'],
+              a: 1,
+              why: [
+                'The graph shows the speed, not the hill.',
+                '',
+                'Then it would roll at the same speed.',
+              ],
+              hint: 'What does the *y*-axis show?',
+              ok: 'The ball goes down, but its speed goes up.',
+            },
+          ],
+          end: 'You can match a graph and what happens.',
+          how: [
+            'For every question',
+            'What does the *y*-axis show?',
+            'Fast is steep, slow is gentle.',
+            'Flat means: nothing changes.',
+          ],
+          words: [
+            ['Steep', 'It changes fast'],
+            ['Gentle', 'It changes slowly'],
+            ['Straight', 'The same amount each time'],
+            ['Curve', 'The amount changes'],
+            ['The graph is no picture', 'A ball rolls down, its speed goes up'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Graphs.pictures,
+            steps: [
+              Graphs.pourStep(
+                {
+                  id: 'pour',
+                  tab: 'Pour',
+                  how: [
+                    'What to look for',
+                    'Think first, then pour.',
+                    'How far does each cup lift the water?',
+                    'Narrow or wide?',
+                  ],
+                },
+                DATA.pour,
+              ),
+              {
+                id: 'work',
+                tab: 'Match',
+                how: [
+                  'Three questions',
+                  'What is it at the start?',
+                  'Does it change fast or slowly?',
+                  'What is it at the end?',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

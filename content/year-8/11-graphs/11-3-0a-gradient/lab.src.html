@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Gradient lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Gradient<small>Learner 8, Chapter 11</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with graphs -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'How steep is it?',
+          intro:
+            'The gradient tells how far the line goes up for each 1 across. A line that goes down has a negative gradient.',
+          climb: [
+            {
+              q: 'Go from A to B. How far up is it for each 1 across?',
+              grid: { x: [-1, 5, 1], y: [-1, 8, 1, 2] },
+              a: [0, 1],
+              b: [3, 7],
+              tiles: [
+                ['3 ÷ 6 = ½', 'Turn it round: up ÷ across.'],
+                ['6 ÷ 3 = 2', ''],
+                ['6 − 3 = 3', 'Divide, do not subtract.'],
+              ],
+              ok: '6 up for 3 across: 2 up for each 1 across.',
+            },
+            {
+              q: 'This line goes down. Go from A to B, then find the gradient.',
+              grid: { x: [-1, 5, 1], y: [-1, 8, 1, 2] },
+              a: [0, 6],
+              b: [2, 0],
+              tiles: [
+                ['6 ÷ 2 = 3', 'The line goes down, so the gradient is negative.'],
+                ['−6 ÷ 2 = −3', ''],
+                ['2 ÷ (−6)', 'Turn it round: down ÷ across.'],
+              ],
+              ok: '6 down for 2 across: the gradient is −3.',
+            },
+            {
+              q: 'This line is not very steep. Go from A to B, then find the gradient.',
+              grid: { x: [-5, 5, 1], y: [-3, 5, 1, 2] },
+              a: [-4, -1],
+              b: [4, 3],
+              tiles: [
+                ['8 ÷ 4 = 2', 'Turn it round: up ÷ across.'],
+                ['4 ÷ 8 = ½', ''],
+                ['3 ÷ 4', 'From −1 to 3 is 4 up, and from −4 to 4 is 8 across.'],
+              ],
+              ok: '4 up for 8 across: only ½ up for each 1 across.',
+            },
+          ],
+          work: [
+            {
+              q: 'Find the gradient of the line through (1, 2) and (4, 14).',
+              parts: ['Across: ', 3, '\nUp: ', 12, '\nGradient: ', 4],
+              why: [
+                [[4, 14, 3.5], 'Subtract: from 1 to 4, and from 2 to 14.'],
+                [[3, 12, 0.25], 'Divide up by across, not across by up.'],
+              ],
+              hint: '4 − 1 and 14 − 2.',
+              ok: '12 ÷ 3 = 4.',
+            },
+            {
+              q: 'Look at the table. Find the gradient.',
+              pic: [
+                'table',
+                [
+                  ['*x*', '0', '2', '4', '6'],
+                  ['*y*', '9', '5', '1', '−3'],
+                ],
+              ],
+              parts: ['Gradient: ', -2],
+              neg: true,
+              why: [
+                [[-4], '*x* goes up by 2 each time, not by 1.'],
+                [[2], 'The *y* get smaller, so it is negative.'],
+                [[4], '*x* goes up by 2, and the *y* get smaller.'],
+              ],
+              hint: '4 down for each 2 across.',
+              ok: '−4 ÷ 2 = −2.',
+            },
+            {
+              q: 'What is the gradient of this flat line?',
+              pic: [
+                'graph',
+                { x: [-3, 5, 1], y: [-2, 5, 1, 2], high: 150, lines: [{ m: 0, c: 3 }] },
+              ],
+              options: ['3', '0', '1'],
+              a: 1,
+              why: ['3 is how high it is.', '', 'Then it would go 1 up for each 1 across.'],
+              hint: 'How far up does it go for 1 across?',
+              ok: 'It goes 0 up. A flat line has the gradient 0.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find the gradient.',
+              pic: [
+                'graph',
+                {
+                  x: [-2, 5, 1],
+                  y: [-3, 8, 1, 2],
+                  lines: [{ m: 3, c: -2 }],
+                  dots: [
+                    [0, -2, ''],
+                    [2, 4, ''],
+                  ],
+                },
+              ],
+              parts: [3, ''],
+              why: [
+                [[2], 'From −2 to 4 is 6 up.'],
+                [[6], 'Divide by the 2 across.'],
+                [[0.33], 'Divide up by across.'],
+              ],
+              hint: 'From one point to the other: 2 across. How far up?',
+              ok: '6 ÷ 2 = 3.',
+            },
+            {
+              q: 'Find the gradient.',
+              pic: [
+                'graph',
+                {
+                  x: [-2, 7, 1],
+                  y: [-2, 7, 1, 2],
+                  lines: [{ m: -1, c: 5 }],
+                  dots: [
+                    [1, 4, ''],
+                    [4, 1, ''],
+                  ],
+                },
+              ],
+              parts: [-1, ''],
+              neg: true,
+              why: [
+                [[1], 'The line goes down.'],
+                [[-3], 'Divide by the 3 across.'],
+              ],
+              hint: '3 across and 3 down.',
+              ok: '−3 ÷ 3 = −1.',
+            },
+            {
+              q: 'A line goes through (2, 7) and (6, 9). Find its gradient as a decimal.',
+              parts: [0.5, ''],
+              why: [
+                [[2], 'Turn it round: 2 up, 4 across.'],
+                [[1.5], 'Subtract first: 9 − 7 and 6 − 2.'],
+              ],
+              hint: '2 up for 4 across.',
+              ok: '2 ÷ 4 = 0.5.',
+            },
+            {
+              q: 'A line goes through (−3, 4) and (1, −4). Find its gradient.',
+              parts: [-2, ''],
+              neg: true,
+              why: [
+                [[2], 'From 4 to −4 is down.'],
+                [[-4], 'From −3 to 1 is 4 across.'],
+                [[0], 'From 4 to −4 is 8 down.'],
+              ],
+              hint: 'From −3 to 1, and from 4 to −4.',
+              ok: '−8 ÷ 4 = −2.',
+            },
+            {
+              q: 'These are the gradients of four lines. Which line is the steepest?',
+              options: ['2', '−5', '4', '½'],
+              a: 1,
+              why: [
+                '4 up is steeper than 2 up.',
+                '',
+                'A line that goes 5 down is steeper.',
+                'That is the least steep one.',
+              ],
+              hint: 'The minus only says that it goes down.',
+              ok: '5 down for 1 across is steeper than 4 up.',
+            },
+            {
+              q: 'Find the gradient. Look at the scale of the *y*-axis.',
+              pic: [
+                'graph',
+                {
+                  x: [0, 6, 1],
+                  y: [0, 60, 10, 2],
+                  lines: [{ m: 10, c: 10 }],
+                  dots: [
+                    [0, 10, ''],
+                    [4, 50, ''],
+                  ],
+                },
+              ],
+              parts: [10, ''],
+              why: [
+                [[1], 'One square up is 10.'],
+                [[40], 'Divide by the 4 across.'],
+                [[12.5], 'From 10 to 50 is 40 up.'],
+              ],
+              hint: 'From 10 to 50 is 40 up, for 4 across.',
+              ok: '40 ÷ 4 = 10. Do not count squares: read the numbers.',
+            },
+            {
+              q: 'Line P goes through (0, 1) and (2, 7). Line Q is parallel to P and goes through (0, 5). Find *y* on line Q at *x* = 3.',
+              parts: ['Gradient: ', 3, '\n*y* = ', 14],
+              why: [
+                [[3, 10], 'That is on line P. Q starts at 5.'],
+                [[3, 8], 'Go 3 across: 3 × 3 up.'],
+                [[6, 23], 'Divide 6 by the 2 across.'],
+              ],
+              hint: 'Parallel lines have the same gradient.',
+              ok: '5 + 3 × 3 = 14.',
+            },
+            {
+              q: 'A line has the gradient 4 and goes through (1, 3) and (5, *k*). Find *k*.',
+              parts: ['*k* = ', 19],
+              why: [
+                [[16], 'That is how far up. Add it to 3.'],
+                [[7], 'It goes 4 up for each 1 across, and it is 4 across.'],
+                [[20], 'Start from 3, and go 4 across.'],
+              ],
+              hint: 'From 1 to 5 is 4 across: 4 × 4 up.',
+              ok: '3 + 16 = 19.',
+            },
+            {
+              q: 'Which line has a negative gradient?',
+              pic: [
+                'graph',
+                {
+                  x: [-4, 5, 1],
+                  y: [-4, 6, 1, 2],
+                  lines: [
+                    { m: 0.5, c: -2, name: 'A', tag: [-3.3, -2.8] },
+                    { m: 2, c: 1, name: 'B', tag: [1.6, 5] },
+                    { m: -1, c: 0, name: 'C', tag: [-3.4, 4.2] },
+                  ],
+                },
+              ],
+              options: ['A', 'B', 'C'],
+              a: 2,
+              why: ['A starts below, but it goes up.', 'B goes up.', ''],
+              hint: 'Read each line from left to right.',
+              ok: 'C goes down from left to right.',
+            },
+            {
+              q: 'A student finds the gradient through (1, 2) and (5, 10): 4 ÷ 8 = ½. What is right?',
+              options: ['8 ÷ 4 = 2', '10 ÷ 5 = 2', 'The student is right'],
+              a: 0,
+              why: [
+                '',
+                'It is 2 too, but only by luck. Use the differences.',
+                'That is across ÷ up.',
+              ],
+              hint: 'What is up, and what is across?',
+              ok: '8 up for 4 across.',
+            },
+          ],
+          end: 'You can find the gradient of a line.',
+          how: [
+            'For every question',
+            'Take two points.',
+            'How far across? How far up or down?',
+            'Up ÷ across. Down is negative.',
+          ],
+          words: [
+            ['Gradient', 'How far up for each 1 across'],
+            ['Negative', 'The line goes down to the right'],
+            ['0', 'A flat line'],
+            ['Parallel', 'The same gradient'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Graphs.pictures,
+            steps: [
+              Graphs.climbStep(
+                {
+                  id: 'climb',
+                  tab: 'Climb',
+                  how: [
+                    'What to look for',
+                    'Gold is across.',
+                    'Green is up or down.',
+                    'Up ÷ across is the gradient.',
+                  ],
+                },
+                DATA.climb,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three steps',
+                  'Subtract the *x*: across.',
+                  'Subtract the *y*: up or down.',
+                  'Divide up by across.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

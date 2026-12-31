@@ -1,0 +1,3210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Speed from a distance-time graph lab</title>
+    <!-- Built by tooling/labs/kit.mjs from lab.src.html and the lab kit: edit those. -->
+    <style>
+      /* The lab kit (docs/adr/0113): the shell every lesson lab shares. Inserted by tooling/labs/kit.mjs. */
+      :root {
+        --ink: #0f2542;
+        --ink-deep: #0a1a30;
+        --paper: #f5f7fa;
+        --surface: #ffffff;
+        --line: #dce2ea;
+        --muted: #51607a;
+        --brass: #c9a35b;
+        --brass-deep: #8a6a24;
+        --sky-deep: #1c6fb7;
+        --success: #0e7a5b;
+        --success-soft: #e3f6ef;
+        --danger: #c23b3b;
+        --danger-soft: #fbeaea;
+        --font: 'Jost', 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --read: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--read);
+        font-size: 15px;
+        line-height: 22px;
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 32px;
+        margin: 0 0 8px;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 26px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      i {
+        font-family: var(--read);
+      }
+      button {
+        font-family: var(--font);
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--sky-deep);
+        outline-offset: 2px;
+      }
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      /* A long lab title wraps; the button beside it keeps its one line. */
+      .bar .btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+      .brand {
+        font-family: var(--font);
+        font-size: 20px;
+        font-weight: 500;
+        min-width: 0;
+      }
+      .brand small {
+        display: block;
+        font-family: var(--read);
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+      .intro {
+        max-width: 680px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 10px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 500;
+        text-align: left;
+        transition: background 180ms ease-out;
+      }
+      .btn:active {
+        background: var(--paper);
+      }
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      .btn.primary:active {
+        background: var(--ink-deep);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .btn.chosen {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .btn.wide {
+        width: 100%;
+        text-align: center;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-height: 48px;
+        padding: 6px 4px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.2;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+      }
+      .tab .n {
+        display: block;
+        font-size: 12px;
+        line-height: 14px;
+      }
+      .tab[aria-selected='true'] {
+        color: var(--ink);
+        border-bottom-color: var(--brass);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          align-items: start;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px;
+        min-width: 0;
+      }
+      .stage {
+        padding: 12px;
+      }
+      @media (max-width: 380px) {
+        .stage {
+          padding: 8px;
+        }
+      }
+      .eqline {
+        font-family: var(--font);
+        font-size: 26px;
+        line-height: 36px;
+        text-align: center;
+        margin: 0 0 8px;
+        min-height: 36px;
+      }
+      .scene {
+        display: block;
+        width: 100%;
+        height: auto;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        border-radius: 14px;
+      }
+      .scene .drag {
+        cursor: grab;
+      }
+      .scene .drag:focus-visible {
+        outline: none;
+      }
+      .scene .drag:focus-visible .ring {
+        stroke: var(--sky-deep);
+        stroke-width: 3;
+      }
+      .scene .lifted {
+        opacity: 0.25;
+      }
+      .swing {
+        transition: transform 480ms cubic-bezier(0.34, 1.5, 0.5, 1);
+        transform-box: view-box;
+      }
+      .hintline {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 18px;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+      .say {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin: 0 0 10px;
+      }
+      .say svg {
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+      }
+      .bubble {
+        flex: 1;
+        margin: 0;
+        padding: 8px 12px;
+        min-height: 44px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 4px 14px 14px 14px;
+      }
+      .bubble b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .act {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .act:empty {
+        display: none;
+      }
+      .act p,
+      .act .chips {
+        margin: 0;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .feedback {
+        margin: 12px 0 0;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: var(--paper);
+      }
+      .feedback:empty {
+        display: none;
+      }
+      .feedback.good {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .feedback.bad {
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 12px;
+      }
+      .count {
+        font-family: var(--font);
+        color: var(--muted);
+      }
+      .goal {
+        margin: 4px 0 0;
+      }
+      .work {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        column-gap: 10px;
+        align-items: baseline;
+        margin: 16px 0 0;
+        padding: 8px 12px;
+        border-left: 3px solid var(--brass);
+        font-family: var(--font);
+        font-size: 21px;
+        line-height: 32px;
+      }
+      .work:empty {
+        display: none;
+      }
+      .work .l {
+        text-align: right;
+      }
+      .work .m {
+        text-align: center;
+      }
+      .work .mv {
+        font-size: 15px;
+        line-height: 20px;
+        color: var(--sky-deep);
+      }
+      .work .row,
+      .work .ck {
+        grid-column: 1 / -1;
+      }
+      .work .ck {
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--success);
+        border-top: 1px solid var(--line);
+        margin-top: 6px;
+        padding-top: 6px;
+      }
+      .work .ans {
+        color: var(--success);
+      }
+      .rel-ok {
+        color: var(--success);
+      }
+      .rel-bad {
+        color: var(--danger);
+      }
+      .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 6px 0;
+        border-top: 1px solid var(--line);
+      }
+      .stepper span {
+        flex: 1;
+        min-width: 0;
+      }
+      .stepper output {
+        font-family: var(--font);
+        font-size: 22px;
+        min-width: 64px;
+        text-align: center;
+      }
+      .ref {
+        margin-top: 24px;
+      }
+      .ref ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+      @media (min-width: 760px) {
+        .ref ul {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .ref li {
+        border-top: 1px solid var(--line);
+        padding-top: 8px;
+      }
+      .ref b {
+        font-family: var(--font);
+        font-weight: 500;
+      }
+      .ref .f {
+        display: block;
+        color: var(--muted);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+
+      /* The plain part of the lab kit (docs/adr/0156): one task, one drawing, live numbers, practice.
+         Added after kit.css for a lab with the marker "lab-kit: plain". */
+      .intro {
+        margin-bottom: 12px;
+      }
+      .task {
+        margin: 0 0 8px;
+      }
+      .task .n {
+        display: block;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--brass-deep);
+      }
+      .task .q {
+        display: block;
+        font-family: var(--font);
+        font-size: 19px;
+        line-height: 27px;
+        font-weight: 500;
+      }
+      sup {
+        font-size: 0.66em;
+        line-height: 0;
+        vertical-align: 0.55em;
+      }
+      .frac {
+        display: inline-block;
+        vertical-align: middle;
+        text-align: center;
+        line-height: 1.15;
+        margin: 0 2px;
+        font-size: 0.86em;
+      }
+      .frac > span {
+        display: block;
+        padding: 0 3px;
+      }
+      .frac > span + span {
+        border-top: 1.5px solid currentColor;
+      }
+      .vec {
+        display: inline-block;
+        vertical-align: middle;
+        text-align: center;
+        line-height: 1.15;
+        margin: 0 3px;
+        padding: 0 7px;
+        font-size: 0.86em;
+        border: 1.5px solid currentColor;
+        border-width: 0 1.5px;
+        border-radius: 12px;
+      }
+      .vec > span {
+        display: block;
+      }
+      .eqline {
+        line-height: 38px;
+      }
+      .eqline:empty {
+        display: none;
+      }
+      .scene {
+        max-width: 480px;
+        margin: 0 auto;
+      }
+      .scene * {
+        pointer-events: none;
+      }
+      .scene .drag,
+      .scene .drag * {
+        pointer-events: all;
+      }
+      .scene text {
+        font-family: var(--read);
+      }
+      .board {
+        display: grid;
+        gap: 6px;
+        width: 100%;
+        margin: 8px auto 0;
+        max-width: 480px;
+      }
+      .board:empty {
+        display: none;
+      }
+      .tile {
+        min-height: 44px;
+        min-width: 0;
+        padding: 6px 2px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+        font-family: var(--font);
+        font-size: 18px;
+        line-height: 24px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .tile > span {
+        max-width: 100%;
+      }
+      button.tile[aria-pressed='true'],
+      .tile.on {
+        background: #e8f1fa;
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .tile.gold {
+        background: #f7edd9;
+        border-color: var(--brass);
+      }
+      .tile.good {
+        background: var(--success-soft);
+        border-color: var(--success);
+        color: var(--success);
+      }
+      .tile.bad {
+        background: var(--danger-soft);
+        border-color: var(--danger);
+        color: var(--danger);
+      }
+      .tile.dim {
+        background: var(--paper);
+        color: #6b7890;
+      }
+      .tile.bare {
+        border-color: transparent;
+        background: transparent;
+      }
+      .tile.word {
+        font-family: var(--read);
+        font-size: 14px;
+        line-height: 19px;
+      }
+      .tile:disabled {
+        cursor: default;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .metrics.even {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .metrics:empty {
+        display: none;
+      }
+      .metric {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 8px 10px;
+        min-width: 0;
+      }
+      .metric .k,
+      .metric .f {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-family: var(--font);
+        font-size: 22px;
+        line-height: 30px;
+      }
+      .metric.blue .v {
+        color: var(--sky-deep);
+      }
+      .metric.gold .v {
+        color: var(--brass-deep);
+      }
+      .metric.ok {
+        background: var(--success-soft);
+        border-color: var(--success);
+      }
+      .pick {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+        gap: 6px;
+        margin: 0 0 12px;
+      }
+      .pick .btn {
+        padding: 8px 0;
+        text-align: center;
+        position: relative;
+        min-width: 0;
+      }
+      .pick .btn.done {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .pick .btn.done::after {
+        content: '✓' / '';
+        position: absolute;
+        top: 0;
+        right: 5px;
+        font-size: 12px;
+        line-height: 18px;
+      }
+      .act .btn {
+        text-align: center;
+      }
+      .act .btn.option {
+        text-align: left;
+        font-family: var(--read);
+        font-size: 16px;
+        line-height: 24px;
+      }
+      .act .btn.wrong {
+        background: var(--danger-soft);
+        border-color: var(--danger);
+        color: var(--danger);
+      }
+      .act .btn.right {
+        background: var(--success-soft);
+        border-color: var(--success);
+        color: var(--success);
+        opacity: 1;
+      }
+      .move {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        /* With large text on the phone the buttons take a second row. */
+        flex-wrap: wrap;
+      }
+      .move output {
+        font-family: var(--font);
+        font-size: 18px;
+        min-width: 96px;
+        text-align: center;
+      }
+      .move .btn {
+        padding: 10px 6px;
+        white-space: nowrap;
+        text-align: center;
+      }
+      .screen {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 4px 5px;
+        font-family: var(--font);
+        font-size: 22px;
+        line-height: 32px;
+      }
+      /* A line break between two gaps. */
+      .screen .break {
+        flex-basis: 100%;
+        height: 0;
+      }
+      .slot {
+        min-width: 56px;
+        min-height: 44px;
+        padding: 4px 6px;
+        border: 1px solid var(--line);
+        border-bottom: 2px solid var(--brass);
+        border-radius: 10px 10px 4px 4px;
+        background: var(--surface);
+        font-family: var(--font);
+        font-size: 23px;
+        line-height: 32px;
+        text-align: center;
+      }
+      .slot.up {
+        min-width: 44px;
+        font-size: 17px;
+        margin: 0 2px 18px -3px;
+      }
+      .slot[aria-pressed='true'] {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .keys {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(44px, 1fr));
+        gap: 6px;
+      }
+      .keys .btn {
+        padding: 8px 0;
+        font-size: 20px;
+        text-align: center;
+      }
+      .actions .btn {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+      .how {
+        margin: 0;
+        padding-left: 22px;
+      }
+      .how li {
+        padding: 3px 0;
+      }
+
+      .wide {
+        overflow-x: auto;
+      }
+      .data {
+        width: 100%;
+        max-width: 480px;
+        margin: 8px auto 0;
+        border-collapse: collapse;
+        font-size: 14px;
+        line-height: 20px;
+        text-align: center;
+      }
+      .data caption {
+        font-family: var(--font);
+        font-size: 15px;
+        padding-bottom: 4px;
+      }
+      .data th,
+      .data td {
+        border: 1px solid var(--line);
+        padding: 5px 3px;
+        font-weight: 400;
+      }
+      .data th,
+      .data td {
+        overflow-wrap: normal;
+      }
+      .data th {
+        font-size: 13px;
+        background: var(--paper);
+        color: var(--muted);
+      }
+      .data td.on {
+        background: #f7edd9;
+      }
+
+      /* Styles of the graphs part of the plain lab kit (kit/graphs.js): none of its own so far. */
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          Speed from a distance-time graph<small>Learner 8, Chapter 11</small>
+        </div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <script>
+      /* The lab kit: what every lesson lab shares (the shell, the characters, dragging, the working,
+         the self-check and the progress report). Inserted by tooling/labs/kit.mjs; a lab uses `Kit`. */
+      var Kit = (function () {
+        'use strict';
+        var NS = 'http://www.w3.org/2000/svg';
+        var INK = ' stroke="#0f2542" stroke-width="1.5"';
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var reduced = !!(
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        );
+
+        /** The lab's numbers: a constant in the lab's own script, never read from the page. */
+        function data(value) {
+          return value;
+        }
+        /** Stops the lab, loudly, when a challenge's numbers do not check. */
+        function check(name, results) {
+          var bad = [];
+          results.forEach(function (ok, i) {
+            if (!ok) bad.push(i + 1);
+          });
+          if (bad.length) console.error(name + ': wrong numbers in challenge ' + bad.join(', '));
+          return bad.length === 0;
+        }
+        function progress(done, total) {
+          if (window.ReactNativeWebView) {
+            window.ReactNativeWebView.postMessage(
+              JSON.stringify({ type: 'lab-progress', done: done, total: total }),
+            );
+          }
+        }
+        function button(text, cls, fn, label) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn ' + (cls || '');
+          b.textContent = text;
+          if (label) b.setAttribute('aria-label', label);
+          b.addEventListener('click', fn);
+          return b;
+        }
+        /** The feedback line: text only, rendered by show (no markup is ever parsed). */
+        function feedback(text, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          show(f, text || '');
+        }
+        /**
+         * Text rendered as DOM nodes, never parsed as HTML. content is a string or a list of parts: a
+         * string (where *x* is set as an italic letter, as in maths) or { t, cls } for a coloured part.
+         */
+        function show(target, content) {
+          target.textContent = '';
+          (Array.isArray(content) ? content : [content]).forEach(function (part) {
+            if (part === null || part === undefined || part === '') return;
+            if (typeof part === 'object') {
+              var span = document.createElement('span');
+              if (part.cls) span.className = part.cls;
+              show(span, part.t);
+              target.appendChild(span);
+              return;
+            }
+            String(part)
+              .split(/(\*[a-z]\*)/)
+              .forEach(function (bit) {
+                if (!bit) return;
+                var m = /^\*([a-z])\*$/.exec(bit);
+                if (m) {
+                  var it = document.createElement('i');
+                  it.textContent = m[1];
+                  target.appendChild(it);
+                } else target.appendChild(document.createTextNode(bit));
+              });
+          });
+        }
+        /** An element with properties and children (strings become text). */
+        function make(tag, props, children) {
+          var e = document.createElement(tag);
+          Object.keys(props || {}).forEach(function (k) {
+            if (k === 'cls') e.className = props[k];
+            else e.setAttribute(k, props[k]);
+          });
+          (children || []).forEach(function (c) {
+            e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+          });
+          return e;
+        }
+        function el(tag, attrs, html) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (html) e.innerHTML = html;
+          return e;
+        }
+        /** Text made safe to put in markup: the five HTML characters escaped, in one pass. */
+        var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        function esc(text) {
+          return String(text).replace(/[&<>"']/g, function (c) {
+            return ESC[c];
+          });
+        }
+
+        /* ---- The cast: Omar (blue shirt, number 7), Teta and the ginger cat, as small faces ---- */
+        function eyes(dx) {
+          return (
+            '<ellipse cx="25" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><ellipse cx="39" cy="26" rx="4.5" ry="5.2" fill="#fff"' +
+            INK +
+            '/><circle cx="' +
+            (25.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/><circle cx="' +
+            (39.5 + dx) +
+            '" cy="27" r="2.4" fill="#0f2542"/>'
+          );
+        }
+        function mouth(mood) {
+          var line = ' fill="none" stroke="#0f2542" stroke-width="1.8" stroke-linecap="round"';
+          return {
+            happy: '<path d="M25 35 q7 8 14 0 Z" fill="#fff"' + INK + ' stroke-linejoin="round"/>',
+            wow: '<ellipse cx="32" cy="37" rx="3.2" ry="4" fill="#5a1f1f"' + INK + '/>',
+            think: '<path d="M27 37 q5 -2 10 1"' + line + '/>',
+            calm: '<path d="M27 35.5 q5 4 10 0"' + line + '/>',
+          }[mood || 'calm'];
+        }
+        function brows(mood, colour) {
+          var d =
+            {
+              wow: 'M21 17 q4 -3 8 -1 M35 16 q4 -2 8 1',
+              think: 'M21 21 q4 -2 8 0 M35 18 q4 -1 8 2',
+            }[mood] || 'M21 20 q4 -2 8 0 M35 20 q4 -2 8 0';
+          return (
+            '<path d="' +
+            d +
+            '" stroke="' +
+            colour +
+            '" stroke-width="2" fill="none" stroke-linecap="round"/>'
+          );
+        }
+        var FACES = {
+          omar: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#3498db"' +
+              INK +
+              '/><text x="32" y="62" text-anchor="middle" font-family="Jost" font-size="12" font-weight="600" fill="#fff">7</text>' +
+              '<rect x="27" y="40" width="10" height="8" fill="#7a4b2f"/><circle cx="16" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="48" cy="28" r="4" fill="#8a5a3b"' +
+              INK +
+              '/><circle cx="32" cy="27" r="16" fill="#8a5a3b"' +
+              INK +
+              '/><g fill="#1e1a1a"><circle cx="20" cy="17" r="5"/><circle cx="26" cy="12.5" r="5.5"/><circle cx="33" cy="11" r="5.5"/><circle cx="40" cy="13" r="5.5"/><circle cx="45" cy="18" r="4.5"/><circle cx="17" cy="22" r="3"/><circle cx="47" cy="23" r="3"/></g>' +
+              brows(mood, '#1e1a1a') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<path d="M31 29 q-1.5 3 1 3.5" fill="none" stroke="#5a3523" stroke-width="1.3" stroke-linecap="round"/>' +
+              mouth(mood)
+            );
+          },
+          teta: function (mood) {
+            return (
+              '<path d="M6 64 q2 -16 26 -17 q24 1 26 17 Z" fill="#7a3e5c"' +
+              INK +
+              '/><path d="M12 34 q0 -26 20 -26 q20 0 20 26 q0 14 -6 18 h-28 q-6 -4 -6 -18 Z" fill="#e9e1d3"' +
+              INK +
+              '/><circle cx="32" cy="28" r="15" fill="#b07a55"' +
+              INK +
+              '/>' +
+              brows(mood, '#8c8c8c') +
+              eyes(mood === 'think' ? 1.5 : 0) +
+              '<circle cx="25" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/><circle cx="39" cy="26" r="7" fill="none" stroke="#51607a" stroke-width="1.2"/>' +
+              mouth(mood)
+            );
+          },
+          cat: function (mood) {
+            var look = mood === 'look' ? 1.5 : 0;
+            return (
+              '<path d="M14 30 L16 8 L28 20 Z M50 30 L48 8 L36 20 Z" fill="#e0893f"' +
+              INK +
+              ' stroke-linejoin="round"/><circle cx="32" cy="34" r="20" fill="#e8954a"' +
+              INK +
+              '/><path d="M26 16 l2 7 M32 14 v8 M38 16 l-2 7" stroke="#b8642a" stroke-width="2" stroke-linecap="round"/>' +
+              '<ellipse cx="25" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/><ellipse cx="39" cy="33" rx="4" ry="5" fill="#fff" stroke="#0f2542"/>' +
+              '<circle cx="' +
+              (25 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><circle cx="' +
+              (39 + look) +
+              '" cy="34" r="2.2" fill="#0f2542"/><path d="M30 40 h4 l-2 2.5 Z" fill="#c23b3b"/><path d="M28 45 q4 3 8 0" fill="none"' +
+              INK +
+              ' stroke-linecap="round"/><path d="M8 38 h12 M9 43 l11 -2 M56 38 h-12 M55 43 l-11 -2" stroke="#0f2542" stroke-width="1"/>'
+            );
+          },
+        };
+        var NAMES = { omar: 'Omar', teta: 'Teta', cat: 'The cat' };
+        function face(who, mood) {
+          return '<svg viewBox="0 0 64 64" aria-hidden="true">' + FACES[who](mood) + '</svg>';
+        }
+        /** One line from a character, in the bubble above the scene (it stays in view after a move). */
+        function say(who, mood, text) {
+          var box = $('say');
+          var name = make('b', {}, [NAMES[who] + ':']);
+          var bubble = make('p', { cls: 'bubble' }, [name, ' ']);
+          var words = make('span');
+          show(words, text);
+          bubble.appendChild(words);
+          box.textContent = '';
+          // The face is a constant drawing chosen by two fixed keys; nothing else goes into markup.
+          box.insertAdjacentHTML('afterbegin', face(who, mood));
+          box.appendChild(bubble);
+        }
+        /** The ginger cat sitting, its feet at (x, yb): the same cat as in the videos. */
+        function catBody(x, yb) {
+          var p = function (dx, dy) {
+            return x + dx + ' ' + (yb + dy);
+          };
+          return (
+            '<path d="M' +
+            p(14, -4) +
+            ' q16 -2 12 -22" fill="none" stroke="#e8954a" stroke-width="5" stroke-linecap="round"/><path d="M' +
+            p(-16, 0) +
+            ' q-2 -30 16 -32 q18 2 16 32 Z" fill="#e8954a"' +
+            INK +
+            '/><path d="M' +
+            p(-6, 0) +
+            ' q6 -18 12 0" fill="#fff4e6"/><path d="M' +
+            p(-13, -38) +
+            ' l-1 -14 l9 7 M' +
+            p(13, -38) +
+            ' l1 -14 l-9 7" fill="#e0893f"' +
+            INK +
+            ' stroke-linejoin="round"/><circle cx="' +
+            x +
+            '" cy="' +
+            (yb - 38) +
+            '" r="13" fill="#e8954a"' +
+            INK +
+            '/><circle cx="' +
+            (x - 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x + 5) +
+            '" cy="' +
+            (yb - 39) +
+            '" r="3.3" fill="#fff" stroke="#0f2542"/><circle cx="' +
+            (x - 4.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><circle cx="' +
+            (x + 5.5) +
+            '" cy="' +
+            (yb - 38.5) +
+            '" r="1.6" fill="#0f2542"/><path d="M' +
+            p(-1.5, -34) +
+            ' h3 l-1.5 2 Z" fill="#c23b3b"/>'
+          );
+        }
+
+        /* ---- The working: one line per step, the move written under both sides ---- */
+        function work(lines, check) {
+          var box = $('work');
+          box.textContent = '';
+          var add = function (cls, content) {
+            var span = make('span', cls ? { cls: cls } : {});
+            show(span, content);
+            box.appendChild(span);
+          };
+          lines.forEach(function (ln, i) {
+            var ans = ln.ans && i === lines.length - 1 ? ' ans' : '';
+            if (ln.row !== undefined) return add('row' + ans, ln.row);
+            if (ln.mv) {
+              add('l mv', ln.mv);
+              add('m mv', '');
+              add('mv', ln.mvR || ln.mv);
+            }
+            add('l' + ans, ln.l);
+            add('m', '=');
+            add(ans.trim(), ln.r);
+          });
+          if (check) add('ck', check);
+        }
+
+        /* ---- Touch, mouse and keys ---- */
+        function point(svg, e) {
+          var r = svg.getBoundingClientRect();
+          var vb = svg.viewBox.baseVal;
+          return {
+            x: ((e.clientX - r.left) / r.width) * vb.width,
+            y: ((e.clientY - r.top) / r.height) * vb.height,
+          };
+        }
+        /**
+         * Pieces with a data-<name> attribute can be dragged or tapped (and pressed with Enter or Space).
+         * A finger that starts on a piece drags it; anywhere else it scrolls the page.
+         * on.tap(id), on.move(p, id, start) while dragging, on.drop(p, id, start) at the end of a drag
+         * (start is where the finger went down, in the scene's units).
+         */
+        function pieces(svg, name, on) {
+          var attr = 'data-' + name;
+          var drag = null;
+          var find = function (e) {
+            return e.target.closest && e.target.closest('[' + attr + ']');
+          };
+          svg.addEventListener(
+            'touchstart',
+            function (e) {
+              if (find(e)) e.preventDefault();
+            },
+            { passive: false },
+          );
+          svg.addEventListener('pointerdown', function (e) {
+            var g = find(e);
+            if (!g) return;
+            drag = { id: g.getAttribute(attr), start: point(svg, e), g: g, moved: false };
+            if (svg.setPointerCapture) svg.setPointerCapture(e.pointerId);
+            e.preventDefault();
+          });
+          svg.addEventListener('pointermove', function (e) {
+            if (!drag || !on.move) return;
+            var p = point(svg, e);
+            if (!drag.moved && Math.abs(p.x - drag.start.x) + Math.abs(p.y - drag.start.y) < 8)
+              return;
+            drag.moved = true;
+            drag.g.classList.add('lifted');
+            on.move(p, drag.id, drag.start);
+          });
+          svg.addEventListener('pointerup', function (e) {
+            if (!drag) return;
+            var d = drag;
+            drag = null;
+            if (d.moved) on.drop(point(svg, e), d.id, d.start);
+            else on.tap(d.id);
+          });
+          svg.addEventListener('pointercancel', function () {
+            if (drag && on.cancel) on.cancel();
+            drag = null;
+          });
+          svg.addEventListener('keydown', function (e) {
+            var id = e.target.getAttribute && e.target.getAttribute(attr);
+            if (id === null || (e.key !== 'Enter' && e.key !== ' ')) return;
+            e.preventDefault();
+            on.tap(id);
+            var again =
+              svg.querySelector('[' + attr + '="' + id + '"]') || svg.querySelector('.drag');
+            if (again) again.focus();
+          });
+        }
+        /** The accessible attributes of a piece: a button with a spoken label. */
+        function piece(name, id, label) {
+          return (
+            ' class="drag" role="button" tabindex="0" data-' +
+            name +
+            '="' +
+            esc(id) +
+            '" aria-label="' +
+            esc(label) +
+            '"'
+          );
+        }
+
+        /* ---- Tabs: the lab's steps ---- */
+        function tabs(show) {
+          var all = document.querySelectorAll('.tab');
+          function open(tab) {
+            all.forEach(function (t) {
+              t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+            });
+            document.querySelectorAll('[data-panel]').forEach(function (p) {
+              p.hidden = p.dataset.panel !== tab;
+            });
+            show(tab);
+          }
+          all.forEach(function (t) {
+            t.addEventListener('click', function () {
+              open(t.dataset.tab);
+            });
+          });
+          return open;
+        }
+
+        return {
+          $: $,
+          X: '*x*',
+          MINUS: '−',
+          reduced: reduced,
+          data: data,
+          check: check,
+          progress: progress,
+          button: button,
+          feedback: feedback,
+          show: show,
+          make: make,
+          el: el,
+          esc: esc,
+          face: face,
+          say: say,
+          catBody: catBody,
+          work: work,
+          point: point,
+          pieces: pieces,
+          piece: piece,
+          tabs: tabs,
+        };
+      })();
+
+      /* The plain part of the lab kit (docs/adr/0156). A lab gives its texts, its questions (plain data,
+         checked again by its own test) and the drawings of its steps; `Lab.run` makes the page. */
+      var Lab = (function () {
+        'use strict';
+        var $ = Kit.$;
+        var make = Kit.make;
+        var S;
+        var L;
+        var ui = {};
+        var from = null;
+
+        /* ---- Text: x^{2} is a power, [[1/2]] a fraction, *x* an italic letter ---- */
+        function text(target, content) {
+          target.textContent = '';
+          String(content === undefined || content === null ? '' : content)
+            .replace(/\([^()\n]{1,18}\)/g, function (t) {
+              return t.replace(/ /g, '\u00a0');
+            })
+            .replace(
+              /(^|[^×÷] )([−\d.]*\d) ([×÷]) ([−\d.]*\d)(?![\d.]*\d| [×÷])/g,
+              '$1$2\u00a0$3\u00a0$4',
+            )
+            .replace(/\) = (?=[\d[])/g, ')\u00a0=\u00a0')
+            .replace(/(\*[a-zA-Z]+\*) = (?=[−\d])/g, '$1\u00a0=\u00a0')
+            .replace(/(\*[a-z]+\*[²³]?) ([+−]) (?=\d)/g, '$1\u00a0$2\u00a0')
+            .replace(/(\d|\*[a-z]+\*) ([+−]) (?=\d*\*[a-z]+\*)/g, '$1\u00a0$2\u00a0')
+            .replace(/(\d) (?=(?:mm|cm|m|km|g|kg|s|L|mL)(?![a-z]))/g, '$1\u00a0')
+            .replace(/ ([<>≤≥]) /g, '\u00a0$1\u00a0')
+            .replace(/(\([−\d.]+), (?=[−\d.]+\))/g, '$1,\u00a0')
+            .replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')
+            .replace(/(\d) : (?=[\d*])/g, '$1\u00a0:\u00a0')
+            .split(/(\n|\^\{[^{}]*\}|\[\[[^[\]]*\]\]|\{\{[^{}]*\}\}|\*[a-zA-Z]+\*)/)
+            .forEach(function (bit) {
+              if (!bit) return;
+              if (bit === '\n') target.appendChild(make('br'));
+              else if (bit.slice(0, 2) === '^{') {
+                target.appendChild(text(make('sup'), bit.slice(2, -1)));
+              } else if (bit.slice(0, 2) === '{{') {
+                var v = make('span', { cls: 'vec' });
+                bit
+                  .slice(2, -2)
+                  .split('|')
+                  .forEach(function (t) {
+                    v.appendChild(text(make('span'), t));
+                  });
+                target.appendChild(v);
+              } else if (bit.slice(0, 2) === '[[') {
+                var p = bit.slice(2, -2).split('/');
+                var f = make('span', { cls: 'frac' });
+                p.forEach(function (t) {
+                  f.appendChild(text(make('span'), t));
+                });
+                target.appendChild(f);
+              } else if (/^\*[a-zA-Z]+\*$/.test(bit))
+                target.appendChild(make('i', {}, [bit.slice(1, -1)]));
+              else target.appendChild(document.createTextNode(bit));
+            });
+          return target;
+        }
+        /** The same text for a spoken label. */
+        function plain(content) {
+          return String(content)
+            .replace(/\^\{([^{}]*)\}/g, ' to the power $1')
+            .replace(/\{\{([^{}|]*)\|([^{}]*)\}\}/g, 'vector $1 across, $2 up')
+            .replace(/\[\[([^[\]/]*)\/([^[\]/]*)\]\]/g, '$1 over $2')
+            .replace(/\*([a-zA-Z]+)\*/g, '$1');
+        }
+        /** A number as a kid reads it: a true minus sign, thin groups from 10 000 up. */
+        function num(n) {
+          var p = String(Math.abs(n)).split('.');
+          if (Math.abs(n) >= 10000) p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009');
+          return (n < 0 ? '−' : '') + p.join('.');
+        }
+
+        /* ---- The parts a step draws with ---- */
+        ui.text = text;
+        ui.num = num;
+        ui.task = function (small, words) {
+          var t = $('task');
+          t.textContent = '';
+          t.appendChild(text(make('span', { cls: 'n' }), small));
+          t.appendChild(text(make('span', { cls: 'q' }), words));
+        };
+        ui.eq = function (words) {
+          text($('eq'), words);
+        };
+        /** The drawing: only numbers and escaped text may be in the markup. */
+        ui.scene = function (height, markup, label) {
+          var s = $('scene');
+          s.style.display = 'block';
+          s.setAttribute('viewBox', '0 0 360 ' + height);
+          s.setAttribute('aria-label', label || 'Drawing');
+          s.innerHTML = markup;
+        };
+        ui.line = function (words) {
+          text($('hintline'), words);
+        };
+        ui.say = function (words, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          text(f, words);
+        };
+        ui.metrics = function (list) {
+          var box = $('metrics');
+          box.className = 'metrics' + (list.length % 2 ? '' : ' even');
+          list.forEach(function (m) {
+            box.appendChild(
+              make('div', { cls: 'metric ' + (m[3] || '') }, [
+                text(make('div', { cls: 'k' }), m[0]),
+                text(make('div', { cls: 'v' }), m[1]),
+                text(make('div', { cls: 'f' }), m[2]),
+              ]),
+            );
+          });
+        };
+        /** Tiles in a grid: { t: text, tap: fn, on: pressed, cls, label, off }. */
+        ui.board = function (tiles, cols, more) {
+          var box = make('div', {
+            cls: 'board',
+            style: 'grid-template-columns:repeat(' + cols + ',minmax(0,1fr))',
+          });
+          tiles.forEach(function (t) {
+            var e = make(t.tap ? 'button' : 'div', { cls: 'tile ' + (t.cls || '') });
+            if (t.tap) {
+              e.type = 'button';
+              e.disabled = !!t.off;
+              if (t.on !== undefined) e.setAttribute('aria-pressed', t.on ? 'true' : 'false');
+              e.setAttribute('aria-label', t.label || plain(t.t));
+              e.addEventListener('click', function () {
+                t.tap();
+                draw();
+              });
+            }
+            e.appendChild(text(make('span'), t.t));
+            box.appendChild(e);
+          });
+          $(more || 'boards').appendChild(box);
+        };
+        function button(words, cls, fn, label) {
+          var b = Kit.button('', cls, fn, label);
+          text(b, words);
+          return b;
+        }
+        ui.act = function (words, cls, fn, label) {
+          var b = button(
+            words,
+            cls,
+            function () {
+              fn();
+              draw();
+            },
+            label,
+          );
+          $('act').appendChild(b);
+          return b;
+        };
+        ui.button = function (words, fn) {
+          var b = button(words, 'primary', function () {
+            fn();
+            draw();
+          });
+          $('actions').appendChild(b);
+          return b;
+        };
+        /** One row: moves [[sign, spoken label, fn, off]], half on each side of the text. */
+        ui.mover = function (moves, words) {
+          var row = make('div', { cls: 'move', role: 'group', 'aria-label': 'Change it' });
+          moves.forEach(function (m, i) {
+            if (i === moves.length / 2)
+              row.appendChild(text(make('output', { 'aria-live': 'polite' }), words));
+            var b = button(
+              m[0],
+              '',
+              function () {
+                m[2]();
+                draw();
+              },
+              m[1],
+            );
+            b.disabled = !!m[3];
+            row.appendChild(b);
+          });
+          $('act').appendChild(row);
+        };
+        ui.pick = function (count, at, isDone, word, go) {
+          // More than six do not fit in one row at 44 points.
+          $('pick').style.gridTemplateColumns = count > 6 ? 'repeat(5, minmax(0, 1fr))' : '';
+          $('pick').style.gridAutoFlow = count > 6 ? 'row' : '';
+          for (var i = 0; i < count; i += 1) addPick(i, at, isDone(i), word, go);
+        };
+        function addPick(n, at, done, word, go) {
+          var b = Kit.button(
+            String(n + 1),
+            (n === at ? 'chosen ' : '') + (done ? 'done' : ''),
+            function () {
+              go(n);
+              draw();
+            },
+            word + ' ' + (n + 1) + (done ? ', done' : ''),
+          );
+          b.setAttribute('aria-pressed', n === at ? 'true' : 'false');
+          $('pick').appendChild(b);
+        }
+        /** The step is finished: what it showed, and the way on. */
+        ui.done = function (words) {
+          ui.say(words, 'good');
+          var i = ids().indexOf(S.tab);
+          var next = L.steps[i + 1] || { id: 'practice', tab: 'Practice' };
+          ui.button('Next: ' + next.tab, function () {
+            open(next.id);
+          });
+        };
+
+        /* ---- A question. kind: slots (numbers typed into parts), one (options), many (tiles) ---- */
+        function slots(q) {
+          return (q.parts || [])
+            .filter(function (p) {
+              return typeof p !== 'string';
+            })
+            .map(function (p) {
+              return typeof p === 'number' ? { v: p } : p;
+            });
+        }
+        function same(a, b) {
+          return (
+            a.length === b.length &&
+            a.every(function (v, i) {
+              return v === b[i];
+            })
+          );
+        }
+        function sorted(a) {
+          return a.slice().sort(function (x, y) {
+            return x - y;
+          });
+        }
+        function rightSlots(q, values) {
+          var order = q.any
+            ? sorted
+            : function (v) {
+                return v;
+              };
+          return [
+            slots(q).map(function (p) {
+              return p.v;
+            }),
+          ]
+            .concat(q.also || [])
+            .some(function (w) {
+              return same(order(w), order(values));
+            });
+        }
+        function reasonOf(q, values) {
+          var hit = (q.why || []).filter(function (w) {
+            return same(q.any ? sorted(w[0]) : w[0], q.any ? sorted(values) : values);
+          })[0];
+          return hit ? hit[1] : q.no || 'Not yet. Try again, or press Hint.';
+        }
+        function freshQ(q) {
+          return {
+            typed: slots(q).map(function () {
+              return '';
+            }),
+            at: 0,
+            sel: [],
+            tried: null,
+            note: '',
+            kind: '',
+            done: false,
+          };
+        }
+        function judge(q, st, ok, why) {
+          st.done = ok;
+          st.note = ok ? '' : why;
+          st.kind = ok ? 'good' : 'bad';
+          if (S.tab === 'practice' && ok) Kit.progress(count(S.practice.list), L.practice.length);
+        }
+        function valueOf(t) {
+          return Number(t.replace('−', '-'));
+        }
+        function drawSlots(q, st) {
+          var list = slots(q);
+          var row = make('div', { cls: 'screen' });
+          var boxes = [];
+          var check;
+          var n = 0;
+          q.parts.forEach(function (p) {
+            // A comma right after a gap could start a line: there a space is enough.
+            // A line break in the text starts a new line of the row.
+            if (typeof p === 'string') {
+              p.split('\n').forEach(function (line, k) {
+                if (k) row.appendChild(make('i', { cls: 'break' }));
+                if (line)
+                  row.appendChild(
+                    text(make('span'), k ? line : line.replace(/^, (?=[A-Za-z])/, ' \u00a0')),
+                  );
+              });
+              return undefined;
+            }
+            var i = n;
+            n += 1;
+            if (list.length === 1 || st.done) {
+              boxes[i] = make('output', {
+                cls: 'slot' + (p.up ? ' up' : ''),
+                'aria-live': 'polite',
+                'aria-label': 'Your answer',
+              });
+            } else {
+              boxes[i] = Kit.button('', '', function () {
+                st.at = i;
+                show();
+              });
+              boxes[i].className = 'slot' + (p.up ? ' up' : '');
+            }
+            return row.appendChild(boxes[i]);
+          });
+          function full() {
+            return st.typed.every(function (t) {
+              return /\d/.test(t);
+            });
+          }
+          function show() {
+            boxes.forEach(function (b, i) {
+              b.textContent = st.typed[i] || '?';
+              if (b.tagName === 'BUTTON') {
+                b.setAttribute('aria-pressed', i === st.at ? 'true' : 'false');
+                b.setAttribute('aria-label', 'Box ' + (i + 1) + ': ' + (st.typed[i] || 'empty'));
+              }
+            });
+            if (check) check.disabled = !full();
+          }
+          $('act').appendChild(row);
+          show();
+          if (st.done) return;
+          var keys = make('div', { cls: 'keys', role: 'group', 'aria-label': 'Number pad' });
+          var type = function (t) {
+            st.typed[st.at] = t;
+            st.note = '';
+            ui.say('');
+            show();
+          };
+          '1234567890'
+            .split('')
+            .concat(q.neg ? '−' : '.')
+            .forEach(function (c) {
+              keys.appendChild(
+                Kit.button(
+                  c,
+                  '',
+                  function () {
+                    var t = st.typed[st.at];
+                    if (c === '−') return type(t[0] === '−' ? t.slice(1) : '−' + t);
+                    if (t.length > 7 || (c === '.' && t.indexOf('.') >= 0)) return undefined;
+                    return type(t + c);
+                  },
+                  { '−': 'Minus', '.': 'Decimal point' }[c] || c,
+                ),
+              );
+            });
+          keys.appendChild(
+            Kit.button(
+              '⌫',
+              '',
+              function () {
+                type(st.typed[st.at].slice(0, -1));
+              },
+              'Delete',
+            ),
+          );
+          $('act').appendChild(keys);
+          check = Kit.button('Check', 'primary', function () {
+            var v = st.typed.map(valueOf);
+            judge(q, st, rightSlots(q, v), reasonOf(q, v));
+            draw();
+            $('feedback').scrollIntoView({ block: 'nearest' });
+          });
+          $('actions').appendChild(check);
+          show();
+        }
+        function drawOne(q, st) {
+          q.options.forEach(function (o, i) {
+            var cls =
+              'wide option' +
+              (st.done && i === q.a ? ' right' : st.tried === i && !st.done ? ' wrong' : '');
+            var b = ui.act(o, cls, function () {
+              st.tried = i;
+              judge(
+                q,
+                st,
+                i === q.a,
+                (q.why && q.why[i]) || q.no || 'Not yet. Try again, or press Hint.',
+              );
+            });
+            b.disabled = st.done;
+          });
+        }
+        function drawMany(q, st) {
+          ui.board(
+            q.options.map(function (o, i) {
+              var on = st.sel.indexOf(i) >= 0;
+              var right = q.a.indexOf(i) >= 0;
+              return {
+                t: o,
+                on: on,
+                off: st.done,
+                cls:
+                  (st.done && right ? 'good' : st.tried === i ? 'bad' : '') +
+                  (q.words ? ' word' : ''),
+                tap: function () {
+                  st.note = '';
+                  st.tried = null;
+                  if (on) st.sel.splice(st.sel.indexOf(i), 1);
+                  else st.sel.push(i);
+                },
+              };
+            }),
+            q.cols || 4,
+          );
+          if (st.done) return;
+          var check = Kit.button('Check', 'primary', function () {
+            var extra = st.sel.filter(function (i) {
+              return q.a.indexOf(i) < 0;
+            });
+            var missing = q.a.length - (st.sel.length - extra.length);
+            st.tried = extra.length ? extra[0] : null;
+            judge(
+              q,
+              st,
+              !extra.length && !missing,
+              extra.length
+                ? (q.why && q.why[q.options[extra[0]]]) ||
+                    plain(q.options[extra[0]]) + ' does not belong. ' + (q.no || '')
+                : missing === 1
+                  ? 'So far so good. One is missing.'
+                  : 'So far so good. ' + missing + ' are missing.',
+            );
+            draw();
+            $('feedback').scrollIntoView({ block: 'nearest' });
+          });
+          check.disabled = !st.sel.length;
+          $('actions').appendChild(check);
+        }
+        function count(list) {
+          return list.filter(function (q) {
+            return q.done;
+          }).length;
+        }
+        /** A list of questions: the practice, or a guided step. */
+        function drawList(list, st, word, end) {
+          var q = list[st.at];
+          var s = st.list[st.at];
+          ui.pick(
+            list.length,
+            st.at,
+            function (i) {
+              return st.list[i].done;
+            },
+            word,
+            function (i) {
+              st.at = i;
+            },
+          );
+          ui.task(
+            word + ' ' + (st.at + 1) + ' · ' + count(st.list) + ' of ' + list.length + ' done',
+            q.q,
+          );
+          if (q.eq) ui.eq(q.eq);
+          if (q.pic) L.pictures[q.pic[0]](ui, q.pic.slice(1), s);
+          if (q.options) (Array.isArray(q.a) ? drawMany : drawOne)(q, s);
+          else drawSlots(q, s);
+          if (!s.done) {
+            if (s.note) ui.say(s.note, s.kind);
+            $('actions').appendChild(
+              Kit.button('Hint', '', function () {
+                s.note = q.hint;
+                s.kind = '';
+                draw();
+                $('feedback').scrollIntoView({ block: 'nearest' });
+              }),
+            );
+            return;
+          }
+          var left = st.list
+            .map(function (x, i) {
+              return x.done ? -1 : i;
+            })
+            .filter(function (i) {
+              return i >= 0;
+            });
+          if (!left.length) return end('Correct. ' + q.ok);
+          ui.say('Correct. ' + q.ok, 'good');
+          ui.button('Next ' + word.toLowerCase(), function () {
+            st.at =
+              left.filter(function (i) {
+                return i > st.at;
+              })[0] || left[0];
+          });
+        }
+
+        /* ---- The page ---- */
+        function ids() {
+          return L.steps.map(function (s) {
+            return s.id;
+          });
+        }
+        function shell() {
+          var main = $('lab');
+          main.appendChild(text(make('h1'), L.title));
+          main.appendChild(text(make('p', { cls: 'intro' }), L.intro));
+          var tabs = make('div', { cls: 'tabs', role: 'tablist', 'aria-label': 'Lab steps' });
+          L.steps.concat({ id: 'practice', tab: 'Practice' }).forEach(function (s, i) {
+            var t = make('button', { cls: 'tab', role: 'tab', type: 'button', 'data-tab': s.id }, [
+              make('span', { cls: 'n' }, [s.id === 'practice' ? 'Try it' : 'Step ' + (i + 1)]),
+              s.tab,
+            ]);
+            t.addEventListener('click', function () {
+              open(s.id);
+            });
+            tabs.appendChild(t);
+          });
+          main.appendChild(tabs);
+          var card = make('section', { cls: 'card stage', 'aria-label': 'Task and drawing' });
+          card.appendChild(
+            make('div', { cls: 'pick', id: 'pick', role: 'group', 'aria-label': 'Choose one' }),
+          );
+          card.appendChild(make('p', { cls: 'task', id: 'task', 'aria-live': 'polite' }));
+          card.appendChild(make('p', { cls: 'eqline', id: 'eq', 'aria-live': 'polite' }));
+          card.appendChild(
+            Kit.el('svg', {
+              class: 'scene',
+              id: 'scene',
+              viewBox: '0 0 360 200',
+              role: 'group',
+              'aria-label': 'Drawing',
+            }),
+          );
+          card.appendChild(make('div', { id: 'boards' }));
+          card.appendChild(make('p', { cls: 'hintline', id: 'hintline' }));
+          card.appendChild(make('div', { cls: 'act', id: 'act' }));
+          card.appendChild(make('p', { cls: 'feedback', id: 'feedback', 'aria-live': 'polite' }));
+          card.appendChild(make('div', { cls: 'actions', id: 'actions' }));
+          card.appendChild(make('div', { cls: 'metrics', id: 'metrics', 'aria-live': 'polite' }));
+          var how = make('section', { cls: 'card', 'aria-label': 'How to do it' }, [
+            make('h2', { id: 'howtitle' }),
+            make('ol', { cls: 'how', id: 'how' }),
+          ]);
+          main.appendChild(make('div', { cls: 'layout' }, [card, how]));
+          var ul = make('ul');
+          L.words.forEach(function (w) {
+            ul.appendChild(
+              make('li', {}, [text(make('b'), w[0]), text(make('span', { cls: 'f' }), w[1])]),
+            );
+          });
+          main.appendChild(
+            make('section', { cls: 'card ref', 'aria-label': 'Words and rules' }, [
+              make('h2', {}, ['Words and rules']),
+              ul,
+            ]),
+          );
+        }
+        function fresh() {
+          var s = { tab: L.steps[0].id };
+          var list = function (qs) {
+            return { at: 0, list: qs.map(freshQ) };
+          };
+          L.steps.forEach(function (x) {
+            s[x.id] = x.rounds ? list(x.rounds) : x.start();
+          });
+          s.practice = list(L.practice);
+          return s;
+        }
+        function draw() {
+          ['pick', 'boards', 'act', 'actions', 'metrics', 'eq', 'hintline'].forEach(function (id) {
+            $(id).textContent = '';
+          });
+          $('scene').style.display = 'none';
+          ui.say('');
+          var step = L.steps.filter(function (s) {
+            return s.id === S.tab;
+          })[0];
+          if (!step) {
+            drawList(L.practice, S.practice, 'Question', function (words) {
+              ui.say(words + ' All ' + L.practice.length + ' done. ' + L.end, 'good');
+            });
+          } else if (step.rounds) {
+            drawList(step.rounds, S[step.id], 'Task', function (words) {
+              ui.done(words + (step.end ? ' ' + step.end : ''));
+            });
+          } else step.draw(ui, S[step.id]);
+          $('pick').hidden = !$('pick').childNodes.length;
+          var how = step ? step.how : L.how;
+          text($('howtitle'), how[0]);
+          $('how').textContent = '';
+          how.slice(1).forEach(function (t) {
+            $('how').appendChild(text(make('li'), t));
+          });
+        }
+        function open(tab) {
+          S.tab = tab;
+          document.querySelectorAll('.tab').forEach(function (t) {
+            t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+          });
+          draw();
+          window.scrollTo(0, 0);
+        }
+        /* Reset asks first: a second press within four seconds clears the lab. */
+        function resetAsks() {
+          var b = $('reset');
+          var asked = 0;
+          b.addEventListener('click', function () {
+            if (!asked) {
+              b.textContent = 'Clear all?';
+              asked = setTimeout(function () {
+                asked = 0;
+                b.textContent = 'Reset';
+              }, 4000);
+              return;
+            }
+            clearTimeout(asked);
+            asked = 0;
+            b.textContent = 'Reset';
+            S = fresh();
+            open(S.tab);
+            Kit.progress(0, L.practice.length);
+          });
+        }
+        /** options from a range, and the right tiles by their text. */
+        function ready(q) {
+          if (q.range) {
+            q.options = [];
+            for (var v = q.range[0]; v <= q.range[1]; v += 1) q.options.push(String(v));
+          }
+          if (Array.isArray(q.a))
+            q.a = q.a.map(function (t) {
+              return q.options.indexOf(String(t));
+            });
+        }
+        /** A table: the first row is the head; on: "row.column" cells to mark. */
+        function sheet(ui, rows, title, on) {
+          var t = make('table', { cls: 'data' });
+          if (title) t.appendChild(text(make('caption'), title));
+          rows.forEach(function (r, i) {
+            var tr = make('tr');
+            r.forEach(function (c, j) {
+              var mark = on && on.indexOf(i + '.' + j) >= 0 ? { cls: 'on' } : {};
+              tr.appendChild(
+                text(make(i && j ? 'td' : 'th', mark), typeof c === 'number' ? num(c) : c),
+              );
+            });
+            t.appendChild(tr);
+          });
+          // With large text a wide table moves sideways in its own box, not the whole page.
+          var box = make('div', { cls: 'wide' });
+          box.appendChild(t);
+          $('boards').appendChild(box);
+        }
+        /** The table as a picture of a question: ['table', rows, title, cells to mark at the end]. */
+        function table(ui, a, st) {
+          sheet(ui, a[0], a[1], st.done ? a[2] : null);
+        }
+        /** The end of one task of a step: on to the next open one, or to the next step. */
+        function finish(ui, s, count, ok, words, word) {
+          var left = [];
+          for (var i = 0; i < count; i += 1) if (!ok(i)) left.push(i);
+          if (!left.length) return ui.done(words);
+          ui.say(words, 'good');
+          return ui.button('Next ' + word, function () {
+            s.at = left[0];
+          });
+        }
+        function run(lab) {
+          L = lab;
+          L.practice.forEach(ready);
+          L.steps.forEach(function (s) {
+            (s.rounds || []).forEach(ready);
+          });
+          shell();
+          S = fresh();
+          resetAsks();
+          /* A piece that a step makes with Kit.piece('h', id, label) is dragged or tapped. */
+          var act = function (kind) {
+            return function (p, id, start) {
+              var step = L.steps.filter(function (s) {
+                return s.id === S.tab;
+              })[0];
+              if (!step || !step[kind === 'tap' ? 'tap' : 'drag']) return;
+              if (kind === 'tap') step.tap(S[step.id], p);
+              else {
+                if (!from) from = JSON.parse(JSON.stringify(S[step.id]));
+                step.drag(S[step.id], id, p.x - start.x, start.y - p.y, from);
+                if (kind === 'drop') from = null;
+              }
+              draw();
+            };
+          };
+          Kit.pieces($('scene'), 'h', {
+            tap: act('tap'),
+            move: act('move'),
+            drop: act('drop'),
+            cancel: function () {
+              from = null;
+            },
+          });
+          open(S.tab);
+          Kit.progress(0, L.practice.length);
+        }
+        /* ---- Drawings that several labs share: numbers and escaped text only ---- */
+        var C = {
+          ink: '#0f2542',
+          line: '#dce2ea',
+          blue: '#1c6fb7',
+          tile: '#e8f1fa',
+          gold: '#c9a35b',
+          deep: '#8a6a24',
+          red: '#c23b3b',
+          green: '#0e7a5b',
+          mute: '#51607a',
+        };
+        function word(x, y, t, colour, size, anchor) {
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" font-size="' +
+            (size || 15) +
+            '" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-opacity="0.85" text-anchor="' +
+            (anchor || 'middle') +
+            '" fill="' +
+            (colour || C.ink) +
+            '">' +
+            Kit.esc(t) +
+            '</text>'
+          );
+        }
+        /** n dots in equal rows; the dots left over stand apart, in red. */
+        function dots(n, rows) {
+          var cols = Math.floor(n / rows);
+          var over = n - rows * cols;
+          var g = Math.min(30, 330 / Math.max(cols, over), 150 / (rows + (over ? 1.5 : 0)));
+          var x = 180 - ((cols - 1) * g) / 2;
+          var y = 84 - ((rows - 1 + (over ? 1.5 : 0)) * g) / 2;
+          var m = '';
+          for (var i = 0; i < n; i += 1) {
+            var left = i >= rows * cols;
+            var k = left ? i - rows * cols : i % cols;
+            var row = left ? rows + 0.5 : Math.floor(i / cols);
+            m +=
+              '<circle cx="' +
+              (x + k * g) +
+              '" cy="' +
+              (y + row * g) +
+              '" r="' +
+              g * 0.36 +
+              '" fill="' +
+              (left ? C.red : C.blue) +
+              '"/>';
+          }
+          return m;
+        }
+        /** A number line: o = { min, max, step, marks: [[value, colour, text]], hops: [[a, b, colour, side]] }. */
+        function numberLine(o, y) {
+          var at = function (v) {
+            return Math.round((22 + ((v - o.min) / (o.max - o.min)) * 316) * 10) / 10;
+          };
+          var late = '';
+          var m = '<path d="M10 ' + y + 'H350" stroke="' + C.ink + '" stroke-width="1.5"/>';
+          for (var v = o.min; v <= o.max; v += o.step) {
+            m +=
+              '<path d="M' +
+              at(v) +
+              ' ' +
+              (y - 4) +
+              'v8" stroke="' +
+              C.ink +
+              '" stroke-width="1.5"/>';
+            if (!o.every || Math.round((v - o.min) / o.step) % o.every === 0)
+              late += word(at(v), y + 20, num(v), C.mute, 12);
+          }
+          (o.hops || []).forEach(function (h) {
+            var up = h[3] || -1;
+            var w = Math.abs(at(h[1]) - at(h[0])) / 2;
+            m +=
+              '<path d="M' +
+              at(h[0]) +
+              ' ' +
+              (y + up * 5) +
+              'Q' +
+              (at(h[0]) + at(h[1])) / 2 +
+              ' ' +
+              (y + up * Math.min(64, 18 + w * 1.2)) +
+              ' ' +
+              at(h[1]) +
+              ' ' +
+              (y + up * 5) +
+              '" fill="none" stroke="' +
+              h[2] +
+              '" stroke-width="2"/>';
+          });
+          m += late;
+          (o.marks || []).forEach(function (k) {
+            m +=
+              '<circle cx="' +
+              at(k[0]) +
+              '" cy="' +
+              y +
+              '" r="8" fill="' +
+              k[1] +
+              '" stroke="' +
+              C.ink +
+              '" stroke-width="1.5"/>';
+            if (k[2]) m += word(at(k[0]), y - (o.hops && o.hops.length ? 34 : 16), k[2], C.ink, 15);
+          });
+          return m;
+        }
+        /** Two sets of primes and what they share. */
+        function venn(names, left, both, right, piece) {
+          var put = function (list, cx, side) {
+            return list
+              .map(function (p, i) {
+                var cols = list.length > 3 ? 2 : 1;
+                var rows = Math.ceil(list.length / cols);
+                var x = cx + (cols === 2 ? (i % 2 ? 26 : -26) : 0);
+                var y = 108 + (Math.floor(i / cols) - (rows - 1) / 2) * 52;
+                return (
+                  '<g' +
+                  (piece && side !== 'both'
+                    ? Kit.piece('h', side + i, 'Prime ' + p + ', ' + side)
+                    : '') +
+                  '><circle cx="' +
+                  x +
+                  '" cy="' +
+                  y +
+                  '" r="26" fill="transparent"/><circle class="ring" cx="' +
+                  x +
+                  '" cy="' +
+                  y +
+                  '" r="17" fill="' +
+                  (side === 'both' ? '#f0dfba' : '#fff') +
+                  '" stroke="' +
+                  (side === 'both' ? C.deep : C.blue) +
+                  '" stroke-width="1.5"/>' +
+                  word(x, y + 6, String(p), C.ink, 17) +
+                  '</g>'
+                );
+              })
+              .join('');
+          };
+          return (
+            '<circle cx="132" cy="108" r="92" fill="#e8f1fa" fill-opacity=".7" stroke="' +
+            C.blue +
+            '" stroke-width="1.5"/><circle cx="228" cy="108" r="92" fill="#e8f1fa" fill-opacity=".7" stroke="' +
+            C.blue +
+            '" stroke-width="1.5"/>' +
+            word(40, 18, names[0], C.blue, 18) +
+            word(320, 18, names[1], C.blue, 18) +
+            put(left, 84, 'left') +
+            put(both, 180, 'both') +
+            put(right, 276, 'right')
+          );
+        }
+        /** A pyramid of numbers, top row first; each number is made from the two below it. */
+        function pyramid(rows) {
+          var h = 44;
+          var w = 74;
+          return rows
+            .map(function (r, i) {
+              return r
+                .map(function (t, j) {
+                  var x = 180 + (j - (r.length - 1) / 2) * w;
+                  var ask = t === '?';
+                  return (
+                    '<rect x="' +
+                    (x - w / 2 + 1) +
+                    '" y="' +
+                    (6 + i * h) +
+                    '" width="' +
+                    (w - 2) +
+                    '" height="' +
+                    (h - 2) +
+                    '" rx="8" fill="' +
+                    (ask ? '#f7edd9' : '#fff') +
+                    '" stroke="' +
+                    (ask ? C.gold : C.line) +
+                    '" stroke-width="1.5"/>' +
+                    word(
+                      x,
+                      33 + i * h,
+                      typeof t === 'number' ? num(t) : t,
+                      ask ? C.deep : C.ink,
+                      18,
+                    )
+                  );
+                })
+                .join('');
+            })
+            .join('');
+        }
+
+        return {
+          run: run,
+          finish: finish,
+          sheet: sheet,
+          table: table,
+          num: num,
+          text: text,
+          C: C,
+          word: word,
+          dots: dots,
+          numberLine: numberLine,
+          venn: venn,
+          pyramid: pyramid,
+        };
+      })();
+
+      /* The graphs part of the plain lab kit (docs/adr/0156): straight lines and graphs with several parts on axes with
+         any scale, small graphs without numbers, and a jar that fills. Marker "lab-kit: with graphs". */
+      var Graphs = (function () {
+        'use strict';
+        var C = Lab.C;
+        var word = Lab.word;
+        var num = Lab.num;
+        var PALE = '#e3e8ef';
+        var LOOKS = ['blue', 'deep', 'green', 'red'];
+
+        function f1(n) {
+          return Math.round(n * 10) / 10;
+        }
+        function tidy(n) {
+          return Number(n.toPrecision(10));
+        }
+        function start(d, value) {
+          return function () {
+            return { at: 0, v: d.map(value), bad: null };
+          };
+        }
+        function head(ui, s, d, ok, name) {
+          ui.pick(d.length, s.at, ok, name, function (k) {
+            s.at = k;
+            s.bad = null;
+          });
+          ui.task('Your task', d[s.at].q);
+        }
+        /** Tiles [[words, reason]]: the right one has the reason ''. */
+        function choose(ui, s, list, cols, take) {
+          ui.board(
+            list.map(function (t, i) {
+              return {
+                t: t[0],
+                cls: 'word' + (s.bad === i ? ' bad' : ''),
+                tap: function () {
+                  s.bad = t[1] ? i : null;
+                  if (!t[1]) take(i);
+                },
+              };
+            }),
+            cols,
+            'act',
+          );
+          if (s.bad !== null) ui.say(list[s.bad][1], 'bad');
+        }
+        function path(pts, color, more) {
+          return (
+            '<path d="M' +
+            pts
+              .map(function (p) {
+                return f1(p[0]) + ' ' + f1(p[1]);
+              })
+              .join('L') +
+            '" fill="none" stroke="' +
+            color +
+            '" stroke-width="2.4" stroke-linejoin="round"' +
+            (more || '') +
+            '/>'
+          );
+        }
+        function dot(p, color, r) {
+          return (
+            '<circle cx="' +
+            f1(p[0]) +
+            '" cy="' +
+            f1(p[1]) +
+            '" r="' +
+            (r || 5) +
+            '" fill="' +
+            color +
+            '" stroke="#fff" stroke-width="1.4"/>'
+          );
+        }
+
+        /* ---- Lines ---- */
+        /** The words of m x + c. */
+        function rule(m, c, x) {
+          var front =
+            m === 1 ? '' : m === -1 ? '−' : Math.abs(m) === 0.5 ? (m < 0 ? '−' : '') + '½' : num(m);
+          if (!m) return num(c);
+          return (
+            front + '*' + (x || 'x') + '*' + (c ? (c < 0 ? ' − ' : ' + ') + num(Math.abs(c)) : '')
+          );
+        }
+        /** The corners of a line { m, c } or { pts } inside the axes o. */
+        function corners(l, o) {
+          if (l.pts) return l.pts;
+          var out = [];
+          var add = function (x, y) {
+            if (
+              x >= o.x[0] - 1e-9 &&
+              x <= o.x[1] + 1e-9 &&
+              y >= o.y[0] - 1e-9 &&
+              y <= o.y[1] + 1e-9
+            )
+              out.push([x, y]);
+          };
+          [0, 1].forEach(function (k) {
+            add(o.x[k], l.m * o.x[k] + l.c);
+            if (l.m) add((o.y[k] - l.c) / l.m, o.y[k]);
+          });
+          out.sort(function (a, b) {
+            return a[0] - b[0];
+          });
+          return [out[0], out[out.length - 1]];
+        }
+        /** The height of a line at x; null where it is not drawn. */
+        function height(l, x) {
+          if (!l.pts) return tidy(l.m * x + l.c);
+          for (var i = 1; i < l.pts.length; i += 1) {
+            var a = l.pts[i - 1];
+            var b = l.pts[i];
+            if (x >= a[0] && x <= b[0] && b[0] > a[0])
+              return tidy(a[1] + ((x - a[0]) / (b[0] - a[0])) * (b[1] - a[1]));
+          }
+          return null;
+        }
+
+        /**
+         * Axes and what is on them: { x: [from, to, step, a number every so many steps], y: the same, xn, yn: names, xl:
+         * words along the bottom in place of numbers, lines: [{ m, c } or { pts }, with name, tag: [x, y], look, dash],
+         * dots: [[x, y, name, look]], guide: [x, y], high }.
+         */
+        function graph(o) {
+          var left = o.x[0] < 0 ? 16 : 46;
+          var top = o.yn ? 26 : 12;
+          var high = o.high || 166;
+          var foot = top + high;
+          var X = function (v) {
+            return left + ((v - o.x[0]) / (o.x[1] - o.x[0])) * (346 - left);
+          };
+          var Y = function (v) {
+            return foot - ((v - o.y[0]) / (o.y[1] - o.y[0])) * high;
+          };
+          var at = function (p) {
+            return [X(p[0]), Y(p[1])];
+          };
+          var zero = [X(Math.max(0, o.x[0])), Y(Math.max(0, o.y[0]))];
+          var m = '';
+          var late = '';
+          var steps = function (a, draw) {
+            var n = Math.round((a[1] - a[0]) / a[2]);
+            for (var i = 0; i <= n; i += 1) draw(tidy(a[0] + i * a[2]), i);
+          };
+          steps(o.x, function (v, i) {
+            m +=
+              '<path d="M' +
+              f1(X(v)) +
+              ' ' +
+              top +
+              'V' +
+              foot +
+              '" stroke="' +
+              PALE +
+              '" stroke-width="1"/>';
+            var shown = Math.round(v / o.x[2]) % (o.x[3] || 1) === 0;
+            if (o.bare || !shown || (v === 0 && o.x[0] < 0)) return;
+            var last = o.xl && i === o.xl.length - 1;
+            late += word(
+              last ? 352 : f1(X(v)),
+              f1(zero[1] + 15),
+              o.xl ? o.xl[i] : num(v),
+              C.mute,
+              12,
+              last ? 'end' : 'middle',
+            );
+          });
+          steps(o.y, function (v) {
+            m +=
+              '<path d="M' +
+              left +
+              ' ' +
+              f1(Y(v)) +
+              'H346" stroke="' +
+              PALE +
+              '" stroke-width="1"/>';
+            if (o.bare || Math.round(v / o.y[2]) % (o.y[3] || 1) || (v === 0 && o.x[0] < 0)) return;
+            late += word(f1(zero[0] - 6), f1(Y(v) + 4), num(v), C.mute, 12, 'end');
+          });
+          m +=
+            '<path d="M' +
+            left +
+            ' ' +
+            f1(zero[1]) +
+            'H346M' +
+            f1(zero[0]) +
+            ' ' +
+            top +
+            'V' +
+            foot +
+            '" stroke="' +
+            C.ink +
+            '" stroke-width="1.6" fill="none"/>';
+          if (o.guide) {
+            var g = at(o.guide);
+            m +=
+              '<path d="M' +
+              f1(zero[0]) +
+              ' ' +
+              f1(g[1]) +
+              'H' +
+              f1(g[0]) +
+              'V' +
+              f1(zero[1]) +
+              '" fill="none" stroke="' +
+              C.deep +
+              '" stroke-width="1.6" stroke-dasharray="5 4"/>';
+          }
+          (o.lines || []).forEach(function (l, i) {
+            m += path(
+              corners(l, o).map(at),
+              C[l.look || LOOKS[i]],
+              l.dash ? ' stroke-dasharray="7 5"' : '',
+            );
+          });
+          m += late;
+          (o.lines || []).forEach(function (l, i) {
+            if (l.name)
+              m += word(f1(X(l.tag[0])), f1(Y(l.tag[1])), l.name, C[l.look || LOOKS[i]], 14);
+          });
+          (o.dots || []).forEach(function (d) {
+            var p = at(d);
+            m += dot(p, C[d[3] || 'ink']);
+            // The name stands on the right, or on the left when d[4] says so.
+            if (d[2])
+              m += word(
+                f1(p[0] + (d[4] ? -9 : 9)),
+                f1(p[1] - 8),
+                d[2],
+                C[d[3] || 'ink'],
+                14,
+                d[4] ? 'end' : 'start',
+              );
+          });
+          if (o.yn) m += word(left - 2 > 20 ? 6 : left, 14, o.yn, C.ink, 13, 'start');
+          else if (o.x[0] < 0) m += word(f1(zero[0] + 9), top + 10, 'y', C.ink, 13);
+          var under = zero[1] > foot - 16 ? 20 : 6;
+          if (o.xn) m += word(346, foot + under + 14, o.xn, C.ink, 13, 'end');
+          else if (o.x[0] < 0) m += word(342, f1(zero[1] - 7), 'x', C.ink, 13);
+          return { m: m, h: foot + under + (o.xn ? 20 : 4), at: at };
+        }
+
+        /** The shapes a small graph can have, from 0 to 1. */
+        var SHAPES = {
+          up: function (x) {
+            return x;
+          },
+          down: function (x) {
+            return 1 - x;
+          },
+          flat: function () {
+            return 0.6;
+          },
+          'gentle, then steep': function (x) {
+            return x * x;
+          },
+          'steep, then gentle': function (x) {
+            return Math.sqrt(x);
+          },
+          'falls fast, then slowly': function (x) {
+            return Math.exp(-3.2 * x);
+          },
+          'falls slowly, then fast': function (x) {
+            return 1 - x * x;
+          },
+          hill: function (x) {
+            return 4 * x * (1 - x);
+          },
+        };
+        /** Small graphs side by side, named A, B, C: { x, y: names of the axes, list: [shape or corners in 0 to 1] }. */
+        function minis(o) {
+          var m = '';
+          o.list.forEach(function (g, i) {
+            var x0 = 24 + i * 114;
+            var pts = [];
+            if (typeof g === 'string')
+              for (var k = 0; k <= 24; k += 1) pts.push([k / 24, SHAPES[g](k / 24)]);
+            else pts = g;
+            m +=
+              '<path d="M' +
+              x0 +
+              ' 24V112H' +
+              (x0 + 92) +
+              '" fill="none" stroke="' +
+              C.ink +
+              '" stroke-width="1.6"/>';
+            m += path(
+              pts.map(function (p) {
+                return [x0 + p[0] * 84, 112 - p[1] * 78];
+              }),
+              C.blue,
+            );
+            m += word(x0 + 46, 146, 'ABC'[i], C.ink, 16);
+            m +=
+              word(x0 + 92, 127, o.x, C.mute, 11, 'end') +
+              word(x0 - 4, 16, o.y, C.mute, 11, 'start');
+          });
+          return { m: m, h: 154 };
+        }
+
+        /* ---- A jar that fills ---- */
+        function size(w) {
+          return w.reduce(function (t, p) {
+            return t + p[0] * p[1];
+          }, 0);
+        }
+        /** How high the water stands in a jar w: [[width, height], ...] from the bottom, with so much in it. */
+        function level(w, water) {
+          var h = 0;
+          for (var i = 0; i < w.length; i += 1) {
+            var full = w[i][0] * w[i][1];
+            if (water <= full + 1e-9) return h + water / w[i][0];
+            water -= full;
+            h += w[i][1];
+          }
+          return h;
+        }
+        /** The jar with its middle at cx, foot at y, water up to `up`; all lengths in points. */
+        function vessel(w, cx, y, up) {
+          var m = '';
+          var h = 0;
+          var L = [];
+          var R = [];
+          w.forEach(function (p) {
+            var wet = Math.max(0, Math.min(p[1], up - h));
+            if (wet)
+              m +=
+                '<rect x="' +
+                (cx - p[0] / 2) +
+                '" y="' +
+                f1(y - h - wet) +
+                '" width="' +
+                p[0] +
+                '" height="' +
+                f1(wet) +
+                '" fill="#bcd9f0"/>';
+            L.push([cx - p[0] / 2, y - h], [cx - p[0] / 2, y - h - p[1]]);
+            R.push([cx + p[0] / 2, y - h], [cx + p[0] / 2, y - h - p[1]]);
+            h += p[1];
+          });
+          return m + path(L.reverse().concat(R), C.ink);
+        }
+
+        function show(ui, p, label) {
+          ui.scene(p.h, p.m, label);
+        }
+        var pictures = {
+          table: Lab.table,
+          graph: function (ui, a) {
+            show(ui, graph(a[0]), 'A graph');
+          },
+          minis: function (ui, a) {
+            show(ui, minis(a[0]), 'Three small graphs: A, B and C');
+          },
+          jar: function (ui, a) {
+            show(ui, { m: vessel(a[0].w, 180, 130, 0), h: 140 }, 'A glass, seen from the side');
+          },
+        };
+
+        /** The sum behind a point: 2 × (−3) + 1. */
+        function sum(t, x) {
+          var by = num(Math.abs(t.m)) + ' × ' + (x < 0 ? '(' + num(x) + ')' : num(x));
+          if (Math.abs(t.m) === 1) by = x < 0 ? '(' + num(x) + ')' : num(x);
+          if (t.m < 0) return num(t.c) + ' − ' + by;
+          return (
+            by.replace(/^\((.*)\)$/, '$1') +
+            (t.c ? (t.c < 0 ? ' − ' : ' + ') + num(Math.abs(t.c)) : '')
+          );
+        }
+        /** Plot a line point by point: tasks [{ q, m, c, xs, by: how far one tap moves, grid, ok }]. */
+        function plotStep(base, d) {
+          return Object.assign(
+            {
+              start: start(d, function () {
+                return { n: 0, y: 0 };
+              }),
+              draw: function (ui, s) {
+                var t = d[s.at];
+                var v = s.v[s.at];
+                var ok = function (k) {
+                  return s.v[k].n === d[k].xs.length;
+                };
+                head(ui, s, d, ok, 'Line');
+                var x = t.xs[v.n];
+                var y = function (a) {
+                  return t.m * a + t.c;
+                };
+                var dots = t.xs.slice(0, v.n).map(function (a) {
+                  return [a, y(a), '', 'blue'];
+                });
+                var done = ok(s.at);
+                if (!done) dots.push([x, v.y, '', 'red']);
+                ui.eq(
+                  done
+                    ? 'All ' + t.xs.length + ' points lie on one line'
+                    : '*x* = ' + num(x) + ': *y* = ' + sum(t, x) + ' = ?',
+                );
+                show(
+                  ui,
+                  graph(
+                    Object.assign({}, t.grid, {
+                      dots: dots,
+                      lines: done ? [{ m: t.m, c: t.c }] : [],
+                    }),
+                  ),
+                  'Grid with ' + v.n + ' points',
+                );
+                if (done) return Lab.finish(ui, s, d.length, ok, t.ok, 'line');
+                var go = function (n) {
+                  return function () {
+                    v.y += n;
+                    s.bad = null;
+                  };
+                };
+                ui.mover(
+                  [
+                    ['↓', 'Point lower', go(-t.by), v.y - t.by < t.grid.y[0]],
+                    ['↑', 'Point higher', go(t.by), v.y + t.by > t.grid.y[1]],
+                  ],
+                  '(' + num(x) + ', ' + num(v.y) + ')',
+                );
+                ui.button('Put the point here', function () {
+                  s.bad = v.y === y(x) ? null : 0;
+                  if (s.bad === null) v.n += 1;
+                });
+                if (s.bad !== null)
+                  ui.say(
+                    'Work out ' +
+                      sum(t, x) +
+                      ' first. The red point is ' +
+                      (v.y < y(x) ? 'too low.' : 'too high.'),
+                    'bad',
+                  );
+                return undefined;
+              },
+            },
+            base,
+          );
+        }
+
+        /** Tap the points that fit: tasks [{ q, grid, pts: [[x, y, reason]], line: { m, c } or { pts }, ok }]: '' fits. */
+        function pickStep(base, d) {
+          return Object.assign(
+            {
+              start: start(d, function () {
+                return [];
+              }),
+              draw: function (ui, s) {
+                var t = d[s.at];
+                var on = s.v[s.at];
+                var ok = function (k) {
+                  return (
+                    s.v[k].length ===
+                    d[k].pts.filter(function (p) {
+                      return !p[2];
+                    }).length
+                  );
+                };
+                head(ui, s, d, ok, 'Line');
+                var done = ok(s.at);
+                var name = function (p) {
+                  return '(' + num(p[0]) + ', ' + num(p[1]) + ')';
+                };
+                var dots = on.map(function (i) {
+                  return [t.pts[i][0], t.pts[i][1], '', 'blue'];
+                });
+                if (s.bad !== null) dots.push([t.pts[s.bad][0], t.pts[s.bad][1], '', 'red']);
+                show(
+                  ui,
+                  graph(Object.assign({}, t.grid, { dots: dots, lines: done ? [t.line] : [] })),
+                  'Grid with ' + on.length + ' points',
+                );
+                ui.board(
+                  t.pts.map(function (p, i) {
+                    var had = on.indexOf(i) >= 0;
+                    return {
+                      t: name(p),
+                      cls: 'word' + (had ? ' good' : s.bad === i ? ' bad' : ''),
+                      off: had || done,
+                      tap: function () {
+                        s.bad = p[2] ? i : null;
+                        if (!p[2]) on.push(i);
+                      },
+                    };
+                  }),
+                  3,
+                  'act',
+                );
+                if (done) return Lab.finish(ui, s, d.length, ok, t.ok, 'line');
+                if (s.bad !== null) ui.say(t.pts[s.bad][2], 'bad');
+                return undefined;
+              },
+            },
+            base,
+          );
+        }
+
+        /**
+         * Go across, then up or down, from A to B: tasks [{ q, grid, a, b, dx, dy: one tap, xu, yu: units, more: other
+         * lines, tiles: [[words, reason]], ok }].
+         */
+        function climbStep(base, d) {
+          return Object.assign(
+            {
+              start: start(d, function () {
+                return { x: 0, y: 0, done: false };
+              }),
+              draw: function (ui, s) {
+                var t = d[s.at];
+                var v = s.v[s.at];
+                var dx = t.dx || 1;
+                var dy = t.dy || 1;
+                var ok = function (k) {
+                  return s.v[k].done;
+                };
+                head(ui, s, d, ok, 'Line');
+                var P = [t.a[0] + v.x * dx, t.a[1] + v.y * dy];
+                var there = P[0] === t.b[0] && P[1] === t.b[1];
+                var xu = t.xu ? ' ' + t.xu : '';
+                var yu = t.yu ? ' ' + t.yu : '';
+                ui.eq(
+                  'Across: ' +
+                    num(v.x * dx) +
+                    (v.x * dx === 1 ? xu.replace(/s$/, '') : xu) +
+                    '\n' +
+                    (v.y < 0 ? 'Down: ' : 'Up: ') +
+                    num(Math.abs(v.y * dy)) +
+                    yu,
+                );
+                var G = graph(
+                  Object.assign({}, t.grid, {
+                    lines: t.more || [{ pts: [t.a, t.b] }],
+                    dots: [
+                      [t.a[0], t.a[1], 'A', 'ink', t.b[1] > t.a[1]],
+                      [t.b[0], t.b[1], 'B'],
+                    ],
+                  }),
+                );
+                var legs = [t.a, [P[0], t.a[1]], P].map(G.at);
+                G.m +=
+                  path(legs.slice(0, 2), C.deep) +
+                  path(legs.slice(1), C.green) +
+                  dot(legs[2], C.red, 6);
+                show(ui, G, 'A line from A to B, and a way across and up');
+                if (v.done) return Lab.finish(ui, s, d.length, ok, t.ok, 'line');
+                if (there) {
+                  ui.line(t.ask || 'What is the gradient?');
+                  choose(ui, s, t.tiles, 1, function () {
+                    v.done = true;
+                  });
+                  return undefined;
+                }
+                ui.line('Go from A to B: first across, then up or down.');
+                var go = function (x, y) {
+                  return function () {
+                    v.x += x;
+                    v.y += y;
+                  };
+                };
+                ui.mover(
+                  [
+                    ['←', 'Back', go(-1, 0), v.x === 0],
+                    ['→', 'Across', go(1, 0), P[0] + dx > t.grid.x[1]],
+                    ['↓', 'Down', go(0, -1), P[1] - dy < t.grid.y[0]],
+                    ['↑', 'Up', go(0, 1), P[1] + dy > t.grid.y[1]],
+                  ],
+                  '',
+                );
+                return undefined;
+              },
+            },
+            base,
+          );
+        }
+
+        /**
+         * Turn and lift a line: tasks [{ q, grid, from: [m, c], want: [m, c], by: [one tap of m, of c], goal: true to show
+         * the line that is wanted, more: other lines, dots, letters: [x, y], ok }].
+         */
+        function lineStep(base, d) {
+          return Object.assign(
+            {
+              start: start(d, function (t) {
+                return t.from.slice();
+              }),
+              draw: function (ui, s) {
+                var t = d[s.at];
+                var v = s.v[s.at];
+                var by = t.by || [1, 1];
+                var L = t.letters || ['x', 'y'];
+                var ok = function (k) {
+                  return s.v[k][0] === d[k].want[0] && s.v[k][1] === d[k].want[1];
+                };
+                head(ui, s, d, ok, 'Line');
+                ui.eq('*' + L[1] + '* = ' + rule(v[0], v[1], L[0]));
+                var lines = (t.more || []).concat(
+                  t.goal ? [{ m: t.want[0], c: t.want[1], look: 'red', dash: true }] : [],
+                );
+                lines = lines.concat([{ m: v[0], c: v[1], look: ok(s.at) ? 'green' : 'blue' }]);
+                show(
+                  ui,
+                  graph(
+                    Object.assign({}, t.grid, {
+                      lines: lines,
+                      dots: (t.dots || []).concat([[0, v[1], '', 'deep']]),
+                    }),
+                  ),
+                  'The line ' + rule(v[0], v[1], L[0]).replace(/\*/g, ''),
+                );
+                if (ok(s.at)) return Lab.finish(ui, s, d.length, ok, t.ok, 'line');
+                var go = function (k, n) {
+                  return function () {
+                    v[k] = tidy(v[k] + n);
+                  };
+                };
+                var most = t.most || [4, 4];
+                ui.mover(
+                  [
+                    ['−', 'Gradient less', go(0, -by[0]), v[0] - by[0] < -most[0] * by[0]],
+                    ['+', 'Gradient more', go(0, by[0]), v[0] + by[0] > most[0] * by[0]],
+                  ],
+                  'Gradient',
+                );
+                ui.mover(
+                  [
+                    ['−', 'Line lower', go(1, -by[1]), v[1] - by[1] < t.grid.y[0]],
+                    ['+', 'Line higher', go(1, by[1]), v[1] + by[1] > t.grid.y[1]],
+                  ],
+                  'Lift',
+                );
+                return undefined;
+              },
+            },
+            base,
+          );
+        }
+
+        /** Ride along the graph: tasks [{ q, graph, by, from, want: x, xu, yu: units, no: after a wrong place, ok }]. */
+        function rideStep(base, d) {
+          return Object.assign(
+            {
+              start: start(d, function (t) {
+                return { x: t.from || 0, done: false };
+              }),
+              draw: function (ui, s) {
+                var t = d[s.at];
+                var v = s.v[s.at];
+                var ok = function (k) {
+                  return s.v[k].done;
+                };
+                head(ui, s, d, ok, 'Graph');
+                var g = t.graph;
+                var seen = g.lines
+                  .map(function (l, i) {
+                    return [height(l, v.x), l.name, LOOKS[i]];
+                  })
+                  .filter(function (r) {
+                    return r[0] !== null;
+                  });
+                ui.eq(g.xn + ': ' + (g.xl ? g.xl[Math.round((v.x - g.x[0]) / g.x[2])] : num(v.x)));
+                show(
+                  ui,
+                  graph(
+                    Object.assign({}, g, {
+                      guide: seen.length === 1 ? [v.x, seen[0][0]] : null,
+                      dots: seen.map(function (r) {
+                        return [v.x, r[0], '', 'ink'];
+                      }),
+                    }),
+                  ),
+                  'A graph with a point on it',
+                );
+                ui.line(
+                  seen
+                    .map(function (r) {
+                      return (r[1] ? r[1] + ': ' : 'Height: ') + num(r[0]) + ' ' + t.yu;
+                    })
+                    .join(', '),
+                );
+                if (v.done) return Lab.finish(ui, s, d.length, ok, t.ok, 'graph');
+                var go = function (n) {
+                  return function () {
+                    v.x = tidy(v.x + n);
+                    s.bad = null;
+                  };
+                };
+                ui.mover(
+                  [
+                    ['←', 'Back along the graph', go(-t.by), v.x - t.by < g.x[0]],
+                    ['→', 'On along the graph', go(t.by), v.x + t.by > g.x[1]],
+                  ],
+                  'Ride',
+                );
+                ui.button('It is here', function () {
+                  s.bad = v.x === t.want ? null : 0;
+                  if (s.bad === null) v.done = true;
+                });
+                if (s.bad !== null) ui.say(t.no, 'bad');
+                return undefined;
+              },
+            },
+            base,
+          );
+        }
+
+        /** Fill a jar cup by cup: tasks [{ q, w: [[width, height]] from the bottom, cups, tiles: [[words, reason]], ok }]. */
+        function pourStep(base, d) {
+          return Object.assign(
+            {
+              start: start(d, function () {
+                return { said: false, n: 0 };
+              }),
+              draw: function (ui, s) {
+                var t = d[s.at];
+                var v = s.v[s.at];
+                var ok = function (k) {
+                  return s.v[k].said && s.v[k].n === d[k].cups;
+                };
+                head(ui, s, d, ok, 'Glass');
+                var cup = size(t.w) / t.cups;
+                var tall = level(t.w, size(t.w));
+                var m = vessel(t.w, 78, 136, level(t.w, v.n * cup));
+                m +=
+                  '<path d="M178 20V136H346" fill="none" stroke="' +
+                  C.ink +
+                  '" stroke-width="1.6"/>';
+                var pts = [];
+                for (var i = 0; i <= v.n; i += 1)
+                  pts.push([178 + (i / t.cups) * 156, 136 - (level(t.w, i * cup) / tall) * 104]);
+                if (v.n) m += path(pts, C.blue);
+                pts.forEach(function (p) {
+                  m += dot(p, C.deep, 4);
+                });
+                m +=
+                  word(182, 14, 'Height of the water', C.mute, 12, 'start') +
+                  word(346, 154, 'Cups', C.mute, 12, 'end');
+                ui.eq(v.n + ' of ' + t.cups + ' cups');
+                ui.scene(
+                  162,
+                  m,
+                  'A glass with ' + v.n + ' cups of water, and the graph of its height',
+                );
+                if (ok(s.at)) return Lab.finish(ui, s, d.length, ok, t.ok, 'glass');
+                if (!v.said) {
+                  ui.line('Think first: which graph will come?');
+                  choose(ui, s, t.tiles, 1, function () {
+                    v.said = true;
+                  });
+                  return undefined;
+                }
+                ui.line('Now fill the glass.');
+                ui.button('Pour a cup', function () {
+                  v.n += 1;
+                });
+                return undefined;
+              },
+            },
+            base,
+          );
+        }
+        return {
+          pictures: pictures,
+          plotStep: plotStep,
+          pickStep: pickStep,
+          climbStep: climbStep,
+          lineStep: lineStep,
+          rideStep: rideStep,
+          pourStep: pourStep,
+        };
+      })();
+    </script>
+
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Steep means fast',
+          intro: 'On a distance–time graph the gradient is the speed: distance ÷ time.',
+          climb: [
+            {
+              q: 'Go from A to B. How fast is this car?',
+              grid: { x: [0, 5, 1], y: [0, 160, 20, 2], xn: 'Hours', yn: 'Kilometres' },
+              a: [0, 0],
+              b: [3, 120],
+              dy: 20,
+              xu: 'hours',
+              yu: 'km',
+              ask: 'What is the speed?',
+              tiles: [
+                ['3 ÷ 120 = 0.025 km/h', 'Distance ÷ time, not time ÷ distance.'],
+                ['120 ÷ 3 = 40 km/h', ''],
+                ['120 × 3 = 360 km/h', 'Divide: how far in 1 hour?'],
+              ],
+              ok: '120 km in 3 hours: 40 km in each hour.',
+            },
+            {
+              q: 'Now the car comes back. Go from A to B, then find its speed.',
+              grid: { x: [0, 5, 1], y: [0, 160, 20, 2], xn: 'Hours', yn: 'Kilometres' },
+              a: [1, 140],
+              b: [3, 20],
+              dy: 20,
+              xu: 'hours',
+              yu: 'km',
+              ask: 'What is the speed?',
+              tiles: [
+                ['−60 km/h', 'A speed has no minus. The minus only says that it comes back.'],
+                ['20 ÷ 3 = 6.7 km/h', 'It drives from 140 to 20: that is 120 km.'],
+                ['120 ÷ 2 = 60 km/h', ''],
+              ],
+              ok: '120 km in 2 hours, on the way back.',
+            },
+            {
+              q: 'Here the time is in minutes. Go from A to B, then find the speed.',
+              grid: { x: [0, 50, 10], y: [0, 16, 2, 2], xn: 'Minutes', yn: 'Kilometres' },
+              a: [0, 0],
+              b: [30, 12],
+              dx: 10,
+              dy: 2,
+              xu: 'minutes',
+              yu: 'km',
+              ask: 'What is the speed in km/h?',
+              tiles: [
+                ['12 ÷ 30 = 0.4 km/h', 'That is km in 1 minute. An hour has 60 minutes.'],
+                ['12 ÷ 0.5 = 24 km/h', ''],
+                ['12 ÷ 0.3 = 40 km/h', '30 minutes are 0.5 hours, not 0.3.'],
+              ],
+              ok: '30 minutes are half an hour. In a full hour it is 24 km.',
+            },
+          ],
+          work: [
+            {
+              q: 'A train drives 240 km in 3 hours. Find its speed.',
+              parts: [80, ' km/h'],
+              why: [
+                [[720], 'Divide, do not multiply.'],
+                [[243], 'Divide, do not add.'],
+              ],
+              hint: 'How far in 1 hour?',
+              ok: '240 ÷ 3 = 80.',
+            },
+            {
+              q: 'Hany cycles 9 km in 45 minutes. Find his speed in km/h.',
+              parts: ['45 minutes = ', 0.75, ' hours\nSpeed: ', 12, ' km/h'],
+              why: [
+                [[0.45, 20], '45 minutes are 45 out of 60.'],
+                [[0.75, 6.75], 'Divide 9 by 0.75, do not multiply.'],
+                [[0.75, 0.2], '9 ÷ 45 is km in 1 minute.'],
+              ],
+              hint: '45 ÷ 60. Then 9 ÷ 0.75.',
+              ok: '3 km in 15 minutes, so 12 km in 60 minutes.',
+            },
+            {
+              q: 'Find the average speed of the whole trip, with the stop.',
+              pic: [
+                'graph',
+                {
+                  x: [0, 6, 1],
+                  y: [0, 240, 40],
+                  xn: 'Hours',
+                  yn: 'Kilometres',
+                  lines: [
+                    {
+                      pts: [
+                        [0, 0],
+                        [2, 80],
+                        [3, 80],
+                        [5, 200],
+                      ],
+                    },
+                  ],
+                },
+              ],
+              parts: ['Total: ', 200, ' km in ', 5, ' hours\nAverage: ', 40, ' km/h'],
+              why: [
+                [[200, 4, 50], 'The stop counts too: 5 hours in all.'],
+                [[280, 5, 56], 'Read the height at the end: 200 km.'],
+              ],
+              hint: 'All the kilometres ÷ all the hours.',
+              ok: '200 ÷ 5 = 40.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find the speed.',
+              pic: [
+                'graph',
+                {
+                  x: [0, 5, 1],
+                  y: [0, 300, 50, 2],
+                  xn: 'Hours',
+                  yn: 'Kilometres',
+                  lines: [
+                    {
+                      pts: [
+                        [0, 0],
+                        [4, 200],
+                      ],
+                    },
+                  ],
+                  dots: [[4, 200, '']],
+                },
+              ],
+              parts: [50, ' km/h'],
+              why: [
+                [[200], 'That is the distance. Divide by the 4 hours.'],
+                [[800], 'Divide, do not multiply.'],
+              ],
+              hint: 'How far in 4 hours?',
+              ok: '200 ÷ 4 = 50.',
+            },
+            {
+              q: 'Find the speed in each part.',
+              pic: [
+                'graph',
+                {
+                  x: [0, 6, 1],
+                  y: [0, 160, 20, 2],
+                  xn: 'Hours',
+                  yn: 'Kilometres',
+                  lines: [
+                    {
+                      pts: [
+                        [0, 0],
+                        [2, 60],
+                        [4, 60],
+                        [5, 140],
+                      ],
+                    },
+                  ],
+                },
+              ],
+              parts: [
+                '0 to 2 hours: ',
+                30,
+                ' km/h\n2 to 4 hours: ',
+                0,
+                ' km/h\n4 to 5 hours: ',
+                80,
+                ' km/h',
+              ],
+              why: [
+                [[30, 0, 140], 'In the last part it drives from 60 to 140.'],
+                [[30, 60, 80], 'On a flat part it stands still.'],
+                [[30, 0, 28], 'Take only the last part: 80 km in 1 hour.'],
+                [[60, 0, 80], 'The first 60 km take 2 hours.'],
+              ],
+              hint: 'For each part: distance ÷ time.',
+              ok: '60 ÷ 2, 0 ÷ 2 and 80 ÷ 1.',
+            },
+            {
+              q: 'Which car is faster?',
+              pic: [
+                'graph',
+                {
+                  x: [0, 4, 1],
+                  y: [0, 100, 10, 2],
+                  xn: 'Hours',
+                  yn: 'Kilometres',
+                  lines: [
+                    {
+                      pts: [
+                        [0, 40],
+                        [4, 80],
+                      ],
+                      name: 'A',
+                      tag: [0.6, 57],
+                    },
+                    {
+                      pts: [
+                        [0, 0],
+                        [4, 60],
+                      ],
+                      name: 'B',
+                      tag: [2.9, 28],
+                    },
+                  ],
+                },
+              ],
+              options: [
+                'A, because its line is higher',
+                'B, because its line is steeper',
+                'They are equally fast',
+              ],
+              a: 1,
+              why: [
+                'Higher only means further away.',
+                '',
+                'A drives 40 km and B 60 km in 4 hours.',
+              ],
+              hint: 'How far does each one drive in 4 hours?',
+              ok: 'A: 10 km/h. B: 15 km/h.',
+            },
+            {
+              q: 'A bus drives 18 km in 20 minutes. Find its speed in km/h.',
+              parts: [54, ' km/h'],
+              why: [
+                [[0.9], 'That is km in 1 minute.'],
+                [[90], '20 minutes are not 0.2 hours.'],
+                [[36], 'An hour has three times 20 minutes.'],
+              ],
+              hint: 'How often do 20 minutes fit in 1 hour?',
+              ok: '3 × 18 = 54.',
+            },
+            {
+              q: 'A boat comes back from 24 km away to 0 km. It takes 1.5 hours. Find its speed.',
+              parts: [16, ' km/h'],
+              why: [
+                [[36], 'Divide, do not multiply.'],
+                [[22.5], 'Divide, do not subtract.'],
+              ],
+              hint: '24 ÷ 1.5.',
+              ok: '8 km in half an hour, so 16 km in 1 hour.',
+            },
+            {
+              q: 'Nour runs 120 m in 15 seconds. Find her speed.',
+              parts: [8, ' m/s'],
+              why: [
+                [[0.125], 'Distance ÷ time.'],
+                [[1800], 'Divide, do not multiply.'],
+              ],
+              hint: 'How many metres in 1 second?',
+              ok: '120 ÷ 15 = 8.',
+            },
+            {
+              q: 'A car drives at 70 km/h for 2.5 hours. How high does its distance–time graph go?',
+              parts: [175, ' km'],
+              why: [
+                [[28], 'Multiply: 70 km in each hour.'],
+                [[72.5], 'Multiply, do not add.'],
+                [[140], 'That is for 2 hours.'],
+              ],
+              hint: '70 for each hour.',
+              ok: '70 × 2.5 = 175.',
+            },
+            {
+              q: 'How long does a car need for 90 km at 60 km/h?',
+              parts: [1.5, ' hours'],
+              why: [
+                [[0.67], 'Distance ÷ speed, not speed ÷ distance.'],
+                [[30], 'Divide, do not subtract.'],
+                [[1.3], '1 hour and a half is 1.5.'],
+              ],
+              hint: '60 km in 1 hour. How long for the other 30 km?',
+              ok: '90 ÷ 60 = 1.5.',
+            },
+            {
+              q: 'Mona cycles 10 km in 40 minutes. Ali cycles at 14 km/h. Who is faster?',
+              parts: ['Mona: ', 15, ' km/h\nShe is ', 1, ' km/h faster'],
+              why: [
+                [[25, 11], '40 minutes are not 0.4 hours.'],
+                [[4, 10], '10 km ÷ 40 minutes. Turn it into 1 hour.'],
+              ],
+              hint: '10 km in 40 minutes: how many in 20? And in 60?',
+              ok: '5 km in 20 minutes, so 15 km in 60 minutes.',
+            },
+            {
+              q: 'A student writes: "The line goes down from 30 km to 0 km in 1 hour. The speed is −30 km/h." What is right?',
+              options: [
+                'The speed is 30 km/h, on the way back',
+                'The student is right',
+                'The speed is 0 km/h',
+              ],
+              a: 0,
+              why: ['', 'The gradient is −30. A speed has no minus.', 'It moves 30 km in 1 hour.'],
+              hint: 'What does the minus tell you?',
+              ok: 'The minus only says: back to the start.',
+            },
+          ],
+          end: 'You can find a speed from a graph.',
+          how: [
+            'For every question',
+            'How far? How long?',
+            'Distance ÷ time.',
+            'Turn minutes into hours for km/h.',
+          ],
+          words: [
+            ['Speed', 'Distance ÷ time'],
+            ['Steeper', 'Faster'],
+            ['Flat', 'Speed 0'],
+            ['Average speed', 'All the distance ÷ all the time'],
+            ['30 minutes', '0.5 hours'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Graphs.pictures,
+            steps: [
+              Graphs.climbStep(
+                {
+                  id: 'climb',
+                  tab: 'Climb',
+                  how: [
+                    'What to look for',
+                    'Gold is the time.',
+                    'Green is the distance.',
+                    'Distance ÷ time is the speed.',
+                  ],
+                },
+                DATA.climb,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three rules',
+                  'Distance ÷ time.',
+                  '45 minutes are 0.75 hours.',
+                  'For the average the stop counts too.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

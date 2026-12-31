@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Writing a function lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Writing a function<small>Learner 8, Chapter 11</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Once, and again each time',
+          intro:
+            'A function has a part that is always there, and a part that comes again each time.',
+          bill: [
+            {
+              q: 'A boat costs 12 dollars, and 6 dollars for each hour. For how many hours is the bill 42 dollars?',
+              fix: 12,
+              per: 6,
+              each: 'hour',
+              letter: 'h',
+              start: 0,
+              want: 5,
+              max: 6,
+              unit: 'dollars',
+              ok: '12 is always there and 6 comes again each hour: *c* = 6*h* + 12.',
+            },
+            {
+              q: 'A plant is 9 cm high. It grows 4 cm each week. After how many weeks is it 25 cm high?',
+              fix: 9,
+              per: 4,
+              each: 'week',
+              letter: 'w',
+              start: 1,
+              want: 4,
+              max: 6,
+              unit: 'cm',
+              ok: 'It starts at 9 and grows 4 each week: *h* = 4*w* + 9.',
+            },
+            {
+              q: 'A phone card costs 5 dollars, and 3 dollars for each film. For how many films is the bill 26 dollars?',
+              fix: 5,
+              per: 3,
+              each: 'film',
+              letter: 'n',
+              start: 2,
+              want: 7,
+              max: 8,
+              unit: 'dollars',
+              ok: '*c* = 3*n* + 5. The number in front of *n* comes again for each film.',
+            },
+          ],
+          work: [
+            {
+              q: 'A van costs 40 dollars, and 15 dollars for each hour. Write the cost *c* for *h* hours.',
+              parts: ['*c* = ', 15, '*h* + ', 40],
+              why: [
+                [[40, 15], 'The letter goes with the part that comes again: 15 for each hour.'],
+                [[55, 40], 'Do not add the two numbers.'],
+              ],
+              hint: 'Which number comes again each hour?',
+              ok: '15 for each hour, and 40 once.',
+            },
+            {
+              q: 'A tank holds 90 litres. Each minute 5 litres flow out. Write the litres *L* after *t* minutes.',
+              parts: ['*L* = ', 90, ' − ', 5, '*t*'],
+              why: [
+                [[5, 90], 'Start with what is there first: 90.'],
+                [[85, 5], 'After 0 minutes it still holds 90 litres.'],
+              ],
+              hint: 'What does it hold at the start? What goes away each minute?',
+              ok: '90 at the start, and 5 less each minute.',
+            },
+            {
+              q: 'Mona is *n* years old. Her mother is 4 years older than 3 times Mona’s age. Write the age *m* of her mother.',
+              parts: ['*m* = ', 3, '*n* + ', 4],
+              why: [
+                [[4, 3], '"3 times" goes in front of *n*.'],
+                [[7, 4], 'Do not add 3 and 4.'],
+              ],
+              hint: 'First 3 times *n*. Then 4 more.',
+              ok: 'If Mona is 10, her mother is 3 × 10 + 4 = 34.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Cups with a name cost 7 dollars each. Sending them costs 5 dollars. Write the cost *c* of *n* cups.',
+              parts: ['*c* = ', 7, '*n* + ', 5],
+              why: [
+                [[5, 7], 'Each cup costs 7: write 7 in front of *n*.'],
+                [[12, 5], 'You pay for sending only once.'],
+              ],
+              hint: 'What do you pay for each cup? What do you pay once?',
+              ok: '7 for each cup, and 5 once.',
+            },
+            {
+              q: 'A room costs 85 dollars for each night. Cleaning costs 40 dollars once.',
+              parts: ['4 nights: ', 380, ' dollars\n*c* = ', 85, '*n* + ', 40],
+              why: [
+                [[500, 85, 40], 'Cleaning is paid only once, not each night.'],
+                [[340, 85, 40], 'Add the cleaning too.'],
+                [[380, 40, 85], '85 comes again each night: write it in front of *n*.'],
+              ],
+              hint: '4 × 85, then add 40.',
+              ok: '340 + 40 = 380.',
+            },
+            {
+              q: 'A candle is 24 cm long. It gets 3 cm shorter each hour. Write its length *l* after *h* hours.',
+              parts: ['*l* = ', 24, ' − ', 3, '*h*'],
+              why: [
+                [[3, 24], 'It starts with 24 cm.'],
+                [[21, 3], 'At the start, after 0 hours, it is 24 cm.'],
+              ],
+              hint: 'Start with 24. Take 3 away for each hour.',
+              ok: 'After 8 hours it is 24 − 24 = 0.',
+            },
+            {
+              q: 'Omar is 3 years younger than half of his father’s age *f*. Which function gives Omar’s age *a*?',
+              options: [
+                '*a* = 3 − [[*f*/2]]',
+                '*a* = [[*f*/2]] − 3',
+                '*a* = 2*f* − 3',
+                '*a* = [[*f*/2]] + 3',
+              ],
+              a: 1,
+              why: [
+                'Turn it round: take 3 away from the half.',
+                '',
+                'Half means divide by 2.',
+                'Younger means less.',
+              ],
+              hint: 'First half of *f*. Then 3 less.',
+              ok: 'If his father is 40, Omar is 20 − 3 = 17.',
+            },
+            {
+              q: 'Write a function for the perimeter *p* of this rectangle.',
+              pic: [
+                'figure',
+                {
+                  pts: [
+                    [0, 0],
+                    [9, 0],
+                    [9, 4],
+                    [0, 4],
+                  ],
+                  text: [
+                    [0, 'x + 5 cm'],
+                    [1, 'x cm', 'deep'],
+                  ],
+                },
+              ],
+              parts: ['*p* = ', 4, '*x* + ', 10],
+              why: [
+                [[2, 5], 'That is only two of the sides.'],
+                [[4, 5], 'The 5 is there twice.'],
+                [[2, 10], 'Count *x* on all four sides.'],
+              ],
+              hint: 'Go round: (*x* + 5) + *x* + (*x* + 5) + *x*.',
+              ok: 'Four times *x*, and 5 + 5.',
+            },
+            {
+              q: 'Write a function for the area *a* of this shape.',
+              pic: [
+                'figure',
+                {
+                  pts: [
+                    [0, 0],
+                    [8, 0],
+                    [8, 3],
+                    [5, 3],
+                    [5, 6],
+                    [0, 6],
+                  ],
+                  text: [
+                    [5, '6 cm', 'deep'],
+                    [2, '3 cm'],
+                    [1, '4 cm', 'deep'],
+                    [4, 'x cm'],
+                  ],
+                  cuts: [[5, 0, 5, 3]],
+                },
+              ],
+              parts: ['*a* = ', 6, '*x* + ', 12],
+              why: [
+                [[6, 7], 'Multiply 3 and 4 for the small rectangle.'],
+                [[12, 6], '*x* belongs to the rectangle that is 6 cm high.'],
+              ],
+              hint: 'Cut it into two rectangles: *x* by 6, and 3 by 4.',
+              ok: '6 × *x* and 3 × 4.',
+            },
+            {
+              q: 'When *x* = 3, *y* = 12. Tap every function that can be right.',
+              cols: 2,
+              options: [
+                '*y* = 4*x*',
+                '*y* = *x* + 12',
+                '*y* = 2*x* + 6',
+                '*y* = 18 − 2*x*',
+                '*y* = 5*x* − 2',
+              ],
+              a: ['*y* = 4*x*', '*y* = 2*x* + 6', '*y* = 18 − 2*x*'],
+              why: { '*y* = *x* + 12': '3 + 12 = 15.', '*y* = 5*x* − 2': '15 − 2 = 13.' },
+              hint: 'Put 3 in the place of *x* in each one.',
+              ok: 'One pair of numbers fits many functions.',
+            },
+            {
+              q: 'A party for *n* children costs *c* = 9*n* + 30 dollars. What does the 30 tell you?',
+              options: [
+                'The cost for each child',
+                'The number of children',
+                'The cost that is always there',
+              ],
+              a: 2,
+              why: ['That is the 9.', 'That is *n*.', ''],
+              hint: 'What do you pay when *n* = 0?',
+              ok: '30 is there also with 0 children.',
+            },
+            {
+              q: 'A carpenter takes one amount for coming, and an amount for each hour. 1 hour costs 50 dollars and 3 hours cost 110 dollars.',
+              parts: ['Each hour: ', 30, ' dollars\nFor coming: ', 20, ' dollars'],
+              why: [
+                [[60, 20], '60 dollars are for 2 more hours.'],
+                [[50, 0], 'Then 3 hours would cost 150 dollars.'],
+                [[30, 50], 'Take the first hour away: 50 − 30.'],
+              ],
+              hint: '2 more hours cost 60 dollars more.',
+              ok: '*c* = 30*h* + 20: 1 hour is 50, 3 hours are 110.',
+            },
+            {
+              q: 'Joining a club costs 15 dollars, and each visit costs 4 dollars. A student writes *c* = 15*n* + 4 for *n* visits. What is right?',
+              options: ['*c* = 4*n* + 15', '*c* = 19*n*', 'The student is right'],
+              a: 0,
+              why: [
+                '',
+                'Then you pay 15 again at each visit.',
+                'Try 1 and 2 visits: 19 and 23 dollars.',
+              ],
+              hint: 'Which amount comes again at each visit?',
+              ok: '4 comes again, 15 comes once.',
+            },
+          ],
+          end: 'You can write a function for a situation.',
+          how: [
+            'For every question',
+            'Find the number that is always there.',
+            'Find the number that comes again: it goes with the letter.',
+            'Try your function with one number.',
+          ],
+          words: [
+            ['Function', 'A rule that gives one number for each number'],
+            ['Always there', 'The number that stands alone'],
+            ['For each', 'The number in front of the letter'],
+            ['Less each time', 'Take it away: 24 − 3*h*'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Algebra.pictures,
+            steps: [
+              Algebra.billStep(
+                {
+                  id: 'bill',
+                  tab: 'Build',
+                  how: [
+                    'What to look for',
+                    'Gold is always there.',
+                    'Blue comes again each time.',
+                    'The letter counts the blue parts.',
+                  ],
+                },
+                DATA.bill,
+              ),
+              {
+                id: 'work',
+                tab: 'Write it',
+                how: [
+                  'Three steps',
+                  'What is there at the start?',
+                  'What comes again, or goes away?',
+                  'Write that number in front of the letter.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

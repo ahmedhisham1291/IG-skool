@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Horizontal and vertical lines lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Horizontal and vertical lines<small>Learner 8, Chapter 11</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with graphs -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'One number stays the same',
+          intro: 'On the line *x* = 3 every point has *x* = 3. The other number can be anything.',
+          pick: [
+            {
+              q: 'Tap the three points with *x* = 3.',
+              grid: { x: [-4, 5, 1], y: [-4, 5, 1] },
+              pts: [
+                [3, 1, ''],
+                [1, 3, 'The first number is *x*. Here it is 1.'],
+                [3, -2, ''],
+                [-3, 3, 'Here *x* is −3.'],
+                [3, 4, ''],
+                [2, 3, 'Here *y* is 3, and *x* is 2.'],
+              ],
+              line: {
+                pts: [
+                  [3, -4],
+                  [3, 5],
+                ],
+              },
+              ok: '*x* = 3 goes straight up and down.',
+            },
+            {
+              q: 'Tap the three points with *y* = −2.',
+              grid: { x: [-4, 5, 1], y: [-4, 5, 1] },
+              pts: [
+                [-2, 0, 'The second number is *y*. Here it is 0.'],
+                [0, -2, ''],
+                [4, -2, ''],
+                [-2, 3, 'Here *x* is −2.'],
+                [-3, -2, ''],
+                [1, 2, 'Here *y* is 2, not −2.'],
+              ],
+              line: { m: 0, c: -2 },
+              ok: '*y* = −2 is flat. It is 2 below the *x*-axis.',
+            },
+            {
+              q: 'Tap the three points where *x* + *y* = 4.',
+              grid: { x: [-4, 6, 1], y: [-3, 6, 1] },
+              pts: [
+                [1, 3, ''],
+                [4, 4, '4 + 4 is 8.'],
+                [4, 0, ''],
+                [-2, 6, ''],
+                [2, 4, '2 + 4 is 6.'],
+                [-1, 3, '−1 + 3 is 2.'],
+              ],
+              line: { m: -1, c: 4 },
+              ok: 'This line slopes: both numbers change.',
+            },
+          ],
+          work: [
+            {
+              q: 'A line goes through (4, −1) and (4, 5). Which number stays the same?',
+              parts: ['*x* = ', 4],
+              why: [
+                [[5], 'Look at the first number of each point.'],
+                [[6], 'That is how far they are apart.'],
+              ],
+              hint: 'Look at both points. What is the same?',
+              ok: '*x* is 4 at both points. The line is vertical.',
+            },
+            {
+              q: 'A horizontal line goes through (−2, 6). Write its equation.',
+              parts: ['*y* = ', 6],
+              neg: true,
+              why: [[[-2], 'On a horizontal line the height *y* stays the same.']],
+              hint: 'How high is the line?',
+              ok: 'Every point of it is 6 high.',
+            },
+            {
+              q: 'Where do the lines *x* = −1 and *y* = 3 meet?',
+              parts: ['(', -1, ', ', 3, ')'],
+              neg: true,
+              why: [
+                [[3, -1], '*x* is written first.'],
+                [[1, 3], '*x* is −1.'],
+              ],
+              hint: 'The point has both numbers.',
+              ok: 'First *x*, then *y*.',
+            },
+          ],
+          practice: [
+            {
+              q: 'What is the equation of this line?',
+              pic: [
+                'graph',
+                {
+                  x: [-4, 5, 1],
+                  y: [-4, 4, 1, 2],
+                  lines: [
+                    {
+                      pts: [
+                        [2, -4],
+                        [2, 4],
+                      ],
+                    },
+                  ],
+                },
+              ],
+              options: ['*y* = 2', '*x* + *y* = 2', '*x* = 2'],
+              a: 2,
+              why: ['That line is flat.', 'That line slopes.', ''],
+              hint: 'Read three points. What stays the same?',
+              ok: '(2, 0), (2, 1), (2, 3): *x* is always 2.',
+            },
+            {
+              q: 'What is the equation of this line?',
+              pic: ['graph', { x: [-4, 5, 1], y: [-5, 3, 1, 2], lines: [{ m: 0, c: -3 }] }],
+              options: ['*x* = −3', '*y* = −3', '*y* = 3'],
+              a: 1,
+              why: ['That line goes straight up and down.', '', 'The line is below the *x*-axis.'],
+              hint: 'How high is it at each *x*?',
+              ok: 'Every point of it has *y* = −3.',
+            },
+            {
+              q: 'Where do *x* = 5 and *y* = −2 meet?',
+              parts: ['(', 5, ', ', -2, ')'],
+              neg: true,
+              why: [
+                [[-2, 5], '*x* is written first.'],
+                [[5, 2], '*y* is −2.'],
+              ],
+              hint: 'Write *x* first.',
+              ok: '5 across, 2 down.',
+            },
+            {
+              q: 'Tap every horizontal line.',
+              options: ['*y* = 7', '*x* = 7', '*y* = −1', '*y* = *x*', '*x* = 0'],
+              a: ['*y* = 7', '*y* = −1'],
+              why: {
+                '*x* = 7': 'Its points are above each other.',
+                '*y* = *x*': 'It goes through (1, 1) and (2, 2): it slopes.',
+                '*x* = 0': 'That is the *y*-axis.',
+              },
+              hint: 'On a flat line *y* stays the same.',
+              ok: '*y* = a number is always flat.',
+            },
+            {
+              q: 'How far apart are the lines *y* = 6 and *y* = −1?',
+              parts: [7, ' units'],
+              why: [
+                [[5], 'From −1 up to 0 is 1 more.'],
+                [[6], 'That is only from 0 up.'],
+              ],
+              hint: 'From −1 to 0, then from 0 to 6.',
+              ok: '1 + 6 = 7.',
+            },
+            {
+              q: 'The lines *x* = 1, *x* = 5, *y* = 2 and *y* = 4 make a rectangle. Find its area.',
+              pic: [
+                'graph',
+                {
+                  x: [0, 8, 1],
+                  y: [0, 6, 1],
+                  high: 150,
+                  lines: [
+                    {
+                      pts: [
+                        [1, 0],
+                        [1, 6],
+                      ],
+                      look: 'blue',
+                    },
+                    {
+                      pts: [
+                        [5, 0],
+                        [5, 6],
+                      ],
+                      look: 'blue',
+                    },
+                    {
+                      pts: [
+                        [0, 2],
+                        [8, 2],
+                      ],
+                      look: 'deep',
+                    },
+                    {
+                      pts: [
+                        [0, 4],
+                        [8, 4],
+                      ],
+                      look: 'deep',
+                    },
+                  ],
+                },
+              ],
+              parts: ['Wide: ', 4, '\nHigh: ', 2, '\nArea: ', 8],
+              why: [
+                [[5, 4, 20], 'From 1 to 5 is 4, and from 2 to 4 is 2.'],
+                [[4, 2, 6], 'Multiply for the area.'],
+                [[4, 2, 12], 'That is the perimeter.'],
+              ],
+              hint: 'From 1 to 5, and from 2 to 4.',
+              ok: '4 × 2 = 8 squares.',
+            },
+            {
+              q: 'Which equation is the *x*-axis?',
+              options: ['*x* = 0', '*y* = 0', '*x* = *y*'],
+              a: 1,
+              why: ['That is the *y*-axis.', '', 'That line slopes.'],
+              hint: 'How high is each point of the *x*-axis?',
+              ok: 'Every point of the *x*-axis has *y* = 0.',
+            },
+            {
+              q: 'A line goes through (3, 8) and is parallel to the *y*-axis. Write its equation.',
+              parts: ['*x* = ', 3],
+              why: [[[8], 'It goes straight up, so *x* stays the same.']],
+              hint: 'The *y*-axis goes straight up and down.',
+              ok: 'Every point of it has *x* = 3.',
+            },
+            {
+              q: 'These points lie on *x* + *y* = 10. Fill in what is missing.',
+              parts: ['(3, ', 7, ')\n(', 12, ', −2)\n(−5, ', 15, ')'],
+              why: [
+                [[7, 8, 5], 'What and −2 make 10? It is more than 10.'],
+                [[13, 12, 15], 'Together they make 10.'],
+                [[7, 12, 5], '−5 and what make 10?'],
+              ],
+              hint: '3 and what make 10?',
+              ok: '3 + 7, 12 − 2 and −5 + 15.',
+            },
+            {
+              q: 'A student says: "The line *y* = 5 goes straight up, because *y* goes up." What is right?',
+              options: [
+                'It is flat: *y* is 5 everywhere',
+                'The student is right',
+                'It is a sloping line through (0, 5)',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Then *y* would change. Here it is always 5.',
+                'On a sloping line *y* changes.',
+              ],
+              hint: 'Write three points with *y* = 5.',
+              ok: '(0, 5), (1, 5), (2, 5): a flat line.',
+            },
+          ],
+          end: 'You can name horizontal and vertical lines.',
+          how: [
+            'For every question',
+            'Write two or three points of the line.',
+            'Which number stays the same?',
+            'That number names the line.',
+          ],
+          words: [
+            ['Horizontal', 'Flat: *y* = a number'],
+            ['Vertical', 'Straight up and down: *x* = a number'],
+            ['*y* = 0', 'The *x*-axis'],
+            ['*x* = 0', 'The *y*-axis'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Graphs.pictures,
+            steps: [
+              Graphs.pickStep(
+                {
+                  id: 'pick',
+                  tab: 'Find points',
+                  how: [
+                    'What to look for',
+                    'The first number is *x*.',
+                    'The second number is *y*.',
+                    'Which way does the line go?',
+                  ],
+                },
+                DATA.pick,
+              ),
+              {
+                id: 'work',
+                tab: 'Name it',
+                how: [
+                  'Two rules',
+                  '*x* the same: vertical.',
+                  '*y* the same: horizontal.',
+                  'In a point *x* is written first.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

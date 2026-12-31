@@ -576,3 +576,7 @@ Asked by the owner on 30 December 2026: in the chapter lab each title is written
 ## W493 Ready for a private repository
 
 Asked by the owner on 31 December 2026: the repository becomes private in the near future, and everything must go on working (docs/adr/0180). Done when: every check passes in a private repository as in a public one, a code scan runs in both, and `docs/SETUP.md` says what the owner does before the switch.
+
+## W496 to W498 The most important chapters: perfect labs
+
+Asked by the owner on 31 December 2026: "This is the list of most important topics. Learner 8: chapters 13, 11, 15, 2. Learner 9: 4, 13, 15. Make sure all these chapters are perfect in Lab." The owner gave all four books: both learner's books and both workbooks (outside this repository, as always). W496: Learner 8 chapter 11, 11 new labs. W497: Learner 9 chapter 4, 6 new labs. W498: the five chapters that have labs already, read again question by question against both books of their year. Done when: every type of question of both books that a phone can ask is in a lab, every view was looked at, and the labs are live.

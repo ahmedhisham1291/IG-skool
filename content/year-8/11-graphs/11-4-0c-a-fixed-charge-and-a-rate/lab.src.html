@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>A fixed charge and a rate lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">A fixed charge and a rate<small>Learner 8, Chapter 11</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with graphs -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Where it starts, how fast it grows',
+          intro:
+            'On a cost graph the start is the fixed charge. The gradient is the charge for each hour.',
+          line: [
+            {
+              q: 'You pay 20 dollars once, and 10 dollars for each hour. Set the line.',
+              grid: { x: [0, 6, 1], y: [0, 100, 10, 2], xn: 'Hours', yn: 'Cost (dollars)' },
+              letters: ['h', 'c'],
+              from: [5, 0],
+              want: [10, 20],
+              by: [5, 10],
+              most: [4, 4],
+              ok: 'It starts at 20 and goes up 10 each hour: *c* = 10*h* + 20.',
+            },
+            {
+              q: 'A tank holds 80 litres. 10 litres flow out each minute. Set the line.',
+              grid: { x: [0, 8, 1], y: [0, 100, 10, 2], xn: 'Minutes', yn: 'Litres' },
+              letters: ['t', 'L'],
+              from: [0, 40],
+              want: [-10, 80],
+              by: [5, 10],
+              most: [4, 4],
+              ok: 'It goes down: the gradient is −10. After 8 minutes the tank is empty.',
+            },
+            {
+              q: 'You pay 15 dollars once. 3 hours cost 60 dollars in all. Set the line.',
+              grid: { x: [0, 6, 1], y: [0, 120, 15, 2], xn: 'Hours', yn: 'Cost (dollars)' },
+              letters: ['h', 'c'],
+              from: [5, 0],
+              want: [15, 15],
+              by: [5, 15],
+              most: [4, 4],
+              dots: [[3, 60, '', 'red']],
+              ok: '45 dollars for 3 hours: 15 for each hour.',
+            },
+          ],
+          ride: [
+            {
+              q: 'Two plumbers. For how many hours do both cost the same?',
+              graph: {
+                x: [0, 5, 1],
+                y: [0, 160, 10, 4],
+                xn: 'Hours',
+                yn: 'Cost (dollars)',
+                lines: [
+                  { m: 20, c: 30, name: 'A', tag: [0.6, 56] },
+                  { m: 30, c: 10, name: 'B', tag: [2.9, 122] },
+                ],
+              },
+              by: 1,
+              want: 2,
+              yu: 'dollars',
+              no: 'Then both have the same height.',
+              ok: '2 hours cost 70 dollars with both. For a longer job A is cheaper.',
+            },
+            {
+              q: 'Two plumbers. Ride to the job where B costs 20 dollars more than A.',
+              graph: {
+                x: [0, 5, 1],
+                y: [0, 160, 10, 4],
+                xn: 'Hours',
+                yn: 'Cost (dollars)',
+                lines: [
+                  { m: 20, c: 30, name: 'A', tag: [0.6, 56] },
+                  { m: 30, c: 10, name: 'B', tag: [2.9, 122] },
+                ],
+              },
+              by: 1,
+              want: 4,
+              yu: 'dollars',
+              no: 'Read both costs. B must be 20 more than A.',
+              ok: 'A: 110, B: 130. B has the smaller start, but it grows faster.',
+            },
+          ],
+          work: [
+            {
+              q: 'Read the fixed charge and the charge for each hour.',
+              pic: [
+                'graph',
+                {
+                  x: [0, 6, 1],
+                  y: [0, 100, 10, 2],
+                  xn: 'Hours',
+                  yn: 'Cost (dollars)',
+                  lines: [{ m: 10, c: 30 }],
+                },
+              ],
+              parts: ['Fixed: ', 30, ' dollars\nEach hour: ', 10, ' dollars'],
+              why: [
+                [[10, 30], 'The fixed charge is the height at 0 hours.'],
+                [[30, 40], '40 is the cost of 1 hour with the fixed charge.'],
+                [[0, 40], 'The line starts at 30.'],
+              ],
+              hint: 'Read the height at 0. Then at 1.',
+              ok: '30 at 0 hours, 40 at 1 hour.',
+            },
+            {
+              q: '2 days cost 50 dollars and 5 days cost 95 dollars. The graph is a straight line.',
+              parts: ['Each day: ', 15, ' dollars\nFixed: ', 20, ' dollars'],
+              why: [
+                [[45, 20], '45 dollars are for 3 more days.'],
+                [[15, 50], 'Take the 2 days away: 50 − 30.'],
+                [[25, 0], 'Then 5 days would cost 125 dollars.'],
+              ],
+              hint: '3 more days cost 45 dollars more.',
+              ok: '15 × 2 + 20 = 50, and 15 × 5 + 20 = 95.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Write the function of this graph.',
+              pic: [
+                'graph',
+                {
+                  x: [0, 6, 1],
+                  y: [0, 200, 25, 2],
+                  xn: 'Nights (n)',
+                  yn: 'Cost c (dollars)',
+                  lines: [{ m: 25, c: 50 }],
+                },
+              ],
+              parts: ['*c* = ', 25, '*n* + ', 50],
+              why: [
+                [[50, 25], '50 is the start. It stands alone.'],
+                [[75, 50], '75 is the cost of 1 night in all.'],
+                [[1, 50], 'One square up is 25.'],
+              ],
+              hint: 'Where does it start? How much more for 1 more night?',
+              ok: 'It starts at 50 and goes up 25 each time.',
+            },
+            {
+              q: 'A graph changes inches into centimetres. Why does it start at (0, 0)?',
+              options: [
+                '0 inches are 0 centimetres',
+                'There is a fixed charge',
+                'All graphs start there',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Then it would start above 0.',
+                'A cost graph with a fixed charge does not.',
+              ],
+              hint: 'How many centimetres are 0 inches?',
+              ok: 'There is no fixed part, only a rate.',
+            },
+            {
+              q: 'Two bus companies. Read the graph.',
+              pic: [
+                'graph',
+                {
+                  x: [0, 50, 10],
+                  y: [0, 240, 20, 2],
+                  xn: 'People',
+                  yn: 'Cost (dollars)',
+                  lines: [
+                    { m: 2, c: 100, name: 'A', tag: [8, 134] },
+                    { m: 4, c: 40, name: 'B', tag: [39, 220] },
+                  ],
+                },
+              ],
+              parts: [
+                'Same cost for ',
+                30,
+                ' people\nFixed charge of B: ',
+                40,
+                ' dollars\nB, each person: ',
+                4,
+                ' dollars',
+              ],
+              why: [
+                [[160, 40, 4], 'People are read along the bottom.'],
+                [[30, 100, 4], 'That is A.'],
+                [[30, 40, 40], '10 people more cost 40 more. Divide by 10.'],
+              ],
+              hint: 'Where do they cross? Where does B start?',
+              ok: 'B: 40, and 40 more for each 10 people.',
+            },
+            {
+              q: 'A bus costs 100 dollars and 2 dollars for each person with company A. With B it is 40 dollars and 4 dollars for each person. Which is cheaper for 45 people?',
+              options: ['A', 'B', 'Both cost the same'],
+              a: 0,
+              why: ['', 'B: 40 + 180 = 220. A: 100 + 90 = 190.', 'That is for 30 people.'],
+              hint: 'Work out both costs.',
+              ok: 'A: 190 dollars. B: 220 dollars.',
+            },
+            {
+              q: 'One inch is about 2.5 cm. How many centimetres are 40 inches?',
+              parts: [100, ' cm'],
+              why: [
+                [[16], 'Centimetres are smaller, so there are more of them.'],
+                [[42.5], 'Multiply, do not add.'],
+              ],
+              hint: '40 × 2.5.',
+              ok: '10 inches are 25 cm, so 40 inches are 100 cm.',
+            },
+            {
+              q: 'The graph shows the fuel of a car.',
+              pic: [
+                'graph',
+                {
+                  x: [0, 12, 1, 2],
+                  y: [0, 60, 5, 2],
+                  xn: 'Hours',
+                  yn: 'Litres',
+                  lines: [
+                    {
+                      pts: [
+                        [0, 50],
+                        [10, 0],
+                      ],
+                    },
+                  ],
+                },
+              ],
+              parts: [
+                'At the start: ',
+                50,
+                ' litres\nEach hour: ',
+                5,
+                ' litres less\nEmpty after ',
+                10,
+                ' hours',
+              ],
+              why: [
+                [[50, 10, 10], '50 litres last for 10 hours.'],
+                [[50, 5, 50], 'Read where the line reaches the bottom.'],
+              ],
+              hint: '50 litres last for how many hours?',
+              ok: '50 ÷ 10 = 5.',
+            },
+            {
+              q: 'Plant X is 10 cm high and grows 4 cm each week. Plant Y is 22 cm high and grows 2 cm each week.',
+              parts: ['Same height after ', 6, ' weeks\nThen both are ', 34, ' cm high'],
+              why: [
+                [[12, 58], 'X gets only 2 cm nearer each week: 12 ÷ 2.'],
+                [[2, 34], 'After 2 weeks: X 18 cm, Y 26 cm.'],
+                [[3, 22], 'Y grows too.'],
+              ],
+              hint: 'Y is 12 cm higher. How much nearer does X come each week?',
+              ok: '10 + 24 = 34, and 22 + 12 = 34.',
+            },
+            {
+              q: 'A car park has this graph. What do you pay?',
+              pic: [
+                'graph',
+                {
+                  x: [0, 6, 1],
+                  y: [0, 70, 10],
+                  xn: 'Hours',
+                  yn: 'Cost (dollars)',
+                  lines: [
+                    {
+                      pts: [
+                        [0, 20],
+                        [2, 20],
+                        [6, 60],
+                      ],
+                    },
+                  ],
+                },
+              ],
+              parts: [
+                '1 hour: ',
+                20,
+                ' dollars\n5 hours: ',
+                50,
+                ' dollars\nAfter 2 hours, each hour more: ',
+                10,
+                ' dollars',
+              ],
+              why: [
+                [[10, 50, 10], 'The line is flat at 20 for the first 2 hours.'],
+                [[20, 60, 10], '60 is for 6 hours.'],
+                [[20, 50, 20], 'From 2 to 6 hours it goes up 40.'],
+              ],
+              hint: 'The first 2 hours cost the same.',
+              ok: '20 for up to 2 hours, then 10 for each hour more.',
+            },
+            {
+              q: 'On a cost graph for hours, what does the gradient tell you?',
+              options: ['The fixed charge', 'The charge for each hour', 'The number of hours'],
+              a: 1,
+              why: ['That is the start, at 0 hours.', '', 'The hours are along the bottom.'],
+              hint: 'How much more for 1 more hour?',
+              ok: 'Up ÷ across is dollars ÷ hours.',
+            },
+            {
+              q: '1 hour costs 35 dollars, 2 hours 50 dollars and 3 hours 65 dollars. A student says: "The fixed charge is 35 dollars." Find the right one.',
+              parts: ['Each hour: ', 15, ' dollars\nFixed: ', 20, ' dollars'],
+              why: [
+                [[15, 35], '35 is for 1 hour. Go back to 0 hours.'],
+                [[35, 0], 'Then 2 hours would cost 70 dollars.'],
+                [[15, 50], 'Go back from 1 hour to 0 hours: 35 − 15.'],
+              ],
+              hint: 'How much more is each hour? Then go back to 0 hours.',
+              ok: '35 − 15 = 20.',
+            },
+          ],
+          end: 'You can read a fixed charge and a rate.',
+          how: [
+            'For every question',
+            'The height at 0 is the fixed charge.',
+            'How much more for 1 more? That is the rate.',
+            'Where two lines cross, the cost is the same.',
+          ],
+          words: [
+            ['Fixed charge', 'You pay it once, also for 0 hours'],
+            ['Rate', 'How much for each one more'],
+            ['Crossing', 'Both cost the same'],
+            ['Through (0, 0)', 'No fixed charge'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Graphs.pictures,
+            steps: [
+              Graphs.lineStep(
+                {
+                  id: 'line',
+                  tab: 'Set it',
+                  how: [
+                    'What to look for',
+                    'Lift the line to its start.',
+                    'Then turn it.',
+                    'The function changes with it.',
+                  ],
+                },
+                DATA.line,
+              ),
+              Graphs.rideStep(
+                {
+                  id: 'ride',
+                  tab: 'Compare',
+                  how: [
+                    'What to look for',
+                    'Read both costs at the same time.',
+                    'Where are they the same?',
+                    'Which one is cheaper after that?',
+                  ],
+                },
+                DATA.ride,
+              ),
+              {
+                id: 'work',
+                tab: 'Read it',
+                how: [
+                  'Two numbers',
+                  'The start: the height at 0.',
+                  'The rate: up ÷ across.',
+                  'Two points are enough.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Plotting a straight-line graph lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Plotting a straight-line graph<small>Learner 8, Chapter 11</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with graphs -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Point by point',
+          intro: 'Each *x* gives one *y*. Together they make a point.',
+          plot: [
+            {
+              q: 'Plot *y* = 2*x* − 1. Move the red point to the right height.',
+              m: 2,
+              c: -1,
+              xs: [0, 1, 2, 3, -1],
+              by: 1,
+              grid: { x: [-3, 5, 1], y: [-4, 6, 1, 2] },
+              ok: 'Each step to the right goes 2 up.',
+            },
+            {
+              q: 'Plot *y* = 4 − *x*.',
+              m: -1,
+              c: 4,
+              xs: [0, 2, 4, -2],
+              by: 1,
+              grid: { x: [-3, 6, 1], y: [-2, 7, 1, 2] },
+              ok: 'This line goes down. At *x* = −2 it is 6: minus a negative number adds.',
+            },
+            {
+              q: 'Plot *y* = 10*x* + 20. Look at the numbers on the *y*-axis.',
+              m: 10,
+              c: 20,
+              xs: [0, 1, 2, -2],
+              by: 10,
+              grid: { x: [-3, 4, 1], y: [-10, 50, 10, 2] },
+              ok: 'One square up is 10 here.',
+            },
+          ],
+          pick: [
+            {
+              q: 'Tap the three points that lie on *y* = 2*x* + 1.',
+              grid: { x: [-3, 5, 1], y: [-4, 8, 1, 2] },
+              pts: [
+                [3, 7, ''],
+                [1, 2, '2 × 1 + 1 is 3, not 2.'],
+                [0, 1, ''],
+                [-1, 1, '2 × (−1) + 1 is −1.'],
+                [-2, -3, ''],
+                [4, 8, '2 × 4 + 1 is 9.'],
+              ],
+              line: { m: 2, c: 1 },
+              ok: 'A point lies on the line when its *y* is 2 times its *x*, plus 1.',
+            },
+            {
+              q: 'Tap the three points that lie on *y* = 6 − 2*x*.',
+              grid: { x: [-3, 6, 1], y: [-3, 9, 1, 3] },
+              pts: [
+                [2, 4, '6 − 2 × 2 is 2.'],
+                [0, 6, ''],
+                [3, 0, ''],
+                [4, 2, '6 − 2 × 4 is −2.'],
+                [-1, 8, ''],
+                [-1, 4, '6 − 2 × (−1) is 6 + 2.'],
+              ],
+              line: { m: -2, c: 6 },
+              ok: 'With *x* = −1 the *y* gets bigger: 6 + 2 = 8.',
+            },
+          ],
+          work: [
+            {
+              q: 'Find the missing values for *y* = 3*x* + 2.',
+              pic: [
+                'table',
+                [
+                  ['*x*', '−2', '0', '3'],
+                  ['*y*', '?', '?', '?'],
+                ],
+              ],
+              parts: ['*x* = −2: ', -4, '\n*x* = 0: ', 2, '\n*x* = 3: ', 11],
+              neg: true,
+              why: [
+                [[8, 2, 11], '3 × (−2) is −6.'],
+                [[-4, 5, 11], '3 × 0 is 0.'],
+                [[-8, 2, 11], '−6 + 2 is −4.'],
+              ],
+              hint: '3 × (−2) = −6, then + 2.',
+              ok: '−6 + 2, 0 + 2, 9 + 2.',
+            },
+            {
+              q: 'Find the missing values for *y* = 5 − 2*x*.',
+              parts: ['*x* = −3: ', 11, '\n*x* = 1: ', 3, '\n*x* = 4: ', -3],
+              neg: true,
+              why: [
+                [[-1, 3, -3], 'Minus a negative number adds: 5 + 6.'],
+                [[11, 9, 12], 'Multiply first, then take it away from 5.'],
+              ],
+              hint: '5 − 2 × (−3) = 5 + 6.',
+              ok: '5 + 6, 5 − 2, 5 − 8.',
+            },
+            {
+              q: 'Where does *y* = 4*x* − 8 cross the axes?',
+              parts: ['*y*-axis: (0, ', -8, ')\n*x*-axis: (', 2, ', 0)'],
+              neg: true,
+              why: [
+                [[8, 2], 'With *x* = 0 it is 0 − 8.'],
+                [[-8, -2], '4*x* = 8.'],
+                [[-8, 8], 'Divide 8 by 4.'],
+              ],
+              hint: 'On the *y*-axis *x* is 0. On the *x*-axis *y* is 0.',
+              ok: '4 × 0 − 8 = −8, and 4 × 2 − 8 = 0.',
+            },
+          ],
+          practice: [
+            {
+              q: '*y* = 4*x* − 3. Find *y*.',
+              parts: ['*x* = −1: ', -7, '\n*x* = 0: ', -3, '\n*x* = 2: ', 5],
+              neg: true,
+              why: [
+                [[1, -3, 5], '−4 − 3 is −7.'],
+                [[7, -3, 5], '4 × (−1) is −4.'],
+                [[-7, 1, 5], '4 × 0 is 0.'],
+              ],
+              hint: 'Multiply first, then take 3 away.',
+              ok: '−4 − 3, 0 − 3, 8 − 3.',
+            },
+            {
+              q: 'Where does *y* = 8 − *x* cross the axes?',
+              parts: ['*y*-axis: (0, ', 8, ')\n*x*-axis: (', 8, ', 0)'],
+              why: [
+                [[8, 0], 'When is 8 − *x* equal to 0?'],
+                [[0, 8], 'With *x* = 0 it is 8 − 0.'],
+              ],
+              hint: 'First put *x* = 0. Then make *y* = 0.',
+              ok: '8 − 0 = 8, and 8 − 8 = 0.',
+            },
+            {
+              q: 'Read the heights of this line.',
+              pic: ['graph', { x: [-4, 4, 1], y: [-4, 8, 1, 2], lines: [{ m: 2, c: 2 }] }],
+              parts: ['*x* = 1: ', 4, '\n*x* = −2: ', -2, '\n*x* = 3: ', 8],
+              neg: true,
+              why: [
+                [[4, 2, 8], 'Below the *x*-axis the numbers are negative.'],
+                [[-0, -2, 8], 'Go up from 1 on the *x*-axis.'],
+              ],
+              hint: 'Go from the *x*-axis to the line, then to the *y*-axis.',
+              ok: 'The points are (1, 4), (−2, −2) and (3, 8).',
+            },
+            {
+              q: 'Which line is *y* = *x* + 2?',
+              pic: [
+                'graph',
+                {
+                  x: [-4, 5, 1],
+                  y: [-3, 7, 1, 2],
+                  lines: [
+                    { m: 2, c: 0, name: 'A', tag: [2.2, 5.6] },
+                    { m: 1, c: 2, name: 'B', tag: [4.7, 5.4] },
+                    { m: -1, c: 2, name: 'C', tag: [-2.8, 5.6] },
+                  ],
+                },
+              ],
+              options: ['A', 'B', 'C'],
+              a: 1,
+              why: [
+                'A goes through (0, 0). At *x* = 0 it must be 2.',
+                '',
+                'C goes down. At *x* = 1 it must be 3.',
+              ],
+              hint: 'Find *y* for *x* = 0 and for *x* = 1.',
+              ok: 'B goes through (0, 2) and (1, 3).',
+            },
+            {
+              q: 'These points lie on *y* = 5*x* − 12. Fill in what is missing.',
+              parts: ['(4, ', 8, ')\n(−1, ', -17, ')\n(', 3, ', 3)'],
+              neg: true,
+              why: [
+                [[8, -7, 3], '−5 − 12 is −17.'],
+                [[8, 17, 3], '5 × (−1) is −5.'],
+                [[8, -17, 15], '15 is 5*x*. Divide by 5.'],
+              ],
+              hint: 'In the last one *y* is known: 5*x* = 15.',
+              ok: '20 − 12, −5 − 12, and 5 × 3 − 12 = 3.',
+            },
+            {
+              q: 'One *y* in this table for *y* = 3*x* − 2 is wrong. Find it.',
+              pic: [
+                'table',
+                [
+                  ['*x*', '−1', '0', '1', '2', '3'],
+                  ['*y*', '−5', '−2', '1', '5', '7'],
+                ],
+              ],
+              parts: ['It is at *x* = ', 2, '\nThe right *y* is ', 4],
+              why: [
+                [[3, 4], '3 × 3 − 2 = 7 is right.'],
+                [[2, 5], 'That is the wrong one. Work it out again.'],
+                [[2, 8], '3 × 2 − 2 = 4.'],
+              ],
+              hint: 'How much must *y* grow each time?',
+              ok: '*y* grows by 3 each time: −5, −2, 1, 4, 7.',
+            },
+            {
+              q: 'Tap every point that lies on *y* = 2*x* + 30.',
+              cols: 2,
+              options: ['(10, 50)', '(25, 75)', '(40, 110)', '(−15, 0)', '(100, 200)'],
+              a: ['(10, 50)', '(40, 110)', '(−15, 0)'],
+              why: { '(25, 75)': '2 × 25 + 30 is 80.', '(100, 200)': '2 × 100 + 30 is 230.' },
+              hint: 'Put each *x* in the function.',
+              ok: 'You can check a point without drawing the line.',
+            },
+            {
+              q: 'For the line *x* + *y* = 9, find *y*.',
+              parts: ['*x* = 2: ', 7, '\n*x* = −1: ', 10, '\n*x* = 9: ', 0],
+              why: [
+                [[11, 8, 18], '*x* and *y* together make 9.'],
+                [[7, 8, 0], '−1 and what make 9?'],
+              ],
+              hint: '2 and what make 9?',
+              ok: 'It is the same line as *y* = 9 − *x*.',
+            },
+            {
+              q: 'Read the red point. Look at the scale first.',
+              pic: ['graph', { x: [0, 8, 1], y: [0, 40, 5, 2], dots: [[4, 15, '', 'red']] }],
+              parts: ['*x* = ', 4, '\n*y* = ', 15],
+              why: [
+                [[4, 3], 'One square up is 5, not 1.'],
+                [[4, 30], 'One square up is 5, not 10.'],
+                [[15, 4], '*x* is read along the bottom.'],
+              ],
+              hint: 'From 0 to 10 there are 2 squares.',
+              ok: '3 squares of 5 are 15.',
+            },
+            {
+              q: 'You plot four points of *y* = 2*x* + 3. Three lie on one line and one does not. What do you do?',
+              options: [
+                'Join all four with a bent line',
+                'Work out that *y* again',
+                'Leave out *y* = 2*x* + 3 and take another function',
+              ],
+              a: 1,
+              why: [
+                'The graph of this function is straight.',
+                '',
+                'The function is right. One point is not.',
+              ],
+              hint: 'What shape must this graph have?',
+              ok: 'All its points lie on a straight line, so one *y* is wrong.',
+            },
+          ],
+          end: 'You can plot a straight line from its function.',
+          how: [
+            'For every question',
+            'Put *x* in the function to find *y*.',
+            'Take care with a negative *x*.',
+            'Look at the scale of each axis.',
+          ],
+          words: [
+            ['Table of values', 'Some *x* and the *y* of each'],
+            ['Plot', 'Draw a point in its place'],
+            ['(3, 7)', '3 across, then 7 up'],
+            ['Scale', 'How much one square is'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Graphs.pictures,
+            steps: [
+              Graphs.plotStep(
+                {
+                  id: 'plot',
+                  tab: 'Plot',
+                  how: [
+                    'What to look for',
+                    'Work out *y*, then move the point.',
+                    'Do the points line up?',
+                    'How much is one square up?',
+                  ],
+                },
+                DATA.plot,
+              ),
+              Graphs.pickStep(
+                {
+                  id: 'pick',
+                  tab: 'On the line?',
+                  how: [
+                    'What to look for',
+                    'Take the first number as *x*.',
+                    'Work out *y*.',
+                    'Is it the second number?',
+                  ],
+                },
+                DATA.pick,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three rules',
+                  'Multiply first.',
+                  'On the *y*-axis *x* is 0.',
+                  'On the *x*-axis *y* is 0.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

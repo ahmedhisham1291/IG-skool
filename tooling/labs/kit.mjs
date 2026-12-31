@@ -41,6 +41,7 @@ const EXTRAS = [
   'bearings',
   'plane',
   'solids',
+  'graphs',
 ];
 const PLAIN = '<!-- lab-kit: plain -->';
 const WITH = /<!-- lab-kit: with ([a-z]+(?: [a-z]+)*) -->/;
