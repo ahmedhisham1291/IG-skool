@@ -5071,7 +5071,12 @@ export type Database = {
       storage_path_in_use: { Args: { p_bucket: string; p_path: string }; Returns: boolean };
       streak_with_today: { Args: { p_kid: string }; Returns: number };
       strong_session: { Args: Record<PropertyKey, never>; Returns: boolean };
-      study_days_of: { Args: { p_kid: string; p_zone: string }; Returns: { day: string }[] };
+      study_days_of: {
+        Args: { p_kid: string; p_zone: string };
+        Returns: {
+          day: string;
+        }[];
+      };
       study_zone: { Args: Record<PropertyKey, never>; Returns: string };
       subject_progress_of_kids: {
         Args: { p_kids: string[] };
