@@ -20,6 +20,7 @@ on:
 
 permissions:
   contents: read
+  actions: read # the server check reads the deploy runs; a private repository asks for this
 
 # One deploy at a time; a newer merge waits, and the newest waiting one replaces an older one.
 concurrency:

@@ -226,3 +226,26 @@ test('no workflow asks setup-node for pnpm before pnpm is installed', () => {
     });
   }
 });
+
+test('every job that reads the runs of GitHub may do so in a private repository too', () => {
+  // A public repository shows its runs to any token; a private one answers 403 without this
+  // permission, and production then refuses to deploy (docs/adr/0180).
+  const reads =
+    /server-check\.mjs|production-follows-(ci|test)\.mjs|(prod-env\/configure|test-env\/deploy)\.sh|actions\/publish-lessons/;
+  const dir = new URL('../../.github/workflows/', import.meta.url);
+  let seen = 0;
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.yml') && f !== 'ci.yml')) {
+    const yml = read(file);
+    const [top, jobs] = yml.split(/\njobs:\n/);
+    for (const [, id] of `\n${jobs}`.matchAll(/\n {2}([a-z][\w-]*):\n/g)) {
+      const text = job(yml, id);
+      if (!/^ +(- )?(run|uses): /m.test(text) || !reads.test(text.replace(/^ *#.*$/gm, '')))
+        continue;
+      seen += 1;
+      // The permissions of a job replace the ones at the top of its workflow.
+      const from = /\n {4}permissions:\n/.test(text) ? text : top;
+      assert.match(from, /\n +actions: (read|write)\b/, `${file}: ${id}`);
+    }
+  }
+  assert.ok(seen >= 12, `${seen} jobs`);
+});

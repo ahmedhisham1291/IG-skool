@@ -67,6 +67,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: production
+    permissions:
+      contents: read
+      actions: read # the server check reads the deploy runs; a private repository asks for this
     steps:
       # The inputs are personal and this repository is public, so its run logs are too: mask them
       # before any step can print them (as in the test workflow).
