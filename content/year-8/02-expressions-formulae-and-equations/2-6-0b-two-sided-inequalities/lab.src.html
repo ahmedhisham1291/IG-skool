@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Two-sided inequalities lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Two-sided inequalities<small>Learner 8, Chapter 2</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with intervals -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Between two ends',
+          intro: 'Look at each end on its own: is it in or out?',
+          fits: [
+            {
+              q: 'Tap every integer that fits.',
+              letter: 'x',
+              eq: '2 < *x* ≤ 6',
+              from: 0,
+              to: 9,
+              seg: true,
+              ends: [
+                { at: 2, in: false, dir: 1 },
+                { at: 6, in: true, dir: -1 },
+              ],
+              ok: '3, 4, 5 and 6. The 2 is out and the 6 is in.',
+            },
+            {
+              q: 'Tap every integer that fits. Do not forget 0.',
+              letter: 'n',
+              eq: '−3 ≤ *n* < 2',
+              from: -5,
+              to: 4,
+              seg: true,
+              ends: [
+                { at: -3, in: true, dir: 1 },
+                { at: 2, in: false, dir: -1 },
+              ],
+              ok: '−3, −2, −1, 0 and 1. Zero is an integer too.',
+            },
+            {
+              q: 'The ends are decimals. Tap every integer that fits.',
+              letter: 'y',
+              eq: '−2.4 < *y* ≤ 3.5',
+              from: -5,
+              to: 4,
+              seg: true,
+              ends: [
+                { at: -2.4, in: false, dir: 1 },
+                { at: 3.5, in: true, dir: -1 },
+              ],
+              ok: 'From −2 to 3. The integers lie inside, and −3 is too small.',
+            },
+          ],
+          read: [
+            {
+              q: 'What does this line show?',
+              pic: ['line', { from: 0, to: 9, seg: { lo: 3, loIn: true, hi: 7, hiIn: false } }],
+              options: ['3 < *x* ≤ 7', '3 ≤ *x* < 7', '3 ≤ *x* ≤ 7'],
+              a: 1,
+              why: ['Look again: which circle is full?', '', 'The circle at 7 is open.'],
+              hint: 'Full circle: ≤. Open circle: <.',
+              ok: '3 is in, 7 is out.',
+            },
+            {
+              q: 'Write the smallest and the greatest integer for −6 < *x* ≤ −1.',
+              neg: true,
+              parts: ['Smallest: ', -5, '\nGreatest: ', -1],
+              why: [
+                [[-6, -1], '−6 is out, because the sign is <.'],
+                [[-1, -5], 'The smallest is the one furthest to the left.'],
+                [[-7, -1], '−7 is less than −6, so it is not inside.'],
+                [[-5, -2], '−1 is in, because the sign is ≤.'],
+              ],
+              hint: '−6 is out. What comes next on the right?',
+              ok: 'From −5 to −1.',
+            },
+            {
+              q: 'What does 0 ≤ *x* < 5 say?',
+              options: [
+                '*x* is greater than 0 and less than 5',
+                '*x* is at least 0 and less than 5',
+                '*x* is at least 0 and at most 5',
+              ],
+              a: 1,
+              why: ['0 itself is in.', '', '5 itself is out.'],
+              hint: 'Read it from *x*: first to the left, then to the right.',
+              ok: 'Start at the letter and read each side.',
+            },
+          ],
+          practice: [
+            {
+              q: 'What does this line show?',
+              pic: [
+                'line',
+                { from: -15, to: -8, seg: { lo: -14, loIn: false, hi: -10, hiIn: true } },
+              ],
+              options: ['−14 < *x* ≤ −10', '−10 ≤ *x* < −14', '−14 ≤ *x* < −10'],
+              a: 0,
+              why: [
+                '',
+                '−14 is the smaller number, so it stands on the left.',
+                'Look again: which circle is full?',
+              ],
+              hint: 'The smaller number stands on the left.',
+              ok: 'Open at −14, full at −10.',
+            },
+            {
+              q: 'How many integers fit 40 ≤ *y* < 45?',
+              parts: [5, ' integers'],
+              why: [
+                [[4], '40 is in too: 40, 41, 42, 43, 44.'],
+                [[6], '45 is out.'],
+              ],
+              hint: 'Write them down.',
+              ok: '40, 41, 42, 43 and 44.',
+            },
+            {
+              q: 'Which integers fit −3 < *x* < 3?',
+              options: ['−3, −2, −1, 0, 1, 2, 3', '−2, −1, 1, 2', '−2, −1, 0, 1, 2'],
+              a: 2,
+              why: ['−3 and 3 are out: both signs are <.', '0 is an integer too.', ''],
+              hint: 'Both ends are out. What about 0?',
+              ok: 'Five integers.',
+            },
+            {
+              q: 'Write the smallest and the greatest integer for 1.9 ≤ *x* ≤ 5.5.',
+              parts: ['Smallest: ', 2, '\nGreatest: ', 5],
+              why: [
+                [[1, 5], '1 is less than 1.9.'],
+                [[2, 6], '6 is more than 5.5.'],
+                [[1, 6], 'The integers must lie inside.'],
+                [[1.9, 5.5], 'Those are not integers.'],
+              ],
+              hint: 'The integers must lie inside.',
+              ok: 'Do not round: go inside.',
+            },
+            {
+              q: 'Write the smallest and the greatest integer for −7.6 < *n* ≤ −3.2.',
+              neg: true,
+              parts: ['Smallest: ', -7, '\nGreatest: ', -4],
+              why: [
+                [[-8, -3], 'Those lie outside. −8 is less than −7.6.'],
+                [[-8, -4], '−8 is less than −7.6.'],
+                [[-7, -3], '−3 is greater than −3.2.'],
+                [[-4, -7], 'The smallest is furthest to the left.'],
+              ],
+              hint: 'On the line: −7 is on the right of −7.6.',
+              ok: '−7, −6, −5 and −4.',
+            },
+            {
+              q: 'What does this line show?',
+              pic: ['line', { from: 0, to: 5, seg: { lo: 0.5, loIn: false, hi: 3.5, hiIn: true } }],
+              options: ['0 < *x* ≤ 3', '0.5 < *x* ≤ 3.5', '0.5 ≤ *x* < 3.5'],
+              a: 1,
+              why: [
+                'Both ends lie halfway between two numbers.',
+                '',
+                'Look again: which circle is full?',
+              ],
+              hint: 'Read where each circle stands.',
+              ok: 'The ends need not be whole numbers.',
+            },
+            {
+              q: 'Small bags are for a mass *m* of 5 kg or more, but less than 12 kg. Which inequality says that?',
+              options: ['5 < *m* ≤ 12', '5 ≤ *m* < 12', '12 < *m* ≤ 5'],
+              a: 1,
+              why: [
+                '5 kg is allowed and 12 kg is not.',
+                '',
+                'Nothing is greater than 12 and less than 5.',
+              ],
+              hint: 'Is 5 allowed? Is 12 allowed?',
+              ok: '5 or more: ≤. Less than 12: <.',
+            },
+            {
+              q: 'What is the greatest integer that fits −9 ≤ *x* < −4?',
+              neg: true,
+              parts: [-5, ''],
+              why: [
+                [[-9], 'That is the smallest one.'],
+                [[-4], '−4 is out.'],
+                [[-3], '−3 is greater than −4.'],
+              ],
+              hint: '−4 is out. Go one to the left.',
+              ok: 'For negative numbers the greatest is nearest to 0.',
+            },
+            {
+              q: 'A student writes for 4[[1/4]] ≤ *n* < 8[[1/2]]: 4, 5, 6, 7, 8, 9. Which numbers are wrong?',
+              any: true,
+              parts: [4, ' and ', 9],
+              why: [
+                [[4, 8], '8 is less than 8½, so it is inside.'],
+                [[5, 9], '5 is more than 4¼, so it is inside.'],
+                [[8, 9], '8 is less than 8½, so it is inside.'],
+              ],
+              hint: 'Is 4 at least 4¼? Is 9 less than 8½?',
+              ok: '5, 6, 7 and 8 are left.',
+            },
+            {
+              q: 'Which integer fits 6 < *x* < 7?',
+              options: ['6', '6.5', 'None'],
+              a: 2,
+              why: ['6 is not greater than 6.', '6.5 fits, but it is not an integer.', ''],
+              hint: 'Is there a whole number between 6 and 7?',
+              ok: 'Many numbers fit, but no integer.',
+            },
+          ],
+          end: 'You can list what fits between two ends.',
+          how: [
+            'For every question',
+            'Look at the left end: in or out?',
+            'Look at the right end: in or out?',
+            'List the integers inside, with 0.',
+          ],
+          words: [
+            ['2 < *x* ≤ 6', 'Greater than 2, and less than or equal to 6'],
+            ['In', '≤ and a full circle'],
+            ['Out', '< and an open circle'],
+            ['Integer', 'A whole number, also 0 and negative ones'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Intervals.pictures,
+            steps: [
+              Intervals.fitStep(
+                {
+                  id: 'fits',
+                  tab: 'Tap',
+                  how: [
+                    'What to look for',
+                    'A full circle takes its number in.',
+                    'An open circle leaves it out.',
+                    'Green dots are the ones you found.',
+                  ],
+                },
+                DATA.fits,
+              ),
+              {
+                id: 'read',
+                tab: 'Read',
+                how: [
+                  'Three steps',
+                  'Start at the letter.',
+                  'Read to the left.',
+                  'Then read to the right.',
+                ],
+                rounds: DATA.read,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

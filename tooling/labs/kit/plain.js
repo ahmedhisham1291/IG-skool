@@ -13,12 +13,17 @@ var Lab = (function () {
   function text(target, content) {
     target.textContent = '';
     String(content === undefined || content === null ? '' : content)
+      .replace(/\([^()\n]{1,18}\)/g, function (t) {
+        return t.replace(/ /g, '\u00a0');
+      })
+      .replace(/(\*[a-zA-Z]+\*) = (?=[−\d])/g, '$1\u00a0=\u00a0')
+      .replace(/(\*[a-z]+\*[²³]?) ([+−]) (?=\d)/g, '$1\u00a0$2\u00a0')
       .replace(/(\d) (?=(?:mm|cm|m|km|g|kg|s|L|mL)(?![a-z]))/g, '$1\u00a0')
       .replace(/ ([<>≤≥]) /g, '\u00a0$1\u00a0')
       .replace(/(\([−\d.]+), (?=[−\d.]+\))/g, '$1,\u00a0')
       .replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')
       .replace(/(\d) : (?=[\d*])/g, '$1\u00a0:\u00a0')
-      .split(/(\n|\^\{[^{}]*\}|\[\[[^[\]]*\]\]|\*[a-z]\*)/)
+      .split(/(\n|\^\{[^{}]*\}|\[\[[^[\]]*\]\]|\*[a-zA-Z]+\*)/)
       .forEach(function (bit) {
         if (!bit) return;
         if (bit === '\n') target.appendChild(make('br'));
@@ -31,7 +36,8 @@ var Lab = (function () {
             f.appendChild(text(make('span'), t));
           });
           target.appendChild(f);
-        } else if (/^\*[a-z]\*$/.test(bit)) target.appendChild(make('i', {}, [bit[1]]));
+        } else if (/^\*[a-zA-Z]+\*$/.test(bit))
+          target.appendChild(make('i', {}, [bit.slice(1, -1)]));
         else target.appendChild(document.createTextNode(bit));
       });
     return target;
@@ -41,7 +47,7 @@ var Lab = (function () {
     return String(content)
       .replace(/\^\{([^{}]*)\}/g, ' to the power $1')
       .replace(/\[\[([^[\]/]*)\/([^[\]/]*)\]\]/g, '$1 over $2')
-      .replace(/\*([a-z])\*/g, '$1');
+      .replace(/\*([a-zA-Z]+)\*/g, '$1');
   }
   /** A number as a kid reads it: a true minus sign, thin groups from 10 000 up. */
   function num(n) {

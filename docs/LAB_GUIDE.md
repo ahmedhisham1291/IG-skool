@@ -1,7 +1,7 @@
 # How to make a lesson lab
 
 The whole method, so that any agent makes the same lab with the same quality. The owner approved this style on
-30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Learner 8 chapters 1, 12, 13, 15 and 16 and of
+30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Learner 8 chapters 1, 2, 12, 13, 15 and 16 and of
 Learner 9 chapters 7 and 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
 wins, and you correct this page in the same pull request.
 
@@ -127,6 +127,8 @@ write a space: `24 000`.
 | `with circles`, `Circles` | circles, parts of circles and compound shapes (`draw`: a white piece is a hole); `sliceStep`, `growStep`, `edgeStep`, `signStep`, `tryStep` |
 | `with units`, `Units` | a ladder of units, T to n; `ladderStep` |
 | `with charts pairs`, `Pairs` | frequency polygons (`poly`), scatter graphs with a line (`dots`), back-to-back stem-and-leaf (`back`); `pointStep`, `fitStep`, `backStep`, `placeStep`. It builds on `charts`, so write both names |
+| `with algebra`, `Algebra` | shapes with words (`figure`), a bracket in boxes (`boxes`); `chainStep`, `valueStep`, `billStep`, `moveStep`, `boxStep`, `collectStep`, `balanceStep`, `roundStep` |
+| `with intervals`, `Intervals` | open and closed circles on a number line (`line`); `rayStep`, `fitStep` |
 
 The comment above each step in `tooling/labs/kit/<part>.js` says what its data is. **A chapter with its own kind of drawing gets a
 new part**, not code copied into its labs: `kit/<name>.js` and `.css`, the name in `EXTRAS` of `kit.mjs` and in `NAMES` of
@@ -147,6 +149,9 @@ node tooling/labs/make/list-questions.mjs content/year-8/12-ratio-and-proportion
 - In `hand`, **work the answer out from the question's numbers**, by another way than the lab's text when there is one (an area
   from the corners of the drawing, a probability by listing all the outcomes). Never copy the answer in, except for a choice in words, which
   you decide by reading it again.
+- **Algebra proves itself**: `tooling/labs/algebra-check.mjs` reads the text signs as maths. `proved` works out every "Expand", "Factorise",
+  "Solve" and "Find ... when ..."; `same` compares two expressions, `onlyOne` and `onlyTrue` test all the options of a question,
+  `sameRange` two inequalities. Use it for every question with a letter
 - Test the step's tasks too: the goal can be reached, exactly once; the numbers in its `ok` text are right.
 - Test that the thing can exist: a pyramid that stands, a net that folds, a sloping side as long as it says, a hidden length that
   the drawing really has.
@@ -186,6 +191,11 @@ view**: the tests passed while all of these were wrong.
 - An English sentence that nobody would say; read all of them once more, slowly
 - The answer already on the screen, in the drawing or in the question before
 
+### Whole chapters only
+
+Owner's rule, 31 December 2026: when you work on a chapter, make the labs of **all** its lessons in one go, also the lessons that have no lab
+yet. Never one or two lessons of a chapter, not even to replace an old lab.
+
 ### What went wrong before
 
 Each line is a mistake that reached a finished lab or a phone. Read them before you write, and again before you release.
@@ -200,6 +210,8 @@ Each line is a mistake that reached a finished lab or a phone. Read them before 
 - **A unit that needs a second sum**, such as a price axis in tens of dollars, when the question is about something else
 - **Signs in a drawing.** `*r*` and `^{2}` work in texts, not in a drawing: there write `r`
 - **Equal on both sides, said twice**: "6π + 12 = 6π + 12 cm"
+- **An expression broken over two lines**: `7*w* −` and `4` below. The kit keeps a bracket, `*x* = 4` and `*w* − 4` together; a tile for several
+  answers needs `cols: 2` when its text is long
 - **"1 tens"**: read each message with 0, 1 and 2 in it
 
 Kept on one line by the kit: a number and its unit, 1 000 000, a ratio, 120 ≤ m < 130, (5, 13). Add a new kind in `text()` of `plain.js` and in `shown()`

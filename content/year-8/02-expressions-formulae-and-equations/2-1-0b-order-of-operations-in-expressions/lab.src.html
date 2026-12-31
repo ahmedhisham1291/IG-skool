@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Order of operations in expressions lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          Order of operations in expressions<small>Learner 8, Chapter 2</small>
+        </div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'What happens first?',
+          intro: 'The same words in another order give another expression.',
+          chain: [
+            {
+              q: 'Add 2 to *n*, then multiply by 5.',
+              letter: 'n',
+              ops: ['× 5', '+ 2'],
+              way: [1, 0],
+              see: ['*n* + 2', '5(*n* + 2)'],
+              no: {},
+              ok: 'The + 2 comes first, so it needs a bracket.',
+            },
+            {
+              q: 'Multiply *n* by 5, then add 2.',
+              letter: 'n',
+              ops: ['+ 2', '× 5'],
+              way: [1, 0],
+              see: ['5*n*', '5*n* + 2'],
+              no: {},
+              ok: 'Multiply comes first anyway. No bracket is needed.',
+            },
+            {
+              q: 'Subtract 4 from *n*, then divide by 3.',
+              letter: 'n',
+              ops: ['÷ 3', '− 4', '4 −'],
+              way: [1, 0],
+              see: ['*n* − 4', '[[*n* − 4/3]]'],
+              no: { '4 −': 'That starts with 4. Start with *n*.' },
+              ok: 'The fraction line works like a bracket: all of *n* − 4 is divided.',
+            },
+            {
+              q: 'Divide *y* by 4, add 3, then multiply by 8.',
+              letter: 'y',
+              ops: ['× 8', '+ 3', '÷ 4'],
+              way: [2, 1, 0],
+              see: ['[[*y*/4]]', '[[*y*/4]] + 3', '8([[*y*/4]] + 3)'],
+              no: {},
+              ok: 'The 8 multiplies everything that came before.',
+            },
+          ],
+          work: [
+            {
+              q: 'Find 3(*p* + 4) when *p* = 6.',
+              parts: ['6 + 4 = ', 10, '\n3 × 10 = ', 30],
+              why: [
+                [[10, 22], 'The 3 multiplies the whole bracket: 3 × 10.'],
+                [[24, 30], 'In the bracket you add.'],
+              ],
+              hint: 'The bracket first.',
+              ok: 'Bracket first, then × 3.',
+            },
+            {
+              q: 'Find 3*p* + 4 when *p* = 6.',
+              parts: ['3 × 6 = ', 18, '\n18 + 4 = ', 22],
+              why: [
+                [[10, 30], 'There is no bracket here. Multiply first.'],
+                [[36, 40], '3*p* means 3 × 6, not 36.'],
+              ],
+              hint: 'Multiply first.',
+              ok: '22, not 30. The bracket makes the difference.',
+            },
+            {
+              q: 'Find [[*n* + 10/2]] when *n* = 6.',
+              parts: ['6 + 10 = ', 16, '\n16 ÷ 2 = ', 8],
+              why: [
+                [[16, 11], 'All of the top is divided by 2.'],
+                [[60, 30], 'On top you add.'],
+              ],
+              hint: 'First the whole top.',
+              ok: 'The fraction line keeps the top together.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Add 3 and *n*, then multiply by 8.',
+              options: ['3 + 8*n*', '8(*n* + 3)', '8*n* + 3'],
+              a: 1,
+              why: [
+                'There only *n* is multiplied by 8.',
+                '',
+                'That is: multiply by 8, then add 3.',
+              ],
+              hint: 'Adding comes first, so it needs a bracket.',
+              ok: 'Both parts are multiplied by 8.',
+            },
+            {
+              q: 'Subtract 8 from *n*, then multiply by 3.',
+              options: ['3(*n* − 8)', '3*n* − 8', '3(8 − *n*)'],
+              a: 0,
+              why: ['', 'There you multiply first.', 'From *n*: start with *n*.'],
+              hint: 'First *n* − 8.',
+              ok: '3(*n* − 8).',
+            },
+            {
+              q: 'Add 4 to *n*, then divide by 5.',
+              options: ['*n* + [[4/5]]', '[[*n* + 4/5]]', '[[*n*/5]] + 4'],
+              a: 1,
+              why: ['There only the 4 is divided.', '', 'There you divide first and then add.'],
+              hint: 'All of *n* + 4 stands on the fraction line.',
+              ok: 'The line divides all of the top.',
+            },
+            {
+              q: 'What does [[*n*/6]] − 8 say?',
+              options: [
+                'Subtract 8, then divide by 6',
+                'Divide by 6, then subtract 8',
+                'Divide by 8, then subtract 6',
+              ],
+              a: 1,
+              why: [
+                'Then the − 8 would be on the fraction line.',
+                '',
+                'The 6 is at the bottom of the fraction.',
+              ],
+              hint: 'Is the 8 on the fraction line?',
+              ok: 'First ÷ 6, then − 8.',
+            },
+            {
+              q: 'Find 10 − [[*x*/3]] when *x* = 6.',
+              parts: [8, ''],
+              why: [
+                [[4], 'That is 10 − 6. Divide the 6 by 3 first.'],
+                [[1.33], 'Only the 6 is divided, not 10 − 6.'],
+                [[2], 'That is 6 ÷ 3. Take it away from 10.'],
+              ],
+              hint: '6 ÷ 3 first.',
+              ok: '10 − 2 = 8.',
+            },
+            {
+              q: 'Find 2(*g* + *h*) when *g* = 9 and *h* = −15.',
+              neg: true,
+              parts: [-12, ''],
+              why: [
+                [[3], 'The 2 multiplies the −15 too.'],
+                [[48], '*h* is −15, not 15.'],
+                [[12], '9 + (−15) is below 0.'],
+              ],
+              hint: '9 + (−15) = −6.',
+              ok: '2 × (−6) = −12.',
+            },
+            {
+              q: 'Find 3*x* − 7 when *x* = −4.',
+              neg: true,
+              parts: [-19, ''],
+              why: [
+                [[5], '3 × (−4) is −12, not 12.'],
+                [[-5], '−12 − 7 goes further down.'],
+                [[-33], 'There is no bracket. Multiply first, then take 7 away.'],
+              ],
+              hint: '3 × (−4) = −12.',
+              ok: '−12 − 7 = −19.',
+            },
+            {
+              q: 'Add 3 to a quarter of *y*, then multiply by 8.',
+              options: ['8([[*y*/4]] + 3)', '[[8*y*/4]] + 3', '8([[*y* + 3/4]])'],
+              a: 0,
+              why: ['', 'There the 3 is not multiplied by 8.', 'There the 3 is divided by 4 too.'],
+              hint: 'A quarter of *y* is *y* ÷ 4. Then + 3, all in a bracket.',
+              ok: 'Quarter, + 3, then × 8.',
+            },
+            {
+              q: 'A student writes *n* + 10 ÷ 2 for: add 10, then halve. Test it with *n* = 6. What should come out, and what does this expression give?',
+              parts: ['Should be: ', 8, '\nIt gives: ', 11],
+              why: [
+                [[11, 8], 'The words say: first 6 + 10, then halve.'],
+                [[8, 8], 'Without a bracket only the 10 is halved: 6 + 5.'],
+              ],
+              hint: 'The words: (6 + 10) ÷ 2. The expression: 6 + 10 ÷ 2.',
+              ok: 'It needs a bracket or a fraction line.',
+            },
+            {
+              q: 'For which value of *x* do 3(*x* + 2) and 3*x* + 2 give the same?',
+              options: ['0', '2', 'Never'],
+              a: 2,
+              why: ['3 × 2 = 6, but 0 + 2 = 2.', '3 × 4 = 12, but 6 + 2 = 8.', ''],
+              hint: 'Try two values. How far apart are the results?',
+              ok: 'The first is always 4 more, because its 2 is multiplied by 3 as well.',
+            },
+          ],
+          end: 'You can keep the right order in an expression.',
+          how: [
+            'For every question',
+            'What happens first?',
+            'Add or subtract first: put it in a bracket.',
+            'Check with a number.',
+          ],
+          words: [
+            ['Bracket', 'What is inside comes first'],
+            ['Fraction line', 'Works like a bracket for the top'],
+            ['5(*n* + 2)', 'Add 2, then multiply by 5'],
+            ['5*n* + 2', 'Multiply by 5, then add 2'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Algebra.pictures,
+            steps: [
+              Algebra.chainStep(
+                {
+                  id: 'chain',
+                  tab: 'Machine',
+                  how: [
+                    'What to look for',
+                    'Tap the step that happens first.',
+                    'Watch the expression grow.',
+                    'See when a bracket appears.',
+                  ],
+                },
+                DATA.chain,
+              ),
+              {
+                id: 'work',
+                tab: 'Values',
+                how: [
+                  'The order',
+                  'Brackets and fraction lines first.',
+                  'Then × and ÷.',
+                  'Then + and −.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

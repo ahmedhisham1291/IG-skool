@@ -26,7 +26,7 @@ export function questions(data) {
       : [],
   );
 }
-const slotsOf = (q) =>
+export const slotsOf = (q) =>
   (q.parts ?? [])
     .filter((p) => typeof p !== 'string')
     .map((p) => (typeof p === 'number' ? p : p.v));

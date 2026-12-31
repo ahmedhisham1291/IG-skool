@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Equations with brackets lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Equations with brackets<small>Learner 8, Chapter 2</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Two ways to open a bracket',
+          intro: 'You can divide first or multiply out first. Both give the same answer.',
+          moves: [
+            {
+              q: 'Divide first. Solve the equation.',
+              lines: ['3(*x* + 4) = 21', '*x* + 4 = 7', '*x* = 3'],
+              moves: [
+                [
+                  ['− 4', 'The bracket was multiplied by 3 at the end. Undo that first.'],
+                  ['÷ 3', ''],
+                  ['× 3', 'It is multiplied by 3 already. Do the opposite.'],
+                ],
+                [
+                  ['+ 4', 'The opposite of + 4 is − 4.'],
+                  ['− 4', ''],
+                  ['÷ 4', 'The 4 is added, not multiplied.'],
+                ],
+              ],
+              ok: '21 divides by 3 exactly, so this way is short.',
+            },
+            {
+              q: 'Multiply out first. Solve the equation.',
+              lines: ['3(*x* + 4) = 21', '3*x* + 12 = 21', '3*x* = 9', '*x* = 3'],
+              moves: [
+                [
+                  ['3*x* + 4', 'The 3 multiplies the 4 too.'],
+                  ['3*x* + 12', ''],
+                  ['3*x* + 7', '3 × 4, not 3 + 4.'],
+                ],
+                [
+                  ['− 12', ''],
+                  ['÷ 3', 'You can, but then every term must be divided. Take the 12 away first.'],
+                  ['+ 12', 'The opposite of + 12 is − 12.'],
+                ],
+                [
+                  ['− 3', '3*x* means 3 × *x*.'],
+                  ['÷ 3', ''],
+                  ['× 3', 'Do the opposite of × 3.'],
+                ],
+              ],
+              ok: 'One line more, and the same answer: *x* = 3.',
+            },
+            {
+              q: '4 does not divide 22 exactly. So multiply out first.',
+              lines: ['4(*x* − 2) = 22', '4*x* − 8 = 22', '4*x* = 30', '*x* = 7.5'],
+              moves: [
+                [
+                  ['÷ 4', '22 ÷ 4 = 5.5. It works, but here multiply out first.'],
+                  ['4*x* − 8', ''],
+                  ['4*x* − 2', 'The 4 multiplies the 2 too.'],
+                ],
+                [
+                  ['− 8', 'The opposite of − 8 is + 8.'],
+                  ['+ 8', ''],
+                  ['÷ 4', 'The − 8 came last. Undo it first.'],
+                ],
+                [
+                  ['÷ 4', ''],
+                  ['− 4', '4*x* means 4 × *x*.'],
+                  ['÷ 8', 'The number in front of *x* is 4.'],
+                ],
+              ],
+              ok: 'Check: 4 × (7.5 − 2) = 4 × 5.5 = 22.',
+            },
+          ],
+          work: [
+            {
+              q: 'Solve 5(*x* − 3) = 30 by dividing first.',
+              parts: ['*x* − 3 = ', 6, '\n*x* = ', 9],
+              why: [
+                [[25, 28], 'The bracket is multiplied by 5, so divide by 5.'],
+                [[6, 3], 'The opposite of − 3 is + 3.'],
+              ],
+              hint: '30 ÷ 5.',
+              ok: 'Check: 5 × (9 − 3) = 30.',
+            },
+            {
+              q: 'Solve 4(*x* + 2) + 3 = 27 step by step.',
+              parts: ['4(*x* + 2) = ', 24, '\n*x* + 2 = ', 6, '\n*x* = ', 4],
+              why: [
+                [[30, 7.5, 5.5], 'The opposite of + 3 is − 3.'],
+                [[24, 6, 8], 'The opposite of + 2 is − 2.'],
+                [[24, 20, 18], 'The bracket is multiplied by 4, so divide.'],
+              ],
+              hint: 'The + 3 came last.',
+              ok: 'Check: 4 × 6 + 3 = 27.',
+            },
+            {
+              q: 'Solve 2(*x* + 6) = 5*x* by multiplying out.',
+              parts: ['2*x* + ', 12, ' = 5*x*\n*x* = ', 4],
+              why: [
+                [[6, 2], 'The 2 multiplies the 6 too.'],
+                [[12, 12], 'Then 12 = 3*x*. Divide by 3.'],
+                [[12, 1.7], 'Take 2*x* away from 5*x*: 3*x*.'],
+              ],
+              hint: '12 = 3*x*.',
+              ok: 'Check: 2 × 10 = 20 and 5 × 4 = 20.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Solve 4(*x* − 5) = 8.',
+              parts: ['*x* = ', 7],
+              why: [
+                [[3.25], 'The 4 multiplies the 5 too.'],
+                [[2], 'That is *x* − 5. Add 5.'],
+                [[9], 'Divide 8 by 4, do not subtract.'],
+              ],
+              hint: '8 ÷ 4 = 2.',
+              ok: '*x* − 5 = 2, so *x* = 7.',
+            },
+            {
+              q: 'Solve 6(2*x* − 1) = 30.',
+              parts: ['*x* = ', 3],
+              why: [
+                [[2], 'The opposite of − 1 is + 1.'],
+                [[6], 'That is 2*x*. Divide by 2.'],
+                [[2.58], 'The 6 multiplies the 1 too.'],
+              ],
+              hint: '2*x* − 1 = 5.',
+              ok: '2*x* = 6, so *x* = 3.',
+            },
+            {
+              q: 'Solve 7(*x* + 5) = 14.',
+              neg: true,
+              parts: ['*x* = ', -3],
+              why: [
+                [[7], 'The opposite of + 5 is − 5.'],
+                [[3], '2 − 5 is below 0.'],
+                [[2], 'That is *x* + 5. Take 5 away.'],
+              ],
+              hint: '*x* + 5 = 2.',
+              ok: 'Check: 7 × (−3 + 5) = 14.',
+            },
+            {
+              q: 'Solve 12 + 3(*x* + 4) = 36.',
+              parts: ['*x* = ', 4],
+              why: [
+                [[24], 'That is 3(*x* + 4). Divide by 3.'],
+                [[8], 'That is *x* + 4. Take 4 away.'],
+                [[6.67], 'The 3 multiplies the 4 too.'],
+              ],
+              hint: 'First take 12 away: 3(*x* + 4) = 24.',
+              ok: '*x* + 4 = 8, so *x* = 4.',
+            },
+            {
+              q: 'Solve 2(2*x* + 3) + 5*x* = 24.',
+              parts: ['*x* = ', 2],
+              why: [
+                [[2.33], 'The 2 multiplies the 3 too.'],
+                [[18], 'That is 9*x*. Divide by 9.'],
+              ],
+              hint: '4*x* + 6 + 5*x* = 24.',
+              ok: '9*x* = 18, so *x* = 2.',
+            },
+            {
+              q: 'Solve 2(*x* + 3) = 3*x* − 3.',
+              parts: ['*x* = ', 9],
+              why: [
+                [[6], 'The 2 multiplies the 3 too: 2*x* + 6.'],
+                [[3], 'The opposite of − 3 is + 3.'],
+              ],
+              hint: '2*x* + 6 = 3*x* − 3.',
+              ok: 'Check: 2 × 12 = 24 and 27 − 3 = 24.',
+            },
+            {
+              q: 'Solve 2(*x* − 5) = 3(2*x* − 14).',
+              parts: ['*x* = ', 8],
+              why: [
+                [[4], '3 × 2*x* is 6*x*, and 6*x* − 2*x* is 4*x*.'],
+                [[13], '−10 + 42 = 32.'],
+                [[32], 'That is 4*x*. Divide by 4.'],
+              ],
+              hint: '2*x* − 10 = 6*x* − 42.',
+              ok: '32 = 4*x*, so *x* = 8.',
+            },
+            {
+              q: 'A student writes: 5(*x* + 2) = 35, so 5*x* + 2 = 35. What is the right second line?',
+              options: ['5*x* + 10 = 35', '5*x* + 7 = 35', '*x* + 2 = 30'],
+              a: 0,
+              why: ['', '5 × 2 is 10, not 7.', 'Divide 35 by 5, do not subtract.'],
+              hint: 'The 5 multiplies both terms.',
+              ok: 'Then 5*x* = 25 and *x* = 5.',
+            },
+            {
+              q: 'The rectangle has two equal long sides. Find *x*.',
+              pic: [
+                'figure',
+                {
+                  pts: [
+                    [0, 0],
+                    [9, 0],
+                    [9, 4],
+                    [0, 4],
+                  ],
+                  text: [
+                    [0, '30 cm'],
+                    [2, '6(x − 3) cm'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 8],
+              why: [
+                [[5], 'That is *x* − 3. Add 3.'],
+                [[2], 'The opposite of − 3 is + 3.'],
+                [[5.5], 'The 6 multiplies the 3 too.'],
+              ],
+              hint: '6(*x* − 3) = 30.',
+              ok: '*x* − 3 = 5, so *x* = 8.',
+            },
+            {
+              q: 'Solve [[2/3]](*m* − 1) = 6.',
+              parts: ['*m* = ', 10],
+              why: [
+                [[9], 'That is *m* − 1. Add 1.'],
+                [[5], '6 ÷ 2 × 3 = 9, not 4. Then add 1.'],
+                [[8], 'The opposite of − 1 is + 1.'],
+              ],
+              hint: 'First × 3: 2(*m* − 1) = 18.',
+              ok: '*m* − 1 = 9, so *m* = 10.',
+            },
+          ],
+          end: 'You can solve equations with brackets.',
+          how: [
+            'For every question',
+            'Does the number outside divide the other side? Divide first.',
+            'If not, multiply out first.',
+            'Put the answer back to check.',
+          ],
+          words: [
+            ['Divide first', 'Quick when it divides exactly'],
+            ['Multiply out', 'Every term in the bracket'],
+            ['Two brackets', 'Multiply out both, then collect'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Algebra.pictures,
+            steps: [
+              Algebra.moveStep(
+                {
+                  id: 'moves',
+                  tab: 'Two ways',
+                  how: [
+                    'What to look for',
+                    'The number outside came last.',
+                    'So you can undo it first.',
+                    'Or multiply out and go on as before.',
+                  ],
+                },
+                DATA.moves,
+              ),
+              {
+                id: 'work',
+                tab: 'Lines',
+                how: [
+                  'Three steps',
+                  'Get the bracket alone.',
+                  'Divide or multiply out.',
+                  'Solve what is left.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

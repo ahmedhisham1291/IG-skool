@@ -22,12 +22,12 @@ Which pages of the owner's two workbooks a lab is made from. The method is in
 | 1.2 | 10 to 12 | `1-2-0a-multiplying-integers`<br>`1-2-0b-dividing-integers`<br>`1-2-0c-order-of-operations-with-integers` | done: play it | done: `list-questions.mjs` |
 | 1.3 | 12 to 13 | `1-3-0a-squares-and-square-roots`<br>`1-3-0b-cubes-and-cube-roots`<br>`1-3-0c-types-of-number` | done: play it | done: `list-questions.mjs` |
 | 1.4 | 13 to 15 | `1-4-0a-powers-and-the-zero-index`<br>`1-4-0b-multiplying-powers`<br>`1-4-0c-dividing-powers` | done: play it | done: `list-questions.mjs` |
-| 2.1 | 15 to 19 | `2-1-0a-writing-expressions`<br>`2-1-0b-order-of-operations-in-expressions` | tiles for *x* and 1 build the expression | order words (3 less than *x*), brackets first, two letters |
-| 2.2 | 19 to 23 | `2-2-0a-substituting-into-formulae`<br>`2-2-0b-writing-a-formula`<br>`2-2-0c-changing-the-subject` | put a number into the formula and watch each part | negative numbers, squares, subject of the formula |
-| 2.3 | 23 to 27 | `2-3-0a-expanding-a-bracket`<br>`2-3-0b-expanding-and-simplifying` | a rectangle split into parts | minus outside the bracket, a letter outside, collect like terms after |
-| 2.4 | 27 to 30 | `2-4-0a-factorising` | the same rectangle, backwards | highest factor first, a letter as the factor, checking by expanding |
-| 2.5 | 30 to 36 | `2-5-0a-solving-equations`<br>`2-5-0b-equations-with-brackets`<br>`2-5-0c-writing-equations` | a balance or a chain of steps undone | letter on both sides, brackets, negative and fraction answers, a word problem |
-| 2.6 | 36 to 41 | `2-6-0a-inequalities-on-a-number-line`<br>`2-6-0b-two-sided-inequalities`<br>`2-6-0c-joining-inequalities` | the point and arrow on a number line | open or closed point, letter on the right side, whole numbers that fit, multiplying by a minus |
+| 2.1 | 15 to 19 | `2-1-0a-writing-expressions`<br>`2-1-0b-order-of-operations-in-expressions` | done: play it | done: `list-questions.mjs` |
+| 2.2 | 19 to 23 | `2-2-0a-substituting-into-formulae`<br>`2-2-0b-writing-a-formula`<br>`2-2-0c-changing-the-subject` | done: play it | done: `list-questions.mjs` |
+| 2.3 | 23 to 27 | `2-3-0a-expanding-a-bracket`<br>`2-3-0b-expanding-and-simplifying` | done: play it | done: `list-questions.mjs` |
+| 2.4 | 27 to 30 | `2-4-0a-factorising` | done: play it | done: `list-questions.mjs` |
+| 2.5 | 30 to 36 | `2-5-0a-solving-equations`<br>`2-5-0b-equations-with-brackets`<br>`2-5-0c-writing-equations` | done: play it | done: `list-questions.mjs` |
+| 2.6 | 36 to 41 | `2-6-0a-inequalities-on-a-number-line`<br>`2-6-0b-two-sided-inequalities`<br>`2-6-0c-joining-inequalities` | done: play it | done: `list-questions.mjs` |
 | 3.1 | 41 to 44 | `3-1-0a-multiplying-by-0-1-and-0-01`<br>`3-1-0b-dividing-by-0-1-and-0-01` | digits that move in a place table | × 0.1 makes smaller, ÷ 0.1 makes bigger, which operation was it |
 | 3.2 | 44 to 48 | `3-2-0a-significant-figures` | a number between two marks on a line | a 9 that rounds up, zeros that count, one significant figure below 1 |
 | 4.1 | 48 to 51 | `4-1-0a-ordering-decimals` | decimals on a line that zooms | different numbers of places, negative decimals, mixed units |

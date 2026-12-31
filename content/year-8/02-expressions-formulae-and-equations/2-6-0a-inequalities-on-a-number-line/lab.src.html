@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Inequalities on a number line lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Inequalities on a number line<small>Learner 8, Chapter 2</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with intervals -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'A circle and an arrow',
+          intro: 'An inequality has many answers. The arrow shows them all.',
+          rays: [
+            {
+              q: 'Show *x* > 3.',
+              letter: 'x',
+              from: 0,
+              to: 8,
+              start: { at: 1, in: true, dir: 1 },
+              want: { at: 3, in: false, dir: 1 },
+              ok: 'The circle is open: 3 is not greater than 3.',
+            },
+            {
+              q: 'Show *x* ≤ 5.',
+              letter: 'x',
+              from: 0,
+              to: 8,
+              start: { at: 3, in: false, dir: 1 },
+              want: { at: 5, in: true, dir: -1 },
+              ok: 'The circle is full: 5 is in. The smaller numbers are on the left.',
+            },
+            {
+              q: 'Show *y* ≥ −4.',
+              letter: 'y',
+              from: -8,
+              to: 1,
+              start: { at: -2, in: false, dir: -1 },
+              want: { at: -4, in: true, dir: 1 },
+              ok: '−3 is greater than −4, so the arrow goes to the right.',
+            },
+            {
+              q: 'Show 2 > *n*. Read it from the letter.',
+              letter: 'n',
+              from: -3,
+              to: 6,
+              start: { at: 0, in: true, dir: 1 },
+              want: { at: 2, in: false, dir: -1 },
+              ok: '2 > *n* means *n* < 2: the letter is the smaller one.',
+            },
+          ],
+          read: [
+            {
+              q: 'What does this line show?',
+              pic: ['line', { from: 0, to: 9, rays: [{ at: 4, in: true, dir: -1 }] }],
+              options: ['*x* < 4', '*x* ≤ 4', '*x* ≥ 4'],
+              a: 1,
+              why: [
+                'The circle is full, so 4 is in.',
+                '',
+                'The arrow goes to the smaller numbers.',
+              ],
+              hint: 'Full circle: = is in the sign. Arrow to the left: less.',
+              ok: 'Less than or equal to 4.',
+            },
+            {
+              q: 'What does this line show?',
+              pic: ['line', { from: -9, to: 0, rays: [{ at: -6, in: false, dir: 1 }] }],
+              options: ['*x* > −6', '*x* < −6', '*x* ≥ −6'],
+              a: 0,
+              why: [
+                '',
+                'The arrow goes to the right, to the greater numbers.',
+                'The circle is open, so −6 is not in.',
+              ],
+              hint: 'Is −5 greater or less than −6?',
+              ok: '−5, −4 and so on are greater than −6.',
+            },
+            {
+              q: 'Which sign belongs to “at least 12”?',
+              options: ['> 12', '≥ 12', '≤ 12'],
+              a: 1,
+              why: ['12 itself is allowed.', '', 'At least 12 means 12 or more.'],
+              hint: 'Is 12 allowed? Is 13 allowed?',
+              ok: 'At least: that number or more.',
+            },
+          ],
+          practice: [
+            {
+              q: 'What does this line show?',
+              pic: ['line', { from: 24, to: 32, rays: [{ at: 27, in: false, dir: -1 }] }],
+              options: ['*x* ≤ 27', '*x* > 27', '*x* < 27'],
+              a: 2,
+              why: [
+                'The circle is open, so 27 is not in.',
+                'The arrow goes to the smaller numbers.',
+                '',
+              ],
+              hint: 'Open circle, arrow to the left.',
+              ok: 'Less than 27.',
+            },
+            {
+              q: 'Which numbers fit *x* ≥ −2?',
+              options: ['−3', '−2', '0', '−2.5', '5'],
+              a: ['−2', '0', '5'],
+              why: {
+                '−3': '−3 is left of −2, so it is smaller.',
+                '−2.5': '−2.5 is left of −2, so it is smaller.',
+              },
+              hint: 'Find −2 on the line. Go to the right.',
+              ok: '−2 itself, 0 and 5.',
+            },
+            {
+              q: 'What is the smallest integer that fits *x* > 7?',
+              parts: [8, ''],
+              why: [
+                [[7], '7 is not greater than 7.'],
+                [[7.1], 'An integer is a whole number.'],
+              ],
+              hint: 'Is 7 in?',
+              ok: '8 is the first whole number after 7.',
+            },
+            {
+              q: 'What is the greatest integer that fits *x* < −3?',
+              neg: true,
+              parts: [-4, ''],
+              why: [
+                [[-3], '−3 is not less than −3.'],
+                [[-2], '−2 is greater than −3.'],
+                [[4], 'It must be on the left of −3.'],
+              ],
+              hint: 'Go to the left of −3.',
+              ok: '−4 is the first whole number below −3.',
+            },
+            {
+              q: 'A lift takes at most 8 people. Which inequality says that?',
+              options: ['*p* < 8', '*p* ≤ 8', '*p* ≥ 8'],
+              a: 1,
+              why: ['8 people are allowed too.', '', 'That is at least 8.'],
+              hint: 'May 8 people go in? May 9?',
+              ok: 'At most: that number or less.',
+            },
+            {
+              q: 'You must be older than 12 for a ride. Which inequality is right for the age *a*?',
+              options: ['*a* > 12', '*a* ≥ 12', '*a* < 12'],
+              a: 0,
+              why: ['', 'Then a 12-year-old could go in.', 'That is younger than 12.'],
+              hint: 'Is a 12-year-old allowed?',
+              ok: 'Older than 12: 12 is not in.',
+            },
+            {
+              q: 'Which one says the same as 6 ≤ *x*?',
+              options: ['*x* ≤ 6', '*x* ≥ 6', '*x* > 6'],
+              a: 1,
+              why: ['Try *x* = 7: 6 ≤ 7 is true, but 7 ≤ 6 is not.', '', '6 itself fits 6 ≤ *x*.'],
+              hint: 'Try *x* = 7 and *x* = 6.',
+              ok: 'Turn it round, and the sign turns too.',
+            },
+            {
+              q: 'A student shows *x* < 2 with a full circle at 2 and an arrow to the left. What is wrong?',
+              options: ['The arrow', 'The circle', 'Nothing'],
+              a: 1,
+              why: [
+                'The arrow is right: smaller numbers are on the left.',
+                '',
+                'A full circle means that 2 is in.',
+              ],
+              hint: 'Is 2 less than 2?',
+              ok: 'The circle must be open.',
+            },
+            {
+              q: 'What does this line show?',
+              pic: ['line', { from: 0, to: 4, step: 1, rays: [{ at: 1.5, in: true, dir: 1 }] }],
+              options: ['*x* ≥ 1', '*x* ≥ 1.5', '*x* > 1.5'],
+              a: 1,
+              why: ['The circle is halfway between 1 and 2.', '', 'The circle is full.'],
+              hint: 'The end need not be a whole number.',
+              ok: 'Halfway between 1 and 2, and full.',
+            },
+            {
+              q: 'Which is right?',
+              options: ['−8 > −5', '−8 < −5', '−8 ≥ −5'],
+              a: 1,
+              why: [
+                '−8 is further to the left.',
+                '',
+                '−8 is further to the left, so it is smaller.',
+              ],
+              hint: 'Which one is further to the right?',
+              ok: '−5 is nearer to 0, so it is greater.',
+            },
+          ],
+          end: 'You can show an inequality on a number line.',
+          how: [
+            'For every question',
+            'Is the number itself in? Full circle.',
+            'Is it out? Open circle.',
+            'Greater goes right, less goes left.',
+          ],
+          words: [
+            ['< and >', 'Less than, greater than: open circle'],
+            ['≤ and ≥', 'Or equal to: full circle'],
+            ['At least', '≥'],
+            ['At most', '≤'],
+            ['Integer', 'A whole number: ..., −1, 0, 1, ...'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Intervals.pictures,
+            steps: [
+              Intervals.rayStep(
+                {
+                  id: 'rays',
+                  tab: 'Draw',
+                  how: [
+                    'What to look for',
+                    'Put the circle on the number.',
+                    'Full or open?',
+                    'Which way do the answers go?',
+                  ],
+                },
+                DATA.rays,
+              ),
+              {
+                id: 'read',
+                tab: 'Read',
+                how: [
+                  'Three steps',
+                  'Where is the circle?',
+                  'Is it full or open?',
+                  'Which way does the arrow go?',
+                ],
+                rounds: DATA.read,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

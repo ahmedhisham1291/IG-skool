@@ -1,5 +1,5 @@
 // Helpers of the lab tests: a bundled lab page served alone under the lab policy, with the phone
-// app's bridge, and touch input (labs.spec.ts and lesson-labs.spec.ts).
+// app's bridge, and touch input (labs.spec.ts and the *.lesson-labs.spec.ts files).
 import { type Locator, type Page } from '@playwright/test';
 import { withLabFonts } from '@ig-skool/shared';
 
