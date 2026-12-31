@@ -2,7 +2,7 @@
 
 The whole method, so that any agent makes the same lab with the same quality. The owner approved this style on
 30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Learner 8 chapters 1, 2, 4, 12, 13, 15 and 16 and of
-Learner 9 chapters 7, 9, 12 and 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
+Learner 9 chapters 7, 9, 12, 13 and 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
 wins, and you correct this page in the same pull request.
 
 What the owner asked for, in short: like the recap labs, elegant and clear, no stories. Real questions of the kind the
@@ -112,7 +112,7 @@ With gaps, `why` is `[[[values], 'reason'], ...]` and `no` is what any other wro
 `also` (other right answers), `neg: true` (a minus key; that pad has no decimal point), `eq` (a sum shown big), `pic` (a picture:
 `['table', rows, title, cells to mark]`, or one of the kit part).
 
-Text signs: `^{2}` a power, `[[3/4]]` a fraction, `*x*` an italic letter. Use `×`, `÷`, `−` and `°`, never `x`, `/`, `-`. From 10 000 up
+Text signs: `^{2}` a power, `[[3/4]]` a fraction, `{{3|−2}}` a column vector, `*x*` an italic letter. Use `×`, `÷`, `−` and `°`, never `x`, `/`, `-`. From 10 000 up
 write a space: `24 000`.
 
 ### Which step for which maths
@@ -132,6 +132,8 @@ write a space: `24 000`.
 | `with decimals`, `Decimals` | decimals in columns, a line with tenths (`scale`), a point that moves, a bar in pieces; `orderStep`, `pointStep`, `piecesStep`, `sizeStep`, `pairStep`. For shapes too, write `algebra decimals` |
 | `with sequences`, `Sequences` | a function machine (`machine`), square patterns of dots (`dots`); `jumpStep` (first and second differences), `runStep` (a rule, also backwards), `fitStep` (an *n*th term), `mapStep` (all inputs of an output). For `Algebra.chainStep` too, write `algebra sequences` |
 | `with chances events`, `Events` | balls (`balls`), a tree with probabilities (`branches`), spinners (`spinners`), relative frequency (`graph`); `eitherStep` (A or B), `givenStep` (does it change the chance), `branchStep`, `settleStep` (many trials). The throws come from `chances`, so write both names |
+| `with bearings`, `Bearings` | a map with north arrows, in centimetres (`map`); `drawStep` (turn and draw to scale), `crossStep` (two bearings), `homeStep` (the way back) |
+| `with plane`, `Plane` | a coordinate grid with shapes, points, rays and a mirror line (`grid`); `alongStep` (a part of a line), `moveStep` (one transformation after another), `matchStep` (describe a transformation or an enlargement), `sizeStep` (perimeter and area), `cornerStep` (enlarge corner by corner) |
 
 The comment above each step in `tooling/labs/kit/<part>.js` says what its data is. **A chapter with its own kind of drawing gets a
 new part**, not code copied into its labs: `kit/<name>.js` and `.css`, the name in `EXTRAS` of `kit.mjs` and in `NAMES` of
@@ -157,6 +159,8 @@ node tooling/labs/make/list-questions.mjs content/year-8/12-ratio-and-proportion
   `sameRange` two inequalities. Use it for every question with a letter
 - **Sequences prove themselves**: `tooling/labs/sequence-check.mjs` runs a rule in words (`ruled`, `run`), reads an *n*th term (`fits`,
   `termsOf`), names the kind of a sequence (`kind`) and runs the machine of a picture (`outputs`, `machine`).
+- **Maps and grids**: `tooling/labs/plane-check.mjs` reads the points of a question (`points`) and does bearings, reflections, turns
+  and enlargements on its own.
 - Test the step's tasks too: the goal can be reached, exactly once; the numbers in its `ok` text are right.
 - Test that the thing can exist: a pyramid that stands, a net that folds, a sloping side as long as it says, a hidden length that
   the drawing really has.
@@ -185,6 +189,8 @@ When you change `plain.js` or `plain.css`, walk the specs of **all** plain chapt
 node tooling/labs/make/look.mjs content/year-8/<chapter>/<lesson>/lab.html <folder outside the repository>
 node tooling/labs/make/look.mjs <same lab.html> <folder> "0:0:Longer*6" "0:2:Move right*3"
 ```
+
+It also opens every tab with the phone's text at twice its size and says so when a view is then too wide.
 
 The first makes sheets of every tab, task and question; the second shows a step after some taps. **Open the pictures and look at each
 view**: the tests passed while all of these were wrong.

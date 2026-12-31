@@ -1,59 +1,54 @@
-// The lab "Bearings on a scale drawing": the note, the compass and the pencil line.
-//   node --test content/year-8/113-position-and-transformation/13-1-0a-bearings-on-a-scale-drawing/lab.test.mjs
-// Fails when the lab breaks a lab rule (tooling/labs) or when any challenge's numbers are wrong.
+// The lab "Bearings on a scale drawing": every answer is worked out again here (docs/adr/0156).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { labParts, labProblems } from '../../../../tooling/labs/labs.mjs';
+import { checkLab } from '../../../../tooling/labs/plain-check.mjs';
+import { bearing, distance, walk } from '../../../../tooling/labs/plane-check.mjs';
 
-const html = readFileSync(new URL('./lab.html', import.meta.url), 'utf8');
-const data = new Function(`return ${/Kit\.data\((\{[\s\S]*?\})\);\n/.exec(html)[1]}`)();
-const all = [...Object.values(data.steps), ...data.practice];
+/** The drawing has the bearing that its text says: places [x, y] in the picture. */
+const seen = (q, from, to) => {
+  const { places } = q.pic[1];
+  return Math.round(bearing(places[from], places[to]));
+};
 
-test('the lab follows the lab rules', () => {
-  assert.deepEqual(labProblems(html), []);
-  assert.ok(html.length < 300 * 1024);
-  assert.match(html, /<html lang="en">/);
-});
+const hand = {
+  'work 1': [7.5 * 5, 32 / 5],
+  'work 2': [200000 / 100000, (4.5 * 200000) / 100000],
+  'work 3': [bearing([0, 0], [1, 0]), bearing([0, 0], [-1, -1]), bearing([0, 0], [-1, 1])],
+  'practice 2': (q) => [seen(q, 'A', 'B')],
+  'practice 3': (q) => [seen(q, 'A', 'B')],
+  'practice 4': [26 / 4, 9.5 * 4],
+  'practice 5': [(8 * 250000) / 100000],
+  'practice 6': (q) => {
+    assert.equal(seen(q, 'A', 'B'), 80);
+    assert.equal(seen(q, 'B', 'C'), 150);
+    return [80 + 70];
+  },
+  'practice 7': [(30 - 100 + 360) % 360],
+  'practice 8': [((3.5 + 4 + 2.5) * 20000) / 100],
+  // The choices in words, read and decided one by one.
+  'practice 1': '072°',
+  'practice 9': '80 km on 140°',
+  'practice 10': 'Yes, both go north and towards each other',
+};
 
-// A quote in a sentence once stopped the whole page: the numbers were right and nothing was drawn.
-test('the code of the page parses', () => {
-  const { code } = labParts(html);
-  assert.ok(code.includes('Kit.data('));
-  assert.doesNotThrow(() => new Function(code));
-});
-
-test('every line can be drawn exactly: half centimetres and 5 degree steps', () => {
-  for (const c of all)
-    for (const [distance, bearing] of c.legs) {
-      assert.equal((distance / c.per) % 0.5, 0, JSON.stringify(c));
-      assert.ok(distance / c.per >= 1 && distance / c.per <= 18);
-      assert.ok(bearing > 0 && bearing < 360 && bearing % 5 === 0);
-    }
-});
-
-test('a ratio scale agrees with what 1 cm represents', () => {
-  const ratios = all.filter((c) => c.ratio);
-  assert.equal(ratios.length, 2);
-  for (const c of ratios) {
-    assert.equal(c.unit, 'km');
-    assert.equal(c.ratio / 100 / 1000, c.per);
+test('every answer of the lab is right', () => {
+  const data = checkLab(new URL('./lab.html', import.meta.url), hand);
+  for (const t of data.draw) {
+    const [, far, unit, on, scale] = /(\d+) (km|m) on a bearing of (\d{3})°\. 1 cm is (\d+)/.exec(
+      t.q,
+    );
+    assert.deepEqual([t.unit, t.scale, t.bearing], [unit, Number(scale), Number(on)]);
+    assert.equal(t.cm, Number(far) / t.scale);
+    // From north and 1 cm the buttons reach it.
+    assert.equal(t.bearing % 5, 0);
+    assert.ok(t.cm > 1 && t.cm <= t.most);
   }
-});
-
-test('the numbers are the lesson facts', () => {
-  const cm = (c) => c.legs.map(([d]) => d / c.per);
-  assert.deepEqual(cm(data.steps.one), [9]);
-  assert.deepEqual(cm(data.steps.north), [12, 8]);
-  assert.deepEqual(cm(data.steps.ratio), [7]);
-  assert.deepEqual(data.practice.map(cm), [[8], [6, 9], [7, 6], [8, 6, 10]]);
-  // Omar's mistake: the second bearing turned from the first line, 70 + 130, not from north.
-  const [[, first], [, second]] = data.steps.north.legs;
-  assert.equal(data.steps.north.wrong, first + second);
-});
-
-test('the lab reports progress over all its challenges', () => {
-  assert.match(html, /var TOTAL = STEP_KEYS\.length \+ DATA\.practice\.length;/);
-  assert.match(html, /Kit\.progress\(Object\.keys\(S\.done\)\.length, TOTAL\)/);
+  assert.equal(seen(data.practice[0], 'A', 'B'), 72);
+  const drawn = data.practice[8];
+  assert.equal(seen(drawn, 'Port', 'Ship'), 140);
+  assert.equal(Math.round(distance(drawn.pic[1].places.Port, drawn.pic[1].places.Ship)), 4);
+  // Two cars, 40 km apart, on 060 and 300: after the same way they are at the same place.
+  const [a, b] = [walk([0, 0], 60, 40 / Math.sqrt(3)), walk([40, 0], 300, 40 / Math.sqrt(3))];
+  assert.ok(distance(a, b) < 1e-9);
 });

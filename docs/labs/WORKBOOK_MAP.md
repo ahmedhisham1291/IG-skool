@@ -128,10 +128,10 @@ Which pages of the owner's two workbooks a lab is made from. The method is in
 | 12.2 | 149 to 151 | `12-2-0a-independent-events` | done: play it | done: `list-questions.mjs` |
 | 12.3 | 151 to 154 | `12-3-0a-tree-diagrams` | done: play it | done: `list-questions.mjs` |
 | 12.4 | 154 to 157 | `12-4-0a-chance-experiments` | done: play it | done: `list-questions.mjs` |
-| 13.1 | 157 to 161 | `13-1-0a-bearings-on-a-scale-drawing`<br>`13-1-0b-finding-a-position-from-two-bearings`<br>`13-1-0c-the-return-journey` | turn from north, measure to scale | back bearings, two legs, scale with units |
-| 13.2 | 161 to 165 | `13-2-0a-points-on-a-line-segment` | a point that divides the line | a third and not a half, backwards, negative numbers |
-| 13.3 | 165 to 169 | `13-3-0a-combining-transformations`<br>`13-3-0b-describing-transformations` | two moves after each other | order matters, describe the single move, *y* = −*x* |
-| 13.4 | 169 to 175 | `13-4-0a-describing-an-enlargement`<br>`13-4-0b-perimeter-and-area-after-enlarging`<br>`13-4-0c-enlarging-from-a-centre-inside-a-shape` | rays from the centre | negative places, area and volume factors, find the centre |
+| 13.1 | 157 to 161 | `13-1-0a-bearings-on-a-scale-drawing`<br>`13-1-0b-finding-a-position-from-two-bearings`<br>`13-1-0c-the-return-journey` | done: play it | done: `list-questions.mjs` |
+| 13.2 | 161 to 165 | `13-2-0a-points-on-a-line-segment` | done: play it | done: `list-questions.mjs` |
+| 13.3 | 165 to 169 | `13-3-0a-combining-transformations`<br>`13-3-0b-describing-transformations` | done: play it | done: `list-questions.mjs` |
+| 13.4 | 169 to 175 | `13-4-0a-describing-an-enlargement`<br>`13-4-0b-perimeter-and-area-after-enlarging`<br>`13-4-0c-enlarging-from-a-centre-inside-a-shape` | done: play it | done: `list-questions.mjs` |
 | 14.1 | 175 to 179 | `14-1-0a-volume-of-any-prism`<br>`14-1-0b-volume-of-a-cylinder` | the end all the way (`Shapes`) | density, a missing length, not a prism |
 | 14.2 | 179 to 182 | `14-2-0a-surface-area-of-a-cylinder`<br>`14-2-0b-surface-area-of-a-triangular-prism`<br>`14-2-0c-surface-area-of-a-pyramid` | a net (`Shapes`); a cylinder opens to a rectangle | open tins, exact with π, height of a face with Pythagoras |
 | 14.3 | 182 to 185 | `14-3-0a-planes-of-symmetry` | a plane that cuts the solid | diagonal planes, how many, prisms with regular ends |

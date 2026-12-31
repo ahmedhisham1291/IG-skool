@@ -8,6 +8,8 @@ One-topic lesson L9-13.1b (docs/adr/0112): Use a bearing from each of two places
 - Chapter exam: 2 bank questions of this lesson in the chapter's `unit-test.json`.
 - Waiting for a figure (tag `needs figure`, in no quiz and no exam):
   - `fg06-two-towers`: Scale drawing: P and Q 8 cm apart on a horizontal line, P on the left, each with its own north arrow; space of 8 cm above.
-- No video or lab yet: they come in a later work item.
+- No video yet: it comes in a later work item.
 
 All questions, solutions and texts are our own work.
+
+- Lab: `lab.src.html`, a plain lab (docs/adr/0156), "Where the lines cross". Steps: Two lines, Read it; then practice questions of every type in the workbook exercise, with the special cases. Our own numbers and words.

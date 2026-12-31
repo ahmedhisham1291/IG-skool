@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Finding a position from two bearings lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          Finding a position from two bearings<small>Learner 9, Chapter 13</small>
+        </div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with bearings -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Where the lines cross',
+          intro:
+            'One bearing gives only a line. A second bearing from another place gives the point.',
+          cross: [
+            {
+              q: 'The ship is on 040° from A and on 320° from B. Turn both lines.',
+              box: [-1, -0.8, 9, 5.8],
+              a: [0, 0, 'left'],
+              b: [8, 0, 'right'],
+              names: ['A', 'B'],
+              want: [40, 320],
+              ship: [4, 4.767, 'right'],
+              ok: '320° is 40° to the left of north. So the ship is in the middle.',
+            },
+            {
+              q: 'B is south of A. The ship is on 120° from A and on 060° from B.',
+              box: [-1.5, -6.8, 6.5, 2],
+              a: [0, 0, 'left'],
+              b: [0, -6, 'left'],
+              names: ['A', 'B'],
+              want: [120, 60],
+              ship: [5.196, -3, 'above'],
+              ok: 'More than 090° goes down, less than 090° goes up.',
+            },
+            {
+              q: 'The ship is on 330° from A and on 300° from B.',
+              box: [-4, -0.8, 7, 6.4],
+              a: [0, 0, 'left'],
+              b: [6, 0, 'right'],
+              names: ['A', 'B'],
+              want: [330, 300],
+              ship: [-3, 5.196, 'above'],
+              ok: 'Both lines go to the left. The ship is much nearer to A.',
+            },
+          ],
+          work: [
+            {
+              q: 'The drawing has the scale 1 cm to 5 km. The ship is 6 cm from A and 4.4 cm from B. How far is it in real life?',
+              parts: ['From A: ', 30, ' km\nFrom B: ', 22, ' km'],
+              why: [
+                [[6, 4.4], 'That is the length on the paper.'],
+                [[1.2, 0.88], 'From the paper to real life: multiply.'],
+                [[11, 9.4], 'Multiply by 5, do not add.'],
+              ],
+              hint: '6 × 5 and 4.4 × 5.',
+              ok: '30 km and 22 km.',
+            },
+            {
+              q: 'B is east of A. C is on 040° from A and on 310° from B. Find the angles of the triangle.',
+              pic: [
+                'map',
+                {
+                  box: [-1, -0.8, 7, 4.2],
+                  places: { A: [0, 0, 'left'], B: [6, 0, 'right'], C: [2.48, 2.95, 'above'] },
+                  north: ['A', 'B'],
+                  lines: [
+                    ['A', 'B'],
+                    ['A', 'C'],
+                    ['B', 'C'],
+                  ],
+                },
+              ],
+              parts: ['Angle A: ', 50, '°\nAngle B: ', 40, '°\nAngle C: ', 90, '°'],
+              why: [
+                [[40, 50, 90], 'The angle is between the line to C and the line AB, not north.'],
+                [[50, 50, 80], 'From B: west is 270°, and 310° is 40° more.'],
+                [[40, 310, 10], 'A bearing is not the angle of the triangle.'],
+              ],
+              hint: 'From A, east is 090°. From B, west is 270°.',
+              ok: '90° − 40° = 50° and 310° − 270° = 40°.',
+            },
+            {
+              q: 'A student measures both bearings with the north arrow at A. What is wrong?',
+              options: [
+                'The second bearing needs a north arrow at B',
+                'Nothing, north is north',
+                'The first bearing must be measured at B',
+              ],
+              a: 0,
+              why: [
+                '',
+                'North has the same direction, but the turn starts at the other place.',
+                'The first one is from A, so it is measured at A.',
+              ],
+              hint: 'From B means: stand at B.',
+              ok: 'From B: the arrow stands at B.',
+            },
+          ],
+          practice: [
+            {
+              q: 'What is the bearing of the ship from B?',
+              pic: [
+                'map',
+                {
+                  box: [-3.5, -0.6, 2, 3.6],
+                  places: { B: [0, 0, 'right'], Ship: [-1.89, 2.7, 'left'] },
+                  north: ['B'],
+                  lines: [['B', 'Ship']],
+                  arcs: [['B', -35, 0, '35°', 44]],
+                },
+              ],
+              parts: [325, '°'],
+              why: [
+                [[35], '35° is to the left. A bearing goes clockwise.'],
+                [[145], 'Take it away from 360°, not from 180°.'],
+                [[215], 'Take 35° away from 360°.'],
+              ],
+              hint: '360° − 35°.',
+              ok: '325°.',
+            },
+            {
+              q: 'B is east of A. C is on 060° from A and on 330° from B. Find the angles of the triangle.',
+              parts: ['Angle A: ', 30, '°\nAngle B: ', 60, '°\nAngle C: ', 90, '°'],
+              why: [
+                [[60, 30, 90], 'Compare with the line AB: east is 090°, west is 270°.'],
+                [[30, 30, 120], 'From B: 330° − 270° = 60°.'],
+              ],
+              hint: '90° − 60°, and 330° − 270°.',
+              ok: '30° + 60° + 90° = 180°.',
+            },
+            {
+              q: 'The scale is 1 : 1 500 000. The ship is 3.2 cm from C and 5 cm from B on the map. How far is it?',
+              parts: ['From C: ', 48, ' km\nFrom B: ', 75, ' km'],
+              why: [
+                [[480, 750], '1 500 000 cm is 15 km, not 150 km.'],
+                [[4.8, 7.5], '1 500 000 cm is 15 km, not 1.5 km.'],
+                [[18.2, 20], 'Multiply by 15, do not add.'],
+              ],
+              hint: '1 cm is 15 km.',
+              ok: 'The ship is nearer to C.',
+            },
+            {
+              q: 'B is east of A. The ship is on 050° from A. Which bearing from B is not possible?',
+              options: ['320°', '290°', '060°'],
+              a: 2,
+              why: [
+                'That line goes to the left and crosses.',
+                'That line goes to the left and crosses.',
+                '',
+              ],
+              hint: 'Which line goes away from the line of A?',
+              ok: '060° goes more to the right than 050°. The lines never meet.',
+            },
+            {
+              q: 'All sides of the triangle are equal. The bearing of B from A is 025°. Find the other bearings.',
+              pic: [
+                'map',
+                {
+                  box: [-1.4, -0.8, 6.4, 6.4],
+                  places: { A: [0, 0, 'left'], B: [2.11, 4.53, 'left'], C: [4.98, 0.44, 'right'] },
+                  north: ['A', 'B'],
+                  lines: [
+                    ['A', 'B'],
+                    ['B', 'C'],
+                    ['C', 'A'],
+                  ],
+                  arcs: [['A', 0, 25, '25°', 42]],
+                },
+              ],
+              parts: ['C from A: ', 85, '°\nC from B: ', 145, '°\nA from C: ', 265, '°'],
+              why: [
+                [[85, 60, 85], 'Each bearing starts at the north arrow of its own place.'],
+                [[60, 145, 265], 'The angle of the triangle is added to 25°.'],
+                [[85, 145, 85], 'Back is the other direction: + 180°.'],
+              ],
+              hint: '25° + 60°. From A to B and back: 205°, then − 60°.',
+              ok: '85°, 145° and 85° + 180° = 265°.',
+            },
+            {
+              q: 'You go on this bearing. What is the bearing of the way back?',
+              parts: ['070°, back: ', 250, '°\n215°, back: ', 35, '°'],
+              why: [
+                [[110, 145], 'Back means half a turn: add or subtract 180°.'],
+                [[250, 395], 'A bearing is less than 360°. Subtract 180° here.'],
+                [[290, 145], 'Half a turn is 180°, not a full turn.'],
+              ],
+              hint: '+ 180° or − 180°.',
+              ok: '70° + 180° = 250° and 215° − 180° = 035°.',
+            },
+            {
+              q: 'B is 10 km east of A. The ship is on 045° from A and on 315° from B. Where is it?',
+              parts: ['East of A: ', 5, ' km\nNorth of A: ', 5, ' km'],
+              why: [
+                [[10, 10], 'The ship is in the middle between A and B.'],
+                [[5, 10], 'On 045° you go as far north as east.'],
+              ],
+              hint: 'Both lines go up at 45°. They meet in the middle.',
+              ok: 'On 045° it is as far north as east.',
+            },
+            {
+              q: 'B is 6 km east and 4 km south of A. The ship is on 090° from A and on 000° from B. How far is it?',
+              parts: ['From A: ', 6, ' km\nFrom B: ', 4, ' km'],
+              why: [
+                [[4, 6], 'From A you go only east, from B only north.'],
+                [[10, 10], 'Do not add. Make a small drawing.'],
+              ],
+              hint: 'East of A and north of B.',
+              ok: 'It is exactly north of B, at the height of A.',
+            },
+            {
+              q: 'B is 8 km from A on 090°. C is 8 km from A on 030°. Find these.',
+              parts: [
+                'Angle at A: ',
+                60,
+                '°\nDistance from B to C: ',
+                8,
+                ' km\nBearing of C from B: ',
+                330,
+                '°',
+              ],
+              why: [
+                [[60, 16, 330], 'Two equal sides and 60°: all sides are equal.'],
+                [[60, 8, 30], 'From B the line to C goes to the left of north.'],
+                [[120, 8, 330], '90° − 30° = 60°.'],
+              ],
+              hint: 'Two equal sides and an angle of 60°.',
+              ok: 'All angles are 60°: 270° + 60° = 330°.',
+            },
+            {
+              q: 'How many bearings do you need to find a ship on a map?',
+              options: [
+                'One, from one place',
+                'Two, from two different places',
+                'Two, from the same place',
+              ],
+              a: 1,
+              why: [
+                'One bearing gives a line. The ship can be anywhere on it.',
+                '',
+                'From one place there is only one line to the ship.',
+              ],
+              hint: 'When do two lines cross?',
+              ok: 'The two lines cross at one point.',
+            },
+          ],
+          end: 'You can find a place with two bearings.',
+          how: [
+            'For every question',
+            'A north arrow at both places.',
+            'Turn clockwise at each one.',
+            'The ship is where the lines cross.',
+          ],
+          words: [
+            ['From A', 'Stand at A and measure there'],
+            ['Back', 'The bearing + 180° or − 180°'],
+            ['East is 090°', 'West is 270°'],
+            ['Cross', 'Two lines meet at one point'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Bearings.pictures,
+            steps: [
+              Bearings.crossStep(
+                {
+                  id: 'cross',
+                  tab: 'Two lines',
+                  how: [
+                    'What to look for',
+                    'Each place has its own north arrow.',
+                    'A line turns green when it is right.',
+                    'Then the ship shows up.',
+                  ],
+                },
+                DATA.cross,
+              ),
+              {
+                id: 'work',
+                tab: 'Read it',
+                how: [
+                  'Three steps',
+                  'Measure on the paper.',
+                  'Multiply with the scale.',
+                  'Or use the angles of the triangle.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

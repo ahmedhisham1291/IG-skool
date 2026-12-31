@@ -39,6 +39,21 @@ sup {
 .frac > span + span {
   border-top: 1.5px solid currentColor;
 }
+.vec {
+  display: inline-block;
+  vertical-align: middle;
+  text-align: center;
+  line-height: 1.15;
+  margin: 0 3px;
+  padding: 0 7px;
+  font-size: 0.86em;
+  border: 1.5px solid currentColor;
+  border-width: 0 1.5px;
+  border-radius: 12px;
+}
+.vec > span {
+  display: block;
+}
 .eqline {
   line-height: 38px;
 }
@@ -212,6 +227,8 @@ button.tile[aria-pressed='true'],
   align-items: center;
   justify-content: center;
   gap: 8px;
+  /* With large text on the phone the buttons take a second row. */
+  flex-wrap: wrap;
 }
 .move output {
   font-family: var(--font);
@@ -283,6 +300,9 @@ button.tile[aria-pressed='true'],
   padding: 3px 0;
 }
 
+.wide {
+  overflow-x: auto;
+}
 .data {
   width: 100%;
   max-width: 480px;

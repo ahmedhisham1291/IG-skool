@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Combining transformations lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Combining transformations<small>Learner 9, Chapter 13</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with plane -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'One after the other',
+          intro: 'Do the first transformation. Then do the second one with the new shape.',
+          move: [
+            {
+              q: 'Reflect A in *x* = 4. Then move it with {{−1|2}}.',
+              box: [0, 0, 8, 7],
+              pts: [
+                [1, 1],
+                [3, 1],
+                [1, 4],
+              ],
+              steps: [
+                {
+                  say: 'Reflect in *x* = 4',
+                  t: ['flip', 'x', 4],
+                  place: 1,
+                  not: [
+                    [['flip', 'x', 3], 'That is the mirror line *x* = 3.'],
+                    [['move', 4, 3], 'That is moved, not reflected.'],
+                  ],
+                },
+                {
+                  say: 'Translate {{−1|2}}',
+                  t: ['move', -1, 2],
+                  place: 0,
+                  not: [
+                    [['move', -3, 1], 'The top number is across: 1 to the left.'],
+                    [['move', 1, 2], 'Minus means to the left.'],
+                  ],
+                },
+              ],
+              ok: 'A reflection turns the shape over. A translation does not.',
+            },
+            {
+              q: 'Turn A 90° clockwise about (4, 3). Then reflect it in *y* = 3.',
+              box: [0, 0, 8, 6],
+              pts: [
+                [4, 3],
+                [7, 3],
+                [7, 5],
+              ],
+              steps: [
+                {
+                  say: 'Turn 90° clockwise, centre (4, 3)',
+                  t: ['turn', 90, 4, 3],
+                  place: 2,
+                  not: [
+                    [['turn', 270, 4, 3], 'That is anticlockwise.'],
+                    [['turn', 180, 4, 3], 'That is half a turn.'],
+                  ],
+                },
+                {
+                  say: 'Reflect in *y* = 3',
+                  t: ['flip', 'y', 3],
+                  place: 1,
+                  not: [
+                    [['flip', 'x', 4], 'That is the mirror line *x* = 4.'],
+                    [['turn', 180, 4, 3], 'That is turned, not reflected.'],
+                  ],
+                },
+              ],
+              ok: 'The point on the centre and on the mirror line never moved.',
+            },
+            {
+              q: 'The same two as in task 1, but in the other order: first move with {{−1|2}}, then reflect in *x* = 4.',
+              box: [0, 0, 8, 7],
+              pts: [
+                [1, 1],
+                [3, 1],
+                [1, 4],
+              ],
+              steps: [
+                {
+                  say: 'Translate {{−1|2}}',
+                  t: ['move', -1, 2],
+                  place: 1,
+                  not: [
+                    [['move', 2, -1], 'The top number is across.'],
+                    [['move', 1, 2], 'Minus means to the left.'],
+                  ],
+                },
+                {
+                  say: 'Reflect in *x* = 4',
+                  t: ['flip', 'x', 4],
+                  place: 2,
+                  not: [
+                    [['flip', 'x', 3], 'That is the mirror line *x* = 3.'],
+                    [['move', 5, -3], 'That is moved, not reflected.'],
+                  ],
+                },
+              ],
+              ok: 'Not the same place as in task 1. The order matters.',
+            },
+          ],
+          work: [
+            {
+              q: 'P is (2, 5). Reflect it in *x* = 4. Then translate it with {{1|−3}}.',
+              parts: ['Reflected: (', 6, ', ', 5, ')\nAfter both: (', 7, ', ', 2, ')'],
+              why: [
+                [[2, 3, 3, 0], 'That is a reflection in *y* = 4.'],
+                [[6, 5, 3, 6], 'The top number is across, the bottom number is up.'],
+                [[6, 5, 7, 8], '−3 means 3 down.'],
+              ],
+              hint: 'From 2 to 4 is 2. Go 2 more on the other side.',
+              ok: '(6 + 1, 5 − 3) = (7, 2).',
+            },
+            {
+              q: 'P is (3, 1). Turn it 180° about (4, 3). Then reflect it in *y* = 3.',
+              parts: ['After the turn: (', 5, ', ', 5, ')\nAfter both: (', 5, ', ', 1, ')'],
+              why: [
+                [[5, 1, 5, 5], 'Half a turn changes both: across and up.'],
+                [[5, 5, 1, 5], '*y* = 3 changes the height, not the place across.'],
+                [[3, 5, 3, 1], 'Half a turn changes both: across and up.'],
+              ],
+              hint: 'P is 1 left and 2 down of the centre.',
+              ok: '1 right and 2 up: (5, 5). Then 2 below the line: (5, 1).',
+            },
+            {
+              q: 'Q is (1, 2). Use {{3|0}} and a reflection in *x* = 3, in both orders.',
+              parts: ['Move first: (', 2, ', ', 2, ')\nReflect first: (', 8, ', ', 2, ')'],
+              why: [
+                [[4, 2, 5, 2], 'That is only after the first step.'],
+                [[2, 2, 2, 2], 'The order matters here. Do the reflection first: (5, 2).'],
+              ],
+              hint: '(4, 2) and then the mirror. (5, 2) and then the move.',
+              ok: 'Two orders, two places.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Reflect the point (5, 2) in *y* = 4.',
+              parts: ['(', 5, ', ', 6, ')'],
+              why: [
+                [[3, 2], 'That is a reflection in *x* = 4.'],
+                [[5, 4], 'That is on the mirror line. Go as far on the other side.'],
+                [[5, 8], '(5, 2) is 2 below the line, not 4.'],
+              ],
+              hint: 'It is 2 below the line.',
+              ok: '2 above the line: 4 + 2.',
+            },
+            {
+              q: 'Reflect (−3, 2) in the *y*-axis. Then translate with {{2|−5}}.',
+              neg: true,
+              parts: ['After both: (', 5, ', ', -3, ')'],
+              why: [
+                [[-1, -7], 'The *y*-axis goes up. The place across changes.'],
+                [[-1, -3], 'Reflect first: −3 becomes 3.'],
+                [[3, 2], 'That is only after the reflection.'],
+                [[-2, 4], 'The top number is across.'],
+              ],
+              hint: '(3, 2), then 2 right and 5 down.',
+              ok: '(3 + 2, 2 − 5).',
+            },
+            {
+              q: 'A is reflected in *x* = 4 and then translated with {{0|2}}. Which shape is the image?',
+              pic: [
+                'grid',
+                {
+                  box: [0, 0, 8, 6],
+                  shapes: [
+                    [
+                      'A',
+                      [
+                        [1, 1],
+                        [3, 1],
+                        [1, 3],
+                      ],
+                      'a',
+                    ],
+                    [
+                      'P',
+                      [
+                        [5, 3],
+                        [7, 3],
+                        [7, 5],
+                      ],
+                      'b',
+                    ],
+                    [
+                      'Q',
+                      [
+                        [5, 0],
+                        [7, 0],
+                        [5, 2],
+                      ],
+                      'b',
+                    ],
+                    [
+                      'R',
+                      [
+                        [1, 4],
+                        [3, 4],
+                        [1, 6],
+                      ],
+                      'b',
+                    ],
+                  ],
+                  mirror: ['x', 4],
+                },
+              ],
+              options: ['P', 'Q', 'R'],
+              a: 0,
+              why: ['', 'Q is not turned over.', 'R is on the wrong side of the mirror line.'],
+              hint: 'The straight corner must be on the right.',
+              ok: 'Turned over, and 2 up.',
+            },
+            {
+              q: 'Turn (2, 5) 90° clockwise about (0, 0). Then reflect it in the *x*-axis.',
+              neg: true,
+              parts: ['After the turn: (', 5, ', ', -2, ')\nAfter both: (', 5, ', ', 2, ')'],
+              why: [
+                [[-5, 2, -5, -2], 'That is anticlockwise.'],
+                [[5, -2, -5, -2], 'The *x*-axis is flat. The height changes.'],
+                [[5, 2, 5, -2], 'Clockwise from the top goes to the right and down.'],
+              ],
+              hint: '2 right and 5 up becomes 5 right and 2 down.',
+              ok: '(5, −2) and (5, 2).',
+            },
+            {
+              q: 'What stays the same after any reflections, rotations and translations?',
+              cols: 1,
+              options: [
+                'The lengths',
+                'The angles',
+                'The coordinates',
+                'The shape is congruent to the image',
+                'The direction in which it points',
+              ],
+              a: ['The lengths', 'The angles', 'The shape is congruent to the image'],
+              why: {
+                'The coordinates': 'The shape moves, so they change.',
+                'The direction in which it points': 'A rotation changes it.',
+              },
+              hint: 'Think of a paper shape that you move, turn or flip.',
+              ok: 'Same size, same shape: congruent.',
+            },
+            {
+              q: 'Turn (1, 3) 90° anticlockwise about (2, 2). Then translate it with {{4|1}}.',
+              parts: ['After the turn: (', 1, ', ', 1, ')\nAfter both: (', 5, ', ', 2, ')'],
+              why: [
+                [[3, 3, 7, 4], 'That is clockwise.'],
+                [[1, 1, 2, 5], 'The top number is across.'],
+                [[3, 1, 7, 2], 'That is half a turn.'],
+              ],
+              hint: '(1, 3) is 1 left and 1 up of the centre.',
+              ok: '1 left and 1 down of the centre: (1, 1).',
+            },
+            {
+              q: 'Reflect (1, 3) in *x* = 2, and then in *x* = 5. Which single translation does the same?',
+              parts: ['After both: (', 7, ', ', 3, ')\nAcross: ', 6, '\nUp: ', 0],
+              why: [
+                [[9, 3, 8, 0], 'The second mirror uses the new point (3, 3).'],
+                [[7, 3, 3, 0], 'From 1 to 7 is 6, twice the distance of the mirrors.'],
+              ],
+              hint: '(3, 3) after the first mirror.',
+              ok: 'The mirrors are 3 apart, the point moves 6.',
+            },
+            {
+              q: 'A point is reflected in the *x*-axis and then in the *y*-axis. Which single transformation does the same?',
+              options: [
+                'A reflection in *y* = *x*',
+                'A rotation of 180° about (0, 0)',
+                'A translation',
+                'A rotation of 90° about (0, 0)',
+              ],
+              a: 1,
+              why: [
+                'Try (4, 3): that gives (3, 4).',
+                '',
+                'Try two points: they do not move the same way.',
+                'Try (4, 3): that gives (3, −4) or (−3, 4).',
+              ],
+              hint: 'Try it with (4, 3).',
+              ok: '(4, 3) goes to (−4, −3).',
+            },
+            {
+              q: 'A point is translated with {{3|−2}} and then reflected in *y* = 1. The image is (5, 4). Where was the point?',
+              neg: true,
+              parts: ['After the move: (', 5, ', ', -2, ')\nAt the start: (', 2, ', ', 0, ')'],
+              why: [
+                [[5, -2, 8, -4], 'Go back: 3 to the left and 2 up.'],
+                [[2, 6, 2, 5], 'Undo the last step first: the reflection.'],
+                [[-3, 4, -6, 6], '*y* = 1 changes the height.'],
+              ],
+              hint: '4 is 3 above the line, so before it was 3 below.',
+              ok: '(5 − 3, −2 + 2).',
+            },
+            {
+              q: 'Which two transformations always give the same image in both orders?',
+              options: [
+                'Two translations',
+                'A translation and a reflection',
+                'A reflection and a rotation',
+              ],
+              a: 0,
+              why: [
+                '',
+                'You saw in step 1 that it can change.',
+                'Try (1, 0) with a turn of 90° and the *x*-axis.',
+              ],
+              hint: '3 right and 1 up, or 1 up and 3 right.',
+              ok: 'You only add the moves.',
+            },
+          ],
+          end: 'You can do two transformations one after the other.',
+          how: [
+            'For every question',
+            'Do the first one and write the new points.',
+            'Use the new points for the second one.',
+            'Do not change the order.',
+          ],
+          words: [
+            ['{{3|−2}}', '3 to the right and 2 down'],
+            ['*x* = 4', 'A mirror line that goes up through 4'],
+            ['*y* = 4', 'A flat mirror line at height 4'],
+            ['Congruent', 'Same shape and same size'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Plane.pictures,
+            steps: [
+              Plane.moveStep(
+                {
+                  id: 'move',
+                  tab: 'Two moves',
+                  how: [
+                    'What to look for',
+                    'The red line is the mirror.',
+                    'The red cross is the centre of the turn.',
+                    'P, Q and R: only one is right.',
+                  ],
+                },
+                DATA.move,
+              ),
+              {
+                id: 'work',
+                tab: 'Points',
+                how: [
+                  'Three steps',
+                  'Count to the mirror line or to the centre.',
+                  'Write the new point.',
+                  'Then the second one.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

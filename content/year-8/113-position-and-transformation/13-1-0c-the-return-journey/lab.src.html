@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>The return journey lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">The return journey<small>Learner 9, Chapter 13</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with bearings -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'The straight way home',
+          intro:
+            'Join the end to the start. The bearing home is measured at the end, with a new north arrow there.',
+          home: [
+            {
+              q: 'A ship sails from the start to the end. Turn the line and make it longer until it is home.',
+              box: [-2, -5.6, 6.6, 2.4],
+              from: [0, 0],
+              legs: [
+                [80, 5],
+                [200, 5],
+              ],
+              home: [320, 5],
+              scale: 10,
+              unit: 'km',
+              sides: ['above', 'far'],
+              ok: '50 km on 320°. The way out was 100 km.',
+            },
+            {
+              q: 'A plane flies this way. Find the line home.',
+              box: [-7, -0.9, 3.6, 10],
+              from: [0, 0],
+              legs: [
+                [20, 7],
+                [280, 7],
+              ],
+              home: [150, 9],
+              scale: 20,
+              unit: 'km',
+              sides: ['right', 'left'],
+              ok: '9 cm are 180 km, on 150°.',
+            },
+            {
+              q: 'And this journey?',
+              box: [-10, -1.4, 1.2, 6.8],
+              from: [0, 0],
+              legs: [
+                [320, 7],
+                [220, 7],
+              ],
+              home: [90, 9],
+              scale: 5,
+              unit: 'km',
+              sides: ['below', 'below'],
+              ok: 'The end is exactly west of the start, so home is east: 090°.',
+            },
+          ],
+          work: [
+            {
+              q: 'You go from the start to the end on 070°. What is the bearing home?',
+              pic: [
+                'map',
+                {
+                  box: [-1.5, -0.8, 6, 3.6],
+                  places: { Start: [0, 0, 'below'], End: [4.7, 1.71, 'right'] },
+                  north: ['Start', 'End'],
+                  lines: [['Start', 'End']],
+                  arcs: [['Start', 0, 70, '70°', 30]],
+                },
+              ],
+              parts: [250, '°'],
+              why: [
+                [[70], 'You must turn round: half a turn more.'],
+                [[110], 'Add 180°, do not take 70° away from it.'],
+                [[290], 'Half a turn is 180°: 70° + 180°.'],
+              ],
+              hint: '70° + 180°.',
+              ok: '250°.',
+            },
+            {
+              q: 'The line home is 7.4 cm long. 1 cm is 20 km. How far is it home?',
+              parts: [148, ' km'],
+              why: [
+                [[7.4], 'That is the length on the paper.'],
+                [[0.37], 'From the paper to real life: multiply.'],
+                [[27.4], 'Multiply by 20, do not add.'],
+              ],
+              hint: '7.4 × 20.',
+              ok: '148 km.',
+            },
+            {
+              q: 'You walk 6 km east and then 8 km north. How far is the straight way home?',
+              pic: [
+                'map',
+                {
+                  box: [-1, -1, 7.5, 9],
+                  places: { Start: [0, 0, 'below'], B: [6, 0, 'right'], End: [6, 8, 'right'] },
+                  lines: [
+                    ['Start', 'B'],
+                    ['B', 'End'],
+                    ['End', 'Start', '', 'dash'],
+                  ],
+                },
+              ],
+              parts: [10, ' km'],
+              why: [
+                [[14], 'That is back along the same way.'],
+                [[2], 'Do not subtract. It is the long side of a right-angled triangle.'],
+                [[100], 'Now find the square root.'],
+              ],
+              hint: '6² + 8² = 100.',
+              ok: '√100 = 10.',
+            },
+          ],
+          practice: [
+            {
+              q: 'You go on 310°. What is the bearing home?',
+              parts: [130, '°'],
+              why: [
+                [[490], 'More than 360°. Subtract 180° here.'],
+                [[50], 'Half a turn: 310° − 180°.'],
+                [[310], 'You must turn round.'],
+              ],
+              hint: '310° − 180°.',
+              ok: '130°.',
+            },
+            {
+              q: 'At the end, home is 37° to the right of south. What is the bearing home?',
+              pic: [
+                'map',
+                {
+                  box: [-3.4, -3.6, 2, 2.4],
+                  places: { End: [0, 0, 'right'], Home: [-1.93, -2.56, 'left'] },
+                  north: ['End'],
+                  lines: [['End', 'Home', '', 'dash']],
+                  arcs: [['End', 180, 217, '37°', 42]],
+                },
+              ],
+              parts: [217, '°'],
+              why: [
+                [[143], 'Home is past south: add 37°.'],
+                [[37], 'Start from north. South is 180°.'],
+                [[53], 'Start from north: 180° + 37°.'],
+              ],
+              hint: 'South is 180°.',
+              ok: '180° + 37° = 217°.',
+            },
+            {
+              q: 'A plane flies 240 km, then 120 km. The line home is 10.6 cm and 1 cm is 20 km. Find these.',
+              parts: ['Home: ', 212, ' km\nThe whole trip: ', 572, ' km'],
+              why: [
+                [[360, 720], 'The straight line home is shorter than the way out.'],
+                [[212, 360], 'The way home is a part of the trip too.'],
+                [[10.6, 370.6], 'Use the scale first: 10.6 × 20.'],
+              ],
+              hint: '10.6 × 20. Then add all three.',
+              ok: '240 + 120 + 212 = 572.',
+            },
+            {
+              q: 'You walk 12 km south and then 9 km west. How much shorter is the straight way home than the way out?',
+              parts: [6, ' km'],
+              why: [
+                [[15], 'That is the way home. How much shorter is it?'],
+                [[21], 'That is the way out.'],
+                [[3], 'Find the long side of the triangle first: 15 km.'],
+              ],
+              hint: 'Home is √(144 + 81) = 15.',
+              ok: '21 − 15 = 6.',
+            },
+            {
+              q: 'You walk 5 km north and then 5 km east. What is the bearing home?',
+              parts: [225, '°'],
+              why: [
+                [[45], 'That is from the start to the end. Turn round.'],
+                [[135], 'Home is south-west, not south-east.'],
+                [[315], 'Home is south-west, not north-west.'],
+              ],
+              hint: 'The end is north-east of the start.',
+              ok: '45° + 180° = 225°.',
+            },
+            {
+              q: 'A boat sails 4 km north, 3 km east and 4 km south. Find the way home.',
+              parts: ['Distance: ', 3, ' km\nBearing: ', 270, '°'],
+              why: [
+                [[11, 270], 'That is the way out. North and south cancel out.'],
+                [[3, 90], 'The end is east of the start, so home is west.'],
+                [[5, 270], 'It comes back down 4 km. Only 3 km east is left.'],
+              ],
+              hint: '4 km up and 4 km down.',
+              ok: '3 km west.',
+            },
+            {
+              q: 'Where do you measure the bearing home?',
+              options: ['At the start', 'At the end of the journey', 'At the turn'],
+              a: 1,
+              why: [
+                'You are not there now. The way home begins where you are.',
+                '',
+                'You are not there now.',
+              ],
+              hint: 'Where does the way home begin?',
+              ok: 'Draw a north arrow at the end.',
+            },
+            {
+              q: 'What is the rule for the bearing home when the end is on *b*° from the start?',
+              options: ['Always *b* + 180', 'Under 180: *b* + 180. Else: *b* − 180', '360 − *b*'],
+              a: 1,
+              why: [
+                'For 310° that is 490°, more than a full turn.',
+                '',
+                'For 070° that is 290°, but home is 250°.',
+              ],
+              hint: 'Try it with 070° and 310°.',
+              ok: '070° gives 250°, and 310° gives 130°.',
+            },
+            {
+              q: 'Nour walks to a farm. The farm is 5 km west and 12 km north of her home. How far is it home, and in which direction?',
+              options: ['13 km, south-east', '17 km, south-east', '13 km, south-west'],
+              a: 0,
+              why: ['', 'That is not the straight line.', 'Home is east of the farm, not west.'],
+              hint: '√(25 + 144).',
+              ok: '√169 = 13. Home is south and east of the farm.',
+            },
+            {
+              q: 'The end is on 118° from the start and 85 km away. Find the way home.',
+              parts: ['Distance: ', 85, ' km\nBearing: ', 298, '°'],
+              why: [
+                [[85, 62], 'Add 180°, do not subtract from 180°.'],
+                [[85, 118], 'You must turn round.'],
+                [[170, 298], 'The straight line is the same length both ways.'],
+              ],
+              hint: '118° + 180°.',
+              ok: '85 km on 298°.',
+            },
+          ],
+          end: 'You can find the straight way home.',
+          how: [
+            'For every question',
+            'Join the end to the start.',
+            'Measure at the end, from north.',
+            'Under 180°: + 180°. Else: − 180°.',
+          ],
+          words: [
+            ['The way home', 'The straight line from the end to the start'],
+            ['Half a turn', '180°'],
+            ['Way out', 'All the parts of the journey added'],
+            ['√', 'Square root: for a right-angled triangle'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Bearings.pictures,
+            steps: [
+              Bearings.homeStep(
+                {
+                  id: 'home',
+                  tab: 'Go home',
+                  how: [
+                    'What to look for',
+                    'The north arrow stands at the end.',
+                    'Turn first, then change the length.',
+                    'Green: you are home.',
+                  ],
+                },
+                DATA.home,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three facts',
+                  'Turn round: 180°.',
+                  'Use the scale.',
+                  'Right angle: a² + b² = c².',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -418,123 +418,72 @@
         }
       }
 
-      /* The story part of the lab kit (docs/adr/0133): the goal with its reward, bigger faces, the number
-         pad. Added after kit.css for a lab with a story marker. */
-      .quest {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin: 0 0 12px;
-        padding: 0 0 12px;
-        border-bottom: 1px solid var(--line);
+      /* The plain part of the lab kit (docs/adr/0156): one task, one drawing, live numbers, practice.
+         Added after kit.css for a lab with the marker "lab-kit: plain". */
+      .intro {
+        margin-bottom: 12px;
       }
-      .quest svg {
-        flex: 0 0 72px;
-        width: 72px;
-        height: 72px;
+      .task {
+        margin: 0 0 8px;
       }
-      .quest p {
-        margin: 0;
-      }
-      .quest .goal {
-        font-family: var(--font);
-        font-size: 18px;
-        line-height: 24px;
-      }
-      .quest .count {
-        font-size: 14px;
-        line-height: 20px;
-      }
-      .arc {
-        transition: stroke-dashoffset 600ms ease-out;
-      }
-      .dot {
-        transition: transform 600ms ease-out;
-        transform-box: view-box;
-      }
-      .say svg {
-        flex-basis: 56px;
-        width: 56px;
-        height: 56px;
-        border-radius: 50%;
-        background: #e9eef4;
-      }
-      .say .bubble {
-        min-height: 62px;
-      }
-      .quest ~ .chips {
-        display: grid;
-        grid-auto-flow: column;
-        grid-auto-columns: minmax(44px, 1fr);
-        gap: 6px;
-      }
-      .quest ~ .chips .btn {
-        padding: 8px 0;
-        font-size: 14px;
-        text-align: center;
-      }
-      /* A finished choice keeps its size: the tick sits in the corner. */
-      .quest ~ .chips .btn.done {
-        position: relative;
-        background: var(--success-soft);
-      }
-      .quest ~ .chips .btn.done::after {
-        content: '✓' / '';
-        position: absolute;
-        top: 0;
-        right: 6px;
+      .task .n {
+        display: block;
         font-size: 13px;
         line-height: 18px;
-        color: var(--success);
+        color: var(--brass-deep);
       }
-      .work {
-        font-size: 18px;
-        line-height: 28px;
-      }
-      .pad {
-        display: grid;
-        gap: 8px;
-      }
-      .pad .screen {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 4px 6px;
-        margin: 0;
+      .task .q {
+        display: block;
         font-family: var(--font);
-        font-size: 18px;
-        line-height: 28px;
+        font-size: 19px;
+        line-height: 27px;
+        font-weight: 500;
       }
-      .pad .screen output {
-        min-width: 64px;
-        padding: 2px 6px;
-        border-bottom: 2px solid var(--brass);
-        font-size: 26px;
-        line-height: 32px;
+      sup {
+        font-size: 0.66em;
+        line-height: 0;
+        vertical-align: 0.55em;
+      }
+      .frac {
+        display: inline-block;
+        vertical-align: middle;
         text-align: center;
+        line-height: 1.15;
+        margin: 0 2px;
+        font-size: 0.86em;
       }
-      .pad .unit {
-        padding: 8px 10px;
+      .frac > span {
+        display: block;
+        padding: 0 3px;
       }
-      .pad .keys {
-        display: grid;
-        grid-template-columns: repeat(6, minmax(44px, 1fr));
-        gap: 6px;
+      .frac > span + span {
+        border-top: 1.5px solid currentColor;
       }
-      .pad .keys .btn {
-        padding: 8px 0;
-        font-size: 20px;
+      .vec {
+        display: inline-block;
+        vertical-align: middle;
         text-align: center;
+        line-height: 1.15;
+        margin: 0 3px;
+        padding: 0 7px;
+        font-size: 0.86em;
+        border: 1.5px solid currentColor;
+        border-width: 0 1.5px;
+        border-radius: 12px;
       }
-      .moves {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
+      .vec > span {
+        display: block;
       }
-      .moves .btn {
-        text-align: center;
+      .eqline {
+        line-height: 38px;
       }
-      /* Only the pieces take a finger: a grid line or a label drawn over one never stops it. */
+      .eqline:empty {
+        display: none;
+      }
+      .scene {
+        max-width: 480px;
+        margin: 0 auto;
+      }
       .scene * {
         pointer-events: none;
       }
@@ -542,120 +491,282 @@
       .scene .drag * {
         pointer-events: all;
       }
-    </style>
-    <style>
-      .scene .lifted {
+      .scene text {
+        font-family: var(--read);
+      }
+      .board {
+        display: grid;
+        gap: 6px;
+        width: 100%;
+        margin: 8px auto 0;
+        max-width: 480px;
+      }
+      .board:empty {
+        display: none;
+      }
+      .tile {
+        min-height: 44px;
+        min-width: 0;
+        padding: 6px 2px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+        font-family: var(--font);
+        font-size: 18px;
+        line-height: 24px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .tile > span {
+        max-width: 100%;
+      }
+      button.tile[aria-pressed='true'],
+      .tile.on {
+        background: #e8f1fa;
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .tile.gold {
+        background: #f7edd9;
+        border-color: var(--brass);
+      }
+      .tile.good {
+        background: var(--success-soft);
+        border-color: var(--success);
+        color: var(--success);
+      }
+      .tile.bad {
+        background: var(--danger-soft);
+        border-color: var(--danger);
+        color: var(--danger);
+      }
+      .tile.dim {
+        background: var(--paper);
+        color: #6b7890;
+      }
+      .tile.bare {
+        border-color: transparent;
+        background: transparent;
+      }
+      .tile.word {
+        font-family: var(--read);
+        font-size: 14px;
+        line-height: 19px;
+      }
+      .tile:disabled {
+        cursor: default;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .metrics.even {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .metrics:empty {
+        display: none;
+      }
+      .metric {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 8px 10px;
+        min-width: 0;
+      }
+      .metric .k,
+      .metric .f {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-family: var(--font);
+        font-size: 22px;
+        line-height: 30px;
+      }
+      .metric.blue .v {
+        color: var(--sky-deep);
+      }
+      .metric.gold .v {
+        color: var(--brass-deep);
+      }
+      .metric.ok {
+        background: var(--success-soft);
+        border-color: var(--success);
+      }
+      .pick {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+        gap: 6px;
+        margin: 0 0 12px;
+      }
+      .pick .btn {
+        padding: 8px 0;
+        text-align: center;
+        position: relative;
+        min-width: 0;
+      }
+      .pick .btn.done {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .pick .btn.done::after {
+        content: '✓' / '';
+        position: absolute;
+        top: 0;
+        right: 5px;
+        font-size: 12px;
+        line-height: 18px;
+      }
+      .act .btn {
+        text-align: center;
+      }
+      .act .btn.option {
+        text-align: left;
+        font-family: var(--read);
+        font-size: 16px;
+        line-height: 24px;
+      }
+      .act .btn.wrong {
+        background: var(--danger-soft);
+        border-color: var(--danger);
+        color: var(--danger);
+      }
+      .act .btn.right {
+        background: var(--success-soft);
+        border-color: var(--success);
+        color: var(--success);
         opacity: 1;
       }
-      .note {
-        margin: 0 0 12px;
-        padding: 10px 14px;
-        background: #fff7dc;
-        border: 1px solid var(--brass);
-        border-radius: 4px 14px 14px 14px;
+      .move {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        /* With large text on the phone the buttons take a second row. */
+        flex-wrap: wrap;
       }
-      .note b {
-        font-weight: 600;
+      .move output {
+        font-family: var(--font);
+        font-size: 18px;
+        min-width: 96px;
+        text-align: center;
       }
-      .note .done {
+      .move .btn {
+        padding: 10px 6px;
+        white-space: nowrap;
+        text-align: center;
+      }
+      .screen {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 4px 5px;
+        font-family: var(--font);
+        font-size: 22px;
+        line-height: 32px;
+      }
+      /* A line break between two gaps. */
+      .screen .break {
+        flex-basis: 100%;
+        height: 0;
+      }
+      .slot {
+        min-width: 56px;
+        min-height: 44px;
+        padding: 4px 6px;
+        border: 1px solid var(--line);
+        border-bottom: 2px solid var(--brass);
+        border-radius: 10px 10px 4px 4px;
+        background: var(--surface);
+        font-family: var(--font);
+        font-size: 23px;
+        line-height: 32px;
+        text-align: center;
+      }
+      .slot.up {
+        min-width: 44px;
+        font-size: 17px;
+        margin: 0 2px 18px -3px;
+      }
+      .slot[aria-pressed='true'] {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .keys {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(44px, 1fr));
+        gap: 6px;
+      }
+      .keys .btn {
+        padding: 8px 0;
+        font-size: 20px;
+        text-align: center;
+      }
+      .actions .btn {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+      .how {
+        margin: 0;
+        padding-left: 22px;
+      }
+      .how li {
+        padding: 3px 0;
+      }
+
+      .wide {
+        overflow-x: auto;
+      }
+      .data {
+        width: 100%;
+        max-width: 480px;
+        margin: 8px auto 0;
+        border-collapse: collapse;
+        font-size: 14px;
+        line-height: 20px;
+        text-align: center;
+      }
+      .data caption {
+        font-family: var(--font);
+        font-size: 15px;
+        padding-bottom: 4px;
+      }
+      .data th,
+      .data td {
+        border: 1px solid var(--line);
+        padding: 5px 3px;
+        font-weight: 400;
+      }
+      .data th,
+      .data td {
+        overflow-wrap: normal;
+      }
+      .data th {
+        font-size: 13px;
+        background: var(--paper);
         color: var(--muted);
-        text-decoration: line-through;
       }
+      .data td.on {
+        background: #f7edd9;
+      }
+
+      /* Styles of the bearings part of the plain lab kit (kit/bearings.js): none of its own so far. */
     </style>
   </head>
   <body>
     <header>
       <div class="bar">
         <div class="brand">Bearings on a scale drawing<small>Learner 9, Chapter 13</small></div>
-        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+        <button type="button" class="btn" id="reset">Reset</button>
       </div>
     </header>
-    <main>
-      <h1>Find the water tank</h1>
-      <p class="intro">
-        The tank is hidden behind the dunes. You have the leader's note and a map. Clip the compass
-        on, pull the pencil line to the right bearing and the right length, and send Talia walking.
-      </p>
-
-      <div class="tabs" role="tablist" aria-label="Lab steps">
-        <button class="tab" role="tab" data-tab="one" aria-selected="true">
-          <span class="n">Step 1</span>One line
-        </button>
-        <button class="tab" role="tab" data-tab="north" aria-selected="false">
-          <span class="n">Step 2</span>New north
-        </button>
-        <button class="tab" role="tab" data-tab="ratio" aria-selected="false">
-          <span class="n">Step 3</span>Ratio
-        </button>
-        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
-          <span class="n">Try it</span>Practice
-        </button>
-        <button class="tab" role="tab" data-tab="free" aria-selected="false">
-          <span class="n">Your turn</span>Hide it
-        </button>
-      </div>
-
-      <div class="layout">
-        <section class="card stage" aria-label="Drawing">
-          <p class="note" id="note"></p>
-          <div class="say" id="say" aria-live="polite"></div>
-          <svg class="scene" id="map" viewBox="0 0 360 360" role="group" aria-label="The map"></svg>
-          <p class="eqline" id="eq" aria-live="polite"></p>
-          <p class="feedback" id="feedback" aria-live="polite"></p>
-          <div class="act" id="act"></div>
-          <div class="actions">
-            <button type="button" class="btn" id="hint">Hint</button>
-            <button type="button" class="btn" id="again">Start this one again</button>
-          </div>
-        </section>
-
-        <section class="card" aria-label="Controls">
-          <div data-panel="one"><h2>Shrink the walk onto paper</h2></div>
-          <div data-panel="north" hidden><h2>Yassir's second line went wrong</h2></div>
-          <div data-panel="ratio" hidden><h2>First, what does 1 cm represent?</h2></div>
-          <div data-panel="practice" hidden>
-            <h2>Practice <span class="count" id="count"></span></h2>
-            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
-          </div>
-          <div data-panel="free" hidden><h2>Hide the tank for a friend</h2></div>
-          <div class="quest">
-            <svg id="reward" role="img"></svg>
-            <div>
-              <p class="goal" id="goal"></p>
-              <p class="count" id="found"></p>
-            </div>
-          </div>
-          <div class="work" id="work" aria-label="Working"></div>
-        </section>
-      </div>
-
-      <section class="card ref" aria-label="Words and rules">
-        <h2>Words and rules</h2>
-        <ul>
-          <li>
-            <b>Bearing</b
-            ><span class="f">An angle from north, clockwise, in three figures: 070°</span>
-          </li>
-          <li>
-            <b>Scale</b
-            ><span class="f">What 1 cm on the drawing represents: 1 cm represents 50 m</span>
-          </li>
-          <li>
-            <b>Length on the drawing</b><span class="f">Real distance ÷ what 1 cm represents</span>
-          </li>
-          <li>
-            <b>Ratio scale</b
-            ><span class="f">1 : 200 000 means 1 cm represents 200 000 cm, which is 2 km</span>
-          </li>
-          <li><b>North arrow</b><span class="f">It always points straight up the map</span></li>
-          <li>
-            <b>At a turn</b
-            ><span class="f">Draw another north arrow where the next part starts</span>
-          </li>
-        </ul>
-      </section>
-    </main>
-
+    <main id="lab"></main>
     <script>
       /* The lab kit: what every lesson lab shares (the shell, the characters, dragging, the working,
          the self-check and the progress report). Inserted by tooling/labs/kit.mjs; a lab uses `Kit`. */
@@ -1061,206 +1172,1285 @@
         };
       })();
 
-      var LabCast = {
-        talia: {
-          name: 'Talia',
-          box: '-60 -252 120 120',
-          start:
-            '<g transform="scale(1,1)"><path d="M -11.7 -91.5 L -14.6 -50.5 L -14.6 -7.6" fill="none" stroke="#0A1A30" stroke-width="21.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M -11.7 -91.5 L -14.6 -50.5 L -14.6 -7.6" fill="none" stroke="#a86c44" stroke-width="16.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M -11.4 -95.5 L -14.6 -50.5 L -14.6 -8.9" fill="none" stroke="#0A1A30" stroke-width="28.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M -11.4 -95.5 L -14.6 -50.5 L -14.6 -8.9" fill="none" stroke="#3a5f8f" stroke-width="23.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M -14.6 -15.3 L -14.6 -8.9" fill="none" stroke="#32527b" stroke-width="21.5" stroke-linecap="butt" stroke-linejoin="round"/><ellipse cx="-17.6" cy="-5" rx="12" ry="7.1" fill="#ffffff" stroke="#0A1A30" stroke-width="3"/><path d="M -28.9 -2 h 22.5" stroke="#9BCB3B" stroke-width="3.5" stroke-linecap="round"/><path d="M 11.7 -91.5 L 14.6 -50.5 L 14.6 -7.6" fill="none" stroke="#0A1A30" stroke-width="21.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 11.7 -91.5 L 14.6 -50.5 L 14.6 -7.6" fill="none" stroke="#a86c44" stroke-width="16.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 11.4 -95.5 L 14.6 -50.5 L 14.6 -8.9" fill="none" stroke="#0A1A30" stroke-width="28.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 11.4 -95.5 L 14.6 -50.5 L 14.6 -8.9" fill="none" stroke="#3a5f8f" stroke-width="23.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 14.6 -15.3 L 14.6 -8.9" fill="none" stroke="#32527b" stroke-width="21.5" stroke-linecap="butt" stroke-linejoin="round"/><ellipse cx="17.6" cy="-5" rx="12" ry="7.1" fill="#ffffff" stroke="#0A1A30" stroke-width="3"/><path d="M 6.4 -2 h 22.5" stroke="#9BCB3B" stroke-width="3.5" stroke-linecap="round"/><g transform="rotate(0 0 -91.5)"><g transform="rotate(0 0 -159.9)"><ellipse cx="0" cy="-184.6" rx="48.4" ry="59.5" fill="#291912"/><circle cx="-48.4" cy="-158" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="-48.4" cy="-167" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="-48.4" cy="-176" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="-48.4" cy="-185.1" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="-48.4" cy="-194.1" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="-48.4" cy="-203.1" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="-46.3" cy="-213.3" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="-43.3" cy="-222.1" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="-37.9" cy="-230.1" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="-30.4" cy="-236.8" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="-21.3" cy="-241.9" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="-10.9" cy="-245.1" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="0" cy="-246.1" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="10.9" cy="-245.1" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="21.3" cy="-241.9" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="30.4" cy="-236.8" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="37.9" cy="-230.1" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="43.3" cy="-222.1" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="46.3" cy="-213.3" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="48.4" cy="-203.1" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="48.4" cy="-194.1" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="48.4" cy="-185.1" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="48.4" cy="-176" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="48.4" cy="-167" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="48.4" cy="-158" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="-32.9" cy="-151.9" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="-16.5" cy="-151.9" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="0" cy="-151.9" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="16.4" cy="-151.9" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="32.9" cy="-151.9" r="9.6" fill="#291912" stroke="#0A1A30" stroke-width="3"/><circle cx="-48.4" cy="-158" r="6.1" fill="#291912"/><circle cx="-48.4" cy="-167" r="6.1" fill="#291912"/><circle cx="-48.4" cy="-176" r="6.1" fill="#291912"/><circle cx="-48.4" cy="-185.1" r="6.1" fill="#291912"/><circle cx="-48.4" cy="-194.1" r="6.1" fill="#291912"/><circle cx="-48.4" cy="-203.1" r="6.1" fill="#291912"/><circle cx="-46.3" cy="-213.3" r="6.1" fill="#291912"/><circle cx="-43.3" cy="-222.1" r="6.1" fill="#291912"/><circle cx="-37.9" cy="-230.1" r="6.1" fill="#291912"/><circle cx="-30.4" cy="-236.8" r="6.1" fill="#291912"/><circle cx="-21.3" cy="-241.9" r="6.1" fill="#291912"/><circle cx="-10.9" cy="-245.1" r="6.1" fill="#291912"/><circle cx="0" cy="-246.1" r="6.1" fill="#291912"/><circle cx="10.9" cy="-245.1" r="6.1" fill="#291912"/><circle cx="21.3" cy="-241.9" r="6.1" fill="#291912"/><circle cx="30.4" cy="-236.8" r="6.1" fill="#291912"/><circle cx="37.9" cy="-230.1" r="6.1" fill="#291912"/><circle cx="43.3" cy="-222.1" r="6.1" fill="#291912"/><circle cx="46.3" cy="-213.3" r="6.1" fill="#291912"/><circle cx="48.4" cy="-203.1" r="6.1" fill="#291912"/><circle cx="48.4" cy="-194.1" r="6.1" fill="#291912"/><circle cx="48.4" cy="-185.1" r="6.1" fill="#291912"/><circle cx="48.4" cy="-176" r="6.1" fill="#291912"/><circle cx="48.4" cy="-167" r="6.1" fill="#291912"/><circle cx="48.4" cy="-158" r="6.1" fill="#291912"/><circle cx="-32.9" cy="-151.9" r="6.1" fill="#291912"/><circle cx="-16.5" cy="-151.9" r="6.1" fill="#291912"/><circle cx="0" cy="-151.9" r="6.1" fill="#291912"/><circle cx="16.4" cy="-151.9" r="6.1" fill="#291912"/><circle cx="32.9" cy="-151.9" r="6.1" fill="#291912"/><ellipse cx="0" cy="-184.6" rx="44.4" ry="55.4" fill="#291912"/><\/g><rect x="-8.3" y="-168.9" width="16.5" height="20" fill="#97613d" stroke="#0A1A30" stroke-width="3"/><path d="M -34 -144.9 Q -34 -156.9 -20 -156.9 L 20 -156.9 Q 34 -156.9 34 -144.9 L 26.6 -83.5 L -26.6 -83.5 Z" fill="#9BCB3B" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><path d="M -28.6 -85.5 L 28.6 -85.5 L 28.6 -69.5 L -28.6 -69.5 Z" fill="#3A5F8F" stroke="#0A1A30" stroke-width="3"/><path d="M -10.3 -155.9 q 10.3 16 20.5 0" fill="#97613d" stroke="#0A1A30" stroke-width="3"/><g transform="rotate(0 0 -159.9)"><clipPath id="hd',
-          moods: {
-            calm: '0"><ellipse cx="0" cy="-199" rx="40" ry="41"/><\/clipPath><ellipse cx="0" cy="-199" rx="40" ry="41" fill="#A86C44"/><ellipse cx="0" cy="-199" rx="40" ry="41" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl1"><ellipse cx="-20" cy="-197.4" rx="8.7" ry="11.8"/><\/clipPath>\n      <ellipse cx="-20" cy="-197.4" rx="8.7" ry="11.8" fill="#fff"/>\n      <g clip-path="url(#cl1)"><circle cx="-20" cy="-197.4" r="7.8" fill="#2A1A10"/><circle cx="-20" cy="-197.4" r="3.9" fill="#120C0A"/>\n      <circle cx="-17.3" cy="-200.5" r="2.2" fill="#fff"/><\/g><ellipse cx="-20" cy="-197.4" rx="8.7" ry="11.8" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -26.4 -205.6 l -5 -5 M -29.9 -201.1 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.8 -217.5 Q -20 -223.5 -9.2 -217.5" fill="none" stroke="#1B1410" stroke-width="5.5" stroke-linecap="round"/><clipPath id="cl2"><ellipse cx="20" cy="-197.4" rx="8.7" ry="11.8"/><\/clipPath>\n      <ellipse cx="20" cy="-197.4" rx="8.7" ry="11.8" fill="#fff"/>\n      <g clip-path="url(#cl2)"><circle cx="20" cy="-197.4" r="7.8" fill="#2A1A10"/><circle cx="20" cy="-197.4" r="3.9" fill="#120C0A"/>\n      <circle cx="22.7" cy="-200.5" r="2.2" fill="#fff"/><\/g><ellipse cx="20" cy="-197.4" rx="8.7" ry="11.8" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 26.4 -205.6 l 5 -5 M 29.9 -201.1 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 9.2 -217.5 Q 20 -223.5 30.8 -217.5" fill="none" stroke="#1B1410" stroke-width="5.5" stroke-linecap="round"/><path d="M -3.5 -193.3 Q -8.7 -181.3 0 -181.3 Q 8.8 -181.3 3.5 -193.3" fill="none" stroke="#764c30" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29.7" cy="-184.2" rx="4.3" ry="3.3" fill="#E07A7A" opacity="0.38"/><ellipse cx="29.7" cy="-184.2" rx="4.3" ry="3.3" fill="#E07A7A" opacity="0.38"/><path d="M -7.5 -175.9 Q 0 -171.9 7.5 -175.9" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M -5.4 -168.7 Q 0 -165.4 5.4 -168.7" fill="none" stroke="#A84458" stroke-width="3" stroke-linecap="round" opacity="0.7',
-            happy:
-              '3"><ellipse cx="0" cy="-199" rx="40" ry="41"/><\/clipPath><ellipse cx="0" cy="-199" rx="40" ry="41" fill="#A86C44"/><ellipse cx="0" cy="-199" rx="40" ry="41" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl4"><ellipse cx="-20" cy="-197.4" rx="8.7" ry="11.8"/><\/clipPath>\n      <ellipse cx="-20" cy="-197.4" rx="8.7" ry="11.8" fill="#fff"/>\n      <g clip-path="url(#cl4)"><circle cx="-20" cy="-197.4" r="7.8" fill="#2A1A10"/><circle cx="-20" cy="-197.4" r="3.9" fill="#120C0A"/>\n      <circle cx="-17.3" cy="-200.5" r="2.2" fill="#fff"/><\/g><ellipse cx="-20" cy="-197.4" rx="8.7" ry="11.8" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -26.4 -205.6 l -5 -5 M -29.9 -201.1 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.8 -216.5 Q -20 -222.5 -9.2 -216.5" fill="none" stroke="#1B1410" stroke-width="5.5" stroke-linecap="round"/><clipPath id="cl5"><ellipse cx="20" cy="-197.4" rx="8.7" ry="11.8"/><\/clipPath>\n      <ellipse cx="20" cy="-197.4" rx="8.7" ry="11.8" fill="#fff"/>\n      <g clip-path="url(#cl5)"><circle cx="20" cy="-197.4" r="7.8" fill="#2A1A10"/><circle cx="20" cy="-197.4" r="3.9" fill="#120C0A"/>\n      <circle cx="22.7" cy="-200.5" r="2.2" fill="#fff"/><\/g><ellipse cx="20" cy="-197.4" rx="8.7" ry="11.8" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 26.4 -205.6 l 5 -5 M 29.9 -201.1 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 9.2 -216.5 Q 20 -222.5 30.8 -216.5" fill="none" stroke="#1B1410" stroke-width="5.5" stroke-linecap="round"/><path d="M -3.5 -193.3 Q -8.7 -181.3 0 -181.3 Q 8.8 -181.3 3.5 -193.3" fill="none" stroke="#764c30" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29.7" cy="-184.2" rx="4.3" ry="3.3" fill="#E07A7A" opacity="0.38"/><ellipse cx="29.7" cy="-184.2" rx="4.3" ry="3.3" fill="#E07A7A" opacity="0.38"/><path d="M -13.6 -178.9 Q 0 -165.4 13.6 -178.9" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M -5.4 -168.7 Q 0 -165.4 5.4 -168.7" fill="none" stroke="#A84458" stroke-width="3" stroke-linecap="round" opacity="0.7',
-            think:
-              '6"><ellipse cx="0" cy="-199" rx="40" ry="41"/><\/clipPath><ellipse cx="0" cy="-199" rx="40" ry="41" fill="#A86C44"/><ellipse cx="0" cy="-199" rx="40" ry="41" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl7"><ellipse cx="-20" cy="-197.4" rx="8.7" ry="11.8"/><\/clipPath>\n      <ellipse cx="-20" cy="-197.4" rx="8.7" ry="11.8" fill="#fff"/>\n      <g clip-path="url(#cl7)"><circle cx="-17.7" cy="-200.7" r="7.8" fill="#2A1A10"/><circle cx="-17.7" cy="-200.7" r="3.9" fill="#120C0A"/>\n      <circle cx="-14.9" cy="-203.8" r="2.2" fill="#fff"/><\/g><ellipse cx="-20" cy="-197.4" rx="8.7" ry="11.8" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -26.4 -205.6 l -5 -5 M -29.9 -201.1 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.8 -212.5 Q -20 -218.5 -9.2 -212.5" fill="none" stroke="#1B1410" stroke-width="5.5" stroke-linecap="round"/><clipPath id="cl8"><ellipse cx="20" cy="-197.4" rx="8.7" ry="11.8"/><\/clipPath>\n      <ellipse cx="20" cy="-197.4" rx="8.7" ry="11.8" fill="#fff"/>\n      <g clip-path="url(#cl8)"><circle cx="22.3" cy="-200.7" r="7.8" fill="#2A1A10"/><circle cx="22.3" cy="-200.7" r="3.9" fill="#120C0A"/>\n      <circle cx="25.1" cy="-203.8" r="2.2" fill="#fff"/><\/g><ellipse cx="20" cy="-197.4" rx="8.7" ry="11.8" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 26.4 -205.6 l 5 -5 M 29.9 -201.1 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 9.2 -221.3 Q 20 -228.5 30.8 -223.6" fill="none" stroke="#1B1410" stroke-width="5.5" stroke-linecap="round"/><path d="M -3.5 -193.3 Q -8.7 -181.3 0 -181.3 Q 8.8 -181.3 3.5 -193.3" fill="none" stroke="#764c30" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29.7" cy="-184.2" rx="4.3" ry="3.3" fill="#E07A7A" opacity="0.38"/><ellipse cx="29.7" cy="-184.2" rx="4.3" ry="3.3" fill="#E07A7A" opacity="0.38"/><path d="M -9.5 -173.9 Q 2.7 -170.9 10.9 -181.9" fill="none" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round',
-            wow: '9"><ellipse cx="0" cy="-199" rx="40" ry="41"/><\/clipPath><ellipse cx="0" cy="-199" rx="40" ry="41" fill="#A86C44"/><ellipse cx="0" cy="-199" rx="40" ry="41" fill="none" stroke="#0A1A30" stroke-width="3.5"/><clipPath id="cl10"><ellipse cx="-20" cy="-197.4" rx="8.7" ry="14.4"/><\/clipPath>\n      <ellipse cx="-20" cy="-197.4" rx="8.7" ry="14.4" fill="#fff"/>\n      <g clip-path="url(#cl10)"><circle cx="-20" cy="-197.4" r="6.6" fill="#2A1A10"/><circle cx="-20" cy="-197.4" r="3.3" fill="#120C0A"/>\n      <circle cx="-17.7" cy="-200" r="1.9" fill="#fff"/><\/g><ellipse cx="-20" cy="-197.4" rx="8.7" ry="14.4" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M -26.4 -207.4 l -5 -5 M -29.9 -202.9 l -6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M -30.8 -225.5 Q -20 -231.5 -9.2 -225.5" fill="none" stroke="#1B1410" stroke-width="5.5" stroke-linecap="round"/><clipPath id="cl11"><ellipse cx="20" cy="-197.4" rx="8.7" ry="14.4"/><\/clipPath>\n      <ellipse cx="20" cy="-197.4" rx="8.7" ry="14.4" fill="#fff"/>\n      <g clip-path="url(#cl11)"><circle cx="20" cy="-197.4" r="6.6" fill="#2A1A10"/><circle cx="20" cy="-197.4" r="3.3" fill="#120C0A"/>\n      <circle cx="22.3" cy="-200" r="1.9" fill="#fff"/><\/g><ellipse cx="20" cy="-197.4" rx="8.7" ry="14.4" fill="none" stroke="#0A1A30" stroke-width="3"/><path d="M 26.4 -207.4 l 5 -5 M 29.9 -202.9 l 6 -3" stroke="#0A1A30" stroke-width="2.6" stroke-linecap="round"/><path d="M 9.2 -225.5 Q 20 -231.5 30.8 -225.5" fill="none" stroke="#1B1410" stroke-width="5.5" stroke-linecap="round"/><path d="M -3.5 -193.3 Q -8.7 -181.3 0 -181.3 Q 8.8 -181.3 3.5 -193.3" fill="none" stroke="#764c30" stroke-width="3" stroke-linecap="round"/><ellipse cx="-29.7" cy="-184.2" rx="4.3" ry="3.3" fill="#E07A7A" opacity="0.38"/><ellipse cx="29.7" cy="-184.2" rx="4.3" ry="3.3" fill="#E07A7A" opacity="0.38"/><ellipse cx="0" cy="-173.9" rx="5.2" ry="5.4" fill="#5A1E2A" stroke="#0A1A30" stroke-width="3" stroke-linejoin="round" stroke-linecap="round',
-          },
-          end: '"/><path d="M -47 -199 L -43.6 -219.1 L -40.3 -225.2 L -36.9 -229.6 L -33.6 -233 L -30.2 -235.8 L -26.9 -238.2 L -23.5 -240.3 L -20.1 -242.1 L -16.8 -243.5 L -13.4 -244.7 L -10.1 -245.7 L -6.7 -246.3 L -3.4 -246.7 L 0 -246.9 L 3.4 -246.7 L 6.7 -246.3 L 10.1 -245.7 L 13.4 -244.7 L 16.8 -243.5 L 20.1 -242.1 L 23.5 -240.3 L 26.9 -238.2 L 30.2 -235.8 L 33.6 -233 L 36.9 -229.6 L 40.3 -225.2 L 43.6 -219.1 L 47 -199 L 41 -199 L 38.1 -212.4 L 35.1 -212.9 L 32.2 -213.7 L 29.3 -214.1 L 26.4 -214.5 L 23.4 -214.9 L 20.5 -215.2 L 17.6 -215.5 L 14.6 -215.7 L 11.7 -215.9 L 8.8 -216 L 5.9 -216.1 L 2.9 -216.2 L 0 -216.2 L -2.9 -216.2 L -5.9 -216.1 L -8.8 -216 L -11.7 -215.9 L -14.6 -215.7 L -17.6 -215.5 L -20.5 -215.2 L -23.4 -214.9 L -26.4 -214.5 L -29.3 -214.1 L -32.2 -213.7 L -35.1 -212.9 L -38.1 -212.4 L -41 -199 Z" fill="#2E1C14" stroke="#0A1A30" stroke-width="3.5" stroke-linejoin="round"/><circle cx="-43.6" cy="-216.1" r="8" fill="#2E1C14" stroke="#0A1A30" stroke-width="3"/><circle cx="-36.9" cy="-226.6" r="8" fill="#2E1C14" stroke="#0A1A30" stroke-width="3"/><circle cx="-30.2" cy="-232.8" r="8" fill="#2E1C14" stroke="#0A1A30" stroke-width="3"/><circle cx="-23.5" cy="-237.3" r="8" fill="#2E1C14" stroke="#0A1A30" stroke-width="3"/><circle cx="-16.8" cy="-240.5" r="8" fill="#2E1C14" stroke="#0A1A30" stroke-width="3"/><circle cx="-10.1" cy="-242.7" r="8" fill="#2E1C14" stroke="#0A1A30" stroke-width="3"/><circle cx="-3.4" cy="-243.7" r="8" fill="#2E1C14" stroke="#0A1A30" stroke-width="3"/><circle cx="3.4" cy="-243.7" r="8" fill="#2E1C14" stroke="#0A1A30" stroke-width="3"/><circle cx="10.1" cy="-242.7" r="8" fill="#2E1C14" stroke="#0A1A30" stroke-width="3"/><circle cx="16.8" cy="-240.5" r="8" fill="#2E1C14" stroke="#0A1A30" stroke-width="3"/><circle cx="23.5" cy="-237.3" r="8" fill="#2E1C14" stroke="#0A1A30" stroke-width="3"/><circle cx="30.2" cy="-232.8" r="8" fill="#2E1C14" stroke="#0A1A30" stroke-width="3"/><circle cx="36.9" cy="-226.6" r="8" fill="#2E1C14" stroke="#0A1A30" stroke-width="3"/><circle cx="43.6" cy="-216.1" r="8" fill="#2E1C14" stroke="#0A1A30" stroke-width="3"/><circle cx="-43.6" cy="-215.1" r="5" fill="#2E1C14"/><circle cx="-36.9" cy="-225.6" r="5" fill="#2E1C14"/><circle cx="-30.2" cy="-231.8" r="5" fill="#2E1C14"/><circle cx="-23.5" cy="-236.3" r="5" fill="#2E1C14"/><circle cx="-16.8" cy="-239.5" r="5" fill="#2E1C14"/><circle cx="-10.1" cy="-241.7" r="5" fill="#2E1C14"/><circle cx="-3.4" cy="-242.7" r="5" fill="#2E1C14"/><circle cx="3.4" cy="-242.7" r="5" fill="#2E1C14"/><circle cx="10.1" cy="-241.7" r="5" fill="#2E1C14"/><circle cx="16.8" cy="-239.5" r="5" fill="#2E1C14"/><circle cx="23.5" cy="-236.3" r="5" fill="#2E1C14"/><circle cx="30.2" cy="-231.8" r="5" fill="#2E1C14"/><circle cx="36.9" cy="-225.6" r="5" fill="#2E1C14"/><circle cx="43.6" cy="-215.1" r="5" fill="#2E1C14"/><path d="M -36 -210.8 L -33 -214.1 L -30 -216.6 L -27 -218.5 L -24 -220.2 L -21 -221.5 L -18 -222.7 L -15 -223.7 L -12 -224.4 L -9 -225 L -6 -225.5 L -3 -225.8 L 0 -225.8 L 3 -225.8 L 6 -225.5 L 9 -225 L 12 -224.4 L 15 -223.7 L 18 -222.7 L 21 -221.5 L 24 -220.2 L 27 -218.5 L 30 -216.6 L 33 -214.1 L 36 -210.8" fill="none" stroke="#0A1A30" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M -36 -210.8 L -33 -214.1 L -30 -216.6 L -27 -218.5 L -24 -220.2 L -21 -221.5 L -18 -222.7 L -15 -223.7 L -12 -224.4 L -9 -225 L -6 -225.5 L -3 -225.8 L 0 -225.8 L 3 -225.8 L 6 -225.5 L 9 -225 L 12 -224.4 L 15 -223.7 L 18 -222.7 L 21 -221.5 L 24 -220.2 L 27 -218.5 L 30 -216.6 L 33 -214.1 L 36 -210.8" fill="none" stroke="#9BCB3B" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><\/g><path d="M -27.4 -146.9 L -35.5 -108.5 L -39.2 -73.2" fill="none" stroke="#0A1A30" stroke-width="19.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M -27.4 -146.9 L -35.5 -108.5 L -39.2 -73.2" fill="none" stroke="#a86c44" stroke-width="14.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M -28.2 -143 L -31.1 -129.3" fill="none" stroke="#0A1A30" stroke-width="24.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M -28.2 -143 L -31.1 -129.3" fill="none" stroke="#9bcb3b" stroke-width="19.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-39.9" cy="-66.9" r="9.2" fill="#a86c44" stroke="#0A1A30" stroke-width="2.5"/><path d="M 27.4 -146.9 L 35.5 -108.5 L 39.2 -73.2" fill="none" stroke="#0A1A30" stroke-width="19.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 27.4 -146.9 L 35.5 -108.5 L 39.2 -73.2" fill="none" stroke="#a86c44" stroke-width="14.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 28.2 -143 L 31.1 -129.3" fill="none" stroke="#0A1A30" stroke-width="24.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 28.2 -143 L 31.1 -129.3" fill="none" stroke="#9bcb3b" stroke-width="19.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="39.9" cy="-66.9" r="9.2" fill="#a86c44" stroke="#0A1A30" stroke-width="2.5"/><\/g><\/g>',
-        },
-      };
-      /* The story part of the lab kit (docs/adr/0133): the kids of the lesson's video in the speech
-         bubble, the reward arc, a number pad, a short tween and a Reset that asks once. Added after
-         kit.js for a lab with a story marker; LabCast holds the portraits. */
-      var Story = (function () {
+      /* The plain part of the lab kit (docs/adr/0156). A lab gives its texts, its questions (plain data,
+         checked again by its own test) and the drawings of its steps; `Lab.run` makes the page. */
+      var Lab = (function () {
         'use strict';
+        var $ = Kit.$;
+        var make = Kit.make;
+        var S;
+        var L;
+        var ui = {};
+        var from = null;
 
-        /** One line from a kid of the video. mood: calm, happy, think or wow. */
-        function say(who, mood, text) {
-          var kid = LabCast[who];
-          var box = Kit.$('say');
-          var bubble = Kit.make('p', { cls: 'bubble' }, [Kit.make('b', {}, [kid.name + ':']), ' ']);
-          var words = Kit.make('span');
-          Kit.show(words, text);
-          bubble.appendChild(words);
-          box.textContent = '';
-          // The portrait is a constant drawing chosen by two fixed keys; nothing else goes into markup.
-          box.insertAdjacentHTML(
-            'afterbegin',
-            '<svg viewBox="' +
-              kid.box +
-              '" aria-hidden="true">' +
-              kid.start +
-              kid.moods[mood] +
-              kid.end +
-              '</svg>',
-          );
-          box.appendChild(bubble);
+        /* ---- Text: x^{2} is a power, [[1/2]] a fraction, *x* an italic letter ---- */
+        function text(target, content) {
+          target.textContent = '';
+          String(content === undefined || content === null ? '' : content)
+            .replace(/\([^()\n]{1,18}\)/g, function (t) {
+              return t.replace(/ /g, '\u00a0');
+            })
+            .replace(
+              /(^|[^×÷] )([−\d.]*\d) ([×÷]) ([−\d.]*\d)(?![\d.]*\d| [×÷])/g,
+              '$1$2\u00a0$3\u00a0$4',
+            )
+            .replace(/\) = (?=[\d[])/g, ')\u00a0=\u00a0')
+            .replace(/(\*[a-zA-Z]+\*) = (?=[−\d])/g, '$1\u00a0=\u00a0')
+            .replace(/(\*[a-z]+\*[²³]?) ([+−]) (?=\d)/g, '$1\u00a0$2\u00a0')
+            .replace(/(\d) (?=(?:mm|cm|m|km|g|kg|s|L|mL)(?![a-z]))/g, '$1\u00a0')
+            .replace(/ ([<>≤≥]) /g, '\u00a0$1\u00a0')
+            .replace(/(\([−\d.]+), (?=[−\d.]+\))/g, '$1,\u00a0')
+            .replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')
+            .replace(/(\d) : (?=[\d*])/g, '$1\u00a0:\u00a0')
+            .split(/(\n|\^\{[^{}]*\}|\[\[[^[\]]*\]\]|\{\{[^{}]*\}\}|\*[a-zA-Z]+\*)/)
+            .forEach(function (bit) {
+              if (!bit) return;
+              if (bit === '\n') target.appendChild(make('br'));
+              else if (bit.slice(0, 2) === '^{') {
+                target.appendChild(text(make('sup'), bit.slice(2, -1)));
+              } else if (bit.slice(0, 2) === '{{') {
+                var v = make('span', { cls: 'vec' });
+                bit
+                  .slice(2, -2)
+                  .split('|')
+                  .forEach(function (t) {
+                    v.appendChild(text(make('span'), t));
+                  });
+                target.appendChild(v);
+              } else if (bit.slice(0, 2) === '[[') {
+                var p = bit.slice(2, -2).split('/');
+                var f = make('span', { cls: 'frac' });
+                p.forEach(function (t) {
+                  f.appendChild(text(make('span'), t));
+                });
+                target.appendChild(f);
+              } else if (/^\*[a-zA-Z]+\*$/.test(bit))
+                target.appendChild(make('i', {}, [bit.slice(1, -1)]));
+              else target.appendChild(document.createTextNode(bit));
+            });
+          return target;
+        }
+        /** The same text for a spoken label. */
+        function plain(content) {
+          return String(content)
+            .replace(/\^\{([^{}]*)\}/g, ' to the power $1')
+            .replace(/\{\{([^{}|]*)\|([^{}]*)\}\}/g, 'vector $1 across, $2 up')
+            .replace(/\[\[([^[\]/]*)\/([^[\]/]*)\]\]/g, '$1 over $2')
+            .replace(/\*([a-zA-Z]+)\*/g, '$1');
+        }
+        /** A number as a kid reads it: a true minus sign, thin groups from 10 000 up. */
+        function num(n) {
+          var p = String(Math.abs(n)).split('.');
+          if (Math.abs(n) >= 10000) p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009');
+          return (n < 0 ? '−' : '') + p.join('.');
         }
 
-        /** The reward: a thin brass arc from 12 o'clock with a dot at its end, round the lab's picture. */
-        function reward(svg, picture) {
-          var R = 46;
-          var round = 2 * Math.PI * R;
-          svg.setAttribute('viewBox', '0 0 100 100');
-          svg.appendChild(
-            Kit.el('circle', { cx: 50, cy: 50, r: R, fill: 'none', stroke: '#dce2ea' }, ''),
+        /* ---- The parts a step draws with ---- */
+        ui.text = text;
+        ui.num = num;
+        ui.task = function (small, words) {
+          var t = $('task');
+          t.textContent = '';
+          t.appendChild(text(make('span', { cls: 'n' }), small));
+          t.appendChild(text(make('span', { cls: 'q' }), words));
+        };
+        ui.eq = function (words) {
+          text($('eq'), words);
+        };
+        /** The drawing: only numbers and escaped text may be in the markup. */
+        ui.scene = function (height, markup, label) {
+          var s = $('scene');
+          s.style.display = 'block';
+          s.setAttribute('viewBox', '0 0 360 ' + height);
+          s.setAttribute('aria-label', label || 'Drawing');
+          s.innerHTML = markup;
+        };
+        ui.line = function (words) {
+          text($('hintline'), words);
+        };
+        ui.say = function (words, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          text(f, words);
+        };
+        ui.metrics = function (list) {
+          var box = $('metrics');
+          box.className = 'metrics' + (list.length % 2 ? '' : ' even');
+          list.forEach(function (m) {
+            box.appendChild(
+              make('div', { cls: 'metric ' + (m[3] || '') }, [
+                text(make('div', { cls: 'k' }), m[0]),
+                text(make('div', { cls: 'v' }), m[1]),
+                text(make('div', { cls: 'f' }), m[2]),
+              ]),
+            );
+          });
+        };
+        /** Tiles in a grid: { t: text, tap: fn, on: pressed, cls, label, off }. */
+        ui.board = function (tiles, cols, more) {
+          var box = make('div', {
+            cls: 'board',
+            style: 'grid-template-columns:repeat(' + cols + ',minmax(0,1fr))',
+          });
+          tiles.forEach(function (t) {
+            var e = make(t.tap ? 'button' : 'div', { cls: 'tile ' + (t.cls || '') });
+            if (t.tap) {
+              e.type = 'button';
+              e.disabled = !!t.off;
+              if (t.on !== undefined) e.setAttribute('aria-pressed', t.on ? 'true' : 'false');
+              e.setAttribute('aria-label', t.label || plain(t.t));
+              e.addEventListener('click', function () {
+                t.tap();
+                draw();
+              });
+            }
+            e.appendChild(text(make('span'), t.t));
+            box.appendChild(e);
+          });
+          $(more || 'boards').appendChild(box);
+        };
+        function button(words, cls, fn, label) {
+          var b = Kit.button('', cls, fn, label);
+          text(b, words);
+          return b;
+        }
+        ui.act = function (words, cls, fn, label) {
+          var b = button(
+            words,
+            cls,
+            function () {
+              fn();
+              draw();
+            },
+            label,
           );
-          var arc = Kit.el('circle', {
-            class: 'arc',
-            cx: 50,
-            cy: 50,
-            r: R,
-            fill: 'none',
-            stroke: '#c9a35b',
-            'stroke-width': 4,
-            'stroke-dasharray': round,
-            transform: 'rotate(-90 50 50)',
+          $('act').appendChild(b);
+          return b;
+        };
+        ui.button = function (words, fn) {
+          var b = button(words, 'primary', function () {
+            fn();
+            draw();
           });
-          var dot = Kit.el('circle', { class: 'dot', cx: 50, cy: 4, r: 4, fill: '#c9a35b' });
-          dot.style.transformOrigin = '50px 50px';
-          var art = Kit.el('g', {});
-          [art, arc, dot].forEach(function (e) {
-            svg.appendChild(e);
+          $('actions').appendChild(b);
+          return b;
+        };
+        /** One row: moves [[sign, spoken label, fn, off]], half on each side of the text. */
+        ui.mover = function (moves, words) {
+          var row = make('div', { cls: 'move', role: 'group', 'aria-label': 'Change it' });
+          moves.forEach(function (m, i) {
+            if (i === moves.length / 2)
+              row.appendChild(text(make('output', { 'aria-live': 'polite' }), words));
+            var b = button(
+              m[0],
+              '',
+              function () {
+                m[2]();
+                draw();
+              },
+              m[1],
+            );
+            b.disabled = !!m[3];
+            row.appendChild(b);
           });
-          return function (done, total) {
-            arc.style.strokeDashoffset = round * (1 - done / total);
-            dot.style.transform = 'rotate(' + (360 * done) / total + 'deg)';
-            dot.style.display = done ? '' : 'none';
-            art.innerHTML = picture(done, total);
-            svg.setAttribute('aria-label', done + ' of ' + total + ' done');
+          $('act').appendChild(row);
+        };
+        ui.pick = function (count, at, isDone, word, go) {
+          // More than six do not fit in one row at 44 points.
+          $('pick').style.gridTemplateColumns = count > 6 ? 'repeat(5, minmax(0, 1fr))' : '';
+          $('pick').style.gridAutoFlow = count > 6 ? 'row' : '';
+          for (var i = 0; i < count; i += 1) addPick(i, at, isDone(i), word, go);
+        };
+        function addPick(n, at, done, word, go) {
+          var b = Kit.button(
+            String(n + 1),
+            (n === at ? 'chosen ' : '') + (done ? 'done' : ''),
+            function () {
+              go(n);
+              draw();
+            },
+            word + ' ' + (n + 1) + (done ? ', done' : ''),
+          );
+          b.setAttribute('aria-pressed', n === at ? 'true' : 'false');
+          $('pick').appendChild(b);
+        }
+        /** The step is finished: what it showed, and the way on. */
+        ui.done = function (words) {
+          ui.say(words, 'good');
+          var i = ids().indexOf(S.tab);
+          var next = L.steps[i + 1] || { id: 'practice', tab: 'Practice' };
+          ui.button('Next: ' + next.tab, function () {
+            open(next.id);
+          });
+        };
+
+        /* ---- A question. kind: slots (numbers typed into parts), one (options), many (tiles) ---- */
+        function slots(q) {
+          return (q.parts || [])
+            .filter(function (p) {
+              return typeof p !== 'string';
+            })
+            .map(function (p) {
+              return typeof p === 'number' ? { v: p } : p;
+            });
+        }
+        function same(a, b) {
+          return (
+            a.length === b.length &&
+            a.every(function (v, i) {
+              return v === b[i];
+            })
+          );
+        }
+        function sorted(a) {
+          return a.slice().sort(function (x, y) {
+            return x - y;
+          });
+        }
+        function rightSlots(q, values) {
+          var order = q.any
+            ? sorted
+            : function (v) {
+                return v;
+              };
+          return [
+            slots(q).map(function (p) {
+              return p.v;
+            }),
+          ]
+            .concat(q.also || [])
+            .some(function (w) {
+              return same(order(w), order(values));
+            });
+        }
+        function reasonOf(q, values) {
+          var hit = (q.why || []).filter(function (w) {
+            return same(q.any ? sorted(w[0]) : w[0], q.any ? sorted(values) : values);
+          })[0];
+          return hit ? hit[1] : q.no || 'Not yet. Try again, or press Hint.';
+        }
+        function freshQ(q) {
+          return {
+            typed: slots(q).map(function () {
+              return '';
+            }),
+            at: 0,
+            sel: [],
+            tried: null,
+            note: '',
+            kind: '',
+            done: false,
           };
         }
-
-        /**
-         * A number pad inside the page, so the phone's keyboard never covers the picture. o.before and
-         * o.after are the words round the number, o.go the button, o.label what the number is, o.enter(n)
-         * gets it. With o.units (a list) the kid also chooses the unit, and o.enter(n, unit) gets both. The
-         * next digit after an answer starts a new number.
-         */
-        function pad(o) {
-          var text = '';
-          var fresh = false;
-          var out = Kit.make('output', { 'aria-label': o.label, 'aria-live': 'polite' }, ['?']);
-          var go = Kit.button(o.go, 'primary wide', function () {
-            fresh = true;
-            o.enter(Number(text), unit);
-          });
-          var unit = null;
-          function ready() {
-            go.disabled = !/\d/.test(text) || !!(o.units && !unit);
-          }
-          function put(value) {
-            text = value;
-            out.textContent = text || '?';
-            ready();
-          }
-          var units = (o.units || []).map(function (u) {
-            var b = Kit.button(u, 'unit', function () {
-              unit = u;
-              units.forEach(function (other) {
-                other.classList.toggle('chosen', other === b);
-                other.setAttribute('aria-pressed', String(other === b));
-              });
-              ready();
-            });
-            b.setAttribute('aria-pressed', 'false');
-            return b;
-          });
-          function key(k) {
-            if (k === 'del') return put(fresh ? '' : text.slice(0, -1));
-            var base = fresh ? '' : text;
-            fresh = false;
-            if (k === '.' && base.indexOf('.') >= 0) return undefined;
-            if (base.replace('.', '').length >= 4) return undefined;
-            return put((base === '0' && k !== '.' ? '' : base) + (k === '.' && !base ? '0.' : k));
-          }
-          var keys = Kit.make('div', { cls: 'keys', role: 'group', 'aria-label': 'Number pad' });
-          '1234567890'.split('').forEach(function (d) {
-            keys.appendChild(Kit.button(d, '', key.bind(null, d)));
-          });
-          keys.appendChild(Kit.button('.', '', key.bind(null, '.'), 'Decimal point'));
-          keys.appendChild(Kit.button('⌫', '', key.bind(null, 'del'), 'Delete the last digit'));
-          var box = Kit.make('div', { cls: 'pad' }, [
-            Kit.make('div', { cls: 'screen' }, [o.before + ' ', out, ' ' + o.after].concat(units)),
-            keys,
-            go,
-          ]);
-          box.addEventListener('keydown', function (e) {
-            if (/^[0-9.]$/.test(e.key)) key(e.key);
-            else if (e.key === 'Backspace') key('del');
-          });
-          put('');
-          return box;
+        function judge(q, st, ok, why) {
+          st.done = ok;
+          st.note = ok ? '' : why;
+          st.kind = ok ? 'good' : 'bad';
+          if (S.tab === 'practice' && ok) Kit.progress(count(S.practice.list), L.practice.length);
         }
-
-        var running = 0;
-        /** Moves a number from one value to another in ms and draws each step; a new tween ends the old. */
-        function tween(from, to, ms, draw, done) {
-          running += 1;
-          var me = running;
-          if (Kit.reduced || from === to) {
-            draw(to);
-            if (done) done();
+        function valueOf(t) {
+          return Number(t.replace('−', '-'));
+        }
+        function drawSlots(q, st) {
+          var list = slots(q);
+          var row = make('div', { cls: 'screen' });
+          var boxes = [];
+          var check;
+          var n = 0;
+          q.parts.forEach(function (p) {
+            // A comma right after a gap could start a line: there a space is enough.
+            // A line break in the text starts a new line of the row.
+            if (typeof p === 'string') {
+              p.split('\n').forEach(function (line, k) {
+                if (k) row.appendChild(make('i', { cls: 'break' }));
+                if (line)
+                  row.appendChild(
+                    text(make('span'), k ? line : line.replace(/^, (?=[A-Za-z])/, ' \u00a0')),
+                  );
+              });
+              return undefined;
+            }
+            var i = n;
+            n += 1;
+            if (list.length === 1 || st.done) {
+              boxes[i] = make('output', {
+                cls: 'slot' + (p.up ? ' up' : ''),
+                'aria-live': 'polite',
+                'aria-label': 'Your answer',
+              });
+            } else {
+              boxes[i] = Kit.button('', '', function () {
+                st.at = i;
+                show();
+              });
+              boxes[i].className = 'slot' + (p.up ? ' up' : '');
+            }
+            return row.appendChild(boxes[i]);
+          });
+          function full() {
+            return st.typed.every(function (t) {
+              return /\d/.test(t);
+            });
+          }
+          function show() {
+            boxes.forEach(function (b, i) {
+              b.textContent = st.typed[i] || '?';
+              if (b.tagName === 'BUTTON') {
+                b.setAttribute('aria-pressed', i === st.at ? 'true' : 'false');
+                b.setAttribute('aria-label', 'Box ' + (i + 1) + ': ' + (st.typed[i] || 'empty'));
+              }
+            });
+            if (check) check.disabled = !full();
+          }
+          $('act').appendChild(row);
+          show();
+          if (st.done) return;
+          var keys = make('div', { cls: 'keys', role: 'group', 'aria-label': 'Number pad' });
+          var type = function (t) {
+            st.typed[st.at] = t;
+            st.note = '';
+            ui.say('');
+            show();
+          };
+          '1234567890'
+            .split('')
+            .concat(q.neg ? '−' : '.')
+            .forEach(function (c) {
+              keys.appendChild(
+                Kit.button(
+                  c,
+                  '',
+                  function () {
+                    var t = st.typed[st.at];
+                    if (c === '−') return type(t[0] === '−' ? t.slice(1) : '−' + t);
+                    if (t.length > 7 || (c === '.' && t.indexOf('.') >= 0)) return undefined;
+                    return type(t + c);
+                  },
+                  { '−': 'Minus', '.': 'Decimal point' }[c] || c,
+                ),
+              );
+            });
+          keys.appendChild(
+            Kit.button(
+              '⌫',
+              '',
+              function () {
+                type(st.typed[st.at].slice(0, -1));
+              },
+              'Delete',
+            ),
+          );
+          $('act').appendChild(keys);
+          check = Kit.button('Check', 'primary', function () {
+            var v = st.typed.map(valueOf);
+            judge(q, st, rightSlots(q, v), reasonOf(q, v));
+            draw();
+            $('feedback').scrollIntoView({ block: 'nearest' });
+          });
+          $('actions').appendChild(check);
+          show();
+        }
+        function drawOne(q, st) {
+          q.options.forEach(function (o, i) {
+            var cls =
+              'wide option' +
+              (st.done && i === q.a ? ' right' : st.tried === i && !st.done ? ' wrong' : '');
+            var b = ui.act(o, cls, function () {
+              st.tried = i;
+              judge(
+                q,
+                st,
+                i === q.a,
+                (q.why && q.why[i]) || q.no || 'Not yet. Try again, or press Hint.',
+              );
+            });
+            b.disabled = st.done;
+          });
+        }
+        function drawMany(q, st) {
+          ui.board(
+            q.options.map(function (o, i) {
+              var on = st.sel.indexOf(i) >= 0;
+              var right = q.a.indexOf(i) >= 0;
+              return {
+                t: o,
+                on: on,
+                off: st.done,
+                cls:
+                  (st.done && right ? 'good' : st.tried === i ? 'bad' : '') +
+                  (q.words ? ' word' : ''),
+                tap: function () {
+                  st.note = '';
+                  st.tried = null;
+                  if (on) st.sel.splice(st.sel.indexOf(i), 1);
+                  else st.sel.push(i);
+                },
+              };
+            }),
+            q.cols || 4,
+          );
+          if (st.done) return;
+          var check = Kit.button('Check', 'primary', function () {
+            var extra = st.sel.filter(function (i) {
+              return q.a.indexOf(i) < 0;
+            });
+            var missing = q.a.length - (st.sel.length - extra.length);
+            st.tried = extra.length ? extra[0] : null;
+            judge(
+              q,
+              st,
+              !extra.length && !missing,
+              extra.length
+                ? (q.why && q.why[q.options[extra[0]]]) ||
+                    plain(q.options[extra[0]]) + ' does not belong. ' + (q.no || '')
+                : missing === 1
+                  ? 'So far so good. One is missing.'
+                  : 'So far so good. ' + missing + ' are missing.',
+            );
+            draw();
+            $('feedback').scrollIntoView({ block: 'nearest' });
+          });
+          check.disabled = !st.sel.length;
+          $('actions').appendChild(check);
+        }
+        function count(list) {
+          return list.filter(function (q) {
+            return q.done;
+          }).length;
+        }
+        /** A list of questions: the practice, or a guided step. */
+        function drawList(list, st, word, end) {
+          var q = list[st.at];
+          var s = st.list[st.at];
+          ui.pick(
+            list.length,
+            st.at,
+            function (i) {
+              return st.list[i].done;
+            },
+            word,
+            function (i) {
+              st.at = i;
+            },
+          );
+          ui.task(
+            word + ' ' + (st.at + 1) + ' · ' + count(st.list) + ' of ' + list.length + ' done',
+            q.q,
+          );
+          if (q.eq) ui.eq(q.eq);
+          if (q.pic) L.pictures[q.pic[0]](ui, q.pic.slice(1), s);
+          if (q.options) (Array.isArray(q.a) ? drawMany : drawOne)(q, s);
+          else drawSlots(q, s);
+          if (!s.done) {
+            if (s.note) ui.say(s.note, s.kind);
+            $('actions').appendChild(
+              Kit.button('Hint', '', function () {
+                s.note = q.hint;
+                s.kind = '';
+                draw();
+                $('feedback').scrollIntoView({ block: 'nearest' });
+              }),
+            );
             return;
           }
-          var t0 = null;
-          requestAnimationFrame(function step(now) {
-            if (me !== running) return;
-            if (t0 === null) t0 = now;
-            var k = Math.min(1, (now - t0) / ms);
-            draw(k === 1 ? to : from + (to - from) * (1 - Math.pow(1 - k, 3)));
-            if (k < 1) requestAnimationFrame(step);
-            else if (done) done();
+          var left = st.list
+            .map(function (x, i) {
+              return x.done ? -1 : i;
+            })
+            .filter(function (i) {
+              return i >= 0;
+            });
+          if (!left.length) return end('Correct. ' + q.ok);
+          ui.say('Correct. ' + q.ok, 'good');
+          ui.button('Next ' + word.toLowerCase(), function () {
+            st.at =
+              left.filter(function (i) {
+                return i > st.at;
+              })[0] || left[0];
           });
         }
-        function stop() {
-          running += 1;
-        }
 
-        /** Reset clears the whole lab, so it asks once; any other tap takes the question back. */
-        function askReset(button, clear) {
-          var asked = false;
-          function set(on) {
-            asked = on;
-            button.textContent = on ? 'Clear all?' : 'Reset';
-            button.setAttribute(
-              'aria-label',
-              on ? 'Clear the whole lab? Tap again to clear it' : 'Reset the lab',
+        /* ---- The page ---- */
+        function ids() {
+          return L.steps.map(function (s) {
+            return s.id;
+          });
+        }
+        function shell() {
+          var main = $('lab');
+          main.appendChild(text(make('h1'), L.title));
+          main.appendChild(text(make('p', { cls: 'intro' }), L.intro));
+          var tabs = make('div', { cls: 'tabs', role: 'tablist', 'aria-label': 'Lab steps' });
+          L.steps.concat({ id: 'practice', tab: 'Practice' }).forEach(function (s, i) {
+            var t = make('button', { cls: 'tab', role: 'tab', type: 'button', 'data-tab': s.id }, [
+              make('span', { cls: 'n' }, [s.id === 'practice' ? 'Try it' : 'Step ' + (i + 1)]),
+              s.tab,
+            ]);
+            t.addEventListener('click', function () {
+              open(s.id);
+            });
+            tabs.appendChild(t);
+          });
+          main.appendChild(tabs);
+          var card = make('section', { cls: 'card stage', 'aria-label': 'Task and drawing' });
+          card.appendChild(
+            make('div', { cls: 'pick', id: 'pick', role: 'group', 'aria-label': 'Choose one' }),
+          );
+          card.appendChild(make('p', { cls: 'task', id: 'task', 'aria-live': 'polite' }));
+          card.appendChild(make('p', { cls: 'eqline', id: 'eq', 'aria-live': 'polite' }));
+          card.appendChild(
+            Kit.el('svg', {
+              class: 'scene',
+              id: 'scene',
+              viewBox: '0 0 360 200',
+              role: 'group',
+              'aria-label': 'Drawing',
+            }),
+          );
+          card.appendChild(make('div', { id: 'boards' }));
+          card.appendChild(make('p', { cls: 'hintline', id: 'hintline' }));
+          card.appendChild(make('div', { cls: 'act', id: 'act' }));
+          card.appendChild(make('p', { cls: 'feedback', id: 'feedback', 'aria-live': 'polite' }));
+          card.appendChild(make('div', { cls: 'actions', id: 'actions' }));
+          card.appendChild(make('div', { cls: 'metrics', id: 'metrics', 'aria-live': 'polite' }));
+          var how = make('section', { cls: 'card', 'aria-label': 'How to do it' }, [
+            make('h2', { id: 'howtitle' }),
+            make('ol', { cls: 'how', id: 'how' }),
+          ]);
+          main.appendChild(make('div', { cls: 'layout' }, [card, how]));
+          var ul = make('ul');
+          L.words.forEach(function (w) {
+            ul.appendChild(
+              make('li', {}, [text(make('b'), w[0]), text(make('span', { cls: 'f' }), w[1])]),
             );
-          }
-          document.addEventListener('click', function (e) {
-            if (e.target !== button) set(false);
-            else if (asked) {
-              set(false);
-              clear();
-            } else set(true);
           });
-          set(false);
+          main.appendChild(
+            make('section', { cls: 'card ref', 'aria-label': 'Words and rules' }, [
+              make('h2', {}, ['Words and rules']),
+              ul,
+            ]),
+          );
         }
-
-        /** A whole number from lo to hi, both included. */
-        function between(lo, hi) {
-          return lo + Math.floor(Math.random() * (hi - lo + 1));
+        function fresh() {
+          var s = { tab: L.steps[0].id };
+          var list = function (qs) {
+            return { at: 0, list: qs.map(freshQ) };
+          };
+          L.steps.forEach(function (x) {
+            s[x.id] = x.rounds ? list(x.rounds) : x.start();
+          });
+          s.practice = list(L.practice);
+          return s;
+        }
+        function draw() {
+          ['pick', 'boards', 'act', 'actions', 'metrics', 'eq', 'hintline'].forEach(function (id) {
+            $(id).textContent = '';
+          });
+          $('scene').style.display = 'none';
+          ui.say('');
+          var step = L.steps.filter(function (s) {
+            return s.id === S.tab;
+          })[0];
+          if (!step) {
+            drawList(L.practice, S.practice, 'Question', function (words) {
+              ui.say(words + ' All ' + L.practice.length + ' done. ' + L.end, 'good');
+            });
+          } else if (step.rounds) {
+            drawList(step.rounds, S[step.id], 'Task', function (words) {
+              ui.done(words + (step.end ? ' ' + step.end : ''));
+            });
+          } else step.draw(ui, S[step.id]);
+          $('pick').hidden = !$('pick').childNodes.length;
+          var how = step ? step.how : L.how;
+          text($('howtitle'), how[0]);
+          $('how').textContent = '';
+          how.slice(1).forEach(function (t) {
+            $('how').appendChild(text(make('li'), t));
+          });
+        }
+        function open(tab) {
+          S.tab = tab;
+          document.querySelectorAll('.tab').forEach(function (t) {
+            t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+          });
+          draw();
+          window.scrollTo(0, 0);
+        }
+        /* Reset asks first: a second press within four seconds clears the lab. */
+        function resetAsks() {
+          var b = $('reset');
+          var asked = 0;
+          b.addEventListener('click', function () {
+            if (!asked) {
+              b.textContent = 'Clear all?';
+              asked = setTimeout(function () {
+                asked = 0;
+                b.textContent = 'Reset';
+              }, 4000);
+              return;
+            }
+            clearTimeout(asked);
+            asked = 0;
+            b.textContent = 'Reset';
+            S = fresh();
+            open(S.tab);
+            Kit.progress(0, L.practice.length);
+          });
+        }
+        /** options from a range, and the right tiles by their text. */
+        function ready(q) {
+          if (q.range) {
+            q.options = [];
+            for (var v = q.range[0]; v <= q.range[1]; v += 1) q.options.push(String(v));
+          }
+          if (Array.isArray(q.a))
+            q.a = q.a.map(function (t) {
+              return q.options.indexOf(String(t));
+            });
+        }
+        /** A table: the first row is the head; on: "row.column" cells to mark. */
+        function sheet(ui, rows, title, on) {
+          var t = make('table', { cls: 'data' });
+          if (title) t.appendChild(text(make('caption'), title));
+          rows.forEach(function (r, i) {
+            var tr = make('tr');
+            r.forEach(function (c, j) {
+              var mark = on && on.indexOf(i + '.' + j) >= 0 ? { cls: 'on' } : {};
+              tr.appendChild(
+                text(make(i && j ? 'td' : 'th', mark), typeof c === 'number' ? num(c) : c),
+              );
+            });
+            t.appendChild(tr);
+          });
+          // With large text a wide table moves sideways in its own box, not the whole page.
+          var box = make('div', { cls: 'wide' });
+          box.appendChild(t);
+          $('boards').appendChild(box);
+        }
+        /** The table as a picture of a question: ['table', rows, title, cells to mark at the end]. */
+        function table(ui, a, st) {
+          sheet(ui, a[0], a[1], st.done ? a[2] : null);
+        }
+        /** The end of one task of a step: on to the next open one, or to the next step. */
+        function finish(ui, s, count, ok, words, word) {
+          var left = [];
+          for (var i = 0; i < count; i += 1) if (!ok(i)) left.push(i);
+          if (!left.length) return ui.done(words);
+          ui.say(words, 'good');
+          return ui.button('Next ' + word, function () {
+            s.at = left[0];
+          });
+        }
+        function run(lab) {
+          L = lab;
+          L.practice.forEach(ready);
+          L.steps.forEach(function (s) {
+            (s.rounds || []).forEach(ready);
+          });
+          shell();
+          S = fresh();
+          resetAsks();
+          /* A piece that a step makes with Kit.piece('h', id, label) is dragged or tapped. */
+          var act = function (kind) {
+            return function (p, id, start) {
+              var step = L.steps.filter(function (s) {
+                return s.id === S.tab;
+              })[0];
+              if (!step || !step[kind === 'tap' ? 'tap' : 'drag']) return;
+              if (kind === 'tap') step.tap(S[step.id], p);
+              else {
+                if (!from) from = JSON.parse(JSON.stringify(S[step.id]));
+                step.drag(S[step.id], id, p.x - start.x, start.y - p.y, from);
+                if (kind === 'drop') from = null;
+              }
+              draw();
+            };
+          };
+          Kit.pieces($('scene'), 'h', {
+            tap: act('tap'),
+            move: act('move'),
+            drop: act('drop'),
+            cancel: function () {
+              from = null;
+            },
+          });
+          open(S.tab);
+          Kit.progress(0, L.practice.length);
+        }
+        /* ---- Drawings that several labs share: numbers and escaped text only ---- */
+        var C = {
+          ink: '#0f2542',
+          line: '#dce2ea',
+          blue: '#1c6fb7',
+          tile: '#e8f1fa',
+          gold: '#c9a35b',
+          deep: '#8a6a24',
+          red: '#c23b3b',
+          green: '#0e7a5b',
+          mute: '#51607a',
+        };
+        function word(x, y, t, colour, size, anchor) {
+          return (
+            '<text x="' +
+            x +
+            '" y="' +
+            y +
+            '" font-size="' +
+            (size || 15) +
+            '" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-opacity="0.85" text-anchor="' +
+            (anchor || 'middle') +
+            '" fill="' +
+            (colour || C.ink) +
+            '">' +
+            Kit.esc(t) +
+            '</text>'
+          );
+        }
+        /** n dots in equal rows; the dots left over stand apart, in red. */
+        function dots(n, rows) {
+          var cols = Math.floor(n / rows);
+          var over = n - rows * cols;
+          var g = Math.min(30, 330 / Math.max(cols, over), 150 / (rows + (over ? 1.5 : 0)));
+          var x = 180 - ((cols - 1) * g) / 2;
+          var y = 84 - ((rows - 1 + (over ? 1.5 : 0)) * g) / 2;
+          var m = '';
+          for (var i = 0; i < n; i += 1) {
+            var left = i >= rows * cols;
+            var k = left ? i - rows * cols : i % cols;
+            var row = left ? rows + 0.5 : Math.floor(i / cols);
+            m +=
+              '<circle cx="' +
+              (x + k * g) +
+              '" cy="' +
+              (y + row * g) +
+              '" r="' +
+              g * 0.36 +
+              '" fill="' +
+              (left ? C.red : C.blue) +
+              '"/>';
+          }
+          return m;
+        }
+        /** A number line: o = { min, max, step, marks: [[value, colour, text]], hops: [[a, b, colour, side]] }. */
+        function numberLine(o, y) {
+          var at = function (v) {
+            return Math.round((22 + ((v - o.min) / (o.max - o.min)) * 316) * 10) / 10;
+          };
+          var late = '';
+          var m = '<path d="M10 ' + y + 'H350" stroke="' + C.ink + '" stroke-width="1.5"/>';
+          for (var v = o.min; v <= o.max; v += o.step) {
+            m +=
+              '<path d="M' +
+              at(v) +
+              ' ' +
+              (y - 4) +
+              'v8" stroke="' +
+              C.ink +
+              '" stroke-width="1.5"/>';
+            if (!o.every || Math.round((v - o.min) / o.step) % o.every === 0)
+              late += word(at(v), y + 20, num(v), C.mute, 12);
+          }
+          (o.hops || []).forEach(function (h) {
+            var up = h[3] || -1;
+            var w = Math.abs(at(h[1]) - at(h[0])) / 2;
+            m +=
+              '<path d="M' +
+              at(h[0]) +
+              ' ' +
+              (y + up * 5) +
+              'Q' +
+              (at(h[0]) + at(h[1])) / 2 +
+              ' ' +
+              (y + up * Math.min(64, 18 + w * 1.2)) +
+              ' ' +
+              at(h[1]) +
+              ' ' +
+              (y + up * 5) +
+              '" fill="none" stroke="' +
+              h[2] +
+              '" stroke-width="2"/>';
+          });
+          m += late;
+          (o.marks || []).forEach(function (k) {
+            m +=
+              '<circle cx="' +
+              at(k[0]) +
+              '" cy="' +
+              y +
+              '" r="8" fill="' +
+              k[1] +
+              '" stroke="' +
+              C.ink +
+              '" stroke-width="1.5"/>';
+            if (k[2]) m += word(at(k[0]), y - (o.hops && o.hops.length ? 34 : 16), k[2], C.ink, 15);
+          });
+          return m;
+        }
+        /** Two sets of primes and what they share. */
+        function venn(names, left, both, right, piece) {
+          var put = function (list, cx, side) {
+            return list
+              .map(function (p, i) {
+                var cols = list.length > 3 ? 2 : 1;
+                var rows = Math.ceil(list.length / cols);
+                var x = cx + (cols === 2 ? (i % 2 ? 26 : -26) : 0);
+                var y = 108 + (Math.floor(i / cols) - (rows - 1) / 2) * 52;
+                return (
+                  '<g' +
+                  (piece && side !== 'both'
+                    ? Kit.piece('h', side + i, 'Prime ' + p + ', ' + side)
+                    : '') +
+                  '><circle cx="' +
+                  x +
+                  '" cy="' +
+                  y +
+                  '" r="26" fill="transparent"/><circle class="ring" cx="' +
+                  x +
+                  '" cy="' +
+                  y +
+                  '" r="17" fill="' +
+                  (side === 'both' ? '#f0dfba' : '#fff') +
+                  '" stroke="' +
+                  (side === 'both' ? C.deep : C.blue) +
+                  '" stroke-width="1.5"/>' +
+                  word(x, y + 6, String(p), C.ink, 17) +
+                  '</g>'
+                );
+              })
+              .join('');
+          };
+          return (
+            '<circle cx="132" cy="108" r="92" fill="#e8f1fa" fill-opacity=".7" stroke="' +
+            C.blue +
+            '" stroke-width="1.5"/><circle cx="228" cy="108" r="92" fill="#e8f1fa" fill-opacity=".7" stroke="' +
+            C.blue +
+            '" stroke-width="1.5"/>' +
+            word(40, 18, names[0], C.blue, 18) +
+            word(320, 18, names[1], C.blue, 18) +
+            put(left, 84, 'left') +
+            put(both, 180, 'both') +
+            put(right, 276, 'right')
+          );
+        }
+        /** A pyramid of numbers, top row first; each number is made from the two below it. */
+        function pyramid(rows) {
+          var h = 44;
+          var w = 74;
+          return rows
+            .map(function (r, i) {
+              return r
+                .map(function (t, j) {
+                  var x = 180 + (j - (r.length - 1) / 2) * w;
+                  var ask = t === '?';
+                  return (
+                    '<rect x="' +
+                    (x - w / 2 + 1) +
+                    '" y="' +
+                    (6 + i * h) +
+                    '" width="' +
+                    (w - 2) +
+                    '" height="' +
+                    (h - 2) +
+                    '" rx="8" fill="' +
+                    (ask ? '#f7edd9' : '#fff') +
+                    '" stroke="' +
+                    (ask ? C.gold : C.line) +
+                    '" stroke-width="1.5"/>' +
+                    word(
+                      x,
+                      33 + i * h,
+                      typeof t === 'number' ? num(t) : t,
+                      ask ? C.deep : C.ink,
+                      18,
+                    )
+                  );
+                })
+                .join('');
+            })
+            .join('');
         }
 
         return {
-          say: say,
-          reward: reward,
-          pad: pad,
-          tween: tween,
-          stop: stop,
-          askReset: askReset,
-          between: between,
+          run: run,
+          finish: finish,
+          sheet: sheet,
+          table: table,
+          num: num,
+          text: text,
+          C: C,
+          word: word,
+          dots: dots,
+          numberLine: numberLine,
+          venn: venn,
+          pyramid: pyramid,
+        };
+      })();
+
+      /* The map part of the plain lab kit (docs/adr/0156): north arrows, bearings and lines drawn to scale. All
+         places are in centimetres of the drawing, x to the east and y to the north. Marker "lab-kit: with bearings". */
+      var Bearings = (function () {
+        'use strict';
+        var C = Lab.C;
+        var word = Lab.word;
+        var num = Lab.num;
+        var PALE = '#9aa7ba';
+
+        function f1(n) {
+          return Math.round(n * 10) / 10;
+        }
+        function tidy(n) {
+          return Number(n.toPrecision(10));
+        }
+        /** Three figures: 70 is 070°. */
+        function three(b) {
+          return String(b).padStart(3, '0') + '°';
+        }
+        function go(p, bearing, cm) {
+          var a = (bearing * Math.PI) / 180;
+          return [p[0] + Math.sin(a) * cm, p[1] + Math.cos(a) * cm];
+        }
+        function turn(b) {
+          return (b + 360) % 360;
+        }
+        function start(d, value) {
+          return function () {
+            return { at: 0, v: d.map(value) };
+          };
+        }
+        function head(ui, s, d, ok, name) {
+          ui.pick(d.length, s.at, ok, name, function (k) {
+            s.at = k;
+          });
+          ui.task('Your task', d[s.at].q);
+        }
+        /** A paper with a scale: places in cm to places on the screen. */
+        function paper(box, high) {
+          var u = Math.min(300 / (box[2] - box[0]), (high || 210) / (box[3] - box[1]));
+          var left = (360 - u * (box[2] - box[0])) / 2;
+          var p = {
+            u: u,
+            h: f1(u * (box[3] - box[1]) + 28),
+            at: function (q) {
+              return [f1(left + (q[0] - box[0]) * u), f1(14 + (box[3] - q[1]) * u)];
+            },
+          };
+          p.line = function (a, b, color, more) {
+            var A = p.at(a);
+            var B = p.at(b);
+            return (
+              '<path d="M' +
+              A.join(' ') +
+              'L' +
+              B.join(' ') +
+              '" stroke="' +
+              color +
+              '" stroke-width="2" fill="none"' +
+              (more || '') +
+              '/>'
+            );
+          };
+          p.dot = function (a, color) {
+            var A = p.at(a);
+            return (
+              '<circle cx="' +
+              A[0] +
+              '" cy="' +
+              A[1] +
+              '" r="4.5" fill="' +
+              (color || C.ink) +
+              '"/>'
+            );
+          };
+          p.north = function (a, left) {
+            var A = p.at(a);
+            return (
+              '<path d="M' +
+              A.join(' ') +
+              'v-46m-5 8l5 -8l5 8" stroke="' +
+              PALE +
+              '" stroke-width="1.6" fill="none"/>' +
+              word(A[0] + (left ? -11 : 11), A[1] - 38, 'N', C.mute, 12)
+            );
+          };
+          // The turn from one bearing clockwise to another, with its words outside.
+          p.arc = function (a, from, to, words, color, r) {
+            var A = p.at(a);
+            var R = r || 24;
+            var on = function (b, far) {
+              var t = (b * Math.PI) / 180;
+              return [f1(A[0] + Math.sin(t) * far), f1(A[1] - Math.cos(t) * far)];
+            };
+            if (to === from) return '';
+            var mid = on((from + to) / 2, R + 17);
+            return (
+              '<path d="M' +
+              on(from, R).join(' ') +
+              'A' +
+              R +
+              ' ' +
+              R +
+              ' 0 ' +
+              (to - from > 180 ? 1 : 0) +
+              ' 1 ' +
+              on(to, R).join(' ') +
+              '" stroke="' +
+              (color || C.gold) +
+              '" stroke-width="2.4" fill="none"/>' +
+              word(mid[0], mid[1] + 5, words, C.deep, 14)
+            );
+          };
+          p.name = function (a, words, side) {
+            var A = p.at(a);
+            var D = {
+              left: [-10, 6, 'end'],
+              right: [10, 6, 'start'],
+              below: [0, 20, 'middle'],
+              above: [0, -10, 'middle'],
+              // Outside of the arc of a turn.
+              far: [32, -14, 'start'],
+            }[side || 'below'];
+            return word(A[0] + D[0], A[1] + D[1], words, C.ink, 15, D[2]);
+          };
+          return p;
+        }
+        /**
+         * A map: { box: [west, south, east, north], places: { A: [x, y, side of the name] }, north: [names], lines:
+         * [[from, to, words, 'dash']], rays: [[from, bearing, cm]], arcs: [[place, from, to, words, radius]] }.
+         */
+        function map(o) {
+          var p = paper(o.box, o.high);
+          var m = '';
+          (o.north || []).forEach(function (n) {
+            var turns = (o.arcs || []).some(function (a) {
+              return a[0] === n && a[1] === 0;
+            });
+            m += p.north(o.places[n], turns);
+          });
+          (o.lines || []).forEach(function (l) {
+            var a = o.places[l[0]];
+            var b = o.places[l[1]];
+            m += p.line(a, b, C.blue, l[3] ? ' stroke-dasharray="6 5"' : '');
+            if (l[2]) {
+              var A = p.at(a);
+              var B = p.at(b);
+              var far = Math.hypot(B[0] - A[0], B[1] - A[1]);
+              m += word(
+                f1((A[0] + B[0]) / 2 + ((B[1] - A[1]) / far) * 18),
+                f1((A[1] + B[1]) / 2 - ((B[0] - A[0]) / far) * 18 + 5),
+                l[2],
+                C.blue,
+                14,
+              );
+            }
+          });
+          (o.rays || []).forEach(function (r) {
+            m += p.line(o.places[r[0]], go(o.places[r[0]], r[1], r[2]), C.blue);
+          });
+          (o.arcs || []).forEach(function (a) {
+            m += p.arc(o.places[a[0]], a[1], a[2], a[3], C.gold, a[4]);
+          });
+          Object.keys(o.places).forEach(function (n) {
+            m += p.dot(o.places[n]) + p.name(o.places[n], n, o.places[n][2]);
+          });
+          return { m: m, h: p.h };
+        }
+
+        /**
+         * Turn and draw: tasks [{ q, box, from: [x, y], name, scale: how much 1 cm is, unit, bearing, cm, ok }]. The line
+         * starts at north with 1 cm.
+         */
+        function drawStep(base, d) {
+          return Object.assign(
+            {
+              start: start(d, function () {
+                return { b: 0, cm: 1 };
+              }),
+              draw: function (ui, s) {
+                var t = d[s.at];
+                var v = s.v[s.at];
+                var ok = function (k) {
+                  return s.v[k].b === d[k].bearing && s.v[k].cm === d[k].cm;
+                };
+                head(ui, s, d, ok, 'Journey');
+                ui.eq(
+                  num(v.cm) +
+                    ' cm = ' +
+                    num(tidy(v.cm * t.scale)) +
+                    ' ' +
+                    t.unit +
+                    '\non ' +
+                    three(v.b),
+                );
+                var p = paper(t.box, 180);
+                var end = go(t.from, v.b, v.cm);
+                var m =
+                  p.north(t.from, true) +
+                  p.arc(t.from, 0, v.b, three(v.b)) +
+                  p.line(t.from, end, ok(s.at) ? C.green : C.blue);
+                for (var i = 1; i <= v.cm; i += 1)
+                  m += p.dot(go(t.from, v.b, i), i === v.cm ? C.blue : PALE);
+                m += p.dot(t.from) + p.name(t.from, t.name, v.b > 180 ? 'far' : 'left');
+                ui.scene(
+                  p.h,
+                  m,
+                  'A line of ' + v.cm + ' centimetres on a bearing of ' + v.b + ' degrees',
+                );
+                if (ok(s.at)) return Lab.finish(ui, s, d.length, ok, t.ok, 'journey');
+                turner(ui, v, 'b', 'Turn');
+                ui.mover(
+                  [
+                    ['−1', '1 cm shorter', more(v, -1), v.cm <= 1],
+                    ['+1', '1 cm longer', more(v, 1), v.cm >= t.most],
+                  ],
+                  num(v.cm) + ' cm',
+                );
+                return undefined;
+              },
+            },
+            base,
+          );
+        }
+        function more(v, n) {
+          return function () {
+            v.cm += n;
+          };
+        }
+        /** Buttons that turn a line: 30 and 5 or 10 degrees each way. */
+        function turner(ui, v, key, words, small) {
+          var by = function (n) {
+            return function () {
+              v[key] = turn(v[key] + n);
+            };
+          };
+          var k = small || 5;
+          ui.mover(
+            [
+              ['−30', words + ' back 30 degrees', by(-30)],
+              ['−' + k, words + ' back ' + k + ' degrees', by(-k)],
+              ['+' + k, words + ' ' + k + ' degrees more', by(k)],
+              ['+30', words + ' 30 degrees more', by(30)],
+            ],
+            words,
+          );
+        }
+
+        /** Two places that see one ship: tasks [{ q, box, a: [x, y, side], b, names, want: [bearing, bearing], ok }]. */
+        function crossStep(base, d) {
+          return Object.assign(
+            {
+              start: start(d, function () {
+                return { a: 0, b: 0 };
+              }),
+              draw: function (ui, s) {
+                var t = d[s.at];
+                var v = s.v[s.at];
+                var ok = function (k) {
+                  return s.v[k].a === d[k].want[0] && s.v[k].b === d[k].want[1];
+                };
+                head(ui, s, d, ok, 'Ship');
+                ui.eq(t.names[0] + ': ' + three(v.a) + ' and ' + t.names[1] + ': ' + three(v.b));
+                var p = paper(t.box);
+                var m =
+                  '<clipPath id="map"><rect x="0" y="0" width="360" height="' +
+                  p.h +
+                  '"/></clipPath><g clip-path="url(#map)">';
+                [
+                  [t.a, v.a, t.want[0]],
+                  [t.b, v.b, t.want[1]],
+                ].forEach(function (x) {
+                  m +=
+                    p.north(x[0], true) +
+                    p.line(x[0], go(x[0], x[1], 30), x[1] === x[2] ? C.green : C.blue) +
+                    p.arc(x[0], 0, x[1], '');
+                });
+                m +=
+                  '</g>' +
+                  p.dot(t.a) +
+                  p.dot(t.b) +
+                  p.name(t.a, t.names[0], t.a[2]) +
+                  p.name(t.b, t.names[1], t.b[2]);
+                if (ok(s.at))
+                  m += p.dot(t.ship, C.red) + p.name(t.ship, 'Ship', t.ship[2] || 'above');
+                ui.scene(p.h, m, 'Two places and the lines on which each one sees the ship');
+                if (ok(s.at)) return Lab.finish(ui, s, d.length, ok, t.ok, 'ship');
+                turner(ui, v, 'a', t.names[0], 10);
+                turner(ui, v, 'b', t.names[1], 10);
+                return undefined;
+              },
+            },
+            base,
+          );
+        }
+
+        /** The straight way back: tasks [{ q, box, from, legs: [[bearing, cm]], home: [bearing, cm], scale, unit, ok }]. */
+        function homeStep(base, d) {
+          return Object.assign(
+            {
+              start: start(d, function () {
+                return { b: 0, cm: 3 };
+              }),
+              draw: function (ui, s) {
+                var t = d[s.at];
+                var v = s.v[s.at];
+                var ok = function (k) {
+                  return s.v[k].b === d[k].home[0] && s.v[k].cm === d[k].home[1];
+                };
+                head(ui, s, d, ok, 'Journey');
+                ui.eq(
+                  three(v.b) +
+                    ', ' +
+                    num(v.cm) +
+                    ' cm = ' +
+                    num(tidy(v.cm * t.scale)) +
+                    ' ' +
+                    t.unit,
+                );
+                var p = paper(t.box);
+                var here = t.from;
+                var m = '';
+                t.legs.forEach(function (l) {
+                  var next = go(here, l[0], l[1]);
+                  m += p.line(here, next, C.ink);
+                  if (here !== t.from) m += p.dot(here);
+                  here = next;
+                });
+                m +=
+                  p.north(here, true) +
+                  p.arc(here, 0, v.b, three(v.b)) +
+                  p.line(here, go(here, v.b, v.cm), ok(s.at) ? C.green : C.blue);
+                m +=
+                  p.dot(t.from) +
+                  p.dot(here, C.blue) +
+                  p.name(t.from, 'Start', t.sides[0]) +
+                  p.name(here, 'End', t.sides[1]);
+                ui.scene(p.h, m, 'A journey and a line from its end');
+                if (ok(s.at)) return Lab.finish(ui, s, d.length, ok, t.ok, 'journey');
+                turner(ui, v, 'b', 'Turn', 10);
+                ui.mover(
+                  [
+                    ['−1', '1 cm shorter', more(v, -1), v.cm <= 1],
+                    ['+1', '1 cm longer', more(v, 1), v.cm >= 10],
+                  ],
+                  num(v.cm) + ' cm',
+                );
+                return undefined;
+              },
+            },
+            base,
+          );
+        }
+        return {
+          pictures: {
+            table: Lab.table,
+            map: function (ui, a) {
+              var p = map(a[0]);
+              ui.scene(p.h, p.m, 'A map with places and bearings');
+            },
+          },
+          go: go,
+          drawStep: drawStep,
+          crossStep: crossStep,
+          homeStep: homeStep,
         };
       })();
     </script>
@@ -1268,921 +2458,302 @@
     <script>
       (function () {
         'use strict';
-        var $ = Kit.$;
-        var NS_INK = ' stroke="#0f2542" stroke-width="1.5"';
-        /* Talia is drawn by the videos' own cast; the cat comes from the kit. */
-        function say(who, mood, text) {
-          (who === 'cat' ? Kit : Story).say(who, mood, text);
-        }
-        var feedback = Kit.feedback;
-        var button = Kit.button;
-        /* legs: [real distance, bearing]; per: what 1 cm represents; start: the camp on the map. */
         var DATA = Kit.data({
-          steps: {
-            one: { unit: 'm', per: 50, start: [90, 250], legs: [[450, 60]] },
-            north: {
-              unit: 'm',
-              per: 50,
-              start: [50, 200],
-              legs: [
-                [600, 70],
-                [400, 130],
-              ],
-              drawn: 1,
-              wrong: 200,
-            },
-            ratio: { unit: 'km', per: 2, ratio: 200000, start: [230, 130], legs: [[14, 240]] },
-          },
-          practice: [
-            { unit: 'km', per: 5, start: [250, 250], legs: [[40, 310]] },
+          title: 'Turn, then draw',
+          intro:
+            'A bearing is a turn from north, clockwise, with three figures. The scale tells you how long the line is.',
+          draw: [
             {
-              unit: 'm',
-              per: 50,
-              start: [90, 90],
-              legs: [
-                [300, 150],
-                [450, 45],
-              ],
-            },
-            {
+              q: 'A ship sails 50 km on a bearing of 110°. 1 cm is 10 km. Draw the line.',
+              box: [-6, -6, 6, 6],
+              from: [0, 0],
+              name: 'Port',
+              scale: 10,
               unit: 'km',
-              per: 5,
-              ratio: 500000,
-              start: [180, 90],
-              legs: [
-                [35, 200],
-                [30, 95],
-              ],
+              bearing: 110,
+              cm: 5,
+              most: 6,
+              ok: '50 ÷ 10 = 5 cm. A bit more than east (090°).',
             },
             {
+              q: 'Hana walks 12 km on a bearing of 070°. 1 cm is 2 km. Draw the line.',
+              box: [-7, -7, 7, 7],
+              from: [0, 0],
+              name: 'House',
+              scale: 2,
+              unit: 'km',
+              bearing: 70,
+              cm: 6,
+              most: 7,
+              ok: '12 ÷ 2 = 6 cm. Write 070°, with three figures.',
+            },
+            {
+              q: 'Omar cycles 200 m on a bearing of 245°. 1 cm is 50 m. Draw the line.',
+              box: [-6, -6, 6, 6],
+              from: [0, 0],
+              name: 'Gate',
+              scale: 50,
               unit: 'm',
-              per: 10,
-              start: [130, 230],
-              legs: [
-                [80, 340],
-                [60, 70],
-                [100, 165],
+              bearing: 245,
+              cm: 4,
+              most: 6,
+              ok: '200 ÷ 50 = 4 cm. More than 180° goes to the left of north.',
+            },
+          ],
+          work: [
+            {
+              q: 'On a map 1 cm is 5 km. Fill in the lengths.',
+              parts: ['7.5 cm on the map is ', 37.5, ' km\n32 km is ', 6.4, ' cm on the map'],
+              why: [
+                [[1.5, 160], 'From the map to real life: multiply. Back: divide.'],
+                [[37.5, 160], '32 km is only a short line: divide by 5.'],
+                [[12.5, 27], 'Multiply or divide by 5, do not add or subtract.'],
               ],
+              hint: '7.5 × 5 and 32 ÷ 5.',
+              ok: 'Real life is × 5, the map is ÷ 5.',
+            },
+            {
+              q: 'A map has the scale 1 : 200 000. How far are these in real life?',
+              parts: ['1 cm is ', 2, ' km\n4.5 cm is ', 9, ' km'],
+              why: [
+                [[200, 900], '200 000 cm = 2000 m = 2 km.'],
+                [[20, 90], '100 000 cm is 1 km.'],
+                [[2, 6.5], '4.5 × 2, not 4.5 + 2.'],
+              ],
+              hint: '100 000 cm is 1 km.',
+              ok: '200 000 cm = 2 km, so 4.5 × 2 = 9.',
+            },
+            {
+              q: 'What is the bearing of these directions?',
+              parts: ['East: ', 90, '°\nSouth-west: ', 225, '°\nNorth-west: ', 315, '°'],
+              why: [
+                [[90, 135, 45], 'Turn clockwise from north: south-west comes after south.'],
+                [[90, 215, 305], 'Between 180° and 270° is 225°.'],
+                [[270, 135, 45], 'Bearings go clockwise.'],
+              ],
+              hint: 'North 000°, east 090°, south 180°, west 270°.',
+              ok: 'East is written 090°.',
             },
           ],
-          free: { unit: 'm', per: 50, start: [180, 190] },
-        });
-        var CM = 14; /* one centimetre of the drawing, in the scene's units */
-
-        /* ---- Exact maths ---- */
-        function rad(b) {
-          return (b * Math.PI) / 180;
-        }
-        function end(p, b, cm) {
-          return [p[0] + Math.sin(rad(b)) * cm * CM, p[1] - Math.cos(rad(b)) * cm * CM];
-        }
-        function bearingTo(p, q) {
-          var b = (Math.atan2(q[0] - p[0], p[1] - q[1]) * 180) / Math.PI;
-          return (b + 360) % 360;
-        }
-        function three(b) {
-          return ('00' + (b % 360)).slice(-3) + '°';
-        }
-        function big(n) {
-          return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        }
-        function points(c) {
-          return c.legs.reduce(
-            function (list, leg) {
-              return list.concat([end(list[list.length - 1], leg[1], leg[0] / c.per)]);
+          practice: [
+            {
+              q: 'What is the bearing of B from A?',
+              pic: [
+                'map',
+                {
+                  box: [-1.5, -0.6, 5, 3],
+                  places: { A: [0, 0, 'left'], B: [4.28, 1.39, 'above'] },
+                  north: ['A'],
+                  lines: [['A', 'B']],
+                  arcs: [['A', 0, 72, '72°', 34]],
+                },
+              ],
+              options: ['72°', '072°', '018°'],
+              a: 1,
+              why: ['A bearing has three figures.', '', 'Measure from north, not from east.'],
+              hint: 'Three figures.',
+              ok: '072°.',
             },
-            [c.start],
-          );
-        }
-        /* Every line has a length and a bearing a finger can hit, and stays on the map. */
-        function sound(c) {
-          return (
-            (!c.ratio || c.ratio / 100000 === c.per) &&
-            c.legs.every(function (l) {
-              return (l[0] / c.per) % 0.5 === 0 && l[1] % 5 === 0 && l[1] > 0 && l[1] < 360;
-            }) &&
-            points(c).every(function (p) {
-              return p[0] > 24 && p[0] < 336 && p[1] > 24 && p[1] < 336;
-            })
-          );
-        }
-        var ALL = [DATA.steps.one, DATA.steps.north, DATA.steps.ratio].concat(DATA.practice);
-        if (!Kit.check('Bearings lab', ALL.map(sound))) return;
-
-        /* ---- State ---- */
-        var STEP_KEYS = ['one', 'north', 'ratio'];
-        var TOTAL = STEP_KEYS.length + DATA.practice.length;
-        var S = { tab: 'one', pi: 0, done: {}, kept: {}, cur: null };
-        var timer = 0;
-        /* The reward: the tank fills by the same step for every tank found. */
-        var drawReward = Story.reward($('reward'), function (done, total) {
-          var h = (40 * done) / total;
-          return (
-            '<path d="M34 78 v-10 M66 78 v-10" stroke="#0f2542" stroke-width="4"/><rect x="26" y="26" width="48" height="44" rx="6" fill="#fff"' +
-            NS_INK +
-            '/><rect x="28" y="' +
-            (68 - h) +
-            '" width="44" height="' +
-            h +
-            '" rx="3" fill="#3498db"/>'
-          );
-        });
-        function showReward() {
-          var n = Object.keys(S.done).length;
-          drawReward(n, TOTAL);
-          $('found').textContent =
-            n === TOTAL
-              ? 'All ' + TOTAL + ' tanks found. Now hide one yourself.'
-              : n + ' of ' + TOTAL + ' tanks found';
-        }
-        function key() {
-          return S.tab === 'practice' ? 'p' + S.pi : S.tab;
-        }
-        function markDone() {
-          var k = key();
-          if (S.tab === 'free' || S.done[k]) return;
-          S.done[k] = true;
-          Kit.progress(Object.keys(S.done).length, TOTAL);
-          showReward();
-        }
-        function task(c) {
-          return {
-            c: c,
-            pts: points(c),
-            leg: c.drawn || 0,
-            clip: c.drawn ? 0 : -1 /* which point the compass is clipped to; -1: in the box */,
-            b: c.wrong || 0,
-            cm: c.wrong ? c.legs[1][0] / c.per : 3,
-            read: !c.ratio,
-            said: false,
-            finished: false,
-            hiding: false,
-          };
-        }
-
-        /* ================= The map ================= */
-        var svg = $('map');
-        var g = {};
-        ['ground', 'lines', 'arc', 'places', 'walker'].forEach(function (k) {
-          g[k] = Kit.el('g', { 'aria-hidden': 'true' });
-        });
-        /* The pencil and the compass are built once and moved, so a finger never loses them. */
-        g.pencil = Kit.el(
-          'g',
-          { class: 'drag', role: 'button', tabindex: '0', 'data-piece': 'pencil' },
-          '<circle r="27" fill="transparent"/><circle class="ring" r="9" fill="#fff" stroke="#c23b3b" stroke-width="3"/><g transform="rotate(35)"><path d="M0 -4 l-5 -11 h10 Z" fill="#f3d9ae"' +
-            NS_INK +
-            '/><rect x="-5" y="-41" width="10" height="26" fill="#e3b23c"' +
-            NS_INK +
-            '/><rect x="-5" y="-47" width="10" height="6" fill="#d97b7b"' +
-            NS_INK +
-            '/></g>',
-        );
-        g.compass = Kit.el(
-          'g',
-          { class: 'drag', role: 'button', tabindex: '0', 'data-piece': 'compass' },
-          '<circle r="26" fill="transparent"/><path d="M0 0 V-44" stroke="#1c6fb7" stroke-width="2.5"/><path d="M0 -54 l-6 12 h12 Z" fill="#1c6fb7"/><text x="0" y="-58" text-anchor="middle" font-family="Jost" font-size="15" font-weight="600" fill="#1c6fb7">N</text><circle class="ring" r="12" fill="#fff" fill-opacity="0.75" stroke="#c9a35b" stroke-width="4"/><circle r="3" fill="#0f2542"/>',
-        );
-        g.tank = Kit.el(
-          'g',
-          { class: 'drag', role: 'button', tabindex: '0', 'data-piece': 'tank' },
-          '<circle r="26" fill="transparent"/>' + tankShape(),
-        );
-        ['ground', 'arc', 'lines', 'places', 'compass', 'walker', 'pencil', 'tank'].forEach(
-          function (k) {
-            svg.appendChild(g[k]);
-          },
-        );
-        function tankShape() {
-          return (
-            '<path d="M-9 14 V2 M9 14 V2" stroke="#0f2542" stroke-width="2.5"/><rect class="ring" x="-14" y="-16" width="28" height="19" rx="4" fill="#3498db"' +
-            NS_INK +
-            '/><path d="M0 -13 q-6 8 0 11 q6 -3 0 -11 Z" fill="#fff"/>'
-          );
-        }
-        function at(node, p) {
-          node.setAttribute('transform', 'translate(' + p[0] + ' ' + p[1] + ')');
-        }
-        (function ground() {
-          var out = '<rect width="360" height="360" fill="#f6ead3"/>';
-          for (var i = 1; i * CM < 360; i += 1)
-            out +=
-              '<path d="M' +
-              i * CM +
-              ' 0 V360 M0 ' +
-              i * CM +
-              ' H360" stroke="#e6d3ae" stroke-width="' +
-              (i % 5 ? 0.5 : 1.2) +
-              '"/>';
-          [
-            [300, 60],
-            [40, 320],
-            [320, 300],
-            [150, 30],
-          ].forEach(function (d) {
-            out +=
-              '<path d="M' +
-              (d[0] - 28) +
-              ' ' +
-              d[1] +
-              ' q28 -26 56 0" fill="none" stroke="#d9b57a" stroke-width="3" stroke-linecap="round"/>';
-          });
-          g.ground.innerHTML = out;
-        })();
-        function line(p, q, col, dash) {
-          return (
-            '<path d="M' +
-            p[0] +
-            ' ' +
-            p[1] +
-            ' L' +
-            q[0] +
-            ' ' +
-            q[1] +
-            '" stroke="' +
-            col +
-            '" stroke-width="3.5" stroke-linecap="round"' +
-            (dash ? ' stroke-dasharray="6 6"' : '') +
-            '/>'
-          );
-        }
-        function smallNorth(p) {
-          return (
-            '<path d="M' +
-            p[0] +
-            ' ' +
-            p[1] +
-            ' v-36" stroke="#7fa9cf" stroke-width="2"/><path d="M' +
-            p[0] +
-            ' ' +
-            (p[1] - 44) +
-            ' l-4 9 h8 Z" fill="#7fa9cf"/>'
-          );
-        }
-        /* The turn from north, clockwise, the long way round when the bearing is over 180. */
-        function arc(p, b, r) {
-          if (b === 0) return '';
-          var q = [p[0] + Math.sin(rad(b)) * r, p[1] - Math.cos(rad(b)) * r];
-          return (
-            '<path d="M' +
-            p[0] +
-            ' ' +
-            p[1] +
-            ' L' +
-            p[0] +
-            ' ' +
-            (p[1] - r) +
-            ' A' +
-            r +
-            ' ' +
-            r +
-            ' 0 ' +
-            (b > 180 ? 1 : 0) +
-            ' 1 ' +
-            q[0] +
-            ' ' +
-            q[1] +
-            ' Z" fill="#c23b3b" fill-opacity="0.14"/><path d="M' +
-            p[0] +
-            ' ' +
-            (p[1] - r) +
-            ' A' +
-            r +
-            ' ' +
-            r +
-            ' 0 ' +
-            (b > 180 ? 1 : 0) +
-            ' 1 ' +
-            q[0] +
-            ' ' +
-            q[1] +
-            '" fill="none" stroke="#c23b3b" stroke-width="2.5"/>'
-          );
-        }
-        function walkerShape(p) {
-          return (
-            '<g transform="translate(' +
-            p[0] +
-            ' ' +
-            p[1] +
-            ')"><path d="M-4 0 V-9 M4 0 V-9" stroke="#3a5f8f" stroke-width="3.5" stroke-linecap="round"/><rect x="-7" y="-23" width="14" height="15" rx="4" fill="#9bcb3b"' +
-            NS_INK +
-            '/><g fill="#2e1c14"><circle cx="-7" cy="-31" r="5"/><circle cx="7" cy="-31" r="5"/><circle cx="-7" cy="-25" r="4"/><circle cx="7" cy="-25" r="4"/></g><circle cy="-30" r="7.5" fill="#a86c44"' +
-            NS_INK +
-            '/><path d="M-7.5 -31 a7.5 7.5 0 0 1 15 0 q-7 -4 -15 0 Z" fill="#2e1c14"/><path d="M-7 -33 q7 -5 14 0" fill="none" stroke="#9bcb3b" stroke-width="2.5"/></g>' +
-            '<g transform="translate(' +
-            (p[0] - 17) +
-            ' ' +
-            p[1] +
-            ') scale(0.34)">' +
-            Kit.catBody(0, 0) +
-            '</g>'
-          );
-        }
-
-        /* A length is written on the side of its line away from the other lines. */
-        function labelSide(s, i) {
-          var other = i ? s.c.legs[i - 1][1] + 180 : s.c.legs[i + 1] ? s.c.legs[i + 1][1] : 0;
-          var turn = (((other - s.c.legs[i][1]) % 360) + 360) % 360;
-          return turn > 0 && turn < 180 ? -1 : 1;
-        }
-        /* Talia and the cat wait where no line, arrow or tent is: the widest gap round the point. */
-        function waitAt(s) {
-          var o = origin();
-          var taken = [0, s.c.legs[s.leg][1], s.leg ? (s.c.legs[s.leg - 1][1] + 180) % 360 : 180];
-          var best = 270;
-          var ways = [];
-          for (var w = 345; w > 0; w -= 15) ways.push(w);
-          var room = -1;
-          ways.forEach(function (a) {
-            var gap = Math.min.apply(
-              null,
-              taken.map(function (t) {
-                var d = Math.abs(a - t);
-                return Math.min(d, 360 - d);
-              }),
-            );
-            if (gap > room + 1) {
-              room = gap;
-              best = a;
-            }
-          });
-          return [o[0] + Math.sin(rad(best)) * 52 + 6, o[1] - Math.cos(rad(best)) * 52 + 12];
-        }
-
-        function origin() {
-          return S.cur.pts[S.cur.leg];
-        }
-        function clipped() {
-          return S.cur.clip === S.cur.leg;
-        }
-        function tip() {
-          return end(origin(), S.cur.b, S.cur.cm);
-        }
-        function draw() {
-          var s = S.cur;
-          var c = s.c;
-          var o = origin();
-          var last = s.pts[s.pts.length - 1];
-          var lines = '';
-          var places = '';
-          for (var i = 0; i < s.leg; i += 1) {
-            lines += smallNorth(s.pts[i]) + line(s.pts[i], s.pts[i + 1], '#0f2542');
-            var p1 = s.pts[i];
-            var p2 = s.pts[i + 1];
-            var side = labelSide(s, i);
-            var mx = (p1[0] + p2[0]) / 2 + Math.cos(rad(c.legs[i][1])) * 24 * side;
-            var my = (p1[1] + p2[1]) / 2 + Math.sin(rad(c.legs[i][1])) * 16 * side;
-            places +=
-              '<text x="' +
-              mx +
-              '" y="' +
-              (my + 5) +
-              '" text-anchor="middle" font-family="Jost" font-size="14" font-weight="600" fill="#0f2542" stroke="#f6ead3" stroke-width="4" paint-order="stroke">' +
-              c.legs[i][0] / c.per +
-              ' cm</text>';
-          }
-          if (!s.finished && !s.hiding) lines += line(o, tip(), '#c23b3b', true);
-          for (var j = 0; j <= Math.min(s.leg, s.pts.length - 1); j += 1)
-            places +=
-              '<circle cx="' + s.pts[j][0] + '" cy="' + s.pts[j][1] + '" r="5" fill="#0f2542"/>';
-          places +=
-            '<g transform="translate(' +
-            s.pts[0][0] +
-            ' ' +
-            (s.pts[0][1] + 24) +
-            ')"><path d="M-14 0 L0 -15 L14 0 Z" fill="#e08a3c"' +
-            NS_INK +
-            '/><path d="M-4 0 L0 -8 L4 0 Z" fill="#7a4b2f"/></g>';
-          g.lines.innerHTML = lines;
-          g.places.innerHTML = places;
-          g.arc.innerHTML = !s.finished && (clipped() || s.hiding) ? arc(o, s.b, 30) : '';
-          at(g.compass, s.clip < 0 ? [326, 334] : s.pts[s.clip]);
-          at(g.pencil, tip());
-          g.pencil.style.display = s.finished || s.hiding ? 'none' : '';
-          g.tank.style.display = s.finished || s.hiding ? '' : 'none';
-          at(g.tank, s.hiding ? tip() : [last[0], last[1] - 8]);
-          g.walker.innerHTML = walkerShape(s.finished ? [last[0] - 27, last[1] + 8] : waitAt(s));
-          g.pencil.setAttribute(
-            'aria-label',
-            'Pencil line: bearing ' +
-              three(s.b) +
-              ', ' +
-              s.cm +
-              ' cm. Drag it, or use the buttons below.',
-          );
-          g.compass.setAttribute(
-            'aria-label',
-            'Compass, ' +
-              (s.clip < 0
-                ? 'in the box. Tap to clip it on at the camp.'
-                : clipped()
-                  ? 'clipped where this part starts.'
-                  : 'clipped at an earlier point. Tap to move it.'),
-          );
-          g.tank.setAttribute(
-            'aria-label',
-            'Water tank at bearing ' + three(s.b) + ', ' + s.cm + ' cm from the camp.',
-          );
-          Kit.show(
-            $('eq'),
-            s.finished
-              ? [{ cls: 'rel-ok', t: 'Water found' }]
-              : 'Bearing ' + three(s.b) + ', ' + s.cm + ' cm',
-          );
-          $('hint').hidden = s.finished || s.hiding;
-          drawNote();
-          drawAct();
-          drawWork();
-        }
-        function scaleText(c) {
-          return c.ratio ? 'Scale 1 : ' + big(c.ratio) : '1 cm represents ' + c.per + ' ' + c.unit;
-        }
-        function drawNote() {
-          var s = S.cur;
-          var c = s.c;
-          if (s.hiding) {
-            Kit.show($('note'), [
-              'Your note: walk ',
-              { cls: '', t: s.cm * c.per + ' ' + c.unit },
-              ' on a bearing of ',
-              three(s.b),
-              '. The tank is there. (',
-              scaleText(c),
-              ')',
-            ]);
-            return;
-          }
-          var out = [];
-          c.legs.forEach(function (l, i) {
-            out.push({
-              cls: i < s.leg ? 'done' : '',
-              t:
-                (i ? 'Then ' : 'Go ') +
-                l[0] +
-                ' ' +
-                c.unit +
-                ' on a bearing of ' +
-                three(l[1]) +
-                '.',
-            });
-            out.push(' ');
-          });
-          out.push(scaleText(c) + '.');
-          Kit.show($('note'), out);
-        }
-        function drawWork() {
-          var s = S.cur;
-          var c = s.c;
-          var rows = [];
-          if (c.ratio && s.read)
-            rows.push({
-              row: big(c.ratio) + ' cm = ' + big(c.ratio / 100) + ' m = ' + c.per + ' km',
-            });
-          for (var i = 0; i < s.leg; i += 1)
-            rows.push({
-              row:
-                c.legs[i][0] +
-                ' ÷ ' +
-                c.per +
-                ' = ' +
-                c.legs[i][0] / c.per +
-                ' cm, on ' +
-                three(c.legs[i][1]),
-            });
-          Kit.work(
-            s.hiding ? [] : rows,
-            s.finished ? 'Lengths shrink, bearings stay the same.' : '',
-          );
-        }
-        function stepper(label, less, more, value) {
-          var row = Kit.make('div', { cls: 'stepper' }, [Kit.make('span', {}, [label])]);
-          row.appendChild(button('−', '', less, label + ': less'));
-          row.appendChild(Kit.make('output', {}, [value]));
-          row.appendChild(button('+', '', more, label + ': more'));
-          return row;
-        }
-        function drawAct() {
-          var s = S.cur;
-          var act = $('act');
-          act.textContent = '';
-          if (s.finished) {
-            if (S.tab === 'practice' && S.pi < DATA.practice.length - 1)
-              act.appendChild(
-                button('Next challenge', 'primary wide', function () {
-                  S.pi += 1;
-                  load();
-                }),
-              );
-            var next = { one: 'north', north: 'ratio', ratio: 'practice' }[S.tab];
-            if (next)
-              act.appendChild(
-                button('Next step', 'primary wide', function () {
-                  open(next);
-                }),
-              );
-            if (S.tab === 'practice' && S.pi === DATA.practice.length - 1)
-              act.appendChild(
-                button('Now hide the tank yourself', 'primary wide', function () {
-                  open('free');
-                }),
-              );
-            if (S.tab === 'free') act.appendChild(button('Hide it again', 'primary wide', again));
-            return;
-          }
-          if (!s.read) {
-            act.appendChild(
-              Kit.make('p', {}, ['1 : ' + big(s.c.ratio) + '. What does 1 cm represent?']),
-            );
-            var chips = Kit.make('div', {
-              cls: 'chips',
-              role: 'group',
-              'aria-label': 'What 1 cm represents',
-            });
-            [s.c.per / 10, s.c.per, s.c.per * 10].forEach(function (v) {
-              chips.appendChild(
-                button(v + ' km', '', function () {
-                  readScale(v);
-                }),
-              );
-            });
-            act.appendChild(chips);
-            return;
-          }
-          act.appendChild(
-            stepper(
-              'Bearing',
-              function () {
-                nudge(-5, 0);
-              },
-              function () {
-                nudge(5, 0);
-              },
-              three(s.b),
-            ),
-          );
-          act.appendChild(
-            stepper(
-              'Length',
-              function () {
-                nudge(0, -0.5);
-              },
-              function () {
-                nudge(0, 0.5);
-              },
-              s.cm + ' cm',
-            ),
-          );
-          act.appendChild(
-            s.hiding
-              ? button('Hide the tank', 'primary wide', hide)
-              : button('Send Talia walking', 'primary wide', walk),
-          );
-        }
-
-        /* ---- Moves ---- */
-        function setLine(b, cm) {
-          var s = S.cur;
-          var nb = (((Math.round(b / 5) * 5) % 360) + 360) % 360;
-          var ncm = Math.max(1, Math.min(18, Math.round(cm * 2) / 2));
-          var q = end(origin(), nb, ncm);
-          if (q[0] < 10 || q[0] > 350 || q[1] < 10 || q[1] > 350) return;
-          s.b = nb;
-          s.cm = ncm;
-          feedback('', '');
-          draw();
-        }
-        /* Said only once the finger is up: a bubble of another height would move the map under it. */
-        function settle() {
-          var s = S.cur;
-          if (s.said) say('talia', 'calm', 'New line. Shall we walk it?');
-          s.said = false;
-        }
-        function nudge(db, dcm) {
-          if (timer) return;
-          setLine(S.cur.b + db, S.cur.cm + dcm);
-          settle();
-        }
-        function readScale(v) {
-          var c = S.cur.c;
-          if (v === c.per) {
-            S.cur.read = true;
-            feedback(
-              'Yes: ' +
-                big(c.ratio) +
-                ' cm is ' +
-                big(c.ratio / 100) +
-                ' m, and that is ' +
-                c.per +
-                ' km.',
-              'good',
-            );
-            say('talia', 'happy', 'Now clip the compass on and pull the line.');
-          } else {
-            feedback(
-              'Change ' +
-                big(c.ratio) +
-                ' cm into metres first: divide by 100. Then change metres into km: divide by 1000.',
-              'bad',
-            );
-            say(
-              'cat',
-              'look',
-              v < c.per
-                ? 'Meow. That map would be enormous.'
-                : 'Meow. That is a very long walk for one centimetre.',
-            );
-          }
-          var f = $('feedback').textContent;
-          var k = $('feedback').className;
-          draw();
-          feedback(f, k.replace('feedback', '').trim());
-        }
-        function clip(i) {
-          var s = S.cur;
-          s.clip = i;
-          feedback('', '');
-          if (clipped())
-            say(
-              'talia',
-              'happy',
-              'North points straight up from here. Now pull the pencil and turn clockwise.',
-            );
-          else say('talia', 'think', 'Hmm. This part of the walk does not start there.');
-          draw();
-        }
-        function fail(text, who, mood, words) {
-          S.cur.said = true;
-          feedback(text, 'bad');
-          say(who, mood, words);
-        }
-        function walk() {
-          var s = S.cur;
-          if (timer || s.finished) return;
-          var c = s.c;
-          var leg = c.legs[s.leg];
-          var cm = leg[0] / c.per;
-          if (!clipped()) {
-            fail(
-              s.leg
-                ? 'This part starts at the turn, but the compass is still at an earlier point. A bearing is measured from north where the part starts. Move the compass.'
-                : 'There is no north arrow yet, so you cannot measure a bearing. Drag the compass onto the camp.',
-              'talia',
-              'think',
-              'Which way is north from here?',
-            );
-            return;
-          }
-          if (s.cm !== cm) {
-            fail(
-              (s.b !== leg[1] ? 'Length first: your line is ' : 'Your line is ') +
-                s.cm +
-                ' cm. That stands for ' +
-                s.cm * c.per +
-                ' ' +
-                c.unit +
-                ', and the note says ' +
-                leg[0] +
-                ' ' +
-                c.unit +
-                '. How many ' +
-                c.per +
-                's are in ' +
-                leg[0] +
-                (s.b !== leg[1] ? '? Then we check the bearing.' : '?'),
-              'cat',
-              'look',
-              s.cm > cm ? 'Meow. We walked right past it.' : 'Meow. We stopped too soon.',
-            );
-            return;
-          }
-          if (s.b !== leg[1]) {
-            var why =
-              s.b === (360 - leg[1]) % 360
-                ? 'You turned ' + leg[1] + '° anticlockwise. Bearings turn clockwise from north.'
-                : s.leg && s.b === (c.legs[s.leg - 1][1] + leg[1]) % 360
-                  ? 'You turned ' +
-                    leg[1] +
-                    '° from the last line. Start from the north arrow instead.'
-                  : 'Your line is on ' +
-                    three(s.b) +
-                    '. The note says ' +
-                    three(leg[1]) +
-                    ': turn ' +
-                    (s.b < leg[1] ? 'further round' : 'back a little') +
-                    '.';
-            fail(why, 'talia', 'wow', 'Only sand here. We went the wrong way.');
-            return;
-          }
-          stride(origin(), s.pts[s.leg + 1], arrive);
-        }
-        function stride(p, q, then) {
-          if (Kit.reduced) {
-            then();
-            return;
-          }
-          var n = 0;
-          timer = setInterval(function () {
-            n += 1;
-            var t = Math.min(1, n / 30);
-            g.walker.innerHTML = walkerShape([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
-            if (t === 1) {
-              clearInterval(timer);
-              timer = 0;
-              then();
-            }
-          }, 30);
-        }
-        function arrive() {
-          var s = S.cur;
-          s.leg += 1;
-          if (s.leg < s.c.legs.length) {
-            s.b = 0;
-            s.cm = 3;
-            draw();
-            feedback('That part is right.', 'good');
-            say('talia', 'think', 'We turn here. Where does the compass go now?');
-            return;
-          }
-          s.finished = true;
-          markDone();
-          draw();
-          drawPick();
-          feedback(
-            'You found it. The drawing is small, but every bearing is true, so it points the right way.',
-            'good',
-          );
-          say('cat', 'happy', 'Slurp. Best map ever.');
-        }
-        /* ---- Hide it: the kid sets the tank, reads the note, then the tank disappears ---- */
-        function hide() {
-          var s = S.cur;
-          S.cur = S.kept.free = task({
-            unit: s.c.unit,
-            per: s.c.per,
-            start: s.c.start,
-            legs: [[s.cm * s.c.per, s.b]],
-          });
-          feedback('', '');
-          say(
-            'talia',
-            'happy',
-            'It is gone. Give the phone to a friend: can they find it from your note?',
-          );
-          draw();
-        }
-
-        Kit.pieces(svg, 'piece', {
-          tap: function (id) {
-            var s = S.cur;
-            if (s.finished || timer) return;
-            if (id === 'compass' && !s.hiding) clip(s.clip < s.leg ? s.clip + 1 : s.leg);
-            else if (id === 'pencil')
-              say('talia', 'calm', 'Drag the pencil: round to turn, in and out for the length.');
-          },
-          move: function (p, id) {
-            var s = S.cur;
-            if (s.finished || timer) return;
-            if (id === 'compass') {
-              if (!s.hiding) at(g.compass, [p.x, p.y]);
-              return;
-            }
-            var o = origin();
-            setLine(
-              bearingTo(o, [p.x, p.y]),
-              Math.sqrt(Math.pow(p.x - o[0], 2) + Math.pow(p.y - o[1], 2)) / CM,
-            );
-          },
-          drop: function (p, id) {
-            var s = S.cur;
-            if (id === 'pencil') settle();
-            if (id !== 'compass' || s.finished || s.hiding) return;
-            var best = -1;
-            var near = 44;
-            for (var i = 0; i <= s.leg; i += 1) {
-              var d = Math.sqrt(Math.pow(p.x - s.pts[i][0], 2) + Math.pow(p.y - s.pts[i][1], 2));
-              if (d < near) {
-                near = d;
-                best = i;
-              }
-            }
-            if (best >= 0) clip(best);
-            else draw();
-          },
-          cancel: function () {
-            draw();
-          },
-        });
-
-        /* ---- The steps ---- */
-        var GOALS = {
-          one: 'Goal: find the tank. Clip the compass onto the camp, then pull the red line until its bearing and its length match the note.',
-          north:
-            'Goal: put the second line right. Yassir turned 130° from his first line. Move the compass to the point where the second part starts.',
-          ratio:
-            'Goal: read the ratio scale, then draw the line. This bearing goes a long way round.',
-          practice: 'Goal: follow the whole note to the tank. A new part needs a new north.',
-          free: 'Goal: drag the tank anywhere. The lab writes the note. Then hide the tank and let a friend find it.',
-        };
-        var HELLO = {
-          one: [
-            'think',
-            '450 m will not fit on paper, so we shrink it. First, drag the compass onto the camp.',
+            {
+              q: 'What is the bearing of B from A?',
+              pic: [
+                'map',
+                {
+                  box: [-5, -0.6, 2, 3],
+                  places: { A: [0, 0, 'right'], B: [-4.08, 1.9, 'above'] },
+                  north: ['A'],
+                  lines: [['A', 'B']],
+                  arcs: [['A', -65, 0, '65°', 34]],
+                },
+              ],
+              parts: [295, '°'],
+              why: [
+                [[65], 'A bearing goes clockwise. 65° is measured the other way.'],
+                [[245], 'Take 65° away from 360°, not from 310°.'],
+                [[115], '180° − 65° is on the other side.'],
+                [[425], '360° − 65°, not + 65°.'],
+              ],
+              hint: 'A full turn is 360°.',
+              ok: '360° − 65° = 295°.',
+            },
+            {
+              q: 'B is 40° past south, seen from A. What is the bearing of B from A?',
+              pic: [
+                'map',
+                {
+                  box: [-4.5, -4, 2, 2.2],
+                  places: { A: [0, 0, 'right'], B: [-2.57, -3.06, 'left'] },
+                  north: ['A'],
+                  lines: [['A', 'B']],
+                  arcs: [['A', 180, 220, '40°', 40]],
+                },
+              ],
+              parts: [220, '°'],
+              why: [
+                [[140], '140° is before south. B is past south.'],
+                [[40], 'Start from north: south is 180° already.'],
+                [[320], 'Add 40° to 180°.'],
+              ],
+              hint: 'South is 180°.',
+              ok: '180° + 40° = 220°.',
+            },
+            {
+              q: 'On a map 1 cm is 4 km. Fill in the lengths.',
+              parts: ['26 km is ', 6.5, ' cm\n9.5 cm is ', 38, ' km'],
+              why: [
+                [[104, 2.375], 'Map to real life: multiply. Real life to map: divide.'],
+                [[6.5, 13.5], '9.5 × 4, not 9.5 + 4.'],
+              ],
+              hint: '26 ÷ 4 and 9.5 × 4.',
+              ok: '6.5 cm and 38 km.',
+            },
+            {
+              q: 'A map has the scale 1 : 250 000. How far is 8 cm in real life?',
+              parts: [20, ' km'],
+              why: [
+                [[2000], '250 000 cm is 2.5 km. Then × 8.'],
+                [[200], '100 000 cm is 1 km.'],
+                [[2.5], 'That is only 1 cm.'],
+                [[3.2], 'Multiply by 2.5, do not divide.'],
+              ],
+              hint: '1 cm is 2.5 km.',
+              ok: '8 × 2.5 = 20.',
+            },
+            {
+              q: 'Mona walks on a bearing of 080°. At B she turns 70° to the right. What is her new bearing?',
+              pic: [
+                'map',
+                {
+                  box: [-0.8, -3.2, 6.5, 2.4],
+                  places: {
+                    A: [0, 0, 'left'],
+                    B: [3.94, 0.69, 'above'],
+                    C: [5.44, -1.91, 'right'],
+                  },
+                  north: ['A'],
+                  lines: [
+                    ['A', 'B'],
+                    ['B', 'C'],
+                  ],
+                },
+              ],
+              parts: [150, '°'],
+              why: [
+                [[70], 'She does not start from north. She faces 080° already.'],
+                [[10], 'To the right is clockwise: add.'],
+                [[110], 'Add 70° to 80°.'],
+              ],
+              hint: 'Right is clockwise.',
+              ok: '80° + 70° = 150°.',
+            },
+            {
+              q: 'A plane flies on a bearing of 030°. It turns 100° to the left. What is its new bearing?',
+              parts: [290, '°'],
+              why: [
+                [[130], 'To the left is anticlockwise: subtract.'],
+                [[70], 'It goes past north. Count back from 360°.'],
+                [[230], '30° back to north, then 70° more: 360° − 70°.'],
+              ],
+              hint: '30° takes it back to north. 70° are left.',
+              ok: '360° − 70° = 290°.',
+            },
+            {
+              q: 'A walk is 3.5 cm, 4 cm and 2.5 cm on a map. The scale is 1 : 20 000. How long is the walk in metres?',
+              parts: [2000, ' m'],
+              why: [
+                [[200000], '10 × 20 000 is in centimetres.'],
+                [[20000], '100 cm is 1 m.'],
+                [[200], 'That is only 1 cm of the map.'],
+                [[2], 'That is in kilometres.'],
+              ],
+              hint: '1 cm is 200 m.',
+              ok: '10 cm × 200 m = 2000 m.',
+            },
+            {
+              q: 'Which words fit the drawing? 1 cm is 20 km.',
+              pic: [
+                'map',
+                {
+                  box: [-1.2, -3.8, 4, 1.8],
+                  places: { Port: [0, 0, 'left'], Ship: [2.57, -3.06, 'right'] },
+                  north: ['Port'],
+                  lines: [['Port', 'Ship', '4 cm']],
+                  arcs: [['Port', 0, 140, '140°', 26]],
+                },
+              ],
+              options: ['80 km on 140°', '80 km on 040°', '4 km on 140°', '5 km on 140°'],
+              a: 0,
+              why: [
+                '',
+                '040° goes up to the right.',
+                '4 cm is the length on the paper.',
+                'Multiply 4 by 20, do not divide.',
+              ],
+              hint: '4 × 20.',
+              ok: '4 cm × 20 = 80 km.',
+            },
+            {
+              q: 'Car B is 40 km east of car A. A drives on 060° and B drives on 300°. Can they meet?',
+              options: [
+                'Yes, both go north and towards each other',
+                'No, both go to the north',
+                'No, 060° and 300° are not the same',
+              ],
+              a: 0,
+              why: [
+                '',
+                'They also come nearer to each other: A goes right, B goes left.',
+                'They start at different places, so the bearings must differ.',
+              ],
+              hint: 'Make a small drawing with two north arrows.',
+              ok: 'A goes right, B goes left, both upwards: the lines cross.',
+            },
           ],
-          north: [
-            'wow',
-            "I followed Yassir's red line and found nothing but sand. What did he do wrong?",
+          end: 'You can draw a journey to scale.',
+          how: [
+            'For every question',
+            'Start at north, turn clockwise.',
+            'Write three figures: 070°.',
+            'Real life ÷ scale = length on the paper.',
           ],
-          ratio: ['think', 'This map has a ratio scale. What is one centimetre in real life?'],
-          practice: ['calm', 'New note, new map. You lead the way.'],
-          free: ['happy', 'Your turn to hide it. Make it tricky.'],
-        };
-        function drawPick() {
-          $('pick').textContent = '';
-          DATA.practice.forEach(function (c, i) {
-            var b = button(
-              (S.done['p' + i] ? '✓ ' : '') + (i + 1),
-              i === S.pi ? 'chosen' : '',
-              function () {
-                S.pi = i;
-                load();
+          words: [
+            ['Bearing', 'The turn from north, clockwise, with three figures'],
+            ['090°, 180°, 270°', 'East, south, west'],
+            ['Scale', 'How much 1 cm is in real life'],
+            ['1 : 100 000', '1 cm is 1 km'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Bearings.pictures,
+            steps: [
+              Bearings.drawStep(
+                {
+                  id: 'draw',
+                  tab: 'Draw',
+                  how: [
+                    'What to look for',
+                    'The arrow with N is north.',
+                    'The gold arc is the turn.',
+                    'One dot for each centimetre.',
+                  ],
+                },
+                DATA.draw,
+              ),
+              {
+                id: 'work',
+                tab: 'Scale',
+                how: [
+                  'Three facts',
+                  'Map to real life: multiply.',
+                  'Real life to map: divide.',
+                  '100 000 cm is 1 km.',
+                ],
+                rounds: DATA.work,
               },
-              'Challenge ' + (i + 1) + (S.done['p' + i] ? ', done' : ''),
-            );
-            $('pick').appendChild(b);
-          });
-          $('count').textContent =
-            DATA.practice.filter(function (_, i) {
-              return S.done['p' + i];
-            }).length +
-            ' of ' +
-            DATA.practice.length;
-        }
-        /* Every step keeps its own state while the lab is open; "again" starts it afresh. */
-        function again() {
-          delete S.kept[key()];
-          load();
-        }
-        function load() {
-          clearInterval(timer);
-          timer = 0;
-          if (!S.kept[key()]) {
-            var f = DATA.free;
-            var free = S.tab === 'free';
-            var t = task(
-              free
-                ? { unit: f.unit, per: f.per, start: f.start, legs: [[f.per, 0]] }
-                : S.tab === 'practice'
-                  ? DATA.practice[S.pi]
-                  : DATA.steps[S.tab],
-            );
-            if (free) {
-              t.hiding = true;
-              t.clip = 0;
-              t.b = 65;
-              t.cm = 7;
-            }
-            S.kept[key()] = t;
-          }
-          S.cur = S.kept[key()];
-          $('goal').textContent = GOALS[S.tab];
-
-          feedback('', '');
-          if (S.cur.finished) say('talia', 'happy', 'We found this one.');
-          else say('talia', HELLO[S.tab][0], HELLO[S.tab][1]);
-          showReward();
-          drawPick();
-          draw();
-        }
-        $('hint').addEventListener('click', function () {
-          var s = S.cur;
-          if (s.finished || s.hiding) return;
-          var c = s.c;
-          var l = c.legs[s.leg];
-          say(
-            'talia',
-            'think',
-            !s.read
-              ? 'There are 100 cm in a metre and 1000 m in a kilometre.'
-              : !clipped()
-                ? 'Clip the compass onto the point where this part starts.'
-                : s.cm !== l[0] / c.per
-                  ? 'Length: work out ' + l[0] + ' ÷ ' + c.per + '.'
-                  : 'Turn clockwise from north until it reads ' + three(l[1]) + '.',
-          );
-        });
-        $('again').addEventListener('click', again);
-        var open = Kit.tabs(function (tab) {
-          S.tab = tab;
-          load();
-        });
-        Story.askReset($('reset'), function () {
-          S.done = {};
-          S.kept = {};
-          S.pi = 0;
-          open('one');
-        });
-        open('one');
+            ],
+          }),
+        );
       })();
     </script>
   </body>

@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Describing transformations lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Describing transformations<small>Learner 9, Chapter 13</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with plane -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Say it fully',
+          intro:
+            'First name the transformation. Then give everything that another person needs to draw it.',
+          match: [
+            {
+              q: 'How do you get from A to B?',
+              box: [0, 0, 8, 6],
+              pts: [
+                [1, 1],
+                [3, 1],
+                [1, 4],
+              ],
+              want: ['flip', 'x', 4],
+              from: ['flip', 'x', 2],
+              kinds: [
+                ['Translation', 'B is turned over. A translation only moves.'],
+                ['Reflection', ''],
+                ['Rotation', 'B is the other way round, like in a mirror.'],
+              ],
+              ok: 'Reflection in *x* = 4: the line is in the middle.',
+            },
+            {
+              q: 'And here?',
+              box: [0, 0, 8, 6],
+              pts: [
+                [1, 3],
+                [3, 3],
+                [1, 5],
+              ],
+              want: ['move', 4, -2],
+              from: ['move', 1, 0],
+              kinds: [
+                ['Translation', ''],
+                ['Reflection', 'B is not turned over.'],
+                ['Rotation', 'B points the same way as A.'],
+              ],
+              ok: 'Translation {{4|−2}}: 4 right and 2 down.',
+            },
+            {
+              q: 'And here? Find the angle and the centre.',
+              box: [0, 0, 8, 6],
+              pts: [
+                [1, 3],
+                [3, 3],
+                [3, 4],
+              ],
+              want: ['turn', 90, 4, 2],
+              from: ['turn', 0, 3, 1],
+              kinds: [
+                ['Translation', 'B points another way.'],
+                ['Reflection', 'B is turned, not turned over.'],
+                ['Rotation', ''],
+              ],
+              ok: 'Angle, direction and centre: 90° clockwise, centre (4, 2).',
+            },
+          ],
+          work: [
+            {
+              q: 'What must you say to describe a rotation fully?',
+              cols: 1,
+              options: [
+                'The angle',
+                'The centre',
+                'The mirror line',
+                'Clockwise or anticlockwise',
+                'The scale factor',
+              ],
+              a: ['The angle', 'The centre', 'Clockwise or anticlockwise'],
+              why: {
+                'The mirror line': 'That is for a reflection.',
+                'The scale factor': 'That is for an enlargement.',
+              },
+              hint: 'How far, which way, about which point?',
+              ok: 'Only for 180° you can leave out the direction.',
+            },
+            {
+              q: 'A translation takes (2, 5) to (6, 2). Write its two numbers.',
+              neg: true,
+              parts: ['Across: ', 4, '\nUp: ', -3],
+              why: [
+                [[-4, 3], 'That is the way back.'],
+                [[4, 3], 'It goes down, so the number is negative.'],
+                [[-3, 4], 'Across comes first.'],
+              ],
+              hint: '6 − 2 and 2 − 5.',
+              ok: '{{4|−3}}.',
+            },
+            {
+              q: 'A reflection takes (1, 4) to (7, 4). Where is the mirror line?',
+              parts: ['*x* = ', 4],
+              why: [
+                [[6], 'That is the distance. The line is in the middle.'],
+                [[3], 'That is half of the distance. Start at 1.'],
+                [[8], 'Take half of 1 + 7.'],
+              ],
+              hint: 'The middle of 1 and 7.',
+              ok: '(1 + 7) ÷ 2 = 4.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Describe the translation from A to B.',
+              neg: true,
+              pic: [
+                'grid',
+                {
+                  box: [0, 0, 8, 6],
+                  shapes: [
+                    [
+                      'A',
+                      [
+                        [5, 4],
+                        [7, 4],
+                        [7, 5],
+                      ],
+                      'a',
+                    ],
+                    [
+                      'B',
+                      [
+                        [0, 1],
+                        [2, 1],
+                        [2, 2],
+                      ],
+                      'b',
+                    ],
+                  ],
+                },
+              ],
+              parts: ['Across: ', -5, '\nUp: ', -3],
+              why: [
+                [[5, 3], 'That is from B to A.'],
+                [[-3, -5], 'Across comes first.'],
+                [[-3, -3], 'Count from a corner to the same corner of B.'],
+              ],
+              hint: 'From (5, 4) to (0, 1).',
+              ok: '{{−5|−3}}: 5 left and 3 down.',
+            },
+            {
+              q: 'Find the mirror line.',
+              pic: [
+                'grid',
+                {
+                  box: [0, 0, 8, 7],
+                  shapes: [
+                    [
+                      'A',
+                      [
+                        [2, 1],
+                        [5, 1],
+                        [2, 2],
+                      ],
+                      'a',
+                    ],
+                    [
+                      'B',
+                      [
+                        [2, 5],
+                        [5, 5],
+                        [2, 4],
+                      ],
+                      'b',
+                    ],
+                  ],
+                },
+              ],
+              options: ['*x* = 3', '*y* = 3', '*y* = 4', '*x* = *y*'],
+              a: 1,
+              why: [
+                'That line goes up. This mirror is flat.',
+                '',
+                'That is an edge of B. Take the middle of 2 and 4.',
+                'The image is right above A.',
+              ],
+              hint: 'The middle between 2 and 4.',
+              ok: 'All points on it have the height 3.',
+            },
+            {
+              q: 'A reflection takes (2, 3) to (7, 3). Where is the mirror line?',
+              parts: ['*x* = ', 4.5],
+              why: [
+                [[4], 'From 2 to 4 is 2, but from 4 to 7 is 3.'],
+                [[5], 'From 2 to 5 is 3, but from 5 to 7 is 2.'],
+                [[2.5], 'That is half of the distance. Start at 2.'],
+              ],
+              hint: '(2 + 7) ÷ 2.',
+              ok: 'A mirror line can be between two grid lines.',
+            },
+            {
+              q: 'A rotation of 180° takes (1, 1) to (7, 5). Find the centre.',
+              parts: ['(', 4, ', ', 3, ')'],
+              why: [
+                [[6, 4], 'That is the distance. The centre is in the middle.'],
+                [[3, 2], 'That is half of the distance. Start at (1, 1).'],
+                [[3, 4], 'Across comes first.'],
+              ],
+              hint: 'The middle of the two points.',
+              ok: 'For 180° the centre is in the middle.',
+            },
+            {
+              q: 'Which single transformation takes A to B?',
+              pic: [
+                'grid',
+                {
+                  box: [0, 0, 8, 6],
+                  shapes: [
+                    [
+                      'A',
+                      [
+                        [1, 1],
+                        [3, 1],
+                        [1, 2],
+                      ],
+                      'a',
+                    ],
+                    [
+                      'B',
+                      [
+                        [7, 5],
+                        [5, 5],
+                        [7, 4],
+                      ],
+                      'b',
+                    ],
+                  ],
+                },
+              ],
+              options: [
+                'A reflection in *x* = 4',
+                'A rotation of 180°, centre (4, 3)',
+                'A translation {{4|3}}',
+              ],
+              a: 1,
+              why: [
+                'Then B would be at the same height.',
+                '',
+                'B is upside down. A translation only moves.',
+              ],
+              hint: 'B is upside down.',
+              ok: '(1, 1) goes to (7, 5), and the middle is (4, 3).',
+            },
+            {
+              q: 'Which single transformation takes A to B?',
+              pic: [
+                'grid',
+                {
+                  box: [0, 0, 8, 6],
+                  shapes: [
+                    [
+                      'A',
+                      [
+                        [2, 2],
+                        [2, 5],
+                        [1, 5],
+                      ],
+                      'a',
+                    ],
+                    [
+                      'B',
+                      [
+                        [2, 2],
+                        [5, 2],
+                        [5, 3],
+                      ],
+                      'b',
+                    ],
+                  ],
+                },
+              ],
+              options: [
+                '90° clockwise, centre (2, 2)',
+                '90° anticlockwise, centre (2, 2)',
+                'A reflection in *y* = 2',
+              ],
+              a: 0,
+              why: ['', 'Then B would be on the left.', 'Then B would point down.'],
+              hint: 'Which point stays where it is?',
+              ok: 'From up to right is clockwise.',
+            },
+            {
+              q: 'A to B is the translation {{−3|2}}. Describe B to A.',
+              neg: true,
+              parts: ['Across: ', 3, '\nUp: ', -2],
+              why: [
+                [[-3, 2], 'That is from A to B.'],
+                [[2, -3], 'Across comes first.'],
+                [[3, 2], 'Both numbers change their sign.'],
+              ],
+              hint: 'Go back: the opposite of both.',
+              ok: '{{3|−2}}.',
+            },
+            {
+              q: 'A to B is a rotation of 90° clockwise about (1, 2). Describe B to A.',
+              options: [
+                '90° clockwise, centre (1, 2)',
+                '90° anticlockwise, centre (1, 2)',
+                '90° anticlockwise, centre (2, 1)',
+              ],
+              a: 1,
+              why: ['That turns it even further.', '', 'The centre stays the same.'],
+              hint: 'Turn back about the same point.',
+              ok: 'The same as 270° clockwise.',
+            },
+            {
+              q: 'A student writes: "Reflection in 5." The mirror line goes up through 5. What is right?',
+              options: ['Reflection in *y* = 5', 'Reflection in *x* = 5', 'Reflection in (5, 5)'],
+              a: 1,
+              why: ['That line is flat, at height 5.', '', 'A mirror is a line, not a point.'],
+              hint: 'What do all points on this line have in common?',
+              ok: 'All its points have *x* = 5.',
+            },
+            {
+              q: 'A goes to B with {{2|3}}. B goes to C with {{4|−5}}. Which translation takes A to C?',
+              neg: true,
+              parts: ['Across: ', 6, '\nUp: ', -2],
+              why: [
+                [[-2, 8], 'Add the two moves, do not subtract.'],
+                [[6, 8], '3 up and then 5 down.'],
+                [[5, -1], 'Add across to across, and up to up.'],
+              ],
+              hint: '2 + 4 and 3 − 5.',
+              ok: '{{6|−2}}.',
+            },
+          ],
+          end: 'You can describe a transformation fully.',
+          how: [
+            'For every question',
+            'Turned over: reflection. Give the line.',
+            'Only moved: translation. Give the two numbers.',
+            'Turned: rotation. Give angle, direction and centre.',
+          ],
+          words: [
+            ['Translation', 'Two numbers: across and up'],
+            ['Reflection', 'The mirror line, like *x* = 4'],
+            ['Rotation', 'Angle, direction and centre'],
+            ['Single transformation', 'Only one step'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Plane.pictures,
+            steps: [
+              Plane.matchStep(
+                {
+                  id: 'match',
+                  tab: 'Name it',
+                  how: [
+                    'What to look for',
+                    'Is B turned over? Is it turned?',
+                    'The dashed shape is your answer.',
+                    'It must lie exactly on B.',
+                  ],
+                },
+                DATA.match,
+              ),
+              {
+                id: 'work',
+                tab: 'Details',
+                how: [
+                  'Three facts',
+                  'Translation: new point − old point.',
+                  'Mirror line: in the middle.',
+                  '180°: the centre is in the middle.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
