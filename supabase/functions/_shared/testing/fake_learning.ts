@@ -82,7 +82,11 @@ const QUESTIONS: Record<string, FakeQuestion> = {
 
 const KEYS: QuestionKey[] = [
   { question_id: LEARN.qMcq, answer_key: { correct: 'b' }, solution_md: '$2+2=4$' },
-  { question_id: LEARN.qNum, answer_key: { value: 0.4 }, solution_md: '$2 \\div 5 = 0.4$' },
+  {
+    question_id: LEARN.qNum,
+    answer_key: { value: 0.4 },
+    solution_md: 'Divide the top by the bottom: $2 \\div 5 = 0.4$',
+  },
   { question_id: LEARN.qExact, answer_key: { accepted: ['25pi'] }, solution_md: '$\\pi r^2$' },
 ];
 
