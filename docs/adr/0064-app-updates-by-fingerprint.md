@@ -62,6 +62,11 @@ mismatch: every build of that version would take the update.
    APK (Google re-signs store apps): uninstall it first then. The run summary links the build
    page on expo.dev (behind the Expo sign-in), never the artifact address, which works without a
    sign-in and would be public in this repository's run summary.
+8. **The live Android app without a store** (W515). Platform `android-apk` with target `production`
+   builds the profile `production-apk`, which only extends `production` with `distribution:
+   internal` and `buildType: apk`, behind the same checks as the store build (CI, the production
+   server, the word production, the GitHub environment). So the owner tests the live app on an
+   Android phone before the Google Play listing exists.
 
 ## Consequences
 

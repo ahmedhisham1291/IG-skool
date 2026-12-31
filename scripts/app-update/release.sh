@@ -7,6 +7,8 @@
 #                                       its expo.dev build page (no store, docs/adr/0064)
 #   release.sh build production android an Android App Bundle of the store app on EAS Build, for
 #                                       Google Play; sent nowhere (docs/RELEASE.md, docs/adr/0101)
+#   release.sh build production android-apk  the same live app as an APK, installed from its
+#                                       expo.dev build page (docs/adr/0064)
 #   release.sh rollback test|production undo the latest update of that channel (or GROUP_ID)
 #   release.sh check test|production    only checks the token, the project and the EAS values
 # Environment: EXPO_TOKEN (the feature switch: empty means off), EAS_PROJECT_ID, CONFIRM (the
@@ -33,10 +35,11 @@ case "$action" in
 esac
 case "$action $platform_arg" in
   *" ios" | "build android") ;;
-  *) echo "Use: release.sh build test|production [ios|android]"; exit 1 ;;
+  "build android-apk") [ "$target" = production ] || platform_arg=android ;;
+  *) echo "Use: release.sh build test|production [ios|android|android-apk]"; exit 1 ;;
 esac
-# The Android test app: the test profile's app, channel and EAS environment, as an installable APK.
-apk_profile=test-apk
+# An installable APK of the same app, channel and EAS environment as the target's own profile.
+apk_profile="$profile-apk"
 
 here=$(cd "$(dirname "$0")" && pwd)
 summary="${GITHUB_STEP_SUMMARY:-/dev/null}"
@@ -135,12 +138,18 @@ check_eas_env() {
   fi
 }
 
-# 4a. An Android test build: an APK for internal distribution, sent nowhere. The first build makes
+# 4a. An Android APK (the test app, or the live app with android-apk) for internal distribution,
+#     sent nowhere. The first build makes
 #     the Android keystore and keeps it on EAS by itself (eas-cli 18.2.0 and later). The summary
 #     links the build page on expo.dev (it needs a sign-in to the Expo account), never the APK
 #     file itself: the run summary of this public repository can be read by anyone.
-if [ "$action" = build ] && [ "$platform_arg" = android ] && [ "$target" = test ]; then
+if [ "$action" = build ] && { [ "$platform_arg" = android-apk ] || [ "$platform_arg $target" = "android test" ]; }; then
   check_eas_env
+  app_name="IG-Skool Test" note=()
+  if [ "$target" = production ]; then
+    app_name=IG-Skool
+    note=("" "This is the live app: real accounts, the live server. Uninstall **IG-Skool Test** from the phone first; the two share one package.")
+  fi
   out=$(eas build --platform android --profile "$apk_profile" --non-interactive --no-wait --json)
   id=$(jq -r '.[0].id // empty' <<<"$out")
   owner=$(jq -r '.[0].app.ownerAccount.name // empty' <<<"$out")
@@ -149,14 +158,15 @@ if [ "$action" = build ] && [ "$platform_arg" = android ] && [ "$target" = test 
   if [[ "$id" =~ ^[A-Za-z0-9-]+$ && "$owner" =~ ^[A-Za-z0-9_.-]+$ && "$slug" =~ ^[A-Za-z0-9_.-]+$ ]]; then
     page="https://expo.dev/accounts/$owner/projects/$slug/builds/$id"
   fi
-  echo "::notice title=$title::The Android test build started. When it is finished, open $page on the Android phone and tap Install."
+  echo "::notice title=$title::The Android $target build started. When it is finished, open $page on the Android phone and tap Install."
   say "**$title ($target): the Android build started** (profile \`$apk_profile\`, channel \`$channel\`, build ${id:-unknown})." \
     "" \
     "It takes about 15 to 45 minutes on expo.dev. Then, on the Android phone:" \
     "" \
     "1. Open $page and sign in to expo.dev if it asks." \
     "2. When the page says the build is finished, tap **Install** (or scan the page's QR code with the phone's camera)." \
-    "3. Allow installing apps from your browser when Android asks, then install **IG-Skool Test**." \
+    "3. Allow installing apps from your browser when Android asks, then install **$app_name**." \
+    "${note[@]}" \
     "" \
     "Later JavaScript fixes reach this app by themselves (\"App update\"): open the app, close it fully, open it again."
   exit 0
