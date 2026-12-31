@@ -218,7 +218,7 @@ describe('KidView', () => {
     await render(<KidView {...kidProps()} />);
     expect(screen.getByText('Omar')).toBeTruthy();
     expect(screen.getByText('86')).toBeTruthy();
-    expect(screen.getByText('Learner 8 · Chapter 1: Number')).toBeTruthy();
+    expect(screen.getByText('Level 8 · Chapter 1: Number')).toBeTruthy();
     expect(screen.getByText('Fractions and decimals')).toBeTruthy();
   });
 

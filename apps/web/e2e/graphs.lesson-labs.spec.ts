@@ -1,4 +1,4 @@
-// The lesson labs of Learner 8, chapter 11 (Graphs), played by touch: the lines and graphs
+// The lesson labs of Level 8, chapter 11 (Graphs), played by touch: the lines and graphs
 // each lab is built round, then every question with its usual mistakes.
 import { expect, test } from '@playwright/test';
 

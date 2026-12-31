@@ -1,6 +1,6 @@
 # Tools for making a lesson
 
-The scripts that made the lessons of Learner 8 chapters 15 and 16. The rules and the order of work are in
+The scripts that made the lessons of Level 8 chapters 15 and 16. The rules and the order of work are in
 [`docs/LESSON_RULES.md`](../../docs/LESSON_RULES.md); this page is the commands only.
 
 Needs: the repository's own `pnpm install --frozen-lockfile` in your worktree, ffmpeg, Google Chrome
@@ -19,9 +19,8 @@ outside the repository for the take and the mp4 (neither is ever committed).
 | Length, joins, loudness, contact sheet | `python3 tooling/lessons/measure.py $V/video.mp4 $L/video-rich $V/sheet.jpg 10,60,120,180,240,300,360,420` |
 | Write `script.md` | `python3 tooling/lessons/script-md.py $V/take-text.txt $L/video-rich "<title>" L8-15.4b <generation id> <cast index> "<kids>" "<scene 1>\|<scene 2>\|..."` |
 | Draw every question picture on one sheet | `node tooling/lessons/figures.mjs $L/pack.json $V/figures.png` |
-| Lab: read the exercise, outside the repository | `bash tooling/labs/make/workbook.sh <PDF> 12.2 $V/book` |
 | Lab: what is done, what is next | `node tooling/labs/make/progress.mjs` |
-| Lab: make the pages of a chapter from one draft | `node tooling/labs/make/write-labs.mjs $V/draft.js <chapter folder> "Learner 8, Chapter 12" ratios` |
+| Lab: make the pages of a chapter from one draft | `node tooling/labs/make/write-labs.mjs $V/draft.js <chapter folder> "Level 8, Chapter 12" ratios` |
 | Lab: list the questions, and which answers need a check by hand | `node tooling/labs/make/list-questions.mjs <chapter folder>` |
 | Lab: pictures of every view | `node tooling/labs/make/look.mjs $L/lab.html $V/look` |
 | Build the lab and run its number test | `bash tooling/lessons/build-lab.sh $L` |

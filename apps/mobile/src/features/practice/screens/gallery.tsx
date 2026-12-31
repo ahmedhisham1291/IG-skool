@@ -98,7 +98,7 @@ export const practiceGallery: GalleryEntry[] = [
     title: 'Placement test, choosing a book',
     render: () => (
       <PlacementIntro
-        books={['Learner 7', 'Learner 8', 'Learner 9']}
+        books={['Level 7', 'Level 8', 'Level 9']}
         open={null}
         starting={false}
         error={null}

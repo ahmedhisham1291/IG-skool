@@ -14,7 +14,7 @@ insert into public.subjects (id, slug, title, position, published, school_year) 
   ('23700000-0000-4000-8000-000000000001', 'w237-hidden', 'Hidden Y9', 60, false, 9),
   ('23700000-0000-4000-8000-000000000002', 'w237-open', 'Open Y10', 61, true, 10);
 insert into public.sections (id, subject_id, title, position, published, book) values
-  ('23700000-0000-4000-8000-000000000011', '23700000-0000-4000-8000-000000000001', 'S hidden subj', 0, true, 'Learner 9'),
+  ('23700000-0000-4000-8000-000000000011', '23700000-0000-4000-8000-000000000001', 'S hidden subj', 0, true, 'Level 9'),
   ('23700000-0000-4000-8000-000000000012', '23700000-0000-4000-8000-000000000002', 'S hidden', 0, false, null),
   ('23700000-0000-4000-8000-000000000013', '23700000-0000-4000-8000-000000000002', 'S open', 1, true, null);
 

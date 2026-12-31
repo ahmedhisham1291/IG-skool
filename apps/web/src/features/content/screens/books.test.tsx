@@ -52,11 +52,11 @@ const actions = {
   signLessonImages: vi.fn(async () => ({ ok: true as const, data: [] })),
 };
 const wrap = (node: React.ReactNode) => render(<ToastProvider>{node}</ToastProvider>);
-const L8_FRACTIONS = 'Learner 8 › Fractions';
-const L9_FRACTIONS = 'Learner 9 › Fractions';
+const L8_FRACTIONS = 'Level 8 › Fractions';
+const L9_FRACTIONS = 'Level 9 › Fractions';
 const home = mockBooksTree.sections[0]!;
 const placed = home.lessons[0]!;
-/** The books tree with its first unit (Learner 8 › Fractions) changed. */
+/** The books tree with its first unit (Level 8 › Fractions) changed. */
 const withHome = (change: Partial<SectionWithLessons>): SubjectTree => ({
   ...mockBooksTree,
   sections: [{ ...home, ...change }, ...mockBooksTree.sections.slice(1)],
@@ -88,14 +88,12 @@ describe('the subject tree of a year with two books', () => {
     const fractions = screen.getAllByRole('region', { name: 'Fractions' });
     expect(fractions).toHaveLength(2);
     expect(
-      within(fractions[0]!).getByText(t.section.bookLine('Learner 8', '2 lessons')),
+      within(fractions[0]!).getByText(t.section.bookLine('Level 8', '2 lessons')),
     ).toBeTruthy();
-    expect(
-      within(fractions[1]!).getByText(t.section.bookLine('Learner 9', '1 lesson')),
-    ).toBeTruthy();
+    expect(within(fractions[1]!).getByText(t.section.bookLine('Level 9', '1 lesson'))).toBeTruthy();
     // Each unit's menu names its book, so the two are told apart by a screen reader too.
     expect(
-      screen.getByRole('button', { name: t.section.actions('Learner 8 › Fractions') }),
+      screen.getByRole('button', { name: t.section.actions('Level 8 › Fractions') }),
     ).toBeTruthy();
     expect(screen.getByRole('button', { name: t.section.actions(L9_FRACTIONS) })).toBeTruthy();
   });
@@ -236,7 +234,7 @@ describe('a lesson also shown in a unit of the other book', () => {
 
   it("names the home unit's book in the lesson's path", () => {
     wrap(<LessonEyebrow lesson={mockPlacedLesson} />);
-    expect(screen.getByRole('link', { name: 'Mathematics › Learner 8 › Fractions' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Mathematics › Level 8 › Fractions' })).toBeTruthy();
     cleanup();
     wrap(<LessonEyebrow lesson={mockLesson} />);
     expect(screen.getByRole('link', { name: 'Mathematics › Mensuration' })).toBeTruthy();

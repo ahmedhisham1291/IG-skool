@@ -64,17 +64,17 @@ describe('listSubjects', () => {
   it("brings each subject's books in the order the apps show them, with their counts", async () => {
     rows = [
       subject([
-        unit('l9-fractions', 'Fractions', 'Learner 9', 100, [lesson('a', 1)]),
-        unit('l8-graphs', 'Graphs', 'Learner 8', 2),
-        unit('l8-fractions', 'Fractions', 'Learner 8', 1, [lesson('b', 1), lesson('c', 2)]),
+        unit('l9-fractions', 'Fractions', 'Level 9', 100, [lesson('a', 1)]),
+        unit('l8-graphs', 'Graphs', 'Level 8', 2),
+        unit('l8-fractions', 'Fractions', 'Level 8', 1, [lesson('b', 1), lesson('c', 2)]),
       ]),
       subject([unit('number', 'Number', null, 1, [lesson('d', 1)])]),
     ];
     const [books, plain] = await listSubjects();
     expect(books).toMatchObject({ sectionCount: 3, lessonCount: 3 });
     expect(books?.books).toEqual([
-      { title: 'Learner 8', sectionCount: 2, lessonCount: 2 },
-      { title: 'Learner 9', sectionCount: 1, lessonCount: 1 },
+      { title: 'Level 8', sectionCount: 2, lessonCount: 2 },
+      { title: 'Level 9', sectionCount: 1, lessonCount: 1 },
     ]);
     expect(plain).toMatchObject({ sectionCount: 1, lessonCount: 1, books: [] });
   });
@@ -82,7 +82,7 @@ describe('listSubjects', () => {
   it('does not count a withdrawn lesson, which the tree still lists with its reason', async () => {
     const reason = 'Learner 8, 7.6, page 160';
     const gone = { ...lesson('c', 2), withdrawn_reason: reason, withdrawn_on: '2026-12-26' };
-    const one = subject([unit('f', 'Fractions', 'Learner 8', 1, [lesson('b', 1), gone])]);
+    const one = subject([unit('f', 'Fractions', 'Level 8', 1, [lesson('b', 1), gone])]);
     rows = [one];
     row = one;
     const [counted] = await listSubjects();
@@ -101,31 +101,31 @@ describe('getSubjectTree', () => {
   it("brings each unit's book and each lesson's other units, a book's units together", async () => {
     row = subject([
       // Stored out of book order: the tree still shows a book's units together.
-      unit('l9-fractions', 'Fractions', 'Learner 9', 100),
-      unit('l8-graphs', 'Graphs', 'Learner 8', 2),
-      { ...unit('l9-graphs', 'Graphs', 'Learner 9', 101), published: false },
+      unit('l9-fractions', 'Fractions', 'Level 9', 100),
+      unit('l8-graphs', 'Graphs', 'Level 8', 2),
+      { ...unit('l9-graphs', 'Graphs', 'Level 9', 101), published: false },
       {
-        ...unit('l8-fractions', 'Fractions', 'Learner 8', 1),
+        ...unit('l8-fractions', 'Fractions', 'Level 8', 1),
         lessons: [lesson('a', 1, ['l9-fractions', 'l9-graphs']), lesson('b', 2)],
       },
-      { ...unit('l8-late', 'Ratio', 'Learner 8', 150) },
+      { ...unit('l8-late', 'Ratio', 'Level 8', 150) },
     ]);
     const tree = await getSubjectTree('subject');
     expect(tree?.sections.map((s) => [s.book, s.title])).toEqual([
-      ['Learner 8', 'Fractions'],
-      ['Learner 8', 'Graphs'],
-      ['Learner 8', 'Ratio'],
-      ['Learner 9', 'Fractions'],
-      ['Learner 9', 'Graphs'],
+      ['Level 8', 'Fractions'],
+      ['Level 8', 'Graphs'],
+      ['Level 8', 'Ratio'],
+      ['Level 9', 'Fractions'],
+      ['Level 9', 'Graphs'],
     ]);
     expect(tree?.books.map((b) => [b.title, b.sectionCount])).toEqual([
-      ['Learner 8', 3],
-      ['Learner 9', 2],
+      ['Level 8', 3],
+      ['Level 9', 2],
     ]);
     const [placed, plain] = tree?.sections[0]?.lessons ?? [];
     expect(placed?.alsoIn).toEqual([
-      { id: 'l9-fractions', title: 'Fractions', book: 'Learner 9', published: true },
-      { id: 'l9-graphs', title: 'Graphs', book: 'Learner 9', published: false },
+      { id: 'l9-fractions', title: 'Fractions', book: 'Level 9', published: true },
+      { id: 'l9-graphs', title: 'Graphs', book: 'Level 9', published: false },
     ]);
     expect(plain?.alsoIn).toEqual([]);
   });
@@ -232,7 +232,7 @@ describe('getLesson', () => {
           sections: {
             id: 'l9-graphs',
             title: 'Graphs',
-            book: 'Learner 9',
+            book: 'Level 9',
             position: 101,
             published: false,
           },
@@ -241,20 +241,20 @@ describe('getLesson', () => {
           sections: {
             id: 'l9-fractions',
             title: 'Fractions',
-            book: 'Learner 9',
+            book: 'Level 9',
             position: 100,
             published: true,
           },
         },
       ],
-      'Learner 8',
+      'Level 8',
     );
     const detail = await getLesson('a');
     expect(detail?.kind).toBe('recap');
-    expect(detail?.section).toEqual({ id: 'home', title: 'Fractions', book: 'Learner 8' });
+    expect(detail?.section).toEqual({ id: 'home', title: 'Fractions', book: 'Level 8' });
     expect(detail?.alsoIn).toEqual([
-      { id: 'l9-fractions', title: 'Fractions', book: 'Learner 9', published: true },
-      { id: 'l9-graphs', title: 'Graphs', book: 'Learner 9', published: false },
+      { id: 'l9-fractions', title: 'Fractions', book: 'Level 9', published: true },
+      { id: 'l9-graphs', title: 'Graphs', book: 'Level 9', published: false },
     ]);
   });
 

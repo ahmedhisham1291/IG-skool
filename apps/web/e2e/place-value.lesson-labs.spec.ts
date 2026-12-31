@@ -1,4 +1,4 @@
-// The lesson labs of Learner 8, chapter 3 (Place value and rounding), played by touch: the digits
+// The lesson labs of Level 8, chapter 3 (Place value and rounding), played by touch: the digits
 // and bars each lab is built round, then every question with its usual mistakes.
 import { expect, test } from '@playwright/test';
 

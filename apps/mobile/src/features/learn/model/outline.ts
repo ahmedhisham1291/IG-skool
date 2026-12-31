@@ -112,7 +112,7 @@ export interface OutlineBook {
 export interface ContinueTarget {
   lessonId: string;
   lessonTitle: string;
-  /** Where the lesson is: "Learner 8 · Chapter 1: Integers". */
+  /** Where the lesson is: "Level 8 · Chapter 1: Integers". */
   sectionTitle: string;
   /** `resume` picks up a started lesson; `start` opens the next new one. */
   mode: 'resume' | 'start';
@@ -304,7 +304,7 @@ function toBooks(sections: OutlineSection[]): OutlineBook[] {
   );
 }
 
-/** "Learner 8 · Chapter 1: Integers": a chapter's place, for the Continue card. */
+/** "Level 8 · Chapter 1: Integers": a chapter's place, for the Continue card. */
 function placeOf(book: OutlineBook, section: OutlineSection): string {
   return strings.learn.chapterInBook(book.title, section.number, section.title);
 }

@@ -22,7 +22,7 @@ async function begun(): Promise<TestEnv> {
     marks: 1,
     is_correct: null,
   }));
-  await call(spec, env, KID1, { action: 'begin', book: 'Learner 8' });
+  await call(spec, env, KID1, { action: 'begin', book: 'Level 8' });
   return env;
 }
 const answer = (env: TestEnv, question_id: string, value: unknown, token = KID1) =>
@@ -45,7 +45,7 @@ Deno.test('placement-test: marks once, goes on where it stopped, and begins agai
   assert.equal((await answer(env, LEARN.qMcq, { choice: 'b' })).body.error?.code, 'not_found');
   const on = placementDrawn.parse((await call(spec, env, KID1, { action: 'draw' })).body.data);
   assert.deepEqual([on.answered, on.questions.map((q) => q.question_id)], [1, [LEARN.qNum]]);
-  const again = await call(spec, env, KID1, { action: 'begin', book: 'Learner 8' });
+  const again = await call(spec, env, KID1, { action: 'begin', book: 'Level 8' });
   assert.equal(placementDrawn.parse(again.body.data).answered, 0);
   assert.equal(env.learning.attempts.length, 0, 'no attempt');
 });

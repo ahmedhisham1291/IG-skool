@@ -221,8 +221,8 @@ questions, keys, solutions, video scripts, narration, captions, diagrams and lab
 
 - Write from the topic list only: the names of the topics and the standard facts and definitions
   of mathematics. Never write from a textbook, a past paper or another course: not its wording, its
-  worked examples, its exercises, the order of its explanation paragraph by paragraph, or its
-  figures, and not a close paraphrase of any of them.
+  worked examples, its exercises, its choice of questions or their order, the order of its
+  explanation paragraph by paragraph, or its figures, and not a close paraphrase of any of them.
 - Invent every number, name and context. Do not reuse a textbook's numbers for the same task, even
   with new wording (a worked example that cubes the same base, or solves the same equation, is a
   copy). Very common facts, such as $5^2 = 25$ or the primes below $20$, are fine.
@@ -234,7 +234,13 @@ questions, keys, solutions, video scripts, narration, captions, diagrams and lab
   source and the licence in the lesson README.
 
 W44 compared the Year 8 Unit 1 lessons with a published textbook and rewrote the few places that
-reused its numbers; follow this rule so that no later lesson needs the same review.
+reused its numbers.
+
+**Originality review.** Every new lesson and lab has one before it is merged (docs/adr/0185): a person or an agent who did not write
+it compares it with published books on the topic, outside this repository, and looks for the same task with the same numbers,
+the same set of questions in the same order, the same explanation, a close paraphrase and the same figure. What is too close is
+changed. The pull request says that the review was done and by whom. Labs made up to #581 (31 December 2026) were planned from
+workbooks (docs/adr/0156); do not write that they had this review unless they did.
 
 ## Several courses in one year
 
@@ -279,16 +285,16 @@ to that unit; a lesson listed with `"also": true` stays in its own unit and is s
 book's unit too: one lesson, one video, quiz, exam and lab, one set of progress and grades. Folders
 never move. The schema is `yearBooksSchema` in `packages/shared/src/lesson-pack/books.ts`; a
 lesson listed twice or a folder that does not exist stops the run before anything is sent.
-A year with one book lists no other book (`"books": []`) and only names it: Year 7, "Learner 7".
+A year with one book lists no other book (`"books": []`) and only names it: Year 7, "Level 7".
 
 ```json
 {
   "format": "ig-skool/year-books",
   "version": 1,
-  "main": { "title": "Learner 8" },
+  "main": { "title": "Level 8" },
   "books": [
     {
-      "title": "Learner 9",
+      "title": "Level 9",
       "position": 100,
       "units": [
         {

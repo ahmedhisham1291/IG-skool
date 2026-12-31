@@ -28,6 +28,12 @@ make it private."
 
 ## Consequences
 
+- A job that reads the workflow runs needs `actions: read`; a public repository did not ask for it. The first private
+  "Production environment" run stopped there with 403 on 31 December 2026, so its deploy job, "Publish lessons to
+  production" and "Deploy test server" have it now.
+- The lab tests ran six at a time on two cores and 18 of 872 ran past their 30 seconds. They now run three for every
+  two cores, the share they always had. No limit and no test changed.
+
 - In a private repository the scan is weaker: Semgrep's free edition reads one file at a time, while CodeQL
   follows data from file to file. With GitHub Team and Code Security CodeQL can come back.
 - Labs, lesson videos and tooling are not in the new scan: they write their own fixed HTML, which its rules

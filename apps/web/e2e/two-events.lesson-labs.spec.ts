@@ -1,4 +1,4 @@
-// The lesson labs of Learner 9, chapter 12 (Probability), played by touch: the pairs of events, trees and
+// The lesson labs of Level 9, chapter 12 (Probability), played by touch: the pairs of events, trees and
 // experiments each lab is built round, then every question with its usual mistakes.
 import { expect, test } from '@playwright/test';
 

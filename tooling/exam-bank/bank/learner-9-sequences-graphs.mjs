@@ -1,4 +1,4 @@
-// Exam questions for chapters 9 and 10 of Learner 9.
+// Exam questions for chapters 9 and 10 of Level 9.
 import { MONEY, R, co, fr, q, sg } from '../lib.mjs';
 
 // 9 Sequences and functions

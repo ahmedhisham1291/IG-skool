@@ -1,12 +1,15 @@
 # How to make a lesson lab
 
 The whole method, so that any agent makes the same lab with the same quality. The owner approved this style on
-30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Learner 8 chapters 1, 2, 3, 4, 11, 12, 13, 15 and 16 and of
-Learner 9 chapters 1 to 5, 7, 9 and 12 to 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
+30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Level 8 chapters 1, 2, 3, 4, 11, 12, 13, 15 and 16 and of
+Level 9 chapters 1 to 5, 7, 9 and 12 to 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
 wins, and you correct this page in the same pull request.
 
-What the owner asked for, in short: like the recap labs, elegant and clear, no stories. Real questions of the kind the
-workbook asks, all the corner cases and difficult cases, and a kid who knows at once what to do.
+What the owner asked for, in short: like the recap labs, elegant and clear, no stories. Real questions on the lesson's
+topic, all the corner cases and difficult cases, and a kid who knows at once what to do.
+
+**Since 31 December 2026 a new lab is planned from our own topic list, not from a workbook** ([ADR 0185](adr/0185-planned-from-our-topic-list.md)).
+The labs up to #581 of that day were planned from the owner's workbooks, the last ones also from the learner's books, with our own numbers and words, and stay as they are.
 
 ## 1. Before you start
 
@@ -14,42 +17,32 @@ workbook asks, all the corner cases and difficult cases, and a kid who knows at 
    - `15-2-0a-area-of-a-parallelogram`: the approved model of the look (its own code, older than the kit)
    - `12-2-0a-sharing-in-a-ratio`: the model of how to write one today
    - `16-4-0b-pie-charts-find-the-total`: a step built round a drawing
-2. **The two workbooks**, Learner 8 and Learner 9, are the owner's PDFs. The owner attaches them to the chat; they are not
-   in this public repository and nothing from them may be. No books: stop and ask.
-   There are also the two **learner's books** (31 December 2026). Read the same section there too: it asks things the
-   workbook does not (a mistake to explain, two ways to compare, a formula in letters, the "Check your progress" page).
-   A lab is finished when every kind of question of both books of its year is in it, with 10 practice questions.
-   Before you write, read the **title and summary in `pack.json`**, not the folder's name: some lessons were renamed
-   (the folder `1-3-0b-index-laws` teaches powers of negative numbers). A kind of question of the exercise that fits no
-   lesson exactly goes to the nearest one, which may then have 15 practice questions.
+2. **The topic list** is the only source: the lesson's `idea` in `content/year-8/lesson-map.json`, our own notes, video script and
+   quiz of the lesson, and the standard facts of mathematics. Keep published books and exam papers closed while you plan and write.
+   Read the **title and summary in `pack.json`** before you write, not the folder's name: some lessons were renamed.
 3. **What to do next**: `node tooling/labs/make/progress.mjs` shows the chapters, `progress.mjs 2` the lessons of one. The
    order is the owner's (`docs/WORK_ITEMS.md`, W438). One chapter is one branch and one pull request.
-4. The [workbook map](labs/WORKBOOK_MAP.md) gives the pages and the lesson folders of each exercise. Learner 9 is in the
-   folders `101-` to `115-`.
+4. Level 9 is in the folders `101-` to `115-`. The old [workbook map](labs/WORKBOOK_MAP.md) is a record only; do not plan from it.
 
-## 2. Read the exercise and write the sheet
+## 2. Write the sheet from the topic
 
-`bash tooling/labs/make/workbook.sh <PDF> 12.2 <folder outside the repository>` writes the text and the page pictures of
-one exercise. Read the text **and look at the pictures**: the text loses every drawing and mixes up fractions.
-
-Then write the sheet, in your own folder. One line for each question of the exercise, from Focus through Practice to
-Challenge:
+Write the sheet in your own folder, before the draft. Ask what a kid must be able to do after this lesson, and break that into
+skills. One line for each:
 
 | Column | What goes in |
 | --- | --- |
-| Number and kind | "7: share by hours worked, four people, from a table" |
-| The idea or the trap | "add the hours first; order of the names" |
-| Lesson | which of the exercise's lessons it belongs to; each question belongs to exactly one |
-| Our question | the same kind and difficulty, **our own numbers, names and words** |
+| Skill | "Share an amount in a ratio of three parts" |
+| The idea or the trap | "add the parts first; order of the names" |
+| Lesson | which lesson of the chapter teaches it; each skill belongs to exactly one |
+| Our question | **our own task, numbers, names, words and drawing** |
 
-Every line of the sheet ends up in a lab: as a step, a task or a practice question. Kinds that repeat are asked once.
-Then add the cases that the book leaves out but kids get wrong: a zero, a minus, mixed units, an answer that is not whole,
-a shape upside down, a length that is not needed, working backwards, a student's mistake to find.
+Every line of the sheet ends up in a lab: as a step, a task or a practice question. Choose the order yourself, by what a kid
+needs first. Then add the cases kids get wrong: a zero, a minus, mixed units, an answer that is not whole, a shape upside down,
+a length that is not needed, working backwards, a student's mistake to find.
 
-**"The same questions as the book" means the same kinds, in the same order, at the same difficulty.** It never means
-the book's numbers, names, sentences or drawings: the books belong to their publisher and this repository and the app are
-public. When a kind needs special numbers (a sum that divides exactly, two mixes that are close), find other numbers
-that do the same job.
+**Never follow a published book or paper**: not its text, numbers, names or drawings, and also not its choice of questions or
+their order. When the draft is finished, the originality review ([`LESSON_PACK.md`](LESSON_PACK.md#original-work)) compares it
+with published books. Change whatever is too close.
 
 ## 3. The shape of every lab
 
@@ -65,8 +58,8 @@ A question has one short line that says what to do. It has a **hint** (the next 
 it is right, in one line) and, for the 2 to 4 usual mistakes, **why** (what the kid did, and what to do). Write the usual mistakes
 by doing each question wrong on purpose: forgot the half, took it twice, added, stopped too early, wrong order, wrong unit.
 
-Language: a 12-year-old whose first language is not English. Short sentences, one idea in each, plain words, the book's key
-words. No exclamation marks, no praise words, no story. "A student writes" for a mistake to find. Names are the kids' first
+Language: a 12-year-old whose first language is not English. Short sentences, one idea in each, plain words, the lesson's
+key words. No exclamation marks, no praise words, no story. "A student writes" for a mistake to find. Names are the kids' first
 names of the app. No Arabic words in English letters. Each practice question stands alone, because a kid can jump to it: never "the
 same spinner" without saying which.
 
@@ -75,7 +68,7 @@ same spinner" without saying which.
 Write one draft file outside the repository, with a block for each lesson, then let the tool make the pages:
 
 ```sh
-node tooling/labs/make/write-labs.mjs ../draft.js content/year-8/12-ratio-and-proportion "Learner 8, Chapter 12" ratios
+node tooling/labs/make/write-labs.mjs ../draft.js content/year-8/12-ratio-and-proportion "Level 8, Chapter 12" ratios
 npx prettier --write content/year-8/12-*/*/lab.src.html
 node tooling/labs/kit.mjs
 ```
@@ -258,7 +251,7 @@ Say yes to each before the pull request. This is what makes two labs by two agen
 - [ ] Step 1 is something to move, and the kid finds the idea there
 - [ ] Every line of the sheet is in a lab; at least 3 special cases in each practice; one mistake to find
 - [ ] Every question has a hint, an ok line and reasons for its usual mistakes
-- [ ] No number, name, sentence or drawing from the book
+- [ ] Planned from the topic list; the originality review found no task, number, name, sentence, drawing or order of questions taken from a published book
 - [ ] Every answer proved or worked out again; one changed number made the test fail
 - [ ] Played by touch at both sizes; every view looked at
 - [ ] Boxes without names pass in any order; the end of each step agrees with its text; the list above read once more
@@ -280,7 +273,7 @@ Say yes to each before the pull request. This is what makes two labs by two agen
 
 ## 10. Never
 
-- Never commit or paste a page, a picture, a sentence or a list of numbers of the workbooks
+- Never plan or write from a published book or an exam paper, and never commit or paste anything from one
 - Never change a recap lab; never delete an old lab from history: a new one replaces the file
 - Never edit `lab.html` or a `*.generated.ts` file, and never print one
 - Never bring back a story, a character, a timer, points or confetti

@@ -1,4 +1,4 @@
-// The lesson labs of Learner 8, chapter 1 (Integers), played by touch: the step each lab is built
+// The lesson labs of Level 8, chapter 1 (Integers), played by touch: the step each lab is built
 // round, then every guided question and every practice question with its usual mistakes.
 import { expect, test } from '@playwright/test';
 

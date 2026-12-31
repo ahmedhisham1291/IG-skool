@@ -84,7 +84,7 @@ function section(id: string, title: string, pos: number): SectionProgressRow {
     section_title: title,
     section_position: pos,
     last_activity_at: null,
-    book: 'Learner 8',
+    book: 'Level 8',
   };
 }
 
@@ -274,7 +274,7 @@ export const sampleRecapCardLesson: LessonDetail = {
   ].join('\n'),
 };
 
-/** Number as a chapter of Learner 8 with a recap item after its lessons and two lesson labs. */
+/** Number as a chapter of Level 8 with a recap item after its lessons and two lesson labs. */
 export function sampleChapterOutline(open = true): Outline {
   const recapRow: LessonProgressRow = {
     ...sampleLessonRows[5]!,
@@ -289,7 +289,7 @@ export function sampleChapterOutline(open = true): Outline {
   };
   return buildOutline({
     subjects: sampleSubjectRows,
-    sections: sampleSectionRows.map((row) => ({ ...row, book: 'Learner 8' })),
+    sections: sampleSectionRows.map((row) => ({ ...row, book: 'Level 8' })),
     lessons: [...sampleLessonRows, recapRow],
     unitTests: [sampleUnitTestRow()],
     open,
@@ -326,7 +326,7 @@ export function sampleComingSoonChapter(labs = true): OutlineSection {
         section_id: id,
         section_title: 'Probability',
         section_position: 212,
-        book: 'Learner 9',
+        book: 'Level 9',
         lessons_total: 0,
         lessons_completed: 0,
         completed_pct: 0,
@@ -363,7 +363,7 @@ const samplePlacements: LessonPlacementRow[] = [
   { lesson_id: sampleId(111), section_id: SECOND_BOOK, position: 1 },
 ];
 
-/** The outline of a year that follows two books: "Learner 8" and "Learner 9" (W181). */
+/** The outline of a year that follows two books: "Level 8" and "Level 9" (W181). */
 export function sampleBooksOutline(): Outline {
   const placed = sampleLessonRows.filter((l) =>
     samplePlacements.some((p) => p.lesson_id === l.lesson_id),
@@ -374,11 +374,11 @@ export function sampleBooksOutline(): Outline {
     lessons_completed: 0,
     completed_pct: 0,
     avg_best_exam_pct: null,
-    book: 'Learner 9',
+    book: 'Level 9',
   };
   return buildOutline({
     subjects: sampleSubjectRows,
-    sections: [...sampleSectionRows.map((row) => ({ ...row, book: 'Learner 8' })), second],
+    sections: [...sampleSectionRows.map((row) => ({ ...row, book: 'Level 8' })), second],
     lessons: sampleLessonRows,
     placements: samplePlacements,
     unitTests: [sampleUnitTestRow()],
@@ -402,7 +402,7 @@ export function sampleSoonOutline(): Outline {
     const done = ready.filter((l) => l.status === 'completed').length;
     return {
       ...row,
-      book: 'Learner 8',
+      book: 'Level 8',
       lessons_total: ready.length,
       lessons_completed: done,
       completed_pct: ready.length === 0 ? 0 : (100 * done) / ready.length,
@@ -422,8 +422,8 @@ export function sampleSoonOutline(): Outline {
 
 /**
  * The test project's shape on 21 Dec (docs/adr/0118): two subjects both titled "Mathematics".
- * Year 7 holds Learner 7 and an old demo unit "Number" with no book at chapter 1's position;
- * Year 8 holds Learner 8 and Learner 9. The Learn page shows Learner 7, 8 and 9, each once.
+ * Year 7 holds Level 7 and an old demo unit "Number" with no book at chapter 1's position;
+ * Year 8 holds Level 8 and Level 9. The Learn page shows Level 7, 8 and 9, each once.
  */
 export function sampleThreeBooksOutline(): Outline {
   const YEAR7 = sampleId(2);
@@ -456,7 +456,7 @@ export function sampleThreeBooksOutline(): Outline {
     lessons_completed: 0,
     completed_pct: 0,
     avg_best_exam_pct: null,
-    book: 'Learner 9',
+    book: 'Level 9',
   };
   return buildOutline({
     subjects: [
@@ -469,10 +469,10 @@ export function sampleThreeBooksOutline(): Outline {
       sampleSubjectRows[0]!,
     ],
     sections: [
-      y7(1, 30, 'Integers', 'Learner 7'),
+      y7(1, 30, 'Integers', 'Level 7'),
       ...sampleSectionRows,
       y7(1, 32, 'Number', null),
-      y7(2, 31, 'Expressions, formulae and equations', 'Learner 7'),
+      y7(2, 31, 'Expressions, formulae and equations', 'Level 7'),
       learner9,
     ],
     lessons: [...sampleLessonRows, ...year7Lessons],
@@ -482,7 +482,7 @@ export function sampleThreeBooksOutline(): Outline {
 }
 
 /**
- * Learner 9 with an important chapter that has an important lesson, and three training exams: one
+ * Level 9 with an important chapter that has an important lesson, and three training exams: one
  * done, one tried and one new (docs/adr/0183).
  */
 export function sampleTrainingOutline(open = true): Outline {
@@ -514,8 +514,8 @@ export function sampleTrainingOutline(open = true): Outline {
   return buildOutline({
     subjects: sampleSubjectRows,
     sections: [
-      { ...chapter(41, 104, 'Equations and inequalities', 'Learner 9'), lessons_total: 2 },
-      chapter(42, 106, 'Statistical investigations', 'Learner 9'),
+      { ...chapter(41, 104, 'Equations and inequalities', 'Level 9'), lessons_total: 2 },
+      chapter(42, 106, 'Statistical investigations', 'Level 9'),
       ...[1, 2, 3].map(training),
     ],
     lessons: titles.map((lesson_title, i) => ({
@@ -537,7 +537,7 @@ export function sampleTrainingOutline(open = true): Outline {
 
 /** Six weeks before an exam. */
 export const sampleExamPlan: ExamPlan = {
-  book: 'Learner 8',
+  book: 'Level 8',
   daysLeft: 42,
   lessonsLeft: 60,
   perDay: 2,

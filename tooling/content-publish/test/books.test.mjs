@@ -48,9 +48,9 @@ test('every Year 8 lesson has one place, in one book (docs/adr/0112)', () => {
     'no lesson in two books',
   );
   for (const l of year8) {
-    const want = listed.has(l.folder) ? 'Learner 9' : 'Learner 8';
+    const want = listed.has(l.folder) ? 'Level 9' : 'Level 8';
     assert.equal(l.place.section.book, want, l.key);
-    if (/^1\d\d-/.test(l.key.split('/')[1])) assert.equal(l.place.section.book, 'Learner 9', l.key);
+    if (/^1\d\d-/.test(l.key.split('/')[1])) assert.equal(l.place.section.book, 'Level 9', l.key);
   }
   assert.ok(
     year8.every((l) => l.key.split('/').length === 3),
@@ -58,32 +58,32 @@ test('every Year 8 lesson has one place, in one book (docs/adr/0112)', () => {
   );
 });
 
-test('a Learner 9 lesson or recap goes to its unit at its listed place; a Learner 8 one stays', async () => {
+test('a Level 9 lesson or recap goes to its unit at its listed place; a Level 8 one stays', async () => {
   const folder = '2-12-inequalities-part-2';
   const moved = await readLesson(byFolder.get(folder), config);
   assert.deepEqual(moved.section, {
     title: 'Equations and inequalities',
     position: 104,
-    book: 'Learner 9',
+    book: 'Level 9',
     adopt: false,
   });
   assert.equal(moved.position, listed.get(folder).position);
   assert.equal(moved.also, undefined);
   const own = await readLesson(byFolder.get('1-3-square-cube-roots'), config);
-  assert.deepEqual(own.section, { title: 'Integers', position: 1, book: 'Learner 8', adopt: true });
+  assert.deepEqual(own.section, { title: 'Integers', position: 1, book: 'Level 8', adopt: true });
 });
 
-test('the unit test of a Learner 9 folder goes to that book unit, the others to the main book', async () => {
+test('the unit test of a Level 9 folder goes to that book unit, the others to the main book', async () => {
   const units = unitsOf(year8);
   const l9 = units.find((u) => u.key === 'year-8/104-equations-and-inequalities');
   assert.deepEqual(l9.section, {
     title: 'Equations and inequalities',
     position: 104,
-    book: 'Learner 9',
+    book: 'Level 9',
   });
   const test = await readUnitTest(l9, config, { publish: false });
   assert.deepEqual(test.section, { ...l9.section, adopt: false });
-  assert.ok(units.filter((u) => !u.section).every((u) => u.book === 'Learner 8'));
+  assert.ok(units.filter((u) => !u.section).every((u) => u.book === 'Level 8'));
 });
 
 test('a publishing run places the lessons from the list, and a second run changes nothing', async () => {
@@ -115,15 +115,15 @@ test('only the main book carries the take-over sign, and the sign is not in the 
   const request = await readLesson(lesson, config);
   assert.deepEqual(
     signs(request).map((s) => [s.book, s.adopt]),
-    [['Learner 8', true]],
+    [['Level 8', true]],
   );
   const other = await readLesson(byFolder.get('2-12-inequalities-part-2'), config);
   assert.deepEqual(
     signs(other).map((s) => [s.book, s.adopt]),
-    [['Learner 9', false]],
+    [['Level 9', false]],
   );
   // The sign flipped (as if the other book were the main one): the same pack hash.
-  const flipped = await readLesson({ ...lesson, mainBook: 'Learner 9' }, config);
+  const flipped = await readLesson({ ...lesson, mainBook: 'Level 9' }, config);
   assert.deepEqual(
     signs(flipped).map((s) => s.adopt),
     [false],

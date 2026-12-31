@@ -1,4 +1,4 @@
-// The lesson labs of Learner 9, chapter 14 (Volume, surface area and symmetry), played by touch: the solids and nets
+// The lesson labs of Level 9, chapter 14 (Volume, surface area and symmetry), played by touch: the solids and nets
 // each lab is built round, then every question with its usual mistakes.
 import { expect, test } from '@playwright/test';
 

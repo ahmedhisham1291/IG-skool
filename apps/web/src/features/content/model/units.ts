@@ -1,4 +1,4 @@
-// How the panel names a unit when a year has two books (docs/adr/0108): "Learner 9 › Fractions".
+// How the panel names a unit when a year has two books (docs/adr/0108): "Level 9 › Fractions".
 // A unit without a book keeps its plain title.
 
 import { pathText } from '@/lib/utils';
@@ -9,7 +9,7 @@ export function unitName(unit: Pick<UnitRef, 'title' | 'book'>): string {
   return pathText(unit.book ?? '', unit.title);
 }
 
-/** Units for a sentence: "Learner 9 › Fractions and Learner 9 › Graphs". */
+/** Units for a sentence: "Level 9 › Fractions and Level 9 › Graphs". */
 export function unitList(units: Pick<UnitRef, 'title' | 'book'>[]): string {
   return new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(units.map(unitName));
 }

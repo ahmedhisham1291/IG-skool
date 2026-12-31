@@ -90,14 +90,14 @@ describe('the screen', () => {
   };
 
   it('takes a day from the calendar and saves it', async () => {
-    const data = { plan: null, books: ['Learner 7', 'Learner 8'] };
+    const data = { plan: null, books: ['Level 7', 'Level 8'] };
     await render(<ExamPlanView {...props} state={{ status: 'ready', data }} />);
     const calendar = strings.kit.calendar;
-    await fireEvent.press(screen.getByRole('tab', { name: 'Learner 8' }));
+    await fireEvent.press(screen.getByRole('tab', { name: 'Level 8' }));
     await fireEvent.press(screen.getByRole('button', { name: calendar.next }));
     await fireEvent.press(screen.getByRole('button', { name: calendar.day(9, 'February') }));
     await fireEvent.press(screen.getByRole('button', { name: words.save }));
-    expect(props.onSave).toHaveBeenCalledWith({ on: '2027-02-09', book: 'Learner 8' });
+    expect(props.onSave).toHaveBeenCalledWith({ on: '2027-02-09', book: 'Level 8' });
   });
 
   it('lists the lessons of today, and lets the exam go', async () => {

@@ -26,9 +26,9 @@ async function show(open: Record<string, true>, onOpenUnitTest = jest.fn()) {
 describe('the training exams', () => {
   it('stand apart from the books of lessons', () => {
     const outline = sampleTrainingOutline();
-    expect(outline.books.map((b) => b.title)).toEqual(['Learner 9']);
+    expect(outline.books.map((b) => b.title)).toEqual(['Level 9']);
     expect(outline.training?.sections).toHaveLength(3);
-    expect(examBooks(outline)).toEqual(['Learner 9']);
+    expect(examBooks(outline)).toEqual(['Level 9']);
   });
 
   it('open with no lesson done, and not without access to the content', () => {

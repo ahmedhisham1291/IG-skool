@@ -171,4 +171,6 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0181](0181-a-gift-for-a-streak.md) | A parent can promise a gift for days in a row, beside the gift for points; it spends no points |
 | [0182](0182-everything-is-listed.md) | Every chapter and lesson is listed, unfinished ones as "Coming Soon" and closed; chapter lab and chapter exam always stand there, highlighted |
 | [0183](0183-final-exam-training.md) | Training exams as a book of their own, the lesson of each question, and the important chapters |
+| [0184](0184-level-names.md) | The books are called Level 7, 8 and 9 instead of Learner 7, 8 and 9; a migration renames them in the database |
+| [0185](0185-planned-from-our-topic-list.md) | New lessons, labs and questions are planned from our own topic list, never from a published book; existing content and its records stay |
 | [0186](0186-exam-reports.md) | The report of a finished exam, kept in both accounts, shown on the screen only |

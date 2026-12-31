@@ -20,7 +20,7 @@ export const mockSubjects: SubjectSummary[] = [
     published: false,
     sectionCount: 16,
     lessonCount: 118,
-    books: [{ title: 'Learner 7', sectionCount: 16, lessonCount: 118 }],
+    books: [{ title: 'Level 7', sectionCount: 16, lessonCount: 118 }],
   },
   // A year of two books (docs/adr/0108): one subject, a row for each book.
   {
@@ -32,8 +32,8 @@ export const mockSubjects: SubjectSummary[] = [
     sectionCount: 31,
     lessonCount: 231,
     books: [
-      { title: 'Learner 8', sectionCount: 16, lessonCount: 122 },
-      { title: 'Learner 9', sectionCount: 15, lessonCount: 109 },
+      { title: 'Level 8', sectionCount: 16, lessonCount: 122 },
+      { title: 'Level 9', sectionCount: 15, lessonCount: 109 },
     ],
   },
   {
@@ -177,10 +177,10 @@ export const mockLesson: LessonDetail = {
 
 // Year 8 follows two books (docs/adr/0108): units of the same title in each, and lessons of the
 // first book also shown in units of the second.
-const l8Fractions = { id: id(40), title: 'Fractions', book: 'Learner 8', published: true };
-const l8Graphs = { id: id(41), title: 'Graphs', book: 'Learner 8', published: true };
-const l9Fractions = { id: id(42), title: 'Fractions', book: 'Learner 9', published: true };
-const l9Graphs = { id: id(43), title: 'Graphs', book: 'Learner 9', published: true };
+const l8Fractions = { id: id(40), title: 'Fractions', book: 'Level 8', published: true };
+const l8Graphs = { id: id(41), title: 'Graphs', book: 'Level 8', published: true };
+const l9Fractions = { id: id(42), title: 'Fractions', book: 'Level 9', published: true };
+const l9Graphs = { id: id(43), title: 'Graphs', book: 'Level 9', published: true };
 const lessonOf = (n: number, title: string, alsoIn: (typeof l9Fractions)[]) => ({
   id: id(n),
   title,
@@ -202,8 +202,8 @@ export const mockBooksTree: SubjectTree = {
   title: 'Mathematics',
   published: true,
   books: [
-    { title: 'Learner 8', sectionCount: 2, lessonCount: 3 },
-    { title: 'Learner 9', sectionCount: 2, lessonCount: 1 },
+    { title: 'Level 8', sectionCount: 2, lessonCount: 3 },
+    { title: 'Level 9', sectionCount: 2, lessonCount: 1 },
   ],
   sections: [
     {

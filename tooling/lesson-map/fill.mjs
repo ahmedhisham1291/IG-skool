@@ -1,7 +1,7 @@
 // Shows every chapter and every one-topic lesson of the map (docs/adr/0117, W204). The owner,
 // 20 Dec 2026: "Chapter by chapter, I need you to show everything. And keep it empty, and we will
 // fill it chapter by chapter." Writes a coming-soon pack (title and idea, no questions, no quiz)
-// for each map lesson that has no folder yet, in its book's unit folder; lists every Learner 9
+// for each map lesson that has no folder yet, in its book's unit folder; lists every Level 9
 // unit in the map's order in books.json; and names every unit of a year's main book with the
 // book's own title (commas included). Folders that exist are never touched.
 // Usage: node tooling/lesson-map/fill.mjs [--check]   (--check fails when anything is missing)
@@ -15,9 +15,9 @@ const contentDir = path.join(root, 'content');
 
 /** Where a book lives: its year folder, whether it is the year's main book, its unit numbers. */
 export const BOOK_HOMES = {
-  'Learner 7': { year: 'year-7', main: true, offset: 0 },
-  'Learner 8': { year: 'year-8', main: true, offset: 0 },
-  'Learner 9': { year: 'year-8', main: false, offset: 100 },
+  'Level 7': { year: 'year-7', main: true, offset: 0 },
+  'Level 8': { year: 'year-8', main: true, offset: 0 },
+  'Level 9': { year: 'year-8', main: false, offset: 100 },
 };
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -53,7 +53,7 @@ export function comingSoonPack(item) {
 
 /**
  * The plan: for each map lesson its content key and whether its folder must be written; the
- * Learner 9 units for books.json; the main-book unit titles per year folder.
+ * Level 9 units for books.json; the main-book unit titles per year folder.
  */
 export function plan(map) {
   const units = new Map(

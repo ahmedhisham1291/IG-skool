@@ -1,4 +1,4 @@
-// The lesson labs of Learner 9, chapter 9 (Sequences and functions), played by touch: the differences, rules
+// The lesson labs of Level 9, chapter 9 (Sequences and functions), played by touch: the differences, rules
 // and machines each lab is built round, then every question with its usual mistakes.
 import { expect, test } from '@playwright/test';
 

@@ -1,4 +1,4 @@
-// The lesson labs of Learner 8, chapter 13 (Probability), played by touch: the bar, the grid,
+// The lesson labs of Level 8, chapter 13 (Probability), played by touch: the bar, the grid,
 // the tree and the throws, then every question with its usual mistakes.
 import { expect, test } from '@playwright/test';
 

@@ -14,7 +14,7 @@ import { strings } from '@/strings';
 
 const words = strings.family;
 
-/** A chapter's place for its own page's title: "Learner 8 · Chapter 1: Integers". */
+/** A chapter's place for its own page's title: "Level 8 · Chapter 1: Integers". */
 export function chapterPlace(row: SectionProgressRow): string {
   return row.book
     ? strings.learn.chapterInBook(row.book, chapterNumber(row.section_position), row.section_title)

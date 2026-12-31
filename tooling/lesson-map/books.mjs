@@ -85,11 +85,11 @@ export const OLD = {
 
 const one = (letter, title, idea, from) => [L(letter, title, idea, from ? { from } : {})];
 
-// Learner 7: no old lessons, so no recaps and no questions yet. Perimeter is used throughout the
+// Level 7: no old lessons, so no recaps and no questions yet. Perimeter is used throughout the
 // book (2.2 formulae, 8 shapes, 15 area) but has no numbered section; by the owner's decision of
 // 20 Dec its one-topic lesson opens chapter 15, "Shapes, area and volume" (`section: '15.0'`).
 const LEARNER_7 = {
-  book: 'Learner 7',
+  book: 'Level 7',
   units: [
     {
       number: 1,
@@ -723,7 +723,7 @@ const LEARNER_7 = {
 export const BOOKS = [
   LEARNER_7,
   {
-    book: 'Learner 8',
+    book: 'Level 8',
     units: [
       {
         number: 1,
@@ -1811,7 +1811,7 @@ export const BOOKS = [
     ],
   },
   {
-    book: 'Learner 9',
+    book: 'Level 9',
     units: [
       {
         number: 1,
@@ -2584,7 +2584,7 @@ export const BOOKS = [
 ];
 
 // Old videos by the book they teach (docs/two books plan, 19 Dec). A mixed video is a recap
-// under Learner 9 only, by the owner's rule of 20 Dec; whether it may also serve Learner 8 is
+// under Level 9 only, by the owner's rule of 20 Dec; whether it may also serve Level 8 is
 // the owner's call, on the classification in RECAP_L8_CHECK (rules.mjs).
 export const OLD_BOOK = {
   [F11]: 'L8',

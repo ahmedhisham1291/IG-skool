@@ -6,7 +6,7 @@ kind are in [`examples.json`](examples.json); how to use them is in [`GUIDE.md`]
 
 I looked at about 170 pages that the books' text pointed to as holding figures, at reduced size. I did not look at every page, so a rare figure may be missing.
 
-| Kind | What it draws | Learner 8 pages | Learner 9 pages |
+| Kind | What it draws | Level 8 pages | Level 9 pages |
 | --- | --- | --- | --- |
 | `grid` | Coordinate grid with points, segments, lines, curves, shapes, images and mirror lines; squared paper; journeys and other real-life graphs | 245, 252 to 255, 298, 303, 306 to 330 | 213, 218, 221, 227 to 231, 278, 286 to 297 |
 | `bars` | Bar chart up or across: single, dual, compound | 356, 357, 376 | 135, 136, 318 |
@@ -57,5 +57,5 @@ The three reviews of 26 December name the figures each chapter lacks. All are co
 ## Left out
 
 Teaching layouts belong to the notes, videos and labs, not to a question: the curved arrows of ratio and proportion,
-the arrows under a sequence, compass arcs. Drawing on paper cannot be marked by the app. Infographics (Learner 8, 377)
-and ring charts (Learner 9, 318) are on one page each. A kind can be added later on its own.
+the arrows under a sequence, compass arcs. Drawing on paper cannot be marked by the app. Infographics (Level 8, 377)
+and ring charts (Level 9, 318) are on one page each. A kind can be added later on its own.

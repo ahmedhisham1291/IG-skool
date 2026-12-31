@@ -45,14 +45,14 @@ function unitTable(unit, book, recaps) {
     if (i.kind === 'recap') {
       const r = recaps.find((x) => x.source === i.source);
       rows.push(
-        `| | **${esc(i.title)}** (recap item, ${mmss(r.seconds)}${r.lab ? ', with its lab' : ''}) | covers ${r.covers.filter((c) => c.startsWith(book === 'Learner 8' ? 'L8' : 'L9')).length} lessons above | | | | | | | | yes |`,
+        `| | **${esc(i.title)}** (recap item, ${mmss(r.seconds)}${r.lab ? ', with its lab' : ''}) | covers ${r.covers.filter((c) => c.startsWith(book === 'Level 8' ? 'L8' : 'L9')).length} lessons above | | | | | | | | yes |`,
       );
       continue;
     }
     const recap = covered.has(i.id)
       ? 'yes, below'
       : i.recap_source
-        ? 'none here (its old video is a Learner 9 recap)'
+        ? 'none here (its old video is a Level 9 recap)'
         : 'none yet';
     rows.push(
       `| ${i.section} ${esc(i.section_title)} | ${esc(i.title)} | ${esc(i.idea)} | ${recap} | ${i.quiz.length} | ${i.chapter_exam_pool.length} | ${i.lab} | ${i.video ? `pilot (${i.video.pilot})` : 'not yet'} | ${i.notes} | ${i.common_mistakes} | ${i.state === 'publish' ? 'yes' : 'not yet'} |`,
@@ -63,14 +63,14 @@ function unitTable(unit, book, recaps) {
 
 export function toMarkdown(map) {
   const out = [
-    '# IG-Skool: the lesson map (Learner 8 and Learner 9)',
+    '# IG-Skool: the lesson map (Level 8 and Level 9)',
     '',
     "Written 20 December 2026. Generated from `content/year-8/lesson-map.json` by `node tooling/lesson-map/build.mjs`; the rules are in `tooling/lesson-map/`. Section numbers and titles are the books'; lesson titles and ideas are ours.",
     '',
     '## How to read it',
     '',
     '- **One topic per lesson.** Each book section is split into lessons of one idea each.',
-    '- **Recap item.** Each old video becomes one recap item, listed directly below the lessons it covers. A video of Learner 8 only is a recap under Learner 8; a video of Learner 9 only, or a mixed video of both books, is a recap under Learner 9 only (your rule). Whether a mixed video may also serve Learner 8 is in the table "Mixed videos and Learner 8" for you to decide.',
+    '- **Recap item.** Each old video becomes one recap item, listed directly below the lessons it covers. A video of Level 8 only is a recap under Level 8; a video of Level 9 only, or a mixed video of both books, is a recap under Level 9 only (your rule). Whether a mixed video may also serve Level 8 is in the table "Mixed videos and Level 8" for you to decide.',
     '- **Quiz questions** are the old quiz questions and the old spare questions of that topic. **Chapter exam questions** are the old exam questions of that topic: they go into the one exam of the chapter, never into a quiz.',
     `- **Shown now:** a lesson is shown once it has at least 3 quiz questions or its own video; until its rich video and its short notes card exist it says so and points to the recap. Lessons marked "not yet" have nothing to use yet.`,
     '- **Notes:** "none yet" everywhere: short revision cards will be written new. The old long notes stay in the old lesson files.',
@@ -91,15 +91,15 @@ export function toMarkdown(map) {
   }
   out.push(
     '',
-    'Learner 7 is a book of its own from now on; it shows only the chapters that have a shown lesson (today: chapter 15, with Perimeter, once its video is in). Perimeter has no numbered section in the Learner 7 book (the book uses it in 2.2, unit 8 and unit 15), so it opens chapter 15 "Shapes, area and volume" as its own lesson, listed as 15.0.',
+    'Level 7 is a book of its own from now on; it shows only the chapters that have a shown lesson (today: chapter 15, with Perimeter, once its video is in). Perimeter has no numbered section in the Level 7 book (the book uses it in 2.2, unit 8 and unit 15), so it opens chapter 15 "Shapes, area and volume" as its own lesson, listed as 15.0.',
     '',
   );
   out.push(
-    '## Mixed videos and Learner 8',
+    '## Mixed videos and Level 8',
     '',
-    'Each of the 20 old videos that teach both books, read scene by scene against the Learner 8 section. None is shown under Learner 8 until you decide.',
+    'Each of the 20 old videos that teach both books, read scene by scene against the Level 8 section. None is shown under Level 8 until you decide.',
     '',
-    '| Old video | Learner 9 recap length | For Learner 8 | Learner 8 version | Why |',
+    '| Old video | Level 9 recap length | For Level 8 | Level 8 version | Why |',
     '| --- | --- | --- | --- | --- |',
   );
   for (const r of map.recaps.filter((x) => x.learner_8)) {
@@ -116,7 +116,7 @@ export function toMarkdown(map) {
   out.push('## Pilot not placed', '');
   for (const p of map.unplaced_pilots)
     out.push(
-      `- **${p.title}** (${p.rich}): ${p.idea} No section of Learner 8 or Learner 9 teaches it; it fits Learner 7 or a warm-up before Learner 8 section 8.2. Your decision.`,
+      `- **${p.title}** (${p.rich}): ${p.idea} No section of Level 8 or Level 9 teaches it; it fits Level 7 or a warm-up before Level 8 section 8.2. Your decision.`,
     );
   return `${out.join('\n')}\n`;
 }

@@ -36,10 +36,10 @@ function year8Lessons(): FolderLesson[] {
 const minimal = {
   format: 'ig-skool/year-books',
   version: 1,
-  main: { title: 'Learner 8' },
+  main: { title: 'Level 8' },
   books: [
     {
-      title: 'Learner 9',
+      title: 'Level 9',
       position: 100,
       units: [
         {
@@ -68,7 +68,7 @@ describe('books.json (W181)', () => {
       { ...unit, lessons: [...unit.lessons, { lesson: 'eq', also: false }] },
     ]);
     expect(parseYearBooks(JSON.stringify(twice))).toMatchObject({ ok: false });
-    const sameBook = { ...minimal, main: { title: 'Learner 9' } };
+    const sameBook = { ...minimal, main: { title: 'Level 9' } };
     expect(parseYearBooks(JSON.stringify(sameBook))).toMatchObject({ ok: false });
     const unitTwice = withUnits([unit, { ...unit, lessons: [{ lesson: 'x', also: false }] }]);
     expect(parseYearBooks(JSON.stringify(unitTwice))).toMatchObject({ ok: false });
@@ -77,7 +77,7 @@ describe('books.json (W181)', () => {
 
   it('reads a year with its main book only: every lesson stays in its own unit of that book', () => {
     const parsed = parseYearBooks(
-      JSON.stringify({ ...minimal, main: { title: 'Learner 7' }, books: [] }),
+      JSON.stringify({ ...minimal, main: { title: 'Level 7' }, books: [] }),
     );
     if (!parsed.ok) throw new Error(parsed.issues.join('; '));
     const places = placeLessons(parsed.books, [
@@ -86,7 +86,7 @@ describe('books.json (W181)', () => {
     expect(places.get('perimeter')?.section).toEqual({
       title: 'Shapes area and volume',
       position: 15,
-      book: 'Learner 7',
+      book: 'Level 7',
     });
   });
 
@@ -98,27 +98,27 @@ describe('books.json (W181)', () => {
       { folder: 'ineq-2', unit: { title: 'Expressions', position: 2 }, position: 3 },
       { folder: 'other', unit: { title: 'Integers', position: 1 }, position: 0 },
     ]);
-    const unit = { title: 'Equations and inequalities', position: 104, book: 'Learner 9' };
+    const unit = { title: 'Equations and inequalities', position: 104, book: 'Level 9' };
     expect(places.get('eq')).toEqual({
-      section: { title: 'Expressions', position: 2, book: 'Learner 8' },
+      section: { title: 'Expressions', position: 2, book: 'Level 8' },
       position: 1,
       also: [{ section: unit, position: 0 }],
     });
     expect(places.get('ineq-2')).toEqual({ section: unit, position: 1, also: [] });
-    expect(places.get('other')?.section.book).toBe('Learner 8');
+    expect(places.get('other')?.section.book).toBe('Level 8');
     expect(() => placeLessons(parsed.books, [])).toThrow(/no lesson folder eq/);
   });
 
-  it('places every Year 8 folder under content/ in one book, the Learner 9 folders under Learner 9', () => {
+  it('places every Year 8 folder under content/ in one book, the Level 9 folders under Level 9', () => {
     const parsed = parseYearBooks(readFileSync(new URL('books.json', YEAR_8), 'utf8'));
     if (!parsed.ok) throw new Error(parsed.issues.join('; '));
     const lessons = year8Lessons();
     const places = placeLessons(parsed.books, lessons);
-    // docs/adr/0112: one home per lesson, no lesson in two books (mixed videos are Learner 9 recaps).
+    // docs/adr/0112: one home per lesson, no lesson in two books (mixed videos are Level 9 recaps).
     expect([...places.values()].filter((p) => p.also.length > 0)).toEqual([]);
     for (const [folder, place] of places) {
       const unit = lessons.find((l) => l.folder === folder)?.unit.position ?? 0;
-      if (unit > 100) expect(place.section.book).toBe('Learner 9');
+      if (unit > 100) expect(place.section.book).toBe('Level 9');
     }
   });
 });
@@ -129,10 +129,10 @@ describe('a unit folder of another book (docs/adr/0112)', () => {
       JSON.stringify({
         format: 'ig-skool/year-books',
         version: 1,
-        main: { title: 'Learner 8' },
+        main: { title: 'Level 8' },
         books: [
           {
-            title: 'Learner 9',
+            title: 'Level 9',
             position: 100,
             units: [
               {
@@ -152,7 +152,7 @@ describe('a unit folder of another book (docs/adr/0112)', () => {
     expect([...folders.entries()]).toEqual([
       [
         '107-shapes-and-measurements',
-        { title: 'Shapes and measurements', position: 107, book: 'Learner 9' },
+        { title: 'Shapes and measurements', position: 107, book: 'Level 9' },
       ],
     ]);
   });
@@ -163,7 +163,7 @@ describe('the main book names its own chapters (docs/adr/0117)', () => {
     const titled = {
       ...minimal,
       main: {
-        title: 'Learner 8',
+        title: 'Level 8',
         units: [
           {
             folder: '02-expressions-formulae-and-equations',

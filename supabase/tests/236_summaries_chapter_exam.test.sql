@@ -16,12 +16,12 @@ select tests.make_world();
 select tests.show_unfinished_lessons();
 
 -- The world: lesson1 has a lesson exam (kid1 80, kid3 50), which is no grade. The unit
--- 'section' (book Learner 8) gets a chapter exam: kid1 3 of 4 (75) and an expired 4 of 4, kid3
+-- 'section' (book Level 8) gets a chapter exam: kid1 3 of 4 (75) and an expired 4 of 4, kid3
 -- 1 of 4 (25). A hidden unit of the same subject: kid1 4 of 4. A second subject's unit: kid1 2 of 4
 -- (50), kid2 1 of 3 (33.33). A recap item in 'section'. None of these count (reviewer of #300):
 -- a draft chapter exam in a published unit (kid1 0 of 4), a published unit of a hidden subject
 -- (kid1 4 of 4) and a quiz attached to 'section' (kid1 4 of 4).
-update public.sections set book = 'Learner 8' where id = tests.uid('section');
+update public.sections set book = 'Level 8' where id = tests.uid('section');
 insert into public.subjects (id, slug, title, published, school_year, position)
 values ('23600000-0000-4000-8000-000000000011', 'w236-other', 'Other subject', true, 8, 50);
 insert into public.sections (id, subject_id, title, published, position) values
@@ -161,7 +161,7 @@ select is((select avg_best_exam_pct from public.v_subject_progress
   'an admin reads v_subject_progress without the draft exam');
 select is(
   (select where_used from public.admin_question_misses() where question_id = '23600000-0000-4000-8000-000000000101'),
-  'Learner 8 › Test section (chapter exam)', 'a chapter exam question is used in its book''s chapter exam');
+  'Level 8 › Test section (chapter exam)', 'a chapter exam question is used in its book''s chapter exam');
 select tests.clear_authentication();
 update public.sections set book = null where id = tests.uid('section');
 select tests.authenticate_as(tests.uid('admin'));

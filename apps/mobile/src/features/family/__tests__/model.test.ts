@@ -78,8 +78,8 @@ describe('code for a new device', () => {
 describe('progress words', () => {
   it('names a chapter with its book, and orders lessons by position', () => {
     const first = sampleSections[0]!;
-    expect(chapterPlace({ ...first, book: 'Learner 8', section_position: 101 })).toBe(
-      `Learner 8 · Chapter 1: ${first.section_title}`,
+    expect(chapterPlace({ ...first, book: 'Level 8', section_position: 101 })).toBe(
+      `Level 8 · Chapter 1: ${first.section_title}`,
     );
     const section = sampleLessons[0]?.section_id ?? '';
     expect(lessonsOf([...sampleLessons].reverse(), section)[0]?.lesson_title).toBe(

@@ -1,6 +1,6 @@
 # Lesson rules: how we make a lesson
 
-Read this file and you can make a lesson of the same kind and quality as Learner 8 chapters 15 and 16: video,
+Read this file and you can make a lesson of the same kind and quality as Level 8 chapters 15 and 16: video,
 notes, quiz, lab, and the chapter's exam. It holds every rule for lessons. Where an older guide says otherwise, this file wins.
 
 **How this file is kept.** Every new rule or note from the owner about lessons is written here the same day, in its
@@ -9,7 +9,7 @@ its own. This file is the one source; handover files only point to it. A rule ch
 
 ## The lesson in one look
 
-1. One lesson teaches one topic of one section of the book. The books are Learner 7, Learner 8 and Learner 9.
+1. One lesson teaches one topic of one section of the book. The books are Level 7, Level 8 and Level 9.
 2. The kid is about 12 and speaks English as a second language. The kid must understand, and enjoy it.
 3. A lesson has four parts: a video, a notes card with common mistakes, a quiz, and a lab. Kids see it only when it has all four.
 4. The video is an animated story of about 5 to 7 and a half minutes with three of our seventeen kids.
@@ -27,12 +27,11 @@ you the work and speaks with the owner. If you are the only session, do its chec
 
 1. **Start.** Own worktree from the newest `origin/main`, own `pnpm install --frozen-lockfile`, branch `wNN-l8-15-4b`. Open a
    handover file outside the repository and write each step in it as you finish it: what is done, what runs, what must never run again.
-2. **Read the book section**, text and page images, and the sections before and after. Never write from the title.
-3. **Make the chapter's book table** once per chapter: book section, pages, what it teaches, which lesson covers it, what is
-   missing, what our lesson teaches that the section does not. Send it to the coordinator. A lesson of another chapter or year is
-   withdrawn or remade; a missing topic gets a new lesson (see "Structure").
-4. **Write the lesson's book sheet**: pages; what a learner will be able to do; key words as spelled; the method in the book's
-   order; notation and units; kinds of worked example; kinds of exercise from easy to hard; tips; what the book does **not** teach here.
+2. **Read the topic**: the lesson's `idea` in the lesson map and those of the lessons before and after. Never write from the title.
+3. **Make the chapter's topic table** once per chapter: topic, what it teaches, which lesson covers it, what is missing, what
+   is in the wrong lesson. Send it to the coordinator. A missing topic gets a new lesson (see "Structure").
+4. **Write the lesson's sheet** in your own words: what a kid will be able to do; the standard key words; our method, step by step;
+   notation and units; our kinds of worked example and question from easy to hard; what this lesson does **not** teach.
 5. **Write the script** from the sheet (see "Video"). Work every number in a small program. Read it against the seven teaching
    points. Send script and sheet for approval **before** the voice.
 6. **Record one take** (see "Voice"). Save it and its address at once. Transcribe it once and compare every word.
@@ -45,28 +44,29 @@ you the work and speaks with the owner. If you are the only session, do its chec
 
 Model of the look and method: copy the `video-rich/` folder and `lab.src.html` of the worked example (below) and replace the content.
 
-## Correct, and from the book
+## Correct, and our own
 
 - "We have to give the kids the correct info. Can't teach them something wrong." Correct comes before funny, fast or pretty. The aim is elite, elegant and perfect for kids: nobody who watches, not even a maths teacher, should find a fault.
-- The book decides **what** is taught: topics, method, terms, notation, units, and what a quiz or exam may test.
-- **How** we teach it is ours. Our own examples, stories, questions and explanations are welcome when they teach what the book
-  states. Cutting a circle into slices to show why its area is πr² is fine, though the book only states the formula. Such an
-  explanation brings no new method or term, and is not tested.
-- Never copy the book's sentences, data, worked examples, exercise numbers, pictures or pupils' names. Compare your numbers with
-  the section's examples and exercises, and change the ones that are the same.
-- A topic, method or term that is in no book section goes out, or moves to the section that has it.
+- **Our topic list decides what is taught**: topics, standard terms, notation, units, and what a quiz or exam may test (owner's
+  decision, 31 Dec 2026, [ADR 0185](adr/0185-planned-from-our-topic-list.md)). Maths facts and standard methods belong to everybody.
+- **How** we teach it is ours: our own examples, stories, questions, explanations and order.
+- Never plan or write from a published book or an exam paper, and never copy one: not its sentences, data, worked examples,
+  exercises, pictures or names, and not its choice of questions or their order.
+- When a lesson is finished, the originality review compares it with published books ([`LESSON_PACK.md`](LESSON_PACK.md#original-work)).
+  Change whatever is too close.
+- A topic, method or term that is not in the lesson's topic goes out, or moves to the lesson that has it.
 - Every number in script, scenes, captions, notes, quiz, exam and lab is worked again. In the video all numbers live in
   `video-rich/lib/data.js`, which stops the page if one differs from what the voice says; `check-numbers.mjs` prints them.
   Shapes must be possible too: a pyramid with base side 18 cm and face height 7 cm cannot stand.
 - Anything wrong that you find is fixed, not only noted. Cost and repeated work are no reason to leave a fault.
-- The books are the owner's own PDFs and are not in this public repository. In the workspace of chapters 15 and 16 the text was in
-  `/home/claude/books/` and the PDFs with the uploads. The two workbooks for the labs: `labs/WORKBOOK_MAP.md`. Look at the pages as images (`pdftoppm -r 110 -png`): the text loses the
-  diagrams. If you have no book, stop and ask for it. Never write a lesson from memory.
+- The owner's books are not in this public repository and never may be. They are for the review at the end, not for planning.
+- Content made up to #581 (31 December 2026) stays as it is. Many of its READMEs say which book pages it was checked against or planned
+  from; keep those notes.
 
 ## Structure
 
 - Content is divided by book, then chapter ("Chapter 1: Integers"), then lesson. Every kid sees all books; Year 8 kids study from
-  Learner 8 and Learner 9. Folders of both books are in `content/year-8/` (Learner 9 chapters as `101-` to `115-`), Learner 7 in `content/year-7/`.
+  Level 8 and Level 9. Folders of both books are in `content/year-8/` (Level 9 chapters as `101-` to `115-`), Level 7 in `content/year-7/`.
 - One lesson, one topic. Never two or three. More, shorter, easier lessons. If a video would be long, split it in two lessons, each about 6 to 8 minutes at most.
 - Work one chapter at a time, complete, then the next one, from the **end** of the book backwards. A video that is already
   finished may still be merged out of turn.
@@ -76,7 +76,7 @@ Model of the look and method: copy the `video-rich/` folder and `lab.src.html` o
   `node tooling/lesson-map/fill.mjs`, and the lesson count in `tooling/lesson-map/build.test.mjs`. Folder name: `15-3-0c-compound-prisms-and-equal-volumes`. Never rename a live folder.
 - **Withdraw** a lesson that teaches the wrong thing with the `withdrawn` marker and the book page that decides it
   ([how](CONTENT_PIPELINE.md#withdraw-a-lesson), [ADR 0129](adr/0129-withdrawn-content.md)). Delete nothing. Replace its exam questions in the same pull request.
-- **Recaps**: an older video over several lessons, title "Recap: ...", listed below them. It keeps its old style and its lab, and needs no quiz. One that disagrees with the book is withdrawn.
+- **Recaps**: an older video over several lessons, title "Recap: ...", listed below them. It keeps its old style and its lab, and needs no quiz. One that teaches something wrong is withdrawn.
 
 ## Video
 
@@ -125,14 +125,14 @@ that opens into its net. Show the mistake through the same picture.
 | 1 Story | 30 to 45 s | Three kids, a real problem, a wrong first try or two answers. Ends: "Today we find out." | A gold pyramid for the school museum. Is the height 20 or 25? |
 | 2 The idea | 45 to 70 s | What it is and why, with the one picture. Links to the last lesson | The faces fold down into a net; each gets a letter |
 | 3 Worked example | 40 to 70 s | The method, line by line, with units | 900 + 4 × 375 = 2400 cm² |
-| 4 to 6 More | 40 to 80 s each | "Do it with me": other kinds of question in the book, harder step by step | A triangular base; a letter; backwards from the area |
+| 4 to 6 More | 40 to 80 s each | "Do it with me": other kinds of question on the topic, harder step by step | A triangular base; a letter; backwards from the area |
 | 7 Watch out | 32 to 50 s | One or two typical mistakes, shown in the picture and corrected | The stick inside; the base forgotten |
 | 8 Exam practice | 65 to 109 s | An exam sheet with parts and marks (3 to 8 marks). "Pause the video now, and work it out." 5 s pause. "Ready?" Every part worked | Parts a, b, c: 3 + 2 + 3 marks |
 | 9 Summary | 29 to 42 s | The method in 3 or 4 short lines, one memory line, then the story's end with a small joke | "What is inside?" "A stick, says Noha." |
 
 - One story runs through the whole video and pays off at the end. No new story in each scene.
 - Funny comes from the situation, dry and quick. No baby talk, no gushing praise, no silly sounds, no joke at a kid's expense.
-- A video for a 12-year-old, not for an 8-year-old: friendly, never childish. At least one example is at the level of the book's exercises.
+- A video for a 12-year-old, not for an 8-year-old: friendly, never childish. At least one example is as hard as the lesson's exam questions.
 
 ### The screen
 
@@ -234,7 +234,7 @@ Stories happen in the life of a 12-year-old at an IG school in Egypt, told in pl
   football trials, karting, a camping trip, a beach with a sand-wall competition, a juice stand, a boat yard, a market with a balance, a pizza order, burgers delivered before a match.
 - **Everyday things**: painting a ball-game circle, a carpet for the stage, wrapping a birthday present, lost pencils, the alarm clock, screen time, a second-hand phone's battery, crisps in a packet, pocket money, votes for a school trip, bags of dates and oranges.
 - **Money** is Egyptian pounds, said "pounds", with sums a kid really meets, and only when the maths needs it. No currency symbol in pictures.
-- **Units** are metric, as in the books. Miles come only where the book teaches them, and that story is on a road in the UK.
+- **Units** are metric. Miles come only where the lesson teaches them, and that story is on a road in the UK.
 - **Eid, Ramadan and the like are welcome**: stories may use the religious and seasonal words of the kids' life. An English voice says them well, so the rule on Arabic words does not catch them. Religion is still not the topic of a lesson, and nothing is taught or judged about it.
 - **Avoid**: stereotypes, religion or politics as a topic (a story set in Ramadan is fine, a lesson about it is not), brands, real people, slang that dates, prices that date quickly, anything foreign to a kid here or childish (toy shops, cute animals as the joke).
 - English only, simple words, sentences of at most about 20 words.
@@ -244,7 +244,7 @@ Stories happen in the life of a 12-year-old at an IG school in Egypt, told in pl
 - One screen, the card for the night before the exam. Fixed headings in this order: `## Remember`, `## Key points`, `## Example`, `## Watch out`.
 - **Remember**: the one rule and its formula (the app shows it in a coloured box). **Key points**: 3 to 5 bullets. **Example**: one small one, up to 3 lines, with the unit. **Watch out**: one line, shown as a warning.
 - 60 to 120 counted words (a formula counts as one). The content check refuses longer cards. No story, no "why", no practice, no second explanation.
-- Same words, symbols and method as the video and the book.
+- Same words, symbols and method as the video.
 - **Common mistakes** is its own tab: three entries in `lesson.mistakes`, each with what is wrong, why, and what is right.
 
 ## Quiz
@@ -258,7 +258,7 @@ What chapters 15 and 16 have, and what a new lesson needs:
 | A slot | one skill: same kind, same difficulty, **same marks**, other numbers and story |
 | Marks | mostly 1 and 2, a few 3: one mark per step. A choice question is 1 mark |
 | Types | `numeric` (a typed number with its unit), `mcq` (4 options, each wrong one a real mistake), `exact` (such as `7x^2`) |
-| Order | easy to hard; every kind of exercise on the book sheet, including "find the mistake" and working backwards |
+| Order | easy to hard; every kind of question on the lesson's sheet, including "find the mistake" and working backwards |
 | Tries | no limit; the answer and a worked solution after each question |
 
 Example, "Surface area of a pyramid", 11 slots of 3: one face; total; which height; four equal triangles; find the mistake; face height backwards; letters; and so on. 24 numeric, 6 choice, 3 exact.
@@ -318,23 +318,22 @@ Example, "Surface area of a pyramid", 11 slots of 3: one face; total; which heig
 
 - "Year 8 Final Exam Training" is 26 exams over all the chapters ([ADR 0183](adr/0183-final-exam-training.md)), 40 marks, 50 minutes, 2 attempts, open without finishing a lesson. They are made from `tooling/exam-bank/`: change a template there, never the `unit-test.json`.
 - Every question says which lesson `teaches` it; the kid's review links to that lesson.
-- Never copy a question from an exam paper or a workbook. Write our own of the same type.
+- Never copy a question from an exam paper or a workbook. Write our own, from the topic of the lesson.
 
 ## Lab
 
-The lab is the most important thing in the app: elegant, exactly the book's lesson, and a kid wants one more go. The kid moves the maths and sees it answer at once.
+The lab is the most important thing in the app: elegant, exactly the lesson's topic, and a kid wants one more go. The kid moves the maths and sees it answer at once.
 
 - **Every lesson has its own lab**, for that lesson only. Recap labs stay as they are. A new lab replaces the lesson's old one; the old one stays in Git history.
 - **The model is "Area of a parallelogram" (L8-15.2a)**, in the style of the recap labs (owner's rule, 30 Dec 2026, [ADR 0156](adr/0156-plain-labs.md)). No story, no characters, no speech bubbles, no rewards to collect.
 - **One task on the screen**, in one short sentence at the top. A 12-year-old must know at once what to do. Then one drawing, the live numbers, one clear button.
-- **From the workbook exercise of the lesson**: every type of question in it, from Focus to Challenge, in the book's order, with our own numbers and words. The practice ends with the hard and special cases (a zero, a negative, mixed units, no solution, a mistake to find).
+- **From the topic of the lesson** ([ADR 0185](adr/0185-planned-from-our-topic-list.md)): every skill on our own sheet, easy to hard, with our own tasks, numbers and words. Never from a workbook. The practice ends with the hard and special cases (a zero, a negative, mixed units, no solution, a mistake to find).
 - **Shape**: 3 or 4 steps, each with one idea the kid finds by moving something, then Practice with 6 to 10 questions.
 - **The picture answers.** A usual mistake gets its own reason, in one or two short sentences, and is shown in the drawing where it can be. Hint gives the next move, never the answer.
 - **On the phone**: zoom and swipe-back are off and only the X closes it. So everything must work at 360 points wide without zoom: targets of 44 points, no sideways scroll, no hidden button, a number pad in the page, nothing lost when the kid changes step, Reset asks first.
 
-**How to build it, step by step: [`LAB_GUIDE.md`](LAB_GUIDE.md)**, with the pages of each exercise in
-[`labs/WORKBOOK_MAP.md`](labs/WORKBOOK_MAP.md) and the tools in `tooling/labs/make/`. Read it before you start a lab and follow it in
-order: the sheet of the exercise, the draft, the number test, the touch test, looking at every view, the quality bar, the release.
+**How to build it, step by step: [`LAB_GUIDE.md`](LAB_GUIDE.md)** and the tools in `tooling/labs/make/`. Read it before you start a lab and follow it in
+order: the sheet of the topic, the draft, the number test, the touch test, looking at every view, the quality bar, the release.
 
 - **Any order is right** when a question asks for several values and does not say which goes where (owner's rule, 30 Dec 2026), in
   every lab, quiz and exam. If the order matters, the box or the question says it.
@@ -351,7 +350,7 @@ order: the sheet of the exercise, the draft, the number test, the touch test, lo
 
 - English only. Sentence case, no all-caps, no emoji. The app is IG-Skool; "IG" is fine.
 - The names of the curriculum, the exam and the publisher, and syllabus codes, never appear in anything a user sees, nor anywhere under `content/`. The exact list is in `CLAUDE.md`, Product rules; `node tooling/brand-guard/check.mjs` checks it. Never say the app is official.
-- The books are called Learner 7, Learner 8 and Learner 9.
+- The books are called Level 7, Level 8 and Level 9.
 
 ## Review and delivery
 
@@ -391,9 +390,9 @@ Chapter 16 was finished before the picture rule: copy its video and lab, but giv
 
 Before you send the script:
 
-- [ ] Book sheet made from the page images; every line of it is taught, nothing else is
+- [ ] Sheet made from our topic list; every line of it is taught, nothing else is
 - [ ] What and why come before the first drawing; one picture carries the idea; one thing at a time
-- [ ] No Arabic words, no digits, no unexplained word; numbers worked by a program; none are the book's
+- [ ] No Arabic words, no digits, no unexplained word; numbers worked by a program; all are our own
 - [ ] Three kids from the rotation; the slip belongs to someone new; the story is from a kid's life in Egypt
 
 Before you send the contact sheet:
@@ -407,6 +406,7 @@ Before you send the contact sheet:
 Before you merge:
 
 - [ ] Sheet approved
+- [ ] Originality review done; nothing too close to a published book
 - [ ] Notes on one screen, 3 common mistakes, same method as the video
 - [ ] Quiz: 10 or 11 slots of 3, solutions, answer checks, pictures looked at, count in the pull request
 - [ ] Exam still 40 marks (or 30), covers every lesson, spares only
@@ -418,6 +418,7 @@ Before you merge:
 
 Newest first. Add one line per new rule, with its date.
 
+- 31 Dec 2026: new lessons, labs and questions are planned from our own topic list, not from a book, workbook or exam paper; what exists stays as it is (ADR 0185). This replaces the older lines below that say to follow the books
 - 30 Dec 2026: every agent makes labs the same way, from `LAB_GUIDE.md`: same books, same kinds of question, same checks, same quality
 - 30 Dec 2026: every lesson's lab is plain, like the recap labs: no story, one clear task, every question type of the workbook exercise with the hard cases; it replaces the old lab
 - 28 Dec 2026: a lab with random orders is tested with every order forced, at phone and tablet size; a merge needs all 13 checks by name

@@ -1,4 +1,4 @@
-// The kid's home: the Continue card, then the books (Learner 7, 8, 9) and their chapters, each
+// The kid's home: the Continue card, then the books (Level 7, 8, 9) and their chapters, each
 // collapsible and closed until the kid opens it; what is open is remembered on the device
 // (docs/adr/0112). An open chapter lists its lessons, recaps, chapter lab and chapter exam; its
 // title enters the chapter screen. Only what is open is drawn. The top level is the books and

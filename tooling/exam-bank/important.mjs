@@ -9,10 +9,10 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const YEAR = path.join(ROOT, 'content', 'year-8');
 const TARGET = path.join(ROOT, 'packages', 'shared', 'src', 'training', 'important.generated.ts');
-/** The fewest marks of an important lesson and chapter; Learner 9 has more marks to share out. */
+/** The fewest marks of an important lesson and chapter; Level 9 has more marks to share out. */
 const BOOKS = [
-  { book: 'Learner 8', digit: '8', units: 0, lesson: 12, chapter: 35 },
-  { book: 'Learner 9', digit: '9', units: 100, lesson: 17, chapter: 50 },
+  { book: 'Level 8', digit: '8', units: 0, lesson: 12, chapter: 35 },
+  { book: 'Level 9', digit: '9', units: 100, lesson: 17, chapter: 50 },
 ];
 
 const weights = JSON.parse(readFileSync(path.join(import.meta.dirname, 'weights.json'), 'utf8'));

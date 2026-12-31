@@ -13,8 +13,8 @@ select tests.make_world();
 insert into public.subjects (id, slug, title, published, school_year)
 values ('23100000-0000-4000-8000-000000000001', 'w191-year-8', 'Year 8 maths', true, 8);
 insert into public.sections (id, subject_id, title, published, book) values
-  ('23100000-0000-4000-8000-000000000002', '23100000-0000-4000-8000-000000000001', 'Integers', true, 'Learner 8'),
-  ('23100000-0000-4000-8000-000000000003', '23100000-0000-4000-8000-000000000001', 'Hidden unit', false, 'Learner 9');
+  ('23100000-0000-4000-8000-000000000002', '23100000-0000-4000-8000-000000000001', 'Integers', true, 'Level 8'),
+  ('23100000-0000-4000-8000-000000000003', '23100000-0000-4000-8000-000000000001', 'Hidden unit', false, 'Level 9');
 insert into public.lessons (id, section_id, title, status) values
   ('23100000-0000-4000-8000-000000000011', '23100000-0000-4000-8000-000000000002', 'Factors', 'published'),
   ('23100000-0000-4000-8000-000000000012', '23100000-0000-4000-8000-000000000002', 'Multiples', 'draft'),
@@ -64,7 +64,7 @@ select is(
    where subject_id = '23100000-0000-4000-8000-000000000021'), 0::bigint,
   'a subject with no live lesson is not');
 select is((select book from public.kid_section_progress(tests.uid('kid1'))
-   where section_id = '23100000-0000-4000-8000-000000000002'), 'Learner 8',
+   where section_id = '23100000-0000-4000-8000-000000000002'), 'Level 8',
   'units keep their book heading');
 
 -- A kid session that is not the registered one gets nothing ---------------------------------------

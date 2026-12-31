@@ -1,4 +1,4 @@
-// Exam questions for chapters 5, 7, 13 and 14 of Learner 9.
+// Exam questions for chapters 5, 7, 13 and 14 of Level 9.
 import { DEG, MONEY, R, cu, fr, q, sq } from '../lib.mjs';
 const PI = Math.PI;
 const d1 = (x) => (Math.round(x * 10) / 10).toFixed(1);

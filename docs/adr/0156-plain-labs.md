@@ -12,6 +12,8 @@ does not see what to do.
 
 ## Decision
 
+The third point, on the workbook, was replaced for new labs on 31 December 2026 by [0185](0185-planned-from-our-topic-list.md).
+
 - A lesson's lab follows the recap labs: a grid or a simple drawing, live numbers in small cards,
   numbered practice questions with Check, Hint and Next. No characters, bubbles or rewards.
 - Two things are better than in the recap labs. The task stands above the drawing, so a kid does not

@@ -273,7 +273,7 @@ describe('KidView', () => {
     });
     await render(<KidView {...props} />);
     await fireEvent.press(
-      screen.getByRole('button', { name: strings.kit.disclosure.expand('Learner 8') }),
+      screen.getByRole('button', { name: strings.kit.disclosure.expand('Level 8') }),
     );
     await fireEvent.press(screen.getByRole('button', { name: /^Chapter 1: Number/ }));
     expect(open).toHaveBeenCalledWith(sampleSections[0]?.section_id);

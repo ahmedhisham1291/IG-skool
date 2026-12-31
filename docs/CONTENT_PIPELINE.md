@@ -93,8 +93,8 @@ Common mistakes come from the pack only for now; an editor for them in the web p
 the first four rich lessons.
 
 The map was applied on 20 December 2026 by `tooling/lesson-map/apply.mjs` (W197): one folder per
-one-topic lesson with at least 3 quiz questions (`<section>-0<letter>-<title>`, in the Learner 8
-unit folders, or in `1NN-<chapter>` folders for Learner 9, which `books.json` names with `folder`
+one-topic lesson with at least 3 quiz questions (`<section>-0<letter>-<title>`, in the Level 8
+unit folders, or in `1NN-<chapter>` folders for Level 9, which `books.json` names with `folder`
 so that their `unit-test.json` is that chapter's exam), the 36 old folders as recap items, and a
 chapter exam where the pool allowed. A question no new lesson took stays in its old pack.
 

@@ -63,13 +63,13 @@ describe('content-publish requests', () => {
   });
 
   it("takes a unit's book and the other units a lesson is also shown in (W181)", () => {
-    const unit = { title: 'Graphs', position: 110, book: 'Learner 9', adopt: false };
+    const unit = { title: 'Graphs', position: 110, book: 'Level 9', adopt: false };
     const body = {
       kind: 'import',
       source_key: 'year-8/11-graphs/11-1-functions',
       school_year: 8,
       subject: { slug: 'mathematics-year-8', title: 'Mathematics' },
-      section: { title: 'Graphs', position: 11, book: 'Learner 8', adopt: true },
+      section: { title: 'Graphs', position: 11, book: 'Level 8', adopt: true },
       also: [{ section: unit, position: 0 }],
       position: 0,
       pack_hash: HASH,
@@ -94,7 +94,7 @@ describe('content-publish requests', () => {
       source_key: 'year-8/11-graphs/11-1-functions',
       school_year: 8,
       subject: { slug: 'mathematics-year-8', title: 'Mathematics' },
-      section: { title: 'Graphs', position: 11, book: 'Learner 8' },
+      section: { title: 'Graphs', position: 11, book: 'Level 8' },
       position: 0,
       pack_hash: HASH,
       pack_text: '{}',
@@ -107,7 +107,7 @@ describe('content-publish requests', () => {
     expect(parse({ title: 'Graphs', position: 11 }).success).toBe(true);
     expect(parse({ ...body.section, adopt: true }).success).toBe(true);
     const unsignedAlso = { ...body, section: { ...body.section, adopt: true } };
-    const also = [{ section: { title: 'Graphs', position: 110, book: 'Learner 9' }, position: 0 }];
+    const also = [{ section: { title: 'Graphs', position: 110, book: 'Level 9' }, position: 0 }];
     expect(contentPublishRequest.safeParse({ ...unsignedAlso, also }).success).toBe(false);
   });
 });

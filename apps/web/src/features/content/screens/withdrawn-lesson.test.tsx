@@ -28,7 +28,7 @@ const lesson: LessonDetail = {
   publishedAt: null,
   updatedAt: '2026-12-26T12:20:00+00:00',
   parentsPublished: true,
-  section: { id: '30000000-0000-4000-8000-000000000000', title: 'Fractions', book: 'Learner 8' },
+  section: { id: '30000000-0000-4000-8000-000000000000', title: 'Fractions', book: 'Level 8' },
   subject: { id: '10000000-0000-4000-8000-000000000000', title: 'Maths' },
   alsoIn: [],
   video: null,

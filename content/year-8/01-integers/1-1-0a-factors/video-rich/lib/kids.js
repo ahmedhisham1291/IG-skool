@@ -1,6 +1,6 @@
 // The three kids of this lesson, from the shared cast (pilots/cast), chosen by the rotation:
 // the lesson's place in the course map (L8-1.1a is lesson 72, counting from 0 after the 72
-// Learner 7 lessons) gives Cast.choose(72, 3). Drawn standing in the 3-D world at the same
+// Level 7 lessons) gives Cast.choose(72, 3). Drawn standing in the 3-D world at the same
 // world scale as Omar in the approved pilots, so heights follow each kid's own height.
 window.Kids = (() => {
   const OUT = '#0A1A30';

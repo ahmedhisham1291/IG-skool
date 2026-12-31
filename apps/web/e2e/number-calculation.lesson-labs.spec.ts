@@ -1,4 +1,4 @@
-// The lesson labs of Learner 9, chapter 1 (Number and calculation), played by touch: the
+// The lesson labs of Level 9, chapter 1 (Number and calculation), played by touch: the
 // numbers, points and powers each lab is built round, then every question with its usual mistakes.
 import { expect, test } from '@playwright/test';
 

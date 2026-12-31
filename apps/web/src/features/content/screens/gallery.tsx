@@ -81,7 +81,7 @@ function Body({ state }: { state: ContentState }) {
       return (
         <SubjectScreen
           subject={mockBooksTree}
-          book="Learner 9"
+          book="Level 9"
           actions={actions}
           access={{ openToAll: false, setFree: null }}
         />

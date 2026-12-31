@@ -1,4 +1,4 @@
-// Exam questions for chapters 1 to 4 of Learner 9.
+// Exam questions for chapters 1 to 4 of Level 9.
 import { MONEY, R, co, fr, frac, q, sg, sq } from '../lib.mjs';
 const sf = (n) => {
   const e = Math.floor(Math.log10(Math.abs(n)) + 1e-12);
