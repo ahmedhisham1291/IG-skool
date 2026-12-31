@@ -332,6 +332,7 @@ order: the sheet of the exercise, the draft, the number test, the touch test, lo
 
 - **Any order is right** when a question asks for several values and does not say which goes where (owner's rule, 30 Dec 2026), in
   every lab, quiz and exam. If the order matters, the box or the question says it.
+- **Labs are made by whole chapters** (owner's rule, 31 Dec 2026): all lessons of the chapter in one go, never one or two of them.
 - A lab stays under 300 KB. Its texts and numbers are plain data in `Kit.data({...})`, and an answer that nobody checked fails the test.
 - Waits in a touch test cost nothing (`page.waitForTimeout` passes the lab's own time at once); before you check something that comes
   after an animation or a chance delay, call `passTimeUntil` ([ADR 0149](adr/0149-lab-tests-pass-the-labs-own-time.md)).

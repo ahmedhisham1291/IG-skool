@@ -24,6 +24,8 @@ const NAMES = {
   circles: 'Circles',
   units: 'Units',
   pairs: 'Pairs',
+  algebra: 'Algebra',
+  intervals: 'Intervals',
 };
 const last = part?.split(' ').at(-1);
 if (part && !part.split(' ').every((name) => NAMES[name]))

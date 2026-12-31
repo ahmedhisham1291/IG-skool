@@ -417,122 +417,336 @@
           animation: none !important;
         }
       }
+
+      /* The plain part of the lab kit (docs/adr/0156): one task, one drawing, live numbers, practice.
+         Added after kit.css for a lab with the marker "lab-kit: plain". */
+      .intro {
+        margin-bottom: 12px;
+      }
+      .task {
+        margin: 0 0 8px;
+      }
+      .task .n {
+        display: block;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--brass-deep);
+      }
+      .task .q {
+        display: block;
+        font-family: var(--font);
+        font-size: 19px;
+        line-height: 27px;
+        font-weight: 500;
+      }
+      sup {
+        font-size: 0.66em;
+        line-height: 0;
+        vertical-align: 0.55em;
+      }
+      .frac {
+        display: inline-block;
+        vertical-align: middle;
+        text-align: center;
+        line-height: 1.15;
+        margin: 0 2px;
+        font-size: 0.86em;
+      }
+      .frac > span {
+        display: block;
+        padding: 0 3px;
+      }
+      .frac > span + span {
+        border-top: 1.5px solid currentColor;
+      }
+      .eqline {
+        line-height: 38px;
+      }
+      .eqline:empty {
+        display: none;
+      }
+      .scene {
+        max-width: 480px;
+        margin: 0 auto;
+      }
+      .scene * {
+        pointer-events: none;
+      }
+      .scene .drag,
+      .scene .drag * {
+        pointer-events: all;
+      }
+      .scene text {
+        font-family: var(--read);
+      }
+      .board {
+        display: grid;
+        gap: 6px;
+        width: 100%;
+        margin: 8px auto 0;
+        max-width: 480px;
+      }
+      .board:empty {
+        display: none;
+      }
+      .tile {
+        min-height: 44px;
+        min-width: 0;
+        padding: 6px 2px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+        font-family: var(--font);
+        font-size: 18px;
+        line-height: 24px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .tile > span {
+        max-width: 100%;
+      }
+      button.tile[aria-pressed='true'],
+      .tile.on {
+        background: #e8f1fa;
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .tile.gold {
+        background: #f7edd9;
+        border-color: var(--brass);
+      }
+      .tile.good {
+        background: var(--success-soft);
+        border-color: var(--success);
+        color: var(--success);
+      }
+      .tile.bad {
+        background: var(--danger-soft);
+        border-color: var(--danger);
+        color: var(--danger);
+      }
+      .tile.dim {
+        background: var(--paper);
+        color: #6b7890;
+      }
+      .tile.bare {
+        border-color: transparent;
+        background: transparent;
+      }
+      .tile.word {
+        font-family: var(--read);
+        font-size: 14px;
+        line-height: 19px;
+      }
+      .tile:disabled {
+        cursor: default;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .metrics.even {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .metrics:empty {
+        display: none;
+      }
+      .metric {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 8px 10px;
+        min-width: 0;
+      }
+      .metric .k,
+      .metric .f {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--muted);
+      }
+      .metric .v {
+        font-family: var(--font);
+        font-size: 22px;
+        line-height: 30px;
+      }
+      .metric.blue .v {
+        color: var(--sky-deep);
+      }
+      .metric.gold .v {
+        color: var(--brass-deep);
+      }
+      .metric.ok {
+        background: var(--success-soft);
+        border-color: var(--success);
+      }
+      .pick {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+        gap: 6px;
+        margin: 0 0 12px;
+      }
+      .pick .btn {
+        padding: 8px 0;
+        text-align: center;
+        position: relative;
+        min-width: 0;
+      }
+      .pick .btn.done {
+        background: var(--success-soft);
+        color: var(--success);
+      }
+      .pick .btn.done::after {
+        content: '✓' / '';
+        position: absolute;
+        top: 0;
+        right: 5px;
+        font-size: 12px;
+        line-height: 18px;
+      }
+      .act .btn {
+        text-align: center;
+      }
+      .act .btn.option {
+        text-align: left;
+        font-family: var(--read);
+        font-size: 16px;
+        line-height: 24px;
+      }
+      .act .btn.wrong {
+        background: var(--danger-soft);
+        border-color: var(--danger);
+        color: var(--danger);
+      }
+      .act .btn.right {
+        background: var(--success-soft);
+        border-color: var(--success);
+        color: var(--success);
+        opacity: 1;
+      }
+      .move {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .move output {
+        font-family: var(--font);
+        font-size: 18px;
+        min-width: 96px;
+        text-align: center;
+      }
+      .move .btn {
+        padding: 10px 6px;
+        white-space: nowrap;
+        text-align: center;
+      }
+      .screen {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 4px 5px;
+        font-family: var(--font);
+        font-size: 22px;
+        line-height: 32px;
+      }
+      /* A line break between two gaps. */
+      .screen .break {
+        flex-basis: 100%;
+        height: 0;
+      }
+      .slot {
+        min-width: 56px;
+        min-height: 44px;
+        padding: 4px 6px;
+        border: 1px solid var(--line);
+        border-bottom: 2px solid var(--brass);
+        border-radius: 10px 10px 4px 4px;
+        background: var(--surface);
+        font-family: var(--font);
+        font-size: 23px;
+        line-height: 32px;
+        text-align: center;
+      }
+      .slot.up {
+        min-width: 44px;
+        font-size: 17px;
+        margin: 0 2px 18px -3px;
+      }
+      .slot[aria-pressed='true'] {
+        border-color: var(--sky-deep);
+        box-shadow: inset 0 0 0 1px var(--sky-deep);
+      }
+      .keys {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(44px, 1fr));
+        gap: 6px;
+      }
+      .keys .btn {
+        padding: 8px 0;
+        font-size: 20px;
+        text-align: center;
+      }
+      .actions .btn {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+      .how {
+        margin: 0;
+        padding-left: 22px;
+      }
+      .how li {
+        padding: 3px 0;
+      }
+
+      .data {
+        width: 100%;
+        max-width: 480px;
+        margin: 8px auto 0;
+        border-collapse: collapse;
+        font-size: 14px;
+        line-height: 20px;
+        text-align: center;
+      }
+      .data caption {
+        font-family: var(--font);
+        font-size: 15px;
+        padding-bottom: 4px;
+      }
+      .data th,
+      .data td {
+        border: 1px solid var(--line);
+        padding: 5px 3px;
+        font-weight: 400;
+      }
+      .data th,
+      .data td {
+        overflow-wrap: normal;
+      }
+      .data th {
+        font-size: 13px;
+        background: var(--paper);
+        color: var(--muted);
+      }
+      .data td.on {
+        background: #f7edd9;
+      }
+
+      /* Styles of the algebra part of the plain lab kit (kit/algebra.js): none of its own so far. */
     </style>
   </head>
   <body>
     <header>
       <div class="bar">
         <div class="brand">Solving equations<small>Learner 8, Chapter 2</small></div>
-        <button type="button" class="btn" id="reset" aria-label="Reset the lab">Reset</button>
+        <button type="button" class="btn" id="reset">Reset</button>
       </div>
     </header>
-    <main>
-      <h1>Weigh it without opening it</h1>
-      <p class="intro">
-        An equation is a balance: both sides weigh the same. Take a weight off one pan and the scale
-        tips. Take the same off both pans and it stays level. Undo the steps one at a time, the last
-        step first, then check your answer.
-      </p>
-
-      <div class="tabs" role="tablist" aria-label="Lab steps">
-        <button class="tab" role="tab" data-tab="balance" aria-selected="true">
-          <span class="n">Step 1</span>Balance
-        </button>
-        <button class="tab" role="tab" data-tab="mistake" aria-selected="false">
-          <span class="n">Step 2</span>One side
-        </button>
-        <button class="tab" role="tab" data-tab="machine" aria-selected="false">
-          <span class="n">Step 3</span>Machine
-        </button>
-        <button class="tab" role="tab" data-tab="practice" aria-selected="false">
-          <span class="n">Try it</span>Practice
-        </button>
-        <button class="tab" role="tab" data-tab="free" aria-selected="false">
-          <span class="n">Your turn</span>Free play
-        </button>
-      </div>
-
-      <div class="layout">
-        <section class="card stage" aria-label="Drawing">
-          <p class="eqline" id="eq" aria-live="polite"></p>
-          <div class="say" id="say" aria-live="polite"></div>
-          <svg
-            class="scene"
-            id="scale"
-            viewBox="0 0 360 376"
-            role="group"
-            aria-label="The date seller's balance scale"
-          ></svg>
-          <svg
-            class="scene"
-            id="machine"
-            viewBox="0 0 360 312"
-            role="group"
-            aria-label="The juice shop number machine"
-            hidden
-          ></svg>
-          <p class="hintline" id="hintline"></p>
-          <div class="act" id="act"></div>
-          <p class="feedback" id="feedback" aria-live="polite"></p>
-          <div class="actions">
-            <button type="button" class="btn" id="hint">Hint</button>
-            <button type="button" class="btn" id="again">Start this one again</button>
-          </div>
-        </section>
-
-        <section class="card" aria-label="Controls">
-          <div data-panel="balance">
-            <h2>Do the same to both sides</h2>
-          </div>
-          <div data-panel="mistake" hidden>
-            <h2>Omar changed one side only</h2>
-          </div>
-          <div data-panel="machine" hidden>
-            <h2>Run the machine backwards</h2>
-          </div>
-          <div data-panel="practice" hidden>
-            <h2>Practice <span class="count" id="count"></span></h2>
-            <div class="chips" id="pick" role="group" aria-label="Choose a challenge"></div>
-          </div>
-          <div data-panel="free" hidden>
-            <h2>Load your own scale</h2>
-            <p>
-              Choose the bags and the extra weight. Omar picks a secret weight for one bag. Then
-              find it.
-            </p>
-            <div id="setup"></div>
-          </div>
-          <p class="goal" id="goal"></p>
-          <div class="work" id="work" aria-label="Working"></div>
-        </section>
-      </div>
-
-      <section class="card ref" aria-label="Words and rules">
-        <h2>Words and rules</h2>
-        <ul>
-          <li>
-            <b>Equation</b><span class="f">Two sides that are equal: 3<i>x</i> + 4 = 19</span>
-          </li>
-          <li>
-            <b>Solution</b
-            ><span class="f">The value that makes both sides equal: <i>x</i> = 5</span>
-          </li>
-          <li>
-            <b>Inverse operation</b
-            ><span class="f">Undo + with −, − with +, × with ÷ and ÷ with ×</span>
-          </li>
-          <li>
-            <b>Same on both sides</b
-            ><span class="f">Whatever you do to one side, do to the other: it stays equal</span>
-          </li>
-          <li>
-            <b>Order</b><span class="f">Undo the last step first: the + 4 before the × 3</span>
-          </li>
-          <li><b>Check</b><span class="f">Put the answer back in: 3 × 5 + 4 = 19</span></li>
-        </ul>
-      </section>
-    </main>
-
+    <main id="lab"></main>
     <script>
       /* The lab kit: what every lesson lab shares (the shell, the characters, dragging, the working,
          the self-check and the progress report). Inserted by tooling/labs/kit.mjs; a lab uses `Kit`. */
@@ -937,1308 +1151,1903 @@
           tabs: tabs,
         };
       })();
-    </script>
-    <script>
-      (function () {
+
+      /* The plain part of the lab kit (docs/adr/0156). A lab gives its texts, its questions (plain data,
+         checked again by its own test) and the drawings of its steps; `Lab.run` makes the page. */
+      var Lab = (function () {
         'use strict';
         var $ = Kit.$;
-        var X = Kit.X;
-        var MINUS = Kit.MINUS;
-        var say = Kit.say;
-        var feedback = Kit.feedback;
-        var button = Kit.button;
-        var DATA = Kit.data({
-          cat: 4,
-          steps: {
-            balance: { kind: 'scale', a: 3, b: 4, right: [10, 5, 4] },
-            mistake: { kind: 'scale', a: 4, b: 8, right: [20, 8, 4], mistake: true },
-            machine: { kind: 'machine', times: 2, minus: 5, out: 9 },
-          },
-          practice: [
-            { kind: 'scale', a: 2, b: 6, right: [8, 6] },
-            { kind: 'scale', a: 5, b: 3, right: [20, 10, 5, 3], cat: true },
-            { kind: 'machine', times: 3, minus: 4, out: 11 },
-            { kind: 'scale', a: 4, b: 9, right: [20, 9, 8] },
-          ],
-        });
-        var CAT = DATA.cat;
-        var GROUP = ['#1c6fb7', '#8a6a24', '#0e7a5b', '#c23b3b', '#6b4fa0', '#51607a'];
-        var STROKE = ' stroke="#0f2542" stroke-width="1.5"';
-
-        /* ---- Exact maths: every answer is computed from the data, and checked before use ---- */
-        function total(list) {
-          return list.reduce(function (s, v) {
-            return s + v;
-          }, 0);
-        }
-        function answer(c) {
-          return c.kind === 'scale' ? (total(c.right) - c.b) / c.a : (c.out + c.minus) / c.times;
-        }
-        function sound(c) {
-          var x = answer(c);
-          if (!(x > 0 && Math.floor(x) === x)) return false;
-          if (c.kind === 'machine') return x * c.times - c.minus === c.out;
-          return c.a * x + c.b === total(c.right) && c.right.indexOf(c.b) >= 0 && c.a >= 2;
-        }
-        var ALL = [DATA.steps.balance, DATA.steps.mistake, DATA.steps.machine].concat(
-          DATA.practice,
-        );
-        if (!Kit.check('Equations lab', ALL.map(sound))) return;
-
-        function lhs(a, b) {
-          return (a === 1 ? '' : a) + X + (b ? ' + ' + b : '');
-        }
-
-        /* ---- State ---- */
-        var STEP_KEYS = ['balance', 'mistake', 'machine'];
-        var TOTAL = STEP_KEYS.length + DATA.practice.length;
+        var make = Kit.make;
         var S;
-        function fresh() {
-          return { tab: 'balance', pi: 0, free: { a: 3, b: 4, x: 6 }, cur: null, done: {} };
-        }
-        S = fresh();
-        function doneCount() {
-          return Object.keys(S.done).length;
-        }
-        function markDone() {
-          var k = S.tab === 'practice' ? 'p' + S.pi : S.tab;
-          if (S.done[k]) return;
-          S.done[k] = true;
-          Kit.progress(doneCount(), TOTAL);
-        }
+        var L;
+        var ui = {};
+        var from = null;
 
-        /* ================= The market scale ================= */
-        var PIVOT = { x: 180, y: 56 };
-        var ARM = 118;
-        var HANG = 196;
-        var svgS = $('scale');
-        var parts = {};
-
-        function newScale(c, free) {
-          var blocks = [{ id: 0, kg: c.b, place: c.mistake ? 'T' : 'L', home: 'L' }];
-          c.right.forEach(function (kg, i) {
-            blocks.push({ id: i + 1, kg: kg, place: 'R', home: 'R' });
-          });
-          return {
-            kind: 'scale',
-            c: c,
-            free: free,
-            a: c.a,
-            x: answer(c),
-            blocks: blocks,
-            lines: [{ l: lhs(c.a, c.b), r: String(total(c.right)), sR: total(c.right) }],
-            cuts: [],
-            groups: 0,
-            tips: c.mistake ? 1 : 0,
-            catOn: false,
-            catGone: false,
-            solved: false,
-            checked: false,
-          };
-        }
-        function weigh(s) {
-          var t = { L: 0, R: 0 };
-          s.blocks.forEach(function (b) {
-            if (b.place === 'L') t.L += b.kg;
-            if (b.place === 'R') t.R += b.kg;
-          });
-          return { L: s.a * s.x + t.L, R: t.R + (s.catOn ? CAT : 0), sL: t.L, sR: t.R };
-        }
-        /* The tilt comes from the real weights: level only when both pans are equal. */
-        function tilt(w) {
-          var d = w.R - w.L;
-          if (d === 0) return 0;
-          return (d > 0 ? 1 : -1) * (4 + 8 * Math.min(1, Math.abs(d) / 10));
-        }
-        /* Ready to split: level, only bags on the left, and more than one bag. */
-        function canSplit(s) {
-          var w = weigh(s);
-          return !s.solved && !s.checked && w.L === w.R && w.sL === 0 && s.a > 1;
-        }
-
-        function weightShape(x, yb, kg, ring) {
-          var w = kg >= 20 ? 23 : 20;
-          return (
-            '<path d="M' +
-            (x - 8) +
-            ' ' +
-            (yb - 34) +
-            ' a8 8 0 0 1 16 0" fill="none" stroke="#0f2542" stroke-width="3.5"/><path class="ring" d="M' +
-            (x - w) +
-            ' ' +
-            yb +
-            ' L' +
-            (x + w) +
-            ' ' +
-            yb +
-            ' L' +
-            (x + w - 4) +
-            ' ' +
-            (yb - 34) +
-            ' L' +
-            (x - w + 4) +
-            ' ' +
-            (yb - 34) +
-            ' Z" fill="#33415c" stroke="' +
-            (ring || '#0f2542') +
-            '" stroke-width="' +
-            (ring ? 3 : 1.5) +
-            '" stroke-linejoin="round"/><text x="' +
-            x +
-            '" y="' +
-            (yb - 13) +
-            '" text-anchor="middle" font-family="Jost" font-size="18" font-weight="500" fill="#fff">' +
-            kg +
-            '</text><text x="' +
-            x +
-            '" y="' +
-            (yb - 3) +
-            '" text-anchor="middle" font-family="Inter" font-size="9" fill="#dce2ea">kg</text>'
-          );
-        }
-        function bagShape(x, yb, label, ring) {
-          var isX = label === 'x';
-          return (
-            '<path d="M' +
-            (x - 15) +
-            ' ' +
-            yb +
-            ' q-3 -18 5 -28 l-3 -6 l6 3 l7 -3 l7 3 l6 -3 l-3 6 q8 10 5 28 Z" fill="#c8945a"' +
-            STROKE +
-            ' stroke-linejoin="round"/><path d="M' +
-            (x - 8) +
-            ' ' +
-            (yb - 28) +
-            ' h16" stroke="#7a4b2f" stroke-width="2"/><circle cx="' +
-            x +
-            '" cy="' +
-            (yb - 13) +
-            '" r="9.5" fill="#fff" stroke="' +
-            (ring || '#0f2542') +
-            '" stroke-width="' +
-            (ring ? 3 : 1.5) +
-            '"/><text x="' +
-            x +
-            '" y="' +
-            (yb - 8.5) +
-            '" text-anchor="middle" font-family="' +
-            (isX ? 'Inter' : 'Jost') +
-            '" font-style="' +
-            (isX ? 'italic' : 'normal') +
-            '" font-size="' +
-            (isX ? 14 : 12) +
-            '" font-weight="600" fill="' +
-            (isX ? '#0f2542' : '#0e7a5b') +
-            '">' +
-            label +
-            '</text>'
-          );
-        }
-
-        /* The scene is built once; the beam and the pans move by CSS transforms. */
-        function buildScene() {
-          var stripes = '';
-          for (var i = 0; i < 15; i += 1) {
-            var col = i % 2 ? '#f5f7fa' : '#2f6fb5';
-            stripes +=
-              '<rect x="' +
-              i * 24 +
-              '" y="0" width="24" height="18" fill="' +
-              col +
-              '"/><circle cx="' +
-              (i * 24 + 12) +
-              '" cy="18" r="7" fill="' +
-              col +
-              '"/>';
-          }
-          svgS.appendChild(
-            Kit.el(
-              'g',
-              { 'aria-hidden': 'true' },
-              '<rect width="360" height="376" fill="#f3e8d6"/><rect y="232" width="360" height="72" fill="#e9dcc5"/>' +
-                stripes +
-                '<path d="M22 25 v8 M338 25 v8" stroke="#0f2542"/><path d="M16 33 h12 l-2 14 h-8 Z" fill="#c23b3b" stroke="#0f2542"/><path d="M332 33 h12 l-2 14 h-8 Z" fill="#0e7a5b" stroke="#0f2542"/>' +
-                '<rect x="175" y="58" width="10" height="244" fill="#b98a4a"' +
-                STROKE +
-                '/><path d="M150 302 h60 l-8 -10 h-44 Z" fill="#b98a4a"' +
-                STROKE +
-                '/>',
-            ),
-          );
-          parts.panL = Kit.el('g', { class: 'swing' });
-          parts.panR = Kit.el('g', { class: 'swing' });
-          parts.beam = Kit.el(
-            'g',
-            { class: 'swing', 'aria-hidden': 'true' },
-            '<path d="M168 38 a14 14 0 0 1 24 0" fill="none"' +
-              STROKE +
-              '/><path d="M180 56 V30" stroke="#c23b3b" stroke-width="2.5" stroke-linecap="round"/><rect x="' +
-              (PIVOT.x - ARM - 6) +
-              '" y="52" width="' +
-              (2 * ARM + 12) +
-              '" height="8" rx="4" fill="#c9a35b"' +
-              STROKE +
-              '/><circle cx="180" cy="56" r="6" fill="#f5f7fa" stroke="#0f2542" stroke-width="2"/>',
-          );
-          parts.beam.style.transformOrigin = PIVOT.x + 'px ' + PIVOT.y + 'px';
-          svgS.appendChild(parts.panL);
-          svgS.appendChild(parts.panR);
-          svgS.appendChild(parts.beam);
-          svgS.appendChild(
-            Kit.el(
-              'g',
-              { 'aria-hidden': 'true' },
-              '<rect x="0" y="302" width="360" height="74" fill="#b8793f"' +
-                STROKE +
-                '/><rect x="6" y="308" width="348" height="64" rx="10" fill="#f6ead3" stroke="#0f2542" stroke-width="1"/>',
-            ),
-          );
-          parts.trayText = Kit.el(
-            'text',
-            {
-              x: 180,
-              y: 345,
-              'text-anchor': 'middle',
-              'font-family': 'Inter',
-              'font-size': 13,
-              fill: '#51607a',
-              'aria-hidden': 'true',
-            },
-            "The seller's tray: weights you take off go here",
-          );
-          svgS.appendChild(parts.trayText);
-          parts.cat = Kit.el('g', { 'aria-hidden': 'true' });
-          parts.tray = Kit.el('g', {});
-          parts.drag = Kit.el('g', { 'pointer-events': 'none' });
-          svgS.appendChild(parts.cat);
-          svgS.appendChild(parts.tray);
-          svgS.appendChild(parts.drag);
-        }
-
-        function blockMarkup(b, x, yb, live, ring) {
-          var attrs = ' aria-hidden="true"';
-          if (live) {
-            var where = { L: 'on the left pan', R: 'on the right pan', T: "on the seller's tray" }[
-              b.place
-            ];
-            var act =
-              b.place === 'T'
-                ? 'Tap to put it back on the ' + (b.home === 'L' ? 'left' : 'right') + ' pan.'
-                : 'Tap to take it off.';
-            attrs = Kit.piece('block', b.id, b.kg + ' kg weight ' + where + '. ' + act);
-          }
-          return (
-            '<g' +
-            attrs +
-            '><rect x="' +
-            (x - 28) +
-            '" y="' +
-            (yb - 50) +
-            '" width="56" height="52" fill="transparent"/>' +
-            weightShape(x, yb, b.kg, ring) +
-            '</g>'
-          );
-        }
-        function stackX(i, n, per, gap) {
-          var row = Math.floor(i / per);
-          var inRow = Math.min(per, n - row * per);
-          return (i - row * per - (inRow - 1) / 2) * gap;
-        }
-        /* The group of each bag, from the lines the kid drew between the bags. */
-        function groupOf(s, k) {
-          var g = 0;
-          for (var i = 0; i < k; i += 1) if (s.cuts[i]) g += 1;
-          return g;
-        }
-        function panMarkup(s, side, live) {
-          var w = weigh(s);
-          var out =
-            '<path d="M-54 2 L0 ' +
-            -HANG +
-            ' L54 2" fill="none" stroke="#8a6a24" stroke-width="1.5" stroke-dasharray="3 3"/>';
-          var list = s.blocks.filter(function (b) {
-            return b.place === side;
-          });
-          var n = side === 'R' && s.groups ? s.groups : list.length;
-          for (var i = 0; i < n; i += 1) {
-            var bx = stackX(i, n, 2, 58);
-            var by = -2 - Math.floor(i / 2) * 50;
-            out +=
-              side === 'R' && s.groups
-                ? blockMarkup({ kg: w.sR / s.groups }, bx, by, false, GROUP[i % GROUP.length])
-                : blockMarkup(list[i], bx, by, live, '');
-          }
-          var top = -2 - Math.ceil(n / 2) * 50;
-          if (side === 'L') {
-            var per = Math.min(s.a, 3);
-            for (var k = 0; k < s.a; k += 1) {
-              out += bagShape(
-                stackX(k, s.a, per, 37),
-                top - Math.floor(k / per) * 38,
-                s.checked ? String(s.x) : 'x',
-                s.groups ? GROUP[groupOf(s, k) % GROUP.length] : '',
-              );
-            }
-          }
-          if (side === 'R' && s.catOn) {
-            out +=
-              '<g' +
-              Kit.piece('cat', 1, 'The cat is on the right pan. Tap to send it off.') +
-              '><rect x="-30" y="' +
-              (top - 60) +
-              '" width="60" height="60" fill="transparent"/><g class="ring">' +
-              Kit.catBody(0, top) +
-              '</g></g>';
-          }
-          return (
-            out + '<path d="M-58 0 H58 Q52 14 0 14 Q-52 14 -58 0 Z" fill="#c9a35b"' + STROKE + '/>'
-          );
-        }
-        /* Split by hand: the bags in a row on the tray; tap between two bags to draw a line. */
-        function stripMarkup(s) {
-          var out = '';
-          var gap = 54;
-          var x0 = 180 - ((s.a - 1) * gap) / 2;
-          for (var k = 0; k < s.a; k += 1)
-            out += bagShape(
-              x0 + k * gap,
-              364,
-              'x',
-              s.groups ? GROUP[groupOf(s, k) % GROUP.length] : '',
-            );
-          for (var i = 0; i < s.a - 1; i += 1) {
-            var mx = x0 + i * gap + gap / 2;
-            var on = !!s.cuts[i];
-            out +=
-              '<g' +
-              Kit.piece(
-                'cut',
-                i,
-                (on ? 'Remove the line' : 'Draw a line') +
-                  ' between bag ' +
-                  (i + 1) +
-                  ' and bag ' +
-                  (i + 2),
-              ) +
-              '><rect x="' +
-              (mx - 27) +
-              '" y="310" width="54" height="60" fill="transparent"/><path class="ring" d="M' +
-              mx +
-              ' 314 V368" stroke="' +
-              (on ? '#c23b3b' : '#c9a35b') +
-              '" stroke-width="' +
-              (on ? 3 : 1.5) +
-              '" stroke-dasharray="' +
-              (on ? 'none' : '3 4') +
-              '"/></g>';
-          }
-          return out;
-        }
-
-        function drawScale(s) {
-          var w = weigh(s);
-          var th = tilt(w);
-          var r = (th * Math.PI) / 180;
-          var live = !s.checked && !s.groups;
-          var splitting = canSplit(s);
-          parts.beam.style.transform = 'rotate(' + th + 'deg)';
-          parts.panL.style.transform =
-            'translate(' +
-            (PIVOT.x - ARM * Math.cos(r)) +
-            'px,' +
-            (PIVOT.y - ARM * Math.sin(r) + HANG) +
-            'px)';
-          parts.panR.style.transform =
-            'translate(' +
-            (PIVOT.x + ARM * Math.cos(r)) +
-            'px,' +
-            (PIVOT.y + ARM * Math.sin(r) + HANG) +
-            'px)';
-          parts.panL.innerHTML = panMarkup(s, 'L', live && !splitting);
-          parts.panR.innerHTML = panMarkup(s, 'R', live && !splitting);
-          var tray = s.blocks.filter(function (b) {
-            return b.place === 'T';
-          });
-          parts.trayText.style.display = tray.length || splitting ? 'none' : '';
-          parts.tray.innerHTML = splitting
-            ? stripMarkup(s)
-            : tray
-                .map(function (b, i) {
-                  return blockMarkup(b, 180 + stackX(i, tray.length, 6, 58), 366, live, '');
-                })
-                .join('');
-          parts.cat.innerHTML = s.catOn ? '' : Kit.catBody(214, 302);
-          var level = th === 0;
-          var lighter = w.L < w.R ? 'left' : 'right';
-          var L = lhs(s.a, w.sL);
-          var R = (w.sR || '0') + (s.catOn ? ' + cat' : '');
-          svgS.setAttribute(
-            'aria-label',
-            'Balance scale. Left pan ' +
-              (s.a === 1 ? '' : s.a) +
-              'x' +
-              (w.sL ? ' + ' + w.sL : '') +
-              ', right pan ' +
-              R +
-              (level ? '. It is level.' : '. It is tipped: the ' + lighter + ' pan is lighter.'),
-          );
-          Kit.show($('eq'), [
-            L,
-            ' ',
-            { cls: level ? 'rel-ok' : 'rel-bad', t: level ? '=' : w.L < w.R ? '<' : '>' },
-            ' ',
-            R,
-          ]);
-          $('hintline').textContent = s.catOn
-            ? 'Tipped: the cat is on the right pan.'
-            : s.checked
-              ? 'Every bag weighs ' + s.x + ' kg, and the scale is level.'
-              : splitting
-                ? 'Tap between two bags on the tray to split them into equal groups.'
-                : level
-                  ? 'Level: both pans weigh the same. Drag a weight, or tap it.'
-                  : 'Tipped: the ' + lighter + ' pan is lighter.';
-        }
-
-        function scaleActions(s, act) {
-          var w = weigh(s);
-          if (s.solved) {
-            act.appendChild(
-              button('Check: put ' + s.x + ' back in place of x', 'primary wide', checkScale),
-            );
-            return;
-          }
-          if (s.groups) {
-            var p = document.createElement('p');
-            p.textContent =
-              s.groups +
-              ' groups of ' +
-              s.a / s.groups +
-              (s.a / s.groups === 1 ? ' bag' : ' bags') +
-              ', and ' +
-              w.sR +
-              ' kg in ' +
-              s.groups +
-              ' groups of ' +
-              w.sR / s.groups +
-              ' kg. Each colour balances the same colour.';
-            act.appendChild(p);
-            act.appendChild(button('Keep one group on each pan', 'primary wide', keepGroup));
-            return;
-          }
-          if (canSplit(s)) {
-            var chips = document.createElement('div');
-            chips.className = 'chips';
-            chips.setAttribute('role', 'group');
-            chips.setAttribute('aria-label', 'Or choose a number of groups');
-            for (var k = 2; k <= Math.max(5, s.a); k += 1)
-              chips.appendChild(button(k + ' groups', '', split.bind(null, k)));
-            act.appendChild(chips);
-          }
-        }
-
-        function moveBlock(id, place) {
-          var s = S.cur;
-          var b = s.blocks.filter(function (o) {
-            return o.id === id;
-          })[0];
-          if (!b || b.place === place || s.checked || s.groups) return;
-          var before = weigh(s);
-          b.place = place;
-          s.cuts = [];
-          var w = weigh(s);
-          var lighter = w.L < w.R ? 'left' : 'right';
-          if (w.L === w.R) {
-            var last = s.lines[s.lines.length - 1];
-            var L = lhs(s.a, w.sL);
-            if (L !== last.l || String(w.sR) !== last.r) {
-              var d = w.sR - last.sR;
-              s.lines.push({
-                l: L,
-                r: String(w.sR),
-                mv: (d < 0 ? MINUS + ' ' : '+ ') + Math.abs(d),
-                sR: w.sR,
-              });
-              say(
-                'omar',
-                'happy',
-                (d < 0 ? 'You took ' + -d + ' kg off' : 'You put ' + d + ' kg on') +
-                  ' both pans, and it stayed level. Same on both sides, still equal.',
-              );
-            } else say('omar', 'calm', 'Level again, back where we started.');
-            feedback('', '');
-            if (w.sL === 0 && s.a === 1) solved();
-          } else if (before.L === before.R) {
-            s.tips += 1;
-            if (s.tips === 1) say('cat', 'look', 'Meow? It tipped. Only one pan changed.');
-            else
-              say(
-                'omar',
-                'wow',
-                'Whoa, it tipped. The ' +
-                  lighter +
-                  ' pan is lighter. Do the same to the other pan.',
-              );
-          } else say('omar', 'think', 'Still tipped. The ' + lighter + ' pan is lighter.');
-          draw();
-        }
-        /* The lines drawn by hand make equal groups, unequal groups, or none yet. */
-        function fromCuts() {
-          var s = S.cur;
-          var sizes = [1];
-          for (var i = 0; i < s.a - 1; i += 1) {
-            if (s.cuts[i]) sizes.push(1);
-            else sizes[sizes.length - 1] += 1;
-          }
-          s.groups = 0;
-          if (sizes.length === 1) {
-            say('omar', 'think', 'Draw lines between the bags to make equal groups.');
-          } else if (
-            sizes.every(function (v) {
-              return v === sizes[0];
+        /* ---- Text: x^{2} is a power, [[1/2]] a fraction, *x* an italic letter ---- */
+        function text(target, content) {
+          target.textContent = '';
+          String(content === undefined || content === null ? '' : content)
+            .replace(/\([^()\n]{1,18}\)/g, function (t) {
+              return t.replace(/ /g, '\u00a0');
             })
-          ) {
-            s.groups = sizes.length;
-            say('omar', 'happy', 'Equal groups. Same colour, same weight on both pans.');
-          } else {
-            say('omar', 'think', 'Those groups are not equal: ' + sizes.join(', ') + ' bags.');
-          }
-          feedback('', '');
-          draw();
+            .replace(/(\*[a-zA-Z]+\*) = (?=[−\d])/g, '$1\u00a0=\u00a0')
+            .replace(/(\*[a-z]+\*[²³]?) ([+−]) (?=\d)/g, '$1\u00a0$2\u00a0')
+            .replace(/(\d) (?=(?:mm|cm|m|km|g|kg|s|L|mL)(?![a-z]))/g, '$1\u00a0')
+            .replace(/ ([<>≤≥]) /g, '\u00a0$1\u00a0')
+            .replace(/(\([−\d.]+), (?=[−\d.]+\))/g, '$1,\u00a0')
+            .replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')
+            .replace(/(\d) : (?=[\d*])/g, '$1\u00a0:\u00a0')
+            .split(/(\n|\^\{[^{}]*\}|\[\[[^[\]]*\]\]|\*[a-zA-Z]+\*)/)
+            .forEach(function (bit) {
+              if (!bit) return;
+              if (bit === '\n') target.appendChild(make('br'));
+              else if (bit.slice(0, 2) === '^{') {
+                target.appendChild(text(make('sup'), bit.slice(2, -1)));
+              } else if (bit.slice(0, 2) === '[[') {
+                var p = bit.slice(2, -2).split('/');
+                var f = make('span', { cls: 'frac' });
+                p.forEach(function (t) {
+                  f.appendChild(text(make('span'), t));
+                });
+                target.appendChild(f);
+              } else if (/^\*[a-zA-Z]+\*$/.test(bit))
+                target.appendChild(make('i', {}, [bit.slice(1, -1)]));
+              else target.appendChild(document.createTextNode(bit));
+            });
+          return target;
         }
-        function toggleCut(i) {
-          var s = S.cur;
-          if (!canSplit(s)) return;
-          s.cuts[i] = !s.cuts[i];
-          fromCuts();
+        /** The same text for a spoken label. */
+        function plain(content) {
+          return String(content)
+            .replace(/\^\{([^{}]*)\}/g, ' to the power $1')
+            .replace(/\[\[([^[\]/]*)\/([^[\]/]*)\]\]/g, '$1 over $2')
+            .replace(/\*([a-zA-Z]+)\*/g, '$1');
         }
-        function split(k) {
-          var s = S.cur;
-          if (s.a % k !== 0) {
-            say(
-              'omar',
-              'wow',
-              s.a +
-                ' bags into ' +
-                k +
-                ' equal groups? We would have to cut a bag. The seller says no.',
-            );
-            feedback('Choose a number of groups that ' + s.a + ' bags share equally.', 'bad');
-            return;
-          }
-          s.cuts = [];
-          for (var i = 0; i < s.a - 1; i += 1) s.cuts[i] = (i + 1) % (s.a / k) === 0;
-          fromCuts();
-        }
-        function keepGroup() {
-          var s = S.cur;
-          var each = weigh(s).sR / s.groups;
-          s.lines.push({
-            l: lhs(s.a / s.groups, 0),
-            r: String(each),
-            mv: '÷ ' + s.groups,
-            sR: each,
-          });
-          s.a = s.a / s.groups;
-          s.blocks = [{ id: 50, kg: each, place: 'R', home: 'R' }];
-          s.groups = 0;
-          s.cuts = [];
-          if (s.a === 1) solved();
-          else say('omar', 'happy', 'Still level. Split again to get one bag on its own.');
-          draw();
-        }
-        function solved() {
-          var s = S.cur;
-          s.solved = true;
-          s.lines[s.lines.length - 1].ans = true;
-          say(
-            'omar',
-            'happy',
-            'One bag balances ' + s.x + ' kg, so ' + X + ' = ' + s.x + '. Now check it.',
-          );
-          feedback('', '');
-        }
-        function checkScale() {
-          var s = S.cur;
-          s.checked = true;
-          s.a = s.c.a;
-          s.blocks = newScale(s.c, s.free).blocks;
-          s.blocks[0].place = 'L';
-          var ax = s.c.a * s.x;
-          s.check =
-            'Check: ' +
-            s.c.a +
-            ' × ' +
-            s.x +
-            ' + ' +
-            s.c.b +
-            ' = ' +
-            ax +
-            ' + ' +
-            s.c.b +
-            ' = ' +
-            (ax + s.c.b) +
-            ' ✓';
-          feedback(
-            'Why it works: taking the same weight off both pans keeps them equal, and so does splitting both pans into the same number of equal groups. So one bag weighs ' +
-              s.x +
-              ' kg.',
-            'good',
-          );
-          if (s.free)
-            say('omar', 'happy', 'You solved your own equation. My secret was ' + s.x + ' kg.');
-          else {
-            say('omar', 'happy', doneLine(s));
-            markDone();
-            if (s.c.cat) setTimeout(catJumps.bind(null, s), Kit.reduced ? 0 : 900);
-          }
-          draw();
-        }
-        function doneLine(s) {
-          if (S.tab === 'balance')
-            return 'Checked. Grandma gets ' + 3 * s.x + ' kg of dates, and nobody opened a bag.';
-          if (S.tab === 'mistake')
-            return (
-              'Now I see it: I changed one side only. One bag of oranges weighs ' + s.x + ' kg.'
-            );
-          if (s.c.cat) return 'Checked. Wait, what is the cat doing?';
-          return 'Checked. One bag weighs ' + s.x + ' kg.';
-        }
-        function catJumps(s) {
-          if (S.cur !== s || s.catOn || s.catGone) return;
-          s.catOn = true;
-          say('cat', 'look', 'Meow. How much do I weigh?');
-          feedback(
-            'The cat jumped on the right pan, so the scale tipped. The cat is not in the equation: tap it to send it off.',
-            '',
-          );
-          draw();
-        }
-        function catOff() {
-          var s = S.cur;
-          if (!s || !s.catOn) return;
-          s.catOn = false;
-          s.catGone = true;
-          say('omar', 'happy', 'Off the scale, cat. Level again.');
-          feedback('The scale tipped by exactly the cat: ' + CAT + ' kg.', 'good');
-          draw();
-        }
-        function scaleHint(s) {
-          var w = weigh(s);
-          if (s.solved)
-            return (
-              'Put ' + s.x + ' in place of ' + X + ' in the first line and work out the left side.'
-            );
-          if (s.groups) return 'Keep one group on each pan.';
-          if (w.L !== w.R)
-            return 'The scale is tipped. Do the same to the other pan: take off, or put back, the same weight.';
-          if (w.sL > 0)
-            return (
-              'Undo the + ' +
-              w.sL +
-              ' first: take the ' +
-              w.sL +
-              ' kg off the left pan, then take ' +
-              w.sL +
-              ' kg off the right pan too.'
-            );
-          return (
-            'There are ' +
-            s.a +
-            ' bags. Tap between the bags on the tray to make ' +
-            s.a +
-            ' equal groups.'
-          );
+        /** A number as a kid reads it: a true minus sign, thin groups from 10 000 up. */
+        function num(n) {
+          var p = String(Math.abs(n)).split('.');
+          if (Math.abs(n) >= 10000) p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009');
+          return (n < 0 ? '−' : '') + p.join('.');
         }
 
-        /* ================= The number machine ================= */
-        var svgM = $('machine');
-        function newMachine(c) {
-          var minus = c.minus;
-          var times = c.times;
-          return {
-            kind: 'machine',
-            c: c,
-            x: answer(c),
-            mid: c.out + minus,
-            slots: [null, null],
-            checked: false,
-            cards: [
-              {
-                id: 'add',
-                t: '+ ' + minus,
-                f: function (v) {
-                  return v + minus;
-                },
-              },
-              {
-                id: 'mul',
-                t: '× ' + times,
-                f: function (v) {
-                  return v * times;
-                },
-              },
-              {
-                id: 'sub',
-                t: MINUS + ' ' + minus,
-                f: function (v) {
-                  return v - minus;
-                },
-              },
-              {
-                id: 'div',
-                t: '÷ ' + times,
-                f: function (v) {
-                  return v / times;
-                },
-              },
-            ],
-          };
+        /* ---- The parts a step draws with ---- */
+        ui.text = text;
+        ui.num = num;
+        ui.task = function (small, words) {
+          var t = $('task');
+          t.textContent = '';
+          t.appendChild(text(make('span', { cls: 'n' }), small));
+          t.appendChild(text(make('span', { cls: 'q' }), words));
+        };
+        ui.eq = function (words) {
+          text($('eq'), words);
+        };
+        /** The drawing: only numbers and escaped text may be in the markup. */
+        ui.scene = function (height, markup, label) {
+          var s = $('scene');
+          s.style.display = 'block';
+          s.setAttribute('viewBox', '0 0 360 ' + height);
+          s.setAttribute('aria-label', label || 'Drawing');
+          s.innerHTML = markup;
+        };
+        ui.line = function (words) {
+          text($('hintline'), words);
+        };
+        ui.say = function (words, kind) {
+          var f = $('feedback');
+          f.className = 'feedback' + (kind ? ' ' + kind : '');
+          text(f, words);
+        };
+        ui.metrics = function (list) {
+          var box = $('metrics');
+          box.className = 'metrics' + (list.length % 2 ? '' : ' even');
+          list.forEach(function (m) {
+            box.appendChild(
+              make('div', { cls: 'metric ' + (m[3] || '') }, [
+                text(make('div', { cls: 'k' }), m[0]),
+                text(make('div', { cls: 'v' }), m[1]),
+                text(make('div', { cls: 'f' }), m[2]),
+              ]),
+            );
+          });
+        };
+        /** Tiles in a grid: { t: text, tap: fn, on: pressed, cls, label, off }. */
+        ui.board = function (tiles, cols, more) {
+          var box = make('div', {
+            cls: 'board',
+            style: 'grid-template-columns:repeat(' + cols + ',minmax(0,1fr))',
+          });
+          tiles.forEach(function (t) {
+            var e = make(t.tap ? 'button' : 'div', { cls: 'tile ' + (t.cls || '') });
+            if (t.tap) {
+              e.type = 'button';
+              e.disabled = !!t.off;
+              if (t.on !== undefined) e.setAttribute('aria-pressed', t.on ? 'true' : 'false');
+              e.setAttribute('aria-label', t.label || plain(t.t));
+              e.addEventListener('click', function () {
+                t.tap();
+                draw();
+              });
+            }
+            e.appendChild(text(make('span'), t.t));
+            box.appendChild(e);
+          });
+          $(more || 'boards').appendChild(box);
+        };
+        function button(words, cls, fn, label) {
+          var b = Kit.button('', cls, fn, label);
+          text(b, words);
+          return b;
         }
-        var NEED = ['add', 'div'];
-        function box(x, y, w, text, o) {
-          o = o || {};
+        ui.act = function (words, cls, fn, label) {
+          var b = button(
+            words,
+            cls,
+            function () {
+              fn();
+              draw();
+            },
+            label,
+          );
+          $('act').appendChild(b);
+          return b;
+        };
+        ui.button = function (words, fn) {
+          var b = button(words, 'primary', function () {
+            fn();
+            draw();
+          });
+          $('actions').appendChild(b);
+          return b;
+        };
+        /** One row: moves [[sign, spoken label, fn, off]], half on each side of the text. */
+        ui.mover = function (moves, words) {
+          var row = make('div', { cls: 'move', role: 'group', 'aria-label': 'Change it' });
+          moves.forEach(function (m, i) {
+            if (i === moves.length / 2)
+              row.appendChild(text(make('output', { 'aria-live': 'polite' }), words));
+            var b = button(
+              m[0],
+              '',
+              function () {
+                m[2]();
+                draw();
+              },
+              m[1],
+            );
+            b.disabled = !!m[3];
+            row.appendChild(b);
+          });
+          $('act').appendChild(row);
+        };
+        ui.pick = function (count, at, isDone, word, go) {
+          // More than six do not fit in one row at 44 points.
+          $('pick').style.gridTemplateColumns = count > 6 ? 'repeat(5, minmax(0, 1fr))' : '';
+          $('pick').style.gridAutoFlow = count > 6 ? 'row' : '';
+          for (var i = 0; i < count; i += 1) addPick(i, at, isDone(i), word, go);
+        };
+        function addPick(n, at, done, word, go) {
+          var b = Kit.button(
+            String(n + 1),
+            (n === at ? 'chosen ' : '') + (done ? 'done' : ''),
+            function () {
+              go(n);
+              draw();
+            },
+            word + ' ' + (n + 1) + (done ? ', done' : ''),
+          );
+          b.setAttribute('aria-pressed', n === at ? 'true' : 'false');
+          $('pick').appendChild(b);
+        }
+        /** The step is finished: what it showed, and the way on. */
+        ui.done = function (words) {
+          ui.say(words, 'good');
+          var i = ids().indexOf(S.tab);
+          var next = L.steps[i + 1] || { id: 'practice', tab: 'Practice' };
+          ui.button('Next: ' + next.tab, function () {
+            open(next.id);
+          });
+        };
+
+        /* ---- A question. kind: slots (numbers typed into parts), one (options), many (tiles) ---- */
+        function slots(q) {
+          return (q.parts || [])
+            .filter(function (p) {
+              return typeof p !== 'string';
+            })
+            .map(function (p) {
+              return typeof p === 'number' ? { v: p } : p;
+            });
+        }
+        function same(a, b) {
           return (
-            '<rect class="ring" x="' +
-            (x - w / 2) +
-            '" y="' +
-            (y - 24) +
-            '" width="' +
-            w +
-            '" height="48" rx="12" fill="' +
-            (o.fill || '#f6ead3') +
-            '" stroke="' +
-            (o.stroke || '#0f2542') +
-            '" stroke-width="' +
-            (o.sw || 1.5) +
-            '" stroke-dasharray="' +
-            (o.dash || 'none') +
-            '"/><text x="' +
-            x +
-            '" y="' +
-            (y + 7) +
-            '" text-anchor="middle" font-family="Jost" font-size="20" font-weight="500" fill="' +
-            (o.ink || '#0f2542') +
-            '">' +
-            text +
-            '</text>'
+            a.length === b.length &&
+            a.every(function (v, i) {
+              return v === b[i];
+            })
           );
         }
-        function chalk(x, y, text, size, colour) {
+        function sorted(a) {
+          return a.slice().sort(function (x, y) {
+            return x - y;
+          });
+        }
+        function rightSlots(q, values) {
+          var order = q.any
+            ? sorted
+            : function (v) {
+                return v;
+              };
+          return [
+            slots(q).map(function (p) {
+              return p.v;
+            }),
+          ]
+            .concat(q.also || [])
+            .some(function (w) {
+              return same(order(w), order(values));
+            });
+        }
+        function reasonOf(q, values) {
+          var hit = (q.why || []).filter(function (w) {
+            return same(q.any ? sorted(w[0]) : w[0], q.any ? sorted(values) : values);
+          })[0];
+          return hit ? hit[1] : q.no || 'Not yet. Try again, or press Hint.';
+        }
+        function freshQ(q) {
+          return {
+            typed: slots(q).map(function () {
+              return '';
+            }),
+            at: 0,
+            sel: [],
+            tried: null,
+            note: '',
+            kind: '',
+            done: false,
+          };
+        }
+        function judge(q, st, ok, why) {
+          st.done = ok;
+          st.note = ok ? '' : why;
+          st.kind = ok ? 'good' : 'bad';
+          if (S.tab === 'practice' && ok) Kit.progress(count(S.practice.list), L.practice.length);
+        }
+        function valueOf(t) {
+          return Number(t.replace('−', '-'));
+        }
+        function drawSlots(q, st) {
+          var list = slots(q);
+          var row = make('div', { cls: 'screen' });
+          var boxes = [];
+          var check;
+          var n = 0;
+          q.parts.forEach(function (p) {
+            // Between two gaps with names the comma would start a line: a space is enough.
+            // A line break in the text starts a new line of the row.
+            if (typeof p === 'string') {
+              p.split('\n').forEach(function (line, k) {
+                if (k) row.appendChild(make('i', { cls: 'break' }));
+                if (line)
+                  row.appendChild(text(make('span'), line.replace(/, (?=[A-Za-z])/g, ' \u00a0')));
+              });
+              return undefined;
+            }
+            var i = n;
+            n += 1;
+            if (list.length === 1 || st.done) {
+              boxes[i] = make('output', {
+                cls: 'slot' + (p.up ? ' up' : ''),
+                'aria-live': 'polite',
+                'aria-label': 'Your answer',
+              });
+            } else {
+              boxes[i] = Kit.button('', '', function () {
+                st.at = i;
+                show();
+              });
+              boxes[i].className = 'slot' + (p.up ? ' up' : '');
+            }
+            return row.appendChild(boxes[i]);
+          });
+          function full() {
+            return st.typed.every(function (t) {
+              return /\d/.test(t);
+            });
+          }
+          function show() {
+            boxes.forEach(function (b, i) {
+              b.textContent = st.typed[i] || '?';
+              if (b.tagName === 'BUTTON') {
+                b.setAttribute('aria-pressed', i === st.at ? 'true' : 'false');
+                b.setAttribute('aria-label', 'Box ' + (i + 1) + ': ' + (st.typed[i] || 'empty'));
+              }
+            });
+            if (check) check.disabled = !full();
+          }
+          $('act').appendChild(row);
+          show();
+          if (st.done) return;
+          var keys = make('div', { cls: 'keys', role: 'group', 'aria-label': 'Number pad' });
+          var type = function (t) {
+            st.typed[st.at] = t;
+            st.note = '';
+            ui.say('');
+            show();
+          };
+          '1234567890'
+            .split('')
+            .concat(q.neg ? '−' : '.')
+            .forEach(function (c) {
+              keys.appendChild(
+                Kit.button(
+                  c,
+                  '',
+                  function () {
+                    var t = st.typed[st.at];
+                    if (c === '−') return type(t[0] === '−' ? t.slice(1) : '−' + t);
+                    if (t.length > 7 || (c === '.' && t.indexOf('.') >= 0)) return undefined;
+                    return type(t + c);
+                  },
+                  { '−': 'Minus', '.': 'Decimal point' }[c] || c,
+                ),
+              );
+            });
+          keys.appendChild(
+            Kit.button(
+              '⌫',
+              '',
+              function () {
+                type(st.typed[st.at].slice(0, -1));
+              },
+              'Delete',
+            ),
+          );
+          $('act').appendChild(keys);
+          check = Kit.button('Check', 'primary', function () {
+            var v = st.typed.map(valueOf);
+            judge(q, st, rightSlots(q, v), reasonOf(q, v));
+            draw();
+            $('feedback').scrollIntoView({ block: 'nearest' });
+          });
+          $('actions').appendChild(check);
+          show();
+        }
+        function drawOne(q, st) {
+          q.options.forEach(function (o, i) {
+            var cls =
+              'wide option' +
+              (st.done && i === q.a ? ' right' : st.tried === i && !st.done ? ' wrong' : '');
+            var b = ui.act(o, cls, function () {
+              st.tried = i;
+              judge(
+                q,
+                st,
+                i === q.a,
+                (q.why && q.why[i]) || q.no || 'Not yet. Try again, or press Hint.',
+              );
+            });
+            b.disabled = st.done;
+          });
+        }
+        function drawMany(q, st) {
+          ui.board(
+            q.options.map(function (o, i) {
+              var on = st.sel.indexOf(i) >= 0;
+              var right = q.a.indexOf(i) >= 0;
+              return {
+                t: o,
+                on: on,
+                off: st.done,
+                cls:
+                  (st.done && right ? 'good' : st.tried === i ? 'bad' : '') +
+                  (q.words ? ' word' : ''),
+                tap: function () {
+                  st.note = '';
+                  st.tried = null;
+                  if (on) st.sel.splice(st.sel.indexOf(i), 1);
+                  else st.sel.push(i);
+                },
+              };
+            }),
+            q.cols || 4,
+          );
+          if (st.done) return;
+          var check = Kit.button('Check', 'primary', function () {
+            var extra = st.sel.filter(function (i) {
+              return q.a.indexOf(i) < 0;
+            });
+            var missing = q.a.length - (st.sel.length - extra.length);
+            st.tried = extra.length ? extra[0] : null;
+            judge(
+              q,
+              st,
+              !extra.length && !missing,
+              extra.length
+                ? (q.why && q.why[q.options[extra[0]]]) ||
+                    plain(q.options[extra[0]]) + ' does not belong. ' + (q.no || '')
+                : missing === 1
+                  ? 'So far so good. One is missing.'
+                  : 'So far so good. ' + missing + ' are missing.',
+            );
+            draw();
+            $('feedback').scrollIntoView({ block: 'nearest' });
+          });
+          check.disabled = !st.sel.length;
+          $('actions').appendChild(check);
+        }
+        function count(list) {
+          return list.filter(function (q) {
+            return q.done;
+          }).length;
+        }
+        /** A list of questions: the practice, or a guided step. */
+        function drawList(list, st, word, end) {
+          var q = list[st.at];
+          var s = st.list[st.at];
+          ui.pick(
+            list.length,
+            st.at,
+            function (i) {
+              return st.list[i].done;
+            },
+            word,
+            function (i) {
+              st.at = i;
+            },
+          );
+          ui.task(
+            word + ' ' + (st.at + 1) + ' · ' + count(st.list) + ' of ' + list.length + ' done',
+            q.q,
+          );
+          if (q.eq) ui.eq(q.eq);
+          if (q.pic) L.pictures[q.pic[0]](ui, q.pic.slice(1), s);
+          if (q.options) (Array.isArray(q.a) ? drawMany : drawOne)(q, s);
+          else drawSlots(q, s);
+          if (!s.done) {
+            if (s.note) ui.say(s.note, s.kind);
+            $('actions').appendChild(
+              Kit.button('Hint', '', function () {
+                s.note = q.hint;
+                s.kind = '';
+                draw();
+                $('feedback').scrollIntoView({ block: 'nearest' });
+              }),
+            );
+            return;
+          }
+          var left = st.list
+            .map(function (x, i) {
+              return x.done ? -1 : i;
+            })
+            .filter(function (i) {
+              return i >= 0;
+            });
+          if (!left.length) return end('Correct. ' + q.ok);
+          ui.say('Correct. ' + q.ok, 'good');
+          ui.button('Next ' + word.toLowerCase(), function () {
+            st.at =
+              left.filter(function (i) {
+                return i > st.at;
+              })[0] || left[0];
+          });
+        }
+
+        /* ---- The page ---- */
+        function ids() {
+          return L.steps.map(function (s) {
+            return s.id;
+          });
+        }
+        function shell() {
+          var main = $('lab');
+          main.appendChild(text(make('h1'), L.title));
+          main.appendChild(text(make('p', { cls: 'intro' }), L.intro));
+          var tabs = make('div', { cls: 'tabs', role: 'tablist', 'aria-label': 'Lab steps' });
+          L.steps.concat({ id: 'practice', tab: 'Practice' }).forEach(function (s, i) {
+            var t = make('button', { cls: 'tab', role: 'tab', type: 'button', 'data-tab': s.id }, [
+              make('span', { cls: 'n' }, [s.id === 'practice' ? 'Try it' : 'Step ' + (i + 1)]),
+              s.tab,
+            ]);
+            t.addEventListener('click', function () {
+              open(s.id);
+            });
+            tabs.appendChild(t);
+          });
+          main.appendChild(tabs);
+          var card = make('section', { cls: 'card stage', 'aria-label': 'Task and drawing' });
+          card.appendChild(
+            make('div', { cls: 'pick', id: 'pick', role: 'group', 'aria-label': 'Choose one' }),
+          );
+          card.appendChild(make('p', { cls: 'task', id: 'task', 'aria-live': 'polite' }));
+          card.appendChild(make('p', { cls: 'eqline', id: 'eq', 'aria-live': 'polite' }));
+          card.appendChild(
+            Kit.el('svg', {
+              class: 'scene',
+              id: 'scene',
+              viewBox: '0 0 360 200',
+              role: 'group',
+              'aria-label': 'Drawing',
+            }),
+          );
+          card.appendChild(make('div', { id: 'boards' }));
+          card.appendChild(make('p', { cls: 'hintline', id: 'hintline' }));
+          card.appendChild(make('div', { cls: 'act', id: 'act' }));
+          card.appendChild(make('p', { cls: 'feedback', id: 'feedback', 'aria-live': 'polite' }));
+          card.appendChild(make('div', { cls: 'actions', id: 'actions' }));
+          card.appendChild(make('div', { cls: 'metrics', id: 'metrics', 'aria-live': 'polite' }));
+          var how = make('section', { cls: 'card', 'aria-label': 'How to do it' }, [
+            make('h2', { id: 'howtitle' }),
+            make('ol', { cls: 'how', id: 'how' }),
+          ]);
+          main.appendChild(make('div', { cls: 'layout' }, [card, how]));
+          var ul = make('ul');
+          L.words.forEach(function (w) {
+            ul.appendChild(
+              make('li', {}, [text(make('b'), w[0]), text(make('span', { cls: 'f' }), w[1])]),
+            );
+          });
+          main.appendChild(
+            make('section', { cls: 'card ref', 'aria-label': 'Words and rules' }, [
+              make('h2', {}, ['Words and rules']),
+              ul,
+            ]),
+          );
+        }
+        function fresh() {
+          var s = { tab: L.steps[0].id };
+          var list = function (qs) {
+            return { at: 0, list: qs.map(freshQ) };
+          };
+          L.steps.forEach(function (x) {
+            s[x.id] = x.rounds ? list(x.rounds) : x.start();
+          });
+          s.practice = list(L.practice);
+          return s;
+        }
+        function draw() {
+          ['pick', 'boards', 'act', 'actions', 'metrics', 'eq', 'hintline'].forEach(function (id) {
+            $(id).textContent = '';
+          });
+          $('scene').style.display = 'none';
+          ui.say('');
+          var step = L.steps.filter(function (s) {
+            return s.id === S.tab;
+          })[0];
+          if (!step) {
+            drawList(L.practice, S.practice, 'Question', function (words) {
+              ui.say(words + ' All ' + L.practice.length + ' done. ' + L.end, 'good');
+            });
+          } else if (step.rounds) {
+            drawList(step.rounds, S[step.id], 'Task', function (words) {
+              ui.done(words + (step.end ? ' ' + step.end : ''));
+            });
+          } else step.draw(ui, S[step.id]);
+          $('pick').hidden = !$('pick').childNodes.length;
+          var how = step ? step.how : L.how;
+          text($('howtitle'), how[0]);
+          $('how').textContent = '';
+          how.slice(1).forEach(function (t) {
+            $('how').appendChild(text(make('li'), t));
+          });
+        }
+        function open(tab) {
+          S.tab = tab;
+          document.querySelectorAll('.tab').forEach(function (t) {
+            t.setAttribute('aria-selected', t.dataset.tab === tab ? 'true' : 'false');
+          });
+          draw();
+          window.scrollTo(0, 0);
+        }
+        /* Reset asks first: a second press within four seconds clears the lab. */
+        function resetAsks() {
+          var b = $('reset');
+          var asked = 0;
+          b.addEventListener('click', function () {
+            if (!asked) {
+              b.textContent = 'Clear all?';
+              asked = setTimeout(function () {
+                asked = 0;
+                b.textContent = 'Reset';
+              }, 4000);
+              return;
+            }
+            clearTimeout(asked);
+            asked = 0;
+            b.textContent = 'Reset';
+            S = fresh();
+            open(S.tab);
+            Kit.progress(0, L.practice.length);
+          });
+        }
+        /** options from a range, and the right tiles by their text. */
+        function ready(q) {
+          if (q.range) {
+            q.options = [];
+            for (var v = q.range[0]; v <= q.range[1]; v += 1) q.options.push(String(v));
+          }
+          if (Array.isArray(q.a))
+            q.a = q.a.map(function (t) {
+              return q.options.indexOf(String(t));
+            });
+        }
+        /** A table: the first row is the head; on: "row.column" cells to mark. */
+        function sheet(ui, rows, title, on) {
+          var t = make('table', { cls: 'data' });
+          if (title) t.appendChild(text(make('caption'), title));
+          rows.forEach(function (r, i) {
+            var tr = make('tr');
+            r.forEach(function (c, j) {
+              var mark = on && on.indexOf(i + '.' + j) >= 0 ? { cls: 'on' } : {};
+              tr.appendChild(
+                text(make(i && j ? 'td' : 'th', mark), typeof c === 'number' ? num(c) : c),
+              );
+            });
+            t.appendChild(tr);
+          });
+          $('boards').appendChild(t);
+        }
+        /** The table as a picture of a question: ['table', rows, title, cells to mark at the end]. */
+        function table(ui, a, st) {
+          sheet(ui, a[0], a[1], st.done ? a[2] : null);
+        }
+        /** The end of one task of a step: on to the next open one, or to the next step. */
+        function finish(ui, s, count, ok, words, word) {
+          var left = [];
+          for (var i = 0; i < count; i += 1) if (!ok(i)) left.push(i);
+          if (!left.length) return ui.done(words);
+          ui.say(words, 'good');
+          return ui.button('Next ' + word, function () {
+            s.at = left[0];
+          });
+        }
+        function run(lab) {
+          L = lab;
+          L.practice.forEach(ready);
+          L.steps.forEach(function (s) {
+            (s.rounds || []).forEach(ready);
+          });
+          shell();
+          S = fresh();
+          resetAsks();
+          /* A piece that a step makes with Kit.piece('h', id, label) is dragged or tapped. */
+          var act = function (kind) {
+            return function (p, id, start) {
+              var step = L.steps.filter(function (s) {
+                return s.id === S.tab;
+              })[0];
+              if (!step || !step[kind === 'tap' ? 'tap' : 'drag']) return;
+              if (kind === 'tap') step.tap(S[step.id], p);
+              else {
+                if (!from) from = JSON.parse(JSON.stringify(S[step.id]));
+                step.drag(S[step.id], id, p.x - start.x, start.y - p.y, from);
+                if (kind === 'drop') from = null;
+              }
+              draw();
+            };
+          };
+          Kit.pieces($('scene'), 'h', {
+            tap: act('tap'),
+            move: act('move'),
+            drop: act('drop'),
+            cancel: function () {
+              from = null;
+            },
+          });
+          open(S.tab);
+          Kit.progress(0, L.practice.length);
+        }
+        /* ---- Drawings that several labs share: numbers and escaped text only ---- */
+        var C = {
+          ink: '#0f2542',
+          line: '#dce2ea',
+          blue: '#1c6fb7',
+          tile: '#e8f1fa',
+          gold: '#c9a35b',
+          deep: '#8a6a24',
+          red: '#c23b3b',
+          green: '#0e7a5b',
+          mute: '#51607a',
+        };
+        function word(x, y, t, colour, size, anchor) {
           return (
             '<text x="' +
             x +
             '" y="' +
             y +
-            '" text-anchor="middle" font-family="Jost" font-size="' +
-            (size || 20) +
+            '" font-size="' +
+            (size || 15) +
+            '" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-opacity="0.85" text-anchor="' +
+            (anchor || 'middle') +
             '" fill="' +
-            (colour || '#f5f1e6') +
+            (colour || C.ink) +
             '">' +
-            text +
+            Kit.esc(t) +
             '</text>'
           );
         }
-        function arrow(x1, x2, y) {
+        /** n dots in equal rows; the dots left over stand apart, in red. */
+        function dots(n, rows) {
+          var cols = Math.floor(n / rows);
+          var over = n - rows * cols;
+          var g = Math.min(30, 330 / Math.max(cols, over), 150 / (rows + (over ? 1.5 : 0)));
+          var x = 180 - ((cols - 1) * g) / 2;
+          var y = 84 - ((rows - 1 + (over ? 1.5 : 0)) * g) / 2;
+          var m = '';
+          for (var i = 0; i < n; i += 1) {
+            var left = i >= rows * cols;
+            var k = left ? i - rows * cols : i % cols;
+            var row = left ? rows + 0.5 : Math.floor(i / cols);
+            m +=
+              '<circle cx="' +
+              (x + k * g) +
+              '" cy="' +
+              (y + row * g) +
+              '" r="' +
+              g * 0.36 +
+              '" fill="' +
+              (left ? C.red : C.blue) +
+              '"/>';
+          }
+          return m;
+        }
+        /** A number line: o = { min, max, step, marks: [[value, colour, text]], hops: [[a, b, colour, side]] }. */
+        function numberLine(o, y) {
+          var at = function (v) {
+            return Math.round((22 + ((v - o.min) / (o.max - o.min)) * 316) * 10) / 10;
+          };
+          var late = '';
+          var m = '<path d="M10 ' + y + 'H350" stroke="' + C.ink + '" stroke-width="1.5"/>';
+          for (var v = o.min; v <= o.max; v += o.step) {
+            m +=
+              '<path d="M' +
+              at(v) +
+              ' ' +
+              (y - 4) +
+              'v8" stroke="' +
+              C.ink +
+              '" stroke-width="1.5"/>';
+            if (!o.every || Math.round((v - o.min) / o.step) % o.every === 0)
+              late += word(at(v), y + 20, num(v), C.mute, 12);
+          }
+          (o.hops || []).forEach(function (h) {
+            var up = h[3] || -1;
+            var w = Math.abs(at(h[1]) - at(h[0])) / 2;
+            m +=
+              '<path d="M' +
+              at(h[0]) +
+              ' ' +
+              (y + up * 5) +
+              'Q' +
+              (at(h[0]) + at(h[1])) / 2 +
+              ' ' +
+              (y + up * Math.min(64, 18 + w * 1.2)) +
+              ' ' +
+              at(h[1]) +
+              ' ' +
+              (y + up * 5) +
+              '" fill="none" stroke="' +
+              h[2] +
+              '" stroke-width="2"/>';
+          });
+          m += late;
+          (o.marks || []).forEach(function (k) {
+            m +=
+              '<circle cx="' +
+              at(k[0]) +
+              '" cy="' +
+              y +
+              '" r="8" fill="' +
+              k[1] +
+              '" stroke="' +
+              C.ink +
+              '" stroke-width="1.5"/>';
+            if (k[2]) m += word(at(k[0]), y - (o.hops && o.hops.length ? 34 : 16), k[2], C.ink, 15);
+          });
+          return m;
+        }
+        /** Two sets of primes and what they share. */
+        function venn(names, left, both, right, piece) {
+          var put = function (list, cx, side) {
+            return list
+              .map(function (p, i) {
+                var cols = list.length > 3 ? 2 : 1;
+                var rows = Math.ceil(list.length / cols);
+                var x = cx + (cols === 2 ? (i % 2 ? 26 : -26) : 0);
+                var y = 108 + (Math.floor(i / cols) - (rows - 1) / 2) * 52;
+                return (
+                  '<g' +
+                  (piece && side !== 'both'
+                    ? Kit.piece('h', side + i, 'Prime ' + p + ', ' + side)
+                    : '') +
+                  '><circle cx="' +
+                  x +
+                  '" cy="' +
+                  y +
+                  '" r="26" fill="transparent"/><circle class="ring" cx="' +
+                  x +
+                  '" cy="' +
+                  y +
+                  '" r="17" fill="' +
+                  (side === 'both' ? '#f0dfba' : '#fff') +
+                  '" stroke="' +
+                  (side === 'both' ? C.deep : C.blue) +
+                  '" stroke-width="1.5"/>' +
+                  word(x, y + 6, String(p), C.ink, 17) +
+                  '</g>'
+                );
+              })
+              .join('');
+          };
+          return (
+            '<circle cx="132" cy="108" r="92" fill="#e8f1fa" fill-opacity=".7" stroke="' +
+            C.blue +
+            '" stroke-width="1.5"/><circle cx="228" cy="108" r="92" fill="#e8f1fa" fill-opacity=".7" stroke="' +
+            C.blue +
+            '" stroke-width="1.5"/>' +
+            word(40, 18, names[0], C.blue, 18) +
+            word(320, 18, names[1], C.blue, 18) +
+            put(left, 84, 'left') +
+            put(both, 180, 'both') +
+            put(right, 276, 'right')
+          );
+        }
+        /** A pyramid of numbers, top row first; each number is made from the two below it. */
+        function pyramid(rows) {
+          var h = 44;
+          var w = 74;
+          return rows
+            .map(function (r, i) {
+              return r
+                .map(function (t, j) {
+                  var x = 180 + (j - (r.length - 1) / 2) * w;
+                  var ask = t === '?';
+                  return (
+                    '<rect x="' +
+                    (x - w / 2 + 1) +
+                    '" y="' +
+                    (6 + i * h) +
+                    '" width="' +
+                    (w - 2) +
+                    '" height="' +
+                    (h - 2) +
+                    '" rx="8" fill="' +
+                    (ask ? '#f7edd9' : '#fff') +
+                    '" stroke="' +
+                    (ask ? C.gold : C.line) +
+                    '" stroke-width="1.5"/>' +
+                    word(
+                      x,
+                      33 + i * h,
+                      typeof t === 'number' ? num(t) : t,
+                      ask ? C.deep : C.ink,
+                      18,
+                    )
+                  );
+                })
+                .join('');
+            })
+            .join('');
+        }
+
+        return {
+          run: run,
+          finish: finish,
+          sheet: sheet,
+          table: table,
+          num: num,
+          text: text,
+          C: C,
+          word: word,
+          dots: dots,
+          numberLine: numberLine,
+          venn: venn,
+          pyramid: pyramid,
+        };
+      })();
+
+      /* The algebra part of the plain lab kit (docs/adr/0156): number machines, bars for an equation, boxes
+         for a bracket, terms to collect. Marker "lab-kit: with algebra". */
+      var Algebra = (function () {
+        'use strict';
+        var C = Lab.C;
+        var num = Lab.num;
+        var FILL = { blue: '#cfe2f3', gold: '#f0dfba', green: '#c9eadd', white: '#ffffff' };
+
+        /** The words of a drawing: there the stars of an italic letter are left out. */
+        function word(x, y, t, colour, size, anchor) {
+          return Lab.word(x, y, String(t).replace(/\*/g, ''), colour, size, anchor);
+        }
+        function f1(n) {
+          return Math.round(n * 10) / 10;
+        }
+        function box(x, y, w, h, fill, line, dash) {
+          return (
+            '<rect x="' +
+            f1(x) +
+            '" y="' +
+            y +
+            '" width="' +
+            f1(w) +
+            '" height="' +
+            h +
+            '" rx="4" fill="' +
+            fill +
+            '" stroke="' +
+            (line || C.ink) +
+            '" stroke-width="1.5"' +
+            (dash ? ' stroke-dasharray="5 4"' : '') +
+            '/>'
+          );
+        }
+        function arrow(x1, x2, y, colour) {
+          var k = x2 >= x1 ? -1 : 1;
           return (
             '<path d="M' +
-            x1 +
+            f1(x1) +
             ' ' +
             y +
-            ' H' +
-            (x2 - 6) +
-            ' M' +
-            (x2 - 12) +
+            'H' +
+            f1(x2) +
+            'M' +
+            f1(x2 + k * 7) +
             ' ' +
-            (y - 6) +
-            ' L' +
-            (x2 - 4) +
+            (y - 5) +
+            'L' +
+            f1(x2) +
             ' ' +
             y +
-            ' L' +
-            (x2 - 12) +
+            'L' +
+            f1(x2 + k * 7) +
             ' ' +
-            (y + 6) +
-            '" fill="none" stroke="#f5f1e6" stroke-width="2" stroke-linecap="round"/>'
+            (y + 5) +
+            '" fill="none" stroke="' +
+            colour +
+            '" stroke-width="2.4" stroke-linecap="round"/>'
           );
         }
-        function card(m, id) {
-          return m.cards.filter(function (c) {
-            return c.id === id;
-          })[0];
+        /** 3x + 4 from its numbers; `d` divides the letter: x over 2. */
+        function linear(m, b, letter, d) {
+          var x = (Math.abs(m) === 1 ? '' : num(Math.abs(m))) + '*' + letter + '*';
+          if (d && d !== 1) x = '[[' + x + '/' + d + ']]';
+          if (m === 0) return num(b);
+          return (m < 0 ? '−' : '') + x + (b ? (b < 0 ? ' − ' : ' + ') + num(Math.abs(b)) : '');
         }
-        function circle(x, y, fill) {
-          return (
-            '<circle cx="' +
-            x +
-            '" cy="' +
-            y +
-            '" r="22" fill="' +
-            (fill || 'none') +
-            '" stroke="#f5f1e6" stroke-width="2"/>'
-          );
-        }
-        function drawMachine(m) {
-          var c = m.c;
-          var h =
-            '<rect x="2" y="2" width="356" height="308" rx="16" fill="#9a6a3a"' +
-            STROKE +
-            '/><rect x="12" y="12" width="336" height="196" rx="8" fill="#22403a"/>' +
-            chalk(180, 38, 'The machine', 15, '#c9d8cf') +
-            circle(40, 74) +
-            chalk(
-              40,
-              81,
-              m.checked ? String(m.x) : '<tspan font-family="Inter" font-style="italic">x</tspan>',
-            ) +
-            arrow(64, 98, 74) +
-            box(134, 74, 68, '× ' + c.times) +
-            arrow(170, 204, 74) +
-            box(240, 74, 68, MINUS + ' ' + c.minus) +
-            arrow(276, 296, 74) +
-            circle(320, 74) +
-            chalk(320, 81, String(c.out)) +
-            (m.checked ? chalk(187, 64, String(m.x * c.times), 14, '#f3d27a') : '') +
-            chalk(180, 128, 'Backwards: undo the last step first', 15, '#c9d8cf') +
-            circle(40, 166) +
-            chalk(40, 173, String(c.out)) +
-            arrow(64, 98, 166);
-          var v = c.out;
-          [0, 1].forEach(function (i) {
-            var x = i ? 240 : 134;
-            var k = m.slots[i] && card(m, m.slots[i]);
-            if (k) v = k.f(v);
-            h += k
-              ? box(x, 166, 68, k.t, { fill: '#c9a35b' })
-              : box(x, 166, 68, '?', {
-                  fill: 'none',
-                  stroke: '#f5f1e6',
-                  dash: '5 4',
-                  ink: '#f5f1e6',
-                });
-            h += arrow(x + 36, i ? 296 : 204, 166);
-            if (k && i === 0) h += chalk(187, 156, String(v), 14, '#f3d27a');
-          });
-          h +=
-            circle(320, 166, m.slots[1] ? '#0e7a5b' : '') +
-            chalk(320, 173, m.slots[1] ? String(v) : '?');
-          h += chalk(180, 232, 'Cards', 13, '#f6ead3');
-          m.cards.forEach(function (k, i) {
-            var x = 54 + i * 84;
-            if (m.slots.indexOf(k.id) >= 0) {
-              h += box(x, 272, 72, '', { fill: 'none', stroke: '#f6ead3', dash: '4 4' });
-              return;
-            }
-            h +=
-              '<g' +
-              Kit.piece(
-                'op',
-                k.id,
-                'Card ' + k.t.replace(MINUS, 'minus') + '. Tap to put it in the backwards machine.',
-              ) +
-              '><rect x="' +
-              (x - 39) +
-              '" y="246" width="78" height="54" fill="transparent"/>' +
-              box(x, 272, 72, k.t, { fill: '#fff' }) +
-              '</g>';
-          });
-          svgM.innerHTML = h + '<g id="mdrag" pointer-events="none"></g>';
-          Kit.show($('eq'), c.times + X + ' ' + MINUS + ' ' + c.minus + ' = ' + c.out);
-          $('hintline').textContent = m.checked
-            ? m.x + ' goes in and ' + c.out + ' comes out.'
-            : 'Drag a card into the backwards machine, or tap it.';
-        }
-        function machineLines(m) {
-          var c = m.c;
-          var lines = [{ l: c.times + X + ' ' + MINUS + ' ' + c.minus, r: String(c.out) }];
-          if (m.slots[0]) lines.push({ l: c.times + X, r: String(m.mid), mv: '+ ' + c.minus });
-          if (m.slots[1]) lines.push({ l: X, r: String(m.x), mv: '÷ ' + c.times, ans: true });
-          return lines;
-        }
-        function placeCard(id) {
-          var m = S.cur;
-          var c = m.c;
-          if (m.checked || m.slots[1]) return;
-          var slot = m.slots[0] ? 1 : 0;
-          if (id === NEED[slot]) {
-            m.slots[slot] = id;
-            feedback('', '');
-            if (slot === 0)
-              say(
-                'omar',
-                'happy',
-                'Yes. The machine took ' +
-                  c.minus +
-                  ' away, so give ' +
-                  c.minus +
-                  ' back: ' +
-                  c.out +
-                  ' + ' +
-                  c.minus +
-                  ' = ' +
-                  m.mid +
-                  '.',
-              );
-            else
-              say(
-                'omar',
-                'happy',
-                'Yes. ' +
-                  m.mid +
-                  ' ÷ ' +
-                  c.times +
-                  ' = ' +
-                  m.x +
-                  ', so ' +
-                  X +
-                  ' = ' +
-                  m.x +
-                  '. Now check it.',
-              );
-          } else {
-            var t = c.times;
-            var s = MINUS + ' ' + c.minus;
-            var why = {
-              '0sub':
-                s +
-                ' takes away even more. The machine took ' +
-                c.minus +
-                ' away, so give it back.',
-              '0mul': 'The last step was ' + s + ', not × ' + t + '. Undo the last step first.',
-              '0div':
-                '÷ ' +
-                t +
-                ' undoes × ' +
-                t +
-                ', but × ' +
-                t +
-                ' was not the last step. Undo the ' +
-                s +
-                ' first.',
-              '1mul': '× ' + t + ' makes it bigger. What undoes times ' + t + '?',
-              '1sub': 'The ' + s + ' is already undone. Now undo the × ' + t + '.',
-            }[slot + id];
-            say('cat', 'look', 'Meow. The machine coughs out a date stone. ' + why);
-            feedback(why, 'bad');
-          }
-          draw();
-        }
-        function checkMachine() {
-          var m = S.cur;
-          var c = m.c;
-          m.checked = true;
-          m.check =
-            'Check: ' +
-            c.times +
-            ' × ' +
-            m.x +
-            ' ' +
-            MINUS +
-            ' ' +
-            c.minus +
-            ' = ' +
-            m.x * c.times +
-            ' ' +
-            MINUS +
-            ' ' +
-            c.minus +
-            ' = ' +
-            c.out +
-            ' ✓';
-          feedback(
-            'Why it works: each card undoes one step. The machine did × ' +
-              c.times +
-              ' then ' +
-              MINUS +
-              ' ' +
-              c.minus +
-              ', so we undo in the opposite order: + ' +
-              c.minus +
-              ' then ÷ ' +
-              c.times +
-              '.',
-            'good',
-          );
-          say(
-            'omar',
-            'happy',
-            m.x + ' goes in, ' + c.out + ' comes out. Machine fixed. Juice for everyone.',
-          );
-          markDone();
-          draw();
-        }
-
-        /* ================= Steps, practice and free play ================= */
-        var GOALS = {
-          balance:
-            'Three bags of dates and a 4 kg weight balance 19 kg. The seller will not open a bag. First take a weight off one pan only and watch. Then find one bag.',
-          mistake:
-            'Omar took the 8 kg off the left pan only and wrote 4' +
-            X +
-            ' = 32. Fix the scale, then find one bag of oranges.',
-          machine:
-            'A mystery number goes in. The machine multiplies it by 2, then takes away 5. Out comes 9. You cannot put minus 5 kg on a scale, so run the machine backwards.',
-        };
-        var OPEN = {
-          balance: [
-            'calm',
-            'Grandma wants dates, and the seller will not open a bag. Take a weight off one pan and watch.',
-          ],
-          mistake: ['wow', 'I took the 8 kg off my side. Now it tips, and I do not know why.'],
-          machine: ['think', 'The juice shop machine hides a number. Can we run it backwards?'],
-        };
-        var PRACTICE_OPEN = [
-          'Same trick, new scale.',
-          'Five bags. I will stay quiet this time.',
-          'Another machine. Last step first.',
-          'Last one. No help unless you ask.',
-        ];
-        function challenge() {
-          if (S.tab === 'practice') return DATA.practice[S.pi];
-          if (S.tab === 'free') {
-            var f = S.free;
-            var right = [];
-            var n = f.a * f.x;
-            [20, 10, 5, 2, 1].forEach(function (v) {
-              while (n >= v) {
-                right.push(v);
-                n -= v;
-              }
-            });
-            right.push(f.b);
-            return { kind: 'scale', a: f.a, b: f.b, right: right };
-          }
-          return DATA.steps[S.tab];
-        }
-        function open() {
-          var c = challenge();
-          S.cur = c.kind === 'scale' ? newScale(c, S.tab === 'free') : newMachine(c);
-          feedback('', '');
-          if (OPEN[S.tab]) say('omar', OPEN[S.tab][0], OPEN[S.tab][1]);
-          else if (S.tab === 'free')
-            say(
-              'omar',
-              'calm',
-              'I wrote the weight of one bag on my hand. You choose the bags and the extra weight.',
-            );
-          else say('omar', 'calm', PRACTICE_OPEN[S.pi]);
-          draw();
-        }
-        function goal() {
-          var c = S.cur.c;
-          if (GOALS[S.tab]) return GOALS[S.tab];
-          if (S.tab === 'free')
-            return 'Find the weight of one bag. Omar knows it, but he is not telling.';
-          if (c.kind === 'machine')
-            return (
-              'Solve ' +
-              c.times +
-              X +
-              ' ' +
-              MINUS +
-              ' ' +
-              c.minus +
-              ' = ' +
-              c.out +
-              ' by running the machine backwards.'
-            );
-          return 'Find one bag: solve ' + lhs(c.a, c.b) + ' = ' + total(c.right) + ' on the scale.';
-        }
-        function renderPick() {
-          var pick = $('pick');
-          pick.textContent = '';
-          DATA.practice.forEach(function (c, n) {
-            var isDone = S.done['p' + n];
-            var b = button(
-              (isDone ? '✓ ' : '') + (n + 1),
-              n === S.pi ? 'chosen' : '',
-              function () {
-                S.pi = n;
-                open();
-              },
-              'Challenge ' + (n + 1) + (isDone ? ', done' : ''),
-            );
-            b.setAttribute('aria-pressed', n === S.pi ? 'true' : 'false');
-            pick.appendChild(b);
-          });
-          $('count').textContent = doneCount() + ' of ' + TOTAL + ' done in this lab';
-        }
-        /* Omar's secret: a different whole number of kilograms, 1 to 9. */
-        function newSecret() {
-          S.free.x = 1 + ((S.free.x + Math.floor(Math.random() * 8)) % 9);
-        }
-        function renderSetup() {
-          var boxEl = $('setup');
-          boxEl.textContent = '';
-          [
-            ['a', 'Bags of dates', 1, 6],
-            ['b', 'Extra weight on the left, kg', 1, 9],
-          ].forEach(function (row) {
-            var k = row[0];
-            var line = document.createElement('div');
-            line.className = 'stepper';
-            var name = document.createElement('span');
-            name.textContent = row[1];
-            var out = document.createElement('output');
-            out.textContent = String(S.free[k]);
-            var change = function (d) {
-              var v = S.free[k] + d;
-              if (v < row[2] || v > row[3]) return;
-              S.free[k] = v;
-              open();
-            };
-            var minus = button(MINUS, '', change.bind(null, -1), 'Less: ' + row[1]);
-            minus.disabled = S.free[k] <= row[2];
-            var plus = button('+', '', change.bind(null, 1), 'More: ' + row[1]);
-            plus.disabled = S.free[k] >= row[3];
-            [name, minus, out, plus].forEach(function (e) {
-              line.appendChild(e);
-            });
-            boxEl.appendChild(line);
-          });
-          boxEl.appendChild(
-            button('Omar, pick a new secret weight', 'wide', function () {
-              newSecret();
-              open();
-            }),
-          );
-        }
-        function draw() {
-          var cur = S.cur;
-          var isScale = cur.kind === 'scale';
-          svgS.toggleAttribute('hidden', !isScale);
-          svgM.toggleAttribute('hidden', isScale);
-          if (isScale) drawScale(cur);
-          else drawMachine(cur);
-          Kit.work(isScale ? cur.lines : machineLines(cur), cur.checked ? cur.check : '');
-          Kit.show($('goal'), goal());
-          var act = $('act');
-          act.textContent = '';
-          if (cur.checked) {
-            var next = nextStep();
-            if (next) act.appendChild(button(next[0], 'primary wide', next[1]));
-          } else if (isScale) scaleActions(cur, act);
-          else if (cur.slots[1])
-            act.appendChild(
-              button('Check: put ' + cur.x + ' into the machine', 'primary wide', checkMachine),
-            );
-          $('hint').hidden = cur.checked;
-          if (S.tab === 'practice') renderPick();
-          if (S.tab === 'free') renderSetup();
-        }
-        function nextStep() {
-          if (S.tab === 'free')
-            return [
-              'Load a new scale',
-              function () {
-                newSecret();
-                open();
-              },
-            ];
-          if (S.tab === 'practice') {
-            if (S.pi < DATA.practice.length - 1)
-              return [
-                'Next challenge',
-                function () {
-                  S.pi += 1;
-                  open();
-                },
-              ];
-            return ['Go to free play', showTab.bind(null, 'free')];
-          }
-          var order = ['balance', 'mistake', 'machine', 'practice'];
-          var to = order[order.indexOf(S.tab) + 1];
-          var names = {
-            mistake: 'Next: one side',
-            machine: 'Next: the machine',
-            practice: 'Next: practice',
+        function start(d, value) {
+          return function () {
+            return { at: 0, v: d.map(value), bad: null };
           };
-          return [names[to], showTab.bind(null, to)];
         }
-
-        var showTab = Kit.tabs(function (tab) {
-          S.tab = tab;
-          open();
-        });
-        $('hint').addEventListener('click', function () {
-          var cur = S.cur;
-          if (cur.kind === 'scale') return feedback(scaleHint(cur), '');
-          var c = cur.c;
-          feedback(
-            cur.slots[0]
-              ? 'The first step of the machine was × ' + c.times + '. Which card undoes it?'
-              : 'Start at ' +
-                  c.out +
-                  '. The last thing the machine did was ' +
-                  MINUS +
-                  ' ' +
-                  c.minus +
-                  '. Which card undoes it?',
-            '',
+        function head(ui, s, d, ok, name, small) {
+          ui.pick(d.length, s.at, ok, name, function (k) {
+            s.at = k;
+            s.bad = null;
+          });
+          ui.task(small || 'Your task', d[s.at].q);
+        }
+        /** Tiles where one is right: tiles [[words, reason]], the right one has the reason ''. */
+        function choose(ui, s, tiles, right, wide) {
+          ui.board(
+            tiles.map(function (t, i) {
+              return {
+                t: t[0],
+                label: String(t[0]).replace(/\*/g, ''),
+                cls: 'word' + (s.bad === i ? ' bad' : ''),
+                tap: function () {
+                  if (t[1]) s.bad = i;
+                  else {
+                    s.bad = null;
+                    right(i);
+                  }
+                },
+              };
+            }),
+            wide || tiles.length,
+            'act',
           );
-        });
-        $('again').addEventListener('click', function () {
-          open();
-        });
-        $('reset').addEventListener('click', function () {
-          var done = S.done;
-          var tab = S.tab;
-          S = fresh();
-          S.done = done;
-          showTab(tab);
-        });
-
-        /* ---- Hands: drag or tap a weight, a line between bags, a card or the cat ---- */
-        function blockById(id) {
-          return S.cur.blocks.filter(function (o) {
-            return o.id === Number(id);
-          })[0];
+          if (s.bad !== null) ui.say(tiles[s.bad][1], 'bad');
         }
-        Kit.pieces(svgS, 'block', {
-          tap: function (id) {
-            var b = blockById(id);
-            moveBlock(b.id, b.place === 'T' ? b.home : 'T');
-          },
-          move: function (p, id) {
-            parts.drag.innerHTML = weightShape(p.x, p.y + 22, blockById(id).kg, '#1c6fb7');
-          },
-          drop: function (p, id) {
-            parts.drag.innerHTML = '';
-            var b = blockById(id);
-            var to = p.y > 300 ? 'T' : p.x < 180 ? 'L' : 'R';
-            if (to === b.place) draw();
-            else moveBlock(b.id, to);
-          },
-          cancel: function () {
-            parts.drag.innerHTML = '';
-            draw();
-          },
-        });
-        Kit.pieces(svgS, 'cut', {
-          tap: function (id) {
-            toggleCut(Number(id));
-          },
-          drop: function () {},
-        });
-        Kit.pieces(svgS, 'cat', { tap: catOff, drop: catOff });
-        Kit.pieces(svgM, 'op', {
-          tap: placeCard,
-          move: function (p, id) {
-            $('mdrag').innerHTML = box(p.x, p.y, 72, card(S.cur, id).t, {
-              fill: '#fff',
-              stroke: '#1c6fb7',
-              sw: 3,
-            });
-          },
-          drop: function (p, id) {
-            if (p.y < 215) placeCard(id);
-            else draw();
-          },
-          cancel: draw,
-        });
 
-        buildScene();
-        showTab('balance');
+        /* ---- Drawings ---- */
+        /** A flat shape with words: { pts, text, cuts: dashed lines, high }: real lengths, y up. */
+        function figure(o) {
+          var xs = o.pts.map(function (p) {
+            return p[0];
+          });
+          var ys = o.pts.map(function (p) {
+            return p[1];
+          });
+          var w = Math.max.apply(null, xs);
+          var h = Math.max.apply(null, ys);
+          var u = Math.min(190 / w, (o.high || 110) / h);
+          var X = function (x) {
+            return f1(180 - (w * u) / 2 + x * u);
+          };
+          var Y = function (y) {
+            return f1(26 + (h - y) * u);
+          };
+          var m =
+            '<polygon points="' +
+            o.pts
+              .map(function (p) {
+                return X(p[0]) + ',' + Y(p[1]);
+              })
+              .join(' ') +
+            '" fill="' +
+            FILL.blue +
+            '" stroke="' +
+            C.ink +
+            '" stroke-width="1.8" stroke-linejoin="round"/>';
+          (o.cuts || []).forEach(function (c) {
+            m +=
+              '<path d="M' +
+              X(c[0]) +
+              ' ' +
+              Y(c[1]) +
+              'L' +
+              X(c[2]) +
+              ' ' +
+              Y(c[3]) +
+              '" stroke="' +
+              C.ink +
+              '" stroke-width="1.4" stroke-dasharray="5 4"/>';
+          });
+          (o.text || []).forEach(function (t) {
+            var p = o.pts.length;
+            // [side, words]: written outside the middle of that side; [x, y, words] anywhere.
+            if (typeof t[1] === 'string') {
+              var a = o.pts[t[0]];
+              var b = o.pts[(t[0] + 1) % p];
+              var dx = b[0] - a[0];
+              var dy = b[1] - a[1];
+              var l = Math.sqrt(dx * dx + dy * dy);
+              var flat = Math.abs(dx) > Math.abs(dy) * 2;
+              m += word(
+                f1(X((a[0] + b[0]) / 2) + (flat ? 0 : (dy / l) * 10)),
+                f1(Y((a[1] + b[1]) / 2) + (flat ? (dx > 0 ? 20 : -9) : (dx / l) * 10 + 5)),
+                t[1],
+                t[2] ? C[t[2]] : C.blue,
+                15,
+                flat ? 'middle' : dy > 0 ? 'start' : 'end',
+              );
+            } else m += word(X(t[0]), Y(t[1]) + 5, t[2], t[3] ? C[t[3]] : C.deep, 15);
+          });
+          return { m: m, h: Math.round(54 + h * u) };
+        }
+        /** A bracket in boxes: { side, top: [], in: [] }; a missing word is shown as "?". */
+        function boxes(o, ask) {
+          var n = o.top.length;
+          var w = n > 2 ? 84 : 110;
+          var x0 = 180 - (w * n) / 2 + 26;
+          var m = '';
+          var put = function (x, y, t, colour, name) {
+            if (name === ask) m += box(x - 30, y - 24, 60, 34, '#fff', C.blue, true);
+            m += word(
+              x,
+              y,
+              t === null ? (name === ask ? '?' : '') : t,
+              name === ask ? C.blue : colour,
+              20,
+            );
+          };
+          o.top.forEach(function (t, i) {
+            m += box(x0 + i * w, 44, w, 66, i % 2 ? FILL.gold : FILL.blue);
+          });
+          o.top.forEach(function (t, i) {
+            put(x0 + i * w + w / 2, 30, t, C.ink, 'top' + i);
+            put(x0 + i * w + w / 2, 84, o.in[i], C.ink, 'in' + i);
+          });
+          put(x0 - 38, 84, o.side, C.ink, 'side');
+          return { m: m, h: 118 };
+        }
+        var pictures = {
+          table: Lab.table,
+          figure: function (ui, a) {
+            var c = figure(a[0]);
+            ui.scene(c.h, c.m, 'Shape with its lengths');
+          },
+          boxes: function (ui, a) {
+            var c = boxes(a[0], null);
+            ui.scene(c.h, c.m, 'A bracket in boxes');
+          },
+        };
+
+        /* ---- Steps ---- */
+        /**
+         * Words into a machine: tasks [{ q, letter, ops: [words], way: [the right ones in order], see: [the
+         * expression after each], no: { op: reason }, ok }].
+         */
+        function chainStep(base, d) {
+          return Object.assign(
+            {
+              start: start(d, function () {
+                return 0;
+              }),
+              draw: function (ui, s) {
+                var t = d[s.at];
+                var n = s.v[s.at];
+                var ok = function (k) {
+                  return s.v[k] === d[k].way.length;
+                };
+                head(
+                  ui,
+                  s,
+                  d,
+                  ok,
+                  'Sentence',
+                  t.way.length > 1 ? 'Tap the steps in their order' : 'Tap the right step',
+                );
+                ui.eq(n ? t.see[n - 1] : '*' + t.letter + '*');
+                var many = t.way.length;
+                var wide = many > 2 ? 52 : 70;
+                var step = 292 / (many + 0.5);
+                var m = word(26, 44, t.letter, C.ink, 20);
+                t.way.forEach(function (o, i) {
+                  var x = 44 + i * step;
+                  var on = i < n;
+                  m += arrow(x, x + step - wide - 8, 38, on ? C.ink : '#b6c0ce');
+                  m += box(
+                    x + step - 74,
+                    18,
+                    70,
+                    40,
+                    on ? FILL.gold : '#fff',
+                    on ? C.ink : '#9aa7ba',
+                    !on,
+                  );
+                  m += word(
+                    x + step - 4 - wide / 2,
+                    44,
+                    on ? t.ops[o] : '?',
+                    on ? C.ink : C.mute,
+                    18,
+                  );
+                });
+                m += arrow(44 + many * step, 344, 38, ok(s.at) ? C.ink : '#b6c0ce');
+                ui.scene(70, m, 'Machine with ' + n + ' of ' + many + ' steps');
+                if (ok(s.at)) return Lab.finish(ui, s, d.length, ok, t.ok, 'sentence');
+                choose(
+                  ui,
+                  s,
+                  t.ops.map(function (o, i) {
+                    return [
+                      o,
+                      i === t.way[n]
+                        ? ''
+                        : t.way.indexOf(i) >= 0
+                          ? t.way.indexOf(i) < n
+                            ? o + ' is done already.'
+                            : 'That comes later. Read again: what happens first?'
+                          : t.no[o],
+                    ];
+                  }),
+                  function () {
+                    s.v[s.at] += 1;
+                  },
+                );
+                return undefined;
+              },
+            },
+            base,
+          );
+        }
+
+        /** Change the letter: tasks [{ q, letter, a, p, b, from, to, start, want, neg, ok }]: value a × x^p + b. */
+        function valueStep(base, d) {
+          return Object.assign(
+            {
+              start: start(d, function (t) {
+                return t.start;
+              }),
+              draw: function (ui, s) {
+                var t = d[s.at];
+                var x = s.v[s.at];
+                var first = function (k, v) {
+                  return d[k].a * Math.pow(v, d[k].p || 1);
+                };
+                var ok = function (k) {
+                  return first(k, s.v[k]) + d[k].b === d[k].want && (!d[k].neg || s.v[k] < 0);
+                };
+                head(ui, s, d, ok, 'Expression');
+                var p = first(s.at, x);
+                var all = p + t.b;
+                var tail = (t.b < 0 ? ' − ' : ' + ') + num(Math.abs(t.b));
+                var by = (x < 0 ? '(' + num(x) + ')' : num(x)) + (t.p === 2 ? '²' : '');
+                ui.eq((t.a === 1 ? '' : num(t.a) + ' × ') + by + tail + ' = ' + num(all));
+                var X = function (v) {
+                  return 24 + ((v - t.from) / (t.to - t.from)) * 312;
+                };
+                var m = '<path d="M16 92H344" stroke="' + C.ink + '" stroke-width="1.6"/>';
+                for (var v = t.from; v <= t.to; v += t.by || 1)
+                  m +=
+                    '<path d="M' +
+                    f1(X(v)) +
+                    ' 88v8" stroke="' +
+                    C.ink +
+                    '" stroke-width="1.4"/>' +
+                    word(f1(X(v)), 114, num(v), C.mute, 12);
+                if (p) m += arrow(X(0), X(p), 70, C.blue);
+                m += arrow(X(p), X(all), 42, C.deep);
+                m += word(f1((X(0) + X(p)) / 2), 62, p ? num(p) : '', C.blue, 14);
+                m += word(f1((X(p) + X(all)) / 2), 33, tail.replace(/ /g, ''), C.deep, 14);
+                m += '<circle cx="' + f1(X(all)) + '" cy="92" r="5" fill="' + C.green + '"/>';
+                ui.scene(122, m, 'Number line from 0 to ' + num(p) + ' and on to ' + num(all));
+                if (ok(s.at)) return Lab.finish(ui, s, d.length, ok, t.ok, 'expression');
+                var go = function (k) {
+                  return function () {
+                    s.v[s.at] += k;
+                  };
+                };
+                var lo = first(s.at, x - 1) + t.b;
+                var hi = first(s.at, x + 1) + t.b;
+                var out = function (n, q) {
+                  return n < t.from || n > t.to || q < t.from || q > t.to;
+                };
+                ui.mover(
+                  [
+                    ['−', t.letter + ' 1 less', go(-1), out(lo, lo - t.b)],
+                    ['+', t.letter + ' 1 more', go(1), out(hi, hi - t.b)],
+                  ],
+                  '*' + t.letter + '* = ' + num(x),
+                );
+                return undefined;
+              },
+            },
+            base,
+          );
+        }
+
+        /** A fixed part and a part for each: tasks [{ q, fix, per, each, start, want, letter, unit, max, ok }]. */
+        function billStep(base, d) {
+          return Object.assign(
+            {
+              start: start(d, function (t) {
+                return t.start;
+              }),
+              draw: function (ui, s) {
+                var t = d[s.at];
+                var n = s.v[s.at];
+                var ok = function (k) {
+                  return s.v[k] === d[k].want;
+                };
+                head(ui, s, d, ok, 'Bill');
+                var all = t.fix + n * t.per;
+                ui.eq(num(n) + ' × ' + t.per + ' + ' + t.fix + ' = ' + num(all) + ' ' + t.unit);
+                var u = 330 / (t.fix + t.max * t.per);
+                var m =
+                  box(15, 22, t.fix * u, 40, FILL.gold) +
+                  word(15 + (t.fix * u) / 2, 48, t.fix, C.ink, 15);
+                for (var i = 0; i < n; i += 1)
+                  m +=
+                    box(15 + (t.fix + i * t.per) * u, 22, t.per * u, 40, FILL.blue) +
+                    word(15 + (t.fix + (i + 0.5) * t.per) * u, 48, t.per, C.ink, 15);
+                m += word(15, 14, 'always', C.deep, 13, 'start');
+                if (n)
+                  m += word(
+                    15 + (t.fix + (n * t.per) / 2) * u,
+                    78,
+                    'for each ' + t.each,
+                    C.blue,
+                    13,
+                  );
+                ui.scene(84, m, 'A bar: ' + t.fix + ' and ' + n + ' times ' + t.per);
+                if (ok(s.at)) return Lab.finish(ui, s, d.length, ok, t.ok, 'bill');
+                var go = function (k) {
+                  return function () {
+                    s.v[s.at] += k;
+                  };
+                };
+                ui.mover(
+                  [
+                    ['−', '1 ' + t.each + ' less', go(-1), n === 0],
+                    ['+', '1 ' + t.each + ' more', go(1), n === t.max],
+                  ],
+                  '*' + t.letter + '* = ' + n,
+                );
+                return undefined;
+              },
+            },
+            base,
+          );
+        }
+
+        /** Choose each next move: tasks [{ q, lines: [...], moves: [[[words, reason]]] one list for each line, ok }]. */
+        function moveStep(base, d) {
+          return Object.assign(
+            {
+              start: start(d, function () {
+                return 0;
+              }),
+              draw: function (ui, s) {
+                var t = d[s.at];
+                var n = s.v[s.at];
+                var ok = function (k) {
+                  return s.v[k] === d[k].moves.length;
+                };
+                head(ui, s, d, ok, 'Task');
+                ui.eq(t.lines.slice(0, n + 1).join('\n'));
+                if (ok(s.at)) return Lab.finish(ui, s, d.length, ok, t.ok, 'task');
+                choose(ui, s, t.moves[n], function () {
+                  s.v[s.at] += 1;
+                });
+                return undefined;
+              },
+            },
+            base,
+          );
+        }
+
+        /**
+         * Fill the boxes of a bracket: tasks [{ q, eq: [before, after], side, top, in, asks: [[place, tiles]], ok }];
+         * place: side, top0, in0 ...; tiles as in `choose`.
+         */
+        function boxStep(base, d) {
+          return Object.assign(
+            {
+              start: start(d, function () {
+                return 0;
+              }),
+              draw: function (ui, s) {
+                var t = d[s.at];
+                var n = s.v[s.at];
+                var ok = function (k) {
+                  return s.v[k] === d[k].asks.length;
+                };
+                head(ui, s, d, ok, 'Bracket');
+                ui.eq(t.eq[ok(s.at) ? 1 : 0]);
+                var o = { side: t.side, top: t.top.slice(), in: t.in.slice() };
+                t.asks.slice(n).forEach(function (a) {
+                  if (a[0] === 'side') o.side = null;
+                  else o[a[0].slice(0, -1)][Number(a[0].slice(-1))] = null;
+                });
+                var c = boxes(o, ok(s.at) ? null : t.asks[n][0]);
+                ui.scene(c.h, c.m, 'A bracket in boxes, ' + (t.asks.length - n) + ' boxes to fill');
+                if (ok(s.at)) return Lab.finish(ui, s, d.length, ok, t.ok, 'bracket');
+                choose(ui, s, t.asks[n][1], function () {
+                  s.v[s.at] += 1;
+                });
+                return undefined;
+              },
+            },
+            base,
+          );
+        }
+
+        /** Put like terms together: tasks [{ q, terms: [[kind, number]], ok }]; kind is '' for a plain number. */
+        function collectStep(base, d) {
+          function term(t, first) {
+            var a = Math.abs(t[1]);
+            var x = t[0] ? (a === 1 ? '' : num(a)) + t[0] : num(a);
+            return (t[1] < 0 ? (first ? '−' : '− ') : first ? '' : '+ ') + x;
+          }
+          return Object.assign(
+            {
+              start: function () {
+                return {
+                  at: 0,
+                  v: d.map(function (t) {
+                    return t.terms.map(function (x) {
+                      return x.slice();
+                    });
+                  }),
+                  on: null,
+                  bad: null,
+                };
+              },
+              draw: function (ui, s) {
+                var t = d[s.at];
+                var list = s.v[s.at];
+                var ok = function (k) {
+                  var kinds = s.v[k].map(function (x) {
+                    return x[0];
+                  });
+                  return kinds.every(function (x, i) {
+                    return kinds.indexOf(x) === i;
+                  });
+                };
+                ui.pick(d.length, s.at, ok, 'Sum', function (k) {
+                  s.at = k;
+                  s.on = null;
+                  s.bad = null;
+                });
+                ui.task('Your task', t.q);
+                ui.eq(
+                  list
+                    .map(function (x, i) {
+                      return term(x, i === 0);
+                    })
+                    .join(' '),
+                );
+                if (ok(s.at)) return Lab.finish(ui, s, d.length, ok, t.ok, 'sum');
+                ui.board(
+                  list.map(function (x, i) {
+                    return {
+                      t: term(x, i === 0),
+                      label: 'Term ' + term(x, i === 0).replace(/\*/g, ''),
+                      on: s.on === i,
+                      cls: s.bad === i ? 'bad' : '',
+                      tap: function () {
+                        s.bad = null;
+                        if (s.on === null) s.on = i;
+                        else if (s.on === i) s.on = null;
+                        else if (list[s.on][0] !== x[0]) {
+                          s.bad = i;
+                        } else {
+                          var a = Math.min(s.on, i);
+                          var b = Math.max(s.on, i);
+                          list[a][1] += list[b][1];
+                          list.splice(b, 1);
+                          s.on = null;
+                        }
+                      },
+                    };
+                  }),
+                  2,
+                );
+                if (s.bad !== null) {
+                  ui.say(
+                    term(list[s.on], true) +
+                      ' and ' +
+                      term(list[s.bad], true) +
+                      ' are not alike. They stay apart.',
+                    'bad',
+                  );
+                  s.on = null;
+                  s.bad = null;
+                } else
+                  ui.say(s.on === null ? 'Tap a term.' : 'Now tap a term of the same kind.', '');
+                return undefined;
+              },
+            },
+            base,
+          );
+        }
+
+        /** Two bars of the same length: tasks [{ q, letter, m, d, b, r, ops: [[words, kind, number]], ok }]: m x over d, + b = r. */
+        function balanceStep(base, d) {
+          return Object.assign(
+            {
+              start: start(d, function (t) {
+                return { m: t.m, d: t.d || 1, b: t.b, r: t.r };
+              }),
+              draw: function (ui, s) {
+                var t = d[s.at];
+                var e = s.v[s.at];
+                var ok = function (k) {
+                  return s.v[k].m === 1 && s.v[k].d === 1 && s.v[k].b === 0;
+                };
+                head(ui, s, d, ok, 'Equation');
+                ui.eq(linear(e.m, e.b, t.letter, e.d) + ' = ' + num(e.r));
+                var x = ((e.r - e.b) * e.d) / e.m;
+                var one = x / e.d;
+                var long = Math.max(e.r, e.r - e.b);
+                var u = 320 / long;
+                var m = '';
+                for (var i = 0; i < e.m; i += 1)
+                  m +=
+                    box(20 + i * one * u, 12, one * u, 40, FILL.blue) +
+                    word(
+                      20 + (i + 0.5) * one * u,
+                      38,
+                      t.letter + (e.d > 1 ? ' ÷ ' + e.d : ''),
+                      C.ink,
+                      17,
+                    );
+                if (e.b > 0)
+                  m +=
+                    box(20 + e.m * one * u, 12, e.b * u, 40, FILL.gold) +
+                    word(20 + (e.m * one + e.b / 2) * u, 38, e.b, C.ink, 17);
+                if (e.b < 0)
+                  m +=
+                    box(20 + e.r * u, 60, -e.b * u, 40, '#fff', C.red, true) +
+                    word(20 + (e.r - e.b / 2) * u, 86, '−' + -e.b, C.red, 15);
+                m +=
+                  box(20, 60, e.r * u, 40, FILL.green) +
+                  word(20 + (e.r * u) / 2, 86, num(e.r), C.ink, 17);
+                ui.scene(110, m, 'Two bars that show the equation');
+                if (ok(s.at)) return Lab.finish(ui, s, d.length, ok, t.ok, 'equation');
+                choose(
+                  ui,
+                  s,
+                  t.ops.map(function (o) {
+                    var why = '';
+                    if (o[1] === 'add') {
+                      if (!e.b)
+                        why = 'There is no number to add or take away on this side any more.';
+                      else if (e.b + o[2] !== 0)
+                        why =
+                          'Then you have ' +
+                          linear(e.m, e.b + o[2], t.letter, e.d) +
+                          ' = ' +
+                          num(e.r + o[2]) +
+                          '. True, but *' +
+                          t.letter +
+                          '* is not alone.';
+                    } else if (e.b)
+                      why = 'The ' + num(Math.abs(e.b)) + ' came last, so undo it first.';
+                    else if ((o[1] === 'div' ? e.m : e.d) !== o[2])
+                      why =
+                        e.d > 1
+                          ? '*' + t.letter + '* was divided. What undoes that?'
+                          : linear(e.m, 0, t.letter) +
+                            ' means ' +
+                            e.m +
+                            ' × *' +
+                            t.letter +
+                            '*. What undoes that?';
+                    return [o[0], why, o];
+                  }),
+                  function (i) {
+                    var o = t.ops[i];
+                    if (o[1] === 'add') {
+                      e.b += o[2];
+                      e.r += o[2];
+                    } else if (o[1] === 'div') {
+                      e.m = 1;
+                      e.r /= o[2];
+                    } else {
+                      e.d = 1;
+                      e.r *= o[2];
+                    }
+                  },
+                );
+                return undefined;
+              },
+            },
+            base,
+          );
+        }
+
+        /** Go round a shape: tasks [{ q, pts, sides: [[words, m, b]], letter, then: words, ok }]: tap every side. */
+        function roundStep(base, d) {
+          return Object.assign(
+            {
+              start: start(d, function () {
+                return [];
+              }),
+              draw: function (ui, s) {
+                var t = d[s.at];
+                var on = s.v[s.at];
+                var ok = function (k) {
+                  return s.v[k].length === d[k].sides.length;
+                };
+                head(ui, s, d, ok, 'Shape');
+                var m = 0;
+                var b = 0;
+                on.forEach(function (i) {
+                  m += t.sides[i][1];
+                  b += t.sides[i][2];
+                });
+                ui.eq(
+                  on.length
+                    ? ok(s.at)
+                      ? t.then
+                      : 'So far: ' + linear(m, b, t.letter)
+                    : 'So far: 0',
+                );
+                var c = figure({
+                  pts: t.pts,
+                  text: t.sides.map(function (x, i) {
+                    return [i, x[0], on.indexOf(i) >= 0 ? 'green' : 'blue'];
+                  }),
+                });
+                ui.scene(
+                  c.h,
+                  c.m,
+                  'Shape, ' + on.length + ' of ' + t.sides.length + ' sides added',
+                );
+                if (ok(s.at)) return Lab.finish(ui, s, d.length, ok, t.ok, 'shape');
+                ui.board(
+                  t.sides.map(function (x, i) {
+                    return {
+                      t: ['Bottom', 'Right', 'Top', 'Left'][
+                        t.sides.length === 3 && i === 2 ? 3 : i
+                      ],
+                      label: 'Add side ' + (i + 1),
+                      on: on.indexOf(i) >= 0,
+                      cls: 'word',
+                      tap: function () {
+                        if (on.indexOf(i) < 0) on.push(i);
+                      },
+                    };
+                  }),
+                  t.sides.length,
+                  'act',
+                );
+                return undefined;
+              },
+            },
+            base,
+          );
+        }
+        return {
+          pictures: pictures,
+          chainStep: chainStep,
+          valueStep: valueStep,
+          billStep: billStep,
+          moveStep: moveStep,
+          boxStep: boxStep,
+          collectStep: collectStep,
+          balanceStep: balanceStep,
+          roundStep: roundStep,
+        };
+      })();
+    </script>
+
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Two bars, the same length',
+          intro: 'Both bars are equal. What you do to one, do to the other.',
+          bars: [
+            {
+              q: 'Do the same to both bars until only *x* is left.',
+              letter: 'x',
+              m: 4,
+              b: 3,
+              r: 23,
+              ops: [
+                ['÷ 4', 'div', 4],
+                ['− 3', 'add', -3],
+                ['+ 3', 'add', 3],
+                ['− 4', 'add', -4],
+              ],
+              ok: '4*x* + 3 = 23, then 4*x* = 20, then *x* = 5. Check: 4 × 5 + 3 = 23.',
+            },
+            {
+              q: 'Here 4 was taken away: the red piece is missing. Get *x* alone.',
+              letter: 'x',
+              m: 5,
+              b: -4,
+              r: 26,
+              ops: [
+                ['− 4', 'add', -4],
+                ['÷ 5', 'div', 5],
+                ['+ 4', 'add', 4],
+                ['− 5', 'add', -5],
+              ],
+              ok: '+ 4 fills the hole: 5*x* = 30, so *x* = 6.',
+            },
+            {
+              q: 'Now *x* was divided by 2. Get *x* alone.',
+              letter: 'x',
+              m: 1,
+              d: 2,
+              b: 3,
+              r: 8,
+              ops: [
+                ['+ 3', 'add', 3],
+                ['÷ 2', 'div', 2],
+                ['× 2', 'times', 2],
+                ['− 3', 'add', -3],
+              ],
+              ok: 'Half of *x* is 5, so *x* = 10. The opposite of ÷ 2 is × 2.',
+            },
+          ],
+          work: [
+            {
+              q: 'Solve 6*x* + 5 = 47.',
+              parts: ['6*x* = ', 42, '\n*x* = ', 7],
+              why: [
+                [[52, 7], 'The opposite of + 5 is − 5.'],
+                [[42, 36], '6*x* means 6 × *x*, so divide by 6.'],
+              ],
+              hint: 'First − 5, then ÷ 6.',
+              ok: 'Check: 6 × 7 + 5 = 47.',
+            },
+            {
+              q: 'Solve [[*x*/3]] − 2 = 7.',
+              parts: ['[[*x*/3]] = ', 9, '\n*x* = ', 27],
+              why: [
+                [[5, 15], 'The opposite of − 2 is + 2.'],
+                [[9, 3], 'The opposite of ÷ 3 is × 3.'],
+              ],
+              hint: 'First + 2, then × 3.',
+              ok: 'Check: 27 ÷ 3 − 2 = 7.',
+            },
+            {
+              q: 'Solve 5*x* + 8 = 3*x* + 20.',
+              parts: ['2*x* + 8 = ', 20, '\n2*x* = ', 12, '\n*x* = ', 6],
+              why: [
+                [[20, 28, 14], 'The opposite of + 8 is − 8.'],
+                [[20, 12, 10], '2*x* means 2 × *x*, so divide by 2.'],
+              ],
+              hint: 'Take 3*x* from both sides first.',
+              ok: 'Check: 5 × 6 + 8 = 38 and 3 × 6 + 20 = 38.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Which one is an equation that you can solve?',
+              options: ['4*x* − 7', '4*x* − 7 = 21', '*A* = *lw*'],
+              a: 1,
+              why: [
+                'An expression has no equals sign.',
+                '',
+                'A formula has several unknown letters.',
+              ],
+              hint: 'You need an equals sign and only one unknown.',
+              ok: 'Then *x* must be 7.',
+            },
+            {
+              q: 'Solve 7*x* − 6 = 50.',
+              parts: ['*x* = ', 8],
+              why: [
+                [[44], 'The opposite of − 6 is + 6. Then divide.'],
+                [[56], 'That is 7*x*. Divide by 7.'],
+                [[49], '7*x* means 7 × *x*, so divide.'],
+              ],
+              hint: '7*x* = 56.',
+              ok: 'Check: 7 × 8 − 6 = 50.',
+            },
+            {
+              q: 'Opposite sides of a rectangle are equal. The lengths are in cm. Find *x* and *y*.',
+              pic: [
+                'figure',
+                {
+                  pts: [
+                    [0, 0],
+                    [8, 0],
+                    [8, 4],
+                    [0, 4],
+                  ],
+                  text: [
+                    [0, '17'],
+                    [1, '9'],
+                    [2, '2x + 5'],
+                    [3, 'y ÷ 2 + 4'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 6, '\n*y* = ', 10],
+              why: [
+                [[11, 10], '2*x* + 5 = 17: first − 5, then ÷ 2.'],
+                [[6, 5], 'That is *y* ÷ 2. Now × 2.'],
+                [[6, 2.5], 'The opposite of ÷ 2 is × 2.'],
+              ],
+              hint: '2*x* + 5 = 17 and *y* ÷ 2 + 4 = 9.',
+              ok: '2 × 6 + 5 = 17 and 10 ÷ 2 + 4 = 9.',
+            },
+            {
+              q: 'Solve 2*x* + 13 = 5.',
+              neg: true,
+              parts: ['*x* = ', -4],
+              why: [
+                [[4], '5 − 13 is below 0.'],
+                [[9], 'The opposite of + 13 is − 13.'],
+                [[-8], 'That is 2*x*. Divide by 2.'],
+              ],
+              hint: '5 − 13 = −8.',
+              ok: 'Check: 2 × (−4) + 13 = 5.',
+            },
+            {
+              q: 'Solve 4*x* + 3 = 13.',
+              parts: ['*x* = ', 2.5],
+              why: [
+                [[4], 'That is 13 + 3, divided by 4.'],
+                [[10], 'That is 4*x*. Divide by 4.'],
+                [[6], '4*x* means 4 × *x*, so divide.'],
+              ],
+              hint: '4*x* = 10. The answer can be a decimal.',
+              ok: '10 ÷ 4 = 2.5.',
+            },
+            {
+              q: 'Solve 31 = 8*x* − 1.',
+              parts: ['*x* = ', 4],
+              why: [
+                [[3.75], 'The opposite of − 1 is + 1.'],
+                [[32], 'That is 8*x*. Divide by 8.'],
+                [[24], '8*x* means 8 × *x*.'],
+              ],
+              hint: '32 = 8*x*. The sides may stand the other way round.',
+              ok: 'Check: 8 × 4 − 1 = 31.',
+            },
+            {
+              q: 'The triangle has two equal sides. Find *a*.',
+              pic: [
+                'figure',
+                {
+                  pts: [
+                    [0, 0],
+                    [6, 0],
+                    [3, 6],
+                  ],
+                  text: [
+                    [0, '9 cm', 'ink'],
+                    [1, '23 cm'],
+                    [2, '(5a − 7) cm'],
+                  ],
+                },
+              ],
+              parts: ['*a* = ', 6],
+              why: [
+                [[3.2], 'The opposite of − 7 is + 7.'],
+                [[30], 'That is 5*a*. Divide by 5.'],
+                [[2], '9 cm is the third side. The two long sides are equal.'],
+              ],
+              hint: '5*a* − 7 = 23.',
+              ok: '5 × 6 − 7 = 23.',
+            },
+            {
+              q: 'A student writes: 5*x* + 10 = 40, so 5*x* = 50, so *x* = 10. What went wrong?',
+              options: ['He should divide by 10', 'He added 10, but must subtract it', 'Nothing'],
+              a: 1,
+              why: [
+                'The 5 is in front of *x*, so ÷ 5 is right.',
+                '',
+                'Check: 5 × 10 + 10 = 60, not 40.',
+              ],
+              hint: 'Put 10 back into the equation.',
+              ok: '5*x* = 30, so *x* = 6.',
+            },
+            {
+              q: 'Solve 10*x* − 4 = 8*x* + 12.',
+              parts: ['*x* = ', 8],
+              why: [
+                [[4], 'The opposite of − 4 is + 4: 2*x* = 16.'],
+                [[16], 'That is 2*x*. Divide by 2.'],
+                [[0.89], 'Take 8*x* away, do not add it.'],
+              ],
+              hint: '2*x* − 4 = 12.',
+              ok: 'Check: 76 and 76.',
+            },
+            {
+              q: 'Solve [[*x* + 4/6]] = 3.',
+              parts: ['*x* = ', 14],
+              why: [
+                [[18], 'That is *x* + 4. Take 4 away.'],
+                [[22], 'The opposite of + 4 is − 4.'],
+              ],
+              hint: 'All of the top is divided. First × 6.',
+              ok: '*x* + 4 = 18, so *x* = 14.',
+            },
+          ],
+          end: 'You can solve an equation.',
+          how: [
+            'For every question',
+            'What was done last? Undo it first.',
+            'Do the same to both sides.',
+            'Put the answer back to check.',
+          ],
+          words: [
+            ['Equation', 'Two sides that are equal, with an unknown'],
+            ['Solve', 'Find the unknown'],
+            ['Undo', '+ and −, × and ÷'],
+            ['Check', 'Put the answer back in'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Algebra.pictures,
+            steps: [
+              Algebra.balanceStep(
+                {
+                  id: 'bars',
+                  tab: 'Bars',
+                  how: [
+                    'What to look for',
+                    'Blue and gold together are as long as green.',
+                    'Get rid of the number first.',
+                    'Then make one *x*.',
+                  ],
+                },
+                DATA.bars,
+              ),
+              {
+                id: 'work',
+                tab: 'Lines',
+                how: [
+                  'Three steps',
+                  'One line for each move.',
+                  'Undo + or − first.',
+                  'Then × or ÷.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
       })();
     </script>
   </body>

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Joining inequalities lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Joining inequalities<small>Learner 8, Chapter 2</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with intervals -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Where both are true',
+          intro: 'Two inequalities become one where their arrows lie over each other.',
+          fits: [
+            {
+              q: 'Tap every integer that fits both.',
+              letter: 'x',
+              eq: '*x* > 2 and *x* ≤ 7',
+              join: '2 < *x* ≤ 7',
+              from: 0,
+              to: 9,
+              ends: [
+                { at: 2, in: false, dir: 1 },
+                { at: 7, in: true, dir: -1 },
+              ],
+              ok: 'The smaller number stands on the left: 2 < *x* ≤ 7.',
+            },
+            {
+              q: 'Tap every integer that fits both.',
+              letter: 'y',
+              eq: '*y* < 3 and *y* ≥ −4',
+              join: '−4 ≤ *y* < 3',
+              from: -6,
+              to: 3,
+              ends: [
+                { at: -4, in: true, dir: 1 },
+                { at: 3, in: false, dir: -1 },
+              ],
+              ok: 'It does not matter which one comes first: −4 ≤ *y* < 3.',
+            },
+            {
+              q: 'Both arrows go to the right. Tap every integer on the line that fits both.',
+              letter: 'n',
+              eq: '*n* > 1 and *n* ≥ 5',
+              join: '*n* ≥ 5',
+              from: 0,
+              to: 9,
+              ends: [
+                { at: 1, in: false, dir: 1 },
+                { at: 5, in: true, dir: 1 },
+              ],
+              ok: 'From 5 on both are true, so *n* ≥ 5 says it all.',
+            },
+          ],
+          work: [
+            {
+              q: 'Join *k* < 18 and *k* > 12.',
+              options: ['12 < *k* < 18', '18 < *k* < 12', '12 > *k* > 18'],
+              a: 0,
+              why: [
+                '',
+                'Nothing is greater than 18 and less than 12.',
+                'Nothing is less than 12 and greater than 18.',
+              ],
+              hint: 'Write the smaller number on the left.',
+              ok: 'Between 12 and 18.',
+            },
+            {
+              q: 'Turn 2 < *y* ≤ 9 round.',
+              options: ['9 > *y* ≥ 2', '9 ≥ *y* > 2', '9 ≤ *y* < 2'],
+              a: 1,
+              why: ['The = belongs to the 9, not to the 2.', '', 'The signs must turn too.'],
+              hint: 'The 9 goes to the left. It keeps its =.',
+              ok: '9 is in and 2 is out, in both ways of writing.',
+            },
+            {
+              q: '*x* > 4. Multiply both sides by 2. Then add 9 to both sides of *x* > 4.',
+              parts: ['2*x* > ', 8, '\n*x* + 9 > ', 13],
+              why: [
+                [[4, 13], 'Multiply the 4 by 2 too.'],
+                [[6, 13], '4 × 2, not 4 + 2.'],
+                [[8, 4], 'Add 9 to the 4 too.'],
+              ],
+              hint: '4 × 2 and 4 + 9.',
+              ok: 'The same to both sides, and it stays true.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Join *y* ≤ 4 and *y* ≥ 0.',
+              options: ['4 ≤ *y* ≤ 0', '0 ≤ *y* ≤ 4', '0 < *y* < 4'],
+              a: 1,
+              why: ['The smaller number stands on the left.', '', 'Both 0 and 4 are in.'],
+              hint: 'Smaller number on the left. Keep the =.',
+              ok: 'From 0 to 4, both in.',
+            },
+            {
+              q: 'Join *x* ≥ 10 and *x* < 38.',
+              options: ['10 ≤ *x* < 38', '10 < *x* ≤ 38', '38 > *x* < 10'],
+              a: 0,
+              why: ['', 'The = belongs to the 10.', 'Both signs must point the same way.'],
+              hint: 'Which number is in?',
+              ok: '10 is in, 38 is out.',
+            },
+            {
+              q: 'Which one is the same as 10 > *y* ≥ 0?',
+              options: ['0 ≤ *y* < 10', '0 < *y* ≤ 10', '0 ≥ *y* < 10'],
+              a: 0,
+              why: ['', 'The = belongs to the 0.', '*y* is at least 0, not at most 0.'],
+              hint: 'Is 0 in? Is 10 in?',
+              ok: '0 is in, 10 is out.',
+            },
+            {
+              q: 'Is 1 ≥ *y* ≥ −4 the same as 1 ≤ *y* ≤ −4?',
+              options: ['Yes', 'No, it is −4 ≤ *y* ≤ 1', 'No, it is −4 < *y* < 1'],
+              a: 1,
+              why: ['Nothing is more than 1 and less than −4.', '', 'Both ends are in.'],
+              hint: 'Try *y* = 0.',
+              ok: 'The numbers change places when the signs turn.',
+            },
+            {
+              q: 'Fill in: *x* < 9 is the same as 7*x* < ?',
+              parts: [63, ''],
+              why: [
+                [[9], 'Multiply the 9 by 7 too.'],
+                [[16], '9 × 7, not 9 + 7.'],
+              ],
+              hint: 'Both sides × 7.',
+              ok: '9 × 7 = 63.',
+            },
+            {
+              q: 'Fill in: *y* ≤ 1 is the same as *y* − 5 ≤ ?',
+              neg: true,
+              parts: [-4, ''],
+              why: [
+                [[4], '1 − 5 is below 0.'],
+                [[6], 'Take 5 away, do not add it.'],
+                [[1], 'Take 5 from the 1 too.'],
+              ],
+              hint: '1 − 5.',
+              ok: '1 − 5 = −4.',
+            },
+            {
+              q: 'Which number is missing? *x* > 6 is the same as ?*x* > 48',
+              parts: [8, ''],
+              why: [
+                [[42], 'Divide 48 by 6, do not subtract.'],
+                [[288], '6 times the missing number is 48.'],
+              ],
+              hint: '6 × ? = 48.',
+              ok: '6 × 8 = 48.',
+            },
+            {
+              q: 'What does this picture show, written as one inequality?',
+              pic: [
+                'line',
+                {
+                  from: -6,
+                  to: 5,
+                  rays: [
+                    { at: -5, in: false, dir: 1 },
+                    { at: 2, in: true, dir: -1 },
+                  ],
+                },
+              ],
+              options: ['−5 < *x* ≤ 2', '−5 ≤ *x* < 2', '*x* ≤ 2'],
+              a: 0,
+              why: ['', 'Look again: which circle is full?', 'The other arrow counts too.'],
+              hint: 'Where do both arrows lie?',
+              ok: 'Open at −5, full at 2.',
+            },
+            {
+              q: 'Can you join *x* < 2 and *x* > 6?',
+              options: ['Yes, 6 < *x* < 2', 'No, no number fits both', 'Yes, 2 < *x* < 6'],
+              a: 1,
+              why: [
+                'No number is greater than 6 and less than 2.',
+                '',
+                'These numbers are greater than 2, so they do not fit *x* < 2.',
+              ],
+              hint: 'Try 0, 4 and 8.',
+              ok: 'The two arrows point away from each other.',
+            },
+            {
+              q: 'A student says: *x* ≥ 3 is the same as 5*x* ≥ 8. What is right?',
+              options: ['5*x* ≥ 15', '5*x* ≥ 3', '5*x* ≤ 15'],
+              a: 0,
+              why: [
+                '',
+                'The right side must be multiplied too.',
+                'Multiplying by a positive number keeps the sign.',
+              ],
+              hint: 'Both sides × 5.',
+              ok: '3 × 5 = 15, not 3 + 5.',
+            },
+          ],
+          end: 'You can join two inequalities.',
+          how: [
+            'For every question',
+            'The smaller number goes on the left.',
+            'Each number keeps its own =.',
+            'The same to both sides keeps it true.',
+          ],
+          words: [
+            ['And', 'Both must be true'],
+            ['Turn round', 'Numbers and signs change places'],
+            ['9 ≥ *y* > 2', 'The same as 2 < *y* ≤ 9'],
+            ['Equivalent', 'It has the same answers'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Intervals.pictures,
+            steps: [
+              Intervals.fitStep(
+                {
+                  id: 'fits',
+                  tab: 'Both',
+                  how: [
+                    'What to look for',
+                    'Each arrow is one inequality.',
+                    'A number must lie under both.',
+                    'What is left is the joined one.',
+                  ],
+                },
+                DATA.fits,
+              ),
+              {
+                id: 'work',
+                tab: 'Write',
+                how: [
+                  'Three steps',
+                  'Smaller number on the left.',
+                  'Letter in the middle.',
+                  'Give each end its sign.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

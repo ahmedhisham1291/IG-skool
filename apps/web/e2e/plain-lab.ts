@@ -86,9 +86,12 @@ export function questionsOf(slug: string, name: string): Question[] {
 /** A text as the page shows it: a power without its signs, a fraction as its two numbers. */
 const shown = (text: string) =>
   text
+    .replace(/\([^()\n]{1,18}\)/g, (t) => t.replace(/ /g, '\u00a0'))
+    .replace(/(\*[a-zA-Z]+\*) = (?=[−\d])/g, '$1\u00a0=\u00a0')
+    .replace(/(\*[a-z]+\*[²³]?) ([+−]) (?=\d)/g, '$1\u00a0$2\u00a0')
     .replace(/\^\{([^{}]*)\}/g, '$1')
     .replace(/\[\[([^[\]/]*)\/([^[\]]*)\]\]/g, '$1$2')
-    .replace(/\*([a-z])\*/g, '$1')
+    .replace(/\*([a-zA-Z]+)\*/g, '$1')
     .replace(/(\d) (?=(?:mm|cm|m|km|g|kg|s|L|mL)(?![a-z]))/g, '$1\u00a0')
     .replace(/ ([<>≤≥]) /g, '\u00a0$1\u00a0')
     .replace(/(\([−\d.]+), (?=[−\d.]+\))/g, '$1,\u00a0')

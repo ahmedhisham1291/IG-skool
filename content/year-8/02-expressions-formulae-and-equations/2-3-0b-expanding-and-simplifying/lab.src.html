@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Expanding and simplifying lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Expanding and simplifying<small>Learner 8, Chapter 2</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Put like terms together',
+          intro: 'After expanding there are often four terms. Some of them are alike.',
+          sums: [
+            {
+              q: 'This is 3(*x* + 2) + 2(*x* + 5), expanded. Put the like terms together.',
+              terms: [
+                ['*x*', 3],
+                ['', 6],
+                ['*x*', 2],
+                ['', 10],
+              ],
+              ok: '5*x* + 16. The letters go together and the numbers go together.',
+            },
+            {
+              q: 'This is 5(*a* + 3) − 2(*a* + 6), expanded. The minus changed both signs. Put the like terms together.',
+              terms: [
+                ['*a*', 5],
+                ['', 15],
+                ['*a*', -2],
+                ['', -12],
+              ],
+              ok: '5 − 2 = 3 and 15 − 12 = 3: 3*a* + 3.',
+            },
+            {
+              q: 'This is *b*(*b* + 4) + *b*(2*b* − 1), expanded. Put the like terms together: look at the powers.',
+              terms: [
+                ['*b*²', 1],
+                ['*b*', 4],
+                ['*b*²', 2],
+                ['*b*', -1],
+              ],
+              ok: '3*b*² + 3*b*. The terms *b*² and *b* are not alike, so this is finished.',
+            },
+          ],
+          work: [
+            {
+              q: 'Expand and simplify 6(*a* + 7) + 8(*a* + 2).',
+              parts: ['6*a* + ', 42, ' + 8*a* + ', 16, '\n= ', 14, '*a* + ', 58],
+              why: [
+                [[7, 2, 14, 9], 'The number outside multiplies the second term too.'],
+                [[42, 16, 48, 58], '6*a* + 8*a* is 14*a*.'],
+              ],
+              hint: '6 × 7 and 8 × 2. Then add.',
+              ok: '6*a* + 8*a* and 42 + 16.',
+            },
+            {
+              q: 'Expand and simplify 7(*d* + 9) − 4(*d* + 2).',
+              parts: ['7*d* + ', 63, ' − 4*d* − ', 8, '\n= ', 3, '*d* + ', 55],
+              why: [
+                [[63, 8, 3, 71], 'The −4 multiplies the 2 as well: −8.'],
+                [[63, 8, 11, 55], '7*d* − 4*d* is 3*d*.'],
+              ],
+              hint: '−4 × 2 = −8.',
+              ok: 'Both terms of the second bracket are taken away.',
+            },
+            {
+              q: 'What is −3(*x* − 5) expanded?',
+              options: ['−3*x* − 15', '−3*x* + 15', '−3*x* − 5'],
+              a: 1,
+              why: ['−3 × (−5) is positive.', '', 'The −3 multiplies the 5 too.'],
+              hint: 'Minus times minus is plus.',
+              ok: 'Two minus signs give a plus.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Expand and simplify 8(*b* + 7) + 6(5*b* + 6).',
+              parts: [38, '*b* + ', 92],
+              why: [
+                [[14, 92], '6 × 5*b* is 30*b*.'],
+                [[38, 13], 'The numbers outside multiply the 7 and the 6 too.'],
+                [[13, 92], '8*b* + 30*b*.'],
+              ],
+              hint: '8*b* + 56 + 30*b* + 36.',
+              ok: '8*b* + 30*b* = 38*b* and 56 + 36 = 92.',
+            },
+            {
+              q: 'Expand and simplify 7(8*d* + 9) − 8(*d* + 5).',
+              parts: [48, '*d* + ', 23],
+              why: [
+                [[48, 103], 'Take the 40 away: −8 × 5 = −40.'],
+                [[64, 23], '−8 × *d* is −8*d*.'],
+                [[48, 58], '8 × 5 = 40, not 5.'],
+              ],
+              hint: '56*d* + 63 − 8*d* − 40.',
+              ok: '56 − 8 = 48 and 63 − 40 = 23.',
+            },
+            {
+              q: 'Expand and simplify 5(*x* + 4) − 2(*x* − 3).',
+              parts: [3, '*x* + ', 26],
+              why: [
+                [[3, 14], '−2 × (−3) is +6.'],
+                [[7, 26], '5*x* − 2*x* is 3*x*.'],
+                [[3, 17], 'The −2 multiplies the −3 too.'],
+              ],
+              hint: '5*x* + 20 − 2*x* + 6.',
+              ok: '20 + 6 = 26.',
+            },
+            {
+              q: 'A student simplifies 3(*a* + 5) − 3(3*a* + 5) to 6*a* + 30. What is right?',
+              options: ['6*a*', '−6*a*', '−6*a* + 30'],
+              a: 1,
+              why: ['3*a* − 9*a* is negative.', '', '15 − 15 is 0.'],
+              hint: '3*a* + 15 − 9*a* − 15.',
+              ok: 'The numbers are gone: 15 − 15 = 0.',
+            },
+            {
+              q: 'Expand and simplify *c*(3*c* + 4) + *c*(5*c* + 6).',
+              parts: [8, '*c*² + ', 10, '*c*'],
+              why: [
+                [[18, 0], '*c*² and *c* are not alike.'],
+                [[15, 24], 'Add the like terms: 3*c*² + 5*c*².'],
+              ],
+              hint: '3*c*² + 4*c* + 5*c*² + 6*c*.',
+              ok: '3 + 5 = 8 and 4 + 6 = 10.',
+            },
+            {
+              q: 'Expand and simplify *d*(3*d* + 7) − *d*(*d* + 5).',
+              parts: [2, '*d*² + ', 2, '*d*'],
+              why: [
+                [[4, 12], 'The second bracket is taken away.'],
+                [[2, 12], '−*d* × 5 is −5*d*.'],
+              ],
+              hint: '3*d*² + 7*d* − *d*² − 5*d*.',
+              ok: '3 − 1 = 2 and 7 − 5 = 2.',
+            },
+            {
+              q: 'Can you simplify 4*pq* + *pr* + 2*qr*?',
+              options: ['Yes, 7*pqr*', 'No, none of them are alike', 'Yes, 4*pq* + 3*qr*'],
+              a: 1,
+              why: [
+                'Terms with different letters cannot be added.',
+                '',
+                '*pr* and *qr* have different letters.',
+              ],
+              hint: 'Like terms have exactly the same letters.',
+              ok: '*pq*, *pr* and *qr* are three different things.',
+            },
+            {
+              q: 'Expand and simplify 2*q*(3 + *p*) + *p*(5*q* − 1).',
+              options: ['6*q* + 7*pq* − *p*', '13*pq* − *p*', '6*q* + 2*pq* + 5*q* − 1'],
+              a: 0,
+              why: [
+                '',
+                '6*q* has no *p*. It stays apart.',
+                'The *p* multiplies both terms of its bracket.',
+              ],
+              hint: '6*q* + 2*pq* + 5*pq* − *p*.',
+              ok: '*pq* and *qp* are the same, so 2*pq* + 5*pq* = 7*pq*.',
+            },
+            {
+              q: 'Find the area of the whole shape.',
+              pic: [
+                'figure',
+                {
+                  pts: [
+                    [0, 0],
+                    [9, 0],
+                    [9, 3],
+                    [5, 3],
+                    [5, 6],
+                    [0, 6],
+                  ],
+                  cuts: [[0, 3, 5, 3]],
+                  text: [
+                    [2.5, 4.5, '5(x + 2)', 'ink'],
+                    [4.5, 1.5, '3(2x − 1)', 'ink'],
+                  ],
+                },
+              ],
+              parts: [11, '*x* + ', 7],
+              why: [
+                [[11, 13], '3 × (−1) is −3: 10 − 3.'],
+                [[7, 7], '3 × 2*x* is 6*x*.'],
+                [[11, 1], 'The 5 multiplies the 2 as well.'],
+              ],
+              hint: '5*x* + 10 + 6*x* − 3.',
+              ok: 'The two rectangles together.',
+            },
+            {
+              q: 'Test it: does 4(*x* + 3) − *x* equal 3*x* + 12? Put in *x* = 2.',
+              parts: ['Left side: ', 18, '\nRight side: ', 18],
+              why: [
+                [[20, 18], 'Take *x* away at the end: 20 − 2.'],
+                [[9, 18], 'The 4 multiplies the whole bracket.'],
+              ],
+              hint: 'Left: 4 × 5 − 2. Right: 3 × 2 + 12.',
+              ok: 'Both give 18. One number is a good check, and here it is always true.',
+            },
+          ],
+          end: 'You can expand and simplify.',
+          how: [
+            'For every question',
+            'Expand each bracket first.',
+            'A minus outside changes every sign inside.',
+            'Then add the like terms.',
+          ],
+          words: [
+            ['Like terms', 'The same letters with the same powers'],
+            ['Simplify', 'Put the like terms together'],
+            ['*pq* and *qp*', 'The same thing'],
+            ['*b*² and *b*', 'Not alike'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Algebra.pictures,
+            steps: [
+              Algebra.collectStep(
+                {
+                  id: 'sums',
+                  tab: 'Collect',
+                  how: [
+                    'What to look for',
+                    'Tap two terms of the same kind.',
+                    'Keep the sign in front of each one.',
+                    'Stop when no two are alike.',
+                  ],
+                },
+                DATA.sums,
+              ),
+              {
+                id: 'work',
+                tab: 'Expand',
+                how: [
+                  'Two steps',
+                  'First multiply out both brackets.',
+                  'Then collect the letters and the numbers.',
+                  'Watch the minus outside.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

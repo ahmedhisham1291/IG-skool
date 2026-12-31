@@ -3,6 +3,7 @@ import { test } from 'node:test';
 
 import { portraits, share } from './cast.mjs';
 import { buildLab } from './kit.mjs';
+import './algebra-check.test.mjs';
 import { labProblems } from './labs.mjs';
 import { namelessBoxes } from './plain-check.mjs';
 

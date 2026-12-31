@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Writing a formula lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Writing a formula<small>Learner 8, Chapter 2</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'What stays, what grows?',
+          intro: 'A formula has a part that is always there and a part that grows.',
+          bill: [
+            {
+              q: 'A bike costs 10 dollars, and 4 dollars for each hour. For how many hours is the bill 30 dollars?',
+              fix: 10,
+              per: 4,
+              each: 'hour',
+              letter: 'h',
+              start: 0,
+              want: 5,
+              max: 7,
+              unit: 'dollars',
+              ok: '10 is always there and 4 comes again each hour: *C* = 4*h* + 10.',
+            },
+            {
+              q: 'A plumber takes 25 dollars, and 15 dollars for each hour. For how many hours is the bill 70 dollars?',
+              fix: 25,
+              per: 15,
+              each: 'hour',
+              letter: 'h',
+              start: 1,
+              want: 3,
+              max: 5,
+              unit: 'dollars',
+              ok: '*C* = 15*h* + 25. The number in front of *h* is what each hour costs.',
+            },
+            {
+              q: 'A tank holds 8 litres, and 6 litres come in each minute. After how many minutes are there 44 litres?',
+              fix: 8,
+              per: 6,
+              each: 'minute',
+              letter: 't',
+              start: 2,
+              want: 6,
+              max: 7,
+              unit: 'litres',
+              ok: '*V* = 6*t* + 8.',
+            },
+          ],
+          work: [
+            {
+              q: 'Write a formula for the number of seconds *s* in *m* minutes.',
+              options: ['*s* = 60*m*', '*m* = 60*s*', '*s* = [[*m*/60]]'],
+              a: 0,
+              why: [
+                '',
+                'Then 1 second would be 60 minutes.',
+                'There are more seconds than minutes.',
+              ],
+              hint: '1 minute is 60 seconds. 2 minutes are 120.',
+              ok: 'Test it: *m* = 2 gives 120.',
+            },
+            {
+              q: 'Use *s* = 60*m*. How many seconds are in 25 minutes?',
+              parts: [1500, ' seconds'],
+              why: [
+                [[85], '60*m* means 60 × *m*.'],
+                [[150], '60 × 25, not 6 × 25.'],
+              ],
+              hint: '60 × 25.',
+              ok: '60 × 25 = 1500.',
+            },
+            {
+              q: 'A taxi costs 3 dollars, and 2 dollars for each kilometre. Fill in the formula for *k* kilometres.',
+              parts: ['*C* = ', 2, '*k* + ', 3],
+              why: [
+                [[3, 2], 'Which one comes again for each kilometre?'],
+                [[5, 3], 'The two amounts are different parts. Do not add them.'],
+              ],
+              hint: 'What comes again goes in front of *k*.',
+              ok: '*C* = 2*k* + 3.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Tickets cost 12 dollars each. Write a formula for the cost *C* of *n* tickets.',
+              options: ['*C* = *n* + 12', '*C* = 12*n*', '*C* = [[*n*/12]]'],
+              a: 1,
+              why: [
+                'Then 5 tickets would cost 17 dollars.',
+                '',
+                'Then more tickets would cost less than a dollar each.',
+              ],
+              hint: 'Try 5 tickets.',
+              ok: '5 tickets cost 60 dollars.',
+            },
+            {
+              q: 'A candle is 20 cm high. It gets 3 cm shorter each hour. What is its height *h* after *t* hours?',
+              options: ['*h* = 20 + 3*t*', '*h* = 3*t* − 20', '*h* = 20 − 3*t*'],
+              a: 2,
+              why: ['Then the candle would grow.', 'Start with 20 and take away.', ''],
+              hint: 'After 1 hour it is 17 cm high.',
+              ok: '20 − 3 × 1 = 17.',
+            },
+            {
+              q: '*P* sweets are shared equally by *n* friends. How many does each friend get?',
+              options: ['*s* = *Pn*', '*s* = [[*P*/*n*]]', '*s* = [[*n*/*P*]]'],
+              a: 1,
+              why: [
+                'Then each friend would get more than there are.',
+                '',
+                'The sweets are shared, not the friends.',
+              ],
+              hint: 'Try 12 sweets and 3 friends.',
+              ok: '12 ÷ 3 = 4.',
+            },
+            {
+              q: 'Write a formula for the number of days *d* in *w* weeks and 4 days.',
+              parts: ['*d* = ', 7, '*w* + ', 4],
+              why: [
+                [[4, 7], 'Each week has 7 days. The 4 days come once.'],
+                [[11, 4], 'The 4 days are only there once.'],
+              ],
+              hint: '1 week has 7 days.',
+              ok: '*w* = 2 gives 18 days.',
+            },
+            {
+              q: 'The table shows a pattern of matchsticks. Find the formula.',
+              pic: [
+                'table',
+                [
+                  ['Squares, n', 1, 2, 3, 4],
+                  ['Matchsticks, m', 4, 7, 10, 13],
+                ],
+              ],
+              parts: ['*m* = ', 3, '*n* + ', 1],
+              why: [
+                [[4, 0], 'That is right for 1 square, but 2 squares need 7.'],
+                [[3, 4], 'Test it: *n* = 1 must give 4.'],
+                [[1, 3], 'Each new square needs 3 more. That goes in front of *n*.'],
+              ],
+              hint: 'It goes up by 3 each time. Then test *n* = 1.',
+              ok: '3 × 1 + 1 = 4 and 3 × 4 + 1 = 13.',
+            },
+            {
+              q: 'Printing *n* books costs *C* = 9*n* + 40 dollars. What does the 40 mean?',
+              options: ['Each book costs 40', 'You pay 40 even for no book', 'There are 40 books'],
+              a: 1,
+              why: [
+                'The number in front of *n* is the price of each book: 9.',
+                '',
+                '*n* is the number of books.',
+              ],
+              hint: 'What is *C* when *n* is 0?',
+              ok: '40 is the part that is always there.',
+            },
+            {
+              q: 'A formula says *d* = 16*t* + 38. Find *d* when *t* = 3.',
+              parts: ['*d* = ', 86],
+              why: [
+                [[57], '16*t* means 16 × *t*.'],
+                [[656], 'Multiply first, then add 38.'],
+                [[48], 'Add the 38 too.'],
+              ],
+              hint: '16 × 3 = 48.',
+              ok: '48 + 38 = 86.',
+            },
+            {
+              q: 'A phone costs 15 dollars a month and 2 dollars for each GB. One bill is 27 dollars. How many GB is that?',
+              parts: [6, ' GB'],
+              why: [
+                [[13.5], 'Take away the 15 dollars first.'],
+                [[12], 'That is the money for the GB. Each one costs 2 dollars.'],
+              ],
+              hint: '27 − 15 = 12.',
+              ok: '2 × 6 + 15 = 27.',
+            },
+            {
+              q: 'Mona is *m* years old. Her father is 3 times as old, plus 2 years. Which formula gives his age *f*?',
+              options: ['*f* = 3(*m* + 2)', '*f* = 3*m* + 2', '*m* = 3*f* + 2'],
+              a: 1,
+              why: [
+                'There the 2 years are multiplied by 3 too.',
+                '',
+                'There Mona is the older one.',
+              ],
+              hint: 'First 3 times *m*, then 2 more.',
+              ok: 'If Mona is 12, he is 38.',
+            },
+            {
+              q: 'A hall has *r* rows with *s* seats. 6 seats are broken. How many can be used?',
+              options: ['*rs* − 6', '*r* + *s* − 6', '*r*(*s* − 6)'],
+              a: 0,
+              why: ['', 'Rows and seats are multiplied.', 'There 6 seats are broken in each row.'],
+              hint: 'Try 10 rows with 8 seats.',
+              ok: '10 × 8 − 6 = 74.',
+            },
+          ],
+          end: 'You can write a formula from words.',
+          how: [
+            'For every question',
+            'What is always there? Add it once.',
+            'What comes again? Put it in front of the letter.',
+            'Test the formula with a small number.',
+          ],
+          words: [
+            ['Formula', 'A rule with an equals sign'],
+            ['Always there', 'The number on its own'],
+            ['For each', 'Multiply by the letter'],
+            ['Quantity', 'Something that you can count or measure'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Algebra.pictures,
+            steps: [
+              Algebra.billStep(
+                {
+                  id: 'bill',
+                  tab: 'Bill',
+                  how: [
+                    'What to look for',
+                    'Gold is there once.',
+                    'Blue comes again each time.',
+                    'So blue is multiplied by the letter.',
+                  ],
+                },
+                DATA.bill,
+              ),
+              {
+                id: 'work',
+                tab: 'Write',
+                how: [
+                  'Three steps',
+                  'Which part is always there?',
+                  'Which part comes again?',
+                  'Write it, then test it.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Factorising lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Factorising<small>Learner 8, Chapter 2</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'The boxes backwards',
+          intro: 'To factorise means to go back: the products are known, find what stands outside.',
+          boxes: [
+            {
+              q: 'What stands outside? Take the biggest number that divides both.',
+              eq: ['6*x* + 15', '6*x* + 15 = 3(2*x* + 5)'],
+              side: '3',
+              top: ['2*x*', '+ 5'],
+              in: ['6*x*', '+ 15'],
+              asks: [
+                [
+                  'side',
+                  [
+                    ['6', '6 does not divide 15.'],
+                    ['3', ''],
+                    ['5', '5 does not divide 6.'],
+                  ],
+                ],
+                [
+                  'top0',
+                  [
+                    ['2*x*', ''],
+                    ['3*x*', '3 × 3*x* is 9*x*.'],
+                    ['2', 'The letter must still be there.'],
+                  ],
+                ],
+                [
+                  'top1',
+                  [
+                    ['+ 12', 'Divide 15 by 3, do not subtract.'],
+                    ['+ 5', ''],
+                    ['+ 15', '3 × 15 is 45.'],
+                  ],
+                ],
+              ],
+              ok: '3 × 2*x* = 6*x* and 3 × 5 = 15.',
+            },
+            {
+              q: 'What stands outside? Take the biggest number that divides both.',
+              eq: ['12*y* − 20', '12*y* − 20 = 4(3*y* − 5)'],
+              side: '4',
+              top: ['3*y*', '− 5'],
+              in: ['12*y*', '− 20'],
+              asks: [
+                [
+                  'side',
+                  [
+                    ['2', '2 divides both, but there is a bigger one.'],
+                    ['4', ''],
+                    ['12', '12 does not divide 20.'],
+                  ],
+                ],
+                [
+                  'top0',
+                  [
+                    ['3*y*', ''],
+                    ['8*y*', 'Divide 12 by 4.'],
+                    ['3', 'The letter must still be there.'],
+                  ],
+                ],
+                [
+                  'top1',
+                  [
+                    ['+ 5', 'Keep the minus.'],
+                    ['− 16', 'Divide 20 by 4.'],
+                    ['− 5', ''],
+                  ],
+                ],
+              ],
+              ok: 'With 2 outside you get 2(6*y* − 10), and that can go on.',
+            },
+            {
+              q: 'What stands outside? A letter can divide both too.',
+              eq: ['4*a*² + 10*a*', '4*a*² + 10*a* = 2*a*(2*a* + 5)'],
+              side: '2*a*',
+              top: ['2*a*', '+ 5'],
+              in: ['4*a*²', '+ 10*a*'],
+              asks: [
+                [
+                  'side',
+                  [
+                    ['2', '2 divides both, but *a* does too.'],
+                    ['4*a*', '4 does not divide 10.'],
+                    ['2*a*', ''],
+                  ],
+                ],
+                [
+                  'top0',
+                  [
+                    ['2*a*', ''],
+                    ['2', '2*a* × 2 is 4*a*, not 4*a*².'],
+                    ['2*a*²', '2*a* × 2*a*² is 4*a*³.'],
+                  ],
+                ],
+                [
+                  'top1',
+                  [
+                    ['+ 5*a*', '2*a* × 5*a* is 10*a*².'],
+                    ['+ 5', ''],
+                    ['+ 8', 'Divide 10 by 2.'],
+                  ],
+                ],
+              ],
+              ok: 'The number and the letter both go outside.',
+            },
+          ],
+          work: [
+            {
+              q: 'Factorise 5*z* + 15.',
+              parts: [5, '(*z* + ', 3, ')'],
+              why: [
+                [[5, 15], '5 × 15 is 75. Divide 15 by 5.'],
+                [[1, 15], '1 outside changes nothing. Which number divides 5 and 15?'],
+              ],
+              hint: 'Which number divides 5 and 15?',
+              ok: 'Expand to check: 5*z* + 15.',
+            },
+            {
+              q: 'Factorise 20*x* + 4.',
+              parts: [4, '(', 5, '*x* + ', 1, ')'],
+              why: [
+                [[4, 5, 0], '4 ÷ 4 is 1, not 0. The 1 must be there.'],
+                [[2, 10, 2], '2 divides both, but 4 is bigger.'],
+                [[4, 5, 4], 'Divide the 4 by 4 too.'],
+              ],
+              hint: 'The biggest number is 4. What is 4 ÷ 4?',
+              ok: 'The 1 keeps the place: 4 × 1 = 4.',
+            },
+            {
+              q: 'Is 2(6*x* + 9) the full answer for 12*x* + 18?',
+              options: [
+                'Yes, it expands to 12*x* + 18',
+                'No, 6 and 9 still have a common factor',
+                'No, it must be 12(*x* + 18)',
+              ],
+              a: 1,
+              why: ['It expands well, but you can take out more.', '', '12 does not divide 18.'],
+              hint: 'Does one number divide both 6 and 9?',
+              ok: 'The highest common factor is 6: 6(2*x* + 3).',
+            },
+          ],
+          practice: [
+            {
+              q: 'Factorise 14*a* − 21.',
+              parts: [7, '(', 2, '*a* − ', 3, ')'],
+              why: [
+                [[1, 14, 21], 'Which number divides 14 and 21?'],
+                [[7, 7, 14], 'Divide by 7, do not subtract.'],
+              ],
+              hint: '7 divides both.',
+              ok: '7 × 2 = 14 and 7 × 3 = 21.',
+            },
+            {
+              q: 'Factorise 12 − 6*b*.',
+              parts: [6, '(', 2, ' − *b*)'],
+              why: [
+                [[2, 6], '2 × *b* is only 2*b*. Take out 6.'],
+                [[3, 4], '3 × *b* is only 3*b*. Take out 6.'],
+                [[6, 12], 'Divide the 12 by 6.'],
+              ],
+              hint: 'The highest common factor of 12 and 6.',
+              ok: '6 × 2 = 12 and 6 × *b* = 6*b*.',
+            },
+            {
+              q: 'Factorise 7*m*² + *m*.',
+              options: ['7*m*(*m* + 1)', '*m*(7*m* + 1)', '*m*(7*m*)'],
+              a: 1,
+              why: ['That expands to 7*m*² + 7*m*.', '', '*m* ÷ *m* is 1. The 1 must be there.'],
+              hint: 'Only *m* is in both terms.',
+              ok: '*m* × 7*m* = 7*m*² and *m* × 1 = *m*.',
+            },
+            {
+              q: 'Factorise 8*h* − 4*h*².',
+              parts: [4, '*h*(', 2, ' − *h*)'],
+              why: [
+                [[2, 4], '2*h* × *h* is only 2*h*². Take out 4*h*.'],
+                [[8, 1], '8 does not divide 4.'],
+                [[4, 4], 'Divide 8 by 4.'],
+              ],
+              hint: '4 and *h* are in both terms.',
+              ok: '4*h* × 2 = 8*h* and 4*h* × *h* = 4*h*².',
+            },
+            {
+              q: 'Factorise 30*w* − 15*tw*.',
+              options: ['15(2*w* − *tw*)', '15*w*(2 − *t*)', '15*w*(2*w* − *t*)'],
+              a: 1,
+              why: ['*w* is still in both terms.', '', '15*w* × 2*w* is 30*w*².'],
+              hint: '15 and *w* are in both terms.',
+              ok: '15*w* × 2 = 30*w* and 15*w* × *t* = 15*tw*.',
+            },
+            {
+              q: 'Factorise 4*x* + 8*h* + 12.',
+              parts: [4, '(*x* + ', 2, '*h* + ', 3, ')'],
+              why: [
+                [[4, 8, 12], 'Divide each term by 4.'],
+                [[2, 4, 6], '2 × *x* is only 2*x*. Take out 4.'],
+              ],
+              hint: 'Three terms: 4 divides them all.',
+              ok: 'Three terms outside, three terms inside.',
+            },
+            {
+              q: 'Factorise 6*n*² − 9*n* + 3*mn*.',
+              parts: ['3*n*(', 2, '*n* − ', 3, ' + *m*)'],
+              why: [
+                [[6, 9], 'Divide the numbers by 3.'],
+                [[3, 6], 'Divide 6 and 9 by 3, do not subtract.'],
+              ],
+              hint: '3*n* × ? = 6*n*².',
+              ok: '3*n* × 2*n*, 3*n* × 3 and 3*n* × *m*.',
+            },
+            {
+              q: 'Which one is fully factorised?',
+              options: ['2*x*(12 + 16*x*)', '8*x*(3 + 4*x*)', '8(3*x* + 4*x*²)', '4*x*(6 + 8*x*)'],
+              a: 1,
+              why: [
+                '4 still divides 12 and 16.',
+                '',
+                '*x* is still in both terms.',
+                '2 still divides 6 and 8.',
+              ],
+              hint: 'Look inside the bracket. Can you take out more?',
+              ok: '3 and 4*x* have nothing in common.',
+            },
+            {
+              q: 'Expand and simplify 4(2*x* + 3) + 2(*x* − 1). Then factorise.',
+              parts: ['Simplified: ', 10, '*x* + ', 10, '\nFactorised: ', 10, '(*x* + ', 1, ')'],
+              why: [
+                [[10, 14, 2, 7], '2 × (−1) is −2: 12 − 2 = 10.'],
+                [[10, 10, 10, 10], 'Divide the second 10 by 10 as well.'],
+                [[10, 10, 10, 0], '10 ÷ 10 is 1, not 0.'],
+                [[10, 10, 5, 2], '5 × *x* is only 5*x*.'],
+              ],
+              hint: '8*x* + 12 + 2*x* − 2.',
+              ok: '10*x* + 10 = 10(*x* + 1).',
+            },
+            {
+              q: 'The area of a rectangle is 12*b*² − 30*b* and its width is 6*b*. Find the length.',
+              parts: [2, '*b* − ', 5],
+              why: [
+                [[6, 24], 'Divide by 6, do not subtract.'],
+                [[2, 30], 'Divide the 30 by 6 too.'],
+              ],
+              hint: '6*b* × ? = 12*b*² − 30*b*.',
+              ok: '6*b*(2*b* − 5) = 12*b*² − 30*b*.',
+            },
+          ],
+          end: 'You can factorise an expression.',
+          how: [
+            'For every question',
+            'Find the highest common factor.',
+            'Divide every term by it.',
+            'Expand to check.',
+          ],
+          words: [
+            ['Factorise', 'Write as a product with a bracket'],
+            ['Common factor', 'It divides every term'],
+            ['Highest common factor', 'The biggest one, with its letters'],
+            ['*m* ÷ *m*', '1, not 0'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Algebra.pictures,
+            steps: [
+              Algebra.boxStep(
+                {
+                  id: 'boxes',
+                  tab: 'Boxes',
+                  how: [
+                    'What to look for',
+                    'The products are in the boxes.',
+                    'First find what stands outside.',
+                    'Then divide to find the top.',
+                  ],
+                },
+                DATA.boxes,
+              ),
+              {
+                id: 'work',
+                tab: 'Factorise',
+                how: [
+                  'Three steps',
+                  'What divides both terms?',
+                  'Take the biggest one.',
+                  'Divide each term.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

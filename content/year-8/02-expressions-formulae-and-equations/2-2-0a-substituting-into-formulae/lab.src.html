@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Substituting into formulae lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Substituting into formulae<small>Learner 8, Chapter 2</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Put a number in',
+          intro: 'To substitute means to put a number in the place of the letter.',
+          value: [
+            {
+              q: 'Change *x* until 3*x* − 2 is 13.',
+              letter: 'x',
+              a: 3,
+              b: -2,
+              from: -2,
+              to: 20,
+              by: 2,
+              start: 1,
+              want: 13,
+              ok: '3 × 5 = 15, and 15 − 2 = 13. So *x* = 5.',
+            },
+            {
+              q: 'Change *x* until 2*x* + 6 is 0.',
+              letter: 'x',
+              a: 2,
+              b: 6,
+              from: -8,
+              to: 12,
+              by: 2,
+              start: 2,
+              want: 0,
+              ok: '2 × (−3) = −6. A negative *x* goes to the left.',
+            },
+            {
+              q: 'Find a negative *x* that makes *x*² + 1 equal to 10.',
+              letter: 'x',
+              a: 1,
+              p: 2,
+              b: 1,
+              from: 0,
+              to: 18,
+              by: 2,
+              start: 1,
+              want: 10,
+              neg: true,
+              ok: '(−3)² = −3 × −3 = 9. A square is never negative.',
+            },
+          ],
+          work: [
+            {
+              q: 'Find 2*x*² when *x* = 6.',
+              parts: ['6² = ', 36, '\n2 × 36 = ', 72],
+              why: [
+                [[12, 24], '6² is 6 × 6, not 6 × 2.'],
+                [[36, 144], 'Only the *x* is squared, not the 2.'],
+              ],
+              hint: 'The power first.',
+              ok: 'First the square, then × 2.',
+            },
+            {
+              q: 'Find 5*e* + 2*f* when *e* = 3 and *f* = 5.',
+              parts: ['5 × 3 = ', 15, '\n2 × 5 = ', 10, '\nTogether: ', 25],
+              why: [
+                [[8, 7, 15], '5*e* means 5 × *e*, not 5 + *e*.'],
+                [[25, 6, 31], '*e* is 3 and *f* is 5.'],
+              ],
+              hint: 'Each letter has its own number.',
+              ok: '15 + 10 = 25.',
+            },
+            {
+              q: 'The formula is *H* = *kv*. Find *H* when *k* = 8 and *v* = −2.',
+              neg: true,
+              parts: ['*H* = ', -16],
+              why: [
+                [[6], '*kv* means *k* × *v*, not *k* + *v*.'],
+                [[16], 'One of the numbers is negative.'],
+                [[-82], 'Multiply the numbers. Do not write them side by side.'],
+              ],
+              hint: '8 × (−2).',
+              ok: 'Two letters side by side are multiplied.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find *a* + *b* when *a* = 3 and *b* = −8.',
+              neg: true,
+              parts: [-5, ''],
+              why: [
+                [[11], '*b* is −8, not 8.'],
+                [[5], '3 − 8 is below 0.'],
+                [[-11], '3 is positive.'],
+              ],
+              hint: '3 + (−8) is 3 − 8.',
+              ok: '3 − 8 = −5.',
+            },
+            {
+              q: 'Find [[*x*/4]] − 10 when *x* = 20.',
+              neg: true,
+              parts: [-5, ''],
+              why: [
+                [[5], '5 − 10 is below 0.'],
+                [[2], 'Only *x* is divided by 4. Take the 10 away after that.'],
+              ],
+              hint: '20 ÷ 4 = 5.',
+              ok: '5 − 10 = −5.',
+            },
+            {
+              q: 'Find 30 − *b*² when *b* = −6.',
+              neg: true,
+              parts: [-6, ''],
+              why: [
+                [[66], '(−6)² is +36, and you take it away.'],
+                [[42], '6² is 6 × 6 = 36, not 12.'],
+                [[6], '30 − 36 is below 0.'],
+              ],
+              hint: '(−6)² = 36.',
+              ok: '30 − 36 = −6.',
+            },
+            {
+              q: 'Find 10*v*³ when *v* = 4.',
+              parts: [640, ''],
+              why: [
+                [[120], '4³ is 4 × 4 × 4, not 4 × 3.'],
+                [[64000], 'Only *v* has the power, not the 10.'],
+                [[64], 'Now multiply by 10.'],
+              ],
+              hint: '4 × 4 × 4 = 64.',
+              ok: '10 × 64 = 640.',
+            },
+            {
+              q: 'Find 5(*n*³ + 10) when *n* = −2.',
+              parts: [10, ''],
+              why: [
+                [[90], '(−2)³ is −8: three minus signs.'],
+                [[2], 'That is the bracket. Multiply it by 5.'],
+                [[20], '(−2)³ is −8, not −6.'],
+              ],
+              hint: '−2 × −2 × −2 = −8. Then −8 + 10.',
+              ok: '5 × 2 = 10.',
+            },
+            {
+              q: 'Use *A* = [[(*a* + *b*) × *h*/2]] with *a* = 5, *b* = 9 and *h* = 4.',
+              parts: ['*A* = ', 28],
+              why: [
+                [[56], 'Divide by 2.'],
+                [[23], 'First add in the bracket, then multiply.'],
+                [[7], 'Multiply by *h* too.'],
+              ],
+              hint: '5 + 9 = 14.',
+              ok: '14 × 4 = 56, and 56 ÷ 2 = 28.',
+            },
+            {
+              q: 'A student uses *V* = [[*Ah*/3]] with *A* = 6 and *h* = 15. She writes (6 + 15) ÷ 3 = 7. What is the right value?',
+              parts: ['*V* = ', 30],
+              why: [
+                [[7], '*Ah* means *A* × *h*, not *A* + *h*.'],
+                [[90], 'Divide by 3 as well.'],
+                [[205], '*Ah* is 6 × 15, not 615.'],
+              ],
+              hint: '*Ah* is 6 × 15.',
+              ok: '6 × 15 = 90, and 90 ÷ 3 = 30.',
+            },
+            {
+              q: 'The volume is [[*bhl*/6]]. Pyramid A has *b* = 5, *h* = 12, *l* = 4. Pyramid B has *b* = 6, *h* = 7, *l* = 5. Find both volumes in cm³.',
+              parts: ['A: ', 40, ' cm³\nB: ', 35, ' cm³'],
+              why: [
+                [[240, 210], 'Divide both by 6.'],
+                [[21, 18], '*bhl* means *b* × *h* × *l*.'],
+                [[3.5, 3], '*bhl* means *b* × *h* × *l*, not a sum.'],
+              ],
+              hint: '5 × 12 × 4 ÷ 6.',
+              ok: 'Pyramid A is bigger.',
+            },
+            {
+              q: 'Find *s* = *ut* + [[1/2]]*at*² when *u* = 10, *a* = 4 and *t* = 3.',
+              parts: ['*s* = ', 48],
+              why: [
+                [[66], 'Take half: ½ × 4 × 9 = 18.'],
+                [[42], '3² is 9, not 6: ½ × 4 × 9 = 18.'],
+                [[102], 'Only *t* is squared: ½ × 4 × 9 = 18.'],
+              ],
+              hint: '10 × 3 = 30. Then ½ × 4 × 9.',
+              ok: '30 + 18 = 48.',
+            },
+            {
+              q: 'When *x* = −4, which one is different from the others?',
+              options: ['*x*² − 7', '(*x* + 1)²', '*x* − 5', '5 − *x*'],
+              a: 2,
+              why: ['16 − 7 = 9.', '(−3)² = 9.', '', '5 − (−4) = 9.'],
+              hint: 'Work out each one. Watch the minus signs.',
+              ok: '−4 − 5 = −9. The others are 9.',
+            },
+          ],
+          end: 'You can substitute into any formula.',
+          how: [
+            'For every question',
+            'Write the number in place of the letter.',
+            'A negative number gets a bracket.',
+            'Powers first, then ×, then +.',
+          ],
+          words: [
+            ['Substitute', 'Put a number in place of a letter'],
+            ['Formula', 'A rule that connects quantities, such as *A* = *bh*'],
+            ['*bh*', '*b* × *h*'],
+            ['(−3)²', '−3 × −3 = 9'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Algebra.pictures,
+            steps: [
+              Algebra.valueStep(
+                {
+                  id: 'value',
+                  tab: 'Change x',
+                  how: [
+                    'What to look for',
+                    'Blue is the part with the letter.',
+                    'Gold is the number after it.',
+                    'Watch what a negative number does.',
+                  ],
+                },
+                DATA.value,
+              ),
+              {
+                id: 'work',
+                tab: 'Order',
+                how: [
+                  'The order',
+                  'Powers first.',
+                  'Then multiply and divide.',
+                  'Then add and subtract.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

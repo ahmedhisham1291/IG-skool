@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Changing the subject lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Changing the subject<small>Learner 8, Chapter 2</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Get the letter alone',
+          intro:
+            'The subject is the letter that stands alone. To change it, undo the steps on both sides.',
+          moves: [
+            {
+              q: 'Make *x* the subject.',
+              lines: ['*y* = *x* − 8', '*y* + 8 = *x*'],
+              moves: [
+                [
+                  ['+ 8', ''],
+                  ['− 8', 'Then the right side is *x* − 16.'],
+                  ['÷ 8', 'The 8 is taken away, not multiplied.'],
+                ],
+              ],
+              ok: '*x* = *y* + 8. The opposite of − 8 is + 8.',
+            },
+            {
+              q: 'Make *x* the subject.',
+              lines: ['*y* = *kx*', '[[*y*/*k*]] = *x*'],
+              moves: [
+                [
+                  ['− *k*', '*kx* means *k* × *x*. Taking *k* away does not undo that.'],
+                  ['÷ *k*', ''],
+                  ['× *k*', 'Then the right side is *k*²*x*.'],
+                ],
+              ],
+              ok: 'The opposite of × *k* is ÷ *k*.',
+            },
+            {
+              q: 'Two steps now. Make *x* the subject.',
+              lines: ['*y* = 2*x* + *t*', '*y* − *t* = 2*x*', '[[*y* − *t*/2]] = *x*'],
+              moves: [
+                [
+                  ['÷ 2', 'The + *t* came last. Undo it first.'],
+                  ['− *t*', ''],
+                  ['+ *t*', 'Then the right side is 2*x* + 2*t*.'],
+                ],
+                [
+                  ['÷ 2', ''],
+                  ['− 2', '2*x* means 2 × *x*.'],
+                  ['× 2', 'Then the right side is 4*x*.'],
+                ],
+              ],
+              ok: 'All of *y* − *t* is divided by 2, so both stand on the fraction line.',
+            },
+            {
+              q: 'Make *x* the subject.',
+              lines: ['*y* = [[*x*/*r*]] − 3', '*y* + 3 = [[*x*/*r*]]', '*r*(*y* + 3) = *x*'],
+              moves: [
+                [
+                  ['× *r*', 'The − 3 came last. Undo it first.'],
+                  ['+ 3', ''],
+                  ['− 3', 'Then there is − 6 on the right side.'],
+                ],
+                [
+                  ['÷ *r*', '*x* is divided by *r* already. Do the opposite.'],
+                  ['× *r*', ''],
+                  ['+ *r*', 'The opposite of ÷ is ×.'],
+                ],
+              ],
+              ok: 'All of *y* + 3 is multiplied by *r*, so it needs a bracket.',
+            },
+          ],
+          work: [
+            {
+              q: 'Which letter is the subject of *v* = *u* + *at*?',
+              options: ['*u*', '*v*', '*t*'],
+              a: 1,
+              why: ['*u* is not alone on its side.', '', '*t* is not alone on its side.'],
+              hint: 'Which letter stands alone on one side?',
+              ok: '*v* stands alone.',
+            },
+            {
+              q: 'The formula is *D* = 6*p* + 4. Find *p* when *D* = 46.',
+              parts: ['46 − 4 = ', 42, '\n*p* = ', 7],
+              why: [
+                [[50, 7], 'The opposite of + 4 is − 4.'],
+                [[42, 36], 'The opposite of × 6 is ÷ 6.'],
+                [[42, 252], 'The opposite of × 6 is ÷ 6.'],
+              ],
+              hint: 'First undo the + 4.',
+              ok: 'With *p* as the subject: *p* = (*D* − 4) ÷ 6.',
+            },
+            {
+              q: 'What is *x* in *y* = 5 − *x*?',
+              options: ['*x* = *y* − 5', '*x* = 5 − *y*', '*x* = *y* + 5'],
+              a: 1,
+              why: [
+                'Try *y* = 2: then *x* must be 3, not −3.',
+                '',
+                'Try *y* = 2: then *x* must be 3, not 7.',
+              ],
+              hint: 'Add *x* to both sides: *y* + *x* = 5.',
+              ok: 'Test it: *y* = 2 gives *x* = 3, and 5 − 3 = 2.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Make *x* the subject of *y* = *x* + *w*.',
+              options: ['*x* = *y* + *w*', '*x* = *y* − *w*', '*x* = *w* − *y*'],
+              a: 1,
+              why: [
+                'The opposite of + *w* is − *w*.',
+                '',
+                'Take *w* away from *y*, not *y* from *w*.',
+              ],
+              hint: 'Take *w* from both sides.',
+              ok: '*x* = *y* − *w*.',
+            },
+            {
+              q: 'Make *x* the subject of *y* = [[*x*/*r*]].',
+              options: ['*x* = *ry*', '*x* = [[*y*/*r*]]', '*x* = [[*r*/*y*]]'],
+              a: 0,
+              why: ['', '*x* was divided by *r*. Do the opposite.', 'Multiply both sides by *r*.'],
+              hint: 'The opposite of ÷ *r*.',
+              ok: '*y* × *r* is written *ry*.',
+            },
+            {
+              q: 'Make *x* the subject of *y* = 3*x* − *t*.',
+              options: ['*x* = [[*y* − *t*/3]]', '*x* = [[*y*/3]] + *t*', '*x* = [[*y* + *t*/3]]'],
+              a: 2,
+              why: ['The opposite of − *t* is + *t*.', 'The *t* must be divided by 3 too.', ''],
+              hint: 'First + *t*, then ÷ 3.',
+              ok: '*y* + *t* = 3*x*. Then divide all of it by 3.',
+            },
+            {
+              q: 'The area is *A* = *lw*. Make *w* the subject.',
+              options: ['*w* = *A* − *l*', '*w* = [[*A*/*l*]]', '*w* = *Al*'],
+              a: 1,
+              why: ['*lw* means *l* × *w*.', '', 'The opposite of × is ÷.'],
+              hint: '*w* is multiplied by *l*.',
+              ok: 'Area ÷ length = width.',
+            },
+            {
+              q: 'The perimeter of a square is *P* = 4*s*. Find *s* when *P* = 34.',
+              parts: ['*s* = ', 8.5],
+              why: [
+                [[136], 'The opposite of × 4 is ÷ 4.'],
+                [[30], '4*s* means 4 × *s*.'],
+              ],
+              hint: '*s* = *P* ÷ 4.',
+              ok: '34 ÷ 4 = 8.5.',
+            },
+            {
+              q: 'The formula is *D* = *wp* + 5. Find *p* when *D* = 89 and *w* = 12.',
+              parts: ['*p* = ', 7],
+              why: [
+                [[94], 'The opposite of + 5 is − 5. Then divide by 12.'],
+                [[84], 'Now divide by 12.'],
+                [[72], '*wp* means *w* × *p*, so divide.'],
+              ],
+              hint: '89 − 5 = 84.',
+              ok: '84 ÷ 12 = 7.',
+            },
+            {
+              q: 'Make *b* the subject of *A* = [[*bh*/2]].',
+              options: ['*b* = [[2*A*/*h*]]', '*b* = [[*Ah*/2]]', '*b* = 2*A* − *h*'],
+              a: 0,
+              why: ['', 'Do the opposite of both steps.', '*b* is multiplied by *h*, so divide.'],
+              hint: 'First × 2, then ÷ *h*.',
+              ok: '2*A* = *bh*, then ÷ *h*.',
+            },
+            {
+              q: 'Make *u* the subject of *v* = *u* + *at*.',
+              options: ['*u* = *v* − *a* + *t*', '*u* = [[*v*/*at*]]', '*u* = *v* − *at*'],
+              a: 2,
+              why: ['*at* is one term. Take all of it away.', '*at* is added, not multiplied.', ''],
+              hint: 'Take the whole term *at* from both sides.',
+              ok: '*at* goes to the other side in one piece.',
+            },
+            {
+              q: 'Make *x* the subject of *y* = 4(*x* + 1).',
+              options: ['*x* = [[*y*/4]] − 1', '*x* = [[*y* − 1/4]]', '*x* = 4*y* − 1'],
+              a: 0,
+              why: ['', 'The × 4 came last, so undo it first.', 'The opposite of × 4 is ÷ 4.'],
+              hint: 'What came last: + 1 or × 4?',
+              ok: 'First ÷ 4, then − 1.',
+            },
+            {
+              q: 'A student changes *y* = 2*x* + 6 into *x* = [[*y*/2]] + 6. Test it with *x* = 5: then *y* = 16. What does his formula give?',
+              parts: ['*x* = ', 14],
+              why: [
+                [[5], 'That is the right value of *x*. Put 16 into his formula.'],
+                [[11], '16 ÷ 2 + 6 is not (16 + 6) ÷ 2.'],
+              ],
+              hint: '16 ÷ 2 + 6.',
+              ok: '14, but *x* was 5. He should first take 6 away: (16 − 6) ÷ 2 = 5.',
+            },
+          ],
+          end: 'You can make any letter the subject.',
+          how: [
+            'For every question',
+            'What was done last? Undo it first.',
+            'Do the same to both sides.',
+            'Test it with a number.',
+          ],
+          words: [
+            ['Subject', 'The letter that stands alone on one side'],
+            ['Undo', '+ and − undo each other, × and ÷ undo each other'],
+            ['Rearrange', 'Change which letter stands alone'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Algebra.pictures,
+            steps: [
+              Algebra.moveStep(
+                {
+                  id: 'moves',
+                  tab: 'Undo',
+                  how: [
+                    'What to look for',
+                    'What was done to *x*, in order?',
+                    'Undo the last step first.',
+                    'Do it to all of the other side.',
+                  ],
+                },
+                DATA.moves,
+              ),
+              {
+                id: 'work',
+                tab: 'Use it',
+                how: [
+                  'Why change it?',
+                  'You know the result.',
+                  'You want the number that went in.',
+                  'So work backwards.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
