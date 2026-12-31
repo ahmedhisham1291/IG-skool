@@ -469,6 +469,22 @@ $$;
 ALTER FUNCTION "public"."assert_can_see_kid"("p_kid" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."assert_parent_of"("p_kid" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.assert_strong_user();
+  if p_kid is null or not public.is_parent_of(p_kid) then
+    raise exception 'only the parent of this kid' using errcode = '42501';
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."assert_parent_of"("p_kid" "uuid") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."assert_strong_user"() RETURNS "uuid"
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -895,6 +911,38 @@ ALTER FUNCTION "public"."auth_lock_check"("p_kind" "text", "p_subject" "uuid", "
 
 
 COMMENT ON FUNCTION "public"."auth_lock_check"("p_kind" "text", "p_subject" "uuid", "p_valid" boolean, "p_max" integer, "p_lock_s" integer) IS 'Counts a failed sign-in step and locks for p_lock_s seconds once p_max failures fall inside any p_lock_s seconds. False while locked.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."award_points"("p_kid" "uuid", "p_kind" "text", "p_ref" "text", "p_points" integer) RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_today integer;
+  v_gift uuid;
+begin
+  select coalesce(sum(e.points), 0) into v_today from public.point_events e
+  where e.kid_id = p_kid
+    and e.earned_at >= (date_trunc('day', now() at time zone public.study_zone()) at time zone public.study_zone());
+  insert into public.point_events (kid_id, kind, ref, points)
+  values (p_kid, p_kind, p_ref, greatest(0, least(p_points, 200 - v_today)))
+  on conflict (kid_id, kind, ref) do nothing;
+  if not found then return; end if;
+  update public.gifts g set reached_at = now()
+  where g.kid_id = p_kid and g.given_at is null and g.reached_at is null and g.points <= public.points_left(p_kid)
+  returning g.id into v_gift;
+  if v_gift is not null then
+    perform public.raise_notification_event('gift_reached', v_gift);
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."award_points"("p_kid" "uuid", "p_kind" "text", "p_ref" "text", "p_points" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."award_points"("p_kid" "uuid", "p_kind" "text", "p_ref" "text", "p_points" integer) IS 'Gives a kid points once for a thing, at most 200 a day (docs/adr/0171). Called by triggers.';
 
 
 
@@ -1437,7 +1485,7 @@ CREATE TABLE IF NOT EXISTS "public"."notification_events" (
     "tries" integer DEFAULT 0 NOT NULL,
     "processed_at" timestamp with time zone,
     "last_error" "text",
-    CONSTRAINT "notification_events_kind_check" CHECK (("kind" = ANY (ARRAY['lesson_published'::"text", 'attachment_added'::"text", 'exam_result'::"text", 'kid_signed_in'::"text", 'kid_added'::"text", 'kid_code_made'::"text", 'password_changed'::"text", 'number_changed'::"text", 'email_changed'::"text", 'new_device'::"text"]))),
+    CONSTRAINT "notification_events_kind_check" CHECK (("kind" = ANY (ARRAY['lesson_published'::"text", 'attachment_added'::"text", 'exam_result'::"text", 'kid_signed_in'::"text", 'kid_added'::"text", 'kid_code_made'::"text", 'password_changed'::"text", 'number_changed'::"text", 'email_changed'::"text", 'new_device'::"text", 'gift_reached'::"text"]))),
     CONSTRAINT "notification_events_last_error_check" CHECK (("char_length"("last_error") <= 300))
 );
 
@@ -2549,6 +2597,28 @@ COMMENT ON FUNCTION "public"."fresh_question_assessments"() IS 'Ids of the publi
 
 
 
+CREATE OR REPLACE FUNCTION "public"."give_gift"("p_kid" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.assert_parent_of(p_kid);
+  update public.gifts g set given_at = now()
+  where g.kid_id = p_kid and g.given_at is null and g.reached_at is not null;
+  if not found then
+    raise exception 'no gift is reached' using errcode = '22023';
+  end if;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."give_gift"("p_kid" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."give_gift"("p_kid" "uuid") IS 'A parent says that the reached gift was given, which spends its points (docs/adr/0171).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."grant_free_week"("p_parent" "uuid", "p_kid" "uuid", "p_memory" "text"[] DEFAULT '{}'::"text"[]) RETURNS timestamp with time zone
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -3269,6 +3339,33 @@ ALTER FUNCTION "public"."kid_outline"("p_kid" "uuid") OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."kid_outline"("p_kid" "uuid") IS 'What the phone''s lesson list of one kid is made of, in one answer: the rows of the kid_* progress functions, lab names, the labs of each chapter, recap covers, free lessons and the free_period setting. RLS of the caller applies; the chapter labs follow their own rule (docs/adr/0153, 0157).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."kid_rewards"("p_kid" "uuid") RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if p_kid is null or not public.strong_session()
+    or not (public.is_parent_of(p_kid) or public.is_admin()
+      or (p_kid = auth.uid() and public.current_app_role() = 'kid')) then
+    raise exception 'not allowed to read this kid''s points' using errcode = '42501';
+  end if;
+  return jsonb_build_object(
+    'points', public.points_left(p_kid),
+    'gift', (select jsonb_build_object('title', g.title, 'points', g.points, 'reached_at', g.reached_at)
+      from public.gifts g where g.kid_id = p_kid and g.given_at is null),
+    'given', coalesce((select jsonb_agg(jsonb_build_object('id', x.id, 'title', x.title, 'points', x.points, 'given_at', x.given_at) order by x.given_at desc)
+      from (select * from public.gifts g where g.kid_id = p_kid and g.given_at is not null order by g.given_at desc limit 20) x), '[]'));
+end;
+$$;
+
+
+ALTER FUNCTION "public"."kid_rewards"("p_kid" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."kid_rewards"("p_kid" "uuid") IS 'The points a kid can still spend, the promised gift and the last given ones (docs/adr/0171). For the kid, the parent and admins.';
 
 
 
@@ -4196,6 +4293,7 @@ CREATE OR REPLACE FUNCTION "public"."notification_audience"("p_kind" "text", "p_
   join public.profiles p on p.id = k.parent_id and p.role = 'parent' and p.deactivated_at is null
   where k.role = 'kid' and k.deactivated_at is null and (
     (p_kind = 'kid_added' and k.id = p_entity)
+    or (p_kind = 'gift_reached' and k.id = (select g.kid_id from public.gifts g where g.id = p_entity))
     or (p_kind = 'kid_code_made' and k.id::text = (
       select a.entity_id from public.audit_log a
       where a.id = p_entity and a.action = 'device_code.create_for_parent')))
@@ -4439,6 +4537,83 @@ $$;
 
 
 ALTER FUNCTION "public"."parent_session_proven"("p_parent" "uuid", "p_session" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."points_for_lesson"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_sunday date;
+  v_goal integer;
+  v_done integer;
+begin
+  if new.completed_at is null or (tg_op = 'UPDATE' and old.completed_at is not null)
+    or not exists (select 1 from public.lessons l where l.id = new.lesson_id and l.kind = 'lesson') then
+    return null;
+  end if;
+  perform public.award_points(new.kid_id, 'lesson', new.lesson_id::text, 20);
+  v_sunday := (now() at time zone public.study_zone())::date;
+  v_sunday := v_sunday - extract(dow from v_sunday)::integer;
+  v_goal := coalesce((select sp.weekly_goal from public.study_plans sp where sp.kid_id = new.kid_id), 3);
+  select count(*) into v_done
+  from public.lesson_progress lp join public.lessons l on l.id = lp.lesson_id and l.kind = 'lesson'
+  where lp.kid_id = new.kid_id and lp.completed_at >= (v_sunday::timestamp at time zone public.study_zone());
+  if v_done >= v_goal then
+    perform public.award_points(new.kid_id, 'week', v_sunday::text, least(10 * v_goal, 100));
+  end if;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."points_for_lesson"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."points_for_mistake"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if new.is_correct then
+    perform public.award_points(new.kid_id, 'mistake', new.question_id::text, 5);
+  end if;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."points_for_mistake"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."points_for_quiz"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if new.status = 'submitted' and new.max_score > 0 and new.score >= 0.7 * new.max_score
+    and (tg_op = 'INSERT' or old.status is distinct from 'submitted')
+    and exists (select 1 from public.assessments s where s.id = new.assessment_id and s.kind = 'quiz') then
+    perform public.award_points(new.kid_id, 'quiz', new.assessment_id::text, 10);
+  end if;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."points_for_quiz"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."points_left"("p_kid" "uuid") RETURNS integer
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  select (coalesce((select sum(e.points) from public.point_events e where e.kid_id = p_kid), 0)
+    - coalesce((select sum(g.points) from public.gifts g where g.kid_id = p_kid and g.given_at is not null), 0))::integer
+$$;
+
+
+ALTER FUNCTION "public"."points_left"("p_kid" "uuid") OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."profiles_school_year"() RETURNS "trigger"
@@ -5026,6 +5201,24 @@ ALTER FUNCTION "public"."remember_hidden_content"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."remember_hidden_content"() IS 'A lesson set back to draft or a unit test unpublished: its current content is recorded as the published one, so publishing runs keep it hidden until it changes (adr 0074).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."remove_gift"("p_kid" "uuid") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.assert_parent_of(p_kid);
+  delete from public.gifts g where g.kid_id = p_kid and g.given_at is null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."remove_gift"("p_kid" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."remove_gift"("p_kid" "uuid") IS 'A parent takes back the open gift; the kid keeps the points (docs/adr/0171).';
 
 
 
@@ -5940,6 +6133,34 @@ $$;
 ALTER FUNCTION "public"."set_exam_defaults"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."set_gift"("p_kid" "uuid", "p_title" "text", "p_points" integer) RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_title text := btrim(p_title);
+begin
+  perform public.assert_parent_of(p_kid);
+  if v_title is null or char_length(v_title) not between 1 and 60 or p_points is null
+    or p_points not between 50 and 20000 or p_points <= public.points_left(p_kid) then
+    raise exception 'not a gift' using errcode = '22023';
+  end if;
+  if exists (select 1 from public.gifts g where g.kid_id = p_kid and g.given_at is null and g.reached_at is not null) then
+    raise exception 'the kid has reached this gift' using errcode = '22023';
+  end if;
+  insert into public.gifts as g (kid_id, title, points) values (p_kid, v_title, p_points)
+  on conflict (kid_id) where given_at is null do update set title = excluded.title, points = excluded.points;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_gift"("p_kid" "uuid", "p_title" "text", "p_points" integer) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."set_gift"("p_kid" "uuid", "p_title" "text", "p_points" integer) IS 'A parent promises their kid a gift for points, or changes it until it is reached (docs/adr/0171).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."set_lesson_published_at"() RETURNS "trigger"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
@@ -6185,6 +6406,15 @@ ALTER FUNCTION "public"."strong_session"() OWNER TO "postgres";
 
 COMMENT ON FUNCTION "public"."strong_session"() IS 'True for a live session that is in verified_sessions for staff, the one of parent_sessions and proven for a parent, or registered in kid_sessions for a kid. The aal claim is not used.';
 
+
+
+CREATE OR REPLACE FUNCTION "public"."study_zone"() RETURNS "text"
+    LANGUAGE "sql" IMMUTABLE
+    SET "search_path" TO ''
+    AS $$ select 'Africa/Cairo' $$;
+
+
+ALTER FUNCTION "public"."study_zone"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."sync_lesson_pack"("p_lesson_id" "uuid", "p_pack" "jsonb", "p_refs" "jsonb") RETURNS "jsonb"
@@ -7494,6 +7724,27 @@ COMMENT ON TABLE "public"."family_billing" IS 'Free weeks a family has used (at 
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."gifts" (
+    "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
+    "kid_id" "uuid" NOT NULL,
+    "title" "text" NOT NULL,
+    "points" integer NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "reached_at" timestamp with time zone,
+    "given_at" timestamp with time zone,
+    CONSTRAINT "gifts_check" CHECK ((("given_at" IS NULL) OR ("reached_at" IS NOT NULL))),
+    CONSTRAINT "gifts_points_check" CHECK ((("points" >= 50) AND ("points" <= 20000))),
+    CONSTRAINT "gifts_title_check" CHECK (((("char_length"("title") >= 1) AND ("char_length"("title") <= 60)) AND ("title" = "btrim"("title"))))
+);
+
+
+ALTER TABLE "public"."gifts" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."gifts" IS 'A gift a parent promised for points, and when it was reached and given (docs/adr/0171). Written by set_gift(), remove_gift() and give_gift().';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."kid_sessions" (
     "kid_id" "uuid" NOT NULL,
     "device_id" "text" NOT NULL,
@@ -7636,6 +7887,25 @@ COMMENT ON COLUMN "public"."plans"."level" IS 'Pro level: the number of kids the
 
 
 COMMENT ON COLUMN "public"."plans"."store_product_id" IS 'Product id in the store (Apple), such as pro2.monthly.';
+
+
+
+CREATE TABLE IF NOT EXISTS "public"."point_events" (
+    "kid_id" "uuid" NOT NULL,
+    "kind" "text" NOT NULL,
+    "ref" "text" NOT NULL,
+    "points" smallint NOT NULL,
+    "earned_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "point_events_kind_check" CHECK (("kind" = ANY (ARRAY['lesson'::"text", 'quiz'::"text", 'mistake'::"text", 'week'::"text"]))),
+    CONSTRAINT "point_events_points_check" CHECK ((("points" >= 0) AND ("points" <= 200))),
+    CONSTRAINT "point_events_ref_check" CHECK (("char_length"("ref") <= 40))
+);
+
+
+ALTER TABLE "public"."point_events" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."point_events" IS 'The points a kid earned, once for each lesson, quiz, corrected question and week (docs/adr/0171).';
 
 
 
@@ -8094,6 +8364,11 @@ ALTER TABLE ONLY "public"."family_billing"
 
 
 
+ALTER TABLE ONLY "public"."gifts"
+    ADD CONSTRAINT "gifts_pkey" PRIMARY KEY ("id");
+
+
+
 ALTER TABLE ONLY "public"."kid_sessions"
     ADD CONSTRAINT "kid_sessions_pkey" PRIMARY KEY ("kid_id");
 
@@ -8196,6 +8471,11 @@ ALTER TABLE ONLY "public"."plans"
 
 ALTER TABLE ONLY "public"."plans"
     ADD CONSTRAINT "plans_pkey" PRIMARY KEY ("id");
+
+
+
+ALTER TABLE ONLY "public"."point_events"
+    ADD CONSTRAINT "point_events_pkey" PRIMARY KEY ("kid_id", "kind", "ref");
 
 
 
@@ -8451,6 +8731,14 @@ CREATE INDEX "entitlements_user_idx" ON "public"."entitlements" USING "btree" ("
 
 
 
+CREATE INDEX "gifts_kid_idx" ON "public"."gifts" USING "btree" ("kid_id", "given_at");
+
+
+
+CREATE UNIQUE INDEX "gifts_one_open_idx" ON "public"."gifts" USING "btree" ("kid_id") WHERE ("given_at" IS NULL);
+
+
+
 CREATE INDEX "lesson_placements_section_idx" ON "public"."lesson_placements" USING "btree" ("section_id", "position");
 
 
@@ -8500,6 +8788,10 @@ CREATE INDEX "notifications_user_idx" ON "public"."notifications" USING "btree" 
 
 
 CREATE INDEX "panel_sessions_user_id_idx" ON "public"."panel_sessions" USING "btree" ("user_id");
+
+
+
+CREATE INDEX "point_events_kid_time_idx" ON "public"."point_events" USING "btree" ("kid_id", "earned_at");
 
 
 
@@ -8667,6 +8959,10 @@ CREATE OR REPLACE TRIGGER "attempts_notify" AFTER INSERT OR UPDATE OF "status" O
 
 
 
+CREATE OR REPLACE TRIGGER "attempts_points" AFTER INSERT OR UPDATE OF "status" ON "public"."attempts" FOR EACH ROW EXECUTE FUNCTION "public"."points_for_quiz"();
+
+
+
 CREATE OR REPLACE TRIGGER "class_members_audit" AFTER INSERT OR DELETE OR UPDATE ON "public"."class_members" FOR EACH ROW EXECUTE FUNCTION "public"."audit_class_change"();
 
 
@@ -8712,6 +9008,10 @@ CREATE OR REPLACE TRIGGER "family_billing_updated_at" BEFORE UPDATE ON "public".
 
 
 CREATE OR REPLACE TRIGGER "lesson_placements_check" BEFORE INSERT OR UPDATE ON "public"."lesson_placements" FOR EACH ROW EXECUTE FUNCTION "public"."check_lesson_placement"();
+
+
+
+CREATE OR REPLACE TRIGGER "lesson_progress_points" AFTER INSERT OR UPDATE OF "completed_at" ON "public"."lesson_progress" FOR EACH ROW EXECUTE FUNCTION "public"."points_for_lesson"();
 
 
 
@@ -8776,6 +9076,10 @@ CREATE OR REPLACE TRIGGER "notification_prefs_updated_at" BEFORE UPDATE ON "publ
 
 
 CREATE OR REPLACE TRIGGER "plans_audit" AFTER INSERT OR DELETE OR UPDATE ON "public"."plans" FOR EACH ROW EXECUTE FUNCTION "public"."audit_plan_change"();
+
+
+
+CREATE OR REPLACE TRIGGER "practice_answers_points" AFTER INSERT OR UPDATE OF "is_correct" ON "public"."practice_answers" FOR EACH ROW EXECUTE FUNCTION "public"."points_for_mistake"();
 
 
 
@@ -9025,6 +9329,11 @@ ALTER TABLE ONLY "public"."family_billing"
 
 
 
+ALTER TABLE ONLY "public"."gifts"
+    ADD CONSTRAINT "gifts_kid_id_fkey" FOREIGN KEY ("kid_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."kid_sessions"
     ADD CONSTRAINT "kid_sessions_kid_id_fkey" FOREIGN KEY ("kid_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
@@ -9102,6 +9411,11 @@ ALTER TABLE ONLY "public"."parent_sessions"
 
 ALTER TABLE ONLY "public"."password_resets"
     ADD CONSTRAINT "password_resets_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."point_events"
+    ADD CONSTRAINT "point_events_kid_id_fkey" FOREIGN KEY ("kid_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
 
 
@@ -9412,6 +9726,9 @@ CREATE POLICY "family_billing: parent and admin read" ON "public"."family_billin
 
 
 
+ALTER TABLE "public"."gifts" ENABLE ROW LEVEL SECURITY;
+
+
 ALTER TABLE "public"."kid_sessions" ENABLE ROW LEVEL SECURITY;
 
 
@@ -9553,6 +9870,9 @@ CREATE POLICY "plans: admin insert" ON "public"."plans" FOR INSERT TO "authentic
 
 CREATE POLICY "plans: admin update" ON "public"."plans" FOR UPDATE TO "authenticated" USING (( SELECT "public"."is_admin"() AS "is_admin")) WITH CHECK (( SELECT "public"."is_admin"() AS "is_admin"));
 
+
+
+ALTER TABLE "public"."point_events" ENABLE ROW LEVEL SECURITY;
 
 
 ALTER TABLE "public"."practice_answers" ENABLE ROW LEVEL SECURITY;
@@ -9749,6 +10069,10 @@ CREATE POLICY "strong_session" ON "public"."family_billing" AS RESTRICTIVE TO "a
 
 
 
+CREATE POLICY "strong_session" ON "public"."gifts" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
 CREATE POLICY "strong_session" ON "public"."kid_sessions" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
@@ -9798,6 +10122,10 @@ CREATE POLICY "strong_session" ON "public"."password_resets" AS RESTRICTIVE TO "
 
 
 CREATE POLICY "strong_session" ON "public"."plans" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."point_events" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
 
@@ -10010,6 +10338,11 @@ GRANT ALL ON FUNCTION "public"."assert_can_see_kid"("p_kid" "uuid") TO "authenti
 
 
 
+REVOKE ALL ON FUNCTION "public"."assert_parent_of"("p_kid" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."assert_parent_of"("p_kid" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."assert_strong_user"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."assert_strong_user"() TO "authenticated";
 GRANT ALL ON FUNCTION "public"."assert_strong_user"() TO "service_role";
@@ -10068,6 +10401,11 @@ GRANT ALL ON FUNCTION "public"."audit_settings_change"() TO "service_role";
 
 REVOKE ALL ON FUNCTION "public"."auth_lock_check"("p_kind" "text", "p_subject" "uuid", "p_valid" boolean, "p_max" integer, "p_lock_s" integer) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."auth_lock_check"("p_kind" "text", "p_subject" "uuid", "p_valid" boolean, "p_max" integer, "p_lock_s" integer) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."award_points"("p_kid" "uuid", "p_kind" "text", "p_ref" "text", "p_points" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."award_points"("p_kid" "uuid", "p_kind" "text", "p_ref" "text", "p_points" integer) TO "service_role";
 
 
 
@@ -10401,6 +10739,12 @@ GRANT ALL ON FUNCTION "public"."fresh_question_assessments"() TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."give_gift"("p_kid" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."give_gift"("p_kid" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."give_gift"("p_kid" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."grant_free_week"("p_parent" "uuid", "p_kid" "uuid", "p_memory" "text"[]) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."grant_free_week"("p_parent" "uuid", "p_kid" "uuid", "p_memory" "text"[]) TO "service_role";
 
@@ -10558,6 +10902,12 @@ GRANT ALL ON FUNCTION "public"."kid_mistakes"("p_kid" "uuid") TO "service_role";
 REVOKE ALL ON FUNCTION "public"."kid_outline"("p_kid" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."kid_outline"("p_kid" "uuid") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."kid_outline"("p_kid" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."kid_rewards"("p_kid" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."kid_rewards"("p_kid" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."kid_rewards"("p_kid" "uuid") TO "service_role";
 
 
 
@@ -10791,6 +11141,26 @@ GRANT ALL ON FUNCTION "public"."parent_session_proven"("p_parent" "uuid", "p_ses
 
 
 
+REVOKE ALL ON FUNCTION "public"."points_for_lesson"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."points_for_lesson"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."points_for_mistake"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."points_for_mistake"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."points_for_quiz"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."points_for_quiz"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."points_left"("p_kid" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."points_left"("p_kid" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."profiles_school_year"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."profiles_school_year"() TO "service_role";
 
@@ -10889,6 +11259,12 @@ GRANT ALL ON FUNCTION "public"."remember_family_trials"("p_parent" "uuid", "p_me
 
 REVOKE ALL ON FUNCTION "public"."remember_hidden_content"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."remember_hidden_content"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."remove_gift"("p_kid" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."remove_gift"("p_kid" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."remove_gift"("p_kid" "uuid") TO "service_role";
 
 
 
@@ -11045,6 +11421,12 @@ GRANT ALL ON FUNCTION "public"."set_exam_defaults"() TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."set_gift"("p_kid" "uuid", "p_title" "text", "p_points" integer) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."set_gift"("p_kid" "uuid", "p_title" "text", "p_points" integer) TO "authenticated";
+GRANT ALL ON FUNCTION "public"."set_gift"("p_kid" "uuid", "p_title" "text", "p_points" integer) TO "service_role";
+
+
+
 GRANT ALL ON FUNCTION "public"."set_lesson_published_at"() TO "anon";
 GRANT ALL ON FUNCTION "public"."set_lesson_published_at"() TO "authenticated";
 GRANT ALL ON FUNCTION "public"."set_lesson_published_at"() TO "service_role";
@@ -11108,6 +11490,11 @@ GRANT ALL ON FUNCTION "public"."storage_path_in_use"("p_bucket" "text", "p_path"
 REVOKE ALL ON FUNCTION "public"."strong_session"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."strong_session"() TO "service_role";
 GRANT ALL ON FUNCTION "public"."strong_session"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."study_zone"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."study_zone"() TO "service_role";
 
 
 
@@ -11431,6 +11818,10 @@ GRANT SELECT ON TABLE "public"."family_billing" TO "authenticated";
 
 
 
+GRANT ALL ON TABLE "public"."gifts" TO "service_role";
+
+
+
 GRANT ALL ON TABLE "public"."kid_sessions" TO "service_role";
 GRANT SELECT ON TABLE "public"."kid_sessions" TO "authenticated";
 
@@ -11469,6 +11860,10 @@ GRANT ALL ON TABLE "public"."password_resets" TO "service_role";
 
 GRANT ALL ON TABLE "public"."plans" TO "service_role";
 GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE "public"."plans" TO "authenticated";
+
+
+
+GRANT ALL ON TABLE "public"."point_events" TO "service_role";
 
 
 

@@ -33,6 +33,7 @@ export { default as FileText } from 'lucide-react-native/icons/file-text';
 export { default as Flag } from 'lucide-react-native/icons/flag';
 export { default as Flame } from 'lucide-react-native/icons/flame';
 export { default as FlaskConical } from 'lucide-react-native/icons/flask-conical';
+export { default as Gift } from 'lucide-react-native/icons/gift';
 export { default as Hourglass } from 'lucide-react-native/icons/hourglass';
 export { default as Image } from 'lucide-react-native/icons/image';
 export { default as ImageOff } from 'lucide-react-native/icons/image-off';

@@ -37,7 +37,7 @@ export type EventContext =
       score: number | null;
       max_score: number | null;
     }
-  | { kind: 'kid_signed_in' | 'kid_added' | 'kid_code_made'; kid_id: string }
+  | { kind: 'kid_signed_in' | 'kid_added' | 'kid_code_made' | 'gift_reached'; kid_id: string }
   | { kind: AccountNoticeKind };
 
 export interface NewNotification {

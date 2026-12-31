@@ -89,6 +89,11 @@ function textFor(app: string, ctx: EventContext, r: Recipient): { title: string;
         title: 'Sign-in code',
         body: `An administrator of ${app} made a sign-in code for ${kidName(r)}. An unused code of yours stops working.`,
       };
+    case 'gift_reached':
+      return {
+        title: 'Gift reached',
+        body: `${kidName(r)} has earned the points for the gift you promised.`,
+      };
     default:
       return ACCOUNT_NOTICES[ctx.kind];
   }
@@ -110,6 +115,7 @@ function dataFor(ctx: EventContext, r: Recipient): NotificationData {
     case 'kid_signed_in':
     case 'kid_added':
     case 'kid_code_made':
+    case 'gift_reached':
       return { kid_id: ctx.kid_id };
     default:
       return {};

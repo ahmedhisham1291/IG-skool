@@ -92,6 +92,17 @@ export class SupabaseNotifyStore implements NotifyStore {
       const row = check(res, 'audit_log.select') as { entity_id: string | null } | null;
       return row?.entity_id ? { kind: event.kind, kid_id: row.entity_id } : null;
     }
+    if (event.kind === 'gift_reached') {
+      // Taken back or given in the meantime: nothing is left to tell.
+      const res = await this.db
+        .from('gifts')
+        .select('kid_id')
+        .eq('id', event.entity_id)
+        .is('given_at', null)
+        .maybeSingle();
+      const row = check(res, 'gifts.select') as { kid_id: string } | null;
+      return row ? { kind: event.kind, kid_id: row.kid_id } : null;
+    }
     if (isAccountNotice(event.kind)) return { kind: event.kind };
     if (event.kind === 'kid_signed_in') {
       const res = await this.db

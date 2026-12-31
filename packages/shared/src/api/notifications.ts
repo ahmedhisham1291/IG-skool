@@ -33,6 +33,7 @@ export const NOTIFICATION_KINDS = [
   'number_changed',
   'email_changed',
   'new_device',
+  'gift_reached',
 ] as const;
 /** News about the person's own account, told by email as well (docs/adr/0131). */
 export const ACCOUNT_NOTICE_KINDS = [

@@ -10,7 +10,7 @@ import type {
 import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { ReminderRow } from '@/features/reminder';
-import { KidStreakRow } from '@/features/rewards';
+import { GiftRow, KidStreakRow } from '@/features/rewards';
 import { useFeature } from '@/lib/featureSwitches';
 import { StyleSheet, View } from 'react-native';
 import { showError } from '@/lib/errors';
@@ -60,8 +60,8 @@ export interface KidViewProps {
   onRemove: () => void;
   /** Where the child needs help (docs/adr/0165). */
   weak?: ReactNode;
-  /** The child's daily streak (docs/adr/0170). */
-  streak?: ReactNode;
+  /** The child's streak and the promised gift (docs/adr/0170, 0171). */
+  rewards?: ReactNode;
   /** When the child is reminded to study (docs/adr/0164). */
   reminder?: ReactNode;
   /** The signed-in device section (KidDevice). */
@@ -83,7 +83,7 @@ export function KidView(props: KidViewProps) {
       onBack={props.onBack}
     >
       <KidSummaryCard kid={props.kid} onDeviceCode={props.onDeviceCode} />
-      {props.streak}
+      {props.rewards}
       {props.weak}
       {props.timeSpent ? <TimeSpent state={props.timeSpent} /> : null}
       <View style={styles.group}>
@@ -193,7 +193,12 @@ export function KidScreen({ kidId }: { kidId: string }) {
           consent={consent.data}
           onDeviceCode={() => router.push(familyRoutes.deviceCode(kidId))}
           onEdit={() => router.push(familyRoutes.edit(kidId))}
-          streak={<KidStreakRow kidId={kidId} />}
+          rewards={
+            <View>
+              <KidStreakRow kidId={kidId} />
+              <GiftRow kidId={kidId} name={kidName(kid)} />
+            </View>
+          }
           weak={
             <WeakTopics
               kidId={kidId}

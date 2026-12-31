@@ -523,6 +523,10 @@ Asked by the owner on 31 December 2026: the app may follow the phone's own look 
 
 Asked by the owner on 31 December 2026 (docs/adr/0170). Done when: a kid sees the days in a row on the home and on its own screen, two missed days a week keep it, a parent sees it on the child's page, and CI is green.
 
+## W481 Points and a gift from the parent
+
+Asked by the owner on 31 December 2026 (docs/adr/0171). Done when: study earns points on the server, a parent promises, changes, takes back and gives a gift, is told when it is reached, the kid sees the points and the way to the gift, and CI is green.
+
 ## W437 A plain lab for the area of a parallelogram
 
 Asked by the owner on 30 December 2026: lesson labs should look and teach like the recap labs (docs/adr/0156). Done when: the lab of L8-15.2a is replaced, its number test and its touch test pass, CI is green and the update is out.

@@ -47,6 +47,7 @@ Deno.test('every row that names a child carries the id of that child', () => {
   assert.deepEqual(naming.sort(), [
     'attachment_added',
     'exam_result',
+    'gift_reached',
     'kid_added',
     'kid_code_made',
     'kid_signed_in',

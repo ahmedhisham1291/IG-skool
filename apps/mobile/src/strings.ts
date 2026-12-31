@@ -510,6 +510,50 @@ export const strings = {
   },
   /** What study earns (docs/adr/0170). */
   rewards: {
+    /** Points and the gift a parent promises (docs/adr/0171). The numbers are those of the SQL. */
+    points: {
+      title: 'Your points',
+      total: (n: number) => (n === 1 ? '1 point' : `${n} points`),
+      earn: 'Earn points for lessons, quizzes and fixed mistakes.',
+      arc: 'Points towards your gift',
+      toGo: (n: number, gift: string) => `${n} more for “${gift}”`,
+      reached: (gift: string) => `You did it: “${gift}” is yours. Your parent has been told.`,
+      noGift: 'Ask your parent to promise you a gift for your points.',
+      howTitle: 'How to earn points',
+      how: [
+        ['Finish a lesson', '20'],
+        ['Score 70% or more in a quiz', '10'],
+        ['Fix a mistake', '5'],
+        ['Reach your weekly goal, for each lesson in it', '10'],
+      ],
+      limits:
+        'Each lesson, quiz and question earns points once. You can earn up to 200 points a day.',
+      givenTitle: 'Gifts you earned',
+    },
+    gift: {
+      promise: 'Promise a gift',
+      none: (n: number) => `${n === 1 ? '1 point' : `${n} points`} earned and no gift yet`,
+      rowTitle: (gift: string) => `Gift: ${gift}`,
+      progress: (have: number, wanted: number) => `${have} of ${wanted} points`,
+      readyToGive: 'Reached. Time to give it.',
+      sheetTitle: (name: string) => `A gift for ${name}`,
+      body: 'Study earns points. Choose a gift and how many points it takes. You give it yourself: the app never handles money.',
+      titleLabel: 'Gift',
+      titleHint: 'For example: 100 EGP, a football, a trip to the cinema',
+      titleMissing: 'Write what the gift is.',
+      pointsLabel: 'Points needed',
+      pointsHint: (name: string, have: number) =>
+        `${name} has ${have === 1 ? '1 point' : `${have} points`} now. A steady week earns about 140.`,
+      pointsWrong: (fewest: number) => `Choose a number from ${fewest} to 20000.`,
+      save: 'Save gift',
+      remove: 'Take the gift back',
+      reachedTitle: 'Gift reached',
+      reachedBody: (name: string, gift: string) =>
+        `${name} has earned “${gift}”. When you have given it, its points are used and you can promise the next one.`,
+      given: 'I have given it',
+      notYet: 'Not yet',
+      done: { save: 'Gift saved', remove: 'Gift taken back', give: 'Well done to you both' },
+    },
     streak: {
       title: 'Your streak',
       days: (n: number) => (n === 1 ? '1-day streak' : `${n}-day streak`),
@@ -1069,6 +1113,7 @@ export const strings = {
       kid_signed_in: 'New device',
       kid_added: 'Child added',
       kid_code_made: 'Sign-in code',
+      gift_reached: 'Gift reached',
       password_changed: 'Your account',
       number_changed: 'Your account',
       email_changed: 'Your account',

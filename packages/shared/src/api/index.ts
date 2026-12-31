@@ -4,6 +4,7 @@ export * from './practice.ts';
 export * from './coverage.ts';
 export * from './kid-outline.ts';
 export * from './progress.ts';
+export * from './rewards.ts';
 export * from './placements.ts';
 export * from './class-grid.ts';
 export * from './all-rows.ts';

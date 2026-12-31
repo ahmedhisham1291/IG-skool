@@ -3,6 +3,7 @@ import { onResultsChanged } from '@/lib/resultsChanged';
 
 export const rewardKeys = {
   all: ['rewards'] as const,
+  points: (kidId: string) => ['rewards', kidId, 'points'] as const,
   days: (kidId: string) => ['rewards', kidId, 'days'] as const,
 };
 
