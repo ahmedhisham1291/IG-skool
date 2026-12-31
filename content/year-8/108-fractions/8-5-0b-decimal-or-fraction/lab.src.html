@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Decimal or fraction? lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Decimal or fraction?<small>Level 9, Chapter 8</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers fractions -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Two ways, one answer',
+          intro:
+            'Decimals and fractions give the same answer. Look at the numbers, then choose the shorter way.',
+          words: [
+            ['Add or subtract', 'often easier with decimals, if they end'],
+            ['Multiply or divide', 'often easier with fractions that cancel'],
+            ['A recurring decimal', 'stay with the fraction: it is exact'],
+            ['Money and lengths', 'write the answer as a decimal'],
+          ],
+          way: [
+            {
+              q: 'Work out [[1/2]] + 0.3 in two ways.',
+              ways: [
+                ['Decimals', ['0.5 + 0.3', '= 0.8']],
+                [
+                  'Fractions',
+                  ['[[1/2]] + [[3/10]]', '= [[5/10]] + [[3/10]]', '= [[8/10]]', '= [[4/5]]'],
+                ],
+              ],
+              best: 0,
+              no: 'You need a common bottom there. That is more work.',
+              ok: '[[1/2]] ends as a decimal, and adding decimals is quick.',
+            },
+            {
+              q: 'Work out 0.75 × [[2/3]] in two ways.',
+              ways: [
+                ['Decimals', ['0.75 × 0.666…', '≈ 0.75 × 0.667', '≈ 0.50025']],
+                ['Fractions', ['[[3/4]] × [[2/3]]', '= [[1/2]]']],
+              ],
+              best: 1,
+              no: 'You must round [[2/3]] there, so the answer is not exact.',
+              ok: '[[2/3]] recurs. The fractions cancel at once.',
+            },
+            {
+              q: 'Work out 0.25 × 36 in two ways.',
+              ways: [
+                ['Decimals', ['0.2 × 36 = 7.2', '0.05 × 36 = 1.8', '7.2 + 1.8', '= 9']],
+                ['Fractions', ['[[1/4]] × 36', '= 9']],
+              ],
+              best: 1,
+              no: 'It is right, but it is longer.',
+              ok: 'A quarter of 36 is quick.',
+            },
+            {
+              q: 'Work out 3.7 + 1[[1/4]] in two ways.',
+              ways: [
+                ['Decimals', ['3.7 + 1.25', '= 4.95']],
+                ['Fractions', ['[[37/10]] + [[5/4]]', '= [[74/20]] + [[25/20]]', '= [[99/20]]']],
+              ],
+              best: 0,
+              no: 'It is right, but the numbers are larger.',
+              ok: 'Both decimals end. Just add.',
+            },
+          ],
+          sort: [
+            {
+              q: 'Do not work it out. Which way is easier?',
+              groups: ['Decimals', 'Fractions'],
+              items: [
+                ['2.35 + [[1/2]]', 0, '2.35 + 0.5 is quick.'],
+                ['0.5 × [[4/9]]', 1, '[[4/9]] recurs, and half of 4 is 2.'],
+                ['[[2/3]] ÷ 0.5', 1, '[[2/3]] recurs. ÷ [[1/2]] is × 2.'],
+                ['6.4 − [[1/10]]', 0, '6.4 − 0.1 is quick.'],
+                ['0.125 × 48', 1, '48 ÷ 8 is quick.'],
+              ],
+              ok: 'Look at +, −, × or ÷, and ask: does the decimal end? Does the fraction cancel?',
+            },
+          ],
+          work: [
+            {
+              q: 'Use decimals.',
+              eq: '2.35 + [[3/4]]',
+              parts: ['[[3/4]] = ', 0.75, '\nAnswer: ', 3.1],
+              why: [
+                [[0.34, 2.69], '[[3/4]] is 3 ÷ 4.'],
+                [[0.75, 2.11], 'Write the points under each other. 5 + 5 = 10.'],
+              ],
+              hint: '2.35 + 0.75.',
+              ok: '0.35 + 0.75 = 1.1.',
+            },
+            {
+              q: 'Use fractions.',
+              eq: '0.8 × [[5/12]]',
+              parts: ['0.8 = ', 4, { v: 5, low: 1 }, '\nAnswer: ', 1, { v: 3, low: 1 }],
+              why: [
+                [[4, 5, 3, 1], 'Turned over. 4 and 12 by 4: the 3 stays below.'],
+                [[8, 100, 1, 30], '0.8 is 8 tenths.'],
+              ],
+              hint: '[[4/5]] × [[5/12]].',
+              ok: 'The 5s cancel, and 4 and 12 by 4.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Write a decimal.',
+              eq: '[[1/4]] + 0.6',
+              parts: [0.85, ''],
+              why: [
+                [[0.31], 'The 6 is tenths: 0.60.'],
+                [[0.74], '[[1/4]] is 0.25, not 0.14.'],
+              ],
+              hint: '0.25 + 0.60.',
+              ok: 'Both decimals end.',
+            },
+            {
+              q: 'Write a fraction.',
+              eq: '[[1/3]] × 0.75',
+              parts: [1, { v: 4, low: 1 }],
+              why: [
+                [[1, 12], 'Take three quarters, not one.'],
+                [[4, 9], 'You divided.'],
+              ],
+              hint: '[[1/3]] × [[3/4]].',
+              ok: 'The 3s cancel.',
+            },
+            {
+              q: 'For which numbers do you stay with the fraction, because the decimal never ends?',
+              cols: 3,
+              options: ['[[1/3]]', '[[3/8]]', '[[5/6]]', '[[7/20]]', '[[2/9]]', '[[9/25]]'],
+              a: ['[[1/3]]', '[[5/6]]', '[[2/9]]'],
+              why: {
+                '[[3/8]]': '[[3/8]] = 0.375.',
+                '[[7/20]]': '[[7/20]] = 0.35.',
+                '[[9/25]]': '[[9/25]] = 0.36.',
+              },
+              hint: 'Is there a 3 in the denominator?',
+              ok: '3, 6 and 9 have the prime factor 3.',
+            },
+            {
+              q: 'A jug holds 8.5 L of juice. You pour out [[1/5]] of it. How much is that?',
+              parts: [1.7, ' L'],
+              why: [
+                [[42.5], '[[1/5]] of it is ÷ 5, not × 5.'],
+                [[8.3], 'That is 8.5 − 0.2. "Of" means times.'],
+                [[6.8], 'That is what is left.'],
+              ],
+              hint: '8.5 ÷ 5, or 8.5 × 0.2.',
+              ok: '8.5 × 0.2 = 1.7. A decimal fits litres.',
+            },
+            {
+              q: 'Work out.',
+              eq: '0.9 ÷ [[3/10]]',
+              parts: [3, ''],
+              why: [
+                [[0.27], 'You multiplied.'],
+                [[0.3], '9 tenths ÷ 3 tenths is a whole number.'],
+              ],
+              hint: '[[3/10]] = 0.3.',
+              ok: 'How often does 0.3 fit into 0.9? Both ways are quick here.',
+            },
+            {
+              q: 'A student writes [[2/3]] + 0.5 = 0.66 + 0.5 = 1.16. Find the exact answer.',
+              parts: [1, 1, { v: 6, low: 1 }],
+              why: [
+                [[1, 4, 25], 'That is 1.16. But [[2/3]] is not exactly 0.66.'],
+                [[1, 16, 100], 'That is 1.16. But [[2/3]] is not exactly 0.66.'],
+              ],
+              hint: '[[4/6]] + [[3/6]].',
+              ok: '[[7/6]] = 1[[1/6]]. A rounded number gives a rounded answer.',
+            },
+            {
+              q: 'Write a decimal.',
+              eq: '0.65 − [[3/8]]',
+              parts: [0.275, ''],
+              why: [
+                [[0.27], '[[3/8]] has three decimal places: 0.375.'],
+                [[0.325], '0.650 − 0.375: be careful when you borrow.'],
+                [[0.285], '0.650 − 0.375: be careful when you borrow.'],
+              ],
+              hint: '0.650 − 0.375.',
+              ok: 'As fractions: [[26/40]] − [[15/40]] = [[11/40]]. The same.',
+            },
+            {
+              q: 'A bag costs 18.40 dollars. You pay [[3/4]] of the price. How much do you pay?',
+              parts: [13.8, ' dollars'],
+              why: [
+                [[4.6], 'That is one quarter. Take three.'],
+                [[17.65], 'That is 18.40 − 0.75. "Of" means times.'],
+              ],
+              hint: '18.40 ÷ 4 × 3.',
+              ok: '4.60 × 3 = 13.80. Here you mix both ways.',
+            },
+            {
+              q: 'Work out.',
+              eq: '0.16 × 6[[1/4]]',
+              parts: [1, ''],
+              why: [
+                [[0.96], 'You multiplied only by 6.'],
+                [[10], 'Look at the size: 0.16 × 6 is about 1.'],
+                [[0.1], 'Look at the size: 0.16 × 6 is about 1.'],
+              ],
+              hint: '0.16 = [[4/25]], and 6[[1/4]] = [[25/4]].',
+              ok: '[[4/25]] × [[25/4]]: everything cancels.',
+            },
+            {
+              q: 'What is the best plan for an exact answer?',
+              eq: '[[4/7]] + 0.3',
+              options: [
+                'Fractions, because [[4/7]] recurs',
+                'Decimals, because you add',
+                'Round both numbers first',
+              ],
+              a: 0,
+              why: [
+                '',
+                '4 ÷ 7 = 0.571428…: you must round, so it is not exact.',
+                'A rounded number gives a rounded answer.',
+              ],
+              hint: 'Does 4 ÷ 7 end?',
+              ok: '[[40/70]] + [[21/70]] = [[61/70]].',
+            },
+          ],
+          end: 'You can choose the easier way.',
+          how: [
+            'For every question',
+            'Does every fraction end as a decimal?',
+            'Does something cancel?',
+            'Choose the shorter way.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Fractions.pictures,
+            steps: [
+              Fractions.wayStep(
+                {
+                  id: 'way',
+                  tab: 'Compare',
+                  how: [
+                    'What to look for',
+                    'Walk both ways to the end.',
+                    'Which one is shorter?',
+                    'Which one is exact?',
+                  ],
+                },
+                DATA.way,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'sort',
+                  tab: 'Choose',
+                  how: [
+                    'What to look for',
+                    '+ or −, and both end: decimals.',
+                    '× or ÷, and it cancels: fractions.',
+                    'It recurs: fractions.',
+                  ],
+                },
+                DATA.sort,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: ['Good to know', '[[1/8]] = 0.125.', '[[3/4]] = 0.75.', '[[4/5]] = 0.8.'],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

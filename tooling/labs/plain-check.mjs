@@ -81,15 +81,19 @@ export function checksItself(q) {
   if (!want.length) return undefined;
   if (/estimate/i.test(q.q)) return undefined;
   const letter = /\*([a-z])\*/.exec(q.eq ?? '')?.[0];
-  if (letter && /=/.test(q.eq)) {
+  const letters = new Set(q.eq?.match(/\*[a-z]\*/g));
+  if (letters.size === 1 && /=/.test(q.eq)) {
     return want.every((v) => holds(q.eq.replaceAll(letter, written(v))) === true);
   }
   // The answer filled into its own line: "54 = 3 × " and 18, or 2^{4} × 3^{3}.
   let i = -1;
   const filled = q.parts
-    .map((p) => {
+    .map((p, k) => {
       if (typeof p === 'string') return p;
       i += 1;
+      // Two gaps that make a fraction.
+      if (p.low) return `/${want[i]}]]`;
+      if (q.parts[k + 1]?.low) return `[[${want[i]}`;
       return p.up ? `^{${want[i]}}` : `${want[i]}`.replace('-', '−');
     })
     .join('');
@@ -155,13 +159,13 @@ export const numbers = (text) =>
 /**
  * True when nothing on the screen says which value goes in which box: "[8] cm, [10] cm, [6] cm".
  * A kid may then type them in any order (owner's rule, 30 Dec 2026). A name, a number, a colon, a
- * bracket or another unit next to a box gives it its own place.
+ * bracket or another unit next to a box gives it its own place, and so does the line of a fraction.
  */
 export function namelessBoxes(parts) {
   const texts = [''];
   for (const p of parts) {
     if (typeof p === 'string') texts[texts.length - 1] += p;
-    else if (p.up) return false;
+    else if (p.up || p.low) return false;
     else texts.push('');
   }
   if (texts.length < 3) return false;
@@ -213,6 +217,10 @@ export function checkLab(url, hand = {}) {
         assert.ok(v >= 0 || q.neg, `${at}: the pad has a minus`);
         assert.ok(Number.isInteger(v) || !q.neg, `${at}: the pad has a point`);
       }
+      const typed = q.parts.filter((p) => typeof p !== 'string');
+      typed.forEach((p, i) => {
+        if (p.low) assert.equal(hcf(p.v, want[i - 1]), 1, `${at}: the simplest form`);
+      });
       const self = checksItself(q);
       assert.notEqual(self, false, `${at}: ${want} is wrong`);
       if (mine)

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Terminating or recurring lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Terminating or recurring<small>Level 9, Chapter 8</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers fractions -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Does the decimal end?',
+          intro: 'The denominator tells you. Cancel first, then look at its prime factors.',
+          words: [
+            ['Terminating', 'the decimal ends: 0.375'],
+            ['Recurring', 'digits repeat for ever: 0.3̇'],
+            ['The dots', 'the first and the last digit that repeat'],
+            ['Terminates', 'only 2s and 5s in the denominator'],
+            ['Recurs', 'any other prime is left'],
+          ],
+          primes: [
+            {
+              q: 'Look inside the denominator.',
+              n: 7,
+              d: 40,
+              ok: '40 = 2 × 2 × 2 × 5. The decimal is 0.175.',
+            },
+            {
+              q: 'This one has another prime inside.',
+              n: 5,
+              d: 12,
+              ok: '12 = 2 × 2 × 3. The 3 makes it recur: 0.41666…',
+            },
+            {
+              q: 'Be careful: cancel first.',
+              n: 9,
+              d: 24,
+              ok: '24 has the factor 3, but it cancels. [[3/8]] = 0.375.',
+            },
+            { q: 'And this one?', n: 10, d: 35, ok: 'The 5 cancels, but the 7 stays: 0.285714…' },
+          ],
+          divide: [
+            {
+              q: 'Divide digit by digit. Watch the remainders.',
+              n: 7,
+              d: 16,
+              ok: 'The remainder 0 ends it.',
+            },
+            {
+              q: 'What do the remainders do here?',
+              n: 2,
+              d: 11,
+              ok: 'The remainder 2 came back, so 1 and 8 repeat for ever.',
+            },
+            {
+              q: 'Here not every digit repeats.',
+              n: 1,
+              d: 6,
+              ok: 'The remainder 4 comes back, not the 1. So only the 6 gets a dot.',
+            },
+            {
+              q: 'This one takes longer.',
+              n: 3,
+              d: 7,
+              ok: 'There are only 6 remainders to use, so it must repeat after 6 digits at the latest.',
+            },
+          ],
+          work: [
+            {
+              q: 'Write 40 with powers of its primes. Then write [[13/40]] as a decimal.',
+              parts: ['40 = 2', { v: 3, up: 1 }, ' × ', 5, '\n[[13/40]] = ', 0.325],
+              why: [
+                [[2, 10, 0.325], '10 is not a prime: it is 2 × 5.'],
+                [[3, 5, 0.52], '13 × 4 = 52 is for a denominator of 25. Here multiply by 25.'],
+                [[3, 5, 3.25], 'The value is less than 1.'],
+              ],
+              hint: '40 × 25 = 1000. So multiply 13 by 25 too.',
+              ok: '[[13/40]] = [[325/1000]].',
+            },
+            {
+              q: 'Cancel [[12/75]] first. Then write it as a decimal.',
+              parts: ['Simplest form: ', 4, { v: 25, low: 1 }, '\nDecimal: ', 0.16],
+              why: [
+                [[4, 25, 0.4], '4 out of 25 is not 4 out of 10.'],
+                [[4, 25, 1.6], 'The value is less than 1.'],
+              ],
+              hint: 'Divide both by 3. Then make the denominator 100.',
+              ok: '75 has the factor 3, but it cancels. So it ends.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Tap every fraction that terminates.',
+              cols: 3,
+              options: ['[[3/8]]', '[[5/9]]', '[[7/20]]', '[[4/15]]', '[[11/50]]', '[[2/7]]'],
+              a: ['[[3/8]]', '[[7/20]]', '[[11/50]]'],
+              why: {
+                '[[5/9]]': '9 = 3 × 3.',
+                '[[4/15]]': '15 = 3 × 5: the 3 makes it recur.',
+                '[[2/7]]': '7 is a prime, and it is not 2 or 5.',
+              },
+              hint: 'Only 2s and 5s in the denominator.',
+              ok: '8 = 2 × 2 × 2, 20 = 2 × 2 × 5, 50 = 2 × 5 × 5.',
+            },
+            {
+              q: 'How do you write 0.7222222… ?',
+              cols: 2,
+              options: ['0.72̇', '0.7̇2̇', '0.72', '0.7̇'],
+              a: 0,
+              why: ['', 'That is 0.727272…', 'That one ends.', 'That is 0.7777…'],
+              hint: 'Which digit repeats?',
+              ok: 'Only the 2 repeats, so only the 2 has a dot.',
+            },
+            {
+              q: 'What does 0.3̇15̇ mean?',
+              cols: 2,
+              options: ['0.315315315…', '0.315555…', '0.353535…', '0.315'],
+              a: 0,
+              why: [
+                '',
+                'Then only the 5 has a dot.',
+                'The 1 is between the dots, so it repeats too.',
+                'With dots it never ends.',
+              ],
+              hint: 'The dots stand on the first and the last digit of the block.',
+              ok: 'The block is 315.',
+            },
+            {
+              q: 'Write [[21/28]] in its simplest form and as a decimal.',
+              parts: ['Simplest form: ', 3, { v: 4, low: 1 }, '\nDecimal: ', 0.75],
+              why: [
+                [[3, 4, 0.34], 'Divide 3 by 4.'],
+                [[4, 3, 0.75], 'The fraction is upside down.'],
+              ],
+              hint: 'Divide both by 7.',
+              ok: '28 has the factor 7, but it cancels.',
+            },
+            {
+              q: 'Why does [[7/24]] recur?',
+              options: [
+                '24 has the prime factor 3',
+                '24 is an even number',
+                '7 is a prime number',
+                '24 is greater than 7',
+              ],
+              a: 0,
+              why: [
+                '',
+                '[[1/2]] has an even denominator, and it ends.',
+                'Look at the denominator, not at the top.',
+                '[[1/4]] has a greater number below too, and it ends.',
+              ],
+              hint: '24 = 2 × 2 × 2 × 3.',
+              ok: '7 and 24 have no common factor, so the 3 stays.',
+            },
+            {
+              q: 'A student writes: "45 has the factor 3, so [[18/45]] recurs." What is right?',
+              options: [
+                'It terminates: it is [[2/5]]',
+                'The student is right',
+                'It terminates, because 18 is even',
+              ],
+              a: 0,
+              why: ['', 'Cancel first. What is left of 45?', 'The top does not decide it.'],
+              hint: 'Divide both by 9.',
+              ok: '[[18/45]] = [[2/5]] = 0.4. Always cancel first.',
+            },
+            {
+              q: 'Work out 4 ÷ 11. Two digits repeat. Which ones?',
+              parts: ['The digits that repeat: ', 36, ''],
+              why: [
+                [[27], 'That is 3 ÷ 11.'],
+                [[63], 'Look at the order: 40 ÷ 11 gives the first digit.'],
+                [[3], 'The remainder is 7, so it goes on.'],
+              ],
+              hint: '40 ÷ 11 = 3, remainder 7. Then 70 ÷ 11.',
+              ok: 'The remainder 4 comes back: 0.3̇6̇.',
+            },
+            {
+              q: 'Which is the smallest whole number greater than 0 that makes this fraction terminate?',
+              eq: '[[?/12]]',
+              parts: ['? = ', 3],
+              why: [
+                [[1], '12 = 2 × 2 × 3. With 1 on top, the 3 stays.'],
+                [[12], 'It works, but there is a smaller one.'],
+                [[6], 'It works, but there is a smaller one.'],
+              ],
+              hint: 'Which prime must cancel?',
+              ok: '[[3/12]] = [[1/4]] = 0.25.',
+            },
+            {
+              q: 'These are denominators of fractions in their simplest form. Tap every one that gives a recurring decimal.',
+              cols: 3,
+              options: ['16', '18', '25', '28', '30', '32'],
+              a: ['18', '28', '30'],
+              why: {
+                16: '16 = 2 × 2 × 2 × 2.',
+                25: '25 = 5 × 5.',
+                32: '32 is 2 times itself again and again: only 2s.',
+              },
+              hint: 'Look for a 3 or a 7 inside.',
+              ok: '18 = 2 × 3 × 3, 28 = 2 × 2 × 7, 30 = 2 × 3 × 5.',
+            },
+            {
+              q: 'Which number is the greatest?',
+              cols: 2,
+              options: ['0.45', '0.4̇', '0.4̇5̇', '0.454'],
+              a: 2,
+              why: [
+                '0.4̇5̇ is 0.4545…: it goes on after 0.45.',
+                '0.4̇ is 0.4444…',
+                '',
+                '0.4̇5̇ is 0.4545…: compare the fourth digit.',
+              ],
+              hint: 'Write five digits of each one.',
+              ok: '0.45454… is a little more than 0.454.',
+            },
+          ],
+          end: 'You can tell from the denominator if a decimal ends.',
+          how: [
+            'For every question',
+            'Cancel the fraction first.',
+            'Write the denominator as primes.',
+            'Only 2s and 5s: it terminates.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Fractions.pictures,
+            steps: [
+              Fractions.primeStep(
+                {
+                  id: 'primes',
+                  tab: 'Primes',
+                  how: [
+                    'What to look for',
+                    'Cancel first.',
+                    'Take the prime factors out.',
+                    'Green: 2 or 5. Red: another prime.',
+                  ],
+                },
+                DATA.primes,
+              ),
+              Fractions.divideStep(
+                {
+                  id: 'divide',
+                  tab: 'Divide',
+                  how: [
+                    'What to look for',
+                    'Remainder 0: it ends.',
+                    'A remainder comes back: it repeats.',
+                    'The dots go on the first and the last digit that repeat.',
+                  ],
+                },
+                DATA.divide,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: ['Good to know', '4 × 25 = 100.', '8 × 125 = 1000.', '40 × 25 = 1000.'],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

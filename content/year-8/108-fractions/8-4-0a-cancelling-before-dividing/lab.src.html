@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Cancelling before dividing lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Cancelling before dividing<small>Level 9, Chapter 8</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers fractions -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Turn it over, then cancel',
+          intro:
+            'To divide by a fraction, multiply by the fraction turned over. Cancel only after that.',
+          words: [
+            ['Reciprocal', 'the fraction turned over'],
+            ['Divide', 'multiply by the reciprocal'],
+            ['Divide by 7', 'multiply by [[1/7]]'],
+            ['Only the second one', 'the first fraction stays'],
+          ],
+          cross: [
+            {
+              q: 'Turn the second fraction over. Then cancel.',
+              a: [5, 8],
+              b: [15, 16],
+              turn: true,
+              ok: '5 and 15 by 5, and 16 and 8 by 8.',
+            },
+            {
+              q: 'And this one?',
+              a: [9, 14],
+              b: [3, 7],
+              turn: true,
+              ok: 'The answer is more than 1: [[3/7]] fits more than once.',
+            },
+            {
+              q: 'Cancel only after you have turned it over.',
+              a: [4, 15],
+              b: [8, 25],
+              turn: true,
+              ok: '4 and 8 by 4, and 25 and 15 by 5.',
+            },
+          ],
+          work: [
+            {
+              q: 'Turn the second fraction over and work it out.',
+              eq: '[[8/9]] ÷ [[4/27]]',
+              parts: ['Multiply by ', 27, { v: 4, low: 1 }, '\nAnswer: ', 6],
+              why: [
+                [[4, 27, 6], 'That is the fraction as it was. Turn it over.'],
+                [[27, 4, 3], '8 ÷ 4 = 2 and 27 ÷ 9 = 3. Multiply them.'],
+              ],
+              hint: '8 and 4 by 4, 27 and 9 by 9.',
+              ok: '2 × 3 = 6.',
+            },
+            {
+              q: 'Write 6 as [[6/1]].',
+              eq: '6 ÷ [[9/10]]',
+              parts: [
+                'Top-heavy: ',
+                20,
+                { v: 3, low: 1 },
+                '\nMixed number: ',
+                6,
+                2,
+                { v: 3, low: 1 },
+              ],
+              why: [
+                [[27, 5, 5, 2, 5], 'You multiplied by [[9/10]]. Turn it over.'],
+                [[20, 3, 2, 6, 3], '20 ÷ 3 = 6, remainder 2.'],
+              ],
+              hint: '[[6/1]] × [[10/9]].',
+              ok: '[[9/10]] fits a little more than 6 times into 6.',
+            },
+            {
+              q: 'Write 7 as [[7/1]].',
+              eq: '[[14/15]] ÷ 7',
+              parts: [2, { v: 15, low: 1 }],
+              why: [
+                [[98, 15], 'You multiplied by 7. Multiply by [[1/7]].'],
+                [[14, 105], 'The value is right. Now cancel by 7.'],
+              ],
+              hint: '[[14/15]] × [[1/7]].',
+              ok: '14 ÷ 7 = 2.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Which one is equal to this?',
+              eq: '[[4/7]] ÷ [[2/3]]',
+              options: [
+                '[[4/7]] × [[3/2]]',
+                '[[7/4]] × [[2/3]]',
+                '[[7/4]] × [[3/2]]',
+                '[[4/7]] × [[2/3]]',
+              ],
+              a: 0,
+              why: [
+                '',
+                'You turned the first one over. It must be the second one.',
+                'Only the second fraction turns over.',
+                'The second fraction must turn over.',
+              ],
+              hint: 'Which fraction do you divide by?',
+              ok: 'The first fraction stays.',
+            },
+            {
+              q: 'Work out. Write a mixed number.',
+              eq: '[[3/4]] ÷ [[9/16]]',
+              parts: [1, 1, { v: 3, low: 1 }],
+              why: [
+                [[1, 3, 4], 'The fraction is upside down: 4 ÷ 3.'],
+                [[1, 1, 4], '4 ÷ 3 = 1, remainder 1: that is one third.'],
+              ],
+              hint: '[[3/4]] × [[16/9]].',
+              ok: '[[1/1]] × [[4/3]] = [[4/3]].',
+            },
+            {
+              q: 'Work out. Write the simplest form.',
+              eq: '[[5/6]] ÷ 10',
+              parts: [1, { v: 12, low: 1 }],
+              why: [
+                [[25, 3], 'You multiplied by 10.'],
+                [[5, 12], '5 ÷ 5 = 1, and 10 ÷ 5 = 2.'],
+              ],
+              hint: '[[5/6]] × [[1/10]].',
+              ok: '[[1/6]] × [[1/2]] = [[1/12]].',
+            },
+            {
+              q: 'A tank holds 12 L of water. How many bottles of [[3/4]] L can you fill?',
+              parts: [16, ' bottles'],
+              why: [
+                [[9], 'You multiplied by [[3/4]]. Divide by it.'],
+                [[48], 'Now divide by 3 too.'],
+                [[36], '12 × 4 ÷ 3, not 12 × 3.'],
+              ],
+              hint: '12 × [[4/3]].',
+              ok: 'More than 12, because a bottle holds less than 1 L.',
+            },
+            {
+              q: 'A student cancels 8 and 4 before they turn the fraction over. What happens?',
+              eq: '[[8/9]] ÷ [[5/4]]',
+              options: [
+                'It is wrong: after turning, 8 and 4 are both on top',
+                'It is right, and it is faster',
+                'It is wrong: 8 and 4 have no common factor',
+              ],
+              a: 0,
+              why: ['', 'Turn [[5/4]] over. Where is the 4 now?', 'They have the common factor 4.'],
+              hint: 'Write [[8/9]] × [[4/5]].',
+              ok: 'The answer is [[32/45]]. Nothing cancels here.',
+            },
+            {
+              q: 'Work out.',
+              eq: '2[[1/2]] ÷ 1[[1/4]]',
+              parts: [2, ''],
+              why: [
+                [[4], 'Do not divide the wholes and the fractions one by one.'],
+                [[3.125], 'You multiplied. Turn [[5/4]] over.'],
+                [[0.5], 'It is the other way round.'],
+              ],
+              hint: '[[5/2]] × [[4/5]].',
+              ok: '1[[1/4]] fits exactly twice.',
+            },
+            {
+              q: 'A rectangle has an area of [[7/12]] m². It is [[14/15]] m long. How wide is it?',
+              parts: [5, { v: 8, low: 1 }, ' m'],
+              why: [
+                [[49, 90], 'You multiplied. Width = area ÷ length.'],
+                [[8, 5], 'The fraction is upside down.'],
+              ],
+              hint: '[[7/12]] × [[15/14]].',
+              ok: '7 and 14 by 7, 15 and 12 by 3.',
+            },
+            {
+              q: 'Which number is missing? Write the simplest form.',
+              eq: '? ÷ [[3/5]] = [[10/9]]',
+              parts: ['? = ', 2, { v: 3, low: 1 }],
+              why: [
+                [[50, 27], 'You divided. To go back, multiply by [[3/5]].'],
+                [[3, 2], 'The fraction is upside down.'],
+              ],
+              hint: '[[10/9]] × [[3/5]].',
+              ok: 'Check: [[2/3]] × [[5/3]] = [[10/9]].',
+            },
+            {
+              q: 'Do not work it out. What is true?',
+              eq: '[[5/7]] ÷ [[3/8]]',
+              options: [
+                'The answer is greater than [[5/7]]',
+                'The answer is less than [[5/7]]',
+                'The answer is equal to [[5/7]]',
+              ],
+              a: 0,
+              why: [
+                '',
+                'You divide by less than 1. How often does it fit?',
+                'Only ÷ 1 changes nothing.',
+              ],
+              hint: 'Is [[3/8]] less than 1?',
+              ok: 'When you divide by a number between 0 and 1, the answer gets greater.',
+            },
+            {
+              q: 'Work out from left to right.',
+              eq: '[[9/10]] ÷ [[3/5]] ÷ [[3/4]]',
+              parts: [2, ''],
+              why: [
+                [[1.5], 'That is the first division. Divide by [[3/4]] too.'],
+                [[1.125], 'You multiplied by [[3/4]]. Turn it over.'],
+              ],
+              hint: '[[9/10]] × [[5/3]] × [[4/3]].',
+              ok: 'Turn over both fractions that you divide by.',
+            },
+          ],
+          end: 'You can cancel in a division.',
+          how: [
+            'For every question',
+            'Make mixed numbers top-heavy.',
+            'Turn the second fraction over.',
+            'Cancel, then multiply.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Fractions.pictures,
+            steps: [
+              Fractions.crossStep(
+                {
+                  id: 'cross',
+                  tab: 'Turn',
+                  how: [
+                    'What to look for',
+                    'First turn the second fraction over.',
+                    'Then tap one on top and one below.',
+                    'Go on until nothing cancels.',
+                  ],
+                },
+                DATA.cross,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'A whole number has 1 below it.',
+                  'Divide by less than 1: the answer gets greater.',
+                  'Check with a multiplication.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Decimals as fractions lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Decimals as fractions<small>Level 9, Chapter 8</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers fractions -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'A decimal that is an easy fraction',
+          intro: '0.75 × 24 looks hard. Three quarters of 24 is easy. It is the same calculation.',
+          words: [
+            ['0.25 and 0.75', '[[1/4]] and [[3/4]]'],
+            ['0.2, 0.4, 0.6, 0.8', 'fifths'],
+            ['0.125 and 0.375', '[[1/8]] and [[3/8]]'],
+            ['1.5 and 2.5', '[[3/2]] and [[5/2]]'],
+            ['0.3̇', 'exactly [[1/3]]'],
+          ],
+          part: [
+            {
+              q: 'Cut the bar and fill parts until you have 0.75 of 24.',
+              of: 24,
+              dec: 0.75,
+              ok: '24 ÷ 4 = 6, and 3 × 6 = 18.',
+            },
+            { q: 'Now 0.4 of 35.', of: 35, dec: 0.4, ok: '35 ÷ 5 = 7, and 2 × 7 = 14.' },
+            { q: 'Now 0.625 of 40.', of: 40, dec: 0.625, ok: '40 ÷ 8 = 5, and 5 × 5 = 25.' },
+          ],
+          work: [
+            {
+              q: 'Write 1.25 as a top-heavy fraction. Then work out 1.25 × 16.',
+              parts: ['1.25 = ', 5, { v: 4, low: 1 }, '\n1.25 × 16 = ', 20],
+              why: [
+                [[5, 4, 4], 'That is one quarter of 16. Take five.'],
+                [[1, 4, 4], 'That is 0.25. There is a whole 1 too.'],
+              ],
+              hint: '16 ÷ 4 × 5.',
+              ok: '16 and one quarter of it: 16 + 4.',
+            },
+            {
+              q: 'Write 0.75 as a fraction. Then work out 18 ÷ 0.75.',
+              parts: ['0.75 = ', 3, { v: 4, low: 1 }, '\n18 ÷ 0.75 = ', 24],
+              why: [
+                [[3, 4, 13.5], 'You multiplied. Turn [[3/4]] over.'],
+                [[3, 4, 6], '18 ÷ 3 = 6. Now multiply by 4.'],
+              ],
+              hint: '18 × [[4/3]].',
+              ok: '0.75 fits 24 times into 18.',
+            },
+            {
+              q: 'Change 0.6 to a fraction, then cancel.',
+              eq: '0.6 × 1[[2/3]]',
+              parts: ['0.6 = ', 3, { v: 5, low: 1 }, '\nAnswer: ', 1],
+              why: [
+                [[3, 5, 0.4], 'You multiplied only the [[2/3]]. Make 1[[2/3]] top-heavy.'],
+                [[6, 100, 1], '0.6 is 6 tenths.'],
+              ],
+              hint: '[[3/5]] × [[5/3]].',
+              ok: 'With decimals you would need 1.666…',
+            },
+          ],
+          practice: [
+            {
+              q: 'Write 0.35 as a fraction in its simplest form.',
+              parts: [7, { v: 20, low: 1 }],
+              why: [
+                [[35, 10], 'There are two decimal places: hundredths.'],
+                [[3, 5], 'That is 0.6.'],
+              ],
+              hint: '[[35/100]], then divide both by 5.',
+              ok: '[[35/100]] = [[7/20]].',
+            },
+            {
+              q: 'Tap everything that is equal to 0.45.',
+              cols: 3,
+              options: ['[[9/20]]', '[[4/5]]', '[[45/100]]', '[[18/40]]', '[[45/10]]', '[[5/9]]'],
+              a: ['[[9/20]]', '[[45/100]]', '[[18/40]]'],
+              why: {
+                '[[4/5]]': '[[4/5]] is 0.8.',
+                '[[45/10]]': '[[45/10]] is 4.5.',
+                '[[5/9]]': '[[5/9]] is 0.5̇.',
+              },
+              hint: 'Start with [[45/100]] and cancel.',
+              ok: 'All three are [[9/20]] in the simplest form.',
+            },
+            {
+              q: 'Use a fraction.',
+              eq: '0.75 × 28',
+              parts: [21, ''],
+              why: [
+                [[7], 'That is one quarter. Take three.'],
+                [[210], '0.75 is less than 1, so the answer is less than 28.'],
+              ],
+              hint: '28 ÷ 4 × 3.',
+              ok: '[[3/4]] of 28.',
+            },
+            {
+              q: 'Use a fraction.',
+              eq: '0.125 × 72',
+              parts: [9, ''],
+              why: [
+                [[18], 'That is a quarter. 0.125 is half of it.'],
+                [[90], 'The answer is too large: 0.1 × 72 is 7.2.'],
+              ],
+              hint: '0.125 = [[1/8]].',
+              ok: '72 ÷ 8 = 9.',
+            },
+            {
+              q: 'Use a fraction.',
+              eq: '2.5 × 36',
+              parts: [90, ''],
+              why: [
+                [[72], 'That is 2 × 36. There is a half too.'],
+                [[18], 'That is only the half.'],
+              ],
+              hint: '36 ÷ 2 × 5.',
+              ok: '[[5/2]] × 36 = 5 × 18.',
+            },
+            {
+              q: 'Change the decimal to a fraction. Write the simplest form.',
+              eq: '0.6 × [[5/9]]',
+              parts: [1, { v: 3, low: 1 }],
+              why: [
+                [[30, 9], '0.6 is [[6/10]], not 6.'],
+                [[3, 9], 'The value is right. Now cancel by 3.'],
+              ],
+              hint: '[[3/5]] × [[5/9]].',
+              ok: 'As a decimal it is 0.3̇. The fraction is exact.',
+            },
+            {
+              q: 'Work out the power first.',
+              eq: '0.4^{2} × 25',
+              parts: [4, ''],
+              why: [
+                [[100], 'The power is only for 0.4.'],
+                [[40], '0.4 × 0.4 is 0.16, not 1.6.'],
+                [[20], '0.4^{2} is 0.4 × 0.4, not 0.4 × 2.'],
+              ],
+              hint: '([[2/5]])^{2} = [[4/25]].',
+              ok: '[[4/25]] × 25 = 4.',
+            },
+            {
+              q: 'Write the simplest form.',
+              eq: '[[2/3]] ÷ 1.5',
+              parts: [4, { v: 9, low: 1 }],
+              why: [
+                [[1, 1], 'You multiplied by [[3/2]]. Turn it over.'],
+                [[9, 4], 'The fraction is upside down.'],
+              ],
+              hint: '1.5 = [[3/2]], so multiply by [[2/3]].',
+              ok: '[[2/3]] × [[2/3]] = [[4/9]].',
+            },
+            {
+              q: 'A triangle has a base of 0.75 m and a height of 1.6 m. Find its area as a fraction.',
+              parts: [3, { v: 5, low: 1 }, ' m²'],
+              why: [
+                [[6, 5], 'That is the rectangle. A triangle is half of it.'],
+                [[47, 40], 'Multiply base and height, do not add.'],
+              ],
+              hint: '[[1/2]] × [[3/4]] × [[8/5]].',
+              ok: 'The same as 0.6 m².',
+            },
+            {
+              q: 'Find the exact answer.',
+              eq: '0.3̇ × 12',
+              parts: [4, ''],
+              why: [
+                [[3.6], 'That is 0.3 × 12. The 3 repeats for ever.'],
+                [[3.96], 'That is 0.33 × 12. It is close, but not exact.'],
+              ],
+              hint: '0.3̇ = [[1/3]].',
+              ok: '[[1/3]] of 12. A recurring decimal needs a fraction.',
+            },
+          ],
+          end: 'You can use a fraction for an easier calculation.',
+          how: [
+            'For every question',
+            'Which fraction is the decimal?',
+            'Cancel.',
+            'Then multiply.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Fractions.pictures,
+            steps: [
+              Fractions.partStep(
+                {
+                  id: 'part',
+                  tab: 'Cut',
+                  how: [
+                    'What to look for',
+                    'Cut the bar into equal parts.',
+                    'Fill parts until the decimal fits.',
+                    'Add the filled parts.',
+                  ],
+                },
+                DATA.part,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'One decimal place: tenths.',
+                  'Two places: hundredths.',
+                  'Cancel before you multiply.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

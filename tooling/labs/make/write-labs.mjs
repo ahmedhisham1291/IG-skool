@@ -40,6 +40,7 @@ const NAMES = {
   changes: 'Changes',
   angles: 'Angles',
   surveys: 'Surveys',
+  fractions: 'Fractions',
 };
 const last = part?.split(' ').at(-1);
 if (part && !part.split(' ').every((name) => NAMES[name]))

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Recurring decimals to fractions lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Recurring decimals to fractions<small>Level 9, Chapter 8</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers fractions -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Find the block you know',
+          intro:
+            'One ninth is 0.1̇. So 0.4̇ is four of them. Every recurring decimal is a number of such blocks.',
+          words: [
+            ['[[1/9]]', '0.1̇: a block of one digit'],
+            ['[[1/11]]', '0.0̇9̇: a block from the 9 times table'],
+            ['[[1/99]]', '0.0̇1̇: every block of two digits'],
+            ['Last step', 'the simplest form'],
+          ],
+          block: [
+            {
+              q: 'How many ninths make 0.7̇?',
+              unit: [9, 1, 1],
+              want: 7,
+              ok: 'One digit repeats: put it over 9.',
+            },
+            {
+              q: 'How many elevenths make 0.4̇5̇?',
+              unit: [11, 9, 2],
+              want: 45,
+              ok: '45 = 5 × 9, so it is 5 elevenths.',
+            },
+            {
+              q: 'How many ninths make 0.6̇?',
+              unit: [9, 1, 1],
+              want: 6,
+              ok: 'Do not forget the simplest form.',
+            },
+            {
+              q: 'A longer block works the same way. Make 0.1̇35̇.',
+              unit: [37, 27, 3],
+              want: 135,
+              ok: '135 = 5 × 27.',
+            },
+          ],
+          which: [
+            {
+              q: 'Which block do you take? Use elevenths when they fit.',
+              groups: ['[[1/9]] = 0.1̇', '[[1/11]] = 0.0̇9̇', '[[1/99]] = 0.0̇1̇'],
+              items: [
+                ['0.5̇', 0, 'Only one digit repeats.'],
+                ['0.2̇7̇', 1, '27 = 3 × 9.'],
+                ['0.1̇3̇', 2, '13 is not in the 9 times table.'],
+                ['0.7̇2̇', 1, '72 = 8 × 9.'],
+                ['0.4̇1̇', 2, '41 is not in the 9 times table.'],
+              ],
+              ok: 'With [[1/99]] every block of two digits works. With [[1/11]] you do not need to cancel.',
+            },
+          ],
+          work: [
+            {
+              q: 'Use the block to write 0.6̇3̇ as a fraction.',
+              eq: '[[1/11]] = 0.0̇9̇',
+              parts: ['63 ÷ 9 = ', 7, '\n0.6̇3̇ = ', 7, { v: 11, low: 1 }],
+              why: [
+                [[7, 7, 9], 'The block 09 belongs to 11, not to 9.'],
+                [[7, 63, 100], '[[63/100]] is 0.63, and that ends.'],
+              ],
+              hint: 'How many times is 09 in 63?',
+              ok: '7 × 0.0̇9̇ = 0.6̇3̇.',
+            },
+            {
+              q: 'Use the block to write 0.1̇2̇ as a fraction.',
+              eq: '[[1/99]] = 0.0̇1̇',
+              parts: ['0.1̇2̇ = 12 ÷ ', 99, '\nSimplest form: ', 4, { v: 33, low: 1 }],
+              why: [
+                [[100, 3, 25], '[[12/100]] is 0.12, and that ends.'],
+                [[9, 4, 3], 'Two digits repeat, so there are two 9s.'],
+              ],
+              hint: 'Divide 12 and 99 by 3.',
+              ok: 'Two digits repeat: over 99. Then cancel.',
+            },
+            {
+              q: 'Here a 0 stands before the digit that repeats. Write 0.05̇ as a fraction.',
+              parts: ['0.5̇ = ', 5, { v: 9, low: 1 }, '\n0.05̇ = ', 1, { v: 18, low: 1 }],
+              why: [
+                [[5, 9, 5, 9], '0.05̇ is ten times smaller than 0.5̇.'],
+                [[5, 9, 5, 99], '[[5/99]] is 0.0̇5̇: there the 0 repeats too.'],
+              ],
+              hint: 'Divide [[5/9]] by 10, then cancel.',
+              ok: '[[5/90]] = [[1/18]].',
+            },
+          ],
+          practice: [
+            {
+              q: 'Write 0.2̇ as a fraction.',
+              parts: [2, { v: 9, low: 1 }],
+              why: [
+                [[2, 10], '[[2/10]] is 0.2, and that ends.'],
+                [[1, 5], '[[1/5]] is 0.2, and that ends.'],
+                [[2, 99], '[[2/99]] is 0.0̇2̇.'],
+              ],
+              hint: 'How many ninths?',
+              ok: '2 × 0.1̇ = 0.2̇.',
+            },
+            {
+              q: 'Write 0.3̇ as a fraction in its simplest form.',
+              parts: [1, { v: 3, low: 1 }],
+              why: [[[3, 10], '[[3/10]] is 0.3, and that ends.']],
+              hint: '[[3/9]], then cancel.',
+              ok: '1 ÷ 3 = 0.3333…',
+            },
+            {
+              q: 'Write 0.8̇1̇ as a fraction in its simplest form.',
+              parts: [9, { v: 11, low: 1 }],
+              why: [
+                [[81, 100], '[[81/100]] is 0.81, and that ends.'],
+                [[8, 9], '[[8/9]] is 0.8̇.'],
+              ],
+              hint: '81 = 9 × 9, and [[1/11]] = 0.0̇9̇.',
+              ok: '9 × 0.0̇9̇ = 0.8̇1̇.',
+            },
+            {
+              q: 'Write 0.1̇5̇ as a fraction in its simplest form.',
+              parts: [5, { v: 33, low: 1 }],
+              why: [
+                [[3, 20], '[[3/20]] is 0.15, and that ends.'],
+                [[15, 90], 'Two digits repeat: over 99.'],
+              ],
+              hint: '[[15/99]], then divide both by 3.',
+              ok: '15 is not in the 9 times table, so use 99.',
+            },
+            {
+              q: 'Find the exact answer as a fraction in its simplest form.',
+              eq: '0.4̇ + 0.2̇',
+              parts: [2, { v: 3, low: 1 }],
+              why: [
+                [[3, 5], 'That is 0.4 + 0.2. These two do not end.'],
+                [[6, 18], 'Add only the tops.'],
+              ],
+              hint: '[[4/9]] + [[2/9]].',
+              ok: '[[6/9]] = [[2/3]].',
+            },
+            {
+              q: 'Write 2.7̇ as a mixed number.',
+              parts: ['2.7̇ = ', 2, 7, { v: 9, low: 1 }],
+              why: [
+                [[2, 7, 10], '[[7/10]] is 0.7, and that ends.'],
+                [[7, 2, 9], 'Whole number 2, and 7 ninths.'],
+              ],
+              hint: 'The whole number stays. Then write 0.7̇ as a fraction.',
+              ok: '2 + 0.7̇.',
+            },
+            {
+              q: 'What is 0.9̇?',
+              options: ['Exactly 1', 'A little less than 1', '[[9/10]]'],
+              a: 0,
+              why: ['', 'It is 9 × [[1/9]]. How much is that?', '[[9/10]] is 0.9, and that ends.'],
+              hint: '0.1̇ is [[1/9]]. Take nine of them.',
+              ok: '9 × [[1/9]] = 1. There is no number between 0.9̇ and 1.',
+            },
+            {
+              q: 'Write 0.03̇ as a fraction in its simplest form.',
+              parts: [1, { v: 30, low: 1 }],
+              why: [
+                [[1, 3], '0.03̇ is ten times smaller than 0.3̇.'],
+                [[1, 33], '[[1/33]] is 0.0̇3̇: there the 0 repeats too.'],
+                [[3, 100], '[[3/100]] is 0.03, and that ends.'],
+              ],
+              hint: '0.3̇ ÷ 10.',
+              ok: '[[1/3]] ÷ 10 = [[1/30]].',
+            },
+            {
+              q: 'A student writes 0.4̇ = [[4/10]]. What is right?',
+              options: ['0.4̇ = [[4/9]]', '0.4̇ = [[2/5]]', 'The student is right', '0.4̇ = [[4/99]]'],
+              a: 0,
+              why: [
+                '',
+                '[[2/5]] is the same as [[4/10]].',
+                '[[4/10]] is 0.4, and that ends.',
+                '[[4/99]] is 0.0̇4̇.',
+              ],
+              hint: 'Divide 4 by 10. Does it repeat?',
+              ok: '0.4̇ is a little more than 0.4, and [[4/9]] is a little more than [[4/10]].',
+            },
+            {
+              q: 'You know that [[1/37]] = 0.0̇27̇. Write 0.1̇08̇ as a fraction.',
+              parts: [4, { v: 37, low: 1 }],
+              why: [
+                [[108, 37], 'How many times is 27 in 108?'],
+                [[27, 250], 'That is 0.108, and it ends.'],
+              ],
+              hint: '108 ÷ 27.',
+              ok: '4 × 27 = 108.',
+            },
+          ],
+          end: 'You can write a recurring decimal as a fraction.',
+          how: [
+            'For every question',
+            'How many digits repeat?',
+            'One digit: ninths. Two digits: ninety-ninths, or elevenths.',
+            'Write the simplest form.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Fractions.pictures,
+            steps: [
+              Fractions.blockStep(
+                {
+                  id: 'block',
+                  tab: 'Build',
+                  how: [
+                    'What to look for',
+                    'Start with the block you know.',
+                    'Take more of them.',
+                    'Stop when the digits fit.',
+                  ],
+                },
+                DATA.block,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'which',
+                  tab: 'Choose',
+                  how: [
+                    'What to look for',
+                    'One digit repeats: ninths.',
+                    'In the 9 times table: elevenths.',
+                    'Another block of two: ninety-ninths.',
+                  ],
+                },
+                DATA.which,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'A 0 before the block: divide by 10.',
+                  'Always cancel at the end.',
+                  'Check: top ÷ bottom.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
