@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Estimating roots lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Estimating roots<small>Learner 9, Chapter 1</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Between two integers',
+          intro:
+            '60 is not a square number. But it lies between two square numbers, so √60 lies between two integers.',
+          square: [
+            {
+              q: 'Between which two integers is √60?',
+              root: 2,
+              of: 60,
+              start: 5,
+              ok: '√60 is between 7 and 8, and nearer to 8. A calculator shows 7.745…',
+            },
+            {
+              q: 'Between which two integers is √150?',
+              root: 2,
+              of: 150,
+              start: 9,
+              ok: '√150 is between 12 and 13, and nearer to 12.',
+            },
+            {
+              q: 'Between which two integers is √20?',
+              root: 2,
+              of: 20,
+              start: 6,
+              ok: '√20 is between 4 and 5, and nearer to 4.',
+            },
+          ],
+          cube: [
+            {
+              q: 'Between which two integers is ∛50?',
+              root: 3,
+              of: 50,
+              start: 1,
+              ok: '∛50 is between 3 and 4, and nearer to 4.',
+            },
+            {
+              q: 'Between which two integers is ∛300?',
+              root: 3,
+              of: 300,
+              start: 4,
+              ok: '∛300 is between 6 and 7, and nearer to 7.',
+            },
+            {
+              q: 'Between which two integers is ∛70?',
+              root: 3,
+              of: 70,
+              start: 6,
+              ok: '∛70 is between 4 and 5, and nearer to 4.',
+            },
+          ],
+          work: [
+            {
+              q: 'Show that 6 < √45 < 7.',
+              parts: ['6^{2} = ', 36, '\n7^{2} = ', 49],
+              why: [
+                [[12, 14], '6^{2} is 6 × 6, not 6 × 2.'],
+                [[36, 42], '7 × 7.'],
+              ],
+              hint: 'Square both integers.',
+              ok: '36 < 45 < 49, so 6 < √45 < 7.',
+            },
+            {
+              q: 'Show that 1.1 < √1.3 < 1.2.',
+              parts: ['1.1^{2} = ', 1.21, '\n1.2^{2} = ', 1.44],
+              why: [
+                [[2.2, 2.4], '1.1^{2} is 1.1 × 1.1.'],
+                [[12.1, 14.4], '1.1 × 1.1 is a little more than 1.'],
+                [[1.21, 1.4], '12 × 12 = 144.'],
+              ],
+              hint: '11 × 11 = 121 and 12 × 12 = 144.',
+              ok: '1.21 < 1.3 < 1.44. It works with decimals too.',
+            },
+            {
+              q: '*N* is an integer and ∛200 lies between *N* and *N* + 1. Find *N*.',
+              parts: ['*N* = ', 5],
+              why: [
+                [[6], '6^{3} = 216 is too big already.'],
+                [[14], 'That is for √200.'],
+                [[4], '5^{3} = 125 is still less than 200.'],
+              ],
+              hint: '4^{3} = 64, 5^{3} = 125, 6^{3} = 216.',
+              ok: '125 < 200 < 216.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Between which two integers is √30?',
+              parts: [5, ' < √30 < ', 6],
+              why: [
+                [[14, 16], '√30 is not half of 30.'],
+                [[25, 36], 'Those are the squares. Take their roots.'],
+                [[4, 5], '5^{2} = 25 is less than 30.'],
+              ],
+              hint: '25 < 30 < 36.',
+              ok: '5^{2} = 25 and 6^{2} = 36.',
+            },
+            {
+              q: 'Between which two integers is ∛20?',
+              parts: [2, ' < ∛20 < ', 3],
+              why: [
+                [[4, 5], 'That is for √20.'],
+                [[6, 7], '∛20 is not 20 ÷ 3.'],
+                [[8, 27], 'Those are the cubes.'],
+              ],
+              hint: '8 < 20 < 27.',
+              ok: '2^{3} = 8 and 3^{3} = 27.',
+            },
+            {
+              q: 'Estimate √130 to the nearest integer.',
+              parts: [11, ''],
+              why: [
+                [[12], '11.5^{2} = 132.25, and 130 is less.'],
+                [[65], 'The root is not the half.'],
+              ],
+              hint: '11^{2} = 121 and 12^{2} = 144.',
+              ok: '130 is nearer to 121 than to 144.',
+            },
+            {
+              q: 'Estimate ∛400 to the nearest integer.',
+              parts: [7, ''],
+              why: [
+                [[8], '7.5^{3} is about 422, and 400 is less.'],
+                [[20], 'That is √400.'],
+              ],
+              hint: '7^{3} = 343 and 8^{3} = 512.',
+              ok: '400 is nearer to 343 than to 512.',
+            },
+            {
+              q: 'Which number is irrational and lies between 4 and 5?',
+              cols: 2,
+              options: ['√15', '√20', '√25', '4.5'],
+              a: 1,
+              why: [
+                '15 is less than 16, so √15 is less than 4.',
+                '',
+                '√25 = 5.',
+                '4.5 = [[9/2]] is rational.',
+              ],
+              hint: 'Take a number between 16 and 25.',
+              ok: '16 < 20 < 25.',
+            },
+            {
+              q: 'Which number is irrational and lies between 1.4 and 1.5?',
+              cols: 2,
+              options: ['√2', '√3', '√2.25', '1.45'],
+              a: 0,
+              why: ['', '√3 is 1.73…', '√2.25 = 1.5 is rational.', '1.45 is rational.'],
+              hint: '1.4^{2} = 1.96 and 1.5^{2} = 2.25.',
+              ok: '1.96 < 2 < 2.25.',
+            },
+            {
+              q: 'For how many integers *N* is 5 < √*N* < 6?',
+              parts: [10, ''],
+              why: [
+                [[11], '25 and 36 do not count: √25 = 5 and √36 = 6.'],
+                [[12], '25 and 36 do not count.'],
+                [[9], 'Count from 26 to 35.'],
+              ],
+              hint: '25 < *N* < 36.',
+              ok: '26, 27, … up to 35.',
+            },
+            {
+              q: 'Which number is the greatest?',
+              options: ['7', '√50', '∛340'],
+              a: 1,
+              why: ['7 = √49.', '', '7^{3} = 343, so ∛340 is less than 7.'],
+              hint: 'Compare each one with 7.',
+              ok: '√50 is more than √49 = 7.',
+            },
+            {
+              q: 'A square field has the area 200 m². Estimate its side to the nearest metre.',
+              parts: [14, ' m'],
+              why: [
+                [[50], 'A side is the root, not a quarter.'],
+                [[15], '14.5^{2} = 210.25, and 200 is less.'],
+                [[100], 'The root is not the half.'],
+              ],
+              hint: 'Side × side = 200.',
+              ok: '14^{2} = 196 is very near to 200.',
+            },
+            {
+              q: 'A student says: √40 = 20, because half of 40 is 20. What is right?',
+              options: ['√40 is between 6 and 7', '√40 is between 3 and 4', '√40 = 20'],
+              a: 0,
+              why: ['', 'That is ∛40.', '20 × 20 = 400.'],
+              hint: 'Which number times itself is about 40?',
+              ok: '36 < 40 < 49.',
+            },
+          ],
+          end: 'You can estimate a root.',
+          how: [
+            'For every question',
+            'Find the square or cube number just below.',
+            'Find the one just above.',
+            'Take the roots of both.',
+          ],
+          words: [
+            ['Square numbers', '1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144'],
+            ['Cube numbers', '1, 8, 27, 64, 125, 216, 343, 512'],
+            ['∛', 'The cube root'],
+            ['Nearest', 'Compare with the number halfway'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Powers.pictures,
+            steps: [
+              Powers.squeezeStep(
+                {
+                  id: 'square',
+                  tab: 'Square root',
+                  how: [
+                    'What to look for',
+                    'The number lies between two squares.',
+                    'So the root lies between two integers.',
+                    'Halfway shows which one is nearer.',
+                  ],
+                },
+                DATA.square,
+              ),
+              Powers.squeezeStep(
+                {
+                  id: 'cube',
+                  tab: 'Cube root',
+                  how: [
+                    'The same with cubes',
+                    '4^{3} = 4 × 4 × 4.',
+                    'Cubes grow fast.',
+                    'Look for the two around your number.',
+                  ],
+                },
+                DATA.cube,
+              ),
+              {
+                id: 'work',
+                tab: 'Show it',
+                how: [
+                  'How to show it',
+                  'Square or cube both ends.',
+                  'The number lies between.',
+                  'So the root does too.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

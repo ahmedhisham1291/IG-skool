@@ -44,6 +44,7 @@ const EXTRAS = [
   'graphs',
   'equations',
   'places',
+  'powers',
 ];
 const PLAIN = '<!-- lab-kit: plain -->';
 const WITH = /<!-- lab-kit: with ([a-z]+(?: [a-z]+)*) -->/;

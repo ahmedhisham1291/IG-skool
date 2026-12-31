@@ -567,6 +567,10 @@ Asked by the owner on 31 December 2026 (docs/adr/0181). Done when: a parent prom
 
 Asked by the owner on 31 December 2026 (docs/adr/0182). Done when: kids and parents see every chapter and lesson, unfinished ones say "Coming Soon" and stay closed, every chapter shows its chapter lab and chapter exam in two colours, and CI is green.
 
+## W515 Learner 9, chapter by chapter: every lesson a lab
+
+The owner put Learner 9 before Learner 8 on 31 December 2026. Chapters 1, 2, 3, 5, 6, 8, 10 and 11, one pull request each, in this order. Done when: every lesson of Learner 9 has a plain lab with the kinds of question of both books of its year, played by touch, and CI is green.
+
 ## W514 Learner 8 chapter 3: three new labs
 
 The owner asked on 31 December 2026 to go on with the labs. Done when: every lesson of Learner 8 chapter 3 (Place value and rounding) has a plain lab with the kinds of question of both books of its year, played by touch, and CI is green.

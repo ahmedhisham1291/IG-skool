@@ -13,7 +13,7 @@ Which pages of the owner's two workbooks a lab is made from. The method is in
 - **The last two columns are a start, not the sheet.** Where a chapter is done, the lab itself is the record. For the
   others they are ideas from the topic; the workbook decides, and every kind of question in it must be covered.
 - **The learner's book of the year has the same section numbers.** Its text can be read page by page; the exercise
-  stands under "Exercise 13.2". Learner 8 chapters 2, 3, 11, 13 and 15 and Learner 9 chapters 4, 13 and 15 were compared
+  stands under "Exercise 13.2". Learner 8 chapters 2, 3, 11, 13 and 15 and Learner 9 chapters 1, 4, 13 and 15 were compared
   with both books of their year. The other finished chapters were made from the workbook alone.
 - What is done today: `node tooling/labs/make/progress.mjs`.
 
@@ -87,9 +87,9 @@ Which pages of the owner's two workbooks a lab is made from. The method is in
 
 | Exercise | PDF pages | Lessons | A first step to start from | Special cases to look for |
 | --- | --- | --- | --- | --- |
-| 1.1 | 8 to 10 | `1-1-0a-rational-and-irrational-numbers`<br>`1-1-0b-estimating-roots` | squares of whole numbers beside a root | roots that are whole, cube roots, sum of two irrational numbers |
-| 1.2 | 10 to 12 | `1-2-0a-standard-form-for-large-numbers`<br>`1-2-0b-standard-form-for-small-numbers` | move the point and count | a first number of 10 or more, small numbers, compare and order |
-| 1.3 | 12 to 14 | `1-3-0a-negative-indices`<br>`1-3-0b-index-laws` | a table of powers downwards | zero and negative indices, dividing by a negative power, brackets |
+| 1.1 | 8 to 10 | `1-1-0a-rational-and-irrational-numbers`<br>`1-1-0b-estimating-roots` | done: play it | done: `list-questions.mjs` |
+| 1.2 | 10 to 12 | `1-2-0a-standard-form-for-large-numbers`<br>`1-2-0b-standard-form-for-small-numbers` | done: play it | done: `list-questions.mjs` |
+| 1.3 | 12 to 14 | `1-3-0a-negative-indices`<br>`1-3-0b-index-laws` | done: play it | done: `list-questions.mjs` |
 | 2.1 | 14 to 18 | `2-1-0a-substituting-into-expressions` | put numbers in, step by step | negative squared, cubes, counter-examples |
 | 2.2 | 18 to 24 | `2-2-0a-expressions-with-powers-and-several` | perimeter and area from the sides | fractions of an expression, two ways that are equal |
 | 2.3 | 24 to 27 | `2-3-0a-index-laws-in-algebra` | write the factors out | different letters, numbers in front, power of a power |

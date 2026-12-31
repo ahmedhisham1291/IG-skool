@@ -26,11 +26,12 @@ for (const entry of readdirSync(folder, { withFileTypes: true })) {
     continue;
   }
   // Every number that stands alone between the texts of `parts`: an answer that a kid types.
+  // The 1 of `up: 1` only marks the box of an index.
   const spots = [
     ...html.slice(from).matchAll(/parts: \[((?:'(?:\\.|[^'\\])*'|[^\]'])*)\]/g),
   ].flatMap((m) =>
-    [...m[1].matchAll(/'(?:\\.|[^'\\])*'|-?\d+(?:\.\d+)?/g)]
-      .filter((n) => !n[0].startsWith("'"))
+    [...m[1].matchAll(/'(?:\\.|[^'\\])*'|up: 1|-?\d+(?:\.\d+)?/g)]
+      .filter((n) => !/^['u]/.test(n[0]))
       .map((n) => ({ at: from + m.index + 'parts: ['.length + n.index, text: n[0], line: m[1] })),
   );
   const missed = [];

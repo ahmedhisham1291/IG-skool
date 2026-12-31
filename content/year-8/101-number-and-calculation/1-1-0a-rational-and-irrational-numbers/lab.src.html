@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Rational and irrational numbers lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Rational and irrational numbers<small>Learner 9, Chapter 1</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Can it be a fraction?',
+          intro:
+            'A rational number can be written as a fraction. An irrational number cannot: its decimal goes on for ever and no block repeats.',
+          place: [
+            {
+              q: 'Put each number in its place.',
+              groups: ['Integer', 'Rational, not an integer', 'Irrational'],
+              items: [
+                ['√49', 0, '7 × 7 = 49, so √49 = 7.'],
+                ['√50', 2, '50 is not a square number. √50 = 7.071… goes on for ever.'],
+                ['3.5', 1, '3.5 = [[7/2]]. It is a fraction, but not a whole number.'],
+                ['−12', 0, 'Negative whole numbers are integers too.'],
+              ],
+              ok: 'The root of a square number is an integer. The other roots of integers are irrational.',
+            },
+            {
+              q: 'Now some that look alike.',
+              groups: ['Integer', 'Rational, not an integer', 'Irrational'],
+              items: [
+                ['∛27', 0, '3 × 3 × 3 = 27, so ∛27 = 3.'],
+                ['∛9', 2, '9 is a square number, but not a cube number.'],
+                ['√2.25', 1, '1.5 × 1.5 = 2.25, so √2.25 = 1.5.'],
+                ['0.333…', 1, 'The 3 repeats: it is [[1/3]].'],
+              ],
+              ok: 'A decimal that repeats is a fraction. ∛9 is not √9.',
+            },
+            {
+              q: 'Work it out first, then decide.',
+              groups: ['Integer', 'Rational, not an integer', 'Irrational'],
+              items: [
+                ['[[30/5]]', 0, '30 ÷ 5 = 6.'],
+                ['2 + √2', 2, '√2 goes on for ever. With 2 more it still does.'],
+                ['√9 + 7', 0, '√9 = 3, and 3 + 7 = 10.'],
+                ['π', 2, '3.14 is only a rounded value of π.'],
+              ],
+              ok: 'One irrational part is enough: 2 + √2 is irrational.',
+            },
+          ],
+          work: [
+            {
+              q: 'Show that √1.21 is rational.',
+              parts: ['√1.21 = ', 1.1, '\nAs a fraction: ', 11, ' over 10'],
+              why: [
+                [[1.21, 121], 'Find the number with the square 1.21.'],
+                [[0.11, 11], '0.11 × 0.11 is 0.0121.'],
+                [[1.1, 1.1], 'How many tenths is 1.1?'],
+              ],
+              hint: '11 × 11 = 121.',
+              ok: '1.1 = [[11/10]], so √1.21 is rational.',
+            },
+            {
+              q: 'Work out √2 × √8. You may multiply under the root.',
+              parts: ['√2 × √8 = √', 16, '\n= ', 4],
+              why: [
+                [[10, 4], 'Multiply 2 and 8, do not add.'],
+                [[16, 8], '√16 is the number with the square 16.'],
+                [[16, 16], 'Now take the root of 16.'],
+              ],
+              hint: '2 × 8.',
+              ok: 'Two irrational numbers can have a rational product.',
+            },
+            {
+              q: 'Follow the pattern.',
+              eq: '(√2 + 1)(√2 − 1) = 1\n(√3 + 1)(√3 − 1) = 2\n(√4 + 1)(√4 − 1) = 3',
+              parts: ['(√5 + 1)(√5 − 1) = ', 4, '\n(√20 + 1)(√20 − 1) = ', 19],
+              why: [
+                [[4, 5], 'Look again: 2 gives 1, 3 gives 2.'],
+                [[5, 20], 'It is one less than the number under the root.'],
+                [[4, 20], 'It is one less than 20.'],
+              ],
+              hint: '2 gives 1, 3 gives 2, 4 gives 3.',
+              ok: 'Always one less than the number under the root. The roots go away.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Tap every irrational number.',
+              cols: 2,
+              options: ['√25', '√40', '√81', '√99', '∛50'],
+              a: ['√40', '√99', '∛50'],
+              why: { '√25': '√25 = 5.', '√81': '√81 = 9.' },
+              hint: 'Which are square numbers or cube numbers?',
+              ok: '40 and 99 are not square numbers. 50 is not a cube number.',
+            },
+            {
+              q: 'An irrational root is called a surd. What is true?',
+              options: [
+                '√125 is a surd, ∛125 is an integer',
+                '√125 is an integer, ∛125 is a surd',
+                'Both are surds',
+              ],
+              a: 0,
+              why: ['', '11 × 11 = 121 and 12 × 12 = 144.', '5 × 5 × 5 = 125.'],
+              hint: 'Is 125 a square number? Is it a cube number?',
+              ok: '∛125 = 5. √125 is between 11 and 12.',
+            },
+            {
+              q: 'Which one is irrational?',
+              options: ['√(3 + 6)', '√3 + 6', '√64 + ∛64'],
+              a: 1,
+              why: ['3 + 6 = 9, and √9 = 3.', '', '8 + 4 = 12.'],
+              hint: 'Work out what is under the root first.',
+              ok: '√3 is irrational. With 6 more it still is.',
+            },
+            {
+              q: 'A calculator shows 4 ÷ 81 = 0.049382716. You see no pattern. Is [[4/81]] rational?',
+              options: ['No, there is no pattern', 'Yes, it is a fraction', 'You cannot know'],
+              a: 1,
+              why: ['The screen is too short to show it.', '', 'Look at how it is written.'],
+              hint: 'What does rational mean?',
+              ok: 'It is written as a fraction. The block 049382716 repeats after the screen ends.',
+            },
+            {
+              q: '7.01001000100001… goes on like this: one more 0 each time. What kind of number is it?',
+              options: ['Rational', 'Irrational'],
+              a: 1,
+              why: ['There is a pattern, but no block that repeats.', ''],
+              hint: 'Is there a block that comes again and again?',
+              ok: 'The block changes each time, so it is not a fraction.',
+            },
+            {
+              q: 'Which two irrational numbers add up to 5?',
+              options: ['√2 and 5 − √2', '√2 and √3', '2.5 and 2.5'],
+              a: 0,
+              why: ['', 'They add up to about 3.15.', 'These are rational.'],
+              hint: 'Take √2. What is missing to 5?',
+              ok: 'The √2 goes away when you add.',
+            },
+            {
+              q: 'Work out √3 × √12.',
+              parts: ['√', 36, ' = ', 6],
+              why: [
+                [[15, 6], 'Multiply 3 and 12, do not add.'],
+                [[36, 18], 'Take the root, not the half.'],
+                [[36, 36], 'Now take the root of 36.'],
+              ],
+              hint: '3 × 12.',
+              ok: '√36 = 6.',
+            },
+            {
+              q: 'Which two irrational numbers have the product 10?',
+              options: ['√5 and √2', '√50 and √50', '√5 and √20'],
+              a: 2,
+              why: ['√5 × √2 = √10.', '√50 × √50 = 50.', ''],
+              hint: '10 = √100.',
+              ok: '√5 × √20 = √100 = 10.',
+            },
+            {
+              q: 'Which sentence is always true?',
+              options: [
+                'Irrational + irrational = irrational',
+                'Rational + rational = rational',
+                'A decimal that never ends is irrational',
+              ],
+              a: 1,
+              why: ['√2 + (5 − √2) = 5.', '', '0.333… never ends, but it is [[1/3]].'],
+              hint: 'Look for an example that breaks each one.',
+              ok: 'Two fractions always add up to a fraction.',
+            },
+            {
+              q: 'Look at √16, 5.5, √5, −√25, ∛64 and √0.25.',
+              parts: ['Integers: ', 3, '\nIrrational: ', 1],
+              why: [
+                [[2, 1], '−√25 = −5 is an integer too.'],
+                [[4, 1], '√0.25 = 0.5 is not an integer.'],
+                [[3, 2], '√0.25 = 0.5 is rational.'],
+                [[3, 3], '5.5 and √0.25 are fractions.'],
+              ],
+              hint: 'Work out each root.',
+              ok: '4, −5 and 4 are integers. Only √5 is irrational.',
+            },
+          ],
+          end: 'You can tell rational and irrational numbers apart.',
+          how: [
+            'For every number',
+            'Work it out as far as you can.',
+            'Is it a fraction, or a decimal that ends or repeats? Rational.',
+            'A root that never ends: irrational.',
+          ],
+          words: [
+            ['Rational', 'Can be written as a fraction'],
+            ['Irrational', 'Never ends and never repeats'],
+            ['Surd', 'An irrational root, such as √5'],
+            ['π', 'Irrational, 3.14159…'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Powers.pictures,
+            steps: [
+              Powers.placeStep(
+                {
+                  id: 'place',
+                  tab: 'Sort',
+                  how: [
+                    'What to look for',
+                    'Can you work out the root?',
+                    'Does the decimal end or repeat?',
+                    'If not, it is irrational.',
+                  ],
+                },
+                DATA.place,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  '√*a* × √*b* = √(*a* × *b*).',
+                  'Sometimes the roots go away.',
+                  'Then the answer is rational.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
