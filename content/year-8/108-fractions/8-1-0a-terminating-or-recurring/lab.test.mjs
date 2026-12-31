@@ -41,7 +41,8 @@ test('every answer of the lab is right', () => {
   const values = data.practice[9].options.map((o) => solve(o)[0] / solve(o)[1]);
   assert.equal(values.indexOf(Math.max(...values)), data.practice[9].a);
   assert.equal(
-    solve(data.practice[1].options[0])[0] / solve(data.practice[1].options[0])[1],
+    solve(data.practice[1].options[data.practice[1].a])[0] /
+      solve(data.practice[1].options[data.practice[1].a])[1],
     0.65 / 0.9,
   );
 });

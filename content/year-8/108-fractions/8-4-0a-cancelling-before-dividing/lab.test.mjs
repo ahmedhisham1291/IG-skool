@@ -35,7 +35,9 @@ test('every answer of the lab is right', () => {
   // Every sum in a hint or an ending is true.
   trueLines([...data.work, ...data.practice].flatMap((q) => [q.hint, q.ok]));
   const { eq, options } = data.practice[0];
-  options.forEach((o, i) => assert.equal(String(solve(o)) === String(solve(eq)), i === 0, o));
+  options.forEach((o, i) =>
+    assert.equal(String(solve(o)) === String(solve(eq)), i === data.practice[0].a, o),
+  );
   equal('[[8/9]] ÷ [[5/4]]', '[[32/45]]');
   const [n, d] = solve('[[5/7]] ÷ [[3/8]]');
   assert.ok(n / d > 5 / 7);
