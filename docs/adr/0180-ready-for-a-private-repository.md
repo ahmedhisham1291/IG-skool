@@ -22,6 +22,8 @@ make it private."
   fails on a finding of the level ERROR, and first has to find a hole in a sample of its own.
 - CodeQL stays as it is while the repository is public and does not start in a private one.
 - `gate.sh` asks GitHub which of the two it is, and wants 14 or 11 named checks.
+- Every job that reads the runs of GitHub names `actions: read` (W513): without it a private repository answers
+  403, and production refuses to deploy.
 - `web-build` may take 45 minutes, `checks` 30, one phone test 20 seconds.
 
 ## Consequences
