@@ -13,7 +13,7 @@ Which pages of the owner's two workbooks a lab is made from. The method is in
 - **The last two columns are a start, not the sheet.** Where a chapter is done, the lab itself is the record. For the
   others they are ideas from the topic; the workbook decides, and every kind of question in it must be covered.
 - **The learner's book of the year has the same section numbers.** Its text can be read page by page; the exercise
-  stands under "Exercise 13.2". Learner 8 chapters 2, 3, 11, 13 and 15 and Learner 9 chapters 1, 4, 13 and 15 were compared
+  stands under "Exercise 13.2". Learner 8 chapters 2, 3, 11, 13 and 15 and Learner 9 chapters 1, 2, 4, 13 and 15 were compared
   with both books of their year. The other finished chapters were made from the workbook alone.
 - What is done today: `node tooling/labs/make/progress.mjs`.
 
@@ -90,12 +90,12 @@ Which pages of the owner's two workbooks a lab is made from. The method is in
 | 1.1 | 8 to 10 | `1-1-0a-rational-and-irrational-numbers`<br>`1-1-0b-estimating-roots` | done: play it | done: `list-questions.mjs` |
 | 1.2 | 10 to 12 | `1-2-0a-standard-form-for-large-numbers`<br>`1-2-0b-standard-form-for-small-numbers` | done: play it | done: `list-questions.mjs` |
 | 1.3 | 12 to 14 | `1-3-0a-negative-indices`<br>`1-3-0b-index-laws` | done: play it | done: `list-questions.mjs` |
-| 2.1 | 14 to 18 | `2-1-0a-substituting-into-expressions` | put numbers in, step by step | negative squared, cubes, counter-examples |
-| 2.2 | 18 to 24 | `2-2-0a-expressions-with-powers-and-several` | perimeter and area from the sides | fractions of an expression, two ways that are equal |
-| 2.3 | 24 to 27 | `2-3-0a-index-laws-in-algebra` | write the factors out | different letters, numbers in front, power of a power |
-| 2.4 | 27 to 30 | `2-4-0a-expanding-two-brackets` | a rectangle in four parts | two minus signs, squares, difference of two squares |
-| 2.5 | 30 to 34 | `2-5-0a-algebraic-fractions` | bars with a letter | the same denominator first, cancel only factors |
-| 2.6 | 34 to 38 | `2-6-0a-deriving-formulae`<br>`2-6-0b-rearranging-formulae` | a chain of steps undone | squares and roots, letter in two places in words |
+| 2.1 | 14 to 18 | `2-1-0a-substituting-into-expressions` | done: play it | done: `list-questions.mjs` |
+| 2.2 | 18 to 24 | `2-2-0a-expressions-with-powers-and-several` | done: play it | done: `list-questions.mjs` |
+| 2.3 | 24 to 27 | `2-3-0a-index-laws-in-algebra` | done: play it | done: `list-questions.mjs` |
+| 2.4 | 27 to 30 | `2-4-0a-expanding-two-brackets` | done: play it | done: `list-questions.mjs` |
+| 2.5 | 30 to 34 | `2-5-0a-algebraic-fractions` | done: play it | done: `list-questions.mjs` |
+| 2.6 | 34 to 38 | `2-6-0a-deriving-formulae`<br>`2-6-0b-rearranging-formulae` | done: play it | done: `list-questions.mjs` |
 | 3.1 | 38 to 42 | `3-1-0a-powers-of-10` | digits that move | negative powers, multiply to get smaller |
 | 3.2 | 42 to 46 | `3-2-0a-estimating-with-decimals`<br>`3-2-0b-decimals-and-negative-numbers` | whole numbers, then the point | estimate, dividing by less than 1 |
 | 3.3 | 46 to 51 | `3-3-0a-compound-percentages` | a multiplier again and again | up then down is not the start, more than two years |

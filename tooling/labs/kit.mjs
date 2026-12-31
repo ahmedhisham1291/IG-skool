@@ -45,6 +45,7 @@ const EXTRAS = [
   'equations',
   'places',
   'powers',
+  'products',
 ];
 const PLAIN = '<!-- lab-kit: plain -->';
 const WITH = /<!-- lab-kit: with ([a-z]+(?: [a-z]+)*) -->/;

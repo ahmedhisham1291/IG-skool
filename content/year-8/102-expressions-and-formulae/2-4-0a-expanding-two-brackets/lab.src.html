@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Expanding two brackets lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Expanding two brackets<small>Learner 9, Chapter 2</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra powers products -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Four products',
+          intro:
+            'Every term of the first bracket times every term of the second: that is four products. Then add the like terms.',
+          words: [
+            ['Expand', 'multiply the brackets out'],
+            ['Simplify', 'add the like terms'],
+            ['(*x* + *a*)^{2}', '*x*^{2} + 2*ax* + *a*^{2}'],
+            ['(*x* + *a*)(*x* − *a*)', '*x*^{2} − *a*^{2}'],
+          ],
+          grid: [
+            {
+              q: 'Expand (*x* + 3)(*x* + 4). Fill the grid.',
+              letter: 'x',
+              a: 3,
+              b: 4,
+              ok: 'Two like terms in the middle: 3*x* + 4*x*.',
+            },
+            {
+              q: 'Expand (*x* + 6)(*x* − 2). Take care with the minus.',
+              letter: 'x',
+              a: 6,
+              b: -2,
+              ok: '6*x* − 2*x* = 4*x*.',
+            },
+            {
+              q: 'Expand (*y* + 1)(*y* − 5).',
+              letter: 'y',
+              a: 1,
+              b: -5,
+              ok: '*y* − 5*y* = −4*y*.',
+            },
+            {
+              q: 'Expand (*x* − 4)(*x* − 3). Two minus signs.',
+              letter: 'x',
+              a: -4,
+              b: -3,
+              ok: 'Negative × negative: the last term is +12.',
+            },
+          ],
+          special: [
+            {
+              q: '(*x* + 5)^{2} is (*x* + 5)(*x* + 5). Expand it.',
+              letter: 'x',
+              a: 5,
+              b: 5,
+              ok: 'A perfect square: the middle is two times 5*x*. Do not forget it.',
+            },
+            {
+              q: '(*x* − 3)^{2} is (*x* − 3)(*x* − 3). Expand it.',
+              letter: 'x',
+              a: -3,
+              b: -3,
+              ok: 'The middle is negative, the last term is positive.',
+            },
+            {
+              q: 'Expand (*x* + 6)(*x* − 6). Look at the middle.',
+              letter: 'x',
+              a: 6,
+              b: -6,
+              ok: 'The middle terms make 0: *x*^{2} − 6^{2} is left.',
+            },
+          ],
+          work: [
+            {
+              q: 'Expand and simplify (*x* + 2)(*x* + 9).',
+              parts: [
+                '= *x*^{2} + ',
+                9,
+                '*x* + ',
+                2,
+                '*x* + ',
+                18,
+                '\n= *x*^{2} + ',
+                11,
+                '*x* + ',
+                18,
+              ],
+              also: [[2, 9, 18, 11, 18]],
+              why: [
+                [[9, 2, 11, 11, 11], 'The last term is a product: 2 × 9.'],
+                [[9, 2, 18, 18, 18], 'Add the like terms: 9*x* + 2*x*.'],
+                [[2, 9, 11, 11, 11], 'The last term is a product: 2 × 9.'],
+              ],
+              hint: '*x* × 9, 2 × *x*, 2 × 9.',
+              ok: '9 + 2 in the middle, 9 × 2 at the end.',
+            },
+            {
+              q: 'Expand and simplify (*y* + 3)(*y* − 8).',
+              parts: [
+                '= *y*^{2} − ',
+                8,
+                '*y* + ',
+                3,
+                '*y* − ',
+                24,
+                '\n= *y*^{2} − ',
+                5,
+                '*y* − ',
+                24,
+              ],
+              why: [
+                [[8, 3, 24, 11, 24], '−8*y* + 3*y* is −5*y*.'],
+                [[8, 3, 5, 5, 5], 'The last term is a product: 3 × (−8).'],
+                [[3, 8, 24, 5, 24], 'Look at the signs: the 8 has the minus.'],
+              ],
+              hint: '−8*y* + 3*y*.',
+              ok: '3 − 8 = −5, and 3 × (−8) = −24.',
+            },
+            {
+              q: 'Expand and simplify (*m* − 6)^{2}.',
+              parts: [
+                '= *m*^{2} − ',
+                6,
+                '*m* − ',
+                6,
+                '*m* + ',
+                36,
+                '\n= *m*^{2} − ',
+                12,
+                '*m* + ',
+                36,
+              ],
+              why: [
+                [[6, 6, 12, 12, 12], '(−6) × (−6) = 36.'],
+                [[6, 6, 36, 36, 36], 'Two times −6*m*.'],
+                [[6, 6, 36, 0, 36], '−6*m* − 6*m* is −12*m*, not 0.'],
+              ],
+              hint: '(*m* − 6)(*m* − 6).',
+              ok: 'It is not *m*^{2} + 36: the middle belongs to it.',
+            },
+            {
+              q: 'Expand and simplify (2*x* + 1)(3*x* + 4).',
+              parts: [
+                '= ',
+                6,
+                '*x*^{2} + ',
+                8,
+                '*x* + ',
+                3,
+                '*x* + ',
+                4,
+                '\n= ',
+                6,
+                '*x*^{2} + ',
+                11,
+                '*x* + ',
+                4,
+              ],
+              also: [[6, 3, 8, 4, 6, 11, 4]],
+              why: [
+                [[5, 8, 3, 4, 5, 11, 4], '2*x* × 3*x* = 6*x*^{2}.'],
+                [[6, 4, 3, 4, 6, 7, 4], '2*x* × 4 = 8*x*.'],
+                [[6, 8, 3, 5, 6, 11, 5], '1 × 4 = 4.'],
+              ],
+              hint: 'Four products: 2*x* × 3*x*, 2*x* × 4, 1 × 3*x*, 1 × 4.',
+              ok: 'The same four products, with numbers in front.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Expand and simplify (*a* + 5)(*a* + 7).',
+              parts: ['*a*^{2} + ', 12, '*a* + ', 35],
+              why: [
+                [[35, 12], 'It is the other way round: 5 + 7 in the middle.'],
+                [[12, 12], 'The last term is 5 × 7.'],
+                [[35, 35], 'The middle is 7*a* + 5*a*.'],
+              ],
+              hint: '7*a* + 5*a*, and 5 × 7.',
+              ok: '5 + 7 = 12 and 5 × 7 = 35.',
+            },
+            {
+              q: 'Expand and simplify (*z* − 9)(*z* + 2).',
+              options: [
+                '*z*^{2} + 7*z* − 18',
+                '*z*^{2} − 7*z* − 18',
+                '*z*^{2} − 11*z* − 18',
+                '*z*^{2} − 7*z* + 18',
+              ],
+              a: 1,
+              why: [
+                '−9*z* + 2*z* is negative.',
+                '',
+                '−9 + 2 = −7.',
+                'Negative × positive is negative.',
+              ],
+              hint: '2*z* − 9*z*, and −9 × 2.',
+              ok: '−9 + 2 = −7 and −9 × 2 = −18.',
+            },
+            {
+              q: 'Expand and simplify (*p* − 4)(*p* − 10).',
+              options: [
+                '*p*^{2} − 14*p* − 40',
+                '*p*^{2} − 6*p* + 40',
+                '*p*^{2} + 14*p* + 40',
+                '*p*^{2} − 14*p* + 40',
+              ],
+              a: 3,
+              why: [
+                'Negative × negative is positive.',
+                '−4 − 10 = −14.',
+                'Both middle terms are negative.',
+                '',
+              ],
+              hint: '−4*p* − 10*p*, and (−4) × (−10).',
+              ok: 'Middle negative, last term positive.',
+            },
+            {
+              q: 'Expand and simplify (*x* + 8)(*x* − 3). Write what stands in front of *x* and the number alone.',
+              parts: ['In front of *x*: ', 5, '\nNumber alone: ', -24],
+              neg: true,
+              why: [
+                [[-5, -24], '8 − 3 is positive.'],
+                [[5, 24], '8 × (−3) is negative.'],
+                [[11, -24], 'It is 8*x* − 3*x*.'],
+                [[-24, 5], 'It is the other way round.'],
+              ],
+              hint: '8*x* − 3*x*, and 8 × (−3).',
+              ok: '*x*^{2} + 5*x* − 24.',
+            },
+            {
+              q: 'Expand and simplify (*n* + 10)^{2}.',
+              parts: ['*n*^{2} + ', 20, '*n* + ', 100],
+              why: [
+                [[10, 100], 'The middle comes two times: 10*n* + 10*n*.'],
+                [[100, 20], 'It is the other way round.'],
+                [[20, 20], '10 × 10 = 100.'],
+                [[0, 100], 'There is a middle: (*n* + 10)(*n* + 10).'],
+              ],
+              hint: '(*n* + 10)(*n* + 10).',
+              ok: '2 × 10 and 10^{2}.',
+            },
+            {
+              q: 'Expand and simplify (*k* − 12)(*k* + 12).',
+              options: ['*k*^{2} − 144', '*k*^{2} + 144', '*k*^{2} − 24*k* − 144', '*k*^{2} − 24'],
+              a: 0,
+              why: ['', '−12 × 12 is negative.', '12*k* − 12*k* = 0.', '12 × 12 = 144.'],
+              hint: 'What do the two middle terms make?',
+              ok: 'The difference of two squares: *k*^{2} − 12^{2}.',
+            },
+            {
+              q: 'A student writes (*x* + 6)(*x* − 9) = *x*^{2} − 9*x* + 6*x* − 54 = *x*^{2} + 3*x* − 54. What is wrong?',
+              options: [
+                '−9*x* + 6*x* is −3*x*',
+                '6 × (−9) is 54',
+                '*x* × *x* is 2*x*',
+                'Nothing is wrong',
+              ],
+              a: 0,
+              why: [
+                '',
+                '6 × (−9) is −54. That is right in the work.',
+                '*x* × *x* is *x*^{2}. That is right in the work.',
+                'Check the middle: 6 − 9.',
+              ],
+              hint: '−9 + 6 = ?',
+              ok: 'The answer is *x*^{2} − 3*x* − 54.',
+            },
+            {
+              q: 'Which one makes *x*^{2} − 2*x* − 35?',
+              cols: 2,
+              options: [
+                '(*x* + 7)(*x* − 5)',
+                '(*x* − 7)(*x* + 5)',
+                '(*x* − 7)(*x* − 5)',
+                '(*x* + 7)(*x* + 5)',
+              ],
+              a: 1,
+              why: ['7 − 5 = +2.', '', '(−7) × (−5) is +35.', '7 × 5 is +35.'],
+              hint: 'The numbers add to −2 and multiply to −35.',
+              ok: '−7 + 5 = −2 and −7 × 5 = −35.',
+            },
+            {
+              q: 'Expand and simplify (3*x* + 2)(*x* + 5).',
+              parts: [3, '*x*^{2} + ', 17, '*x* + ', 10],
+              why: [
+                [[3, 7, 10], '3*x* × 5 = 15*x*.'],
+                [[4, 17, 10], '3*x* × *x* = 3*x*^{2}.'],
+                [[3, 17, 7], '2 × 5 = 10.'],
+              ],
+              hint: '15*x* + 2*x* in the middle.',
+              ok: '15 + 2 = 17.',
+            },
+            {
+              q: 'Find *a*: (*x* + *a*)^{2} = *x*^{2} + 18*x* + 81.',
+              parts: ['*a* = ', 9],
+              why: [
+                [[18], 'The middle is two times *a*.'],
+                [[81], '81 is *a*^{2}.'],
+                [[36], 'Half of 18.'],
+              ],
+              hint: '2*a* = 18, and *a*^{2} = 81.',
+              ok: '2 × 9 = 18 and 9^{2} = 81.',
+            },
+            {
+              q: 'Expand and simplify (*x* + 6)(*x* − 2) + *x*(3 − *x*).',
+              parts: [7, '*x* − ', 12],
+              why: [
+                [[4, 12], 'Add 3*x* from the last bracket too.'],
+                [[1, 12], '4*x* + 3*x*, not 4*x* − 3*x*.'],
+                [[7, 4], '6 × (−2) = −12.'],
+              ],
+              hint: '*x*^{2} + 4*x* − 12 + 3*x* − *x*^{2}.',
+              ok: '*x*^{2} and −*x*^{2} make 0.',
+            },
+            {
+              q: 'Work out 31 × 29 with (30 + 1)(30 − 1).',
+              parts: ['30^{2} − 1^{2} = ', 900, ' − ', 1, '\n= ', 899],
+              why: [
+                [[900, 1, 901], 'It is a minus.'],
+                [[900, 30, 870], 'The middle terms make 0.'],
+                [[60, 1, 59], '30^{2} is 30 × 30.'],
+              ],
+              hint: '30 × 30, then − 1 × 1.',
+              ok: 'So you can do it without a calculator.',
+            },
+          ],
+          end: 'You can expand two brackets.',
+          how: [
+            'For every question',
+            'Four products. Take each sign with its number.',
+            'Then add the like terms.',
+            'A square has two brackets.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Products.pictures,
+            steps: [
+              Products.gridStep(
+                {
+                  id: 'grid',
+                  tab: 'Grid',
+                  how: [
+                    'What to look for',
+                    'Each cell: top × side.',
+                    'Take the sign with you.',
+                    'Then add the two middle terms.',
+                  ],
+                },
+                DATA.grid,
+              ),
+              Products.gridStep(
+                {
+                  id: 'special',
+                  tab: 'Special',
+                  how: [
+                    'What to look for',
+                    'A square: the middle comes two times.',
+                    '+ and − of the same number: no middle.',
+                    'Fill all four cells first.',
+                  ],
+                },
+                DATA.special,
+              ),
+              {
+                id: 'work',
+                tab: 'Expand',
+                how: [
+                  'Three steps',
+                  'Write the four products.',
+                  'Add the like terms.',
+                  'Check with *x* = 1.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

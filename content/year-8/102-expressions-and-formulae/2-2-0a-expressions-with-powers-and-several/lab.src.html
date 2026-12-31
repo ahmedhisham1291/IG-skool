@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Expressions with powers and several letters lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          Expressions with powers and several letters<small>Learner 9, Chapter 2</small>
+        </div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Say it with letters',
+          intro:
+            'A sentence becomes an expression, one step after the other. The same letter squared and not squared stay apart.',
+          words: [
+            ['Linear', 'letters without powers, not multiplied'],
+            ['Perimeter', 'all the way round'],
+            ['*n*^{2}', '*n* times itself'],
+            ['√*n*, ∛*n*', 'square root, cube root'],
+          ],
+          chain: [
+            {
+              q: 'Multiply the number *n* by itself, then halve the result.',
+              letter: 'n',
+              ops: ['square', '÷ 2', '× 2'],
+              way: [0, 1],
+              see: ['*n*^{2}', '[[*n*^{2}/2]]'],
+              no: { '× 2': 'To halve means ÷ 2.' },
+              ok: '*n* × *n* is *n*^{2}, not 2*n*.',
+            },
+            {
+              q: 'Multiply the number *n* by 4, then square the result.',
+              letter: 'n',
+              ops: ['square', '× 4', '+ 4'],
+              way: [1, 0],
+              see: ['4*n*', '(4*n*)^{2}'],
+              no: { '+ 4': 'Multiply, do not add.' },
+              ok: 'The brackets show that all of 4*n* is squared.',
+            },
+            {
+              q: 'Take the square root of *n*, then add 5.',
+              letter: 'n',
+              ops: ['+ 5', 'root', 'square'],
+              way: [1, 0],
+              see: ['√*n*', '√*n* + 5'],
+              no: { square: 'The square root goes the other way.' },
+              ok: 'Only the *n* stands under the root.',
+            },
+            {
+              q: 'Add 2 to the number *n*, then cube the result.',
+              letter: 'n',
+              ops: ['× 3', '+ 2', 'cube'],
+              way: [1, 2],
+              see: ['*n* + 2', '(*n* + 2)^{3}'],
+              no: { '× 3': 'To cube is not × 3.' },
+              ok: 'Without brackets only the 2 would be cubed.',
+            },
+          ],
+          like: [
+            {
+              q: 'A rectangle has the sides *x*^{2} and 3*x* + 4. This is its perimeter. Put like terms together.',
+              terms: [
+                ['*x*^{2}', 1],
+                ['*x*', 3],
+                ['', 4],
+                ['*x*^{2}', 1],
+                ['*x*', 3],
+                ['', 4],
+              ],
+              ok: '*x*^{2} and *x* are not alike: three terms stay.',
+            },
+            {
+              q: 'A triangle has the sides 2*a*^{2} − 3*b*, 5*b* and *a*^{2} + *a*. Put like terms together.',
+              terms: [
+                ['*a*^{2}', 2],
+                ['*b*', -3],
+                ['*b*', 5],
+                ['*a*^{2}', 1],
+                ['*a*', 1],
+              ],
+              ok: '−3*b* + 5*b* = 2*b*.',
+            },
+            {
+              q: 'Now with *ab*. It is a kind of its own.',
+              terms: [
+                ['*ab*', 4],
+                ['*a*', 2],
+                ['*ab*', -1],
+                ['*b*', 3],
+                ['*a*', -5],
+              ],
+              ok: '*ab* is *a* × *b*. It is not like *a* and not like *b*.',
+            },
+          ],
+          work: [
+            {
+              q: 'Write the perimeter and the area of this rectangle.',
+              pic: [
+                'figure',
+                {
+                  pts: [
+                    [0, 0],
+                    [5, 0],
+                    [5, 2.6],
+                    [0, 2.6],
+                  ],
+                  text: [
+                    [0, '5x'],
+                    [1, 'x + 3'],
+                  ],
+                },
+              ],
+              parts: ['Perimeter: ', 12, '*x* + ', 6, '\nArea: ', 5, '*x*^{2} + ', 15, '*x*'],
+              why: [
+                [[6, 3, 5, 15], 'Count all four sides.'],
+                [[12, 6, 5, 3], '5*x* times both terms: 5*x* × 3 = 15*x*.'],
+                [[10, 6, 5, 15], 'Two sides have an *x* more: 5*x* + 5*x* + *x* + *x*.'],
+              ],
+              hint: '2(5*x*) + 2(*x* + 3), and 5*x*(*x* + 3).',
+              ok: 'The area has an *x*^{2}, so it is not linear.',
+            },
+            {
+              q: 'A square has the area 36 cm^{2}. Then do the same with the area *x* cm^{2}.',
+              parts: ['Area 36: perimeter ', 24, ' cm\nArea *x*: perimeter ', 4, '√*x* cm'],
+              why: [
+                [[36, 4], '36 is the area. One side is √36.'],
+                [[9, 4], 'The side is not 36 ÷ 4. It is √36.'],
+                [[24, 6], 'A square has 4 sides, and each is √*x*.'],
+                [[6, 1], 'That is one side. Take all 4.'],
+              ],
+              hint: 'The side is the root of the area.',
+              ok: '4 × √36 = 24. In the same way 4√*x*.',
+            },
+            {
+              q: 'A blue rod is *x* + 2 long, a red rod 3*x*. How long are 2 blue and 4 red rods?',
+              parts: ['2 blue: ', 2, '*x* + ', 4, '\n4 red: ', 12, '*x*\nAll: ', 14, '*x* + ', 4],
+              why: [
+                [[2, 2, 12, 14, 2], 'Both terms × 2.'],
+                [[2, 4, 7, 9, 4], '4 × 3*x* = 12*x*.'],
+                [[2, 4, 12, 18, 0], '4 has no *x*. It stays apart.'],
+              ],
+              hint: '2(*x* + 2) + 4 × 3*x*.',
+              ok: '14*x* + 4 = 2(7*x* + 2).',
+            },
+          ],
+          practice: [
+            {
+              q: 'Divide 60 by the number *n*, then subtract 1.',
+              cols: 2,
+              options: ['[[60/*n*]] − 1', '[[*n*/60]] − 1', '[[60/*n* − 1]]'],
+              a: 0,
+              why: [
+                '',
+                '60 is divided, so it stands on top.',
+                'First divide, then subtract 1 from all of it.',
+              ],
+              hint: '60 ÷ *n*.',
+              ok: 'For *n* = 10 it is 5.',
+            },
+            {
+              q: 'Add 3 to the number *n*, then multiply the result by 5.',
+              cols: 2,
+              options: ['5*n* + 3', '5(*n* + 3)', '*n* + 15'],
+              a: 1,
+              why: ['The 3 is multiplied by 5 too.', '', 'The *n* is multiplied by 5 too.'],
+              hint: 'All of *n* + 3 is multiplied.',
+              ok: '5(*n* + 3) = 5*n* + 15.',
+            },
+            {
+              q: 'Multiply the number *n* by 2, cube the result, then subtract 9.',
+              cols: 2,
+              options: ['2*n*^{3} − 9', '(2*n* − 9)^{3}', '(2*n*)^{3} − 9'],
+              a: 2,
+              why: ['The 2 is cubed too: it needs brackets.', 'First the cube, then − 9.', ''],
+              hint: 'All of 2*n* is cubed.',
+              ok: '(2*n*)^{3} is 8*n*^{3}.',
+            },
+            {
+              q: 'In a linear expression no letter has a power, and no letters are multiplied. Tap all that are linear.',
+              cols: 2,
+              options: [
+                '5*x* − 2',
+                '*x*^{2} + 1',
+                '3*a* + 4*b*',
+                '*xy*',
+                '[[*x*/4]] + 7',
+                '[[6/*x*]]',
+              ],
+              a: ['5*x* − 2', '3*a* + 4*b*', '[[*x*/4]] + 7'],
+              why: {
+                '*x*^{2} + 1': 'There is a power.',
+                '*xy*': 'Two letters are multiplied.',
+                '[[6/*x*]]': 'Dividing by *x* is not linear.',
+              },
+              hint: 'Several letters are fine when they are only added.',
+              ok: '[[*x*/4]] is a quarter of *x*: linear.',
+            },
+            {
+              q: 'Simplify 4*x*^{2} + 3*x* − *x*^{2} + 2*x*.',
+              parts: [3, '*x*^{2} + ', 5, '*x*'],
+              why: [
+                [[4, 5], '*x*^{2} is 1*x*^{2}: 4 − 1.'],
+                [[5, 5], 'Take *x*^{2} away.'],
+                [[8, 0], '*x*^{2} and *x* stay apart.'],
+              ],
+              hint: '4*x*^{2} − *x*^{2}, and 3*x* + 2*x*.',
+              ok: '3*x*^{2} + 5*x* is not linear.',
+            },
+            {
+              q: 'A rectangle has the sides 3*y* and 4*y*. Write its perimeter and its area.',
+              parts: ['Perimeter: ', 14, '*y*\nArea: ', 12, '*y*^{2}'],
+              why: [
+                [[7, 12], 'Count all four sides.'],
+                [[14, 7], '3 × 4 for the area.'],
+                [[12, 14], 'It is the other way round.'],
+              ],
+              hint: 'Add for the perimeter, multiply for the area.',
+              ok: '*y* × *y* = *y*^{2}.',
+            },
+            {
+              q: 'A triangle has the base 2*b* and the height *b* + 6. Which is its area?',
+              cols: 2,
+              options: ['2*b*^{2} + 12*b*', '*b*^{2} + 6*b*', '3*b* + 6', '*b*^{2} + 6'],
+              a: 1,
+              why: [
+                'That is the rectangle. Take half.',
+                '',
+                'Multiply, do not add.',
+                '*b* times both terms.',
+              ],
+              hint: 'Half of 2*b* is *b*.',
+              ok: '*b*(*b* + 6) = *b*^{2} + 6*b*.',
+            },
+            {
+              q: 'A triangle has the sides *w*^{2}, 2*w* + *v* and 5*v*. Write its perimeter. Then find it for *w* = 4 and *v* = 3.',
+              parts: ['*w*^{2} + ', 2, '*w* + ', 6, '*v*\n= ', 42, ''],
+              why: [
+                [[2, 5, 39], '*v* is 1*v*: 5 + 1.'],
+                [[2, 6, 34], '4^{2} is 16, not 8.'],
+                [[2, 6, 26], 'Add 4^{2} too.'],
+              ],
+              hint: '16 + 8 + 18.',
+              ok: 'Check: 16 + 11 + 15 = 42.',
+            },
+            {
+              q: 'A rectangle has the sides 7 − *x*^{2} and 4*x*^{2} + 1. Write its perimeter. Then find it for *x* = 2 and *x* = −2.',
+              parts: ['= ', 6, '*x*^{2} + ', 16, '\n*x* = 2: ', 40, '\n*x* = −2: ', 40],
+              neg: true,
+              why: [
+                [[3, 8, 20, 20], 'That is two sides. Take all four.'],
+                [[10, 16, 56, 56], '−*x*^{2} + 4*x*^{2} = 3*x*^{2}, two times.'],
+                [[6, 16, 40, -8], '(−2)^{2} is 4, the same as 2^{2}.'],
+              ],
+              hint: '2(3*x*^{2} + 8).',
+              ok: '*x*^{2} is the same for 2 and −2.',
+            },
+            {
+              q: 'A cube has 12 edges. Find the length of all edges together.',
+              parts: ['Volume 125 cm^{3}: ', 60, ' cm\nVolume *v* cm^{3}: ', 12, '∛*v* cm'],
+              why: [
+                [[1500, 12], 'One edge is ∛125, not 125.'],
+                [[5, 1], 'That is one edge. There are 12.'],
+                [[30, 6], '6 is the number of faces.'],
+              ],
+              hint: '∛125 = 5.',
+              ok: '12 × 5 = 60. In the same way 12∛*v*.',
+            },
+            {
+              q: 'A boat costs 20 dollars, and 15 dollars more for each hour. What do *h* hours cost?',
+              cols: 2,
+              options: ['35*h*', '20*h* + 15', '20 + 15*h*', '15(*h* + 20)'],
+              a: 2,
+              why: [
+                'You pay the 20 only once.',
+                'The 15 is for each hour.',
+                '',
+                'The 20 is not multiplied.',
+              ],
+              hint: 'What is paid once?',
+              ok: 'It is linear: its graph is a straight line.',
+            },
+            {
+              q: 'A perimeter is *a*^{2} + 6*a*. For which *a* is that not possible?',
+              cols: 2,
+              options: ['*a* = 2', '*a* = −3', '*a* = −8'],
+              a: 1,
+              why: ['4 + 12 = 16. A length can be 16.', '', '64 − 48 = 16. A length can be 16.'],
+              hint: 'A length is more than 0.',
+              ok: '9 − 18 = −9, and no length is negative.',
+            },
+          ],
+          end: 'You can write expressions with powers and several letters.',
+          how: [
+            'For every question',
+            'Do the steps in the order of the sentence.',
+            'Brackets: all of it is meant.',
+            'Only like terms go together.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Algebra.pictures,
+            steps: [
+              Algebra.chainStep(
+                {
+                  id: 'chain',
+                  tab: 'Words',
+                  how: [
+                    'What to look for',
+                    'What happens first?',
+                    'Does the next step take all of it?',
+                    'Then it needs brackets.',
+                  ],
+                },
+                DATA.chain,
+              ),
+              Algebra.collectStep(
+                {
+                  id: 'like',
+                  tab: 'Like terms',
+                  how: [
+                    'What to look for',
+                    'Same letters with the same powers.',
+                    'Tap two like terms.',
+                    'The rest stays apart.',
+                  ],
+                },
+                DATA.like,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Perimeter: add all sides.',
+                  'Area: length × width.',
+                  'Go back with a root.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
