@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Speed-time graphs lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Speed-time graphs<small>Level 9, Chapter 10</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers graphs curves -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'How fast at every moment',
+          intro: 'The height of the graph is the speed. A flat part means: always the same speed.',
+          words: [
+            ['Line goes up', 'it gets faster'],
+            ['Flat line', 'constant speed, it still moves'],
+            ['Line goes down', 'it gets slower'],
+            ['On the bottom', 'speed 0: it stands still'],
+            ['Steep', 'the speed changes quickly'],
+          ],
+          phase: [
+            {
+              q: 'A bike. What happens in the red part?',
+              part: 0,
+              graph: {
+                x: [0, 50, 5, 2],
+                y: [0, 10, 1, 2],
+                xn: 'Seconds',
+                yn: 'Speed in m/s',
+                lines: [
+                  {
+                    pts: [
+                      [0, 0],
+                      [10, 8],
+                      [35, 8],
+                      [45, 0],
+                    ],
+                  },
+                ],
+              },
+              tiles: [
+                ['It rides up a hill', 'The graph shows the speed, not the height of a hill.'],
+                ['It gets faster', ''],
+                ['It rides at a constant speed', 'The speed goes from 0 to 8.'],
+              ],
+              ok: 'From 0 to 8 m/s in 10 seconds.',
+            },
+            {
+              q: 'The same bike. What happens now?',
+              part: 1,
+              graph: {
+                x: [0, 50, 5, 2],
+                y: [0, 10, 1, 2],
+                xn: 'Seconds',
+                yn: 'Speed in m/s',
+                lines: [
+                  {
+                    pts: [
+                      [0, 0],
+                      [10, 8],
+                      [35, 8],
+                      [45, 0],
+                    ],
+                  },
+                ],
+              },
+              tiles: [
+                ['It stands still', 'The speed is 8 m/s, not 0.'],
+                ['It gets faster', 'The line does not go up here.'],
+                ['It rides at a constant speed', ''],
+              ],
+              ok: 'Flat means: the same speed all the time. It still moves.',
+            },
+            {
+              q: 'And at the end?',
+              part: 2,
+              graph: {
+                x: [0, 50, 5, 2],
+                y: [0, 10, 1, 2],
+                xn: 'Seconds',
+                yn: 'Speed in m/s',
+                lines: [
+                  {
+                    pts: [
+                      [0, 0],
+                      [10, 8],
+                      [35, 8],
+                      [45, 0],
+                    ],
+                  },
+                ],
+              },
+              tiles: [
+                [
+                  'It rides back to the start',
+                  'The graph says nothing about the direction, only about the speed.',
+                ],
+                ['It gets slower and stops', ''],
+                ['It rides down a hill', 'The graph shows the speed, not a hill.'],
+              ],
+              ok: 'From 8 m/s to 0 in 10 seconds.',
+            },
+            {
+              q: 'A bus. What happens in the red part?',
+              part: 1,
+              graph: {
+                x: [0, 60, 5, 2],
+                y: [0, 16, 2, 2],
+                xn: 'Seconds',
+                yn: 'Speed in m/s',
+                lines: [
+                  {
+                    pts: [
+                      [0, 14],
+                      [10, 0],
+                      [35, 0],
+                      [55, 14],
+                    ],
+                  },
+                ],
+              },
+              tiles: [
+                ['It drives at a constant speed', 'It is constant, but which speed is it?'],
+                ['It stands still', ''],
+                ['It gets slower', 'The line does not go down here.'],
+              ],
+              ok: 'The line lies on the bottom: the speed is 0. Perhaps it is at a bus stop.',
+            },
+          ],
+          ride: [
+            {
+              q: 'A tram drives off. When does it reach 6 m/s for the first time?',
+              by: 2,
+              from: 0,
+              want: 6,
+              yu: 'm/s',
+              graph: {
+                x: [0, 40, 2, 2],
+                y: [0, 12, 1, 2],
+                xn: 'Seconds',
+                yn: 'Speed in m/s',
+                lines: [
+                  {
+                    pts: [
+                      [0, 0],
+                      [10, 10],
+                      [28, 10],
+                      [38, 0],
+                    ],
+                  },
+                ],
+              },
+              no: 'Look for the height 6 on the left side.',
+              ok: 'After 6 seconds. It is 6 m/s again when the tram slows down.',
+            },
+            {
+              q: 'The same tram. When does it begin to slow down?',
+              by: 2,
+              from: 10,
+              want: 28,
+              yu: 'm/s',
+              graph: {
+                x: [0, 40, 2, 2],
+                y: [0, 12, 1, 2],
+                xn: 'Seconds',
+                yn: 'Speed in m/s',
+                lines: [
+                  {
+                    pts: [
+                      [0, 0],
+                      [10, 10],
+                      [28, 10],
+                      [38, 0],
+                    ],
+                  },
+                ],
+              },
+              no: 'Look for the last place where the speed is 10 m/s.',
+              ok: 'At 28 seconds. The flat part takes 18 seconds.',
+            },
+          ],
+          work: [
+            {
+              q: 'Read the graph of a scooter.',
+              pic: [
+                'graph',
+                {
+                  x: [0, 20, 1, 2],
+                  y: [0, 14, 1, 2],
+                  xn: 'Seconds',
+                  yn: 'Speed in m/s',
+                  lines: [
+                    {
+                      pts: [
+                        [0, 0],
+                        [4, 12],
+                        [14, 12],
+                        [18, 0],
+                      ],
+                    },
+                  ],
+                },
+              ],
+              parts: ['Greatest speed: ', 12, ' m/s\nConstant for ', 10, ' s'],
+              why: [
+                [[12, 14], '14 is the end of the flat part. It begins at 4.'],
+                [[14, 10], 'Read the height of the flat part.'],
+                [[12, 18], '18 s is the whole ride.'],
+              ],
+              hint: 'The flat part goes from 4 s to 14 s.',
+              ok: '14 − 4 = 10.',
+            },
+            {
+              q: 'The same scooter: from 0 to 12 m/s in 4 seconds. Then 12 m/s for 10 seconds.',
+              parts: ['Faster by ', 3, ' m/s each second\nDistance on the flat part: ', 120, ' m'],
+              why: [
+                [[12, 120], 'That is after 4 seconds. Divide by 4.'],
+                [[3, 22], 'Distance = speed × time.'],
+                [[48, 120], 'Divide 12 by 4, do not multiply.'],
+              ],
+              hint: '12 ÷ 4, and 12 × 10.',
+              ok: 'With a constant speed: distance = speed × time.',
+            },
+          ],
+          practice: [
+            {
+              q: 'How fast is the train after 10 seconds?',
+              pic: [
+                'graph',
+                {
+                  x: [0, 100, 10, 2],
+                  y: [0, 28, 2, 2],
+                  xn: 'Seconds',
+                  yn: 'Speed in m/s',
+                  lines: [
+                    {
+                      pts: [
+                        [0, 0],
+                        [30, 24],
+                        [70, 24],
+                        [90, 0],
+                      ],
+                    },
+                  ],
+                },
+              ],
+              parts: [8, ' m/s'],
+              why: [
+                [[24], 'That is the speed after 30 seconds.'],
+                [[10], '10 is the time. Go up to the line, then to the left.'],
+                [[16], 'That is the speed after 20 seconds.'],
+              ],
+              hint: 'Go up from 10, then to the left.',
+              ok: 'A third of the time to 24 m/s: a third of the speed.',
+            },
+            {
+              q: 'For how many seconds does the train go at a constant speed?',
+              pic: [
+                'graph',
+                {
+                  x: [0, 100, 10, 2],
+                  y: [0, 28, 2, 2],
+                  xn: 'Seconds',
+                  yn: 'Speed in m/s',
+                  lines: [
+                    {
+                      pts: [
+                        [0, 0],
+                        [30, 24],
+                        [70, 24],
+                        [90, 0],
+                      ],
+                    },
+                  ],
+                },
+              ],
+              parts: [40, ' s'],
+              why: [
+                [[70], '70 is the end of the flat part. It begins at 30.'],
+                [[24], '24 is the speed.'],
+                [[90], 'That is the whole ride.'],
+              ],
+              hint: 'Where does the flat part begin and end?',
+              ok: '70 − 30 = 40.',
+            },
+            {
+              q: 'What does a flat part at 5 m/s mean?',
+              options: [
+                'It moves at 5 m/s all the time',
+                'It stands still',
+                'It has gone 5 m',
+                'It gets 5 m/s faster',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Then the line lies at 0.',
+                'The height is a speed, not a distance.',
+                'Then the line goes up.',
+              ],
+              hint: 'What is the height of the graph?',
+              ok: 'Flat: the speed does not change.',
+            },
+            {
+              q: 'Flat lines above 0 mean different things. Which sentence is true?',
+              options: [
+                'Both graphs: it stands still.',
+                'Both graphs: constant speed.',
+                'Distance-time graph: it stands still. Speed-time graph: constant speed.',
+              ],
+              a: 2,
+              why: [
+                'In a speed-time graph the height is the speed. It is not 0.',
+                'In a distance-time graph the distance does not change.',
+                '',
+              ],
+              hint: 'What is on the *y*-axis?',
+              ok: 'Always read the name of the *y*-axis first.',
+            },
+            {
+              q: 'The car starts, drives at 20 m/s and stops. How much longer does stopping take than starting?',
+              pic: [
+                'graph',
+                {
+                  x: [0, 18, 1, 2],
+                  y: [0, 25, 5, 1],
+                  xn: 'Seconds',
+                  yn: 'Speed in m/s',
+                  lines: [
+                    {
+                      pts: [
+                        [0, 0],
+                        [4, 20],
+                        [10, 20],
+                        [16, 0],
+                      ],
+                    },
+                  ],
+                },
+              ],
+              parts: [2, ' s'],
+              why: [
+                [[6], 'That is the time for stopping. Compare it with the 4 s for starting.'],
+                [[12], 'Stopping begins at 10 s, not at 0 s.'],
+                [[10], 'Subtract: 6 − 4.'],
+              ],
+              hint: 'Starting: from 0 s to 4 s. Stopping: from 10 s to 16 s.',
+              ok: '6 − 4 = 2. The line for stopping is less steep.',
+            },
+            {
+              q: 'A car drives at 20 m/s for 6 seconds. How far does it go in this time?',
+              pic: [
+                'graph',
+                {
+                  x: [0, 16, 1, 2],
+                  y: [0, 25, 5, 1],
+                  xn: 'Seconds',
+                  yn: 'Speed in m/s',
+                  lines: [
+                    {
+                      pts: [
+                        [0, 0],
+                        [4, 20],
+                        [10, 20],
+                        [16, 0],
+                      ],
+                    },
+                  ],
+                },
+              ],
+              parts: [120, ' m'],
+              why: [
+                [[26], 'Multiply, do not add.'],
+                [[200], 'The flat part takes 6 seconds, not 10.'],
+                [[20], 'That is one second.'],
+              ],
+              hint: 'Distance = speed × time.',
+              ok: '20 × 6 = 120.',
+            },
+            {
+              q: 'In which part does the speed change most quickly?',
+              pic: [
+                'graph',
+                {
+                  x: [0, 20, 1, 2],
+                  y: [0, 20, 2, 2],
+                  xn: 'Seconds',
+                  yn: 'Speed in m/s',
+                  lines: [
+                    {
+                      pts: [
+                        [0, 0],
+                        [2, 10],
+                        [8, 16],
+                        [10, 16],
+                        [18, 0],
+                      ],
+                    },
+                  ],
+                },
+              ],
+              options: ['0 s to 2 s', '2 s to 8 s', '8 s to 10 s', '10 s to 18 s'],
+              a: 0,
+              why: [
+                '',
+                '6 m/s in 6 seconds is only 1 m/s each second.',
+                'The speed does not change there.',
+                '16 m/s in 8 seconds is 2 m/s each second.',
+              ],
+              hint: 'Look for the steepest line.',
+              ok: '10 m/s in 2 seconds is 5 m/s each second.',
+            },
+            {
+              q: 'A car waits at a red light. Then it drives off and gets faster. Which graph fits?',
+              pic: [
+                'minis',
+                {
+                  x: 'time',
+                  y: 'speed',
+                  list: [
+                    [
+                      [0, 0],
+                      [0.4, 0],
+                      [1, 0.9],
+                    ],
+                    [
+                      [0, 0.8],
+                      [0.4, 0.8],
+                      [1, 0],
+                    ],
+                    [
+                      [0, 0],
+                      [0.5, 0.8],
+                      [1, 0.8],
+                    ],
+                  ],
+                },
+              ],
+              options: ['A', 'B', 'C'],
+              a: 0,
+              why: [
+                '',
+                'There the car drives first and then stops.',
+                'There the car does not wait.',
+              ],
+              hint: 'While it waits, the speed is 0.',
+              ok: 'First flat on the bottom, then up.',
+            },
+            {
+              q: 'Two runners. What is true where the lines cross?',
+              pic: [
+                'graph',
+                {
+                  x: [0, 12, 1, 2],
+                  y: [0, 10, 1, 2],
+                  xn: 'Seconds',
+                  yn: 'Speed in m/s',
+                  lines: [
+                    {
+                      pts: [
+                        [0, 8],
+                        [12, 2],
+                      ],
+                      name: 'A',
+                      tag: [1, 8.4],
+                    },
+                    {
+                      pts: [
+                        [0, 2],
+                        [12, 8],
+                      ],
+                      name: 'B',
+                      tag: [1, 3.6],
+                    },
+                  ],
+                },
+              ],
+              options: [
+                'They are at the same place',
+                'A stops there',
+                'They are equally fast',
+                'They have run equally far',
+              ],
+              a: 2,
+              why: [
+                'The graph shows the speed, not the place.',
+                'A still runs at 5 m/s there.',
+                '',
+                'A was faster until then, so A has run further.',
+              ],
+              hint: 'What is the height of the graph?',
+              ok: 'Both run at 5 m/s after 6 seconds.',
+            },
+            {
+              q: 'A van slows down from 18 m/s to 6 m/s in 4 seconds. How much slower does it get each second?',
+              parts: [3, ' m/s'],
+              why: [
+                [[12], 'That is after all 4 seconds.'],
+                [[4.5], '18 ÷ 4 is only right when it stops.'],
+                [[6], 'Subtract: 18 − 6 = 12. Then divide by 4.'],
+              ],
+              hint: 'The change is 12 m/s in 4 seconds.',
+              ok: '12 ÷ 4 = 3.',
+            },
+          ],
+          end: 'You can read a speed-time graph.',
+          how: [
+            'For every question',
+            'Read the name of the *y*-axis.',
+            'Up: faster. Flat: constant. Down: slower.',
+            'On the bottom: it stands still.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Curves.pictures,
+            steps: [
+              Curves.phaseStep(
+                {
+                  id: 'phase',
+                  tab: 'Tell',
+                  how: [
+                    'What to look for',
+                    'The height is the speed.',
+                    'Does it go up, down or stay flat?',
+                    'Is it at 0?',
+                  ],
+                },
+                DATA.phase,
+              ),
+              Graphs.rideStep(
+                {
+                  id: 'ride',
+                  tab: 'Ride',
+                  how: [
+                    'What to look for',
+                    'Move along the graph.',
+                    'Read the speed under it.',
+                    'Stop at the right moment.',
+                  ],
+                },
+                DATA.ride,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'End − begin is the time of a part.',
+                  'Change of speed ÷ time: how much each second.',
+                  'Constant speed × time is the distance.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

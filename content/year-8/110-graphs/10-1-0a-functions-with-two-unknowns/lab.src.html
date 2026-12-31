@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Functions with two unknowns lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Functions with two unknowns<small>Level 9, Chapter 10</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers graphs curves -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Two letters, more than one answer',
+          intro:
+            'One equation with two letters can have several pairs that fit. Put both numbers in and check.',
+          words: [
+            ['Unknown', 'a number we write as a letter'],
+            ['Function', 'a rule that joins the letters'],
+            ['A pair', 'one value for each letter'],
+            ['Substitute', 'put a number in place of a letter'],
+          ],
+          pairs: [
+            {
+              q: 'A pen costs 3 dollars and a book 5 dollars. You spend exactly 39 dollars. Find all three ways.',
+              letters: ['p', 'b'],
+              names: ['Pens', 'Books'],
+              by: [3, 5],
+              total: 39,
+              need: 3,
+              ok: 'When you buy 3 books more, you buy 5 pens fewer. The price is the same.',
+            },
+            {
+              q: 'A small tray holds 5 plants, a large one 8. You need places for exactly 58 plants. Find both ways.',
+              letters: ['s', 'l'],
+              names: ['Small trays', 'Large trays'],
+              by: [5, 8],
+              total: 58,
+              need: 2,
+              ok: '8 small trays hold as many plants as 5 large ones.',
+            },
+            {
+              q: 'Only whole numbers count here. Find both pairs.',
+              letters: ['x', 'y'],
+              names: ['x', 'y'],
+              by: [3, 7],
+              total: 41,
+              need: 2,
+              ok: '*x* goes down by 7 when *y* goes up by 3.',
+            },
+          ],
+          work: [
+            {
+              q: 'A taxi costs 2 dollars for each km (*k*) and 0.5 dollars for each minute (*m*).',
+              eq: '*C* = 2*k* + 0.5*m*',
+              parts: ['*k* = 9 and *m* = 14: *C* = ', 25, '\n*C* = 40 and *k* = 15: *m* = ', 20],
+              why: [
+                [[32.5, 20], '2 belongs to the km, 0.5 to the minutes.'],
+                [[25, 10], '10 dollars are left for the minutes, at 0.5 each.'],
+                [[25.5, 20], '14 × 0.5 = 7, and 2 × 9 = 18.'],
+              ],
+              hint: '2 × 9 + 0.5 × 14. Then 40 = 30 + 0.5*m*.',
+              ok: 'Put in what you know, then solve for the other letter.',
+            },
+            {
+              q: 'In a quiz a right answer gives 4 points, and a wrong one takes 1 point away.',
+              eq: '*S* = 4*r* − *w*',
+              parts: ['12 right, 5 wrong: *S* = ', 43, '\n*S* = 30 with 9 right: *w* = ', 6],
+              why: [
+                [[53, 6], 'The wrong answers take points away.'],
+                [[43, 66], '36 − *w* = 30.'],
+                [[8, 6], '5 is the number of wrong answers. *r* is 12.'],
+              ],
+              hint: '4 × 12 − 5. Then 30 = 36 − *w*.',
+              ok: 'A minus in the function: the more wrong answers, the fewer points.',
+            },
+          ],
+          practice: [
+            {
+              q: 'An adult pays 9 dollars and a child 4 dollars. *x* adults and *y* children pay *T* dollars. Which function fits?',
+              options: [
+                '*T* = 4*x* + 9*y*',
+                '*T* = 13*xy*',
+                '*T* = 9*x* + 4*y*',
+                '*T* = *x* + *y* + 13',
+              ],
+              a: 2,
+              why: [
+                '*x* is the number of adults, and an adult pays 9.',
+                'Work out each group, then add.',
+                '',
+                'Multiply the price by the number of people.',
+              ],
+              hint: 'What do *x* adults pay?',
+              ok: 'Price × number for each group, then add.',
+            },
+            {
+              q: 'Find *T* for *x* = 2 and *y* = 5.',
+              eq: '*T* = 9*x* + 4*y*',
+              parts: ['*T* = ', 38],
+              why: [
+                [[53], 'You mixed up *x* and *y*.'],
+                [[91], 'Multiply before you add: 18 + 20.'],
+                [[20], 'Multiply by 9 and by 4 first.'],
+              ],
+              hint: '9 × 2 + 4 × 5.',
+              ok: '18 + 20 = 38.',
+            },
+            {
+              q: 'You know that *a* = 2. Find *b*.',
+              eq: '6*a* + 5*b* = 47',
+              parts: ['*b* = ', 7],
+              why: [
+                [[35], '35 is 5*b*. Divide by 5.'],
+                [[9.4], 'Take 6*a* away first.'],
+                [[11.8], 'Subtract 12, do not add it.'],
+              ],
+              hint: '12 + 5*b* = 47.',
+              ok: '5*b* = 35, so *b* = 7.',
+            },
+            {
+              q: 'Which pair fits?',
+              eq: '5*x* + 2*y* = 24',
+              options: [
+                '*x* = 2, *y* = 4',
+                '*x* = 4, *y* = 2',
+                '*x* = 3, *y* = 5',
+                '*x* = 2, *y* = 6',
+              ],
+              a: 1,
+              why: [
+                'That makes 10 + 8 = 18.',
+                '',
+                'That makes 15 + 10 = 25.',
+                'That makes 10 + 12 = 22.',
+              ],
+              hint: 'Put both numbers in.',
+              ok: '20 + 4 = 24. The order matters: 2 and 4 does not fit.',
+            },
+            {
+              q: 'The perimeter of a rectangle is *P* = 2*l* + 2*w*. It is 30 cm, and *w* = 4 cm. Find *l*.',
+              parts: ['*l* = ', 11, ' cm'],
+              why: [
+                [[22], '22 is 2*l*. Divide by 2.'],
+                [[26], 'There are two widths, and two lengths.'],
+                [[7.5], 'That is a square with this perimeter.'],
+              ],
+              hint: '30 = 2*l* + 8.',
+              ok: 'Check: 11 + 4 + 11 + 4 = 30.',
+            },
+            {
+              q: 'You have many bricks: some are 4 cm long, some 8 cm. In how many ways can you make a row of exactly 32 cm? You can also use only one kind.',
+              parts: [5, ' ways'],
+              why: [
+                [[4], 'Do not forget 0 bricks of 8 cm.'],
+                [[3], 'There are more. Go through 0, 1, 2, 3 and 4 bricks of 8 cm.'],
+                [[8], 'That is the number of short bricks if you use only these.'],
+              ],
+              hint: 'Begin with no 8 cm brick, then one, two …',
+              ok: '0, 1, 2, 3 or 4 bricks of 8 cm: the rest are bricks of 4 cm. The order in the row does not count here.',
+            },
+            {
+              q: 'A car goes *a* hours at 60 km/h and *b* hours at 80 km/h. It goes 340 km, and *a* = 3. Find *b*.',
+              eq: '60*a* + 80*b* = 340',
+              parts: ['*b* = ', 2, ' hours'],
+              why: [
+                [[160], '160 is 80*b*. Divide by 80.'],
+                [[4.25], 'Take the 180 km away first.'],
+                [[2.5], '340 − 180 = 160, and 160 ÷ 80.'],
+              ],
+              hint: '180 + 80*b* = 340.',
+              ok: '3 hours and 2 hours: 180 + 160 = 340.',
+            },
+            {
+              q: '*x* boxes hold 4 cakes each, *y* boxes hold 7 each. Together there are 40 cakes. A student finds *x* = 6.5 and *y* = 2. What is wrong?',
+              eq: '4*x* + 7*y* = 40',
+              options: [
+                'There is no half box',
+                'The numbers do not make 40',
+                '*x* must be less than 6',
+                'Nothing is wrong',
+              ],
+              a: 0,
+              why: [
+                '',
+                '26 + 14 = 40. They do.',
+                '*x* can be any whole number that fits.',
+                'Can you have 6.5 boxes?',
+              ],
+              hint: 'What does *x* count?',
+              ok: 'The equation is true, but the answer must make sense too.',
+            },
+            {
+              q: 'Find *k* for *s* = 8 and *m* = 12.',
+              eq: '*k* = 5*s* − 2*m*',
+              parts: ['*k* = ', 16],
+              why: [
+                [[64], 'It is a minus: 40 − 24.'],
+                [[44], 'You mixed up *s* and *m*.'],
+                [[456], 'Multiply first: 5 × 8 and 2 × 12.'],
+              ],
+              hint: '40 − 24.',
+              ok: '5 × 8 − 2 × 12 = 16.',
+            },
+            {
+              q: 'What happens to *y* when *x* goes up by 3?',
+              eq: '*x* + *y* = 20',
+              options: [
+                'It goes up by 3',
+                'It goes down by 3',
+                'It stays the same',
+                'It is divided by 3',
+              ],
+              a: 1,
+              why: [
+                'Then the total would be 26.',
+                '',
+                'Then the total would be 23.',
+                'Try *x* = 5, then *x* = 8.',
+              ],
+              hint: 'The total stays 20. Try two values.',
+              ok: 'What one letter gets, the other one loses.',
+            },
+          ],
+          end: 'You can work with a function of two unknowns.',
+          how: [
+            'For every question',
+            'What does each letter stand for?',
+            'Put in what you know.',
+            'Solve, then check the pair.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Curves.pictures,
+            steps: [
+              Curves.pairStep(
+                {
+                  id: 'pairs',
+                  tab: 'Find',
+                  how: [
+                    'What to look for',
+                    'Change both numbers.',
+                    'Keep every pair that makes the total.',
+                    'Go through one letter: 0, 1, 2 …',
+                  ],
+                },
+                DATA.pairs,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  '2*k* means 2 × *k*.',
+                  'Know one letter? Put it in.',
+                  'Then solve for the other one.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

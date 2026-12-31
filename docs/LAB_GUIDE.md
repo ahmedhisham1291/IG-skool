@@ -2,7 +2,7 @@
 
 The whole method, so that any agent makes the same lab with the same quality. The owner approved this style on
 30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Level 8 chapters 1, 2, 3, 4, 11, 12, 13, 15 and 16 and of
-Level 9 chapters 1 to 9 and 12 to 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
+Level 9 chapters 1 to 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
 wins, and you correct this page in the same pull request.
 
 What the owner asked for, in short: like the recap labs, elegant and clear, no stories. Real questions on the lesson's
@@ -107,6 +107,8 @@ right: write `any: true`. When the order matters, say it on the screen: give eac
 `checkLab` fails on boxes without names that lack `any`. Boxes in a sequence that shows some of its terms (`'25, '`, box, `', '`, box) have their place already. The same holds for a list in a quiz: say the order in the question, or accept every
 order.
 
+**Place of the right option**: not always the first one, and not always the same one. Spread it over the places in a lab.
+
 With gaps, `why` is `[[[values], 'reason'], ...]` and `no` is what any other wrong answer gets. Also: `any: true` (any order),
 `also` (other right answers), `neg: true` (a minus key; that pad has no decimal point), `eq` (a sum shown big), `pic` (a picture:
 `['table', rows, title, cells to mark]`, or one of the kit part).
@@ -143,6 +145,8 @@ write a space: `24 000`.
 | `with angles`, `Angles` | drawings with real angles and lengths (`fig`); `chaseStep` (one angle after another, with its reason), `cutStep` and `turnStep` (interior and exterior angles of a polygon), `roundStep` (regular polygons round a point), `buildStep` (ruler and compasses, step by step), `squareStep` (the three squares of Pythagoras). Test the drawings with `tooling/labs/angle-check.mjs`: every number in a drawing must be its real size |
 | `with charts surveys` | `kit/surveys.js`: `Surveys` | measure more and more people (`gatherStep`), choose a sample from a crowd (`crowdStep`), share a sample between groups (`quotaStep`), find the words that push (`mendStep`), open a graph that shows only a part (`windowStep`), a picture that grows both ways (`iconStep`); pictures `run`, `icons` |
 | `with fractions`, `Fractions` | `primeStep` (does the decimal end? cancel, then the primes of the denominator), `divideStep` (a division digit by digit with its remainders), `blockStep` (a recurring decimal from a block you know), `orderStep` (what comes first in a calculation), `crossStep` (two fractions that cancel, also a division: `turn`), `partStep` (a decimal as a part of a bar), `wayStep` (one calculation in two ways); picture `bar`. The tests use `fraction-check.mjs`: exact fractions |
+| `with graphs curves`, `Curves` | `pairStep` (all pairs that fit an equation with two letters), `axesStep` (a line from where it crosses the axes), `curveStep` (a curve with a square, point by point), `turnStep` (an equation turned to *y* = line by line), `phaseStep` (what happens in the red part of a graph); picture `curve`. `Graphs.rideStep` with two lines finds a crossing |
+| `with proportions`, `Proportions` | `blockStep` (which parts of a ratio is the given amount? then one part), `sameStep` (two amounts, both × or ÷ by the same number), `areaStep` (two amounts whose product stays, as a rectangle) |
 
 The comment above each step in `tooling/labs/kit/<part>.js` says what its data is. **A chapter with its own kind of drawing gets a
 new part**, not code copied into its labs: `kit/<name>.js` and `.css`, the name in `EXTRAS` of `kit.mjs` and in `NAMES` of

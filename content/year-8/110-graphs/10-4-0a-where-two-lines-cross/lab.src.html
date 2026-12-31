@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Where two lines cross lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Where two lines cross<small>Level 9, Chapter 10</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers graphs curves -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'The point on both lines',
+          intro: 'Where two lines cross, both rules give the same *y* for the same *x*.',
+          words: [
+            ['Crossing', 'the point on both lines'],
+            ['In an equation', 'the solution of both'],
+            ['In a story', 'both are equal at this moment'],
+            ['Parallel lines', 'no crossing'],
+          ],
+          ride: [
+            {
+              q: 'Go along the *x*-axis until both lines have the same height.',
+              by: 1,
+              from: -1,
+              want: 2,
+              graph: {
+                x: [-1, 6, 1, 1],
+                y: [-4, 8, 1, 2],
+                lines: [
+                  { m: 2, c: -1, name: 'A', tag: [3.2, 6.6] },
+                  { m: -1, c: 5, name: 'B', tag: [5.4, 0.6] },
+                ],
+              },
+              no: 'Here the two heights are different.',
+              ok: 'The crossing is (2, 3). It is on both lines.',
+            },
+            {
+              q: 'Two candles burn. When are they equally long?',
+              by: 1,
+              from: 0,
+              want: 4,
+              yu: 'cm',
+              graph: {
+                x: [0, 8, 1, 1],
+                y: [0, 24, 2, 4],
+                xn: 'Hours',
+                yn: 'Length in cm',
+                lines: [
+                  { m: -3, c: 24, name: 'A', tag: [1.3, 22] },
+                  { m: -1, c: 16, name: 'B', tag: [6.6, 11.6] },
+                ],
+              },
+              no: 'Here one candle is still longer.',
+              ok: 'After 4 hours both are 12 cm. Candle A was longer before, B is longer after.',
+            },
+            {
+              q: 'Sara has 13 dollars and saves 1 dollar each week. Omar has 3 dollars and saves 3 dollars each week. When do they have the same?',
+              by: 1,
+              from: 0,
+              want: 5,
+              yu: 'dollars',
+              graph: {
+                x: [0, 8, 1, 1],
+                y: [0, 28, 2, 2],
+                xn: 'Weeks',
+                yn: 'Savings in dollars',
+                lines: [
+                  { m: 1, c: 13, name: 'S', tag: [1, 16] },
+                  { m: 3, c: 3, name: 'O', tag: [7, 25.5] },
+                ],
+              },
+              no: 'Here one of them still has more.',
+              ok: 'After 5 weeks both have 18 dollars. Before that Sara has more, after that Omar.',
+            },
+          ],
+          work: [
+            {
+              q: 'Find the crossing without a drawing: both rules give the same *y*.',
+              eq: '*y* = 3*x* − 4\n*y* = *x* + 2',
+              parts: ['*x* = ', 3, '\n*y* = ', 5],
+              why: [
+                [[5, 3], 'First *x*, then *y*.'],
+                [[1, 3], '3*x* − 4 = *x* + 2, so 2*x* = 6.'],
+                [[6, 8], '2*x* = 6. Divide by 2.'],
+              ],
+              hint: '3*x* − 4 = *x* + 2.',
+              ok: '3 × 3 − 4 = 5 and 3 + 2 = 5.',
+            },
+            {
+              q: 'Put *y* = 12 − *x* into the second rule, or draw both lines.',
+              eq: '*x* + *y* = 12\n2*y* = *x* + 3',
+              parts: ['*x* = ', 7, '\n*y* = ', 5],
+              why: [
+                [[5, 7], 'First *x*, then *y*: 2 × 7 is not 5 + 3.'],
+                [[8, 4], '8 + 4 = 12 is true, but 2 × 4 is not 8 + 3.'],
+                [[6, 6], '6 + 6 = 12 is true, but 2 × 6 is not 6 + 3.'],
+              ],
+              hint: '24 − 2*x* = *x* + 3.',
+              ok: 'The pair must make both equations true.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Read the crossing.',
+              neg: true,
+              pic: [
+                'graph',
+                {
+                  x: [-4, 4, 1, 1],
+                  y: [-4, 8, 1, 2],
+                  lines: [
+                    { m: 1, c: 4 },
+                    { m: -2, c: 1 },
+                  ],
+                },
+              ],
+              parts: ['*x* = ', -1, '\n*y* = ', 3],
+              why: [
+                [[3, -1], 'First *x*, then *y*.'],
+                [[1, 3], 'The crossing is on the left of the *y*-axis.'],
+                [[0, 4], 'That is where one line crosses the *y*-axis.'],
+              ],
+              hint: 'Go down from the crossing to the *x*-axis.',
+              ok: '(−1, 3) is on both lines.',
+            },
+            {
+              q: 'Two printers: A costs 8 dollars and 1 dollar for each poster, B costs 3 dollars for each poster. Which is cheaper for 6 posters?',
+              pic: [
+                'graph',
+                {
+                  x: [0, 8, 1, 1],
+                  y: [0, 24, 2, 4],
+                  xn: 'Posters',
+                  yn: 'Cost in dollars',
+                  lines: [
+                    { m: 1, c: 8, name: 'A', tag: [0.8, 11.2] },
+                    { m: 3, c: 0, name: 'B', tag: [7.2, 23.4] },
+                  ],
+                },
+              ],
+              options: ['Printer A', 'Printer B', 'They cost the same'],
+              a: 0,
+              why: ['', 'B costs 18 dollars. What does A cost?', 'That is so for 4 posters.'],
+              hint: 'Go up from 6. Which line do you meet first?',
+              ok: 'A costs 14 dollars, B 18 dollars. Up to 4 posters it is the other way round.',
+            },
+            {
+              q: 'Two lines cross at (3, 7). What does it tell you?',
+              options: [
+                'Both lines have the gradient 3',
+                '*x* = 3 and *y* = 7 make both equations true',
+                'Both lines begin at (3, 7)',
+                '*x* = 7 and *y* = 3 make both equations true',
+              ],
+              a: 1,
+              why: [
+                'The gradient tells how steep a line is, not where it is.',
+                '',
+                'Lines have no beginning.',
+                'First *x*, then *y*.',
+              ],
+              hint: 'On which line does (3, 7) lie?',
+              ok: 'The crossing is the solution of both equations.',
+            },
+            {
+              q: 'Where do these lines cross?',
+              eq: '*y* = 3*x* − 1\n*y* = *x* + 5',
+              cols: 2,
+              options: ['(1, 2)', '(2, 5)', '(3, 9)', '(3, 8)'],
+              a: 3,
+              why: [
+                '(1, 2) is only on the first line.',
+                '(2, 5) is only on the first line.',
+                '(3, 9) is on neither line.',
+                '',
+              ],
+              hint: 'Try every point in both rules.',
+              ok: '3 × 3 − 1 = 8 and 3 + 5 = 8.',
+            },
+            {
+              q: 'How many crossings do these two lines have?',
+              eq: '*y* = 4*x* + 1\n*y* = 4*x* − 3',
+              parts: [0, ''],
+              why: [
+                [[1], 'Look at the gradients: both are 4.'],
+                [[2], 'Two different straight lines never cross twice.'],
+              ],
+              hint: 'Compare the gradients.',
+              ok: 'They are parallel: always 4 apart.',
+            },
+            {
+              q: 'Mona starts 20 m in front of Ali. When does he reach her, and how far is he from his start?',
+              pic: [
+                'graph',
+                {
+                  x: [0, 16, 2, 1],
+                  y: [0, 80, 10, 2],
+                  xn: 'Seconds',
+                  yn: 'Metres',
+                  lines: [
+                    { m: 5, c: 0, name: 'Ali', tag: [12.4, 70] },
+                    { m: 3, c: 20, name: 'Mona', tag: [2.6, 38] },
+                  ],
+                },
+              ],
+              parts: ['After ', 10, ' s\nAt ', 50, ' m'],
+              why: [
+                [[50, 10], 'The time is on the *x*-axis.'],
+                [[0, 20], 'That is the start.'],
+              ],
+              hint: 'Read the crossing.',
+              ok: 'Ali runs 5 m in a second, Mona 3 m: he gets 2 m nearer each second.',
+            },
+            {
+              q: 'The crossing lies between the grid lines. Work it out.',
+              eq: '*y* = *x*\n*y* = 7 − *x*',
+              pic: [
+                'graph',
+                {
+                  x: [-1, 8, 1, 1],
+                  y: [-1, 8, 1, 1],
+                  lines: [
+                    { m: 1, c: 0 },
+                    { m: -1, c: 7 },
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 3.5, '\n*y* = ', 3.5],
+              why: [
+                [[3, 4], '3 is not equal to 4, but on the first line *y* = *x*.'],
+                [[7, 7], '2*x* = 7. Divide by 2.'],
+                [[4, 4], '4 + 4 is 8, not 7.'],
+              ],
+              hint: '*x* = 7 − *x*, so 2*x* = 7.',
+              ok: 'A drawing tells you about where it is. The equation tells you exactly.',
+            },
+            {
+              q: 'Find the crossing of these two lines.',
+              eq: '*x* + *y* = 9\n*x* − *y* = 3',
+              parts: ['*x* = ', 6, '\n*y* = ', 3],
+              why: [
+                [[3, 6], '3 − 6 is not 3.'],
+                [[5, 4], '5 − 4 is not 3.'],
+                [[12, 6], '2*x* = 12. Divide by 2.'],
+              ],
+              hint: 'Two numbers with the sum 9 and the difference 3.',
+              ok: '6 + 3 = 9 and 6 − 3 = 3.',
+            },
+            {
+              q: 'Two phones are charging. When is phone A fuller than phone B?',
+              pic: [
+                'graph',
+                {
+                  x: [0, 8, 1, 1],
+                  y: [0, 100, 10, 2],
+                  xn: 'Minutes',
+                  yn: 'Battery in %',
+                  lines: [
+                    { m: 5, c: 40, name: 'A', tag: [1, 53] },
+                    { m: 10, c: 10, name: 'B', tag: [7.2, 92] },
+                  ],
+                },
+              ],
+              options: ['After 6 minutes', 'Before 6 minutes', 'Always', 'Only at 6 minutes'],
+              a: 1,
+              why: [
+                'After 6 minutes the line of B is higher.',
+                '',
+                'Look on the right of the crossing.',
+                'At 6 minutes both are at 70%.',
+              ],
+              hint: 'Where is the line of A higher?',
+              ok: 'A starts with more, but B charges faster.',
+            },
+            {
+              q: 'Use a flat line to solve 2*x* + 1 = 9.',
+              pic: [
+                'graph',
+                {
+                  x: [-2, 6, 1, 1],
+                  y: [-2, 12, 1, 2],
+                  lines: [
+                    { m: 2, c: 1 },
+                    { m: 0, c: 9 },
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 4],
+              why: [
+                [[9], '9 is the height. Go down to the *x*-axis.'],
+                [[5], 'Subtract 1 first: 2*x* = 8.'],
+                [[8], '2*x* = 8. Divide by 2.'],
+              ],
+              hint: 'Read *x* where the lines cross.',
+              ok: 'The line *y* = 9 shows where 2*x* + 1 is 9.',
+            },
+          ],
+          end: 'You can find and explain a crossing.',
+          how: [
+            'For every question',
+            'Find the point on both lines.',
+            'Read *x*, then *y*.',
+            'Which line is higher before and after it?',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Curves.pictures,
+            steps: [
+              Graphs.rideStep(
+                {
+                  id: 'ride',
+                  tab: 'Meet',
+                  how: [
+                    'What to look for',
+                    'Go along until both heights are equal.',
+                    'Then read the point.',
+                    'What is different on the left and on the right?',
+                  ],
+                },
+                DATA.ride,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Same *x*, same *y*: put the rules equal.',
+                  'Find *x*, then *y*.',
+                  'Check the point in both rules.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

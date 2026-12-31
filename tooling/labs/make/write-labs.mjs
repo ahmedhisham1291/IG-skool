@@ -41,6 +41,8 @@ const NAMES = {
   angles: 'Angles',
   surveys: 'Surveys',
   fractions: 'Fractions',
+  curves: 'Curves',
+  proportions: 'Proportions',
 };
 const last = part?.split(' ').at(-1);
 if (part && !part.split(' ').every((name) => NAMES[name]))
