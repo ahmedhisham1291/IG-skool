@@ -7,7 +7,12 @@ import {
   type PracticeQuestion,
 } from '@ig-skool/shared';
 import type { UseMutationResult } from '@tanstack/react-query';
-import { QuestionImagesProvider, QuizView, useQuestionRound } from '@/features/assessments';
+import {
+  QuestionImagesProvider,
+  QuizView,
+  useHelp,
+  useQuestionRound,
+} from '@/features/assessments';
 import { showError } from '@/lib/errors';
 import { strings } from '@/strings';
 import { LessonLink } from './LessonLink';
@@ -34,6 +39,7 @@ export function QuestionRound(props: QuestionRoundProps) {
       : showError(error),
   );
   const asked = props.questions[q.number - 1];
+  const help = useHelp(asked?.attempt_id ?? '', asked?.question_id);
   if (!q.question || !asked) return null;
   return (
     // Each question's picture is renewed through the attempt it was asked in.
@@ -50,6 +56,8 @@ export function QuestionRound(props: QuestionRoundProps) {
             onOpen={() => props.onOpenLesson(asked.lesson_id)}
           />
         }
+        help={help}
+        onGiveUp={q.giveUp}
         finishLabel={strings.practice.finish}
         question={q.question}
         number={q.number}

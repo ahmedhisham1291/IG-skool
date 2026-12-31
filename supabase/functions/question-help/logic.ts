@@ -1,0 +1,45 @@
+// question-help: help on a quiz question before it is answered (docs/adr/0173). Step 1 is how to begin, or
+// two wrong options crossed out; step 2 is the method up to the answer. The answer itself is never
+// sent: what may be told is decided by questionHelp() in packages/shared, next to the marking engine.
+// Only for a question of the kid's own quiz attempt, open or handed in (Master My Mistakes and the
+// daily challenge ask through the attempt a question came from). Never for an exam. Nothing is stored.
+import { AppError, questionHelp } from '@ig-skool/shared';
+import type { z } from 'zod';
+import { mayReadClosed, requireKidAttempt } from '../_shared/attempts.ts';
+import { attemptQuestions } from '../_shared/attempt_questions.ts';
+import type { FunctionSpec } from '../_shared/handler.ts';
+import { input, type output } from './schema.ts';
+
+export const spec: FunctionSpec<typeof input, z.infer<typeof output>> = {
+  name: 'question-help',
+  guard: { roles: ['kid'] },
+  input,
+  rateLimit: [
+    { max: 60, windowS: 60 },
+    { max: 600, windowS: 3600 },
+  ],
+  async run(ctx, body) {
+    const { learning, caller } = ctx;
+    const { attempt, assessment } = await requireKidAttempt(learning, caller.id, body.attempt_id);
+    if (assessment.kind !== 'quiz') throw new AppError('forbidden', 'No help in an exam.');
+    const open =
+      attempt.status === 'in_progress'
+        ? assessment.published && (await learning.canFinishAttempt(caller.id, attempt.id))
+        : await mayReadClosed(ctx, assessment);
+    if (!open) throw new AppError('forbidden', 'No access to this lesson.');
+    const question = (await attemptQuestions(learning, attempt)).find(
+      (q) => q.question_id === body.question_id,
+    );
+    const key = question && (await learning.getKeys([body.question_id])).get(body.question_id);
+    if (!question || !key) throw new AppError('not_found', 'The question is not in this quiz.');
+    const options = Array.isArray(question.options)
+      ? question.options.flatMap((o: { id?: unknown }) => (typeof o?.id === 'string' ? [o.id] : []))
+      : [];
+    const help = questionHelp({ ...question, options }, key.answer_key, key.solution_md);
+    return {
+      text_md: help.steps[body.step - 1] ?? null,
+      removed: help.removed,
+      more: body.step < help.steps.length,
+    };
+  },
+};

@@ -374,6 +374,18 @@ export const strings = {
         numbers: 'Numbers',
       },
     },
+    /** Help before an answer (docs/adr/0173). */
+    help: {
+      hint: 'Give me a hint',
+      method: 'Show me the method',
+      answer: 'Show me the answer',
+      hintTitle: 'Hint',
+      methodTitle: 'Method',
+      removed: (n: number) =>
+        n === 1 ? 'One wrong answer is crossed out.' : `${n} wrong answers are crossed out.`,
+      none: 'There is no hint for this question. The lesson’s notes can help you.',
+      crossedOut: (choice: string) => `${choice}, crossed out`,
+    },
     quiz: {
       title: 'Quiz',
       check: 'Check answer',

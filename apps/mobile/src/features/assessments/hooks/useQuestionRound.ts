@@ -38,8 +38,7 @@ export function useQuestionRound(
     if (question) dispatch({ type: 'draft', questionId: question.question_id, draft: next });
   };
 
-  const check = () => {
-    const input = toAnswerInput(draft);
+  const send = (input: AnswerInput | null) => {
     if (!question || !input) return;
     mark.mutate(
       { questionId: question.question_id, answer: input },
@@ -67,7 +66,9 @@ export function useQuestionRound(
     onSelect: (choice: string) => setDraft({ choice }),
     onChangeText: (text: string) => setDraft({ text }),
     onKey: (key: KeypadKey) => setDraft(draftAfterKey(draft, key)),
-    check,
+    check: () => send(toAnswerInput(draft)),
+    /** An empty answer: wrong, and the worked solution comes back (docs/adr/0173). */
+    giveUp: () => send({ text: '' }),
     checking: mark.isPending,
     error: mark.error ? describe(mark.error) : null,
     isLast: nextUnanswered(questions, state.results, state.index) < 0,

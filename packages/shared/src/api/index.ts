@@ -2,6 +2,7 @@ export * from './accounts.ts';
 export * from './attempts.ts';
 export * from './challenge.ts';
 export * from './practice.ts';
+export * from './question-help.ts';
 export * from './coverage.ts';
 export * from './kid-outline.ts';
 export * from './progress.ts';

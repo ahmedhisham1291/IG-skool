@@ -27,6 +27,8 @@ export interface ChoiceListProps {
   /** After marking: the right option's id. Locks the list. */
   correct?: string | null;
   disabled?: boolean;
+  /** Wrong options that help crossed out. */
+  removed?: readonly string[];
 }
 
 type Look = 'idle' | 'selected' | 'right' | 'wrong' | 'faded';
@@ -53,7 +55,8 @@ function lookOf(id: string, selected: string | null, correct: string | null | un
   return 'faded';
 }
 
-export function ChoiceList({ options, selected, onSelect, correct, disabled }: ChoiceListProps) {
+export function ChoiceList(props: ChoiceListProps) {
+  const { options, selected, onSelect, correct, disabled, removed = [] } = props;
   const locked = correct !== undefined || disabled === true || !onSelect;
   return (
     <View
@@ -65,22 +68,28 @@ export function ChoiceList({ options, selected, onSelect, correct, disabled }: C
         const look = lookOf(option.id, selected, correct);
         const l = LOOKS[look];
         const letter = letterFor(i);
+        const gone = removed.includes(option.id);
         const mark = look === 'right' ? Check : look === 'wrong' ? X : null;
         return (
           <Pressable
             key={option.id}
-            disabled={locked}
+            disabled={locked || gone}
             onPress={() => {
               haptics.selection();
               onSelect?.(option.id);
             }}
             accessibilityRole="radio"
-            accessibilityLabel={strings.assessments.choice(letter)}
-            accessibilityState={{ selected: option.id === selected, disabled: locked }}
+            accessibilityLabel={
+              gone
+                ? strings.assessments.help.crossedOut(strings.assessments.choice(letter))
+                : strings.assessments.choice(letter)
+            }
+            accessibilityState={{ selected: option.id === selected, disabled: locked || gone }}
             style={({ pressed }) => [
               styles.row,
               { borderColor: colors[l.border], backgroundColor: colors[l.bg] },
               pressed && styles.pressed,
+              gone && styles.gone,
             ]}
           >
             <View
@@ -121,6 +130,7 @@ const styles = StyleSheet.create({
     borderWidth: layout.hairline,
   },
   pressed: { opacity: 0.7 },
+  gone: { opacity: 0.35 },
   dot: {
     width: 28,
     height: 28,
