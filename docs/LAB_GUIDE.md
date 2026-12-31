@@ -2,7 +2,7 @@
 
 The whole method, so that any agent makes the same lab with the same quality. The owner approved this style on
 30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Level 8 chapters 1, 2, 3, 4, 11, 12, 13, 15 and 16 and of
-Level 9 chapters 1 to 5, 7, 9 and 12 to 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
+Level 9 chapters 1 to 7, 9 and 12 to 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
 wins, and you correct this page in the same pull request.
 
 What the owner asked for, in short: like the recap labs, elegant and clear, no stories. Real questions on the lesson's
@@ -141,6 +141,7 @@ write a space: `24 000`.
 | `with algebra products`, `Products` | `factorStep` (a product of powers as rows of factors), `gridStep` (two brackets in a grid: four products, then the like terms), `barStep` (two algebraic fractions cut into the same parts), `undoStep` (a formula as a machine, undone from its last step). `Powers.cancelStep` takes a letter too: write `algebra powers products` |
 | `with changes`, `Changes` | `changeStep` (percentage changes one after the other, with the multiplier of each), `yearStep` (the same change every year until it passes a line), `boundStep` (the bounds of a rounded number on a number line). `Places.powerStep` moves the digits for any power of 10 |
 | `with angles`, `Angles` | drawings with real angles and lengths (`fig`); `chaseStep` (one angle after another, with its reason), `cutStep` and `turnStep` (interior and exterior angles of a polygon), `roundStep` (regular polygons round a point), `buildStep` (ruler and compasses, step by step), `squareStep` (the three squares of Pythagoras). Test the drawings with `tooling/labs/angle-check.mjs`: every number in a drawing must be its real size |
+| `with charts surveys` | `kit/surveys.js`: `Surveys` | measure more and more people (`gatherStep`), choose a sample from a crowd (`crowdStep`), share a sample between groups (`quotaStep`), find the words that push (`mendStep`), open a graph that shows only a part (`windowStep`), a picture that grows both ways (`iconStep`); pictures `run`, `icons` |
 
 The comment above each step in `tooling/labs/kit/<part>.js` says what its data is. **A chapter with its own kind of drawing gets a
 new part**, not code copied into its labs: `kit/<name>.js` and `.css`, the name in `EXTRAS` of `kit.mjs` and in `NAMES` of

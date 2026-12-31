@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Misleading conclusions lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Misleading conclusions<small>Level 9, Chapter 6</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with charts surveys -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'True, but it tricks you',
+          intro:
+            'Every number can be right and the message still wrong. Look for what is not shown.',
+          words: [
+            ['Misleading', 'it gives a wrong idea'],
+            ['Window', 'the part of the data that is shown'],
+            ['Both cause', 'something else can cause both'],
+            ['Out of how many?', 'always ask it'],
+          ],
+          window: [
+            {
+              q: 'A shop writes: "We sell fewer kites every month." Open the graph to the left. Is it the whole story?',
+              chart: {
+                title: 'Kites sold',
+                y: 'Kites',
+                names: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+                v: [10, 15, 30, 45, 60, 55, 50],
+                max: 60,
+                step: 20,
+              },
+              from: 4,
+              ok: 'From January it goes up by 40. The shop showed only the last three months.',
+            },
+            {
+              q: 'A club writes: "More and more members since April." Open the graph.',
+              chart: {
+                title: 'Members of a club',
+                y: 'Members',
+                names: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                v: [80, 70, 45, 30, 35, 40],
+                max: 80,
+                step: 20,
+              },
+              from: 3,
+              ok: 'Since April it is true. But the club lost half of its members this year.',
+            },
+          ],
+          icon: [
+            {
+              q: 'Farm B has 4 times as many sheep as farm A. Somebody drew the second square 4 times as wide. Make it fair.',
+              names: ['Farm A', 'Farm B'],
+              v: [20, 80],
+              by: 0.5,
+              ok: '2 times as wide and 2 times as high: 4 times as large.',
+            },
+            {
+              q: 'Now 9 times as many. Make the second square fair.',
+              names: ['Pond A', 'Pond B'],
+              v: [10, 90],
+              by: 1,
+              ok: '3 × 3 = 9. A square grows in two directions.',
+            },
+          ],
+          work: [
+            {
+              q: 'The graph starts at 40. How do the two bars look, and how is it really?',
+              pic: [
+                'bars',
+                {
+                  title: 'Goals in a year',
+                  y: 'Goals',
+                  names: ['Team A', 'Team B'],
+                  v: [44, 48],
+                  min: 40,
+                  max: 50,
+                  step: 2,
+                },
+              ],
+              parts: ['B looks ', 2, ' times as high\nReally B has ', 4, ' goals more'],
+              why: [
+                [[2, 8], '48 − 44.'],
+                [[1.1, 4], 'Look at the bars: 4 steps and 8 steps.'],
+                [[4, 2], 'It is the other way round.'],
+              ],
+              hint: 'The bars start at 40: 4 and 8.',
+              ok: 'The bars must start at 0. Then they look nearly equal.',
+            },
+            {
+              q: '"The average price is 8 dollars", says a shop. The five prices are 2, 3, 3, 4 and 28 dollars.',
+              parts: ['Mean: ', 8, ' dollars\nMedian: ', 3, ' dollars\nPrices above the mean: ', 1],
+              why: [
+                [[8, 4, 1], 'The median is the one in the middle: 2, 3, 3, 4, 28.'],
+                [[40, 3, 1], 'Divide the sum by 5.'],
+                [[8, 3, 5], 'Which prices are more than 8?'],
+              ],
+              hint: '40 ÷ 5. Then the one in the middle.',
+              ok: 'One very high price pulls the mean up. Most things cost about 3 dollars.',
+            },
+          ],
+          practice: [
+            {
+              q: '"80% like our new game", says a poster. Only 5 people were asked. How many of them like it?',
+              parts: [4, ' people'],
+              why: [
+                [[80], '80 is the percentage. Take it of 5.'],
+                [[5], 'That would be 100%.'],
+                [[1], 'That is how many do not like it.'],
+              ],
+              hint: '0.8 × 5.',
+              ok: '4 people are not much for a poster. Always ask: out of how many?',
+            },
+            {
+              q: 'On days with more sunglasses, more ice cream is sold. What is the best conclusion?',
+              options: [
+                'Sunglasses make people hungry',
+                'Ice cream makes people buy sunglasses',
+                'Sunny weather can cause both',
+              ],
+              a: 2,
+              why: ['They only happen on the same days.', 'They only happen on the same days.', ''],
+              hint: 'What happens on these days?',
+              ok: 'Two things can go up together without one causing the other.',
+            },
+            {
+              q: 'Accidents went up from 2 to 4. A newspaper writes: "100% more accidents!" What is a fair sentence?',
+              options: [
+                'The sentence is wrong: it is 50% more',
+                'It is true, but it is only 2 more',
+                'There are 100 more accidents',
+              ],
+              a: 1,
+              why: ['2 more, compared with 2, is 100%.', '', '100% is not 100.'],
+              hint: '4 − 2, and 2 ÷ 2.',
+              ok: 'A small number doubles quickly. Say both numbers.',
+            },
+            {
+              q: 'School A has 40 pupils, and 50% cycle. School B has 200 pupils, and 25% cycle. The pie chart of A has the larger piece. Find the number of cyclists.',
+              parts: ['A: ', 20, '\nB: ', 50],
+              why: [
+                [[50, 25], 'These are the percentages.'],
+                [[20, 100], '25% is a quarter.'],
+                [[50, 20], 'It is the other way round.'],
+              ],
+              hint: 'Half of 40, and a quarter of 200.',
+              ok: 'A larger piece, but fewer cyclists. A pie chart needs its total.',
+            },
+            {
+              q: 'The bars start at 90. What does the graph make you think?',
+              pic: [
+                'bars',
+                {
+                  title: 'Buses on time, in %',
+                  y: '%',
+                  names: ['2024', '2025'],
+                  v: [92, 98],
+                  min: 90,
+                  max: 100,
+                  step: 2,
+                },
+              ],
+              options: ['That it got 4 times as good', 'That nothing changed', 'That it got worse'],
+              a: 0,
+              why: ['', 'One bar is much higher.', '98 is more than 92.'],
+              hint: 'Compare the heights: 2 and 8.',
+              ok: 'Really it went from 92% to 98%: 6 percentage points.',
+            },
+            {
+              q: 'The picture for B is 2 times as wide and 2 times as high as the picture for A. A stands for 30 trees. How many trees does the picture of B seem to show?',
+              eq: 'B has 60 trees',
+              parts: ['The picture says: ', 120, '\nReally: ', 60],
+              why: [
+                [[60, 60], '2 times as wide and 2 times as high is 4 times as large.'],
+                [[120, 120], 'B has 60 trees.'],
+                [[90, 60], '2 × 2 = 4, not 3.'],
+              ],
+              hint: '4 × 30.',
+              ok: 'The picture says twice as much as the numbers.',
+            },
+            {
+              q: 'Look at the years. What is wrong with this table for a line graph with equal steps?',
+              pic: [
+                'table',
+                [
+                  ['Year', '2000', '2010', '2020', '2022', '2024'],
+                  ['Visitors', '100', '200', '300', '320', '340'],
+                ],
+                'Visitors of a museum',
+              ],
+              options: [
+                'The last steps are 2 years, not 10',
+                'The numbers go up',
+                'There are too few years',
+                'Nothing is wrong',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Numbers may go up.',
+                'Five points are enough for a graph.',
+                'Compare the time between the years.',
+              ],
+              hint: '2020 to 2022 is how long?',
+              ok: 'With equal steps it looks slower at the end. It is 10 visitors a year all the time.',
+            },
+            {
+              q: 'The best result of ten tries was 12 points, all others were below 5. "I can get 12 points," says Karim. Which number is a fairer picture?',
+              options: ['The largest result', 'The median of the ten tries', 'The number of tries'],
+              a: 1,
+              why: ['That is the one he chose already.', '', 'It says nothing about the points.'],
+              hint: 'What is a usual try?',
+              ok: 'One lucky try is true, but it is not usual.',
+            },
+            {
+              q: 'Tap everything that you need to know before you believe "9 of 10 people prefer our pens".',
+              cols: 2,
+              options: [
+                'How many were asked',
+                'How they were chosen',
+                'What the question was',
+                'The colour of the pens',
+                'Who did the survey',
+              ],
+              a: [
+                'How many were asked',
+                'How they were chosen',
+                'What the question was',
+                'Who did the survey',
+              ],
+              why: { 'The colour of the pens': 'It does not change whether the survey is fair.' },
+              hint: 'Number, choice, question, and who wants to win.',
+              ok: 'Four questions for every survey.',
+            },
+            {
+              q: 'In a test, 30 of 50 plants with music grew more than 20 cm. Of 100 plants without music, 60 did. "Music helps: 60%!" Compare.',
+              parts: ['With music: ', 60, '%\nWithout music: ', 60, '%'],
+              why: [
+                [[30, 60], '30 is the number. Divide it by 50.'],
+                [[60, 40], '60 of 100.'],
+                [[60, 30], '60 of 100 is 60%.'],
+              ],
+              hint: '30 ÷ 50 and 60 ÷ 100.',
+              ok: 'The same without music. So 60% alone tells you nothing.',
+            },
+          ],
+          end: 'You can find what a graph or a sentence hides.',
+          how: [
+            'For every question',
+            'Out of how many?',
+            'What is not shown?',
+            'Can something else be the cause?',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Surveys.pictures,
+            steps: [
+              Surveys.windowStep(
+                {
+                  id: 'window',
+                  tab: 'Window',
+                  how: [
+                    'What to look for',
+                    'The graph shows only a part.',
+                    'Open it to the left.',
+                    'Does the sentence still fit?',
+                  ],
+                },
+                DATA.window,
+              ),
+              Surveys.iconStep(
+                {
+                  id: 'icon',
+                  tab: 'Picture',
+                  how: [
+                    'What to look for',
+                    'A picture grows in two directions.',
+                    'Compare the areas.',
+                    'Make both numbers equal.',
+                  ],
+                },
+                DATA.icon,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Bars must start at 0.',
+                  'One very large number pulls the mean.',
+                  'Compare with the real numbers.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

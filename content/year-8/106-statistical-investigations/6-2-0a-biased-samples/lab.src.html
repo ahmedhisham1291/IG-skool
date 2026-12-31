@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Biased samples lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Biased samples<small>Level 9, Chapter 6</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers charts surveys -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Who did you ask?',
+          intro:
+            'A sample speaks for everybody. When some people have a better chance to be in it, the sample is biased.',
+          words: [
+            ['Population', 'everybody you want to know about'],
+            ['Sample', 'the ones you ask'],
+            ['Biased', 'some have a better chance to be chosen'],
+            ['Random', 'everybody has the same chance'],
+          ],
+          crowd: [
+            {
+              q: '40 pupils: a filled dot has a bike. Try each way to choose ten of them. Which sample is fair?',
+              crowd: 'xxx.......xxx...x...xx.x....x.xxx.x...x.',
+              across: 10,
+              yes: 'have a bike',
+              ways: [
+                ['Ask at the bike stand', [0, 1, 2, 10, 11, 20, 21, 22, 30, 31]],
+                ['Ask ten who wait for the bus', [7, 8, 9, 15, 17, 18, 19, 27, 28, 29]],
+                ['Draw ten names from the full list', [1, 6, 10, 15, 19, 23, 27, 30, 33, 36]],
+              ],
+              best: 2,
+              no: [
+                'At the bike stand nearly everybody has a bike.',
+                'Who waits for the bus did not come by bike.',
+                '',
+              ],
+              ok: '40% in the sample and 40% of everybody. Names from the full list give everybody the same chance.',
+            },
+            {
+              q: 'A filled dot saw a football match this year. Is a bigger sample always better?',
+              crowd: '.......xxx...x...xxx.x....x.xx.x...x.xxx',
+              across: 10,
+              yes: 'saw a match',
+              ways: [
+                [
+                  'Ask 20 people outside the stadium',
+                  [5, 6, 7, 8, 9, 15, 16, 17, 18, 19, 25, 26, 27, 28, 29, 35, 36, 37, 38, 39],
+                ],
+                ['Ask your five best friends', [0, 1, 2, 11, 12]],
+                ['Draw ten names from the full list', [3, 8, 10, 14, 19, 22, 26, 33, 36, 39]],
+              ],
+              best: 2,
+              no: [
+                '20 is a lot, but near a stadium you meet more football fans.',
+                'Friends often do the same things.',
+                '',
+              ],
+              ok: 'Ten people chosen well are better than 20 people from one place.',
+            },
+          ],
+          cause: [
+            {
+              q: 'Where does the bias come from?',
+              groups: ['The place', 'The time', 'Who answers'],
+              items: [
+                [
+                  '"Do you like tennis?", asked at a tennis club',
+                  0,
+                  'At a tennis club nearly everybody likes tennis.',
+                ],
+                [
+                  '"What is your job?", phone calls at 11 in the morning',
+                  1,
+                  'At 11 many people are at work, not at home.',
+                ],
+                [
+                  '"Press here to vote" on a website',
+                  2,
+                  'Only people with a strong opinion press the button.',
+                ],
+                ['"How do you get to school?", asked in the bus', 0, 'In the bus nobody walks.'],
+                ['A letter goes to 500 homes, and 20 come back', 2, 'What do the other 480 think?'],
+              ],
+              ok: 'Ask three things: where, when, and who did not answer?',
+            },
+          ],
+          work: [
+            {
+              q: '96 of the 240 pupils of a school come by bus. Nour asks 25 pupils at the bus stop, and 22 of them come by bus.',
+              parts: ['All pupils: ', 40, '% by bus\nHer sample: ', 88, '% by bus'],
+              why: [
+                [[96, 22], 'These are the numbers. Divide each one by its own total.'],
+                [[88, 40], 'It is the other way round.'],
+                [[60, 12], 'These are the pupils who do not come by bus.'],
+              ],
+              hint: '96 ÷ 240 and 22 ÷ 25.',
+              ok: '88% is far more than 40%: at the bus stop her sample is biased.',
+            },
+            {
+              q: 'You have a list of 300 names. You take every 15th name, and you begin with a name drawn at random.',
+              parts: ['Names in the sample: ', 20, '\nChance of each person: 1 in ', 15],
+              why: [
+                [[15, 20], 'It is the other way round.'],
+                [[285, 15], 'Divide, do not subtract.'],
+                [[20, 20], 'One name of every 15 is taken.'],
+              ],
+              hint: '300 ÷ 15.',
+              ok: 'Everybody has the same chance.',
+            },
+          ],
+          practice: [
+            {
+              q: 'You want to know which pets the families of a town have. Whom do you ask?',
+              options: [
+                'People at the vet',
+                'People who walk a dog in the park',
+                'Homes drawn from a list of all homes',
+              ],
+              a: 2,
+              why: ['Everybody there has an animal.', 'Everybody there has a dog.', ''],
+              hint: 'Who must also be in the sample?',
+              ok: 'Families without a pet have a chance too.',
+            },
+            {
+              q: 'Omar asks his football team how much sport the pupils of his school do. What happens?',
+              options: [
+                'His answer is too high',
+                'His answer is too low',
+                'His answer is about right',
+              ],
+              a: 0,
+              why: ['', 'His team trains often.', 'His team is not like everybody.'],
+              hint: 'How much sport does a football team do?',
+              ok: 'The team does more sport than most pupils.',
+            },
+            {
+              q: 'An app asks its 650 users: "Do you like the new colours?" 117 users answer, and 78 of them say yes.',
+              parts: ['Users who say nothing: ', 533, '\nYes, out of all 650: ', 12, '%'],
+              why: [
+                [[533, 66.7], 'That is 78 out of the 117 who answered.'],
+                [[117, 12], '117 did answer. Take them away from 650.'],
+                [[533, 78], '78 is the number. Divide it by 650.'],
+              ],
+              hint: '650 − 117, and 78 ÷ 650 × 100.',
+              ok: 'The app can say "two thirds like it". But most users said nothing.',
+            },
+            {
+              q: 'Layla phones homes at 11 on a school morning. She asks how many hours the adults work. What will her mean be?',
+              options: ['Too low', 'Too high', 'About right'],
+              a: 0,
+              why: ['', 'Who is at home at 11?', 'Many working people do not answer at 11.'],
+              hint: 'Who answers the phone at 11?',
+              ok: 'Adults who are at work are missing in her sample.',
+            },
+            {
+              q: 'How many people of a town can swim? Tap every sample that is biased.',
+              cols: 2,
+              options: [
+                'Guests of a pool',
+                'Names drawn from a full list',
+                'A swimming club',
+                'Every 10th name, from a random start',
+                'People on a beach',
+              ],
+              a: ['Guests of a pool', 'A swimming club', 'People on a beach'],
+              why: {
+                'Names drawn from a full list': 'Everybody has the same chance.',
+                'Every 10th name, from a random start': 'Everybody on the list can be reached.',
+              },
+              hint: 'Where do you meet more swimmers than usual?',
+              ok: 'In these three places there are more swimmers than in the whole town.',
+            },
+            {
+              q: 'How often do people fly? Which sample is better?',
+              options: ['1000 people at an airport', '50 people drawn from a list of everybody'],
+              a: 1,
+              why: ['It is large, but all of them are at an airport.', ''],
+              hint: 'What do the 1000 have in common?',
+              ok: 'More people do not repair a wrong place.',
+            },
+            {
+              q: 'A zoo counts its visitors every 7th day. The first day is a Friday. What is wrong?',
+              options: [
+                '7 is an odd number',
+                'It is always a Friday',
+                'It should count every day of the year',
+                'Nothing',
+              ],
+              a: 1,
+              why: [
+                'The number is not the problem. What comes back every 7 days?',
+                '',
+                'A sample is fine when it is fair.',
+                'Which day is it 7 days later?',
+              ],
+              hint: 'Which day is it after 7 days?',
+              ok: 'On Fridays many people are free. Every 5th day would be better.',
+            },
+            {
+              q: 'You need 60 answers. About one form in four comes back. How many forms do you send?',
+              parts: [240, ' forms'],
+              why: [
+                [[15], 'Then only about 4 come back.'],
+                [[64], 'Multiply, do not add.'],
+                [[75], 'A quarter of 75 is not 60.'],
+              ],
+              hint: '60 × 4.',
+              ok: 'A quarter of 240 is 60.',
+            },
+            {
+              q: '45% of the pupils of a school are boys. In a sample of 40 there are 30 boys. Is it fair? Find both numbers.',
+              parts: ['Boys in the sample: ', 75, '%\nBoys in a fair sample: ', 18],
+              why: [
+                [[30, 18], '30 is the number. Divide it by 40.'],
+                [[75, 30], '45% of 40.'],
+                [[75, 45], '45 is the percentage. Take it of 40.'],
+              ],
+              hint: '30 ÷ 40, and 0.45 × 40.',
+              ok: '30 boys are far more than 18: this sample is not fair.',
+            },
+            {
+              q: 'You measure the trees next to the path to find the mean height of all trees in a park. How do you make it better?',
+              options: [
+                'Measure the same trees again',
+                'Choose places all over the park at random',
+                'Measure only the tallest trees',
+              ],
+              a: 1,
+              why: [
+                'Then the same trees are missing again.',
+                '',
+                'Then the mean is much too high.',
+              ],
+              hint: 'Which trees have no chance now?',
+              ok: 'Bias is not only about people.',
+            },
+          ],
+          end: 'You can spot a biased sample.',
+          how: [
+            'For every question',
+            'Who has no chance to be asked?',
+            'Where and when did they ask?',
+            'Who did not answer?',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Surveys.pictures,
+            steps: [
+              Surveys.crowdStep(
+                {
+                  id: 'crowd',
+                  tab: 'Choose',
+                  how: [
+                    'What to look for',
+                    'Tap a way to choose. A ring: this one is asked.',
+                    'Compare the two percentages.',
+                    'Fair: they are close.',
+                  ],
+                },
+                DATA.crowd,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'cause',
+                  tab: 'Why',
+                  how: [
+                    'What to look for',
+                    'Where were they asked?',
+                    'At what time?',
+                    'Who did not answer?',
+                  ],
+                },
+                DATA.cause,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Yes ÷ asked × 100.',
+                  'Few answers: be careful.',
+                  'Every 15th: one in 15.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
