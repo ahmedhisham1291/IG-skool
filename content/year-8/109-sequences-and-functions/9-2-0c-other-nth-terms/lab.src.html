@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Other nth terms lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Other nth terms<small>Learner 9, Chapter 9</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra sequences -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Squares, cubes and fractions',
+          intro: 'Look how fast the terms grow. Then compare with *n*, *n*² or *n*³.',
+          fit: [
+            {
+              q: 'Change the power and the number until the rule fits.',
+              list: [7, 10, 15, 22],
+              a: 1,
+              p: { from: 1, to: 3, by: 1, start: 1, want: 2 },
+              b: { from: -8, to: 10, by: 1, start: 3, want: 6 },
+              ok: '*n*² + 6: always 6 more than a square number.',
+            },
+            {
+              q: 'This sequence grows faster.',
+              list: [3, 10, 29, 66],
+              a: 1,
+              p: { from: 1, to: 3, by: 1, start: 2, want: 3 },
+              b: { from: -8, to: 10, by: 1, start: -1, want: 2 },
+              ok: '*n*³ + 2: compare with 1, 8, 27, 64.',
+            },
+            {
+              q: 'And this one starts below zero.',
+              list: [-4, -1, 4, 11],
+              a: 1,
+              p: { from: 1, to: 3, by: 1, start: 3, want: 2 },
+              b: { from: -8, to: 10, by: 1, start: -2, want: -5 },
+              ok: '*n*² − 5.',
+            },
+          ],
+          work: [
+            {
+              q: 'What is the *n*th term?',
+              eq: '[[1/7]], [[2/7]], [[3/7]], [[4/7]]',
+              options: ['[[7/*n*]]', '[[*n*/7]]', '7*n*'],
+              a: 1,
+              why: ['For *n* = 1 that is 7.', '', 'For *n* = 1 that is 7.'],
+              hint: 'What changes: the top or the bottom?',
+              ok: 'The top is *n*, the bottom stays 7.',
+            },
+            {
+              q: 'Some fractions are simplified. What is the *n*th term?',
+              eq: '[[1/8]], [[1/4]], [[3/8]], [[1/2]], [[5/8]]',
+              options: ['[[*n*/4]]', '[[*n*/8]]', '[[1/8*n*]]'],
+              a: 1,
+              why: [
+                'For *n* = 1 that is a quarter.',
+                '',
+                'That gets smaller: for *n* = 2 it is [[1/16]].',
+              ],
+              hint: 'Write all of them with 8 at the bottom.',
+              ok: '[[2/8]] = [[1/4]] and [[4/8]] = [[1/2]].',
+            },
+            {
+              q: 'The *n*th term is *n*² + 11. Is 300 a term of this sequence?',
+              parts: ['300 − 11 = ', 289, '\nso *n* = ', 17],
+              why: [
+                [[311, 17], 'Undo + 11: subtract.'],
+                [[289, 144.5], 'Find the square root, do not halve.'],
+              ],
+              hint: '17 × 17 = 289.',
+              ok: 'Yes. 17 is a whole number, so 300 is the 17th term.',
+            },
+          ],
+          practice: [
+            {
+              q: 'The *n*th term is *n*³. Find these terms.',
+              parts: ['2nd: ', 8, '\n3rd: ', 27, '\n10th: ', 1000],
+              why: [
+                [[6, 9, 30], '*n*³ is *n* × *n* × *n*, not *n* × 3.'],
+                [[4, 9, 100], 'That is *n*².'],
+              ],
+              hint: '2 × 2 × 2.',
+              ok: '8, 27 and 1000.',
+            },
+            {
+              q: 'What is the *n*th term of 0, 7, 26, 63?',
+              options: ['*n*² − 1', '7*n* − 7', '*n*³ − 1'],
+              a: 2,
+              why: ['That gives 0, 3, 8.', 'That gives 0, 7, but then 14.', ''],
+              hint: 'Add 1 to each term.',
+              ok: '1, 8, 27, 64 are the cubes.',
+            },
+            {
+              q: 'The *n*th term is *n*² + 30. Which term is 151?',
+              parts: ['Term ', 11],
+              why: [
+                [[121], 'That is *n*². Now find *n*.'],
+                [[60.5], 'Find the square root of 121, do not halve.'],
+              ],
+              hint: '151 − 30 = 121.',
+              ok: '11² + 30 = 151.',
+            },
+            {
+              q: 'The *n*th term is *n*³. Which term is 1728?',
+              parts: ['Term ', 12],
+              why: [
+                [[576], 'Do not divide by 3. Which number cubed is 1728?'],
+                [[42], 'That is about the square root. Look for a cube.'],
+                [[13], '13³ is 2197.'],
+              ],
+              hint: '10³ = 1000 and 20³ = 8000.',
+              ok: '12 × 12 × 12 = 1728.',
+            },
+            {
+              q: 'The *n*th term is *n*² − 10. Is 80 a term of this sequence?',
+              options: ['Yes, it is term 9', 'No, 90 is not a square number', 'Yes, it is term 45'],
+              a: 1,
+              why: ['9² − 10 = 71.', '', '90 ÷ 2 is not the square root.'],
+              hint: '80 + 10 = 90.',
+              ok: '9² = 81 and 10² = 100.',
+            },
+            {
+              q: 'The *n*th term is [[*n*/12]]. What is the 9th term in simplest form?',
+              options: ['[[3/4]]', '[[4/3]]', '[[9/12]]', '[[1/3]]'],
+              a: 0,
+              why: [
+                '',
+                '*n* is at the top.',
+                'It is right, but not in simplest form.',
+                '12 ÷ 9 is not 3. Divide top and bottom by 3.',
+              ],
+              hint: '[[9/12]]: divide both by 3.',
+              ok: '[[9/12]] = [[3/4]].',
+            },
+            {
+              q: 'The *n*th term is *n*³ + 5. Find the 4th term.',
+              parts: [69, ''],
+              why: [
+                [[17], '4³ is 4 × 4 × 4.'],
+                [[21], '4³ is not 4².'],
+                [[729], 'First cube, then add 5.'],
+              ],
+              hint: '4 × 4 × 4 = 64.',
+              ok: '64 + 5 = 69.',
+            },
+            {
+              q: 'Which term is the smallest?',
+              cols: 1,
+              options: [
+                'The 8th term of [[*n*/10]]',
+                'The 6th term of [[*n*/8]]',
+                'The 14th term of [[*n*/20]]',
+              ],
+              a: 2,
+              why: ['That is 0.8, the biggest.', 'That is 0.75.', ''],
+              hint: 'Write each one as a decimal.',
+              ok: '0.7 is less than 0.75 and 0.8.',
+            },
+            {
+              q: 'The *n*th term is *n*² + 4*n* − 3. Find these terms.',
+              parts: ['1st: ', 2, '\n2nd: ', 9, '\n10th: ', 137],
+              why: [
+                [[2, 4, 20], 'Put the place into the rule each time.'],
+                [[2, 9, 101], '4*n* is 4 × 10 = 40.'],
+              ],
+              hint: '100 + 40 − 3 for the 10th term.',
+              ok: '2, 9 and 137.',
+            },
+            {
+              q: 'What is the 10th term of this sequence?',
+              eq: '[[1/20]], [[1/10]], [[3/20]], [[1/5]], [[1/4]]',
+              options: ['[[1/2]]', '[[1/30]]', '[[2/1]]'],
+              a: 0,
+              why: [
+                '',
+                'The terms get bigger, not smaller.',
+                'That is 20 over 10, the wrong way round.',
+              ],
+              hint: 'The *n*th term is [[*n*/20]].',
+              ok: '[[10/20]] = [[1/2]].',
+            },
+          ],
+          end: 'You can work with many kinds of *n*th term.',
+          how: [
+            'For every question',
+            'Compare with 1, 4, 9, 16 and with 1, 8, 27, 64.',
+            'Is it a term? Undo the rule.',
+            'The place *n* must be a whole number.',
+          ],
+          words: [
+            ['*n*²', '1, 4, 9, 16, 25 ...'],
+            ['*n*³', '1, 8, 27, 64, 125 ...'],
+            ['[[*n*/7]]', '[[1/7]], [[2/7]], [[3/7]] ...'],
+            ['Undo *n*²', 'Find the square root'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Sequences.pictures,
+            steps: [
+              Sequences.fitStep(
+                {
+                  id: 'fit',
+                  tab: 'Rule',
+                  how: [
+                    'What to look for',
+                    'A small power grows slowly.',
+                    'First find the power.',
+                    'Then move all the terms up or down.',
+                  ],
+                },
+                DATA.fit,
+              ),
+              {
+                id: 'work',
+                tab: 'Fractions',
+                how: [
+                  'Three steps',
+                  'Same number at the bottom?',
+                  'The top is the place.',
+                  'Is it a term? Undo the rule.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

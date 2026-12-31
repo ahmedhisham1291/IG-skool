@@ -170,6 +170,11 @@ export function namelessBoxes(parts) {
   return texts.slice(1, -1).every((t) => bare(t) === unit);
 }
 
+/** "25, [ ], [ ]" in a question about terms: the terms that are written give each box its place. */
+const inSequence = (q) =>
+  /\b(terms?|sequence)\b/.test(q.q) &&
+  (/^−?\d.*, $/.test(q.parts[0]) || /^, −?\d/.test(q.parts.at(-1)));
+
 /** A number as it is typed: 0.000001, never 1e-6. */
 const padText = (v) => (String(v).includes('e') ? v.toFixed(20).replace(/0+$/, '') : String(v));
 
@@ -190,7 +195,7 @@ export function checkLab(url, hand = {}) {
     left.delete(q.place);
     if (q.parts) {
       assert.ok(
-        q.any || !namelessBoxes(q.parts),
+        q.any || inSequence(q) || !namelessBoxes(q.parts),
         `${at}: boxes without names pass in any order (any: true)`,
       );
       const want = slotsOf(q);

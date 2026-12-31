@@ -7,6 +7,8 @@ import { slotsOf } from './plain-check.mjs';
 // The value of a text such as 3(*x* + 2) or [[*ab*/2]] for letters { x: 4 }. Two letters are multiplied.
 export function calc(text, letters = {}) {
   let t = String(text).replace(/[\s\u00a0]/g, '');
+  // 3[[2/3]] with numbers only is a mixed number, not a product.
+  t = t.replace(/(\d+)\[\[(\d+)\/(\d+)\]\]/g, '($1+$2/$3)');
   while (/\[\[[^[\]]*\]\]/.test(t)) t = t.replace(/\[\[([^[\]/]*)\/([^[\]]*)\]\]/g, '(($1)/($2))');
   t = t
     .replace(/\*([a-zA-Z]+)\*/g, '$1')
@@ -17,7 +19,7 @@ export function calc(text, letters = {}) {
     .replace(/−/g, '-')
     .replace(/×/g, '*')
     .replace(/÷/g, '/');
-  const list = t.match(/\d+(?:\.\d+)?|[a-zA-Z]|[-+*/^()]/g) ?? [];
+  const list = t.match(/\d+(?:\.\d+)?|[a-zA-Z]|[-+*/^()√∛]/g) ?? [];
   assert.equal(list.join(''), t, `cannot read ${text}`);
   let i = 0;
   const sum = () => {
@@ -47,6 +49,8 @@ export function calc(text, letters = {}) {
       assert.equal(list[i++], ')', `a bracket is open in ${text}`);
       return v;
     }
+    if (a === '√') return Math.sqrt(one());
+    if (a === '∛') return Math.cbrt(one());
     if (/^\d/.test(a ?? '')) return Number(a);
     assert.ok(a in letters, `${text}: no value for ${a}`);
     return letters[a];

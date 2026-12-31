@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Second differences lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Second differences<small>Learner 9, Chapter 9</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra sequences -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Differences of the differences',
+          intro:
+            'When the second differences are all the same, the sequence is quadratic: its rule has *n*².',
+          jump: [
+            {
+              q: 'Fill in both rows of differences. Then decide.',
+              list: [5, 8, 13, 20],
+              deep: 2,
+              kinds: [
+                ['Linear', 'The first differences change.'],
+                ['Quadratic', ''],
+                ['Neither', 'The second differences are the same.'],
+              ],
+              ok: 'The second differences are 2 and 2: quadratic.',
+            },
+            {
+              q: 'Now this one.',
+              list: [2, 4, 8, 16],
+              deep: 2,
+              kinds: [
+                ['Linear', 'The first differences change.'],
+                ['Quadratic', 'The second differences are 2 and 4. They change too.'],
+                ['Neither', ''],
+              ],
+              ok: 'Both rows change, so it is neither.',
+            },
+            {
+              q: 'This one goes down.',
+              list: [15, 14, 12, 9],
+              deep: 2,
+              kinds: [
+                ['Linear', 'The first differences change.'],
+                ['Quadratic', ''],
+                ['Neither', 'The second differences are the same.'],
+              ],
+              ok: 'The second differences are −1 and −1: quadratic.',
+            },
+          ],
+          work: [
+            {
+              q: 'Compare 5, 8, 13, 20 with the square numbers 1, 4, 9, 16. Find the *n*th term.',
+              pic: [
+                'table',
+                [
+                  ['*n*²', 1, 4, 9, 16],
+                  ['Term', 5, 8, 13, 20],
+                ],
+              ],
+              parts: ['*n*² + ', 4],
+              why: [
+                [[5], 'For *n* = 1 that gives 6.'],
+                [[3], '5 − 1 = 4.'],
+              ],
+              hint: '5 − 1, 8 − 4, 13 − 9 ...',
+              ok: 'Each term is 4 more than a square number.',
+            },
+            {
+              q: 'Find the *n*th term of −2, 1, 6, 13.',
+              parts: ['*n*² − ', 3],
+              why: [
+                [[2], 'For *n* = 1 that gives −1.'],
+                [[1], 'For *n* = 1 that gives 0.'],
+              ],
+              hint: 'From 1 down to −2.',
+              ok: '1 − 3 = −2 and 16 − 3 = 13.',
+            },
+            {
+              q: 'The *n*th term is *n*² + 6. Find the 10th term.',
+              parts: [106, ''],
+              why: [
+                [[26], '10² is 10 × 10, not 10 × 2.'],
+                [[256], 'First square, then add 6.'],
+                [[16], 'Square the 10.'],
+              ],
+              hint: '10² = 100.',
+              ok: '100 + 6 = 106.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Which sequences are quadratic?',
+              cols: 1,
+              options: [
+                '4, 7, 12, 19',
+                '4, 7, 10, 13',
+                '3, 6, 12, 24',
+                '10, 9, 7, 4',
+                '1, 3, 6, 10',
+              ],
+              a: ['4, 7, 12, 19', '10, 9, 7, 4', '1, 3, 6, 10'],
+              why: {
+                '4, 7, 10, 13': 'The first differences are the same: linear.',
+                '3, 6, 12, 24': 'The second differences are 3 and 6.',
+              },
+              hint: 'Look at the second differences.',
+              ok: 'Second differences: 2, −1 and 1.',
+            },
+            {
+              q: 'Find the next term.',
+              parts: ['7, 9, 13, 19, ', 27],
+              why: [
+                [[25], 'The differences are 2, 4, 6. The next one is 8.'],
+                [[26], 'The differences are 2, 4, 6. The next one is 8.'],
+              ],
+              hint: 'The differences are 2, 4, 6.',
+              ok: '19 + 8 = 27.',
+            },
+            {
+              q: 'Find the *n*th term of 10, 13, 18, 25.',
+              parts: ['*n*² + ', 9],
+              why: [
+                [[10], 'For *n* = 1 that gives 11.'],
+                [[3], 'That is the first difference. Compare with 1, 4, 9, 16.'],
+              ],
+              hint: '10 − 1 = 9.',
+              ok: 'Test: 16 + 9 = 25.',
+            },
+            {
+              q: 'Find the *n*th term of −6, −3, 2, 9.',
+              parts: ['*n*² − ', 7],
+              why: [
+                [[6], 'For *n* = 1 that gives −5.'],
+                [[5], 'For *n* = 1 that gives −4.'],
+              ],
+              hint: 'From 1 down to −6.',
+              ok: 'Test: 16 − 7 = 9.',
+            },
+            {
+              q: 'The *n*th term is *n*² − 4. Find these terms.',
+              neg: true,
+              parts: ['1st: ', -3, '\n2nd: ', 0, '\n10th: ', 96],
+              why: [
+                [[3, 0, 96], '1 − 4 is −3.'],
+                [[-2, 0, 16], '*n*² is *n* × *n*, not *n* × 2.'],
+              ],
+              hint: '1 − 4, 4 − 4, 100 − 4.',
+              ok: '−3, 0 and 96.',
+            },
+            {
+              q: 'The *n*th term is 3*n*² − 1. Find these terms.',
+              parts: ['1st: ', 2, '\n2nd: ', 11, '\n10th: ', 299],
+              why: [
+                [[2, 35, 899], 'Only *n* is squared, not the 3.'],
+                [[2, 11, 59], '3 × 10² is 3 × 100.'],
+              ],
+              hint: '3 × 2² = 3 × 4.',
+              ok: 'First square, then × 3, then − 1.',
+            },
+            {
+              q: 'The *n*th term is *n*² + 2*n*. Find these terms.',
+              parts: ['1st: ', 3, '\n2nd: ', 8, '\n10th: ', 120],
+              why: [
+                [[3, 6, 30], '2² + 2 × 2 = 4 + 4.'],
+                [[3, 8, 102], '2*n* is 2 × 10 = 20.'],
+              ],
+              hint: '100 + 20 for the 10th term.',
+              ok: '3, 8 and 120.',
+            },
+            {
+              q: 'The patterns go on in the same way. How many dots are in Pattern 10?',
+              pic: ['dots', { upTo: 4, extra: 2 }],
+              parts: [102, ''],
+              why: [
+                [[100], 'Do not forget the 2 gold dots.'],
+                [[22], 'The blue dots are 10 × 10.'],
+                [[120], 'There are always 2 gold dots, not 20.'],
+              ],
+              hint: 'A square of blue dots, and 2 gold dots.',
+              ok: '*n*² + 2 = 100 + 2.',
+            },
+            {
+              q: 'A student says the *n*th term of 9, 12, 17, 24 is *n*² − 8. How can you see at once that this is wrong?',
+              options: [
+                '*n*² − 8 starts with a negative number',
+                '9 is not a square number',
+                'The sequence is linear',
+              ],
+              a: 0,
+              why: ['', 'It does not have to be. 9 = 1 + 8.', 'The differences are 3, 5 and 7.'],
+              hint: 'Put *n* = 1 into *n*² − 8.',
+              ok: '1 − 8 = −7. Right is *n*² + 8.',
+            },
+            {
+              q: 'The *n*th term is 2*n*² − 3*n* + 5. Find these terms.',
+              parts: ['1st: ', 4, '\n2nd: ', 7, '\n10th: ', 175],
+              why: [
+                [[4, 15, 375], 'Only *n* is squared, not the 2.'],
+                [[4, 7, 235], '3*n* is taken away: 200 − 30 + 5.'],
+                [[4, 7, 165], '200 − 30 + 5: the 5 is added.'],
+              ],
+              hint: '2 × 4 − 6 + 5 for the 2nd term.',
+              ok: '4, 7 and 175.',
+            },
+          ],
+          end: 'You can find an *n*th term with *n*².',
+          how: [
+            'For every question',
+            'Find the first and the second differences.',
+            'Second differences all 2: compare with 1, 4, 9, 16.',
+            'Test the rule with *n* = 1.',
+          ],
+          words: [
+            ['First differences', 'From one term to the next'],
+            ['Second differences', 'From one difference to the next'],
+            ['Quadratic', 'The second differences are the same, not 0'],
+            ['*n*²', '1, 4, 9, 16, 25 ...'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Sequences.pictures,
+            steps: [
+              Sequences.jumpStep(
+                {
+                  id: 'jump',
+                  tab: 'Two rows',
+                  how: [
+                    'What to look for',
+                    'Blue: from term to term.',
+                    'Gold: from difference to difference.',
+                    'Gold all the same: quadratic.',
+                  ],
+                },
+                DATA.jump,
+              ),
+              {
+                id: 'work',
+                tab: 'Find it',
+                how: [
+                  'Three steps',
+                  'Write 1, 4, 9, 16 above the terms.',
+                  'What is always added or taken away?',
+                  'Test with *n* = 1.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -115,9 +115,9 @@ Which pages of the owner's two workbooks a lab is made from. The method is in
 | 8.3 | 105 to 108 | `8-3-0a-cancelling-before-multiplying` | a rectangle cut both ways | cancel first, mixed numbers, smaller than both |
 | 8.4 | 108 to 112 | `8-4-0a-cancelling-before-dividing` | how many fit | turn the second one only, answers bigger than the start |
 | 8.5 | 112 to 115 | `8-5-0a-decimals-as-fractions`<br>`8-5-0b-decimal-or-fraction` | find the easy way | cancel, split, decimals to fractions |
-| 9.1 | 115 to 119 | `9-1-0a-linear-and-non-linear-sequences`<br>`9-1-0b-sequences-with-squares` | a machine with the last term | fractions and negatives, not linear, backwards |
-| 9.2 | 119 to 123 | `9-2-0a-sequences-that-go-down`<br>`9-2-0b-second-differences`<br>`9-2-0c-other-nth-terms` | the difference beside a square pattern | *n*², *n*³, falling sequences, is this term in it |
-| 9.3 | 123 to 128 | `9-3-0a-functions-with-indices`<br>`9-3-0b-a-function-as-an-equation` | a map, a machine, an equation | squares, two inputs with one output, inverse |
+| 9.1 | 115 to 119 | `9-1-0a-linear-and-non-linear-sequences`<br>`9-1-0b-sequences-with-squares` | done: play it | done: `list-questions.mjs` |
+| 9.2 | 119 to 123 | `9-2-0a-sequences-that-go-down`<br>`9-2-0b-second-differences`<br>`9-2-0c-other-nth-terms` | done: play it | done: `list-questions.mjs` |
+| 9.3 | 123 to 128 | `9-3-0a-functions-with-indices`<br>`9-3-0b-a-function-as-an-equation` | done: play it | done: `list-questions.mjs` |
 | 10.1 | 128 to 130 | `10-1-0a-functions-with-two-unknowns` | two fixed parts compared | which offer is cheaper from when on |
 | 10.2 | 130 to 132 | `10-2-0a-lines-from-two-intercepts`<br>`10-2-0b-plotting-curves` | points that make a line or a curve | a squared negative number, curve not straight pieces |
 | 10.3 | 132 to 134 | `10-3-0a-rearranging-to-y-mx-c` | turn and lift a line | equation not solved for *y*, parallel lines, gradient of a falling line |

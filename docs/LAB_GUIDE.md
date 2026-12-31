@@ -2,7 +2,7 @@
 
 The whole method, so that any agent makes the same lab with the same quality. The owner approved this style on
 30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Learner 8 chapters 1, 2, 4, 12, 13, 15 and 16 and of
-Learner 9 chapters 7 and 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
+Learner 9 chapters 7, 9 and 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
 wins, and you correct this page in the same pull request.
 
 What the owner asked for, in short: like the recap labs, elegant and clear, no stories. Real questions of the kind the
@@ -105,7 +105,7 @@ run([
 
 **Order of the answers** (owner's rule, 30 December 2026): when nothing on the screen says which value goes in which box, every order is
 right: write `any: true`. When the order matters, say it on the screen: give each box its name (`'Gina: ', 24, ' dollars\nHany: ', 48`).
-`checkLab` fails on boxes without names that lack `any`. The same holds for a list in a quiz: say the order in the question, or accept every
+`checkLab` fails on boxes without names that lack `any`. Boxes in a sequence that shows some of its terms (`'25, '`, box, `', '`, box) have their place already. The same holds for a list in a quiz: say the order in the question, or accept every
 order.
 
 With gaps, `why` is `[[[values], 'reason'], ...]` and `no` is what any other wrong answer gets. Also: `any: true` (any order),
@@ -130,6 +130,7 @@ write a space: `24 000`.
 | `with algebra`, `Algebra` | shapes with words (`figure`), a bracket in boxes (`boxes`); `chainStep`, `valueStep`, `billStep`, `moveStep`, `boxStep`, `collectStep`, `balanceStep`, `roundStep` |
 | `with intervals`, `Intervals` | open and closed circles on a number line (`line`); `rayStep`, `fitStep` |
 | `with decimals`, `Decimals` | decimals in columns, a line with tenths (`scale`), a point that moves, a bar in pieces; `orderStep`, `pointStep`, `piecesStep`, `sizeStep`, `pairStep`. For shapes too, write `algebra decimals` |
+| `with sequences`, `Sequences` | a function machine (`machine`), square patterns of dots (`dots`); `jumpStep` (first and second differences), `runStep` (a rule, also backwards), `fitStep` (an *n*th term), `mapStep` (all inputs of an output). For `Algebra.chainStep` too, write `algebra sequences` |
 
 The comment above each step in `tooling/labs/kit/<part>.js` says what its data is. **A chapter with its own kind of drawing gets a
 new part**, not code copied into its labs: `kit/<name>.js` and `.css`, the name in `EXTRAS` of `kit.mjs` and in `NAMES` of
@@ -153,6 +154,8 @@ node tooling/labs/make/list-questions.mjs content/year-8/12-ratio-and-proportion
 - **Algebra proves itself**: `tooling/labs/algebra-check.mjs` reads the text signs as maths. `proved` works out every "Expand", "Factorise",
   "Solve" and "Find ... when ..."; `same` compares two expressions, `onlyOne` and `onlyTrue` test all the options of a question,
   `sameRange` two inequalities. Use it for every question with a letter
+- **Sequences prove themselves**: `tooling/labs/sequence-check.mjs` runs a rule in words (`ruled`, `run`), reads an *n*th term (`fits`,
+  `termsOf`), names the kind of a sequence (`kind`) and runs the machine of a picture (`outputs`, `machine`).
 - Test the step's tasks too: the goal can be reached, exactly once; the numbers in its `ok` text are right.
 - Test that the thing can exist: a pyramid that stands, a net that folds, a sloping side as long as it says, a hidden length that
   the drawing really has.

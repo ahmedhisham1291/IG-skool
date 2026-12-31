@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Functions with indices lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Functions with indices<small>Learner 9, Chapter 9</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra sequences -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Input and output',
+          intro: 'A square has a surprise: two different inputs can give the same output.',
+          map: [
+            {
+              q: 'Tap every input that gives 9.',
+              ops: [['square', 'pow', 2]],
+              from: -4,
+              to: 4,
+              want: 9,
+              ok: '3² = 9 and (−3)² = 9.',
+            },
+            {
+              q: 'Now the machine has two steps. Tap every input that gives 4.',
+              ops: [
+                ['+ 1', 'add', 1],
+                ['square', 'pow', 2],
+              ],
+              from: -4,
+              to: 4,
+              want: 4,
+              ok: '1 + 1 = 2 and −3 + 1 = −2. Not 1 and −1!',
+            },
+            {
+              q: 'Now cube. Tap every input that gives −8.',
+              ops: [['cube', 'pow', 3]],
+              from: -3,
+              to: 3,
+              want: -8,
+              ok: 'Only −2. A cube keeps the sign, so there is one input.',
+            },
+          ],
+          work: [
+            {
+              q: 'Find the output for each input.',
+              pic: ['machine', { ops: ['square', '− 7'] }],
+              parts: ['*x* = 5:  *y* = ', 18, '\n*x* = −3:  *y* = ', 2],
+              why: [
+                [[4, 100], 'First square, then subtract 7.'],
+                [[3, 1], '5² is 25, not 10.'],
+                [[18, 16], '(−3)² = 9, then subtract 7.'],
+              ],
+              hint: '25 − 7 and 9 − 7.',
+              ok: '18 and 2.',
+            },
+            {
+              q: 'Find the output for each input.',
+              pic: ['machine', { ops: ['× 2', 'square'] }],
+              parts: ['*x* = 3:  *y* = ', 36, '\n*x* = −5:  *y* = ', 100],
+              why: [
+                [[18, 50], 'First × 2, then square.'],
+                [[12, 20], '6² is 36, not 12.'],
+              ],
+              hint: '6² and (−10)².',
+              ok: 'This is (2*x*)², not 2*x*².',
+            },
+            {
+              q: 'Find the output for each input.',
+              neg: true,
+              pic: ['machine', { ops: ['cube', '+ 4'] }],
+              parts: ['*x* = 2:  *y* = ', 12, '\n*x* = −2:  *y* = ', -4],
+              why: [
+                [[12, 12], '(−2)³ is −8.'],
+                [[10, -2], '2³ is 8, not 6.'],
+                [[216, 8], 'First cube, then add 4.'],
+              ],
+              hint: '8 + 4 and −8 + 4.',
+              ok: '12 and −4.',
+            },
+          ],
+          practice: [
+            {
+              q: 'The function is *y* = *x*². Find *y* when *x* = −9.',
+              neg: true,
+              parts: ['*y* = ', 81],
+              why: [
+                [[-81], 'Negative times negative is positive.'],
+                [[-18], '*x*² is *x* × *x*, not 2 × *x*.'],
+                [[18], '9² is 81, not 18.'],
+              ],
+              hint: '−9 × −9.',
+              ok: '81.',
+            },
+            {
+              q: 'Find the outputs.',
+              neg: true,
+              pic: ['machine', { ops: ['square', '− 6'] }],
+              parts: ['*x* = −2:  *y* = ', -2, '\n*x* = 0:  *y* = ', -6, '\n*x* = 7:  *y* = ', 43],
+              why: [
+                [[-10, -6, 43], '(−2)² is 4, not −4.'],
+                [[64, 36, 1], 'First square, then subtract 6.'],
+                [[-2, 0, 43], '0 − 6 is −6.'],
+              ],
+              hint: '4 − 6, 0 − 6, 49 − 6.',
+              ok: '−2, −6 and 43.',
+            },
+            {
+              q: 'Find the outputs.',
+              neg: true,
+              pic: ['machine', { ops: ['cube', '+ 8'] }],
+              parts: ['*x* = −3:  *y* = ', -19, '\n*x* = 1:  *y* = ', 9],
+              why: [
+                [[35, 9], '(−3)³ is −27.'],
+                [[-1, 11], '3³ is 27, not 9.'],
+                [[125, 729], 'First cube, then add 8.'],
+              ],
+              hint: '−27 + 8.',
+              ok: '−19 and 9.',
+            },
+            {
+              q: 'Find the output for each input.',
+              pic: ['machine', { ops: ['− 5', 'square'] }],
+              parts: ['*x* = 2:  *y* = ', 9, '\n*x* = 8:  *y* = ', 9],
+              why: [
+                [
+                  [21, 59],
+                  'That would be: first subtract 25. Read the machine: first − 5, then square.',
+                ],
+                [[3, 3], 'Now square: 3 × 3.'],
+              ],
+              hint: '(−3)² and 3².',
+              ok: '2 and 8 are both 3 away from 5.',
+            },
+            {
+              q: 'The output is 32. The input *x* is negative. Find *x*.',
+              neg: true,
+              pic: ['machine', { ops: ['square', '÷ 2'] }],
+              parts: ['*x* = ', -8],
+              why: [
+                [[8], '*x* is negative here.'],
+                [[-4], 'First undo ÷ 2: 32 × 2 = 64.'],
+                [[-32], 'Find the square root of 64, do not halve.'],
+              ],
+              hint: 'Backwards: 32 × 2 = 64.',
+              ok: '(−8)² = 64 and 64 ÷ 2 = 32.',
+            },
+            {
+              q: 'The output is 25. The input *x* is negative. Find *x*.',
+              neg: true,
+              pic: ['machine', { ops: ['+ 4', 'square'] }],
+              parts: ['*x* = ', -9],
+              why: [
+                [[1], '1 gives 25 too, but *x* is negative here.'],
+                [[-5], 'That comes before + 4 is undone: −5 − 4.'],
+                [[-1], '−1 + 4 = 3, and 3² = 9.'],
+              ],
+              hint: '*x* + 4 = −5.',
+              ok: '−9 + 4 = −5 and (−5)² = 25.',
+            },
+            {
+              q: 'The function is *y* = (*x* + 2)². A student says: 3 and −3 give the same output. Is that right?',
+              options: [
+                'Yes, the machine has a square',
+                'No, they give 25 and 1',
+                'No, they give 25 and −25',
+              ],
+              a: 1,
+              why: ['The + 2 comes first. Try it.', '', 'A square is never negative.'],
+              hint: '(3 + 2)² and (−3 + 2)².',
+              ok: '5² = 25 and (−1)² = 1.',
+            },
+            {
+              q: 'The function is *y* = (2*x*)². Find *y* when *x* = [[1/4]].',
+              options: ['[[1/4]]', '[[1/8]]', '[[1/2]]', '1'],
+              a: 0,
+              why: [
+                '',
+                'First × 2: [[1/2]]. Then square it.',
+                'Now square it.',
+                '2 × [[1/4]] is [[1/2]], not 1.',
+              ],
+              hint: '2 × [[1/4]] = [[1/2]].',
+              ok: '[[1/2]] × [[1/2]] = [[1/4]].',
+            },
+            {
+              q: 'The machine gives 40 for *x* = 2. Find the number in the second step. Then find *x* when *y* = −135.',
+              neg: true,
+              pic: ['machine', { ops: ['cube', '× ?'] }],
+              parts: ['Number: ', 5, '\n*x* = ', -3],
+              why: [
+                [[20, -3], '2³ is 8. 8 × ? = 40.'],
+                [[5, 3], '(−3)³ is negative, 3³ is not.'],
+                [[5, -27], 'Now find the cube root of −27.'],
+                [[5, -9], 'Which number cubed is −27?'],
+              ],
+              hint: '8 × ? = 40. Then −135 ÷ 5 = −27.',
+              ok: '(−3)³ × 5 = −135.',
+            },
+            {
+              q: 'Which ones are positive for every negative *x*?',
+              cols: 2,
+              options: ['*x*^{4}', '6 − *x*³', '*x*³ + 6', '(*x* − 5)²'],
+              a: ['*x*^{4}', '6 − *x*³', '(*x* − 5)²'],
+              why: { '*x*³ + 6': 'Try *x* = −2: −8 + 6 is negative.' },
+              hint: 'Try *x* = −1 and *x* = −2.',
+              ok: '*x*³ is negative, so 6 − *x*³ is more than 6.',
+            },
+          ],
+          end: 'You can work out inputs and outputs with powers.',
+          how: [
+            'For every question',
+            'Do the steps in the order of the machine.',
+            'A square is never negative, a cube keeps the sign.',
+            'Backwards: a square has two inputs.',
+          ],
+          words: [
+            ['Input', 'The number *x* that goes in'],
+            ['Output', 'The number *y* that comes out'],
+            ['Square root', 'Undoes a square'],
+            ['Cube root', 'Undoes a cube'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Sequences.pictures,
+            steps: [
+              Sequences.mapStep(
+                {
+                  id: 'map',
+                  tab: 'Map',
+                  how: [
+                    'What to look for',
+                    'The line goes from the input to the output.',
+                    'Is there a second input?',
+                    'Try a negative number too.',
+                  ],
+                },
+                DATA.map,
+              ),
+              {
+                id: 'work',
+                tab: 'Machine',
+                how: [
+                  'Three steps',
+                  'Do the first box.',
+                  'Do the second box.',
+                  'Take care with the minus.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

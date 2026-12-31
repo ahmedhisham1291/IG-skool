@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Linear and non-linear sequences lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Linear and non-linear sequences<small>Learner 9, Chapter 9</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra sequences -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Look at the differences',
+          intro:
+            'Find the difference between each term and the next. When all are the same, the sequence is linear.',
+          jump: [
+            {
+              q: 'Fill in each difference. Then decide.',
+              list: [7, 10, 13, 16],
+              deep: 1,
+              kinds: [
+                ['Linear', ''],
+                ['Non-linear', 'All the differences are the same.'],
+              ],
+              ok: '+ 3 every time: linear.',
+            },
+            {
+              q: 'Now this one.',
+              list: [6, 8, 11, 15],
+              deep: 1,
+              kinds: [
+                ['Linear', 'It goes up, but by a different number each time.'],
+                ['Non-linear', ''],
+              ],
+              ok: 'The differences are 2, 3 and 4: non-linear.',
+            },
+            {
+              q: 'This one goes down.',
+              list: [20, 17.5, 15, 12.5],
+              deep: 1,
+              kinds: [
+                ['Linear', ''],
+                ['Non-linear', 'All the differences are the same.'],
+              ],
+              ok: '− 2.5 every time. A linear sequence can go down.',
+            },
+          ],
+          work: [
+            {
+              q: 'The first term is 25. The rule is: subtract 3, subtract 5, subtract 7. Write the next three terms.',
+              parts: ['25, ', 22, ', ', 17, ', ', 10],
+              why: [
+                [[22, 19, 16], 'The number changes each time: 3, then 5, then 7.'],
+                [[22, 20, 18], 'Start again from the last term, not from 25.'],
+              ],
+              hint: '25 − 3, then − 5, then − 7.',
+              ok: '22, 17, 10.',
+            },
+            {
+              q: 'The first term is 1.2. The rule is: add 0.4. Write the next three terms.',
+              parts: ['1.2, ', 1.6, ', ', 2, ', ', 2.4],
+              why: [
+                [[1.6, 1.1, 1.5], '1.6 + 0.4 is 2.0.'],
+                [[1.6, 2.4, 3.2], 'Add 0.4 each time, not 0.8.'],
+              ],
+              hint: '1.2 + 0.4 = 1.6.',
+              ok: '1.6, 2, 2.4: linear.',
+            },
+            {
+              q: 'This sequence is linear. Find the two missing terms.',
+              parts: ['5, ', 8, ', ', 11, ', 14'],
+              why: [
+                [[9.5, 9.5], 'There are two different terms between 5 and 14.'],
+                [[6, 7], 'From 5 to 14 there are 3 equal steps.'],
+                [[9.5, 14], 'From 5 to 14 there are 3 equal steps.'],
+              ],
+              hint: '14 − 5 = 9, in 3 equal steps.',
+              ok: 'Each step is 9 ÷ 3 = 3.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Which sequences are linear?',
+              cols: 1,
+              options: [
+                '4, 9, 14, 19',
+                '2, 4, 8, 16',
+                '30, 24, 18, 12',
+                '50, 49, 47, 44',
+                '1, −3, −7, −11',
+              ],
+              a: ['4, 9, 14, 19', '30, 24, 18, 12', '1, −3, −7, −11'],
+              why: {
+                '2, 4, 8, 16': 'The differences are 2, 4 and 8.',
+                '50, 49, 47, 44': 'The differences are −1, −2 and −3.',
+              },
+              hint: 'Find the differences.',
+              ok: '+ 5, − 6 and − 4 every time.',
+            },
+            {
+              q: 'Find the next term.',
+              parts: ['5, 8, 14, 23, ', 35],
+              why: [
+                [[32], 'The last difference was 9. The next one is bigger.'],
+                [[33], 'The differences are 3, 6 and 9. What comes next?'],
+              ],
+              hint: 'The differences are 3, 6, 9.',
+              ok: '23 + 12 = 35.',
+            },
+            {
+              q: 'This sequence is linear. What is the next term?',
+              eq: '2[[1/2]], 3[[3/4]], 5, ?',
+              options: ['6', '6[[1/4]]', '6[[1/2]]'],
+              a: 1,
+              why: [
+                'The difference is 1[[1/4]], not 1.',
+                '',
+                'The difference is 1[[1/4]], not 1[[1/2]].',
+              ],
+              hint: '5 − 3[[3/4]] = 1[[1/4]].',
+              ok: '5 + 1[[1/4]] = 6[[1/4]].',
+            },
+            {
+              q: 'The same number is added each time: −7, ?, ?, −5.2. Which number is it?',
+              parts: [0.6, ''],
+              why: [
+                [[1.8], 'That is all three steps together.'],
+                [[0.9], 'From −7 to −5.2 there are 3 steps, not 2.'],
+                [[12.2], 'From −7 to −5.2 is only a small step up.'],
+              ],
+              hint: 'From −7 to −5.2 it goes up by 1.8, in 3 steps.',
+              ok: '1.8 ÷ 3 = 0.6.',
+            },
+            {
+              q: 'This sequence is linear. Find the first two terms.',
+              parts: ['', 13, ', ', 10.5, ', 8, 5.5, 3'],
+              why: [
+                [[3, 5.5], 'It goes down to the right. So it goes up to the left.'],
+                [[10.5, 13], 'The first term is the biggest.'],
+              ],
+              hint: 'Each time − 2.5. Backwards: + 2.5.',
+              ok: '8 + 2.5 = 10.5 and 10.5 + 2.5 = 13.',
+            },
+            {
+              q: 'The first term is 40. The rule is: subtract 2, subtract 5, subtract 8, and so on. What is the fourth term?',
+              parts: [25, ''],
+              why: [
+                [[33], 'That is the third term.'],
+                [[34], 'Subtract 2, then 5, then 8. Not 2 each time.'],
+                [[32], 'Subtract 2 and 5 as well.'],
+                [[14], 'That is the fifth term.'],
+              ],
+              hint: '38, 33, ...',
+              ok: '40 − 2 − 5 − 8 = 25.',
+            },
+            {
+              q: 'The first term is 20. The rule is: divide by 2, then add 6. Write the next three terms.',
+              parts: ['20, ', 16, ', ', 14, ', ', 13],
+              why: [
+                [[16, 12, 8], 'It is not − 4 each time. Use the rule again on 16.'],
+                [[13, 9.5, 7.75], 'First divide, then add.'],
+              ],
+              hint: '20 ÷ 2 + 6 = 16. Then 16 ÷ 2 + 6.',
+              ok: 'The differences are −4, −2 and −1: non-linear.',
+            },
+            {
+              q: 'The rule is: add 1, add 2, add 3, add 4. The fifth term is 30. What is the first term?',
+              parts: [20, ''],
+              why: [
+                [[26], 'That is the fourth term. Go on backwards.'],
+                [[40], 'Go backwards: subtract.'],
+                [[25], 'To reach the fifth term you add 4 times, not 5 times.'],
+              ],
+              hint: 'Take away 4, 3, 2 and 1.',
+              ok: '30 − 10 = 20.',
+            },
+            {
+              q: 'Is 100, 81, 64, 49 linear?',
+              options: [
+                'Yes, it goes down each time',
+                'No, the differences are −19, −17 and −15',
+                'Yes, all are square numbers',
+              ],
+              a: 1,
+              why: [
+                'It must go down by the same number each time.',
+                '',
+                'Square numbers do not have equal differences.',
+              ],
+              hint: 'Find the differences.',
+              ok: 'Different differences: non-linear.',
+            },
+            {
+              q: 'A linear sequence has the first term 4 and the fourth term 19. What is the second term?',
+              parts: [9, ''],
+              why: [
+                [[11.5], 'That is half of the way. There are 3 steps.'],
+                [[7.75], 'From the first to the fourth term there are 3 steps, not 4.'],
+                [[5], 'That is the difference. Add it to 4.'],
+              ],
+              hint: '19 − 4 = 15, in 3 steps.',
+              ok: '15 ÷ 3 = 5 and 4 + 5 = 9.',
+            },
+          ],
+          end: 'You can tell a linear sequence from a non-linear one.',
+          how: [
+            'For every question',
+            'Write the differences.',
+            'All the same: linear.',
+            'Not the same: non-linear.',
+          ],
+          words: [
+            ['Term', 'One number of a sequence'],
+            ['Term-to-term rule', 'How you get from one term to the next'],
+            ['Linear', 'The same difference each time'],
+            ['Non-linear', 'The difference changes'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Sequences.pictures,
+            steps: [
+              Sequences.jumpStep(
+                {
+                  id: 'jump',
+                  tab: 'Differences',
+                  how: [
+                    'What to look for',
+                    'How do you get from one term to the next?',
+                    'Down means a minus.',
+                    'Are all the boxes the same?',
+                  ],
+                },
+                DATA.jump,
+              ),
+              {
+                id: 'work',
+                tab: 'Terms',
+                how: [
+                  'Three steps',
+                  'Read the rule to the end.',
+                  'Always start from the last term.',
+                  'Missing terms: count the steps.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
