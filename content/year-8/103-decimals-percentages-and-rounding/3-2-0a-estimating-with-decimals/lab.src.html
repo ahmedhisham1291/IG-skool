@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Estimating with decimals lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Estimating with decimals<small>Learner 9, Chapter 3</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra decimals -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'About how much?',
+          intro:
+            'Round each number to one easy digit and work that out. Then you know where the decimal point must be.',
+          words: [
+            ['Estimate', 'a quick answer that is about right'],
+            ['1 significant figure', 'keep the first digit that is not 0'],
+            ['× a number below 1', 'the answer gets smaller'],
+            ['÷ a number below 1', 'the answer gets greater'],
+          ],
+          round: [
+            {
+              q: 'Estimate 0.23 × 37.8.',
+              lines: ['0.23 × 37.8', '0.2 × 40', '8'],
+              moves: [
+                [
+                  ['0 × 38', 'Then the answer is 0. Keep the first digit that is not 0.'],
+                  ['0.2 × 40', ''],
+                  ['2 × 40', '0.23 is less than 1.'],
+                ],
+                [
+                  ['80', '0.2 of 40 is less than 40.'],
+                  ['8', ''],
+                ],
+              ],
+              ok: 'The exact answer is 8.694. It is close to 8.',
+            },
+            {
+              q: 'Estimate 11.78 ÷ 0.19.',
+              lines: ['11.78 ÷ 0.19', '12 ÷ 0.2', '120 ÷ 2', '60'],
+              moves: [
+                [
+                  ['12 ÷ 0.2', ''],
+                  ['12 ÷ 2', '0.19 is far from 2.'],
+                ],
+                [
+                  ['12 ÷ 2', 'Both numbers × 10.'],
+                  ['120 ÷ 2', ''],
+                ],
+                [
+                  ['60', ''],
+                  ['6', '12 ÷ 2 is 6. Here it is 120 ÷ 2.'],
+                ],
+              ],
+              ok: 'The exact answer is 62.',
+            },
+            {
+              q: 'Estimate [[58.7 × 4.1/0.19]].',
+              lines: ['[[58.7 × 4.1/0.19]]', '[[60 × 4/0.2]]', '[[240/0.2]]', '1200'],
+              moves: [
+                [
+                  ['[[60 × 4/0.2]]', ''],
+                  ['[[60 × 4/2]]', '0.19 is about 0.2.'],
+                ],
+                [
+                  ['[[240/0.2]]', ''],
+                  ['[[64/0.2]]', 'It is 60 × 4.'],
+                ],
+                [
+                  ['120', '240 ÷ 0.2 is 2400 ÷ 2.'],
+                  ['1200', ''],
+                ],
+              ],
+              ok: 'Dividing by 0.2 makes it five times as much.',
+            },
+          ],
+          point: [
+            {
+              q: '23 × 37 = 851. So where is the point in 2.3 × 3.7? Estimate: 2 × 4 = 8.',
+              a: 2.3,
+              b: 3.7,
+              ok: '8.51 is close to 8.',
+            },
+            {
+              q: '47 × 61 = 2867. So where is the point in 0.047 × 6.1? Estimate: 0.05 × 6 = 0.3.',
+              a: 0.047,
+              b: 6.1,
+              ok: '0.2867 is close to 0.3.',
+            },
+            {
+              q: '125 × 8 = 1000. So where is the point in 1.25 × 0.8? Estimate: 1 × 1 = 1.',
+              a: 1.25,
+              b: 0.8,
+              ok: '1.000 is 1. Count the places before you drop the zeros.',
+            },
+          ],
+          work: [
+            {
+              q: 'Estimate, then work it out: 4.2 × 28.5.',
+              parts: ['4 × 30 = ', 120, '\n4.2 × 28.5 = ', 119.7],
+              why: [
+                [[120, 1197], 'The estimate is 120. Move the point.'],
+                [[120, 11.97], 'The estimate is 120. Move the point.'],
+                [[12, 119.7], '4 × 3 = 12, so 4 × 30 = 120.'],
+              ],
+              hint: '42 × 285 = 11 970.',
+              ok: '119.7 is very close to 120.',
+            },
+            {
+              q: 'Estimate, then work it out: 17.1 ÷ 0.38.',
+              parts: ['16 ÷ 0.4 = ', 40, '\n17.1 ÷ 0.38 = ', 45],
+              why: [
+                [[4, 45], '16 ÷ 0.4 is 160 ÷ 4.'],
+                [[40, 4.5], 'The estimate is 40.'],
+                [[40, 450], 'The estimate is 40.'],
+              ],
+              hint: '1710 ÷ 38.',
+              ok: '16 and 0.4 are easy to divide, so take 16.',
+            },
+            {
+              q: 'A rectangle has the area 0.252 m^{2} and the height 0.36 m. Estimate its length, then work it out.',
+              parts: ['0.24 ÷ 0.4 = ', 0.6, '\n0.252 ÷ 0.36 = ', 0.7],
+              why: [
+                [[6, 7], '0.24 ÷ 0.4 = 2.4 ÷ 4.'],
+                [[0.06, 0.07], '2.4 ÷ 4 = 0.6.'],
+                [[0.6, 7], 'The estimate is 0.6.'],
+              ],
+              hint: '25.2 ÷ 36.',
+              ok: '0.36 × 0.7 = 0.252.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Which is the best estimate for 0.48 × 61?',
+              cols: 2,
+              options: ['3', '30', '300'],
+              a: 1,
+              why: [
+                '0.48 is about a half, not a twentieth.',
+                '',
+                '0.48 is less than 1, so it is less than 61.',
+              ],
+              hint: 'Half of 60.',
+              ok: '0.5 × 60 = 30.',
+            },
+            {
+              q: 'Which is the best estimate for 7.9 ÷ 0.021?',
+              cols: 2,
+              options: ['4', '40', '400'],
+              a: 2,
+              why: [
+                '8 ÷ 2 = 4, but you divide by 0.02.',
+                '0.2 fits 40 times into 8, 0.02 ten times more.',
+                '',
+              ],
+              hint: '800 ÷ 2.',
+              ok: '8 ÷ 0.02 = 800 ÷ 2 = 400.',
+            },
+            {
+              q: 'The digits of 6.2 × 0.53 are 3286. Write the answer.',
+              parts: [3.286, ''],
+              why: [
+                [[32.86], 'About 6 × 0.5 = 3.'],
+                [[0.3286], 'About 6 × 0.5 = 3.'],
+                [[328.6], 'About 6 × 0.5 = 3.'],
+              ],
+              hint: '6 × 0.5.',
+              ok: '3.286 is close to 3.',
+            },
+            {
+              q: 'Is 50.4 ÷ 0.63 equal to 8, 80 or 800? Estimate first.',
+              cols: 2,
+              options: ['8', '80', '800'],
+              a: 1,
+              why: ['That is 5.04 ÷ 0.63.', '', 'That is 504 ÷ 0.63.'],
+              hint: '48 ÷ 0.6 = 480 ÷ 6.',
+              ok: '0.63 × 80 = 50.4.',
+            },
+            {
+              q: 'Do not work them out. Tap everything that is true.',
+              cols: 2,
+              options: [
+                '5.7 × 0.62 > 5.7',
+                '4.3 ÷ 0.95 > 4.3',
+                '12 × 1.02 < 12',
+                '45 ÷ 1.45 < 45',
+                '8.6 × 0.99 < 8.6',
+              ],
+              a: ['4.3 ÷ 0.95 > 4.3', '45 ÷ 1.45 < 45', '8.6 × 0.99 < 8.6'],
+              why: {
+                '5.7 × 0.62 > 5.7': '0.62 is less than 1: the answer is smaller.',
+                '12 × 1.02 < 12': '1.02 is more than 1: the answer is greater.',
+              },
+              hint: 'Is the second number more or less than 1?',
+              ok: '× below 1: smaller. ÷ below 1: greater.',
+            },
+            {
+              q: '34 × 26 = 884. Use it.',
+              parts: ['3.4 × 2.6 = ', 8.84, '\n0.34 × 26 = ', 8.84, '\n34 × 0.026 = ', 0.884],
+              why: [
+                [[88.4, 8.84, 0.884], 'About 3 × 3 = 9.'],
+                [[8.84, 88.4, 0.884], 'About a third of 26.'],
+                [[8.84, 8.84, 8.84], 'Three decimal places.'],
+              ],
+              hint: 'Estimate each one: 9, 9 and 0.9.',
+              ok: 'The digits are always 884.',
+            },
+            {
+              q: '34 × 26 = 884. Use it to divide.',
+              parts: ['88.4 ÷ 3.4 = ', 26, '\n8.84 ÷ 0.26 = ', 34],
+              why: [
+                [[2.6, 34], 'About 90 ÷ 3 = 30.'],
+                [[26, 3.4], 'About 9 ÷ 0.3 = 30.'],
+                [[34, 26], 'It is the other way round.'],
+              ],
+              hint: '884 ÷ 34, and 884 ÷ 26.',
+              ok: 'Both numbers × 10, or both × 100.',
+            },
+            {
+              q: 'A student writes 0.31 × 42.5 = 131.75. The digits are right. What is the answer?',
+              cols: 2,
+              options: ['1.3175', '13.175', '131.75', '0.13175'],
+              a: 1,
+              why: [
+                'About 0.3 × 40 = 12.',
+                '',
+                'It must be less than 42.5.',
+                'About 0.3 × 40 = 12.',
+              ],
+              hint: '0.3 × 40.',
+              ok: '13.175 is close to 12.',
+            },
+            {
+              q: 'Work out [[48 × 0.5/0.04 × 3]].',
+              parts: ['Top: ', 24, '\nBelow: ', 0.12, '\nAnswer: ', 200],
+              why: [
+                [[24, 1.2, 20], '0.04 × 3 = 0.12.'],
+                [[240, 0.12, 2000], 'Half of 48 is 24.'],
+                [[24, 0.12, 2], '24 ÷ 0.12 is 2400 ÷ 12.'],
+              ],
+              hint: '2400 ÷ 12.',
+              ok: 'First the top, then below, then divide.',
+            },
+            {
+              q: 'Tap everything that is 0.15.',
+              cols: 2,
+              options: ['3 × 0.05', '30 × 0.05', '0.3 × 0.5', '0.005 × 30', '0.03 × 0.5'],
+              a: ['3 × 0.05', '0.3 × 0.5', '0.005 × 30'],
+              why: { '30 × 0.05': 'That is 1.5.', '0.03 × 0.5': 'That is 0.015.' },
+              hint: '3 × 5 = 15. Then count the places.',
+              ok: 'Zeros in front and behind both count.',
+            },
+            {
+              q: 'A circle has the circumference 2.48 m. Use π = 3.1.',
+              parts: ['Diameter: ', 0.8, ' m\nRadius: ', 0.4, ' m'],
+              why: [
+                [[8, 4], 'About 2.4 ÷ 3 = 0.8.'],
+                [[0.8, 1.6], 'The radius is half of the diameter.'],
+                [[0.08, 0.04], 'About 2.4 ÷ 3 = 0.8.'],
+              ],
+              hint: '24.8 ÷ 31.',
+              ok: '3.1 × 0.8 = 2.48.',
+            },
+            {
+              q: 'Tap everything that is true.',
+              cols: 2,
+              options: [
+                '0.4^{2} = 0.16',
+                '0.05^{2} = 0.25',
+                '√0.09 = 0.3',
+                '√0.4 = 0.2',
+                '1.2^{2} = 1.44',
+              ],
+              a: ['0.4^{2} = 0.16', '√0.09 = 0.3', '1.2^{2} = 1.44'],
+              why: {
+                '0.05^{2} = 0.25': '0.05 × 0.05 has four decimal places: 0.0025.',
+                '√0.4 = 0.2': '0.2 × 0.2 = 0.04.',
+              },
+              hint: 'Multiply back.',
+              ok: 'A root of a number below 1 is greater than the number.',
+            },
+          ],
+          end: 'You can check decimals with an estimate.',
+          how: [
+            'For every question',
+            'Round to one digit that is not 0.',
+            'Work that out.',
+            'Is your answer close to it?',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Decimals.pictures,
+            steps: [
+              Algebra.moveStep(
+                {
+                  id: 'round',
+                  tab: 'Round',
+                  how: [
+                    'What to look for',
+                    'Keep the first digit that is not 0.',
+                    'Dividing: make the second number whole.',
+                    'It is only about right.',
+                  ],
+                },
+                DATA.round,
+              ),
+              Decimals.pointStep(
+                {
+                  id: 'point',
+                  tab: 'Point',
+                  how: [
+                    'What to look for',
+                    'The digits are right already.',
+                    'Which place is close to the estimate?',
+                    'Check: count the decimal places.',
+                  ],
+                },
+                DATA.point,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: ['Three steps', 'Estimate.', 'Work out with whole numbers.', 'Put the point.'],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

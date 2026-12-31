@@ -10,6 +10,8 @@ export default defineConfig({
   testMatch: /labs\.spec\.ts/,
   fullyParallel: true,
   workers: process.env.CI ? 6 : 2,
+  // A lab with 12 questions and long numbers takes about 25 seconds with six workers; every question is still played.
+  timeout: 60_000,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['list']] : 'list',

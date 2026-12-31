@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Interior angles of polygons lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Interior angles of polygons<small>Learner 9, Chapter 5</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with angles -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Cut it into triangles',
+          intro:
+            'From one corner you can cut a polygon with *n* sides into *n* − 2 triangles. Each triangle has 180°.',
+          words: [
+            ['Interior angle', 'an angle inside'],
+            ['Regular', 'all sides and all angles are equal'],
+            ['Sum', '(*n* − 2) × 180°'],
+            ['Names', '5 pentagon, 6 hexagon, 8 octagon, 9 nonagon, 10 decagon'],
+          ],
+          cut: [
+            {
+              q: 'Which polygon has the angle sum 900°?',
+              want: 7,
+              start: 4,
+              ok: '5 triangles, so 7 sides: always 2 more.',
+            },
+            {
+              q: 'Which polygon has the angle sum 1440°?',
+              want: 10,
+              start: 7,
+              ok: '1440 ÷ 180 = 8 triangles, so 10 sides.',
+            },
+            {
+              q: 'Which regular polygon has angles of 135°?',
+              want: 8,
+              start: 5,
+              each: true,
+              ok: 'The sum 1080° is shared by 8 equal angles.',
+            },
+          ],
+          round: [
+            {
+              q: 'Two octagons meet at a point. Close the gap.',
+              put: [8, 8],
+              may: [3, 4, 6],
+              ok: 'Octagons and squares cover a floor together.',
+            },
+            {
+              q: 'Two squares meet at a point. Close the gap with one kind.',
+              put: [4, 4],
+              may: [3, 5, 6],
+              ok: '90 + 90 + 60 + 60 + 60 = 360.',
+            },
+            {
+              q: 'One hexagon is there. Close the gap. There is more than one way.',
+              put: [6],
+              may: [3, 4, 6],
+              ok: 'The angles at one point must make 360°.',
+            },
+          ],
+          work: [
+            {
+              q: 'Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [4.2, 0], C: [5.23, 2.82], D: [3.73, 5.42], E: [-0.38, 4.32] },
+                  shapes: ['ABCDE'],
+                  arcs: [
+                    ['B', 'A', 'E', '95°'],
+                    ['C', 'B', 'A', '110°'],
+                    ['D', 'C', 'B', '130°'],
+                    ['E', 'D', 'C', '105°'],
+                    ['A', 'E', 'D', 'x'],
+                  ],
+                },
+              ],
+              parts: ['Sum of the angles: ', 540, '°\n*x* = ', 100, '°'],
+              why: [
+                [[360, 80], 'That is for four sides. Five sides: 3 triangles.'],
+                [[900, 460], '5 sides make 3 triangles, not 5.'],
+                [[540, 440], 'That is the sum of the four angles you know. Subtract it.'],
+              ],
+              hint: '3 × 180.',
+              ok: '540 − 440 = 100.',
+            },
+            {
+              q: 'Work out the angles of a regular octagon.',
+              parts: ['Triangles: ', 6, '\nSum: ', 1080, '°\nEach angle: ', 135, '°'],
+              why: [
+                [[8, 1440, 180], '8 sides: 8 − 2 triangles.'],
+                [[6, 1080, 180], 'Share the sum between 8 angles, not 6.'],
+                [[7, 1260, 157.5], '8 sides: 8 − 2 triangles.'],
+              ],
+              hint: '8 − 2 = 6.',
+              ok: '1080 ÷ 8 = 135.',
+            },
+            {
+              q: 'The angles of a pentagon are *x*°, *x*°, *x*°, *x*° and (*x* + 40)°.',
+              parts: ['5*x* + 40 = ', 540, '\n*x* = ', 100, '\nLargest angle: ', 140, '°'],
+              why: [
+                [[540, 108, 148], 'Take 40 away first.'],
+                [[360, 64, 104], 'A pentagon has 540°.'],
+                [[540, 100, 100], 'The largest one is *x* + 40.'],
+              ],
+              hint: '500 ÷ 5.',
+              ok: '4 × 100 + 140 = 540.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Four angles of a pentagon are 115° each. Work out the fifth one.',
+              parts: ['The angle is ', 80, '°'],
+              why: [
+                [[115], 'Then the sum would be 575°.'],
+                [[108], 'It is not regular.'],
+                [[260], 'A pentagon has 540°, not 720°.'],
+              ],
+              hint: '540 − 4 × 115.',
+              ok: '540 − 460 = 80.',
+            },
+            {
+              q: 'Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    A: [0, 0],
+                    B: [3.6, 0],
+                    C: [5.91, 2.76],
+                    D: [4.98, 6.24],
+                    E: [1.54, 8.64],
+                    F: [-1.73, 4.75],
+                  },
+                  shapes: ['ABCDEF'],
+                  high: 190,
+                  arcs: [
+                    ['B', 'A', 'F', '110°'],
+                    ['C', 'B', 'A', '130°'],
+                    ['D', 'C', 'B', '125°'],
+                    ['E', 'D', 'C', '140°'],
+                    ['F', 'E', 'D', '95°'],
+                    ['A', 'F', 'E', 'x'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 120, '°'],
+              why: [
+                [[300], 'Six sides: 4 triangles, 720°.'],
+                [[600], 'That is the sum of the five angles.'],
+                [[100], '110 + 130 + 125 + 140 + 95 = 600.'],
+              ],
+              hint: '720 − 600.',
+              ok: '6 − 2 = 4 triangles.',
+            },
+            {
+              q: 'A regular decagon has 10 sides. Work out the sum of its angles and one angle.',
+              parts: ['Sum: ', 1440, '°\nOne angle: ', 144, '°'],
+              why: [
+                [[1800, 180], '10 − 2 = 8 triangles.'],
+                [[1440, 180], 'Divide by 10 angles, not by 8.'],
+                [[1080, 108], 'That is the sum for 8 sides.'],
+              ],
+              hint: '8 × 180.',
+              ok: '1440 ÷ 10 = 144.',
+            },
+            {
+              q: 'Which numbers can be the angle sum of a polygon?',
+              options: ['540°', '800°', '900°', '1800°', '2000°'],
+              a: ['540°', '900°', '1800°'],
+              why: {
+                '800°': '800 ÷ 180 is not a whole number.',
+                '2000°': '2000 ÷ 180 is not a whole number.',
+              },
+              hint: 'It must be a multiple of 180.',
+              ok: '3, 5 and 10 triangles.',
+              cols: 2,
+            },
+            {
+              q: 'Seven angles of an octagon are 140° each. Work out the eighth one.',
+              parts: ['The angle is ', 100, '°'],
+              why: [
+                [[140], 'Then the sum would be 1120°.'],
+                [[460], '8 sides: 6 triangles, 1080°.'],
+                [[135], 'It is not regular.'],
+              ],
+              hint: '1080 − 7 × 140.',
+              ok: '1080 − 980 = 100.',
+            },
+            {
+              q: 'This shape has 6 sides. Five angles are right angles. Find *x*, the angle inside.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [6, 0], C: [6, 2.4], D: [2.6, 2.4], E: [2.6, 5], F: [0, 5] },
+                  shapes: ['ABCDEF'],
+                  arcs: [
+                    ['B', 'A', 'F', '90'],
+                    ['C', 'B', 'A', '90'],
+                    ['D', 'C', 'B', '90'],
+                    ['F', 'E', 'D', '90'],
+                    ['A', 'F', 'E', '90'],
+                    ['E', 'D', 'C', 'x'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 270, '°'],
+              why: [
+                [[90], 'Look inside the shape: it is more than 180°.'],
+                [[180], 'That would be a straight line.'],
+                [[450], 'That is the sum of the five right angles.'],
+              ],
+              hint: '720 − 5 × 90.',
+              ok: 'An angle inside can be more than 180°.',
+            },
+            {
+              q: 'The angles of a pentagon are *y*°, (*y* + 10)°, (*y* + 20)°, (*y* + 30)° and (*y* + 40)°.',
+              parts: ['*y* = ', 88, '\nLargest angle: ', 128, '°'],
+              why: [
+                [[108, 148], 'Take the 100 away first.'],
+                [[52, 92], 'A pentagon has 540°.'],
+                [[88, 88], 'The largest one is *y* + 40.'],
+              ],
+              hint: '5*y* + 100 = 540.',
+              ok: '440 ÷ 5 = 88.',
+            },
+            {
+              q: 'Which regular polygons cover a floor alone, without gaps?',
+              options: ['Triangle', 'Square', 'Pentagon', 'Hexagon', 'Octagon'],
+              a: ['Triangle', 'Square', 'Hexagon'],
+              why: {
+                Pentagon: '360 ÷ 108 is not a whole number.',
+                Octagon: '360 ÷ 135 is not a whole number.',
+              },
+              hint: 'The angle must fit into 360° without a rest.',
+              ok: '6 × 60, 4 × 90 and 3 × 120.',
+              cols: 2,
+            },
+            {
+              q: 'Two regular pentagons and one more regular polygon meet at a point without a gap.',
+              parts: ['Its angle: ', 144, '°\nIts sides: ', 10, ''],
+              why: [
+                [[108, 5], '360 − 108 − 108.'],
+                [[144, 8], 'An octagon has 135°.'],
+                [[252, 10], 'Take both pentagons away.'],
+              ],
+              hint: 'Which regular polygon has 144°?',
+              ok: '(10 − 2) × 180 ÷ 10 = 144.',
+            },
+            {
+              q: 'Which one is also the angle sum of a polygon with *n* sides?',
+              options: ['90(2*n* − 4)', '180*n* − 2', '90*n* − 4', '180(*n* + 2)'],
+              a: 0,
+              why: [
+                '',
+                'The 2 is multiplied by 180 too.',
+                'Try *n* = 3: it must be 180.',
+                'It is *n* − 2 triangles.',
+              ],
+              hint: 'Try *n* = 4: it must be 360.',
+              ok: '90(2*n* − 4) = 180*n* − 360 = 180(*n* − 2).',
+              cols: 2,
+            },
+            {
+              q: 'The shape in the middle of the star is a regular pentagon.',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    A: [0, 1.6],
+                    B: [-1.52, 0.49],
+                    C: [-0.94, -1.29],
+                    D: [0.94, -1.29],
+                    E: [1.52, 0.49],
+                    V: [-2.46, 3.39],
+                    W: [-3.98, -1.29],
+                    X: [0, -4.19],
+                    Y: [3.98, -1.29],
+                    Z: [2.46, 3.39],
+                  },
+                  shapes: ['ABCDE', 'ABV', 'BCW', 'CDX', 'DEY', 'EAZ'],
+                  high: 210,
+                  arcs: [
+                    ['E', 'D', 'C', 'a'],
+                    ['Y', 'D', 'E', 'b'],
+                    ['D', 'X', 'C', 'c'],
+                  ],
+                },
+              ],
+              parts: ['*a* = ', 108, '°\n*b* = ', 72, '°\n*c* = ', 36, '°'],
+              why: [
+                [[108, 72, 108], 'The triangle has two angles of 72°.'],
+                [[72, 108, 36], '*a* is inside the pentagon.'],
+                [[108, 72, 72], '180 − 72 − 72.'],
+              ],
+              hint: '540 ÷ 5, then the straight line, then the triangle.',
+              ok: '180 − 2 × 72 = 36.',
+            },
+          ],
+          end: 'You can find the angles of any polygon.',
+          how: [
+            'For every question',
+            'Sides minus 2: that many triangles.',
+            'Times 180°.',
+            'Regular? Share the sum equally.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Angles.pictures,
+            steps: [
+              Angles.cutStep(
+                {
+                  id: 'cut',
+                  tab: 'Cut',
+                  how: [
+                    'What to look for',
+                    'All cuts start at one corner.',
+                    'Count the triangles.',
+                    '2 fewer than sides.',
+                  ],
+                },
+                DATA.cut,
+              ),
+              Angles.roundStep(
+                {
+                  id: 'round',
+                  tab: 'Fit',
+                  how: [
+                    'What to look for',
+                    'Round a point: 360°.',
+                    'How much is still open?',
+                    'Which angle fits?',
+                  ],
+                },
+                DATA.round,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three steps',
+                  'How many triangles?',
+                  'The sum.',
+                  'What is missing, or one of all.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
