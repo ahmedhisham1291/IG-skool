@@ -923,10 +923,11 @@ declare
   v_gift uuid;
 begin
   select coalesce(sum(e.points), 0) into v_today from public.point_events e
-  where e.kid_id = p_kid
+  where e.kid_id = p_kid and e.kind <> 'streak'
     and e.earned_at >= (date_trunc('day', now() at time zone public.study_zone()) at time zone public.study_zone());
   insert into public.point_events (kid_id, kind, ref, points)
-  values (p_kid, p_kind, p_ref, greatest(0, least(p_points, 200 - v_today)))
+  values (p_kid, p_kind, p_ref,
+    case when p_kind = 'streak' then p_points else greatest(0, least(p_points, 200 - v_today)) end)
   on conflict (kid_id, kind, ref) do nothing;
   if not found then return; end if;
   update public.gifts g set reached_at = now()
@@ -942,7 +943,7 @@ $$;
 ALTER FUNCTION "public"."award_points"("p_kid" "uuid", "p_kind" "text", "p_ref" "text", "p_points" integer) OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."award_points"("p_kid" "uuid", "p_kind" "text", "p_ref" "text", "p_points" integer) IS 'Gives a kid points once for a thing, at most 200 a day (docs/adr/0171). Called by triggers.';
+COMMENT ON FUNCTION "public"."award_points"("p_kid" "uuid", "p_kind" "text", "p_ref" "text", "p_points" integer) IS 'Gives a kid points once for a thing, at most 200 a day besides streak rewards (docs/adr/0171, 0179). Called by triggers.';
 
 
 
@@ -3585,8 +3586,6 @@ CREATE OR REPLACE FUNCTION "public"."kid_study_days"("p_kid" "uuid", "p_zone" "t
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
     AS $$
-declare
-  v_since timestamptz := now() - interval '400 days';
 begin
   perform public.assert_can_see_kid(p_kid);
   if p_zone is null or length(p_zone) > 64 then
@@ -3594,21 +3593,7 @@ begin
   end if;
   -- An unknown name ends here with the same code, whatever the kid studied.
   perform now() at time zone p_zone;
-  return query
-    select (lp.completed_at at time zone p_zone)::date from public.lesson_progress lp
-      where lp.kid_id = p_kid and lp.completed_at >= v_since
-    union
-    select (a.submitted_at at time zone p_zone)::date from public.attempts a
-      where a.kid_id = p_kid and a.status = 'submitted' and a.score > 0 and a.submitted_at >= v_since
-    union
-    select (pa.answered_at at time zone p_zone)::date from public.practice_answers pa
-      where pa.kid_id = p_kid and pa.is_correct and pa.answered_at >= v_since
-      group by 1 having count(*) >= 3
-    union
-    select (max(d.answered_at) at time zone p_zone)::date from public.daily_questions d
-      where d.kid_id = p_kid and d.day >= v_since::date
-      group by d.day having bool_and(d.is_correct is not null)
-    order by 1;
+  return query select d.day from public.study_days_of(p_kid, p_zone) d order by d.day;
 end;
 $$;
 
@@ -4845,6 +4830,27 @@ $$;
 
 
 ALTER FUNCTION "public"."points_for_quiz"() OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."points_for_streak"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_points integer;
+begin
+  select r.points into v_points
+  from (values (3, 20), (7, 50), (14, 100), (30, 250), (60, 500), (100, 1000)) r (days, points)
+  where r.days = public.streak_with_today(new.kid_id);
+  if found then
+    perform public.award_points(new.kid_id, 'streak', (now() at time zone public.study_zone())::date::text, v_points);
+  end if;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."points_for_streak"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."points_left"("p_kid" "uuid") RETURNS integer
@@ -6662,6 +6668,40 @@ $_$;
 ALTER FUNCTION "public"."storage_path_in_use"("p_bucket" "text", "p_path" "text") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."streak_with_today"("p_kid" "uuid") RETURNS integer
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_today date := (now() at time zone public.study_zone())::date;
+  v_days date[] := array(select d.day from public.study_days_of(p_kid, public.study_zone()) d);
+  v_first date := (select min(d) from unnest(v_days) d);
+  v_missed integer := 0;
+  v_count integer := 0;
+begin
+  if not (v_today = any (v_days)) then return 0; end if;
+  for i in 0 .. v_today - v_first loop
+    -- Read backwards, a week starts with its Saturday.
+    if extract(dow from v_today - i) = 6 then v_missed := 0; end if;
+    if (v_today - i) = any (v_days) then
+      v_count := v_count + 1;
+    else
+      v_missed := v_missed + 1;
+      exit when v_missed > 2;
+    end if;
+  end loop;
+  return v_count;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."streak_with_today"("p_kid" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."streak_with_today"("p_kid" "uuid") IS 'How many study days the streak of a kid has with today, 0 before today is one (docs/adr/0179). Service role only.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."strong_session"() RETURNS boolean
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -6681,6 +6721,39 @@ ALTER FUNCTION "public"."strong_session"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."strong_session"() IS 'True for a live session that is in verified_sessions for staff, the one of parent_sessions and proven for a parent, or registered in kid_sessions for a kid. The aal claim is not used.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."study_days_of"("p_kid" "uuid", "p_zone" "text") RETURNS TABLE("day" "date")
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_since timestamptz := now() - interval '400 days';
+begin
+  return query
+    select (lp.completed_at at time zone p_zone)::date from public.lesson_progress lp
+      where lp.kid_id = p_kid and lp.completed_at >= v_since
+    union
+    select (a.submitted_at at time zone p_zone)::date from public.attempts a
+      where a.kid_id = p_kid and a.status = 'submitted' and a.score > 0 and a.submitted_at >= v_since
+    union
+    select (pa.answered_at at time zone p_zone)::date from public.practice_answers pa
+      where pa.kid_id = p_kid and pa.is_correct and pa.answered_at >= v_since
+      group by 1 having count(*) >= 3
+    union
+    select (max(d.answered_at) at time zone p_zone)::date from public.daily_questions d
+      where d.kid_id = p_kid and d.day >= v_since::date
+      group by d.day having bool_and(d.is_correct is not null)
+    order by 1;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."study_days_of"("p_kid" "uuid", "p_zone" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."study_days_of"("p_kid" "uuid", "p_zone" "text") IS 'The days of the last 400 on which a kid studied (docs/adr/0170), for functions that have checked who asks. Service role only.';
 
 
 
@@ -8192,8 +8265,8 @@ CREATE TABLE IF NOT EXISTS "public"."point_events" (
     "ref" "text" NOT NULL,
     "points" smallint NOT NULL,
     "earned_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    CONSTRAINT "point_events_kind_check" CHECK (("kind" = ANY (ARRAY['lesson'::"text", 'quiz'::"text", 'mistake'::"text", 'week'::"text", 'challenge'::"text"]))),
-    CONSTRAINT "point_events_points_check" CHECK ((("points" >= 0) AND ("points" <= 200))),
+    CONSTRAINT "point_events_kind_check" CHECK (("kind" = ANY (ARRAY['lesson'::"text", 'quiz'::"text", 'mistake'::"text", 'week'::"text", 'challenge'::"text", 'streak'::"text"]))),
+    CONSTRAINT "point_events_points_check" CHECK ((("points" >= 0) AND ("points" <= 1000))),
     CONSTRAINT "point_events_ref_check" CHECK (("char_length"("ref") <= 40))
 );
 
@@ -9326,6 +9399,10 @@ CREATE OR REPLACE TRIGGER "attempts_points" AFTER INSERT OR UPDATE OF "status" O
 
 
 
+CREATE OR REPLACE TRIGGER "attempts_streak" AFTER INSERT OR UPDATE OF "status" ON "public"."attempts" FOR EACH ROW WHEN ((("new"."status" = 'submitted'::"public"."attempt_status") AND ("new"."score" > (0)::numeric))) EXECUTE FUNCTION "public"."points_for_streak"();
+
+
+
 CREATE OR REPLACE TRIGGER "class_members_audit" AFTER INSERT OR DELETE OR UPDATE ON "public"."class_members" FOR EACH ROW EXECUTE FUNCTION "public"."audit_class_change"();
 
 
@@ -9370,6 +9447,10 @@ CREATE OR REPLACE TRIGGER "daily_questions_points" AFTER UPDATE OF "is_correct" 
 
 
 
+CREATE OR REPLACE TRIGGER "daily_questions_streak" AFTER UPDATE OF "is_correct" ON "public"."daily_questions" FOR EACH ROW WHEN (("new"."is_correct" IS NOT NULL)) EXECUTE FUNCTION "public"."points_for_streak"();
+
+
+
 CREATE OR REPLACE TRIGGER "family_billing_updated_at" BEFORE UPDATE ON "public"."family_billing" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
@@ -9379,6 +9460,10 @@ CREATE OR REPLACE TRIGGER "lesson_placements_check" BEFORE INSERT OR UPDATE ON "
 
 
 CREATE OR REPLACE TRIGGER "lesson_progress_points" AFTER INSERT OR UPDATE OF "completed_at" ON "public"."lesson_progress" FOR EACH ROW EXECUTE FUNCTION "public"."points_for_lesson"();
+
+
+
+CREATE OR REPLACE TRIGGER "lesson_progress_streak" AFTER INSERT OR UPDATE OF "completed_at" ON "public"."lesson_progress" FOR EACH ROW WHEN (("new"."completed_at" IS NOT NULL)) EXECUTE FUNCTION "public"."points_for_streak"();
 
 
 
@@ -9447,6 +9532,10 @@ CREATE OR REPLACE TRIGGER "plans_audit" AFTER INSERT OR DELETE OR UPDATE ON "pub
 
 
 CREATE OR REPLACE TRIGGER "practice_answers_points" AFTER INSERT OR UPDATE OF "is_correct" ON "public"."practice_answers" FOR EACH ROW EXECUTE FUNCTION "public"."points_for_mistake"();
+
+
+
+CREATE OR REPLACE TRIGGER "practice_answers_streak" AFTER INSERT OR UPDATE OF "is_correct" ON "public"."practice_answers" FOR EACH ROW WHEN ("new"."is_correct") EXECUTE FUNCTION "public"."points_for_streak"();
 
 
 
@@ -11636,6 +11725,11 @@ GRANT ALL ON FUNCTION "public"."points_for_quiz"() TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."points_for_streak"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."points_for_streak"() TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."points_left"("p_kid" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."points_left"("p_kid" "uuid") TO "service_role";
 
@@ -11973,9 +12067,19 @@ GRANT ALL ON FUNCTION "public"."storage_path_in_use"("p_bucket" "text", "p_path"
 
 
 
+REVOKE ALL ON FUNCTION "public"."streak_with_today"("p_kid" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."streak_with_today"("p_kid" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."strong_session"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."strong_session"() TO "service_role";
 GRANT ALL ON FUNCTION "public"."strong_session"() TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."study_days_of"("p_kid" "uuid", "p_zone" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."study_days_of"("p_kid" "uuid", "p_zone" "text") TO "service_role";
 
 
 

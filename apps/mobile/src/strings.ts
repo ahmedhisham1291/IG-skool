@@ -564,9 +564,10 @@ export const strings = {
         ['Finish the daily challenge', '15'],
         ['Fix a mistake', '5'],
         ['Reach your weekly goal, for each lesson in it', '10'],
+        ['Keep a streak: 3, 7, 14, 30, 60 or 100 days', '20 to 1000'],
       ],
       limits:
-        'Each lesson, quiz and question earns points once. You can earn up to 200 points a day.',
+        'Each lesson, quiz and question earns points once. You can earn up to 200 points a day, and streak rewards come on top.',
       givenTitle: 'Gifts you earned',
     },
     /** For a finished chapter (docs/adr/0175). */
@@ -589,7 +590,7 @@ export const strings = {
       progress: (have: number, wanted: number) => `${have} of ${wanted} points`,
       readyToGive: 'Reached. Time to give it.',
       sheetTitle: (name: string) => `A gift for ${name}`,
-      body: 'Study earns points. Choose a gift and how many points it takes. You give it yourself: the app never handles money.',
+      body: 'Study and daily streaks earn points. Choose a gift and how many points it takes. You give it yourself: the app never handles money.',
       titleLabel: 'Gift',
       titleHint: 'For example: 100 EGP, a football, a trip to the cinema',
       titleMissing: 'Write what the gift is.',
@@ -623,11 +624,28 @@ export const strings = {
           : n === 1
             ? '1 rest day left this week'
             : `${n} rest days left this week`,
+      /** Rewards at a number of days (docs/adr/0179); the numbers are STREAK_REWARDS. */
+      rewardsTitle: 'Streak rewards',
+      names: {
+        3: 'Good start',
+        7: 'Full week',
+        14: 'Two strong weeks',
+        30: 'Study champion',
+        60: 'Unstoppable',
+        100: 'Maths legend',
+      },
+      inARow: (n: number) => `${n} days in a row`,
+      pays: (points: number) => `+${points}`,
+      spoken: (name: string, days: number, points: number, earned: boolean) =>
+        `${name}, ${days} days in a row, ${points} points${earned ? ', earned' : ''}`,
+      nextReward: (left: number, points: number) =>
+        `${left === 1 ? '1 more day' : `${left} more days`} of study for ${points} points`,
       rulesTitle: 'How it works',
       rules: [
         'A day counts when you finish a lesson, hand in a quiz or an exam with at least one right answer, finish the daily challenge, or fix 3 mistakes.',
         'You may miss two days each week. They are rest days and your streak stays.',
         'A week begins on Sunday.',
+        'A streak earns points each time it reaches one of the rewards. A new streak can earn them again.',
       ],
       dayNames: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
       marks: {

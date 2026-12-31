@@ -1,4 +1,5 @@
 // One badge: a brass disc once it is earned, an arc on the way to it.
+import type { StreakDays } from '@ig-skool/shared';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
 import { Arc, Icon, Row, colors, layout, radius } from '@/ui';
@@ -13,6 +14,16 @@ export function badgeTitle(badge: Badge): string {
   return badge.kind === 'lessons' ? words.lessons(badge.count) : words.streak(badge.count);
 }
 
+/** What a badge is for, under its title. */
+function badgeLine(badge: Badge, earned: boolean): string | undefined {
+  if (badge.kind !== 'chapter')
+    return badge.kind === 'streak'
+      ? strings.rewards.streak.names[badge.count as StreakDays]
+      : undefined;
+  if (!earned) return words.chapterNext;
+  return badge.star ? words.chapterStar : words.chapterDone;
+}
+
 const ICONS = { chapter: Award, lessons: BookOpen, streak: Flame } as const;
 
 export interface BadgeRowProps {
@@ -25,20 +36,10 @@ export interface BadgeRowProps {
 
 export function BadgeRow({ badge, progress, onPress, last }: BadgeRowProps) {
   const starred = badge.kind === 'chapter' && badge.star;
-  const line =
-    progress !== undefined
-      ? badge.kind === 'chapter'
-        ? words.chapterNext
-        : undefined
-      : badge.kind === 'chapter'
-        ? starred
-          ? words.chapterStar
-          : words.chapterDone
-        : undefined;
   return (
     <Row
       title={badgeTitle(badge)}
-      subtitle={line}
+      subtitle={badgeLine(badge, progress === undefined)}
       trailing={
         progress === undefined ? (
           <View style={styles.disc}>

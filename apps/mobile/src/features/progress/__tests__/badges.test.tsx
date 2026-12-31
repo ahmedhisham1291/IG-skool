@@ -19,7 +19,7 @@ describe('badges', () => {
     expect(earned.map((b) => b.id)).toEqual(
       expect.arrayContaining(['lessons-1', 'streak-7', 'streak-30']),
     );
-    expect(next.map((n) => n.badge.id)).toContain('streak-100');
+    expect(next.map((n) => n.badge.id)).toContain('streak-60');
     for (const { progress } of next) expect(progress).toBeLessThan(1);
   });
 
