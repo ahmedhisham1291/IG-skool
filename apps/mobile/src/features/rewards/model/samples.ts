@@ -1,4 +1,5 @@
 import type { KidRewards } from '@ig-skool/shared';
+import type { CertificateData } from './certificate';
 import type { StreakState } from './streak';
 
 /** For the gallery and the tests. */
@@ -38,4 +39,12 @@ export const rewardSamples: Record<'onTheWay' | 'reached' | 'noGift', KidRewards
     given: [],
   },
   noGift: { points: 80, gift: null, given: [] },
+};
+
+export const certificateSample: CertificateData = {
+  name: 'Omar',
+  chapter: 'Chapter 8: Shapes and symmetry in two and three dimensions',
+  book: 'Learner 8',
+  finishedAt: '2026-12-30T16:00:00Z',
+  examPct: 92.5,
 };

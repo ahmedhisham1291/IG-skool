@@ -3,5 +3,6 @@
 export { AttemptRow, type AttemptRowProps } from './components/AttemptRow';
 export { useAttemptHistory } from './hooks/useProgress';
 export { summarize, type Summary } from './model/summary';
+export { BadgesScreen } from './screens/BadgesScreen';
 export { ProgressScreen } from './screens/ProgressScreen';
 export { progressGallery } from './screens/gallery';

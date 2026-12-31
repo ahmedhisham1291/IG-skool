@@ -566,6 +566,19 @@ export const strings = {
         'Each lesson, quiz and question earns points once. You can earn up to 200 points a day.',
       givenTitle: 'Gifts you earned',
     },
+    /** For a finished chapter (docs/adr/0175). */
+    certificate: {
+      title: 'Certificate',
+      finished: 'finished every lesson of',
+      exam: (pct: string) => `Chapter exam: ${pct}`,
+      spoken: (name: string, chapter: string) =>
+        `Certificate: ${name} finished every lesson of ${chapter}`,
+      foot: (app: string, day: string) => `${app}, ${day}`,
+      row: 'Every lesson is finished. See it and share it.',
+      share: 'Share the certificate',
+      askParent: 'Your parent can share this certificate from their app.',
+      failed: 'We could not share the certificate. Try again.',
+    },
     gift: {
       promise: 'Promise a gift',
       none: (n: number) => `${n === 1 ? '1 point' : `${n} points`} earned and no gift yet`,
@@ -929,6 +942,19 @@ export const strings = {
     },
   },
   progress: {
+    /** Badges for what is finished (docs/adr/0175). */
+    badges: {
+      title: 'Badges',
+      hint: 'What you have earned, and what comes next',
+      earned: 'Earned',
+      next: 'Next',
+      lessons: (n: number) => (n === 1 ? 'First lesson finished' : `${n} lessons finished`),
+      streak: (n: number) => `${n}-day streak`,
+      chapterDone: 'Every lesson finished',
+      chapterStar: 'Every lesson finished, and 80% or more in the exam',
+      chapterNext: 'Finish every lesson',
+      arc: 'On the way to this badge',
+    },
     title: 'My progress',
     averageGrade: 'Average grade',
     noGrade: 'No grade yet',

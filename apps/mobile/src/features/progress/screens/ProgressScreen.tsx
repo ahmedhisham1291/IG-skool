@@ -2,7 +2,7 @@
 // its book (each book once, docs/adr/0118), then every quiz and exam attempt, newest first.
 import type { AttemptHistoryRow } from '@ig-skool/shared';
 import { useRouter } from 'expo-router';
-import { ChartLine, ListChecks } from '@/ui/icons';
+import { Award, ChartLine, ListChecks } from '@/ui/icons';
 import { StyleSheet, View } from 'react-native';
 import {
   countsText,
@@ -34,6 +34,7 @@ import {
 import { AttemptRow } from '../components/AttemptRow';
 import { SummaryCard } from '../components/SummaryCard';
 import { useAttemptHistory } from '../hooks/useProgress';
+import { progressRoutes } from '../model/routes';
 import { summarize } from '../model/summary';
 
 export interface ProgressViewProps {
@@ -46,6 +47,8 @@ export interface ProgressViewProps {
   onRetryHistory: () => void;
   onOpenSection: (sectionId: string) => void;
   onGoLearn: () => void;
+  /** The kid's badges; left out, there is no line. */
+  onBadges?: () => void;
 }
 
 function Failed({ state, onRetry }: { state: ViewState<unknown>; onRetry: () => void }) {
@@ -180,6 +183,16 @@ export function ProgressView(props: ProgressViewProps) {
       {state.status === 'ready' && state.data.lessonCount > 0 ? (
         <>
           <SummaryCard summary={summarize(state.data.subjects)} />
+          {props.onBadges ? (
+            <Row
+              icon={Award}
+              title={words.badges.title}
+              subtitle={words.badges.hint}
+              onPress={props.onBadges}
+              last
+              testID="badges-row"
+            />
+          ) : null}
           <SectionGrades books={books} onOpen={onOpenSection} />
           <History {...props} />
         </>
@@ -204,6 +217,7 @@ export function ProgressScreen() {
       onRetry={() => void outline.refetch()}
       onRetryHistory={() => void history.refetch()}
       onOpenSection={(id) => router.push(learnRoutes.section(id))}
+      onBadges={() => router.push(progressRoutes.badges)}
       onGoLearn={() => router.navigate(learnRoutes.home)}
     />
   );

@@ -3,6 +3,9 @@ import type { AttemptHistoryRow } from '@ig-skool/shared';
 import { learnSamples } from '@/features/learn';
 import type { ViewState } from '@/lib/viewState';
 import type { GalleryEntry } from '@/ui';
+import { badgesOf } from '../model/badges';
+import { sampleBadgeOutline } from '../model/samples';
+import { BadgesView } from './BadgesScreen';
 import { ProgressView } from './ProgressScreen';
 
 const noop = () => undefined;
@@ -96,5 +99,26 @@ export const progressGallery: GalleryEntry[] = [
     group: g,
     render: () =>
       view({ status: 'error', message: '', offline: true, retrying: false }, { status: 'loading' }),
+  },
+  {
+    id: 'badges',
+    title: 'Badges',
+    group: g,
+    render: () => (
+      <BadgesView
+        state={{ status: 'ready', data: badgesOf(sampleBadgeOutline(), 12) }}
+        name="Omar"
+        onRetry={noop}
+        onBack={noop}
+      />
+    ),
+  },
+  {
+    id: 'badges-loading',
+    title: 'Badges loading',
+    group: g,
+    render: () => (
+      <BadgesView state={{ status: 'loading' }} name="Omar" onRetry={noop} onBack={noop} />
+    ),
   },
 ];
