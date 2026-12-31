@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { strings } from '@/strings';
 import { fetchRewards, giveGift, removeGift, saveGift } from '../api/rewards';
 import { GiftRow } from '../components/GiftRow';
-import { giftLine } from '../components/PointsRow';
+import { giftLine } from '../components/Points';
 import { fewestPoints, giftProgress, readGift } from '../model/gift';
 import { rewardSamples } from '../model/samples';
 import { PointsScreen } from '../screens/PointsScreen';

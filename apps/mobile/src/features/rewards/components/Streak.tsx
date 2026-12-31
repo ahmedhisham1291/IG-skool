@@ -1,7 +1,7 @@
-// The daily streak as one line: on the kid's home and on the child's page of a parent.
+// The daily streak: a figure on the kid's home, and a line on the child's page of a parent.
 import { useRouter } from 'expo-router';
 import { strings } from '@/strings';
-import { Row } from '@/ui';
+import { Row, StatCell } from '@/ui';
 import { Flame } from '@/ui/icons';
 import { useStreak } from '../hooks/useStreak';
 import { rewardRoutes } from '../model/routes';
@@ -9,26 +9,26 @@ import type { StreakState } from '../model/streak';
 
 const words = strings.rewards.streak;
 
-export function StreakRowView({ state, onOpen }: { state: StreakState; onOpen?: () => void }) {
+export function StreakCellView({ state, onOpen }: { state: StreakState; onOpen: () => void }) {
   const today = state.studiedToday ? words.doneToday : words.howToday;
   return (
-    <Row
+    <StatCell
       icon={Flame}
-      title={state.days > 0 ? words.days(state.days) : words.start}
-      subtitle={today}
+      value={String(state.days)}
+      label={words.cell}
+      accessibilityLabel={`${state.days > 0 ? words.days(state.days) : words.start}. ${today}`}
       onPress={onOpen}
-      last
-      testID="streak-row"
+      testID="streak-cell"
     />
   );
 }
 
-/** The kid's own line. It waits for the days, so it never shows a wrong nought. */
-export function StreakRow() {
+/** The kid's own figure. It waits for the days, so it never shows a wrong nought. */
+export function StreakCell() {
   const router = useRouter();
   const { data } = useStreak();
   if (!data) return null;
-  return <StreakRowView state={data} onOpen={() => router.push(rewardRoutes.streak)} />;
+  return <StreakCellView state={data} onOpen={() => router.push(rewardRoutes.streak)} />;
 }
 
 /** For a parent: the streak of a child, once there is one. */

@@ -10,6 +10,7 @@ import type {
 import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { ReminderRow } from '@/features/reminder';
+import { KidExamRow } from '@/features/learn';
 import { GiftRow, KidStreakRow } from '@/features/rewards';
 import { useFeature } from '@/lib/featureSwitches';
 import { StyleSheet, View } from 'react-native';
@@ -60,7 +61,7 @@ export interface KidViewProps {
   onRemove: () => void;
   /** Where the child needs help (docs/adr/0165). */
   weak?: ReactNode;
-  /** The child's streak and the promised gift (docs/adr/0170, 0171). */
+  /** The child's streak and the promised gift, and a school exam ahead (docs/adr/0170, 0171, 0174). */
   rewards?: ReactNode;
   /** When the child is reminded to study (docs/adr/0164). */
   reminder?: ReactNode;
@@ -195,6 +196,7 @@ export function KidScreen({ kidId }: { kidId: string }) {
           onEdit={() => router.push(familyRoutes.edit(kidId))}
           rewards={
             <View>
+              <KidExamRow kidId={kidId} />
               <KidStreakRow kidId={kidId} />
               <GiftRow kidId={kidId} name={kidName(kid)} />
             </View>

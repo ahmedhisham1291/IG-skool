@@ -8,6 +8,7 @@ export { default as BookOpen } from 'lucide-react-native/icons/book-open';
 export { default as BookOpenCheck } from 'lucide-react-native/icons/book-open-check';
 export { default as Bookmark } from 'lucide-react-native/icons/bookmark';
 export { default as BookmarkCheck } from 'lucide-react-native/icons/bookmark-check';
+export { default as CalendarClock } from 'lucide-react-native/icons/calendar-clock';
 export { default as Captions } from 'lucide-react-native/icons/captions';
 export { default as ChartLine } from 'lucide-react-native/icons/chart-line';
 export { default as Check } from 'lucide-react-native/icons/check';

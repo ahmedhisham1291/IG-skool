@@ -535,6 +535,10 @@ Asked by the owner on 31 December 2026 (docs/adr/0172). Done when: five question
 
 Asked by the owner on 31 December 2026 (docs/adr/0173). Done when: a kid can ask for a hint, the method and the answer in quizzes, Master My Mistakes and the daily challenge, never in an exam, no help holds the answer in any question of the lessons, and CI is green.
 
+## W484 A timetable to a school exam
+
+Asked by the owner on 31 December 2026 (docs/adr/0174). Done when: a kid sets an exam's day and book, sees the days left and the lessons of today, a parent sees the countdown, the home shows streak, points and week in one strip, and CI is green.
+
 ## W437 A plain lab for the area of a parallelogram
 
 Asked by the owner on 30 December 2026: lesson labs should look and teach like the recap labs (docs/adr/0156). Done when: the lab of L8-15.2a is replaced, its number test and its touch test pass, CI is green and the update is out.

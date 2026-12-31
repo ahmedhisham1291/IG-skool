@@ -3247,6 +3247,8 @@ export type Database = {
       };
       study_plans: {
         Row: {
+          exam_book: string | null;
+          exam_on: string | null;
           kid_id: string;
           reminder_days: number[];
           reminder_minute: number;
@@ -3255,6 +3257,8 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          exam_book?: string | null;
+          exam_on?: string | null;
           kid_id: string;
           reminder_days?: number[];
           reminder_minute?: number;
@@ -3262,6 +3266,8 @@ export type Database = {
           weekly_goal?: number;
         };
         Update: {
+          exam_book?: string | null;
+          exam_on?: string | null;
           kid_id?: string;
           reminder_days?: number[];
           reminder_minute?: number;
@@ -4845,6 +4851,7 @@ export type Database = {
       };
       session_proved_email: { Args: { p_session: string; p_user: string }; Returns: boolean };
       session_strength: { Args: { p_session: string; p_user: string }; Returns: string };
+      set_exam_plan: { Args: { p_book: string; p_date: string }; Returns: undefined };
       set_gift: { Args: { p_kid: string; p_points: number; p_title: string }; Returns: undefined };
       set_notification_prefs: {
         Args: { p_push?: boolean; p_weekly_email?: boolean };

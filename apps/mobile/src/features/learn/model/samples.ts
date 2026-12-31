@@ -1,4 +1,5 @@
 // Mock data for the gallery and the tests. Invented ids and names only.
+import type { ExamPlan } from './examPlan';
 import type {
   LessonPlacementRow,
   LessonProgressRow,
@@ -436,3 +437,17 @@ export function sampleThreeBooksOutline(): Outline {
     open: true,
   });
 }
+
+/** Six weeks before an exam. */
+export const sampleExamPlan: ExamPlan = {
+  book: 'Learner 8',
+  daysLeft: 42,
+  lessonsLeft: 60,
+  perDay: 2,
+  today: sampleOutline()
+    .books.flatMap((b) => b.sections.flatMap((s) => s.lessons))
+    .filter((l) => l.kind === 'lesson' && l.completedAt === null)
+    .slice(0, 2),
+  doneToday: 0,
+  tight: false,
+};

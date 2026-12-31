@@ -1,9 +1,9 @@
 // The rewards in the development gallery, with mock data only.
-import { Screen, type GalleryEntry } from '@/ui';
+import { Screen, StatStrip, type GalleryEntry } from '@/ui';
 import { GiftRowView } from '../components/GiftRow';
 import { GiftSheet } from '../components/GiftSheet';
-import { PointsRowView } from '../components/PointsRow';
-import { StreakRowView } from '../components/StreakRow';
+import { PointsCellView } from '../components/Points';
+import { StreakCellView } from '../components/Streak';
 import { rewardSamples, streakSamples } from '../model/samples';
 import { PointsView } from './PointsScreen';
 import { StreakView } from './StreakScreen';
@@ -43,13 +43,19 @@ export const rewardsGallery: GalleryEntry[] = [
     render: () => <StreakView state={{ status: 'loading' }} onRetry={noop} onBack={noop} />,
   },
   {
-    id: 'streak-row',
+    id: 'home-figures',
     group,
-    title: 'Home line',
+    title: 'Figures of the home',
     render: () => (
       <Screen title="Hello, Omar">
-        <StreakRowView state={streakSamples.running} onOpen={noop} />
-        <StreakRowView state={streakSamples.none} onOpen={noop} />
+        <StatStrip>
+          <StreakCellView state={streakSamples.running} onOpen={noop} />
+          <PointsCellView rewards={rewardSamples.onTheWay} onOpen={noop} />
+        </StatStrip>
+        <StatStrip>
+          <StreakCellView state={streakSamples.none} onOpen={noop} />
+          <PointsCellView rewards={rewardSamples.noGift} onOpen={noop} />
+        </StatStrip>
       </Screen>
     ),
   },
@@ -101,7 +107,6 @@ export const rewardsGallery: GalleryEntry[] = [
     title: 'The parent changes a gift',
     render: () => (
       <Screen title="Omar">
-        <PointsRowView rewards={rewardSamples.onTheWay} onOpen={noop} />
         <GiftRowView rewards={rewardSamples.onTheWay} onPress={noop} />
         <GiftSheet
           visible
@@ -121,7 +126,6 @@ export const rewardsGallery: GalleryEntry[] = [
     title: 'The parent gives a gift',
     render: () => (
       <Screen title="Omar">
-        <PointsRowView rewards={rewardSamples.reached} onOpen={noop} />
         <GiftRowView rewards={rewardSamples.reached} onPress={noop} />
         <GiftSheet
           visible

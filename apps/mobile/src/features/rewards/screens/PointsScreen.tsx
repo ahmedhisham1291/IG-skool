@@ -8,7 +8,7 @@ import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import { Arc, ErrorState, Row, Screen, Skeleton, SkeletonGroup, Text, space } from '@/ui';
 import { Gift } from '@/ui/icons';
-import { giftLine } from '../components/PointsRow';
+import { giftLine } from '../components/Points';
 import { useRewards } from '../hooks/useRewards';
 import { giftProgress } from '../model/gift';
 import { rewardRoutes } from '../model/routes';
