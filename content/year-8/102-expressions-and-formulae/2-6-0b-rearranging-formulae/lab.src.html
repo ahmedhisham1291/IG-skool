@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Rearranging formulae lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Rearranging formulae<small>Learner 9, Chapter 2</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra products -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Turn the formula round',
+          intro: 'To make another letter the subject, go back: undo the last step first.',
+          words: [
+            ['Subject', 'the letter alone in front of the ='],
+            ['Undo', '+ and −, × and ÷'],
+            ['Undo a square', 'square root √'],
+            ['Undo a cube', 'cube root ∛'],
+          ],
+          undo: [
+            {
+              q: 'Make *x* the subject of *y* = 3*x* + 2.',
+              from: 'x',
+              to: 'y',
+              ops: ['× 3', '+ 2'],
+              back: ['÷ 3', '− 2'],
+              undo: [
+                [
+                  ['÷ 3', 'The + 2 came last. Undo it first.'],
+                  ['− 2', ''],
+                ],
+                [
+                  ['÷ 3', ''],
+                  ['− 3', '3*x* means 3 × *x*. Undo the ×.'],
+                ],
+              ],
+              see: ['*y* = 3*x* + 2', '*y* − 2 = 3*x*', '*x* = [[*y* − 2/3]]'],
+              ok: 'All of *y* − 2 is divided by 3.',
+            },
+            {
+              q: 'Make *x* the subject of *y* = [[*x* + 6/4]].',
+              from: 'x',
+              to: 'y',
+              ops: ['+ 6', '÷ 4'],
+              back: ['− 6', '× 4'],
+              undo: [
+                [
+                  ['× 4', ''],
+                  ['− 6', 'The ÷ 4 came last. Undo it first.'],
+                ],
+                [
+                  ['÷ 6', 'The 6 was added.'],
+                  ['− 6', ''],
+                ],
+              ],
+              see: ['*y* = [[*x* + 6/4]]', '4*y* = *x* + 6', '*x* = 4*y* − 6'],
+              ok: 'First × 4, then − 6.',
+            },
+            {
+              q: 'With letters it is the same. Make *t* the subject of *v* = *u* + *at*.',
+              from: 't',
+              to: 'v',
+              ops: ['× a', '+ u'],
+              back: ['÷ a', '− u'],
+              undo: [
+                [
+                  ['− *u*', ''],
+                  ['÷ *a*', 'The + *u* came last. Undo it first.'],
+                ],
+                [
+                  ['− *a*', '*at* means *a* × *t*. Undo the ×.'],
+                  ['÷ *a*', ''],
+                ],
+              ],
+              see: ['*v* = *u* + *at*', '*v* − *u* = *at*', '*t* = [[*v* − *u*/*a*]]'],
+              ok: 'Letters are numbers too.',
+            },
+            {
+              q: 'Now a power. Make *y* the subject of *x* = *y*^{2} + 5*z*. *y* is positive.',
+              from: 'y',
+              to: 'x',
+              ops: ['square', '+ 5z'],
+              back: ['root', '− 5z'],
+              undo: [
+                [
+                  ['√', 'The + 5*z* came last. Undo it first.'],
+                  ['− 5*z*', ''],
+                ],
+                [
+                  ['÷ 2', 'A square is not × 2.'],
+                  ['√', ''],
+                ],
+              ],
+              see: ['*x* = *y*^{2} + 5*z*', '*x* − 5*z* = *y*^{2}', '*y* = √(*x* − 5*z*)'],
+              ok: 'The root goes over all of *x* − 5*z*.',
+            },
+          ],
+          work: [
+            {
+              q: 'Make *t* the subject of *m* = 7*t* + 9.',
+              parts: ['*m* − ', 9, ' = ', 7, '*t*\n*t* = (*m* − ', 9, ') over ', 7],
+              why: [
+                [[7, 9, 7, 9], 'Undo the + 9 first.'],
+                [[9, 7, 7, 9], 'The 7 divides, the 9 is taken away.'],
+              ],
+              hint: 'First − 9, then ÷ 7.',
+              ok: 'Check with *t* = 1: *m* = 16, and 7 ÷ 7 = 1.',
+            },
+            {
+              q: '*v* = *u* + *at*. Find *t* when *v* = 50, *u* = 14 and *a* = 4.',
+              parts: ['*v* − *u* = ', 36, '\n*t* = ', 9],
+              why: [
+                [[64, 16], 'Undo the + *u*: take it away.'],
+                [[36, 32], '*at* is *a* × *t*: divide by 4.'],
+                [[36, 144], 'Divide by 4, do not multiply.'],
+              ],
+              hint: '*t* = [[*v* − *u*/*a*]].',
+              ok: 'Check: 14 + 4 × 9 = 50.',
+            },
+            {
+              q: 'The area is *A* = *a*^{2} + *bc*. Find *a* when *A* = 61, *b* = 4 and *c* = 3.',
+              parts: ['*a*^{2} = ', 49, '\n*a* = ', 7],
+              why: [
+                [[73, 8.5], 'Take 12 away from 61.'],
+                [[49, 24.5], 'Undo a square with a root, not with ÷ 2.'],
+                [[54, 7.3], '*bc* is 4 × 3.'],
+              ],
+              hint: '*a* = √(*A* − *bc*).',
+              ok: '√49 = 7. A length is positive.',
+            },
+            {
+              q: '*T* = 3*x* − 4 is a total of three ages. Make *x* the subject. Then find *x* for *T* = 62.',
+              parts: ['*x* = (*T* + ', 4, ') over ', 3, '\nFor *T* = 62: ', 22],
+              why: [
+                [[3, 4, 16.25], 'Undo the − 4 first.'],
+                [[4, 3, 66], 'Divide by 3 too.'],
+                [[4, 3, 24.6], 'All of 62 + 4 is divided by 3.'],
+              ],
+              hint: 'First + 4, then ÷ 3.',
+              ok: '66 ÷ 3 = 22.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Make *a* the subject of *F* = *ma*.',
+              cols: 2,
+              options: ['*a* = *Fm*', '*a* = [[*m*/*F*]]', '*a* = [[*F*/*m*]]', '*a* = *F* − *m*'],
+              a: 2,
+              why: [
+                'Undo × *m* with ÷ *m*.',
+                '*F* is divided by *m*.',
+                '',
+                '*ma* means *m* × *a*.',
+              ],
+              hint: 'Try *m* = 2, *a* = 5, *F* = 10.',
+              ok: '10 ÷ 2 = 5.',
+            },
+            {
+              q: 'Make *x* the subject of *y* = 2*x* + *z*.',
+              cols: 2,
+              options: [
+                '*x* = [[*y*/2]] − *z*',
+                '*x* = [[*y* − *z*/2]]',
+                '*x* = [[*y* + *z*/2]]',
+                '*x* = 2(*y* − *z*)',
+              ],
+              a: 1,
+              why: ['*z* is divided by 2 too.', '', 'Undo + *z* with − *z*.', 'Undo × 2 with ÷ 2.'],
+              hint: 'First − *z*, then ÷ 2.',
+              ok: 'All of *y* − *z* is halved.',
+            },
+            {
+              q: 'Make *x* the subject of *y* = 5*x* − 3*h*.',
+              cols: 2,
+              options: [
+                '*x* = [[*y* + 3*h*/5]]',
+                '*x* = [[*y* − 3*h*/5]]',
+                '*x* = 5(*y* + 3*h*)',
+                '*x* = [[*y*/5]] + 3*h*',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Undo − 3*h* with + 3*h*.',
+                'Undo × 5 with ÷ 5.',
+                '3*h* is divided by 5 too.',
+              ],
+              hint: 'First + 3*h*, then ÷ 5.',
+              ok: 'All of *y* + 3*h* is divided by 5.',
+            },
+            {
+              q: 'Make *x* the subject of *y* = [[*x*/6]] + *k*.',
+              cols: 2,
+              options: [
+                '*x* = 6*y* − *k*',
+                '*x* = [[*y* − *k*/6]]',
+                '*x* = 6*y* + *k*',
+                '*x* = 6(*y* − *k*)',
+              ],
+              a: 3,
+              why: [
+                'The *k* is multiplied by 6 too.',
+                'Undo ÷ 6 with × 6.',
+                'Undo + *k* first: − *k*.',
+                '',
+              ],
+              hint: 'First − *k*, then × 6.',
+              ok: 'All of *y* − *k* is multiplied by 6.',
+            },
+            {
+              q: 'Make *x* the subject of *y* = [[*x* − *m*/3*n*]].',
+              cols: 2,
+              options: [
+                '*x* = 3*ny* − *m*',
+                '*x* = 3*n*(*y* + *m*)',
+                '*x* = 3*ny* + *m*',
+                '*x* = [[*y* + *m*/3*n*]]',
+              ],
+              a: 2,
+              why: [
+                'Undo − *m* with + *m*.',
+                'The ÷ 3*n* came last. Undo it first.',
+                '',
+                'Undo ÷ 3*n* with × 3*n*.',
+              ],
+              hint: 'First × 3*n*, then + *m*.',
+              ok: '3*ny* = *x* − *m*.',
+            },
+            {
+              q: 'Make *x* the subject of *v* = *w* − 7*x*.',
+              cols: 2,
+              options: [
+                '*x* = [[*v* − *w*/7]]',
+                '*x* = [[*w* − *v*/7]]',
+                '*x* = [[*v* + *w*/7]]',
+                '*x* = *w* − [[*v*/7]]',
+              ],
+              a: 1,
+              why: [
+                'Try *w* = 10, *x* = 1: *v* = 3, and 3 − 10 is negative.',
+                '',
+                'Try *w* = 10, *x* = 1: *v* = 3, and [[13/7]] is not 1.',
+                'All of *w* − *v* is divided by 7.',
+              ],
+              hint: 'First add 7*x*: *v* + 7*x* = *w*.',
+              ok: '7*x* = *w* − *v*.',
+            },
+            {
+              q: 'A formula says *q* = 5*t* − *w*. What do you do first to make *t* the subject?',
+              cols: 2,
+              options: ['Divide by 5', 'Take *w* away', 'Add *w*', 'Multiply by 5'],
+              a: 2,
+              why: [
+                'The − *w* came last. Undo it first.',
+                '− *w* is undone with + *w*.',
+                '',
+                'The × 5 is undone with ÷ 5, and later.',
+              ],
+              hint: 'What came last?',
+              ok: '*t* = [[*q* + *w*/5]].',
+            },
+            {
+              q: 'Seconds and minutes: *S* = 60*M*. How many minutes are 1500 seconds?',
+              parts: [25, ' minutes'],
+              why: [
+                [[90000], '*M* = *S* ÷ 60.'],
+                [[1440], '60*M* means 60 × *M*.'],
+                [[2.5], '60 × 2.5 is only 150.'],
+              ],
+              hint: '1500 ÷ 60.',
+              ok: '60 × 25 = 1500.',
+            },
+            {
+              q: 'A cube has the volume *V* = *s*^{3}. Two cubes have the volumes 216 cm^{3} and 64 cm^{3}. Find the sides.',
+              parts: ['*V* = 216: *s* = ', 6, ' cm\n*V* = 64: *s* = ', 4, ' cm'],
+              why: [
+                [[72, 21.3], 'Undo a cube with a cube root, not with ÷ 3.'],
+                [[6, 8], '8 × 8 = 64, but you need 3 factors.'],
+                [[4, 6], 'It is the other way round.'],
+              ],
+              hint: '*s* = ∛*V*.',
+              ok: '6 × 6 × 6 = 216 and 4 × 4 × 4 = 64.',
+            },
+            {
+              q: 'Make *h* the subject of *A* = [[*bh*/2]].',
+              cols: 2,
+              options: [
+                '*h* = [[2*A*/*b*]]',
+                '*h* = [[*A*/2*b*]]',
+                '*h* = [[*Ab*/2]]',
+                '*h* = 2*A* − *b*',
+              ],
+              a: 0,
+              why: ['', 'Undo ÷ 2 with × 2.', 'Undo × *b* with ÷ *b*.', '*bh* means *b* × *h*.'],
+              hint: 'First × 2, then ÷ *b*.',
+              ok: '2*A* = *bh*.',
+            },
+            {
+              q: '*x* = *y*^{2} + 5*z*, and *y* is positive. Find *y* when *x* = 79 and *z* = 3.',
+              parts: ['*y* = ', 8],
+              why: [
+                [[64], 'That is *y*^{2}. Take the root.'],
+                [[32], 'Undo a square with a root, not with ÷ 2.'],
+                [[9.7], 'Take 15 away, do not add it.'],
+              ],
+              hint: '79 − 15 = 64.',
+              ok: '√64 = 8.',
+            },
+            {
+              q: 'The area of a semicircle is *A* = [[π*r*^{2}/2]]. Which one is *r*?',
+              cols: 2,
+              options: ['[[2*A*/π]]', '√([[*A*/2π]])', '√([[2*A*/π]])', '√(2*A*) ÷ π'],
+              a: 2,
+              why: [
+                'The root is missing.',
+                'Undo ÷ 2 with × 2.',
+                '',
+                'The root goes over the π too.',
+              ],
+              hint: '× 2, ÷ π, then the root.',
+              ok: '2*A* = π*r*^{2}, so *r*^{2} = [[2*A*/π]].',
+            },
+          ],
+          end: 'You can make any letter the subject.',
+          how: [
+            'For every question',
+            'What happened to the letter, and in which order?',
+            'Undo the last step first.',
+            'Do it to all of the other side.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Products.pictures,
+            steps: [
+              Products.undoStep(
+                {
+                  id: 'undo',
+                  tab: 'Go back',
+                  how: [
+                    'What to look for',
+                    'The top row builds the formula.',
+                    'The bottom row goes back.',
+                    'Undo the last step first.',
+                  ],
+                },
+                DATA.undo,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three steps',
+                  'Make the letter the subject.',
+                  'Write the numbers in.',
+                  'Check in the first formula.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -88,7 +88,11 @@ export function filled(q) {
   const want = slotsOf(q);
   let i = 0;
   return q.parts
-    .map((p) => (typeof p === 'string' ? p : String(want[i++]).replace('-', '−')))
+    .map((p) => {
+      if (typeof p === 'string') return p;
+      const v = String(want[i++]).replace('-', '−');
+      return p.up ? `^{${v}}` : v;
+    })
     .join('')
     .split('\n');
 }

@@ -2,7 +2,7 @@
 
 The whole method, so that any agent makes the same lab with the same quality. The owner approved this style on
 30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Learner 8 chapters 1, 2, 3, 4, 11, 12, 13, 15 and 16 and of
-Learner 9 chapters 1, 4, 7, 9 and 12 to 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
+Learner 9 chapters 1, 2, 4, 7, 9 and 12 to 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
 wins, and you correct this page in the same pull request.
 
 What the owner asked for, in short: like the recap labs, elegant and clear, no stories. Real questions of the kind the
@@ -145,6 +145,7 @@ write a space: `24 000`.
 | `with equations`, `Equations` | `scaleStep` (two bars of the same length, the letter in both), `shareStep` (a letter below the line: into how many pieces?), `flipStep` (the same to both numbers: does the sign turn?); the pictures of `algebra` and `intervals` when they come before it |
 | `with places`, `Places` | `moveStep` (× or ÷ 0.1 and 0.01: what is it the same as, then the digits move in a place table), `roundStep` (significant figures, digit by digit); numbers are text, because their zeros matter |
 | `with powers`, `Powers` | `placeStep` (which kind of number? any groups), `squeezeStep` (a square or cube root between two integers, then the nearer one), `formStep` (standard form: move the point and count), `downStep` (powers down past 1), `cancelStep` (factors on top and below), `signStep` (powers of a negative number) |
+| `with algebra products`, `Products` | `factorStep` (a product of powers as rows of factors), `gridStep` (two brackets in a grid: four products, then the like terms), `barStep` (two algebraic fractions cut into the same parts), `undoStep` (a formula as a machine, undone from its last step). `Powers.cancelStep` takes a letter too: write `algebra powers products` |
 
 The comment above each step in `tooling/labs/kit/<part>.js` says what its data is. **A chapter with its own kind of drawing gets a
 new part**, not code copied into its labs: `kit/<name>.js` and `.css`, the name in `EXTRAS` of `kit.mjs` and in `NAMES` of

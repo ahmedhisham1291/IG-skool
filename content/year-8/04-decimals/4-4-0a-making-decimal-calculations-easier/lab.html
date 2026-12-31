@@ -2176,7 +2176,6 @@
             tiles.map(function (t, i) {
               return {
                 t: t[0],
-                label: String(t[0]).replace(/\*/g, ''),
                 cls: 'word' + (s.bad === i ? ' bad' : ''),
                 tap: function () {
                   if (t[1]) s.bad = i;
@@ -2608,7 +2607,11 @@
                   list.map(function (x, i) {
                     return {
                       t: term(x, i === 0),
-                      label: 'Term ' + term(x, i === 0).replace(/\*/g, ''),
+                      label:
+                        'Term ' +
+                        term(x, i === 0)
+                          .replace(/\*/g, '')
+                          .replace(/\^\{(\d+)\}/g, ' to the power $1'),
                       on: s.on === i,
                       cls: s.bad === i ? 'bad' : '',
                       tap: function () {

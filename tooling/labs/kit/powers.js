@@ -457,6 +457,7 @@ var Powers = (function () {
         draw: function (ui, s) {
           var t = d[s.at];
           var v = s.v[s.at];
+          var name = typeof t.base === 'string' ? '*' + t.base + '*' : String(t.base);
           var ok = function (k) {
             return s.v[k].done;
           };
@@ -502,17 +503,17 @@ var Powers = (function () {
           );
           var left = t.up - t.down;
           if (ok(s.at)) {
-            ui.eq('= ' + t.base + '^{' + num(left) + '}');
+            ui.eq('= ' + name + '^{' + num(left) + '}');
             return Lab.finish(ui, s, d.length, ok, t.ok, 'sum');
           }
           if (v.gone < pairs) {
-            ui.line('One ' + t.base + ' on top and one ' + t.base + ' below make 1.');
+            ui.line('One ' + name + ' on top and one ' + name + ' below make 1.');
             ui.act('Cancel a pair', 'wide', function () {
               v.gone += 1;
             });
             return undefined;
           }
-          ui.line('What is left, as one power of ' + t.base + '?');
+          ui.line('What is left, as one power of ' + name + '?');
           var many = Math.abs(left);
           var list = [
             [left, ''],
@@ -532,7 +533,7 @@ var Powers = (function () {
             s,
             (many % 2 ? [list[1], list[2], list[0]] : [list[1], list[0], list[2]]).map(
               function (x) {
-                return [t.base + '^{' + num(x[0]) + '}', x[1]];
+                return [name + '^{' + num(x[0]) + '}', x[1]];
               },
             ),
             3,

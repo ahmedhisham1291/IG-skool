@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Algebraic fractions lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Algebraic fractions<small>Learner 9, Chapter 2</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra powers products -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'The same denominator',
+          intro:
+            'Fractions with letters work like fractions with numbers. To add or subtract, first make the denominators the same.',
+          words: [
+            ['[[*x*/4]]', 'a quarter of *x*'],
+            ['Denominator', 'the number below the line'],
+            ['Factorise', 'write it with a bracket'],
+            ['Simplest form', 'nothing more to cancel'],
+          ],
+          bars: [
+            {
+              q: 'Cut both bars into the same parts. Find the smallest number that fits both.',
+              letter: 'x',
+              a: [1, 2],
+              b: [1, 3],
+              ok: '3 parts and 2 parts of 6 make 5 parts.',
+            },
+            {
+              q: 'One denominator is a multiple of the other.',
+              letter: 'x',
+              a: [1, 4],
+              b: [3, 8],
+              ok: '[[*x*/4]] is the same as [[2*x*/8]].',
+            },
+            {
+              q: 'Now a minus. Find the smallest number again.',
+              letter: 'y',
+              a: [5, 6],
+              b: [1, 4],
+              minus: true,
+              ok: '24 fits too, but 12 is smaller.',
+            },
+          ],
+          cancel: [
+            {
+              q: 'Simplify [[6*x* + 9/3]].',
+              lines: ['[[6*x* + 9/3]]', '[[3(2*x* + 3)/3]]', '2*x* + 3'],
+              moves: [
+                [
+                  ['2*x* + 9', 'The 3 divides both terms, not only 6*x*.'],
+                  ['[[3(2*x* + 3)/3]]', ''],
+                ],
+                [
+                  ['2*x* + 3', ''],
+                  ['5*x*', '2*x* and 3 are not alike.'],
+                ],
+              ],
+              ok: '6*x* ÷ 3 and 9 ÷ 3.',
+            },
+            {
+              q: 'Simplify [[12*x* − 8/6]].',
+              lines: ['[[12*x* − 8/6]]', '[[4(3*x* − 2)/6]]', '[[2(3*x* − 2)/3]]'],
+              moves: [
+                [
+                  ['2*x* − 8', 'The 6 must divide both terms.'],
+                  ['[[4(3*x* − 2)/6]]', ''],
+                ],
+                [
+                  ['4*x* − 2', 'Only [[4/6]] can cancel: it is [[2/3]].'],
+                  ['[[2(3*x* − 2)/3]]', ''],
+                ],
+              ],
+              ok: 'You may also write [[6*x* − 4/3]].',
+            },
+            {
+              q: 'Simplify [[15 − 10*x*/5]].',
+              lines: ['[[15 − 10*x*/5]]', '[[5(3 − 2*x*)/5]]', '3 − 2*x*'],
+              moves: [
+                [
+                  ['[[5(3 − 2*x*)/5]]', ''],
+                  ['[[5*x*/5]]', '15 and 10*x* are not alike.'],
+                ],
+                [
+                  ['*x*', '3 and 2*x* are not alike.'],
+                  ['3 − 2*x*', ''],
+                ],
+              ],
+              ok: 'The 5 on top and the 5 below make 1.',
+            },
+          ],
+          work: [
+            {
+              q: 'Simplify [[3*x*/10]] + [[*x*/5]].',
+              parts: [
+                '[[*x*/5]] = ',
+                2,
+                '*x* over 10\nSum: ',
+                5,
+                '*x* over 10\nIn simplest form: *x* over ',
+                2,
+              ],
+              why: [
+                [[1, 4, 2], '[[1/5]] = [[2/10]].'],
+                [[2, 5, 5], '[[5/10]] = [[1/2]].'],
+                [[2, 6, 2], '3 + 2 = 5.'],
+              ],
+              hint: '3*x* + 2*x*, over 10.',
+              ok: 'Half of *x*.',
+            },
+            {
+              q: 'Two letters: simplify [[*a*/3]] + [[*b*/4]].',
+              parts: [
+                '[[*a*/3]] = ',
+                4,
+                '*a* over 12\n[[*b*/4]] = ',
+                3,
+                '*b* over 12\nSum: (',
+                4,
+                '*a* + ',
+                3,
+                '*b*) over 12',
+              ],
+              why: [
+                [[3, 4, 3, 4], '3 × 4 = 12, so *a* is multiplied by 4 too.'],
+                [[1, 1, 1, 1], 'The top is multiplied by the same number as below.'],
+                [[9, 8, 9, 8], 'Multiply, do not add: 3 × 4 = 12.'],
+              ],
+              hint: '12 ÷ 3, and 12 ÷ 4.',
+              ok: '*a* and *b* are not alike: the sum stays.',
+            },
+            {
+              q: 'The letter below: simplify [[5/2*y*]] + [[3/4*y*]].',
+              parts: ['[[5/2*y*]] = ', 10, ' over 4*y*\nSum: ', 13, ' over 4*y*'],
+              why: [
+                [[5, 8], '2*y* × 2 = 4*y*, so 5 × 2 too.'],
+                [[7, 10], 'Multiply the top by 2, do not add 2.'],
+                [[20, 23], '2*y* × 2 = 4*y*.'],
+              ],
+              hint: '4*y* is 2 × 2*y*.',
+              ok: '10 + 3 = 13.',
+            },
+            {
+              q: 'Simplify [[20*x* + 15/5]].',
+              parts: ['5(', 4, '*x* + ', 3, ') over 5\n= ', 4, '*x* + ', 3],
+              why: [
+                [[4, 15, 4, 15], 'The 5 divides both terms.'],
+                [[20, 3, 20, 3], 'The 5 divides both terms.'],
+                [[4, 10, 4, 10], '15 ÷ 5, not 15 − 5.'],
+              ],
+              hint: '20 ÷ 5 and 15 ÷ 5.',
+              ok: 'Check with *x* = 1: 35 ÷ 5 = 7 = 4 + 3.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Simplify [[2*x*/9]] + [[4*x*/9]]. Give the simplest form.',
+              parts: [2, '*x* over ', 3],
+              why: [
+                [[6, 9], 'Right, but not the simplest form: ÷ 3.'],
+                [[6, 18], 'The denominator stays 9.'],
+                [[1, 3], '6 ÷ 3 = 2.'],
+              ],
+              hint: '[[6*x*/9]]: divide by 3.',
+              ok: '[[6/9]] = [[2/3]].',
+            },
+            {
+              q: 'Simplify [[7*y*/12]] − [[*y*/4]]. Give the simplest form.',
+              parts: ['*y* over ', 3],
+              why: [
+                [[2], '[[*y*/4]] = [[3*y*/12]]. Take it away.'],
+                [[12], '7 − 3 = 4, not 1.'],
+                [[4], '[[4/12]] = [[1/3]].'],
+              ],
+              hint: '[[7*y*/12]] − [[3*y*/12]].',
+              ok: '[[4*y*/12]] = [[*y*/3]].',
+            },
+            {
+              q: 'Simplify [[*n*/4]] + [[3/2*p*]].',
+              cols: 2,
+              options: [
+                '[[*n* + 3/4 + 2*p*]]',
+                '[[*np* + 6/4*p*]]',
+                '[[*np* + 3/4*p*]]',
+                '[[*n* + 6/4*p*]]',
+              ],
+              a: 1,
+              why: [
+                'You cannot add the denominators.',
+                '',
+                '3 is multiplied by 2 too.',
+                '*n* is multiplied by *p* too.',
+              ],
+              hint: '4*p* fits both.',
+              ok: '[[*np*/4*p*]] + [[6/4*p*]].',
+            },
+            {
+              q: 'Tap everything that is [[*x*/2]].',
+              cols: 2,
+              options: [
+                '[[*x*/3]] + [[*x*/6]]',
+                '[[*x*/8]] + [[3*x*/8]]',
+                '[[*x*/4]] + [[*x*/2]]',
+                '[[7*x*/10]] − [[*x*/5]]',
+                '[[5*x*/6]] − [[*x*/2]]',
+              ],
+              a: ['[[*x*/3]] + [[*x*/6]]', '[[*x*/8]] + [[3*x*/8]]', '[[7*x*/10]] − [[*x*/5]]'],
+              why: {
+                '[[*x*/4]] + [[*x*/2]]': 'That is [[3*x*/4]].',
+                '[[5*x*/6]] − [[*x*/2]]': 'That is [[2*x*/6]] = [[*x*/3]].',
+              },
+              hint: 'Make the denominators the same.',
+              ok: '[[3*x*/6]], [[4*x*/8]] and [[5*x*/10]].',
+            },
+            {
+              q: 'Write [[4*x* + 2/6]] in its simplest form.',
+              cols: 2,
+              options: ['[[4*x* + 1/3]]', '[[2*x* + 2/3]]', '[[2*x* + 1/3]]', '*x*'],
+              a: 2,
+              why: [
+                '4*x* is divided by 2 too.',
+                '2 is divided by 2 too.',
+                '',
+                '4*x* and 2 are not alike.',
+              ],
+              hint: '2(2*x* + 1) over 6.',
+              ok: 'All three numbers were divided by 2.',
+            },
+            {
+              q: 'Simplify [[*x*/4]] + [[*y*/6]]. Then check with *x* = 8 and *y* = 6.',
+              parts: ['(', 3, '*x* + ', 2, '*y*) over 12\nFor *x* = 8 and *y* = 6: ', 3],
+              why: [
+                [[2, 3, 3], '12 ÷ 4 = 3 for *x*.'],
+                [[1, 1, 3], 'Multiply the tops too.'],
+                [[3, 2, 36], 'Divide by 12.'],
+              ],
+              hint: '12 fits 4 and 6.',
+              ok: '8 ÷ 4 + 6 ÷ 6 = 3, and 36 ÷ 12 = 3.',
+            },
+            {
+              q: 'Simplify [[14*x* − 21/7]].',
+              parts: [2, '*x* − ', 3],
+              why: [
+                [[2, 21], 'The 7 divides both terms.'],
+                [[7, 14], 'Divide by 7, do not subtract.'],
+                [[14, 3], 'The 7 divides both terms.'],
+              ],
+              hint: '14 ÷ 7 and 21 ÷ 7.',
+              ok: '7(2*x* − 3) over 7.',
+            },
+            {
+              q: 'Simplify [[8 − 24*x*/4]].',
+              parts: [2, ' − ', 6, '*x*'],
+              why: [
+                [[2, 24], 'The 4 divides both terms.'],
+                [[8, 6], 'The 4 divides both terms.'],
+                [[4, 20], 'Divide by 4, do not subtract.'],
+              ],
+              hint: '8 ÷ 4 and 24 ÷ 4.',
+              ok: 'Or 2(1 − 3*x*).',
+            },
+            {
+              q: 'Simplify [[6*x* + 10/2]] + [[12*x* − 9/3]].',
+              parts: [7, '*x* + ', 2],
+              why: [
+                [[7, 8], '5 − 3 = 2.'],
+                [[18, 1], 'First simplify each fraction alone.'],
+                [[7, 1], 'First simplify each fraction alone: 10 ÷ 2 and 9 ÷ 3.'],
+              ],
+              hint: '3*x* + 5 + 4*x* − 3.',
+              ok: '3*x* + 4*x* and 5 − 3.',
+            },
+            {
+              q: 'Simplify [[1/*a*]] + [[3/*b*]].',
+              cols: 2,
+              options: [
+                '[[4/*a* + *b*]]',
+                '[[4/*ab*]]',
+                '[[*a* + 3*b*/*ab*]]',
+                '[[*b* + 3*a*/*ab*]]',
+              ],
+              a: 3,
+              why: [
+                'Try *a* = 1 and *b* = 1: 1 + 3 is 4, not 2.',
+                'The tops are multiplied too.',
+                '1 is multiplied by *b*, and 3 by *a*.',
+                '',
+              ],
+              hint: '*ab* fits both.',
+              ok: '[[*b*/*ab*]] + [[3*a*/*ab*]].',
+            },
+            {
+              q: 'Write [[10*x* + 15/20]] in its simplest form.',
+              parts: ['(', 2, '*x* + ', 3, ') over ', 4],
+              why: [
+                [[10, 15, 20], 'All three numbers can be divided by 5.'],
+                [[2, 15, 4], 'Divide the 15 by 5 too.'],
+                [[2, 3, 20], 'Divide the 20 by 5 too.'],
+              ],
+              hint: 'Divide by 5.',
+              ok: '5(2*x* + 3) over 20.',
+            },
+          ],
+          end: 'You can add, subtract and simplify algebraic fractions.',
+          how: [
+            'For every question',
+            '+ and −: first the same denominator.',
+            'Cancel only what divides all of the top.',
+            'Check with a number for the letter.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Products.pictures,
+            steps: [
+              Products.barStep(
+                {
+                  id: 'bars',
+                  tab: 'Same parts',
+                  how: [
+                    'What to look for',
+                    'Both bars get the same number of parts.',
+                    'Each coloured end must meet a cut.',
+                    'Take the smallest number.',
+                  ],
+                },
+                DATA.bars,
+              ),
+              Algebra.moveStep(
+                {
+                  id: 'cancel',
+                  tab: 'Cancel',
+                  how: [
+                    'What to look for',
+                    'Write the top with a bracket.',
+                    'Cancel the number in front.',
+                    'Never cancel only one term.',
+                  ],
+                },
+                DATA.cancel,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Multiply top and bottom by the same number.',
+                  'Then add the tops.',
+                  'The denominator stays.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
