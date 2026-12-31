@@ -65,7 +65,7 @@ export async function openPlainLab(page: Page, slug: string): Promise<PlainLab> 
 }
 
 /* ---- The questions of a lab made with the plain kit, read from its own data ---- */
-type Part = string | number | { v: number; up?: number };
+type Part = string | number | { v: number; up?: number; low?: number };
 interface Question {
   q: string;
   parts?: Part[];
@@ -96,6 +96,7 @@ const shown = (text: string) =>
     .replace(/\[\[([^[\]/]*)\/([^[\]]*)\]\]/g, '$1$2')
     .replace(/\{\{([^{}|]*)\|([^{}]*)\}\}/g, '$1$2')
     .replace(/\*([a-zA-Z]+)\*/g, '$1')
+    .replaceAll('\u0307', '')
     .replace(/(\d) (?=(?:mm|cm|m|km|g|kg|s|L|mL)(?![a-z]))/g, '$1\u00a0')
     .replace(/ ([<>≤≥]) /g, '\u00a0$1\u00a0')
     .replace(/(\([−\d.]+), (?=[−\d.]+\))/g, '$1,\u00a0')

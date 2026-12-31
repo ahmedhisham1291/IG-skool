@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Cancelling before multiplying lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Cancelling before multiplying<small>Level 9, Chapter 8</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers fractions -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Make the numbers small first',
+          intro:
+            'Before you multiply, divide a number on top and a number below by the same number.',
+          words: [
+            ['Cancel', 'divide top and bottom by the same number'],
+            ['Common factor', 'a number that divides both'],
+            ['A whole number', '12 is [[12/1]]'],
+            ['Mixed number', 'make it top-heavy first'],
+          ],
+          cross: [
+            {
+              q: 'Cancel, then multiply.',
+              a: [6, 7],
+              b: [5, 12],
+              ok: '6 and 12 are both divided by 6.',
+            },
+            {
+              q: 'Here you can cancel twice.',
+              a: [8, 15],
+              b: [9, 20],
+              ok: '8 and 20 by 4, and 9 and 15 by 3.',
+            },
+            {
+              q: 'Large numbers, small answer.',
+              a: [14, 25],
+              b: [15, 28],
+              ok: 'Without cancelling: [[210/700]]. That is much more work.',
+            },
+            {
+              q: 'A top-heavy fraction works the same way.',
+              a: [9, 4],
+              b: [10, 27],
+              ok: '9 and 27 by 9, and 10 and 4 by 2.',
+            },
+          ],
+          work: [
+            {
+              q: 'By which number do you divide each pair? Then multiply.',
+              eq: '[[9/16]] × [[4/15]]',
+              parts: ['9 and 15: by ', 3, '\n4 and 16: by ', 4, '\nAnswer: ', 3, { v: 20, low: 1 }],
+              why: [
+                [[3, 2, 3, 20], '4 and 16 have a larger common factor than 2.'],
+                [[3, 4, 3, 9], 'Below there is 4 × 5, not 4 + 5.'],
+              ],
+              hint: '[[3/4]] × [[1/5]].',
+              ok: 'Two pairs, two small numbers.',
+            },
+            {
+              q: 'Write 12 as [[12/1]].',
+              eq: '[[5/18]] × 12',
+              parts: [
+                'Top-heavy: ',
+                10,
+                { v: 3, low: 1 },
+                '\nMixed number: ',
+                3,
+                1,
+                { v: 3, low: 1 },
+              ],
+              why: [
+                [[60, 216, 3, 1, 3], '12 is [[12/1]], not [[12/12]].'],
+                [[10, 3, 1, 3, 3], '10 ÷ 3 = 3, remainder 1.'],
+              ],
+              hint: '12 and 18 are both divided by 6.',
+              ok: '[[5/3]] × 2 = [[10/3]] = 3[[1/3]].',
+            },
+            {
+              q: 'Three fractions: cancel across all of them.',
+              eq: '[[2/3]] × [[3/4]] × [[4/5]]',
+              parts: [2, { v: 5, low: 1 }],
+              why: [
+                [[9, 12], 'Multiply the tops, do not add them.'],
+                [[1, 5], 'The 2 on top stays.'],
+              ],
+              hint: 'The 3s cancel, and the 4s cancel.',
+              ok: 'Only the 2 on top and the 5 below are left.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Work out. Write the simplest form.',
+              eq: '[[4/9]] × [[5/8]]',
+              parts: [5, { v: 18, low: 1 }],
+              why: [
+                [[9, 17], 'Multiply the tops and the bottoms, do not add.'],
+                [[5, 9], '8 ÷ 4 = 2: this 2 stays below.'],
+              ],
+              hint: '4 and 8 are both divided by 4.',
+              ok: '[[1/9]] × [[5/2]] = [[5/18]].',
+            },
+            {
+              q: 'Work out. Write the simplest form.',
+              eq: '[[7/10]] × [[15/21]]',
+              parts: [1, { v: 2, low: 1 }],
+              why: [
+                [[3, 6], 'You can divide by 3 once more.'],
+                [[5, 7], 'That is only [[15/21]].'],
+              ],
+              hint: '7 and 21, then 15 and 10.',
+              ok: '[[1/2]] × [[3/3]] = [[1/2]].',
+            },
+            {
+              q: 'Which two numbers can you cancel?',
+              eq: '[[8/21]] × [[14/5]]',
+              cols: 2,
+              options: ['8 and 14', '14 and 21', '5 and 21', '8 and 21'],
+              a: 1,
+              why: ['Both are on top.', '', 'Both are below.', '8 and 21 have no common factor.'],
+              hint: 'One on top, one below, with a common factor.',
+              ok: 'Both by 7: [[8/3]] × [[2/5]].',
+            },
+            {
+              q: 'A student changes this to [[3/7]] × [[4/5]]. What is wrong?',
+              eq: '[[6/7]] × [[8/5]]',
+              options: [
+                '6 and 8 are both on top',
+                '6 and 8 have no common factor',
+                'They must turn a fraction over',
+                'Nothing is wrong',
+              ],
+              a: 0,
+              why: [
+                '',
+                'They have the common factor 2.',
+                'That is only for a division.',
+                'One number must be on top and one below.',
+              ],
+              hint: 'Where do 6 and 8 stand?',
+              ok: 'Here you cannot cancel at all: [[48/35]].',
+            },
+            {
+              q: 'Work out. Write a mixed number.',
+              eq: '2[[1/4]] × [[8/15]]',
+              parts: [1, 1, { v: 5, low: 1 }],
+              why: [
+                [[2, 2, 15], 'You multiplied only the [[1/4]]. Make 2[[1/4]] top-heavy first.'],
+                [[1, 5, 6], 'The fraction is upside down.'],
+              ],
+              hint: '[[9/4]] × [[8/15]].',
+              ok: '[[3/1]] × [[2/5]] = [[6/5]].',
+            },
+            {
+              q: 'Find [[3/8]] of 20. Write a mixed number.',
+              parts: [7, 1, { v: 2, low: 1 }],
+              why: [
+                [[2, 1, 2], 'That is one eighth of 20. Take three.'],
+                [[53, 1, 3], '"Of" means times, not divided by.'],
+              ],
+              hint: '20 and 8 are both divided by 4.',
+              ok: '[[3/2]] × 5 = [[15/2]].',
+            },
+            {
+              q: 'A garden bed is [[5/6]] m wide and [[9/10]] m long. Find its area.',
+              parts: [3, { v: 4, low: 1 }, ' m²'],
+              why: [
+                [[14, 16], 'Multiply for the area, do not add.'],
+                [[1, 4], '9 ÷ 3 = 3, not 1.'],
+              ],
+              hint: '5 and 10, then 9 and 6.',
+              ok: '[[1/2]] × [[3/2]] = [[3/4]].',
+            },
+            {
+              q: 'Work out. Write the simplest form.',
+              eq: '[[3/4]] × [[8/9]] × [[3/10]]',
+              parts: [1, { v: 5, low: 1 }],
+              why: [
+                [[2, 3], 'That is the answer for the first two. Multiply by [[3/10]] too.'],
+                [[14, 23], 'Multiply, do not add.'],
+              ],
+              hint: 'The first two make [[2/3]].',
+              ok: '[[2/3]] × [[3/10]] = [[1/5]].',
+            },
+            {
+              q: 'Which number is missing?',
+              eq: '[[5/12]] × [[?/10]] = [[1/4]]',
+              parts: ['? = ', 6],
+              why: [
+                [[3], 'That makes [[1/8]]. Try the double.'],
+                [[1], 'That makes [[1/24]].'],
+                [[30], '30 is the top before you cancel: 5 × 6.'],
+              ],
+              hint: '12 × 10 = 120, and a quarter of it is 30.',
+              ok: '[[30/120]] = [[1/4]].',
+            },
+            {
+              q: 'Work out.',
+              eq: '2[[2/3]] × 1[[1/8]]',
+              parts: [3, ''],
+              why: [
+                [[2], 'That is only 2 × 1. Make both numbers top-heavy first.'],
+                [[72], 'That is only the top. Divide by 24.'],
+              ],
+              hint: '[[8/3]] × [[9/8]].',
+              ok: 'The 8s cancel, and 9 ÷ 3 = 3.',
+            },
+          ],
+          end: 'You can cancel before you multiply.',
+          how: [
+            'For every question',
+            'Make mixed numbers top-heavy.',
+            'Cancel one on top with one below.',
+            'Then multiply: top × top, bottom × bottom.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Fractions.pictures,
+            steps: [
+              Fractions.crossStep(
+                {
+                  id: 'cross',
+                  tab: 'Cancel',
+                  how: [
+                    'What to look for',
+                    'Tap one number on top and one below.',
+                    'They need a common factor.',
+                    'Go on until nothing cancels.',
+                  ],
+                },
+                DATA.cross,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Divide by the largest common factor.',
+                  'A whole number has 1 below it.',
+                  'It works across three fractions too.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

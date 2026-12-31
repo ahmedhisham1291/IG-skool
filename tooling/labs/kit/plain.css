@@ -39,6 +39,20 @@ sup {
 .frac > span + span {
   border-top: 1.5px solid currentColor;
 }
+.recur {
+  position: relative;
+}
+.recur::before {
+  content: '';
+  position: absolute;
+  top: 0.04em;
+  left: 50%;
+  width: 0.17em;
+  height: 0.17em;
+  margin-left: -0.085em;
+  border-radius: 50%;
+  background: currentColor;
+}
 .vec {
   display: inline-block;
   vertical-align: middle;
@@ -273,6 +287,24 @@ button.tile[aria-pressed='true'],
   min-width: 44px;
   font-size: 17px;
   margin: 0 2px 18px -3px;
+}
+.stack {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0 4px;
+}
+.stack .slot + .slot {
+  position: relative;
+}
+.stack .slot + .slot::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  height: 2px;
+  background: var(--ink);
 }
 .slot[aria-pressed='true'] {
   border-color: var(--sky-deep);

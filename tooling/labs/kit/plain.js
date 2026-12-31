@@ -9,7 +9,7 @@ var Lab = (function () {
   var ui = {};
   var from = null;
 
-  /* ---- Text: x^{2} is a power, [[1/2]] a fraction, *x* an italic letter ---- */
+  /* ---- Text: x^{2} is a power, [[1/2]] a fraction, *x* an italic letter, 0.4 and U+0307 a recurring digit ---- */
   function text(target, content) {
     target.textContent = '';
     String(content === undefined || content === null ? '' : content)
@@ -29,7 +29,7 @@ var Lab = (function () {
       .replace(/(\([−\d.]+), (?=[−\d.]+\))/g, '$1,\u00a0')
       .replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')
       .replace(/(\d) : (?=[\d*])/g, '$1\u00a0:\u00a0')
-      .split(/(\n|\^\{[^{}]*\}|\[\[[^[\]]*\]\]|\{\{[^{}]*\}\}|\*[a-zA-Z]+\*)/)
+      .split(/(\n|\^\{[^{}]*\}|\[\[[^[\]]*\]\]|\{\{[^{}]*\}\}|\*[a-zA-Z]+\*|\d\u0307)/)
       .forEach(function (bit) {
         if (!bit) return;
         if (bit === '\n') target.appendChild(make('br'));
@@ -53,6 +53,8 @@ var Lab = (function () {
           target.appendChild(f);
         } else if (/^\*[a-zA-Z]+\*$/.test(bit))
           target.appendChild(make('i', {}, [bit.slice(1, -1)]));
+        else if (/^\d\u0307$/.test(bit))
+          target.appendChild(make('span', { cls: 'recur' }, [bit.charAt(0)]));
         else target.appendChild(document.createTextNode(bit));
       });
     return target;
@@ -63,6 +65,8 @@ var Lab = (function () {
       .replace(/\^\{([^{}]*)\}/g, ' to the power $1')
       .replace(/\{\{([^{}|]*)\|([^{}]*)\}\}/g, 'vector $1 across, $2 up')
       .replace(/\[\[([^[\]/]*)\/([^[\]/]*)\]\]/g, '$1 over $2')
+      .replace(/\u0307(?=\d)/g, ' recurring ')
+      .replace(/\u0307/g, ' recurring')
       .replace(/\*([a-zA-Z]+)\*/g, '$1');
   }
   /** A number as a kid reads it: a true minus sign, thin groups from 10 000 up. */
@@ -125,7 +129,7 @@ var Lab = (function () {
         e.type = 'button';
         e.disabled = !!t.off;
         if (t.on !== undefined) e.setAttribute('aria-pressed', t.on ? 'true' : 'false');
-        e.setAttribute('aria-label', t.label || plain(t.t));
+        e.setAttribute('aria-label', plain(t.label || t.t));
         e.addEventListener('click', function () {
           t.tap();
           draw();
@@ -250,10 +254,26 @@ var Lab = (function () {
         return same(order(w), order(values));
       });
   }
+  /** Every gap is right, or it is a fraction ({ low: 1 } under the gap before it) of the right value. */
+  function equalFractions(q, values) {
+    var list = slots(q);
+    return (
+      list.some(function (p) {
+        return p.low;
+      }) &&
+      list.every(function (p, i) {
+        if (list[i + 1] && list[i + 1].low)
+          return values[i] * list[i + 1].v === p.v * values[i + 1];
+        return p.low ? values[i] !== 0 : values[i] === p.v;
+      })
+    );
+  }
   function reasonOf(q, values) {
     var hit = (q.why || []).filter(function (w) {
       return same(q.any ? sorted(w[0]) : w[0], q.any ? sorted(values) : values);
     })[0];
+    if (!hit && equalFractions(q, values))
+      return 'The value is right. Now write the fraction in its simplest form.';
     return hit ? hit[1] : q.no || 'Not yet. Try again, or press Hint.';
   }
   function freshQ(q) {
@@ -312,7 +332,12 @@ var Lab = (function () {
         });
         boxes[i].className = 'slot' + (p.up ? ' up' : '');
       }
-      return row.appendChild(boxes[i]);
+      if (!p.low) return row.appendChild(boxes[i]);
+      // The gap before this one is the top of a fraction, this one the bottom.
+      var stack = make('span', { cls: 'stack' });
+      row.replaceChild(stack, boxes[i - 1]);
+      stack.appendChild(boxes[i - 1]);
+      return stack.appendChild(boxes[i]);
     });
     function full() {
       return st.typed.every(function (t) {

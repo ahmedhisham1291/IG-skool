@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Fractions and the order of operations lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          Fractions and the order of operations<small>Level 9, Chapter 8</small>
+        </div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers fractions -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'What comes first?',
+          intro:
+            'Fractions follow the same order as all numbers: brackets, powers, × and ÷, then + and −.',
+          words: [
+            ['First', 'brackets'],
+            ['Second', 'powers'],
+            ['Third', '× and ÷ from left to right'],
+            ['Last', '+ and − from left to right'],
+            ['Mixed number', 'make it top-heavy before you square or multiply'],
+          ],
+          order: [
+            {
+              q: 'Tap what you do first.',
+              lines: [
+                {
+                  eq: '[[1/2]] + [[3/4]] × [[2/3]]',
+                  tiles: [
+                    ['[[1/2]] + [[3/4]]', 'Multiply before you add.'],
+                    ['[[3/4]] × [[2/3]]', ''],
+                  ],
+                },
+              ],
+              end: '[[1/2]] + [[1/2]] = 1',
+              ok: 'The × comes before the +.',
+            },
+            {
+              q: 'Work it out step by step.',
+              lines: [
+                {
+                  eq: '([[5/6]] − [[1/3]])^{2} × 8',
+                  tiles: [
+                    [
+                      'The power',
+                      'The power is for the whole bracket. Work out the bracket first.',
+                    ],
+                    ['The bracket', ''],
+                    ['The multiplication', 'The multiplication comes last here.'],
+                  ],
+                },
+                {
+                  eq: '([[1/2]])^{2} × 8',
+                  tiles: [
+                    ['[[1/2]] × 8', 'A power comes before ×.'],
+                    ['The power', ''],
+                  ],
+                },
+              ],
+              end: '[[1/4]] × 8 = 2',
+              ok: 'Bracket, power, then ×.',
+            },
+            {
+              q: '÷ and × have the same rank. What now?',
+              lines: [
+                {
+                  eq: '[[4/5]] ÷ [[2/5]] × [[1/2]]',
+                  tiles: [
+                    ['[[2/5]] × [[1/2]]', 'Go from left to right: the ÷ comes first here.'],
+                    ['[[4/5]] ÷ [[2/5]]', ''],
+                  ],
+                },
+              ],
+              end: '2 × [[1/2]] = 1',
+              ok: 'With × first you would get 4. That is wrong.',
+            },
+            {
+              q: 'Three steps.',
+              lines: [
+                {
+                  eq: '3 − [[3/4]] ÷ (1 − [[1/4]])^{2}',
+                  tiles: [
+                    ['3 − [[3/4]]', 'The − comes last.'],
+                    ['1 − [[1/4]]', ''],
+                    ['[[3/4]] ÷ 1', 'The 1 is inside a bracket.'],
+                  ],
+                },
+                {
+                  eq: '3 − [[3/4]] ÷ ([[3/4]])^{2}',
+                  tiles: [
+                    ['[[3/4]] ÷ [[3/4]]', 'A power comes before ÷.'],
+                    ['The power', ''],
+                  ],
+                },
+                {
+                  eq: '3 − [[3/4]] ÷ [[9/16]]',
+                  tiles: [
+                    ['3 − [[3/4]]', '÷ comes before −.'],
+                    ['[[3/4]] ÷ [[9/16]]', ''],
+                  ],
+                },
+              ],
+              end: '3 − [[4/3]] = 1[[2/3]]',
+              ok: 'Bracket, power, ÷, and − at the end.',
+            },
+          ],
+          work: [
+            {
+              q: 'Work out the power first.',
+              eq: '([[3/4]])^{2} + [[7/16]]',
+              parts: ['The power: ', 9, { v: 16, low: 1 }, '\nAnswer: ', 1],
+              why: [
+                [[9, 4, 1], 'The bracket means: square the 4 too.'],
+                [[6, 8, 1], 'Squared is times itself, not times 2.'],
+              ],
+              hint: '3 × 3 on top, 4 × 4 below.',
+              ok: '[[9/16]] + [[7/16]] = [[16/16]].',
+            },
+            {
+              q: 'Square a mixed number. Make it top-heavy first.',
+              eq: '(1[[3/4]])^{2}',
+              parts: ['Top-heavy: ', 7, { v: 4, low: 1 }, '\nAnswer: ', 3, 1, { v: 16, low: 1 }],
+              why: [
+                [[7, 4, 1, 9, 16], 'You squared the 1 and the [[3/4]] one by one. Square [[7/4]].'],
+                [[7, 4, 12, 1, 4], 'The bottom is squared too: 4 × 4 = 16.'],
+              ],
+              hint: '[[7/4]] × [[7/4]].',
+              ok: '[[49/16]] = 3[[1/16]].',
+            },
+            {
+              q: 'Use *P* = 2(*a* + *b*) to find *P*.',
+              eq: '*a* = 1[[1/4]],  *b* = [[1/2]]',
+              parts: ['*a* + *b* = ', 1, 3, { v: 4, low: 1 }, '\n*P* = ', 3, 1, { v: 2, low: 1 }],
+              why: [
+                [[1, 3, 4, 2, 3, 4], 'Double the fraction too, not only the 1.'],
+                [[1, 3, 4, 3, 1, 4], '2 × [[3/4]] = 1[[1/2]]. Add it to 2 × 1.'],
+              ],
+              hint: '1[[1/4]] + [[2/4]]. Then double it.',
+              ok: '2 × 1[[3/4]] = 3[[1/2]].',
+            },
+          ],
+          practice: [
+            {
+              q: 'Work out. Write the simplest form.',
+              eq: '[[1/4]] + [[1/2]] × [[1/2]]',
+              parts: [1, { v: 2, low: 1 }],
+              why: [
+                [[3, 8], 'You added first. × comes before +.'],
+                [[1, 16], 'Do not multiply all three.'],
+              ],
+              hint: '[[1/2]] × [[1/2]] = [[1/4]].',
+              ok: '[[1/4]] + [[1/4]] = [[1/2]].',
+            },
+            {
+              q: 'Work out. Write the simplest form.',
+              eq: '([[3/4]] − [[1/6]]) × [[6/7]]',
+              parts: [1, { v: 2, low: 1 }],
+              why: [
+                [[17, 28], 'You multiplied first. The bracket comes first.'],
+                [[7, 12], 'That is the bracket. Now multiply by [[6/7]].'],
+              ],
+              hint: 'The bracket is [[9/12]] − [[2/12]].',
+              ok: '[[7/12]] × [[6/7]] = [[1/2]].',
+            },
+            {
+              q: 'Work out. Write the simplest form.',
+              eq: '[[5/6]] − [[2/3]] ÷ 2',
+              parts: [1, { v: 2, low: 1 }],
+              why: [
+                [[1, 12], 'You subtracted first. ÷ comes before −.'],
+                [[1, 3], 'That is [[2/3]] ÷ 2. Now take it away from [[5/6]].'],
+              ],
+              hint: '[[2/3]] ÷ 2 = [[1/3]] = [[2/6]].',
+              ok: '[[5/6]] − [[2/6]] = [[3/6]].',
+            },
+            {
+              q: 'Work out. Write the simplest form.',
+              eq: '([[2/3]])^{2} × [[3/4]]',
+              parts: [1, { v: 3, low: 1 }],
+              why: [
+                [[1, 4], 'You multiplied first. The power comes first.'],
+                [[1, 1], 'The bracket means: square the 3 too.'],
+              ],
+              hint: '([[2/3]])^{2} = [[4/9]].',
+              ok: '[[4/9]] × [[3/4]] = [[1/3]].',
+            },
+            {
+              q: 'What do you work out first?',
+              eq: '[[2/5]] + [[3/10]] × (1 − [[1/3]])^{2}',
+              options: ['[[2/5]] + [[3/10]]', '[[3/10]] × 1', '1 − [[1/3]]', '([[1/3]])^{2}'],
+              a: 2,
+              why: [
+                '+ comes last.',
+                'The 1 is inside a bracket.',
+                '',
+                'The power is for the whole bracket.',
+              ],
+              hint: 'Where is the bracket?',
+              ok: 'Then the power, then ×, then +.',
+            },
+            {
+              q: 'Work out. Write the simplest form.',
+              eq: '[[2/5]] + [[3/10]] × ([[2/3]])^{2}',
+              parts: [8, { v: 15, low: 1 }],
+              why: [
+                [[3, 5], 'Work out the power before you multiply: [[4/9]], not [[2/3]].'],
+                [[14, 45], 'You added first. + comes last.'],
+              ],
+              hint: '[[3/10]] × [[4/9]] = [[2/15]].',
+              ok: '[[6/15]] + [[2/15]] = [[8/15]].',
+            },
+            {
+              q: 'Work out.',
+              eq: '1 − ([[1/2]])^{3}',
+              parts: [7, { v: 8, low: 1 }],
+              why: [
+                [[1, 8], 'That is (1 − [[1/2]])^{3}. Here only the half has the power.'],
+                [[5, 6], 'A power of 3 is not times 3: [[1/2]] × [[1/2]] × [[1/2]].'],
+                [[1, 2], 'Do not forget the power.'],
+              ],
+              hint: '[[1/2]] × [[1/2]] × [[1/2]] = [[1/8]].',
+              ok: '[[8/8]] − [[1/8]].',
+            },
+            {
+              q: 'Work out from left to right.',
+              eq: '[[3/4]] ÷ [[3/8]] ÷ 2',
+              parts: [1, ''],
+              why: [
+                [[4], 'You began with [[3/8]] ÷ 2. Go from left to right.'],
+                [[2], 'That is the first step. Now divide by 2.'],
+              ],
+              hint: '[[3/4]] × [[8/3]] = 2.',
+              ok: '2 ÷ 2 = 1.',
+            },
+            {
+              q: 'Find the value for *x* = [[1/2]] and *y* = [[2/3]].',
+              eq: '*x*^{2} + *xy*',
+              parts: [7, { v: 12, low: 1 }],
+              why: [
+                [[2, 7], 'You added the tops and the bottoms. Find a common bottom.'],
+                [[17, 12], '*xy* means *x* × *y*, not *x* + *y*.'],
+                [[4, 3], '*x*^{2} is [[1/2]] × [[1/2]], not 2 × [[1/2]].'],
+              ],
+              hint: '[[1/4]] + [[1/3]].',
+              ok: '[[3/12]] + [[4/12]] = [[7/12]].',
+            },
+            {
+              q: 'Which one is equal to [[3/8]]?',
+              options: [
+                '[[1/4]] + [[1/2]] × [[1/2]]',
+                '[[1/4]] × [[1/2]] + [[1/2]]',
+                '([[1/4]] + [[1/2]]) × [[1/2]]',
+              ],
+              a: 2,
+              why: [
+                'That is [[1/4]] + [[1/4]] = [[1/2]].',
+                'That is [[1/8]] + [[1/2]] = [[5/8]].',
+                '',
+              ],
+              hint: 'Work out all three.',
+              ok: '[[3/4]] × [[1/2]] = [[3/8]]. The bracket changes the answer.',
+            },
+          ],
+          end: 'You can work out fractions in the right order.',
+          how: [
+            'For every question',
+            'Brackets, then powers.',
+            '× and ÷ from left to right.',
+            '+ and − at the end.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Fractions.pictures,
+            steps: [
+              Fractions.orderStep(
+                {
+                  id: 'order',
+                  tab: 'Order',
+                  how: [
+                    'What to look for',
+                    'Is there a bracket? A power?',
+                    'Then × and ÷.',
+                    'Then + and −.',
+                  ],
+                },
+                DATA.order,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'A power of a fraction: top and bottom.',
+                  'A mixed number: make it top-heavy.',
+                  'Write each step under the last one.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -30,8 +30,8 @@ for (const entry of readdirSync(folder, { withFileTypes: true })) {
   const spots = [
     ...html.slice(from).matchAll(/parts: \[((?:'(?:\\.|[^'\\])*'|[^\]'])*)\]/g),
   ].flatMap((m) =>
-    [...m[1].matchAll(/'(?:\\.|[^'\\])*'|up: 1|-?\d+(?:\.\d+)?/g)]
-      .filter((n) => !/^['u]/.test(n[0]))
+    [...m[1].matchAll(/'(?:\\.|[^'\\])*'|up: 1|low: 1|-?\d+(?:\.\d+)?/g)]
+      .filter((n) => !/^['ul]/.test(n[0]))
       .map((n) => ({ at: from + m.index + 'parts: ['.length + n.index, text: n[0], line: m[1] })),
   );
   const missed = [];
