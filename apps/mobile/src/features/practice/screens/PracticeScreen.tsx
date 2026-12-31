@@ -1,39 +1,18 @@
 // "Master My Mistakes" (docs/adr/0160): a round of the questions the kid last got wrong, asked and
 // marked like a quiz, then how many were put right. No grade changes.
-import { isAppError, type PracticeDrawn, type ShownError } from '@ig-skool/shared';
-import { router } from 'expo-router';
+import { isAppError, type PracticeDrawn } from '@ig-skool/shared';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import {
-  PlayerError,
-  PlayerHeader,
-  PlayerLoading,
-  QuestionImagesProvider,
-  QuizView,
-  assessmentRoutes,
-  useQuestionRound,
-} from '@/features/assessments';
+import { PlayerError, PlayerHeader, PlayerLoading } from '@/features/assessments';
 import { showError } from '@/lib/errors';
 import { strings } from '@/strings';
 import { Arc, Button, EmptyState, Screen, Text, space } from '@/ui';
 import { CircleCheck } from '@/ui/icons';
-import { LessonLink } from '../components/LessonLink';
+import { QuestionRound } from '../components/QuestionRound';
 import { useMarkPractice, usePracticeRound } from '../hooks/usePractice';
+import { leave } from '../model/leave';
 
 const words = strings.practice;
-
-function leave() {
-  if (router.canGoBack()) router.back();
-  else router.replace(assessmentRoutes.home);
-}
-
-/** A question put right meanwhile, on another device or in a quiz, is refused as not found. */
-function answerMessage(error: unknown): ShownError {
-  if (isAppError(error) && error.code === 'not_found') {
-    return showError(error, { message: words.gone });
-  }
-  return showError(error);
-}
 
 export interface PracticeScreenProps {
   /** The route opens the lesson: this feature does not know the lesson screens. */
@@ -94,55 +73,30 @@ interface RoundProps extends PracticeScreenProps {
 }
 
 function Round({ drawn, onAnother, onOpenLesson }: RoundProps) {
-  const [finished, setFinished] = useState(false);
+  const [right, setRight] = useState<number | null>(null);
   const mark = useMarkPractice();
-  const q = useQuestionRound(drawn.questions, [], mark, answerMessage);
-  const asked = drawn.questions[q.number - 1];
-  if (!q.question || !asked) return <PracticeEmptyView onClose={leave} />;
-  if (finished) {
+  const { questions } = drawn;
+  if (right !== null) {
     return (
       <PracticeDoneView
-        right={q.right}
-        total={q.total}
-        more={drawn.total > q.right}
+        right={right}
+        total={questions.length}
+        more={drawn.total > right}
         onAnother={onAnother}
         onClose={leave}
       />
     );
   }
   return (
-    // Each question's picture is renewed through the attempt it was missed in.
-    <QuestionImagesProvider
-      key={asked.question_id}
-      attemptId={asked.attempt_id}
-      questions={[asked]}
-    >
-      <QuizView
-        title={words.title}
-        source={
-          <LessonLink title={asked.lesson_title} onOpen={() => onOpenLesson(asked.lesson_id)} />
-        }
-        finishLabel={words.finish}
-        question={q.question}
-        number={q.number}
-        total={q.total}
-        answered={q.answered}
-        draft={q.draft}
-        result={q.result}
-        keyboard={q.keyboard}
-        onSelect={q.onSelect}
-        onChangeText={q.onChangeText}
-        onKey={q.onKey}
-        onKeyboard={q.setKeyboard}
-        onCheck={q.check}
-        checking={q.checking}
-        error={q.error}
-        isLast={q.isLast}
-        onNext={q.next}
-        onFinish={() => setFinished(true)}
-        onClose={leave}
-      />
-    </QuestionImagesProvider>
+    <QuestionRound
+      title={words.title}
+      questions={questions}
+      mark={mark}
+      goneMessage={words.gone}
+      onFinish={setRight}
+      onClose={leave}
+      onOpenLesson={onOpenLesson}
+    />
   );
 }
 

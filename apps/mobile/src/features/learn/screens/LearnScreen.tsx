@@ -9,7 +9,7 @@ import { BookOpen, Bookmark, Search } from '@/ui/icons';
 import { View } from 'react-native';
 import { assessmentRoutes } from '@/features/assessments';
 import { useCurrentName, useCurrentUserId } from '@/features/auth';
-import { PracticeCard } from '@/features/practice';
+import { ChallengeRow, PracticeCard } from '@/features/practice';
 import { PointsRow, StreakRow } from '@/features/rewards';
 import { strings } from '@/strings';
 import {
@@ -50,7 +50,7 @@ export interface LearnViewProps {
   onSearch?: () => void;
   /** The week's goal; left out until it is known. */
   goal?: { state: GoalState; onOpen: () => void };
-  /** The daily streak and the points (docs/adr/0170, 0171). */
+  /** The daily challenge, the streak and the points (docs/adr/0170 to 0172). */
   rewards?: ReactNode;
   /** How many lessons the kid saved, and where they are; none, no line. */
   saved?: { count: number; onOpen: () => void };
@@ -231,6 +231,7 @@ export function LearnScreen() {
       mistakes={<PracticeCard />}
       rewards={
         <>
+          <ChallengeRow />
           <StreakRow />
           <PointsRow />
         </>

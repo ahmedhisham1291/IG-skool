@@ -2258,6 +2258,36 @@ $$;
 ALTER FUNCTION "public"."current_app_role"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."daily_pool"("p_kid" "uuid") RETURNS TABLE("question_id" "uuid", "lesson_id" "uuid", "attempt_id" "uuid", "marks" integer, "seen_at" timestamp with time zone)
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with latest as (
+    select distinct on (aa.question_id)
+      aa.question_id, s.lesson_id, aa.attempt_id, aq.marks, aa.answered_at, aa.is_correct
+    from public.attempts a
+    join public.assessments s on s.id = a.assessment_id and s.kind = 'quiz' and s.published and s.lesson_id is not null
+    join public.lesson_progress lp on lp.kid_id = a.kid_id and lp.lesson_id = s.lesson_id and lp.completed_at is not null
+    join public.attempt_answers aa on aa.attempt_id = a.id
+    join public.assessment_questions aq on aq.assessment_id = s.id and aq.question_id = aa.question_id
+    where a.kid_id = p_kid and a.status = 'submitted'
+    order by aa.question_id, aa.answered_at desc, aa.attempt_id
+  ), open_lessons as materialized (
+    select m.lesson_id from (select distinct lesson_id from latest) m
+    join public.lessons l on l.id = m.lesson_id
+    where public.lesson_is_live(m.lesson_id) and (l.is_free or public.content_open_for(p_kid))
+  )
+  select l.question_id, l.lesson_id, l.attempt_id, l.marks,
+    greatest(l.answered_at, (select max(d.day)::timestamptz from public.daily_questions d
+      where d.kid_id = p_kid and d.question_id = l.question_id))
+  from latest l join open_lessons o on o.lesson_id = l.lesson_id
+  where l.is_correct
+$$;
+
+
+ALTER FUNCTION "public"."daily_pool"("p_kid" "uuid") OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."discard_lesson_import"("p_lesson_id" "uuid") RETURNS "void"
     LANGUAGE "plpgsql"
     SET "search_path" TO ''
@@ -2306,6 +2336,61 @@ $$;
 
 
 ALTER FUNCTION "public"."dispatch_notifications_if_due"() OWNER TO "postgres";
+
+
+CREATE TABLE IF NOT EXISTS "public"."daily_questions" (
+    "kid_id" "uuid" NOT NULL,
+    "day" "date" NOT NULL,
+    "question_id" "uuid" NOT NULL,
+    "position" smallint NOT NULL,
+    "lesson_id" "uuid" NOT NULL,
+    "attempt_id" "uuid" NOT NULL,
+    "marks" integer NOT NULL,
+    "is_correct" boolean,
+    "answered_at" timestamp with time zone,
+    CONSTRAINT "daily_questions_check" CHECK ((("is_correct" IS NULL) = ("answered_at" IS NULL))),
+    CONSTRAINT "daily_questions_position_check" CHECK ((("position" >= 1) AND ("position" <= 5)))
+);
+
+
+ALTER TABLE "public"."daily_questions" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."daily_questions" IS 'The five questions of a kid''s daily challenge and how they were answered (docs/adr/0172). Functions only.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."draw_daily_questions"("p_kid" "uuid") RETURNS SETOF "public"."daily_questions"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_today date := (now() at time zone public.study_zone())::date;
+begin
+  -- Two phones, or two taps, draw the same five.
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('daily:' || p_kid::text, 0));
+  if not exists (select 1 from public.daily_questions d where d.kid_id = p_kid and d.day = v_today) then
+    insert into public.daily_questions (kid_id, day, question_id, position, lesson_id, attempt_id, marks)
+    with ranked as (
+      select p.*, row_number() over (partition by p.lesson_id order by p.seen_at, p.question_id) as turn
+      from public.daily_pool(p_kid) p
+    ), five as (
+      select r.*, row_number() over (order by r.turn, r.seen_at, r.question_id) as place from ranked r
+    )
+    select p_kid, v_today, f.question_id, f.place, f.lesson_id, f.attempt_id, f.marks from five f
+    where f.place <= 5 and (select count(*) from five) >= 5;
+  end if;
+  return query select d.* from public.daily_questions d
+    where d.kid_id = p_kid and d.day = v_today order by d.position;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."draw_daily_questions"("p_kid" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."draw_daily_questions"("p_kid" "uuid") IS 'The daily challenge of a kid for today, drawn once (docs/adr/0172). Service role only.';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."email_code_locked_for"("p_address" "text") RETURNS integer
@@ -3480,6 +3565,10 @@ begin
     select (pa.answered_at at time zone p_zone)::date from public.practice_answers pa
       where pa.kid_id = p_kid and pa.is_correct and pa.answered_at >= v_since
       group by 1 having count(*) >= 3
+    union
+    select (max(d.answered_at) at time zone p_zone)::date from public.daily_questions d
+      where d.kid_id = p_kid and d.day >= v_since::date
+      group by d.day having bool_and(d.is_correct is not null)
     order by 1;
 end;
 $$;
@@ -4120,6 +4209,39 @@ $$;
 ALTER FUNCTION "public"."my_access"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."my_daily_challenge"() RETURNS "jsonb"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_kid uuid := public.assert_strong_user();
+  v_today date := (now() at time zone public.study_zone())::date;
+  v_total integer;
+  v_answered integer;
+  v_right integer;
+begin
+  if public.current_app_role() is distinct from 'kid' then
+    raise exception 'only a kid has a challenge' using errcode = '42501';
+  end if;
+  select count(*), count(d.is_correct), count(*) filter (where d.is_correct)
+    into v_total, v_answered, v_right
+  from public.daily_questions d where d.kid_id = v_kid and d.day = v_today;
+  if v_total = 0 then
+    select least(5, count(*)) into v_total from public.daily_pool(v_kid);
+    if v_total < 5 then v_total := 0; end if;
+  end if;
+  return jsonb_build_object('total', v_total, 'answered', v_answered, 'right', v_right);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."my_daily_challenge"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_daily_challenge"() IS 'Today''s challenge of the signed-in kid: how many questions, answered and right; no question yet, 0 (docs/adr/0172).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."my_notification_prefs"() RETURNS TABLE("push" boolean, "weekly_email" boolean)
     LANGUAGE "plpgsql" STABLE
     SET "search_path" TO ''
@@ -4537,6 +4659,23 @@ $$;
 
 
 ALTER FUNCTION "public"."parent_session_proven"("p_parent" "uuid", "p_session" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."points_for_challenge"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if not exists (select 1 from public.daily_questions d
+    where d.kid_id = new.kid_id and d.day = new.day and d.is_correct is null) then
+    perform public.award_points(new.kid_id, 'challenge', new.day::text, 15);
+  end if;
+  return null;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."points_for_challenge"() OWNER TO "postgres";
 
 
 CREATE OR REPLACE FUNCTION "public"."points_for_lesson"() RETURNS "trigger"
@@ -7896,7 +8035,7 @@ CREATE TABLE IF NOT EXISTS "public"."point_events" (
     "ref" "text" NOT NULL,
     "points" smallint NOT NULL,
     "earned_at" timestamp with time zone DEFAULT "now"() NOT NULL,
-    CONSTRAINT "point_events_kind_check" CHECK (("kind" = ANY (ARRAY['lesson'::"text", 'quiz'::"text", 'mistake'::"text", 'week'::"text"]))),
+    CONSTRAINT "point_events_kind_check" CHECK (("kind" = ANY (ARRAY['lesson'::"text", 'quiz'::"text", 'mistake'::"text", 'week'::"text", 'challenge'::"text"]))),
     CONSTRAINT "point_events_points_check" CHECK ((("points" >= 0) AND ("points" <= 200))),
     CONSTRAINT "point_events_ref_check" CHECK (("char_length"("ref") <= 40))
 );
@@ -8339,6 +8478,11 @@ ALTER TABLE ONLY "public"."content_unit_tests"
 
 
 
+ALTER TABLE ONLY "public"."daily_questions"
+    ADD CONSTRAINT "daily_questions_pkey" PRIMARY KEY ("kid_id", "day", "question_id");
+
+
+
 ALTER TABLE ONLY "public"."device_codes"
     ADD CONSTRAINT "device_codes_pkey" PRIMARY KEY ("id");
 
@@ -8699,6 +8843,18 @@ CREATE INDEX "consents_recorded_by_idx" ON "public"."consents" USING "btree" ("r
 
 
 
+CREATE INDEX "daily_questions_attempt_idx" ON "public"."daily_questions" USING "btree" ("attempt_id");
+
+
+
+CREATE INDEX "daily_questions_lesson_idx" ON "public"."daily_questions" USING "btree" ("lesson_id");
+
+
+
+CREATE INDEX "daily_questions_question_idx" ON "public"."daily_questions" USING "btree" ("question_id");
+
+
+
 CREATE INDEX "device_codes_created_by_idx" ON "public"."device_codes" USING "btree" ("created_by");
 
 
@@ -9003,6 +9159,10 @@ CREATE OR REPLACE TRIGGER "content_unit_tests_updated_at" BEFORE UPDATE ON "publ
 
 
 
+CREATE OR REPLACE TRIGGER "daily_questions_points" AFTER UPDATE OF "is_correct" ON "public"."daily_questions" FOR EACH ROW EXECUTE FUNCTION "public"."points_for_challenge"();
+
+
+
 CREATE OR REPLACE TRIGGER "family_billing_updated_at" BEFORE UPDATE ON "public"."family_billing" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
 
 
@@ -9296,6 +9456,26 @@ ALTER TABLE ONLY "public"."content_sources"
 
 ALTER TABLE ONLY "public"."content_unit_tests"
     ADD CONSTRAINT "content_unit_tests_assessment_id_fkey" FOREIGN KEY ("assessment_id") REFERENCES "public"."assessments"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."daily_questions"
+    ADD CONSTRAINT "daily_questions_attempt_id_fkey" FOREIGN KEY ("attempt_id") REFERENCES "public"."attempts"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."daily_questions"
+    ADD CONSTRAINT "daily_questions_kid_id_fkey" FOREIGN KEY ("kid_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."daily_questions"
+    ADD CONSTRAINT "daily_questions_lesson_id_fkey" FOREIGN KEY ("lesson_id") REFERENCES "public"."lessons"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."daily_questions"
+    ADD CONSTRAINT "daily_questions_question_id_fkey" FOREIGN KEY ("question_id") REFERENCES "public"."questions"("id") ON DELETE CASCADE;
 
 
 
@@ -9703,6 +9883,9 @@ ALTER TABLE "public"."content_sources" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "public"."content_unit_tests" ENABLE ROW LEVEL SECURITY;
 
 
+ALTER TABLE "public"."daily_questions" ENABLE ROW LEVEL SECURITY;
+
+
 ALTER TABLE "public"."device_codes" ENABLE ROW LEVEL SECURITY;
 
 
@@ -10046,6 +10229,10 @@ CREATE POLICY "strong_session" ON "public"."content_sources" AS RESTRICTIVE TO "
 
 
 CREATE POLICY "strong_session" ON "public"."content_unit_tests" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."daily_questions" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
 
@@ -10668,6 +10855,11 @@ GRANT ALL ON FUNCTION "public"."current_app_role"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."daily_pool"("p_kid" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."daily_pool"("p_kid" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."discard_lesson_import"("p_lesson_id" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."discard_lesson_import"("p_lesson_id" "uuid") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."discard_lesson_import"("p_lesson_id" "uuid") TO "service_role";
@@ -10676,6 +10868,15 @@ GRANT ALL ON FUNCTION "public"."discard_lesson_import"("p_lesson_id" "uuid") TO 
 
 REVOKE ALL ON FUNCTION "public"."dispatch_notifications_if_due"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."dispatch_notifications_if_due"() TO "service_role";
+
+
+
+GRANT ALL ON TABLE "public"."daily_questions" TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."draw_daily_questions"("p_kid" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."draw_daily_questions"("p_kid" "uuid") TO "service_role";
 
 
 
@@ -11050,6 +11251,12 @@ GRANT ALL ON FUNCTION "public"."my_access"() TO "authenticated";
 
 
 
+REVOKE ALL ON FUNCTION "public"."my_daily_challenge"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_daily_challenge"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."my_daily_challenge"() TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."my_notification_prefs"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_notification_prefs"() TO "authenticated";
 GRANT ALL ON FUNCTION "public"."my_notification_prefs"() TO "service_role";
@@ -11138,6 +11345,11 @@ GRANT ALL ON FUNCTION "public"."parent_second_step"() TO "service_role";
 
 REVOKE ALL ON FUNCTION "public"."parent_session_proven"("p_parent" "uuid", "p_session" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."parent_session_proven"("p_parent" "uuid", "p_session" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."points_for_challenge"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."points_for_challenge"() TO "service_role";
 
 
 

@@ -1,5 +1,6 @@
 export * from './accounts.ts';
 export * from './attempts.ts';
+export * from './challenge.ts';
 export * from './practice.ts';
 export * from './coverage.ts';
 export * from './kid-outline.ts';

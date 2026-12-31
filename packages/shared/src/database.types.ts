@@ -1184,6 +1184,128 @@ export type Database = {
           },
         ];
       };
+      daily_questions: {
+        Row: {
+          answered_at: string | null;
+          attempt_id: string;
+          day: string;
+          is_correct: boolean | null;
+          kid_id: string;
+          lesson_id: string;
+          marks: number;
+          position: number;
+          question_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          answered_at?: string | null;
+          attempt_id: string;
+          day: string;
+          is_correct?: boolean | null;
+          kid_id: string;
+          lesson_id: string;
+          marks: number;
+          position: number;
+          question_id: string;
+        };
+        Update: {
+          answered_at?: string | null;
+          attempt_id?: string;
+          day?: string;
+          is_correct?: boolean | null;
+          kid_id?: string;
+          lesson_id?: string;
+          marks?: number;
+          position?: number;
+          question_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'daily_questions_attempt_id_fkey';
+            columns: ['attempt_id'];
+            isOneToOne: false;
+            referencedRelation: 'attempts';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'daily_questions_attempt_id_fkey';
+            columns: ['attempt_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_attempt_history';
+            referencedColumns: ['attempt_id'];
+          },
+          {
+            foreignKeyName: 'daily_questions_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'daily_questions_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'daily_questions_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'daily_questions_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'daily_questions_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'daily_questions_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'lessons';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'daily_questions_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_completable_lessons';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'daily_questions_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'daily_questions_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_state';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'daily_questions_question_id_fkey';
+            columns: ['question_id'];
+            isOneToOne: false;
+            referencedRelation: 'questions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       device_codes: {
         Row: {
           code_hash: string;
@@ -4137,8 +4259,38 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: Database['public']['Enums']['app_role'];
       };
+      daily_pool: {
+        Args: { p_kid: string };
+        Returns: {
+          attempt_id: string;
+          lesson_id: string;
+          marks: number;
+          question_id: string;
+          seen_at: string;
+        }[];
+      };
       discard_lesson_import: { Args: { p_lesson_id: string }; Returns: undefined };
       dispatch_notifications_if_due: { Args: Record<PropertyKey, never>; Returns: number };
+      draw_daily_questions: {
+        Args: { p_kid: string };
+        Returns: {
+          answered_at: string | null;
+          attempt_id: string;
+          day: string;
+          is_correct: boolean | null;
+          kid_id: string;
+          lesson_id: string;
+          marks: number;
+          position: number;
+          question_id: string;
+        }[];
+        SetofOptions: {
+          from: '*';
+          to: 'daily_questions';
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
+      };
       email_code_locked_for: { Args: { p_address: string }; Returns: number };
       end_session: { Args: { p_session: string; p_user: string }; Returns: undefined };
       exam_key_revealed: { Args: { p_exam: string; p_question?: string }; Returns: boolean };
@@ -4458,6 +4610,7 @@ export type Database = {
           strong: boolean;
         }[];
       };
+      my_daily_challenge: { Args: Record<PropertyKey, never>; Returns: Json };
       my_notification_prefs: {
         Args: Record<PropertyKey, never>;
         Returns: {

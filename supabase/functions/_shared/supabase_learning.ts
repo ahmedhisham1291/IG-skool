@@ -8,6 +8,7 @@ import type {
   Attempt,
   LearningStore,
   LessonVideo,
+  DailyQuestion,
   Mistake,
   NewAttempt,
   Progress,
@@ -87,6 +88,35 @@ export class SupabaseLearningStore implements LearningStore {
     return new Map(rows.map((q) => [q.question_id, q]));
   }
 
+  async drawDaily(kidId: string): Promise<DailyQuestion[]> {
+    const res = await this.db.rpc('draw_daily_questions', { p_kid: kidId });
+    return (check(res, 'draw_daily_questions') ?? []) as DailyQuestion[];
+  }
+  async openDaily(kidId: string, questionId: string): Promise<DailyQuestion | null> {
+    // A challenge begun before midnight can be finished after it.
+    const res = await this.db
+      .from('daily_questions')
+      .select('question_id, lesson_id, attempt_id, marks, day, is_correct')
+      .eq('kid_id', kidId)
+      .eq('question_id', questionId)
+      .is('is_correct', null)
+      .gte('day', new Date(Date.now() - 36 * 3600 * 1000).toISOString().slice(0, 10))
+      .order('day', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    return check(res, 'daily_questions.select') as DailyQuestion | null;
+  }
+  async recordDaily(kidId: string, question: DailyQuestion, right: boolean, at: Date) {
+    const res = await this.db
+      .from('daily_questions')
+      .update({ is_correct: right, answered_at: at.toISOString() })
+      .eq('kid_id', kidId)
+      .eq('day', question.day)
+      .eq('question_id', question.question_id)
+      .is('is_correct', null)
+      .select('question_id');
+    return ((check(res, 'daily_questions.update') ?? []) as unknown[]).length === 1;
+  }
   async lessonTitles(lessonIds: string[]): Promise<Map<string, string>> {
     if (lessonIds.length === 0) return new Map();
     const res = await this.db.from('lessons').select('id, title').in('id', lessonIds);

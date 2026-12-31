@@ -44,7 +44,7 @@ select set_eq(
     'withdrawn_lesson_ids()', 'hidden_exam_attempt_ids()', 'my_open_assessment_ids()',
     'my_notifications(p_limit integer, p_before timestamp with time zone, p_kinds text[])', 'inbox_kinds(p_kinds text[])',
     'register_push_token(p_token text, p_platform push_platform)', 'mark_notifications_read(p_ids uuid[])',
-    'set_weekly_goal(p_goal integer)', 'kid_rewards(p_kid uuid)', 'set_gift(p_kid uuid, p_title text, p_points integer)', 'remove_gift(p_kid uuid)', 'give_gift(p_kid uuid)', 'set_study_reminder(p_kid uuid, p_days integer[], p_minute integer)', 'my_notification_prefs()', 'set_notification_prefs(p_push boolean, p_weekly_email boolean)',
+    'set_weekly_goal(p_goal integer)', 'kid_rewards(p_kid uuid)', 'my_daily_challenge()', 'set_gift(p_kid uuid, p_title text, p_points integer)', 'remove_gift(p_kid uuid)', 'give_gift(p_kid uuid)', 'set_study_reminder(p_kid uuid, p_days integer[], p_minute integer)', 'my_notification_prefs()', 'set_notification_prefs(p_push boolean, p_weekly_email boolean)',
     'save_assessment(p_assessment jsonb, p_questions jsonb, p_id uuid, p_expected_updated_at timestamp with time zone)',
     'import_lesson_pack(p_section_id uuid, p_pack jsonb)', 'discard_lesson_import(p_lesson_id uuid)',
     'save_question(p_question jsonb, p_answer_key jsonb, p_solution_md text, p_id uuid, p_expected_updated_at timestamp with time zone)',

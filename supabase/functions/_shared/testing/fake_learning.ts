@@ -7,6 +7,7 @@ import type {
   Attempt,
   LearningStore,
   LessonVideo,
+  DailyQuestion,
   Mistake,
   NewAttempt,
   Progress,
@@ -218,6 +219,24 @@ export class FakeLearning implements LearningStore {
       if (!right && !fixed && (await this.canAccessLesson(kidId, m.lesson_id))) open.push(m);
     }
     return open;
+  }
+  /** Today's challenge by kid; the choice itself is tested in 383_daily_challenge.test.sql. */
+  readonly daily = new Map<string, DailyQuestion[]>();
+  drawDaily(kidId: string) {
+    return Promise.resolve((this.daily.get(kidId) ?? []).map((q) => ({ ...q })));
+  }
+  openDaily(kidId: string, questionId: string) {
+    const open = this.daily
+      .get(kidId)
+      ?.find((q) => q.question_id === questionId && q.is_correct === null);
+    return Promise.resolve(open ? { ...open } : null);
+  }
+  recordDaily(kidId: string, question: DailyQuestion, right: boolean) {
+    const open = this.daily
+      .get(kidId)
+      ?.find((q) => q.question_id === question.question_id && q.is_correct === null);
+    if (open) open.is_correct = right;
+    return Promise.resolve(open !== undefined);
   }
   getQuestions(ids: string[]) {
     const all = ids.map((id) => QUESTIONS[id] ?? this.extraQuestions.get(id));

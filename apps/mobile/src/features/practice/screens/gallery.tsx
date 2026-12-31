@@ -3,8 +3,10 @@ import type { GalleryEntry } from '@/ui';
 import { Screen } from '@/ui';
 import { strings } from '@/strings';
 import { assessmentSamples, QuizView } from '@/features/assessments';
+import { ChallengeRowView } from '../components/ChallengeRow';
 import { LessonLink } from '../components/LessonLink';
 import { PracticeCardView } from '../components/PracticeCard';
+import { ChallengeDoneView, ChallengeEmptyView } from './ChallengeScreen';
 import { PracticeDoneView, PracticeEmptyView } from './PracticeScreen';
 
 const noop = () => undefined;
@@ -63,6 +65,30 @@ export const practiceGallery: GalleryEntry[] = [
     render: () => (
       <PracticeDoneView right={5} total={5} more={false} onAnother={noop} onClose={noop} />
     ),
+  },
+  {
+    id: 'challenge-rows',
+    group,
+    title: 'Daily challenge on the home',
+    render: () => (
+      <Screen title="Hello, Omar">
+        <ChallengeRowView state={{ total: 5, answered: 0, right: 0 }} onOpen={noop} />
+        <ChallengeRowView state={{ total: 5, answered: 2, right: 2 }} onOpen={noop} />
+        <ChallengeRowView state={{ total: 5, answered: 5, right: 4 }} onOpen={noop} />
+      </Screen>
+    ),
+  },
+  {
+    id: 'challenge-done',
+    group,
+    title: 'Daily challenge finished',
+    render: () => <ChallengeDoneView right={4} total={5} onClose={noop} />,
+  },
+  {
+    id: 'challenge-empty',
+    group,
+    title: 'Too few finished lessons for a challenge',
+    render: () => <ChallengeEmptyView onClose={noop} />,
   },
   {
     id: 'practice-empty',

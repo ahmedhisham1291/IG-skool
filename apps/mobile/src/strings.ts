@@ -523,6 +523,7 @@ export const strings = {
       how: [
         ['Finish a lesson', '20'],
         ['Score 70% or more in a quiz', '10'],
+        ['Finish the daily challenge', '15'],
         ['Fix a mistake', '5'],
         ['Reach your weekly goal, for each lesson in it', '10'],
       ],
@@ -543,7 +544,7 @@ export const strings = {
       titleMissing: 'Write what the gift is.',
       pointsLabel: 'Points needed',
       pointsHint: (name: string, have: number) =>
-        `${name} has ${have === 1 ? '1 point' : `${have} points`} now. A steady week earns about 140.`,
+        `${name} has ${have === 1 ? '1 point' : `${have} points`} now. A steady week earns about 200.`,
       pointsWrong: (fewest: number) => `Choose a number from ${fewest} to 20000.`,
       save: 'Save gift',
       remove: 'Take the gift back',
@@ -559,7 +560,7 @@ export const strings = {
       days: (n: number) => (n === 1 ? '1-day streak' : `${n}-day streak`),
       start: 'Start a streak',
       doneToday: 'You studied today. Well done.',
-      howToday: 'Finish a lesson or a quiz, or fix 3 mistakes.',
+      howToday: 'Finish a lesson, a quiz or the daily challenge.',
       kidToday: 'Studied today',
       kidNotToday: 'Not studied yet today',
       best: (n: number) => `Your best so far: ${n === 1 ? '1 day' : `${n} days`}`,
@@ -572,7 +573,7 @@ export const strings = {
             : `${n} rest days left this week`,
       rulesTitle: 'How it works',
       rules: [
-        'A day counts when you finish a lesson, hand in a quiz or an exam with at least one right answer, or fix 3 mistakes.',
+        'A day counts when you finish a lesson, hand in a quiz or an exam with at least one right answer, finish the daily challenge, or fix 3 mistakes.',
         'You may miss two days each week. They are rest days and your streak stays.',
         'A week begins on Sunday.',
       ],
@@ -584,6 +585,21 @@ export const strings = {
         ahead: 'still to come',
         none: 'no study',
       },
+    },
+  },
+  /** Five questions a day from finished lessons (docs/adr/0172). */
+  challenge: {
+    title: 'Daily challenge',
+    offer: 'Five questions, about five minutes',
+    goOn: (answered: number, total: number) => `${answered} of ${total} answered`,
+    doneToday: (right: number, total: number) => `Done today: ${right} of ${total} right`,
+    result: (right: number, total: number) => `${right} of ${total} right`,
+    arc: 'Right answers in the challenge',
+    comeBack: 'Today counts for your streak. Five new questions wait for you tomorrow.',
+    gone: 'This question is already answered. Close the challenge and open it again.',
+    empty: {
+      title: 'Not quite yet',
+      body: 'The challenge asks questions from lessons you have finished. Finish a lesson or two and it will start.',
     },
   },
   /** Questions a kid got wrong in a quiz, asked again (docs/adr/0160). */
