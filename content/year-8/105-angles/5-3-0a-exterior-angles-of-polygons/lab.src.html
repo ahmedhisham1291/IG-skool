@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Exterior angles of polygons lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Exterior angles of polygons<small>Learner 9, Chapter 5</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with angles -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Once round',
+          intro:
+            'Walk round a polygon. At each corner you turn by the exterior angle. Back at the start you have turned 360°.',
+          words: [
+            ['Exterior angle', 'how far you turn at a corner'],
+            ['Sum', 'always 360°'],
+            ['Regular polygon', '360° ÷ *n* for each one'],
+            ['Interior + exterior', '180°'],
+          ],
+          turn: [
+            {
+              q: 'Which regular polygon has exterior angles of 45°?',
+              want: 8,
+              start: 4,
+              most: 20,
+              ok: '8 × 45° = 360°.',
+            },
+            {
+              q: 'Which regular polygon has exterior angles of 24°?',
+              want: 15,
+              start: 10,
+              most: 20,
+              ok: '360 ÷ 24 = 15.',
+            },
+            {
+              q: 'Which regular polygon has interior angles of 150°?',
+              want: 12,
+              inside: true,
+              start: 8,
+              most: 20,
+              ok: 'Outside it is 30°, and 360 ÷ 30 = 12.',
+            },
+          ],
+          round: [
+            {
+              q: 'Find *x*.',
+              fig: {
+                p: {
+                  A: [0, 0],
+                  B: [3.6, 0],
+                  C: [3.91, 3.59],
+                  D: [0.63, 3.59],
+                  A1: [-0.3, -1.67],
+                  B1: [5.3, 0],
+                  C1: [4.06, 5.28],
+                  D1: [-1.07, 3.59],
+                },
+                shapes: ['ABCD'],
+                lines: [
+                  ['A', 'A1', 'dash'],
+                  ['B', 'B1', 'dash'],
+                  ['C', 'C1', 'dash'],
+                  ['D', 'D1', 'dash'],
+                ],
+                arcs: [
+                  ['A1', 'A', 'B', '100°'],
+                  ['B1', 'B', 'C', '85°'],
+                  ['C1', 'C', 'D', '95°'],
+                  ['D1', 'D', 'A', 'x'],
+                ],
+                high: 170,
+              },
+              asks: [
+                {
+                  arc: 3,
+                  got: '80°',
+                  tiles: [
+                    ['280°: the sum of the others', 'Subtract it from 360°.'],
+                    ['80°: all together 360°', ''],
+                    ['95°: like the one opposite', 'It is not a parallelogram.'],
+                  ],
+                },
+              ],
+              ok: '100 + 85 + 95 + 80 = 360.',
+            },
+            {
+              q: 'A pentagon has 5 corners. Find *x*.',
+              fig: {
+                p: {
+                  A: [0, 0],
+                  B: [4.2, 0],
+                  C: [5.72, 3.26],
+                  D: [2.96, 5.58],
+                  E: [-0.75, 4.23],
+                  A1: [0.3, -1.67],
+                  B1: [5.9, 0],
+                  C1: [6.44, 4.8],
+                  D1: [1.66, 6.67],
+                  E1: [-2.34, 3.65],
+                },
+                shapes: ['ABCDE'],
+                lines: [
+                  ['A', 'A1', 'dash'],
+                  ['B', 'B1', 'dash'],
+                  ['C', 'C1', 'dash'],
+                  ['D', 'D1', 'dash'],
+                  ['E', 'E1', 'dash'],
+                ],
+                arcs: [
+                  ['A1', 'A', 'B', '80°'],
+                  ['B1', 'B', 'C', '65°'],
+                  ['C1', 'C', 'D', '75°'],
+                  ['D1', 'D', 'E', 'x'],
+                  ['E1', 'E', 'A', '80°'],
+                ],
+                high: 170,
+              },
+              asks: [
+                {
+                  arc: 3,
+                  got: '60°',
+                  tiles: [
+                    ['240°: all together 540°', '540° is for the angles inside.'],
+                    ['72°: 360° ÷ 5', 'This pentagon is not regular.'],
+                    ['60°: all together 360°', ''],
+                  ],
+                },
+              ],
+              ok: 'The number of corners does not matter: always 360°.',
+            },
+          ],
+          work: [
+            {
+              q: 'Work out the exterior angles of two regular polygons.',
+              parts: ['Square: ', 90, '°\nPentagon: ', 72, '°'],
+              why: [
+                [[90, 108], '108° is inside. Outside: 360 ÷ 5.'],
+                [[360, 360], 'That is the sum of all.'],
+                [[90, 60], '360 ÷ 5, not ÷ 6.'],
+              ],
+              hint: '360 ÷ 4 and 360 ÷ 5.',
+              ok: '72° outside and 108° inside make 180°.',
+            },
+            {
+              q: 'The exterior angle of a regular polygon is 40°.',
+              parts: ['Number of sides: ', 9, '\nInterior angle: ', 140, '°'],
+              why: [
+                [[9, 40], 'Inside and outside make 180°.'],
+                [[4.5, 140], 'All together it is 360°, not 180°.'],
+                [[8, 140], '8 × 40 is only 320.'],
+              ],
+              hint: '360 ÷ 40.',
+              ok: '9 × 40 = 360.',
+            },
+            {
+              q: 'The interior angle of a regular polygon is 170°.',
+              parts: ['Exterior angle: ', 10, '°\nNumber of sides: ', 36, ''],
+              why: [
+                [[190, 2], '180 − 170.'],
+                [[10, 18], '360 ÷ 10, not 180 ÷ 10.'],
+                [[170, 2], 'Outside: 180 − 170.'],
+              ],
+              hint: 'First go outside.',
+              ok: '36 small turns make a full turn.',
+            },
+          ],
+          practice: [
+            {
+              q: 'This is a parallelogram. One interior angle is 68°. Find *x* and *y*.',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    A: [0, 0],
+                    B: [3, 0],
+                    C: [4.12, 2.78],
+                    D: [1.12, 2.78],
+                    A1: [-0.64, -1.58],
+                    B1: [4.7, 0],
+                    C1: [4.76, 4.36],
+                    D1: [-0.58, 2.78],
+                  },
+                  shapes: ['ABCD'],
+                  lines: [
+                    ['A', 'A1', 'dash'],
+                    ['B', 'B1', 'dash'],
+                    ['C', 'C1', 'dash'],
+                    ['D', 'D1', 'dash'],
+                  ],
+                  arcs: [
+                    ['A1', 'A', 'B', 'x'],
+                    ['B1', 'B', 'C', 'y'],
+                  ],
+                  high: 170,
+                },
+              ],
+              parts: ['*x* = ', 112, '°\n*y* = ', 68, '°'],
+              why: [
+                [[68, 112], '*x* is outside, next to 68°.'],
+                [[112, 112], 'The next corner has 112° inside, so 68° outside.'],
+                [[68, 68], 'Next to 68° on the line there is 112°.'],
+              ],
+              hint: '180 − 68.',
+              ok: '112 + 68 + 112 + 68 = 360.',
+            },
+            {
+              q: 'At one corner you can draw two exterior angles, *a* and *b*. Are they equal?',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    A: [0, 0],
+                    B: [3, 0],
+                    C: [2.63, 4.18],
+                    D: [-1.04, 2.85],
+                    B1: [4.8, 0],
+                    B2: [3.16, -1.79],
+                  },
+                  shapes: ['ABCD'],
+                  lines: [
+                    ['B', 'B1', 'dash'],
+                    ['B', 'B2', 'dash'],
+                  ],
+                  arcs: [
+                    ['B1', 'B', 'C', 'a'],
+                    ['A', 'B', 'B2', 'b'],
+                  ],
+                },
+              ],
+              options: ['Yes', 'No', 'Only in a regular polygon'],
+              a: 0,
+              why: [
+                '',
+                'They are vertically opposite.',
+                'Two straight lines cross: it is always true.',
+              ],
+              hint: 'Two straight lines cross at the corner.',
+              ok: 'So it does not matter which one you take. Take one at each corner.',
+            },
+            {
+              q: 'An octagon has 8 corners. It is regular.',
+              parts: ['Sum of all: ', 360, '°\nEach one: ', 45, '°'],
+              why: [
+                [[1080, 135], 'That is inside.'],
+                [[360, 135], '360 ÷ 8.'],
+                [[2880, 360], 'The sum is always 360°.'],
+              ],
+              hint: '360 ÷ 8.',
+              ok: 'Every polygon has the sum 360°.',
+            },
+            {
+              q: 'Which angles can be an exterior angle of a regular polygon?',
+              options: ['18°', '25°', '40°', '50°', '60°'],
+              a: ['18°', '40°', '60°'],
+              why: {
+                '25°': '360 ÷ 25 is not a whole number.',
+                '50°': '360 ÷ 50 is not a whole number.',
+              },
+              hint: '360° must be a whole number of turns.',
+              ok: '20, 9 and 6 sides.',
+              cols: 2,
+            },
+            {
+              q: 'Which angle can not be an interior angle of a regular polygon?',
+              options: ['168°', '169°', '170°'],
+              a: 1,
+              why: ['Outside 12°: 30 sides.', '', 'Outside 10°: 36 sides.'],
+              hint: 'Go outside first: 12°, 11°, 10°.',
+              ok: '360 ÷ 11 is not a whole number.',
+              cols: 2,
+            },
+            {
+              q: 'Three exterior angles of a hexagon are *x*°, the other three are (*x* + 10)°.',
+              parts: ['*x* = ', 55, ''],
+              why: [
+                [[115], 'The sum outside is 360°, not 720°.'],
+                [[65], 'Take 30 away, do not add it.'],
+                [[60], 'Then the sum would be 390.'],
+              ],
+              hint: '6*x* + 30 = 360.',
+              ok: '3 × 55 + 3 × 65 = 360.',
+            },
+            {
+              q: 'A square, a regular hexagon and one more regular polygon meet at a point without a gap.',
+              parts: [
+                'Its interior angle: ',
+                150,
+                '°\nIts exterior angle: ',
+                30,
+                '°\nIts sides: ',
+                12,
+                '',
+              ],
+              why: [
+                [[150, 30, 6], '360 ÷ 30, not 180 ÷ 30.'],
+                [[210, 30, 12], '360 − 90 − 120.'],
+                [[150, 150, 12], 'Inside and outside make 180°.'],
+              ],
+              hint: '360 − 90 − 120.',
+              ok: '360 ÷ 30 = 12: a dodecagon.',
+            },
+            {
+              q: 'Two equal regular polygons and an equilateral triangle meet at a point without a gap.',
+              parts: ['Each interior angle: ', 150, '°\nSides: ', 12, ''],
+              why: [
+                [[300, 6], '300° is for both.'],
+                [[150, 30], '30° is the exterior angle.'],
+                [[120, 6], '360 − 60, then ÷ 2.'],
+              ],
+              hint: '(360 − 60) ÷ 2.',
+              ok: '150° inside, 30° outside, 12 sides.',
+            },
+            {
+              q: 'What is the exterior angle of a regular polygon with *n* sides?',
+              options: ['[[*n*/360]]', '[[360/*n*]]', '(*n* − 2) × 180', '180 − *n*'],
+              a: 1,
+              why: [
+                'Try *n* = 4: it must be 90.',
+                '',
+                'That is the sum of the angles inside.',
+                'Try *n* = 4: it must be 90.',
+              ],
+              hint: 'Try a square.',
+              ok: 'And inside: 180 − [[360/*n*]].',
+              cols: 2,
+            },
+            {
+              q: 'The exterior angles of an octagon are *y*°, (*y* + 2)°, (*y* + 4)° and so on to (*y* + 14)°.',
+              parts: ['*y* = ', 38, '\nLargest interior angle: ', 142, '°'],
+              why: [
+                [[38, 128], 'The largest one inside is next to the smallest one outside.'],
+                [[45, 135], 'Then the sum would be 416.'],
+                [[128, 52], 'The sum outside is 360°.'],
+              ],
+              hint: '2 + 4 + 6 + … + 14 = 56, so 8*y* + 56 = 360.',
+              ok: '180 − 38 = 142.',
+            },
+          ],
+          end: 'You can use exterior angles.',
+          how: [
+            'For every question',
+            'All together: 360°.',
+            'Regular? Divide by the number of sides.',
+            'Inside = 180° − outside.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Angles.pictures,
+            steps: [
+              Angles.turnStep(
+                {
+                  id: 'turn',
+                  tab: 'Turn',
+                  how: [
+                    'What to look for',
+                    'More sides: smaller turns.',
+                    'All turns make 360°.',
+                    'Inside and outside make 180°.',
+                  ],
+                },
+                DATA.turn,
+              ),
+              Angles.chaseStep(
+                {
+                  id: 'round',
+                  tab: 'Round',
+                  how: [
+                    'What to look for',
+                    'One exterior angle at each corner.',
+                    'Add the ones you know.',
+                    'All together 360°.',
+                  ],
+                },
+                DATA.round,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three steps',
+                  'Is it inside or outside?',
+                  'Go outside: 180° − inside.',
+                  '360° ÷ one angle = sides.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

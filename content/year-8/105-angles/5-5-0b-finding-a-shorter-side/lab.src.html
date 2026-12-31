@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Finding a shorter side lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Finding a shorter side<small>Learner 9, Chapter 5</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with angles -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Take one square away',
+          intro:
+            'When you know the hypotenuse, you know the largest square. Take the other one away, and then take the root.',
+          words: [
+            ['Hypotenuse', 'the longest side, opposite the right angle'],
+            ['Pythagoras', '*a*^{2} + *b*^{2} = *c*^{2}'],
+            ['√', 'which number has this square?'],
+            ['Exact', 'leave it as a root: √13'],
+          ],
+          sq: [
+            {
+              q: 'The hypotenuse is 13. Find the short side *b*.',
+              a: 5,
+              b: 12,
+              ask: 'b',
+              ok: '169 − 25 = 144, and 12 × 12 = 144.',
+            },
+            {
+              q: 'The hypotenuse is 10. Find the short side *b*.',
+              a: 8,
+              b: 6,
+              ask: 'b',
+              ok: 'A short side is always shorter than the hypotenuse.',
+            },
+            {
+              q: 'The hypotenuse is 17. Find the short side *b*.',
+              a: 15,
+              b: 8,
+              ask: 'b',
+              ok: '289 − 225 = 64.',
+            },
+          ],
+          work: [
+            {
+              q: 'Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: { C: [0, 0], A: [9, 0], B: [0, 12] },
+                  shapes: ['CAB'],
+                  arcs: [['A', 'C', 'B', '90']],
+                  sides: [
+                    ['C', 'A', '9 cm'],
+                    ['C', 'B', 'x'],
+                    ['A', 'B', '15 cm'],
+                  ],
+                  high: 130,
+                },
+              ],
+              parts: ['15^{2} − 9^{2} = ', 144, '\n*x* = ', 12, ' cm'],
+              why: [
+                [[306, 17.5], '15 is the hypotenuse: subtract.'],
+                [[36, 6], 'Square first, then subtract.'],
+                [[144, 72], 'Take the root, not the half.'],
+              ],
+              hint: '225 − 81.',
+              ok: 'The triangle 3, 4, 5 three times as large.',
+            },
+            {
+              q: 'A ladder is 2.5 m long. Its foot is 0.7 m from the wall. How high does it reach?',
+              pic: [
+                'fig',
+                {
+                  p: { C: [0, 0], A: [0.7, 0], B: [0, 2.4] },
+                  lines: [
+                    ['A', 'B'],
+                    ['C', 'B'],
+                    ['C', 'A'],
+                  ],
+                  arcs: [['A', 'C', 'B', '90']],
+                  sides: [
+                    ['C', 'A', '0.7 m'],
+                    ['A', 'B', '2.5 m'],
+                  ],
+                  high: 170,
+                },
+              ],
+              parts: ['2.5^{2} − 0.7^{2} = ', 5.76, '\nHeight: ', 2.4, ' m'],
+              why: [
+                [[6.74, 2.6], 'The ladder is the hypotenuse: subtract.'],
+                [[3.24, 1.8], 'Square first, then subtract.'],
+                [[5.76, 2.88], 'Take the root, not the half.'],
+              ],
+              hint: '6.25 − 0.49.',
+              ok: '2.4^{2} = 5.76.',
+            },
+            {
+              q: 'ABC is an equilateral triangle with sides of 20 cm. Find its height and its area. Round to 1 decimal place.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [20, 0], C: [10, 17.32], D: [10, 0] },
+                  shapes: ['ABC'],
+                  lines: [['C', 'D', 'dash']],
+                  names: 'ABCD',
+                  arcs: [['B', 'D', 'C', '90']],
+                  sides: [['B', 'C', '20 cm']],
+                  high: 150,
+                },
+              ],
+              parts: ['AD = ', 10, ' cm\nHeight: ', 17.3, ' cm\nArea: ', 173, ' cm^{2}'],
+              why: [
+                [[20, 0, 0], 'The height cuts the side AB in half.'],
+                [[10, 22.4, 224], '20 cm is the hypotenuse: subtract.'],
+                [[10, 17.3, 346], 'Take half: base × height ÷ 2.'],
+              ],
+              hint: '√(400 − 100) = 17.32…',
+              ok: '20 × 17.3 ÷ 2 = 173.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: { C: [0, 0], A: [6, 0], B: [0, 8] },
+                  shapes: ['CAB'],
+                  arcs: [['A', 'C', 'B', '90']],
+                  sides: [
+                    ['C', 'A', '6 cm'],
+                    ['C', 'B', 'x'],
+                    ['A', 'B', '10 cm'],
+                  ],
+                  high: 130,
+                },
+              ],
+              parts: ['*x* = ', 8, ' cm'],
+              why: [
+                [[4], '10 − 6 is not enough: square first.'],
+                [[11.7], '10 cm is the hypotenuse: subtract.'],
+                [[64], 'Take the root.'],
+              ],
+              hint: '100 − 36.',
+              ok: '8^{2} = 64.',
+            },
+            {
+              q: 'Find *x*, to 1 decimal place.',
+              pic: [
+                'fig',
+                {
+                  p: { C: [0, 0], A: [4.2, 0], B: [0, 7.5] },
+                  shapes: ['CAB'],
+                  arcs: [['A', 'C', 'B', '90']],
+                  sides: [
+                    ['C', 'A', '4.2 cm'],
+                    ['C', 'B', 'x'],
+                    ['A', 'B', '8.6 cm'],
+                  ],
+                  high: 130,
+                },
+              ],
+              parts: ['*x* = ', 7.5, ' cm'],
+              why: [
+                [[4.1], 'Square first, then subtract.'],
+                [[9.7], '8.6 cm is the hypotenuse: subtract.'],
+                [[55.9], 'Take the root.'],
+              ],
+              hint: '8.6^{2} − 4.2^{2} = 56.32.',
+              ok: '√56.32 = 7.50….',
+            },
+            {
+              q: 'Do you add or subtract to find *x*?',
+              pic: [
+                'fig',
+                {
+                  p: { C: [0, 0], A: [6, 0], B: [0, 6.71] },
+                  shapes: ['CAB'],
+                  arcs: [['A', 'C', 'B', '90']],
+                  sides: [
+                    ['C', 'A', '6 cm'],
+                    ['C', 'B', 'x'],
+                    ['A', 'B', '9 cm'],
+                  ],
+                  high: 130,
+                },
+              ],
+              options: ['Add: 9^{2} + 6^{2}', 'Subtract: 9^{2} − 6^{2}', 'Subtract: 6^{2} − 9^{2}'],
+              a: 1,
+              why: [
+                '9 cm is opposite the right angle: it is the longest side.',
+                '',
+                'That is negative.',
+              ],
+              hint: 'Which side is opposite the right angle?',
+              ok: '*x* is a short side.',
+            },
+            {
+              q: 'A student finds the side *a* like this: *a*^{2} = 6^{2} + 3.5^{2}, so *a* is about 6.9. But 6 cm is the hypotenuse. Find *a*, to 1 decimal place.',
+              parts: ['*a*^{2} = ', 23.75, '\n*a* = ', 4.9, ' cm'],
+              why: [
+                [[48.25, 6.9], 'A short side cannot be longer than the hypotenuse.'],
+                [[6.25, 2.5], 'Square first, then subtract.'],
+                [[23.75, 11.9], 'Take the root, not the half.'],
+              ],
+              hint: '36 − 12.25.',
+              ok: '√23.75 = 4.87….',
+            },
+            {
+              q: 'Two sides of a right-angled triangle are 9 cm and 12 cm. There are two possible third sides. Round to 1 decimal place.',
+              parts: ['The longer one: ', 15, ' cm\nThe shorter one: ', 7.9, ' cm'],
+              why: [
+                [[15, 3], '√(144 − 81).'],
+                [[21, 7.9], '√(81 + 144).'],
+                [[7.9, 15], 'It is the other way round.'],
+              ],
+              hint: '12 cm can be the hypotenuse, or a short side.',
+              ok: '√225 = 15 and √63 = 7.93….',
+            },
+            {
+              q: 'Find PR first, then PS.',
+              pic: [
+                'fig',
+                {
+                  p: { Q: [0, 0], P: [0, 12], R: [5, 0], S: [9, 0] },
+                  shapes: ['PQS'],
+                  lines: [['P', 'R']],
+                  names: 'PQRS',
+                  arcs: [['R', 'Q', 'P', '90']],
+                  high: 160,
+                  sides: [
+                    ['P', 'Q', '12'],
+                    ['Q', 'R', '5'],
+                    ['R', 'S', '4'],
+                  ],
+                },
+              ],
+              parts: ['PR = ', 13, '\nPS = ', 15, ''],
+              why: [
+                [[17, 21], 'Square first: 144 + 25.'],
+                [[10.9, 14], 'PR is a hypotenuse: add.'],
+                [[13, 13.6], 'PS lies opposite Q too: QS = 9, so 144 + 81.'],
+              ],
+              hint: '144 + 25, and QS = 5 + 4.',
+              ok: '√169 = 13 and √225 = 15.',
+            },
+            {
+              q: 'This is a parallelogram. Find its height and its area.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [30, 0], C: [37, 24], D: [7, 24], H: [7, 0] },
+                  shapes: ['ABCD'],
+                  lines: [['D', 'H', 'dash']],
+                  arcs: [['B', 'H', 'D', '90']],
+                  sides: [
+                    ['D', 'C', '30 cm'],
+                    ['A', 'D', '25 cm'],
+                    ['A', 'H', '7 cm'],
+                  ],
+                  high: 130,
+                },
+              ],
+              parts: ['Height: ', 24, ' cm\nArea: ', 720, ' cm^{2}'],
+              why: [
+                [[26, 780], '25 cm is the hypotenuse: subtract.'],
+                [[25, 750], '25 cm is the side, not the height.'],
+                [[24, 360], 'Base × height, without ÷ 2.'],
+              ],
+              hint: '√(625 − 49).',
+              ok: '30 × 24 = 720.',
+            },
+            {
+              q: 'A sheet of paper has the diagonal 25 cm. It is 15 cm wide. How long is it, and what is its perimeter?',
+              parts: ['Length: ', 20, ' cm\nPerimeter: ', 70, ' cm'],
+              why: [
+                [[10, 50], 'Square first, then subtract.'],
+                [[29.2, 88.4], 'The diagonal is the hypotenuse: subtract.'],
+                [[20, 35], 'Take all four sides.'],
+              ],
+              hint: '√(625 − 225).',
+              ok: '2 × (20 + 15) = 70.',
+            },
+            {
+              q: 'The hypotenuse is √17 cm. The two other sides are whole numbers.',
+              parts: ['Shorter side: ', 1, ' cm\nLonger side: ', 4, ' cm'],
+              why: [
+                [[8, 9], 'The squares must make 17, not the sides.'],
+                [[2, 3], '4 + 9 = 13.'],
+                [[4, 1], 'First the shorter one.'],
+              ],
+              hint: 'Two square numbers that make 17.',
+              ok: '1 + 16 = 17. There is no other way.',
+            },
+            {
+              q: 'The sides of a triangle are 5.1 cm, 6.8 cm and 8.5 cm. Is it right-angled?',
+              options: ['Yes', 'No', 'You must draw it first'],
+              a: 0,
+              why: [
+                '',
+                'Work it out: 26.01 + 46.24 and 8.5^{2}.',
+                'You can find out with the squares.',
+              ],
+              hint: '8.5^{2} = 72.25.',
+              ok: '26.01 + 46.24 = 72.25. It is 1.7 times the triangle 3, 4, 5.',
+            },
+            {
+              q: 'An isosceles triangle has two sides of 13 cm. Its third side is 10 cm. Find its height and its area.',
+              parts: ['Height: ', 12, ' cm\nArea: ', 60, ' cm^{2}'],
+              why: [
+                [[8.3, 41.5], 'Take half of 10: the height cuts it in the middle.'],
+                [[12, 120], 'Take half: base × height ÷ 2.'],
+                [[16.4, 82], '13 cm is the hypotenuse: subtract.'],
+              ],
+              hint: '√(169 − 25).',
+              ok: '10 × 12 ÷ 2 = 60.',
+            },
+          ],
+          end: 'You can find any side of a right-angled triangle.',
+          how: [
+            'For every question',
+            'Which side is the hypotenuse?',
+            'Short side: subtract. Hypotenuse: add.',
+            'Is the hypotenuse still the longest?',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Angles.pictures,
+            steps: [
+              Angles.squareStep(
+                {
+                  id: 'sq',
+                  tab: 'Squares',
+                  how: [
+                    'What to look for',
+                    'The largest square is known.',
+                    'Take the other one away.',
+                    'Then take the root.',
+                  ],
+                },
+                DATA.sq,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three steps',
+                  'Square the hypotenuse.',
+                  'Subtract the other square.',
+                  'Take the root.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Calculating angles lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Calculating angles<small>Learner 9, Chapter 5</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with angles -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'One angle after the other',
+          intro:
+            'You know more than you think. Find one angle, write it in, and it helps you to find the next one.',
+          words: [
+            ['Straight line', '180°'],
+            ['Triangle', '180°'],
+            ['Quadrilateral', '360°'],
+            ['Parallel lines', 'alternate and corresponding angles are equal'],
+          ],
+          chase: [
+            {
+              q: 'Find *x*, then *y*.',
+              fig: {
+                p: { A: [0, 0], B: [6, 0], C: [4.18, 4.99], D: [8.2, 0] },
+                shapes: ['ABC'],
+                lines: [['B', 'D']],
+                arcs: [
+                  ['B', 'A', 'C', '50°'],
+                  ['D', 'B', 'C', '110°'],
+                  ['C', 'B', 'A', 'x'],
+                  ['A', 'C', 'B', 'y'],
+                ],
+              },
+              asks: [
+                {
+                  arc: 2,
+                  got: '70°',
+                  tiles: [
+                    [
+                      '110°: vertically opposite',
+                      'They stand side by side on a line, not opposite.',
+                    ],
+                    ['70°: straight line', ''],
+                    ['130°: triangle', 'You know only one angle inside so far.'],
+                  ],
+                },
+                {
+                  arc: 3,
+                  got: '60°',
+                  tiles: [
+                    ['60°: triangle', ''],
+                    ['50°: isosceles', 'No sides are marked as equal.'],
+                    ['20°: straight line', '*y* is not on the line.'],
+                  ],
+                },
+              ],
+              ok: 'Or directly: the exterior angle 110° is 50° + *y*.',
+            },
+            {
+              q: 'The two lines are parallel. Find *x*, then *y*.',
+              fig: {
+                p: {
+                  A: [0, 0],
+                  B: [7, 0],
+                  C: [4.61, 5.12],
+                  L: [0.61, 5.12],
+                  R: [8.61, 5.12],
+                  M: [-1.2, 0],
+                  N: [8.2, 0],
+                },
+                lines: [
+                  ['L', 'R'],
+                  ['M', 'N'],
+                  ['A', 'C'],
+                  ['B', 'C'],
+                ],
+                par: [
+                  ['L', 'C'],
+                  ['M', 'B'],
+                ],
+                arcs: [
+                  ['B', 'A', 'C', '48°'],
+                  ['C', 'B', 'A', '65°'],
+                  ['L', 'C', 'A', 'x'],
+                  ['A', 'C', 'B', 'y'],
+                ],
+              },
+              asks: [
+                {
+                  arc: 2,
+                  got: '48°',
+                  tiles: [
+                    ['132°: straight line', 'That needs all three angles at the top.'],
+                    [
+                      '65°: alternate angles',
+                      'The 65° belongs to the other line. Follow the Z shape.',
+                    ],
+                    ['48°: alternate angles', ''],
+                  ],
+                },
+                {
+                  arc: 3,
+                  got: '67°',
+                  tiles: [
+                    ['65°: alternate angles', 'The other angle at the top is 65°, not *y*.'],
+                    ['67°: triangle', ''],
+                    ['113°: triangle', 'Subtract from 180°: 48° + 65° = 113°.'],
+                  ],
+                },
+              ],
+              ok: '48° + 65° + 67° = 180°, in the triangle and on the line.',
+            },
+            {
+              q: 'O is the centre of the circle. Find *x*, then *y*. Then you know angle ABC.',
+              fig: {
+                p: { O: [0, 0], A: [-3.76, -1.37], B: [0.69, -3.94], C: [2, 3.46] },
+                lines: [
+                  ['O', 'A'],
+                  ['O', 'B'],
+                  ['O', 'C'],
+                  ['A', 'B'],
+                  ['B', 'C'],
+                ],
+                circles: [['O', 4]],
+                names: 'ABC',
+                dots: 'O',
+                high: 190,
+                arcs: [
+                  ['A', 'O', 'B', '80°'],
+                  ['B', 'O', 'C', '140°'],
+                  ['O', 'B', 'A', 'x'],
+                  ['C', 'B', 'O', 'y'],
+                ],
+              },
+              asks: [
+                {
+                  arc: 2,
+                  got: '50°',
+                  tiles: [
+                    ['80°: isosceles', 'The two equal angles are at A and B.'],
+                    ['50°: isosceles triangle', ''],
+                    ['100°: triangle', '100° is for both angles together.'],
+                  ],
+                },
+                {
+                  arc: 3,
+                  got: '20°',
+                  tiles: [
+                    ['40°: triangle', '40° is for both angles together.'],
+                    ['50°: isosceles triangle', 'That is the other triangle.'],
+                    ['20°: isosceles triangle', ''],
+                  ],
+                },
+              ],
+              ok: 'All radii are equal. Angle ABC = 50° + 20° = 70°.',
+            },
+            {
+              q: 'ABCD is a kite. Find *x*.',
+              fig: {
+                p: { A: [0, 0], B: [1.4, 3], C: [5.68, 0], D: [1.4, -3] },
+                shapes: ['ABCD'],
+                names: 'ABCD',
+                same: [
+                  ['A', 'B'],
+                  ['D', 'A'],
+                ],
+                arcs: [
+                  ['D', 'A', 'B', '130°'],
+                  ['B', 'C', 'D', '70°'],
+                  ['A', 'B', 'C', 'x'],
+                ],
+              },
+              asks: [
+                {
+                  arc: 2,
+                  got: '80°',
+                  tiles: [
+                    ['160°: quadrilateral', '160° is for B and D together.'],
+                    ['80°: kite, two equal angles', ''],
+                    ['50°: straight line', '130° and *x* are not on a line.'],
+                  ],
+                },
+              ],
+              ok: '360° − 130° − 70° = 160°, and B and D are equal.',
+            },
+          ],
+          work: [
+            {
+              q: 'Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [4.2, 0], C: [3.94, 2.99], D: [0.8, 2.99] },
+                  shapes: ['ABCD'],
+                  arcs: [
+                    ['B', 'A', 'D', 'x'],
+                    ['C', 'B', 'A', 'x+10'],
+                    ['D', 'C', 'B', 'x+20'],
+                    ['A', 'D', 'C', 'x+30'],
+                  ],
+                },
+              ],
+              parts: ['4*x* + ', 60, ' = ', 360, '\n*x* = ', 75],
+              why: [
+                [[60, 180, 30], 'It has four angles: 360°.'],
+                [[60, 360, 90], 'Take 60 away first, then ÷ 4.'],
+                [[60, 360, 105], 'Take 60 away, do not add it.'],
+              ],
+              hint: '10 + 20 + 30 = 60.',
+              ok: '75°, 85°, 95° and 105°.',
+            },
+            {
+              q: 'AB and DC are parallel. Find *x* and *y*.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [9, 0], D: [1.73, 3], C: [6, 3] },
+                  shapes: ['ABCD'],
+                  names: 'ABCD',
+                  par: [
+                    ['A', 'B'],
+                    ['D', 'C'],
+                  ],
+                  arcs: [
+                    ['A', 'D', 'C', '120°'],
+                    ['D', 'C', 'B', '135°'],
+                    ['B', 'A', 'D', 'x'],
+                    ['C', 'B', 'A', 'y'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 60, '°\n*y* = ', 45, '°'],
+              why: [
+                [[120, 135], 'Angles between two parallel lines on the same side make 180°.'],
+                [[45, 60], 'It is the other way round.'],
+                [[60, 60], 'It is not symmetrical: 180° − 135°.'],
+              ],
+              hint: '180° − 120°, and 180° − 135°.',
+              ok: '60 + 45 + 135 + 120 = 360.',
+            },
+            {
+              q: 'The triangle has two equal sides. Find *x* and *y*.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [4, 0], C: [2, 5.49], D: [6.5, 0] },
+                  shapes: ['ABC'],
+                  lines: [['B', 'D']],
+                  same: [
+                    ['A', 'C'],
+                    ['B', 'C'],
+                  ],
+                  arcs: [
+                    ['A', 'C', 'B', '40°'],
+                    ['B', 'A', 'C', 'x'],
+                    ['D', 'B', 'C', 'y'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 70, '°\n*y* = ', 110, '°'],
+              why: [
+                [[40, 140], 'The equal angles are opposite the equal sides.'],
+                [[140, 40], '140° is for both angles together.'],
+                [[70, 70], '*y* is outside: 180° − 70°.'],
+              ],
+              hint: '(180 − 40) ÷ 2.',
+              ok: 'The exterior angle is 70 + 40 = 110.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find all three angles of the triangle.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [7, 0], C: [1.42, 3.91], D: [-2.6, 0], E: [9.6, 0] },
+                  shapes: ['ABC'],
+                  lines: [
+                    ['D', 'A'],
+                    ['B', 'E'],
+                  ],
+                  arcs: [
+                    ['C', 'A', 'D', '110°'],
+                    ['E', 'B', 'C', '145°'],
+                    ['B', 'A', 'C', 'x'],
+                    ['C', 'B', 'A', 'y'],
+                    ['A', 'C', 'B', 'z'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 70, '°\n*y* = ', 35, '°\n*z* = ', 75, '°'],
+              why: [
+                [[110, 145, 75], '*x* and *y* are inside: 180° − 110°.'],
+                [[70, 35, 105], '180 − 70 − 35.'],
+                [[80, 45, 55], '180 − 110 = 70.'],
+              ],
+              hint: 'First the two straight lines.',
+              ok: '70 + 35 + 75 = 180.',
+            },
+            {
+              q: 'The two lines are parallel. Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    A: [0, 0],
+                    L: [-3.4, 0],
+                    R: [6, 0],
+                    P: [3.06, -2.57],
+                    B: [-0.08, -4.77],
+                    M: [-3.4, -4.77],
+                    N: [6, -4.77],
+                  },
+                  lines: [
+                    ['L', 'R'],
+                    ['M', 'N'],
+                    ['A', 'P'],
+                    ['P', 'B'],
+                  ],
+                  par: [
+                    ['A', 'R'],
+                    ['B', 'N'],
+                  ],
+                  arcs: [
+                    ['P', 'A', 'R', '40°'],
+                    ['N', 'B', 'P', '35°'],
+                    ['A', 'P', 'B', 'x'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 75, '°'],
+              why: [
+                [[105], 'Draw a third parallel line through the corner: two alternate angles.'],
+                [[5], 'Add the two parts.'],
+                [[140], 'That is 180° − 40°. Look at the corner.'],
+              ],
+              hint: 'A line through the corner cuts *x* into 40° and 35°.',
+              ok: '40 + 35 = 75.',
+            },
+            {
+              q: 'Two angles are equal. Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [3, 0], C: [1.5, 2.6], D: [-0.34, 1.93] },
+                  shapes: ['ABCD'],
+                  arcs: [
+                    ['B', 'A', 'D', '100°'],
+                    ['C', 'B', 'A', '60°'],
+                    ['D', 'C', 'B', 'x'],
+                    ['A', 'D', 'C', 'x'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 100, '°'],
+              why: [
+                [[200], 'That is for both together.'],
+                [[10], 'It has four angles: 360°.'],
+                [[80], '360 − 100 − 60 = 200.'],
+              ],
+              hint: '(360 − 160) ÷ 2.',
+              ok: '100 + 60 + 100 + 100 = 360.',
+            },
+            {
+              q: 'O is the centre. Work out angle ABC.',
+              pic: [
+                'fig',
+                {
+                  p: { O: [0, 0], A: [-3.28, -2.29], B: [3.28, -2.29], C: [-0.35, 3.98] },
+                  lines: [
+                    ['O', 'A'],
+                    ['O', 'B'],
+                    ['O', 'C'],
+                    ['A', 'B'],
+                    ['B', 'C'],
+                  ],
+                  circles: [['O', 4]],
+                  names: 'ABC',
+                  dots: 'O',
+                  high: 190,
+                  arcs: [
+                    ['A', 'O', 'B', '110°'],
+                    ['B', 'O', 'C', '130°'],
+                  ],
+                },
+              ],
+              parts: ['Angle OBA = ', 35, '°\nAngle OBC = ', 25, '°\nAngle ABC = ', 60, '°'],
+              why: [
+                [[70, 50, 120], 'Each triangle has two equal angles: take half.'],
+                [[55, 65, 120], 'That is half of the angle at O. First 180° − 110°.'],
+                [[25, 35, 60], 'It is the other way round.'],
+              ],
+              hint: '(180 − 110) ÷ 2 and (180 − 130) ÷ 2.',
+              ok: '35 + 25 = 60.',
+            },
+            {
+              q: 'The lines are parallel. Why is *a* = 62°?',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    A: [0, 0],
+                    B: [1.49, 2.8],
+                    L: [-3, 0],
+                    R: [5, 0],
+                    M: [-2, 2.8],
+                    N: [6, 2.8],
+                    S: [-0.75, -1.41],
+                    T: [2.24, 4.21],
+                  },
+                  lines: [
+                    ['L', 'R'],
+                    ['M', 'N'],
+                    ['S', 'T'],
+                  ],
+                  par: [
+                    ['A', 'R'],
+                    ['B', 'N'],
+                  ],
+                  arcs: [
+                    ['R', 'A', 'T', '62°'],
+                    ['M', 'B', 'S', 'a'],
+                  ],
+                },
+              ],
+              options: [
+                'Corresponding angles',
+                'Alternate angles',
+                'Vertically opposite angles',
+                'Straight line',
+              ],
+              a: 1,
+              why: [
+                'Corresponding angles are in the same place at both lines.',
+                '',
+                'These are at the same crossing.',
+                'Then they would make 180° together.',
+              ],
+              hint: 'Look for a Z.',
+              ok: 'The two angles are inside a Z shape.',
+            },
+            {
+              q: 'Are the two lines parallel?',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    A: [0, 0],
+                    L: [-3, 0],
+                    R: [5, 0],
+                    B: [1.55, 2.8],
+                    M: [-1.24, 2.65],
+                    N: [5.95, 3.03],
+                    S: [-0.78, -1.4],
+                    T: [2.38, 4.29],
+                  },
+                  lines: [
+                    ['L', 'R'],
+                    ['M', 'N'],
+                    ['S', 'T'],
+                  ],
+                  arcs: [
+                    ['R', 'A', 'B', '61°'],
+                    ['N', 'B', 'T', '58°'],
+                  ],
+                },
+              ],
+              options: ['Yes', 'No', 'You cannot know'],
+              a: 1,
+              why: [
+                'Corresponding angles of parallel lines are equal.',
+                '',
+                'Compare the two angles: they are corresponding.',
+              ],
+              hint: 'Compare 58° and 61°.',
+              ok: '58° is not 61°, so the lines meet somewhere.',
+            },
+            {
+              q: 'Two straight lines cross. Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: {
+                    X: [0, 0],
+                    A: [-3.19, -1.16],
+                    D: [2.35, 0.85],
+                    B: [-1.85, 1.72],
+                    C: [2.19, -2.05],
+                  },
+                  shapes: ['ABX', 'XCD'],
+                  arcs: [
+                    ['X', 'A', 'B', '45°'],
+                    ['A', 'B', 'X', '72°'],
+                    ['D', 'C', 'X', '50°'],
+                    ['X', 'D', 'C', 'x'],
+                  ],
+                },
+              ],
+              parts: ['Angle at the crossing: ', 63, '°\n*x* = ', 67, '°'],
+              why: [
+                [[117, 13], '180 − 45 − 72.'],
+                [[63, 117], '180 − 63 − 50.'],
+                [[50, 80], 'First finish the left triangle.'],
+              ],
+              hint: 'Vertically opposite angles are equal.',
+              ok: '63 + 50 + 67 = 180.',
+            },
+            {
+              q: 'Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [6, 0], C: [3.77, 4.19], D: [8.4, 0] },
+                  shapes: ['ABC'],
+                  lines: [['B', 'D']],
+                  arcs: [
+                    ['B', 'A', 'C', '48°'],
+                    ['D', 'B', 'C', '118°'],
+                    ['A', 'C', 'B', 'x'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 70, '°'],
+              why: [
+                [[62], 'That is the angle inside, next to 118°.'],
+                [[14], '118° is outside the triangle.'],
+                [[166], 'Subtract 48°, do not add it.'],
+              ],
+              hint: '118° = 48° + *x*.',
+              ok: 'An exterior angle is the sum of the two inside angles far away.',
+            },
+            {
+              q: 'A quadrilateral has the angles 110°, 85° and 95°. Work out the fourth one.',
+              parts: ['The angle is ', 70, '°'],
+              why: [
+                [[290], 'Subtract from 360°.'],
+                [[110], 'Is it a parallelogram? 85° and 95° say no.'],
+                [[80], '110 + 85 + 95 = 290.'],
+              ],
+              hint: '360 − 290.',
+              ok: '110 + 85 + 95 + 70 = 360.',
+            },
+            {
+              q: 'A quadrilateral ABCD has A = 70°, B = 110° and C = 70°. What can you say?',
+              options: [
+                'It is a parallelogram',
+                'It is a kite, but no parallelogram',
+                'Its angles do not make 360°',
+              ],
+              a: 0,
+              why: [
+                '',
+                'D is 110° too, so both pairs of opposite angles are equal.',
+                'D = 360 − 250 = 110.',
+              ],
+              hint: 'First work out D.',
+              ok: 'D = 110°. Both pairs of opposite angles are equal.',
+            },
+          ],
+          end: 'You can find angles step by step.',
+          how: [
+            'For every question',
+            'Write every angle you find into the drawing.',
+            'Say why: line, triangle, parallel, isosceles.',
+            'Check the sum at the end.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Angles.pictures,
+            steps: [
+              Angles.chaseStep(
+                {
+                  id: 'chase',
+                  tab: 'Chase',
+                  how: [
+                    'What to look for',
+                    'A straight line? 180°.',
+                    'Equal sides? Equal angles.',
+                    'Parallel lines? Look for Z and F.',
+                  ],
+                },
+                DATA.chase,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Triangle: 180°. Quadrilateral: 360°.',
+                  'Between parallel lines, same side: 180°.',
+                  'Equal sides: equal angles.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

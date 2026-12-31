@@ -37,6 +37,8 @@ const NAMES = {
   places: 'Places',
   powers: 'Powers',
   products: 'Products',
+  changes: 'Changes',
+  angles: 'Angles',
 };
 const last = part?.split(' ').at(-1);
 if (part && !part.split(' ').every((name) => NAMES[name]))

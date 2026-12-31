@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Regular polygons in a circle lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Regular polygons in a circle<small>Learner 9, Chapter 5</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with angles -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Corners on a circle',
+          intro:
+            'The corners of a regular polygon lie on a circle, all equally far apart. So share the 360° at the centre equally.',
+          words: [
+            ['Inscribe', 'draw inside, with every corner on the circle'],
+            ['Angle at the centre', '360° ÷ *n*'],
+            ['Hexagon', 'side = radius'],
+            ['Dodecagon', '12 sides'],
+          ],
+          build: [
+            {
+              q: 'Construct a regular hexagon in the circle.',
+              fig: {
+                p: {
+                  A: [4, 0],
+                  B: [2, 3.46],
+                  C: [-2, 3.46],
+                  D: [-4, 0],
+                  E: [-2, -3.46],
+                  F: [2, -3.46],
+                  O: [0, 0],
+                },
+                circles: [['O', 4]],
+                dots: 'OA',
+                names: 'A',
+                high: 190,
+              },
+              moves: [
+                {
+                  tiles: [
+                    ['Keep the radius. Arcs from A on the circle.', ''],
+                    [
+                      'Open to the diameter. Arcs from A.',
+                      'Then you reach only the point opposite.',
+                    ],
+                  ],
+                  add: {
+                    sweeps: [
+                      ['A', 4, 109, 131],
+                      ['A', 4, 229, 251],
+                    ],
+                    dots: 'BF',
+                  },
+                },
+                {
+                  tiles: [
+                    ['A smaller opening from the new points.', 'Then the sides are not equal.'],
+                    ['The same opening from the new points.', ''],
+                  ],
+                  add: {
+                    sweeps: [
+                      ['B', 4, 169, 191],
+                      ['F', 4, 169, 191],
+                      ['C', 4, 229, 251],
+                    ],
+                    dots: 'CED',
+                  },
+                },
+                {
+                  tiles: [
+                    ['Join the points in order.', ''],
+                    ['Join every second point.', 'That is a triangle.'],
+                  ],
+                  add: {
+                    lines: [
+                      ['A', 'B', 'new'],
+                      ['B', 'C', 'new'],
+                      ['C', 'D', 'new'],
+                      ['D', 'E', 'new'],
+                      ['E', 'F', 'new'],
+                      ['F', 'A', 'new'],
+                    ],
+                  },
+                },
+              ],
+              ok: 'The side of the hexagon is as long as the radius.',
+            },
+            {
+              q: 'Construct a square in the circle. One diameter is there.',
+              fig: {
+                p: {
+                  O: [0, 0],
+                  A: [4, 0],
+                  C: [-4, 0],
+                  B: [0, 4],
+                  D: [0, -4],
+                  T: [0, 3.32],
+                  U: [0, -3.32],
+                },
+                circles: [['O', 4]],
+                lines: [['A', 'C']],
+                names: 'AC',
+                high: 190,
+              },
+              moves: [
+                {
+                  tiles: [
+                    ['Construct the perpendicular bisector of AC.', ''],
+                    [
+                      'Draw a second diameter anywhere.',
+                      'The two diameters must be at right angles.',
+                    ],
+                  ],
+                  add: {
+                    sweeps: [
+                      ['A', 5.2, 129.3, 151.3],
+                      ['A', 5.2, 208.7, 230.7],
+                      ['C', 5.2, 28.7, 50.7],
+                      ['C', 5.2, 309.3, 331.3],
+                    ],
+                    lines: [['B', 'D']],
+                    names: 'BD',
+                    arcs: [['A', 'O', 'B', '90']],
+                  },
+                },
+                {
+                  tiles: [
+                    ['Join A, B and C only.', 'That is a triangle.'],
+                    ['Join A, B, C and D.', ''],
+                  ],
+                  add: {
+                    lines: [
+                      ['A', 'B', 'new'],
+                      ['B', 'C', 'new'],
+                      ['C', 'D', 'new'],
+                      ['D', 'A', 'new'],
+                    ],
+                  },
+                },
+              ],
+              ok: 'Four equal angles of 90° at the centre.',
+            },
+            {
+              q: 'Now a regular octagon. The two diameters are there.',
+              fig: {
+                p: {
+                  A: [4, 0],
+                  B: [2.83, 2.83],
+                  C: [0, 4],
+                  D: [-2.83, 2.83],
+                  E: [-4, 0],
+                  F: [-2.83, -2.83],
+                  G: [0, -4],
+                  H: [2.83, -2.83],
+                  O: [0, 0],
+                },
+                circles: [['O', 4]],
+                lines: [
+                  ['A', 'E'],
+                  ['C', 'G'],
+                ],
+                arcs: [['A', 'O', 'C', '90']],
+                high: 190,
+              },
+              moves: [
+                {
+                  tiles: [
+                    ['Bisect the right angles at the centre.', ''],
+                    ['Bisect the radii.', 'You need more points on the circle.'],
+                  ],
+                  add: {
+                    lines: [
+                      ['B', 'F'],
+                      ['D', 'H'],
+                    ],
+                  },
+                },
+                {
+                  tiles: [
+                    ['Join every second point.', 'That is the square again.'],
+                    ['Join all eight points.', ''],
+                  ],
+                  add: {
+                    lines: [
+                      ['A', 'B', 'new'],
+                      ['B', 'C', 'new'],
+                      ['C', 'D', 'new'],
+                      ['D', 'E', 'new'],
+                      ['E', 'F', 'new'],
+                      ['F', 'G', 'new'],
+                      ['G', 'H', 'new'],
+                      ['H', 'A', 'new'],
+                    ],
+                  },
+                },
+              ],
+              ok: '360° ÷ 8 = 45° at the centre.',
+            },
+          ],
+          work: [
+            {
+              q: 'Share 360° at the centre.',
+              parts: ['Hexagon: ', 60, '°\nOctagon: ', 45, '°\nDodecagon, 12 sides: ', 30, '°'],
+              why: [
+                [[120, 135, 150], 'That is at the corners. At the centre: 360 ÷ *n*.'],
+                [[60, 40, 30], '360 ÷ 8.'],
+                [[36, 45, 30], 'A hexagon has 6 sides.'],
+              ],
+              hint: '360 ÷ 6, ÷ 8, ÷ 12.',
+              ok: 'The more corners, the smaller the angle.',
+            },
+            {
+              q: 'OAB is one part of a regular hexagon. The radius is 4 cm.',
+              pic: [
+                'fig',
+                {
+                  p: { O: [0, 0], A: [-2, -3.46], B: [2, -3.46] },
+                  shapes: ['OAB'],
+                  circles: [['O', 4]],
+                  names: 'AB',
+                  dots: 'O',
+                  high: 170,
+                  arcs: [['A', 'O', 'B', '60°']],
+                  sides: [['O', 'B', '4 cm']],
+                },
+              ],
+              parts: [
+                'Angle OAB = ',
+                60,
+                '°\nAB = ',
+                4,
+                ' cm\nPerimeter of the hexagon: ',
+                24,
+                ' cm',
+              ],
+              why: [
+                [[120, 4, 24], '(180 − 60) ÷ 2.'],
+                [[60, 8, 48], 'The triangle is equilateral: AB = OA.'],
+                [[60, 4, 12], 'A hexagon has 6 sides.'],
+              ],
+              hint: 'Two equal radii and 60°.',
+              ok: 'OAB is equilateral, so the side is as long as the radius.',
+            },
+            {
+              q: 'A regular dodecagon has 12 sides.',
+              parts: ['Exterior angle: ', 30, '°\nInterior angle: ', 150, '°'],
+              why: [
+                [[150, 30], 'It is the other way round.'],
+                [[36, 144], 'That is 10 sides.'],
+                [[30, 330], 'Inside and outside make 180°.'],
+              ],
+              hint: '360 ÷ 12.',
+              ok: '30° is also the angle at the centre.',
+            },
+          ],
+          practice: [
+            {
+              q: 'AB is one side of a regular polygon. How many sides does it have?',
+              pic: [
+                'fig',
+                {
+                  p: { O: [0, 0], A: [-1.24, -3.8], B: [1.24, -3.8] },
+                  shapes: ['OAB'],
+                  circles: [['O', 4]],
+                  names: 'AB',
+                  dots: 'O',
+                  high: 170,
+                  arcs: [['A', 'O', 'B', '36°']],
+                },
+              ],
+              parts: ['Sides: ', 10, ''],
+              why: [
+                [[5], '360 ÷ 36, not 180 ÷ 36.'],
+                [[36], '36° is the angle. How often does it fit?'],
+                [[9], '9 × 36 is only 324.'],
+              ],
+              hint: '360 ÷ 36.',
+              ok: '10 × 36 = 360.',
+            },
+            {
+              q: 'OAB is one part of a regular octagon. Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: { O: [0, 0], A: [-1.53, -3.7], B: [1.53, -3.7] },
+                  shapes: ['OAB'],
+                  circles: [['O', 4]],
+                  names: 'AB',
+                  dots: 'O',
+                  high: 170,
+                  arcs: [
+                    ['A', 'O', 'B', '45°'],
+                    ['B', 'A', 'O', 'x'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 67.5, '°'],
+              why: [
+                [[135], '135° is for both angles together.'],
+                [[45], 'The equal angles are at A and B.'],
+                [[60], 'That is a hexagon.'],
+              ],
+              hint: '(180 − 45) ÷ 2.',
+              ok: '2 × 67.5 = 135: the interior angle of the octagon.',
+            },
+            {
+              q: 'A regular hexagon is inscribed in a circle with a radius of 7 cm.',
+              parts: ['One side: ', 7, ' cm\nPerimeter: ', 42, ' cm'],
+              why: [
+                [[14, 84], 'The side is as long as the radius.'],
+                [[3.5, 21], 'The side is as long as the radius.'],
+                [[7, 28], 'A hexagon has 6 sides.'],
+              ],
+              hint: 'Side = radius.',
+              ok: '6 × 7 = 42.',
+            },
+            {
+              q: 'You have the six points of a hexagon. You join every second one.',
+              parts: ['Corners: ', 3, '\nAngle at the centre: ', 120, '°'],
+              why: [
+                [[3, 60], 'Now it is two parts of 60°.'],
+                [[2, 180], 'Every second one of six is three.'],
+                [[6, 60], 'Every second one only.'],
+              ],
+              hint: '6 ÷ 2.',
+              ok: 'An equilateral triangle: 360 ÷ 3 = 120.',
+            },
+            {
+              q: 'Which polygons can you get from the six points of a hexagon with joining and bisecting?',
+              options: ['Triangle', 'Pentagon', 'Hexagon', 'Octagon', 'Dodecagon'],
+              a: ['Triangle', 'Hexagon', 'Dodecagon'],
+              why: {
+                Pentagon: '360 ÷ 5 = 72°. You cannot make that from 60°.',
+                Octagon: 'For 45° you start with a square.',
+              },
+              hint: '60°, 120° and 30° at the centre.',
+              ok: '3, 6 and 12 corners.',
+              cols: 2,
+            },
+            {
+              q: 'A student draws a hexagon, but the last arc does not come back to A. What went wrong?',
+              options: [
+                'The opening was not exactly the radius',
+                'The circle was too large',
+                'Six arcs are not enough',
+              ],
+              a: 0,
+              why: ['', 'It works in every circle.', 'Six arcs of 60° make 360°.'],
+              hint: 'What must stay the same?',
+              ok: 'A small error comes six times. So sharpen your pencil.',
+            },
+            {
+              q: 'You want a regular octagon. At first you have a square in the circle.',
+              parts: [
+                'Square, at the centre: ',
+                90,
+                '°\nBisect it: ',
+                45,
+                '°\nOctagon, at a corner: ',
+                135,
+                '°',
+              ],
+              why: [
+                [[90, 45, 45], 'Inside: 180 − 45.'],
+                [[45, 22.5, 157.5], 'Four corners: 360 ÷ 4.'],
+                [[90, 45, 90], 'That is the square.'],
+              ],
+              hint: '360 ÷ 4, then ÷ 2.',
+              ok: '8 × 45 = 360.',
+            },
+            {
+              q: 'A hexagon is inscribed in a circle with a radius of 5 cm. Use π = 3.14.',
+              parts: ['Hexagon: ', 30, ' cm\nCircumference: ', 31.4, ' cm'],
+              why: [
+                [[30, 15.7], '2 × 3.14 × 5.'],
+                [[25, 31.4], '6 sides of 5 cm.'],
+                [[30, 78.5], 'That is the area of the circle.'],
+              ],
+              hint: '6 × 5 and 2 × 3.14 × 5.',
+              ok: 'The hexagon is a little shorter: it takes the short way.',
+            },
+            {
+              q: 'Where do you put the point of the compasses to inscribe a square, after you drew a diameter?',
+              options: [
+                'On both ends of the diameter',
+                'On the centre',
+                'On any two points of the circle',
+              ],
+              a: 0,
+              why: [
+                '',
+                'From the centre you get only the circle again.',
+                'The bisector must stand on the diameter.',
+              ],
+              hint: 'You need the perpendicular bisector of the diameter.',
+              ok: 'It meets the circle in the other two corners.',
+            },
+            {
+              q: 'A regular polygon has 15° at the centre between two corners.',
+              parts: ['Sides: ', 24, '\nInterior angle: ', 165, '°'],
+              why: [
+                [[12, 165], '360 ÷ 15.'],
+                [[24, 15], 'Inside: 180 − 15.'],
+                [[24, 345], 'Inside and outside make 180°.'],
+              ],
+              hint: '360 ÷ 15.',
+              ok: 'The angle at the centre is equal to the exterior angle.',
+            },
+          ],
+          end: 'You can draw regular polygons in a circle.',
+          how: [
+            'For every question',
+            '360° ÷ corners: the angle at the centre.',
+            'Two radii are equal: isosceles triangles.',
+            'Hexagon: side = radius.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Angles.pictures,
+            steps: [
+              Angles.buildStep(
+                {
+                  id: 'build',
+                  tab: 'Construct',
+                  how: [
+                    'What to look for',
+                    'Keep the opening the same.',
+                    'Arcs show where two distances fit.',
+                    'Join the points.',
+                  ],
+                },
+                DATA.build,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'At the centre: 360° ÷ *n*.',
+                  'At a corner: 180° minus that.',
+                  'All radii are equal.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

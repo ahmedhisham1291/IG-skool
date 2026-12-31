@@ -13,7 +13,7 @@ Which pages of the owner's two workbooks a lab is made from. The method is in
 - **The last two columns are a start, not the sheet.** Where a chapter is done, the lab itself is the record. For the
   others they are ideas from the topic; the workbook decides, and every kind of question in it must be covered.
 - **The learner's book of the year has the same section numbers.** Its text can be read page by page; the exercise
-  stands under "Exercise 13.2". Learner 8 chapters 2, 3, 11, 13 and 15 and Learner 9 chapters 1, 2, 4, 13 and 15 were compared
+  stands under "Exercise 13.2". Learner 8 chapters 2, 3, 11, 13 and 15 and Learner 9 chapters 1 to 5, 13 and 15 were compared
   with both books of their year. The other finished chapters were made from the workbook alone.
 - What is done today: `node tooling/labs/make/progress.mjs`.
 
@@ -96,18 +96,18 @@ Which pages of the owner's two workbooks a lab is made from. The method is in
 | 2.4 | 27 to 30 | `2-4-0a-expanding-two-brackets` | done: play it | done: `list-questions.mjs` |
 | 2.5 | 30 to 34 | `2-5-0a-algebraic-fractions` | done: play it | done: `list-questions.mjs` |
 | 2.6 | 34 to 38 | `2-6-0a-deriving-formulae`<br>`2-6-0b-rearranging-formulae` | done: play it | done: `list-questions.mjs` |
-| 3.1 | 38 to 42 | `3-1-0a-powers-of-10` | digits that move | negative powers, multiply to get smaller |
-| 3.2 | 42 to 46 | `3-2-0a-estimating-with-decimals`<br>`3-2-0b-decimals-and-negative-numbers` | whole numbers, then the point | estimate, dividing by less than 1 |
-| 3.3 | 46 to 51 | `3-3-0a-compound-percentages` | a multiplier again and again | up then down is not the start, more than two years |
-| 3.4 | 51 to 56 | `3-4-0a-upper-and-lower-bounds` | the part of the line that rounds to the number | upper bound is not in it, bounds of a sum and of an area |
+| 3.1 | 38 to 42 | `3-1-0a-powers-of-10` | done: play it | done: `list-questions.mjs` |
+| 3.2 | 42 to 46 | `3-2-0a-estimating-with-decimals`<br>`3-2-0b-decimals-and-negative-numbers` | done: play it | done: `list-questions.mjs` |
+| 3.3 | 46 to 51 | `3-3-0a-compound-percentages` | done: play it | done: `list-questions.mjs` |
+| 3.4 | 51 to 56 | `3-4-0a-upper-and-lower-bounds` | done: play it | done: `list-questions.mjs` |
 | 4.1 | 56 to 60 | `4-1-0a-the-unknown-on-both-sides`<br>`4-1-0b-equations-with-fractions` | done: play it | done: `list-questions.mjs` |
 | 4.2 | 60 to 64 | `4-2-0a-simultaneous-equations` | done: play it | done: `list-questions.mjs` |
 | 4.3 | 64 to 67 | `4-3-0a-solving-inequalities`<br>`4-3-0b-multiplying-by-a-negative`<br>`4-3-0c-solving-two-sided-inequalities` | done: play it | done: `list-questions.mjs` |
-| 5.1 | 67 to 69 | `5-1-0a-calculating-angles` | follow the angles through a drawing | reasons in words, algebra, parallel lines with triangles |
-| 5.2 | 69 to 72 | `5-2-0a-interior-angles-of-polygons` | cut a polygon into triangles | find the number of sides, one angle missing, not regular |
-| 5.3 | 72 to 73 | `5-3-0a-exterior-angles-of-polygons` | walk round the polygon: 360° | angles that no regular polygon has, tiling |
-| 5.4 | 73 to 75 | `5-4-0a-constructing-60-and-30`<br>`5-4-0b-constructing-45`<br>`5-4-0c-regular-polygons-in-a-circle` | compass arcs in order | inside a circle, 45° and 30° |
-| 5.5 | 75 to 78 | `5-5-0a-finding-the-hypotenuse`<br>`5-5-0b-finding-a-shorter-side` | squares on the three sides | the longest side or a short one, is it right-angled, isosceles, ladder problems |
+| 5.1 | 67 to 69 | `5-1-0a-calculating-angles` | done: play it | done: `list-questions.mjs` |
+| 5.2 | 69 to 72 | `5-2-0a-interior-angles-of-polygons` | done: play it | done: `list-questions.mjs` |
+| 5.3 | 72 to 73 | `5-3-0a-exterior-angles-of-polygons` | done: play it | done: `list-questions.mjs` |
+| 5.4 | 73 to 75 | `5-4-0a-constructing-60-and-30`<br>`5-4-0b-constructing-45`<br>`5-4-0c-regular-polygons-in-a-circle` | done: play it | done: `list-questions.mjs` |
+| 5.5 | 75 to 78 | `5-5-0a-finding-the-hypotenuse`<br>`5-5-0b-finding-a-shorter-side` | done: play it | done: `list-questions.mjs` |
 | 6.1 | 78 to 79 | `6-1-0a-testing-predictions` | take a sample and compare | which sample is fair, why a prediction fails |
 | 6.2 | 79 to 82 | `6-2-0a-biased-samples`<br>`6-2-0b-biased-questions`<br>`6-2-0c-a-sample-in-proportion`<br>`6-2-0d-misleading-conclusions` | change the question or the sample | leading questions, when and where people are asked |
 | 7.1 | 82 to 87 | `7-1-0a-the-area-of-a-circle`<br>`7-1-0b-exact-answers-and-working-backwards`<br>`7-1-0c-area-of-part-of-a-circle` | done: play it | done: `list-questions.mjs` |

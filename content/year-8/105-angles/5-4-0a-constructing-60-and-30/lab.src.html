@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Constructing 60° and 30° lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Constructing 60° and 30°<small>Learner 9, Chapter 5</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with angles -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Only ruler and compasses',
+          intro:
+            'An equilateral triangle has three angles of 60°. So you need no protractor: three equal sides are enough.',
+          words: [
+            ['Construct', 'draw with ruler and compasses only'],
+            ['Arc', 'a part of a circle'],
+            ['Bisect', 'cut into two equal parts'],
+            ['Opening', 'the distance between the two points of the compasses'],
+          ],
+          build: [
+            {
+              q: 'Construct an angle of 60° at A.',
+              fig: {
+                p: { A: [0, 0], B: [6, 0], C: [3, 5.2] },
+                lines: [['A', 'B']],
+                names: 'AB',
+                dots: 'AB',
+              },
+              moves: [
+                {
+                  tiles: [
+                    ['Measure 60° with a protractor.', 'Only the ruler and the compasses.'],
+                    ['Open the compasses to AB. Arc from A.', ''],
+                  ],
+                  add: { sweeps: [['A', 6, 49, 71]] },
+                },
+                {
+                  tiles: [
+                    ['The same opening. Arc from B.', ''],
+                    [
+                      'Open the compasses wider. Arc from B.',
+                      'Then BC is longer than AB, and the angle is not 60°.',
+                    ],
+                  ],
+                  add: { sweeps: [['B', 6, 109, 131]], dots: 'C', names: 'C' },
+                },
+                {
+                  tiles: [
+                    ['Join C to the middle of AB.', 'That makes a right angle.'],
+                    ['Join A to C.', ''],
+                  ],
+                  add: { lines: [['A', 'C', 'new']], arcs: [['B', 'A', 'C', '60°', 'blue']] },
+                },
+              ],
+              ok: 'AB, AC and BC are equal: an equilateral triangle, so 60°.',
+            },
+            {
+              q: 'Now make 30°: bisect the angle of 60°.',
+              fig: {
+                p: {
+                  A: [0, 0],
+                  B: [6, 0],
+                  C: [3, 5.2],
+                  P: [3.6, 0],
+                  Q: [1.8, 3.12],
+                  D: [4.67, 2.7],
+                  E: [5.2, 3],
+                },
+                lines: [
+                  ['A', 'B'],
+                  ['A', 'C'],
+                ],
+                names: 'ABC',
+                arcs: [],
+              },
+              moves: [
+                {
+                  tiles: [
+                    ['Arc from A that cuts both arms.', ''],
+                    ['Arc from B that cuts both arms.', 'Start at the corner of the angle.'],
+                  ],
+                  add: { sweeps: [['A', 3.6, -6, 66]], dots: 'PQ' },
+                },
+                {
+                  tiles: [
+                    ['The same opening from both crossings.', ''],
+                    [
+                      'A small opening from one, a large one from the other.',
+                      'Then the line is not in the middle.',
+                    ],
+                  ],
+                  add: {
+                    sweeps: [
+                      ['P', 2.9, 57.4, 79.4],
+                      ['Q', 2.9, 340.6, 362.6],
+                    ],
+                    dots: 'D',
+                  },
+                },
+                {
+                  tiles: [
+                    ['Join the two first crossings.', 'That line goes across the angle.'],
+                    ['Join A to the new crossing.', ''],
+                  ],
+                  add: { lines: [['A', 'E', 'new']], arcs: [['B', 'A', 'E', '30°', 'blue']] },
+                },
+              ],
+              ok: '60° ÷ 2 = 30°. Do it again and you have 15°.',
+            },
+            {
+              q: 'Make 120° at A. The first triangle is there already.',
+              fig: {
+                p: { A: [0, 0], B: [5, 0], C: [2.5, 4.33], D: [-2.5, 4.33] },
+                lines: [
+                  ['A', 'B'],
+                  ['A', 'C'],
+                  ['B', 'C'],
+                ],
+                names: 'ABC',
+                arcs: [['B', 'A', 'C', '60°']],
+              },
+              moves: [
+                {
+                  tiles: [
+                    ['Opening AB. Arcs from A and from C.', ''],
+                    ['Opening AB. Arcs from A and from B.', 'That gives C again.'],
+                  ],
+                  add: {
+                    sweeps: [
+                      ['A', 5, 109, 131],
+                      ['C', 5, 169, 191],
+                    ],
+                    dots: 'D',
+                    names: 'D',
+                  },
+                },
+                {
+                  tiles: [
+                    ['Join B to D.', 'Then A is not the corner of the angle.'],
+                    ['Join A to D.', ''],
+                  ],
+                  add: { lines: [['A', 'D', 'new']], arcs: [['C', 'A', 'D', '60°', 'blue']] },
+                },
+              ],
+              ok: 'Two equilateral triangles side by side: 60° + 60°.',
+            },
+          ],
+          work: [
+            {
+              q: 'Why is it 60°? The three sides are equal, so the three angles are equal.',
+              parts: ['Sum of the angles: ', 180, '°\nEach angle: ', 60, '°'],
+              why: [
+                [[360, 120], 'A triangle has 180°.'],
+                [[180, 90], 'There are three equal angles.'],
+              ],
+              hint: '180 ÷ 3.',
+              ok: 'Equal sides give equal angles.',
+            },
+            {
+              q: 'You bisect again and again. Start with 60°.',
+              parts: ['Once: ', 30, '°\nTwice: ', 15, '°\nThree times: ', 7.5, '°'],
+              why: [
+                [[30, 20, 10], 'Bisect means ÷ 2 each time.'],
+                [[30, 0, 0], 'Half of 30, not 30 less.'],
+                [[30, 15, 5], 'Half of 15.'],
+              ],
+              hint: '÷ 2 each time.',
+              ok: 'So you can construct 15° and 7.5° too.',
+            },
+            {
+              q: 'Cut an equilateral triangle with sides of 9 cm in half. You get angles of 30°, 60° and 90°.',
+              parts: ['Longest side: ', 9, ' cm\nShortest side: ', 4.5, ' cm'],
+              why: [
+                [[4.5, 9], 'It is the other way round.'],
+                [[9, 9], 'One side of the triangle was cut in half.'],
+                [[9, 3], 'It was cut in half, not into three parts.'],
+              ],
+              hint: 'Half of 9.',
+              ok: 'The longest side is always double the shortest one.',
+            },
+          ],
+          practice: [
+            {
+              q: 'You want an equilateral triangle with sides of 5 cm. How wide do you open the compasses?',
+              parts: ['Opening: ', 5, ' cm'],
+              why: [
+                [[2.5], 'Then both arcs only just meet on the line.'],
+                [[10], 'Then the other two sides are 10 cm.'],
+                [[15], 'That is all three sides together.'],
+              ],
+              hint: 'All three sides are equal.',
+              ok: 'Both arcs have a radius of 5 cm.',
+            },
+            {
+              q: 'Which angles can you make from 60° with bisecting and adding?',
+              options: ['30°', '15°', '50°', '90°', '120°', '70°'],
+              a: ['30°', '15°', '90°', '120°'],
+              why: {
+                '50°': 'Bisecting and adding gives only 60, 30, 15, 7.5 and their sums.',
+                '70°': 'Bisecting and adding gives only 60, 30, 15, 7.5 and their sums.',
+              },
+              hint: '90 = 60 + 30.',
+              ok: '60 + 60 = 120, and 60 + 30 = 90.',
+              cols: 2,
+            },
+            {
+              q: 'Find the length of *c*.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [3.46, 0], C: [3.46, 2] },
+                  shapes: ['ABC'],
+                  arcs: [
+                    ['C', 'B', 'A', '90'],
+                    ['B', 'A', 'C', '30°'],
+                    ['A', 'C', 'B', '60°'],
+                  ],
+                  sides: [
+                    ['B', 'C', '4.5 cm'],
+                    ['A', 'C', 'c'],
+                  ],
+                },
+              ],
+              parts: ['*c* = ', 9, ' cm'],
+              why: [
+                [[4.5], 'It is the longest side.'],
+                [[13.5], 'It is double, not three times.'],
+                [[2.25], 'It is longer, not shorter.'],
+              ],
+              hint: 'It is half of an equilateral triangle.',
+              ok: 'The longest side is double the shortest one.',
+            },
+            {
+              q: 'Two equilateral triangles make this rhombus. Find *x* and *y*.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [5, 0], C: [7.5, 4.33], D: [2.5, 4.33] },
+                  shapes: ['ABCD'],
+                  lines: [['B', 'D', 'dash']],
+                  names: 'ABCD',
+                  arcs: [
+                    ['B', 'A', 'D', 'x'],
+                    ['A', 'D', 'C', 'y'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 60, '°\n*y* = ', 120, '°'],
+              why: [
+                [[60, 60], 'At D two triangles meet.'],
+                [[120, 60], 'It is the other way round.'],
+                [[45, 135], 'The triangles are equilateral.'],
+              ],
+              hint: '60°, and 60° + 60°.',
+              ok: '60 + 120 + 60 + 120 = 360.',
+            },
+            {
+              q: 'A triangle has two angles of 30°. How big is the third one, and how many angles of 60° make it?',
+              parts: ['Third angle: ', 120, '°\nAngles of 60°: ', 2, ''],
+              why: [
+                [[60, 1], '180 − 30 − 30.'],
+                [[150, 2], 'Take away both angles of 30°.'],
+                [[120, 4], '4 × 30, but 2 × 60.'],
+              ],
+              hint: '180 − 60.',
+              ok: '60° + 60° = 120°.',
+            },
+            {
+              q: 'A student draws the arc from A with the opening AB. For the arc from B she opens the compasses wider. What happens at A?',
+              options: [
+                'The angle is 60°',
+                'The angle is more than 60°',
+                'The angle is less than 60°',
+              ],
+              a: 1,
+              why: [
+                'Then BC would have to be equal to AB.',
+                '',
+                'BC is longer now, and it lies opposite the angle at A.',
+              ],
+              hint: 'BC is longer than AB and AC.',
+              ok: 'The longest side lies opposite the largest angle.',
+            },
+            {
+              q: 'Which ways give 150°?',
+              options: ['90° + 60°', '120° + 30°', '60° + 60°', '180° − 30°'],
+              a: ['90° + 60°', '120° + 30°', '180° − 30°'],
+              why: { '60° + 60°': 'That is 120°.' },
+              hint: 'Add them up.',
+              ok: 'On a straight line the rest next to 30° is 150°.',
+              cols: 2,
+            },
+            {
+              q: 'You bisect an angle at A. What do you do first?',
+              options: [
+                'An arc from A that cuts both arms',
+                'A line through the middle of the angle',
+                'Arcs from the ends of the arms',
+              ],
+              a: 0,
+              why: ['', 'You do not know the middle yet.', 'The arms may have different lengths.'],
+              hint: 'You need two points that are equally far from A.',
+              ok: 'Then arcs from these two points, then the line.',
+            },
+            {
+              q: 'The arms of an angle of 60° are both 6 cm long. How far apart are their ends?',
+              parts: ['Distance: ', 6, ' cm'],
+              why: [
+                [[12], 'That is both arms together.'],
+                [[3], 'Draw the third side: it is an equilateral triangle.'],
+                [[8.5], 'That is about right for 90°.'],
+              ],
+              hint: 'Which triangle is it?',
+              ok: 'Two equal sides and 60°: the third side is equal too.',
+            },
+            {
+              q: 'You make 90° from 60°. Which angle must you add, and how often do you bisect 60° to get it?',
+              parts: ['Add ', 30, '°\nBisect ', 1, ' time'],
+              why: [
+                [[30, 2], '60 ÷ 2 is 30 already.'],
+                [[45, 1], '90 − 60.'],
+                [[15, 2], '90 − 60.'],
+              ],
+              hint: '90 − 60.',
+              ok: '60° + 30° = 90°.',
+            },
+          ],
+          end: 'You can construct 60°, 30° and more.',
+          how: [
+            'For every question',
+            'Equal sides: 60°.',
+            'Half of it: bisect.',
+            'Add angles side by side.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Angles.pictures,
+            steps: [
+              Angles.buildStep(
+                {
+                  id: 'build',
+                  tab: 'Construct',
+                  how: [
+                    'What to look for',
+                    'Keep the opening the same.',
+                    'Arcs show where two distances fit.',
+                    'Join the points.',
+                  ],
+                },
+                DATA.build,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Three equal sides: 60°.',
+                  'Bisect: ÷ 2.',
+                  'Leave your arcs in the drawing.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

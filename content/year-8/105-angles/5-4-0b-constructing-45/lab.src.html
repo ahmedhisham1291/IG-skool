@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Constructing 45° lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Constructing 45°<small>Learner 9, Chapter 5</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with angles -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Half of a right angle',
+          intro: '45° is half of 90°. So construct a right angle first, then bisect it.',
+          words: [
+            ['Perpendicular', 'at right angles'],
+            ['Perpendicular bisector', 'at right angles through the middle'],
+            ['Isosceles', 'two equal sides'],
+            ['Right-angled isosceles', '90°, 45° and 45°'],
+          ],
+          build: [
+            {
+              q: 'Construct 45°. Start with a line segment LR.',
+              fig: {
+                p: {
+                  L: [-4, 0],
+                  R: [4, 0],
+                  M: [0, 0],
+                  T: [0, 3.63],
+                  U: [0, -3.63],
+                  P: [2.5, 0],
+                  Q: [0, 2.5],
+                  D: [2.4, 2.4],
+                  E: [3.54, 3.54],
+                },
+                lines: [['L', 'R']],
+                names: 'LR',
+                dots: 'LR',
+                high: 180,
+              },
+              moves: [
+                {
+                  tiles: [
+                    ['More than half of LR. Arcs from L and R.', ''],
+                    ['Less than half of LR. Arcs from L and R.', 'Then the arcs do not meet.'],
+                  ],
+                  add: {
+                    sweeps: [
+                      ['L', 5.4, 31.2, 53.2],
+                      ['L', 5.4, 306.8, 328.8],
+                      ['R', 5.4, 126.8, 148.8],
+                      ['R', 5.4, 211.2, 233.2],
+                    ],
+                    dots: 'TU',
+                  },
+                },
+                {
+                  tiles: [
+                    ['Join L to a crossing.', 'That is not at right angles to LR.'],
+                    ['Join the two crossings.', ''],
+                  ],
+                  add: { lines: [['T', 'U', 'new']], dots: 'M' },
+                },
+                {
+                  tiles: [
+                    ['Arc from the middle that cuts both arms.', ''],
+                    ['Arc from R that cuts both arms.', 'Start at the corner of the right angle.'],
+                  ],
+                  add: { sweeps: [['M', 2.5, -8, 98]], dots: 'PQ' },
+                },
+                {
+                  tiles: [
+                    ['The same opening from both crossings.', ''],
+                    ['Measure 45° with a protractor.', 'Only the ruler and the compasses.'],
+                  ],
+                  add: {
+                    sweeps: [
+                      ['P', 2.4, 81.4, 103.4],
+                      ['Q', 2.4, 346.6, 368.6],
+                    ],
+                    dots: 'D',
+                  },
+                },
+                {
+                  tiles: [
+                    [
+                      'Join the two last crossings on the arms.',
+                      'That line goes across the angle.',
+                    ],
+                    ['Join the middle to the new crossing.', ''],
+                  ],
+                  add: { lines: [['M', 'E', 'new']], arcs: [['R', 'M', 'E', '45°', 'blue']] },
+                },
+              ],
+              ok: 'First 90°, then half of it: 45°.',
+            },
+            {
+              q: 'A second way. The right angle is there already.',
+              fig: {
+                p: { A: [0, 0], B: [5.5, 0], C: [0, 5.5], S: [4, 0], T: [0, 4] },
+                lines: [
+                  ['A', 'B'],
+                  ['A', 'C'],
+                ],
+                names: 'A',
+                arcs: [['B', 'A', 'C', '90']],
+              },
+              moves: [
+                {
+                  tiles: [
+                    ['Arc from A that cuts both arms.', ''],
+                    ['Mark any point on each arm.', 'The two distances from A must be equal.'],
+                  ],
+                  add: { sweeps: [['A', 4, -5, 95]], dots: 'ST' },
+                },
+                {
+                  tiles: [
+                    ['Join A to a crossing.', 'That is one of the arms.'],
+                    ['Join the two crossings.', ''],
+                  ],
+                  add: {
+                    lines: [['S', 'T', 'new']],
+                    arcs: [
+                      ['T', 'S', 'A', '45°', 'blue'],
+                      ['A', 'T', 'S', '45°', 'blue'],
+                    ],
+                  },
+                },
+              ],
+              ok: 'An isosceles triangle with a right angle: (180° − 90°) ÷ 2 = 45°.',
+            },
+            {
+              q: 'Bisect 45°. What do you get?',
+              fig: {
+                p: {
+                  A: [0, 0],
+                  B: [6, 0],
+                  C: [4.24, 4.24],
+                  P: [4, 0],
+                  Q: [2.83, 2.83],
+                  D: [5.36, 2.22],
+                  E: [5.91, 2.45],
+                },
+                lines: [
+                  ['A', 'B'],
+                  ['A', 'C'],
+                ],
+                names: 'A',
+                arcs: [],
+              },
+              moves: [
+                {
+                  tiles: [
+                    ['Arcs from the ends of both arms.', 'The arms may have different lengths.'],
+                    ['Arc from A that cuts both arms.', ''],
+                  ],
+                  add: { sweeps: [['A', 4, -6, 51]], dots: 'PQ' },
+                },
+                {
+                  tiles: [
+                    ['The same opening from both crossings.', ''],
+                    ['Join the two crossings.', 'That line goes across the angle.'],
+                  ],
+                  add: {
+                    sweeps: [
+                      ['P', 2.6, 47.6, 69.6],
+                      ['Q', 2.6, 335.4, 357.4],
+                    ],
+                    dots: 'D',
+                  },
+                },
+                {
+                  tiles: [
+                    ['Join A to the new crossing.', ''],
+                    ['Join a crossing to the new one.', 'The line must start at the corner.'],
+                  ],
+                  add: { lines: [['A', 'E', 'new']], arcs: [['B', 'A', 'E', '22.5°', 'blue']] },
+                },
+              ],
+              ok: '45° ÷ 2 = 22.5°.',
+            },
+          ],
+          work: [
+            {
+              q: 'Bisect a right angle, and bisect again.',
+              parts: ['Once: ', 45, '°\nTwice: ', 22.5, '°'],
+              why: [
+                [[45, 15], 'Half of 45.'],
+                [[30, 15], 'Bisect means ÷ 2, not ÷ 3.'],
+                [[45, 25], 'Half of 45.'],
+              ],
+              hint: '÷ 2 each time.',
+              ok: '90, 45, 22.5.',
+            },
+            {
+              q: 'A triangle has a right angle and two equal sides.',
+              parts: ['The other two: ', 90, '°\nEach one: ', 45, '°'],
+              why: [
+                [[180, 90], 'The right angle takes 90° of the 180°.'],
+                [[90, 90], 'Share the 90° between two equal angles.'],
+                [[90, 30], 'Share it between two angles.'],
+              ],
+              hint: '180 − 90.',
+              ok: 'So this triangle gives you 45° too.',
+            },
+            {
+              q: 'Put angles side by side.',
+              parts: ['90° + 45° = ', 135, '°\n45° + 30° = ', 75, '°\n45° + 60° = ', 105, '°'],
+              why: [
+                [[135, 75, 100], '45 + 60.'],
+                [[125, 75, 105], '90 + 45.'],
+                [[135, 65, 105], '45 + 30.'],
+              ],
+              hint: 'Just add.',
+              ok: 'You can construct all of these.',
+            },
+          ],
+          practice: [
+            {
+              q: 'ABCD is a square with a diagonal. Find *x* and *y*.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [5, 0], C: [5, 5], D: [0, 5] },
+                  shapes: ['ABCD'],
+                  lines: [['A', 'C']],
+                  names: 'ABCD',
+                  arcs: [
+                    ['B', 'A', 'C', 'x'],
+                    ['D', 'C', 'A', 'y'],
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 45, '°\n*y* = ', 45, '°'],
+              why: [
+                [[90, 90], 'The diagonal cuts the right angle in half.'],
+                [[45, 90], 'The corner at C is cut in half too.'],
+                [[30, 60], 'The two triangles are isosceles.'],
+              ],
+              hint: '90 ÷ 2.',
+              ok: 'A diagonal bisects the corners of a square.',
+            },
+            {
+              q: 'For the perpendicular bisector you draw arcs from both ends. How wide must the compasses be?',
+              options: [
+                'More than half of the line',
+                'Exactly half of the line',
+                'Less than half of the line',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Then the arcs only touch at one point, on the line.',
+                'Then the arcs do not meet.',
+              ],
+              hint: 'The arcs must cross above and below.',
+              ok: 'Any opening of more than half is good. Keep it for both ends.',
+            },
+            {
+              q: 'Which angles can you make from 90° with bisecting and adding only?',
+              options: ['45°', '22.5°', '30°', '135°', '60°', '67.5°'],
+              a: ['45°', '22.5°', '135°', '67.5°'],
+              why: {
+                '30°': 'For 30° you need an equilateral triangle.',
+                '60°': 'For 60° you need an equilateral triangle.',
+              },
+              hint: '90, 45, 22.5 and their sums.',
+              ok: '45 + 22.5 = 67.5 and 90 + 45 = 135.',
+              cols: 2,
+            },
+            {
+              q: 'A line segment is 9 cm long. How far is each end from its perpendicular bisector?',
+              parts: ['Distance: ', 4.5, ' cm'],
+              why: [
+                [[9], 'It goes through the middle.'],
+                [[3], 'Two equal parts, not three.'],
+                [[18], 'It goes through the middle.'],
+              ],
+              hint: '9 ÷ 2.',
+              ok: 'A bisector cuts it into two equal parts.',
+            },
+            {
+              q: 'Put the steps for 45° in order. Which one comes second?',
+              options: [
+                'Join the two crossings: 90°',
+                'Arcs from both ends of the line',
+                'Bisect the right angle',
+              ],
+              a: 0,
+              why: ['', 'That comes first.', 'That comes last: you need the right angle first.'],
+              hint: 'Arcs, right angle, half.',
+              ok: 'Arcs, then the line, then bisect.',
+            },
+            {
+              q: 'A right-angled isosceles triangle has one short side of 5 cm.',
+              parts: ['The other short side: ', 5, ' cm\nAngle between them: ', 90, '°'],
+              why: [
+                [[5, 45], 'The equal sides meet at the right angle.'],
+                [[2.5, 90], 'Isosceles: two equal sides.'],
+                [[10, 90], 'Isosceles: two equal sides.'],
+              ],
+              hint: 'The equal sides meet at the right angle.',
+              ok: 'The third side is the longest one.',
+            },
+            {
+              q: 'You want 75°. You have 45°. Which angle do you add, and from which angle do you get it?',
+              parts: ['Add ', 30, '°\nHalf of ', 60, '°'],
+              why: [
+                [[30, 30], 'Half of what is 30?'],
+                [[25, 50], '75 − 45.'],
+                [[35, 70], '75 − 45.'],
+              ],
+              hint: '75 − 45.',
+              ok: '45° + 30° = 75°.',
+            },
+            {
+              q: 'On a straight line you draw 45°. What is the angle on the other side?',
+              parts: ['The angle is ', 135, '°'],
+              why: [
+                [[45], 'Both together make 180°.'],
+                [[315], 'That is all the way round.'],
+                [[90], '180 − 45, not 180 ÷ 2.'],
+              ],
+              hint: '180 − 45.',
+              ok: 'So 45° gives you 135° for free.',
+            },
+            {
+              q: 'A regular octagon has an exterior angle of 45°. Which angle do you draw inside?',
+              parts: ['Interior angle: ', 135, '°'],
+              why: [
+                [[45], 'That is outside.'],
+                [[120], 'That is a hexagon.'],
+                [[108], 'That is a pentagon.'],
+              ],
+              hint: '180 − 45.',
+              ok: '90° + 45° = 135°, so you can construct it.',
+            },
+            {
+              q: 'A student says: "I bisect 45° three times and get 5°." What is right?',
+              options: ['5°', '5.625°', '15°'],
+              a: 1,
+              why: ['45, 22.5, 11.25, …', '', 'That is 45 ÷ 3.'],
+              hint: '÷ 2, ÷ 2, ÷ 2.',
+              ok: '45 ÷ 8 = 5.625.',
+              cols: 2,
+            },
+          ],
+          end: 'You can construct 45° and more.',
+          how: [
+            'For every question',
+            'First the right angle.',
+            'Then bisect: ÷ 2.',
+            'Or use a right-angled isosceles triangle.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Angles.pictures,
+            steps: [
+              Angles.buildStep(
+                {
+                  id: 'build',
+                  tab: 'Construct',
+                  how: [
+                    'What to look for',
+                    'Keep the opening the same.',
+                    'Arcs show where two distances fit.',
+                    'Join the points.',
+                  ],
+                },
+                DATA.build,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  '90° ÷ 2 = 45°.',
+                  'Equal sides: equal angles.',
+                  'Angles side by side: add.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

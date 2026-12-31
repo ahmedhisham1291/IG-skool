@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Finding the hypotenuse lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Finding the hypotenuse<small>Learner 9, Chapter 5</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with angles -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Two squares make one',
+          intro:
+            'Draw a square on each side of a right-angled triangle. The two small squares together are as large as the big one.',
+          words: [
+            ['Hypotenuse', 'the longest side, opposite the right angle'],
+            ['Pythagoras', '*a*^{2} + *b*^{2} = *c*^{2}'],
+            ['√', 'which number has this square?'],
+            ['Exact', 'leave it as a root: √13'],
+          ],
+          sq: [
+            {
+              q: 'Find the hypotenuse *c*.',
+              a: 4,
+              b: 3,
+              ask: 'c',
+              ok: '9 and 16 make 25, and 5 × 5 = 25.',
+            },
+            {
+              q: 'Find the hypotenuse *c*.',
+              a: 5,
+              b: 12,
+              ask: 'c',
+              ok: '13 is less than 5 + 12: the straight way is shorter.',
+            },
+            {
+              q: 'Find the hypotenuse *c*.',
+              a: 8,
+              b: 6,
+              ask: 'c',
+              ok: 'The triangle 3, 4, 5 two times as large.',
+            },
+          ],
+          work: [
+            {
+              q: 'Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: { C: [0, 0], A: [7, 0], B: [0, 5] },
+                  shapes: ['CAB'],
+                  arcs: [['A', 'C', 'B', '90']],
+                  sides: [
+                    ['C', 'A', '7 cm'],
+                    ['C', 'B', '5 cm'],
+                    ['A', 'B', 'x'],
+                  ],
+                  high: 130,
+                },
+              ],
+              parts: ['5^{2} + 7^{2} = ', 74, '\n*x* = √74, to 1 decimal place: ', 8.6, ''],
+              why: [
+                [[24, 4.9], '5^{2} is 25 and 7^{2} is 49.'],
+                [[144, 12], 'Square each side first, then add.'],
+                [[74, 37], 'Take the root, not the half.'],
+                [[74, 8.7], '8.65^{2} is 74.8, so round down.'],
+              ],
+              hint: '25 + 49. Between 8 and 9.',
+              ok: '8.6^{2} = 73.96.',
+            },
+            {
+              q: 'A rectangle is 20 cm long and 15 cm wide. Find its diagonal.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [20, 0], C: [20, 15], D: [0, 15] },
+                  shapes: ['ABCD'],
+                  lines: [['A', 'C']],
+                  arcs: [['C', 'B', 'A', '90']],
+                  sides: [
+                    ['A', 'B', '20 cm'],
+                    ['B', 'C', '15 cm'],
+                  ],
+                  high: 130,
+                  names: '',
+                },
+              ],
+              parts: ['20^{2} + 15^{2} = ', 625, '\nDiagonal: ', 25, ' cm'],
+              why: [
+                [[625, 312.5], 'Take the root, not the half.'],
+                [[70, 35], 'Square the sides. 35 is the way round the corner.'],
+                [[175, 13.2], 'The diagonal is the hypotenuse: add.'],
+              ],
+              hint: '400 + 225.',
+              ok: 'The diagonal cuts the rectangle into two right-angled triangles.',
+            },
+            {
+              q: 'AB, BC, CD and DE are all 1 unit long. Leave the root. Each new line is the hypotenuse of the next triangle.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [1, 0], C: [1, 1], D: [0.29, 1.71], E: [-0.69, 1.88] },
+                  lines: [
+                    ['A', 'B'],
+                    ['B', 'C'],
+                    ['C', 'D'],
+                    ['D', 'E'],
+                    ['A', 'C'],
+                    ['A', 'D'],
+                    ['A', 'E'],
+                  ],
+                  names: 'ABCDE',
+                  high: 170,
+                  arcs: [
+                    ['C', 'B', 'A', '90'],
+                    ['D', 'C', 'A', '90'],
+                    ['E', 'D', 'A', '90'],
+                  ],
+                },
+              ],
+              parts: ['AC = √', 2, '\nAD = √', 3, '\nAE = √', 4, ' = ', 2, ''],
+              why: [
+                [[2, 4, 8, 4], 'AD^{2} = AC^{2} + 1, that is 2 + 1.'],
+                [[1, 2, 3, 3], 'AC^{2} = 1 + 1.'],
+                [[2, 3, 4, 4], '√4 is 2.'],
+              ],
+              hint: '1 + 1, then 2 + 1, then 3 + 1.',
+              ok: 'The next ones are √5, √6 and so on.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find *x*.',
+              pic: [
+                'fig',
+                {
+                  p: { C: [0, 0], A: [15, 0], B: [0, 8] },
+                  shapes: ['CAB'],
+                  arcs: [['A', 'C', 'B', '90']],
+                  sides: [
+                    ['C', 'A', '15 cm'],
+                    ['C', 'B', '8 cm'],
+                    ['A', 'B', 'x'],
+                  ],
+                  high: 130,
+                },
+              ],
+              parts: ['*x* = ', 17, ' cm'],
+              why: [
+                [[23], 'That is 8 + 15. Square first.'],
+                [[289], 'Take the root.'],
+                [[12.7], 'The hypotenuse is the longest side: add.'],
+              ],
+              hint: '64 + 225 = 289.',
+              ok: '17^{2} = 289.',
+            },
+            {
+              q: 'Which side is the hypotenuse?',
+              pic: [
+                'fig',
+                {
+                  p: { C: [0, 0], A: [6, 0], B: [0, 4] },
+                  shapes: ['CAB'],
+                  arcs: [['A', 'C', 'B', '90']],
+                  sides: [
+                    ['C', 'A', 'a'],
+                    ['C', 'B', 'b'],
+                    ['A', 'B', 'c'],
+                  ],
+                  high: 130,
+                },
+              ],
+              options: ['*a*', '*b*', '*c*'],
+              a: 2,
+              why: ['*a* is next to the right angle.', '*b* is next to the right angle.', ''],
+              hint: 'It lies opposite the right angle.',
+              ok: 'It is always the longest side.',
+            },
+            {
+              q: 'Find *x*, to 1 decimal place.',
+              pic: [
+                'fig',
+                {
+                  p: { C: [0, 0], A: [9.6, 0], B: [0, 7.5] },
+                  shapes: ['CAB'],
+                  arcs: [['A', 'C', 'B', '90']],
+                  sides: [
+                    ['C', 'A', '9.6 cm'],
+                    ['C', 'B', '7.5 cm'],
+                    ['A', 'B', 'x'],
+                  ],
+                  high: 130,
+                },
+              ],
+              parts: ['*x* = ', 12.2, ' cm'],
+              why: [
+                [[17.1], 'That is 9.6 + 7.5. Square first.'],
+                [[148.4], 'Take the root.'],
+                [[6], 'It is the longest side: add the squares.'],
+              ],
+              hint: '9.6^{2} + 7.5^{2} = 148.41.',
+              ok: '√148.41 = 12.18….',
+            },
+            {
+              q: 'The two short sides are 2 cm and 3 cm. What is the exact length of the hypotenuse?',
+              options: ['√5 cm', '√13 cm', '13 cm', '3.6 cm'],
+              a: 1,
+              why: ['4 + 9, not 2 + 3.', '', 'Take the root of 13.', 'That is rounded, not exact.'],
+              hint: '4 + 9.',
+              ok: '√13 is about 3.6, but √13 is exact.',
+              cols: 2,
+            },
+            {
+              q: 'A television screen is 80 cm wide and 60 cm high. Its size is the length of the diagonal.',
+              parts: ['Size: ', 100, ' cm'],
+              why: [
+                [[140], 'That is 80 + 60.'],
+                [[10000], 'Take the root.'],
+                [[53], 'The diagonal is the longest side: add.'],
+              ],
+              hint: '6400 + 3600.',
+              ok: 'The triangle 6, 8, 10 again.',
+            },
+            {
+              q: 'A park is 90 m long and 40 m wide. Omar walks round the corner, Mona walks straight across. Round to 1 decimal place.',
+              pic: [
+                'fig',
+                {
+                  p: { A: [0, 0], B: [9, 0], C: [9, 4], D: [0, 4] },
+                  shapes: ['ABCD'],
+                  lines: [['A', 'C']],
+                  arcs: [['C', 'B', 'A', '90']],
+                  sides: [
+                    ['A', 'B', '90 m'],
+                    ['B', 'C', '40 m'],
+                  ],
+                  high: 130,
+                  names: '',
+                },
+              ],
+              parts: ['Omar: ', 130, ' m\nMona: ', 98.5, ' m\nMona walks ', 31.5, ' m less'],
+              why: [
+                [[130, 80.6, 49.4], 'The straight way is the hypotenuse: add the squares.'],
+                [[260, 98.5, 161.5], 'Omar walks one long and one short side.'],
+                [[130, 9700, 9570], 'Take the root of 9700.'],
+              ],
+              hint: '√(8100 + 1600).',
+              ok: '√9700 = 98.48….',
+            },
+            {
+              q: 'A square has sides of 10 cm. Find its diagonal, to 1 decimal place.',
+              parts: ['Diagonal: ', 14.1, ' cm'],
+              why: [
+                [[20], 'That is 10 + 10.'],
+                [[200], 'Take the root.'],
+                [[15], '√200 is between 14 and 15.'],
+              ],
+              hint: '100 + 100 = 200.',
+              ok: '√200 = 10 × √2.',
+            },
+            {
+              q: 'A square has sides of length *x*. What is its diagonal?',
+              options: ['2*x*', '√(2*x*^{2})', '*x*^{2}', '√(2*x*)'],
+              a: 1,
+              why: [
+                'That is two sides, one after the other.',
+                '',
+                'That is its area.',
+                'The *x* is squared: *x*^{2} + *x*^{2}.',
+              ],
+              hint: '*x*^{2} + *x*^{2}.',
+              ok: 'It is the same as *x*√2.',
+              cols: 2,
+            },
+            {
+              q: 'A rectangle has the sides *x* and *y*. Which formula gives the diagonal *d*?',
+              options: [
+                '*d* = *x* + *y*',
+                '*d* = √(*x* + *y*)',
+                '*d* = √(*x*^{2} + *y*^{2})',
+                '*d* = *x*^{2} + *y*^{2}',
+              ],
+              a: 2,
+              why: [
+                'That is the way round the corner.',
+                'Square each side first.',
+                '',
+                'Take the root at the end.',
+              ],
+              hint: '*d*^{2} = *x*^{2} + *y*^{2}.',
+              ok: 'Try *x* = 3 and *y* = 4: *d* = 5.',
+            },
+            {
+              q: 'Which triangles are right-angled?',
+              options: ['6, 8, 10', '5, 6, 8', '9, 12, 15', '7, 24, 25', '4, 5, 6'],
+              a: ['6, 8, 10', '9, 12, 15', '7, 24, 25'],
+              why: {
+                '5, 6, 8': '25 + 36 = 61, but 8^{2} = 64.',
+                '4, 5, 6': '16 + 25 = 41, but 6^{2} = 36.',
+              },
+              hint: 'Do the two small squares make the largest one?',
+              ok: '36 + 64 = 100, 81 + 144 = 225 and 49 + 576 = 625.',
+              cols: 2,
+            },
+            {
+              q: 'A builder wants a right angle. He marks 3 m on one wall and 4 m on the other. How long must the third side be?',
+              parts: ['Third side: ', 5, ' m'],
+              why: [
+                [[7], 'That is a straight line.'],
+                [[25], 'Take the root.'],
+                [[6], '36 is not 9 + 16.'],
+              ],
+              hint: '9 + 16 = 25.',
+              ok: 'With 5 m the angle is exactly 90°.',
+            },
+            {
+              q: 'The points (1, 2) and (7, 10) are joined. How long is the line?',
+              parts: ['Across: ', 6, '\nUp: ', 8, '\nLength: ', 10, ''],
+              why: [
+                [[6, 8, 14], 'Square first, then add, then the root.'],
+                [[8, 12, 14.4], 'Subtract: 7 − 1 and 10 − 2.'],
+                [[6, 8, 100], 'Take the root.'],
+              ],
+              hint: '7 − 1 and 10 − 2.',
+              ok: '36 + 64 = 100.',
+            },
+          ],
+          end: 'You can find the hypotenuse.',
+          how: [
+            'For every question',
+            'Where is the right angle?',
+            'Square both short sides and add.',
+            'Take the root.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Angles.pictures,
+            steps: [
+              Angles.squareStep(
+                {
+                  id: 'sq',
+                  tab: 'Squares',
+                  how: [
+                    'What to look for',
+                    'The big square is opposite the right angle.',
+                    'Add the two small squares.',
+                    'Then take the root.',
+                  ],
+                },
+                DATA.sq,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: ['Three steps', 'Square the two short sides.', 'Add.', 'Take the root.'],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
