@@ -206,6 +206,15 @@ Afterwards:
 - Anyone signed in to your Expo account can open the build page; the link alone is not enough. The
   run summary never shows the APK file's own address.
 
+### The live app on an Android phone, without Google Play
+
+The same run with target **`production`**, platform **`android-apk`** and confirm **`production`**
+makes the live app as an APK (profile `production-apk`: the store app in another file format, same
+live server, same channel `production`). Install it from its build page as in steps 2 to 4 above.
+Uninstall "IG-Skool Test" first, and uninstall this APK before you install the app from Google
+Play later: the three share one package. It gets the production updates by itself. Google Play
+takes only the App Bundle of platform `android`.
+
 ## Undo a bad update
 
 **Actions, "App update", Run workflow**, action **`rollback`**, target `test` (or `production`,

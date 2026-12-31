@@ -2,7 +2,9 @@
 # docs/adr/0064). With platform android it builds an installable APK of the test app (target test)
 # or an App Bundle of the store app for Google Play (target production), sends it nowhere, and
 # says in the run summary where to find it; it needs no ASC_APP_ID, and the first Android build
-# makes the Android keystore on EAS by itself.
+# makes the Android keystore on EAS by itself. Platform android-apk with target production makes
+# the live app as an APK that installs from its expo.dev page, for a phone without Google Play
+# testing; with target test it is the same as android.
 # Started by hand only, from main. Needed after a native change, or to install the
 # first "IG-Skool Test" build. Uses the iOS credentials already stored in the EAS project and its
 # App Store Connect API key; production also needs a green CI of the commit (docs/adr/0091), the
@@ -22,10 +24,10 @@ on:
         options: [test, production]
         default: test
       platform:
-        description: ios (TestFlight) or android (test, an APK to install from its expo.dev page; production, an App Bundle for Google Play)
+        description: ios (TestFlight) or android (test, an APK to install from its expo.dev page; production, an App Bundle for Google Play) or android-apk (production, the live app as an APK to install from its expo.dev page)
         required: true
         type: choice
-        options: [ios, android]
+        options: [ios, android, android-apk]
         default: ios
       confirm:
         description: For production only, type the word production
@@ -44,7 +46,7 @@ env:
 
 jobs:
   test:
-    if: github.ref == 'refs/heads/main' && inputs.target == 'test' && inputs.platform != 'android'
+    if: github.ref == 'refs/heads/main' && inputs.target == 'test' && inputs.platform == 'ios'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     permissions:
@@ -84,7 +86,7 @@ jobs:
         run: bash scripts/app-update/release.sh build test
 
   test-android:
-    if: github.ref == 'refs/heads/main' && inputs.target == 'test' && inputs.platform == 'android'
+    if: github.ref == 'refs/heads/main' && inputs.target == 'test' && startsWith(inputs.platform, 'android')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     permissions:
@@ -149,12 +151,13 @@ jobs:
           ABSENT_S: '120'
         run: node scripts/app-update/production-follows-ci.mjs ci
 
-  # The Android store app for Google Play: an App Bundle of the production profile, sent nowhere
+  # The live Android app: an App Bundle of the production profile for Google Play, or the same app
+  # as an APK to install from its expo.dev page (platform android-apk). Sent nowhere
   # (the owner uploads it in Play Console; docs/RELEASE.md). Like the iPhone production build it
   # needs the word production and the owner's approval.
   production-android:
     needs: ci
-    if: github.ref == 'refs/heads/main' && inputs.target == 'production' && inputs.platform == 'android'
+    if: github.ref == 'refs/heads/main' && inputs.target == 'production' && startsWith(inputs.platform, 'android')
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment: production
@@ -191,17 +194,18 @@ jobs:
         run: node scripts/app-update/server-check.mjs production
       - uses: ./.github/actions/release-tool
         if: steps.gate.outputs.on == 'true'
-      - name: Build the Android store app (an App Bundle, sent nowhere)
+      - name: Build the live Android app (an App Bundle or an APK, sent nowhere)
         if: steps.gate.outputs.on == 'true'
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
           EAS_PROJECT_ID: ${{ vars.EAS_PROJECT_ID || secrets.EAS_PROJECT_ID }}
           CONFIRM: ${{ inputs.confirm }}
-        run: bash scripts/app-update/release.sh build production android
+          PLATFORM: ${{ inputs.platform }}
+        run: bash scripts/app-update/release.sh build production "$PLATFORM"
 
   production:
     needs: ci
-    if: github.ref == 'refs/heads/main' && inputs.target == 'production' && inputs.platform != 'android'
+    if: github.ref == 'refs/heads/main' && inputs.target == 'production' && inputs.platform == 'ios'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment: production

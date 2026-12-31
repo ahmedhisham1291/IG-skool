@@ -290,6 +290,46 @@ test('an Android store build refuses an EAS environment that holds the test addr
   assert.doesNotMatch(r.calls, /^build /m);
 });
 
+test('the live app as an APK needs the confirmation and links its build page, sent nowhere', () => {
+  const s = setup();
+  const args = ['build', 'production', 'android-apk'];
+  const unconfirmed = run(s, args, { BASE_SHA: '' });
+  assert.equal(unconfirmed.status, 1);
+  assert.match(unconfirmed.stdout, /Type the word production/);
+  assert.equal(unconfirmed.calls, '');
+  const summary = join(s.fake, 'summary.md');
+  const r = run(s, args, {
+    BASE_SHA: '',
+    CONFIRM: 'production',
+    GITHUB_STEP_SUMMARY: summary,
+  });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(
+    r.calls,
+    /^build --platform android --profile production-apk --non-interactive --no-wait --json$/m,
+  );
+  assert.doesNotMatch(r.calls, /--auto-submit|^submit /m);
+  const text = readFileSync(summary, 'utf8');
+  assert.match(text, /projects\/ig-skool\/builds\/b1d-42/);
+  assert.match(text, /install \*\*IG-Skool\*\*\./);
+  assert.match(text, /Uninstall \*\*IG-Skool Test\*\*/);
+});
+
+test('the live APK refuses an EAS environment that holds the test address', () => {
+  const r = run(setup({}, { production: TEST_ENV }), ['build', 'production', 'android-apk'], {
+    BASE_SHA: '',
+    CONFIRM: 'production',
+  });
+  assert.equal(r.status, 1);
+  assert.doesNotMatch(r.calls, /^build /m);
+});
+
+test('android-apk of the test app is the Android test build', () => {
+  const r = run(setup(), ['build', 'test', 'android-apk'], { BASE_SHA: '' });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.calls, /^build --platform android --profile test-apk /m);
+});
+
 test('the platform only goes with a build', () => {
   const s = setup();
   for (const args of [
