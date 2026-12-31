@@ -175,7 +175,10 @@ test('an exam totals one of the sizes a try, a chapter exam from bank questions 
     }
     const total = [...slots.values()].reduce((n, marks) => n + marks[0], 0);
     assert.ok(sizes.includes(total), `${unit} totals ${total} a try`);
-    assert.match(t.title, training.has(unit) ? /^Check Point Training \d+$/ : /^Chapter \d+: /);
+    assert.match(
+      t.title,
+      training.has(unit) ? /^Year 8 Final Exam Training \d+$/ : /^Chapter \d+: /,
+    );
   }
 });
 

@@ -3,7 +3,7 @@
 import { IMPORTANT } from './important.generated.ts';
 
 /** The book whose units are exams without lessons, as `exams` of content/year-8/books.json. */
-export const TRAINING_BOOK = 'Check Point Training';
+export const TRAINING_BOOK = 'Year 8 Final Exam Training';
 
 /** Its units are exams: no lesson, no chapter number, nothing to count as learnt. */
 export function isTrainingBook(book: string | null | undefined): boolean {

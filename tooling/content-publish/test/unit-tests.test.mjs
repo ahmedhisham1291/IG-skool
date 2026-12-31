@@ -127,16 +127,16 @@ test('a unit test staff hid stays hidden until its file changes (adr 0074)', asy
 test('the training exams of content/ are units without lessons, published by a run (adr 0183)', async () => {
   const units = examUnits(path.join(repo, 'content'));
   assert.equal(units.length, 26);
-  const one = select(units, { only: ['content/year-8/201-check-point-training-1'] });
+  const one = select(units, { only: ['content/year-8/201-final-exam-training-1'] });
   assert.deepEqual(
     one.map((u) => u.key),
-    ['year-8/201-check-point-training-1'],
+    ['year-8/201-final-exam-training-1'],
   );
   const request = await readUnitTest(one[0], config, { publish: true });
   assert.deepEqual(request.section, {
-    title: 'Check Point Training 1',
+    title: 'Year 8 Final Exam Training 1',
     position: 201,
-    book: 'Check Point Training',
+    book: 'Year 8 Final Exam Training',
     exams_only: true,
     adopt: false,
   });
@@ -145,7 +145,7 @@ test('the training exams of content/ are units without lessons, published by a r
   const report = await run([], deps, { publish: true, render: false, examUnits: one });
   assert.deepEqual(report, [
     {
-      key: 'year-8/201-check-point-training-1/unit-test',
+      key: 'year-8/201-final-exam-training-1/unit-test',
       steps: ['test=imported', 'test=published'],
       failed: null,
     },

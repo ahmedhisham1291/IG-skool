@@ -1,0 +1,1487 @@
+{
+  "format": "ig-skool/unit-test",
+  "version": 1,
+  "title": "Year 8 Final Exam Training 25",
+  "time_limit_s": 2700,
+  "max_attempts": 2,
+  "questions": [
+    {
+      "ref": "t215-a2",
+      "stem_md": "$n$ is a whole number from $1$ to $17$. $\\dfrac{n}{18}$ is equivalent to a terminating decimal.\n\nHow many possible values of $n$ are there?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$18$ has the prime factor $3$, twice. The decimal ends only when it cancels.\n\nSo $n$ must be a multiple of $9$ that is less than $18$. There is only $1$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "t215-b2",
+      "stem_md": "$n$ is a whole number from $1$ to $29$. $\\dfrac{n}{30}$ is equivalent to a terminating decimal.\n\nHow many possible values of $n$ are there?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$30$ has the prime factor $3$. The decimal ends only when it cancels.\n\nSo $n$ must be a multiple of $3$ that is less than $30$. There are $9$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "t353-a2",
+      "stem_md": "The probability that it rains tomorrow is $0.08$.\n\nWork out the probability that it does not rain tomorrow. Give your answer as a percentage.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two probabilities add up to $1$: $1 - 0.08 = 0.92$.\n\n$0.92 \\times 100 = 92$, so it is $92\\%$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 92,
+        "units": ["%"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "t353-b2",
+      "stem_md": "The probability that it rains tomorrow is $0.62$.\n\nWork out the probability that it does not rain tomorrow. Give your answer as a percentage.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two probabilities add up to $1$: $1 - 0.62 = 0.38$.\n\n$0.38 \\times 100 = 38$, so it is $38\\%$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 38,
+        "units": ["%"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "t122-a2",
+      "stem_md": "Salma thinks of a number $n$. She adds $5$. Then she squares the result.\n\nWhich expression shows her answer?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "She squares all of $n + 5$, so it needs a bracket with the power outside.\n\nWithout the bracket only one part is squared.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2(n + 5)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n + 5^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n^2 + 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(n + 5)^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t122-b2",
+      "stem_md": "Salma thinks of a number $n$. She adds $4$. Then she squares the result.\n\nWhich expression shows her answer?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "She squares all of $n + 4$, so it needs a bracket with the power outside.\n\nWithout the bracket only one part is squared.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2(n + 4)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n + 4^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(n + 4)^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n^2 + 4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t205-a2",
+      "stem_md": "A ship sails from $P$ to $Q$ on a bearing of $198^\\circ$. Then it sails straight back to $P$.\n\nWork out the bearing for the return journey.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back the ship turns through $180^\\circ$. Adding $180$ would pass $360^\\circ$, so subtract.\n\n$198 - 180 = 18$, written with three figures: $018^\\circ$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "kind": "bearing"
+      },
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "P",
+        "legs": [
+          {
+            "from": "P",
+            "to": "Q",
+            "bearing": 198,
+            "distance": 5
+          }
+        ],
+        "north": ["P", "Q"],
+        "angles": [
+          {
+            "at": "P",
+            "to": "Q"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "Q",
+        "to": "P"
+      }
+    },
+    {
+      "ref": "t205-b2",
+      "stem_md": "A ship sails from $P$ to $Q$ on a bearing of $214^\\circ$. Then it sails straight back to $P$.\n\nWork out the bearing for the return journey.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back the ship turns through $180^\\circ$. Adding $180$ would pass $360^\\circ$, so subtract.\n\n$214 - 180 = 34$, written with three figures: $034^\\circ$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 34,
+        "kind": "bearing"
+      },
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "P",
+        "legs": [
+          {
+            "from": "P",
+            "to": "Q",
+            "bearing": 214,
+            "distance": 5
+          }
+        ],
+        "north": ["P", "Q"],
+        "angles": [
+          {
+            "at": "P",
+            "to": "Q"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "Q",
+        "to": "P"
+      }
+    },
+    {
+      "ref": "t111-a1",
+      "stem_md": "$\\dfrac{1}{5^3} = 5^p$\n\nWork out the value of $p$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A negative index means \"one over\": $5^{-n} = \\frac{1}{5^n}$.\n\nSo $\\frac{1}{5^3} = 5^{-3}$ and $p = -3$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -3
+      }
+    },
+    {
+      "ref": "t111-b1",
+      "stem_md": "$\\dfrac{1}{15^8} = 15^p$\n\nWork out the value of $p$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A negative index means \"one over\": $15^{-n} = \\frac{1}{15^n}$.\n\nSo $\\frac{1}{15^8} = 15^{-8}$ and $p = -8$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -8
+      }
+    },
+    {
+      "ref": "t232-a1",
+      "stem_md": "Two fair spinners each have the numbers $1$ to $7$. Both are spun.\n\nEvent $A$: the first spinner shows an even number. Event $B$: the second spinner shows $4$.\n\nWhich word describes the two events?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Ask whether one event changes the probability of the other.\n\nThe first spinner has no effect on the second, so the probabilities stay the same. The two events can also happen together.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Impossible"
+        },
+        {
+          "id": "b",
+          "text_md": "Mutually exclusive"
+        },
+        {
+          "id": "c",
+          "text_md": "Dependent"
+        },
+        {
+          "id": "d",
+          "text_md": "Independent"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t232-b1",
+      "stem_md": "Two fair spinners each have the numbers $1$ to $6$. Both are spun.\n\nEvent $A$: the first spinner shows an even number. Event $B$: the second spinner shows $5$.\n\nWhich word describes the two events?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Ask whether one event changes the probability of the other.\n\nThe first spinner has no effect on the second, so the probabilities stay the same. The two events can also happen together.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Dependent"
+        },
+        {
+          "id": "b",
+          "text_md": "Mutually exclusive"
+        },
+        {
+          "id": "c",
+          "text_md": "Independent"
+        },
+        {
+          "id": "d",
+          "text_md": "Impossible"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t149-a2",
+      "stem_md": "The time to solve a puzzle is $0.46$ minutes, correct to $2$ decimal places.\n\nWork out the lower bound of the time.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Half of the last decimal place is $0.005$.\n\nSubtract it: $0.46 - 0.005 = 0.455$ minutes.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.455,
+        "units": ["minutes", "min", "mins"]
+      }
+    },
+    {
+      "ref": "t149-b2",
+      "stem_md": "The time to solve a puzzle is $25.9$ minutes, correct to $1$ decimal place.\n\nWork out the lower bound of the time.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Half of the last decimal place is $0.05$.\n\nSubtract it: $25.9 - 0.05 = 25.85$ minutes.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25.85,
+        "units": ["minutes", "min", "mins"]
+      }
+    },
+    {
+      "ref": "t375-a1",
+      "stem_md": "The marks of a student are $58, 62, 64, 67, 75, 77$. Which average does not exist for these marks?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The mode is the value that comes most often, and here every mark comes once. The mean and the median can always be worked out for a list of numbers.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mean"
+        },
+        {
+          "id": "b",
+          "text_md": "The median"
+        },
+        {
+          "id": "c",
+          "text_md": "All three exist"
+        },
+        {
+          "id": "d",
+          "text_md": "The mode"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t375-b1",
+      "stem_md": "The pay of five workers is $300, 310, 320, 330$ and $2400$ pounds a day. Which average shows the usual pay best?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The one very large number pulls the mean up to more than $700$, which is not usual. The median is $320$. There is no mode, and the range is not an average.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The range"
+        },
+        {
+          "id": "b",
+          "text_md": "The mean"
+        },
+        {
+          "id": "c",
+          "text_md": "The mode"
+        },
+        {
+          "id": "d",
+          "text_md": "The median"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t213-a1",
+      "stem_md": "Why is this bar chart misleading?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the numbers on the axis. They begin at $90$, not at $0$.\n\nSo a small change, from $92$ to $96$, looks very big.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "bars",
+        "title": "Visitors are up!",
+        "categories": ["May", "June"],
+        "y": {
+          "min": 90,
+          "max": 98,
+          "step": 2,
+          "label": "Visitors",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [92, 96]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The two bars have the same width"
+        },
+        {
+          "id": "b",
+          "text_md": "It shows only whole numbers"
+        },
+        {
+          "id": "c",
+          "text_md": "It has a title"
+        },
+        {
+          "id": "d",
+          "text_md": "The vertical axis does not start at zero"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t213-b1",
+      "stem_md": "Why is this bar chart misleading?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the numbers on the axis. They begin at $50$, not at $0$.\n\nSo a small change, from $51$ to $54$, looks very big.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "bars",
+        "title": "Visitors are up!",
+        "categories": ["May", "June"],
+        "y": {
+          "min": 50,
+          "max": 56,
+          "step": 2,
+          "label": "Visitors",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [51, 54]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It shows only whole numbers"
+        },
+        {
+          "id": "b",
+          "text_md": "The vertical axis does not start at zero"
+        },
+        {
+          "id": "c",
+          "text_md": "It has a title"
+        },
+        {
+          "id": "d",
+          "text_md": "The two bars have the same width"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "t208-a1",
+      "stem_md": "The end of a prism is a regular hexagon with an area of $50$ cm². The volume of the prism is $250$ cm³.\n\nWork out the length of the prism.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Volume of a prism $=$ area of the end $\\times$ length, so divide the volume by the area.\n\n$250 \\div 50 = 5$ cm.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [2, 0],
+            [6, 0],
+            [8, 3.5],
+            [6, 7],
+            [2, 7],
+            [0, 3.5]
+          ],
+          "length": 6,
+          "sides": []
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "250/50 = 5"
+      }
+    },
+    {
+      "ref": "t208-b1",
+      "stem_md": "The end of a prism is a regular hexagon with an area of $36$ cm². The volume of the prism is $324$ cm³.\n\nWork out the length of the prism.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Volume of a prism $=$ area of the end $\\times$ length, so divide the volume by the area.\n\n$324 \\div 36 = 9$ cm.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [2, 0],
+            [6, 0],
+            [8, 3.5],
+            [6, 7],
+            [2, 7],
+            [0, 3.5]
+          ],
+          "length": 6,
+          "sides": []
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "324/36 = 9"
+      }
+    },
+    {
+      "ref": "t328-a1",
+      "stem_md": "Which unit is best for the mass of a ship?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A ship is very heavy, and $1$ tonne is $1000$ kg. A light year is a distance, and a megabyte measures computer memory.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "megabytes"
+        },
+        {
+          "id": "b",
+          "text_md": "tonnes"
+        },
+        {
+          "id": "c",
+          "text_md": "milligrams"
+        },
+        {
+          "id": "d",
+          "text_md": "light years"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "t328-b1",
+      "stem_md": "Which unit is best for the volume of a drop of rain?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A drop is very small, and $1$ microlitre is a millionth of a litre. A micrometre is a length, not a volume.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "microlitres"
+        },
+        {
+          "id": "b",
+          "text_md": "micrometres"
+        },
+        {
+          "id": "c",
+          "text_md": "tonnes"
+        },
+        {
+          "id": "d",
+          "text_md": "litres"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "t007-a1",
+      "stem_md": "Work out the value of $7^{20} \\div 7^{18}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bases are the same, so subtract the indices: $20 - 18 = 2$.\n\n$7^{2} = 49$. The base does not cancel to $1$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 49,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t007-b1",
+      "stem_md": "Work out the value of $12^{9} \\div 12^{7}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bases are the same, so subtract the indices: $9 - 7 = 2$.\n\n$12^{2} = 144$. The base does not cancel to $1$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 144,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t242-a2",
+      "stem_md": "The frequency polygon shows the lengths of some ribbons. The first class is from $0$ cm to $10$ cm, and all the classes are $10$ cm wide.\n\nHow many ribbons are shorter than $20$ cm?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each point stands over the middle of its class, and its height is the frequency.\n\nThe classes below $20$ cm are the first two: $4 + 7 = 11$ ribbons.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11,
+        "units": ["ribbons"]
+      },
+      "figure": {
+        "kind": "frequency",
+        "title": "Lengths of ribbons",
+        "x": {
+          "min": 0,
+          "max": 60,
+          "step": 10,
+          "label": "Length (cm)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "edges": [0, 10, 20, 30, 40, 50],
+        "polygons": [
+          {
+            "values": [4, 7, 12, 6, 3]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4 + 7 = 11"
+      }
+    },
+    {
+      "ref": "t242-b2",
+      "stem_md": "The frequency polygon shows the lengths of some ribbons. The first class is from $4$ cm to $8$ cm, and all the classes are $4$ cm wide.\n\nHow many ribbons are shorter than $12$ cm?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each point stands over the middle of its class, and its height is the frequency.\n\nThe classes below $12$ cm are the first two: $8 + 7 = 15$ ribbons.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["ribbons"]
+      },
+      "figure": {
+        "kind": "frequency",
+        "title": "Lengths of ribbons",
+        "x": {
+          "min": 0,
+          "max": 28,
+          "step": 4,
+          "label": "Length (cm)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "edges": [4, 8, 12, 16, 20, 24],
+        "polygons": [
+          {
+            "values": [8, 7, 3, 2, 5]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "8 + 7 = 15"
+      }
+    },
+    {
+      "ref": "t051-a1",
+      "stem_md": "A jug holds $12$ litres. A cup holds $\\frac{3}{4}$ of a litre.\n\nHow many cups can be filled from the jug?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the amount in the jug by the amount in a cup. To divide by a fraction, multiply by the fraction turned upside down.\n\n$12 \\div \\frac{3}{4} = 12 \\times \\frac{4}{3} = 16$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16,
+        "units": ["cups"]
+      }
+    },
+    {
+      "ref": "t051-b1",
+      "stem_md": "A jug holds $15$ litres. A cup holds $\\frac{5}{6}$ of a litre.\n\nHow many cups can be filled from the jug?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the amount in the jug by the amount in a cup. To divide by a fraction, multiply by the fraction turned upside down.\n\n$15 \\div \\frac{5}{6} = 15 \\times \\frac{6}{5} = 18$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "units": ["cups"]
+      }
+    },
+    {
+      "ref": "t159-a2",
+      "stem_md": "A function machine multiplies the input by $2$ and then cubes the result.\n\nThe output is $1000$. Work out the input.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work backwards with the opposite steps in the opposite order.\n\nCube root first: $\\sqrt[3]{1000} = 10$. Then divide by $2$: $10 \\div 2 = 5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "t159-b2",
+      "stem_md": "A function machine multiplies the input by $4$ and then cubes the result.\n\nThe output is $-512$. Work out the input.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work backwards with the opposite steps in the opposite order.\n\nCube root first: $\\sqrt[3]{-512} = -8$. Then divide by $4$: $-8 \\div 4 = -2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -2,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "t168-a1",
+      "stem_md": "Write the equation of the line in the form $y = mx + c$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Read the $y$-intercept: the line crosses the $y$-axis at $-1$.\n\nFor the gradient, move $1$ to the right and see how far the line goes up or down: $2$.\n\nThe equation is $y = 2x - 1$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y=2x-1"],
+        "form": "simplest"
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -4,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -4,
+          "max": 7,
+          "step": 1
+        },
+        "lines": [
+          {
+            "m": 2,
+            "c": -1
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "crosses at -1, goes 2 up for 1 across"
+      }
+    },
+    {
+      "ref": "t168-b1",
+      "stem_md": "Write the equation of the line in the form $y = mx + c$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Read the $y$-intercept: the line crosses the $y$-axis at $3$.\n\nFor the gradient, move $1$ to the right and see how far the line goes up or down: $-2$.\n\nThe equation is $y = -2x + 3$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y=-2x+3"],
+        "form": "simplest"
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -4,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -4,
+          "max": 7,
+          "step": 1
+        },
+        "lines": [
+          {
+            "m": -2,
+            "c": 3
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "crosses at 3, goes -2 up for 1 across"
+      }
+    },
+    {
+      "ref": "t186-a1",
+      "stem_md": "Work out the length of $AC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$BC$ is the hypotenuse, so subtract the squares.\n\n$AC^2 = 13^2 - 12^2 = 169 - 144 = 25$\n\n$AC = \\sqrt{25} = 5$ cm. Adding the squares would make $AC$ longer than the hypotenuse.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 12,
+              "height": 5,
+              "apex": 0
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "right": true
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "CA"
+      }
+    },
+    {
+      "ref": "t186-b1",
+      "stem_md": "Work out the length of $AC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$BC$ is the hypotenuse, so subtract the squares.\n\n$AC^2 = 17^2 - 15^2 = 289 - 225 = 64$\n\n$AC = \\sqrt{64} = 8$ cm. Adding the squares would make $AC$ longer than the hypotenuse.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 15,
+              "height": 8,
+              "apex": 0
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "right": true
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "CA"
+      }
+    },
+    {
+      "ref": "t341-a1",
+      "stem_md": "The point $A(1, 2)$ is translated by $\\begin{pmatrix} -3 \\\\ 1 \\end{pmatrix}$ to the point $B$. Then $B$ is translated by $\\begin{pmatrix} 0 \\\\ -5 \\end{pmatrix}$ to the point $C$.\n\nWork out the coordinates of $C$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The top number moves across and the bottom number moves up.\n\n$B$ is $(-2, 3)$. Then $C$ is $(-2, -2)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-2, -2)"]
+      }
+    },
+    {
+      "ref": "t341-b1",
+      "stem_md": "The point $A(4, -1)$ is translated by $\\begin{pmatrix} 2 \\\\ 6 \\end{pmatrix}$ to the point $B$. Then $B$ is translated by $\\begin{pmatrix} -7 \\\\ 1 \\end{pmatrix}$ to the point $C$.\n\nWork out the coordinates of $C$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The top number moves across and the bottom number moves up.\n\n$B$ is $(6, 5)$. Then $C$ is $(-1, 6)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-1, 6)"]
+      }
+    },
+    {
+      "ref": "t033-a1",
+      "stem_md": "Omar rounds $7.846$ to $2$ decimal places. Hana rounds it to $1$ significant figure.\n\nWork out the difference between their answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Omar counts the places after the decimal point: $7.85$.\n\nHana keeps one figure from the first digit that is not zero: $8$.\n\nThe difference is $0.15$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.15,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t033-b1",
+      "stem_md": "Omar rounds $12.0573$ to $3$ decimal places. Hana rounds it to $1$ significant figure.\n\nWork out the difference between their answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Omar counts the places after the decimal point: $12.057$.\n\nHana keeps one figure from the first digit that is not zero: $10$.\n\nThe difference is $2.057$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2.057,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t195-a1",
+      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(60, 11)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $60$, so $B$ is at $60 \\div 3 \\times 4 = 80$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $11 \\times 4 = 44$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 44), (80, 0)", "(0, 44) and (80, 0)", "A(0, 44), B(80, 0)"]
+      }
+    },
+    {
+      "ref": "t195-b1",
+      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(45, 6)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $45$, so $B$ is at $45 \\div 3 \\times 4 = 60$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $6 \\times 4 = 24$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 24), (60, 0)", "(0, 24) and (60, 0)", "A(0, 24), B(60, 0)"]
+      }
+    },
+    {
+      "ref": "t381-a2",
+      "stem_md": "The graph shows the temperature of the water in a pool for the first $50$ minutes. The temperature goes on rising in the same way.\n\nWork out the temperature after $80$ minutes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "In $50$ minutes the temperature goes up from $22$ to $27$, so in $10$ minutes it goes up by $1$.\n\n$80$ minutes is $8$ times as long: $22 + 8 \\times 1 = 30$ °C. Do not forget the $22$ at the start.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["°C", "C", "degrees"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "title": "Water in a pool",
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 10,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 22,
+          "max": 32,
+          "step": 1,
+          "label": "Temperature (°C)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 22],
+              [50, 27]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "22 + 5/50*80 = 30"
+      }
+    },
+    {
+      "ref": "t381-b2",
+      "stem_md": "The graph shows the temperature of the water in a pool for the first $50$ minutes. The temperature goes on rising in the same way.\n\nWork out the temperature after $110$ minutes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "In $50$ minutes the temperature goes up from $16$ to $26$, so in $10$ minutes it goes up by $2$.\n\n$110$ minutes is $11$ times as long: $16 + 11 \\times 2 = 38$ °C. Do not forget the $16$ at the start.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 38,
+        "units": ["°C", "C", "degrees"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "title": "Water in a pool",
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 10,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 16,
+          "max": 26,
+          "step": 1,
+          "label": "Temperature (°C)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 16],
+              [50, 26]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "16 + 10/50*110 = 38"
+      }
+    },
+    {
+      "ref": "t155-a2",
+      "stem_md": "Solve $10 - 4x \\le 26$. Type $\\ge$ as >= if you need it.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Subtract $10$ from both sides: $-4x \\le 16$.\n\nDivide by $-4$ and turn the sign round: $x \\ge -4$. The sign always turns when you divide by a negative number.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x>=-4", "-4<=x"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t155-b2",
+      "stem_md": "Solve $5 - 2x \\le 17$. Type $\\ge$ as >= if you need it.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Subtract $5$ from both sides: $-2x \\le 12$.\n\nDivide by $-2$ and turn the sign round: $x \\ge -6$. The sign always turns when you divide by a negative number.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x>=-6", "-6<=x"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t223-a2",
+      "stem_md": "Two numbers are in the ratio $4 : 5$. One of the numbers is $10$.\n\nThe other number has two possible values. Work out the larger one.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$10$ may be the first or the second number.\n\nWhen it is the first: $10 \\div 4 \\times 5 = 12.5$.\n\nWhen it is the second: $10 \\div 5 \\times 4 = 8$. The larger one is $12.5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12.5,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "t223-b2",
+      "stem_md": "Two numbers are in the ratio $1 : 4$. One of the numbers is $8$.\n\nThe other number has two possible values. Work out the larger one.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$8$ may be the first or the second number.\n\nWhen it is the first: $8 \\div 1 \\times 4 = 32$.\n\nWhen it is the second: $8 \\div 4 \\times 1 = 2$. The larger one is $32$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 32,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "t270-a1",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by 2\". The sum of the first term and the third term is $35$.\n\nWork out the sum of the first two terms.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Call the first term $a$. The next terms are $2a$ and $4a$.\n\n$a + 4a = 35$, so $5a = 35$ and $a = 7$.\n\nThe first two terms are $7$ and $14$, and their sum is $21$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 21,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t270-b1",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by 3\". The sum of the first term and the third term is $60$.\n\nWork out the sum of the first two terms.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Call the first term $a$. The next terms are $3a$ and $9a$.\n\n$a + 9a = 60$, so $10a = 60$ and $a = 6$.\n\nThe first two terms are $6$ and $18$, and their sum is $24$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t134-a1",
+      "stem_md": "$y = 6x^2 - a$ and $x$ is positive.\n\nWork out the value of $x$ when $y = 50$ and $a = 4$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Make $x$ the subject: add $a$, divide by $6$, then take the square root.\n\n$x = \\sqrt{\\dfrac{y + a}{6}}$\n\n$x = \\sqrt{\\dfrac{54}{6}} = \\sqrt{9} = 3$. Divide before you take the root.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3
+      }
+    },
+    {
+      "ref": "t134-b1",
+      "stem_md": "$y = 5x^2 - c$ and $x$ is positive.\n\nWork out the value of $x$ when $y = 11$ and $c = 9$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Make $x$ the subject: add $c$, divide by $5$, then take the square root.\n\n$x = \\sqrt{\\dfrac{y + c}{5}}$\n\n$x = \\sqrt{\\dfrac{20}{5}} = \\sqrt{4} = 2$. Divide before you take the root.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2
+      }
+    }
+  ],
+  "items": [
+    {
+      "ref": "t215-a2",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
+    },
+    {
+      "ref": "t215-b2",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
+    },
+    {
+      "ref": "t353-a2",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0a-complementary-events"
+    },
+    {
+      "ref": "t353-b2",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0a-complementary-events"
+    },
+    {
+      "ref": "t122-a2",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-2-0a-expressions-with-powers-and-several"
+    },
+    {
+      "ref": "t122-b2",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-2-0a-expressions-with-powers-and-several"
+    },
+    {
+      "ref": "t205-a2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-1-0c-the-return-journey"
+    },
+    {
+      "ref": "t205-b2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-1-0c-the-return-journey"
+    },
+    {
+      "ref": "t111-a1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-3-0a-negative-indices"
+    },
+    {
+      "ref": "t111-b1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-3-0a-negative-indices"
+    },
+    {
+      "ref": "t232-a1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-2-0a-independent-events"
+    },
+    {
+      "ref": "t232-b1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-2-0a-independent-events"
+    },
+    {
+      "ref": "t149-a2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "t149-b2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "t375-a1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-6-0b-using-statistics-choose-the-average"
+    },
+    {
+      "ref": "t375-b1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-6-0b-using-statistics-choose-the-average"
+    },
+    {
+      "ref": "t213-a1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "t213-b1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-2-0d-misleading-conclusions"
+    },
+    {
+      "ref": "t208-a1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
+    },
+    {
+      "ref": "t208-b1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
+    },
+    {
+      "ref": "t328-a1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
+    },
+    {
+      "ref": "t328-b1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
+    },
+    {
+      "ref": "t007-a1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-4-0c-dividing-powers"
+    },
+    {
+      "ref": "t007-b1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-4-0c-dividing-powers"
+    },
+    {
+      "ref": "t242-a2",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-1-0a-frequency-polygons"
+    },
+    {
+      "ref": "t242-b2",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-1-0a-frequency-polygons"
+    },
+    {
+      "ref": "t051-a1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/07-fractions/7-5-0a-dividing-by-a-fraction"
+    },
+    {
+      "ref": "t051-b1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/07-fractions/7-5-0a-dividing-by-a-fraction"
+    },
+    {
+      "ref": "t159-a2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "t159-b2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "t168-a1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-3-0a-rearranging-to-y-mx-c"
+    },
+    {
+      "ref": "t168-b1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-3-0a-rearranging-to-y-mx-c"
+    },
+    {
+      "ref": "t186-a1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "t186-b1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "t341-a1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-3-0a-translating-shapes"
+    },
+    {
+      "ref": "t341-b1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-3-0a-translating-shapes"
+    },
+    {
+      "ref": "t033-a1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "t033-b1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "t195-a1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "ref": "t195-b1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "ref": "t381-a2",
+      "slot": 21,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "t381-b2",
+      "slot": 21,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "t155-a2",
+      "slot": 22,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "t155-b2",
+      "slot": 22,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
+      "ref": "t223-a2",
+      "slot": 23,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "t223-b2",
+      "slot": 23,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "t270-a1",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0a-term-to-term-rules"
+    },
+    {
+      "ref": "t270-b1",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/09-sequences-and-functions/9-1-0a-term-to-term-rules"
+    },
+    {
+      "ref": "t134-a1",
+      "slot": 25,
+      "marks": 3,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
+    },
+    {
+      "ref": "t134-b1",
+      "slot": 25,
+      "marks": 3,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
+    }
+  ]
+}

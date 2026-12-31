@@ -1,0 +1,1205 @@
+{
+  "format": "ig-skool/unit-test",
+  "version": 1,
+  "title": "Year 8 Final Exam Training 21",
+  "time_limit_s": 2700,
+  "max_attempts": 2,
+  "questions": [
+    {
+      "ref": "t091-a1",
+      "stem_md": "The point $P(-3, 9)$ is translated by the vector $\\begin{pmatrix} 8 \\\\ 2 \\end{pmatrix}$.\n\nWork out the coordinates of its image.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The top number moves the point across and the bottom number moves it up or down.\n\n$-3 + 8 = 5$ and $9 + 2 = 11$, so the image is $(5, 11)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(5, 11)"]
+      }
+    },
+    {
+      "ref": "t091-b1",
+      "stem_md": "The point $P(4, -1)$ is translated by the vector $\\begin{pmatrix} -6 \\\\ 5 \\end{pmatrix}$.\n\nWork out the coordinates of its image.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The top number moves the point across and the bottom number moves it up or down.\n\n$4 - 6 = -2$ and $-1 + 5 = 4$, so the image is $(-2, 4)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-2, 4)"]
+      }
+    },
+    {
+      "ref": "t143-a1",
+      "stem_md": "A painting costs $17400$ dollars. Its value goes up by $4\\%$ every year.\n\nIts value after $5$ years is $17400 \\times x^5$. Write down the value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each year the value becomes $104\\%$ of the value before.\n\nAs a decimal multiplier this is $1.04$. It is used $5$ times, once for each year.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1.04
+      }
+    },
+    {
+      "ref": "t143-b1",
+      "stem_md": "A painting costs $9500$ dollars. Its value goes up by $6\\%$ every year.\n\nIts value after $3$ years is $9500 \\times x^3$. Write down the value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each year the value becomes $106\\%$ of the value before.\n\nAs a decimal multiplier this is $1.06$. It is used $3$ times, once for each year.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1.06
+      }
+    },
+    {
+      "ref": "t264-a1",
+      "stem_md": "Which calculation has an answer greater than $20$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Dividing by a number between $0$ and $1$ makes a positive number bigger: $20 \\div 0.4 = 50$. Multiplying by a number less than $1$ makes it smaller.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$20 \\times 0.99$"
+        },
+        {
+          "id": "b",
+          "text_md": "$20 \\div 0.4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$20 \\div 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$20 \\times 0.4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "t264-b1",
+      "stem_md": "Which calculation has an answer less than $50$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by a number between $0$ and $1$ makes a positive number smaller: $50 \\times 0.8 = 40$. Dividing by such a number makes it bigger.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$50 \\times 0.8$"
+        },
+        {
+          "id": "b",
+          "text_md": "$50 \\div 0.8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$50 \\div 0.08$"
+        },
+        {
+          "id": "d",
+          "text_md": "$50 \\times 1.08$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "t105-a2",
+      "stem_md": "Work out $\\sqrt{75} \\div \\sqrt{3}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide under one root sign: $\\sqrt{75} \\div \\sqrt{3} = \\sqrt{25}$.\n\n$\\sqrt{25} = 5$. Remember to take the root at the end.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t105-b2",
+      "stem_md": "Work out $\\sqrt{98} \\div \\sqrt{2}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide under one root sign: $\\sqrt{98} \\div \\sqrt{2} = \\sqrt{49}$.\n\n$\\sqrt{49} = 7$. Remember to take the root at the end.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t357-a1",
+      "stem_md": "A spinner can show the digits $1$ and $2$. Omar spins it $3$ times and writes the digits in order to make a number with $3$ digits.\n\nHow many different numbers can he make?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each spin has $2$ possible digits, and the same digit can come again.\n\n$2 \\times 2 \\times 2 = 8$ different numbers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "t357-b1",
+      "stem_md": "A spinner can show the digits $1$, $2$ and $3$. Omar spins it $2$ times and writes the digits in order to make a number with $2$ digits.\n\nHow many different numbers can he make?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each spin has $3$ possible digits, and the same digit can come again.\n\n$3 \\times 3 = 9$ different numbers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "t124-a2",
+      "stem_md": "Simplify $x^7 \\times x^2$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The letter is the same, so add the indices.\n\n$7 + 2 = 9$, so the answer is $x^{9}$. Do not multiply the indices.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^9"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "t124-b2",
+      "stem_md": "Simplify $x^6 \\times x^9$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The letter is the same, so add the indices.\n\n$6 + 9 = 15$, so the answer is $x^{15}$. Do not multiply the indices.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^15"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "t336-a1",
+      "stem_md": "The shape is made from cubes with edges of $1$ cm. No cubes are hidden.\n\nHow many squares are in its plan view?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The plan is the view from above. Each pile of cubes shows one square, however high it is.\n\nThere are $4$ piles, so the plan has $4$ squares. It is not the number of cubes, $6$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["squares"]
+      },
+      "figure": {
+        "kind": "solid",
+        "solid": {
+          "form": "cubes",
+          "heights": [
+            [3, 1, 1],
+            [1, 0, 0]
+          ],
+          "paper": true
+        }
+      },
+      "figure_check": {
+        "measure": "plan_squares"
+      }
+    },
+    {
+      "ref": "t336-b1",
+      "stem_md": "The shape is made from cubes with edges of $1$ cm. No cubes are hidden.\n\nHow many squares are in its plan view?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The plan is the view from above. Each pile of cubes shows one square, however high it is.\n\nThere are $5$ piles, so the plan has $5$ squares. It is not the number of cubes, $6$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["squares"]
+      },
+      "figure": {
+        "kind": "solid",
+        "solid": {
+          "form": "cubes",
+          "heights": [
+            [2, 1],
+            [1, 1],
+            [1, 0]
+          ],
+          "paper": true
+        }
+      },
+      "figure_check": {
+        "measure": "plan_squares"
+      }
+    },
+    {
+      "ref": "t377-a1",
+      "stem_md": "Which is the modal class in the table?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The modal class is the class with the highest frequency: $24$. That is $30 \\le m < 40$. The answer is the class, not the frequency.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Mass, m (g)", "Frequency"],
+          ["30 ≤ m < 40", "24"],
+          ["40 ≤ m < 50", "12"],
+          ["50 ≤ m < 60", "9"],
+          ["60 ≤ m < 70", "5"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "highest frequency 24: 30 to 40"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$30 \\le m < 40$"
+        },
+        {
+          "id": "b",
+          "text_md": "$50 \\le m < 60$"
+        },
+        {
+          "id": "c",
+          "text_md": "$40 \\le m < 50$"
+        },
+        {
+          "id": "d",
+          "text_md": "$60 \\le m < 70$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "t377-b1",
+      "stem_md": "Which is the modal class in the table?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The modal class is the class with the highest frequency: $13$. That is $120 \\le h < 140$. The answer is the class, not the frequency.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Height, h (cm)", "Frequency"],
+          ["100 ≤ h < 120", "7"],
+          ["120 ≤ h < 140", "13"],
+          ["140 ≤ h < 160", "10"],
+          ["160 ≤ h < 180", "4"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "highest frequency 13: 120 to 140"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$100 \\le h < 120$"
+        },
+        {
+          "id": "b",
+          "text_md": "$160 \\le h < 180$"
+        },
+        {
+          "id": "c",
+          "text_md": "$140 \\le h < 160$"
+        },
+        {
+          "id": "d",
+          "text_md": "$120 \\le h < 140$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t107-a1",
+      "stem_md": "Write $70\\,000$ in standard form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write a number from $1$ up to $10$, then multiply by a power of $10$.\n\nThe digits move $4$ places, so $70\\,000 = 7 \\times 10^{4}$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7*10^4"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "t107-b1",
+      "stem_md": "Write $6\\,200\\,000$ in standard form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write a number from $1$ up to $10$, then multiply by a power of $10$.\n\nThe digits move $6$ places, so $6\\,200\\,000 = 6.2 \\times 10^{6}$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6.2*10^6"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "t080-a1",
+      "stem_md": "Hiring a tent costs a fixed charge of $80$ pounds, and $50$ pounds for each day. The total cost for $n$ days is $380$ pounds.\n\nWork out the value of $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the cost as a formula: $50n + 80 = 380$.\n\nTake off the fixed charge, then divide: $300 \\div 50 = 6$. The fixed charge is paid only once.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
+      }
+    },
+    {
+      "ref": "t080-b1",
+      "stem_md": "Hiring a tent costs a fixed charge of $25$ pounds, and $40$ pounds for each day. The total cost for $n$ days is $385$ pounds.\n\nWork out the value of $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the cost as a formula: $40n + 25 = 385$.\n\nTake off the fixed charge, then divide: $360 \\div 40 = 9$. The fixed charge is paid only once.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      }
+    },
+    {
+      "ref": "t323-a2",
+      "stem_md": "The large shape is an equilateral triangle. It is made from a regular hexagon and three identical small equilateral triangles. The area of the hexagon is $96$ cm².\n\nWork out the area of the large triangle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The hexagon can be cut into $6$ equilateral triangles from its centre. They have the same sides as the small triangles in the corners.\n\nOne small triangle: $96 \\div 6 = 16$ cm². The three corners: $3 \\times 16 = 48$ cm².\n\nTotal: $96 + 48 = 144$ cm².",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 144,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 12,
+              "height": 10.3923,
+              "apex": 6
+            },
+            "fill": "shaded"
+          },
+          {
+            "shape": "regular",
+            "sides": 6,
+            "side": 4,
+            "at": [4, 0]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "hexagon is 6 small triangles: 96 + 3*16 = 144"
+      }
+    },
+    {
+      "ref": "t323-b2",
+      "stem_md": "The large shape is an equilateral triangle. It is made from a regular hexagon and three identical small equilateral triangles. The area of the hexagon is $114$ cm².\n\nWork out the area of the large triangle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The hexagon can be cut into $6$ equilateral triangles from its centre. They have the same sides as the small triangles in the corners.\n\nOne small triangle: $114 \\div 6 = 19$ cm². The three corners: $3 \\times 19 = 57$ cm².\n\nTotal: $114 + 57 = 171$ cm².",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 171,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 12,
+              "height": 10.3923,
+              "apex": 6
+            },
+            "fill": "shaded"
+          },
+          {
+            "shape": "regular",
+            "sides": 6,
+            "side": 4,
+            "at": [4, 0]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "hexagon is 6 small triangles: 114 + 3*19 = 171"
+      }
+    },
+    {
+      "ref": "t273-a1",
+      "stem_md": "The patterns are made from matchsticks. The next patterns grow in the same way.\n\nWrite an expression for the number of matchsticks in Pattern $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Pattern $1$ has $4$ matchsticks and Pattern $2$ has $7$. Each step adds $3$, so the rule starts with $3n$.\n\nFor $n = 1$ that gives $3$, which is $1$ too few. The expression is $3n + 1$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3n+1"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 4,
+          "counts": [1, 2, 3]
+        }
+      },
+      "figure_check": {
+        "pattern_rule": {
+          "times": 3,
+          "plus": 1
+        }
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "t273-b1",
+      "stem_md": "The patterns are made from matchsticks. The next patterns grow in the same way.\n\nWrite an expression for the number of matchsticks in Pattern $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Pattern $1$ has $5$ matchsticks and Pattern $2$ has $9$. Each step adds $4$, so the rule starts with $4n$.\n\nFor $n = 1$ that gives $4$, which is $1$ too few. The expression is $4n + 1$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4n+1"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 3,
+          "counts": [2, 4, 6]
+        }
+      },
+      "figure_check": {
+        "pattern_rule": {
+          "times": 4,
+          "plus": 1
+        }
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "t118-a1",
+      "stem_md": "Work out the value of $\\dfrac{n^4 + 29}{n + 7}$ when $n = 3$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the top and the bottom first, then divide.\n\nTop: $3^4 + 29 = 110$. Bottom: $3 + 7 = 10$.\n\n$110 \\div 10 = 11$. $3^4$ is not $3 \\times 4$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "t118-b1",
+      "stem_md": "Work out the value of $\\dfrac{n^4 + 14}{n + 8}$ when $n = 2$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the top and the bottom first, then divide.\n\nTop: $2^4 + 14 = 30$. Bottom: $2 + 8 = 10$.\n\n$30 \\div 10 = 3$. $2^4$ is not $2 \\times 4$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3
+      }
+    },
+    {
+      "ref": "t175-a1",
+      "stem_md": "$ABD$ is a straight line and $AC = BC$.\n\nWork out the size of angle $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$AC = BC$, so the angles at $A$ and $B$ are equal: $(180 - 40) \\div 2 = 70^\\circ$.\n\n$x$ is on a straight line with the angle at $B$: $180 - 70 = 110^\\circ$. The angle of $40^\\circ$ is not one of the equal ones.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 110,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 70,
+              "right_angle": 70
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.45
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "ACB"
+          },
+          {
+            "at": "DBC",
+            "text": "x"
+          }
+        ],
+        "equal": [["AC", "BC"]],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "DBC"
+      }
+    },
+    {
+      "ref": "t175-b1",
+      "stem_md": "$ABD$ is a straight line and $AC = BC$.\n\nWork out the size of angle $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$AC = BC$, so the angles at $A$ and $B$ are equal: $(180 - 52) \\div 2 = 64^\\circ$.\n\n$x$ is on a straight line with the angle at $B$: $180 - 64 = 116^\\circ$. The angle of $52^\\circ$ is not one of the equal ones.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 116,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 64,
+              "right_angle": 64
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.45
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "ACB"
+          },
+          {
+            "at": "DBC",
+            "text": "x"
+          }
+        ],
+        "equal": [["AC", "BC"]],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "DBC"
+      }
+    },
+    {
+      "ref": "t244-a1",
+      "stem_md": "The four-digit number $4\\,7\\,\\square\\,2$ has one digit missing. The number is divisible by $9$.\n\nWork out the missing digit.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A number is divisible by $9$ when its digits add up to a multiple of $9$.\n\n$4 + 7 + 2 = 13$. The next multiple of $9$ is $18$, so the digit is $18 - 13 = 5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t244-b1",
+      "stem_md": "The four-digit number $5\\,1\\,\\square\\,8$ has one digit missing. The number is divisible by $9$.\n\nWork out the missing digit.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A number is divisible by $9$ when its digits add up to a multiple of $9$.\n\n$5 + 1 + 8 = 14$. The next multiple of $9$ is $18$, so the digit is $18 - 14 = 4$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t348-a2",
+      "stem_md": "Triangle $Q$ is an enlargement of triangle $P$.\n\nWork out the coordinates of the centre of enlargement.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Draw straight lines through the matching corners of $Q$ and $P$, and make them longer. They all meet at the centre: $(0, 3)$.\n\nCheck: every corner of $Q$ is $3$ times as far from this point as the matching corner of $P$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 3)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 4],
+              [3, 4],
+              [3, 5]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [3, 6],
+              [9, 6],
+              [9, 9]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "lines through matching corners meet at (0, 3), factor 3"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "t348-b2",
+      "stem_md": "Triangle $Q$ is an enlargement of triangle $P$.\n\nWork out the coordinates of the centre of enlargement.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Draw straight lines through the matching corners of $Q$ and $P$, and make them longer. They all meet at the centre: $(1, 0)$.\n\nCheck: every corner of $Q$ is $4$ times as far from this point as the matching corner of $P$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(1, 0)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 1],
+              [3, 1],
+              [2, 2]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [5, 4],
+              [9, 4],
+              [5, 8]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "lines through matching corners meet at (1, 0), factor 4"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "t026-a1",
+      "stem_md": "Work out an estimate of $19.8 \\times 0.52$. Round each number to $1$ significant figure first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Round each number to one significant figure: $19.8 \\approx 20$ and $0.52 \\approx 0.5$.\n\nThen multiply: $20 \\times 0.5 = 10$. Do not round $0.52$ to $0$ or $1$: that is too rough.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t026-b1",
+      "stem_md": "Work out an estimate of $41.3 \\times 0.196$. Round each number to $1$ significant figure first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Round each number to one significant figure: $41.3 \\approx 40$ and $0.196 \\approx 0.2$.\n\nThen multiply: $40 \\times 0.2 = 8$. Do not round $0.196$ to $0$ or $1$: that is too rough.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t170-a2",
+      "stem_md": "The lines $y = x + 3$ and $y = -2x + 9$ cross at one point.\n\nWork out the coordinates of this point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "At the crossing point both equations give the same $y$: $x + 3 = -2x + 9$.\n\n$3x = 6$, so $x = 2$.\n\nThen $y = 1 \\times 2 + 3 = 5$. The point is $(2, 5)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(2, 5)"]
+      }
+    },
+    {
+      "ref": "t170-b2",
+      "stem_md": "The lines $y = 4x - 7$ and $y = x + 5$ cross at one point.\n\nWork out the coordinates of this point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "At the crossing point both equations give the same $y$: $4x - 7 = x + 5$.\n\n$3x = 12$, so $x = 4$.\n\nThen $y = 4 \\times 4 - 7 = 9$. The point is $(4, 9)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(4, 9)"]
+      }
+    },
+    {
+      "ref": "t361-a1",
+      "stem_md": "A letter is picked at random from a book. The probability of $A$ is $0.08$, of $I$ is $0.05$, of $O$ is $0.09$ and of $U$ is $0.03$. The letter $E$ is twice as likely as the letter $I$.\n\n$A$, $E$, $I$, $O$ and $U$ are the vowels. Work out the probability that the letter is not a vowel.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "$E$: $2 \\times 0.05 = 0.1$.\n\nAll vowels: $0.08 + 0.1 + 0.05 + 0.09 + 0.03 = 0.35$.\n\nNot a vowel: $1 - 0.35 = 0.65$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.65,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "t361-b1",
+      "stem_md": "A letter is picked at random from a book. The probability of $A$ is $0.07$, of $I$ is $0.06$, of $O$ is $0.08$ and of $U$ is $0.05$. The letter $E$ is twice as likely as the letter $I$.\n\n$A$, $E$, $I$, $O$ and $U$ are the vowels. Work out the probability that the letter is not a vowel.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "$E$: $2 \\times 0.06 = 0.12$.\n\nAll vowels: $0.07 + 0.12 + 0.06 + 0.08 + 0.05 = 0.38$.\n\nNot a vowel: $1 - 0.38 = 0.62$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.62,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "t047-a1",
+      "stem_md": "Work out $5\\frac{7}{12} - 3\\frac{3}{4}$. Give your answer as a mixed number in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Use the common denominator $12$ and improper fractions.\n\n$\\frac{67}{12} - \\frac{45}{12} = \\frac{22}{12}$\n\nIn its simplest form this is $1\\frac{5}{6}$. Subtracting the whole numbers and the fractions apart goes wrong when the second fraction is larger.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1.8333333333333333,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["mixed_number"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "t047-b1",
+      "stem_md": "Work out $6\\frac{5}{8} - 2\\frac{1}{4}$. Give your answer as a mixed number in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Use the common denominator $8$ and improper fractions.\n\n$\\frac{53}{8} - \\frac{18}{8} = \\frac{35}{8}$\n\nIn its simplest form this is $4\\frac{3}{8}$. Subtracting the whole numbers and the fractions apart goes wrong when the second fraction is larger.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4.375,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["mixed_number"]
+      }
+    },
+    {
+      "ref": "t218-a2",
+      "stem_md": "Work out $1\\frac{5}{7} \\times 2\\frac{4}{5}$. Give your answer as a mixed number in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Write both numbers as improper fractions: $\\frac{12}{7} \\times \\frac{14}{5}$.\n\nCancel common factors, then multiply the tops and the bottoms. The answer is $4\\frac{4}{5}$.\n\nMultiplying the whole numbers and the fractions apart misses two of the products.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4.8,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["mixed_number"]
+      }
+    },
+    {
+      "ref": "t218-b2",
+      "stem_md": "Work out $3\\frac{1}{4} \\times 1\\frac{1}{5}$. Give your answer as a mixed number in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Write both numbers as improper fractions: $\\frac{13}{4} \\times \\frac{6}{5}$.\n\nCancel common factors, then multiply the tops and the bottoms. The answer is $3\\frac{9}{10}$.\n\nMultiplying the whole numbers and the fractions apart misses two of the products.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3.9,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["mixed_number"]
+      }
+    },
+    {
+      "ref": "t297-a2",
+      "stem_md": "$y = 2x + 5$\n\n$3y = 5x + 18$\n\nWork out the value of $3x - y$.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Put the first equation into the second: $3(2x + 5) = 5x + 18$.\n\n$6x + 15 = 5x + 18$, so $x = 3$ and $x = 3$.\n\n$y = 2 \\times 3 + 5 = 11$.\n\n$3x - y = 9 - 11 = -2$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -2,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t297-b2",
+      "stem_md": "$y = 5x - 4$\n\n$2y = 7x + 1$\n\nWork out the value of $5x - y$.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Put the first equation into the second: $2(5x - 4) = 7x + 1$.\n\n$10x - 8 = 7x + 1$, so $3x = 9$ and $x = 3$.\n\n$y = 5 \\times 3 - 4 = 11$.\n\n$5x - y = 15 - 11 = 4$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "form": "number"
+      }
+    }
+  ],
+  "items": [
+    {
+      "ref": "t091-a1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-3-0a-translating-shapes"
+    },
+    {
+      "ref": "t091-b1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-3-0a-translating-shapes"
+    },
+    {
+      "ref": "t143-a1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
+    },
+    {
+      "ref": "t143-b1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
+    },
+    {
+      "ref": "t264-a1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/04-decimals/4-3-0b-bigger-or-smaller-after-dividing"
+    },
+    {
+      "ref": "t264-b1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/04-decimals/4-3-0b-bigger-or-smaller-after-dividing"
+    },
+    {
+      "ref": "t105-a2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-1-0a-rational-and-irrational-numbers"
+    },
+    {
+      "ref": "t105-b2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-1-0a-rational-and-irrational-numbers"
+    },
+    {
+      "ref": "t357-a1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "t357-b1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "t124-a2",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
+      "ref": "t124-b2",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
+      "ref": "t336-a1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/08-shapes-and-symmetry/8-3-0b-plans-and-elevations"
+    },
+    {
+      "ref": "t336-b1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/08-shapes-and-symmetry/8-3-0b-plans-and-elevations"
+    },
+    {
+      "ref": "t377-a1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "t377-b1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "t107-a1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-2-0a-standard-form-for-large-numbers"
+    },
+    {
+      "ref": "t107-b1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-2-0a-standard-form-for-large-numbers"
+    },
+    {
+      "ref": "t080-a1",
+      "slot": 10,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0c-a-fixed-charge-and-a-rate"
+    },
+    {
+      "ref": "t080-b1",
+      "slot": 10,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0c-a-fixed-charge-and-a-rate"
+    },
+    {
+      "ref": "t323-a2",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/107-shapes-and-measurements/7-2-0a-areas-of-compound-shapes"
+    },
+    {
+      "ref": "t323-b2",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/107-shapes-and-measurements/7-2-0a-areas-of-compound-shapes"
+    },
+    {
+      "ref": "t273-a1",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "t273-b1",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "t118-a1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
+    },
+    {
+      "ref": "t118-b1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
+    },
+    {
+      "ref": "t175-a1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "t175-b1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "t244-a1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-1-0a-factors"
+    },
+    {
+      "ref": "t244-b1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-1-0a-factors"
+    },
+    {
+      "ref": "t348-a2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0a-describing-an-enlargement"
+    },
+    {
+      "ref": "t348-b2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0a-describing-an-enlargement"
+    },
+    {
+      "ref": "t026-a1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "t026-b1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "t170-a2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
+    },
+    {
+      "ref": "t170-b2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
+    },
+    {
+      "ref": "t361-a1",
+      "slot": 19,
+      "marks": 3,
+      "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
+    },
+    {
+      "ref": "t361-b1",
+      "slot": 19,
+      "marks": 3,
+      "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
+    },
+    {
+      "ref": "t047-a1",
+      "slot": 20,
+      "marks": 3,
+      "teaches": "year-8/07-fractions/7-3-0a-subtracting-mixed-numbers"
+    },
+    {
+      "ref": "t047-b1",
+      "slot": 20,
+      "marks": 3,
+      "teaches": "year-8/07-fractions/7-3-0a-subtracting-mixed-numbers"
+    },
+    {
+      "ref": "t218-a2",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
+    },
+    {
+      "ref": "t218-b2",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
+    },
+    {
+      "ref": "t297-a2",
+      "slot": 22,
+      "marks": 4,
+      "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
+    },
+    {
+      "ref": "t297-b2",
+      "slot": 22,
+      "marks": 4,
+      "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
+    }
+  ]
+}

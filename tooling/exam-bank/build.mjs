@@ -1,5 +1,5 @@
-// Builds the "Check Point Training" exams (docs/adr/0183) from the question bank:
-//   node tooling/exam-bank/build.mjs           writes content/year-8/2NN-check-point-training-N/
+// Builds the "Year 8 Final Exam Training" exams (docs/adr/0183) from the question bank:
+//   node tooling/exam-bank/build.mjs           writes content/year-8/2NN-final-exam-training-N/
 //   node tooling/exam-bank/build.mjs --check   fails when the files differ from the bank
 // Every exam has 40 marks. Odd exams need no calculator. A slot holds two sets of numbers of one
 // template, so the second attempt asks other questions; a template used in two exams gives each of
@@ -166,7 +166,7 @@ export function examFile(exam, number) {
   return {
     format: 'ig-skool/unit-test',
     version: 1,
-    title: `Check Point Training ${number}`,
+    title: `Year 8 Final Exam Training ${number}`,
     time_limit_s: 2700,
     max_attempts: 2,
     questions,
@@ -174,7 +174,7 @@ export function examFile(exam, number) {
   };
 }
 
-export const folderOf = (n) => `${200 + n}-check-point-training-${n}`;
+export const folderOf = (n) => `${200 + n}-final-exam-training-${n}`;
 export async function build() {
   for (const bank of BANKS) await import(`./bank/${bank}.mjs`);
   return plan(templates()).map((e, i) => examFile(e, i + 1));
