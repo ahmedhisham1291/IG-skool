@@ -15,6 +15,8 @@ import {
   SAMPLE_INTRO,
   SAMPLE_MARKED,
   SAMPLE_QUESTIONS,
+  SAMPLE_REPORT,
+  SAMPLE_REPORT_SUMMARY,
   SAMPLE_REVIEW,
   SAMPLE_REVIEW_LOCKED,
   SAMPLE_SUMMARY,
@@ -414,6 +416,48 @@ export const assessmentsGallery: GalleryEntry[] = [
         onBack={noop}
         solutionsOpen={false}
         onTryAgain={noop}
+      />
+    ),
+  },
+  {
+    id: 'exam-report',
+    title: 'Exam report, first page',
+    group: g,
+    render: () => (
+      <ReviewView
+        title="Year 8 Final Exam Training 1"
+        questions={SAMPLE_REPORT}
+        filter="all"
+        onFilter={noop}
+        onBack={noop}
+        onOpenLesson={noop}
+        startPage={0}
+        report={{
+          student: 'Omar',
+          date: '2026-12-31T15:00:00Z',
+          summary: SAMPLE_REPORT_SUMMARY,
+        }}
+      />
+    ),
+  },
+  {
+    id: 'exam-report-page-3',
+    title: 'Exam report, last page',
+    group: g,
+    render: () => (
+      <ReviewView
+        title="Year 8 Final Exam Training 1"
+        questions={SAMPLE_REPORT}
+        filter="all"
+        onFilter={noop}
+        onBack={noop}
+        onOpenLesson={noop}
+        startPage={2}
+        report={{
+          student: 'Omar',
+          date: '2026-12-31T15:00:00Z',
+          summary: SAMPLE_REPORT_SUMMARY,
+        }}
       />
     ),
   },

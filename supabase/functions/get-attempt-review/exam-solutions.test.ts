@@ -14,7 +14,8 @@ import {
 } from '../_shared/testing/learning_calls.ts';
 import { spec } from './logic.ts';
 
-const SECRETS = /solution_md|correct_choice|answer_key|accepted|\$2\+2=4\$|precision/;
+const SECRETS =
+  /solution_md|correct_choice|correct_answer|answer_key|accepted|\$2\+2=4\$|precision/;
 const WRONG = [
   { question_id: LEARN.qMcq, answer: { choice: 'a' } },
   { question_id: LEARN.qNum, answer: { text: '0.4' } },
@@ -207,4 +208,22 @@ Deno.test('exam solutions: full marks after a question was removed opens them', 
   assert.equal(data.attempt.max_score, 3);
   assert.equal(data.solutions_open, true);
   assert.equal(data.attempts_left, 1);
+});
+
+Deno.test('exam solutions: a training exam opens them after the first attempt', async () => {
+  const env = setup();
+  const exam = env.learning.assessments.get(LEARN.exam1)!;
+  Object.assign(exam, { section_id: LEARN.section1 });
+  const id = await sit(env);
+  assertClosed((await review(env, KID1, id)).raw, 'a chapter exam');
+  env.learning.trainingSections.add(LEARN.section1);
+  for (const token of [KID1, 'parent1:aal2']) {
+    const { data } = await review(env, token, id);
+    assert.equal(data.solutions_open, true, token);
+    assert.equal(data.attempts_left, 1);
+    assert.deepEqual(
+      data.questions.map((q) => q.correct_choice ?? q.correct_answer),
+      ['b', '0.4', '25pi'],
+    );
+  }
 });

@@ -6,10 +6,17 @@
 // The kid and the parent get an exam's keys and solutions only once the exam is finished for the
 // kid (examFinished, W32); before that each question carries the answer and whether it was right.
 // A question with a lesson that teaches it names that lesson (adr 0183), solutions open or not.
+// A training exam opens them after every attempt: its next attempt asks other questions (adr 0186).
 // A question that also sits in another published exam the kid has not finished keeps its key and
 // solution hidden too (W35).
 import type { z } from 'zod';
-import { AppError, attemptsLeft, examFinished, plainFeedback } from '@ig-skool/shared';
+import {
+  AppError,
+  attemptsLeft,
+  correctAnswerText,
+  examFinished,
+  plainFeedback,
+} from '@ig-skool/shared';
 import {
   correctChoice,
   mayReadClosed,
@@ -39,7 +46,12 @@ async function solutionsFor(
   const all = await ctx.learning.listAttempts(assessment.id, attempt.kid_id);
   const left = attemptsLeft(all.length, assessment.max_attempts);
   const staff = ctx.caller.role === 'teacher' || ctx.caller.role === 'admin';
-  return { open: staff || examFinished(all, assessment.max_attempts), left };
+  const open =
+    staff ||
+    examFinished(all, assessment.max_attempts) ||
+    (assessment.section_id !== null &&
+      (await ctx.learning.isTrainingSection(assessment.section_id)));
+  return { open, left };
 }
 
 /**
@@ -122,10 +134,12 @@ export const spec: FunctionSpec<typeof input, Output> = {
       };
       if (!solutions.open || hidden.has(q.question_id))
         return { ...marked, feedback: plainFeedback(isCorrect, feedback) };
+      const correct = correctAnswerText(q.type, key.answer_key);
       return {
         ...marked,
         feedback,
         correct_choice: correctChoice(q, key),
+        ...(correct === null ? {} : { correct_answer: correct }),
         ...solutionOf(key),
       };
     });

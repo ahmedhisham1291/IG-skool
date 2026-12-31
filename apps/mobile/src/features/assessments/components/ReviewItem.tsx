@@ -2,9 +2,9 @@
 import { BookOpen } from '@/ui/icons';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
-import { Badge, Row, Text, colors, layout, space } from '@/ui';
+import { Badge, MathView, Row, Text, colors, layout, space } from '@/ui';
 import type { ReviewQuestion } from '../model/types';
-import { AnswerBox } from './AnswerBox';
+import { AnswerBox, previewContent } from './AnswerBox';
 import { ChoiceList } from './ChoiceList';
 import { QuestionBody } from './QuestionBody';
 import { SolutionCard, VerdictLine } from './SolutionCard';
@@ -60,6 +60,14 @@ export function ReviewItem({
           </Text>
         )}
       </QuestionBody>
+      {question.correct_answer !== undefined && !question.is_correct ? (
+        <View style={styles.correct} testID={`review-correct-${number}`}>
+          <Text variant="label" tone="textMuted">
+            {words.correctAnswer}
+          </Text>
+          <MathView content={previewContent(question.correct_answer)} />
+        </View>
+      ) : null}
       <VerdictLine
         isCorrect={question.is_correct}
         feedback={question.feedback}
@@ -83,5 +91,6 @@ export function ReviewItem({
 
 const styles = StyleSheet.create({
   item: { gap: space(4), paddingBottom: space(8) },
+  correct: { gap: space(1) },
   divider: { borderBottomWidth: layout.hairline, borderBottomColor: colors.line },
 });

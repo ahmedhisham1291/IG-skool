@@ -144,3 +144,33 @@ export const SAMPLE_SUMMARY: ResultSummary = {
 /** The second step of help on the question about fractions. */
 export const SAMPLE_METHOD =
   'Write both fractions with the denominator $12$: $\\dfrac{3}{4} = \\dfrac{9}{12}$ and $\\dfrac{2}{3} = \\dfrac{8}{12}$.\n\n$\\dfrac{9}{12} + \\dfrac{8}{12} = {?}$';
+
+/** A training exam's report: twelve questions, some wrong, each with the lesson that teaches it. */
+export const SAMPLE_REPORT: ReviewQuestion[] = Array.from({ length: 12 }, (_, i) => {
+  const q = SAMPLE_REVIEW[i % SAMPLE_REVIEW.length]!;
+  const lessons = ['Area of a circle', 'Surds', 'Adding fractions', 'Prime numbers'];
+  const wrong = i === 2 || i === 3 || i === 9;
+  return {
+    ...q,
+    question_id: id(300 + i),
+    position: i + 1,
+    answer: wrong ? (i === 2 ? { text: '5/7' } : i === 9 ? null : q.answer) : q.answer,
+    is_correct: !wrong,
+    feedback: wrong ? (i === 9 ? 'no_answer' : 'incorrect') : 'correct',
+    marks_awarded: wrong ? 0 : q.marks,
+    ...(q.type === 'numeric' ? { correct_answer: '17/12' } : {}),
+    ...(q.type === 'exact' ? { correct_answer: '4√(3)' } : {}),
+    lesson: { id: id(400 + i), title: lessons[i % 4]! },
+  };
+});
+
+export const SAMPLE_REPORT_SUMMARY: ResultSummary = {
+  kind: 'exam',
+  percent: 72.22,
+  score: 13,
+  maxScore: 18,
+  correct: 9,
+  total: 12,
+  late: false,
+  durationS: 2310,
+};

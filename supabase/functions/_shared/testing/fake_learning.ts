@@ -336,6 +336,11 @@ export class FakeLearning implements LearningStore {
   }
   /** The lesson that teaches a question, by question id. */
   questionLessons = new Map<string, { id: string; title: string }>();
+  /** Sections that hold a training exam and no lessons (adr 0183). */
+  trainingSections = new Set<string>();
+  isTrainingSection(sectionId: string) {
+    return Promise.resolve(this.trainingSections.has(sectionId));
+  }
   getQuestionLessons(questionIds: string[]) {
     return Promise.resolve(
       new Map([...this.questionLessons].filter(([id]) => questionIds.includes(id))),

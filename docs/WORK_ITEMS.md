@@ -571,6 +571,10 @@ Asked by the owner on 31 December 2026 (docs/adr/0182). Done when: kids and pare
 
 The owner asked on 31 December 2026 to go on with the labs. Done when: every lesson of Learner 8 chapter 3 (Place value and rounding) has a plain lab with the kinds of question of both books of its year, played by touch, and CI is green.
 
+## W516 Exam reports
+
+Asked by the owner on 31 December 2026 (docs/adr/0186). Done when: a finished exam has a report with the grade, the mistakes, the questions and the correct answers; the kid and the parent find every report again; nothing can be saved or printed; a training exam gives 50 minutes; and CI is green.
+
 ## W510 Year 8 Final Exam Training
 
 Asked by the owner on 31 December 2026 (docs/adr/0183). Done when: the important chapters and lessons are marked, 26 training exams are open to every kid, each question of a finished attempt leads to its lesson, the chapter exams are unchanged, and CI is green.

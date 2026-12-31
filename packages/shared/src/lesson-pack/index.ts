@@ -43,7 +43,7 @@ export {
   rewritePackPictures,
 } from './pictures.ts';
 export type { PackPictureIssue, PackPictureLinks } from './pictures.ts';
-export { CHAPTER_EXAM_SIZES, LESSON_MIN_QUIZ } from './course-rules.ts';
+export { CHAPTER_EXAM_SIZES, LESSON_MIN_QUIZ, TRAINING_EXAM_SIZE } from './course-rules.ts';
 export {
   LESSON_MISTAKES_MAX,
   type LessonMistake,

@@ -7,6 +7,7 @@ import { badgesOf } from '../model/badges';
 import { sampleBadgeOutline } from '../model/samples';
 import { BadgesView } from './BadgesScreen';
 import { ProgressView } from './ProgressScreen';
+import { ReportsView } from './ReportsScreen';
 
 const noop = () => undefined;
 const g = 'Progress';
@@ -69,11 +70,40 @@ function view(
       onRetryHistory={noop}
       onOpenSection={noop}
       onGoLearn={noop}
+      onReports={noop}
+      onOpenAttempt={noop}
+    />
+  );
+}
+
+function reports(state: ViewState<AttemptHistoryRow[]>, name?: string) {
+  return (
+    <ReportsView
+      state={state}
+      name={name}
+      hasMore={false}
+      loadingMore={false}
+      onMore={noop}
+      onRetry={noop}
+      onOpen={noop}
+      onBack={noop}
     />
   );
 }
 
 export const progressGallery: GalleryEntry[] = [
+  {
+    id: 'exam-reports',
+    title: 'Exam reports',
+    group: g,
+    render: () => reports({ status: 'ready', data: rows.filter((r) => r.kind === 'exam') }, 'Omar'),
+  },
+  {
+    id: 'exam-reports-empty',
+    title: 'Exam reports, none yet',
+    group: g,
+    render: () => reports({ status: 'ready', data: [] }),
+  },
   {
     id: 'progress',
     title: 'My progress',
