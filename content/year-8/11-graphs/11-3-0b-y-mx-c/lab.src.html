@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>y = mx + c lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">y = mx + c<small>Learner 8, Chapter 11</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with graphs -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Turn it, lift it',
+          intro: 'In *y* = *mx* + *c* the number *m* turns the line, and the number *c* lifts it.',
+          line: [
+            {
+              q: 'Turn and lift the blue line until it lies on the red one.',
+              grid: { x: [-4, 5, 1], y: [-5, 7, 1, 2] },
+              from: [1, 1],
+              want: [2, -1],
+              goal: true,
+              ok: 'Gradient 2, and it crosses the *y*-axis at −1: *y* = 2*x* − 1.',
+            },
+            {
+              q: 'Turn and lift the blue line until it lies on the red one. This one goes down.',
+              grid: { x: [-4, 5, 1], y: [-3, 8, 1, 2] },
+              from: [1, 1],
+              want: [-1, 3],
+              goal: true,
+              ok: '*y* = −*x* + 3. You can also write *y* = 3 − *x*.',
+            },
+            {
+              q: 'Make the blue line parallel to the red one. It must go through the point (0, 4).',
+              grid: { x: [-4, 5, 1], y: [-5, 7, 1, 2] },
+              from: [1, 1],
+              want: [0.5, 4],
+              by: [0.5, 1],
+              more: [{ m: 0.5, c: -2, look: 'red' }],
+              dots: [[0, 4, '', 'red']],
+              ok: 'The same gradient ½, another height: *y* = ½*x* + 4.',
+            },
+          ],
+          work: [
+            {
+              q: 'Read the two numbers from *y* = 4*x* − 7.',
+              parts: ['Gradient: ', 4, '\nCrosses the *y*-axis at (0, ', -7, ')'],
+              neg: true,
+              why: [
+                [[-7, 4], 'The gradient stands in front of *x*.'],
+                [[4, 7], 'The minus belongs to the 7.'],
+              ],
+              hint: 'Which number is in front of *x*?',
+              ok: 'At *x* = 0 it is 4 × 0 − 7 = −7.',
+            },
+            {
+              q: 'Read the two numbers from *y* = 9 − 2*x*.',
+              parts: ['Gradient: ', -2, '\nCrosses the *y*-axis at (0, ', 9, ')'],
+              neg: true,
+              why: [
+                [[9, -2], '9 stands alone. The gradient is with *x*.'],
+                [[2, 9], 'The minus belongs to 2*x*.'],
+                [[9, 2], '9 stands alone. The gradient is with *x*.'],
+              ],
+              hint: 'Write it as −2*x* + 9.',
+              ok: 'Look for the number with *x*, not for the first number.',
+            },
+            {
+              q: 'A line has the gradient 3 and crosses the *y*-axis at (0, 5). Write its equation.',
+              parts: ['*y* = ', 3, '*x* + ', 5],
+              why: [[[5, 3], 'The gradient goes in front of *x*.']],
+              hint: 'First the gradient with *x*, then the height.',
+              ok: '3 turns it, 5 lifts it.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Read the two numbers from *y* = 6*x* + 1.',
+              parts: ['Gradient: ', 6, '\nCrosses the *y*-axis at (0, ', 1, ')'],
+              why: [[[1, 6], 'The gradient stands in front of *x*.']],
+              hint: 'What is in front of *x*?',
+              ok: '6 up for each 1 across. It starts at 1.',
+            },
+            {
+              q: 'Read the two numbers from *y* = 12 − *x*.',
+              parts: ['Gradient: ', -1, '\nCrosses the *y*-axis at (0, ', 12, ')'],
+              neg: true,
+              why: [
+                [[12, -1], '12 stands alone. It is the height.'],
+                [[1, 12], 'It is minus *x*.'],
+                [[0, 12], '−*x* is −1 times *x*.'],
+              ],
+              hint: '−*x* is the same as −1*x*.',
+              ok: '*y* = −1*x* + 12.',
+            },
+            {
+              q: 'Read the two numbers from *y* = *x*.',
+              parts: ['Gradient: ', 1, '\nCrosses the *y*-axis at (0, ', 0, ')'],
+              why: [
+                [[0, 0], '*x* is the same as 1*x*.'],
+                [[1, 1], 'Nothing is added. At *x* = 0 it is 0.'],
+                [[0, 1], '*x* is 1*x* + 0.'],
+              ],
+              hint: 'Write it as 1*x* + 0.',
+              ok: 'It goes through (0, 0), (1, 1) and (2, 2).',
+            },
+            {
+              q: 'Which equation belongs to this line?',
+              pic: ['graph', { x: [-3, 6, 1], y: [-5, 7, 1, 2], lines: [{ m: 2, c: -3 }] }],
+              options: ['*y* = 2*x* + 3', '*y* = −3*x* + 2', '*y* = 2*x* − 3', '*y* = *x* − 3'],
+              a: 2,
+              why: [
+                'It crosses the *y*-axis below 0.',
+                'The line goes up.',
+                '',
+                'From (0, −3) it goes 2 up for 1 across.',
+              ],
+              hint: 'Where does it cross the *y*-axis? How far up for 1 across?',
+              ok: 'It crosses at −3 and goes up 2 each time.',
+            },
+            {
+              q: 'Tap every line that is parallel to *y* = 3*x* + 1.',
+              cols: 2,
+              options: [
+                '*y* = 3*x* − 8',
+                '*y* = *x* + 3',
+                '*y* = 5 + 3*x*',
+                '*y* = −3*x* + 1',
+                '*y* = 6*x* + 2',
+              ],
+              a: ['*y* = 3*x* − 8', '*y* = 5 + 3*x*'],
+              why: {
+                '*y* = *x* + 3': 'Here the gradient is 1.',
+                '*y* = −3*x* + 1': 'This line goes down.',
+                '*y* = 6*x* + 2': 'Its gradient is 6, so it is steeper.',
+              },
+              hint: 'Parallel lines have the same number with *x*.',
+              ok: 'Both have the gradient 3.',
+            },
+            {
+              q: 'Where does *y* = 2*x* − 10 cross the axes?',
+              parts: ['*y*-axis: (0, ', -10, ')\n*x*-axis: (', 5, ', 0)'],
+              neg: true,
+              why: [
+                [[-10, -5], '2*x* = 10.'],
+                [[10, 5], 'At *x* = 0 it is −10.'],
+                [[-10, 10], 'Divide 10 by 2.'],
+              ],
+              hint: 'For the *x*-axis: when is 2*x* − 10 equal to 0?',
+              ok: '2 × 5 − 10 = 0.',
+            },
+            {
+              q: 'A line is parallel to *y* = 10 − 4*x* and goes through (0, 0). Write its equation.',
+              parts: ['*y* = ', -4, '*x*'],
+              neg: true,
+              why: [
+                [[4], 'It goes down like the other line.'],
+                [[10], '10 is the height. The gradient is with *x*.'],
+              ],
+              hint: 'The same gradient, and nothing to add.',
+              ok: 'The same gradient, −4.',
+            },
+            {
+              q: 'All these lines cross the *y*-axis at 4. Which one is *y* = 4 − *x*?',
+              pic: [
+                'graph',
+                {
+                  x: [-5, 5, 1],
+                  y: [-2, 9, 1, 2],
+                  lines: [
+                    { m: 1, c: 4, name: 'A', tag: [4.3, 7.2] },
+                    { m: 3, c: 4, name: 'B', tag: [0.7, 8.2] },
+                    { m: -1, c: 4, name: 'C', tag: [4.4, 0.6] },
+                  ],
+                },
+              ],
+              options: ['A', 'B', 'C'],
+              a: 2,
+              why: ['A goes up. −*x* goes down.', 'B goes up. −*x* goes down.', ''],
+              hint: 'Does it go up or down?',
+              ok: 'At *x* = 1 it is 3, at *x* = 4 it is 0.',
+            },
+            {
+              q: 'What are the gradient and the height of the line *y* = 4?',
+              parts: ['Gradient: ', 0, '\nCrosses the *y*-axis at (0, ', 4, ')'],
+              why: [
+                [[4, 0], '4 stands alone. There is no *x*.'],
+                [[1, 4], 'It does not go up at all.'],
+              ],
+              hint: 'There is no *x*: 0*x* + 4.',
+              ok: 'A flat line, 4 high.',
+            },
+            {
+              q: 'A builder costs *y* = 25*x* + 60 dollars for *x* hours. What does the gradient tell you?',
+              options: [
+                'Each hour costs 25 dollars',
+                'You pay 60 dollars for coming',
+                'He works 25 hours',
+              ],
+              a: 0,
+              why: ['', 'That is the 60, where the line starts.', 'The hours are *x*.'],
+              hint: 'How much more is it for 1 more hour?',
+              ok: '1 more hour: 25 more. 60 is the start.',
+            },
+          ],
+          end: 'You can read a line from its equation.',
+          how: [
+            'For every question',
+            'The number with *x* is the gradient.',
+            'The number alone is where it crosses the *y*-axis.',
+            'The minus belongs to the number behind it.',
+          ],
+          words: [
+            ['*m*', 'The gradient: it turns the line'],
+            ['*c*', 'The *y*-intercept: it lifts the line'],
+            ['Parallel', 'The same *m*'],
+            ['*x*-intercept', 'Where *y* is 0'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Graphs.pictures,
+            steps: [
+              Graphs.lineStep(
+                {
+                  id: 'line',
+                  tab: 'Turn and lift',
+                  how: [
+                    'What to look for',
+                    'First turn, then lift.',
+                    'Which number changes when you turn?',
+                    'Which number changes when you lift?',
+                  ],
+                },
+                DATA.line,
+              ),
+              {
+                id: 'work',
+                tab: 'Read it',
+                how: [
+                  'Two numbers',
+                  'With *x*: the gradient.',
+                  'Alone: the *y*-intercept.',
+                  '9 − 2*x* is −2*x* + 9.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Graphs from real life lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Graphs from real life<small>Learner 8, Chapter 11</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with graphs -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Read across, read up',
+          intro: 'Go from the bottom up to the line, or from the side across to it.',
+          ride: [
+            {
+              q: 'This graph changes miles into kilometres. Ride to the place where it is 24 km.',
+              graph: {
+                x: [0, 25, 5],
+                y: [0, 40, 8],
+                xn: 'Miles',
+                yn: 'Kilometres',
+                lines: [{ m: 1.6, c: 0 }],
+              },
+              by: 5,
+              want: 15,
+              yu: 'km',
+              no: 'Look at the height. It must be 24 km.',
+              ok: '24 km are 15 miles.',
+            },
+            {
+              q: 'A repair costs 30 dollars, and 10 dollars for each hour. Ride to the bill of 70 dollars.',
+              graph: {
+                x: [0, 6, 1],
+                y: [0, 100, 10, 2],
+                xn: 'Hours',
+                yn: 'Cost (dollars)',
+                lines: [{ m: 10, c: 30 }],
+              },
+              by: 1,
+              want: 4,
+              yu: 'dollars',
+              no: 'Look at the height. It must be 70 dollars.',
+              ok: '4 hours. The line starts at 30, not at 0.',
+            },
+            {
+              q: 'Water flows out of a tank. Ride to the moment when 12 litres are left.',
+              graph: {
+                x: [0, 6, 1],
+                y: [0, 36, 6, 2],
+                xn: 'Minutes',
+                yn: 'Litres',
+                lines: [{ m: -6, c: 36 }],
+              },
+              by: 1,
+              want: 4,
+              yu: 'litres',
+              no: 'Look at the height. It must be 12 litres.',
+              ok: 'After 4 minutes. At 6 minutes the tank is empty.',
+            },
+          ],
+          work: [
+            {
+              q: 'A van costs *c* = 12*n* + 8 dollars for *n* hours. Fill in the table.',
+              pic: [
+                'table',
+                [
+                  ['*n*', '0', '2', '5'],
+                  ['*c*', '?', '?', '?'],
+                ],
+              ],
+              parts: ['*n* = 0: ', 8, '\n*n* = 2: ', 32, '\n*n* = 5: ', 68],
+              why: [
+                [[0, 24, 60], 'Add the 8 each time.'],
+                [[20, 32, 68], '12 × 0 is 0.'],
+              ],
+              hint: '12 × 0 + 8, 12 × 2 + 8, 12 × 5 + 8.',
+              ok: 'The graph starts at (0, 8).',
+            },
+            {
+              q: 'What does the start of this graph tell you?',
+              pic: [
+                'graph',
+                {
+                  x: [0, 6, 1],
+                  y: [0, 80, 10, 2],
+                  xn: 'Weeks',
+                  yn: 'Savings (dollars)',
+                  lines: [{ m: 10, c: 20 }],
+                  dots: [[0, 20, '', 'red']],
+                  high: 150,
+                },
+              ],
+              options: [
+                'Each week 20 dollars come in',
+                'There were 20 dollars at the start',
+                'After 20 weeks it is full',
+              ],
+              a: 1,
+              why: ['Each week the line goes up 10.', '', '20 is a height. It is in dollars.'],
+              hint: 'What is the height at 0 weeks?',
+              ok: 'At 0 weeks the height is 20.',
+            },
+            {
+              q: 'Costs go from 20 to 200 dollars. The *y*-axis has 10 squares. How much should one square be?',
+              options: ['2 dollars', '20 dollars', '100 dollars'],
+              a: 1,
+              why: [
+                'Then the axis ends at 20.',
+                '',
+                'Then all points are in the lowest 2 squares.',
+              ],
+              hint: '10 squares must reach 200.',
+              ok: '10 × 20 = 200. The graph fills the space.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Read the cost of 3 hours, and the hours for 140 dollars.',
+              pic: [
+                'graph',
+                {
+                  x: [0, 6, 1],
+                  y: [0, 160, 20, 2],
+                  xn: 'Hours',
+                  yn: 'Cost (dollars)',
+                  lines: [{ m: 20, c: 40 }],
+                },
+              ],
+              parts: ['3 hours: ', 100, ' dollars\n140 dollars: ', 5, ' hours'],
+              why: [
+                [[60, 5], 'The line starts at 40, not at 0.'],
+                [[100, 7], 'Go across from 140 to the line, then down.'],
+              ],
+              hint: 'From 3 go up to the line. From 140 go across.',
+              ok: '(3, 100) and (5, 140) lie on the line.',
+            },
+            {
+              q: 'A drink cools down in a fridge. Read the graph.',
+              pic: [
+                'graph',
+                {
+                  x: [0, 8, 1],
+                  y: [0, 80, 10, 2],
+                  xn: 'Minutes',
+                  yn: 'Temperature (°C)',
+                  lines: [{ m: -10, c: 80 }],
+                },
+              ],
+              parts: [
+                'At the start: ',
+                80,
+                ' °C\nEach minute: ',
+                10,
+                ' °C less\n30 °C after ',
+                5,
+                ' minutes',
+              ],
+              why: [
+                [[80, 20, 5], 'One square down is 10.'],
+                [[80, 10, 3], 'Go across from 30 to the line, then down.'],
+              ],
+              hint: 'Read the height at 0 and at 1.',
+              ok: '80 − 5 × 10 = 30.',
+            },
+            {
+              q: '10 kg are 22 pounds. The graph is a straight line through (0, 0). It ends at 20 kg. Find 40 kg in pounds.',
+              pic: [
+                'graph',
+                {
+                  x: [0, 20, 5],
+                  y: [0, 44, 11],
+                  xn: 'Kilograms',
+                  yn: 'Pounds',
+                  high: 150,
+                  lines: [{ m: 2.2, c: 0 }],
+                },
+              ],
+              parts: [88, ' pounds'],
+              why: [
+                [[44], 'That is for 20 kg.'],
+                [[52], 'Multiply: 40 kg are 4 times 10 kg.'],
+              ],
+              hint: '40 kg are 4 times 10 kg.',
+              ok: '4 × 22 = 88.',
+            },
+            {
+              q: 'A job takes from 1 to 8 hours. You draw the cost for *h* hours. Which part of the *h*-axis do you need?',
+              options: ['From −8 to 8', 'From 0 to 8', 'From 0 to 100'],
+              a: 1,
+              why: ['A job never takes −3 hours.', '', 'Then the graph is very small on the left.'],
+              hint: 'Which hours can there be?',
+              ok: 'Hours are never negative.',
+            },
+            {
+              q: 'Write the function of this graph: *n* cakes cost *c* dollars.',
+              pic: [
+                'graph',
+                {
+                  x: [0, 6, 1],
+                  y: [0, 50, 5, 2],
+                  xn: 'Cakes',
+                  yn: 'Cost (dollars)',
+                  lines: [{ m: 5, c: 15 }],
+                },
+              ],
+              parts: ['*c* = ', 5, '*n* + ', 15],
+              why: [
+                [[15, 5], '15 is the start. It stands alone.'],
+                [[20, 15], 'From 0 to 1 cake the line goes up 5.'],
+                [[1, 15], 'One square up is 5.'],
+              ],
+              hint: 'Where does it start? How much up for one more cake?',
+              ok: 'It starts at 15 and goes up 5 each time.',
+            },
+            {
+              q: 'A boat costs 40 dollars, and 20 dollars for each hour. How much are 2 and a half hours?',
+              parts: [90, ' dollars'],
+              why: [
+                [[80], 'That is for 2 hours.'],
+                [[50], 'Add the 40 too.'],
+                [[150], 'The 40 is paid once.'],
+              ],
+              hint: '20 × 2.5 = 50.',
+              ok: '50 + 40 = 90. On the graph it is between 80 and 100.',
+            },
+            {
+              q: 'A motor has *f* = 48 − 6*h* litres of fuel after *h* hours. When is it empty?',
+              parts: [8, ' hours'],
+              why: [
+                [[42], 'That is the fuel after 1 hour.'],
+                [[6], 'That is how much it uses each hour.'],
+                [[48], 'That is the fuel at the start.'],
+              ],
+              hint: 'When is 6*h* equal to 48?',
+              ok: 'There the graph reaches the *h*-axis.',
+            },
+            {
+              q: 'Change the temperatures with the graph.',
+              pic: [
+                'graph',
+                {
+                  x: [0, 50, 10],
+                  y: [32, 122, 9, 2],
+                  xn: '°C',
+                  yn: '°F',
+                  lines: [{ m: 1.8, c: 32 }],
+                },
+              ],
+              parts: ['10 °C = ', 50, ' °F\n68 °F = ', 20, ' °C'],
+              why: [
+                [[20, 34], 'It is not double. Read the graph.'],
+                [[50, 38], 'Go across from 68 to the line, then down.'],
+                [[18, 20], 'The axis starts at 32.'],
+              ],
+              hint: 'The *y*-axis starts at 32. Each square is 9.',
+              ok: '(10, 50) and (20, 68) lie on the line.',
+            },
+            {
+              q: 'A cost graph starts at 40 dollars and goes up. Do 6 hours cost twice as much as 3 hours?',
+              options: [
+                'Yes, 6 is twice 3',
+                'No, the 40 is paid only once',
+                'No, they cost the same',
+              ],
+              a: 1,
+              why: [
+                'Try it: 20 for each hour gives 100 and 160.',
+                '',
+                'The line goes up, so more hours cost more.',
+              ],
+              hint: 'Try it with 20 dollars for each hour.',
+              ok: 'Only a line through (0, 0) doubles.',
+            },
+            {
+              q: 'A rectangle is *x* cm wide and 2 cm longer than it is wide. Its perimeter is *p* = 4*x* + 4.',
+              parts: ['*x* = 3: *p* = ', 16, ' cm\n*p* = 20: *x* = ', 4, ' cm'],
+              why: [
+                [[16, 84], 'Go back from 20.'],
+                [[16, 6], 'Take 4 away, do not add it.'],
+                [[12, 4], 'Add the 4 too.'],
+              ],
+              hint: '4 × 3 + 4. Then 20 − 4 = 16.',
+              ok: '4 × 4 + 4 = 20.',
+            },
+          ],
+          end: 'You can read a graph from real life.',
+          how: [
+            'For every question',
+            'Read the names and the scale of both axes.',
+            'From the bottom go up, from the side go across.',
+            'Where does the line start?',
+          ],
+          words: [
+            ['Start', 'The height at 0'],
+            ['Conversion graph', 'Changes one unit into another'],
+            ['Scale', 'How much one square is'],
+            ['Empty', 'The line reaches the bottom'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Graphs.pictures,
+            steps: [
+              Graphs.rideStep(
+                {
+                  id: 'ride',
+                  tab: 'Ride',
+                  how: [
+                    'What to look for',
+                    'The point runs along the line.',
+                    'Read the height below the graph.',
+                    'Tap "It is here" when it fits.',
+                  ],
+                },
+                DATA.ride,
+              ),
+              {
+                id: 'work',
+                tab: 'Draw it',
+                how: [
+                  'Three steps',
+                  'Make a table.',
+                  'Choose a scale that fills the space.',
+                  'Only the part that makes sense.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -54,10 +54,10 @@ Which pages of the owner's two workbooks a lab is made from. The method is in
 | 9.4 | 124 to 131 | `9-4-0a-function-machines`<br>`9-4-0b-inverse-functions`<br>`9-4-0c-finding-the-function` | a function machine and its map | inverse, two steps, fractions |
 | 10.1 | 131 to 133 | `10-1-0a-percentage-increase-and-decrease`<br>`10-1-0b-a-change-as-a-percentage` | a bar of 100% that grows or shrinks | more than 100%, finding the change in %, compare two changes |
 | 10.2 | 133 to 136 | `10-2-0a-using-a-multiplier` | one multiplier instead of two steps | decrease multipliers, backwards to the start, two changes after each other |
-| 11.1 | 136 to 138 | `11-1-0a-writing-a-function`<br>`11-1-0b-using-a-function` | cost as a fixed part and a part for each | which one is the fixed part, units |
-| 11.2 | 138 to 141 | `11-2-0a-plotting-a-straight-line-graph`<br>`11-2-0b-horizontal-and-vertical-lines`<br>`11-2-0c-graphs-from-real-life` | put points on the grid until they line up | negative *x*, *x* + *y* = c, a wrong point to find |
-| 11.3 | 141 to 144 | `11-3-0a-gradient`<br>`11-3-0b-y-mx-c` | turn and lift a line | negative and fraction gradient, *y* = c, equations not solved for *y* |
-| 11.4 | 144 to 148 | `11-4-0a-graphs-with-several-parts`<br>`11-4-0b-speed-from-a-distance-time-graph`<br>`11-4-0c-a-fixed-charge-and-a-rate`<br>`11-4-0d-the-shape-of-a-graph` | a point that travels along the graph | flat parts, two lines that cross, steepness is speed |
+| 11.1 | 136 to 138 | `11-1-0a-writing-a-function`<br>`11-1-0b-using-a-function` | done: play it | done: `list-questions.mjs` |
+| 11.2 | 138 to 141 | `11-2-0a-plotting-a-straight-line-graph`<br>`11-2-0b-horizontal-and-vertical-lines`<br>`11-2-0c-graphs-from-real-life` | done: play it | done: `list-questions.mjs` |
+| 11.3 | 141 to 144 | `11-3-0a-gradient`<br>`11-3-0b-y-mx-c` | done: play it | done: `list-questions.mjs` |
+| 11.4 | 144 to 148 | `11-4-0a-graphs-with-several-parts`<br>`11-4-0b-speed-from-a-distance-time-graph`<br>`11-4-0c-a-fixed-charge-and-a-rate`<br>`11-4-0d-the-shape-of-a-graph` | done: play it | done: `list-questions.mjs` |
 | 12.1 | 148 to 152 | `12-1-0a-simplifying-ratios`<br>`12-1-0b-ratios-with-different-units`<br>`12-1-0c-ratios-with-decimal-numbers` | done: play it | done: `list-questions.mjs` |
 | 12.2 | 152 to 155 | `12-2-0a-sharing-in-a-ratio`<br>`12-2-0b-sharing-in-the-same-ratio` | done: play it | done: `list-questions.mjs` |
 | 12.3 | 155 to 160 | `12-3-0a-ratio-and-direct-proportion`<br>`12-3-0b-comparing-proportions` | done: play it | done: `list-questions.mjs` |

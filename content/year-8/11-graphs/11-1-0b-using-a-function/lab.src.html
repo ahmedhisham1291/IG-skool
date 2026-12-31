@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Using a function lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Using a function<small>Learner 8, Chapter 11</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Forwards and backwards',
+          intro: 'Put a number in to find the answer. Or start from the answer and go back.',
+          value: [
+            {
+              q: '*c* = 4*n* + 6. Change *n* until *c* is 26.',
+              letter: 'n',
+              a: 4,
+              b: 6,
+              from: 0,
+              to: 30,
+              by: 5,
+              start: 1,
+              want: 26,
+              ok: 'Back: 26 − 6 = 20, and 20 ÷ 4 = 5.',
+            },
+            {
+              q: '*y* = 3*x* − 5. Change *x* until *y* is 10.',
+              letter: 'x',
+              a: 3,
+              b: -5,
+              from: -10,
+              to: 20,
+              by: 5,
+              start: 1,
+              want: 10,
+              ok: 'Back: 10 + 5 = 15, and 15 ÷ 3 = 5.',
+            },
+            {
+              q: '*y* = 2*x* + 9. Change *x* until *y* is 1.',
+              letter: 'x',
+              a: 2,
+              b: 9,
+              from: -10,
+              to: 14,
+              by: 2,
+              start: 0,
+              want: 1,
+              neg: true,
+              ok: 'Back: 1 − 9 = −8, and −8 ÷ 2 = −4.',
+            },
+          ],
+          work: [
+            {
+              q: 'A car costs *c* = 45*n* + 25 dollars for *n* days. Find the cost for 6 days.',
+              parts: ['45 × 6 = ', 270, '\n270 + 25 = ', 295, ' dollars'],
+              why: [
+                [[270, 545], 'Add 25 only once.'],
+                [[420, 445], 'Multiply first, then add.'],
+              ],
+              hint: 'Multiply first. Then add 25.',
+              ok: 'Forwards: × 45, then + 25.',
+            },
+            {
+              q: 'A car costs *c* = 45*n* + 25 dollars for *n* days. The bill is 205 dollars. How many days?',
+              parts: ['205 − 25 = ', 180, '\n180 ÷ 45 = ', 4, ' days'],
+              why: [
+                [[230, 5], 'Take 25 away, do not add it.'],
+                [[180, 135], 'Divide by 45, do not subtract it.'],
+              ],
+              hint: 'Go back: first undo the + 25.',
+              ok: 'Backwards: − 25, then ÷ 45.',
+            },
+            {
+              q: 'A car has *r* = 20 − 4*t* litres of fuel after *t* hours. When is it empty?',
+              parts: ['4*t* = ', 20, '\n*t* = ', 5, ' hours'],
+              why: [
+                [[20, 16], 'Divide 20 by 4.'],
+                [[0, 0], 'At 0 hours there are still 20 litres.'],
+              ],
+              hint: 'Empty means *r* = 0.',
+              ok: '20 − 4 × 5 = 0. After that the function makes no sense.',
+            },
+          ],
+          practice: [
+            {
+              q: '*y* = 7*x* − 4. Find *y*.',
+              parts: ['*x* = 3: ', 17, '\n*x* = 0: ', -4, '\n*x* = −2: ', -18],
+              neg: true,
+              why: [
+                [[17, -4, 10], '7 × (−2) is −14.'],
+                [[17, -4, -10], '−14 − 4 is −18.'],
+                [[17, 3, -18], '7 × 0 is 0, not 7.'],
+                [[17, 0, -18], 'Take 4 away from 0 too.'],
+              ],
+              hint: '7 × 3 − 4, 7 × 0 − 4, 7 × (−2) − 4.',
+              ok: 'A negative number in gives −14 first.',
+            },
+            {
+              q: '*h* = 18 − 2*t*. Find *h*.',
+              parts: ['*t* = 0: ', 18, '\n*t* = 4: ', 10, '\n*t* = 9: ', 0],
+              why: [
+                [[16, 10, 0], '2 × 0 is 0.'],
+                [[18, 64, 144], 'Multiply first: 2 × 4. Then take it away from 18.'],
+              ],
+              hint: 'Multiply first, then take it away.',
+              ok: 'It gets smaller when *t* gets bigger.',
+            },
+            {
+              q: '*y* = 5*x* + 8. Find *x* when *y* = 43.',
+              parts: ['*x* = ', 7],
+              why: [
+                [[223], 'You went forwards. Start from *y* and go back.'],
+                [[10.2], 'Take 8 away, do not add it.'],
+                [[35], 'Now divide by 5.'],
+              ],
+              hint: '43 − 8 = 35.',
+              ok: '5 × 7 + 8 = 43.',
+            },
+            {
+              q: 'A machine costs *c* = 20*d* + 35 dollars for *d* days. Are 10 days twice as much as 5 days?',
+              parts: [
+                '5 days: ',
+                135,
+                ' dollars\nTwice that: ',
+                270,
+                ' dollars\n10 days: ',
+                235,
+                ' dollars',
+              ],
+              why: [
+                [[135, 270, 270], 'Work it out with the function: 20 × 10 + 35.'],
+                [[100, 200, 200], 'Add the 35 too.'],
+              ],
+              hint: '20 × 5 + 35. Then 20 × 10 + 35.',
+              ok: 'No: the 35 is paid only once.',
+            },
+            {
+              q: 'A tree has the height *h* = 0.5*t* + 2 metres after *t* years. After how many years is it 6 m high?',
+              parts: [8, ' years'],
+              why: [
+                [[5], 'You went forwards. Go back from 6.'],
+                [[2], '4 ÷ 0.5 is bigger than 4.'],
+                [[12], 'Take 2 away first.'],
+              ],
+              hint: '6 − 2 = 4. How many halves are in 4?',
+              ok: '0.5 × 8 + 2 = 6.',
+            },
+            {
+              q: 'A bike costs *c* = 12*n* + 15 dollars for *n* days. You paid, but you bring it back 2 days early. How much do you get back?',
+              parts: [24, ' dollars'],
+              why: [
+                [[39], 'The 15 is paid once. It does not change.'],
+                [[12], 'That is for one day.'],
+                [[27], 'Only the days change: 2 × 12.'],
+              ],
+              hint: 'What does one day cost?',
+              ok: '2 × 12 = 24. The 15 stays.',
+            },
+            {
+              q: '*L* = 60 − 4*t* gives the litres in a tank after *t* minutes. Which *t* makes no sense?',
+              options: ['0', '10', '15', '20'],
+              a: 3,
+              why: [
+                'That is the start: 60 litres.',
+                'Then there are 20 litres.',
+                'Then the tank is just empty.',
+                '',
+              ],
+              hint: 'Find *L* for each one. Can a tank hold less than nothing?',
+              ok: '60 − 80 = −20. A tank cannot hold −20 litres.',
+            },
+            {
+              q: 'Aya is *a* years old. Her brother is *b* = 2*a* − 5 years old. Her brother is 13. How old is Aya?',
+              parts: [9, ' years'],
+              why: [
+                [[21], 'You went forwards from 13. Go back.'],
+                [[4], 'Add 5 first, do not subtract it.'],
+                [[18], 'Now divide by 2.'],
+              ],
+              hint: '13 + 5 = 18.',
+              ok: '2 × 9 − 5 = 13.',
+            },
+            {
+              q: 'The perimeter of a shape is *p* = 4*x* + 6 cm. The perimeter is 34 cm. Find *x*.',
+              parts: ['*x* = ', 7, ' cm'],
+              why: [
+                [[10], 'Take 6 away, do not add it.'],
+                [[142], 'That is *p* for *x* = 34.'],
+                [[28], 'Now divide by 4.'],
+              ],
+              hint: '34 − 6 = 28.',
+              ok: '4 × 7 + 6 = 34.',
+            },
+            {
+              q: '*y* = 3*x* + 6, and *y* is 21. Which working finds *x*?',
+              options: ['21 ÷ 3 − 6 = 1', '(21 − 6) ÷ 3 = 5', '21 × 3 + 6 = 69'],
+              a: 1,
+              why: ['The + 6 came last, so undo it first.', '', 'That goes forwards.'],
+              hint: 'Try each *x* in 3*x* + 6.',
+              ok: '3 × 5 + 6 = 21.',
+            },
+          ],
+          end: 'You can use a function both ways.',
+          how: [
+            'For every question',
+            'Forwards: put the number in and multiply first.',
+            'Backwards: undo the last step first.',
+            'Put your answer in and check it.',
+          ],
+          words: [
+            ['Forwards', '× 45, then + 25'],
+            ['Backwards', '− 25, then ÷ 45'],
+            ['Makes no sense', 'Less than nothing in a tank'],
+            ['Twice as much', 'Not when a part is paid only once'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Algebra.pictures,
+            steps: [
+              Algebra.valueStep(
+                {
+                  id: 'value',
+                  tab: 'Change',
+                  how: [
+                    'What to look for',
+                    'Blue is the part with the letter.',
+                    'Gold is the number that stands alone.',
+                    'Can you find the letter without trying?',
+                  ],
+                },
+                DATA.value,
+              ),
+              {
+                id: 'work',
+                tab: 'Both ways',
+                how: [
+                  'Two rules',
+                  'Forwards: multiply, then add.',
+                  'Backwards: subtract, then divide.',
+                  'The last step is undone first.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

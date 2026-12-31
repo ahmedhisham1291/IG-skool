@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Speed from a distance-time graph lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          Speed from a distance-time graph<small>Learner 8, Chapter 11</small>
+        </div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with graphs -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Steep means fast',
+          intro: 'On a distance–time graph the gradient is the speed: distance ÷ time.',
+          climb: [
+            {
+              q: 'Go from A to B. How fast is this car?',
+              grid: { x: [0, 5, 1], y: [0, 160, 20, 2], xn: 'Hours', yn: 'Kilometres' },
+              a: [0, 0],
+              b: [3, 120],
+              dy: 20,
+              xu: 'hours',
+              yu: 'km',
+              ask: 'What is the speed?',
+              tiles: [
+                ['3 ÷ 120 = 0.025 km/h', 'Distance ÷ time, not time ÷ distance.'],
+                ['120 ÷ 3 = 40 km/h', ''],
+                ['120 × 3 = 360 km/h', 'Divide: how far in 1 hour?'],
+              ],
+              ok: '120 km in 3 hours: 40 km in each hour.',
+            },
+            {
+              q: 'Now the car comes back. Go from A to B, then find its speed.',
+              grid: { x: [0, 5, 1], y: [0, 160, 20, 2], xn: 'Hours', yn: 'Kilometres' },
+              a: [1, 140],
+              b: [3, 20],
+              dy: 20,
+              xu: 'hours',
+              yu: 'km',
+              ask: 'What is the speed?',
+              tiles: [
+                ['−60 km/h', 'A speed has no minus. The minus only says that it comes back.'],
+                ['20 ÷ 3 = 6.7 km/h', 'It drives from 140 to 20: that is 120 km.'],
+                ['120 ÷ 2 = 60 km/h', ''],
+              ],
+              ok: '120 km in 2 hours, on the way back.',
+            },
+            {
+              q: 'Here the time is in minutes. Go from A to B, then find the speed.',
+              grid: { x: [0, 50, 10], y: [0, 16, 2, 2], xn: 'Minutes', yn: 'Kilometres' },
+              a: [0, 0],
+              b: [30, 12],
+              dx: 10,
+              dy: 2,
+              xu: 'minutes',
+              yu: 'km',
+              ask: 'What is the speed in km/h?',
+              tiles: [
+                ['12 ÷ 30 = 0.4 km/h', 'That is km in 1 minute. An hour has 60 minutes.'],
+                ['12 ÷ 0.5 = 24 km/h', ''],
+                ['12 ÷ 0.3 = 40 km/h', '30 minutes are 0.5 hours, not 0.3.'],
+              ],
+              ok: '30 minutes are half an hour. In a full hour it is 24 km.',
+            },
+          ],
+          work: [
+            {
+              q: 'A train drives 240 km in 3 hours. Find its speed.',
+              parts: [80, ' km/h'],
+              why: [
+                [[720], 'Divide, do not multiply.'],
+                [[243], 'Divide, do not add.'],
+              ],
+              hint: 'How far in 1 hour?',
+              ok: '240 ÷ 3 = 80.',
+            },
+            {
+              q: 'Hany cycles 9 km in 45 minutes. Find his speed in km/h.',
+              parts: ['45 minutes = ', 0.75, ' hours\nSpeed: ', 12, ' km/h'],
+              why: [
+                [[0.45, 20], '45 minutes are 45 out of 60.'],
+                [[0.75, 6.75], 'Divide 9 by 0.75, do not multiply.'],
+                [[0.75, 0.2], '9 ÷ 45 is km in 1 minute.'],
+              ],
+              hint: '45 ÷ 60. Then 9 ÷ 0.75.',
+              ok: '3 km in 15 minutes, so 12 km in 60 minutes.',
+            },
+            {
+              q: 'Find the average speed of the whole trip, with the stop.',
+              pic: [
+                'graph',
+                {
+                  x: [0, 6, 1],
+                  y: [0, 240, 40],
+                  xn: 'Hours',
+                  yn: 'Kilometres',
+                  lines: [
+                    {
+                      pts: [
+                        [0, 0],
+                        [2, 80],
+                        [3, 80],
+                        [5, 200],
+                      ],
+                    },
+                  ],
+                },
+              ],
+              parts: ['Total: ', 200, ' km in ', 5, ' hours\nAverage: ', 40, ' km/h'],
+              why: [
+                [[200, 4, 50], 'The stop counts too: 5 hours in all.'],
+                [[280, 5, 56], 'Read the height at the end: 200 km.'],
+              ],
+              hint: 'All the kilometres ÷ all the hours.',
+              ok: '200 ÷ 5 = 40.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find the speed.',
+              pic: [
+                'graph',
+                {
+                  x: [0, 5, 1],
+                  y: [0, 300, 50, 2],
+                  xn: 'Hours',
+                  yn: 'Kilometres',
+                  lines: [
+                    {
+                      pts: [
+                        [0, 0],
+                        [4, 200],
+                      ],
+                    },
+                  ],
+                  dots: [[4, 200, '']],
+                },
+              ],
+              parts: [50, ' km/h'],
+              why: [
+                [[200], 'That is the distance. Divide by the 4 hours.'],
+                [[800], 'Divide, do not multiply.'],
+              ],
+              hint: 'How far in 4 hours?',
+              ok: '200 ÷ 4 = 50.',
+            },
+            {
+              q: 'Find the speed in each part.',
+              pic: [
+                'graph',
+                {
+                  x: [0, 6, 1],
+                  y: [0, 160, 20, 2],
+                  xn: 'Hours',
+                  yn: 'Kilometres',
+                  lines: [
+                    {
+                      pts: [
+                        [0, 0],
+                        [2, 60],
+                        [4, 60],
+                        [5, 140],
+                      ],
+                    },
+                  ],
+                },
+              ],
+              parts: [
+                '0 to 2 hours: ',
+                30,
+                ' km/h\n2 to 4 hours: ',
+                0,
+                ' km/h\n4 to 5 hours: ',
+                80,
+                ' km/h',
+              ],
+              why: [
+                [[30, 0, 140], 'In the last part it drives from 60 to 140.'],
+                [[30, 60, 80], 'On a flat part it stands still.'],
+                [[30, 0, 28], 'Take only the last part: 80 km in 1 hour.'],
+                [[60, 0, 80], 'The first 60 km take 2 hours.'],
+              ],
+              hint: 'For each part: distance ÷ time.',
+              ok: '60 ÷ 2, 0 ÷ 2 and 80 ÷ 1.',
+            },
+            {
+              q: 'Which car is faster?',
+              pic: [
+                'graph',
+                {
+                  x: [0, 4, 1],
+                  y: [0, 100, 10, 2],
+                  xn: 'Hours',
+                  yn: 'Kilometres',
+                  lines: [
+                    {
+                      pts: [
+                        [0, 40],
+                        [4, 80],
+                      ],
+                      name: 'A',
+                      tag: [0.6, 57],
+                    },
+                    {
+                      pts: [
+                        [0, 0],
+                        [4, 60],
+                      ],
+                      name: 'B',
+                      tag: [2.9, 28],
+                    },
+                  ],
+                },
+              ],
+              options: [
+                'A, because its line is higher',
+                'B, because its line is steeper',
+                'They are equally fast',
+              ],
+              a: 1,
+              why: [
+                'Higher only means further away.',
+                '',
+                'A drives 40 km and B 60 km in 4 hours.',
+              ],
+              hint: 'How far does each one drive in 4 hours?',
+              ok: 'A: 10 km/h. B: 15 km/h.',
+            },
+            {
+              q: 'A bus drives 18 km in 20 minutes. Find its speed in km/h.',
+              parts: [54, ' km/h'],
+              why: [
+                [[0.9], 'That is km in 1 minute.'],
+                [[90], '20 minutes are not 0.2 hours.'],
+                [[36], 'An hour has three times 20 minutes.'],
+              ],
+              hint: 'How often do 20 minutes fit in 1 hour?',
+              ok: '3 × 18 = 54.',
+            },
+            {
+              q: 'A boat comes back from 24 km away to 0 km. It takes 1.5 hours. Find its speed.',
+              parts: [16, ' km/h'],
+              why: [
+                [[36], 'Divide, do not multiply.'],
+                [[22.5], 'Divide, do not subtract.'],
+              ],
+              hint: '24 ÷ 1.5.',
+              ok: '8 km in half an hour, so 16 km in 1 hour.',
+            },
+            {
+              q: 'Nour runs 120 m in 15 seconds. Find her speed.',
+              parts: [8, ' m/s'],
+              why: [
+                [[0.125], 'Distance ÷ time.'],
+                [[1800], 'Divide, do not multiply.'],
+              ],
+              hint: 'How many metres in 1 second?',
+              ok: '120 ÷ 15 = 8.',
+            },
+            {
+              q: 'A car drives at 70 km/h for 2.5 hours. How high does its distance–time graph go?',
+              parts: [175, ' km'],
+              why: [
+                [[28], 'Multiply: 70 km in each hour.'],
+                [[72.5], 'Multiply, do not add.'],
+                [[140], 'That is for 2 hours.'],
+              ],
+              hint: '70 for each hour.',
+              ok: '70 × 2.5 = 175.',
+            },
+            {
+              q: 'How long does a car need for 90 km at 60 km/h?',
+              parts: [1.5, ' hours'],
+              why: [
+                [[0.67], 'Distance ÷ speed, not speed ÷ distance.'],
+                [[30], 'Divide, do not subtract.'],
+                [[1.3], '1 hour and a half is 1.5.'],
+              ],
+              hint: '60 km in 1 hour. How long for the other 30 km?',
+              ok: '90 ÷ 60 = 1.5.',
+            },
+            {
+              q: 'Mona cycles 10 km in 40 minutes. Ali cycles at 14 km/h. Who is faster?',
+              parts: ['Mona: ', 15, ' km/h\nShe is ', 1, ' km/h faster'],
+              why: [
+                [[25, 11], '40 minutes are not 0.4 hours.'],
+                [[4, 10], '10 km ÷ 40 minutes. Turn it into 1 hour.'],
+              ],
+              hint: '10 km in 40 minutes: how many in 20? And in 60?',
+              ok: '5 km in 20 minutes, so 15 km in 60 minutes.',
+            },
+            {
+              q: 'A student writes: "The line goes down from 30 km to 0 km in 1 hour. The speed is −30 km/h." What is right?',
+              options: [
+                'The speed is 30 km/h, on the way back',
+                'The student is right',
+                'The speed is 0 km/h',
+              ],
+              a: 0,
+              why: ['', 'The gradient is −30. A speed has no minus.', 'It moves 30 km in 1 hour.'],
+              hint: 'What does the minus tell you?',
+              ok: 'The minus only says: back to the start.',
+            },
+          ],
+          end: 'You can find a speed from a graph.',
+          how: [
+            'For every question',
+            'How far? How long?',
+            'Distance ÷ time.',
+            'Turn minutes into hours for km/h.',
+          ],
+          words: [
+            ['Speed', 'Distance ÷ time'],
+            ['Steeper', 'Faster'],
+            ['Flat', 'Speed 0'],
+            ['Average speed', 'All the distance ÷ all the time'],
+            ['30 minutes', '0.5 hours'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Graphs.pictures,
+            steps: [
+              Graphs.climbStep(
+                {
+                  id: 'climb',
+                  tab: 'Climb',
+                  how: [
+                    'What to look for',
+                    'Gold is the time.',
+                    'Green is the distance.',
+                    'Distance ÷ time is the speed.',
+                  ],
+                },
+                DATA.climb,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three rules',
+                  'Distance ÷ time.',
+                  '45 minutes are 0.75 hours.',
+                  'For the average the stop counts too.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
