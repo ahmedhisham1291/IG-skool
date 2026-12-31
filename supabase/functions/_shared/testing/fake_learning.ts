@@ -9,6 +9,7 @@ import type {
   LessonVideo,
   DailyQuestion,
   Mistake,
+  PlacementQuestion,
   NewAttempt,
   Progress,
   ProgressWrite,
@@ -235,6 +236,26 @@ export class FakeLearning implements LearningStore {
     const open = this.daily
       .get(kidId)
       ?.find((q) => q.question_id === question.question_id && q.is_correct === null);
+    if (open) open.is_correct = right;
+    return Promise.resolve(open !== undefined);
+  }
+  /** The latest placement test by kid, and what a new one of any book holds. */
+  readonly placement = new Map<string, PlacementQuestion[]>();
+  nextPlacement: PlacementQuestion[] = [];
+  drawPlacement(kidId: string) {
+    this.placement.set(
+      kidId,
+      this.nextPlacement.map((q) => ({ ...q })),
+    );
+    return Promise.resolve();
+  }
+  listPlacement(kidId: string) {
+    return Promise.resolve((this.placement.get(kidId) ?? []).map((q) => ({ ...q })));
+  }
+  recordPlacement(kidId: string, questionId: string, right: boolean) {
+    const open = this.placement
+      .get(kidId)
+      ?.find((q) => q.question_id === questionId && q.is_correct === null);
     if (open) open.is_correct = right;
     return Promise.resolve(open !== undefined);
   }

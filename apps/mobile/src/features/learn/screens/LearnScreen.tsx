@@ -9,7 +9,7 @@ import { BookOpen, Bookmark, Search } from '@/ui/icons';
 import { View } from 'react-native';
 import { assessmentRoutes } from '@/features/assessments';
 import { useCurrentName, useCurrentUserId } from '@/features/auth';
-import { ChallengeRow, PracticeCard } from '@/features/practice';
+import { ChallengeRow, PlacementRow, PracticeCard } from '@/features/practice';
 import { PointsCell, StreakCell } from '@/features/rewards';
 import { strings } from '@/strings';
 import {
@@ -40,9 +40,12 @@ import { useSavedLessons } from '../hooks/useSaved';
 import { useRefreshOnFocus } from '@/lib/refreshOnFocus';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import type { ExamPlan } from '../model/examPlan';
-import type { GoalState } from '../model/goal';
+import { finishedAt, type GoalState } from '../model/goal';
 import type { Outline, OutlineSection } from '../model/outline';
 import { learnRoutes } from '../model/routes';
+
+/** Until this many lessons are finished the home offers the placement test. */
+const NEW_KID_LESSONS = 5;
 
 export interface LearnViewProps {
   title: string;
@@ -56,7 +59,8 @@ export interface LearnViewProps {
   goal?: { state: GoalState; onOpen: () => void };
   /** The figures beside the week's goal: the streak and the points (docs/adr/0170, 0171). */
   rewards?: ReactNode;
-  /** The daily challenge (docs/adr/0172). */
+  /** The placement test for a new kid (docs/adr/0176), and the daily challenge (0172). */
+  placement?: ReactNode;
   challenge?: ReactNode;
   /** The school exam; a null plan offers to make one, left out there is no line. */
   exam?: { plan: ExamPlan | null; onOpen: () => void };
@@ -148,8 +152,9 @@ function OutlineBody(props: Omit<LearnViewProps, 'title' | 'state'> & { outline:
           <GoalCell {...props.goal} />
         </StatStrip>
       ) : null}
-      {props.challenge || props.exam || props.onSearch || props.saved ? (
+      {props.placement || props.challenge || props.exam || props.onSearch || props.saved ? (
         <View>
+          {props.placement}
           {props.challenge}
           {props.exam ? <ExamRow {...props.exam} /> : null}
           {props.onSearch ? (
@@ -245,6 +250,11 @@ export function LearnScreen() {
       onSearch={() => router.push(learnRoutes.search)}
       mistakes={<PracticeCard />}
       rewards={[<StreakCell key="streak" />, <PointsCell key="points" />]}
+      placement={
+        outline.data && finishedAt(outline.data).length < NEW_KID_LESSONS ? (
+          <PlacementRow newOnly />
+        ) : null
+      }
       challenge={<ChallengeRow />}
       exam={plan === undefined ? undefined : { plan, onOpen: () => router.push(learnRoutes.exam) }}
     />

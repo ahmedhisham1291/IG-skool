@@ -10,6 +10,7 @@ import type {
   LessonVideo,
   DailyQuestion,
   Mistake,
+  PlacementQuestion,
   NewAttempt,
   Progress,
   ProgressWrite,
@@ -116,6 +117,27 @@ export class SupabaseLearningStore implements LearningStore {
       .is('is_correct', null)
       .select('question_id');
     return ((check(res, 'daily_questions.update') ?? []) as unknown[]).length === 1;
+  }
+  async drawPlacement(kidId: string, book: string): Promise<void> {
+    check(await this.db.rpc('draw_placement', { p_kid: kidId, p_book: book }), 'draw_placement');
+  }
+  async listPlacement(kidId: string): Promise<PlacementQuestion[]> {
+    const res = await this.db
+      .from('placement_questions')
+      .select('question_id, lesson_id, marks, is_correct')
+      .eq('kid_id', kidId)
+      .order('position');
+    return (check(res, 'placement_questions.select') ?? []) as PlacementQuestion[];
+  }
+  async recordPlacement(kidId: string, questionId: string, right: boolean, at: Date) {
+    const res = await this.db
+      .from('placement_questions')
+      .update({ is_correct: right, answered_at: at.toISOString() })
+      .eq('kid_id', kidId)
+      .eq('question_id', questionId)
+      .is('is_correct', null)
+      .select('question_id');
+    return ((check(res, 'placement_questions.update') ?? []) as unknown[]).length === 1;
   }
   async lessonTitles(lessonIds: string[]): Promise<Map<string, string>> {
     if (lessonIds.length === 0) return new Map();

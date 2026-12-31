@@ -9,7 +9,7 @@ import { AppError, PRACTICE_ROUND } from '@ig-skool/shared';
 import type { z } from 'zod';
 import type { Ctx, FunctionSpec } from '../_shared/handler.ts';
 import type { Mistake } from '../_shared/learning_ports.ts';
-import { markRound, sendRound } from '../_shared/rounds.ts';
+import { markRound, sendAttemptRound } from '../_shared/rounds.ts';
 import { input, type output } from './schema.ts';
 
 type Input = z.infer<typeof input>;
@@ -27,7 +27,7 @@ function byNeed(a: Mistake, b: Mistake): number {
 async function draw(ctx: Ctx): Promise<Output> {
   const open = await ctx.learning.listMistakes(ctx.caller.id);
   const round = [...open].sort(byNeed).slice(0, PRACTICE_ROUND);
-  return { total: open.length, questions: await sendRound(ctx, 'practice-mistakes', round) };
+  return { total: open.length, questions: await sendAttemptRound(ctx, 'practice-mistakes', round) };
 }
 
 async function answer(ctx: Ctx, body: Extract<Input, { action: 'answer' }>): Promise<Output> {

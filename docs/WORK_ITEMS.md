@@ -543,6 +543,10 @@ Asked by the owner on 31 December 2026 (docs/adr/0174). Done when: a kid sets an
 
 Asked by the owner on 31 December 2026 (docs/adr/0175). Done when: a kid sees earned and next badges, a parent shares the certificate of a finished chapter as a picture, a kid only looks at it, and CI is green. It needs a new build.
 
+## W486 A placement test
+
+Asked by the owner on 31 December 2026 (docs/adr/0176). Done when: a kid answers one question of each chapter of a book, sees which chapters to begin with, can stop and go on, and CI is green.
+
 ## W437 A plain lab for the area of a parallelogram
 
 Asked by the owner on 30 December 2026: lesson labs should look and teach like the recap labs (docs/adr/0156). Done when: the lab of L8-15.2a is replaced, its number test and its touch test pass, CI is green and the update is out.

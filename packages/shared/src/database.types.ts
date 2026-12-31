@@ -2586,6 +2586,139 @@ export type Database = {
           },
         ];
       };
+      placement_questions: {
+        Row: {
+          answered_at: string | null;
+          is_correct: boolean | null;
+          kid_id: string;
+          lesson_id: string;
+          marks: number;
+          position: number;
+          question_id: string;
+          section_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          answered_at?: string | null;
+          is_correct?: boolean | null;
+          kid_id: string;
+          lesson_id: string;
+          marks: number;
+          position: number;
+          question_id: string;
+          section_id: string;
+        };
+        Update: {
+          answered_at?: string | null;
+          is_correct?: boolean | null;
+          kid_id?: string;
+          lesson_id?: string;
+          marks?: number;
+          position?: number;
+          question_id?: string;
+          section_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'placement_questions_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'placement_questions_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'placement_questions_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'placement_questions_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_subject_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'placement_questions_kid_id_fkey';
+            columns: ['kid_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['kid_id'];
+          },
+          {
+            foreignKeyName: 'placement_questions_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'lessons';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'placement_questions_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_completable_lessons';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'placement_questions_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'placement_questions_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_state';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'placement_questions_question_id_fkey';
+            columns: ['question_id'];
+            isOneToOne: false;
+            referencedRelation: 'questions';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'placement_questions_section_id_fkey';
+            columns: ['section_id'];
+            isOneToOne: false;
+            referencedRelation: 'sections';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'placement_questions_section_id_fkey';
+            columns: ['section_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['section_id'];
+          },
+          {
+            foreignKeyName: 'placement_questions_section_id_fkey';
+            columns: ['section_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_section_progress';
+            referencedColumns: ['section_id'];
+          },
+          {
+            foreignKeyName: 'placement_questions_section_id_fkey';
+            columns: ['section_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_unit_test_progress';
+            referencedColumns: ['section_id'];
+          },
+        ];
+      };
       plans: {
         Row: {
           active: boolean;
@@ -4297,6 +4430,7 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      draw_placement: { Args: { p_book: string; p_kid: string }; Returns: number };
       email_code_locked_for: { Args: { p_address: string }; Returns: number };
       end_session: { Args: { p_session: string; p_user: string }; Returns: undefined };
       exam_key_revealed: { Args: { p_exam: string; p_question?: string }; Returns: boolean };
@@ -4637,6 +4771,16 @@ export type Database = {
         }[];
       };
       my_open_assessment_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
+      my_placement: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          book: string;
+          is_correct: boolean;
+          section_id: string;
+          section_position: number;
+          section_title: string;
+        }[];
+      };
       my_session_replaced: { Args: Record<PropertyKey, never>; Returns: boolean };
       note_account_change: {
         Args: { p_data?: Json; p_kind: string; p_user: string };

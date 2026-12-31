@@ -2393,6 +2393,44 @@ COMMENT ON FUNCTION "public"."draw_daily_questions"("p_kid" "uuid") IS 'The dail
 
 
 
+CREATE OR REPLACE FUNCTION "public"."draw_placement"("p_kid" "uuid", "p_book" "text") RETURNS integer
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_drawn integer;
+begin
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('placement:' || p_kid::text, 0));
+  delete from public.placement_questions q where q.kid_id = p_kid;
+  insert into public.placement_questions (kid_id, section_id, question_id, lesson_id, position, marks)
+  with open_lessons as materialized (
+    select l.id, l.section_id, s.position from public.sections s
+    join public.lessons l on l.section_id = s.id and l.kind = 'lesson'
+    where s.book = p_book and s.published
+      and public.lesson_is_live(l.id) and (l.is_free or public.content_open_for(p_kid))
+  ), one_each as (
+    select distinct on (o.section_id) o.section_id, o.position, o.id as lesson_id, q.id as question_id, aq.marks
+    from open_lessons o
+    join public.assessments a on a.lesson_id = o.id and a.kind = 'quiz' and a.published
+    join public.assessment_questions aq on aq.assessment_id = a.id
+    join public.questions q on q.id = aq.question_id and q.image_path is null
+    order by o.section_id, random()
+  )
+  select p_kid, e.section_id, e.question_id, e.lesson_id, row_number() over (order by e.position, e.section_id), e.marks
+  from one_each e;
+  get diagnostics v_drawn = row_count;
+  return v_drawn;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."draw_placement"("p_kid" "uuid", "p_book" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."draw_placement"("p_kid" "uuid", "p_book" "text") IS 'Draws a kid''s placement test, one question of each chapter of the book (docs/adr/0176). Service role only.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."email_code_locked_for"("p_address" "text") RETURNS integer
     LANGUAGE "sql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -4311,6 +4349,31 @@ ALTER FUNCTION "public"."my_open_assessment_ids"() OWNER TO "postgres";
 
 
 COMMENT ON FUNCTION "public"."my_open_assessment_ids"() IS 'The quizzes and exams of the caller''s own open attempts that they may finish (can_finish_attempt, adr 0137). Asked once per statement by the policy of assessments; empty for everyone but the kid.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."my_placement"() RETURNS TABLE("section_id" "uuid", "section_title" "text", "section_position" integer, "book" "text", "is_correct" boolean)
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_kid uuid := public.assert_strong_user();
+begin
+  if public.current_app_role() is distinct from 'kid' then
+    raise exception 'only a kid has a placement test' using errcode = '42501';
+  end if;
+  return query
+    select s.id, s.title, s.position, s.book, q.is_correct
+    from public.placement_questions q join public.sections s on s.id = q.section_id
+    where q.kid_id = v_kid order by q.position;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."my_placement"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."my_placement"() IS 'The chapters of the signed-in kid''s placement test, right, wrong or not answered yet (docs/adr/0176).';
 
 
 
@@ -8031,6 +8094,26 @@ COMMENT ON TABLE "public"."password_resets" IS 'A WhatsApp code was right: one n
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."placement_questions" (
+    "kid_id" "uuid" NOT NULL,
+    "section_id" "uuid" NOT NULL,
+    "question_id" "uuid" NOT NULL,
+    "lesson_id" "uuid" NOT NULL,
+    "position" smallint NOT NULL,
+    "marks" integer NOT NULL,
+    "is_correct" boolean,
+    "answered_at" timestamp with time zone,
+    CONSTRAINT "placement_questions_check" CHECK ((("is_correct" IS NULL) = ("answered_at" IS NULL)))
+);
+
+
+ALTER TABLE "public"."placement_questions" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."placement_questions" IS 'The questions of a kid''s latest placement test and how they were answered (docs/adr/0176). Functions only.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."plans" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "code" "text" NOT NULL,
@@ -8644,6 +8727,16 @@ ALTER TABLE ONLY "public"."password_resets"
 
 
 
+ALTER TABLE ONLY "public"."placement_questions"
+    ADD CONSTRAINT "placement_questions_kid_id_question_id_key" UNIQUE ("kid_id", "question_id");
+
+
+
+ALTER TABLE ONLY "public"."placement_questions"
+    ADD CONSTRAINT "placement_questions_pkey" PRIMARY KEY ("kid_id", "section_id");
+
+
+
 ALTER TABLE ONLY "public"."plans"
     ADD CONSTRAINT "plans_code_key" UNIQUE ("code");
 
@@ -8980,6 +9073,18 @@ CREATE INDEX "notifications_user_idx" ON "public"."notifications" USING "btree" 
 
 
 CREATE INDEX "panel_sessions_user_id_idx" ON "public"."panel_sessions" USING "btree" ("user_id");
+
+
+
+CREATE INDEX "placement_questions_lesson_idx" ON "public"."placement_questions" USING "btree" ("lesson_id");
+
+
+
+CREATE INDEX "placement_questions_question_idx" ON "public"."placement_questions" USING "btree" ("question_id");
+
+
+
+CREATE INDEX "placement_questions_section_idx" ON "public"."placement_questions" USING "btree" ("section_id");
 
 
 
@@ -9630,6 +9735,26 @@ ALTER TABLE ONLY "public"."password_resets"
 
 
 
+ALTER TABLE ONLY "public"."placement_questions"
+    ADD CONSTRAINT "placement_questions_kid_id_fkey" FOREIGN KEY ("kid_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."placement_questions"
+    ADD CONSTRAINT "placement_questions_lesson_id_fkey" FOREIGN KEY ("lesson_id") REFERENCES "public"."lessons"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."placement_questions"
+    ADD CONSTRAINT "placement_questions_question_id_fkey" FOREIGN KEY ("question_id") REFERENCES "public"."questions"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."placement_questions"
+    ADD CONSTRAINT "placement_questions_section_id_fkey" FOREIGN KEY ("section_id") REFERENCES "public"."sections"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."point_events"
     ADD CONSTRAINT "point_events_kid_id_fkey" FOREIGN KEY ("kid_id") REFERENCES "public"."profiles"("id") ON DELETE CASCADE;
 
@@ -10072,6 +10197,9 @@ ALTER TABLE "public"."parent_sessions" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "public"."password_resets" ENABLE ROW LEVEL SECURITY;
 
 
+ALTER TABLE "public"."placement_questions" ENABLE ROW LEVEL SECURITY;
+
+
 ALTER TABLE "public"."plans" ENABLE ROW LEVEL SECURITY;
 
 
@@ -10341,6 +10469,10 @@ CREATE POLICY "strong_session" ON "public"."parent_sessions" AS RESTRICTIVE TO "
 
 
 CREATE POLICY "strong_session" ON "public"."password_resets" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."placement_questions" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
 
@@ -10916,6 +11048,11 @@ GRANT ALL ON FUNCTION "public"."draw_daily_questions"("p_kid" "uuid") TO "servic
 
 
 
+REVOKE ALL ON FUNCTION "public"."draw_placement"("p_kid" "uuid", "p_book" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."draw_placement"("p_kid" "uuid", "p_book" "text") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."email_code_locked_for"("p_address" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."email_code_locked_for"("p_address" "text") TO "service_role";
 
@@ -11308,6 +11445,12 @@ GRANT ALL ON FUNCTION "public"."my_notifications"("p_limit" integer, "p_before" 
 REVOKE ALL ON FUNCTION "public"."my_open_assessment_ids"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."my_open_assessment_ids"() TO "authenticated";
 GRANT ALL ON FUNCTION "public"."my_open_assessment_ids"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."my_placement"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."my_placement"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."my_placement"() TO "service_role";
 
 
 
@@ -12109,6 +12252,10 @@ GRANT ALL ON TABLE "public"."parent_sessions" TO "service_role";
 
 
 GRANT ALL ON TABLE "public"."password_resets" TO "service_role";
+
+
+
+GRANT ALL ON TABLE "public"."placement_questions" TO "service_role";
 
 
 
