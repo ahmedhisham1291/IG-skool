@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Mutually exclusive events lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Mutually exclusive events<small>Learner 9, Chapter 12</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with chances events -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Can both happen?',
+          intro:
+            'Mutually exclusive events cannot happen at the same time. Only then you may add their probabilities.',
+          either: [
+            {
+              q: 'You take one ball. Tap every number that is in A or in B.',
+              upTo: 12,
+              a: ['multiple of 4', [4, 8, 12]],
+              b: ['multiple of 5', [5, 10]],
+              kinds: [
+                ['Yes', 'No number is in A and in B.'],
+                ['No, never', ''],
+              ],
+              ok: 'Mutually exclusive, so you may add: 3 + 2 = 5.',
+            },
+            {
+              q: 'Tap every number that is in A or in B.',
+              upTo: 12,
+              a: ['even', [2, 4, 6, 8, 10, 12]],
+              b: ['multiple of 3', [3, 6, 9, 12]],
+              kinds: [
+                ['Yes', ''],
+                ['No, never', 'Look at the green balls: 6 and 12 are in both.'],
+              ],
+              ok: 'Not mutually exclusive. 6 + 4 counts the 6 and the 12 twice.',
+            },
+            {
+              q: 'Tap every number that is in A or in B.',
+              upTo: 12,
+              a: ['less than 4', [1, 2, 3]],
+              b: ['more than 8', [9, 10, 11, 12]],
+              kinds: [
+                ['Yes', 'No number is less than 4 and more than 8.'],
+                ['No, never', ''],
+              ],
+              ok: '3 + 4 = 7. The other 5 numbers are neither in A nor in B.',
+            },
+          ],
+          work: [
+            {
+              q: 'A bag has red, blue and green balls. Find these probabilities.',
+              pic: [
+                'table',
+                [
+                  ['Colour', 'red', 'blue', 'green'],
+                  ['Probability', 0.4, 0.35, '?'],
+                ],
+              ],
+              parts: ['P(green) = ', 0.25, '\nP(red or green) = ', 0.65],
+              why: [
+                [[0.75, 1.15], 'All the probabilities together make 1.'],
+                [[0.25, 0.1], 'For "or" add: 0.4 + 0.25.'],
+                [[0.35, 0.75], '0.4 + 0.35 = 0.75. What is missing to 1?'],
+              ],
+              hint: '1 − 0.4 − 0.35.',
+              ok: 'A ball has only one colour, so you may add.',
+            },
+            {
+              q: 'A and B are mutually exclusive. P(A) = 0.3 and P(B) = 0.45.',
+              parts: ['P(A or B) = ', 0.75, '\nP(neither) = ', 0.25],
+              why: [
+                [[0.135, 0.865], 'For "or" add them.'],
+                [[0.75, 0.75], 'Neither is the rest up to 1.'],
+                [[0.48, 0.52], '0.3 is 0.30, not 0.03.'],
+              ],
+              hint: '0.30 + 0.45.',
+              ok: '0.75 + 0.25 = 1.',
+            },
+            {
+              q: 'You roll a dice. For which one may you add the two probabilities?',
+              options: ['Even, or more than 4', 'A 2, or an odd number', 'Prime, or odd'],
+              a: 1,
+              why: ['6 is even and more than 4.', '', '3 and 5 are prime and odd.'],
+              hint: 'Look for a number that is in both.',
+              ok: '2 is not odd: [[1/6]] + [[3/6]].',
+            },
+          ],
+          practice: [
+            {
+              q: 'You take one ball. Find the probabilities.',
+              pic: ['balls', [2, 2, 2, 3, 3, 4, 6, 6, 6, 6, 9, 9], 6],
+              parts: [
+                'P(6) = ',
+                4,
+                ' out of 12\nP(not 6) = ',
+                8,
+                ' out of 12\nP(odd) = ',
+                4,
+                ' out of 12',
+              ],
+              why: [
+                [[1, 11, 4], 'There are 4 balls with a 6.'],
+                [[4, 4, 4], 'Not 6: all the others.'],
+                [[4, 8, 2], 'Count the balls, not the different numbers.'],
+              ],
+              hint: 'Count the balls: 3, 3, 9, 9 are odd.',
+              ok: '6 and odd cannot happen together.',
+            },
+            {
+              q: 'Salma runs a race. P(first) = 0.2, P(second) = 0.3 and P(third) = 0.15. Find these probabilities.',
+              parts: ['First or second: ', 0.5, '\nNot in the first three: ', 0.35],
+              why: [
+                [[0.06, 0.35], 'For "or" add them.'],
+                [[0.5, 0.65], 'That is P(in the first three). Take it away from 1.'],
+                [[0.5, 0.5], 'Third is in the first three too.'],
+              ],
+              hint: '0.2 + 0.3. Then 1 − 0.65.',
+              ok: 'She has only one place, so you may add.',
+            },
+            {
+              q: 'Tomorrow is warmer than today with 25% and colder with 55%. Find these probabilities.',
+              parts: ['The same: ', 20, '%\nNot warmer: ', 75, '%'],
+              why: [
+                [[80, 75], 'Take 80 away from 100.'],
+                [[20, 55], 'Not warmer: colder or the same.'],
+              ],
+              hint: 'All three together make 100%.',
+              ok: '55% + 20% = 75%, and 100% − 25% = 75%.',
+            },
+            {
+              q: 'There are 40 cars: 12 white, 10 black and 7 red. The others are blue. One car is chosen. Find the probabilities out of 40.',
+              parts: ['White or red: ', 19, '\nNeither white nor black: ', 18],
+              why: [
+                [[19, 22], '12 + 10 = 22 cars are white or black. Take the others.'],
+                [[19, 7], 'The blue cars are neither white nor black too.'],
+                [[84, 18], 'For "or" add, do not multiply.'],
+              ],
+              hint: '12 + 7. Then 40 − 22.',
+              ok: '7 red and 11 blue make 18.',
+            },
+            {
+              q: 'Orange and red are equally likely. Find the probabilities.',
+              pic: [
+                'table',
+                [
+                  ['Colour', 'blue', 'green', 'yellow', 'orange', 'red'],
+                  ['P', 0.3, 0.15, 0.25, '?', '?'],
+                ],
+              ],
+              parts: ['P(red) = ', 0.15, '\nP(not red) = ', 0.85],
+              why: [
+                [[0.3, 0.7], '0.3 is left for orange and red together.'],
+                [[0.15, 0.7], 'Not red is everything but red. Orange counts.'],
+                [[0.2, 0.8], 'Not all five are equally likely. Only orange and red.'],
+              ],
+              hint: '1 − 0.7 = 0.3 for both. Then half of it.',
+              ok: '1 − 0.15 = 0.85.',
+            },
+            {
+              q: 'Counters are black, white or grey. P(not black) = [[4/5]] and P(not white) = [[7/10]]. What is P(grey)?',
+              options: ['[[3/2]]', '[[3/10]]', '[[1/2]]'],
+              a: 2,
+              why: ['A probability is never more than 1.', 'That is P(white).', ''],
+              hint: 'P(black) = [[1/5]] and P(white) = [[3/10]].',
+              ok: '1 − [[2/10]] − [[3/10]] = [[5/10]].',
+            },
+            {
+              q: 'You roll one dice. Which pairs are mutually exclusive?',
+              cols: 1,
+              options: [
+                'Even; odd',
+                'Less than 3; more than 4',
+                'Even; prime',
+                'A 6; a multiple of 3',
+                'A 1; a multiple of 2',
+              ],
+              a: ['Even; odd', 'Less than 3; more than 4', 'A 1; a multiple of 2'],
+              why: {
+                'Even; prime': '2 is even and prime.',
+                'A 6; a multiple of 3': '6 is a multiple of 3.',
+              },
+              hint: 'Look for one number that is in both.',
+              ok: 'No number is in both.',
+            },
+            {
+              q: 'Tickets have the numbers 1 to 50. One ticket is chosen. Find the probabilities out of 50.',
+              parts: ['Not a multiple of 8: ', 44, '\nThe number has no digit 4: ', 36],
+              why: [
+                [[6, 14], 'Count the ones that do not have it.'],
+                [[44, 45], 'Also 40, 41, 42 and so on have a 4.'],
+                [[44, 40], '4, 14, 24 and 34 have a 4 too.'],
+              ],
+              hint: '8, 16, 24, 32, 40, 48. And 4, 14, 24, 34 and 40 to 49.',
+              ok: '50 − 6 = 44 and 50 − 14 = 36.',
+            },
+            {
+              q: 'You roll two dice and add. A: the total is a multiple of 4. B: the total is 7. P(A) = [[9/36]] and P(B) = [[6/36]].',
+              parts: ['P(A or B) = ', 15, ' out of 36\nP(neither) = ', 21, ' out of 36'],
+              why: [
+                [[54, 18], 'For "or" add them.'],
+                [[15, 15], 'Neither is the rest up to 36.'],
+                [[3, 33], 'Add them, do not subtract.'],
+              ],
+              hint: '7 is not a multiple of 4, so add.',
+              ok: '9 + 6 = 15 and 36 − 15 = 21.',
+            },
+            {
+              q: 'The numbers are 1 to 20. 6 of them are multiples of 3, and 5 are multiples of 4. A student says: P(multiple of 3 or 4) = [[11/20]]. What is wrong?',
+              options: ['12 is counted twice', 'You must multiply, not add', 'Nothing is wrong'],
+              a: 0,
+              why: ['', 'Multiplying is for "and".', 'Is there a number in both lists?'],
+              hint: 'Write both lists.',
+              ok: '12 is in both, so it is [[10/20]].',
+            },
+          ],
+          end: 'You know when you may add probabilities.',
+          how: [
+            'For every question',
+            'Can both happen at the same time?',
+            'No: add the probabilities.',
+            'Neither: take it away from 1.',
+          ],
+          words: [
+            ['Mutually exclusive', 'Cannot happen at the same time'],
+            ['P(A or B)', 'P(A) + P(B), only when they are mutually exclusive'],
+            ['P(not A)', '1 − P(A)'],
+            ['Neither', 'Not A and not B'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Events.pictures,
+            steps: [
+              Events.eitherStep(
+                {
+                  id: 'either',
+                  tab: 'A or B',
+                  how: [
+                    'What to look for',
+                    'Blue is only in A, gold only in B.',
+                    'Green with a red ring is in both.',
+                    'Something in both? Then do not just add.',
+                  ],
+                },
+                DATA.either,
+              ),
+              {
+                id: 'work',
+                tab: 'Add',
+                how: [
+                  'Three steps',
+                  'Can both happen?',
+                  'If not, add.',
+                  'All of them together make 1.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

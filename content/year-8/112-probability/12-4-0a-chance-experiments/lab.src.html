@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Chance experiments lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Chance experiments<small>Learner 9, Chapter 12</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with chances events -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'More trials, better estimate',
+          intro:
+            'Relative frequency = how often it happened ÷ number of trials. It wobbles at first and then settles.',
+          settle: [
+            {
+              q: 'Flip a coin. Add flips until you have 1000.',
+              p: 0.5,
+              top: 1,
+              what: 'relative frequency',
+              word: 'flips',
+              people: [['Heads', 403]],
+              ask: 'Which probability fits?',
+              kinds: [
+                ['0.4', 'After 1000 flips it is nearer to 0.5.'],
+                ['0.5', ''],
+                ['0.7', 'That was only at the start, after 10 flips.'],
+              ],
+              ok: 'After 10 flips it was 0.7. After 1000 it is close to 0.5.',
+            },
+            {
+              q: 'A spinner has 10 equal parts. Some of them are green. Add spins until you have 1000.',
+              p: 0.7,
+              top: 1,
+              what: 'relative frequency',
+              word: 'spins',
+              people: [['Green', 95]],
+              ask: 'How many parts are green?',
+              kinds: [
+                ['5', '5 parts of 10 would be 0.5.'],
+                ['7', ''],
+                ['9', '9 parts of 10 would be 0.9.'],
+              ],
+              ok: '0.7 of 10 parts are 7 parts.',
+            },
+            {
+              q: 'Sara and Ali both roll a fair dice and count the sixes. Add rolls until they have 1000 each.',
+              p: 0.16666666666666666,
+              top: 0.5,
+              what: 'relative frequency',
+              word: 'rolls',
+              people: [
+                ['Sara', 95],
+                ['Ali', 263],
+              ],
+              ask: 'What do you see?',
+              kinds: [
+                ['They get nearer', ''],
+                ['Always equal', 'Look at the first points. They are different.'],
+                ['One dice is unfair', 'Both are close to [[1/6]], about 0.17.'],
+              ],
+              ok: 'At first they differ. After many rolls both are near 0.17.',
+            },
+          ],
+          work: [
+            {
+              q: 'A spinner lands on red 18 times in 40 spins. Find the relative frequency.',
+              parts: [0.45, ''],
+              why: [
+                [[2.22], 'That is the wrong way round. Divide 18 by 40.'],
+                [[0.18], 'There are 40 spins, not 100.'],
+                [[0.55], 'That is for not red.'],
+              ],
+              hint: '18 ÷ 40.',
+              ok: '18 ÷ 40 = 0.45.',
+            },
+            {
+              q: 'You get 6 reds in the first 10 spins, and 9 reds in the next 20 spins. Find the relative frequency of all spins.',
+              parts: ['Reds: ', 15, '\nSpins: ', 30, '\nRelative frequency: ', 0.5],
+              why: [
+                [[15, 30, 2], 'Divide the reds by the spins.'],
+                [[15, 20, 0.75], 'Add the spins too: 10 + 20.'],
+                [[15, 30, 0.525], 'Do not take the middle of 0.6 and 0.45. Divide 15 by 30.'],
+              ],
+              hint: '6 + 9 and 10 + 20.',
+              ok: '15 ÷ 30 = 0.5.',
+            },
+            {
+              q: 'The probability of a prize is 0.2. How many prizes do you expect in 300 games?',
+              parts: [60, ''],
+              why: [
+                [[1500], 'You cannot win more often than you play.'],
+                [[6], '300 × 0.2 = 60.'],
+                [[600], '0.2 × 300, not 2 × 300.'],
+              ],
+              hint: '300 × 0.2.',
+              ok: 'About 60. It can be a few more or less.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Three coins are flipped together 40 times. Find the relative frequencies.',
+              pic: [
+                'table',
+                [
+                  ['Number of heads', 0, 1, 2, 3],
+                  ['Frequency', 4, 16, 14, 6],
+                ],
+              ],
+              parts: ['2 heads: ', 0.35, '\nMore than 1 head: ', 0.5, '\nLess than 1 head: ', 0.1],
+              why: [
+                [[0.35, 0.9, 0.5], 'More than 1 means 2 or 3. Less than 1 means 0.'],
+                [[14, 20, 4], 'Divide by the 40 trials.'],
+              ],
+              hint: '14 ÷ 40, 20 ÷ 40, 4 ÷ 40.',
+              ok: '0.35, 0.5 and 0.1.',
+            },
+            {
+              q: 'Here are 20 spins with red (R) and blue (B). In the next 20 spins there are 5 reds.',
+              eq: 'R B B R B B B R B R\nB B R B B B R B B R',
+              parts: ['First 20 spins, red: ', 0.35, '\nAll 40 spins, red: ', 0.3],
+              why: [
+                [[0.65, 0.7], 'That is for blue.'],
+                [[0.35, 0.25], 'That is only for the next 20 spins. Take all 40.'],
+                [[0.35, 0.6], 'Divide 12 by 40, not by 20.'],
+              ],
+              hint: 'Count the R. Then add 5 and divide by 40.',
+              ok: '7 ÷ 20 = 0.35 and 12 ÷ 40 = 0.3.',
+            },
+            {
+              q: 'You flip a coin until it shows heads and count the flips. You do this 50 times. Find the relative frequencies.',
+              pic: [
+                'table',
+                [
+                  ['Flips', 1, 2, 3, 4, 5],
+                  ['Frequency', 26, 12, 7, 3, 2],
+                ],
+              ],
+              parts: ['1 flip: ', 0.52, '\n3 or more flips: ', 0.24],
+              why: [
+                [[0.52, 0.14], 'Or more: 3, 4 and 5 flips.'],
+                [[0.52, 0.1], '3 flips count too.'],
+                [[26, 12], 'Divide by 50.'],
+              ],
+              hint: '26 ÷ 50 and (7 + 3 + 2) ÷ 50.',
+              ok: '0.52 and 0.24.',
+            },
+            {
+              q: 'A spinner has 10 equal parts. Estimate how many of them are green.',
+              pic: [
+                'table',
+                [
+                  ['Spins', 20, 100, 500],
+                  ['Green', 9, 56, 303],
+                ],
+              ],
+              parts: ['After 20 spins: ', 0.45, '\nAfter 500 spins: ', 0.606, '\nGreen parts: ', 6],
+              why: [
+                [[0.45, 0.606, 4], 'Use the most spins. 0.606 is near 0.6.'],
+                [[0.45, 0.606, 5], 'Use the most spins. 0.606 is near 0.6.'],
+                [[9, 303, 6], 'Divide by the number of spins.'],
+              ],
+              hint: '303 ÷ 500.',
+              ok: '0.606 is near 0.6, and that is 6 of 10 parts.',
+            },
+            {
+              q: 'Find the missing relative frequencies.',
+              pic: [
+                'table',
+                [
+                  ['Cars', 10, 20, 30, 40, 50],
+                  ['White', 3, 5, 9, 14, 18],
+                ],
+              ],
+              parts: [
+                'After 20 cars: ',
+                0.25,
+                '\nAfter 40 cars: ',
+                0.35,
+                '\nAfter 50 cars: ',
+                0.36,
+              ],
+              why: [
+                [[0.2, 0.5, 0.4], 'The table shows the total so far. Do not subtract.'],
+                [[4, 2.86, 2.78], 'Divide the white cars by all cars.'],
+              ],
+              hint: '5 ÷ 20, 14 ÷ 40, 18 ÷ 50.',
+              ok: '0.25, 0.35 and 0.36.',
+            },
+            {
+              q: 'Which relative frequency gives the best estimate of the probability?',
+              options: [
+                'After 10 trials',
+                'After 100 trials',
+                'After 1000 trials',
+                'All are equally good',
+              ],
+              a: 2,
+              why: [
+                'With few trials it wobbles a lot.',
+                'Better, but there is one with more trials.',
+                '',
+                'More trials give a better estimate.',
+              ],
+              hint: 'When does the line stop to wobble?',
+              ok: 'The more trials, the better.',
+            },
+            {
+              q: 'Two people flip two coins and count "two heads". Which probability do both lines come near to?',
+              pic: [
+                'graph',
+                {
+                  to: 100,
+                  top: 0.5,
+                  lines: [
+                    [
+                      'Nour',
+                      [
+                        [20, 0.35],
+                        [40, 0.325],
+                        [60, 0.3],
+                        [80, 0.275],
+                        [100, 0.26],
+                      ],
+                    ],
+                    [
+                      'Ziad',
+                      [
+                        [20, 0.1],
+                        [40, 0.175],
+                        [60, 0.2],
+                        [80, 0.225],
+                        [100, 0.24],
+                      ],
+                    ],
+                  ],
+                },
+              ],
+              options: ['0.1', '0.25', '0.35', '0.5'],
+              a: 1,
+              why: [
+                'That is where Ziad starts.',
+                '',
+                'That is where Nour starts.',
+                'Both lines stay below 0.4.',
+              ],
+              hint: 'Look at the right end of the lines.',
+              ok: 'Two heads is one of 4 outcomes: 0.25.',
+            },
+            {
+              q: 'You roll a fair dice 150 times and get 27 sixes.',
+              parts: ['Relative frequency: ', 0.18, '\nSixes that you expect: ', 25],
+              why: [
+                [[0.18, 27], 'Expect is 150 × [[1/6]], not what happened.'],
+                [[5.56, 25], 'Divide 27 by 150.'],
+                [[0.18, 6], '150 ÷ 6 = 25.'],
+              ],
+              hint: '27 ÷ 150, and 150 ÷ 6.',
+              ok: '27 is near 25, so the dice can be fair.',
+            },
+            {
+              q: 'A dice shows a 6 in 180 of 600 rolls. Is it a fair dice?',
+              options: [
+                'Probably not, 0.3 is far from 0.17 after so many rolls',
+                'Yes, anything can happen',
+                'Yes, 180 is more than 100',
+              ],
+              a: 0,
+              why: [
+                '',
+                'After 600 rolls it should be near [[1/6]].',
+                'A fair dice shows about 100 sixes, not more.',
+              ],
+              hint: '180 ÷ 600 = 0.3.',
+              ok: 'A fair dice shows about 100 sixes in 600 rolls.',
+            },
+            {
+              q: 'After 40 spins the relative frequency of red is 0.35. In the next 60 spins there are 22 reds.',
+              parts: ['Reds in the first 40: ', 14, '\nAfter all 100 spins: ', 0.36],
+              why: [
+                [[35, 0.57], '0.35 × 40 = 14.'],
+                [[14, 0.6], 'Divide 36 by all 100 spins.'],
+                [[14, 0.22], 'Take the first 14 reds as well.'],
+              ],
+              hint: '0.35 × 40. Then add 22.',
+              ok: '14 + 22 = 36 of 100.',
+            },
+          ],
+          end: 'You can use relative frequency to estimate a probability.',
+          how: [
+            'For every question',
+            'Frequency ÷ number of trials.',
+            'Put all trials together before you divide.',
+            'The most trials give the best estimate.',
+          ],
+          words: [
+            ['Trial', 'One flip, one roll or one spin'],
+            ['Frequency', 'How often it happened'],
+            ['Relative frequency', 'Frequency ÷ number of trials'],
+            ['Expect', 'Probability × number of trials'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Events.pictures,
+            steps: [
+              Events.settleStep(
+                {
+                  id: 'settle',
+                  tab: 'Many trials',
+                  how: [
+                    'What to look for',
+                    'The start of the line wobbles.',
+                    'Then the line gets flat.',
+                    'The end of the line is the best estimate.',
+                  ],
+                },
+                DATA.settle,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: ['Three steps', 'How often did it happen?', 'How many trials?', 'Divide.'],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -1174,6 +1174,7 @@
               /(^|[^×÷] )([−\d.]*\d) ([×÷]) ([−\d.]*\d)(?![\d.]*\d| [×÷])/g,
               '$1$2\u00a0$3\u00a0$4',
             )
+            .replace(/\) = (?=[\d[])/g, ')\u00a0=\u00a0')
             .replace(/(\*[a-zA-Z]+\*) = (?=[−\d])/g, '$1\u00a0=\u00a0')
             .replace(/(\*[a-z]+\*[²³]?) ([+−]) (?=\d)/g, '$1\u00a0$2\u00a0')
             .replace(/(\d) (?=(?:mm|cm|m|km|g|kg|s|L|mL)(?![a-z]))/g, '$1\u00a0')
@@ -1427,13 +1428,15 @@
           var check;
           var n = 0;
           q.parts.forEach(function (p) {
-            // Between two gaps with names the comma would start a line: a space is enough.
+            // A comma right after a gap could start a line: there a space is enough.
             // A line break in the text starts a new line of the row.
             if (typeof p === 'string') {
               p.split('\n').forEach(function (line, k) {
                 if (k) row.appendChild(make('i', { cls: 'break' }));
                 if (line)
-                  row.appendChild(text(make('span'), line.replace(/, (?=[A-Za-z])/g, ' \u00a0')));
+                  row.appendChild(
+                    text(make('span'), k ? line : line.replace(/^, (?=[A-Za-z])/, ' \u00a0')),
+                  );
               });
               return undefined;
             }
@@ -2376,6 +2379,7 @@
           gridStep: gridStep,
           treeStep: treeStep,
           trialStep: trialStep,
+          throws: throws,
         };
       })();
     </script>

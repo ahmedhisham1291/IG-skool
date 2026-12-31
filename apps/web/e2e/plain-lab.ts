@@ -88,6 +88,7 @@ const shown = (text: string) =>
   text
     .replace(/\([^()\n]{1,18}\)/g, (t) => t.replace(/ /g, '\u00a0'))
     .replace(/(^|[^×÷] )([−\d.]*\d) ([×÷]) ([−\d.]*\d)(?![\d.]*\d| [×÷])/g, '$1$2\u00a0$3\u00a0$4')
+    .replace(/\) = (?=[\d[])/g, ')\u00a0=\u00a0')
     .replace(/(\*[a-zA-Z]+\*) = (?=[−\d])/g, '$1\u00a0=\u00a0')
     .replace(/(\*[a-z]+\*[²³]?) ([+−]) (?=\d)/g, '$1\u00a0$2\u00a0')
     .replace(/\^\{([^{}]*)\}/g, '$1')

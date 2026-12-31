@@ -3,7 +3,13 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { checkLab } from '../../../../tooling/labs/plain-check.mjs';
-import { fits, kind, numbers, termsOf } from '../../../../tooling/labs/sequence-check.mjs';
+import {
+  differences,
+  fits,
+  kind,
+  numbers,
+  termsOf,
+} from '../../../../tooling/labs/sequence-check.mjs';
 
 /** The sequence in the question has this nth term; gives the answer back. */
 const nth = (q, term, answer) => {
@@ -20,9 +26,11 @@ const hand = {
   'work 2': (q) => nth(q, '*n*² − 3', [3]),
   'work 3': termsOf,
   'practice 1': (t) => kind(numbers(t)) === 'quadratic',
-  'practice 2': () => {
-    assert.equal(kind([7, 9, 13, 19, 27]), 'quadratic');
-    return [19 + 8];
+  'practice 2': (q) => {
+    const list = numbers(q.parts[0].slice(0, -2));
+    const [first, second] = [differences(list), differences(differences(list))];
+    assert.equal(kind(list), 'quadratic');
+    return [list.at(-1) + first.at(-1) + second[0]];
   },
   'practice 3': (q) => nth(q, '*n*² + 9', [9]),
   'practice 4': (q) => nth(q, '*n*² − 7', [7]),
