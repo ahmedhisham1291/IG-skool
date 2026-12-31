@@ -20,6 +20,7 @@ import {
   sampleExamPlan,
   sampleId,
   sampleLabLesson,
+  sampleLabsOnly,
   sampleLesson,
   sampleBooksOutline,
   sampleThreeBooksOutline,
@@ -267,6 +268,21 @@ export const learnGallery: GalleryEntry[] = [
     render: () => (
       <SectionView
         state={{ status: 'ready', data: findSection(sampleOutline(), sampleId(10)) }}
+        onBack={noop}
+        onRetry={noop}
+        onOpenLesson={noop}
+        onOpenUnitTest={noop}
+        onOpenChapterLab={noop}
+      />
+    ),
+  },
+  {
+    id: 'learn-section-labs-only',
+    title: 'Section, its labs only: no lesson is complete yet',
+    group: g,
+    render: () => (
+      <SectionView
+        state={{ status: 'ready', data: sampleLabsOnly() }}
         onBack={noop}
         onRetry={noop}
         onOpenLesson={noop}

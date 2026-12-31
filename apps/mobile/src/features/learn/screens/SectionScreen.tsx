@@ -44,6 +44,10 @@ export function SectionView({
 }: SectionViewProps) {
   const words = strings.learn;
   const section = state.status === 'ready' ? state.data : null;
+  // A chapter lab alone fills a chapter too (docs/adr/0177).
+  const filled =
+    section !== null &&
+    (section.lessons.length > 0 || section.labs.length > 0 || section.unitTest !== null);
   return (
     <Screen
       onBack={onBack}
@@ -80,14 +84,14 @@ export function SectionView({
         />
       ) : null}
       {section && section.locked ? <Notice message={words.lockedNotice} /> : null}
-      {section && section.lessons.length === 0 ? (
+      {section && !filled ? (
         <EmptyState
           icon={BookOpen}
           title={words.sectionEmpty.title}
           body={words.sectionEmpty.body}
         />
       ) : null}
-      {section && (section.lessons.length > 0 || section.unitTest) ? (
+      {section && filled ? (
         <ChapterList
           section={section}
           onOpenLesson={onOpenLesson}

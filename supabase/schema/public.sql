@@ -1608,6 +1608,41 @@ COMMENT ON FUNCTION "public"."complete_lessons_only"() IS 'Whether kids and pare
 
 
 
+CREATE OR REPLACE FUNCTION "public"."lab_section_ids"() RETURNS "uuid"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if (select auth.uid()) is not null and not public.strong_session() then
+    return '{}';
+  end if;
+  return array(
+    select s.id
+    from public.sections s
+    join public.subjects su on su.id = s.subject_id
+    where s.published and su.published
+      and s.id in (
+        select shown.section_id
+        from (
+          select l.section_id, l.id as lesson_id from public.lessons l
+          union all
+          select lp.section_id, lp.lesson_id from public.lesson_placements lp
+        ) shown
+        join public.v_lesson_state v on v.lesson_id = shown.lesson_id
+        where v.published and v.in_use and v.has_lab and v.kind = 'lesson'
+      )
+  );
+end;
+$$;
+
+
+ALTER FUNCTION "public"."lab_section_ids"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."lab_section_ids"() IS 'Every published unit with a lab in its chapter lab: it is shown also while none of its lessons is complete (adr 0177). Nothing for a signed-in caller whose session is not strong.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."lesson_is_complete"("p_lesson" "uuid") RETURNS boolean
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -3571,6 +3606,7 @@ begin
           select 1 from public.lesson_placements pl
           where pl.section_id = v.section_id and public.lesson_is_live(pl.lesson_id)
         )
+        or v.section_id = any ((select public.lab_section_ids())::uuid[])
       )
     order by v.section_position, v.section_title, v.section_id;
 end;
@@ -4168,6 +4204,8 @@ begin
         union all
         select lp.section_id from public.lesson_placements lp
         where lp.lesson_id = any ((select public.live_lesson_ids())::uuid[])
+        union all
+        select unnest((select public.lab_section_ids())::uuid[])
       ))
   );
 end;
@@ -6145,7 +6183,8 @@ CREATE OR REPLACE FUNCTION "public"."section_is_live"("section" "uuid") RETURNS 
 begin
   return public.section_is_published(section)
     and (not public.complete_lessons_only()
-      or exists (select 1 from public.section_lesson_ids(section) as x(id) where public.lesson_is_live(x.id)));
+      or exists (select 1 from public.section_lesson_ids(section) as x(id) where public.lesson_is_live(x.id))
+      or section = any (public.lab_section_ids()));
 end;
 $$;
 
@@ -6153,7 +6192,7 @@ $$;
 ALTER FUNCTION "public"."section_is_live"("section" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."section_is_live"("section" "uuid") IS 'Whether kids and parents may see the unit: published in a published subject, with at least one live lesson while complete_lessons_only() (adr 0137).';
+COMMENT ON FUNCTION "public"."section_is_live"("section" "uuid") IS 'Whether kids and parents may see the unit: published in a published subject, with at least one live lesson (adr 0137) or one lab (adr 0177) while complete_lessons_only().';
 
 
 
@@ -10895,6 +10934,12 @@ GRANT ALL ON FUNCTION "public"."claim_parent_session"("p_parent" "uuid", "p_sess
 REVOKE ALL ON FUNCTION "public"."complete_lessons_only"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."complete_lessons_only"() TO "authenticated";
 GRANT ALL ON FUNCTION "public"."complete_lessons_only"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."lab_section_ids"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."lab_section_ids"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."lab_section_ids"() TO "service_role";
 
 
 
