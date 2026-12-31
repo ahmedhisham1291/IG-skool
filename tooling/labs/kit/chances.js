@@ -317,5 +317,6 @@ var Chances = (function () {
     gridStep: gridStep,
     treeStep: treeStep,
     trialStep: trialStep,
+    throws: throws,
   };
 })();

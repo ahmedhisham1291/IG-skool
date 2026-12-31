@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Tree diagrams lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Tree diagrams<small>Learner 9, Chapter 12</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with chances events -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Multiply along, add between',
+          intro:
+            'Along the branches you multiply. When more than one path fits, you add the results.',
+          tree: [
+            {
+              q: 'Two trains. Find the probability that both are late.',
+              a: ['late', 'on time'],
+              b: ['late', 'on time'],
+              p: [0.2, 0.8],
+              q2: [0.3, 0.7],
+              want: [0],
+              no: 'There one train is on time.',
+              ok: '0.2 × 0.3 = 0.06. Both late is rare.',
+            },
+            {
+              q: 'The same trains. Tap all paths where exactly one train is late.',
+              a: ['late', 'on time'],
+              b: ['late', 'on time'],
+              p: [0.2, 0.8],
+              q2: [0.3, 0.7],
+              want: [1, 2],
+              no: 'Exactly one: not both and not none.',
+              ok: '0.14 + 0.24 = 0.38. Two paths, so add.',
+            },
+            {
+              q: 'Two games. Tap all paths with at least one win.',
+              a: ['win', 'lose'],
+              b: ['win', 'lose'],
+              p: [0.6, 0.4],
+              q2: [0.5, 0.5],
+              want: [0, 1, 2],
+              no: 'There is no win on that path.',
+              ok: '0.3 + 0.3 + 0.2 = 0.8. Quicker: 1 − 0.2 = 0.8.',
+            },
+          ],
+          work: [
+            {
+              q: 'Write the missing probabilities.',
+              pic: [
+                'branches',
+                {
+                  a: ['red', 'blue'],
+                  b: ['red', 'blue'],
+                  p: [0.35, 0.65],
+                  q: [0.8, 0.2],
+                  ask: ['a1', 'b1', 'b3'],
+                },
+              ],
+              parts: ['First is blue: ', 0.65, '\nSecond is blue: ', 0.2],
+              why: [
+                [[0.35, 0.8], 'The two branches together make 1.'],
+                [[0.65, 0.8], '1 − 0.8 for the second.'],
+                [[0.75, 0.2], '1 − 0.35 is 0.65.'],
+              ],
+              hint: 'Two branches from one point make 1.',
+              ok: '0.35 + 0.65 = 1 and 0.8 + 0.2 = 1.',
+            },
+            {
+              q: 'Now multiply along the branches.',
+              pic: [
+                'branches',
+                { a: ['red', 'blue'], b: ['red', 'blue'], p: [0.35, 0.65], q: [0.8, 0.2] },
+              ],
+              parts: ['P(red, red) = ', 0.28, '\nP(blue, blue) = ', 0.13],
+              why: [
+                [[1.15, 0.85], 'Along the branches multiply, do not add.'],
+                [[2.8, 1.3], 'A probability is never more than 1.'],
+                [[0.07, 0.52], 'Follow the path: red and then red again.'],
+              ],
+              hint: '0.35 × 0.8 and 0.65 × 0.2.',
+              ok: '0.28 and 0.13.',
+            },
+            {
+              q: 'P(A wins) = 0.6 and P(B wins) = 0.7. The two games are independent.',
+              parts: ['P(nobody wins) = ', 0.12, '\nP(at least one wins) = ', 0.88],
+              why: [
+                [[0.42, 0.58], 'That is: both win. Nobody wins is 0.4 × 0.3.'],
+                [[0.7, 0.3], 'Multiply 0.4 and 0.3, do not add.'],
+                [[0.12, 0.42], 'At least one means one or two: 1 − 0.12.'],
+              ],
+              hint: '0.4 × 0.3. Then take it away from 1.',
+              ok: 'At least one = 1 − none.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Omar and Lina each play a match. P(Omar wins) = 0.3 and P(Lina wins) = 0.6.',
+              parts: ['Omar loses: ', 0.7, '\nBoth win: ', 0.18, '\nBoth lose: ', 0.28],
+              why: [
+                [[0.7, 0.9, 1.1], 'For "both" multiply.'],
+                [[0.7, 0.18, 0.82], 'Both lose is not 1 − both win. One can win.'],
+              ],
+              hint: '0.3 × 0.6 and 0.7 × 0.4.',
+              ok: 'One wins and one loses in the other cases.',
+            },
+            {
+              q: 'You roll a fair dice twice. What is the probability that there is no 5?',
+              options: ['[[1/36]]', '[[25/36]]', '[[10/36]]', '[[5/6]]'],
+              a: 1,
+              why: [
+                'That is two times a 5.',
+                '',
+                'Multiply [[5/6]] and [[5/6]], do not add.',
+                'That is only for one roll.',
+              ],
+              hint: 'P(not 5) = [[5/6]] for each roll.',
+              ok: '[[5/6]] × [[5/6]] = [[25/36]].',
+            },
+            {
+              q: 'A driving test has two parts. P(passes theory) = 0.8 and P(passes driving) = 0.5.',
+              parts: ['Passes both: ', 0.4, '\nPasses only driving: ', 0.1],
+              why: [
+                [[1.3, 0.7], 'Multiply. A probability is never more than 1.'],
+                [[0.4, 0.4], 'Fails theory is 0.2, not 0.8.'],
+                [[0.4, 0.6], 'Fails theory is 0.2. Then × 0.5.'],
+              ],
+              hint: '0.8 × 0.5 and 0.2 × 0.5.',
+              ok: '0.4 and 0.1.',
+            },
+            {
+              q: 'A spinner is red, white or blue. P(red) = 0.2 and P(white) = 0.3. You spin it twice.',
+              parts: ['Red, red: ', 0.04, '\nWhite, then blue: ', 0.15, '\nBlue, blue: ', 0.25],
+              why: [
+                [[0.4, 0.15, 0.25], '0.2 × 0.2 = 0.04.'],
+                [[0.04, 0.8, 1], 'Along the branches multiply, do not add.'],
+              ],
+              hint: 'P(blue) = 0.5.',
+              ok: '0.04, 0.15 and 0.25.',
+            },
+            {
+              q: 'Two trains. Find the probabilities.',
+              pic: [
+                'branches',
+                {
+                  a: ['late', 'on time'],
+                  b: ['late', 'on time'],
+                  p: [0.15, 0.85],
+                  q: [0.4, 0.6],
+                  ask: ['a1', 'b1', 'b3'],
+                },
+              ],
+              parts: ['Both late: ', 0.06, '\nBoth on time: ', 0.51],
+              why: [
+                [[0.55, 1.45], 'Along the branches multiply, do not add.'],
+                [[0.06, 0.94], 'That is: not both late. Multiply 0.85 × 0.6.'],
+                [[0.6, 5.1], 'Count the decimal places.'],
+              ],
+              hint: '0.15 × 0.4 and 0.85 × 0.6.',
+              ok: '0.06 and 0.51.',
+            },
+            {
+              q: 'The same trains: P(both late) = 0.06 and P(both on time) = 0.51.',
+              parts: ['At least one is on time: ', 0.94, '\nExactly one is on time: ', 0.43],
+              why: [
+                [[0.51, 0.43], 'At least one: one or both.'],
+                [[0.49, 0.43], 'That is: at least one is late. Take 0.06 away from 1.'],
+                [[0.94, 0.49], 'Both late does not count here: 1 − 0.06 − 0.51.'],
+              ],
+              hint: 'At least one on time = not both late.',
+              ok: '0.51 + 0.43 = 0.94.',
+            },
+            {
+              q: 'One pencil is taken from each of two boxes. P(red) is 0.7 in the first box and 0.45 in the second.',
+              parts: ['No red pencil: ', 0.165, '\nRed only from box 2: ', 0.135],
+              why: [
+                [[0.685, 0.135], 'That is: not both are red.'],
+                [[0.165, 0.45], 'The first one must be not red: × 0.3.'],
+                [[0.85, 0.75], 'Multiply, do not add.'],
+              ],
+              hint: '0.3 × 0.55 and 0.3 × 0.45.',
+              ok: '0.165 + 0.135 = 0.3: the first one is not red.',
+            },
+            {
+              q: 'You spin both spinners once. What is the probability of two odd numbers?',
+              pic: [
+                'spinners',
+                [
+                  [3, 4, 5],
+                  [1, 2, 6, 8],
+                ],
+              ],
+              options: ['[[1/6]]', '[[11/12]]', '[[3/7]]', '[[1/2]]'],
+              a: 0,
+              why: [
+                '',
+                'Multiply [[2/3]] and [[1/4]], do not add.',
+                'Do not put the two spinners together.',
+                '[[2/3]] × [[1/4]] = [[2/12]].',
+              ],
+              hint: '[[2/3]] of the first and [[1/4]] of the second are odd.',
+              ok: '[[2/3]] × [[1/4]] = [[2/12]] = [[1/6]].',
+            },
+            {
+              q: 'The same spinners. What is the probability of at least one odd number?',
+              pic: [
+                'spinners',
+                [
+                  [3, 4, 5],
+                  [1, 2, 6, 8],
+                ],
+              ],
+              options: ['[[1/4]]', '[[3/4]]', '[[11/12]]', '[[5/6]]'],
+              a: 1,
+              why: [
+                'That is no odd number.',
+                '',
+                'That counts two odd numbers twice.',
+                'That is 1 − two odd numbers.',
+              ],
+              hint: 'No odd number: [[1/3]] × [[3/4]] = [[1/4]].',
+              ok: '1 − [[1/4]] = [[3/4]].',
+            },
+            {
+              q: 'P(Adam passes) = 0.9 and P(Mona passes) = 0.8. What is the probability that one passes and the other fails?',
+              parts: [0.26, ''],
+              why: [
+                [[0.72], 'That is: both pass.'],
+                [[0.18], 'That is only: Adam passes and Mona fails.'],
+                [[0.08], 'That is only: Adam fails and Mona passes.'],
+                [[0.28], 'That also counts: both fail.'],
+                [[0.02], 'That is: both fail.'],
+              ],
+              hint: '0.9 × 0.2, and 0.1 × 0.8.',
+              ok: '0.18 + 0.08 = 0.26.',
+            },
+          ],
+          end: 'You can use a tree diagram with probabilities.',
+          how: [
+            'For every question',
+            'Two branches from one point make 1.',
+            'Along the branches: multiply.',
+            'More than one path: add. At least one: 1 − none.',
+          ],
+          words: [
+            ['Branch', 'One line of the tree'],
+            ['Path', 'From the start to the end of the tree'],
+            ['At least one', 'One or more: 1 − none'],
+            ['Exactly one', 'One, not both: two paths'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Events.pictures,
+            steps: [
+              Events.branchStep(
+                {
+                  id: 'tree',
+                  tab: 'Tree',
+                  how: [
+                    'What to look for',
+                    'Follow the path from the left.',
+                    'The number at the end is the product.',
+                    'Is there another path that fits?',
+                  ],
+                },
+                DATA.tree,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three steps',
+                  'Fill in the missing branches.',
+                  'Multiply along each path.',
+                  'Add the paths that fit.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

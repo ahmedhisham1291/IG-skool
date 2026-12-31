@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Independent events lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Independent events<small>Learner 9, Chapter 12</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with chances events -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Does it change the chance?',
+          intro:
+            'Two events are independent when one of them does not change the probability of the other.',
+          given: [
+            {
+              q: 'You take a ball. What is the probability of a 4? Then you hear: the ball is white.',
+              items: [
+                ['1', true, false],
+                ['2', true, false],
+                ['3', true, false],
+                ['4', true, true],
+                ['1', false, false],
+                ['2', false, false],
+                ['3', false, false],
+                ['4', false, true],
+              ],
+              cols: 4,
+              part: 'white',
+              event: 'it is a 4',
+              kinds: [
+                ['Yes', '[[2/8]] and [[1/4]] are equal.'],
+                ['No', ''],
+              ],
+              ok: '[[2/8]] = [[1/4]]. The colour does not help: independent.',
+            },
+            {
+              q: 'You take a ball with a number from 1 to 10. Is it a multiple of 3? Then you hear: it is even.',
+              items: [
+                ['1', false, false],
+                ['2', true, false],
+                ['3', false, true],
+                ['4', true, false],
+                ['5', false, false],
+                ['6', true, true],
+                ['7', false, false],
+                ['8', true, false],
+                ['9', false, true],
+                ['10', true, false],
+              ],
+              cols: 5,
+              part: 'even',
+              event: 'multiple of 3',
+              kinds: [
+                ['Yes', ''],
+                ['No', '[[3/10]] is 0.3 and [[1/5]] is 0.2.'],
+              ],
+              ok: 'It goes from 0.3 to 0.2, so the events are not independent.',
+            },
+            {
+              q: 'The same question, but now with the numbers 1 to 12.',
+              items: [
+                ['1', false, false],
+                ['2', true, false],
+                ['3', false, true],
+                ['4', true, false],
+                ['5', false, false],
+                ['6', true, true],
+                ['7', false, false],
+                ['8', true, false],
+                ['9', false, true],
+                ['10', true, false],
+                ['11', false, false],
+                ['12', true, true],
+              ],
+              cols: 6,
+              part: 'even',
+              event: 'multiple of 3',
+              kinds: [
+                ['Yes', '[[4/12]] and [[2/6]] are both [[1/3]].'],
+                ['No', ''],
+              ],
+              ok: 'Both are [[1/3]]: independent. You must always count.',
+            },
+          ],
+          work: [
+            {
+              q: 'A bag has 3 red and 2 blue balls. You take a red one and put it back. Then you take a second ball. What is the probability of red again?',
+              parts: ['Red again: ', 3, ' out of ', 5],
+              why: [
+                [[2, 4], 'The ball is back in the bag.'],
+                [[2, 5], 'The red ball is back. There are 3 again.'],
+              ],
+              hint: 'The bag is the same as before.',
+              ok: 'Put back: independent.',
+            },
+            {
+              q: 'Again 3 red and 2 blue balls. You take a red one and keep it. Then you take a second ball. What is the probability of red again?',
+              parts: ['Red again: ', 2, ' out of ', 4],
+              why: [
+                [[3, 5], 'One red ball is out of the bag.'],
+                [[3, 4], 'The ball that is out is red.'],
+                [[2, 5], 'There are only 4 balls left.'],
+              ],
+              hint: 'What is in the bag now?',
+              ok: 'Not put back: not independent.',
+            },
+            {
+              q: 'Which two events are not independent?',
+              options: [
+                'You roll a 5. A coin shows heads.',
+                'It rains in the morning. You carry an umbrella in the morning.',
+                'The first spin is red. The second spin is red.',
+              ],
+              a: 1,
+              why: [
+                'The coin does not know what the dice shows.',
+                '',
+                'The spinner is the same for each spin.',
+              ],
+              hint: 'In which pair does one thing change the other?',
+              ok: 'Rain makes an umbrella more likely.',
+            },
+          ],
+          practice: [
+            {
+              q: 'You roll a red and a blue dice. Which pairs are independent?',
+              cols: 1,
+              options: [
+                'Red is even; blue is odd',
+                'Red is even; red is odd',
+                'Red is 6; blue is 6',
+                'Red is 6; the total is 12',
+                'Red is 6; both show the same number',
+              ],
+              a: [
+                'Red is even; blue is odd',
+                'Red is 6; blue is 6',
+                'Red is 6; both show the same number',
+              ],
+              why: {
+                'Red is even; red is odd': 'When red is even, it cannot be odd.',
+                'Red is 6; the total is 12': 'P(12) is [[1/36]], but with a red 6 it is [[1/6]].',
+              },
+              hint: 'Say "red is 6". Does the chance of the other one change?',
+              ok: 'P(same number) is [[1/6]], with a red 6 or without.',
+            },
+            {
+              q: 'One dice. A: it is even. B: it is odd. Are A and B independent?',
+              options: [
+                'Yes, they cannot happen together',
+                'No, when A happens, B cannot happen',
+                'Yes, both have the probability [[1/2]]',
+              ],
+              a: 1,
+              why: [
+                'That is mutually exclusive. It is not the same thing.',
+                '',
+                'After A happens, the probability of B is 0.',
+              ],
+              hint: 'The number is even. What is P(odd) now?',
+              ok: 'It goes from [[1/2]] to 0.',
+            },
+            {
+              q: 'You roll a dice. What is the probability of a number more than 4?',
+              parts: ['All rolls: ', 2, ' out of 6\nEven rolls: ', 1, ' out of 3'],
+              why: [
+                [[2, 2], '5 is not even.'],
+                [[3, 2], 'More than 4: the 4 does not count.'],
+              ],
+              hint: 'Even: 2, 4, 6.',
+              ok: 'Both are [[1/3]], so the events are independent.',
+            },
+            {
+              q: 'You roll a dice. What is the probability of a number less than 4?',
+              parts: ['All rolls: ', 3, ' out of 6\nEven rolls: ', 1, ' out of 3'],
+              why: [
+                [[4, 2], 'Less than 4: the 4 does not count.'],
+                [[3, 3], 'Only 2 is even and less than 4.'],
+              ],
+              hint: 'Even: 2, 4, 6.',
+              ok: '[[1/2]] and [[1/3]]: not independent.',
+            },
+            {
+              q: 'A fair coin shows heads four times one after another. What is the probability of heads next time?',
+              options: ['More than [[1/2]]', 'Less than [[1/2]]', 'Exactly [[1/2]]'],
+              a: 2,
+              why: [
+                'The coin does not remember.',
+                'Tails is not "due". The coin does not remember.',
+                '',
+              ],
+              hint: 'Does a flip change the next flip?',
+              ok: 'Each flip is independent of the others.',
+            },
+            {
+              q: 'The names of 4 boys and 2 girls are in a box. One name is taken and not put back. Then a second one. What is P(second is a girl)?',
+              parts: ['First was a girl: ', 1, ' out of 5\nFirst was a boy: ', 2, ' out of 5'],
+              why: [
+                [[2, 2], 'After a girl only 1 girl is left.'],
+                [[1, 1], 'After a boy both girls are still there.'],
+              ],
+              hint: '5 names are left. How many girls?',
+              ok: 'It changes, so the events are not independent.',
+            },
+            {
+              q: 'Again 4 boys and 2 girls. Now the first name is put back before the second one is taken. Are the events independent?',
+              options: [
+                'Yes, it is always 2 girls out of 6 names',
+                'No, the first name changes the box',
+                'No, there are fewer girls',
+              ],
+              a: 0,
+              why: [
+                '',
+                'The name is back, so the box is the same.',
+                'Equally likely names, but the number of girls does not matter here.',
+              ],
+              hint: 'What is in the box before the second name?',
+              ok: '[[2/6]] every time.',
+            },
+            {
+              q: 'One card is chosen. What is the probability that the letter is in the word GIRL?',
+              pic: ['balls', ['E', 'G', 'I', 'L', 'N', 'O', 'R', 'T'], 8],
+              parts: ['It is in LION: ', 2, ' out of 4\nIt is not in LION: ', 2, ' out of 4'],
+              why: [
+                [[4, 4], 'Only count the letters that are in both words.'],
+                [[1, 3], 'I and L are in both words.'],
+                [[2, 1], 'G and R are not in LION.'],
+              ],
+              hint: 'LION has L, I, O, N. The others are E, G, R, T.',
+              ok: 'The same, so the events are independent.',
+            },
+            {
+              q: 'The same cards. What is the probability that the letter is in the word TIGER?',
+              pic: ['balls', ['E', 'G', 'I', 'L', 'N', 'O', 'R', 'T'], 8],
+              parts: ['It is in LION: ', 1, ' out of 4\nIt is not in LION: ', 4, ' out of 4'],
+              why: [
+                [[1, 3], 'E, G, R and T are all in TIGER.'],
+                [[2, 4], 'Only I is in both words.'],
+              ],
+              hint: 'LION has L, I, O, N. The others are E, G, R, T.',
+              ok: 'Very different, so they are not independent.',
+            },
+            {
+              q: 'A drawer has 5 black, 3 white and 2 grey socks. You take a black sock and keep it. In the last line, two black socks are out.',
+              parts: [
+                'Second is black: ',
+                4,
+                ' out of 9\nSecond is white: ',
+                3,
+                ' out of 9\nThird is black: ',
+                3,
+                ' out of 8',
+              ],
+              why: [
+                [[5, 3, 5], 'Black socks are taken out. Count again.'],
+                [[4, 2, 3], 'No white sock was taken.'],
+                [[4, 3, 4], 'Before the third sock, two black ones are out.'],
+              ],
+              hint: '9 socks are left, 4 of them black.',
+              ok: 'Each sock that you keep changes the next chance.',
+            },
+          ],
+          end: 'You can test if two events are independent.',
+          how: [
+            'For every question',
+            'Find the probability without the news.',
+            'Find it again with the news.',
+            'The same: independent.',
+          ],
+          words: [
+            ['Independent', 'One event does not change the probability of the other'],
+            ['Put back', 'The bag is the same again'],
+            ['Not put back', 'One less, so the next chance changes'],
+            ['Mutually exclusive', 'Cannot happen together. Not the same as independent'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Events.pictures,
+            steps: [
+              Events.givenStep(
+                {
+                  id: 'given',
+                  tab: 'Look twice',
+                  how: [
+                    'What to look for',
+                    'A green ring is what you want.',
+                    'First count in all the balls.',
+                    'Then count only in the part.',
+                  ],
+                },
+                DATA.given,
+              ),
+              {
+                id: 'work',
+                tab: 'Bag',
+                how: [
+                  'Three questions',
+                  'Is it put back?',
+                  'How many are left?',
+                  'How many of them do you want?',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

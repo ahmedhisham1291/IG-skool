@@ -2,7 +2,7 @@
 
 The whole method, so that any agent makes the same lab with the same quality. The owner approved this style on
 30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Learner 8 chapters 1, 2, 4, 12, 13, 15 and 16 and of
-Learner 9 chapters 7, 9 and 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
+Learner 9 chapters 7, 9, 12 and 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
 wins, and you correct this page in the same pull request.
 
 What the owner asked for, in short: like the recap labs, elegant and clear, no stories. Real questions of the kind the
@@ -131,6 +131,7 @@ write a space: `24 000`.
 | `with intervals`, `Intervals` | open and closed circles on a number line (`line`); `rayStep`, `fitStep` |
 | `with decimals`, `Decimals` | decimals in columns, a line with tenths (`scale`), a point that moves, a bar in pieces; `orderStep`, `pointStep`, `piecesStep`, `sizeStep`, `pairStep`. For shapes too, write `algebra decimals` |
 | `with sequences`, `Sequences` | a function machine (`machine`), square patterns of dots (`dots`); `jumpStep` (first and second differences), `runStep` (a rule, also backwards), `fitStep` (an *n*th term), `mapStep` (all inputs of an output). For `Algebra.chainStep` too, write `algebra sequences` |
+| `with chances events`, `Events` | balls (`balls`), a tree with probabilities (`branches`), spinners (`spinners`), relative frequency (`graph`); `eitherStep` (A or B), `givenStep` (does it change the chance), `branchStep`, `settleStep` (many trials). The throws come from `chances`, so write both names |
 
 The comment above each step in `tooling/labs/kit/<part>.js` says what its data is. **A chapter with its own kind of drawing gets a
 new part**, not code copied into its labs: `kit/<name>.js` and `.css`, the name in `EXTRAS` of `kit.mjs` and in `NAMES` of
@@ -159,7 +160,8 @@ node tooling/labs/make/list-questions.mjs content/year-8/12-ratio-and-proportion
 - Test the step's tasks too: the goal can be reached, exactly once; the numbers in its `ok` text are right.
 - Test that the thing can exist: a pyramid that stands, a net that folds, a sloping side as long as it says, a hidden length that
   the drawing really has.
-- **Change one number of the lab once: the test must fail.** Then put it back.
+- **Change the numbers of the lab, one at a time: the test must fail each time**: `node tooling/labs/make/mutate.mjs <chapter folder>`. It puts every
+  lab back. A number that it names as missed is not read by the test: read it from the question.
 
 `node --test content/year-8/<chapter>/*/lab.test.mjs tooling/labs/*.test.mjs`
 

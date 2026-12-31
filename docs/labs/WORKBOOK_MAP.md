@@ -124,10 +124,10 @@ Which pages of the owner's two workbooks a lab is made from. The method is in
 | 10.4 | 134 to 138 | `10-4-0a-where-two-lines-cross`<br>`10-4-0b-speed-time-graphs` | two lines that cross | units on the axes, fixed cost, read between points |
 | 11.1 | 138 to 142 | `11-1-0a-using-ratios` | blocks (`Ratios`) | one share known, the difference known, three parts |
 | 11.2 | 142 to 147 | `11-2-0a-direct-proportion`<br>`11-2-0b-inverse-proportion` | two rows that grow together or against each other | which kind is it, neither, more workers less time |
-| 12.1 | 147 to 149 | `12-1-0a-mutually-exclusive-events` | a table of all the parts that makes 1 | two events that can happen together |
-| 12.2 | 149 to 151 | `12-2-0a-independent-events` | two spinners side by side | does the first change the second |
-| 12.3 | 151 to 154 | `12-3-0a-tree-diagrams` | a tree with probabilities (`Chances`) | at least one, and against or, not the same on each branch |
-| 12.4 | 154 to 157 | `12-4-0a-chance-experiments` | throws that settle (`Chances`) | how many throws are enough, compare two people |
+| 12.1 | 147 to 149 | `12-1-0a-mutually-exclusive-events` | done: play it | done: `list-questions.mjs` |
+| 12.2 | 149 to 151 | `12-2-0a-independent-events` | done: play it | done: `list-questions.mjs` |
+| 12.3 | 151 to 154 | `12-3-0a-tree-diagrams` | done: play it | done: `list-questions.mjs` |
+| 12.4 | 154 to 157 | `12-4-0a-chance-experiments` | done: play it | done: `list-questions.mjs` |
 | 13.1 | 157 to 161 | `13-1-0a-bearings-on-a-scale-drawing`<br>`13-1-0b-finding-a-position-from-two-bearings`<br>`13-1-0c-the-return-journey` | turn from north, measure to scale | back bearings, two legs, scale with units |
 | 13.2 | 161 to 165 | `13-2-0a-points-on-a-line-segment` | a point that divides the line | a third and not a half, backwards, negative numbers |
 | 13.3 | 165 to 169 | `13-3-0a-combining-transformations`<br>`13-3-0b-describing-transformations` | two moves after each other | order matters, describe the single move, *y* = −*x* |
