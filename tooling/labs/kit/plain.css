@@ -227,6 +227,8 @@ button.tile[aria-pressed='true'],
   align-items: center;
   justify-content: center;
   gap: 8px;
+  /* With large text on the phone the buttons take a second row. */
+  flex-wrap: wrap;
 }
 .move output {
   font-family: var(--font);
@@ -298,6 +300,9 @@ button.tile[aria-pressed='true'],
   padding: 3px 0;
 }
 
+.wide {
+  overflow-x: auto;
+}
 .data {
   width: 100%;
   max-width: 480px;

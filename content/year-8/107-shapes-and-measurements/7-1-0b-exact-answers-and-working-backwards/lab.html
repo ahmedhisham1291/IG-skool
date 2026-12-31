@@ -647,6 +647,8 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
+        /* With large text on the phone the buttons take a second row. */
+        flex-wrap: wrap;
       }
       .move output {
         font-family: var(--font);
@@ -718,6 +720,9 @@
         padding: 3px 0;
       }
 
+      .wide {
+        overflow-x: auto;
+      }
       .data {
         width: 100%;
         max-width: 480px;
@@ -1826,7 +1831,10 @@
             });
             t.appendChild(tr);
           });
-          $('boards').appendChild(t);
+          // With large text a wide table moves sideways in its own box, not the whole page.
+          var box = make('div', { cls: 'wide' });
+          box.appendChild(t);
+          $('boards').appendChild(box);
         }
         /** The table as a picture of a question: ['table', rows, title, cells to mark at the end]. */
         function table(ui, a, st) {

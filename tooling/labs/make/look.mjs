@@ -59,6 +59,24 @@ if (views.length === 0) {
   }
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   if (wide > 0) problems.push(`${wide} points too wide`);
+  // The phone keeps the system text size: at twice the size nothing may scroll sideways either.
+  const phone = await browser.newContext({
+    viewport: { width: 360, height: 720 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  const large = await phone.newPage();
+  await large.goto(pathToFileURL(resolve(lab)).href);
+  await large.addStyleTag({
+    content: `${fonts.join('')}html{-webkit-text-size-adjust:200%;text-size-adjust:200%}`,
+  });
+  await large.evaluate(() => document.fonts.ready);
+  for (const tab of await large.locator('.tab').all()) {
+    await tab.click();
+    const over = await large.evaluate(() => document.documentElement.scrollWidth - 360);
+    if (over > 0)
+      problems.push(`${await tab.textContent()}: ${over} points too wide with large text`);
+  }
 } else {
   for (const view of views) {
     const [, t, k, taps] = /^(\d+):(\d+):?(.*)$/s.exec(view);

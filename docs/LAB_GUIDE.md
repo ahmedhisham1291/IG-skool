@@ -190,6 +190,8 @@ node tooling/labs/make/look.mjs content/year-8/<chapter>/<lesson>/lab.html <fold
 node tooling/labs/make/look.mjs <same lab.html> <folder> "0:0:Longer*6" "0:2:Move right*3"
 ```
 
+It also opens every tab with the phone's text at twice its size and says so when a view is then too wide.
+
 The first makes sheets of every tab, task and question; the second shows a step after some taps. **Open the pictures and look at each
 view**: the tests passed while all of these were wrong.
 

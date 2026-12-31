@@ -644,7 +644,10 @@ var Lab = (function () {
       });
       t.appendChild(tr);
     });
-    $('boards').appendChild(t);
+    // With large text a wide table moves sideways in its own box, not the whole page.
+    var box = make('div', { cls: 'wide' });
+    box.appendChild(t);
+    $('boards').appendChild(box);
   }
   /** The table as a picture of a question: ['table', rows, title, cells to mark at the end]. */
   function table(ui, a, st) {
