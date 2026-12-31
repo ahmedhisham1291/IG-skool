@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>A function as an equation lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">A function as an equation<small>Learner 9, Chapter 9</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra sequences -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'From the machine to the equation',
+          intro:
+            'Write what each box does to *x*. A bracket shows that something happens before the power.',
+          build: [
+            {
+              q: 'Build the machine for *y* = *x*² + 3.',
+              letter: 'x',
+              ops: ['+ 3', 'square', '× 2'],
+              way: [1, 0],
+              see: ['*x*²', '*x*² + 3'],
+              no: { '× 2': '*x*² is *x* × *x*, not 2 × *x*.' },
+              ok: 'Only *x* is squared. The 3 comes after it.',
+            },
+            {
+              q: 'Build the machine for *y* = (*x* + 3)².',
+              letter: 'x',
+              ops: ['square', '+ 3', '× 2'],
+              way: [1, 0],
+              see: ['*x* + 3', '(*x* + 3)²'],
+              no: { '× 2': 'The small 2 means square, not × 2.' },
+              ok: 'The bracket comes first. Then all of it is squared.',
+            },
+            {
+              q: 'Build the machine for *y* = [[*x*³/2]].',
+              letter: 'x',
+              ops: ['÷ 2', 'cube', '÷ 3'],
+              way: [1, 0],
+              see: ['*x*³', '[[*x*³/2]]'],
+              no: { '÷ 3': 'The small 3 means cube, not ÷ 3.' },
+              ok: 'The 2 is not cubed, so ÷ 2 comes after it.',
+            },
+          ],
+          work: [
+            {
+              q: 'Which equation is it?',
+              pic: ['machine', { ops: ['× 4', 'square'] }],
+              options: ['*y* = 4*x*²', '*y* = (4*x*)²', '*y* = 8*x*'],
+              a: 1,
+              why: [
+                'There only *x* is squared. Here × 4 comes first.',
+                '',
+                'Square means times itself, not × 2.',
+              ],
+              hint: '4*x* is squared, all of it.',
+              ok: 'Test with *x* = 1: 4² = 16.',
+            },
+            {
+              q: 'Which equation fits the table?',
+              pic: [
+                'table',
+                [
+                  ['*x*', 1, 2, 3, 4],
+                  ['*y*', -1, 2, 7, 14],
+                ],
+              ],
+              options: ['*y* = *x*² − 2', '*y* = 3*x* − 4', '*y* = (*x* − 2)²'],
+              a: 0,
+              why: ['', 'That fits 1 and 2, but for 3 it gives 5.', 'For *x* = 1 that gives 1.'],
+              hint: 'Compare with 1, 4, 9, 16.',
+              ok: 'Each output is 2 less than a square.',
+            },
+            {
+              q: 'The function is *y* = *x*² + 5. Which equation goes backwards, from *y* to *x*? Take only positive *x*.',
+              options: ['*x* = √*y* − 5', '*x* = √(*y* − 5)', '*x* = (*y* − 5)²'],
+              a: 1,
+              why: [
+                'There the root comes first. Undo + 5 first.',
+                '',
+                'The opposite of a square is a square root.',
+              ],
+              hint: 'Undo the last step first: − 5.',
+              ok: 'Test: *x* = 2 gives 9, and √(9 − 5) = 2.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Which equation is it?',
+              pic: ['machine', { ops: ['cube', '− 4'] }],
+              options: ['*y* = (*x* − 4)³', '*y* = *x*³ − 4', '*y* = 3*x* − 4'],
+              a: 1,
+              why: ['There − 4 comes first.', '', 'Cube is not × 3.'],
+              hint: 'First *x*³, then − 4.',
+              ok: '*y* = *x*³ − 4.',
+            },
+            {
+              q: 'Which machine is *y* = ([[*x*/3]])²?',
+              options: ['Square, then ÷ 3', '÷ 3, then square', '÷ 3, then × 2'],
+              a: 1,
+              why: ['That is [[*x*²/3]].', '', 'The small 2 means square.'],
+              hint: 'What is in the bracket?',
+              ok: 'The bracket comes first.',
+            },
+            {
+              q: 'Work out both for *x* = 6.',
+              parts: ['[[*x*²/3]] = ', 12, '\n([[*x*/3]])² = ', 4],
+              why: [
+                [[4, 12], 'Look which part has the small 2.'],
+                [[4, 4], 'Only *x* is squared in the first one.'],
+                [[12, 12], 'In the second one first divide, then square.'],
+              ],
+              hint: '36 ÷ 3. Then 2².',
+              ok: 'The bracket makes a difference.',
+            },
+            {
+              q: 'Which ones give 36 for *x* = 3?',
+              cols: 2,
+              options: ['4*x*²', '(2*x*)²', '6*x*²', '(*x* + 3)²', '*x*³ + 6'],
+              a: ['4*x*²', '(2*x*)²', '(*x* + 3)²'],
+              why: { '6*x*²': '6 × 9 = 54.', '*x*³ + 6': '27 + 6 = 33.' },
+              hint: 'Put 3 in place of *x*.',
+              ok: '4 × 9, 6² and 6².',
+            },
+            {
+              q: 'The function is *y* = *x*³ − 10. Which equation goes backwards?',
+              options: ['*x* = ∛*y* + 10', '*x* = ∛(*y* + 10)', '*x* = [[*y* + 10/3]]'],
+              a: 1,
+              why: [
+                'Undo − 10 first. Then the cube root.',
+                '',
+                'The opposite of cube is the cube root, not ÷ 3.',
+              ],
+              hint: 'Undo the last step first: + 10.',
+              ok: 'Test: *x* = 3 gives 17, and ∛27 = 3.',
+            },
+            {
+              q: 'The function is *y* = (3*x*)². Which equation goes backwards? Take only positive *x*.',
+              options: ['*x* = [[√*y*/3]]', '*x* = 3√*y*', '*x* = √*y* − 3'],
+              a: 0,
+              why: ['', 'The opposite of × 3 is ÷ 3.', 'The opposite of × 3 is ÷ 3, not − 3.'],
+              hint: 'First the square root, then ÷ 3.',
+              ok: 'Test: *x* = 2 gives 36, and 6 ÷ 3 = 2.',
+            },
+            {
+              q: 'Which equations go backwards for this table?',
+              pic: [
+                'table',
+                [
+                  ['*x*', 3, 6, 9],
+                  ['*y*', 1, 4, 9],
+                ],
+              ],
+              cols: 2,
+              options: ['*x* = √(9*y*)', '*x* = 3√*y*', '*x* = √(3*y*)', '*x* = 9√*y*'],
+              a: ['*x* = √(9*y*)', '*x* = 3√*y*'],
+              why: {
+                '*x* = √(3*y*)': 'For *y* = 1 it must be 3.',
+                '*x* = 9√*y*': 'For *y* = 1 it must be 3.',
+              },
+              hint: 'Put *y* = 1 and *y* = 4 into each one.',
+              ok: 'Both are right: √9 = 3.',
+            },
+            {
+              q: 'Which functions are linear?',
+              cols: 2,
+              options: [
+                '*y* = 9*x*',
+                '*y* = *x*² − 4',
+                '*y* = *x* − 4',
+                '*y* = [[*x*/3]]',
+                '*y* = *x*³',
+              ],
+              a: ['*y* = 9*x*', '*y* = *x* − 4', '*y* = [[*x*/3]]'],
+              why: { '*y* = *x*² − 4': 'It has a square.', '*y* = *x*³': 'It has a cube.' },
+              hint: 'A linear function has no power of *x*.',
+              ok: 'The outputs go up by the same number each time.',
+            },
+            {
+              q: 'The function is *y* = (*x* − 2)². Go forwards with *x* = 7, then backwards.',
+              parts: ['*y* = (7 − 2)² = ', 25, '\n√*y* = ', 5, '\n√*y* + 2 = ', 7],
+              why: [
+                [[45, 5, 7], 'The bracket comes first.'],
+                [[25, 12.5, 14.5], 'Find the square root, do not halve.'],
+              ],
+              hint: '5² = 25.',
+              ok: 'You are back at 7, so the backwards equation is right.',
+            },
+            {
+              q: 'The function is *y* = ?*x*³. Use the table to find the missing number. Then find *y* when *x* = −2.',
+              neg: true,
+              pic: [
+                'table',
+                [
+                  ['*x*', 1, 2, 4],
+                  ['*y*', 3, 24, 192],
+                ],
+              ],
+              parts: ['Number: ', 3, '\n*y* = ', -24],
+              why: [
+                [[12, -96], '2³ is 8. 8 × ? = 24.'],
+                [[3, 24], '(−2)³ is −8.'],
+                [[3, -216], 'Only *x* is cubed, not the 3.'],
+              ],
+              hint: 'For *x* = 1 the output is the number itself.',
+              ok: '3 × (−8) = −24.',
+            },
+          ],
+          end: 'You can write a function as an equation.',
+          how: [
+            'For every question',
+            'Go through the machine from the left.',
+            'Something before the power needs a bracket.',
+            'Backwards: undo the last step first.',
+          ],
+          words: [
+            ['*y* = *x*² + 3', 'Square, then add 3'],
+            ['*y* = (*x* + 3)²', 'Add 3, then square'],
+            ['√', 'Square root, undoes a square'],
+            ['∛', 'Cube root, undoes a cube'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Sequences.pictures,
+            steps: [
+              Algebra.chainStep(
+                {
+                  id: 'build',
+                  tab: 'Build',
+                  how: [
+                    'What to look for',
+                    'What happens to *x* first?',
+                    'A bracket comes before the power.',
+                    'No bracket: the power comes first.',
+                  ],
+                },
+                DATA.build,
+              ),
+              {
+                id: 'work',
+                tab: 'Equation',
+                how: [
+                  'Three steps',
+                  'Write what the first box does.',
+                  'Then the second box.',
+                  'Test with a small number.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

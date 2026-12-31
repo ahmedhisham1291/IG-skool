@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Sequences with squares lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Sequences with squares<small>Learner 9, Chapter 9</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra sequences -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Use the rule on the last term',
+          intro: 'A rule can have two steps. The order of the steps matters.',
+          rule: [
+            {
+              q: 'The rule is: square, then subtract 5. Tap the steps in the right order.',
+              first: 3,
+              ops: [
+                ['square', 'pow', 2],
+                ['− 5', 'add', -5],
+              ],
+              times: 2,
+              no: 'Read the rule again: first square, then subtract 5.',
+              ok: '3, 4, 11. For each new term the rule starts again.',
+            },
+            {
+              q: 'The rule is: subtract 5, then square. Make the terms.',
+              first: 3,
+              ops: [
+                ['− 5', 'add', -5],
+                ['square', 'pow', 2],
+              ],
+              times: 2,
+              no: 'Read the rule again: first subtract 5, then square.',
+              ok: '3, 4, 1. The other order gives other terms.',
+            },
+            {
+              q: 'The rule is: multiply by 2, then add 4. The third term is 28. Go back to the first term.',
+              first: 28,
+              ops: [
+                ['− 4', 'add', -4],
+                ['÷ 2', 'div', 2],
+              ],
+              times: 2,
+              back: true,
+              no: 'Go backwards: undo the last step first. The last step was + 4.',
+              ok: 'Backwards: − 4 first, then ÷ 2.',
+            },
+          ],
+          work: [
+            {
+              q: 'The first term is −3. The rule is: add 1, then square. Write the next two terms.',
+              neg: true,
+              parts: ['−3, ', 4, ', ', 25],
+              why: [
+                [[-4, 9], 'A negative times a negative is positive.'],
+                [[10, 101], 'First add 1, then square.'],
+                [[4, 17], 'First 4 + 1 = 5, then square.'],
+              ],
+              hint: '−3 + 1 = −2. Then square it.',
+              ok: '(−2)² = 4 and 5² = 25.',
+            },
+            {
+              q: 'The first term is −2. The rule is: cube, then add 10. Write the next two terms.',
+              parts: ['−2, ', 2, ', ', 18],
+              why: [
+                [[18, 5842], '(−2)³ is −8, not 8.'],
+                [[4, 22], '(−2)³ is −2 × −2 × −2 = −8.'],
+                [[2, 16], '2³ is 8, not 6.'],
+              ],
+              hint: '−2 × −2 × −2 = −8.',
+              ok: '−8 + 10 = 2 and 8 + 10 = 18.',
+            },
+            {
+              q: 'A sequence starts with 5, 27, 731. Which rule fits?',
+              options: ['Multiply by 5, then add 2', 'Square, then add 2', 'Add 22'],
+              a: 1,
+              why: ['That gives 27, but then 137.', '', 'That gives 27, but then 49.'],
+              hint: 'Test the rule on 27 as well.',
+              ok: '27² + 2 = 729 + 2 = 731.',
+            },
+          ],
+          practice: [
+            {
+              q: 'The first term is 4. The rule is: square, then subtract 10. Write the next two terms.',
+              neg: true,
+              parts: ['4, ', 6, ', ', 26],
+              why: [
+                [[36, 676], 'First square, then subtract 10.'],
+                [[6, -4], 'Square 6 as well.'],
+                [[6, 2], '6² is 36, not 12.'],
+              ],
+              hint: '4² = 16.',
+              ok: '16 − 10 = 6 and 36 − 10 = 26.',
+            },
+            {
+              q: 'The first term is 1. The rule is: subtract 3, then square. Write the next two terms.',
+              neg: true,
+              parts: ['1, ', 4, ', ', 1],
+              why: [
+                [[-4, 49], '(−2)² = −2 × −2 = 4.'],
+                [[-2, 1], 'First subtract 3, then square.'],
+              ],
+              hint: '1 − 3 = −2. Then square it.',
+              ok: '4 − 3 = 1 and 1² = 1.',
+            },
+            {
+              q: 'A sequence starts with 2, 3, 8. Which rule fits?',
+              options: [
+                'Square, then subtract 1',
+                'Subtract 1, then square',
+                'Multiply by 3, then subtract 3',
+              ],
+              a: 0,
+              why: ['', 'That gives 1 after 2.', 'That gives 3, but then 6.'],
+              hint: 'Test each rule on 2 and on 3.',
+              ok: '4 − 1 = 3 and 9 − 1 = 8.',
+            },
+            {
+              q: 'The first term is 2. The rule is: subtract 1, then cube. Write the next three terms.',
+              neg: true,
+              parts: ['2, ', 1, ', ', 0, ', ', -1],
+              why: [
+                [[1, 0, 1], '0 − 1 = −1, and (−1)³ is negative.'],
+                [[7, 342, 0], 'First subtract 1, then cube.'],
+              ],
+              hint: '1³ = 1, then 0³, then (−1)³.',
+              ok: '1, 0, −1.',
+            },
+            {
+              q: 'The first term is −2. The rule is: power 4, then subtract 15. Write the next two terms.',
+              neg: true,
+              parts: ['−2, ', 1, ', ', -14],
+              why: [
+                [[-31, 0], '(−2)^{4} is positive: 4 × 4 = 16.'],
+                [[1, -11], '1^{4} is 1, not 4.'],
+                [[-23, 0], '(−2)^{4} is −2 × −2 × −2 × −2 = 16.'],
+              ],
+              hint: '(−2)^{4} = 16.',
+              ok: '16 − 15 = 1 and 1 − 15 = −14.',
+            },
+            {
+              q: 'The rule is: multiply by 2, then subtract 4. The fifth term is 44. What is the third term?',
+              parts: [14, ''],
+              why: [
+                [[24], 'That is the fourth term. Go back once more.'],
+                [[84], 'Undo the rule: first add 4, then divide by 2.'],
+                [[18], 'Undo the last step first: add 4, then divide by 2.'],
+                [[9], 'That is the second term.'],
+              ],
+              hint: '44 + 4 = 48, and 48 ÷ 2 = 24.',
+              ok: '44, 24, 14.',
+            },
+            {
+              q: 'The rule is: multiply by [[1/2]], then add 10. The fourth term is 19. What is the second term?',
+              parts: [16, ''],
+              why: [
+                [[18], 'That is the third term.'],
+                [[4.5], 'The opposite of × [[1/2]] is × 2.'],
+                [[12], 'That is the first term.'],
+              ],
+              hint: '19 − 10 = 9, and 9 × 2 = 18.',
+              ok: '19, 18, 16.',
+            },
+            {
+              q: 'The first term is −3. The rule is: square, then subtract 6. How many terms of the sequence are negative?',
+              options: ['One', 'Two', 'All of them'],
+              a: 0,
+              why: ['', '(−3)² − 6 = 3, and 3² − 6 = 3.', '(−3)² is 9, a positive number.'],
+              hint: 'Work out the next two terms.',
+              ok: '−3, 3, 3, 3: only the first one.',
+            },
+            {
+              q: 'The rule is: add a number, then cube. The third term is 0 and the fourth term is 1.',
+              neg: true,
+              parts: ['The number: ', 1, '\nSecond term: ', -1, '\nFirst term: ', -2],
+              why: [
+                [[1, 1, 0], 'The second term + 1 must be 0.'],
+                [[1, -1, 0], 'The first term + 1 must be −1, because (−1)³ = −1.'],
+              ],
+              hint: '0 + ? = 1. Then go backwards.',
+              ok: '−2, −1, 0, 1.',
+            },
+            {
+              q: 'The first term is −3. The rule is: cube, then add a number. The second term is positive. Which number can it be?',
+              options: ['9', '20', '27', '30'],
+              a: 3,
+              why: [
+                '(−3)³ is −27, not −9.',
+                '−27 + 20 is negative.',
+                '−27 + 27 is 0, and 0 is not positive.',
+                '',
+              ],
+              hint: '(−3)³ = −27.',
+              ok: '−27 + 30 = 3.',
+            },
+          ],
+          end: 'You can use rules with squares and cubes.',
+          how: [
+            'For every question',
+            'Do the steps in the order of the words.',
+            'Take care with a minus: (−2)² = 4, (−2)³ = −8.',
+            'Backwards: undo the last step first.',
+          ],
+          words: [
+            ['Square', 'Multiply a number by itself'],
+            ['Cube', 'The number three times as a factor'],
+            ['Power 4', 'The number four times as a factor'],
+            ['Undo', '− for +, ÷ for ×'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Sequences.pictures,
+            steps: [
+              Sequences.runStep(
+                {
+                  id: 'rule',
+                  tab: 'Rule',
+                  how: [
+                    'What to look for',
+                    'Which step comes first?',
+                    'The new term goes into the rule again.',
+                    'Backwards: the last step comes first.',
+                  ],
+                },
+                DATA.rule,
+              ),
+              {
+                id: 'work',
+                tab: 'Terms',
+                how: [
+                  'Three steps',
+                  'Do the first step.',
+                  'Do the second step.',
+                  'Start again with the new term.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
