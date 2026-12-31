@@ -5,12 +5,18 @@ import { GiftRowView } from '../components/GiftRow';
 import { GiftSheet } from '../components/GiftSheet';
 import { PointsCellView } from '../components/Points';
 import { StreakCellView } from '../components/Streak';
+import { openGift, type GiftGoal } from '../model/gift';
 import { certificateSample, rewardSamples, streakSamples } from '../model/samples';
 import { PointsView } from './PointsScreen';
 import { StreakView } from './StreakScreen';
 
 const noop = () => undefined;
 const group = 'Rewards';
+const giftOf = (sample: keyof typeof rewardSamples, goal: GiftGoal) => ({
+  goal,
+  have: goal === 'points' ? rewardSamples[sample].points : streakSamples.running.days,
+  gift: openGift(rewardSamples[sample], goal),
+});
 
 export const rewardsGallery: GalleryEntry[] = [
   {
@@ -20,6 +26,7 @@ export const rewardsGallery: GalleryEntry[] = [
     render: () => (
       <StreakView
         state={{ status: 'ready', data: streakSamples.running }}
+        gift={openGift(rewardSamples.onTheWay, 'streak')}
         onRetry={noop}
         onBack={noop}
       />
@@ -108,11 +115,30 @@ export const rewardsGallery: GalleryEntry[] = [
     title: 'The parent changes a gift',
     render: () => (
       <Screen title="Omar">
-        <GiftRowView rewards={rewardSamples.onTheWay} onPress={noop} />
+        <GiftRowView {...giftOf('onTheWay', 'points')} onPress={noop} />
+        <GiftRowView {...giftOf('onTheWay', 'streak')} onPress={noop} />
         <GiftSheet
           visible
           name="Omar"
-          rewards={rewardSamples.onTheWay}
+          {...giftOf('onTheWay', 'points')}
+          onChange={noop}
+          working={null}
+          error={null}
+          onClose={noop}
+        />
+      </Screen>
+    ),
+  },
+  {
+    id: 'gift-sheet-streak',
+    group,
+    title: 'The parent promises a gift for a streak',
+    render: () => (
+      <Screen title="Omar">
+        <GiftSheet
+          visible
+          name="Omar"
+          {...giftOf('noGift', 'streak')}
           onChange={noop}
           working={null}
           error={null}
@@ -127,11 +153,12 @@ export const rewardsGallery: GalleryEntry[] = [
     title: 'The parent gives a gift',
     render: () => (
       <Screen title="Omar">
-        <GiftRowView rewards={rewardSamples.reached} onPress={noop} />
+        <GiftRowView {...giftOf('reached', 'points')} onPress={noop} />
+        <GiftRowView {...giftOf('reached', 'streak')} onPress={noop} />
         <GiftSheet
           visible
           name="Omar"
-          rewards={rewardSamples.reached}
+          {...giftOf('reached', 'points')}
           onChange={noop}
           working={null}
           error={null}

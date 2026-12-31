@@ -168,4 +168,5 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0178](0178-a-hint-is-not-mastery.md) | A quiz question right only after a hint waits in Master My Mistakes until it is right without one: `question_help` |
 | [0179](0179-streak-rewards.md) | A daily streak earns a named badge and points at 3, 7, 14, 30, 60 and 100 days, on top of the 200 points a day |
 | [0180](0180-ready-for-a-private-repository.md) | Every check also runs in a private repository: a code scan of our own beside CodeQL, a signed-in fetch and longer limits |
+| [0181](0181-a-gift-for-a-streak.md) | A parent can promise a gift for days in a row, beside the gift for points; it spends no points |
 | [0182](0182-everything-is-listed.md) | Every chapter and lesson is listed, unfinished ones as "Coming Soon" and closed; chapter lab and chapter exam always stand there, highlighted |

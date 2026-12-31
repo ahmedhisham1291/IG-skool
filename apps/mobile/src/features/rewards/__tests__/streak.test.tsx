@@ -4,9 +4,11 @@ import type { ReactNode } from 'react';
 import { strings } from '@/strings';
 import { fetchStudyDays } from '../api/studyDays';
 import { KidStreakRow, StreakCell } from '../components/Streak';
-import { dayKey, streakState } from '../model/streak';
+import { dayKey, streakState, type StreakState } from '../model/streak';
 import { nextReward } from '../components/StreakRewards';
-import { StreakScreen } from '../screens/StreakScreen';
+import { openGift } from '../model/gift';
+import { rewardSamples, streakSamples } from '../model/samples';
+import { StreakScreen, StreakView } from '../screens/StreakScreen';
 
 jest.mock('../api/studyDays', () => ({ fetchStudyDays: jest.fn() }));
 jest.mock('@/features/auth', () => ({ useCurrentUserId: () => 'kid-1' }));
@@ -89,6 +91,21 @@ describe('on the screens', () => {
     expect(screen.getByLabelText(words.spoken(words.names[3], 3, 20, true))).toBeTruthy();
     expect(screen.getByLabelText(words.spoken(words.names[7], 7, 50, false))).toBeTruthy();
     expect(nextReward(100)).toBeNull();
+  });
+
+  it('shows what is left to the gift of the parent, and keeps a reached one', async () => {
+    const view = (state: StreakState, sample: 'onTheWay' | 'reached') => (
+      <StreakView
+        state={{ status: 'ready', data: state }}
+        gift={openGift(rewardSamples[sample], 'streak')}
+        onRetry={jest.fn()}
+        onBack={jest.fn()}
+      />
+    );
+    const shown = await render(view(streakSamples.running, 'onTheWay'));
+    expect(screen.getByText(words.gift(18, 'A football'))).toBeTruthy();
+    await shown.rerender(view(streakSamples.none, 'reached'));
+    expect(screen.getByText(strings.rewards.points.reached('A football'))).toBeTruthy();
   });
 
   it('shows a parent nothing before there is a streak', async () => {

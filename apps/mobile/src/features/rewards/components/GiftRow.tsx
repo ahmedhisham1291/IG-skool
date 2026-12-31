@@ -1,40 +1,55 @@
-// The gift on a child's page of the parent: the points, what was promised, and the sheet for it.
-import type { KidRewards } from '@ig-skool/shared';
+// The gifts on a child's page of the parent, one for points and one for a streak: how far the child
+// is, and the sheet to promise, change or give each.
 import { useState } from 'react';
 import { showError } from '@/lib/errors';
 import { strings } from '@/strings';
 import { Row, toast } from '@/ui';
-import { Gift } from '@/ui/icons';
+import { Flame, Gift } from '@/ui/icons';
 import { useChangeGift, useRewards, type GiftChange } from '../hooks/useRewards';
+import { useStreak } from '../hooks/useStreak';
+import { openGift, type GiftGoal, type OpenGift } from '../model/gift';
 import { GiftSheet } from './GiftSheet';
 
 const words = strings.rewards.gift;
 
-export function GiftRowView({ rewards, onPress }: { rewards: KidRewards; onPress: () => void }) {
-  const { gift, points } = rewards;
+export interface GiftRowViewProps {
+  goal: GiftGoal;
+  /** The points or the days the child has now. */
+  have: number;
+  gift: OpenGift | null;
+  onPress: () => void;
+}
+
+export function GiftRowView({ goal, have, gift, onPress }: GiftRowViewProps) {
+  const own = words[goal];
   const line = !gift
-    ? words.none(points)
-    : gift.reached_at
+    ? own.none(have)
+    : gift.reached
       ? words.readyToGive
-      : words.progress(points, gift.points);
+      : own.progress(have, gift.target);
   return (
     <Row
-      icon={Gift}
-      title={gift ? words.rowTitle(gift.title) : words.promise}
+      icon={goal === 'points' ? Gift : Flame}
+      title={gift ? words.rowTitle(gift.title) : own.promise}
       subtitle={line}
       onPress={onPress}
       last
-      testID="gift-row"
+      testID={`gift-row-${goal}`}
     />
   );
 }
 
-export function GiftRow({ kidId, name }: { kidId: string; name: string }) {
-  const { data } = useRewards(kidId);
-  const change = useChangeGift(kidId);
+function GiftOf(props: {
+  kidId: string;
+  name: string;
+  goal: GiftGoal;
+  have: number;
+  gift: OpenGift | null;
+}) {
+  const { kidId, goal, have, gift } = props;
+  const change = useChangeGift(kidId, goal);
   const [opened, setOpened] = useState(0);
   const [open, setOpen] = useState(false);
-  if (!data) return null;
   const apply = (next: GiftChange) =>
     change.mutate(next, {
       onSuccess: () => {
@@ -45,7 +60,9 @@ export function GiftRow({ kidId, name }: { kidId: string; name: string }) {
   return (
     <>
       <GiftRowView
-        rewards={data}
+        goal={goal}
+        have={have}
+        gift={gift}
         onPress={() => {
           change.reset();
           setOpened((n) => n + 1);
@@ -55,13 +72,30 @@ export function GiftRow({ kidId, name }: { kidId: string; name: string }) {
       <GiftSheet
         key={opened}
         visible={open}
-        name={name}
-        rewards={data}
+        name={props.name}
+        goal={goal}
+        have={have}
+        gift={gift}
         onChange={apply}
         working={change.isPending ? change.variables.do : null}
         error={change.error ? showError(change.error) : null}
         onClose={() => setOpen(false)}
       />
+    </>
+  );
+}
+
+export function GiftRows({ kidId, name }: { kidId: string; name: string }) {
+  const { data: rewards } = useRewards(kidId);
+  const { data: streak } = useStreak(kidId);
+  if (!rewards) return null;
+  const who = { kidId, name };
+  return (
+    <>
+      <GiftOf {...who} goal="points" have={rewards.points} gift={openGift(rewards, 'points')} />
+      {streak ? (
+        <GiftOf {...who} goal="streak" have={streak.days} gift={openGift(rewards, 'streak')} />
+      ) : null}
     </>
   );
 }

@@ -584,25 +584,44 @@ export const strings = {
       failed: 'We could not share the certificate. Try again.',
     },
     gift: {
-      promise: 'Promise a gift',
-      none: (n: number) => `${n === 1 ? '1 point' : `${n} points`} earned and no gift yet`,
       rowTitle: (gift: string) => `Gift: ${gift}`,
-      progress: (have: number, wanted: number) => `${have} of ${wanted} points`,
       readyToGive: 'Reached. Time to give it.',
       sheetTitle: (name: string) => `A gift for ${name}`,
-      body: 'Study and daily streaks earn points. Choose a gift and how many points it takes. You give it yourself: the app never handles money.',
       titleLabel: 'Gift',
       titleHint: 'For example: 100 EGP, a football, a trip to the cinema',
       titleMissing: 'Write what the gift is.',
-      pointsLabel: 'Points needed',
-      pointsHint: (name: string, have: number) =>
-        `${name} has ${have === 1 ? '1 point' : `${have} points`} now. A steady week earns about 200.`,
-      pointsWrong: (fewest: number) => `Choose a number from ${fewest} to 20000.`,
+      wrong: (least: number, most: number) => `Choose a number from ${least} to ${most}.`,
+      points: {
+        promise: 'Promise a gift for points',
+        none: (n: number) => `${n === 1 ? '1 point' : `${n} points`} earned and no gift yet`,
+        progress: (have: number, wanted: number) => `${have} of ${wanted} points`,
+        body: 'Study and daily streaks earn points. Choose a gift and how many points it takes. You give it yourself: the app never handles money.',
+        label: 'Points needed',
+        hint: (name: string, have: number) =>
+          `${name} has ${have === 1 ? '1 point' : `${have} points`} now. A steady week earns about 200.`,
+        reachedBody: (name: string, gift: string) =>
+          `${name} has earned “${gift}”. When you have given it, its points are used and you can promise the next one.`,
+      },
+      /** For days of study in a row (docs/adr/0181). */
+      streak: {
+        promise: 'Promise a gift for a streak',
+        none: (n: number) =>
+          n === 0
+            ? 'No streak yet and no gift'
+            : `${n === 1 ? '1 day' : `${n} days`} and no gift yet`,
+        progress: (have: number, wanted: number) => `${have} of ${wanted} days in a row`,
+        body: 'Choose a gift and how many days of study in a row it takes. Two days a week may be missed. If the streak ends, the count begins again and the gift waits. You give it yourself: the app never handles money.',
+        label: 'Days in a row',
+        hint: (name: string, have: number) =>
+          have === 0
+            ? `${name} has no streak yet. 7 days is a good first goal.`
+            : `${name} has a ${have}-day streak now.`,
+        reachedBody: (name: string, gift: string) =>
+          `${name} has earned “${gift}” with a streak. When you have given it, you can promise the next one.`,
+      },
       save: 'Save gift',
       remove: 'Take the gift back',
       reachedTitle: 'Gift reached',
-      reachedBody: (name: string, gift: string) =>
-        `${name} has earned “${gift}”. When you have given it, its points are used and you can promise the next one.`,
       given: 'I have given it',
       notYet: 'Not yet',
       done: { save: 'Gift saved', remove: 'Gift taken back', give: 'Well done to you both' },
@@ -638,6 +657,11 @@ export const strings = {
       pays: (points: number) => `+${points}`,
       spoken: (name: string, days: number, points: number, earned: boolean) =>
         `${name}, ${days} days in a row, ${points} points${earned ? ', earned' : ''}`,
+      /** The gift a parent promised for the streak (docs/adr/0181). */
+      gift: (left: number, gift: string) =>
+        `${left === 1 ? '1 more day' : `${left} more days`} for “${gift}”`,
+      giftTitle: 'Your gift for a streak',
+      arc: 'Days towards your gift',
       nextReward: (left: number, points: number) =>
         `${left === 1 ? '1 more day' : `${left} more days`} of study for ${points} points`,
       rulesTitle: 'How it works',

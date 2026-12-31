@@ -3,9 +3,9 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react-nativ
 import type { ReactNode } from 'react';
 import { strings } from '@/strings';
 import { fetchRewards, giveGift, removeGift, saveGift } from '../api/rewards';
-import { GiftRow } from '../components/GiftRow';
+import { GiftRows } from '../components/GiftRow';
 import { giftLine } from '../components/Points';
-import { fewestPoints, giftProgress, readGift } from '../model/gift';
+import { giftProgress, giftRange, readGift, type GiftGoal } from '../model/gift';
 import { rewardSamples } from '../model/samples';
 import { PointsScreen } from '../screens/PointsScreen';
 
@@ -15,6 +15,7 @@ jest.mock('../api/rewards', () => ({
   removeGift: jest.fn(() => Promise.resolve()),
   giveGift: jest.fn(() => Promise.resolve()),
 }));
+jest.mock('../api/studyDays', () => ({ fetchStudyDays: jest.fn(() => Promise.resolve([])) }));
 jest.mock('@/features/auth', () => ({ useCurrentUserId: () => 'kid-1' }));
 jest.mock('@/lib/refreshOnFocus', () => ({ useRefreshOnFocus: () => undefined }));
 jest.mock('expo-router', () => ({
@@ -30,15 +31,18 @@ function wrapper({ children }: { children: ReactNode }) {
   return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
 }
 
-async function openSheet(rewards: keyof typeof rewardSamples) {
+async function openSheet(rewards: keyof typeof rewardSamples, goal: GiftGoal = 'points') {
   jest.mocked(fetchRewards).mockResolvedValue(rewardSamples[rewards]);
-  await render(<GiftRow kidId="kid-2" name="Omar" />, { wrapper });
-  await fireEvent.press(await screen.findByTestId('gift-row'));
+  await render(<GiftRows kidId="kid-2" name="Omar" />, { wrapper });
+  await fireEvent.press(await screen.findByTestId(`gift-row-${goal}`));
 }
 
 describe('what a parent types', () => {
   it('is a gift only with a name and more points than the child has', () => {
-    expect(readGift(' 100 EGP ', '500', 340)).toEqual({ title: '100 EGP', points: 500 });
+    expect(readGift('points', ' 100 EGP ', '500', 340)).toEqual({ title: '100 EGP', target: 500 });
+    expect(readGift('streak', 'Football', '30', 12)).toEqual({ title: 'Football', target: 30 });
+    for (const days of ['12', '366', '2'])
+      expect(readGift('streak', 'Football', days, 12)).toBeNull();
     for (const [title, points] of [
       ['', '500'],
       ['Football', '340'],
@@ -46,8 +50,9 @@ describe('what a parent types', () => {
       ['Football', '4.5'],
       ['Football', ''],
     ] as const)
-      expect(readGift(title, points, 340)).toBeNull();
-    expect([fewestPoints(0), fewestPoints(340)]).toEqual([50, 341]);
+      expect(readGift('points', title, points, 340)).toBeNull();
+    expect([0, 340].map((have) => giftRange('points', have).least)).toEqual([50, 341]);
+    expect([0, 12].map((have) => giftRange('streak', have).least)).toEqual([3, 13]);
   });
 });
 
@@ -67,27 +72,43 @@ describe('the parent', () => {
     expect(screen.getByText(words.titleMissing)).toBeTruthy();
     expect(saveGift).not.toHaveBeenCalled();
     await fireEvent.changeText(screen.getByLabelText(words.titleLabel), 'Football');
-    await fireEvent.changeText(screen.getByLabelText(words.pointsLabel), '60');
+    await fireEvent.changeText(screen.getByLabelText(words.points.label), '60');
     await fireEvent.press(screen.getByText(words.save));
-    expect(screen.getByText(words.pointsWrong(81))).toBeTruthy();
-    await fireEvent.changeText(screen.getByLabelText(words.pointsLabel), '400');
+    expect(screen.getByText(words.wrong(81, 20000))).toBeTruthy();
+    await fireEvent.changeText(screen.getByLabelText(words.points.label), '400');
     await fireEvent.press(screen.getByText(words.save));
     await waitFor(() =>
-      expect(saveGift).toHaveBeenCalledWith('kid-2', { title: 'Football', points: 400 }),
+      expect(saveGift).toHaveBeenCalledWith('kid-2', 'points', { title: 'Football', target: 400 }),
     );
+  });
+
+  it('promises, changes and gives a gift for a streak apart from the one for points', async () => {
+    await openSheet('noGift', 'streak');
+    await fireEvent.changeText(screen.getByLabelText(words.titleLabel), 'Football');
+    await fireEvent.changeText(screen.getByLabelText(words.streak.label), '30');
+    await fireEvent.press(screen.getByText(words.save));
+    await waitFor(() =>
+      expect(saveGift).toHaveBeenCalledWith('kid-2', 'streak', { title: 'Football', target: 30 }),
+    );
+  });
+
+  it('gives the reached gift for a streak', async () => {
+    await openSheet('reached', 'streak');
+    await fireEvent.press(screen.getByText(words.given));
+    await waitFor(() => expect(giveGift).toHaveBeenCalledWith('kid-2', 'streak'));
   });
 
   it('takes a gift back before it is reached', async () => {
     await openSheet('onTheWay');
     await fireEvent.press(screen.getByText(words.remove));
-    await waitFor(() => expect(removeGift).toHaveBeenCalledWith('kid-2'));
+    await waitFor(() => expect(removeGift).toHaveBeenCalledWith('kid-2', 'points'));
   });
 
   it('only gives a gift that is reached', async () => {
     await openSheet('reached');
     expect(screen.queryByText(words.save)).toBeNull();
     await fireEvent.press(screen.getByText(words.given));
-    await waitFor(() => expect(giveGift).toHaveBeenCalledWith('kid-2'));
+    await waitFor(() => expect(giveGift).toHaveBeenCalledWith('kid-2', 'points'));
   });
 });
 
@@ -96,5 +117,6 @@ it('shows a kid the points, how to earn them and the gifts so far', async () => 
   await render(<PointsScreen />, { wrapper });
   expect(await screen.findByText('340')).toBeTruthy();
   expect(screen.getByText('A trip to the cinema')).toBeTruthy();
+  expect(screen.getByText('Ice cream')).toBeTruthy();
   expect(screen.getByText(strings.rewards.points.limits)).toBeTruthy();
 });

@@ -39,7 +39,7 @@ a first name and a school year**; everything else about a kid is learning data t
 | Saved lessons (which, and when) | `saved_lessons` | The kid's list to come back to | Until the kid removes one or is deleted | The kid only |
 | Weekly goal (a number of lessons), study reminder (days and a time), a school exam (its date and book) | `study_plans` | The goal and the exam on the kid's home; the reminder on the kid's phone | Until the kid is deleted | The kid, the parent, the kid's teachers, admin |
 | Points (what earned them, and when) | `point_events` | The points on the kid's home | Until the kid is deleted | The kid, the parent, admin, as a sum; written by triggers only |
-| A promised gift: a few words of the parent, points, when it was reached and given | `gifts` | The goal the points are for | Until the parent takes it back or the kid is deleted | The kid, the parent, admin |
+| A promised gift: a few words of the parent, points or days in a row, when it was reached and given | `gifts` | The goal the points are for | Until the parent takes it back or the kid is deleted | The kid, the parent, admin |
 | Daily challenge (which five questions, right or wrong, and when) | `daily_questions` | The daily challenge; which question comes next | Until the kid is deleted | Functions only; the kid reads today's count |
 | Placement test (one question of each chapter, right or wrong, and when) | `placement_questions` | Where to begin | Until the next test, or the kid is deleted | Functions only; the kid reads the chapters and what came out |
 | Video progress, completion | `lesson_progress` | Completion rule, "continue" | Until the kid is deleted | Same as above |

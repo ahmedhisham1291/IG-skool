@@ -1655,8 +1655,9 @@ export type Database = {
           given_at: string | null;
           id: string;
           kid_id: string;
-          points: number;
+          points: number | null;
           reached_at: string | null;
+          streak_days: number | null;
           title: string;
         };
         ComputedFields: never;
@@ -1665,8 +1666,9 @@ export type Database = {
           given_at?: string | null;
           id?: string;
           kid_id: string;
-          points: number;
+          points?: number | null;
           reached_at?: string | null;
+          streak_days?: number | null;
           title: string;
         };
         Update: {
@@ -1674,8 +1676,9 @@ export type Database = {
           given_at?: string | null;
           id?: string;
           kid_id?: string;
-          points?: number;
+          points?: number | null;
           reached_at?: string | null;
+          streak_days?: number | null;
           title?: string;
         };
         Relationships: [
@@ -4536,7 +4539,7 @@ export type Database = {
           assessment_id: string;
         }[];
       };
-      give_gift: { Args: { p_kid: string }; Returns: undefined };
+      give_gift: { Args: { p_kid: string; p_streak?: boolean }; Returns: undefined };
       grant_free_week: {
         Args: { p_kid: string; p_memory?: string[]; p_parent: string };
         Returns: string;
@@ -4982,7 +4985,7 @@ export type Database = {
       };
       release_rate_limit: { Args: { p_key: string; p_window_s: number }; Returns: undefined };
       remember_family_trials: { Args: { p_memory: string[]; p_parent: string }; Returns: number };
-      remove_gift: { Args: { p_kid: string }; Returns: undefined };
+      remove_gift: { Args: { p_kid: string; p_streak?: boolean }; Returns: undefined };
       remove_second_step: { Args: { p_method: string; p_user: string }; Returns: boolean };
       reorder_content: {
         Args: { p_ids: string[]; p_kind: string; p_parent?: string };
@@ -5089,6 +5092,10 @@ export type Database = {
         }[];
       };
       set_recap_covers: { Args: { p_lessons: string[]; p_recap: string }; Returns: number };
+      set_streak_gift: {
+        Args: { p_days: number; p_kid: string; p_title: string };
+        Returns: undefined;
+      };
       set_study_reminder: {
         Args: { p_days: number[]; p_kid: string; p_minute: number };
         Returns: undefined;
@@ -5108,6 +5115,7 @@ export type Database = {
       storage_cleanup_done: { Args: { p_buckets: string[]; p_paths: string[] }; Returns: number };
       storage_cleanup_failed: { Args: { p_buckets: string[]; p_paths: string[] }; Returns: number };
       storage_path_in_use: { Args: { p_bucket: string; p_path: string }; Returns: boolean };
+      streak_to: { Args: { p_kid: string; p_last: string }; Returns: number };
       streak_with_today: { Args: { p_kid: string }; Returns: number };
       strong_session: { Args: Record<PropertyKey, never>; Returns: boolean };
       study_days_of: {

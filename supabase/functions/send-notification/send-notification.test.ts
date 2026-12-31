@@ -300,7 +300,7 @@ Deno.test('send-notification: a reached gift is news for the parent only', async
   assert.equal((await run(env)).notifications, 1);
   assert.equal(inbox(env, IDS.kid1).length, 0);
   const [row] = inbox(env, IDS.parent1);
-  assert.equal(row?.body, 'Laila has earned the points for the gift you promised.');
+  assert.equal(row?.body, 'Laila has earned the gift you promised.');
   assert.deepEqual(row?.data, { kid_id: IDS.kid1 });
 });
 
