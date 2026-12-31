@@ -24,6 +24,10 @@ const hand = {
   'practice 6': [lines('2358', 3, true).length],
   'practice 7': [lines('2358', 3, true).filter((n) => Number(n) % 5 !== 0).length],
   'practice 9': [lines('2358', 2).length],
+  'practice 10': () => {
+    const all = lines('358', 3, true).map(Number);
+    return [all.length, all.filter((n) => n > 500).length, all.filter((n) => n % 2 === 0).length];
+  },
   // The choices in words, read and decided one by one.
   'list 1': '436',
   'practice 4': 'One of each can happen in two ways',

@@ -220,6 +220,33 @@
               hint: 'Who threw it most often?',
               ok: 'A cup has no theoretical probability, so many throws are the only way.',
             },
+            {
+              q: 'In 10 spins red comes 4 times. In the next 40 spins it comes 26 times. Find the experimental probability of red.',
+              parts: ['After 10 spins: ', 0.4, '\nAfter all 50: ', 0.6],
+              why: [
+                [[0.4, 0.65], 'That is for the last 40 spins only.'],
+                [[0.4, 0.525], 'Do not take the middle of 0.4 and 0.65. Add the spins first.'],
+                [[0.4, 0.52], 'Add the 4 reds from the first 10 spins.'],
+              ],
+              hint: '4 + 26 reds in 10 + 40 spins.',
+              ok: '30 ÷ 50 = 0.6. More spins give a better result.',
+            },
+            {
+              q: 'Omar says he threw two coins 60 times: 21 times two heads, 20 times two tails, 19 times one of each. What do you think?',
+              options: [
+                'The results look right',
+                'One of each should come about 20 times',
+                'One of each should come about 30 times',
+              ],
+              a: 2,
+              why: [
+                'HT and TH are two of the four outcomes.',
+                'There are four outcomes, not three: HH, HT, TH, TT.',
+                '',
+              ],
+              hint: 'What is the theoretical probability of one of each?',
+              ok: '[[2/4]] of 60 is 30. 19 is far away: perhaps he made the numbers up.',
+            },
           ],
         });
         Lab.run(

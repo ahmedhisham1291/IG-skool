@@ -16,6 +16,8 @@ const hand = {
   'practice 5': (q) => [whole(q.pic[1]) - q.pic[1].b ** 2],
   'practice 6': (q) => [whole(q.pic[1])],
   'practice 8': [2 * (9 * 6 + 9 * 4 + 6 * 4)],
+  'practice 9': [whole({ b: 1, h: 2 }), whole({ b: 3, h: 6 })],
+  'practice 10': [(6 * 5.2 + 3 * 6 * 9) / 2],
   // The choices in words, read and decided one by one.
   'work 2': '5 cm, along the face',
   'practice 7': '1 square and 4 triangles, one on each side',

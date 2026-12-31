@@ -7,8 +7,7 @@ import { checkLab } from '../../../../tooling/labs/plain-check.mjs';
 
 const hand = {
   'work 1': proved,
-  'practice 1': proved,
-  'practice 2': proved,
+  'work 2': proved,
   'practice 3': proved,
   'practice 4': proved,
   'practice 5': proved,
@@ -17,6 +16,8 @@ const hand = {
   'practice 7': [(6 * 15) / 3],
   'practice 8': [(5 * 12 * 4) / 6, (6 * 7 * 5) / 6],
   'practice 9': [10 * 3 + (4 * 3 ** 2) / 2],
+  'practice 1': proved,
+  'practice 2': [2.5 * (6 * 3 + 2)],
   // The choices in words, read and decided one by one.
   'practice 10': '*x* − 5',
 };

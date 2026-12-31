@@ -50,9 +50,11 @@ const hand = {
   'practice 5': (q) => [volume(q.pic[1]) / 1000],
   'practice 6': (q) => [volume(q.pic[1]) * 2400],
   'practice 7': [2 ** 3],
+  'practice 9': (q) => [volume(q.pic[1])],
   // The choices in words, read and decided one by one.
   'work 3': 'Both: they get 120',
   'practice 8': 'The slope was used as the height',
+  'practice 10': 'Half of 20 is 10, 5 × 7 = 35, 35 × 10',
 };
 
 test('every answer of the lab is right', () => {

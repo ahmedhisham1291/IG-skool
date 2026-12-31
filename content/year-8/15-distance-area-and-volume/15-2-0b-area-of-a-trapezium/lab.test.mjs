@@ -27,10 +27,12 @@ const hand = {
   'practice 5': [(2 * 45) / 6 - 4],
   'practice 6': (q) => [Math.round(area(q.pic[1]) * 250)],
   'practice 7': (q) => [measured(q.pic[1].polys[0][0]) - measured(q.pic[1].polys[1][0])],
+  'practice 9': [12 * 7 - area({ a: 8, b: 12, h: 7 })],
   // The choices in words, read and decided one by one.
   'steps 3': '3, 9 and 4',
   'practice 3': 'The half is missing',
   'practice 8': 'A parallelogram, 35 cm²',
+  'practice 10': '4 times',
 };
 
 test('every answer of the lab is right', () => {

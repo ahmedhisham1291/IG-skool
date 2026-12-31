@@ -214,6 +214,30 @@
               hint: 'Use the formula: (7 + 7) ÷ 2 × 5.',
               ok: '7 × 5 = 35. The trapezium formula still works.',
             },
+            {
+              q: 'A parallelogram has the base 12 cm and the height 7 cm. A trapezium has the parallel sides 8 cm and 12 cm and the same height. Find the difference of the areas.',
+              parts: ['Difference: ', 14, ' cm²'],
+              why: [
+                [[56], 'You forgot the half for the trapezium.'],
+                [[84], 'That is the parallelogram.'],
+                [[70], 'That is the trapezium.'],
+                [[28], 'The trapezium is 10 × 7, not 8 × 7.'],
+              ],
+              hint: '12 × 7, and (8 + 12) ÷ 2 × 7.',
+              ok: '84 − 70 = 14.',
+            },
+            {
+              q: 'You double the base and double the height of a parallelogram. How many times as big is the area?',
+              options: ['2 times', '4 times', '8 times'],
+              a: 1,
+              why: [
+                'Try 5 by 3 and 10 by 6: 15 and 60.',
+                '',
+                'Two lengths are doubled, not three.',
+              ],
+              hint: 'Try base 5 and height 3.',
+              ok: '2 × 2 = 4. From 5 × 3 = 15 to 10 × 6 = 60.',
+            },
           ],
         });
         Lab.run(

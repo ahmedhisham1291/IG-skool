@@ -29,6 +29,11 @@ const hand = {
   'practice 5': (q) => [sum(q.pic[1].polys.map((p) => measured(p[0])))],
   'practice 6': (q) => [sum(q.pic[1].polys.map((p) => measured(p[0])))],
   'practice 8': [round(((0.6 + 0.8) / 2) * 0.5)],
+  'practice 9': [540 / 18],
+  'practice 10': () => {
+    assert.equal(round(((3.8 + 6.2) / 2) * 4.9), 24.5);
+    return [((4 + 6) / 2) * 5];
+  },
   // The choices in words, read and decided one by one.
   'estimate 3': 'The half was forgotten',
   'practice 2': 'The half was taken twice',

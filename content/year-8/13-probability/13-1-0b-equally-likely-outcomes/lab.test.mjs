@@ -21,6 +21,11 @@ const hand = {
   'practice 3': [dice.filter(([a, b]) => (a * b) % 2 === 1).length],
   'practice 4': [dice.filter(([a, b]) => Math.abs(a - b) === 2).length],
   'practice 6': [pairs([...'TEN'], [...'NINE']).filter(([a, b]) => a === b).length],
+  'practice 9': [
+    dice.filter(([a, b]) => a !== 4 && b !== 4).length,
+    dice.filter(([a, b]) => (a === 4) !== (b === 4)).length,
+  ],
+  'practice 10': [dice.filter(([a, b]) => [2, 3, 5, 7, 11].includes(a + b)).length],
   // The choices in words, read and decided one by one.
   'practice 5': 'The totals are not equally likely',
   'practice 7': '[[3/14]]',

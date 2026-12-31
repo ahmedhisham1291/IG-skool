@@ -33,7 +33,6 @@ const hand = {
     ),
   'practice 6': [middle([5, 9]), middle([10, 14]), middle([15, 19])],
   'practice 9': (q) => [guess(q.pic[1].edges, q.pic[1].v)],
-  'practice 10': [Number((1140 / 36).toFixed(1))],
   // The choices in words, read and decided one by one.
   'practice 1': '20 ≤ t < 30',
   'practice 2': '20 ≤ t < 30',
@@ -41,6 +40,7 @@ const hand = {
   'practice 5': 'The frequencies are missing',
   'practice 7': 'The midpoint is not the exact value of each person',
   'practice 8': 'Table A',
+  'practice 10': 'It is too small',
 };
 
 test('every answer of the lab is right', () => {

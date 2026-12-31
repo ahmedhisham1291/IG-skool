@@ -197,6 +197,35 @@
               hint: '756 ÷ 24 = 31.5. Then *b* × 9 = 63.',
               ok: '63 ÷ 9 = 7.',
             },
+            {
+              q: 'The end of a prism must be 24 cm². Tap every triangle that fits.',
+              cols: 2,
+              options: [
+                'Base 6, height 8',
+                'Base 4, height 6',
+                'Base 12, height 4',
+                'Base 12, height 2',
+                'Base 16, height 3',
+              ],
+              a: ['Base 6, height 8', 'Base 12, height 4', 'Base 16, height 3'],
+              why: {
+                'Base 4, height 6': '4 × 6 = 24, but the triangle is half of it.',
+                'Base 12, height 2': '12 × 2 = 24, but the triangle is half of it.',
+              },
+              hint: 'Base × height must be 48.',
+              ok: 'Many triangles have the same area.',
+            },
+            {
+              q: 'The volume is 180 cm³ and the length is 5 cm. The base of the triangle is twice its height. Find both.',
+              parts: ['Height: ', 6, ' cm\nBase: ', 12, ' cm'],
+              why: [
+                [[12, 6], 'The base is the longer one.'],
+                [[18, 36], 'Base × height ÷ 2 must be 36.'],
+                [[3, 6], 'That triangle has only 9 cm².'],
+              ],
+              hint: 'The triangle has 180 ÷ 5 = 36 cm². Try heights.',
+              ok: '6 × 12 ÷ 2 = 36, and 36 × 5 = 180.',
+            },
           ],
         });
         Lab.run(

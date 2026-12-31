@@ -3213,6 +3213,31 @@
               hint: '2 × (9 × 6 + 9 × 4 + 6 × 4).',
               ok: '2 × (54 + 36 + 24) = 228, so the pyramid has the bigger surface.',
             },
+            {
+              q: 'A square-based pyramid has a base of *x* cm. The height of each face is 2*x* cm. Its surface area is a number times *x*².',
+              parts: ['Surface area: ', 5, '*x*²\nWhen *x* = 3: ', 45, ' cm²'],
+              why: [
+                [[9, 81], 'Each face is *x* × 2*x* ÷ 2 = *x*².'],
+                [[4, 36], 'Add the base too.'],
+                [[5, 225], 'First square the 3, then multiply by 5.'],
+                [[2, 18], 'There are four faces.'],
+              ],
+              hint: 'One face: *x* × 2*x* ÷ 2.',
+              ok: 'The base is *x*² and each of the four faces is *x*² too.',
+            },
+            {
+              q: 'The base of a pyramid is a triangle with base 6 cm and height 5.2 cm. The other three faces have base 6 cm and height 9 cm. Find the surface area.',
+              parts: [96.6, ' cm²'],
+              why: [
+                [[62.4], 'The other faces are higher: 9 cm.'],
+                [[42.6], 'There are three of the other faces.'],
+                [[193.2], 'Each triangle needs the half.'],
+                [[81], 'Add the base too.'],
+                [[108], 'The base has its own height: 5.2 cm.'],
+              ],
+              hint: 'One triangle of 6 by 5.2, three of 6 by 9.',
+              ok: '15.6 + 3 × 27 = 96.6.',
+            },
           ],
         });
         Lab.run(

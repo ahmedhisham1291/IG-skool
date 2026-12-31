@@ -42,6 +42,8 @@ const hand = {
   'practice 4': [(2 * ((6 * 10 * 8) / 2 / 12)) / 8],
   'practice 6': [Math.floor(180 / 3 ** 3)],
   'practice 7': [2 * ((4 * 3 * 5) / 2)],
+  'practice 9': [10 * 6 * 4 - 9 * 10],
+  'practice 10': [(6 * 9 * 8) / 2 / 9 / 6],
   // The choices in words, read and decided one by one.
   'practice 5': 'Not always: the end can be smaller',
   'practice 8': 'They used a box, and counted the empty corners',

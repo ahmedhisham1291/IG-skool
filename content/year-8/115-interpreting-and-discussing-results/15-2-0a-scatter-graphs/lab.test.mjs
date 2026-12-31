@@ -25,9 +25,9 @@ const hand = {
   'practice 7': (q) => q.pic[1].map((r) => sum(r.slice(1)) / 5),
   'practice 9': (q) => [(q.pic[1].line[1] - q.pic[1].line[0]) / 5, q.pic[1].line[0]],
   // The choices in words, read and decided one by one.
-  'read 2': 'Better in art, worse in science',
+  'read 2': 'Weak positive',
   'read 3': 'None',
-  'practice 1': 'Negative',
+  'practice 1': 'Strong negative',
   'practice 4': 'Negative',
   'practice 5': 'The rain changes both',
   'practice 8': '(3, 40)',
@@ -55,7 +55,14 @@ test('every answer of the lab is right', () => {
   }
   assert.ok(best(data.fits[0].chart.dots).m > 0);
   assert.ok(best(data.fits[1].chart.dots).m < 0);
-  assert.equal(slope(data.read[1]), -1);
+  // Strong: the line takes away nearly all of the spread. Weak: only a part of it.
+  const taken = (q) => {
+    const ys = q.pic[1].dots.map((p) => p[1]);
+    return 1 - best(q.pic[1].dots).off / sum(ys.map((y) => (y - sum(ys) / ys.length) ** 2));
+  };
+  assert.equal(slope(data.read[1]), 1);
+  assert.ok(taken(data.read[1]) > 0.15 && taken(data.read[1]) < 0.4);
+  assert.ok(taken(data.practice[0]) > 0.9);
   assert.equal(slope(data.practice[0]), -1);
   // No line does much better than a flat one.
   const loose = data.read[2].pic[1].dots;

@@ -2590,6 +2590,33 @@
               hint: 'Blue and yellow together: 1 − 0.2.',
               ok: '0.8 ÷ 2 = 0.4.',
             },
+            {
+              q: 'The forecast says: 90% that it will not rain, and 35% that it will be sunny.',
+              parts: ['P(rain) = ', 10, '%\nP(not sunny) = ', 65, '%'],
+              why: [
+                [[90, 35], 'Take each number away from 100%.'],
+                [[10, 35], 'P(not sunny) is 100% − 35%.'],
+                [[55, 65], 'Rain is only the opposite of no rain: 100% − 90%.'],
+              ],
+              hint: 'Take each one alone: 100% − …',
+              ok: '100% − 90% = 10% and 100% − 35% = 65%.',
+            },
+            {
+              q: 'A box of toys: 20% are red, 35% are blue and 15% are green. The numbers do not add up to 100%. What does this mean?',
+              options: [
+                'There are other colours too',
+                'The numbers are wrong',
+                'The box is not full',
+              ],
+              a: 0,
+              why: [
+                '',
+                'They must only not be more than 100%.',
+                'A percentage is a part of the toys that are in the box.',
+              ],
+              hint: 'What colour can the other toys be?',
+              ok: '100% − 70% = 30% have other colours.',
+            },
           ],
         });
         Lab.run(

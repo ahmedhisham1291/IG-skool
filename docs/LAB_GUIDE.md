@@ -16,6 +16,9 @@ workbook asks, all the corner cases and difficult cases, and a kid who knows at 
    - `16-4-0b-pie-charts-find-the-total`: a step built round a drawing
 2. **The two workbooks**, Learner 8 and Learner 9, are the owner's PDFs. The owner attaches them to the chat; they are not
    in this public repository and nothing from them may be. No books: stop and ask.
+   There are also the two **learner's books** (31 December 2026). Read the same section there too: it asks things the
+   workbook does not (a mistake to explain, two ways to compare, a formula in letters, the "Check your progress" page).
+   A lab is finished when every kind of question of both books of its year is in it, with 10 practice questions.
 3. **What to do next**: `node tooling/labs/make/progress.mjs` shows the chapters, `progress.mjs 2` the lessons of one. The
    order is the owner's (`docs/WORK_ITEMS.md`, W438). One chapter is one branch and one pull request.
 4. The [workbook map](labs/WORKBOOK_MAP.md) gives the pages and the lesson folders of each exercise. Learner 9 is in the
@@ -51,7 +54,7 @@ that do the same job.
 | --- | --- |
 | Step 1 | Something to move, tap, build or turn. 2 or 3 tasks. The kid **finds** the idea; the rule is said afterwards |
 | Step 2, sometimes 3 | 2 or 3 worked questions with the gaps in the line of working, one idea each |
-| Practice | 8 to 10 questions: easy, then every kind on the sheet, then the special cases |
+| Practice | 10 questions: easy, then every kind on the sheet, then the special cases |
 | How | One title and 3 short lines for each step, and for the practice |
 | Words | 5 pairs: a key word or rule, and a few words |
 

@@ -32,10 +32,12 @@ const hand = {
   'practice 3': [(183 + 201) / (500 + 500)],
   'practice 6': [Math.round((118 / 400) * 10)],
   'practice 7': [0.15 * 200],
+  'practice 9': [4 / 10, (4 + 26) / (10 + 40)],
   // The choices in words, read and decided one by one.
   'practice 4': 'You cannot say yet',
   'practice 5': 'It is probably biased',
   'practice 8': 'Nour',
+  'practice 10': 'One of each should come about 30 times',
 };
 
 test('every answer of the lab is right', () => {

@@ -3224,6 +3224,30 @@
               hint: 'Triangles: about 100 × 80. Rectangles: about 300 × 8.',
               ok: '8000 + 2400 is about 10 000.',
             },
+            {
+              q: 'A right-angled triangle with sides 3, 4 and 5 cm is the end of a prism. The surface area is 108 cm². Find the length.',
+              parts: [8, ' cm'],
+              why: [
+                [[9], 'Take both triangles away first.'],
+                [[7], 'Each triangle is 3 × 4 ÷ 2 = 6 cm².'],
+                [[96], 'Divide by the way round the triangle: 12 cm.'],
+                [[8.5], 'There are two triangles.'],
+              ],
+              hint: 'Both triangles: 12 cm². The rectangles together: 12 × length.',
+              ok: '108 − 12 = 96, and 96 ÷ 12 = 8.',
+            },
+            {
+              q: 'The end is a right-angled triangle with sides 6, 8 and 10 cm. The volume is 240 cm³. Find these.',
+              parts: ['Length: ', 10, ' cm\nSurface area: ', 288, ' cm²'],
+              why: [
+                [[5, 168], 'The end is 6 × 8 ÷ 2 = 24 cm².'],
+                [[10, 264], 'There are two triangles.'],
+                [[10, 240], 'Add both triangles.'],
+                [[10, 336], 'The two triangles together are 48 cm².'],
+              ],
+              hint: 'Length = 240 ÷ 24.',
+              ok: '2 × 24 + (6 + 8 + 10) × 10 = 48 + 240 = 288.',
+            },
           ],
         });
         Lab.run(
