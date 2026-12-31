@@ -30,7 +30,7 @@ describe('a chapter of the parent page', () => {
   it('with recap videos only says so and lists them', () => {
     show([mockSection(empty)], [recap], []);
     expect(screen.getByText('Recap videos')).toBeTruthy();
-    expect(screen.queryByText('Coming soon')).toBeNull();
+    expect(screen.queryByText('Coming Soon')).toBeNull();
     const items = within(screen.getByRole('list')).getAllByRole('listitem');
     expect(items.map((item) => item.textContent)).toEqual(['Recap: IntegersNot started']);
   });
@@ -43,6 +43,6 @@ describe('a chapter of the parent page', () => {
 
   it('with nothing in it is still coming soon', () => {
     show([mockSection(empty)], [], []);
-    expect(screen.getByText('Coming soon')).toBeTruthy();
+    expect(screen.getByText('Coming Soon')).toBeTruthy();
   });
 });
