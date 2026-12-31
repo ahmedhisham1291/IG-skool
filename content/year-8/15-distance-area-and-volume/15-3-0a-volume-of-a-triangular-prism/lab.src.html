@@ -220,6 +220,38 @@
               hint: 'The 9 is near which length in the drawing?',
               ok: 'The height is 8 cm: 10 × 8 × 30 ÷ 2 = 1200 cm³.',
             },
+            {
+              q: 'Three different units. Find the volume in cm³.',
+              pic: [
+                'prism',
+                { b: 3, h: 4, a: 1, l: 20, t: { b: '30 mm', h: '4 cm', l: '200 mm' } },
+              ],
+              parts: [120, ' cm³'],
+              why: [
+                [[12000], 'Change 30 mm and 200 mm to cm first.'],
+                [[240], 'Do not forget the half.'],
+                [[1200], '200 mm is 20 cm.'],
+                [[120000], 'Change the mm to cm first.'],
+              ],
+              hint: '3 cm, 4 cm and 20 cm.',
+              ok: '3 × 4 ÷ 2 = 6, and 6 × 20 = 120.',
+            },
+            {
+              q: 'You want ½ × 5 × 7 × 20. Which way is the easiest without a calculator?',
+              options: [
+                'Half of 5, times 7, times 20',
+                'Half of 20 is 10, 5 × 7 = 35, 35 × 10',
+                '5 × 7 = 35, half of it, times 20',
+              ],
+              a: 1,
+              why: [
+                'It is right, but 2.5 × 7 is hard.',
+                '',
+                'It is right, but 17.5 × 20 is harder.',
+              ],
+              hint: 'Which of the three numbers is easy to halve and to multiply by?',
+              ok: 'You may halve any one of the three: 350 each time.',
+            },
           ],
         });
         Lab.run(

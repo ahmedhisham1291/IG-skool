@@ -240,6 +240,30 @@
               hint: 'YY, YG, …',
               ok: 'YY, YG, GY and GG. Or 1 − [[5/9]].',
             },
+            {
+              q: 'You throw two dice. How many of the 36 outcomes are these?',
+              parts: ['No 4 at all: ', 25, '\nExactly one 4: ', 10],
+              why: [
+                [[24, 12], '4 and 4 is one outcome with two fours.'],
+                [[25, 11], 'Take out 4 and 4: it has two fours.'],
+                [[30, 6], 'Look at both dice.'],
+                [[25, 5], 'The 4 can be on the first or on the second dice.'],
+              ],
+              hint: 'No 4: 5 numbers on each dice.',
+              ok: '5 × 5 = 25, then 5 + 5 = 10, and one outcome with two fours: 36 together.',
+            },
+            {
+              q: 'Two dice are thrown and added. How many of the 36 outcomes have a prime total?',
+              parts: [15, ' of 36'],
+              why: [
+                [[14], '2 is a prime number too: 1 and 1.'],
+                [[5], 'Those are the prime totals: 2, 3, 5, 7, 11. Count the outcomes.'],
+                [[19], '9 is not a prime number: 3 × 3.'],
+                [[18], '9 is odd but not prime, and 2 is prime.'],
+              ],
+              hint: 'The prime totals are 2, 3, 5, 7 and 11.',
+              ok: '1 + 2 + 4 + 6 + 2 = 15, so [[15/36]] = [[5/12]].',
+            },
           ],
         });
         Lab.run(

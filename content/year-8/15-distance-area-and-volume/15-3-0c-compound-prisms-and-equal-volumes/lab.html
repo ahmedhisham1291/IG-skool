@@ -3207,6 +3207,29 @@
               hint: 'What shape has the volume 8 × 8 × 10?',
               ok: 'The house is 520 cm³. The corners beside the roof are empty.',
             },
+            {
+              q: 'A block is 10 cm long, 6 cm wide and 4 cm high. A triangular hole with the end 9 cm² goes through its whole length. Find the volume that is left.',
+              parts: [150, ' cm³'],
+              why: [
+                [[240], 'Take the hole away.'],
+                [[90], 'That is the hole.'],
+                [[231], 'The hole is 9 × 10 cm³, not 9.'],
+                [[195], '9 cm² is the area already. Do not halve it.'],
+              ],
+              hint: '10 × 6 × 4, minus 9 × 10.',
+              ok: '240 − 90 = 150. Or (24 − 9) × 10.',
+            },
+            {
+              q: 'A triangular prism has base 6 cm, height 9 cm and length 8 cm. A cuboid has the same volume. It is 9 cm long and 6 cm wide. How high is it?',
+              parts: [4, ' cm'],
+              why: [
+                [[8], 'You forgot the half for the prism.'],
+                [[24], 'That is the end of the cuboid. Divide by the width too.'],
+                [[2], 'The cuboid has no half.'],
+              ],
+              hint: 'The prism has 216 cm³.',
+              ok: '6 × 9 ÷ 2 × 8 = 216, and 216 ÷ 9 ÷ 6 = 4.',
+            },
           ],
         });
         Lab.run(

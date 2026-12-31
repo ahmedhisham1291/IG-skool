@@ -13,7 +13,6 @@ const hand = {
   },
   'work 3': (q) => [2, 10].flatMap((n) => points(q.q)[0].map((v) => v * n)),
   'practice 2': (q) => along(...points(q.q), 5 / 8),
-  'practice 3': (q) => [3, 20].flatMap((n) => points(q.q)[1].map((v) => v * n)),
   'practice 4': (q) => along(...points(q.q), 4 / 6),
   'practice 5': (q) => along(...points(q.q), 3 / 5),
   'practice 6': (q) => points(q.q)[1].map((v) => (v / 2) * 5),
@@ -24,6 +23,7 @@ const hand = {
     assert.equal(equal.length, 1);
     return [...equal[0], ...all[2]];
   },
+  'practice 3': (q) => [20, 1].flatMap((n) => points(q.q)[1].map((v) => v * n)),
   // The choices in words, read and decided one by one.
   'practice 1': '(6, 14)',
   'practice 7': '2 : 3',

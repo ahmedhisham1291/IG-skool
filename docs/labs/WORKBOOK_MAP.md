@@ -12,6 +12,9 @@ Which pages of the owner's two workbooks a lab is made from. The method is in
   `107-shapes-and-measurements`, and its lesson folders start with `7-`. Their lab slugs start with `y8-` too.
 - **The last two columns are a start, not the sheet.** Where a chapter is done, the lab itself is the record. For the
   others they are ideas from the topic; the workbook decides, and every kind of question in it must be covered.
+- **The learner's book of the year has the same section numbers.** Its text can be read page by page; the exercise
+  stands under "Exercise 13.2". Learner 8 chapters 2, 11, 13 and 15 and Learner 9 chapters 4, 13 and 15 were compared
+  with both books of their year. The other finished chapters were made from the workbook alone.
 - What is done today: `node tooling/labs/make/progress.mjs`.
 
 ## Learner 8

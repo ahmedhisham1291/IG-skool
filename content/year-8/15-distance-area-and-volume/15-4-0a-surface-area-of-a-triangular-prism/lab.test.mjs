@@ -46,6 +46,11 @@ const hand = {
   'practice 5': (q) => [surface(q.pic[1]) - q.pic[1].b * q.pic[1].l],
   'practice 6': (q) => [surface(q.pic[1])],
   'practice 7': [2 * (2 * 4 + 2 * 6 + 4 * 6)],
+  'practice 9': [(108 - 2 * ((3 * 4) / 2)) / (3 + 4 + 5)],
+  'practice 10': () => {
+    const l = 240 / ((6 * 8) / 2);
+    return [l, surface({ b: 6, h: 8, a: 0, l })];
+  },
   // The choices in words, read and decided one by one.
   'practice 3': 'The volume',
   'practice 4': 'Yes, both have 216 cm²',

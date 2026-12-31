@@ -3279,6 +3279,29 @@
               hint: 'In metres: 0.6, 0.8 and 0.5.',
               ok: '(0.6 + 0.8) ÷ 2 × 0.5 = 0.35.',
             },
+            {
+              q: 'A parallelogram has the area 540 mm² and the height 1.8 cm. Find its base in mm.',
+              parts: [30, ' mm'],
+              why: [
+                [[300], '540 ÷ 1.8: change 1.8 cm to mm first.'],
+                [[60], 'A parallelogram has no half.'],
+                [[3], 'That is in cm.'],
+              ],
+              hint: '1.8 cm is 18 mm.',
+              ok: '540 ÷ 18 = 30.',
+            },
+            {
+              q: 'Estimate the area of a trapezium with parallel sides 3.8 cm and 6.2 cm and height 4.9 cm. Round to whole numbers first.',
+              parts: ['about ', 25, ' cm²'],
+              why: [
+                [[50], 'Do not forget the half.'],
+                [[24.5], 'Round 4.9 to 5.'],
+                [[20], 'Round 3.8 to 4 and 4.9 to 5.'],
+                [[120], '4 and 6 are added, not multiplied.'],
+              ],
+              hint: '4, 6 and 5.',
+              ok: '(4 + 6) ÷ 2 × 5 = 25. The exact area is 24.5 cm².',
+            },
           ],
         });
         Lab.run(

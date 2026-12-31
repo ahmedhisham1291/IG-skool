@@ -46,6 +46,15 @@ const hand = {
   'practice 5': [(2 * (224 / 8)) / 14],
   'practice 6': [24000 / 400],
   'practice 8': [(2 * (756 / 24)) / 9],
+  'practice 9': (t) => {
+    const [b, h] = t.match(/\d+/g).map(Number);
+    return (b * h) / 2 === 24;
+  },
+  'practice 10': () => {
+    const h = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((v) => ((2 * v * v) / 2) * 5 === 180);
+    assert.equal(h.length, 1);
+    return [h[0], 2 * h[0]];
+  },
   // The choices in words, read and decided one by one.
   'practice 2': 'End 16 cm², length 6 cm',
   'practice 4': 'Base 7 cm, height 8 cm',

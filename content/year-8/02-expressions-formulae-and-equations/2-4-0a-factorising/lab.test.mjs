@@ -21,10 +21,10 @@ const hand = {
     assert.ok(same(`6*b*(${filled(q)[0]})`, '12*b*² − 30*b*'));
     return [12 / 6, 30 / 6];
   },
+  'practice 5': [18 / 2, 8 / 2, 18 / 2 - 4, 8 / 2],
   // The choices in words, read and decided one by one.
   'work 3': 'No, 6 and 9 still have a common factor',
   'practice 3': '*m*(7*m* + 1)',
-  'practice 5': '15*w*(2 − *t*)',
   'practice 8': '8*x*(3 + 4*x*)',
 };
 
@@ -45,7 +45,7 @@ test('every answer of the lab is right', () => {
     }
   }
   onlyOne(data.practice[2], '7*m*² + *m*');
-  onlyOne(data.practice[4], '30*w* − 15*tw*', ['15(2*w* − *tw*)']);
+  assert.ok(same('2(5*d* + 4) + 2 × 4*d*', '18*d* + 8'));
   // All four are equal, but only one bracket has nothing left to take out.
   const { options } = data.practice[7];
   for (const o of options) assert.ok(same(o, '24*x* + 32*x*²'), o);

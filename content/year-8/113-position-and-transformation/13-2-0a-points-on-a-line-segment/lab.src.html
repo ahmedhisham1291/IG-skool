@@ -130,13 +130,14 @@
             },
             {
               q: 'O (0, 0), A (4, 7), B, C, D ... are equally spaced on a line. Find these.',
-              parts: ['C: (', 12, ', ', 21, ')\nT, the 20th: (', 80, ', ', 140, ')'],
+              parts: ['T, the 20th: (', 80, ', ', 140, ')\nThe *n*th: (', 4, '*n*, ', 7, '*n*)'],
               why: [
-                [[8, 14, 80, 140], 'That is B. C is the 3rd letter.'],
-                [[12, 21, 24, 27], 'Multiply by 20, do not add.'],
+                [[76, 133, 4, 7], 'A is the 1st point, so the 20th is 20 steps from O.'],
+                [[24, 27, 4, 7], 'Multiply by 20, do not add 20.'],
+                [[80, 140, 1, 1], 'One step is 4 across and 7 up.'],
               ],
-              hint: 'C is the 3rd letter: × 3.',
-              ok: 'The *n*th letter is (4*n*, 7*n*).',
+              hint: 'One step is 4 across and 7 up.',
+              ok: '20 × 4 = 80 and 20 × 7 = 140. For *n* steps: 4*n* and 7*n*.',
             },
             {
               q: 'O is (0, 0) and J is (30, 42). E, F, G, H and I are equally spaced between them. Find H.',

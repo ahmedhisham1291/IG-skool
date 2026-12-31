@@ -9,6 +9,7 @@ const hand = {
   'work 3': [7],
   'practice 5': (t) => same(t, '7 ÷ 8 × *x*'),
   'practice 8': [2 * 8, 2 * 3, 8 * 3],
+  'practice 9': [3 * 4, 1 + 1 + 3, 4 + 3 * 4],
   // The choices in words, read and decided one by one.
   'work 1': '2*b*',
   'work 2': '[[*s*/2]]',
@@ -18,7 +19,6 @@ const hand = {
   'practice 4': 'Multiply *n* by 5, then subtract 3',
   'practice 6': '2*r* + 3*l*',
   'practice 7': '[[*r*/4]]',
-  'practice 9': '*a* − 5',
   'practice 10': '4*n* + 1',
 };
 
@@ -41,6 +41,7 @@ test('every answer of the lab is right', () => {
   onlyOne(p[2], '6 − *y* × 2 ÷ 3');
   onlyOne(p[5], '*r* + *r* + *l* + *l* + *l*');
   onlyOne(p[6], '*r* × 250 ÷ 1000');
-  onlyOne(p[8], '*a* − 5');
+  // The three sides together, for any a.
+  assert.ok(same('*a* + *a* + 4 + 3(*a* + 4)', '5*a* + 16'));
   onlyOne(p[9], '*n* × 4 + 1');
 });

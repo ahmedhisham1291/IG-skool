@@ -2990,12 +2990,15 @@
               ok: 'All around: 16*w* + 6. Inside: 24*w*.',
             },
             {
-              q: 'The longest side of a triangle is *a* cm. The second side is 5 cm shorter. How long is it?',
-              options: ['5 − *a*', '*a* − 5', '[[*a*/5]]'],
-              a: 1,
-              why: ['That starts with 5. Start with *a*.', '', 'Shorter by 5 cm is not one fifth.'],
-              hint: 'If *a* is 12, the side is 7.',
-              ok: '12 − 5 = 7, so *a* − 5.',
+              q: 'The shortest side of a triangle is *a* cm. The second side is 4 cm longer. The third side is 3 times as long as the second. Write the perimeter.',
+              parts: ['Third side: 3*a* + ', 12, '\nPerimeter: ', 5, '*a* + ', 16],
+              why: [
+                [[4, 5, 8], 'The third side is 3(*a* + 4): multiply the 4 too.'],
+                [[12, 3, 16], 'Add all three *a* parts: *a* + *a* + 3*a*.'],
+                [[12, 4, 12], 'Add all three sides: *a*, *a* + 4 and 3*a* + 12.'],
+              ],
+              hint: 'The sides are *a*, *a* + 4 and 3(*a* + 4).',
+              ok: '*a* + *a* + 4 + 3*a* + 12 = 5*a* + 16.',
             },
             {
               q: 'A student writes *n* × 4 + 1 as *n*41. What is right?',

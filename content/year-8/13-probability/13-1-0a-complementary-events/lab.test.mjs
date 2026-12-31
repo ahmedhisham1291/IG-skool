@@ -30,11 +30,13 @@ const hand = {
     return upTo(6).every((n) => a(n) !== b(n));
   },
   'practice 8': [rest(0.2) / 2],
+  'practice 9': [100 - 90, 100 - 35],
   // The choices in words, read and decided one by one.
   'three 3': 'When a draw is possible',
   'practice 3': '[[7/10]]',
   'practice 4': '0.07 is 7 hundredths, not 7 tenths',
   'practice 7': '[[1/4]]',
+  'practice 10': 'There are other colours too',
 };
 
 test('every answer of the lab is right', () => {
