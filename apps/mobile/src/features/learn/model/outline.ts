@@ -10,7 +10,10 @@ import {
   bookNumber,
   booksOf,
   isComingSoonLesson,
+  isImportantChapter,
+  isImportantLesson,
   isTrackedLesson,
+  isTrainingBook,
   chapterNumber,
   lessonGradePct,
   lessonsOfSection,
@@ -50,6 +53,8 @@ export interface OutlineLesson {
    * soon, never counted and never the Continue card's target. False for a recap item.
    */
   comingSoon: boolean;
+  /** Asked about most in the training exams' kind of test (docs/adr/0183). */
+  important: boolean;
 }
 
 /** One lab of a chapter's lab list, with the title of its lesson. */
@@ -81,6 +86,8 @@ export interface OutlineSection {
   lessons: OutlineLesson[];
   /** Every lab of the chapter in lesson order, also those of lessons still hidden (docs/adr/0157). */
   labs: ChapterLab[];
+  /** A chapter such tests ask about most (docs/adr/0183). */
+  important: boolean;
   /** The section's end-of-unit test, shown after its lessons; null when it has none. */
   unitTest: OutlineUnitTest | null;
 }
@@ -118,6 +125,8 @@ export interface Outline {
   subjects: OutlineSubject[];
   /** What the top level shows: each book once, in order, and nothing else (docs/adr/0118). */
   books: OutlineBook[];
+  /** The book of training exams: units with an exam and no lessons (docs/adr/0183); null: none. */
+  training: OutlineBook | null;
   /** Null when every open lesson is done, or when no lesson is open. */
   next: ContinueTarget | null;
   /** Every lesson is open; when false, `someOpen` tells whether any is. */
@@ -155,7 +164,15 @@ export function lessonState(row: LessonProgressRow, open: boolean): LessonState 
   return row.status;
 }
 
+/** The chapter a lesson is shown in. */
+interface Place {
+  book: string | null;
+  chapter: number;
+}
+
 interface Extras {
+  /** The free period or Pro. */
+  open: boolean;
   isOpen: (lessonId: string) => boolean;
   labs: ReadonlyMap<string, string>;
   recaps: ReadonlyMap<string, string>;
@@ -163,7 +180,7 @@ interface Extras {
   chapterLabs?: OutlineInput['chapterLabs'];
 }
 
-function toLesson(row: LessonProgressRow, x: Extras): OutlineLesson {
+function toLesson(row: LessonProgressRow, x: Extras, place: Place): OutlineLesson {
   // The row says its kind and whether it is coming soon (docs/adr/0117); a row from a server
   // before those columns is a lesson that counts (`isComingSoonLesson`).
   const kind = row.kind ?? 'lesson';
@@ -183,6 +200,7 @@ function toLesson(row: LessonProgressRow, x: Extras): OutlineLesson {
     kind,
     labSlug: x.labs.get(row.lesson_id) ?? null,
     comingSoon: isComingSoonLesson(row),
+    important: kind === 'lesson' && isImportantLesson(place.book, place.chapter, row.lesson_title),
     recapId: kind === 'lesson' ? (x.recaps.get(row.lesson_id) ?? null) : null,
     coversCount: kind === 'recap' ? (x.counts.get(row.lesson_id) ?? 0) : 0,
   };
@@ -237,6 +255,7 @@ export function buildOutline({
 }: OutlineInput): Outline {
   const isOpen = (lessonId: string) => open || free.has(lessonId);
   const extras: Extras = {
+    open,
     isOpen,
     labs,
     recaps: recapOf(covers),
@@ -259,12 +278,14 @@ export function buildOutline({
         .map((s) => toSection(s, ordered, placements, tests, extras)),
     }))
     .filter((subject) => subject.sections.length > 0);
-  const books = toBooks(outlineSubjects.flatMap((subject) => subject.sections));
+  const shelf = toBooks(outlineSubjects.flatMap((subject) => subject.sections));
+  const books = shelf.filter((b) => !isTrainingBook(b.title));
   // A lesson whose chapter is in no book is not shown, so the Continue card never leads to it.
   const shown = new Map(books.flatMap((b) => b.sections.map((s) => [s.id, placeOf(b, s)])));
   return {
     subjects: outlineSubjects,
     books,
+    training: shelf.find((b) => isTrainingBook(b.title)) ?? null,
     next: pickNext(lessons, shown, isOpen),
     open,
     someOpen: lessons.some((l) => isOpen(l.lesson_id)),
@@ -296,17 +317,22 @@ function toSection(
   extras: Extras,
 ): OutlineSection {
   const rows = lessonsOfSection(ordered, placements, s.section_id);
-  const lessons = rows.map((l) => toLesson(l, extras));
+  const book = s.book ?? null;
+  const number = chapterNumber(s.section_position);
+  const lessons = rows.map((l) => toLesson(l, extras, { book, chapter: number }));
   // The chapter's exam asks about all of it, so one lesson that is not open closes it, as
   // can_access_section() does.
   const needed = rows.filter(isTrackedLesson);
-  const testOpen = needed.length > 0 && needed.every((l) => extras.isOpen(l.lesson_id));
+  // A training exam has no lessons: it is open with the content (docs/adr/0183).
+  const testOpen = isTrainingBook(book)
+    ? extras.open
+    : needed.length > 0 && needed.every((l) => extras.isOpen(l.lesson_id));
   return {
     id: s.section_id,
     title: s.section_title,
     subjectId: s.subject_id,
-    book: s.book ?? null,
-    number: chapterNumber(s.section_position),
+    book,
+    number,
     position: s.section_position,
     bookNumber: bookNumber(s.section_position),
     lessonsTotal: s.lessons_total,
@@ -316,6 +342,7 @@ function toSection(
     locked: lessons.length > 0 && lessons.every((l) => l.state === 'locked'),
     lessons,
     labs: labsOf(s.section_id, lessons, extras.chapterLabs),
+    important: isImportantChapter(book, number),
     unitTest: unitTestOf(tests, s.section_id, testOpen),
   };
 }

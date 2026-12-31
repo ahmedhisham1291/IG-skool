@@ -37,7 +37,9 @@ describe('LearnView', () => {
     await fireEvent.press(screen.getByRole('button', { name: words.continue.resume }));
     expect(onOpenLesson).toHaveBeenCalledWith(sampleId(103));
     await fireEvent.press(
-      screen.getByRole('button', { name: strings.kit.disclosure.enter('Chapter 2: Algebra') }),
+      screen.getByRole('button', {
+        name: strings.kit.disclosure.enter('Chapter 2: Algebra, Important'),
+      }),
     );
     expect(onOpenSection).toHaveBeenCalledWith(sampleId(11));
   });

@@ -811,7 +811,7 @@ An item has one of two forms:
 | Form | Fields | Meaning |
 | --- | --- | --- |
 | Lesson question | `{ "lesson": "<lesson folder>", "ref": "<ref>", "marks"?, "reuse"? }` | a question of a lesson of **this unit**, by its folder name (`1-4-indices`) and its `ref` in that `pack.json`. The same question, never a copy |
-| Own question | `{ "ref": "<ref>", "marks"? }` | one of the test's own `questions` |
+| Own question | `{ "ref": "<ref>", "marks"?, "teaches"? }` | one of the test's own `questions`; `teaches` is the key of the lesson that teaches it (docs/adr/0183) |
 
 - `marks`: 1 to 100; left out, the question's own marks.
 - `reuse`: only `true`. **Spares only:** a question of its lesson's quiz is always refused (a

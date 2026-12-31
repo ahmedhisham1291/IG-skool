@@ -6,7 +6,7 @@ import { cp, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { discover } from '../src/lessons.mjs';
+import { discover, examUnits, select } from '../src/lessons.mjs';
 import { MockProject } from '../src/project.mjs';
 import { run } from '../src/publish.mjs';
 import { readUnitTest, unitsOf } from '../src/unit-tests.mjs';
@@ -122,4 +122,32 @@ test('a unit test staff hid stays hidden until its file changes (adr 0074)', asy
   await writeFile(file, JSON.stringify(changed));
   const updated = await run(lessons, deps, options);
   assert.deepEqual(unitLine(updated).steps, ['test=updated', 'test=published']);
+});
+
+test('the training exams of content/ are units without lessons, published by a run (adr 0183)', async () => {
+  const units = examUnits(path.join(repo, 'content'));
+  assert.equal(units.length, 12);
+  const one = select(units, { only: ['content/year-8/201-check-point-training-1'] });
+  assert.deepEqual(
+    one.map((u) => u.key),
+    ['year-8/201-check-point-training-1'],
+  );
+  const request = await readUnitTest(one[0], config, { publish: true });
+  assert.deepEqual(request.section, {
+    title: 'Check Point Training 1',
+    position: 201,
+    book: 'Check Point Training',
+    exams_only: true,
+    adopt: false,
+  });
+  const project = new MockProject({ videoEnabled: false });
+  const deps = { project, config, log: () => {} };
+  const report = await run([], deps, { publish: true, render: false, examUnits: one });
+  assert.deepEqual(report, [
+    {
+      key: 'year-8/201-check-point-training-1/unit-test',
+      steps: ['test=imported', 'test=published'],
+      failed: null,
+    },
+  ]);
 });

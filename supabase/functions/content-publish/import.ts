@@ -93,6 +93,7 @@ export async function sectionFor(
     body.section.position,
     body.section.book,
     body.section.adopt,
+    body.section.exams_only,
   );
 }
 

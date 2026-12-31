@@ -34,7 +34,14 @@ export const bookTitle = z.string().trim().min(1).max(60);
  * The publishing tool keeps it out of the pack and test hashes.
  */
 export const publishSectionSchema = z
-  .strictObject({ title, position, book: bookTitle.optional(), adopt: z.boolean().optional() })
+  .strictObject({
+    title,
+    position,
+    book: bookTitle.optional(),
+    adopt: z.boolean().optional(),
+    /** A unit that holds an exam and no lessons (docs/adr/0183). */
+    exams_only: z.literal(true).optional(),
+  })
   .refine((s) => (s.book === undefined) === (s.adopt === undefined), {
     message: 'adopt comes with a book, and only with one',
     path: ['adopt'],

@@ -179,6 +179,8 @@ export interface LearningStore {
   /** Every question of the assessment (the whole pool), in order of position. */
   listQuestions(assessmentId: string): Promise<AssessmentQuestion[]>;
   getKeys(questionIds: string[]): Promise<Map<string, QuestionKey>>;
+  /** lessons_of_questions() in SQL: the lesson that teaches each question, where kids see it. */
+  getQuestionLessons(questionIds: string[]): Promise<Map<string, { id: string; title: string }>>;
   /** Published exams other than `exceptId` that hold any of the questions, by question. */
   listSharingExams(
     questionIds: string[],

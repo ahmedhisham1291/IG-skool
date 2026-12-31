@@ -15,6 +15,8 @@ export interface DisclosureProps {
   /** One muted line under the title, such as "3 of 12 lessons done". */
   subtitle?: string;
   trailing?: ReactNode;
+  /** A chip under the title with its words, which the screen reader says after the title. */
+  badge?: { chip: ReactNode; words: string };
   open: boolean;
   onToggle: () => void;
   /** When set, the title enters the part (a chapter); otherwise it toggles too (a book). */
@@ -25,7 +27,8 @@ export interface DisclosureProps {
 }
 
 export function Disclosure(props: DisclosureProps) {
-  const { title, subtitle, trailing, open, onToggle, onEnter, level, testID, children } = props;
+  const { title, subtitle, trailing, badge, open, onToggle, onEnter, level, testID, children } =
+    props;
   const reduced = useReducedMotion();
   const words = strings.kit.disclosure;
   const toggle = () => {
@@ -49,7 +52,9 @@ export function Disclosure(props: DisclosureProps) {
         <Pressable
           onPress={onEnter ?? toggle}
           accessibilityRole="button"
-          accessibilityLabel={onEnter ? words.enter(title) : undefined}
+          accessibilityLabel={
+            onEnter ? words.enter(badge ? `${title}, ${badge.words}` : title) : undefined
+          }
           accessibilityState={onEnter ? undefined : { expanded: open }}
           style={({ pressed }) => [styles.title, pressed && styles.pressed]}
           testID={testID ? `${testID}-title` : undefined}
@@ -57,6 +62,7 @@ export function Disclosure(props: DisclosureProps) {
           <Text variant={level === 'book' ? 'heading' : 'bodyLarge'} accessibilityRole="header">
             {title}
           </Text>
+          {badge?.chip}
           {subtitle ? (
             <Text variant="caption" tone="textMuted">
               {subtitle}

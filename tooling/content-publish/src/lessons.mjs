@@ -6,6 +6,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import {
+  examUnitsOf,
   parseYearBooks,
   parseYearCourses,
   mainUnitTitle,
@@ -136,7 +137,36 @@ export function discover(contentDir) {
   return lessons;
 }
 
+/**
+ * The units of exams without lessons (docs/adr/0183): the folders under `exams` of books.json, in
+ * the shape unitsOf() gives a unit with lessons. Throws when a listed folder has no unit-test.json.
+ */
+export function examUnits(contentDir) {
+  return dirs(contentDir)
+    .filter((n) => YEAR.test(n))
+    .flatMap((yearFolder) => {
+      const yearDir = path.join(contentDir, yearFolder);
+      const books = booksOf(yearDir);
+      return [...(books ? examUnitsOf(books) : [])].map(([folder, section]) => {
+        const dir = path.join(yearDir, folder);
+        if (!existsSync(path.join(dir, 'unit-test.json')))
+          throw new Error(`books_invalid ${yearFolder}: no unit-test.json in ${folder}`);
+        return {
+          key: `${yearFolder}/${folder}`,
+          dir,
+          year: Number(YEAR.exec(yearFolder)[1]),
+          unit: null,
+          course: null,
+          book: section.book,
+          section: { ...section, exams_only: true },
+          main: books.main.title,
+        };
+      });
+    });
+}
+
 /** The lessons a run works on: all, one year, or the folders named (paths or keys). */
+/** Units of exams (examUnits) are chosen the same way: by all, by year or by their folder. */
 export function select(lessons, { all, year, only }) {
   let chosen = lessons;
   if (year) chosen = chosen.filter((l) => l.year === year);

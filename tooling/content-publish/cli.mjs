@@ -21,7 +21,7 @@ import { parseArgs } from 'node:util';
 import { ffmpegTools } from './src/audio.mjs';
 import { ElevenLabsNarrator, SilentNarrator } from './src/elevenlabs.mjs';
 import { rendererHash } from './src/hash.mjs';
-import { discover, select } from './src/lessons.mjs';
+import { discover, examUnits, select } from './src/lessons.mjs';
 import { FunctionProject, MockProject } from './src/project.mjs';
 import { run, summaryNotes, unfinishedVideos } from './src/publish.mjs';
 import { richRendererHash } from './src/rich.mjs';
@@ -56,12 +56,15 @@ const { values: opt, positionals } = parseArgs({
 const config = JSON.parse(readFileSync(path.join(here, 'config.json'), 'utf8'));
 const year = opt.year ? Number(opt.year) : undefined;
 if (opt.year && !(year >= 7 && year <= 12)) stop('--year must be 7 to 12.');
-const lessons = select(discover(path.join(root, 'content')), {
+const chosen = {
   all: opt.all,
   year,
   only: positionals.map((p) => path.relative(path.join(root, 'content'), path.resolve(p)) || p),
-});
-if (lessons.length === 0) stop('No lesson folder chosen: name folders, or use --all or --year.');
+};
+const lessons = select(discover(path.join(root, 'content')), chosen);
+const trainingUnits = select(examUnits(path.join(root, 'content')), chosen);
+if (lessons.length === 0 && trainingUnits.length === 0)
+  stop('No lesson folder chosen: name folders, or use --all or --year.');
 
 // The repository's own content checks, where they exist (labs, diagrams; more can be listed).
 for (const [script, ...args] of config.checks) {
@@ -147,6 +150,7 @@ const report = await run(
     render: !opt['no-render'],
     waitMinutes: Number(opt['wait-minutes']),
     replaceManual: opt['replace-manual-videos'],
+    examUnits: trainingUnits,
   },
 );
 

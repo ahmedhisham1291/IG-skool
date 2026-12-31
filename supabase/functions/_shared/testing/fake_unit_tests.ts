@@ -56,6 +56,13 @@ export class FakeUnitTestStore implements UnitTestStore {
     return Promise.resolve({ assessmentId: id, created: !known });
   }
 
+  /** The lesson of each own question, by unit key and ref. */
+  lessons = new Map<string, Record<string, string>>();
+  setLessons(unitKey: string, lessons: Record<string, string>) {
+    this.lessons.set(unitKey, lessons);
+    return Promise.resolve();
+  }
+
   /** Like publish_unit_test: a hidden test whose hash is the one last live stays hidden. */
   publishUnitTest(assessmentId: string) {
     const exam = this.exams.get(assessmentId)!;

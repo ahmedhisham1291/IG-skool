@@ -1,0 +1,1381 @@
+{
+  "format": "ig-skool/unit-test",
+  "version": 1,
+  "title": "Check Point Training 14",
+  "time_limit_s": 2700,
+  "max_attempts": 2,
+  "questions": [
+    {
+      "ref": "t243-a2",
+      "stem_md": "The scatter graph shows two sets of data.\n\nWhich type of correlation does it show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "As one quantity goes up, look at what the other one does: here it goes down. That gives the sign.\n\nThe points lie close to a straight line, so the correlation is strong.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "scatter",
+        "title": "A candle",
+        "x": {
+          "min": 0,
+          "max": 9,
+          "step": 1,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 100,
+          "step": 10,
+          "label": "Height (mm)"
+        },
+        "points": [
+          [1, 85],
+          [2, 80],
+          [3, 69],
+          [4, 63],
+          [5, 50],
+          [6, 45],
+          [7, 32],
+          [8, 25]
+        ]
+      },
+      "figure_check": {
+        "measure": "correlation",
+        "sign": "negative",
+        "at_least": 0.9
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Strong positive"
+        },
+        {
+          "id": "b",
+          "text_md": "No correlation"
+        },
+        {
+          "id": "c",
+          "text_md": "Weak negative"
+        },
+        {
+          "id": "d",
+          "text_md": "Strong negative"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t243-b2",
+      "stem_md": "The scatter graph shows two sets of data.\n\nWhich type of correlation does it show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "As one quantity goes up, look at what the other one does: here it goes up. That gives the sign.\n\nThe points lie close to a straight line, so the correlation is strong.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "scatter",
+        "title": "Plants",
+        "x": {
+          "min": 0,
+          "max": 9,
+          "step": 1,
+          "label": "Weeks"
+        },
+        "y": {
+          "min": 0,
+          "max": 100,
+          "step": 10,
+          "label": "Height (cm)"
+        },
+        "points": [
+          [1, 18],
+          [2, 22],
+          [3, 34],
+          [4, 45],
+          [5, 49],
+          [6, 62],
+          [7, 70],
+          [8, 84]
+        ]
+      },
+      "figure_check": {
+        "measure": "correlation",
+        "sign": "positive",
+        "at_least": 0.9
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Strong positive"
+        },
+        {
+          "id": "b",
+          "text_md": "Weak positive"
+        },
+        {
+          "id": "c",
+          "text_md": "Strong negative"
+        },
+        {
+          "id": "d",
+          "text_md": "No correlation"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "t308-a1",
+      "stem_md": "The lines with arrows are parallel.\n\nWhich angle is vertically opposite to angle $b$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Vertically opposite angles are at the same crossing and face each other. For $b$ that is $d$. The angles beside $b$ make a straight line with it.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "lines",
+        "figure": {
+          "form": "parallel",
+          "angle": 62,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_left",
+              "text": "a"
+            },
+            {
+              "line": 1,
+              "spot": "above_right",
+              "text": "b"
+            },
+            {
+              "line": 1,
+              "spot": "below_left",
+              "text": "d"
+            },
+            {
+              "line": 1,
+              "spot": "below_right",
+              "text": "c"
+            },
+            {
+              "line": 2,
+              "spot": "above_left",
+              "text": "e"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "f"
+            },
+            {
+              "line": 2,
+              "spot": "below_left",
+              "text": "h"
+            },
+            {
+              "line": 2,
+              "spot": "below_right",
+              "text": "g"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "pair": "vertically_opposite",
+        "of": ["b", "d"]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$d$"
+        },
+        {
+          "id": "b",
+          "text_md": "$c$"
+        },
+        {
+          "id": "c",
+          "text_md": "$f$"
+        },
+        {
+          "id": "d",
+          "text_md": "$a$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "t308-b1",
+      "stem_md": "The lines with arrows are parallel.\n\nWhich angle is alternate to angle $d$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Alternate angles are between the parallel lines, on opposite sides of the crossing line. For $d$ that is $f$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "lines",
+        "figure": {
+          "form": "parallel",
+          "angle": 62,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_left",
+              "text": "a"
+            },
+            {
+              "line": 1,
+              "spot": "above_right",
+              "text": "b"
+            },
+            {
+              "line": 1,
+              "spot": "below_left",
+              "text": "d"
+            },
+            {
+              "line": 1,
+              "spot": "below_right",
+              "text": "c"
+            },
+            {
+              "line": 2,
+              "spot": "above_left",
+              "text": "e"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "f"
+            },
+            {
+              "line": 2,
+              "spot": "below_left",
+              "text": "h"
+            },
+            {
+              "line": 2,
+              "spot": "below_right",
+              "text": "g"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "pair": "alternate",
+        "of": ["d", "f"]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$b$"
+        },
+        {
+          "id": "b",
+          "text_md": "$e$"
+        },
+        {
+          "id": "c",
+          "text_md": "$h$"
+        },
+        {
+          "id": "d",
+          "text_md": "$f$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t281-a1",
+      "stem_md": "$x$ is positive. In which function does $y$ go down when $x$ goes up?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try two values. For $x = 1$ and $x = 2$, $50 - x$ gives $49$ and then $48$: it goes down, because more is taken away. The other three go up.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = x + 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = \\frac{x}{2}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 50 - x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 5x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t281-b1",
+      "stem_md": "$x$ is positive. In which function does $y$ go up when $x$ goes up?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try two values. For $x = 1$ and $x = 2$, $4x - 9$ gives $-5$ and then $-1$: it goes up. The other three go down.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = \\frac{12}{x}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 4x - 9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 9 - 4x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = -x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "t103-a1",
+      "stem_md": "Which whole number is closest to $\\sqrt[3]{60}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare with cube numbers.\n\n$3^3 = 27$, $4^3 = 64$ and $5^3 = 125$. The nearest to $60$ is $64$. This is a cube root: do not divide $60$ by $3$ or take the square root.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$24$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$8$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "t103-b1",
+      "stem_md": "Which whole number is closest to $\\sqrt[3]{120}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare with cube numbers.\n\n$4^3 = 64$, $5^3 = 125$ and $6^3 = 216$. The nearest to $120$ is $125$. This is a cube root: do not divide $120$ by $3$ or take the square root.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$10$"
+        },
+        {
+          "id": "d",
+          "text_md": "$48$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "t312-a2",
+      "stem_md": "Which regular polygon tessellates on its own?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "One interior angle of a regular hexagon is $120^\\circ$, and three of them make $360^\\circ$. The angles of the others are $108^\\circ$, $135^\\circ$ and $144^\\circ$, which do not divide $360$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A decagon"
+        },
+        {
+          "id": "b",
+          "text_md": "An octagon"
+        },
+        {
+          "id": "c",
+          "text_md": "A hexagon"
+        },
+        {
+          "id": "d",
+          "text_md": "A pentagon"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t312-b2",
+      "stem_md": "Six identical regular polygons meet at a point with no gap. Which polygon is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$360 \\div 6 = 60$, so one interior angle is $60^\\circ$. That is an equilateral triangle. Only three hexagons fit around a point.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pentagon"
+        },
+        {
+          "id": "b",
+          "text_md": "A hexagon"
+        },
+        {
+          "id": "c",
+          "text_md": "A square"
+        },
+        {
+          "id": "d",
+          "text_md": "An equilateral triangle"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t214-a1",
+      "stem_md": "Which fraction is equivalent to a terminating decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In its simplest form, a fraction gives a terminating decimal only when the denominator has no prime factors except $2$ and $5$.\n\n$40$ is made of $2$s and $5$s only. The other denominators have another prime factor, so their decimals recur.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{3}{7}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{6}{11}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{7}{40}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{9}{27}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t214-b1",
+      "stem_md": "Which fraction is equivalent to a terminating decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In its simplest form, a fraction gives a terminating decimal only when the denominator has no prime factors except $2$ and $5$.\n\n$25$ is made of $2$s and $5$s only. The other denominators have another prime factor, so their decimals recur.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{2}{11}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{5}{7}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{7}{27}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{3}{25}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t365-a1",
+      "stem_md": "Nour asks the first $50$ students who come into school. What is one advantage of this method?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "She only has to stand at the door, so it is quick. Students who come later have no chance, so it is not random.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Every student has the same chance"
+        },
+        {
+          "id": "b",
+          "text_md": "It is quick and easy"
+        },
+        {
+          "id": "c",
+          "text_md": "It includes students who come late"
+        },
+        {
+          "id": "d",
+          "text_md": "It gives a larger sample than any other method"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "t365-b1",
+      "stem_md": "Ali puts the names of all the students in a box and takes out $30$ without looking. What is one advantage of this method?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Every name can come out with the same chance, so the sample is random. He needs all the names first, and the numbers of boys and girls can differ.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It always has equal numbers of boys and girls"
+        },
+        {
+          "id": "b",
+          "text_md": "Every student has the same chance"
+        },
+        {
+          "id": "c",
+          "text_md": "It needs no list of names"
+        },
+        {
+          "id": "d",
+          "text_md": "He can choose his friends"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "t190-a1",
+      "stem_md": "Work out the perimeter of the semicircle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "The perimeter is the curved part and the straight part.\n\nCurved: $\\frac{1}{2} \\times \\pi \\times 14.3 = 22.462\\ldots$ Straight: $14.3$.\n\nTotal: $36.8$ cm. Do not forget the diameter.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36.762387473167024,
+        "decimal_places": 1,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 7.15
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "perimeter"
+      }
+    },
+    {
+      "ref": "t190-b1",
+      "stem_md": "Work out the perimeter of the semicircle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "The perimeter is the curved part and the straight part.\n\nCurved: $\\frac{1}{2} \\times \\pi \\times 18 = 28.274\\ldots$ Straight: $18$.\n\nTotal: $46.3$ cm. Do not forget the diameter.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 46.27433388230814,
+        "decimal_places": 1,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 9
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "perimeter"
+      }
+    },
+    {
+      "ref": "t346-a2",
+      "stem_md": "The point $P(-2, 1)$ is reflected in the line $y = 3$. Its image is then translated by $\\begin{pmatrix} 4 \\\\ -6 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is $2$ below the line, so the image is $2$ above it: $(-2, 5)$.\n\nThen translate: $(-2 + 4, 5 - 6) = (2, -1)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(2, -1)"]
+      }
+    },
+    {
+      "ref": "t346-b2",
+      "stem_md": "The point $P(6, 4)$ is reflected in the line $y = 1$. Its image is then translated by $\\begin{pmatrix} -3 \\\\ 5 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is $3$ above the line, so the image is $3$ below it: $(6, -2)$.\n\nThen translate: $(6 - 3, -2 + 5) = (3, 3)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(3, 3)"]
+      }
+    },
+    {
+      "ref": "t358-a2",
+      "stem_md": "Hana has these number cards: $5, 5, 7$. She puts all the cards in a row to make a number.\n\nHow many different numbers can she make?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work in order, starting with the smallest number: $557, \\; 575, \\; 755$.\n\nThat is $3$ numbers. Two cards with the same digit can change places without making a new number.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "t358-b2",
+      "stem_md": "Hana has these number cards: $1, 4, 4, 6$. She puts all the cards in a row to make a number.\n\nHow many different numbers can she make?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work in order. With $1$ first there are $3$: $1446, 1464, 1644$. With $6$ first there are also $3$.\n\nWith $4$ first the cards $1, 4, 6$ are left, and they make $6$ orders.\n\n$3 + 3 + 6 = 12$. The two cards with $4$ can change places without making a new number.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "t236-a1",
+      "stem_md": "Laila writes down the colours of the cars that pass. The relative frequency of blue cars is $0.18$ and of grey cars $0.45$. The next day $600$ cars pass.\n\nHow many of these does she expect to be blue or grey?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the two relative frequencies: $0.18 + 0.45 = 0.63$.\n\nExpected number $=$ probability $\\times$ number of cars: $0.63 \\times 600 = 378$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 378,
+        "units": ["cars"]
+      }
+    },
+    {
+      "ref": "t236-b1",
+      "stem_md": "Laila writes down the colours of the cars that pass. The relative frequency of blue cars is $0.24$ and of grey cars $0.31$. The next day $200$ cars pass.\n\nHow many of these does she expect to be blue or grey?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the two relative frequencies: $0.24 + 0.31 = 0.55$.\n\nExpected number $=$ probability $\\times$ number of cars: $0.55 \\times 200 = 110$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 110,
+        "units": ["cars"]
+      }
+    },
+    {
+      "ref": "t368-a1",
+      "stem_md": "The table shows how many people liked a film and how many did not.\n\nWhat percentage of all the people did not like the film?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Did not like it: $28 + 20 = 48$. All the people: $62 + 28 + 50 + 20 = 160$.\n\n$\\frac{48}{160} = 30\\%$. Divide by all the people, not by the people who liked it.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["%"]
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "both",
+        "rows": [
+          [null, "Liked it", "Did not like it"],
+          ["Adults", "62", "28"],
+          ["Children", "50", "20"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(28 + 20) / 160 = 30%"
+      }
+    },
+    {
+      "ref": "t368-b1",
+      "stem_md": "The table shows how many people liked a film and how many did not.\n\nWhat percentage of all the people did not like the film?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Did not like it: $25 + 55 = 80$. All the people: $70 + 25 + 50 + 55 = 200$.\n\n$\\frac{80}{200} = 40\\%$. Divide by all the people, not by the people who liked it.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "units": ["%"]
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "both",
+        "rows": [
+          [null, "Liked it", "Did not like it"],
+          ["Adults", "70", "25"],
+          ["Children", "50", "55"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(25 + 55) / 200 = 40%"
+      }
+    },
+    {
+      "ref": "t169-a1",
+      "stem_md": "The point $(-3, y)$ is on the line $y = 5 - 2x$.\n\nWork out the value of $y$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $x = -3$ into the equation.\n\n$-2 \\times (-3) = 6$, so $y = 5 + 6 = 11$. Two negatives multiply to a positive.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "t169-b1",
+      "stem_md": "The point $(-2, y)$ is on the line $y = 7 - 3x$.\n\nWork out the value of $y$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $x = -2$ into the equation.\n\n$-3 \\times (-2) = 6$, so $y = 7 + 6 = 13$. Two negatives multiply to a positive.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13
+      }
+    },
+    {
+      "ref": "t118-a2",
+      "stem_md": "Work out the value of $\\dfrac{n^3 + 15}{n + 4}$ when $n = 3$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the top and the bottom first, then divide.\n\nTop: $3^3 + 15 = 42$. Bottom: $3 + 4 = 7$.\n\n$42 \\div 7 = 6$. $3^3$ is not $3 \\times 3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
+      }
+    },
+    {
+      "ref": "t118-b2",
+      "stem_md": "Work out the value of $\\dfrac{n^4 + 9}{n + 7}$ when $n = 3$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the top and the bottom first, then divide.\n\nTop: $3^4 + 9 = 90$. Bottom: $3 + 7 = 10$.\n\n$90 \\div 10 = 9$. $3^4$ is not $3 \\times 4$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      }
+    },
+    {
+      "ref": "t298-a1",
+      "stem_md": "$n$ is an integer and $-8 < 4n \\le 20$.\n\nHow many possible values of $n$ are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide all three parts by $4$: $-2 < n \\le 5$.\n\n$-2$ is not included and $5$ is, so $n$ goes from $-1$ to $5$. That is $7$ values. Do not forget $0$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "t298-b1",
+      "stem_md": "$n$ is an integer and $-9 < 3n \\le 15$.\n\nHow many possible values of $n$ are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide all three parts by $3$: $-3 < n \\le 5$.\n\n$-3$ is not included and $5$ is, so $n$ goes from $-2$ to $5$. That is $8$ values. Do not forget $0$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "t184-a2",
+      "stem_md": "A ramp is a prism. Its end is a right-angled triangle. The two shorter sides of the triangle are $8$ cm and $15$ cm, and the ramp is $30$ cm wide. The sloping face is a rectangle.\n\nWork out the area of the sloping face.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the sloping side of the triangle with Pythagoras.\n\n$8^2 + 15^2 = 289$ and $\\sqrt{289} = 17$ cm.\n\nThe face is a rectangle: $17 \\times 30 = 510$ cm².",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 510,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 15,
+          "height": 8,
+          "apex": 0,
+          "length": 30
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "sqrt(8^2+15^2)*30 = 510"
+      }
+    },
+    {
+      "ref": "t184-b2",
+      "stem_md": "A ramp is a prism. Its end is a right-angled triangle. The two shorter sides of the triangle are $20$ cm and $21$ cm, and the ramp is $40$ cm wide. The sloping face is a rectangle.\n\nWork out the area of the sloping face.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the sloping side of the triangle with Pythagoras.\n\n$20^2 + 21^2 = 841$ and $\\sqrt{841} = 29$ cm.\n\nThe face is a rectangle: $29 \\times 40 = 1160$ cm².",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1160,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 21,
+          "height": 20,
+          "apex": 0,
+          "length": 40
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "sqrt(20^2+21^2)*40 = 1160"
+      }
+    },
+    {
+      "ref": "t174-a2",
+      "stem_md": "A graph for changing dollars into pounds is a straight line through $(0, 0)$ and $(50, 1900)$, with dollars across and pounds up.\n\nHow many pounds do you get for $30$ dollars?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The gradient is the exchange rate: $1900 \\div 50 = 38$ pounds for each dollar.\n\n$30 \\times 38 = 1140$ pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1140,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "t174-b2",
+      "stem_md": "A graph for changing dollars into pounds is a straight line through $(0, 0)$ and $(20, 1540)$, with dollars across and pounds up.\n\nHow many pounds do you get for $45$ dollars?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The gradient is the exchange rate: $1540 \\div 20 = 77$ pounds for each dollar.\n\n$45 \\times 77 = 3465$ pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3465,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "t145-a1",
+      "stem_md": "A machine costs $12000$ pounds. Each year it loses $10\\%$ of the value it had at the start of that year.\n\nWork out its value after $2$ years.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Each year $90\\%$ of the value is left, so multiply by $0.9$.\n\n$12000 \\times 0.9^2 = 9720$ pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9720,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "t145-b1",
+      "stem_md": "A machine costs $50000$ pounds. Each year it loses $20\\%$ of the value it had at the start of that year.\n\nWork out its value after $2$ years.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Each year $80\\%$ of the value is left, so multiply by $0.8$.\n\n$50000 \\times 0.8^2 = 32000$ pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 32000,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "t008-a1",
+      "stem_md": "$6^5 \\times 120$ is written as a product of prime factors.\n\nWhat is the power of $2$ in the product?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write each part with prime factors, then add the indices of $2$.\n\n$6^5 = 2^5 \\times 3^5$ and $120 = 2^3 \\times 3 \\times 5$.\n\nThe index of $2$ is $8$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8
+      }
+    },
+    {
+      "ref": "t008-b1",
+      "stem_md": "$6^4 \\times 135$ is written as a product of prime factors.\n\nWhat is the power of $2$ in the product?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write each part with prime factors, then add the indices of $2$.\n\n$6^4 = 2^4 \\times 3^4$ and $135 = 3^3 \\times 5$.\n\nThe index of $2$ is $4$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      }
+    },
+    {
+      "ref": "t129-a1",
+      "stem_md": "Expand and simplify $x(x + 4) + (x - 3)(x + 5)$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand each part.\n\n$x(x + 4) = x^2 + 4x$\n\n$(x - 3)(x + 5) = x^2 + 5x - 3x - 15$\n\nCollect like terms: $2x^2 + 6x - 15$.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2x^2+6x-15"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "t129-b1",
+      "stem_md": "Expand and simplify $x(x + 2) + (x - 4)(x + 7)$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand each part.\n\n$x(x + 2) = x^2 + 2x$\n\n$(x - 4)(x + 7) = x^2 + 7x - 4x - 28$\n\nCollect like terms: $2x^2 + 5x - 28$.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2x^2+5x-28"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "t015-a1",
+      "stem_md": "Solve $5(4x + 1) = 159 - 2x$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand the bracket, then collect the $x$ terms on one side.\n\n$20x + 5 = 159 - 2x$\n\n$22x = 154$\n\n$x = 7$. Add $2x$ to both sides; subtracting it is the usual mistake.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t015-b1",
+      "stem_md": "Solve $3(5x + 1) = 41 - 4x$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand the bracket, then collect the $x$ terms on one side.\n\n$15x + 3 = 41 - 4x$\n\n$19x = 38$\n\n$x = 2$. Add $4x$ to both sides; subtracting it is the usual mistake.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t207-a2",
+      "stem_md": "A metal cylinder has a radius of $6$ cm and a height of $9.5$ cm. It is melted and made into cubes with sides of $4$ cm.\n\nHow many whole cubes can be made?",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "The metal keeps its volume.\n\nCylinder: $\\pi \\times 6^2 \\times 9.5 = 1074.42\\ldots$ cm³. One cube: $4^3 = 64$ cm³.\n\n$1074.42 \\div 64 = 16.79\\ldots$, so $16$ whole cubes. Round down, because a part of a cube is not a cube.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16,
+        "units": ["cubes", "whole cubes"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 6,
+          "height": 9.5
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "floor(pi*6^2*9.5/64) = 16"
+      }
+    },
+    {
+      "ref": "t207-b2",
+      "stem_md": "A metal cylinder has a radius of $3.5$ cm and a height of $11$ cm. It is melted and made into cubes with sides of $2$ cm.\n\nHow many whole cubes can be made?",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "The metal keeps its volume.\n\nCylinder: $\\pi \\times 3.5^2 \\times 11 = 423.33\\ldots$ cm³. One cube: $2^3 = 8$ cm³.\n\n$423.33 \\div 8 = 52.92\\ldots$, so $52$ whole cubes. Round down, because a part of a cube is not a cube.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 52,
+        "units": ["cubes", "whole cubes"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 3.5,
+          "height": 11
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "floor(pi*3.5^2*11/8) = 52"
+      }
+    }
+  ],
+  "items": [
+    {
+      "ref": "t243-a2",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-2-0a-scatter-graphs"
+    },
+    {
+      "ref": "t243-b2",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-2-0a-scatter-graphs"
+    },
+    {
+      "ref": "t308-a1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-1-0b-angles-and-parallel-lines"
+    },
+    {
+      "ref": "t308-b1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-1-0b-angles-and-parallel-lines"
+    },
+    {
+      "ref": "t281-a1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-1-0b-using-a-function"
+    },
+    {
+      "ref": "t281-b1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-1-0b-using-a-function"
+    },
+    {
+      "ref": "t103-a1",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
+    },
+    {
+      "ref": "t103-b1",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
+    },
+    {
+      "ref": "t312-a2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "t312-b2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "t214-a1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
+    },
+    {
+      "ref": "t214-b1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
+    },
+    {
+      "ref": "t365-a1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/06-collecting-data/6-2-0d-comparing-sampling-methods"
+    },
+    {
+      "ref": "t365-b1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/06-collecting-data/6-2-0d-comparing-sampling-methods"
+    },
+    {
+      "ref": "t190-a1",
+      "slot": 8,
+      "marks": 2,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0c-area-of-part-of-a-circle"
+    },
+    {
+      "ref": "t190-b1",
+      "slot": 8,
+      "marks": 2,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0c-area-of-part-of-a-circle"
+    },
+    {
+      "ref": "t346-a2",
+      "slot": 9,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "t346-b2",
+      "slot": 9,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "t358-a2",
+      "slot": 10,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "t358-b2",
+      "slot": 10,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "t236-a1",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-4-0a-chance-experiments"
+    },
+    {
+      "ref": "t236-b1",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-4-0a-chance-experiments"
+    },
+    {
+      "ref": "t368-a1",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-1-0a-frequency-diagrams"
+    },
+    {
+      "ref": "t368-b1",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-1-0a-frequency-diagrams"
+    },
+    {
+      "ref": "t169-a1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-2-0a-lines-from-two-intercepts"
+    },
+    {
+      "ref": "t169-b1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-2-0a-lines-from-two-intercepts"
+    },
+    {
+      "ref": "t118-a2",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
+    },
+    {
+      "ref": "t118-b2",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
+    },
+    {
+      "ref": "t298-a1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
+    },
+    {
+      "ref": "t298-b1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
+    },
+    {
+      "ref": "t184-a2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "t184-b2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "t174-a2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-4-0b-speed-time-graphs"
+    },
+    {
+      "ref": "t174-b2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-4-0b-speed-time-graphs"
+    },
+    {
+      "ref": "t145-a1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
+    },
+    {
+      "ref": "t145-b1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
+    },
+    {
+      "ref": "t008-a1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-1-0d-prime-factors"
+    },
+    {
+      "ref": "t008-b1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-1-0d-prime-factors"
+    },
+    {
+      "ref": "t129-a1",
+      "slot": 20,
+      "marks": 3,
+      "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
+    },
+    {
+      "ref": "t129-b1",
+      "slot": 20,
+      "marks": 3,
+      "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
+    },
+    {
+      "ref": "t015-a1",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0b-equations-with-brackets"
+    },
+    {
+      "ref": "t015-b1",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0b-equations-with-brackets"
+    },
+    {
+      "ref": "t207-a2",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
+    },
+    {
+      "ref": "t207-b2",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
+    }
+  ]
+}

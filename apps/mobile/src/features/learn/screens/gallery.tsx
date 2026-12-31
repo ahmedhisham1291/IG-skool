@@ -24,6 +24,7 @@ import {
   sampleLesson,
   sampleBooksOutline,
   sampleThreeBooksOutline,
+  sampleTrainingOutline,
   sampleOutline,
   sampleUnitTestRow,
   sampleChapterOutline,
@@ -203,6 +204,25 @@ export const learnGallery: GalleryEntry[] = [
       ),
   },
   {
+    id: 'learn-home-training',
+    title: 'Learn, important chapters and the training exams open',
+    group: g,
+    render: () => {
+      const data = sampleTrainingOutline();
+      const open = [data.books[0]!.key, data.training!.key, chapterKey(sampleId(41))];
+      return (
+        <LearnView
+          title={title}
+          state={{ status: 'ready', data }}
+          onRetry={noop}
+          onOpenLesson={noop}
+          onOpenSection={noop}
+          openParts={Object.fromEntries(open.map((key) => [key, true as const]))}
+        />
+      );
+    },
+  },
+  {
     id: 'learn-home-loading',
     title: 'Learn, loading',
     group: g,
@@ -228,7 +248,15 @@ export const learnGallery: GalleryEntry[] = [
     render: () =>
       learn({
         status: 'ready',
-        data: { subjects: [], books: [], next: null, open: true, someOpen: false, lessonCount: 0 },
+        data: {
+          subjects: [],
+          books: [],
+          training: null,
+          next: null,
+          open: true,
+          someOpen: false,
+          lessonCount: 0,
+        },
       }),
   },
   {

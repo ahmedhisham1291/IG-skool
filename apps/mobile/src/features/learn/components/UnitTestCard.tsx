@@ -2,7 +2,7 @@
 // attempts left. It opens the exam screens of the assessments feature.
 import { formatPercent } from '@/lib/format';
 import { strings } from '@/strings';
-import { Arc, Badge, HighlightCard } from '@/ui';
+import { Arc, Badge, HighlightCard, Row } from '@/ui';
 import { ClipboardCheck } from '@/ui/icons';
 import type { OutlineUnitTest } from '../model/unitTest';
 
@@ -62,6 +62,30 @@ export function UnitTestCard({
       trailing={test ? <Mark test={test} /> : undefined}
       onPress={!test || closed(test) ? undefined : () => onOpen(test.id)}
       testID={test ? `unit-test-${test.id}` : 'unit-test-soon'}
+    />
+  );
+}
+
+/** One training exam in the list of them (docs/adr/0183), under its own title. */
+export function UnitTestRow({
+  test,
+  onOpen,
+  last,
+}: {
+  test: OutlineUnitTest;
+  onOpen: (assessmentId: string) => void;
+  last: boolean;
+}) {
+  const line = unitTestLine(test);
+  return (
+    <Row
+      title={test.title}
+      subtitle={line}
+      trailing={<Mark test={test} />}
+      onPress={closed(test) ? undefined : () => onOpen(test.id)}
+      accessibilityLabel={`${test.title}, ${line}`}
+      last={last}
+      testID={`unit-test-${test.id}`}
     />
   );
 }

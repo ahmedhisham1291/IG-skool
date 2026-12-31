@@ -170,3 +170,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0180](0180-ready-for-a-private-repository.md) | Every check also runs in a private repository: a code scan of our own beside CodeQL, a signed-in fetch and longer limits |
 | [0181](0181-a-gift-for-a-streak.md) | A parent can promise a gift for days in a row, beside the gift for points; it spends no points |
 | [0182](0182-everything-is-listed.md) | Every chapter and lesson is listed, unfinished ones as "Coming Soon" and closed; chapter lab and chapter exam always stand there, highlighted |
+| [0183](0183-check-point-training.md) | Training exams as a book of their own, the lesson of each question, and the important chapters |

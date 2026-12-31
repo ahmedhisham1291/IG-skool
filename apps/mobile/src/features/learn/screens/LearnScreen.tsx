@@ -29,7 +29,8 @@ import { ContinueCard } from '../components/ContinueCard';
 import { ChapterList } from '../components/ChapterList';
 import { ExamRow } from '../components/ExamRow';
 import { GoalCell } from '../components/GoalCell';
-import { CountsArc, countsText } from '../components/OutlineRows';
+import { CountsArc, countsText, ImportantBadge } from '../components/OutlineRows';
+import { TrainingExams } from '../components/TrainingExams';
 import { sectionCounts, sumCounts } from '../model/chapter';
 import { useOpenParts } from '@/lib/openPartsStore';
 import { chapterKey, isOpen, type OpenState } from '@/lib/openParts';
@@ -108,6 +109,7 @@ function Chapter({
       title={title}
       subtitle={section.locked ? words.lockedLesson : countsText(counts)}
       trailing={section.locked ? null : <CountsArc title={title} counts={counts} />}
+      badge={section.important ? { chip: <ImportantBadge />, words: words.important } : undefined}
       open={isOpen(props.openParts ?? {}, key)}
       onToggle={() => props.onToggle?.(key)}
       onEnter={() => props.onOpenSection(section.id)}
@@ -199,6 +201,14 @@ function OutlineBody(props: Omit<LearnViewProps, 'title' | 'state'> & { outline:
           </Disclosure>
         );
       })}
+      {outline.training ? (
+        <TrainingExams
+          book={outline.training}
+          open={isOpen(props.openParts ?? {}, outline.training.key)}
+          onToggle={props.onToggle}
+          onOpenExam={props.onOpenUnitTest ?? noop}
+        />
+      ) : null}
     </>
   );
 }

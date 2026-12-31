@@ -1,0 +1,1158 @@
+{
+  "format": "ig-skool/unit-test",
+  "version": 1,
+  "title": "Check Point Training 7",
+  "time_limit_s": 2700,
+  "max_attempts": 2,
+  "questions": [
+    {
+      "ref": "t052-a1",
+      "stem_md": "A regular polygon has exactly $13$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $13$. It is not double or half of it.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13
+      }
+    },
+    {
+      "ref": "t052-b1",
+      "stem_md": "A regular polygon has exactly $11$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $11$. It is not double or half of it.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "t255-a1",
+      "stem_md": "$d$ days is the same time as $h$ hours.\n\nWhich formula is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each day has $24$ hours, so multiply the number of days by $24$. Test it: $d = 2$ gives $h = 48$. $d = 24h$ would give more days than hours.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$h = 24d$"
+        },
+        {
+          "id": "b",
+          "text_md": "$h = \\frac{d}{24}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$h = d + 24$"
+        },
+        {
+          "id": "d",
+          "text_md": "$d = 24h$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "t255-b1",
+      "stem_md": "$y$ years is the same time as $m$ months.\n\nWhich formula is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each year has $12$ months, so multiply the number of years by $12$. Test it: $y = 2$ gives $m = 24$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$m = \\frac{y}{12}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$m = 12y$"
+        },
+        {
+          "id": "c",
+          "text_md": "$m = y + 12$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 12m$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "t123-a1",
+      "stem_md": "A right-angled triangle has a base of $6y$ cm and a height of $y$ cm.\n\nWrite an expression for its area in cm². Give your answer in its simplest form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Area of a triangle $= \\frac{1}{2} \\times$ base $\\times$ height.\n\n$\\frac{1}{2} \\times 6y \\times y = 3y^2$. $y \\times y$ is $y^2$, not $2y$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3y^2"],
+        "form": "simplest",
+        "units": ["cm^2"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "t123-b1",
+      "stem_md": "A right-angled triangle has a base of $8y$ cm and a height of $y$ cm.\n\nWrite an expression for its area in cm². Give your answer in its simplest form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Area of a triangle $= \\frac{1}{2} \\times$ base $\\times$ height.\n\n$\\frac{1}{2} \\times 8y \\times y = 4y^2$. $y \\times y$ is $y^2$, not $2y$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4y^2"],
+        "form": "simplest",
+        "units": ["cm^2"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "t041-a1",
+      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An exterior angle of a triangle is equal to the sum of the two interior angles at the other corners.\n\n$x = 61 + 42 = 103$. You can check: the third angle is $77^\\circ$, and it makes $180^\\circ$ with $x$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 103,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 61,
+              "right_angle": 77
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC"
+          },
+          {
+            "at": "ACB"
+          },
+          {
+            "at": "DBC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "DBC"
+      }
+    },
+    {
+      "ref": "t041-b1",
+      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An exterior angle of a triangle is equal to the sum of the two interior angles at the other corners.\n\n$x = 48 + 57 = 105$. You can check: the third angle is $75^\\circ$, and it makes $180^\\circ$ with $x$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 105,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 48,
+              "right_angle": 75
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC"
+          },
+          {
+            "at": "ACB"
+          },
+          {
+            "at": "DBC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "DBC"
+      }
+    },
+    {
+      "ref": "t250-a1",
+      "stem_md": "Work out the value of $(2^3)^2 \\times 1^{30}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$2^3 = 8$, and $8^2 = 64$.\n\n$1$ to any power is $1$, not $30$, so the answer stays $64$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 64,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t250-b1",
+      "stem_md": "Work out the value of $(3^2)^2 \\times 1^{15}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$3^2 = 9$, and $9^2 = 81$.\n\n$1$ to any power is $1$, not $15$, so the answer stays $81$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 81,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t285-a1",
+      "stem_md": "Mona and Dina share some apples. Mona gets less than half of them.\n\nWhich could be the ratio of Mona's share to Dina's share?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Mona gets less than half when her part of the ratio is the smaller one. Her part comes first: $1 : 5$.\n\n$1 : 1$ gives her exactly half.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1 : 1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3 : 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$7 : 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1 : 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t285-b1",
+      "stem_md": "Mona and Dina share some apples. Mona gets less than half of them.\n\nWhich could be the ratio of Mona's share to Dina's share?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Mona gets less than half when her part of the ratio is the smaller one. Her part comes first: $3 : 7$.\n\n$1 : 1$ gives her exactly half.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2 : 1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5 : 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3 : 7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1 : 1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t109-a2",
+      "stem_md": "Write $6.3 \\times 10^{-4}$ as an ordinary number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A power of $-4$ means that you divide by $10$, $4$ times.\n\n$6.3 \\div 10000 = 0.00063$. A negative power gives a small number, not a negative one.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.00063,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "t109-b2",
+      "stem_md": "Write $9.5 \\times 10^{-2}$ as an ordinary number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A power of $-2$ means that you divide by $10$, $2$ times.\n\n$9.5 \\div 100 = 0.095$. A negative power gives a small number, not a negative one.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.095,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "t115-a2",
+      "stem_md": "$\\frac{1}{64} = 2^k$\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write $64$ as a power of $2$: $64 = 2^6$.\n\nOne over a power is a negative power, so $\\frac{1}{64} = 2^{-6}$ and $k = -6$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -6
+      }
+    },
+    {
+      "ref": "t115-b2",
+      "stem_md": "$\\frac{1}{343} = 7^k$\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write $343$ as a power of $7$: $343 = 7^3$.\n\nOne over a power is a negative power, so $\\frac{1}{343} = 7^{-3}$ and $k = -3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -3
+      }
+    },
+    {
+      "ref": "t235-a2",
+      "stem_md": "Two friends each play a game. Each can win, draw or lose, and the games are independent. Omar wins with probability $0.5$ and draws with probability $0.3$. Hana wins with probability $0.2$ and draws with probability $0.4$.\n\nWork out the probability that both lose.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the probability of losing for each one.\n\nOmar: $1 - 0.5 - 0.3 = 0.2$. Hana: $1 - 0.2 - 0.4 = 0.4$.\n\nThe games are independent, so multiply: $0.2 \\times 0.4 = 0.08$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.08,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "t235-b2",
+      "stem_md": "Two friends each play a game. Each can win, draw or lose, and the games are independent. Omar wins with probability $0.2$ and draws with probability $0.3$. Hana wins with probability $0.7$ and draws with probability $0.1$.\n\nWork out the probability that both lose.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the probability of losing for each one.\n\nOmar: $1 - 0.2 - 0.3 = 0.5$. Hana: $1 - 0.7 - 0.1 = 0.2$.\n\nThe games are independent, so multiply: $0.5 \\times 0.2 = 0.1$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.1,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "t020-a1",
+      "stem_md": "Work out $4.8 \\div 0.1 \\times 0.01$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work from left to right.\n\nDividing by $0.1$ is multiplying by $10$: $4.8 \\times 10 = 48$.\n\nMultiplying by $0.01$ is dividing by $100$: $48 \\div 100 = 0.48$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.48,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t020-b1",
+      "stem_md": "Work out $0.56 \\div 0.01 \\times 0.1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work from left to right.\n\nDividing by $0.01$ is multiplying by $100$: $0.56 \\times 100 = 56$.\n\nMultiplying by $0.1$ is dividing by $10$: $56 \\div 10 = 5.6$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5.6,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t228-a2",
+      "stem_md": "$3$ kg of grass seed covers $72$ m².\n\nHow many kilograms are needed to cover $612$ m²?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Mass and area are in direct proportion.\n\n$612 \\div 72 = 8.5$, so you need $8.5$ times as much seed: $8.5 \\times 3 = 25.5$ kg.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25.5,
+        "units": ["kg"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "t228-b2",
+      "stem_md": "$6$ kg of grass seed covers $150$ m².\n\nHow many kilograms are needed to cover $1125$ m²?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Mass and area are in direct proportion.\n\n$1125 \\div 150 = 7.5$, so you need $7.5$ times as much seed: $7.5 \\times 6 = 45$ kg.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
+        "units": ["kg"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "t185-a2",
+      "stem_md": "Work out the length of $BC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$BC$ is opposite the right angle, so it is the hypotenuse.\n\n$BC^2 = 7^2 + 24^2 = 625$\n\n$BC = \\sqrt{625} = 25$ cm. Do not just add the two sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 24,
+              "height": 7,
+              "apex": 0
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "right": true
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "BC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "BC"
+      }
+    },
+    {
+      "ref": "t185-b2",
+      "stem_md": "Work out the length of $BC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$BC$ is opposite the right angle, so it is the hypotenuse.\n\n$BC^2 = 10^2 + 24^2 = 676$\n\n$BC = \\sqrt{676} = 26$ cm. Do not just add the two sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 26,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 24,
+              "height": 10,
+              "apex": 0
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "right": true
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "BC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "BC"
+      }
+    },
+    {
+      "ref": "t340-a1",
+      "stem_md": "$ABCD$ is a rectangle. $M(5, 4)$ is the midpoint of the diagonal $BD$, and $C$ is the point $(6, 1)$.\n\nWork out the coordinates of $A$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two diagonals of a rectangle cross in the middle, so $M$ is also the midpoint of $AC$.\n\nFrom $C$ to $M$ is $-1$ across and $3$ up. Go the same way again from $M$: $A$ is $(4, 7)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(4, 7)"]
+      }
+    },
+    {
+      "ref": "t340-b1",
+      "stem_md": "$ABCD$ is a rectangle. $M(3, 5)$ is the midpoint of the diagonal $BD$, and $C$ is the point $(7, 2)$.\n\nWork out the coordinates of $A$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two diagonals of a rectangle cross in the middle, so $M$ is also the midpoint of $AC$.\n\nFrom $C$ to $M$ is $-4$ across and $3$ up. Go the same way again from $M$: $A$ is $(-1, 8)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-1, 8)"]
+      }
+    },
+    {
+      "ref": "t057-a1",
+      "stem_md": "The first four terms of a linear sequence are\n\n$3.4, \\; 2.8, \\; 2.2, \\; 1.6$\n\nWork out an expression for the $n$th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms change by $-0.6$ each time, so the $n$th term begins with $-0.6n$.\n\nThe term before the first would be $3.4 + 0.6 = 4$.\n\nSo the $n$th term is $4 - 0.6n$. Check with $n = 1$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4-0.6n"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "t057-b1",
+      "stem_md": "The first four terms of a linear sequence are\n\n$3.1, \\; 2.3, \\; 1.5, \\; 0.7$\n\nWork out an expression for the $n$th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The terms change by $-0.8$ each time, so the $n$th term begins with $-0.8n$.\n\nThe term before the first would be $3.1 + 0.8 = 3.9$.\n\nSo the $n$th term is $3.9 - 0.8n$. Check with $n = 1$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3.9-0.8n"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "t154-a1",
+      "stem_md": "Solve $11x > 6x + 30$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Collect the $x$ terms on one side: $11x - 6x > 30$, so $5x > 30$.\n\nDivide by $5$: $x > 6$. Dividing by a positive number keeps the sign.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x>6", "6<x"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t154-b1",
+      "stem_md": "Solve $5x > 2x + 18$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Collect the $x$ terms on one side: $5x - 2x > 18$, so $3x > 18$.\n\nDivide by $3$: $x > 6$. Dividing by a positive number keeps the sign.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x>6", "6<x"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t171-a2",
+      "stem_md": "$y = 5x - 2$ and $y = 2x + 7$ are drawn on the same grid.\n\nHow far apart are the points where they cross the $y$-axis?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A line $y = mx + c$ crosses the $y$-axis at $c$.\n\nThe lines cross it at $-2$ and $7$. The distance between these is $9$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      }
+    },
+    {
+      "ref": "t171-b2",
+      "stem_md": "$y = 4x + 3$ and $y = 6x - 3$ are drawn on the same grid.\n\nHow far apart are the points where they cross the $y$-axis?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A line $y = mx + c$ crosses the $y$-axis at $c$.\n\nThe lines cross it at $3$ and $-3$. The distance between these is $6$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
+      }
+    },
+    {
+      "ref": "t355-a1",
+      "stem_md": "Four bags hold red pens and blue pens. One pen is picked at random from a bag.\n\nWhich bag gives the greatest probability of a red pen?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Compare the fractions of red pens, not the numbers of red pens.\n\n$\\frac{2}{5} \\approx 0.4$, $\\frac{3}{10} \\approx 0.3$, $\\frac{4}{16} \\approx 0.25$, $\\frac{5}{20} \\approx 0.25$. The first of these is the greatest: $2$ red pens out of $5$.",
+      "tags": ["level-2"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$ red pens and $12$ blue pens"
+        },
+        {
+          "id": "b",
+          "text_md": "$3$ red pens and $7$ blue pens"
+        },
+        {
+          "id": "c",
+          "text_md": "$5$ red pens and $15$ blue pens"
+        },
+        {
+          "id": "d",
+          "text_md": "$2$ red pens and $3$ blue pens"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t355-b1",
+      "stem_md": "Four bags hold red pens and blue pens. One pen is picked at random from a bag.\n\nWhich bag gives the greatest probability of a red pen?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Compare the fractions of red pens, not the numbers of red pens.\n\n$\\frac{3}{4} \\approx 0.75$, $\\frac{7}{10} \\approx 0.7$, $\\frac{5}{8} \\approx 0.625$, $\\frac{9}{15} \\approx 0.6$. The first of these is the greatest: $3$ red pens out of $4$.",
+      "tags": ["level-2"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$7$ red pens and $3$ blue pens"
+        },
+        {
+          "id": "b",
+          "text_md": "$9$ red pens and $6$ blue pens"
+        },
+        {
+          "id": "c",
+          "text_md": "$3$ red pens and $1$ blue pen"
+        },
+        {
+          "id": "d",
+          "text_md": "$5$ red pens and $3$ blue pens"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t346-a1",
+      "stem_md": "The point $P(1, 5)$ is reflected in the line $y = 2$. Its image is then translated by $\\begin{pmatrix} 0 \\\\ -3 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is $3$ above the line, so the image is $3$ below it: $(1, -1)$.\n\nThen translate: $(1 + 0, -1 - 3) = (1, -4)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(1, -4)"]
+      }
+    },
+    {
+      "ref": "t346-b1",
+      "stem_md": "The point $P(3, 7)$ is reflected in the line $y = 4$. Its image is then translated by $\\begin{pmatrix} -5 \\\\ 2 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is $3$ above the line, so the image is $3$ below it: $(3, 1)$.\n\nThen translate: $(3 - 5, 1 + 2) = (-2, 3)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-2, 3)"]
+      }
+    },
+    {
+      "ref": "t072-a1",
+      "stem_md": "There are $40$ seats on a bus. On Sunday $34$ seats are full. On Monday all the seats are full.\n\nWhat percentage of the seats was empty on Sunday?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the number of empty seats: $40 - 34 = 6$.\n\nWrite it as a percentage of all the seats: $\\frac{6}{40} \\times 100 = 15\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "t072-b1",
+      "stem_md": "There are $25$ seats on a bus. On Sunday $21$ seats are full. On Monday all the seats are full.\n\nWhat percentage of the seats was empty on Sunday?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the number of empty seats: $25 - 21 = 4$.\n\nWrite it as a percentage of all the seats: $\\frac{4}{25} \\times 100 = 16\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "t191-a1",
+      "stem_md": "Two circles have the same centre. Their radii are $7$ cm and $11$ cm.\n\nHow much longer is the circumference of the larger circle? Give your answer in terms of $\\pi$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use $C = 2 \\pi r$ for each circle.\n\n$2 \\times \\pi \\times 11 = 22\\pi$ and $2 \\times \\pi \\times 7 = 14\\pi$.\n\nThe difference is $22\\pi - 14\\pi = 8\\pi$ cm.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["8pi"],
+        "form": "in_terms_of_pi",
+        "units": ["cm"]
+      }
+    },
+    {
+      "ref": "t191-b1",
+      "stem_md": "Two circles have the same centre. Their radii are $5$ cm and $12$ cm.\n\nHow much longer is the circumference of the larger circle? Give your answer in terms of $\\pi$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use $C = 2 \\pi r$ for each circle.\n\n$2 \\times \\pi \\times 12 = 24\\pi$ and $2 \\times \\pi \\times 5 = 10\\pi$.\n\nThe difference is $24\\pi - 10\\pi = 14\\pi$ cm.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["14pi"],
+        "form": "in_terms_of_pi",
+        "units": ["cm"]
+      }
+    },
+    {
+      "ref": "t139-a2",
+      "stem_md": "Work out $\\dfrac{0.9^2 - 0.01}{-0.4}$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Work out the top first: $0.9^2 = 0.81$ and $0.81 - 0.01 = 0.8$.\n\nMultiply top and bottom by $100$: $80 \\div (-40) = -2$. Positive divided by negative is negative.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -2,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t139-b2",
+      "stem_md": "Work out $\\dfrac{0.6^2 - 0.01}{-0.07}$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Work out the top first: $0.6^2 = 0.36$ and $0.36 - 0.01 = 0.35$.\n\nMultiply top and bottom by $100$: $35 \\div (-7) = -5$. Positive divided by negative is negative.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t334-a1",
+      "stem_md": "A box is a cuboid with edges of $4$ cm, $3$ cm and $5$ cm. It is full of water. All the water is poured into the empty prism. The end of the prism is a right-angled triangle.\n\nWhat fraction of the prism is filled? Give your answer in its simplest form.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Water: $4 \\times 3 \\times 5 = 60$ cm³.\n\nPrism: $\\frac{1}{2} \\times 6 \\times 8 \\times 4 = 96$ cm³.\n\n$\\frac{60}{96} = \\frac{5}{8}$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.625,
+        "allow_fraction": true,
+        "form": "fraction"
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 6,
+          "height": 8,
+          "apex": 0,
+          "length": 4
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "4*3*5 / (6*8*4/2) = 60/96"
+      }
+    },
+    {
+      "ref": "t334-b1",
+      "stem_md": "A box is a cuboid with edges of $2$ cm, $5$ cm and $6$ cm. It is full of water. All the water is poured into the empty prism. The end of the prism is a right-angled triangle.\n\nWhat fraction of the prism is filled? Give your answer in its simplest form.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Water: $2 \\times 5 \\times 6 = 60$ cm³.\n\nPrism: $\\frac{1}{2} \\times 10 \\times 6 \\times 3 = 90$ cm³.\n\n$\\frac{60}{90} = \\frac{2}{3}$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.6666666666666666,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 10,
+          "height": 6,
+          "apex": 0,
+          "length": 3
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "2*5*6 / (10*6*3/2) = 60/90"
+      }
+    }
+  ],
+  "items": [
+    {
+      "ref": "t052-a1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/08-shapes-and-symmetry/8-1-0a-symmetry-of-regular-polygons"
+    },
+    {
+      "ref": "t052-b1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/08-shapes-and-symmetry/8-1-0a-symmetry-of-regular-polygons"
+    },
+    {
+      "ref": "t255-a1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
+    },
+    {
+      "ref": "t255-b1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
+    },
+    {
+      "ref": "t123-a1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-2-0a-expressions-with-powers-and-several"
+    },
+    {
+      "ref": "t123-b1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-2-0a-expressions-with-powers-and-several"
+    },
+    {
+      "ref": "t041-a1",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
+    },
+    {
+      "ref": "t041-b1",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
+    },
+    {
+      "ref": "t250-a1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
+    },
+    {
+      "ref": "t250-b1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
+    },
+    {
+      "ref": "t285-a1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/12-ratio-and-proportion/12-3-0b-comparing-proportions"
+    },
+    {
+      "ref": "t285-b1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/12-ratio-and-proportion/12-3-0b-comparing-proportions"
+    },
+    {
+      "ref": "t109-a2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-2-0b-standard-form-for-small-numbers"
+    },
+    {
+      "ref": "t109-b2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-2-0b-standard-form-for-small-numbers"
+    },
+    {
+      "ref": "t115-a2",
+      "slot": 8,
+      "marks": 2,
+      "teaches": "year-8/101-number-and-calculation/1-3-0a-negative-indices"
+    },
+    {
+      "ref": "t115-b2",
+      "slot": 8,
+      "marks": 2,
+      "teaches": "year-8/101-number-and-calculation/1-3-0a-negative-indices"
+    },
+    {
+      "ref": "t235-a2",
+      "slot": 9,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
+    },
+    {
+      "ref": "t235-b2",
+      "slot": 9,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
+    },
+    {
+      "ref": "t020-a1",
+      "slot": 10,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "t020-b1",
+      "slot": 10,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "t228-a2",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
+    },
+    {
+      "ref": "t228-b2",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
+    },
+    {
+      "ref": "t185-a2",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "t185-b2",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "t340-a1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-2-0a-the-midpoint-of-a-line-segment"
+    },
+    {
+      "ref": "t340-b1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-2-0a-the-midpoint-of-a-line-segment"
+    },
+    {
+      "ref": "t057-a1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "t057-b1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0b-finding-the-nth-term"
+    },
+    {
+      "ref": "t154-a1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0a-solving-inequalities"
+    },
+    {
+      "ref": "t154-b1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0a-solving-inequalities"
+    },
+    {
+      "ref": "t171-a2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
+    },
+    {
+      "ref": "t171-b2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
+    },
+    {
+      "ref": "t355-a1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0b-equally-likely-outcomes"
+    },
+    {
+      "ref": "t355-b1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0b-equally-likely-outcomes"
+    },
+    {
+      "ref": "t346-a1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "t346-b1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "t072-a1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
+    },
+    {
+      "ref": "t072-b1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
+    },
+    {
+      "ref": "t191-a1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0b-exact-answers-and-working-backwards"
+    },
+    {
+      "ref": "t191-b1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0b-exact-answers-and-working-backwards"
+    },
+    {
+      "ref": "t139-a2",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
+    },
+    {
+      "ref": "t139-b2",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
+    },
+    {
+      "ref": "t334-a1",
+      "slot": 22,
+      "marks": 4,
+      "teaches": "year-8/15-distance-area-and-volume/15-3-0c-compound-prisms-and-equal-volumes"
+    },
+    {
+      "ref": "t334-b1",
+      "slot": 22,
+      "marks": 4,
+      "teaches": "year-8/15-distance-area-and-volume/15-3-0c-compound-prisms-and-equal-volumes"
+    }
+  ]
+}

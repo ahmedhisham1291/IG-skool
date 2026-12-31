@@ -1,7 +1,8 @@
 // One question after marking: the stem, the kid's answer against the right one, the solution.
+import { BookOpen } from '@/ui/icons';
 import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
-import { Badge, Text, colors, layout, space } from '@/ui';
+import { Badge, Row, Text, colors, layout, space } from '@/ui';
 import type { ReviewQuestion } from '../model/types';
 import { AnswerBox } from './AnswerBox';
 import { ChoiceList } from './ChoiceList';
@@ -15,11 +16,14 @@ export function ReviewItem({
   number,
   total,
   last,
+  onOpenLesson,
 }: {
   question: ReviewQuestion;
   number: number;
   total: number;
   last: boolean;
+  /** Opens the lesson that teaches the question (docs/adr/0183); left out for a parent. */
+  onOpenLesson?: (lessonId: string) => void;
 }) {
   const words = strings.assessments.review;
   const answer = question.answer;
@@ -63,6 +67,16 @@ export function ReviewItem({
         maxMarks={question.marks}
       />
       <SolutionCard solution={question.solution_md} figure={question.solution_figure} />
+      {question.lesson && onOpenLesson ? (
+        <Row
+          icon={BookOpen}
+          title={words.lesson(question.lesson.title)}
+          accessibilityHint={words.lessonHint}
+          onPress={() => onOpenLesson(question.lesson!.id)}
+          last
+          testID={`review-lesson-${number}`}
+        />
+      ) : null}
     </View>
   );
 }

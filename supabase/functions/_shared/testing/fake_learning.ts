@@ -334,6 +334,13 @@ export class FakeLearning implements LearningStore {
       new Map(questionIds.flatMap((id) => (this.keys.has(id) ? [[id, this.keys.get(id)!]] : []))),
     );
   }
+  /** The lesson that teaches a question, by question id. */
+  questionLessons = new Map<string, { id: string; title: string }>();
+  getQuestionLessons(questionIds: string[]) {
+    return Promise.resolve(
+      new Map([...this.questionLessons].filter(([id]) => questionIds.includes(id))),
+    );
+  }
   canAccessLesson(_userId: string, lessonId: string) {
     return Promise.resolve(this.accessible.has(lessonId));
   }

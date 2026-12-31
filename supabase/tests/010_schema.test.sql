@@ -9,7 +9,7 @@ select tables_are('public', array[
   'profiles', 'consents', 'consent_texts', 'kid_sessions', 'device_codes', 'rate_limits',
   'classes', 'class_members', 'subjects', 'sections', 'lessons', 'lesson_placements', 'lesson_recap_covers', 'lesson_videos', 'attachments',
   'questions', 'question_keys', 'assessments', 'assessment_questions', 'attempts', 'attempt_answers',
-  'lesson_progress', 'practice_answers', 'question_help', 'saved_lessons', 'study_plans', 'point_events', 'gifts', 'daily_questions', 'placement_questions', 'notifications', 'push_tokens', 'notification_prefs',
+  'lesson_progress', 'practice_answers', 'question_help', 'question_lessons', 'saved_lessons', 'study_plans', 'point_events', 'gifts', 'daily_questions', 'placement_questions', 'notifications', 'push_tokens', 'notification_prefs',
   'notification_events', 'push_tickets', 'weekly_reports', 'storage_deletions',
   'whatsapp_steps', 'totp_steps', 'verified_sessions', 'panel_sessions', 'parent_sessions',
   'password_resets', 'email_changes', 'email_codes',

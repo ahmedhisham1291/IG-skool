@@ -29,6 +29,8 @@ export interface UnitTestStore {
     items: UnitTestSyncItem[],
     testHash: string,
   ): Promise<{ assessmentId: string; created: boolean }>;
+  /** set_unit_test_lessons: the lesson of each own question by ref, exactly these (adr 0183). */
+  setLessons(unitKey: string, lessons: Record<string, string>): Promise<void>;
   /**
    * publish_unit_test: published once every lesson of its section is; the lessons waiting. 0 with
    * the test still unpublished: staff hid it and its file is the one last live (adr 0074).

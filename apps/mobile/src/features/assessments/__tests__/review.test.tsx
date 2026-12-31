@@ -31,6 +31,18 @@ describe('ReviewView', () => {
     expect(onTryAgain).toHaveBeenCalledTimes(1);
   });
 
+  it('leads the kid from a question to its lesson, and a parent not', async () => {
+    const onOpenLesson = jest.fn();
+    const lesson = { id: '10000000-0000-4000-8000-000000000001', title: 'Back bearings' };
+    const questions = SAMPLE_REVIEW.map((q, i) => (i === 0 ? { ...q, lesson } : q));
+    await render(<ReviewView {...base} questions={questions} onOpenLesson={onOpenLesson} />);
+    await fireEvent.press(screen.getByText(words.review.lesson(lesson.title)));
+    expect(onOpenLesson).toHaveBeenCalledWith(lesson.id);
+    expect(screen.getAllByTestId(/^review-lesson-/)).toHaveLength(1);
+    await render(<ReviewView {...base} questions={questions} />);
+    expect(screen.queryByTestId('review-lesson-1')).toBeNull();
+  });
+
   it('gives a parent the reason without a button', async () => {
     await render(<ReviewView {...base} questions={SAMPLE_REVIEW_LOCKED} solutionsOpen={false} />);
     expect(screen.getByText(words.review.locked.other)).toBeTruthy();

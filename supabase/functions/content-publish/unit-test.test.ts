@@ -231,3 +231,35 @@ Deno.test(
     assert.equal(res.status, 400);
   },
 );
+
+Deno.test(
+  'unit_test: a unit of exams, and the lesson each own question teaches (adr 0183)',
+  async () => {
+    const w = await world();
+    const test_text = JSON.stringify({
+      format: 'ig-skool/unit-test',
+      version: 1,
+      title: 'Training 1',
+      questions: ['own1', 'own2'].map((ref) => ({
+        ref,
+        type: 'numeric',
+        stem_md: ref,
+        answer_key: { value: 7 },
+      })),
+      items: [
+        { ref: 'own1', teaches: `${UNIT}/1-1-alpha` },
+        { ref: 'own2', teaches: `${UNIT}/1-2-not-imported-yet` },
+      ],
+    });
+    const section = { title: 'Training 1', position: 201, book: 'Training', adopt: false };
+    const { data, code } = await w.send(
+      body({ section: { ...section, exams_only: true }, test_text, publish: true }),
+    );
+    assert.equal(code, undefined);
+    assert.equal(data.published, true);
+    assert.equal(w.content.examSections.size, 1);
+    assert.deepEqual(w.unitTests.lessons.get(UNIT), { own1: Q(100) });
+    const wrong = await w.send(body({ section: { ...section, exams_only: 'yes' } }));
+    assert.equal(wrong.code, 'bad_request');
+  },
+);

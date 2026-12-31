@@ -56,6 +56,20 @@ async function resolveItems(
   });
 }
 
+/** The lesson of each own question that names one; a lesson not imported yet is left out. */
+async function lessonsByRef(
+  deps: PublishDeps,
+  items: UnitTest['items'],
+): Promise<Record<string, string>> {
+  const own = items.flatMap((i) => (!isLessonItem(i) && i.teaches ? [[i.ref, i.teaches]] : []));
+  if (own.length === 0) return {};
+  const sources = await deps.content.sources([...new Set(own.map(([, key]) => key as string))]);
+  const ids = new Map(sources.map((s) => [s.source_key, s.lesson_id]));
+  return Object.fromEntries(
+    own.flatMap(([ref, key]) => (ids.has(key as string) ? [[ref, ids.get(key as string)!]] : [])),
+  );
+}
+
 export async function importUnitTest(deps: PublishDeps, body: Of<'unit_test'>): Promise<Output> {
   const parsed = parseUnitTest(body.test_text);
   if (!parsed.ok) throw new AppError('bad_request', 'The unit test does not pass the schema.');
@@ -86,6 +100,9 @@ export async function importUnitTest(deps: PublishDeps, body: Of<'unit_test'>): 
       data: { source: body.unit_key, created },
     });
   }
+  // On every run: a lesson imported since the last one is found now.
+  if (parsed.test.questions?.length)
+    await deps.unitTests.setLessons(body.unit_key, await lessonsByRef(deps, parsed.test.items));
   // The file no longer carries the marker (adr 0129).
   if (known?.withdrawn) await deps.unitTests.endWithdrawal(assessmentId);
   const waiting = body.publish ? await deps.unitTests.publishUnitTest(assessmentId) : null;

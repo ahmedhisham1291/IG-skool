@@ -507,6 +507,8 @@ export const strings = {
       mark: (awarded: number, max: number) => `${awarded} of ${max}`,
       right: 'Right',
       wrongBadge: 'Wrong',
+      lesson: (title: string) => `Lesson: ${title}`,
+      lessonHint: 'Opens the lesson that teaches this question',
       locked: {
         kid: 'Solutions open after your last attempt. See which answers were wrong, then try again.',
         other: 'Worked solutions open after the last attempt or a full-marks attempt.',
@@ -898,6 +900,13 @@ export const strings = {
     },
     empty: { title: 'Lessons arrive soon', body: 'Your first sections appear here.' },
     sectionEmpty: { title: 'No lessons here yet', body: 'Lessons of this section appear here.' },
+    /** A chapter or lesson that tests ask about most, and the training exams (docs/adr/0183). */
+    important: 'Important',
+    training: {
+      done: (done: number, total: number) => `${done} of ${total} exams done`,
+      arc: 'Training exams done',
+      about: '40 marks, 45 minutes. Every question leads to its lesson.',
+    },
     unitTest: {
       heading: 'Chapter exam',
       notStarted: 'Not started',

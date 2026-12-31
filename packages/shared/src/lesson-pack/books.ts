@@ -32,6 +32,22 @@ const bookUnitSchema = z.strictObject({
     .max(50),
 });
 
+/** A book of exams (docs/adr/0183): each unit is a folder with a unit-test.json and no lessons. */
+const examBookSchema = z.strictObject({
+  title: bookTitle,
+  position: z.number().int().min(100).max(9_000),
+  units: z
+    .array(
+      z.strictObject({
+        number: z.number().int().min(1).max(99),
+        title: z.string().trim().min(1).max(120),
+        folder: slug,
+      }),
+    )
+    .min(1)
+    .max(50),
+});
+
 const bookSchema = z.strictObject({
   title: bookTitle,
   /** Where the book's units sort among the year's units: a unit is at position + number. */
@@ -56,9 +72,21 @@ export const yearBooksSchema = z
         .default([]),
     }),
     books: z.array(bookSchema).max(4),
+    exams: z.array(examBookSchema).max(2).default([]),
   })
   .superRefine((value, ctx) => {
     const titles = new Set([value.main.title]);
+    const folders = new Set<string>();
+    value.exams.forEach((book, i) => {
+      if (titles.has(book.title))
+        ctx.addIssue({ code: 'custom', path: ['exams', i, 'title'], message: 'book twice' });
+      titles.add(book.title);
+      book.units.forEach((unit, j) => {
+        if (folders.has(unit.folder))
+          ctx.addIssue({ code: 'custom', path: ['exams', i, 'units', j], message: 'folder twice' });
+        folders.add(unit.folder);
+      });
+    });
     const lessons = new Set<string>();
     value.books.forEach((book, i) => {
       if (titles.has(book.title))
@@ -120,6 +148,18 @@ export function foldersOfBooks(books: YearBooks): Map<string, BookSection> {
           book: book.title,
         });
   return out;
+}
+
+/** The exam-only units of a year, by folder name (docs/adr/0183). */
+export function examUnitsOf(books: YearBooks): Map<string, BookSection> {
+  return new Map(
+    books.exams.flatMap((book) =>
+      book.units.map((unit): [string, BookSection] => [
+        unit.folder,
+        { title: unit.title, position: book.position + unit.number, book: book.title },
+      ]),
+    ),
+  );
 }
 
 export interface BookSection {

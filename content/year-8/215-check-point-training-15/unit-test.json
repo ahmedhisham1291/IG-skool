@@ -1,0 +1,1227 @@
+{
+  "format": "ig-skool/unit-test",
+  "version": 1,
+  "title": "Check Point Training 15",
+  "time_limit_s": 2700,
+  "max_attempts": 2,
+  "questions": [
+    {
+      "ref": "t199-a1",
+      "stem_md": "A rectangle has an area of $2$ m². It is enlarged, and the image has an area of $72$ m².\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area is multiplied by the square of the scale factor.\n\n$72 \\div 2 = 36$, so the scale factor is $\\sqrt{36} = 6$. $36$ is the factor for the area, not for the lengths.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "kind": "multiplier"
+      }
+    },
+    {
+      "ref": "t199-b1",
+      "stem_md": "A rectangle has an area of $5$ m². It is enlarged, and the image has an area of $80$ m².\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area is multiplied by the square of the scale factor.\n\n$80 \\div 5 = 16$, so the scale factor is $\\sqrt{16} = 4$. $16$ is the factor for the area, not for the lengths.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "kind": "multiplier"
+      }
+    },
+    {
+      "ref": "t013-a1",
+      "stem_md": "Expand $5t(t^2 + 2t - 3)$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply every term in the bracket by $5t$.\n\n$5t \\times t^2 = 5t^3$, $5t \\times 2t = 10t^2$ and $5t \\times (-3) = -15t$.\n\nTogether: $5t^3 + 10t^2 - 15t$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5t^3+10t^2-15t"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "t013-b1",
+      "stem_md": "Expand $4t(t^2 + 3t - 5)$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply every term in the bracket by $4t$.\n\n$4t \\times t^2 = 4t^3$, $4t \\times 3t = 12t^2$ and $4t \\times (-5) = -20t$.\n\nTogether: $4t^3 + 12t^2 - 20t$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4t^3+12t^2-20t"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "t327-a2",
+      "stem_md": "Change $4800$ mm² to cm².",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$1$ cm is $10$ mm, so $1$ cm² is $10 \\times 10 = 100$ mm².\n\n$4800 \\div 100 = 48$ cm². Dividing by $10$ changes only a length.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 48,
+        "units": ["cm^2"]
+      }
+    },
+    {
+      "ref": "t327-b2",
+      "stem_md": "Change $90$ mm² to cm².",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$1$ cm is $10$ mm, so $1$ cm² is $10 \\times 10 = 100$ mm².\n\n$90 \\div 100 = 0.9$ cm². Dividing by $10$ changes only a length.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.9,
+        "units": ["cm^2"]
+      }
+    },
+    {
+      "ref": "t208-a2",
+      "stem_md": "The end of a prism is a regular hexagon with an area of $28$ cm². The volume of the prism is $420$ cm³.\n\nWork out the length of the prism.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Volume of a prism $=$ area of the end $\\times$ length, so divide the volume by the area.\n\n$420 \\div 28 = 15$ cm.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [2, 0],
+            [6, 0],
+            [8, 3.5],
+            [6, 7],
+            [2, 7],
+            [0, 3.5]
+          ],
+          "length": 6,
+          "sides": []
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "420/28 = 15"
+      }
+    },
+    {
+      "ref": "t208-b2",
+      "stem_md": "The end of a prism is a regular hexagon with an area of $45$ cm². The volume of the prism is $540$ cm³.\n\nWork out the length of the prism.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Volume of a prism $=$ area of the end $\\times$ length, so divide the volume by the area.\n\n$540 \\div 45 = 12$ cm.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [2, 0],
+            [6, 0],
+            [8, 3.5],
+            [6, 7],
+            [2, 7],
+            [0, 3.5]
+          ],
+          "length": 6,
+          "sides": []
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "540/45 = 12"
+      }
+    },
+    {
+      "ref": "t292-a1",
+      "stem_md": "Work out $10^3 \\times 29 \\times 10^{-2}$. Give your answer as an ordinary number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the powers of $10$ together: $10^3 \\times 10^{-2} = 10^{1}$.\n\n$29 \\times 10^{1} = 290$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 290,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t292-b1",
+      "stem_md": "Work out $10^2 \\times 47 \\times 10^{-3}$. Give your answer as an ordinary number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the powers of $10$ together: $10^2 \\times 10^{-3} = 10^{-1}$.\n\n$47 \\times 10^{-1} = 4.7$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4.7,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t132-a2",
+      "stem_md": "Simplify $\\dfrac{10n + 15}{5}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide each term on the top by $5$: $10n \\div 5$ and $15 \\div 5$.\n\nThis gives $2n + 3$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2n+3"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "t132-b2",
+      "stem_md": "Simplify $\\dfrac{12n + 20}{4}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide each term on the top by $4$: $12n \\div 4$ and $20 \\div 4$.\n\nThis gives $3n + 5$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3n+5"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "t315-a1",
+      "stem_md": "Which statement is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A rectangle has two pairs of parallel sides, so it is a parallelogram. A parallelogram needs right angles to be a rectangle, so the first wrong statement turns the rule round.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Every rectangle is a parallelogram"
+        },
+        {
+          "id": "b",
+          "text_md": "Every parallelogram is a rectangle"
+        },
+        {
+          "id": "c",
+          "text_md": "Every rhombus is a square"
+        },
+        {
+          "id": "d",
+          "text_md": "Every kite is a rhombus"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "t315-b1",
+      "stem_md": "Which statement is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A square has four equal sides, so it is a rhombus. A rhombus needs right angles to be a square.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Every rectangle is a square"
+        },
+        {
+          "id": "b",
+          "text_md": "Every square is a rhombus"
+        },
+        {
+          "id": "c",
+          "text_md": "Every rhombus is a square"
+        },
+        {
+          "id": "d",
+          "text_md": "Every trapezium is a parallelogram"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "t347-a1",
+      "stem_md": "Triangle $Q$ is an enlargement of triangle $P$.\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare two matching sides. The horizontal side of $P$ is $2$ units long, and that of $Q$ is $6$ units.\n\n$6 \\div 2 = 3$. Divide, do not subtract.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 3],
+              [4, 3],
+              [2, 4]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [4, 5],
+              [10, 5],
+              [4, 8]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "matching sides 6 and 2"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "t347-b1",
+      "stem_md": "Triangle $Q$ is an enlargement of triangle $P$.\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare two matching sides. The horizontal side of $P$ is $2$ units long, and that of $Q$ is $4$ units.\n\n$4 \\div 2 = 2$. Divide, do not subtract.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [4, 2],
+              [6, 2],
+              [4, 5]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [6, 3],
+              [10, 3],
+              [6, 9]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "matching sides 4 and 2"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "t085-a1",
+      "stem_md": "A flower is picked at random from a vase of white, red and pink flowers. The probabilities are white $0.15$, red $0.05$ and pink $0.8$.\n\nWork out the probability that the flower is not red.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The probability that something does not happen is $1$ minus the probability that it does.\n\n$1 - 0.05 = 0.95$. Adding white and pink gives the same.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.95,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "t085-b1",
+      "stem_md": "A flower is picked at random from a vase of white, red and pink flowers. The probabilities are white $0.35$, red $0.2$ and pink $0.45$.\n\nWork out the probability that the flower is not red.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The probability that something does not happen is $1$ minus the probability that it does.\n\n$1 - 0.2 = 0.8$. Adding white and pink gives the same.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.8,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "t104-a1",
+      "stem_md": "Work out $\\sqrt{2} \\times \\sqrt{32}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply under one root sign: $\\sqrt{2} \\times \\sqrt{32} = \\sqrt{64}$.\n\n$\\sqrt{64} = 8$. Two irrational numbers can have a rational product.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t104-b1",
+      "stem_md": "Work out $\\sqrt{3} \\times \\sqrt{27}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply under one root sign: $\\sqrt{3} \\times \\sqrt{27} = \\sqrt{81}$.\n\n$\\sqrt{81} = 9$. Two irrational numbers can have a rational product.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t369-a1",
+      "stem_md": "The chart shows the favourite sports of a group of boys and girls.\n\nHow many students are in the group?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Read all six bars and add them.\n\nGirls: $4 + 12 + 8 = 24$. Boys: $6 + 15 + 14 = 35$. Together: $59$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 59,
+        "units": ["students"]
+      },
+      "figure": {
+        "kind": "bars",
+        "form": "dual",
+        "title": "Favourite sports",
+        "categories": ["Basketball", "Football", "Tennis"],
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Number of students"
+        },
+        "series": [
+          {
+            "name": "Girls",
+            "values": [4, 12, 8]
+          },
+          {
+            "name": "Boys",
+            "values": [6, 15, 14]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "total"
+      }
+    },
+    {
+      "ref": "t369-b1",
+      "stem_md": "The chart shows the favourite sports of a group of boys and girls.\n\nHow many students are in the group?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Read all six bars and add them.\n\nGirls: $9 + 6 + 12 = 27$. Boys: $5 + 14 + 10 = 29$. Together: $56$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 56,
+        "units": ["students"]
+      },
+      "figure": {
+        "kind": "bars",
+        "form": "dual",
+        "title": "Favourite sports",
+        "categories": ["Basketball", "Football", "Tennis"],
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 1,
+          "label": "Number of students"
+        },
+        "series": [
+          {
+            "name": "Girls",
+            "values": [9, 6, 12]
+          },
+          {
+            "name": "Boys",
+            "values": [5, 14, 10]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "total"
+      }
+    },
+    {
+      "ref": "t247-a1",
+      "stem_md": "Work out $\\sqrt[3]{8 \\times 3 + 3} + 2 \\times \\sqrt{36}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out what is under each root first.\n\n$8 \\times 3 + 3 = 27$ and $\\sqrt[3]{27} = 3$. $\\sqrt{36} = 6$.\n\nMultiply before you add: $3 + 2 \\times 6 = 15$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t247-b1",
+      "stem_md": "Work out $\\sqrt[3]{5 \\times 12 + 4} + 3 \\times \\sqrt{49}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out what is under each root first.\n\n$5 \\times 12 + 4 = 64$ and $\\sqrt[3]{64} = 4$. $\\sqrt{49} = 7$.\n\nMultiply before you add: $4 + 3 \\times 7 = 25$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t171-a1",
+      "stem_md": "$y = 2x + 1$ and $y = 7x - 1$ are drawn on the same grid.\n\nHow far apart are the points where they cross the $y$-axis?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A line $y = mx + c$ crosses the $y$-axis at $c$.\n\nThe lines cross it at $1$ and $-1$. The distance between these is $2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2
+      }
+    },
+    {
+      "ref": "t171-b1",
+      "stem_md": "$y = 3x + 2$ and $y = x + 4$ are drawn on the same grid.\n\nHow far apart are the points where they cross the $y$-axis?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A line $y = mx + c$ crosses the $y$-axis at $c$.\n\nThe lines cross it at $2$ and $4$. The distance between these is $2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2
+      }
+    },
+    {
+      "ref": "t095-a2",
+      "stem_md": "Work out the area of the trapezium.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the parallel sides, multiply by the height and halve.\n\n$\\frac{1}{2} \\times (7 + 15) \\times 6 = 66$ cm². Without the half you get twice the area.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 66,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 15,
+            "top": 7,
+            "height": 6,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "t095-b2",
+      "stem_md": "Work out the area of the trapezium.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the parallel sides, multiply by the height and halve.\n\n$\\frac{1}{2} \\times (9 + 14) \\times 4 = 46$ cm². Without the half you get twice the area.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 46,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 14,
+            "top": 9,
+            "height": 4,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "t106-a2",
+      "stem_md": "$n$ is a whole number and $7 < \\sqrt{n} < 7.5$.\n\nHow many possible values of $n$ are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Square all three parts: $49 < n < 56.25$.\n\nThe whole numbers go from $50$ to $56$, so there are $7$. $49$ itself does not count, because its root is exactly $7$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "t106-b2",
+      "stem_md": "$n$ is a whole number and $9 < \\sqrt{n} < 9.5$.\n\nHow many possible values of $n$ are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Square all three parts: $81 < n < 90.25$.\n\nThe whole numbers go from $82$ to $90$, so there are $9$. $81$ itself does not count, because its root is exactly $9$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "t156-a1",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$11, \\; 14, \\; 19, \\; 26, \\; 35$\n\nWork out the next two terms. Give them in order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Look at the differences: $3, 5, 7, 9$. They go up by $2$ each time.\n\nThe next differences are $11$ and $13$.\n\nSo the next terms are $35 + 11 = 46$ and $46 + 13 = 59$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["46, 59", "46 and 59"]
+      }
+    },
+    {
+      "ref": "t156-b1",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$2, \\; 5, \\; 10, \\; 17, \\; 26$\n\nWork out the next two terms. Give them in order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Look at the differences: $3, 5, 7, 9$. They go up by $2$ each time.\n\nThe next differences are $11$ and $13$.\n\nSo the next terms are $26 + 11 = 37$ and $37 + 13 = 50$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["37, 50", "37 and 50"]
+      }
+    },
+    {
+      "ref": "t186-a2",
+      "stem_md": "Work out the length of $AC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$BC$ is the hypotenuse, so subtract the squares.\n\n$AC^2 = 25^2 - 24^2 = 625 - 576 = 49$\n\n$AC = \\sqrt{49} = 7$ cm. Adding the squares would make $AC$ longer than the hypotenuse.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 24,
+              "height": 7,
+              "apex": 0
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "right": true
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "CA"
+      }
+    },
+    {
+      "ref": "t186-b2",
+      "stem_md": "Work out the length of $AC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$BC$ is the hypotenuse, so subtract the squares.\n\n$AC^2 = 20^2 - 16^2 = 400 - 256 = 144$\n\n$AC = \\sqrt{144} = 12$ cm. Adding the squares would make $AC$ longer than the hypotenuse.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 16,
+              "height": 12,
+              "apex": 0
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "right": true
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "CA"
+      }
+    },
+    {
+      "ref": "t064-a1",
+      "stem_md": "An amount is multiplied by $5$.\n\nWhat is the percentage increase?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiplying by $5$ gives $500\\%$ of the old amount.\n\nThe old amount is $100\\%$, so the increase is $500\\% - 100\\% = 400\\%$. Do not forget to take away the first $100\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 400,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "t064-b1",
+      "stem_md": "An amount is multiplied by $3$.\n\nWhat is the percentage increase?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiplying by $3$ gives $300\\%$ of the old amount.\n\nThe old amount is $100\\%$, so the increase is $300\\% - 100\\% = 200\\%$. Do not forget to take away the first $100\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 200,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "t230-a1",
+      "stem_md": "A bag has red, blue, green and yellow counters. The probability of picking red is $0.15$, blue $0.05$ and green $0.35$.\n\nWork out the probability of picking red or yellow.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find yellow first: $1 - 0.15 - 0.05 - 0.35 = 0.45$.\n\nThe events cannot happen together, so add: $0.15 + 0.45 = 0.6$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.6,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "t230-b1",
+      "stem_md": "A bag has red, blue, green and yellow counters. The probability of picking red is $0.22$, blue $0.18$ and green $0.4$.\n\nWork out the probability of picking red or yellow.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find yellow first: $1 - 0.22 - 0.18 - 0.4 = 0.2$.\n\nThe events cannot happen together, so add: $0.22 + 0.2 = 0.42$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.42,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "t152-a2",
+      "stem_md": "Solve $\\dfrac{56}{2x + 1} = 8$. Give your answer as a whole number, a fraction or a decimal.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Multiply both sides by the whole denominator, then divide by $8$: $2x + 1 = 7$.\n\nNow solve: $2x = 6$, so $x = 3$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "form": "number",
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "t152-b2",
+      "stem_md": "Solve $\\dfrac{33}{5x + 4} = 3$. Give your answer as a whole number, a fraction or a decimal.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Multiply both sides by the whole denominator, then divide by $3$: $5x + 4 = 11$.\n\nNow solve: $5x = 7$, so $x = 1.4$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1.4,
+        "form": "number",
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "t222-a2",
+      "stem_md": "Ali has a jar with $54$ counters. The ratio green : red is $5 : 4$. Nour has another jar, where the ratio green : red is $7 : 3$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Red counters in Ali's jar: $54 \\div 9 \\times 4 = 24$.\n\nIn Nour's jar $24$ red counters are $3$ parts, so one part is $8$.\n\nAll $10$ parts are $10 \\times 8 = 80$ counters.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 80,
+        "units": ["counters"]
+      }
+    },
+    {
+      "ref": "t222-b2",
+      "stem_md": "Ali has a jar with $36$ counters. The ratio green : red is $2 : 7$. Nour has another jar, where the ratio green : red is $3 : 4$. The two jars have the same number of red counters.\n\nHow many counters are in Nour's jar?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Red counters in Ali's jar: $36 \\div 9 \\times 7 = 28$.\n\nIn Nour's jar $28$ red counters are $4$ parts, so one part is $7$.\n\nAll $7$ parts are $7 \\times 7 = 49$ counters.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 49,
+        "units": ["counters"]
+      }
+    },
+    {
+      "ref": "t130-a1",
+      "stem_md": "$(x + 3)^2 + c = (x - 3)(x + 5) + 4x$ is true for every value of $x$.\n\nWork out the value of $c$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand both sides.\n\nLeft: $x^2 + 6x + 9 + c$. Right: $x^2 + 2x - 15 + 4x = x^2 + 6x - 15$.\n\nThe $x^2$ and $x$ terms match, so the numbers must match too: $9 + c = -15$ and $c = -24$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -24
+      }
+    },
+    {
+      "ref": "t130-b1",
+      "stem_md": "$(x + 4)^2 + c = (x - 2)(x + 7) + 3x$ is true for every value of $x$.\n\nWork out the value of $c$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand both sides.\n\nLeft: $x^2 + 8x + 16 + c$. Right: $x^2 + 5x - 14 + 3x = x^2 + 8x - 14$.\n\nThe $x^2$ and $x$ terms match, so the numbers must match too: $16 + c = -14$ and $c = -30$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -30
+      }
+    },
+    {
+      "ref": "t083-a1",
+      "stem_md": "A box holds milk, white and dark chocolates. $\\frac{1}{5}$ are milk and $\\frac{3}{10}$ are white. The rest are dark.\n\nWork out the ratio milk : white : dark in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Write the fractions with the same denominator: $\\frac{2}{10}$ and $\\frac{3}{10}$.\n\nThe rest is $1 - \\frac{2}{10} - \\frac{3}{10} = \\frac{5}{10}$.\n\nCompare the numerators: $2 : 3 : 5$.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2:3:5"],
+        "form": "ratio"
+      }
+    },
+    {
+      "ref": "t083-b1",
+      "stem_md": "A box holds milk, white and dark chocolates. $\\frac{1}{4}$ are milk and $\\frac{2}{5}$ are white. The rest are dark.\n\nWork out the ratio milk : white : dark in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Write the fractions with the same denominator: $\\frac{5}{20}$ and $\\frac{8}{20}$.\n\nThe rest is $1 - \\frac{5}{20} - \\frac{8}{20} = \\frac{7}{20}$.\n\nCompare the numerators: $5 : 8 : 7$.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5:8:7"],
+        "form": "ratio"
+      }
+    }
+  ],
+  "items": [
+    {
+      "ref": "t199-a1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "t199-b1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "t013-a1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0a-expanding-a-bracket"
+    },
+    {
+      "ref": "t013-b1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0a-expanding-a-bracket"
+    },
+    {
+      "ref": "t327-a2",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units"
+    },
+    {
+      "ref": "t327-b2",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units"
+    },
+    {
+      "ref": "t208-a2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
+    },
+    {
+      "ref": "t208-b2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
+    },
+    {
+      "ref": "t292-a1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
+    },
+    {
+      "ref": "t292-b1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
+    },
+    {
+      "ref": "t132-a2",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "t132-b2",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "t315-a1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
+    },
+    {
+      "ref": "t315-b1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
+    },
+    {
+      "ref": "t347-a1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-6-0a-enlarging-from-a-centre"
+    },
+    {
+      "ref": "t347-b1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-6-0a-enlarging-from-a-centre"
+    },
+    {
+      "ref": "t085-a1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0a-complementary-events"
+    },
+    {
+      "ref": "t085-b1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0a-complementary-events"
+    },
+    {
+      "ref": "t104-a1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-1-0a-rational-and-irrational-numbers"
+    },
+    {
+      "ref": "t104-b1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-1-0a-rational-and-irrational-numbers"
+    },
+    {
+      "ref": "t369-a1",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-1-0a-frequency-diagrams"
+    },
+    {
+      "ref": "t369-b1",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-1-0a-frequency-diagrams"
+    },
+    {
+      "ref": "t247-a1",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-2-0c-order-of-operations-with-integers"
+    },
+    {
+      "ref": "t247-b1",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-2-0c-order-of-operations-with-integers"
+    },
+    {
+      "ref": "t171-a1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
+    },
+    {
+      "ref": "t171-b1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
+    },
+    {
+      "ref": "t095-a2",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/15-distance-area-and-volume/15-2-0b-area-of-a-trapezium"
+    },
+    {
+      "ref": "t095-b2",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/15-distance-area-and-volume/15-2-0b-area-of-a-trapezium"
+    },
+    {
+      "ref": "t106-a2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
+    },
+    {
+      "ref": "t106-b2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
+    },
+    {
+      "ref": "t156-a1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0b-sequences-with-squares"
+    },
+    {
+      "ref": "t156-b1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0b-sequences-with-squares"
+    },
+    {
+      "ref": "t186-a2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "t186-b2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-5-0b-finding-a-shorter-side"
+    },
+    {
+      "ref": "t064-a1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
+    },
+    {
+      "ref": "t064-b1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
+    },
+    {
+      "ref": "t230-a1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
+    },
+    {
+      "ref": "t230-b1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
+    },
+    {
+      "ref": "t152-a2",
+      "slot": 20,
+      "marks": 3,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
+    },
+    {
+      "ref": "t152-b2",
+      "slot": 20,
+      "marks": 3,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0b-equations-with-fractions"
+    },
+    {
+      "ref": "t222-a2",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "t222-b2",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "t130-a1",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
+    },
+    {
+      "ref": "t130-b1",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
+    },
+    {
+      "ref": "t083-a1",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/12-ratio-and-proportion/12-1-0a-simplifying-ratios"
+    },
+    {
+      "ref": "t083-b1",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/12-ratio-and-proportion/12-1-0a-simplifying-ratios"
+    }
+  ]
+}

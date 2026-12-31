@@ -83,6 +83,7 @@ export interface ContentStore {
     position: number,
     book?: string,
     adopt?: boolean,
+    examsOnly?: boolean,
   ): Promise<string>;
   /** The other sections the lesson is also shown in: exactly these after the call (W181). */
   setPlacements(lessonId: string, places: { sectionId: string; position: number }[]): Promise<void>;

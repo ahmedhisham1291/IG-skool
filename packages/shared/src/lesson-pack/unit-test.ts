@@ -9,6 +9,7 @@ import { POOL_SLOT_MAX } from '../pools/index.ts';
 import type { LessonPack } from './pack.ts';
 import {
   ASSESSMENT_QUESTIONS_MAX,
+  coverKeySchema,
   formatPath,
   LESSON_PACK_MAX_BYTES,
   MAX_ATTEMPTS_MAX,
@@ -44,7 +45,16 @@ export const unitTestLessonItemSchema = z.strictObject({
   reuse: z.literal(true).optional(),
 });
 /** A question of the unit test's own `questions`, by ref. */
-export const unitTestOwnItemSchema = z.strictObject({ ref: refSchema, marks, slot });
+export const unitTestOwnItemSchema = z.strictObject({
+  ref: refSchema,
+  marks,
+  slot,
+  /**
+   * The lesson that teaches this question, by its key (`year-8/01-integers/1-4-indices`): a kid's
+   * results lead to it (docs/adr/0183).
+   */
+  teaches: coverKeySchema.optional(),
+});
 
 export const unitTestSchema = z
   .strictObject({

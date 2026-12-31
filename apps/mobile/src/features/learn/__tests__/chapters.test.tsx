@@ -168,7 +168,7 @@ describe.each([
     expect(props.onToggle).toHaveBeenCalledWith(NUMBER);
     await fireEvent.press(
       screen.getByRole('button', {
-        name: strings.kit.disclosure.enter(words.chapter(1, 'Number')),
+        name: strings.kit.disclosure.enter(`${words.chapter(1, 'Number')}, ${words.important}`),
       }),
     );
     expect(props.onOpenSection).toHaveBeenCalledWith(sampleId(10));

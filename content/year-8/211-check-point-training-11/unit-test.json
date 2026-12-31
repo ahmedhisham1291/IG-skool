@@ -1,0 +1,1162 @@
+{
+  "format": "ig-skool/unit-test",
+  "version": 1,
+  "title": "Check Point Training 11",
+  "time_limit_s": 2700,
+  "max_attempts": 2,
+  "questions": [
+    {
+      "ref": "t078-a1",
+      "stem_md": "Which line is parallel to $y = 3x - 7$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 3x - 7$ is $3$. Look for the same number and the same sign in front of $x$, wherever it stands.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 7 - 3x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 7 + 3x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 3 + 7x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 7x - 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "t078-b1",
+      "stem_md": "Which line is parallel to $y = 7x - 3$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 7x - 3$ is $7$. Look for the same number and the same sign in front of $x$, wherever it stands.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 7 + 3x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 3 - 7x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 3x - 7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 3 + 7x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t261-a1",
+      "stem_md": "$25 < y < 35$ and $y$ is an integer.\n\nWork out the smallest possible value of $y$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$y$ is greater than $25$, so $25$ itself is not allowed.\n\nThe next integer is $26$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 26,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t261-b1",
+      "stem_md": "$-7 < y < 3$ and $y$ is an integer.\n\nWork out the smallest possible value of $y$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$y$ is greater than $-7$, so $-7$ itself is not allowed.\n\nThe next integer is $-6$. $-8$ is smaller than $-7$, not greater.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -6,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t098-a1",
+      "stem_md": "The stem-and-leaf diagram shows the times, in seconds, that some adults took to run a race.\n\nHow many adults took longer than $80$ seconds?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the stems $8$ and $9$ and count the leaves that make more than $80$.\n\nThere are $7$. A time of exactly $80$ is not longer than $80$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["adults"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Race times",
+        "stems": [6, 7, 8, 9],
+        "right": [
+          [2, 4, 6],
+          [0, 2, 2, 7, 9],
+          [1, 1, 1, 7],
+          [3, 4, 8]
+        ],
+        "key": {
+          "stem": 6,
+          "leaf": 2,
+          "means": "62 seconds"
+        }
+      },
+      "figure_check": {
+        "by_eye": "leaves above 80: 7"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "t098-b1",
+      "stem_md": "The stem-and-leaf diagram shows the times, in seconds, that some adults took to run a race.\n\nHow many adults took longer than $80$ seconds?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the stems $8$ and $9$ and count the leaves that make more than $80$.\n\nThere are $7$. A time of exactly $80$ is not longer than $80$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["adults"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Race times",
+        "stems": [6, 7, 8, 9],
+        "right": [
+          [1, 5],
+          [0, 3, 6, 8],
+          [2, 2, 4, 9],
+          [1, 5, 7]
+        ],
+        "key": {
+          "stem": 6,
+          "leaf": 1,
+          "means": "61 seconds"
+        }
+      },
+      "figure_check": {
+        "by_eye": "leaves above 80: 7"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "t110-a2",
+      "stem_md": "Which list is in order, starting with the smallest?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the powers of $10$ first. A negative power is a number less than $1$, so it is smaller than any with a positive power.\n\nWhen the powers are equal, compare the first parts.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1.4 \\times 10^{-3}$, $7.4 \\times 10^{2}$, $2.6 \\times 10^{-3}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$7.4 \\times 10^{2}$, $2.6 \\times 10^{-3}$, $1.4 \\times 10^{-3}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$1.4 \\times 10^{-3}$, $2.6 \\times 10^{-3}$, $7.4 \\times 10^{2}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2.6 \\times 10^{-3}$, $1.4 \\times 10^{-3}$, $7.4 \\times 10^{2}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t110-b2",
+      "stem_md": "Which list is in order, starting with the smallest?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the powers of $10$ first. A negative power is a number less than $1$, so it is smaller than any with a positive power.\n\nWhen the powers are equal, compare the first parts.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6.1 \\times 10^{-2}$, $4.8 \\times 10^{5}$, $8.3 \\times 10^{-2}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$8.3 \\times 10^{-2}$, $6.1 \\times 10^{-2}$, $4.8 \\times 10^{5}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$4.8 \\times 10^{5}$, $8.3 \\times 10^{-2}$, $6.1 \\times 10^{-2}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6.1 \\times 10^{-2}$, $8.3 \\times 10^{-2}$, $4.8 \\times 10^{5}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t304-a2",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$0, \\; 7, \\; 26, \\; 63, \\; 124$\n\nWrite an expression for the $n$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The terms grow very fast, so compare them with the cube numbers $1, 8, 27, 64, 125$.\n\nEach term is $1$ less than a cube number, so the $n$th term is $n^3 - 1$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["n^3-1"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "t304-b2",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$6, \\; 13, \\; 32, \\; 69, \\; 130$\n\nWrite an expression for the $n$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The terms grow very fast, so compare them with the cube numbers $1, 8, 27, 64, 125$.\n\nEach term is $5$ more than a cube number, so the $n$th term is $n^3 + 5$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["n^3+5"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "t249-a1",
+      "stem_md": "Which number is an integer but not a natural number?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Integers are whole numbers: negative, zero or positive. Natural numbers are the counting numbers $1, 2, 3$ and so on. $-6$ is whole and negative, so it is an integer and not a natural number.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-0.6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "t249-b1",
+      "stem_md": "Which number is rational but not an integer?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A rational number can be written as a fraction. $-2.5 = -\\frac{5}{2}$ is rational, but it is not whole. $\\sqrt{25}$ is $5$, which is an integer.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-2.5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$25$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-25$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\sqrt{25}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "t360-a1",
+      "stem_md": "Four spinners each have $4$ equal sections. Each spinner is spun $200$ times. The experimental probabilities of the number $4$ are:\n\nSpinner A: $0.22$, spinner B: $0.16$, spinner C: $0.3$, spinner D: $0.27$.\n\nWhich spinner is most likely to be unfair?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For a fair spinner the probability of $4$ is $\\frac{1}{4} = 0.25$.\n\nSpinner B is furthest from this: $0.16$ is $0.09$ away. A small difference is normal in an experiment.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Spinner D"
+        },
+        {
+          "id": "b",
+          "text_md": "Spinner C"
+        },
+        {
+          "id": "c",
+          "text_md": "Spinner A"
+        },
+        {
+          "id": "d",
+          "text_md": "Spinner B"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t360-b1",
+      "stem_md": "Four spinners each have $4$ equal sections. Each spinner is spun $200$ times. The experimental probabilities of the number $4$ are:\n\nSpinner A: $0.24$, spinner B: $0.28$, spinner C: $0.36$, spinner D: $0.21$.\n\nWhich spinner is most likely to be unfair?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For a fair spinner the probability of $4$ is $\\frac{1}{4} = 0.25$.\n\nSpinner C is furthest from this: $0.36$ is $0.11$ away. A small difference is normal in an experiment.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Spinner C"
+        },
+        {
+          "id": "b",
+          "text_md": "Spinner B"
+        },
+        {
+          "id": "c",
+          "text_md": "Spinner D"
+        },
+        {
+          "id": "d",
+          "text_md": "Spinner A"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "t332-a1",
+      "stem_md": "A cube has the same volume as the cuboid.\n\nWork out the length of one edge of the cube.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Volume of the cuboid: $16 \\times 8 \\times 4 = 512$ cm³.\n\nThe edge of the cube is the cube root: $\\sqrt[3]{512} = 8$ cm, because $8 \\times 8 \\times 8 = 512$. Do not divide by $3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cuboid",
+          "width": 16,
+          "height": 4,
+          "depth": 8
+        },
+        "show": {
+          "width": true,
+          "height": true,
+          "depth": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "cbrt(4*8*16) = cbrt(512) = 8"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "t332-b1",
+      "stem_md": "A cube has the same volume as the cuboid.\n\nWork out the length of one edge of the cube.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Volume of the cuboid: $8 \\times 9 \\times 3 = 216$ cm³.\n\nThe edge of the cube is the cube root: $\\sqrt[3]{216} = 6$ cm, because $6 \\times 6 \\times 6 = 216$. Do not divide by $3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cuboid",
+          "width": 8,
+          "height": 3,
+          "depth": 9
+        },
+        "show": {
+          "width": true,
+          "height": true,
+          "depth": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "cbrt(3*9*8) = cbrt(216) = 6"
+      }
+    },
+    {
+      "ref": "t345-a2",
+      "stem_md": "The point $P(-3, 6)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -4)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(3, -6)$.\n\nFor the second half turn the centre is the midpoint: $0 - (3) = -3$ and $-8 - (-6) = -2$. $Q$ is $(-3, -2)$.\n\nThe two rotations together are one translation down.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-3, -2)"]
+      }
+    },
+    {
+      "ref": "t345-b2",
+      "stem_md": "The point $P(5, -2)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -1)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(-5, 2)$.\n\nFor the second half turn the centre is the midpoint: $0 - (-5) = 5$ and $-2 - (2) = -4$. $Q$ is $(5, -4)$.\n\nThe two rotations together are one translation down.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(5, -4)"]
+      }
+    },
+    {
+      "ref": "t128-a2",
+      "stem_md": "Expand and simplify $(x + 9)^2$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the square as two brackets: $(x + 9)(x + 9)$.\n\n$x^2 + 9x + 9x + 81 = x^2 + 18x + 81$. The middle term is easy to forget: it is not just $x^2 + 81$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2+18x+81"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "t128-b2",
+      "stem_md": "Expand and simplify $(x + 11)^2$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the square as two brackets: $(x + 11)(x + 11)$.\n\n$x^2 + 11x + 11x + 121 = x^2 + 22x + 121$. The middle term is easy to forget: it is not just $x^2 + 121$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2+22x+121"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "t378-a1",
+      "stem_md": "The table shows the times of some runners. The slowest time was $24.1$ seconds.\n\nWhich of these could be the range of the times?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The fastest time is in the first class: more than $20$ and at most $21$ seconds.\n\nSo the range is at least $24.1 - 21 = 3.1$ and less than $24.1 - 20 = 4.1$. Only $3.6$ is between them.",
+      "tags": ["level-2"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Time, t (seconds)", "Frequency"],
+          ["20 < t ≤ 21", "5"],
+          ["21 < t ≤ 22", "12"],
+          ["22 < t ≤ 23", "17"],
+          ["23 < t ≤ 24", "22"],
+          ["24 < t ≤ 25", "3"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "fastest between 20 and 21, range between 3.1 and 4.1"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2.8$ seconds"
+        },
+        {
+          "id": "b",
+          "text_md": "$4.3$ seconds"
+        },
+        {
+          "id": "c",
+          "text_md": "$3.6$ seconds"
+        },
+        {
+          "id": "d",
+          "text_md": "$5.1$ seconds"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t378-b1",
+      "stem_md": "The table shows the times of some runners. The slowest time was $34.6$ seconds.\n\nWhich of these could be the range of the times?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The fastest time is in the first class: more than $30$ and at most $31$ seconds.\n\nSo the range is at least $34.6 - 31 = 3.6$ and less than $34.6 - 30 = 4.6$. Only $4.1$ is between them.",
+      "tags": ["level-2"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Time, t (seconds)", "Frequency"],
+          ["30 < t ≤ 31", "5"],
+          ["31 < t ≤ 32", "12"],
+          ["32 < t ≤ 33", "17"],
+          ["33 < t ≤ 34", "22"],
+          ["34 < t ≤ 35", "3"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "fastest between 30 and 31, range between 3.6 and 4.6"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4.8$ seconds"
+        },
+        {
+          "id": "b",
+          "text_md": "$3.3$ seconds"
+        },
+        {
+          "id": "c",
+          "text_md": "$4.1$ seconds"
+        },
+        {
+          "id": "d",
+          "text_md": "$5.6$ seconds"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t236-a2",
+      "stem_md": "Laila writes down the colours of the cars that pass. The relative frequency of blue cars is $0.12$ and of grey cars $0.38$. The next day $700$ cars pass.\n\nHow many of these does she expect to be blue or grey?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the two relative frequencies: $0.12 + 0.38 = 0.5$.\n\nExpected number $=$ probability $\\times$ number of cars: $0.5 \\times 700 = 350$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 350,
+        "units": ["cars"]
+      }
+    },
+    {
+      "ref": "t236-b2",
+      "stem_md": "Laila writes down the colours of the cars that pass. The relative frequency of blue cars is $0.35$ and of grey cars $0.15$. The next day $400$ cars pass.\n\nHow many of these does she expect to be blue or grey?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the two relative frequencies: $0.35 + 0.15 = 0.5$.\n\nExpected number $=$ probability $\\times$ number of cars: $0.5 \\times 400 = 200$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 200,
+        "units": ["cars"]
+      }
+    },
+    {
+      "ref": "t269-a1",
+      "stem_md": "$\\frac{1}{6} = 0.166\\ldots$ and the last digit repeats for ever.\n\nUse this to write $\\frac{1}{60}$ as a decimal. Give your answer correct to $3$ decimal places.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$\\frac{1}{60}$ is $\\frac{1}{6} \\div 10$, so every digit moves one place to the right: $0.0166\\ldots$\n\nCorrect to $3$ decimal places this is $0.017$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.016666666666666666,
+        "decimal_places": 3,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "t269-b1",
+      "stem_md": "$\\frac{1}{3} = 0.333\\ldots$ and the last digit repeats for ever.\n\nUse this to write $\\frac{1}{30}$ as a decimal. Give your answer correct to $3$ decimal places.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$\\frac{1}{30}$ is $\\frac{1}{3} \\div 10$, so every digit moves one place to the right: $0.0333\\ldots$\n\nCorrect to $3$ decimal places this is $0.033$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.03333333333333333,
+        "decimal_places": 3,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "t170-a1",
+      "stem_md": "The lines $y = 2x - 5$ and $y = -x + 4$ cross at one point.\n\nWork out the coordinates of this point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "At the crossing point both equations give the same $y$: $2x - 5 = -x + 4$.\n\n$3x = 9$, so $x = 3$.\n\nThen $y = 2 \\times 3 - 5 = 1$. The point is $(3, 1)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(3, 1)"]
+      }
+    },
+    {
+      "ref": "t170-b1",
+      "stem_md": "The lines $y = 3x - 4$ and $y = x + 2$ cross at one point.\n\nWork out the coordinates of this point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "At the crossing point both equations give the same $y$: $3x - 4 = x + 2$.\n\n$2x = 6$, so $x = 3$.\n\nThen $y = 3 \\times 3 - 4 = 5$. The point is $(3, 5)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(3, 5)"]
+      }
+    },
+    {
+      "ref": "t310-a2",
+      "stem_md": "The two lines with arrows are parallel. The sizes of the marked angles are in degrees.\n\nWork out the value of $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two angles are corresponding, so they are equal: $x - 20 = 64$.\n\nAdd $20$ to both sides: $x = 84$. $64$ is the size of the angle, not the value of $x$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 84,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 64,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_right"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "x − 20"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "x - 20 = 64, so x = 84"
+      }
+    },
+    {
+      "ref": "t310-b2",
+      "stem_md": "The two lines with arrows are parallel. The sizes of the marked angles are in degrees.\n\nWork out the value of $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two angles are corresponding, so they are equal: $x - 35 = 72$.\n\nAdd $35$ to both sides: $x = 107$. $72$ is the size of the angle, not the value of $x$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 107,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 72,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_right"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "x − 35"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "x - 35 = 72, so x = 107"
+      }
+    },
+    {
+      "ref": "t307-a2",
+      "stem_md": "$6$ electricians need $20$ hours for a job. All electricians work at the same speed.\n\nHow many hours do $8$ electricians need for the same job?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The job is $6 \\times 20 = 120$ hours of work for one electrician.\n\nShare it among $8$: $120 \\div 8 = 15$ hours. More workers need less time.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "t307-b2",
+      "stem_md": "$5$ electricians need $28$ hours for a job. All electricians work at the same speed.\n\nHow many hours do $7$ electricians need for the same job?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The job is $5 \\times 28 = 140$ hours of work for one electrician.\n\nShare it among $7$: $140 \\div 7 = 20$ hours. More workers need less time.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "t116-a1",
+      "stem_md": "$a$ and $b$ are positive integers and $a^b = 16$.\n\nHow many different pairs of values are there for $a$ and $b$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Try each base in turn and look for a power that gives $16$. Do not forget the index $1$.\n\n$2^4$, $4^2$, $16^1$: that is $3$ pairs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["pairs"]
+      }
+    },
+    {
+      "ref": "t116-b1",
+      "stem_md": "$a$ and $b$ are positive integers and $a^b = 64$.\n\nHow many different pairs of values are there for $a$ and $b$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Try each base in turn and look for a power that gives $64$. Do not forget the index $1$.\n\n$2^6$, $4^3$, $8^2$, $64^1$: that is $4$ pairs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["pairs"]
+      }
+    },
+    {
+      "ref": "t030-a1",
+      "stem_md": "Work out $8 \\times 0.01 + 8 \\times 0.1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Do the two multiplications first, then add.\n\n$8 \\times 0.01 = 0.08$ and $8 \\times 0.1 = 0.8$.\n\n$0.08 + 0.8 = 0.88$. Line up the decimal points when you add.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.88,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t030-b1",
+      "stem_md": "Work out $15 \\times 0.1 + 15 \\times 0.01$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Do the two multiplications first, then add.\n\n$15 \\times 0.1 = 1.5$ and $15 \\times 0.01 = 0.15$.\n\n$1.5 + 0.15 = 1.65$. Line up the decimal points when you add.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1.65,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t140-a1",
+      "stem_md": "$102\\,292 \\div 428 = 239$\n\nUse this to work out $4.28 \\times 23.9$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Turn the fact round: $428 \\times 239 = 102\\,292$.\n\n$4.28$ is $100$ times smaller and $23.9$ is $10$ times smaller, so divide by $1000$: $102.292$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 102.292,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t140-b1",
+      "stem_md": "$87\\,552 \\div 342 = 256$\n\nUse this to work out $3.42 \\times 25.6$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Turn the fact round: $342 \\times 256 = 87\\,552$.\n\n$3.42$ is $100$ times smaller and $25.6$ is $10$ times smaller, so divide by $1000$: $87.552$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 87.552,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t134-a2",
+      "stem_md": "$y = 3x^2 - b$ and $x$ is positive.\n\nWork out the value of $x$ when $y = 69$ and $b = 6$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Make $x$ the subject: add $b$, divide by $3$, then take the square root.\n\n$x = \\sqrt{\\dfrac{y + b}{3}}$\n\n$x = \\sqrt{\\dfrac{75}{3}} = \\sqrt{25} = 5$. Divide before you take the root.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5
+      }
+    },
+    {
+      "ref": "t134-b2",
+      "stem_md": "$y = 7x^2 - d$ and $x$ is positive.\n\nWork out the value of $x$ when $y = 100$ and $d = 12$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Make $x$ the subject: add $d$, divide by $7$, then take the square root.\n\n$x = \\sqrt{\\dfrac{y + d}{7}}$\n\n$x = \\sqrt{\\dfrac{112}{7}} = \\sqrt{16} = 4$. Divide before you take the root.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      }
+    },
+    {
+      "ref": "t153-a1",
+      "stem_md": "Solve the simultaneous equations.\n\n$x - 3y = 21$\n\n$2x + y = 7$\n\nGive your answer in the form $x = \\ldots, y = \\ldots$",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Multiply one or both equations so that one letter has the same number in both, then add or subtract to remove it.\n\nMultiply the first by $1$ and the second by $3$: the $y$ terms become equal in size.\n\nThis gives $x = 6$. Put it in the first equation to find $y = -5$. Check both values in the second equation.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x = 6, y = -5", "y = -5, x = 6", "x = 6 and y = -5", "x = 6 y = -5"]
+      }
+    },
+    {
+      "ref": "t153-b1",
+      "stem_md": "Solve the simultaneous equations.\n\n$2x - y = 17$\n\n$x + 3y = -2$\n\nGive your answer in the form $x = \\ldots, y = \\ldots$",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Multiply one or both equations so that one letter has the same number in both, then add or subtract to remove it.\n\nMultiply the first by $3$ and the second by $1$: the $y$ terms become equal in size.\n\nThis gives $x = 7$. Put it in the first equation to find $y = -3$. Check both values in the second equation.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x = 7, y = -3", "y = -3, x = 7", "x = 7 and y = -3", "x = 7 y = -3"]
+      }
+    },
+    {
+      "ref": "t224-a1",
+      "stem_md": "Rectangles $A$ and $B$ both have a perimeter of $56$ cm. For $A$, length : width $= 5 : 2$. The length of $B$ is $2.5$ cm less than the length of $A$.\n\nWork out length : width for $B$ in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "One length and one width are half of the perimeter: $28$ cm.\n\nThe length of $A$ is $28 \\div 7 \\times 5 = 20$ cm, so the length of $B$ is $17.5$ cm.\n\nThe width of $B$ is $28 - 17.5 = 10.5$ cm.\n\n$17.5 : 10.5$ is $5 : 3$ in its simplest form.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5:3"],
+        "form": "ratio"
+      }
+    },
+    {
+      "ref": "t224-b1",
+      "stem_md": "Rectangles $A$ and $B$ both have a perimeter of $48$ cm. For $A$, length : width $= 5 : 3$. The length of $B$ is $1.5$ cm less than the length of $A$.\n\nWork out length : width for $B$ in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "One length and one width are half of the perimeter: $24$ cm.\n\nThe length of $A$ is $24 \\div 8 \\times 5 = 15$ cm, so the length of $B$ is $13.5$ cm.\n\nThe width of $B$ is $24 - 13.5 = 10.5$ cm.\n\n$13.5 : 10.5$ is $9 : 7$ in its simplest form.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["9:7"],
+        "form": "ratio"
+      }
+    }
+  ],
+  "items": [
+    {
+      "ref": "t078-a1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "t078-b1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "t261-a1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
+    },
+    {
+      "ref": "t261-b1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
+    },
+    {
+      "ref": "t098-a1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-3-0a-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "t098-b1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-3-0a-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "t110-a2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-2-0b-standard-form-for-small-numbers"
+    },
+    {
+      "ref": "t110-b2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-2-0b-standard-form-for-small-numbers"
+    },
+    {
+      "ref": "t304-a2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "t304-b2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "t249-a1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-3-0c-types-of-number"
+    },
+    {
+      "ref": "t249-b1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-3-0c-types-of-number"
+    },
+    {
+      "ref": "t360-a1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-2-0a-experimental-probability"
+    },
+    {
+      "ref": "t360-b1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-2-0a-experimental-probability"
+    },
+    {
+      "ref": "t332-a1",
+      "slot": 8,
+      "marks": 2,
+      "teaches": "year-8/15-distance-area-and-volume/15-3-0c-compound-prisms-and-equal-volumes"
+    },
+    {
+      "ref": "t332-b1",
+      "slot": 8,
+      "marks": 2,
+      "teaches": "year-8/15-distance-area-and-volume/15-3-0c-compound-prisms-and-equal-volumes"
+    },
+    {
+      "ref": "t345-a2",
+      "slot": 9,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "t345-b2",
+      "slot": 9,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "t128-a2",
+      "slot": 10,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
+    },
+    {
+      "ref": "t128-b2",
+      "slot": 10,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
+    },
+    {
+      "ref": "t378-a1",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "t378-b1",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "t236-a2",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-4-0a-chance-experiments"
+    },
+    {
+      "ref": "t236-b2",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-4-0a-chance-experiments"
+    },
+    {
+      "ref": "t269-a1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/07-fractions/7-1-0b-recurring-decimals"
+    },
+    {
+      "ref": "t269-b1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/07-fractions/7-1-0b-recurring-decimals"
+    },
+    {
+      "ref": "t170-a1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
+    },
+    {
+      "ref": "t170-b1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
+    },
+    {
+      "ref": "t310-a2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "t310-b2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "t307-a2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
+      "ref": "t307-b2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
+      "ref": "t116-a1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/101-number-and-calculation/1-3-0b-index-laws"
+    },
+    {
+      "ref": "t116-b1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/101-number-and-calculation/1-3-0b-index-laws"
+    },
+    {
+      "ref": "t030-a1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
+    },
+    {
+      "ref": "t030-b1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
+    },
+    {
+      "ref": "t140-a1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
+    },
+    {
+      "ref": "t140-b1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
+    },
+    {
+      "ref": "t134-a2",
+      "slot": 20,
+      "marks": 3,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
+    },
+    {
+      "ref": "t134-b2",
+      "slot": 20,
+      "marks": 3,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
+    },
+    {
+      "ref": "t153-a1",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
+    },
+    {
+      "ref": "t153-b1",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
+    },
+    {
+      "ref": "t224-a1",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "t224-b1",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    }
+  ]
+}

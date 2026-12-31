@@ -6,6 +6,7 @@ import {
   countedLessons,
   isComingSoonLesson,
   isCountedLesson,
+  isTrainingBook,
   lessonGradePct,
   lessonsOfSection,
   wholePercent,
@@ -29,18 +30,24 @@ export function childBooks(
 ): Book[] {
   const counted = countedLessons(lessons);
   const others = lessons.filter((lesson) => !isCountedLesson(lesson));
-  return booksOf(sections, (s) => ({
-    book: s.book ?? null,
-    position: s.section_position,
-    title: s.section_title,
-  })).map(({ book, units }) => ({
-    title: book,
-    chapters: units.map((section) => {
-      const own = lessonsOfSection(counted, placements, section.section_id);
-      const recaps = own.length > 0 ? [] : lessonsOfSection(others, placements, section.section_id);
-      return { section, lessons: own.concat(recaps), recapsOnly: recaps.length > 0 };
-    }),
-  }));
+  return (
+    booksOf(sections, (s) => ({
+      book: s.book ?? null,
+      position: s.section_position,
+      title: s.section_title,
+    }))
+      // The training exams hold no lessons; their results are among the child's exams (adr 0183).
+      .filter(({ book }) => !isTrainingBook(book))
+      .map(({ book, units }) => ({
+        title: book,
+        chapters: units.map((section) => {
+          const own = lessonsOfSection(counted, placements, section.section_id);
+          const recaps =
+            own.length > 0 ? [] : lessonsOfSection(others, placements, section.section_id);
+          return { section, lessons: own.concat(recaps), recapsOnly: recaps.length > 0 };
+        }),
+      }))
+  );
 }
 
 /** "4 of 5 lessons, chapter exam 90%"; "Recap videos" or "Coming Soon" where no lesson counts. */

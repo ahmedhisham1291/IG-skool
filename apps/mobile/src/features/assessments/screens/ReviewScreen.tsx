@@ -39,6 +39,8 @@ export interface ReviewViewProps {
   solutionsOpen?: boolean;
   /** The kid's own copy only: start the exam again. */
   onTryAgain?: () => void;
+  /** The kid's own copy only: opens the lesson that teaches a question. */
+  onOpenLesson?: (lessonId: string) => void;
 }
 
 export function ReviewView({
@@ -49,6 +51,7 @@ export function ReviewView({
   onBack,
   solutionsOpen = true,
   onTryAgain,
+  onOpenLesson,
 }: ReviewViewProps) {
   const shown = filterReview(questions, filter);
   const locked = !solutionsOpen;
@@ -91,6 +94,7 @@ export function ReviewView({
               number={questions.indexOf(q) + 1}
               total={questions.length}
               last={i === shown.length - 1}
+              onOpenLesson={onOpenLesson}
             />
           ))}
         </View>
@@ -152,6 +156,7 @@ export function ReviewScreen({
         onFilter={setFilter}
         onBack={onBack}
         solutionsOpen={review.data.solutions_open}
+        onOpenLesson={canTryAgain ? (id) => router.push(assessmentRoutes.lesson(id)) : undefined}
         onTryAgain={
           canTryAgain ? () => router.replace(assessmentRoutes.exam(assessmentId)) : undefined
         }

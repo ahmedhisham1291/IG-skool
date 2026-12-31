@@ -100,7 +100,7 @@ async function withdrawTest(marker, unit, known, { project, options, log }) {
 
 /** Phase 7: the unit tests of the chosen lessons, after their lessons. Notes go in `report`. */
 export async function runUnitTests(lessons, deps, options, report) {
-  const units = unitsOf(lessons);
+  const units = [...unitsOf(lessons), ...(options.examUnits ?? [])];
   if (units.length === 0) return;
   const { project, log } = deps;
   const answer = await project.call({ kind: 'unit_test_state', units: units.map((u) => u.key) });

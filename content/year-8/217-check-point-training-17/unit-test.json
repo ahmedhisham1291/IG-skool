@@ -1,0 +1,1489 @@
+{
+  "format": "ig-skool/unit-test",
+  "version": 1,
+  "title": "Check Point Training 17",
+  "time_limit_s": 2700,
+  "max_attempts": 2,
+  "questions": [
+    {
+      "ref": "t382-a1",
+      "stem_md": "Which statement is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For $x = 0$, $y = 8 \\times 0 + 7 = 7$, so $(0, 7)$ is on the line. $y = 5x - 2$ crosses the $y$-axis at $(0, -2)$, and $y = 2x + 6$ crosses the $x$-axis at $(-3, 0)$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The point $(0, 0)$ is on the line $y = 2x + 1$"
+        },
+        {
+          "id": "b",
+          "text_md": "The line $y = 2x + 6$ crosses the $x$-axis at $(3, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "The point $(0, 7)$ is on the line $y = 8x + 7$"
+        },
+        {
+          "id": "d",
+          "text_md": "The line $y = 5x - 2$ crosses the $y$-axis at $(0, 5)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t382-b1",
+      "stem_md": "Which line goes through $(0, 0)$ and has a negative gradient?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A line through $(0, 0)$ has no number added at the end. The gradient is the number in front of $x$, and $-2$ is negative.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = -2x + 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 3 - x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 2x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = -2x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t087-a1",
+      "stem_md": "Two fair spinners are spun. One has the numbers $1$ to $6$, the other $1$ to $4$. The diagram shows all the outcomes. The loop is round the outcomes where both numbers are the same.\n\nWork out the probability that the two numbers are different. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There are $4 \\times 6 = 24$ equally likely outcomes.\n\n$4$ of them have two equal numbers, so $20$ have different numbers.\n\nThe probability is $\\frac{20}{24} = \\frac{5}{6}$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.8333333333333334,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      },
+      "figure": {
+        "kind": "outcomes",
+        "across": ["1", "2", "3", "4", "5", "6"],
+        "up": ["1", "2", "3", "4"],
+        "across_label": "First spinner",
+        "up_label": "Second spinner",
+        "loops": [
+          {
+            "from": [0, 0],
+            "to": [3, 3],
+            "slant": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(4*6 - 4) / (4*6) = 20/24"
+      }
+    },
+    {
+      "ref": "t087-b1",
+      "stem_md": "Two fair spinners are spun. One has the numbers $1$ to $8$, the other $1$ to $5$. The diagram shows all the outcomes. The loop is round the outcomes where both numbers are the same.\n\nWork out the probability that the two numbers are different. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There are $5 \\times 8 = 40$ equally likely outcomes.\n\n$5$ of them have two equal numbers, so $35$ have different numbers.\n\nThe probability is $\\frac{35}{40} = \\frac{7}{8}$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.875,
+        "allow_fraction": true,
+        "form": "fraction"
+      },
+      "figure": {
+        "kind": "outcomes",
+        "across": ["1", "2", "3", "4", "5", "6", "7", "8"],
+        "up": ["1", "2", "3", "4", "5"],
+        "across_label": "First spinner",
+        "up_label": "Second spinner",
+        "loops": [
+          {
+            "from": [0, 0],
+            "to": [4, 4],
+            "slant": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(5*8 - 5) / (5*8) = 35/40"
+      }
+    },
+    {
+      "ref": "t202-a2",
+      "stem_md": "A square has a perimeter of $20$ cm. It is enlarged so that the image has a perimeter of $140$ cm.\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The perimeter is a length, so it is multiplied by the scale factor itself.\n\n$140 \\div 20 = 7$. You square the scale factor only for areas.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "kind": "multiplier"
+      }
+    },
+    {
+      "ref": "t202-b2",
+      "stem_md": "A square has a perimeter of $16$ cm. It is enlarged so that the image has a perimeter of $48$ cm.\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The perimeter is a length, so it is multiplied by the scale factor itself.\n\n$48 \\div 16 = 3$. You square the scale factor only for areas.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "kind": "multiplier"
+      }
+    },
+    {
+      "ref": "t225-a2",
+      "stem_md": "$8$ workers need $9$ days to pick some oranges. All the workers work at the same speed.\n\nHow many workers are needed to pick the oranges in $6$ days?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Fewer days need more workers, so this is inverse proportion.\n\nThe work is $8 \\times 9 = 72$ days for one worker. Divide by $6$: $12$ workers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["workers"]
+      }
+    },
+    {
+      "ref": "t225-b2",
+      "stem_md": "$4$ workers need $15$ days to pick some oranges. All the workers work at the same speed.\n\nHow many workers are needed to pick the oranges in $10$ days?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Fewer days need more workers, so this is inverse proportion.\n\nThe work is $4 \\times 15 = 60$ days for one worker. Divide by $10$: $6$ workers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["workers"]
+      }
+    },
+    {
+      "ref": "t147-a1",
+      "stem_md": "A number $x$ is $1500$ when it is rounded to the nearest $100$.\n\nWhich inequality shows the possible values of $x$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go half of $100$ down and half of $100$ up from $1500$.\n\nThe lower bound rounds up to $1500$, so it is included. The upper bound would round to the next value, so it is not.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1450 < x \\le 1550$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1450 \\le x < 1550$"
+        },
+        {
+          "id": "c",
+          "text_md": "$1400 \\le x < 1600$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1450 \\le x < 1549$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "t147-b1",
+      "stem_md": "A number $x$ is $380$ when it is rounded to the nearest $10$.\n\nWhich inequality shows the possible values of $x$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go half of $10$ down and half of $10$ up from $380$.\n\nThe lower bound rounds up to $380$, so it is included. The upper bound would round to the next value, so it is not.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$370 \\le x < 390$"
+        },
+        {
+          "id": "b",
+          "text_md": "$375 < x \\le 385$"
+        },
+        {
+          "id": "c",
+          "text_md": "$375 \\le x < 385$"
+        },
+        {
+          "id": "d",
+          "text_md": "$375 \\le x < 384$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t316-a1",
+      "stem_md": "The shape is a parallelogram.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Two angles next to each other in a parallelogram add up to $180^\\circ$: $180 - 68 = 112$. Only opposite angles are equal.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 112,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 9,
+            "height": 5,
+            "shift": 2.0201311292,
+            "names": ["A", "B", "C", "D"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "DAB"
+          },
+          {
+            "at": "ABC",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "ABC"
+      }
+    },
+    {
+      "ref": "t316-b1",
+      "stem_md": "The shape is a parallelogram.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Two angles next to each other in a parallelogram add up to $180^\\circ$: $180 - 54 = 126$. Only opposite angles are equal.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 126,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 9,
+            "height": 5,
+            "shift": 3.63271264,
+            "names": ["A", "B", "C", "D"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "DAB"
+          },
+          {
+            "at": "ABC",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "ABC"
+      }
+    },
+    {
+      "ref": "t324-a2",
+      "stem_md": "Work out the area of the parallelogram.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Area $=$ base $\\times$ height, and the height is at right angles to the base.\n\n$9.5 \\times 8 = 76$ cm². The sloping side is not the height.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 76,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 9.5,
+            "height": 8,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB",
+            "text": "8 cm"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "t324-b2",
+      "stem_md": "Work out the area of the parallelogram.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Area $=$ base $\\times$ height, and the height is at right angles to the base.\n\n$8.5 \\times 6 = 51$ cm². The sloping side is not the height.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 51,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 8.5,
+            "height": 6,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB",
+            "text": "6 cm"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "t241-a1",
+      "stem_md": "The table shows information about $70$ boxes.\n\nWhich class contains the median?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The median is in the middle of the $70$ values, at about position $35$.\n\nAdd the frequencies from the top until you reach it: there are $30$ values before $20 \\le m < 22$ and $50$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Mass, m (kg)", "Frequency"],
+          ["14 ≤ m < 16", "10"],
+          ["16 ≤ m < 18", "7"],
+          ["18 ≤ m < 20", "13"],
+          ["20 ≤ m < 22", "20"],
+          ["22 ≤ m < 24", "20"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "half of 70 is 35; before the class 30, with it 50"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$16 \\le m < 18$"
+        },
+        {
+          "id": "b",
+          "text_md": "$14 \\le m < 16$"
+        },
+        {
+          "id": "c",
+          "text_md": "$20 \\le m < 22$"
+        },
+        {
+          "id": "d",
+          "text_md": "$18 \\le m < 20$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t241-b1",
+      "stem_md": "The table shows information about $100$ runners.\n\nWhich class contains the median?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The median is in the middle of the $100$ values, at about position $50$.\n\nAdd the frequencies from the top until you reach it: there are $34$ values before $30 \\le a < 40$ and $52$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Age, a (years)", "Frequency"],
+          ["20 ≤ a < 30", "34"],
+          ["30 ≤ a < 40", "18"],
+          ["40 ≤ a < 50", "28"],
+          ["50 ≤ a < 60", "20"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "half of 100 is 50; before the class 34, with it 52"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$40 \\le a < 50$"
+        },
+        {
+          "id": "b",
+          "text_md": "$50 \\le a < 60$"
+        },
+        {
+          "id": "c",
+          "text_md": "$30 \\le a < 40$"
+        },
+        {
+          "id": "d",
+          "text_md": "$20 \\le a < 30$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t371-a1",
+      "stem_md": "The graph shows the number of visitors to a museum.\n\nBetween which two months did the number go up the most?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number goes up the most where the line is steepest upwards: from July to August, from $220$ to $310$. The highest point of the graph is not the same thing as the greatest rise.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "line",
+        "title": "Museum visitors",
+        "times": ["Apr", "May", "Jun", "Jul", "Aug", "Sep"],
+        "time_label": "Month",
+        "y": {
+          "min": 0,
+          "max": 350,
+          "step": 50,
+          "label": "Visitors"
+        },
+        "series": [
+          {
+            "values": [140, 180, 190, 220, 310, 180]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "greatest_rise",
+        "from": "Jul"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "July and August"
+        },
+        {
+          "id": "b",
+          "text_md": "May and June"
+        },
+        {
+          "id": "c",
+          "text_md": "April and May"
+        },
+        {
+          "id": "d",
+          "text_md": "June and July"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "t371-b1",
+      "stem_md": "The graph shows the number of visitors to a museum.\n\nBetween which two months did the number go up the most?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number goes up the most where the line is steepest upwards: from May to June, from $230$ to $300$. The highest point of the graph is not the same thing as the greatest rise.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "line",
+        "title": "Museum visitors",
+        "times": ["Apr", "May", "Jun", "Jul", "Aug", "Sep"],
+        "time_label": "Month",
+        "y": {
+          "min": 0,
+          "max": 350,
+          "step": 50,
+          "label": "Visitors"
+        },
+        "series": [
+          {
+            "values": [250, 230, 300, 290, 260, 270]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "greatest_rise",
+        "from": "May"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "July and August"
+        },
+        {
+          "id": "b",
+          "text_md": "April and May"
+        },
+        {
+          "id": "c",
+          "text_md": "June and July"
+        },
+        {
+          "id": "d",
+          "text_md": "May and June"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t136-a2",
+      "stem_md": "Work out $386 \\times 10^{-4}$. Give your answer as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by $10^{-4}$ is the same as dividing by $10^4 = 10000$.\n\n$386 \\div 10000 = 0.0386$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.0386,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "t136-b2",
+      "stem_md": "Work out $50.9 \\times 10^{-3}$. Give your answer as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by $10^{-3}$ is the same as dividing by $10^3 = 1000$.\n\n$50.9 \\div 1000 = 0.0509$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.0509,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "t214-a2",
+      "stem_md": "Which fraction is equivalent to a terminating decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In its simplest form, a fraction gives a terminating decimal only when the denominator has no prime factors except $2$ and $5$.\n\n$80$ is made of $2$s and $5$s only. The other denominators have another prime factor, so their decimals recur.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{8}{27}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{1}{11}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{4}{7}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{9}{80}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t214-b2",
+      "stem_md": "Which fraction is equivalent to a terminating decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In its simplest form, a fraction gives a terminating decimal only when the denominator has no prime factors except $2$ and $5$.\n\n$50$ is made of $2$s and $5$s only. The other denominators have another prime factor, so their decimals recur.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{11}{50}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{5}{11}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{10}{27}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{7}{13}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "t101-a2",
+      "stem_md": "Which of these numbers is irrational?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A rational number can be written as a fraction of two integers. A square root or cube root is rational only when it works out exactly.\n\nFractions, decimals that end, and exact roots are all rational. The roots that do not work out, and $\\pi$, are irrational.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-\\frac{2}{3}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\sqrt[3]{9}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\sqrt[3]{8}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$3.14$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "t101-b2",
+      "stem_md": "Which of these numbers is irrational?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A rational number can be written as a fraction of two integers. A square root or cube root is rational only when it works out exactly.\n\nFractions, decimals that end, and exact roots are all rational. The roots that do not work out, and $\\pi$, are irrational.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\sqrt{50}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\sqrt[3]{27}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\sqrt{49}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "t192-a1",
+      "stem_md": "Which is the largest amount of computer memory?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each unit is about $1000$ times the one before it: KB, MB, GB, TB.\n\nChange them all to GB to compare. A big number in front does not make a big amount when the unit is small.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "4000 KB"
+        },
+        {
+          "id": "b",
+          "text_md": "500 000 MB"
+        },
+        {
+          "id": "c",
+          "text_md": "1 TB"
+        },
+        {
+          "id": "d",
+          "text_md": "32 GB"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t192-b1",
+      "stem_md": "Which is the largest amount of computer memory?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each unit is about $1000$ times the one before it: KB, MB, GB, TB.\n\nChange them all to GB to compare. A big number in front does not make a big amount when the unit is small.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "70 000 MB"
+        },
+        {
+          "id": "b",
+          "text_md": "8 GB"
+        },
+        {
+          "id": "c",
+          "text_md": "3 TB"
+        },
+        {
+          "id": "d",
+          "text_md": "900 GB"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t073-a1",
+      "stem_md": "A price of $200$ pounds goes up by $10\\%$. Then the new price goes down by $10\\%$.\n\nWork out the final price.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use a multiplier for each change.\n\n$200 \\times 1.1 \\times 0.9 = 198$ pounds. It does not go back to $200$, because the decrease is taken from a bigger amount.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 198,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "t073-b1",
+      "stem_md": "A price of $300$ pounds goes up by $20\\%$. Then the new price goes down by $20\\%$.\n\nWork out the final price.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use a multiplier for each change.\n\n$300 \\times 1.2 \\times 0.8 = 288$ pounds. It does not go back to $300$, because the decrease is taken from a bigger amount.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 288,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "t349-a1",
+      "stem_md": "The rectangle is enlarged. The image is $12$ cm high.\n\nWork out the length of the image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The scale factor is $12 \\div 4 = 3$.\n\nMultiply the length by it too: $7 \\times 3 = 21$ cm. Adding $8$ cm to the length does not keep the shape.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 21,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 7,
+            "height": 4,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "7*12/4 = 21"
+      }
+    },
+    {
+      "ref": "t349-b1",
+      "stem_md": "The rectangle is enlarged. The image is $15$ cm high.\n\nWork out the length of the image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The scale factor is $15 \\div 6 = 2.5$.\n\nMultiply the length by it too: $9 \\times 2.5 = 22.5$ cm. Adding $9$ cm to the length does not keep the shape.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 22.5,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 9,
+            "height": 6,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "9*15/6 = 22.5"
+      }
+    },
+    {
+      "ref": "t012-a2",
+      "stem_md": "$y = \\dfrac{x + 9}{5p + 2}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(5p + 2) = x + 9$\n\nThen subtract $9$: $x = y(5p + 2) - 9$. The bracket is needed, because all of the denominator is multiplied.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y(5p+2)-9", "5py+2y-9"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "t012-b2",
+      "stem_md": "$y = \\dfrac{x + 6}{4p + 7}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(4p + 7) = x + 6$\n\nThen subtract $6$: $x = y(4p + 7) - 6$. The bracket is needed, because all of the denominator is multiplied.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y(4p+7)-6", "4py+7y-6"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "t158-a1",
+      "stem_md": "The first term of a sequence is $3$. The rule from term to term is \"square then subtract 5\".\n\nWork out the 3rd term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use the rule on each term to get the next one.\n\nTerm 2: $4$. Term 3: $11$.\n\nUse the rule on the last term you found, not on the first term again.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "t158-b1",
+      "stem_md": "The first term of a sequence is $2$. The rule from term to term is \"square then subtract 1\".\n\nWork out the 4th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use the rule on each term to get the next one.\n\nTerm 2: $3$. Term 3: $8$. Term 4: $63$.\n\nUse the rule on the last term you found, not on the first term again.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 63
+      }
+    },
+    {
+      "ref": "t248-a1",
+      "stem_md": "In the square, the three numbers in each row, each column and each diagonal have the same total.\n\nWork out the value of $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first row is full, so it gives the total: $(-9) + (2) + (-8) = -15$.\n\nThe first column has the same total: $(-9) + (-4) + x = -15$.\n\n$-13 + x = -15$, so $x = -2$. Take care with the signs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -2,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "none",
+        "rows": [
+          ["−9", "2", "−8"],
+          ["−4", null, null],
+          ["x", null, null]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(-9) + (2) + (-8) - (-9) - (-4) = -2"
+      }
+    },
+    {
+      "ref": "t248-b1",
+      "stem_md": "In the square, the three numbers in each row, each column and each diagonal have the same total.\n\nWork out the value of $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first row is full, so it gives the total: $(-4) + (2) + (-7) = -9$.\n\nThe first column has the same total: $(-4) + (-6) + x = -9$.\n\n$-10 + x = -9$, so $x = 1$. Take care with the signs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "none",
+        "rows": [
+          ["−4", "2", "−7"],
+          ["−6", null, null],
+          ["x", null, null]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(-4) + (2) + (-7) - (-4) - (-6) = 1"
+      }
+    },
+    {
+      "ref": "t119-a2",
+      "stem_md": "Work out the value of $3(x + 1)^2 - 8$ when $x = -4$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket, then the square, then multiply, then subtract.\n\n$-4 + 1 = -3$ and $(-3)^2 = 9$.\n\n$3 \\times 9 - 8 = 19$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 19
+      }
+    },
+    {
+      "ref": "t119-b2",
+      "stem_md": "Work out the value of $6(x + 5)^2 - 10$ when $x = -7$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket, then the square, then multiply, then subtract.\n\n$-7 + 5 = -2$ and $(-2)^2 = 4$.\n\n$6 \\times 4 - 10 = 14$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14
+      }
+    },
+    {
+      "ref": "t174-a1",
+      "stem_md": "A graph for changing dollars into pounds is a straight line through $(0, 0)$ and $(25, 3300)$, with dollars across and pounds up.\n\nHow many pounds do you get for $40$ dollars?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The gradient is the exchange rate: $3300 \\div 25 = 132$ pounds for each dollar.\n\n$40 \\times 132 = 5280$ pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5280,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "t174-b1",
+      "stem_md": "A graph for changing dollars into pounds is a straight line through $(0, 0)$ and $(100, 720)$, with dollars across and pounds up.\n\nHow many pounds do you get for $35$ dollars?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The gradient is the exchange rate: $720 \\div 100 = 7.2$ pounds for each dollar.\n\n$35 \\times 7.2 = 252$ pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 252,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "t235-a1",
+      "stem_md": "Two friends each play a game. Each can win, draw or lose, and the games are independent. Omar wins with probability $0.3$ and draws with probability $0.1$. Hana wins with probability $0.5$ and draws with probability $0.2$.\n\nWork out the probability that both lose.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the probability of losing for each one.\n\nOmar: $1 - 0.3 - 0.1 = 0.6$. Hana: $1 - 0.5 - 0.2 = 0.3$.\n\nThe games are independent, so multiply: $0.6 \\times 0.3 = 0.18$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.18,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "t235-b1",
+      "stem_md": "Two friends each play a game. Each can win, draw or lose, and the games are independent. Omar wins with probability $0.4$ and draws with probability $0.2$. Hana wins with probability $0.6$ and draws with probability $0.1$.\n\nWork out the probability that both lose.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the probability of losing for each one.\n\nOmar: $1 - 0.4 - 0.2 = 0.4$. Hana: $1 - 0.6 - 0.1 = 0.3$.\n\nThe games are independent, so multiply: $0.4 \\times 0.3 = 0.12$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.12,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "t180-a2",
+      "stem_md": "Each interior angle of a regular polygon is $144^\\circ$.\n\nHow many sides does the polygon have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the exterior angle first: $180 - 144 = 36^\\circ$.\n\nThe exterior angles add up to $360^\\circ$, so there are $360 \\div 36 = 10$ sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "units": ["sides"]
+      }
+    },
+    {
+      "ref": "t180-b2",
+      "stem_md": "Each interior angle of a regular polygon is $162^\\circ$.\n\nHow many sides does the polygon have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the exterior angle first: $180 - 162 = 18^\\circ$.\n\nThe exterior angles add up to $360^\\circ$, so there are $360 \\div 18 = 20$ sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "units": ["sides"]
+      }
+    },
+    {
+      "ref": "t179-a1",
+      "stem_md": "A polygon has $7$ sides. The mean of its $6$ smallest interior angles is $115^\\circ$.\n\nWork out the size of the largest interior angle.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "All the interior angles add up to $5 \\times 180 = 900^\\circ$.\n\nThe $6$ smallest add up to $6 \\times 115 = 690^\\circ$.\n\nThe largest is $900 - 690 = 210^\\circ$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 210,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "t179-b1",
+      "stem_md": "A polygon has $6$ sides. The mean of its $5$ smallest interior angles is $112^\\circ$.\n\nWork out the size of the largest interior angle.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "All the interior angles add up to $4 \\times 180 = 720^\\circ$.\n\nThe $5$ smallest add up to $5 \\times 112 = 560^\\circ$.\n\nThe largest is $720 - 560 = 160^\\circ$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 160,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "t289-a1",
+      "stem_md": "$(x - 5)(x + 5) + ax = (x - 3)(x + 12) + b$ is true for every value of $x$. $a$ and $b$ are integers.\n\nWork out the value of $a + b$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand both sides.\n\nLeft: $x^2 - 25 + ax$. Right: $x^2 + 9x - 36 + b$.\n\nThe terms in $x$ give $a = 9$. The numbers give $-25 = -36 + b$, so $b = 11$.\n\n$a + b = 20$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t289-b1",
+      "stem_md": "$(x - 4)(x + 4) + ax = (x - 2)(x + 9) + b$ is true for every value of $x$. $a$ and $b$ are integers.\n\nWork out the value of $a + b$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand both sides.\n\nLeft: $x^2 - 16 + ax$. Right: $x^2 + 7x - 18 + b$.\n\nThe terms in $x$ give $a = 7$. The numbers give $-16 = -18 + b$, so $b = 2$.\n\n$a + b = 9$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t294-a2",
+      "stem_md": "One box holds $(3x + 14)$ pencils. Another box holds $(5x - 4)$ pencils. Both boxes hold the same number of pencils.\n\nHow many pencils are in each box?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Make the two expressions equal: $3x + 14 = 5x - 4$.\n\n$18 = 2x$, so $x = 9$.\n\nThe question asks for the pencils: $3 \\times 9 + 14 = 41$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 41,
+        "units": ["pencils"]
+      }
+    },
+    {
+      "ref": "t294-b2",
+      "stem_md": "One box holds $(6x + 5)$ pencils. Another box holds $(9x - 16)$ pencils. Both boxes hold the same number of pencils.\n\nHow many pencils are in each box?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Make the two expressions equal: $6x + 5 = 9x - 16$.\n\n$21 = 3x$, so $x = 7$.\n\nThe question asks for the pencils: $6 \\times 7 + 5 = 47$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 47,
+        "units": ["pencils"]
+      }
+    }
+  ],
+  "items": [
+    {
+      "ref": "t382-a1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "t382-b1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "t087-a1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "t087-b1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "t202-a2",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "t202-b2",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "t225-a2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
+      "ref": "t225-b2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
+      "ref": "t147-a1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "t147-b1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "t316-a1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/08-shapes-and-symmetry/8-1-0b-properties-of-quadrilaterals"
+    },
+    {
+      "ref": "t316-b1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/08-shapes-and-symmetry/8-1-0b-properties-of-quadrilaterals"
+    },
+    {
+      "ref": "t324-a2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/15-distance-area-and-volume/15-2-0a-area-of-a-parallelogram"
+    },
+    {
+      "ref": "t324-b2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/15-distance-area-and-volume/15-2-0a-area-of-a-parallelogram"
+    },
+    {
+      "ref": "t241-a1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "t241-b1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "t371-a1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-2-0a-time-series-graphs"
+    },
+    {
+      "ref": "t371-b1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-2-0a-time-series-graphs"
+    },
+    {
+      "ref": "t136-a2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
+    },
+    {
+      "ref": "t136-b2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
+    },
+    {
+      "ref": "t214-a2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
+    },
+    {
+      "ref": "t214-b2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
+    },
+    {
+      "ref": "t101-a2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-1-0a-rational-and-irrational-numbers"
+    },
+    {
+      "ref": "t101-b2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-1-0a-rational-and-irrational-numbers"
+    },
+    {
+      "ref": "t192-a1",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
+    },
+    {
+      "ref": "t192-b1",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
+    },
+    {
+      "ref": "t073-a1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
+    },
+    {
+      "ref": "t073-b1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
+    },
+    {
+      "ref": "t349-a1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-6-0a-enlarging-from-a-centre"
+    },
+    {
+      "ref": "t349-b1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-6-0a-enlarging-from-a-centre"
+    },
+    {
+      "ref": "t012-a2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
+    },
+    {
+      "ref": "t012-b2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
+    },
+    {
+      "ref": "t158-a1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "ref": "t158-b1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "ref": "t248-a1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-2-0c-order-of-operations-with-integers"
+    },
+    {
+      "ref": "t248-b1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-2-0c-order-of-operations-with-integers"
+    },
+    {
+      "ref": "t119-a2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
+    },
+    {
+      "ref": "t119-b2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
+    },
+    {
+      "ref": "t174-a1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-4-0b-speed-time-graphs"
+    },
+    {
+      "ref": "t174-b1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-4-0b-speed-time-graphs"
+    },
+    {
+      "ref": "t235-a1",
+      "slot": 21,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
+    },
+    {
+      "ref": "t235-b1",
+      "slot": 21,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
+    },
+    {
+      "ref": "t180-a2",
+      "slot": 22,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "t180-b2",
+      "slot": 22,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "t179-a1",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "t179-b1",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
+      "ref": "t289-a1",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
+    },
+    {
+      "ref": "t289-b1",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
+    },
+    {
+      "ref": "t294-a2",
+      "slot": 25,
+      "marks": 3,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+    },
+    {
+      "ref": "t294-b2",
+      "slot": 25,
+      "marks": 3,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+    }
+  ]
+}
