@@ -126,7 +126,7 @@ test('a unit test staff hid stays hidden until its file changes (adr 0074)', asy
 
 test('the training exams of content/ are units without lessons, published by a run (adr 0183)', async () => {
   const units = examUnits(path.join(repo, 'content'));
-  assert.equal(units.length, 12);
+  assert.equal(units.length, 26);
   const one = select(units, { only: ['content/year-8/201-check-point-training-1'] });
   assert.deepEqual(
     one.map((u) => u.key),
