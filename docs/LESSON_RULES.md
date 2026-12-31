@@ -263,7 +263,7 @@ What chapters 15 and 16 have, and what a new lesson needs:
 
 Example, "Surface area of a pyramid", 11 slots of 3: one face; total; which height; four equal triangles; find the mistake; face height backwards; letters; and so on. 24 numeric, 6 choice, 3 exact.
 
-- Every question has a **worked solution**: method, each line, the answer with its unit, and why the usual wrong answer is wrong.
+- Every question has a **worked solution**: method, each line, the answer with its unit, and why the usual wrong answer is wrong. It begins with the method, never with the answer: the app makes its hint from the part before the answer (docs/adr/0173).
 - Every question has a line in `answer-checks.json`: `right` lists what a kid would type (`45`, `45 cm^2`, `45cm²`), `wrong` the usual mistakes (`90`, `180`).
 - **An answer is judged by its value**, in every lesson, quiz and exam. If the expected answer is 314 and the kid types `10x10x3.14`, it passes. So do `10 × 10 × 3.14`, `3.14 × 10²` and any
   expression equal to the answer, in any order or spelling. The kid does not have to finish the sum.

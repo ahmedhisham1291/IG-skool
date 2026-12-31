@@ -140,3 +140,7 @@ export const SAMPLE_SUMMARY: ResultSummary = {
   late: false,
   durationS: 742,
 };
+
+/** The second step of help on the question about fractions. */
+export const SAMPLE_METHOD =
+  'Write both fractions with the denominator $12$: $\\dfrac{3}{4} = \\dfrac{9}{12}$ and $\\dfrac{2}{3} = \\dfrac{8}{12}$.\n\n$\\dfrac{9}{12} + \\dfrac{8}{12} = {?}$';

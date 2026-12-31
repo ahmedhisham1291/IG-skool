@@ -18,6 +18,7 @@ import {
   SAMPLE_REVIEW,
   SAMPLE_REVIEW_LOCKED,
   SAMPLE_SUMMARY,
+  SAMPLE_METHOD,
 } from './samples';
 
 const noop = () => undefined;
@@ -36,7 +37,18 @@ const bothRoots = {
   stem_md: 'Write down both square roots of $25$.',
 };
 
+const noHelp: NonNullable<QuizViewProps['help']> = {
+  step: 0,
+  text: null,
+  removed: [],
+  more: true,
+  loading: false,
+  error: null,
+  onAsk: noop,
+};
+
 const quiz: QuizViewProps = {
+  help: noHelp,
   title: 'Circles: quiz',
   question: q(0),
   number: 1,
@@ -97,6 +109,33 @@ export const assessmentsGallery: GalleryEntry[] = [
     title: 'Quiz, choice made',
     group: g,
     render: () => <QuizView {...quiz} draft={{ choice: 'b' }} />,
+  },
+  {
+    id: 'quiz-help-choice',
+    title: 'Quiz, wrong options crossed out',
+    group: g,
+    render: () => (
+      <QuizView
+        {...quiz}
+        draft={undefined}
+        help={{ ...noHelp, step: 1, removed: ['a', 'd'], more: false }}
+      />
+    ),
+  },
+  {
+    id: 'quiz-help-method',
+    title: 'Quiz, the method shown',
+    group: g,
+    render: () => (
+      <QuizView
+        {...quiz}
+        question={SAMPLE_QUESTIONS[2]!}
+        draft={undefined}
+        keyboard
+        help={{ ...noHelp, step: 2, text: SAMPLE_METHOD, more: false }}
+        onGiveUp={noop}
+      />
+    ),
   },
   {
     id: 'quiz-keypad',

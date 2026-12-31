@@ -6,6 +6,7 @@ import { strings } from '@/strings';
 import { Arc, Button, EmptyState, Notice, Screen, type ErrorWords } from '@/ui';
 import { AnswerBox } from '../components/AnswerBox';
 import { ChoiceList } from '../components/ChoiceList';
+import { HelpPanel } from '../components/HelpPanel';
 import { MathKeypad, type KeypadPage } from '../components/MathKeypad';
 import { PlayerHeader } from '../components/PlayerHeader';
 import { PlayerError, PlayerLoading } from '../components/PlayerStates';
@@ -14,6 +15,7 @@ import { SolutionCard, VerdictLine } from '../components/SolutionCard';
 import { leave } from '../hooks/useLeave';
 import { useStartAttempt } from '../hooks/useAttempts';
 import { QuestionImagesProvider } from '../hooks/useQuestionImages';
+import { useHelp, type HelpState } from '../hooks/useHelp';
 import { useQuizPlayer } from '../hooks/useQuizPlayer';
 import {
   draftCaret,
@@ -35,6 +37,9 @@ export interface QuizViewProps {
   finishLabel?: string;
   /** A line above the question: where it comes from. */
   source?: ReactNode;
+  /** Help before the answer; left out, the question offers none. */
+  help?: HelpState;
+  onGiveUp?: () => void;
   question: AttemptQuestion;
   number: number;
   total: number;
@@ -60,6 +65,10 @@ export interface QuizViewProps {
 export function QuizView(p: QuizViewProps) {
   const { question, result } = p;
   const keypad = usesKeypad(question);
+  const removed = result ? [] : (p.help?.removed ?? []);
+  const choice = draftChoice(p.draft);
+  // An option crossed out after it was chosen is no choice any more.
+  const chosen = choice !== null && removed.includes(choice) ? null : choice;
   const primary = result ? (
     <Button
       label={p.isLast ? (p.finishLabel ?? words.finish) : words.next}
@@ -70,7 +79,7 @@ export function QuizView(p: QuizViewProps) {
       label={words.check}
       onPress={p.onCheck}
       loading={p.checking}
-      disabled={!isAnswered(p.draft)}
+      disabled={!isAnswered(p.draft) || (choice !== null && chosen === null)}
     />
   );
   return (
@@ -120,17 +129,21 @@ export function QuizView(p: QuizViewProps) {
         ) : (
           <ChoiceList
             options={question.options ?? []}
-            selected={
-              result?.answer && 'choice' in result.answer
-                ? result.answer.choice
-                : draftChoice(p.draft)
-            }
+            selected={result?.answer && 'choice' in result.answer ? result.answer.choice : chosen}
+            removed={removed}
             onSelect={p.onSelect}
             correct={result ? result.correct_choice : undefined}
             disabled={p.checking}
           />
         )}
       </QuestionBody>
+      {p.help && !result ? (
+        <HelpPanel
+          help={p.help}
+          onGiveUp={question.type === 'mcq' ? undefined : p.onGiveUp}
+          disabled={p.checking}
+        />
+      ) : null}
       {p.error ? <Notice tone="danger" message={p.error} /> : null}
       {result ? (
         <>
@@ -164,11 +177,14 @@ export function QuizEmptyView({ onClose }: { onClose: () => void }) {
 
 function QuizSession({ data }: { data: StartAttemptResponse }) {
   const q = useQuizPlayer(data);
+  const help = useHelp(data.attempt.id, q.question?.question_id);
   if (!q.question) return <QuizEmptyView onClose={leave} />;
   return (
     <QuestionImagesProvider attemptId={data.attempt.id} questions={data.questions}>
       <QuizView
         title={data.attempt.title}
+        help={help}
+        onGiveUp={q.giveUp}
         question={q.question}
         number={q.number}
         total={q.total}

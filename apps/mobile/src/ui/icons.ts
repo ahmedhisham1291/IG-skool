@@ -48,6 +48,7 @@ export { default as LogOut } from 'lucide-react-native/icons/log-out';
 export { default as Mail } from 'lucide-react-native/icons/mail';
 export { default as Maximize } from 'lucide-react-native/icons/maximize';
 export { default as MessageCircle } from 'lucide-react-native/icons/message-circle';
+export { default as Lightbulb } from 'lucide-react-native/icons/lightbulb';
 export { default as Minus } from 'lucide-react-native/icons/minus';
 export { default as Monitor } from 'lucide-react-native/icons/monitor';
 export { default as PackageX } from 'lucide-react-native/icons/package-x';
