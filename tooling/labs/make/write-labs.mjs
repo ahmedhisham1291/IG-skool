@@ -31,6 +31,7 @@ const NAMES = {
   events: 'Events',
   bearings: 'Bearings',
   plane: 'Plane',
+  solids: 'Solids',
 };
 const last = part?.split(' ').at(-1);
 if (part && !part.split(' ').every((name) => NAMES[name]))

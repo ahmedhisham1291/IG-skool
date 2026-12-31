@@ -40,6 +40,7 @@ const EXTRAS = [
   'events',
   'bearings',
   'plane',
+  'solids',
 ];
 const PLAIN = '<!-- lab-kit: plain -->';
 const WITH = /<!-- lab-kit: with ([a-z]+(?: [a-z]+)*) -->/;

@@ -2317,12 +2317,13 @@
           );
           if (o.s || (o.t && o.t.s))
             m += word(
-              f1((P[0][0] + P[2][0]) / 2 - 9),
+              // With an upright left side the sloping side is the right one.
+              f1(edge ? (P[1][0] + P[2][0]) / 2 + 9 : (P[0][0] + P[2][0]) / 2 - 9),
               f1((P[0][1] + P[2][1]) / 2),
               size(o, 's'),
               C.mute,
               15,
-              'end',
+              edge ? 'start' : 'end',
             );
           return { m: m, h: F.low + 30 };
         }
@@ -3013,6 +3014,8 @@
           halfStep: halfStep,
           varyStep: varyStep,
           partsStep: partsStep,
+          net: net,
+          put: put,
         };
       })();
     </script>
