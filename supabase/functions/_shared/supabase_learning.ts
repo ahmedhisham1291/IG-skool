@@ -269,6 +269,19 @@ export class SupabaseLearningStore implements LearningStore {
     return new Map(rows.map((k) => [k.question_id, k]));
   }
 
+  async getQuestionLessons(
+    questionIds: string[],
+  ): Promise<Map<string, { id: string; title: string }>> {
+    if (questionIds.length === 0) return new Map();
+    const res = await this.db.rpc('lessons_of_questions', { p_questions: questionIds });
+    const rows = (check(res, 'lessons_of_questions') ?? []) as {
+      question_id: string;
+      lesson_id: string;
+      title: string;
+    }[];
+    return new Map(rows.map((r) => [r.question_id, { id: r.lesson_id, title: r.title }]));
+  }
+
   async canAccessLesson(userId: string, lessonId: string): Promise<boolean> {
     const res = await this.db.rpc('can_access_lesson', { user: userId, lesson: lessonId });
     return check(res, 'can_access_lesson') === true;

@@ -144,6 +144,7 @@ export class SupabaseContentStore implements ContentStore {
     position: number,
     book?: string,
     adopt?: boolean,
+    examsOnly?: boolean,
   ): Promise<string> {
     const own = await this.findSection(subjectId, title, book ?? null);
     if (own) return own;
@@ -157,7 +158,14 @@ export class SupabaseContentStore implements ContentStore {
     }
     const made = await this.db
       .from('sections')
-      .insert({ subject_id: subjectId, title, position, published: false, book: book ?? null })
+      .insert({
+        subject_id: subjectId,
+        title,
+        position,
+        published: false,
+        book: book ?? null,
+        exams_only: examsOnly ?? false,
+      })
       .select('id')
       .single();
     return (check(made, 'sections.insert') as { id: string }).id;

@@ -5,6 +5,7 @@
 // not_found too while the lesson or chapter of the attempt is not open to them (adr 0137).
 // The kid and the parent get an exam's keys and solutions only once the exam is finished for the
 // kid (examFinished, W32); before that each question carries the answer and whether it was right.
+// A question with a lesson that teaches it names that lesson (adr 0183), solutions open or not.
 // A question that also sits in another published exam the kid has not finished keeps its key and
 // solution hidden too (W35).
 import type { z } from 'zod';
@@ -99,6 +100,10 @@ export const spec: FunctionSpec<typeof input, Output> = {
     const hidden = solutions.open
       ? await sharedUnfinished(ctx, attempt, assessment, ids)
       : new Set();
+    const lessons =
+      assessment.kind === 'exam'
+        ? await learning.getQuestionLessons(ids)
+        : new Map<string, never>();
     const answers = new Map(
       (await learning.listAnswers(attempt.id)).map((a) => [a.question_id, a]),
     );
@@ -113,6 +118,7 @@ export const spec: FunctionSpec<typeof input, Output> = {
         answer: a?.answer ?? null,
         is_correct: isCorrect,
         marks_awarded: a?.marks_awarded ?? 0,
+        ...(lessons.has(q.question_id) ? { lesson: lessons.get(q.question_id) } : {}),
       };
       if (!solutions.open || hidden.has(q.question_id))
         return { ...marked, feedback: plainFeedback(isCorrect, feedback) };

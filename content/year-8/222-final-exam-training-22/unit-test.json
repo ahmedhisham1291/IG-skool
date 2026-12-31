@@ -1,0 +1,1424 @@
+{
+  "format": "ig-skool/unit-test",
+  "version": 1,
+  "title": "Year 8 Final Exam Training 22",
+  "time_limit_s": 2700,
+  "max_attempts": 2,
+  "questions": [
+    {
+      "ref": "t215-a1",
+      "stem_md": "$n$ is a whole number from $1$ to $14$. $\\dfrac{n}{15}$ is equivalent to a terminating decimal.\n\nHow many possible values of $n$ are there?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$15$ has the prime factor $3$. The decimal ends only when it cancels.\n\nSo $n$ must be a multiple of $3$ that is less than $15$. There are $4$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "t215-b1",
+      "stem_md": "$n$ is a whole number from $1$ to $11$. $\\dfrac{n}{12}$ is equivalent to a terminating decimal.\n\nHow many possible values of $n$ are there?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$12$ has the prime factor $3$. The decimal ends only when it cancels.\n\nSo $n$ must be a multiple of $3$ that is less than $12$. There are $3$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "t317-a2",
+      "stem_md": "The rule $a^2 + b^2 = c^2$ is true for one of these triangles, where $c$ is the longest side. Two angles of each triangle are given.\n\nWhich triangle is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The rule is true only for a right-angled triangle, so the third angle must be $90^\\circ$.\n\n$180 - 39 - 51 = 90$. In the others the third angles are $80^\\circ$, $100^\\circ$ and $60^\\circ$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$30^\\circ$ and $50^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$60^\\circ$ and $60^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$39^\\circ$ and $51^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$41^\\circ$ and $59^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t317-b2",
+      "stem_md": "The rule $a^2 + b^2 = c^2$ is true for one of these triangles, where $c$ is the longest side. Two angles of each triangle are given.\n\nWhich triangle is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The rule is true only for a right-angled triangle, so the third angle must be $90^\\circ$.\n\n$180 - 17 - 73 = 90$. In the others the third angles are $80^\\circ$, $80^\\circ$ and $60^\\circ$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$45^\\circ$ and $55^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$60^\\circ$ and $60^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$27^\\circ$ and $73^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$17^\\circ$ and $73^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t093-a1",
+      "stem_md": "The bearing of $B$ from $A$ is $070^\\circ$.\n\nWork out the bearing of $A$ from $B$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back you turn half a circle, so add $180^\\circ$.\n\n$70 + 180 = 250$. The north lines are parallel, so you can also use the angles between parallel lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 250,
+        "kind": "bearing"
+      },
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "A",
+        "legs": [
+          {
+            "from": "A",
+            "to": "B",
+            "bearing": 70,
+            "distance": 5
+          }
+        ],
+        "north": ["A", "B"],
+        "angles": [
+          {
+            "at": "A",
+            "to": "B"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "B",
+        "to": "A"
+      }
+    },
+    {
+      "ref": "t093-b1",
+      "stem_md": "The bearing of $B$ from $A$ is $115^\\circ$.\n\nWork out the bearing of $A$ from $B$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back you turn half a circle, so add $180^\\circ$.\n\n$115 + 180 = 295$. The north lines are parallel, so you can also use the angles between parallel lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 295,
+        "kind": "bearing"
+      },
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "A",
+        "legs": [
+          {
+            "from": "A",
+            "to": "B",
+            "bearing": 115,
+            "distance": 5
+          }
+        ],
+        "north": ["A", "B"],
+        "angles": [
+          {
+            "at": "A",
+            "to": "B"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "B",
+        "to": "A"
+      }
+    },
+    {
+      "ref": "t351-a2",
+      "stem_md": "What is the equation of the line?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Every point on the line has the same $x$-coordinate, $-2$, so the equation is $x = -2$. A vertical line crosses the $x$-axis, not the $y$-axis.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 5,
+          "step": 1
+        },
+        "lines": [
+          {
+            "x": -2
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "every point has x = -2"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = -2x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x + y = -2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = -2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = -2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t351-b2",
+      "stem_md": "What is the equation of the line?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Every point on the line has the same $y$-coordinate, $-3$, so the equation is $y = -3$. A horizontal line crosses the $y$-axis, not the $x$-axis.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 5,
+          "step": 1
+        },
+        "lines": [
+          {
+            "m": 0,
+            "c": -3
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "every point has y = -3"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x + y = -3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = -3x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = -3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = -3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t226-a2",
+      "stem_md": "A journey takes $15$ minutes. The next day Karim makes the same journey at one quarter of the speed.\n\nHow many minutes does it take?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The distance is the same. When the speed is divided by $4$, the time is multiplied by $4$.\n\n$15 \\times 4 = 60$ minutes.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["minutes", "min", "mins"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "t226-b2",
+      "stem_md": "A journey takes $18$ minutes. The next day Karim makes the same journey at half of the speed.\n\nHow many minutes does it take?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The distance is the same. When the speed is divided by $2$, the time is multiplied by $2$.\n\n$18 \\times 2 = 36$ minutes.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["minutes", "min", "mins"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "t265-a1",
+      "stem_md": "$w \\div 0.4 = 20$\n\nWork out the value of $w$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Division is undone by multiplication: $w = 20 \\times 0.4 = 8$.\n\n$w$ is smaller than $20$, because dividing by a number less than $1$ makes it bigger.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t265-b1",
+      "stem_md": "$w \\div 0.3 = 30$\n\nWork out the value of $w$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Division is undone by multiplication: $w = 30 \\times 0.3 = 9$.\n\n$w$ is smaller than $30$, because dividing by a number less than $1$ makes it bigger.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t147-a2",
+      "stem_md": "A number $x$ is $17000$ when it is rounded to the nearest $1000$.\n\nWhich inequality shows the possible values of $x$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go half of $1000$ down and half of $1000$ up from $17000$.\n\nThe lower bound rounds up to $17000$, so it is included. The upper bound would round to the next value, so it is not.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$16500 \\le x < 17499$"
+        },
+        {
+          "id": "b",
+          "text_md": "$16000 \\le x < 18000$"
+        },
+        {
+          "id": "c",
+          "text_md": "$16500 < x \\le 17500$"
+        },
+        {
+          "id": "d",
+          "text_md": "$16500 \\le x < 17500$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t147-b2",
+      "stem_md": "A number $x$ is $2600$ when it is rounded to the nearest $100$.\n\nWhich inequality shows the possible values of $x$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go half of $100$ down and half of $100$ up from $2600$.\n\nThe lower bound rounds up to $2600$, so it is included. The upper bound would round to the next value, so it is not.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2550 \\le x < 2649$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2500 \\le x < 2700$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2550 < x \\le 2650$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2550 \\le x < 2650$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t376-a2",
+      "stem_md": "Fish from a river have a median length of $7$ cm and a range of $2.7$ cm. Fish from the sea have a median length of $8.4$ cm and a range of $5.8$ cm.\n\nWhich statement is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The median compares the average length: $8.4 > 7$. The range compares the spread: $5.8 > 2.7$. Both are larger for the sea fish.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "River fish are longer on average and their lengths are more spread out"
+        },
+        {
+          "id": "b",
+          "text_md": "Sea fish are longer on average and their lengths are more spread out"
+        },
+        {
+          "id": "c",
+          "text_md": "River fish are longer on average and their lengths are less spread out"
+        },
+        {
+          "id": "d",
+          "text_md": "Sea fish are longer on average and their lengths are less spread out"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "t376-b2",
+      "stem_md": "Class A has a mean height of $1.40$ m and a range of $0.12$ m. Class B has a mean height of $1.36$ m and a range of $0.18$ m.\n\nWhich statement is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The mean compares the average height: $1.40 > 1.36$, so class A. A smaller range means that the heights vary less: $0.12 < 0.18$, so class A again.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Class B is taller on average and its heights vary more"
+        },
+        {
+          "id": "b",
+          "text_md": "Class B is taller on average and its heights vary less"
+        },
+        {
+          "id": "c",
+          "text_md": "Class A is taller on average and its heights vary less"
+        },
+        {
+          "id": "d",
+          "text_md": "Class A is taller on average and its heights vary more"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t196-a1",
+      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} -3 \\\\ 7 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$2 + (-3) = -1$ across and $1 + (7) = 8$ up. Two translations are always the same as one translation.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 1 \\\\ -8 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} -1 \\\\ 8 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 9 \\\\ -2 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} 5 \\\\ -6 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "t196-b1",
+      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} 4 \\\\ -2 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} 1 \\\\ 5 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$4 + (1) = 5$ across and $-2 + (5) = 3$ up. Two translations are always the same as one translation.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 5 \\\\ 3 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} 3 \\\\ -7 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 9 \\\\ -1 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} -5 \\\\ -3 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "t231-a1",
+      "stem_md": "In a game Omar can win, draw or lose. The probability that he loses is $50\\%$ and that he draws is $20\\%$.\n\nWork out the probability that he wins, as a percentage.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "One of the three must happen, so the probabilities add up to $100\\%$.\n\n$100\\% - 50\\% - 20\\% = 30\\%$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "t231-b1",
+      "stem_md": "In a game Omar can win, draw or lose. The probability that he loses is $45\\%$ and that he draws is $25\\%$.\n\nWork out the probability that he wins, as a percentage.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "One of the three must happen, so the probabilities add up to $100\\%$.\n\n$100\\% - 45\\% - 25\\% = 30\\%$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "t108-a1",
+      "stem_md": "Write $0.0075$ in standard form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The first part must be from $1$ up to $10$: here it is $7.5$.\n\nThe digits move $3$ places, and the number is less than $1$, so the power is negative: $7.5 \\times 10^{-3}$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7.5*10^-3"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "t108-b1",
+      "stem_md": "Write $0.00081$ in standard form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The first part must be from $1$ up to $10$: here it is $8.1$.\n\nThe digits move $4$ places, and the number is less than $1$, so the power is negative: $8.1 \\times 10^{-4}$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["8.1*10^-4"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "t260-a1",
+      "stem_md": "$8 - x + y = 20$\n\nHow much greater is $y$ than $x$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtract $8$ from both sides: $y - x = 12$.\n\nSo $y$ is $12$ greater than $x$. You do not need to know $x$ or $y$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "form": "number",
+        "comparatives": ["greater"]
+      }
+    },
+    {
+      "ref": "t260-b1",
+      "stem_md": "$15 - x + y = 24$\n\nHow much greater is $y$ than $x$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtract $15$ from both sides: $y - x = 9$.\n\nSo $y$ is $9$ greater than $x$. You do not need to know $x$ or $y$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "form": "number",
+        "comparatives": ["greater"]
+      }
+    },
+    {
+      "ref": "t086-a2",
+      "stem_md": "A bag holds red balls and other balls. There are $7$ times as many other balls as red balls.\n\nOne ball is picked at random. Work out the probability that it is red. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For every red ball there are $7$ others, so $1$ in every $8$ balls is red.\n\nThe probability is $\\frac{1}{8}$. It is not $\\frac{1}{7}$, which compares red with the others only.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.125,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "t086-b2",
+      "stem_md": "A bag holds red balls and other balls. There are $3$ times as many other balls as red balls.\n\nOne ball is picked at random. Work out the probability that it is red. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For every red ball there are $3$ others, so $1$ in every $4$ balls is red.\n\nThe probability is $\\frac{1}{4}$. It is not $\\frac{1}{3}$, which compares red with the others only.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.25,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "t157-a2",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$4, \\; 7, \\; 12, \\; 19, \\; 28$\n\nWrite an expression for the $n$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the terms with the square numbers $1, 4, 9, 16, 25$.\n\nEach term is $3$ more, so the $n$th term is $n^2 + 3$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["n^2+3"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "t157-b2",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$5, \\; 8, \\; 13, \\; 20, \\; 29$\n\nWrite an expression for the $n$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the terms with the square numbers $1, 4, 9, 16, 25$.\n\nEach term is $4$ more, so the $n$th term is $n^2 + 4$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["n^2+4"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "t125-a2",
+      "stem_md": "Simplify $12y^{14} \\div 3y^6$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the numbers and subtract the indices.\n\n$12 \\div 3 = 4$ and $14 - 6 = 8$, so the answer is $4y^{8}$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4y^8"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "t125-b2",
+      "stem_md": "Simplify $24y^{16} \\div 3y^9$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the numbers and subtract the indices.\n\n$24 \\div 3 = 8$ and $16 - 9 = 7$, so the answer is $8y^{7}$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["8y^7"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "t274-a1",
+      "stem_md": "Look at the pattern in these calculations.\n\n$3^2 - 1^2 = 8$\n\n$4^2 - 2^2 = 12$\n\n$5^2 - 3^2 = 16$\n\nWork out the answer of the $10$th calculation.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The answers go up by $4$ each time, from $8$.\n\nThe $10$th answer is $8 + 9 \\times 4 = 44$. Check: $12^2 - 10^2 = 44$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 44,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t274-b1",
+      "stem_md": "Look at the pattern in these calculations.\n\n$4^2 - 1^2 = 15$\n\n$5^2 - 2^2 = 21$\n\n$6^2 - 3^2 = 27$\n\nWork out the answer of the $9$th calculation.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The answers go up by $6$ each time, from $15$.\n\nThe $9$th answer is $15 + 8 \\times 6 = 63$. Check: $12^2 - 9^2 = 63$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 63,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t298-a2",
+      "stem_md": "$n$ is an integer and $-10 < 5n \\le 15$.\n\nHow many possible values of $n$ are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide all three parts by $5$: $-2 < n \\le 3$.\n\n$-2$ is not included and $3$ is, so $n$ goes from $-1$ to $3$. That is $5$ values. Do not forget $0$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "t298-b2",
+      "stem_md": "$n$ is an integer and $-12 < 2n \\le 6$.\n\nHow many possible values of $n$ are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide all three parts by $2$: $-6 < n \\le 3$.\n\n$-6$ is not included and $3$ is, so $n$ goes from $-5$ to $3$. That is $9$ values. Do not forget $0$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "t189-a2",
+      "stem_md": "Work out the area of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Area $= \\pi r^2$. Square the radius first.\n\n$\\pi \\times 5.3^2 = 88.247\\ldots$, which is $88.2$ cm². $2 \\pi r$ is the circumference, not the area.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 88.24733763933727,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [0, 0],
+            "radius": 5.3
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "t189-b2",
+      "stem_md": "Work out the area of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Area $= \\pi r^2$. Square the radius first.\n\n$\\pi \\times 9.6^2 = 289.529\\ldots$, which is $289.5$ cm². $2 \\pi r$ is the circumference, not the area.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 289.52917895483534,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [0, 0],
+            "radius": 9.6
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "t097-a1",
+      "stem_md": "A pyramid has a square base with sides of $12$ cm. Each of its four triangular faces has a height of $7$ cm.\n\nWork out the total surface area.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the square and the four triangles.\n\nSquare: $12 \\times 12 = 144$ cm². One triangle: $\\frac{1}{2} \\times 12 \\times 7 = 42$ cm².\n\nTotal: $144 + 4 \\times 42 = 312$ cm².",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 312,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "net",
+        "unit": "cm",
+        "net": {
+          "form": "square_pyramid",
+          "base": 12,
+          "slant": 7
+        }
+      },
+      "figure_check": {
+        "measure": "surface_area"
+      }
+    },
+    {
+      "ref": "t097-b1",
+      "stem_md": "A pyramid has a square base with sides of $10$ cm. Each of its four triangular faces has a height of $12$ cm.\n\nWork out the total surface area.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the square and the four triangles.\n\nSquare: $10 \\times 10 = 100$ cm². One triangle: $\\frac{1}{2} \\times 10 \\times 12 = 60$ cm².\n\nTotal: $100 + 4 \\times 60 = 340$ cm².",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 340,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "net",
+        "unit": "cm",
+        "net": {
+          "form": "square_pyramid",
+          "base": 10,
+          "slant": 12
+        }
+      },
+      "figure_check": {
+        "measure": "surface_area"
+      }
+    },
+    {
+      "ref": "t119-a1",
+      "stem_md": "Work out the value of $5(x + 2)^2 - 7$ when $x = -3$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket, then the square, then multiply, then subtract.\n\n$-3 + 2 = -1$ and $(-1)^2 = 1$.\n\n$5 \\times 1 - 7 = -2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -2
+      }
+    },
+    {
+      "ref": "t119-b1",
+      "stem_md": "Work out the value of $4(x + 3)^2 - 9$ when $x = -5$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket, then the square, then multiply, then subtract.\n\n$-5 + 3 = -2$ and $(-2)^2 = 4$.\n\n$4 \\times 4 - 9 = 7$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7
+      }
+    },
+    {
+      "ref": "t245-a1",
+      "stem_md": "$A = 2^5 \\times 3 \\times 5^2$\n\n$B = 2^3 \\times 3^2 \\times 5^3$\n\nWork out the highest common factor of $A$ and $B$. Give your answer as an ordinary number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Take each prime that both numbers have, with the smaller power.\n\n$2^3 \\times 3 \\times 5^2 = 600$. The larger powers give the lowest common multiple, not the highest common factor.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 600,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t245-b1",
+      "stem_md": "$A = 2^2 \\times 3^3 \\times 5$\n\n$B = 2^4 \\times 3 \\times 5^2$\n\nWork out the highest common factor of $A$ and $B$. Give your answer as an ordinary number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Take each prime that both numbers have, with the smaller power.\n\n$2^2 \\times 3 \\times 5 = 60$. The larger powers give the lowest common multiple, not the highest common factor.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t177-a1",
+      "stem_md": "The angles of a triangle are in the ratio $5 : 8 : 3$.\n\nWork out the size of the largest angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The angles of a triangle add up to $180^\\circ$ and there are $16$ parts, so one part is $11.25^\\circ$.\n\nThe largest angle is $8 \\times 11.25 = 90^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 90,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "t177-b1",
+      "stem_md": "The angles of a triangle are in the ratio $2 : 5 : 3$.\n\nWork out the size of the largest angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The angles of a triangle add up to $180^\\circ$ and there are $10$ parts, so one part is $18^\\circ$.\n\nThe largest angle is $5 \\times 18 = 90^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 90,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "t163-a2",
+      "stem_md": "The graph of $2x + 7y = 28$ crosses the $x$-axis at $P$ and the $y$-axis at $Q$.\n\nWork out the coordinates of $P$ and $Q$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "On the $x$-axis $y = 0$: $2x = 28$, so $x = 14$ and $P = (14, 0)$.\n\nOn the $y$-axis $x = 0$: $7y = 28$, so $y = 4$ and $Q = (0, 4)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(14, 0), (0, 4)", "(14, 0) and (0, 4)", "P(14, 0), Q(0, 4)"]
+      }
+    },
+    {
+      "ref": "t163-b2",
+      "stem_md": "The graph of $3x + 4y = 36$ crosses the $x$-axis at $P$ and the $y$-axis at $Q$.\n\nWork out the coordinates of $P$ and $Q$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "On the $x$-axis $y = 0$: $3x = 36$, so $x = 12$ and $P = (12, 0)$.\n\nOn the $y$-axis $x = 0$: $4y = 36$, so $y = 9$ and $Q = (0, 9)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(12, 0), (0, 9)", "(12, 0) and (0, 9)", "P(12, 0), Q(0, 9)"]
+      }
+    },
+    {
+      "ref": "t028-a1",
+      "stem_md": "48 260 pounds is shared equally among $11$ people.\n\nWork out how much each person gets, in pounds. Give your answer correct to $2$ significant figures.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Divide first, and round only at the end.\n\n$48260 \\div 11 = 4387.27\\ldots$, which is $4400$ pounds correct to $2$ significant figures. The zeros keep the size of the number.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4387.272727272727,
+        "sig_figs": 2,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "t028-b1",
+      "stem_md": "73 950 pounds is shared equally among $19$ people.\n\nWork out how much each person gets, in pounds. Give your answer correct to $2$ significant figures.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Divide first, and round only at the end.\n\n$73950 \\div 19 = 3892.11\\ldots$, which is $3900$ pounds correct to $2$ significant figures. The zeros keep the size of the number.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3892.1052631578946,
+        "sig_figs": 2,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "t321-a1",
+      "stem_md": "The shape is a rectangle joined to a semicircle.\n\nWork out the perimeter of the whole shape. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "The outside has three sides of the rectangle and the curved part.\n\nStraight: $20 + 8 + 8 = 36$ cm. Curved: $\\frac{1}{2} \\times \\pi \\times 20 = 31.416\\ldots$ cm.\n\nTotal: $67.4$ cm. The line between the two parts is inside, so do not count it.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 67.41592653589794,
+        "decimal_places": 1,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 20,
+            "height": 8
+          },
+          {
+            "shape": "semicircle",
+            "at": [10, 8],
+            "radius": 10
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "20 + 2*8 + pi*20/2 = 67.4"
+      }
+    },
+    {
+      "ref": "t321-b1",
+      "stem_md": "The shape is a rectangle joined to a semicircle.\n\nWork out the perimeter of the whole shape. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "The outside has three sides of the rectangle and the curved part.\n\nStraight: $14 + 9 + 9 = 32$ cm. Curved: $\\frac{1}{2} \\times \\pi \\times 14 = 21.991\\ldots$ cm.\n\nTotal: $54.0$ cm. The line between the two parts is inside, so do not count it.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 53.99114857512855,
+        "decimal_places": 1,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 14,
+            "height": 9
+          },
+          {
+            "shape": "semicircle",
+            "at": [7, 9],
+            "radius": 7
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "14 + 2*9 + pi*14/2 = 54.0"
+      }
+    },
+    {
+      "ref": "t207-a1",
+      "stem_md": "A metal cylinder has a radius of $4.1$ cm and a height of $7$ cm. It is melted and made into cubes with sides of $2$ cm.\n\nHow many whole cubes can be made?",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "The metal keeps its volume.\n\nCylinder: $\\pi \\times 4.1^2 \\times 7 = 369.67\\ldots$ cm³. One cube: $2^3 = 8$ cm³.\n\n$369.67 \\div 8 = 46.21\\ldots$, so $46$ whole cubes. Round down, because a part of a cube is not a cube.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 46,
+        "units": ["cubes", "whole cubes"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 4.1,
+          "height": 7
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "floor(pi*4.1^2*7/8) = 46"
+      }
+    },
+    {
+      "ref": "t207-b1",
+      "stem_md": "A metal cylinder has a radius of $5$ cm and a height of $12$ cm. It is melted and made into cubes with sides of $3$ cm.\n\nHow many whole cubes can be made?",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "The metal keeps its volume.\n\nCylinder: $\\pi \\times 5^2 \\times 12 = 942.48\\ldots$ cm³. One cube: $3^3 = 27$ cm³.\n\n$942.48 \\div 27 = 34.91\\ldots$, so $34$ whole cubes. Round down, because a part of a cube is not a cube.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 34,
+        "units": ["cubes", "whole cubes"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 5,
+          "height": 12
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "floor(pi*5^2*12/27) = 34"
+      }
+    }
+  ],
+  "items": [
+    {
+      "ref": "t215-a1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
+    },
+    {
+      "ref": "t215-b1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
+    },
+    {
+      "ref": "t317-a2",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "t317-b2",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "t093-a1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-1-0b-back-bearings"
+    },
+    {
+      "ref": "t093-b1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-1-0b-back-bearings"
+    },
+    {
+      "ref": "t351-a2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0b-horizontal-and-vertical-lines"
+    },
+    {
+      "ref": "t351-b2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0b-horizontal-and-vertical-lines"
+    },
+    {
+      "ref": "t226-a2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
+      "ref": "t226-b2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
+      "ref": "t265-a1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/04-decimals/4-3-0a-dividing-by-a-decimal"
+    },
+    {
+      "ref": "t265-b1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/04-decimals/4-3-0a-dividing-by-a-decimal"
+    },
+    {
+      "ref": "t147-a2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "t147-b2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "t376-a2",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-6-0a-comparing-with-averages-and-range"
+    },
+    {
+      "ref": "t376-b2",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-6-0a-comparing-with-averages-and-range"
+    },
+    {
+      "ref": "t196-a1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "t196-b1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "t231-a1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
+    },
+    {
+      "ref": "t231-b1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
+    },
+    {
+      "ref": "t108-a1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-2-0b-standard-form-for-small-numbers"
+    },
+    {
+      "ref": "t108-b1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-2-0b-standard-form-for-small-numbers"
+    },
+    {
+      "ref": "t260-a1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
+    },
+    {
+      "ref": "t260-b1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
+    },
+    {
+      "ref": "t086-a2",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0a-complementary-events"
+    },
+    {
+      "ref": "t086-b2",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0a-complementary-events"
+    },
+    {
+      "ref": "t157-a2",
+      "slot": 14,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "t157-b2",
+      "slot": 14,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "t125-a2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
+      "ref": "t125-b2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
+      "ref": "t274-a1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0a-using-the-nth-term"
+    },
+    {
+      "ref": "t274-b1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0a-using-the-nth-term"
+    },
+    {
+      "ref": "t298-a2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
+    },
+    {
+      "ref": "t298-b2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0c-solving-two-sided-inequalities"
+    },
+    {
+      "ref": "t189-a2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0a-the-area-of-a-circle"
+    },
+    {
+      "ref": "t189-b2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0a-the-area-of-a-circle"
+    },
+    {
+      "ref": "t097-a1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/15-distance-area-and-volume/15-4-0b-surface-area-of-a-pyramid"
+    },
+    {
+      "ref": "t097-b1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/15-distance-area-and-volume/15-4-0b-surface-area-of-a-pyramid"
+    },
+    {
+      "ref": "t119-a1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
+    },
+    {
+      "ref": "t119-b1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
+    },
+    {
+      "ref": "t245-a1",
+      "slot": 21,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-1-0e-highest-common-factor"
+    },
+    {
+      "ref": "t245-b1",
+      "slot": 21,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-1-0e-highest-common-factor"
+    },
+    {
+      "ref": "t177-a1",
+      "slot": 22,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "t177-b1",
+      "slot": 22,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "t163-a2",
+      "slot": 23,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-2-0a-lines-from-two-intercepts"
+    },
+    {
+      "ref": "t163-b2",
+      "slot": 23,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-2-0a-lines-from-two-intercepts"
+    },
+    {
+      "ref": "t028-a1",
+      "slot": 24,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "t028-b1",
+      "slot": 24,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "t321-a1",
+      "slot": 25,
+      "marks": 3,
+      "teaches": "year-8/08-shapes-and-symmetry/8-2-0d-perimeter-of-part-of-a-circle"
+    },
+    {
+      "ref": "t321-b1",
+      "slot": 25,
+      "marks": 3,
+      "teaches": "year-8/08-shapes-and-symmetry/8-2-0d-perimeter-of-part-of-a-circle"
+    },
+    {
+      "ref": "t207-a1",
+      "slot": 26,
+      "marks": 3,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
+    },
+    {
+      "ref": "t207-b1",
+      "slot": 26,
+      "marks": 3,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
+    }
+  ]
+}

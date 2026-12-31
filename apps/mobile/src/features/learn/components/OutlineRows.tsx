@@ -43,6 +43,15 @@ export function lessonLine(lesson: OutlineLesson): string {
   }
 }
 
+/** The chip of a chapter or lesson that tests ask about most (docs/adr/0183). */
+export function ImportantBadge() {
+  return (
+    <View style={styles.important}>
+      <Badge label={strings.learn.important} tone="brass" />
+    </View>
+  );
+}
+
 function LessonMark({ lesson }: { lesson: OutlineLesson }) {
   if (lesson.state === 'locked') return <Badge label={strings.learn.locked} />;
   // Quieter: no arc, a small label (docs/adr/0117).
@@ -82,9 +91,14 @@ export function LessonRow({
           title={lesson.title}
           subtitle={soon ? undefined : line}
           quiet={soon}
+          badge={lesson.important ? <ImportantBadge /> : undefined}
           trailing={<LessonMark lesson={lesson} />}
           onPress={lesson.state === 'locked' || soon ? undefined : () => onOpen(lesson.id)}
-          accessibilityLabel={`${index + 1}. ${lesson.title}, ${line}`}
+          accessibilityLabel={[
+            `${index + 1}. ${lesson.title}`,
+            ...(lesson.important ? [strings.learn.important] : []),
+            line,
+          ].join(', ')}
           last={last}
           testID={`lesson-${lesson.id}`}
         />
@@ -95,6 +109,7 @@ export function LessonRow({
 
 const styles = StyleSheet.create({
   lesson: { flexDirection: 'row', alignItems: 'flex-start', gap: space(3) },
+  important: { paddingVertical: space(1) },
   number: { width: 20, paddingTop: space(4) + 4 },
   row: { flex: 1 },
 });

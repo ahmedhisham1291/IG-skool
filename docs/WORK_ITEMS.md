@@ -567,6 +567,10 @@ Asked by the owner on 31 December 2026 (docs/adr/0181). Done when: a parent prom
 
 Asked by the owner on 31 December 2026 (docs/adr/0182). Done when: kids and parents see every chapter and lesson, unfinished ones say "Coming Soon" and stay closed, every chapter shows its chapter lab and chapter exam in two colours, and CI is green.
 
+## W510 Year 8 Final Exam Training
+
+Asked by the owner on 31 December 2026 (docs/adr/0183). Done when: the important chapters and lessons are marked, 26 training exams are open to every kid, each question of a finished attempt leads to its lesson, the chapter exams are unchanged, and CI is green.
+
 ## W437 A plain lab for the area of a parallelogram
 
 Asked by the owner on 30 December 2026: lesson labs should look and teach like the recap labs (docs/adr/0156). Done when: the lab of L8-15.2a is replaced, its number test and its touch test pass, CI is green and the update is out.

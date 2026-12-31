@@ -170,6 +170,8 @@ export const reviewQuestion = attemptQuestion.extend({
   solution_md: z.string().optional(),
   /** Only ever beside solution_md; absent without a figure. */
   solution_figure: clientFigureSchema.optional(),
+  /** The lesson that teaches a training exam's question, while kids can see it (docs/adr/0183). */
+  lesson: z.object({ id: z.uuid(), title: z.string() }).optional(),
 });
 export const attemptReviewResponse = z.object({
   attempt: attemptSummary,

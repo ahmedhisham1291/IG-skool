@@ -1,0 +1,1294 @@
+{
+  "format": "ig-skool/unit-test",
+  "version": 1,
+  "title": "Year 8 Final Exam Training 6",
+  "time_limit_s": 2700,
+  "max_attempts": 2,
+  "questions": [
+    {
+      "ref": "t284-a1",
+      "stem_md": "Ali and Karim share some money in the ratio $2 : 5$.\n\nWhat fraction of the money does Ali get?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There are $2 + 5 = 7$ equal parts, and Ali gets $2$ of them: $\\frac{2}{7}$.\n\n$\\frac{2}{5}$ compares Ali with Karim, not with all of the money.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.2857142857142857,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "t284-b1",
+      "stem_md": "Ali and Karim share some money in the ratio $3 : 8$.\n\nWhat fraction of the money does Ali get?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There are $3 + 8 = 11$ equal parts, and Ali gets $3$ of them: $\\frac{3}{11}$.\n\n$\\frac{3}{8}$ compares Ali with Karim, not with all of the money.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.2727272727272727,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "t303-a1",
+      "stem_md": "The $n$th term of a sequence is $n^2 + 5$.\n\nWork out the $7$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $n = 7$ into the rule: $7^2 + 5 = 49 + 5 = 54$. $7^2$ is $7 \\times 7$, not $7 \\times 2$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 54,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t303-b1",
+      "stem_md": "The $n$th term of a sequence is $n^2 - 3$.\n\nWork out the $9$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $n = 9$ into the rule: $9^2 - 3 = 81 - 3 = 78$. $9^2$ is $9 \\times 9$, not $9 \\times 2$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 78,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t122-a1",
+      "stem_md": "Salma thinks of a number $n$. She adds $3$. Then she squares the result.\n\nWhich expression shows her answer?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "She squares all of $n + 3$, so it needs a bracket with the power outside.\n\nWithout the bracket only one part is squared.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n^2 + 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n + 3^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(n + 3)^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2(n + 3)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t122-b1",
+      "stem_md": "Salma thinks of a number $n$. She adds $7$. Then she squares the result.\n\nWhich expression shows her answer?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "She squares all of $n + 7$, so it needs a bracket with the power outside.\n\nWithout the bracket only one part is squared.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2(n + 7)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(n + 7)^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n + 7^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n^2 + 7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "t165-a2",
+      "stem_md": "The diagram shows a curve.\n\nWhat is its equation?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The curve is the shape of $y = x^2$, moved up or down. Read where it crosses the $y$-axis: at $-1$.\n\nCheck with one more point: when $x = 2$, $y = 3$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": -3,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 12,
+          "step": 2
+        },
+        "curves": [
+          {
+            "a": 1,
+            "b": 0,
+            "c": -1
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "lowest point (0, -1), so y = x^2 - 1"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 2x - 1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = x^2 - 1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = x^2 + 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = (x - 1)^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "t165-b2",
+      "stem_md": "The diagram shows a curve.\n\nWhat is its equation?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The curve is the shape of $y = x^2$, moved up or down. Read where it crosses the $y$-axis: at $3$.\n\nCheck with one more point: when $x = 2$, $y = 7$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": -3,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 12,
+          "step": 2
+        },
+        "curves": [
+          {
+            "a": 1,
+            "b": 0,
+            "c": 3
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "lowest point (0, 3), so y = x^2 + 3"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = x^2 + 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = (x + 3)^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 3x + 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = x^2 - 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "t136-a1",
+      "stem_md": "Work out $40.5 \\times 10^{-3}$. Give your answer as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by $10^{-3}$ is the same as dividing by $10^3 = 1000$.\n\n$40.5 \\div 1000 = 0.0405$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.0405,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "t136-b1",
+      "stem_md": "Work out $7.2 \\times 10^{-2}$. Give your answer as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by $10^{-2}$ is the same as dividing by $10^2 = 100$.\n\n$7.2 \\div 100 = 0.072$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.072,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "t024-a1",
+      "stem_md": "Write $0.03478$ correct to $3$ significant figures.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Zeros at the front are not significant. Start counting at the first digit that is not zero.\n\nKeep three figures and look at the next one: $0.03478 \\approx 0.0348$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.0348,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t024-b1",
+      "stem_md": "Write $0.070654$ correct to $3$ significant figures.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Zeros at the front are not significant. Start counting at the first digit that is not zero.\n\nKeep three figures and look at the next one: $0.070654 \\approx 0.0707$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.0707,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t329-a1",
+      "stem_md": "Use $5$ miles $\\approx 8$ km.\n\nHow many kilometres are about the same as $35$ miles?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$35 \\div 5 = 7$, so there are $7$ lots of $5$ miles.\n\n$7 \\times 8 = 56$ km. The number of kilometres is larger, because a kilometre is shorter than a mile.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 56,
+        "units": ["km", "kilometres"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "t329-b1",
+      "stem_md": "Use $5$ miles $\\approx 8$ km.\n\nHow many kilometres are about the same as $45$ miles?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$45 \\div 5 = 9$, so there are $9$ lots of $5$ miles.\n\n$9 \\times 8 = 72$ km. The number of kilometres is larger, because a kilometre is shorter than a mile.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 72,
+        "units": ["km", "kilometres"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "t220-a2",
+      "stem_md": "Work out $2^3 + \\left(3\\frac{1}{2} + 2.5\\right)^2$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket first. Write both numbers in the same form: $\\frac{1}{2} = 0.5$, so the bracket is $3.5 + 2.5 = 6$.\n\n$2^3 = 8$ and $6^2 = 36$, so the answer is $44$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 44,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t220-b2",
+      "stem_md": "Work out $3^3 + \\left(\\frac{1}{2} + 3.5\\right)^2$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket first. Write both numbers in the same form: $\\frac{1}{2} = 0.5$, so the bracket is $0.5 + 3.5 = 4$.\n\n$3^3 = 27$ and $4^2 = 16$, so the answer is $43$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 43,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t175-a2",
+      "stem_md": "$ABD$ is a straight line and $AC = BC$.\n\nWork out the size of angle $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$AC = BC$, so the angles at $A$ and $B$ are equal: $(180 - 64) \\div 2 = 58^\\circ$.\n\n$x$ is on a straight line with the angle at $B$: $180 - 58 = 122^\\circ$. The angle of $64^\\circ$ is not one of the equal ones.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 122,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 58,
+              "right_angle": 58
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.45
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "ACB"
+          },
+          {
+            "at": "DBC",
+            "text": "x"
+          }
+        ],
+        "equal": [["AC", "BC"]],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "DBC"
+      }
+    },
+    {
+      "ref": "t175-b2",
+      "stem_md": "$ABD$ is a straight line and $AC = BC$.\n\nWork out the size of angle $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$AC = BC$, so the angles at $A$ and $B$ are equal: $(180 - 36) \\div 2 = 72^\\circ$.\n\n$x$ is on a straight line with the angle at $B$: $180 - 72 = 108^\\circ$. The angle of $36^\\circ$ is not one of the equal ones.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 108,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 72,
+              "right_angle": 72
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.45
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "ACB"
+          },
+          {
+            "at": "DBC",
+            "text": "x"
+          }
+        ],
+        "equal": [["AC", "BC"]],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "DBC"
+      }
+    },
+    {
+      "ref": "t070-a1",
+      "stem_md": "A coat costs $62.5$ dollars. The price goes up by $4\\%$.\n\nWork out the new price.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The new price is $104\\%$ of the old one.\n\n$62.5 \\times 1.04 = 65$ dollars.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 65,
+        "units": ["$", "dollars"]
+      }
+    },
+    {
+      "ref": "t070-b1",
+      "stem_md": "A coat costs $84$ dollars. The price goes up by $5\\%$.\n\nWork out the new price.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The new price is $105\\%$ of the old one.\n\n$84 \\times 1.05 = 88.2$ dollars.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 88.2,
+        "units": ["$", "dollars"]
+      }
+    },
+    {
+      "ref": "t345-a1",
+      "stem_md": "The point $P(2, 5)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -3)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(-2, -5)$.\n\nFor the second half turn the centre is the midpoint: $0 - (-2) = 2$ and $-6 - (-5) = -1$. $Q$ is $(2, -1)$.\n\nThe two rotations together are one translation down.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(2, -1)"]
+      }
+    },
+    {
+      "ref": "t345-b1",
+      "stem_md": "The point $P(4, 1)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -2)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(-4, -1)$.\n\nFor the second half turn the centre is the midpoint: $0 - (-4) = 4$ and $-4 - (-1) = -3$. $Q$ is $(4, -3)$.\n\nThe two rotations together are one translation down.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(4, -3)"]
+      }
+    },
+    {
+      "ref": "t257-a1",
+      "stem_md": "Expand and simplify $3x(3 - 6x) + 2x(1 + 9x)$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiply out both brackets.\n\n$9x - 18x^2 + 2x + 18x^2$\n\nThe terms in $x^2$ cancel, and $9x + 2x = 11x$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["11x"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "t257-b1",
+      "stem_md": "Expand and simplify $2x(5 - 6x) + 3x(1 + 4x)$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiply out both brackets.\n\n$10x - 12x^2 + 3x + 12x^2$\n\nThe terms in $x^2$ cancel, and $10x + 3x = 13x$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["13x"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "t117-a1",
+      "stem_md": "Work out $(3 \\times 10^5) \\div (2 \\times 10^4)$. Write your answer as an ordinary number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the first parts and the powers of $10$ apart.\n\n$3 \\div 2 = 1.5$ and $10^5 \\div 10^4 = 10^1$.\n\n$1.5 \\times 10 = 15$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t117-b1",
+      "stem_md": "Work out $(4 \\times 10^6) \\div (2 \\times 10^3)$. Write your answer as an ordinary number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the first parts and the powers of $10$ apart.\n\n$4 \\div 2 = 2$ and $10^6 \\div 10^3 = 10^3$.\n\n$2 \\times 1000 = 2000$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2000,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t079-a1",
+      "stem_md": "A graph is drawn of $y = 1 - 2x$. The point $(-2, k)$ is on the line.\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $x = -2$ into the equation.\n\n$-2 \\times (-2) = 4$, so $k = 1 + 4 = 5$. Take care with the signs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5
+      }
+    },
+    {
+      "ref": "t079-b1",
+      "stem_md": "A graph is drawn of $y = 2 - x$. The point $(-3, k)$ is on the line.\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $x = -3$ into the equation.\n\n$-1 \\times (-3) = 3$, so $k = 2 + 3 = 5$. Take care with the signs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5
+      }
+    },
+    {
+      "ref": "t354-a1",
+      "stem_md": "A box holds red tickets with the numbers $1$ to $27$ and yellow tickets with the numbers $1$ to $20$. One ticket is picked at random.\n\nWork out the probability that its number is even. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Even numbers on red tickets: $13$. On yellow tickets: $10$. Together $23$.\n\nThere are $27 + 20 = 47$ tickets, so the probability is $\\frac{23}{47}$. It is not exactly a half, because an odd last number adds one more odd ticket.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.48936170212765956,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "t354-b1",
+      "stem_md": "A box holds red tickets with the numbers $1$ to $25$ and yellow tickets with the numbers $1$ to $15$. One ticket is picked at random.\n\nWork out the probability that its number is even. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Even numbers on red tickets: $12$. On yellow tickets: $7$. Together $19$.\n\nThere are $25 + 15 = 40$ tickets, so the probability is $\\frac{19}{40}$. It is not exactly a half, because an odd last number adds one more odd ticket.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.475,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "t046-a1",
+      "stem_md": "Work out $8\\frac{4}{7} - 3\\frac{3}{7}$. Give your answer as a mixed number in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write both numbers as improper fractions, then subtract.\n\n$\\frac{60}{7} - \\frac{24}{7} = \\frac{36}{7}$\n\nAs a mixed number this is $5\\frac{1}{7}$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5.142857142857143,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["mixed_number"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "t046-b1",
+      "stem_md": "Work out $6\\frac{2}{9} - 4\\frac{4}{9}$. Give your answer as a mixed number in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write both numbers as improper fractions, then subtract.\n\n$\\frac{56}{9} - \\frac{40}{9} = \\frac{16}{9}$\n\nAs a mixed number this is $1\\frac{7}{9}$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1.7777777777777777,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["mixed_number"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "t227-a2",
+      "stem_md": "It takes Hana $24$ seconds to walk the length of a garden at $6$ km/h.\n\nHow many seconds does it take her at $8$ km/h?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The distance stays the same, so speed $\\times$ time stays the same.\n\n$24 \\times 6 = 144$, and $144 \\div 8 = 18$ seconds. A higher speed takes less time.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "units": ["seconds", "s"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "t227-b2",
+      "stem_md": "It takes Hana $45$ seconds to walk the length of a garden at $4$ km/h.\n\nHow many seconds does it take her at $10$ km/h?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The distance stays the same, so speed $\\times$ time stays the same.\n\n$45 \\times 4 = 180$, and $180 \\div 10 = 18$ seconds. A higher speed takes less time.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "units": ["seconds", "s"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "t309-a1",
+      "stem_md": "Three identical rhombuses meet at one point. The diagram shows the angles at this point.\n\nWork out the size of angle $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The angles around a point add up to $360^\\circ$.\n\n$3 \\times 70 = 210$ and $360 - 210 = 150$. $180^\\circ$ is the total on a straight line, not around a point.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 150,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "point",
+          "angles": [
+            {
+              "size": 70
+            },
+            {
+              "size": 70
+            },
+            {
+              "size": 70
+            },
+            {
+              "size": 150,
+              "text": "x"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "x"
+      }
+    },
+    {
+      "ref": "t309-b1",
+      "stem_md": "Three identical rhombuses meet at one point. The diagram shows the angles at this point.\n\nWork out the size of angle $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The angles around a point add up to $360^\\circ$.\n\n$3 \\times 65 = 195$ and $360 - 195 = 165$. $180^\\circ$ is the total on a straight line, not around a point.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 165,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "point",
+          "angles": [
+            {
+              "size": 65
+            },
+            {
+              "size": 65
+            },
+            {
+              "size": 65
+            },
+            {
+              "size": 165,
+              "text": "x"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "x"
+      }
+    },
+    {
+      "ref": "t188-a2",
+      "stem_md": "The shape is a semicircle joined to a right-angled triangle.\n\nWork out its area. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "Add the two areas.\n\nThe diameter is $8$ cm, so the radius is $4$ cm. Semicircle: $\\frac{1}{2} \\times \\pi \\times 4^2 = 25.133\\ldots$\n\nTriangle: $\\frac{1}{2} \\times 8 \\times 13 = 52$.\n\nTotal: $77.1$ cm². Use the radius, not the diameter.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 77.13274122871834,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [4, 0],
+            "radius": 4,
+            "turn": 0,
+            "fill": "shaded"
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [8, 0],
+              [8, -13]
+            ],
+            "names": ["A", "B", "C"],
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "BC",
+            "arrows": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*4^2/2 + 8*13/2 = 77.1"
+      }
+    },
+    {
+      "ref": "t188-b2",
+      "stem_md": "The shape is a semicircle joined to a right-angled triangle.\n\nWork out its area. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "Add the two areas.\n\nThe diameter is $14$ cm, so the radius is $7$ cm. Semicircle: $\\frac{1}{2} \\times \\pi \\times 7^2 = 76.969\\ldots$\n\nTriangle: $\\frac{1}{2} \\times 14 \\times 18 = 126$.\n\nTotal: $203.0$ cm². Use the radius, not the diameter.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 202.96902001294993,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [7, 0],
+            "radius": 7,
+            "turn": 0,
+            "fill": "shaded"
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [14, 0],
+              [14, -18]
+            ],
+            "names": ["A", "B", "C"],
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "BC",
+            "arrows": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*7^2/2 + 14*18/2 = 203.0"
+      }
+    },
+    {
+      "ref": "t234-a1",
+      "stem_md": "Karim and Salma each have a bag of red and blue counters. Each takes one counter at random from their own bag. The probability that Karim's is red is $0.6$. The probability that both are red is $0.18$.\n\nWork out the probability that both are blue.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Along the branches you multiply: $0.6 \\times p = 0.18$, so $p = 0.18 \\div 0.6 = 0.3$.\n\nThen Salma's blue is $1 - 0.3 = 0.7$ and Karim's blue is $1 - 0.6 = 0.4$.\n\nBoth blue: $0.4 \\times 0.7 = 0.28$. It is not $1 - 0.18$, because one red and one blue is possible too.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.28,
+        "allow_fraction": true
+      },
+      "figure": {
+        "kind": "tree",
+        "tree": {
+          "form": "outcomes",
+          "heads": ["Karim", "Salma"],
+          "branches": [
+            {
+              "text": "Red",
+              "chance": "0.6",
+              "next": [
+                {
+                  "text": "Red",
+                  "chance": "p"
+                },
+                {
+                  "text": "Blue",
+                  "chance": "q"
+                }
+              ]
+            },
+            {
+              "text": "Blue",
+              "chance": "r",
+              "next": [
+                {
+                  "text": "Red",
+                  "chance": "p"
+                },
+                {
+                  "text": "Blue",
+                  "chance": "q"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "p = 0.18/0.6 = 0.3, (1-0.6)*(1-0.3) = 0.28"
+      }
+    },
+    {
+      "ref": "t234-b1",
+      "stem_md": "Karim and Salma each have a bag of red and blue counters. Each takes one counter at random from their own bag. The probability that Karim's is red is $0.3$. The probability that both are red is $0.12$.\n\nWork out the probability that both are blue.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Along the branches you multiply: $0.3 \\times p = 0.12$, so $p = 0.12 \\div 0.3 = 0.4$.\n\nThen Salma's blue is $1 - 0.4 = 0.6$ and Karim's blue is $1 - 0.3 = 0.7$.\n\nBoth blue: $0.7 \\times 0.6 = 0.42$. It is not $1 - 0.12$, because one red and one blue is possible too.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.42,
+        "allow_fraction": true
+      },
+      "figure": {
+        "kind": "tree",
+        "tree": {
+          "form": "outcomes",
+          "heads": ["Karim", "Salma"],
+          "branches": [
+            {
+              "text": "Red",
+              "chance": "0.3",
+              "next": [
+                {
+                  "text": "Red",
+                  "chance": "p"
+                },
+                {
+                  "text": "Blue",
+                  "chance": "q"
+                }
+              ]
+            },
+            {
+              "text": "Blue",
+              "chance": "r",
+              "next": [
+                {
+                  "text": "Red",
+                  "chance": "p"
+                },
+                {
+                  "text": "Blue",
+                  "chance": "q"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "p = 0.12/0.3 = 0.4, (1-0.3)*(1-0.4) = 0.42"
+      }
+    },
+    {
+      "ref": "t379-a2",
+      "stem_md": "The frequency polygon shows the masses of some strawberries. The first class starts at $20$ g, and all the classes are $10$ g wide.\n\nWork out an estimate of the mean mass. Give your answer correct to $1$ decimal place.",
+      "marks": 4,
+      "calculator": true,
+      "solution_md": "The points stand above the middle of each class: $25, 35, 45, 55$. Their heights are the frequencies: $3, 7, 14, 10$.\n\n$3 \\times 25 + 7 \\times 35 + 14 \\times 45 + 10 \\times 55 = 1500$.\n\nThere are $34$ strawberries: $1500 \\div 34 = 44.117\\ldots$, so the estimate is $44.1$ g.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 44.11764705882353,
+        "decimal_places": 1,
+        "units": ["g"]
+      },
+      "figure": {
+        "kind": "frequency",
+        "title": "Masses of strawberries",
+        "x": {
+          "min": 10,
+          "max": 70,
+          "step": 5,
+          "label": "Mass (g)"
+        },
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "edges": [20, 30, 40, 50, 60],
+        "polygons": [
+          {
+            "values": [3, 7, 14, 10]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "1500 / 34 = 44.1"
+      }
+    },
+    {
+      "ref": "t379-b2",
+      "stem_md": "The frequency polygon shows the masses of some strawberries. The first class starts at $5$ g, and all the classes are $2$ g wide.\n\nWork out an estimate of the mean mass. Give your answer correct to $1$ decimal place.",
+      "marks": 4,
+      "calculator": true,
+      "solution_md": "The points stand above the middle of each class: $6, 8, 10, 12$. Their heights are the frequencies: $8, 13, 6, 5$.\n\n$8 \\times 6 + 13 \\times 8 + 6 \\times 10 + 5 \\times 12 = 272$.\n\nThere are $32$ strawberries: $272 \\div 32 = 8.5$, so the estimate is $8.5$ g.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8.5,
+        "decimal_places": 1,
+        "units": ["g"]
+      },
+      "figure": {
+        "kind": "frequency",
+        "title": "Masses of strawberries",
+        "x": {
+          "min": 3,
+          "max": 15,
+          "step": 1,
+          "label": "Mass (g)"
+        },
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "edges": [5, 7, 9, 11, 13],
+        "polygons": [
+          {
+            "values": [8, 13, 6, 5]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "272 / 32 = 8.5"
+      }
+    }
+  ],
+  "items": [
+    {
+      "ref": "t284-a1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/12-ratio-and-proportion/12-3-0a-ratio-and-direct-proportion"
+    },
+    {
+      "ref": "t284-b1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/12-ratio-and-proportion/12-3-0a-ratio-and-direct-proportion"
+    },
+    {
+      "ref": "t303-a1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "t303-b1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0c-other-nth-terms"
+    },
+    {
+      "ref": "t122-a1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-2-0a-expressions-with-powers-and-several"
+    },
+    {
+      "ref": "t122-b1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-2-0a-expressions-with-powers-and-several"
+    },
+    {
+      "ref": "t165-a2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-2-0b-plotting-curves"
+    },
+    {
+      "ref": "t165-b2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-2-0b-plotting-curves"
+    },
+    {
+      "ref": "t136-a1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
+    },
+    {
+      "ref": "t136-b1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
+    },
+    {
+      "ref": "t024-a1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "t024-b1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "t329-a1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/15-distance-area-and-volume/15-1-0a-miles-and-kilometres"
+    },
+    {
+      "ref": "t329-b1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/15-distance-area-and-volume/15-1-0a-miles-and-kilometres"
+    },
+    {
+      "ref": "t220-a2",
+      "slot": 8,
+      "marks": 2,
+      "teaches": "year-8/108-fractions/8-5-0a-decimals-as-fractions"
+    },
+    {
+      "ref": "t220-b2",
+      "slot": 8,
+      "marks": 2,
+      "teaches": "year-8/108-fractions/8-5-0a-decimals-as-fractions"
+    },
+    {
+      "ref": "t175-a2",
+      "slot": 9,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "t175-b2",
+      "slot": 9,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "t070-a1",
+      "slot": 10,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
+    },
+    {
+      "ref": "t070-b1",
+      "slot": 10,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
+    },
+    {
+      "ref": "t345-a1",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "t345-b1",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "t257-a1",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0b-expanding-and-simplifying"
+    },
+    {
+      "ref": "t257-b1",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0b-expanding-and-simplifying"
+    },
+    {
+      "ref": "t117-a1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/101-number-and-calculation/1-2-0a-standard-form-for-large-numbers"
+    },
+    {
+      "ref": "t117-b1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/101-number-and-calculation/1-2-0a-standard-form-for-large-numbers"
+    },
+    {
+      "ref": "t079-a1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "ref": "t079-b1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "ref": "t354-a1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0b-equally-likely-outcomes"
+    },
+    {
+      "ref": "t354-b1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0b-equally-likely-outcomes"
+    },
+    {
+      "ref": "t046-a1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/07-fractions/7-3-0a-subtracting-mixed-numbers"
+    },
+    {
+      "ref": "t046-b1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/07-fractions/7-3-0a-subtracting-mixed-numbers"
+    },
+    {
+      "ref": "t227-a2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
+      "ref": "t227-b2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0b-inverse-proportion"
+    },
+    {
+      "ref": "t309-a1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/05-angles-and-constructions/5-1-0a-vertically-opposite-angles"
+    },
+    {
+      "ref": "t309-b1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/05-angles-and-constructions/5-1-0a-vertically-opposite-angles"
+    },
+    {
+      "ref": "t188-a2",
+      "slot": 19,
+      "marks": 3,
+      "teaches": "year-8/107-shapes-and-measurements/7-2-0a-areas-of-compound-shapes"
+    },
+    {
+      "ref": "t188-b2",
+      "slot": 19,
+      "marks": 3,
+      "teaches": "year-8/107-shapes-and-measurements/7-2-0a-areas-of-compound-shapes"
+    },
+    {
+      "ref": "t234-a1",
+      "slot": 20,
+      "marks": 4,
+      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
+    },
+    {
+      "ref": "t234-b1",
+      "slot": 20,
+      "marks": 4,
+      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
+    },
+    {
+      "ref": "t379-a2",
+      "slot": 21,
+      "marks": 4,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "t379-b2",
+      "slot": 21,
+      "marks": 4,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    }
+  ]
+}

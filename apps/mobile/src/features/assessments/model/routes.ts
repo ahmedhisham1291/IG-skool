@@ -6,6 +6,8 @@ export const assessmentRoutes = {
   exam: (assessmentId: string) => `/kid/exam/${encodeURIComponent(assessmentId)}` as Href,
   results: (attemptId: string) => `/kid/results/${encodeURIComponent(attemptId)}` as Href,
   review: (attemptId: string) => `/kid/review/${encodeURIComponent(attemptId)}` as Href,
+  /** The lesson that teaches a question (the learn feature's page). */
+  lesson: (lessonId: string) => `/kid/lesson/${encodeURIComponent(lessonId)}` as Href,
   home: '/kid' as Href,
 };
 

@@ -1,0 +1,1285 @@
+{
+  "format": "ig-skool/unit-test",
+  "version": 1,
+  "title": "Year 8 Final Exam Training 12",
+  "time_limit_s": 2700,
+  "max_attempts": 2,
+  "questions": [
+    {
+      "ref": "t058-a1",
+      "stem_md": "The $n$th term of a sequence is $\\frac{n}{2} + 5$.\n\nWork out the $6$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $n = 6$ into the rule.\n\n$6 \\div 2 + 5 = 3 + 5 = 8$. Divide before you add.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8
+      }
+    },
+    {
+      "ref": "t058-b1",
+      "stem_md": "The $n$th term of a sequence is $\\frac{n}{3} + 4$.\n\nWork out the $12$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $n = 12$ into the rule.\n\n$12 \\div 3 + 4 = 4 + 4 = 8$. Divide before you add.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8
+      }
+    },
+    {
+      "ref": "t288-a2",
+      "stem_md": "$(m^k)^4 = m^{20}$\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For a power of a power, multiply the indices: $k \\times 4 = 20$, so $k = 5$. $20 - 4$ would be right only for a multiplication of powers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t288-b2",
+      "stem_md": "$(p^k)^2 = p^{14}$\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For a power of a power, multiply the indices: $k \\times 2 = 14$, so $k = 7$. $14 - 2$ would be right only for a multiplication of powers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t239-a2",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the marks of two groups in a test.\n\nWork out the range of the marks for group P.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Group P is on the left. Its leaves are read from the stem outwards.\n\nHighest: $64$. Lowest: $31$. The range is $64 - 31 = 33$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 33,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Test marks",
+        "stems": [3, 4, 5, 6],
+        "left": [
+          [1, 5, 8],
+          [2, 6, 6],
+          [3, 7, 9],
+          [0, 4]
+        ],
+        "right": [
+          [3, 7],
+          [1, 5, 8],
+          [2, 2, 6, 9],
+          [5, 8]
+        ],
+        "left_name": "Group P",
+        "right_name": "Group Q",
+        "key": {
+          "stem": 3,
+          "leaf": 3,
+          "means": "33 marks"
+        },
+        "left_key": {
+          "stem": 3,
+          "leaf": 1,
+          "means": "31 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "64 - 31 = 33"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "t239-b2",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the marks of two groups in a test.\n\nWork out the range of the marks for group P.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Group P is on the left. Its leaves are read from the stem outwards.\n\nHighest: $66$. Lowest: $36$. The range is $66 - 36 = 30$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Test marks",
+        "stems": [3, 4, 5, 6],
+        "left": [
+          [6, 8],
+          [0, 1, 5, 9],
+          [3, 4, 7],
+          [2, 6]
+        ],
+        "right": [
+          [2, 4, 9],
+          [3, 6, 8],
+          [1, 5, 5],
+          [0, 7]
+        ],
+        "left_name": "Group P",
+        "right_name": "Group Q",
+        "key": {
+          "stem": 3,
+          "leaf": 2,
+          "means": "32 marks"
+        },
+        "left_key": {
+          "stem": 3,
+          "leaf": 6,
+          "means": "36 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "66 - 36 = 30"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "t101-a1",
+      "stem_md": "Which of these numbers is irrational?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A rational number can be written as a fraction of two integers. A square root or cube root is rational only when it works out exactly.\n\nFractions, decimals that end, and exact roots are all rational. The roots that do not work out, and $\\pi$, are irrational.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\sqrt{10}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\sqrt{16}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.12$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{4}{7}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "t101-b1",
+      "stem_md": "Which of these numbers is irrational?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A rational number can be written as a fraction of two integers. A square root or cube root is rational only when it works out exactly.\n\nFractions, decimals that end, and exact roots are all rational. The roots that do not work out, and $\\pi$, are irrational.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2\\pi$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-4.5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{5}{9}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\sqrt{81}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "t262-a1",
+      "stem_md": "Which inequality does the number line show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An open circle means that the number is not included, so $-2 < x$. A full circle means that it is included, so $x \\le 4$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "number_line",
+        "axis": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        },
+        "ranges": [
+          {
+            "from": {
+              "at": -2,
+              "included": false
+            },
+            "to": {
+              "at": 4,
+              "included": true
+            }
+          }
+        ]
+      },
+      "figure_check": {
+        "range": {
+          "from": -2,
+          "from_included": false,
+          "to": 4,
+          "to_included": true
+        }
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-2 \\le x < 4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-2 \\le x \\le 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-2 < x \\le 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-2 < x < 4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t262-b1",
+      "stem_md": "Which inequality does the number line show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An open circle means that the number is not included, so $-4 < x$. A full circle means that it is included, so $x \\le 2$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "number_line",
+        "axis": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        },
+        "ranges": [
+          {
+            "from": {
+              "at": -4,
+              "included": false
+            },
+            "to": {
+              "at": 2,
+              "included": true
+            }
+          }
+        ]
+      },
+      "figure_check": {
+        "range": {
+          "from": -4,
+          "from_included": false,
+          "to": 2,
+          "to_included": true
+        }
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-4 \\le x < 2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-4 \\le x \\le 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-4 < x < 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-4 < x \\le 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t299-a1",
+      "stem_md": "Work out $\\frac{7}{3} \\times 10 \\times \\frac{3}{14}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Cancel before you multiply. The $3$ on the top and bottom cancel, and $\\frac{7}{14} = \\frac{1}{2}$.\n\n$10 \\times \\frac{1}{2} = 5$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t299-b1",
+      "stem_md": "Work out $\\frac{8}{5} \\times 6 \\times \\frac{5}{16}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Cancel before you multiply. The $5$ on the top and bottom cancel, and $\\frac{8}{16} = \\frac{1}{2}$.\n\n$6 \\times \\frac{1}{2} = 3$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t099-a2",
+      "stem_md": "Two groups run the same race. The range of the times is $21$ seconds for group A and $27$ seconds for group B.\n\nWhich statement is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The range measures how spread out the values are. A smaller range means that the values are closer together, so they are more consistent.\n\nThe range does not tell you which group is faster. For that you compare an average, such as the median.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Group B has the more consistent times, because its range is larger"
+        },
+        {
+          "id": "b",
+          "text_md": "Group A is faster, because its range is smaller"
+        },
+        {
+          "id": "c",
+          "text_md": "The range says nothing about how spread out the times are"
+        },
+        {
+          "id": "d",
+          "text_md": "Group A has the more consistent times, because its range is smaller"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t099-b2",
+      "stem_md": "Two groups run the same race. The range of the times is $45$ seconds for group A and $36$ seconds for group B.\n\nWhich statement is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The range measures how spread out the values are. A smaller range means that the values are closer together, so they are more consistent.\n\nThe range does not tell you which group is faster. For that you compare an average, such as the median.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The range says nothing about how spread out the times are"
+        },
+        {
+          "id": "b",
+          "text_md": "Group A has the more consistent times, because its range is larger"
+        },
+        {
+          "id": "c",
+          "text_md": "Group B has the more consistent times, because its range is smaller"
+        },
+        {
+          "id": "d",
+          "text_md": "Group B is faster, because its range is smaller"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "t356-a2",
+      "stem_md": "One bag holds $6$ counters, each with a different number. Another bag holds $9$ counters, each with a different letter. Salma picks one counter from each bag.\n\nHow many different outcomes are possible?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each of the $6$ numbers can go with each of the $9$ letters: $6 \\times 9 = 54$. Adding $6 + 9$ counts the counters, not the pairs.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 54,
+        "units": ["outcomes"]
+      }
+    },
+    {
+      "ref": "t356-b2",
+      "stem_md": "One bag holds $3$ counters, each with a different number. Another bag holds $12$ counters, each with a different letter. Salma picks one counter from each bag.\n\nHow many different outcomes are possible?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each of the $3$ numbers can go with each of the $12$ letters: $3 \\times 12 = 36$. Adding $3 + 12$ counts the counters, not the pairs.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["outcomes"]
+      }
+    },
+    {
+      "ref": "t290-a1",
+      "stem_md": "$m^2 - y = a^2$ and $m$ is positive.\n\nWhich rearrangement makes $m$ the subject?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add $y$ to both sides: $m^2 = a^2 + y$. Then take the square root of the whole right side. $\\sqrt{a^2 + y}$ is not $a + \\sqrt{y}$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$m = \\sqrt{a^2 + y}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$m = \\sqrt{a^2 - y}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$m = a + y$"
+        },
+        {
+          "id": "d",
+          "text_md": "$m = a + \\sqrt{y}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "t290-b1",
+      "stem_md": "$h = m^3$\n\nWhich rearrangement makes $m$ the subject?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The opposite of cubing is the cube root: $m = \\sqrt[3]{h}$. $m^3$ means $m \\times m \\times m$, not $3 \\times m$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$m = \\sqrt[3]{h}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$m = \\frac{h}{3}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$m = h^3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$m = \\sqrt{h}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "t380-a1",
+      "stem_md": "The graph shows the cost of apples and of grapes.\n\nHow much more does $1$ kg of grapes cost than $1$ kg of apples?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Choose a point that is easy to read, such as $5$ kg. Grapes cost $30$ dollars and apples $10$ dollars.\n\nFor $1$ kg: $30 \\div 5 = 6$ and $10 \\div 5 = 2$. The difference is $4$ dollars.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["$", "dollars"],
+        "comparatives": ["more"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "title": "Cost of fruit",
+        "x": {
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "label": "Mass (kg)"
+        },
+        "y": {
+          "min": 0,
+          "max": 30,
+          "step": 5,
+          "label": "Cost (dollars)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [5, 10]
+            ],
+            "name": "Apples"
+          },
+          {
+            "points": [
+              [0, 0],
+              [5, 30]
+            ],
+            "name": "Grapes"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "30/5 - 10/5 = 4"
+      }
+    },
+    {
+      "ref": "t380-b1",
+      "stem_md": "The graph shows the cost of apples and of grapes.\n\nHow much more does $1$ kg of grapes cost than $1$ kg of apples?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Choose a point that is easy to read, such as $5$ kg. Grapes cost $20$ dollars and apples $5$ dollars.\n\nFor $1$ kg: $20 \\div 5 = 4$ and $5 \\div 5 = 1$. The difference is $3$ dollars.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["$", "dollars"],
+        "comparatives": ["more"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "title": "Cost of fruit",
+        "x": {
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "label": "Mass (kg)"
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "step": 5,
+          "label": "Cost (dollars)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [5, 5]
+            ],
+            "name": "Apples"
+          },
+          {
+            "points": [
+              [0, 0],
+              [5, 20]
+            ],
+            "name": "Grapes"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "20/5 - 5/5 = 3"
+      }
+    },
+    {
+      "ref": "t180-a1",
+      "stem_md": "Each interior angle of a regular polygon is $150^\\circ$.\n\nHow many sides does the polygon have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the exterior angle first: $180 - 150 = 30^\\circ$.\n\nThe exterior angles add up to $360^\\circ$, so there are $360 \\div 30 = 12$ sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["sides"]
+      }
+    },
+    {
+      "ref": "t180-b1",
+      "stem_md": "Each interior angle of a regular polygon is $170^\\circ$.\n\nHow many sides does the polygon have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the exterior angle first: $180 - 170 = 10^\\circ$.\n\nThe exterior angles add up to $360^\\circ$, so there are $360 \\div 10 = 36$ sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["sides"]
+      }
+    },
+    {
+      "ref": "t278-a1",
+      "stem_md": "$80$ is increased by $a\\%$. The result is between $108$ and $112$. $a$ is a multiple of $4$.\n\nWork out the value of $a$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The increase is between $28$ and $32$.\n\nAs percentages of $80$ these are $35\\%$ and $40\\%$. The only multiple of $4$ between them is $36$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "t278-b1",
+      "stem_md": "$50$ is increased by $a\\%$. The result is between $61$ and $63$. $a$ is a multiple of $5$.\n\nWork out the value of $a$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The increase is between $11$ and $13$.\n\nAs percentages of $50$ these are $22\\%$ and $26\\%$. The only multiple of $5$ between them is $25$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "t144-a1",
+      "stem_md": "A coat costs $62.5$ dollars in May. In June the price goes up by $4\\%$. In July the new price goes up by $14\\%$.\n\nWork out the price in July.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Use one multiplier for each change: $1.04$ and $1.14$.\n\n$62.5 \\times 1.04 \\times 1.14 = 74.1$ dollars. The second increase is of the new price.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 74.1,
+        "units": ["$", "dollars"]
+      }
+    },
+    {
+      "ref": "t144-b1",
+      "stem_md": "A coat costs $240$ dollars in May. In June the price goes up by $5\\%$. In July the new price goes up by $10\\%$.\n\nWork out the price in July.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Use one multiplier for each change: $1.05$ and $1.1$.\n\n$240 \\times 1.05 \\times 1.1 = 277.2$ dollars. The second increase is of the new price.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 277.2,
+        "units": ["$", "dollars"]
+      }
+    },
+    {
+      "ref": "t001-a1",
+      "stem_md": "Two ropes are $180$ cm and $252$ cm long. Both are cut into pieces of the same length, with nothing left over.\n\nWork out the greatest possible length of a piece.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The length must divide both numbers, so find the highest common factor.\n\n$180 = 2^2 \\times 3^2 \\times 5$ and $252 = 2^2 \\times 3^2 \\times 7$.\n\nMultiply the primes they share, each with the smaller power: $36$ cm. A smaller common factor also cuts both ropes, but the pieces are not the longest.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["cm"]
+      }
+    },
+    {
+      "ref": "t001-b1",
+      "stem_md": "Two ropes are $168$ cm and $280$ cm long. Both are cut into pieces of the same length, with nothing left over.\n\nWork out the greatest possible length of a piece.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The length must divide both numbers, so find the highest common factor.\n\n$168 = 2^3 \\times 3 \\times 7$ and $280 = 2^3 \\times 5 \\times 7$.\n\nMultiply the primes they share, each with the smaller power: $56$ cm. A smaller common factor also cuts both ropes, but the pieces are not the longest.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 56,
+        "units": ["cm"]
+      }
+    },
+    {
+      "ref": "t201-a2",
+      "stem_md": "Each side of a square is increased by $50\\%$.\n\nWork out the percentage increase in its area.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The sides are multiplied by $1.5$, so the area is multiplied by $1.5^2 = 2.25$.\n\nThat is $225\\%$ of the old area, an increase of $125\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 125,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "t201-b2",
+      "stem_md": "Each side of a square is increased by $300\\%$.\n\nWork out the percentage increase in its area.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The sides are multiplied by $4$, so the area is multiplied by $4^2 = 16$.\n\nThat is $1600\\%$ of the old area, an increase of $1500\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1500,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "t163-a1",
+      "stem_md": "The graph of $3x + 5y = 60$ crosses the $x$-axis at $P$ and the $y$-axis at $Q$.\n\nWork out the coordinates of $P$ and $Q$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "On the $x$-axis $y = 0$: $3x = 60$, so $x = 20$ and $P = (20, 0)$.\n\nOn the $y$-axis $x = 0$: $5y = 60$, so $y = 12$ and $Q = (0, 12)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(20, 0), (0, 12)", "(20, 0) and (0, 12)", "P(20, 0), Q(0, 12)"]
+      }
+    },
+    {
+      "ref": "t163-b1",
+      "stem_md": "The graph of $4x + 5y = 40$ crosses the $x$-axis at $P$ and the $y$-axis at $Q$.\n\nWork out the coordinates of $P$ and $Q$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "On the $x$-axis $y = 0$: $4x = 40$, so $x = 10$ and $P = (10, 0)$.\n\nOn the $y$-axis $x = 0$: $5y = 40$, so $y = 8$ and $Q = (0, 8)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(10, 0), (0, 8)", "(10, 0) and (0, 8)", "P(10, 0), Q(0, 8)"]
+      }
+    },
+    {
+      "ref": "t195-a2",
+      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(36, 9)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $36$, so $B$ is at $36 \\div 3 \\times 4 = 48$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $9 \\times 4 = 36$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 36), (48, 0)", "(0, 36) and (48, 0)", "A(0, 36), B(48, 0)"]
+      }
+    },
+    {
+      "ref": "t195-b2",
+      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(27, 13)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $27$, so $B$ is at $27 \\div 3 \\times 4 = 36$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $13 \\times 4 = 52$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 52), (36, 0)", "(0, 52) and (36, 0)", "A(0, 52), B(36, 0)"]
+      }
+    },
+    {
+      "ref": "t160-a2",
+      "stem_md": "A function is $y = 5x^2$.\n\nWork out the two inputs that give the output $180$. Give the smaller one first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide by $5$ first: $x^2 = 36$.\n\nThen take the square root. A positive and a negative number both work: $-6$ and $6$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["-6, 6", "-6 and 6"]
+      }
+    },
+    {
+      "ref": "t160-b2",
+      "stem_md": "A function is $y = 3x^2$.\n\nWork out the two inputs that give the output $147$. Give the smaller one first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide by $3$ first: $x^2 = 49$.\n\nThen take the square root. A positive and a negative number both work: $-7$ and $7$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["-7, 7", "-7 and 7"]
+      }
+    },
+    {
+      "ref": "t221-a2",
+      "stem_md": "In a sports club the ratio of adults to children is $7 : 2$. There are $240$ more adults than children.\n\nHow many children are in the club?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The difference is $7 - 2 = 5$ parts, and it is $240$ people.\n\nOne part is $240 \\div 5 = 48$, so there are $2 \\times 48 = 96$ children. $240$ is the difference, not the total.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 96,
+        "units": ["children"]
+      }
+    },
+    {
+      "ref": "t221-b2",
+      "stem_md": "In a sports club the ratio of adults to children is $13 : 5$. There are $480$ more adults than children.\n\nHow many children are in the club?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The difference is $13 - 5 = 8$ parts, and it is $480$ people.\n\nOne part is $480 \\div 8 = 60$, so there are $5 \\times 60 = 300$ children. $480$ is the difference, not the total.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 300,
+        "units": ["children"]
+      }
+    },
+    {
+      "ref": "t034-a1",
+      "stem_md": "Work out the difference between $6 \\div 0.01$ and $6 \\div 0.1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Dividing by $0.1$ is multiplying by $10$, and dividing by $0.01$ is multiplying by $100$.\n\n$6 \\times 100 = 600$ and $6 \\times 10 = 60$.\n\nThe difference is $600 - 60 = 540$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 540,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t034-b1",
+      "stem_md": "Work out the difference between $2.5 \\div 0.1$ and $2.5 \\div 0.01$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Dividing by $0.1$ is multiplying by $10$, and dividing by $0.01$ is multiplying by $100$.\n\n$2.5 \\times 100 = 250$ and $2.5 \\times 10 = 25$.\n\nThe difference is $250 - 25 = 225$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 225,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t188-a1",
+      "stem_md": "The shape is a semicircle joined to a right-angled triangle.\n\nWork out its area. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "Add the two areas.\n\nThe diameter is $12$ cm, so the radius is $6$ cm. Semicircle: $\\frac{1}{2} \\times \\pi \\times 6^2 = 56.549\\ldots$\n\nTriangle: $\\frac{1}{2} \\times 12 \\times 15 = 90$.\n\nTotal: $146.5$ cm². Use the radius, not the diameter.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 146.54866776461628,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [6, 0],
+            "radius": 6,
+            "turn": 0,
+            "fill": "shaded"
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [12, 0],
+              [12, -15]
+            ],
+            "names": ["A", "B", "C"],
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "BC",
+            "arrows": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*6^2/2 + 12*15/2 = 146.5"
+      }
+    },
+    {
+      "ref": "t188-b1",
+      "stem_md": "The shape is a semicircle joined to a right-angled triangle.\n\nWork out its area. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "Add the two areas.\n\nThe diameter is $22$ cm, so the radius is $11$ cm. Semicircle: $\\frac{1}{2} \\times \\pi \\times 11^2 = 190.066\\ldots$\n\nTriangle: $\\frac{1}{2} \\times 22 \\times 31 = 341$.\n\nTotal: $531.1$ cm². Use the radius, not the diameter.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 531.0663555421825,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "at": [11, 0],
+            "radius": 11,
+            "turn": 0,
+            "fill": "shaded"
+          },
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [22, 0],
+              [22, -31]
+            ],
+            "names": ["A", "B", "C"],
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "BC",
+            "arrows": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*11^2/2 + 22*31/2 = 531.1"
+      }
+    },
+    {
+      "ref": "t361-a2",
+      "stem_md": "A letter is picked at random from a book. The probability of $A$ is $0.1$, of $I$ is $0.04$, of $O$ is $0.12$ and of $U$ is $0.06$. The letter $E$ is twice as likely as the letter $I$.\n\n$A$, $E$, $I$, $O$ and $U$ are the vowels. Work out the probability that the letter is not a vowel.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "$E$: $2 \\times 0.04 = 0.08$.\n\nAll vowels: $0.1 + 0.08 + 0.04 + 0.12 + 0.06 = 0.4$.\n\nNot a vowel: $1 - 0.4 = 0.6$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.6,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "t361-b2",
+      "stem_md": "A letter is picked at random from a book. The probability of $A$ is $0.05$, of $I$ is $0.08$, of $O$ is $0.11$ and of $U$ is $0.03$. The letter $E$ is twice as likely as the letter $I$.\n\n$A$, $E$, $I$, $O$ and $U$ are the vowels. Work out the probability that the letter is not a vowel.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "$E$: $2 \\times 0.08 = 0.16$.\n\nAll vowels: $0.05 + 0.16 + 0.08 + 0.11 + 0.03 = 0.43$.\n\nNot a vowel: $1 - 0.43 = 0.57$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.57,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "t294-a1",
+      "stem_md": "One box holds $(5x + 11)$ pencils. Another box holds $(7x - 3)$ pencils. Both boxes hold the same number of pencils.\n\nHow many pencils are in each box?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Make the two expressions equal: $5x + 11 = 7x - 3$.\n\n$14 = 2x$, so $x = 7$.\n\nThe question asks for the pencils: $5 \\times 7 + 11 = 46$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 46,
+        "units": ["pencils"]
+      }
+    },
+    {
+      "ref": "t294-b1",
+      "stem_md": "One box holds $(4x + 9)$ pencils. Another box holds $(6x - 5)$ pencils. Both boxes hold the same number of pencils.\n\nHow many pencils are in each box?",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Make the two expressions equal: $4x + 9 = 6x - 5$.\n\n$14 = 2x$, so $x = 7$.\n\nThe question asks for the pencils: $4 \\times 7 + 9 = 37$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 37,
+        "units": ["pencils"]
+      }
+    }
+  ],
+  "items": [
+    {
+      "ref": "t058-a1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0a-using-the-nth-term"
+    },
+    {
+      "ref": "t058-b1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-3-0a-using-the-nth-term"
+    },
+    {
+      "ref": "t288-a2",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
+      "ref": "t288-b2",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
+      "ref": "t239-a2",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "t239-b2",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
+    },
+    {
+      "ref": "t101-a1",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-1-0a-rational-and-irrational-numbers"
+    },
+    {
+      "ref": "t101-b1",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-1-0a-rational-and-irrational-numbers"
+    },
+    {
+      "ref": "t262-a1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
+    },
+    {
+      "ref": "t262-b1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
+    },
+    {
+      "ref": "t299-a1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
+    },
+    {
+      "ref": "t299-b1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
+    },
+    {
+      "ref": "t099-a2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-6-0a-comparing-with-averages-and-range"
+    },
+    {
+      "ref": "t099-b2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-6-0a-comparing-with-averages-and-range"
+    },
+    {
+      "ref": "t356-a2",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "t356-b2",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "t290-a1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
+    },
+    {
+      "ref": "t290-b1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
+    },
+    {
+      "ref": "t380-a1",
+      "slot": 10,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "t380-b1",
+      "slot": 10,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "t180-a1",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "t180-b1",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "t278-a1",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
+    },
+    {
+      "ref": "t278-b1",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
+    },
+    {
+      "ref": "t144-a1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
+    },
+    {
+      "ref": "t144-b1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
+    },
+    {
+      "ref": "t001-a1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-1-0e-highest-common-factor"
+    },
+    {
+      "ref": "t001-b1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-1-0e-highest-common-factor"
+    },
+    {
+      "ref": "t201-a2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "t201-b2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "t163-a1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-2-0a-lines-from-two-intercepts"
+    },
+    {
+      "ref": "t163-b1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-2-0a-lines-from-two-intercepts"
+    },
+    {
+      "ref": "t195-a2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "ref": "t195-b2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "ref": "t160-a2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "t160-b2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "t221-a2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "t221-b2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "t034-a1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "t034-b1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "t188-a1",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/107-shapes-and-measurements/7-2-0a-areas-of-compound-shapes"
+    },
+    {
+      "ref": "t188-b1",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/107-shapes-and-measurements/7-2-0a-areas-of-compound-shapes"
+    },
+    {
+      "ref": "t361-a2",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
+    },
+    {
+      "ref": "t361-b2",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
+    },
+    {
+      "ref": "t294-a1",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+    },
+    {
+      "ref": "t294-b1",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+    }
+  ]
+}

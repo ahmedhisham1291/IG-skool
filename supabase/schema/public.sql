@@ -1071,11 +1071,12 @@ CREATE OR REPLACE FUNCTION "public"."chapter_exam_bests"("p_kids" "uuid"[]) RETU
     SET "search_path" TO ''
     AS $$
   -- The one rule of the chapter grade: the best submitted attempt of a published section exam
-  -- (not a lesson's), per kid and section, as v_unit_test_progress.best_pct. Runs as the caller, so
-  -- the policies decide. As in lesson_progress_of_kids() (adr 0111), each kid's attempts are read by
-  -- key (attempts_kid_idx), so a parent's or a class's read never touches another family's attempts,
-  -- whatever the statistics say. Then the exams these kids handed in are read once, by id: whether a
-  -- chapter's exam is live (adr 0137) is asked for those only, not for the whole catalogue.
+  -- (not a lesson's, not a training exam's), per kid and section, as v_unit_test_progress.best_pct.
+  -- Runs as the caller, so the policies decide. As in lesson_progress_of_kids() (adr 0111), each
+  -- kid's attempts are read by key (attempts_kid_idx), so a parent's or a class's read never touches
+  -- another family's attempts, whatever the statistics say. Then the exams these kids handed in are
+  -- read once, by id: whether a chapter's exam is live (adr 0137) is asked for those only, not for
+  -- the whole catalogue.
   with handed_in as materialized (
     select k.id as kid_id, b.assessment_id, b.best_pct
     from (select distinct u.id from unnest(p_kids) as u(id)) k
@@ -1090,8 +1091,9 @@ CREATE OR REPLACE FUNCTION "public"."chapter_exam_bests"("p_kids" "uuid"[]) RETU
   exams as materialized (
     select a.id, a.section_id
     from public.assessments a
+    join public.sections s on s.id = a.section_id and not s.exams_only
     where a.id = any (array(select distinct h.assessment_id from handed_in h))
-      and a.section_id is not null and a.lesson_id is null and a.kind = 'exam' and a.published
+      and a.lesson_id is null and a.kind = 'exam' and a.published
       and (not (select public.complete_lessons_only()) or public.section_exam_is_live(a.section_id))
   )
   select h.kid_id, e.section_id, max(h.best_pct)
@@ -1888,6 +1890,7 @@ CREATE TABLE IF NOT EXISTS "public"."sections" (
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "ever_published" boolean DEFAULT false NOT NULL,
     "book" "text",
+    "exams_only" boolean DEFAULT false NOT NULL,
     CONSTRAINT "sections_book_length" CHECK ((("book" IS NULL) OR (("char_length"("book") >= 1) AND ("char_length"("book") <= 60)))),
     CONSTRAINT "sections_title_check" CHECK ((("char_length"("title") >= 1) AND ("char_length"("title") <= 120)))
 );
@@ -1901,6 +1904,10 @@ COMMENT ON COLUMN "public"."sections"."ever_published" IS 'True once the section
 
 
 COMMENT ON COLUMN "public"."sections"."book" IS 'The book the unit follows (`Learner 8`), shown as a heading over its units; null: no heading (W181).';
+
+
+
+COMMENT ON COLUMN "public"."sections"."exams_only" IS 'The unit holds an exam and no lessons (docs/adr/0183): it is shown, and its exam open, as soon as the exam is published. Its result is in no chapter grade.';
 
 
 
@@ -2603,6 +2610,35 @@ $$;
 
 
 ALTER FUNCTION "public"."exam_key_revealed"("p_exam" "uuid", "p_question" "uuid") OWNER TO "postgres";
+
+
+CREATE OR REPLACE FUNCTION "public"."exam_only_section_ids"() RETURNS "uuid"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if (select auth.uid()) is not null and not public.strong_session() then
+    return '{}';
+  end if;
+  return array(
+    select s.id
+    from public.sections s
+    join public.subjects su on su.id = s.subject_id
+    where s.exams_only and s.published and su.published
+      and exists (
+        select 1 from public.assessments a
+        where a.section_id = s.id and a.lesson_id is null and a.kind = 'exam' and a.published
+      )
+  );
+end;
+$$;
+
+
+ALTER FUNCTION "public"."exam_only_section_ids"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."exam_only_section_ids"() IS 'Every published unit that holds a published exam and no lessons (docs/adr/0183). Empty for a weak session.';
+
 
 
 CREATE OR REPLACE FUNCTION "public"."family_billing_state"("p_parent" "uuid") RETURNS "jsonb"
@@ -3640,6 +3676,7 @@ begin
           where pl.section_id = v.section_id and public.lesson_is_live(pl.lesson_id)
         )
         or v.section_id = any ((select public.listed_section_ids())::uuid[])
+        or v.section_id = any ((select public.exam_only_section_ids())::uuid[])
       )
     order by v.section_position, v.section_title, v.section_id;
 end;
@@ -4165,6 +4202,24 @@ COMMENT ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_sub
 
 
 
+CREATE OR REPLACE FUNCTION "public"."lessons_of_questions"("p_questions" "uuid"[]) RETURNS TABLE("question_id" "uuid", "lesson_id" "uuid", "title" "text")
+    LANGUAGE "sql" STABLE
+    SET "search_path" TO ''
+    AS $$
+  select q.question_id, l.id, l.title
+  from public.question_lessons q
+  join public.lessons l on l.id = q.lesson_id
+  where q.question_id = any (p_questions) and public.lesson_is_live(l.id)
+$$;
+
+
+ALTER FUNCTION "public"."lessons_of_questions"("p_questions" "uuid"[]) OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."lessons_of_questions"("p_questions" "uuid"[]) IS 'The lesson that teaches each question, only where kids can see it now (docs/adr/0183).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."listed_section_ids"() RETURNS "uuid"[]
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -4213,7 +4268,7 @@ begin
     from public.sections s
     join public.subjects su on su.id = s.subject_id
     where s.published and su.published
-      and (not (select public.complete_lessons_only()) or s.id in (
+      and (not (select public.complete_lessons_only()) or s.exams_only or s.id in (
         select shown.section_id
         from (
           select l.section_id, l.id as lesson_id from public.lessons l
@@ -4258,6 +4313,8 @@ begin
         where lp.lesson_id = any ((select public.live_lesson_ids())::uuid[])
         union all
         select unnest((select public.listed_section_ids())::uuid[])
+        union all
+        select unnest((select public.exam_only_section_ids())::uuid[])
       ))
   );
 end;
@@ -5135,6 +5192,7 @@ CREATE OR REPLACE FUNCTION "public"."publish_unit_test"("p_assessment_id" "uuid"
 declare
   v_section uuid;
   v_published boolean;
+  v_alone boolean;
   v_known public.content_unit_tests;
   v_waiting integer;
 begin
@@ -5149,7 +5207,9 @@ begin
   if exists (select 1 from public.assessments a where a.id = p_assessment_id and a.withdrawn_on is not null) then
     return 0;
   end if;
-  select count(*) filter (where l.status <> 'published') + case when count(*) = 0 then 1 else 0 end
+  v_alone := (select s.exams_only from public.sections s where s.id = v_section);
+  select count(*) filter (where l.status <> 'published')
+    + case when count(*) = 0 and not v_alone then 1 else 0 end
   into v_waiting
   from public.lessons l
   where l.withdrawn_on is null and (l.section_id = v_section
@@ -5159,6 +5219,10 @@ begin
       and v_known.published_test_hash = v_known.test_hash then
       return 0;
     end if;
+    -- No lesson publishes a unit of exams, so its exam does, the first time only: a unit that staff
+    -- hid stays hidden (adr 0074).
+    update public.sections set published = true
+    where id = v_section and exams_only and not published and not ever_published;
     update public.assessments set published = true where id = p_assessment_id and not published;
     update public.content_unit_tests set published_test_hash = test_hash
     where assessment_id = p_assessment_id and test_hash is not null;
@@ -6229,12 +6293,14 @@ CREATE OR REPLACE FUNCTION "public"."section_exam_is_live"("p_section" "uuid") R
     AS $$
 begin
   return public.section_is_published(p_section)
-    and (not public.complete_lessons_only() or coalesce((
-      select bool_and(public.lesson_is_complete(x.id))
-      from public.section_lesson_ids(p_section) as x(id)
-      where (select l.kind from public.lessons l where l.id = x.id) <> 'recap'
-        and public.lesson_is_published(x.id)
-    ), false));
+    and (not public.complete_lessons_only()
+      or exists (select 1 from public.sections s where s.id = p_section and s.exams_only)
+      or coalesce((
+        select bool_and(public.lesson_is_complete(x.id))
+        from public.section_lesson_ids(p_section) as x(id)
+        where (select l.kind from public.lessons l where l.id = x.id) <> 'recap'
+          and public.lesson_is_published(x.id)
+      ), false));
 end;
 $$;
 
@@ -6269,7 +6335,8 @@ begin
   return public.section_is_published(section)
     and (not public.complete_lessons_only()
       or exists (select 1 from public.section_lesson_ids(section) as x(id) where public.lesson_is_live(x.id))
-      or section = any (public.listed_section_ids()));
+      or section = any (public.listed_section_ids())
+      or section = any (public.exam_only_section_ids()));
 end;
 $$;
 
@@ -6635,6 +6702,33 @@ ALTER FUNCTION "public"."set_study_reminder"("p_kid" "uuid", "p_days" integer[],
 
 
 COMMENT ON FUNCTION "public"."set_study_reminder"("p_kid" "uuid", "p_days" integer[], "p_minute" integer) IS 'A parent chooses when their kid is reminded to study; no day turns it off (docs/adr/0164).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."set_unit_test_lessons"("p_unit_key" "text", "p_lessons" "jsonb") RETURNS "void"
+    LANGUAGE "plpgsql"
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_refs jsonb := (select u.question_refs from public.content_unit_tests u where u.unit_key = p_unit_key);
+begin
+  if v_refs is null then
+    raise exception 'not a unit test' using errcode = 'P0002';
+  end if;
+  delete from public.question_lessons q
+  where q.question_id in (select r.value::uuid from jsonb_each_text(v_refs) r);
+  insert into public.question_lessons (question_id, lesson_id)
+  select (v_refs ->> l.key)::uuid, l.value::uuid
+  from jsonb_each_text(p_lessons) l
+  where v_refs ? l.key;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_unit_test_lessons"("p_unit_key" "text", "p_lessons" "jsonb") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."set_unit_test_lessons"("p_unit_key" "text", "p_lessons" "jsonb") IS 'The lesson of each own question of a unit test, as {ref: lesson id}: replaces what was recorded (docs/adr/0183).';
 
 
 
@@ -8493,6 +8587,19 @@ COMMENT ON COLUMN "public"."question_keys"."solution_figure" IS 'The figure of t
 
 
 
+CREATE TABLE IF NOT EXISTS "public"."question_lessons" (
+    "question_id" "uuid" NOT NULL,
+    "lesson_id" "uuid" NOT NULL
+);
+
+
+ALTER TABLE "public"."question_lessons" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."question_lessons" IS 'The lesson that teaches an exam question (docs/adr/0183). Written by content-publish and read by get-attempt-review, both with the service role.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."questions" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "type" "public"."question_type" NOT NULL,
@@ -9051,6 +9158,11 @@ ALTER TABLE ONLY "public"."question_keys"
 
 
 
+ALTER TABLE ONLY "public"."question_lessons"
+    ADD CONSTRAINT "question_lessons_pkey" PRIMARY KEY ("question_id");
+
+
+
 ALTER TABLE ONLY "public"."questions"
     ADD CONSTRAINT "questions_pkey" PRIMARY KEY ("id");
 
@@ -9390,6 +9502,10 @@ CREATE INDEX "push_tokens_token_idx" ON "public"."push_tokens" USING "btree" ("t
 
 
 CREATE INDEX "question_help_question_idx" ON "public"."question_help" USING "btree" ("question_id");
+
+
+
+CREATE INDEX "question_lessons_lesson_idx" ON "public"."question_lessons" USING "btree" ("lesson_id");
 
 
 
@@ -10098,6 +10214,16 @@ ALTER TABLE ONLY "public"."question_keys"
 
 
 
+ALTER TABLE ONLY "public"."question_lessons"
+    ADD CONSTRAINT "question_lessons_lesson_id_fkey" FOREIGN KEY ("lesson_id") REFERENCES "public"."lessons"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."question_lessons"
+    ADD CONSTRAINT "question_lessons_question_id_fkey" FOREIGN KEY ("question_id") REFERENCES "public"."questions"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."questions"
     ADD CONSTRAINT "questions_created_by_fkey" FOREIGN KEY ("created_by") REFERENCES "public"."profiles"("id") ON DELETE SET NULL;
 
@@ -10575,6 +10701,9 @@ CREATE POLICY "question_keys: editor update" ON "public"."question_keys" FOR UPD
 
 
 
+ALTER TABLE "public"."question_lessons" ENABLE ROW LEVEL SECURITY;
+
+
 ALTER TABLE "public"."questions" ENABLE ROW LEVEL SECURITY;
 
 
@@ -10807,6 +10936,10 @@ CREATE POLICY "strong_session" ON "public"."question_help" AS RESTRICTIVE TO "au
 
 
 CREATE POLICY "strong_session" ON "public"."question_keys" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."question_lessons" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
 
@@ -11405,6 +11538,12 @@ GRANT ALL ON FUNCTION "public"."exam_key_revealed"("p_exam" "uuid", "p_question"
 
 
 
+REVOKE ALL ON FUNCTION "public"."exam_only_section_ids"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."exam_only_section_ids"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."exam_only_section_ids"() TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."family_billing_state"("p_parent" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."family_billing_state"("p_parent" "uuid") TO "service_role";
 
@@ -11708,6 +11847,11 @@ GRANT ALL ON FUNCTION "public"."lesson_open_to"("user" "uuid", "lesson" "uuid", 
 REVOKE ALL ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject" "uuid") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."lessons_of_questions"("p_questions" "uuid"[]) FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."lessons_of_questions"("p_questions" "uuid"[]) TO "service_role";
 
 
 
@@ -12186,6 +12330,11 @@ GRANT ALL ON FUNCTION "public"."set_study_reminder"("p_kid" "uuid", "p_days" int
 
 
 
+REVOKE ALL ON FUNCTION "public"."set_unit_test_lessons"("p_unit_key" "text", "p_lessons" "jsonb") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."set_unit_test_lessons"("p_unit_key" "text", "p_lessons" "jsonb") TO "service_role";
+
+
+
 GRANT ALL ON FUNCTION "public"."set_updated_at"() TO "anon";
 GRANT ALL ON FUNCTION "public"."set_updated_at"() TO "authenticated";
 GRANT ALL ON FUNCTION "public"."set_updated_at"() TO "service_role";
@@ -12641,6 +12790,10 @@ GRANT ALL ON TABLE "public"."question_help" TO "service_role";
 
 GRANT ALL ON TABLE "public"."question_keys" TO "service_role";
 GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE "public"."question_keys" TO "authenticated";
+
+
+
+GRANT ALL ON TABLE "public"."question_lessons" TO "service_role";
 
 
 

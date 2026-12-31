@@ -93,6 +93,7 @@ export class FakeContentStore implements ContentStore {
     _position: number,
     book?: string,
     adopt?: boolean,
+    examsOnly?: boolean,
   ) {
     const plain = `${subjectId}/${title}`;
     const key = book === undefined ? plain : `${plain}#${book}`;
@@ -106,8 +107,11 @@ export class FakeContentStore implements ContentStore {
       this.sections.delete(plain);
     }
     if (!this.sections.has(key)) this.sections.set(key, this.#id('b000'));
+    if (examsOnly) this.examSections.add(key);
     return Promise.resolve(this.sections.get(key)!);
   }
+  /** The keys of `sections` made for exams only (adr 0183). */
+  readonly examSections = new Set<string>();
   readonly covers = new Map<string, string[]>();
   setRecapCovers(recapId: string, lessonIds: string[]) {
     this.covers.set(recapId, [...lessonIds]);

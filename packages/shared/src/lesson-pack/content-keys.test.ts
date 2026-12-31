@@ -41,8 +41,14 @@ describe('answer keys in content/', () => {
 
 // Every unit test under content/ (W66c): the schema, its lesson questions against the unit's
 // packs (spares only, unless "reuse"), and its own keys with `unit-test-checks.json`.
-const units = [...new Set(folders.map(([, url]) => new URL('../', url).href))]
-  .map((href) => new URL(href))
+// A unit of exams holds no lessons (docs/adr/0183): every year's unit folders are looked at.
+const units = readdirSync(CONTENT)
+  .filter((year) => year.startsWith('year-'))
+  .flatMap((year) =>
+    readdirSync(new URL(`${year}/`, CONTENT))
+      .sort()
+      .map((unit) => new URL(`${year}/${unit}/`, CONTENT)),
+  )
   .filter((url) => existsSync(new URL('unit-test.json', url)))
   .map((url) => [url.pathname.slice(CONTENT.pathname.length), url] as const);
 

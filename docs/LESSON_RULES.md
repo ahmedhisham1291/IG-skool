@@ -314,6 +314,12 @@ Example, "Surface area of a pyramid", 11 slots of 3: one face; total; which heig
 - It opens for a kid when every lesson of the chapter is complete. Marks and wrong answers show after a try; solutions after the last one.
 - Build a missing exam as the last pull request of the chapter. Format: [`CONTENT_AGENT_BRIEF.md`](CONTENT_AGENT_BRIEF.md#end-of-unit-tests).
 
+### Training exams
+
+- "Year 8 Final Exam Training" is 26 exams over all the chapters ([ADR 0183](adr/0183-final-exam-training.md)), 40 marks, 45 minutes, 2 attempts, open without finishing a lesson. They are made from `tooling/exam-bank/`: change a template there, never the `unit-test.json`.
+- Every question says which lesson `teaches` it; the kid's review links to that lesson.
+- Never copy a question from an exam paper or a workbook. Write our own of the same type.
+
 ## Lab
 
 The lab is the most important thing in the app: elegant, exactly the book's lesson, and a kid wants one more go. The kid moves the maths and sees it answer at once.

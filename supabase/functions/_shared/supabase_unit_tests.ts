@@ -58,6 +58,13 @@ export class SupabaseUnitTestStore implements UnitTestStore {
     return { assessmentId: data.assessment_id, created: data.created };
   }
 
+  async setLessons(unitKey: string, lessons: Record<string, string>): Promise<void> {
+    check(
+      await this.db.rpc('set_unit_test_lessons', { p_unit_key: unitKey, p_lessons: lessons }),
+      'set_unit_test_lessons',
+    );
+  }
+
   async publishUnitTest(assessmentId: string): Promise<number> {
     const res = await this.db.rpc('publish_unit_test', { p_assessment_id: assessmentId });
     return Number(check(res, 'publish_unit_test'));

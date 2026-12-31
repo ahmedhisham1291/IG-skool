@@ -7,6 +7,7 @@ import type {
   SubjectProgressRow,
   UnitTestProgressRow,
 } from '@ig-skool/shared';
+import { TRAINING_BOOK } from '@ig-skool/shared';
 import type { LessonDetail } from './lesson';
 import { buildOutline, type Outline, type OutlineSection } from './outline';
 
@@ -477,6 +478,60 @@ export function sampleThreeBooksOutline(): Outline {
     lessons: [...sampleLessonRows, ...year7Lessons],
     placements: samplePlacements,
     open: true,
+  });
+}
+
+/**
+ * Learner 9 with an important chapter that has an important lesson, and three training exams: one
+ * done, one tried and one new (docs/adr/0183).
+ */
+export function sampleTrainingOutline(open = true): Outline {
+  const chapter = (id: number, position: number, title: string, book: string) => ({
+    ...sampleSectionRows[0]!,
+    section_id: sampleId(id),
+    section_position: position,
+    section_title: title,
+    book,
+    lessons_total: 0,
+    lessons_completed: 0,
+    completed_pct: 0,
+    avg_best_exam_pct: null,
+  });
+  const training = (n: number) => ({
+    ...chapter(50 + n, 200 + n, `${TRAINING_BOOK} ${n}`, TRAINING_BOOK),
+  });
+  const exam = (
+    n: number,
+    state: Pick<UnitTestProgressRow, 'attempts_used' | 'best_pct' | 'status'>,
+  ) => ({
+    ...sampleUnitTestRow({ ...state, lessons_done: 0, lessons_total: 0 }),
+    section_id: sampleId(50 + n),
+    section_position: 200 + n,
+    assessment_id: sampleId(650 + n),
+    title: `${TRAINING_BOOK} ${n}`,
+  });
+  const titles = ['Simultaneous equations', 'Multiplying by a negative'];
+  return buildOutline({
+    subjects: sampleSubjectRows,
+    sections: [
+      { ...chapter(41, 104, 'Equations and inequalities', 'Learner 9'), lessons_total: 2 },
+      chapter(42, 106, 'Statistical investigations', 'Learner 9'),
+      ...[1, 2, 3].map(training),
+    ],
+    lessons: titles.map((lesson_title, i) => ({
+      ...sampleLessonRows[0]!,
+      lesson_id: sampleId(410 + i),
+      lesson_title,
+      lesson_position: i,
+      section_id: sampleId(41),
+      section_position: 104,
+    })),
+    unitTests: [
+      exam(1, { attempts_used: 1, best_pct: 82.5, status: 'done' }),
+      exam(2, { attempts_used: 1, best_pct: null, status: 'tried' }),
+      exam(3, { attempts_used: 0, best_pct: null, status: 'not_started' }),
+    ],
+    open,
   });
 }
 

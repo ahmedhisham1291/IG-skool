@@ -2,7 +2,13 @@
 // collapsible heading per book (W181, docs/adr/0112), each book once and nothing but books, by the
 // same rule as the kid's Learn page (`booksOf`, docs/adr/0118). Books start collapsed; what the
 // parent opens is remembered on this device, per child.
-import { bookNumber, booksOf, chapterNumber, type SectionProgressRow } from '@ig-skool/shared';
+import {
+  bookNumber,
+  booksOf,
+  chapterNumber,
+  isTrainingBook,
+  type SectionProgressRow,
+} from '@ig-skool/shared';
 import { View } from 'react-native';
 import { formatPercent } from '@/lib/format';
 import { strings } from '@/strings';
@@ -23,7 +29,8 @@ export function SectionRows({
     book: s.book,
     position: s.section_position,
     title: s.section_title,
-  }));
+    // The training exams hold no lessons; their results are among the child's exams (adr 0183).
+  })).filter((group) => !isTrainingBook(group.book));
   const kid = sections[0]?.kid_id ?? null;
   const { open, toggle } = useOpenParts(kid ? `parent-${kid}` : null);
   return (

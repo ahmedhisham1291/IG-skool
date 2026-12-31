@@ -107,3 +107,20 @@ Deno.test('get-attempt-review: pictures come as signed links', async () => {
     [false, true, true],
   );
 });
+
+Deno.test(
+  'get-attempt-review: a question names the lesson that teaches it (adr 0183)',
+  async () => {
+    const env = setup();
+    const lesson = { id: LEARN.lesson1, title: 'Back bearings' };
+    env.learning.questionLessons.set(LEARN.qNum, lesson);
+    const id = await submittedExam(env);
+    const res = await call(spec, env, KID1, { attempt_id: id });
+    const review = attemptReviewResponse.parse(res.body.data);
+    assert.equal(review.solutions_open, false, 'also before the solutions are open');
+    assert.deepEqual(
+      review.questions.map((q) => q.lesson),
+      review.questions.map((q) => (q.question_id === LEARN.qNum ? lesson : undefined)),
+    );
+  },
+);

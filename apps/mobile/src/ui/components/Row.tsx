@@ -15,6 +15,8 @@ export interface RowProps {
   /** Anything at the end: an Arc, a Badge, a switch. */
   trailing?: ReactNode;
   icon?: LucideIcon;
+  /** A chip under the title, such as "Important". Say it in `accessibilityLabel` too. */
+  badge?: ReactNode;
   onPress?: () => void;
   /** Rows are separated by hairlines; the last row of a list has none. */
   last?: boolean;
@@ -33,6 +35,7 @@ export function Row({
   value,
   trailing,
   icon,
+  badge,
   onPress,
   last = false,
   destructive = false,
@@ -49,6 +52,7 @@ export function Row({
         <Text variant="bodyLarge" tone={destructive ? 'danger' : quiet ? 'textMuted' : 'text'}>
           {title}
         </Text>
+        {badge}
         {lines.map((line) => (
           <Text key={line} variant="body" tone="textMuted">
             {line}

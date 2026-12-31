@@ -103,7 +103,9 @@ export const packQuestionsSchema = z
 export const RECAP_TITLE_PREFIX = 'Recap: ';
 
 // A lesson's key under content/: `year-<n>/<unit folder>/<lesson folder>`.
-const coverKeySchema = z.string().regex(/^year-(7|8|9|1[0-2])\/[a-z0-9-]{1,80}\/[a-z0-9-]{1,120}$/);
+export const coverKeySchema = z
+  .string()
+  .regex(/^year-(7|8|9|1[0-2])\/[a-z0-9-]{1,80}\/[a-z0-9-]{1,120}$/);
 
 export const lessonPackSchema = z
   .strictObject({

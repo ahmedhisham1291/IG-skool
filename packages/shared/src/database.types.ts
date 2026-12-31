@@ -3160,6 +3160,58 @@ export type Database = {
           },
         ];
       };
+      question_lessons: {
+        Row: {
+          lesson_id: string;
+          question_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          lesson_id: string;
+          question_id: string;
+        };
+        Update: {
+          lesson_id?: string;
+          question_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'question_lessons_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'lessons';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'question_lessons_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_completable_lessons';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'question_lessons_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_progress';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'question_lessons_lesson_id_fkey';
+            columns: ['lesson_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_lesson_state';
+            referencedColumns: ['lesson_id'];
+          },
+          {
+            foreignKeyName: 'question_lessons_question_id_fkey';
+            columns: ['question_id'];
+            isOneToOne: true;
+            referencedRelation: 'questions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       questions: {
         Row: {
           calculator: boolean;
@@ -3349,6 +3401,7 @@ export type Database = {
           book: string | null;
           created_at: string;
           ever_published: boolean;
+          exams_only: boolean;
           id: string;
           position: number;
           published: boolean;
@@ -3361,6 +3414,7 @@ export type Database = {
           book?: string | null;
           created_at?: string;
           ever_published?: boolean;
+          exams_only?: boolean;
           id?: string;
           position?: number;
           published?: boolean;
@@ -3372,6 +3426,7 @@ export type Database = {
           book?: string | null;
           created_at?: string;
           ever_published?: boolean;
+          exams_only?: boolean;
           id?: string;
           position?: number;
           published?: boolean;
@@ -4520,6 +4575,7 @@ export type Database = {
       email_code_locked_for: { Args: { p_address: string }; Returns: number };
       end_session: { Args: { p_session: string; p_user: string }; Returns: undefined };
       exam_key_revealed: { Args: { p_exam: string; p_question?: string }; Returns: boolean };
+      exam_only_section_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
       family_billing_state: { Args: { p_parent: string }; Returns: Json };
       family_max_kids: { Args: Record<PropertyKey, never>; Returns: number };
       find_kid_code: {
@@ -4808,6 +4864,14 @@ export type Database = {
           isOneToOne: false;
           isSetofReturn: true;
         };
+      };
+      lessons_of_questions: {
+        Args: { p_questions: string[] };
+        Returns: {
+          lesson_id: string;
+          question_id: string;
+          title: string;
+        }[];
       };
       listed_section_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
       live_exam_section_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
@@ -5100,6 +5164,7 @@ export type Database = {
         Args: { p_days: number[]; p_kid: string; p_minute: number };
         Returns: undefined;
       };
+      set_unit_test_lessons: { Args: { p_lessons: Json; p_unit_key: string }; Returns: undefined };
       set_weekly_goal: { Args: { p_goal: number }; Returns: number };
       setting_int: {
         Args: { p_default: number; p_key: string; p_max: number; p_min: number };
