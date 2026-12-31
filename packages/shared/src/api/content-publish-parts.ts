@@ -24,7 +24,7 @@ export const publishSubjectSchema = z.strictObject({
   position: position.optional(),
 });
 
-/** The book a unit follows (`Learner 8`), from content/year-<n>/books.json (W181, adr 0108). */
+/** The book a unit follows (`Level 8`), from content/year-<n>/books.json (W181, adr 0108). */
 export const bookTitle = z.string().trim().min(1).max(60);
 
 /**

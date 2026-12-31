@@ -43,7 +43,7 @@ describe('the withdrawn marker (docs/adr/0129)', () => {
   });
 
   it.each(['page 160', 'pages 160 to 165', 'p. 160', 'pp. 160-165'])('takes %s', (page) => {
-    const reason = `Learner 8, section 7.6, ${page}: not taught`;
+    const reason = `Level 8, section 7.6, ${page}: not taught`;
     expect(withdrawnSchema.safeParse({ ...marker, reason }).success).toBe(true);
   });
 

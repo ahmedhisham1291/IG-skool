@@ -1,5 +1,5 @@
 -- W181 (docs/adr/0108): a lesson shown in a unit of a second book is one lesson, never a copy.
--- The world's lesson1 (home: 'Test section') is placed in a 'Learner 9' unit of the same subject.
+-- The world's lesson1 (home: 'Test section') is placed in a 'Level 9' unit of the same subject.
 -- kid1 completed it with one submitted exam; kid3 watched half; kid2 has nothing.
 begin;
 create extension if not exists pgtap with schema extensions;
@@ -8,11 +8,11 @@ select plan(37);
 
 select tests.make_world();
 
-update public.sections set book = 'Learner 8' where id = tests.uid('section');
+update public.sections set book = 'Level 8' where id = tests.uid('section');
 insert into public.sections (id, subject_id, title, position, published, book) values
-  ('21600000-0000-4000-8000-000000000001', tests.uid('subject'), 'Graphs', 110, true, 'Learner 9'),
-  ('21600000-0000-4000-8000-000000000002', tests.uid('subject'), 'Fractions', 108, false, 'Learner 9'),
-  ('21600000-0000-4000-8000-000000000006', tests.uid('subject'), 'Angles', 105, true, 'Learner 9');
+  ('21600000-0000-4000-8000-000000000001', tests.uid('subject'), 'Graphs', 110, true, 'Level 9'),
+  ('21600000-0000-4000-8000-000000000002', tests.uid('subject'), 'Fractions', 108, false, 'Level 9'),
+  ('21600000-0000-4000-8000-000000000006', tests.uid('subject'), 'Angles', 105, true, 'Level 9');
 insert into public.subjects (id, slug, title, published, school_year) values
   ('21600000-0000-4000-8000-000000000003', 'other-year', 'Other year', true, 9);
 insert into public.sections (id, subject_id, title, published) values
@@ -52,8 +52,8 @@ select results_eq(
   format($$ select section_id, lessons_total, lessons_completed, book from public.kid_section_progress(%L)
      where section_id in (%L, '21600000-0000-4000-8000-000000000001', '21600000-0000-4000-8000-000000000002')
      order by section_position $$, tests.uid('kid1'), tests.uid('section')),
-  $$ values (tests.uid('section'), 1::bigint, 1::bigint, 'Learner 8'::text),
-            ('21600000-0000-4000-8000-000000000001'::uuid, 1::bigint, 1::bigint, 'Learner 9'::text) $$,
+  $$ values (tests.uid('section'), 1::bigint, 1::bigint, 'Level 8'::text),
+            ('21600000-0000-4000-8000-000000000001'::uuid, 1::bigint, 1::bigint, 'Level 9'::text) $$,
   'each book''s unit counts the lesson it shows, done in both (the unpublished unit is not listed)');
 select results_eq(
   format($$ select lessons_total, lessons_completed, avg_best_exam_pct from public.kid_subject_progress(%L)

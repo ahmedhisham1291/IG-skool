@@ -1,4 +1,4 @@
-// Exam questions for the chapters of Learner 8.
+// Exam questions for the chapters of Level 8.
 import { DEG, MONEY, R, co, factors, fr, frac, gcd, q, sg, sq } from '../lib.mjs';
 const pf = (n) => {
   const c = {};

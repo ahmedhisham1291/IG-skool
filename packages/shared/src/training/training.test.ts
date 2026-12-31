@@ -15,7 +15,7 @@ describe('the training book', () => {
     const units = [...examUnitsOf(parsed.books).values()];
     expect(units).toHaveLength(26);
     expect(units[0]).toEqual({ title: `${TRAINING_BOOK} 1`, position: 201, book: TRAINING_BOOK });
-    expect(isTrainingBook('Learner 8')).toBe(false);
+    expect(isTrainingBook('Level 8')).toBe(false);
   });
 
   it('holds what the question bank makes', () => {
@@ -28,11 +28,11 @@ describe('the training book', () => {
 
 describe('important chapters and lessons', () => {
   it('are named by book, chapter and title', () => {
-    expect(isImportantChapter('Learner 9', 4)).toBe(true);
-    expect(isImportantChapter('Learner 9', 6)).toBe(false);
+    expect(isImportantChapter('Level 9', 4)).toBe(true);
+    expect(isImportantChapter('Level 9', 6)).toBe(false);
     expect(isImportantChapter(null, 4)).toBe(false);
-    expect(isImportantLesson('Learner 9', 4, 'Simultaneous equations')).toBe(true);
-    expect(isImportantLesson('Learner 8', 4, 'Simultaneous equations')).toBe(false);
+    expect(isImportantLesson('Level 9', 4, 'Simultaneous equations')).toBe(true);
+    expect(isImportantLesson('Level 8', 4, 'Simultaneous equations')).toBe(false);
   });
 
   it('are the smaller part of each book', () => {

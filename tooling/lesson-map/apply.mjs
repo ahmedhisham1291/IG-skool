@@ -45,9 +45,9 @@ function unitFolders() {
     .filter((n) => /^\d+-/.test(n) && fs.statSync(path.join(yearDir, n)).isDirectory());
 }
 
-/** The unit folder of a chapter: Learner 8 at its number, Learner 9 at 100 plus its number. */
+/** The unit folder of a chapter: Level 8 at its number, Level 9 at 100 plus its number. */
 function unitFolderFor(book, unit) {
-  const number = book === 'Learner 8' ? unit.number : 100 + unit.number;
+  const number = book === 'Level 8' ? unit.number : 100 + unit.number;
   const found = unitFolders().find((n) => Number(n.split('-')[0]) === number);
   return found ?? `${String(number).padStart(2, '0')}-${slugOf(unit.title, 60)}`;
 }
@@ -103,7 +103,7 @@ export function apply(map) {
   };
   const created = new Map();
   const otherUnits = [];
-  for (const book of map.books.filter((b) => b.title !== 'Learner 7')) {
+  for (const book of map.books.filter((b) => b.title !== 'Level 7')) {
     for (const unit of book.units) {
       const unitFolder = unitFolderFor(book.title, unit);
       const listed = [];
@@ -167,7 +167,7 @@ export function apply(map) {
           items,
         });
       } else if (fs.existsSync(testFile)) fs.rmSync(testFile);
-      if (book.title !== 'Learner 8' && listed.length > 0) {
+      if (book.title !== 'Level 8' && listed.length > 0) {
         const own = fs.existsSync(path.join(yearDir, unitFolder));
         otherUnits.push({
           number: unit.number,
@@ -202,7 +202,7 @@ export function apply(map) {
     }
   }
   const books = readJson(path.join(yearDir, 'books.json'));
-  books.books = [{ title: 'Learner 9', position: 100, units: otherUnits }];
+  books.books = [{ title: 'Level 9', position: 100, units: otherUnits }];
   writeJson(path.join(yearDir, 'books.json'), books);
   return created;
 }

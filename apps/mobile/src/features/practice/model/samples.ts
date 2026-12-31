@@ -11,6 +11,6 @@ export const placementSample: PlacementChapterRow[] = [
   section_id: `50000000-0000-4000-8000-00000000000${i}`,
   section_title: title as string,
   section_position: 100 + i + 1,
-  book: 'Learner 8',
+  book: 'Level 8',
   is_correct: right as boolean,
 }));

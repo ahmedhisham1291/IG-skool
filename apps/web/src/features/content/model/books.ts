@@ -1,4 +1,4 @@
-// A subject whose units follow books, such as Learner 8 and Learner 9, is shown by book
+// A subject whose units follow books, such as Level 8 and Level 9, is shown by book
 // (docs/adr/0108): one row per book in the content list, and one screen per book. A book is only a
 // view: every subject action still acts on the whole subject.
 
@@ -26,7 +26,7 @@ export function countBooks(sections: CountedSection[]): SubjectBook[] {
   }));
 }
 
-/** The whole subject in words: "Mathematics, Year 8 (Learner 8 and Learner 9)". */
+/** The whole subject in words: "Mathematics, Year 8 (Level 8 and Level 9)". */
 export function subjectName(
   subject: Pick<SubjectSummary, 'title' | 'schoolYear' | 'books'>,
 ): string {

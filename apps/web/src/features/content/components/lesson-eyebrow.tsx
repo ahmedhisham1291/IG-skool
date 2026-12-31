@@ -7,7 +7,7 @@ import type { LessonDetail } from '../model/types';
 
 /**
  * Back to the lesson's subject, or its book there, named by its path: "Mathematics › Mensuration", with the unit's
- * book when it has one: "Mathematics › Learner 9 › Fractions" (docs/adr/0108).
+ * book when it has one: "Mathematics › Level 9 › Fractions" (docs/adr/0108).
  */
 function LessonEyebrow({ lesson }: { lesson: Pick<LessonDetail, 'subject' | 'section'> }) {
   return (

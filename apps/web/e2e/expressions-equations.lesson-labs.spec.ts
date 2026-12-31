@@ -1,4 +1,4 @@
-// The lesson labs of Learner 8, chapter 2 (Expressions, formulae and equations), played by touch: the blocks
+// The lesson labs of Level 8, chapter 2 (Expressions, formulae and equations), played by touch: the blocks
 // each lab is built round, then every question with its usual mistakes.
 import { expect, test } from '@playwright/test';
 

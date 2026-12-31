@@ -4,13 +4,13 @@ Every field App Store Connect asks for before "Submit for review", in the order 
 
 Apple's rules were checked on Apple's own pages on **14 December 2026** (list at the end). Apple changes these pages; if a field below no longer matches what you see, follow the page and tell the team.
 
-Launch configuration this checklist is written for: parents sign up with an email address and a password (a 6-digit code by email, at sign-up only) and sign in with those two; no second step, no WhatsApp, no authenticator app (docs/adr/0132); only parents, students and admins; students and parents see complete lessons only (docs/adr/0137), in the books Learner 7 (one lesson so far), Learner 8 and Learner 9. The Apple and Google sign-in buttons are hidden (docs/adr/0125).
+Launch configuration this checklist is written for: parents sign up with an email address and a password (a 6-digit code by email, at sign-up only) and sign in with those two; no second step, no WhatsApp, no authenticator app (docs/adr/0132); only parents, students and admins; students and parents see complete lessons only (docs/adr/0137), in the books Level 7 (one lesson so far), Level 8 and Level 9. The Apple and Google sign-in buttons are hidden (docs/adr/0125).
 
 ## State on 27 December 2026
 
 **Done**
 - `version` is 1.0.0 in `apps/mobile/app.config.ts`; export compliance is answered in the build.
-- The content switches of production are as this checklist says (read there today): second step for parents off, teachers off, complete lessons only on, free period on. Published and visible that morning: 21 lessons (15 in Learner 8, 6 in Learner 9), 26 recap videos, 2 chapter exams. Added the same day: a second stem-and-leaf lesson in Learner 8, and Learner 7 with one lesson (Perimeter).
+- The content switches of production are as this checklist says (read there today): second step for parents off, teachers off, complete lessons only on, free period on. Published and visible that morning: 21 lessons (15 in Level 8, 6 in Level 9), 26 recap videos, 2 chapter exams. Added the same day: a second stem-and-leaf lesson in Level 8, and Level 7 with one lesson (Perimeter).
 - The texts in `listing.md` and `review-notes.md` match that. The website is https://ig-skool.com, with `/privacy`, `/terms` and `/support`.
 - Decided: seller Ahmed Hisham, copyright `2026 Ahmed Hisham`, review account `review@ig-skool.com` (its mail is forwarded to the owner).
 
@@ -211,7 +211,7 @@ Upload the files in this order (drag the whole folder into the matching size in 
 
 How they were made: `pnpm --filter @ig-skool/mobile screenshots --store` renders the app's real screens from the development gallery (the same tooling as `docs/screenshots/mobile/`) in Chromium at Apple's sizes, with invented sample data (names such as Omar and Laila, no real person). Limits: the screens are the web rendering of the phone screens, without the iPhone status bar; the video is a still frame drawn from the lesson's own video page (the gallery cannot play Mux video).
 
-**Taken again on 27 December 2026 and looked at: ready to upload.** The lessons, chapters, notes, video frame and lab are the published ones of that day (Learner 8, Chapter 16, "Frequency diagrams: counted data"); the students and their progress are invented; the quiz and exam questions are samples of the same kinds as the app's own questions. The data is in the gallery entries `store-…` of the phone app (`storeSamples.ts` of the learn feature and the `Store pictures` group). Correct it there and run the script again when the books change much.
+**Taken again on 27 December 2026 and looked at: ready to upload.** The lessons, chapters, notes, video frame and lab are the published ones of that day (Level 8, Chapter 16, "Frequency diagrams: counted data"); the students and their progress are invented; the quiz and exam questions are samples of the same kinds as the app's own questions. The data is in the gallery entries `store-…` of the phone app (`storeSamples.ts` of the learn feature and the `Store pictures` group). Correct it there and run the script again when the books change much.
 
 **iPad: on (owner's decision, 16 December 2026).** `apps/mobile/app.config.ts` keeps `supportsTablet: true`, so the app runs as an iPad app, App Review may test it on an iPad, and the `ipad-13/` set must be uploaded. Expo then declares all four iPad orientations (Apple requires them for iPad multitasking), so the app also runs turned and in split view: the reading column stays centred at 560 points and the lesson video is capped (docs/adr/0106). Not checked on a real iPad yet: see docs/SETUP.md, "Tablets".
 

@@ -1,4 +1,4 @@
-// Exam questions for chapters 6, 8, 11, 12 and 15 of Learner 9.
+// Exam questions for chapters 6, 8, 11, 12 and 15 of Level 9.
 import { R, fr, frac, gcd, q } from '../lib.mjs';
 const sum = (l) => l.reduce((a, b) => a + b, 0);
 

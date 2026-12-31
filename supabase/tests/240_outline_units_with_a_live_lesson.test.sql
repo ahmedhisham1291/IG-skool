@@ -14,10 +14,10 @@ select tests.make_world();
 -- placement of the world's live lesson, "Placed draft" only a placement of the draft lesson.
 insert into public.sections (id, subject_id, title, published, position, book) values
   ('24000000-0000-4000-8000-000000000001', tests.uid('subject'), 'Old demo', true, 1, null),
-  ('24000000-0000-4000-8000-000000000002', tests.uid('subject'), 'Empty', true, 2, 'Learner 7'),
-  ('24000000-0000-4000-8000-000000000003', tests.uid('subject'), 'Soon', true, 3, 'Learner 7'),
-  ('24000000-0000-4000-8000-000000000004', tests.uid('subject'), 'Placed', true, 101, 'Learner 9'),
-  ('24000000-0000-4000-8000-000000000005', tests.uid('subject'), 'Placed draft', true, 102, 'Learner 9');
+  ('24000000-0000-4000-8000-000000000002', tests.uid('subject'), 'Empty', true, 2, 'Level 7'),
+  ('24000000-0000-4000-8000-000000000003', tests.uid('subject'), 'Soon', true, 3, 'Level 7'),
+  ('24000000-0000-4000-8000-000000000004', tests.uid('subject'), 'Placed', true, 101, 'Level 9'),
+  ('24000000-0000-4000-8000-000000000005', tests.uid('subject'), 'Placed draft', true, 102, 'Level 9');
 insert into public.lessons (id, section_id, title, status, position) values
   ('24000000-0000-4000-8000-000000000011', '24000000-0000-4000-8000-000000000001', 'Demo one', 'draft', 1),
   ('24000000-0000-4000-8000-000000000012', '24000000-0000-4000-8000-000000000001', 'Demo two', 'draft', 2),

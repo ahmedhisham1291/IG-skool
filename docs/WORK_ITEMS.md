@@ -609,6 +609,14 @@ Asked by the owner on 31 December 2026: the repository becomes private in the ne
 
 Asked by the owner on 31 December 2026: "This is the list of most important topics. Learner 8: chapters 13, 11, 15, 2. Learner 9: 4, 13, 15. Make sure all these chapters are perfect in Lab." The owner gave all four books: both learner's books and both workbooks (outside this repository, as always). W496: Learner 8 chapter 11, 11 new labs. W498: Learner 9 chapter 4, 6 new labs. W499: the five chapters that have labs already, read again question by question against both books of their year. Done when: every type of question of both books that a phone can ask is in a lab, every view was looked at, and the labs are live.
 
+## W511 Level instead of Learner
+
+Asked by the owner on 31 December 2026: the books are called Level 7, Level 8 and Level 9 (docs/adr/0184). Done when: no screen, lab or store text says "Learner 8", the database is renamed with it, and CI is green.
+
+## W512 The rules for original content agree
+
+Asked by the owner on 31 December 2026: change the documents only, no lab and no question. New content is planned from our own topic list (docs/adr/0185). Done when: no rule tells an agent to plan from a book, the record of the existing labs is kept, and CI is green.
+
 ## W515 The live app on an Android phone
 
 Asked by the owner on 31 December 2026: an Android app to install from a link that uses the live server, not the test server. Done when: "App build" makes the live app as an APK (docs/adr/0064, point 8), CI is green, and the owner has the link.

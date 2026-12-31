@@ -1,4 +1,4 @@
-// The lesson labs of Learner 9, chapter 13 (Position and transformation), played by touch: the maps and grids
+// The lesson labs of Level 9, chapter 13 (Position and transformation), played by touch: the maps and grids
 // each lab is built round, then every question with its usual mistakes.
 import { expect, test } from '@playwright/test';
 

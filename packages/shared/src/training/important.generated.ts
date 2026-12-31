@@ -1,7 +1,7 @@
 // Made by tooling/exam-bank/important.mjs from tooling/exam-bank/weights.json: do not edit.
 export const IMPORTANT = [
   {
-    book: 'Learner 8',
+    book: 'Level 8',
     chapters: [1, 2, 14, 16],
     lessons: [
       { chapter: 1, title: 'Squares and square roots' },
@@ -24,7 +24,7 @@ export const IMPORTANT = [
     ],
   },
   {
-    book: 'Learner 9',
+    book: 'Level 9',
     chapters: [2, 4, 5, 13, 15],
     lessons: [
       { chapter: 1, title: 'Negative indices' },

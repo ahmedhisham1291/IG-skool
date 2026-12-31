@@ -51,7 +51,7 @@ export interface ShelfUnit {
  * the content names its book (`books.json`), and the server already leaves out a unit with no
  * live lesson (kid_section_progress). Books come in the order of their first unit's book number
  * (a subject's main book first, docs/adr/0108), then by name with numbers read as numbers
- * ("Learner 7", "Learner 8", "Learner 9"); a book's units by position, then title.
+ * ("Level 7", "Level 8", "Level 9"); a book's units by position, then title.
  */
 export function booksOf<T>(
   units: readonly T[],

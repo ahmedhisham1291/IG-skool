@@ -318,7 +318,7 @@ export const familyGallery: GalleryEntry[] = [
   { id: 'kid-page', title: 'Child, progress', group: g, render: () => kidPage({}) },
   {
     id: 'kid-page-three-books',
-    title: 'Child, progress: Learner 7, 8 and 9 from two subjects, each once (docs/adr/0118)',
+    title: 'Child, progress: Level 7, 8 and 9 from two subjects, each once (docs/adr/0118)',
     group: g,
     render: () =>
       kidPage({

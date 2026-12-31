@@ -1,4 +1,4 @@
-// The lesson labs of Learner 8, chapter 15 (Distance, area and volume), played by touch: the
+// The lesson labs of Level 8, chapter 15 (Distance, area and volume), played by touch: the
 // drawing each lab is built round, then every question with its usual mistakes. The parallelogram
 // lab has its own file.
 import { expect, test } from '@playwright/test';

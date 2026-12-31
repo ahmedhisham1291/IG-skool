@@ -61,12 +61,12 @@ it('asks one question of each chapter without help, then shows where to begin', 
   jest
     .mocked(markPlacement)
     .mockResolvedValue({ result: { ...SAMPLE_MARKED[0]!, is_correct: true } });
-  await render(<PlacementScreen books={['Learner 7', 'Learner 8']} onOpenChapter={openChapter} />, {
+  await render(<PlacementScreen books={['Level 7', 'Level 8']} onOpenChapter={openChapter} />, {
     wrapper,
   });
-  await fireEvent.press(await screen.findByRole('tab', { name: 'Learner 8' }));
+  await fireEvent.press(await screen.findByRole('tab', { name: 'Level 8' }));
   await press(words.begin);
-  expect(drawPlacement).toHaveBeenCalledWith('Learner 8');
+  expect(drawPlacement).toHaveBeenCalledWith('Level 8');
   await fireEvent.press(
     await screen.findByRole('radio', { name: strings.assessments.choice('B') }),
   );
@@ -82,7 +82,7 @@ it('asks one question of each chapter without help, then shows where to begin', 
 it('says when a book has no test yet', async () => {
   jest.mocked(fetchPlacement).mockResolvedValue([]);
   jest.mocked(drawPlacement).mockResolvedValue({ total: 0, answered: 0, questions: [] });
-  await render(<PlacementScreen books={['Learner 7']} onOpenChapter={openChapter} />, {
+  await render(<PlacementScreen books={['Level 7']} onOpenChapter={openChapter} />, {
     wrapper,
   });
   await press(words.begin);

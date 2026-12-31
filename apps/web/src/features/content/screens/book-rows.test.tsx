@@ -45,7 +45,7 @@ const actions = {
   remove: done(),
 };
 const wrap = (node: React.ReactNode) => render(<ToastProvider>{node}</ToastProvider>);
-const WHOLE = 'Mathematics, Year 8 (Learner 8 and Learner 9)';
+const WHOLE = 'Mathematics, Year 8 (Level 8 and Level 9)';
 const year8 = mockSubjects[1]!;
 
 describe('the content list', () => {
@@ -55,12 +55,12 @@ describe('the content list', () => {
     wrap(<SubjectsScreen subjects={mockSubjects} actions={actions} />);
     const links = within(list()).getAllByRole('link');
     expect(links.map((a) => a.textContent)).toEqual([
-      'Learner 7',
-      'Learner 8',
-      'Learner 9',
+      'Level 7',
+      'Level 8',
+      'Level 9',
       'Statistics',
     ]);
-    expect(links[2]!.getAttribute('href')).toBe(`/admin/content/${year8.id}?book=Learner%209`);
+    expect(links[2]!.getAttribute('href')).toBe(`/admin/content/${year8.id}?book=Level%209`);
     expect(within(list()).getByText('Mathematics, Year 8, 15 chapters')).toBeTruthy();
   });
 
@@ -81,7 +81,7 @@ describe('the content list', () => {
   it("names the whole subject in a book's menu and in the delete dialog", async () => {
     wrap(<SubjectsScreen subjects={mockSubjects} actions={actions} />);
     const open = () =>
-      fireEvent.keyDown(screen.getByRole('button', { name: t.section.actions('Learner 9') }), {
+      fireEvent.keyDown(screen.getByRole('button', { name: t.section.actions('Level 9') }), {
         key: 'Enter',
       });
     open();
@@ -112,18 +112,18 @@ describe("a book's screen", () => {
       <SubjectScreen
         access={{ openToAll: false, setFree: null }}
         subject={mockBooksTree}
-        book="Learner 9"
+        book="Level 9"
         actions={actions}
       />,
     );
-    expect(screen.getByRole('heading', { level: 1, name: 'Learner 9' })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: 'Level 9' })).toBeTruthy();
     expect(screen.getByText('Mathematics, Year 8, 2 chapters')).toBeTruthy();
-    expect(units()).toEqual(['Learner 9, 1 lesson', 'Learner 9, 0 lessons']);
+    expect(units()).toEqual(['Level 9, 1 lesson', 'Level 9, 0 lessons']);
     const nav = within(screen.getByRole('navigation', { name: t.subject.booksLabel }));
-    expect(nav.getByRole('link', { name: 'Learner 8' }).getAttribute('href')).toBe(
-      `/admin/content/${mockBooksTree.id}?book=Learner%208`,
+    expect(nav.getByRole('link', { name: 'Level 8' }).getAttribute('href')).toBe(
+      `/admin/content/${mockBooksTree.id}?book=Level%208`,
     );
-    expect(nav.getByRole('link', { name: 'Learner 9' }).getAttribute('aria-current')).toBe('page');
+    expect(nav.getByRole('link', { name: 'Level 9' }).getAttribute('aria-current')).toBe('page');
     expect(nav.getByRole('link', { name: t.subject.whole })).toBeTruthy();
     expect(screen.queryByRole('button', { name: t.subject.hide })).toBeNull();
   });
@@ -150,7 +150,7 @@ describe("a book's screen", () => {
       <SubjectScreen
         access={{ openToAll: false, setFree: null }}
         subject={one}
-        book="Learner 8"
+        book="Level 8"
         actions={actions}
       />,
     );
@@ -163,11 +163,11 @@ describe("a book's screen", () => {
       <SubjectScreen
         access={{ openToAll: false, setFree: null }}
         subject={mockBooksTree}
-        book="Learner 9"
+        book="Level 9"
         actions={actions}
       />,
     );
-    fireEvent.keyDown(screen.getByRole('button', { name: t.order.handle('Learner 9 › Graphs') }), {
+    fireEvent.keyDown(screen.getByRole('button', { name: t.order.handle('Level 9 › Graphs') }), {
       key: 'ArrowUp',
     });
     const [a, b, c, d] = mockBooksTree.sections.map((s) => s.id);
@@ -178,7 +178,7 @@ describe("a book's screen", () => {
         ids: [a, b, d, c],
       }),
     );
-    expect(units()).toEqual(['Learner 9, 0 lessons', 'Learner 9, 1 lesson']);
+    expect(units()).toEqual(['Level 9, 0 lessons', 'Level 9, 1 lesson']);
   });
 
   it('opens the whole subject after adding a section, which has no book yet', async () => {
@@ -186,7 +186,7 @@ describe("a book's screen", () => {
       <SubjectScreen
         access={{ openToAll: false, setFree: null }}
         subject={mockBooksTree}
-        book="Learner 9"
+        book="Level 9"
         actions={actions}
       />,
     );

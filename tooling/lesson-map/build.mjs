@@ -89,7 +89,7 @@ export function build() {
   const recaps = Object.keys(OLD_BOOK).map((folder) => {
     const old = olds[folder];
     const covers = [...lessons.values()].filter((l) => l.from === folder).map((l) => l.id);
-    const place = OLD_BOOK[folder] === 'L8' ? 'Learner 8' : 'Learner 9';
+    const place = OLD_BOOK[folder] === 'L8' ? 'Level 8' : 'Level 9';
     const placed = covers.filter((id) => lessons.get(id).book === place);
     const seconds = Math.round(old.sceneEnds.at(-1));
     const check = RECAP_L8_CHECK[folder];

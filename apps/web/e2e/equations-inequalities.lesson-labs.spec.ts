@@ -1,4 +1,4 @@
-// The lesson labs of Learner 9, chapter 4 (Equations and inequalities), played by touch: the
+// The lesson labs of Level 9, chapter 4 (Equations and inequalities), played by touch: the
 // bars, graphs and number lines each lab is built round, then every question with its usual mistakes.
 import { expect, test } from '@playwright/test';
 

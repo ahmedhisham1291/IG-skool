@@ -79,7 +79,7 @@ function section(n: number, title: string, done: number, total: number, avg: num
     section_title: title,
     section_position: n,
     last_activity_at: null,
-    book: 'Learner 8',
+    book: 'Level 8',
   } satisfies SectionProgressRow;
 }
 
@@ -99,12 +99,12 @@ export const storeKid: KidSummaryRow = {
 };
 
 export const storeSections: SectionProgressRow[] = [
-  { ...section(30, 'Shapes, area and volume', 0, 1, null), book: 'Learner 7' },
+  { ...section(30, 'Shapes, area and volume', 0, 1, null), book: 'Level 7' },
   section(31, 'Interpreting and discussing results', 5, 16, 88),
   {
     ...section(32, 'Interpreting and discussing results', 0, 6, null),
     section_position: 115,
-    book: 'Learner 9',
+    book: 'Level 9',
   },
 ];
 
@@ -114,8 +114,8 @@ const YEAR7 = '00000000-0000-4000-8000-000000000702';
 function bookUnit(n: number, book: string | null, position: number, title: string) {
   return {
     ...section(700 + n, title, 0, 1, null),
-    // Year 7 is a subject of its own; Year 8 holds Learner 8 and Learner 9.
-    subject_id: book === 'Learner 8' || book === 'Learner 9' ? SUBJECT : YEAR7,
+    // Year 7 is a subject of its own; Year 8 holds Level 8 and Level 9.
+    subject_id: book === 'Level 8' || book === 'Level 9' ? SUBJECT : YEAR7,
     section_position: position,
     book,
   } satisfies SectionProgressRow;
@@ -126,12 +126,12 @@ function bookUnit(n: number, book: string | null, position: number, title: strin
  * two subjects: the books arrive interleaved, with an old unit without a book at chapter 1's place.
  */
 export const sampleThreeBookSections: SectionProgressRow[] = [
-  bookUnit(1, 'Learner 7', 1, 'Integers'),
-  bookUnit(2, 'Learner 8', 1, 'Integers'),
+  bookUnit(1, 'Level 7', 1, 'Integers'),
+  bookUnit(2, 'Level 8', 1, 'Integers'),
   bookUnit(3, null, 1, 'Number'),
-  bookUnit(4, 'Learner 7', 2, 'Expressions, formulae and equations'),
-  bookUnit(5, 'Learner 8', 2, 'Expressions, formulae and equations'),
-  bookUnit(6, 'Learner 9', 101, 'Number and calculation'),
+  bookUnit(4, 'Level 7', 2, 'Expressions, formulae and equations'),
+  bookUnit(5, 'Level 8', 2, 'Expressions, formulae and equations'),
+  bookUnit(6, 'Level 9', 101, 'Number and calculation'),
 ];
 
 function lesson(

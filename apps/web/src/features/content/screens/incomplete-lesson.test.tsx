@@ -60,7 +60,7 @@ describe('a published lesson that is not complete', () => {
   it('still says that students see a complete one, here and in its other unit', () => {
     editor(complete);
     expect(text()).toContain(t.editor.liveNote);
-    expect(text()).toContain('Students also see this lesson in Learner 9 › Fractions');
+    expect(text()).toContain('Students also see this lesson in Level 9 › Fractions');
     expect(text()).not.toContain('Coming Soon for kids');
   });
 

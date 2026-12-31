@@ -40,7 +40,7 @@ export interface SubjectSummary {
 export interface UnitRef {
   id: string;
   title: string;
-  /** The book the unit belongs to, such as "Learner 9"; null in a year without books. */
+  /** The book the unit belongs to, such as "Level 9"; null in a year without books. */
   book: string | null;
   /** Whether the unit itself is published: kids see a placed lesson there only then. */
   published: boolean;

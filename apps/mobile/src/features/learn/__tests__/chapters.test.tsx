@@ -56,7 +56,7 @@ describe('open state', () => {
   });
 
   it("keeps a book open whatever its title: a bracket, a full stop, an apostrophe, a letter like 'É'", async () => {
-    const title = "Learner 8 (2nd ed.) Élan's";
+    const title = "Level 8 (2nd ed.) Élan's";
     const outline = sampleChapterOutline();
     const books = outline.books.map((b) => ({ ...b, title }));
     const onToggle = jest.fn();
@@ -79,7 +79,7 @@ describe('open state', () => {
   });
 
   it('drops a book key of an earlier version, which held the title, and keeps its chapters', () => {
-    const earlier = JSON.stringify([`b:${sampleId(1)}:Learner 8`, NUMBER]);
+    const earlier = JSON.stringify([`b:${sampleId(1)}:Level 8`, NUMBER]);
     expect(parseOpenState(earlier)).toEqual({ [NUMBER]: true });
   });
 });
@@ -148,7 +148,7 @@ describe.each([
   it('starts with every book collapsed and says so', async () => {
     const { props } = await renderLearn();
     const toggle = await screen.findByRole('button', {
-      name: strings.kit.disclosure.expand('Learner 8'),
+      name: strings.kit.disclosure.expand('Level 8'),
     });
     expect(toggle.props.accessibilityState).toMatchObject({ expanded: false });
     expect(screen.queryByText(words.chapter(1, 'Number'))).toBeNull();

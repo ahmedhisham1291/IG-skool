@@ -547,19 +547,19 @@ Deno.test(
     const learner9 = {
       title: 'Number and calculation',
       position: 101,
-      book: 'Learner 9',
+      book: 'Level 9',
       adopt: false,
     };
     const both = importBody({
-      section: { title: 'Integers', position: 1, book: 'Learner 8', adopt: true },
+      section: { title: 'Integers', position: 1, book: 'Level 8', adopt: true },
       also: [{ section: learner9, position: 2 }],
       pack_hash: 'e'.repeat(64),
     });
     const again = await imported(w, both);
     assert.equal(again.lesson_id, first.lesson_id, 'the same lesson, never a copy');
-    assert.equal(w.content.sections.get(`${subject}/Integers#Learner 8`), old);
+    assert.equal(w.content.sections.get(`${subject}/Integers#Level 8`), old);
     assert.ok(!w.content.sections.has(`${subject}/Integers`));
-    const other = w.content.sections.get(`${subject}/Number and calculation#Learner 9`)!;
+    const other = w.content.sections.get(`${subject}/Number and calculation#Level 9`)!;
     assert.deepEqual(w.content.placements.get(first.lesson_id), [
       { sectionId: other, position: 2 },
     ]);
@@ -585,7 +585,7 @@ Deno.test(
   'content-publish: placements are refused beyond five units or with unknown fields',
   async () => {
     const w = await world();
-    const unit = { title: 'Graphs', position: 110, book: 'Learner 9', adopt: false };
+    const unit = { title: 'Graphs', position: 110, book: 'Level 9', adopt: false };
     const many = Array.from({ length: 6 }, (_, i) => ({ section: unit, position: i }));
     assert.equal((await send(w, importBody({ also: many }))).code, 'bad_request');
     const extra = [{ section: unit, position: 0, lesson_id: HASH }];
@@ -607,18 +607,18 @@ Deno.test(
       importBody({
         source_key: 'year-8/02-more-integers/2-1-integers-again',
         pack_text: pack('Integers again'),
-        section: { title: 'Integers', position: 101, book: 'Learner 9', adopt: false },
+        section: { title: 'Integers', position: 101, book: 'Level 9', adopt: false },
       }),
     );
-    const own = w.content.sections.get(`${subject}/Integers#Learner 9`)!;
+    const own = w.content.sections.get(`${subject}/Integers#Level 9`)!;
     assert.notEqual(own, old);
     assert.equal(w.content.sections.get(`${subject}/Integers`), old, 'the old unit keeps no book');
     assert.equal(w.content.lessons.get(other.lesson_id)!.sectionId, own);
     assert.equal(w.content.lessons.get(first.lesson_id)!.sectionId, old);
     // The main book takes the old unit over, with its lesson.
-    const main = { title: 'Integers', position: 1, book: 'Learner 8', adopt: true };
+    const main = { title: 'Integers', position: 1, book: 'Level 8', adopt: true };
     await imported(w, importBody({ section: main, pack_hash: 'e'.repeat(64) }));
-    assert.equal(w.content.sections.get(`${subject}/Integers#Learner 8`), old);
+    assert.equal(w.content.sections.get(`${subject}/Integers#Level 8`), old);
     assert.ok(!w.content.sections.has(`${subject}/Integers`));
     assert.equal(w.content.lessons.get(first.lesson_id)!.sectionId, old);
     assert.equal(w.content.lessons.get(other.lesson_id)!.sectionId, own);
@@ -630,7 +630,7 @@ Deno.test(
   async () => {
     const w = await world();
     // An older publishing tool sends a book without the sign: refused, nothing written.
-    const unsigned = { title: 'Integers', position: 1, book: 'Learner 8' };
+    const unsigned = { title: 'Integers', position: 1, book: 'Level 8' };
     assert.equal((await send(w, importBody({ section: unsigned }))).code, 'bad_request');
     const signedAlso = [{ section: { ...unsigned, adopt: true }, position: 0 }];
     const unsignedAlso = [{ section: unsigned, position: 0 }];

@@ -26,7 +26,7 @@ export function kidLessonLine(lesson: OutlineLesson): string {
  * each with the lessons a teacher's list shows (`isTrackedLesson`) only: a recap item and a
  * coming-soon lesson have no status or grade to report and the chapter's "X of Y" leaves them
  * out (docs/adr/0112, 0117). A chapter with no such lesson is not listed. `place` reads
- * "Learner 8 · Chapter 1: Integers".
+ * "Level 8 · Chapter 1: Integers".
  */
 export function kidSections(outline: Outline): (OutlineSection & { place: string })[] {
   return outline.books

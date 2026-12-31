@@ -34,17 +34,17 @@ describe('two books', () => {
   it("puts each book's units under its own heading, in the book's order", () => {
     const outline = sampleBooksOutline();
     expect(outline.books.map((b) => [b.title, b.sections.map((u) => u.title)])).toEqual([
-      ['Learner 8', ['Number', 'Algebra', 'Geometry']],
-      ['Learner 9', ['Expressions and formulae']],
+      ['Level 8', ['Number', 'Algebra', 'Geometry']],
+      ['Level 9', ['Expressions and formulae']],
     ]);
   });
 
   it('shows a lesson of both books in both, with one progress', () => {
     const outline = sampleBooksOutline();
     const sections = outline.subjects[0]?.sections ?? [];
-    const placed = sections.find((s) => s.book === 'Learner 9')?.lessons ?? [];
+    const placed = sections.find((s) => s.book === 'Level 9')?.lessons ?? [];
     expect(placed.map((l) => l.title)).toEqual(['Ratio and proportion', 'Expanding brackets']);
-    const home = sections.flatMap((s) => (s.book === 'Learner 8' ? s.lessons : []));
+    const home = sections.flatMap((s) => (s.book === 'Level 8' ? s.lessons : []));
     for (const lesson of placed) expect(home.find((l) => l.id === lesson.id)).toEqual(lesson);
     expect(outline.lessonCount).toBe(sampleLessonRows.length);
   });
@@ -70,21 +70,21 @@ describe('two books', () => {
   ])('shows both book headings on %s', async (_, width, height) => {
     mockWindow = { width, height, scale: 2, fontScale: 1 };
     await renderBooks();
-    expect(screen.getByRole('header', { name: 'Learner 8' })).toBeTruthy();
-    expect(screen.getByRole('header', { name: 'Learner 9' })).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'Level 8' })).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'Level 9' })).toBeTruthy();
     expect(screen.queryByText('Mathematics')).toBeNull();
   });
 });
 
-// docs/adr/0118: the test project's shape. Two subjects both titled "Mathematics", Learner 7 in
-// Year 7 with an old unit without a book at chapter 1's position, Learner 8 and 9 in Year 8.
+// docs/adr/0118: the test project's shape. Two subjects both titled "Mathematics", Level 7 in
+// Year 7 with an old unit without a book at chapter 1's position, Level 8 and 9 in Year 8.
 describe('three books from two subjects', () => {
-  it('lists Learner 7, 8 and 9 once each, and no unit without a book', () => {
+  it('lists Level 7, 8 and 9 once each, and no unit without a book', () => {
     const outline = sampleThreeBooksOutline();
     expect(outline.books.map((b) => [b.title, b.sections.map((s) => s.title)])).toEqual([
-      ['Learner 7', ['Integers', 'Expressions, formulae and equations']],
-      ['Learner 8', ['Number', 'Algebra', 'Geometry']],
-      ['Learner 9', ['Expressions and formulae']],
+      ['Level 7', ['Integers', 'Expressions, formulae and equations']],
+      ['Level 8', ['Number', 'Algebra', 'Geometry']],
+      ['Level 9', ['Expressions and formulae']],
     ]);
     expect(new Set(outline.books.map((b) => b.key)).size).toBe(3);
   });
@@ -92,7 +92,7 @@ describe('three books from two subjects', () => {
   it('never leads the Continue card into a unit without a book', () => {
     const outline = sampleThreeBooksOutline();
     expect(outline.next?.lessonTitle).not.toBe('Fractions, decimals and percentages');
-    expect(outline.next?.sectionTitle).toMatch(/^Learner \d · Chapter \d+: /);
+    expect(outline.next?.sectionTitle).toMatch(/^Level \d · Chapter \d+: /);
   });
 
   it.each([
@@ -110,7 +110,7 @@ describe('three books from two subjects', () => {
         onOpenSection={noop}
       />,
     );
-    for (const book of ['Learner 7', 'Learner 8', 'Learner 9'])
+    for (const book of ['Level 7', 'Level 8', 'Level 9'])
       expect(screen.getAllByRole('header', { name: book })).toHaveLength(1);
     expect(screen.queryByText('Mathematics')).toBeNull();
     expect(screen.queryByText(/Number$/)).toBeNull();

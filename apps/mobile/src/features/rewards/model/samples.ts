@@ -55,7 +55,7 @@ export const rewardSamples: Record<'onTheWay' | 'reached' | 'noGift', KidRewards
 export const certificateSample: CertificateData = {
   name: 'Omar',
   chapter: 'Chapter 8: Shapes and symmetry in two and three dimensions',
-  book: 'Learner 8',
+  book: 'Level 8',
   finishedAt: '2026-12-30T16:00:00Z',
   examPct: 92.5,
 };

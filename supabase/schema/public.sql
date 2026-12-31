@@ -1903,7 +1903,7 @@ COMMENT ON COLUMN "public"."sections"."ever_published" IS 'True once the section
 
 
 
-COMMENT ON COLUMN "public"."sections"."book" IS 'The book the unit follows (`Learner 8`), shown as a heading over its units; null: no heading (W181).';
+COMMENT ON COLUMN "public"."sections"."book" IS 'The book the unit follows (`Level 8`), shown as a heading over its units; null: no heading (W181).';
 
 
 

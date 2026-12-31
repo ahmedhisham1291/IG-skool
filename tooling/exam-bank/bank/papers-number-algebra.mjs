@@ -7,7 +7,7 @@ const pf = (e) =>
   [2, 3, 5].flatMap((p, i) => (e[i] ? [e[i] > 1 ? `${p}^${e[i]}` : `${p}`] : [])).join(' \\times ');
 const value = (e) => 2 ** e[0] * 3 ** e[1] * 5 ** e[2];
 
-// Learner 8: integers
+// Level 8: integers
 q(
   '1:1-1-0a',
   2,
@@ -223,7 +223,7 @@ q(
   }),
 );
 
-// Learner 8: expressions, formulae and equations
+// Level 8: expressions, formulae and equations
 q(
   '2:2-2-0b',
   1,
@@ -437,7 +437,7 @@ q(
   }),
 );
 
-// Learner 8: decimals, fractions, sequences, percentages and ratio
+// Level 8: decimals, fractions, sequences, percentages and ratio
 q(
   '3:3-2-0a',
   2,
@@ -901,7 +901,7 @@ q(
   }),
 );
 
-// Learner 9
+// Level 9
 q(
   '101:1-1-0b',
   2,

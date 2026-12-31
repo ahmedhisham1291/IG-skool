@@ -1,4 +1,4 @@
-// The lesson labs of Learner 8, chapter 4 (Decimals), played by touch: the numbers, points and bars each lab is
+// The lesson labs of Level 8, chapter 4 (Decimals), played by touch: the numbers, points and bars each lab is
 // built round, then every question with its usual mistakes.
 import { expect, test } from '@playwright/test';
 

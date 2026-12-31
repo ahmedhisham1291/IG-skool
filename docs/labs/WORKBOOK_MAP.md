@@ -1,5 +1,9 @@
 # Workbook map for the lesson labs
 
+> **A record, no longer a method** (31 December 2026, [ADR 0185](../adr/0185-planned-from-our-topic-list.md)). It says how the labs
+> up to #581 of that day were planned. New labs are planned from our own topic list, as [`LAB_GUIDE.md`](../LAB_GUIDE.md) says.
+> The text below is kept as it was.
+
 Which pages of the owner's two workbooks a lab is made from. The method is in
 [`docs/LAB_GUIDE.md`](../LAB_GUIDE.md); this page only says where to look.
 

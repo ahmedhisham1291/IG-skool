@@ -54,7 +54,7 @@ values ('00000000-0000-4000-8100-000000000001', 'mathematics', 'Mathematics', 1,
 -- The demo unit names its book like every unit of the content: the apps show books only, so a
 -- unit without one would be left out of the kid's and the parent's outline (docs/adr/0118).
 insert into public.sections (id, subject_id, title, position, published, book)
-values ('00000000-0000-4000-8200-000000000001', '00000000-0000-4000-8100-000000000001', 'Number', 1, true, 'Learner 7');
+values ('00000000-0000-4000-8200-000000000001', '00000000-0000-4000-8100-000000000001', 'Number', 1, true, 'Level 7');
 
 -- The two published lessons are complete, so kids and parents see them (docs/adr/0137). Their videos
 -- are rows only: no asset stands behind them.

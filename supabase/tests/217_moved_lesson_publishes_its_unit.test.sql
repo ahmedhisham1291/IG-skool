@@ -8,8 +8,8 @@ select plan(4);
 select tests.make_world();
 
 insert into public.sections (id, subject_id, title, position, published, book) values
-  ('21700000-0000-4000-8000-000000000001', tests.uid('subject'), 'Shapes and measurements', 107, false, 'Learner 9'),
-  ('21700000-0000-4000-8000-000000000002', tests.uid('subject'), 'Hidden by staff', 108, true, 'Learner 9');
+  ('21700000-0000-4000-8000-000000000001', tests.uid('subject'), 'Shapes and measurements', 107, false, 'Level 9'),
+  ('21700000-0000-4000-8000-000000000002', tests.uid('subject'), 'Hidden by staff', 108, true, 'Level 9');
 update public.sections set published = false where id = '21700000-0000-4000-8000-000000000002';
 insert into public.content_sources (source_key, lesson_id, pack_hash, video_hash)
 values ('year-8/08-shapes/8-3-moved', tests.uid('lesson1'), repeat('a', 64), null);

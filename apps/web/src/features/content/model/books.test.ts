@@ -12,14 +12,14 @@ const plain = mockSubjects[2]!;
 it('counts the chapters and lessons of each book, in the order the apps show them', () => {
   expect(
     countBooks([
-      { title: 'Fractions', position: 101, book: 'Learner 9', lessons: [1] },
+      { title: 'Fractions', position: 101, book: 'Level 9', lessons: [1] },
       { title: 'Number', position: 1, book: null, lessons: [1, 2] },
-      { title: 'Integers', position: 2, book: 'Learner 8', lessons: [] },
-      { title: 'Graphs', position: 102, book: 'Learner 9', lessons: [1, 2] },
+      { title: 'Integers', position: 2, book: 'Level 8', lessons: [] },
+      { title: 'Graphs', position: 102, book: 'Level 9', lessons: [1, 2] },
     ]),
   ).toEqual([
-    { title: 'Learner 8', sectionCount: 1, lessonCount: 0 },
-    { title: 'Learner 9', sectionCount: 2, lessonCount: 3 },
+    { title: 'Level 8', sectionCount: 1, lessonCount: 0 },
+    { title: 'Level 9', sectionCount: 2, lessonCount: 3 },
   ]);
 });
 
@@ -34,11 +34,11 @@ describe('subjectRows', () => {
 
   it('gives each book a row that opens that book', () => {
     expect(shown(year7)).toEqual([
-      ['Learner 7', 'Mathematics, Year 7, 16 chapters', '118 lessons', 'book=Learner%207'],
+      ['Level 7', 'Mathematics, Year 7, 16 chapters', '118 lessons', 'book=Level%207'],
     ]);
     expect(shown(year8)).toEqual([
-      ['Learner 8', 'Mathematics, Year 8, 16 chapters', '122 lessons', 'book=Learner%208'],
-      ['Learner 9', 'Mathematics, Year 8, 15 chapters', '109 lessons', 'book=Learner%209'],
+      ['Level 8', 'Mathematics, Year 8, 16 chapters', '122 lessons', 'book=Level%208'],
+      ['Level 9', 'Mathematics, Year 8, 15 chapters', '109 lessons', 'book=Level%209'],
     ]);
   });
 
@@ -56,28 +56,28 @@ describe('subjectRows', () => {
 });
 
 it('names the whole subject with its year and books', () => {
-  expect(subjectName(year8)).toBe('Mathematics, Year 8 (Learner 8 and Learner 9)');
-  expect(subjectName(year7)).toBe('Mathematics, Year 7 (Learner 7)');
+  expect(subjectName(year8)).toBe('Mathematics, Year 8 (Level 8 and Level 9)');
+  expect(subjectName(year7)).toBe('Mathematics, Year 7 (Level 7)');
   expect(subjectName(plain)).toBe('Statistics');
 });
 
 it.each([
-  ['Learner 9', 'Learner 9'],
-  ['Learner 7', null],
+  ['Level 9', 'Level 9'],
+  ['Level 7', null],
   ['', null],
   [undefined, null],
-  [['Learner 9', 'Learner 8'], null],
+  [['Level 9', 'Level 8'], null],
 ])('accepts only a book of the subject from the address: %j', (asked, book) => {
   expect(knownBook(mockBooksTree, asked)).toBe(book);
 });
 
 it("puts a book's new order back into the whole subject's order", () => {
   const sections = [
-    { id: 'a', book: 'Learner 8' },
-    { id: 'b', book: 'Learner 8' },
-    { id: 'c', book: 'Learner 9' },
-    { id: 'd', book: 'Learner 9' },
+    { id: 'a', book: 'Level 8' },
+    { id: 'b', book: 'Level 8' },
+    { id: 'c', book: 'Level 9' },
+    { id: 'd', book: 'Level 9' },
   ];
-  expect(orderWithin(sections, 'Learner 9', ['d', 'c'])).toEqual(['a', 'b', 'd', 'c']);
+  expect(orderWithin(sections, 'Level 9', ['d', 'c'])).toEqual(['a', 'b', 'd', 'c']);
   expect(orderWithin(sections, null, ['d', 'c', 'b', 'a'])).toEqual(['d', 'c', 'b', 'a']);
 });

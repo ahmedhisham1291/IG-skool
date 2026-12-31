@@ -189,13 +189,13 @@ export const learnGallery: GalleryEntry[] = [
   },
   {
     id: 'learn-home-three-books',
-    title: 'Learn, Learner 7, 8 and 9 from two subjects, each once (docs/adr/0118)',
+    title: 'Learn, Level 7, 8 and 9 from two subjects, each once (docs/adr/0118)',
     group: g,
     render: () => learn({ status: 'ready', data: sampleThreeBooksOutline() }),
   },
   {
     id: 'learn-home-three-books-open',
-    title: 'Learn, Learner 7 open: its chapters only',
+    title: 'Learn, Level 7 open: its chapters only',
     group: g,
     render: () =>
       learn(
@@ -727,7 +727,7 @@ export const learnGallery: GalleryEntry[] = [
       [
         'exam-plan-new',
         'School exam, choosing the day',
-        { plan: null, books: ['Learner 7', 'Learner 8', 'Learner 9'] },
+        { plan: null, books: ['Level 7', 'Level 8', 'Level 9'] },
       ],
     ] as const
   ).map(([id, title, data]) => ({

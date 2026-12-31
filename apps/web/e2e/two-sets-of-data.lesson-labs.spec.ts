@@ -1,4 +1,4 @@
-// The lesson labs of Learner 9, chapter 15 (Interpreting and discussing results), played by touch: the blocks
+// The lesson labs of Level 9, chapter 15 (Interpreting and discussing results), played by touch: the blocks
 // each lab is built round, then every question with its usual mistakes.
 import { expect, test } from '@playwright/test';
 

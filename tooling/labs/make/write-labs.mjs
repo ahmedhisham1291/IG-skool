@@ -1,6 +1,6 @@
 // Writes the lab.src.html of plain labs (docs/LAB_GUIDE.md) from one short draft file, so that every
 // lab has exactly the same page around it. The draft stays outside the repository.
-//   node tooling/labs/make/write-labs.mjs <draft.js> content/year-8/<chapter> "Learner 8, Chapter 12" [ratios]
+//   node tooling/labs/make/write-labs.mjs <draft.js> content/year-8/<chapter> "Level 8, Chapter 12" [ratios]
 // The draft holds one block for each lesson folder:
 //   //// 12-1-0a-simplifying-ratios
 //   var DATA = Kit.data({ title: ..., intro: ..., practice: [...], ... });

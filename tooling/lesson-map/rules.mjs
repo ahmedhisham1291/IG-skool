@@ -260,19 +260,19 @@ export const RULES = {
   ],
 };
 
-// Could a mixed old video (both books in one) also be a Learner 8 recap? Read scene by scene
-// against the Learner 8 section. a: usable as it is; b: usable cut after scene `cut` (a clean
-// scene boundary in the same recording, no new recording); c: Learner 8 needs a new video.
-// A classification only: no mixed video is placed under Learner 8 until the owner decides.
+// Could a mixed old video (both books in one) also be a Level 8 recap? Read scene by scene
+// against the Level 8 section. a: usable as it is; b: usable cut after scene `cut` (a clean
+// scene boundary in the same recording, no new recording); c: Level 8 needs a new video.
+// A classification only: no mixed video is placed under Level 8 until the owner decides.
 export const RECAP_L8_CHECK = {
   [OLD.F21]: {
     cls: 'c',
-    why: 'Learner 9 ideas (linear or not, powers, several letters) are scenes 5 and 6 in the middle, and the ending uses them.',
+    why: 'Level 9 ideas (linear or not, powers, several letters) are scenes 5 and 6 in the middle, and the ending uses them.',
   },
   [OLD.F210]: {
     cls: 'b',
     cut: 5,
-    why: 'Scenes 6 and 7 (fractions, the unknown on both sides) are Learner 9 only; scenes 1 to 5 are the Learner 8 section.',
+    why: 'Scenes 6 and 7 (fractions, the unknown on both sides) are Level 9 only; scenes 1 to 5 are the Level 8 section.',
   },
   [OLD.F42]: {
     cls: 'a',
@@ -280,79 +280,79 @@ export const RECAP_L8_CHECK = {
   },
   [OLD.F43]: {
     cls: 'a',
-    why: 'The Learner 9 part (negative numbers, estimate and round) is light and built on Learner 8 skills.',
+    why: 'The Level 9 part (negative numbers, estimate and round) is light and built on Level 8 skills.',
   },
   [OLD.F56b]: {
     cls: 'b',
     cut: 4,
-    why: 'Scenes 2 to 4 (perpendiculars, the right-angled triangle) are Learner 8; scenes 5 to 7 (60°, 30°, 45°, polygons) are Learner 9.',
+    why: 'Scenes 2 to 4 (perpendiculars, the right-angled triangle) are Level 8; scenes 5 to 7 (60°, 30°, 45°, polygons) are Level 9.',
   },
   [OLD.F61]: {
     cls: 'a',
-    why: 'Both books teach the same plan, collect and sort cycle; the Learner 9 extra (inference from a sample) is short.',
+    why: 'Both books teach the same plan, collect and sort cycle; the Level 9 extra (inference from a sample) is short.',
   },
   [OLD.F71]: {
     cls: 'b',
     cut: 5,
-    why: 'Scenes 6 and 7 (which fractions terminate, 0.9 recurring) are Learner 9; scenes 1 to 5 are the Learner 8 section.',
+    why: 'Scenes 6 and 7 (which fractions terminate, 0.9 recurring) are Level 9; scenes 1 to 5 are the Level 8 section.',
   },
   [OLD.F84]: {
     cls: 'b',
     cut: 6,
-    why: 'Scene 7 (planes of symmetry) and the prism shortcut of scene 8 are Learner 9; scenes 1 to 6 are Learner 8.',
+    why: 'Scene 7 (planes of symmetry) and the prism shortcut of scene 8 are Level 9; scenes 1 to 6 are Level 8.',
   },
   [OLD.F91]: {
     cls: 'c',
-    why: 'Learner 9 ideas (linear or not, rules with squares) are scenes 4 and 5 in the middle, and the riddle ending uses them.',
+    why: 'Level 9 ideas (linear or not, rules with squares) are scenes 4 and 5 in the middle, and the riddle ending uses them.',
   },
   [OLD.F93]: {
     cls: 'a',
-    why: 'The Learner 9 part (sequences that go down, fractions) is the same nth-term method on other numbers.',
+    why: 'The Level 9 part (sequences that go down, fractions) is the same nth-term method on other numbers.',
   },
   [OLD.F94]: {
     cls: 'b',
     cut: 6,
-    why: 'Scene 7 (machines with powers) is Learner 9; scenes 1 to 6 are the Learner 8 section.',
+    why: 'Scene 7 (machines with powers) is Level 9; scenes 1 to 6 are the Level 8 section.',
   },
   [OLD.G1]: {
     cls: 'c',
-    why: 'Scene 5 (two unknowns) is Learner 9 and sits between Learner 8 scenes; no clean cut.',
+    why: 'Scene 5 (two unknowns) is Level 9 and sits between Level 8 scenes; no clean cut.',
   },
   [OLD.G2]: {
     cls: 'c',
-    why: 'Learner 9 ideas (two intercepts in scene 5, a curve in scene 7) are spread through the video.',
+    why: 'Level 9 ideas (two intercepts in scene 5, a curve in scene 7) are spread through the video.',
   },
   [OLD.G3]: {
     cls: 'b',
     cut: 5,
-    why: 'Scene 6 (rearranging) is Learner 9; a cut after scene 5 loses the boots ending but keeps the whole Learner 8 method.',
+    why: 'Scene 6 (rearranging) is Level 9; a cut after scene 5 loses the boots ending but keeps the whole Level 8 method.',
   },
   [OLD.G4]: {
     cls: 'b',
     cut: 4,
-    why: 'Scenes 5 and 7 (crossing lines, speed-time) are Learner 9; scenes 1 to 4 are the Learner 8 section.',
+    why: 'Scenes 5 and 7 (crossing lines, speed-time) are Level 9; scenes 1 to 4 are the Level 8 section.',
   },
   [OLD.P1]: {
     cls: 'b',
     cut: 5,
-    why: 'Scenes 6 and 7 (scale drawing, measuring back) are the Learner 9 section; scenes 1 to 5 are Learner 8.',
+    why: 'Scenes 6 and 7 (scale drawing, measuring back) are the Level 9 section; scenes 1 to 5 are Level 8.',
   },
   [OLD.P9]: {
     cls: 'b',
     cut: 5,
-    why: 'Scenes 6 and 7 (scale factor one half, perimeter and area) are not Learner 8; scenes 1 to 5 are.',
+    why: 'Scenes 6 and 7 (scale factor one half, perimeter and area) are not Level 8; scenes 1 to 5 are.',
   },
   [OLD.V4]: {
     cls: 'a',
-    why: 'The Learner 9 part (prisms of any cross-section) uses the very formula the Learner 8 section teaches.',
+    why: 'The Level 9 part (prisms of any cross-section) uses the very formula the Level 8 section teaches.',
   },
   [OLD.V5]: {
     cls: 'b',
     cut: 5,
-    why: 'Scenes 6 to 8 (the cylinder) are Learner 9; scenes 1 to 5 (prism, pyramid, the wrong height) are Learner 8.',
+    why: 'Scenes 6 to 8 (the cylinder) are Level 9; scenes 1 to 5 (prism, pyramid, the wrong height) are Level 8.',
   },
   [OLD.D9]: {
     cls: 'c',
-    why: 'Learner 9 scatter graphs (scene 5) sit between Learner 8 scenes; no clean cut.',
+    why: 'Level 9 scatter graphs (scene 5) sit between Level 8 scenes; no clean cut.',
   },
 };

@@ -23,7 +23,7 @@ for (const chapter of chapters) {
     .filter((f) => existsSync(join(HOME, chapter, f, 'pack.json')) && /-0[a-z]-/.test(f))
     .map((f) => ({ f, lab: lab(join(HOME, chapter, f)) }));
   const count = (kind) => lessons.filter((l) => l.lab === kind).length;
-  const book = n > 100 ? `Learner 9, chapter ${n - 100}` : `Learner 8, chapter ${n}`;
+  const book = n > 100 ? `Level 9, chapter ${n - 100}` : `Level 8, chapter ${n}`;
   console.log(
     `${book.padEnd(22)} ${chapter}: ${lessons.length} lessons, ${count('plain')} plain, ${count('other')} other, ${count('none')} none`,
   );

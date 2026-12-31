@@ -86,6 +86,9 @@ jobs:
     # lasts 180 minutes, the longest the database allows (content_publish_tokens_short).
     timeout-minutes: 175
     environment: production
+    permissions:
+      contents: read
+      actions: read # the server check reads the deploy runs; a private repository asks for this
     steps:
       - name: Check the confirmation
         env:

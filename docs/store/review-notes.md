@@ -19,7 +19,7 @@ We cannot give you a code here, because each code works once and for 10 minutes.
 To go back: sign out, choose "Parent" and sign in again. The parent account works on one device at a time; a newer sign-in ends the older one.
 
 WHAT TO TRY
-- Child: Learn tab > Learner 8 > Chapter 16 > "Frequency diagrams: counted data": video, notes, lab and quiz (feedback and a worked solution after each answer). A chapter exam opens once all lessons of its chapter are completed; until then it is shown as locked.
+- Child: Learn tab > Level 8 > Chapter 16 > "Frequency diagrams: counted data": video, notes, lab and quiz (feedback and a worked solution after each answer). A chapter exam opens once all lessons of its chapter are completed; until then it is shown as locked.
 - Parent: Family tab > the child: progress, grades and answers.
 
 ACCOUNT CREATION AND DELETION

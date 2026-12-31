@@ -378,7 +378,7 @@ Run `node tooling/content-check/check.mjs --dump` to print every maths fragment 
 | Never the words Cambridge, IGCSE or Checkpoint, the course numbers 0862, 0580 or 9709, objective codes such as `8Ni.03` or `8ni-03`, or "Stage 8", anywhere a user sees: notes, questions, tags, scripts, narration, captions, diagrams, labs, READMEs. Say "Year 8, Unit 1 Integers". "IG" alone is allowed ("IG-Skool", "IG schools") | brand guard (`node tooling/brand-guard/check.mjs`, in `pnpm lint`; scans all of `content/`) |
 | Never name a publisher, exam board or curriculum, or a course stage name | brand guard (partly), by eye |
 | Never claim the content is official, endorsed or approved | by eye |
-| All content is original. Write from the topic list and standard facts only. Never from a textbook, past paper or other course: not its wording, worked examples, exercises, paragraph-by-paragraph order, figures, or a close paraphrase | originality review (by eye) |
+| All content is original. Write from the topic list and standard facts only. Never from a textbook, past paper or other course: not its wording, worked examples, exercises, choice or order of questions, paragraph-by-paragraph order, figures, or a close paraphrase | originality review (by eye) |
 | Invent every number, name and context. Do not reuse a textbook's numbers for the same task, even reworded (cubing the same base, solving the same equation is a copy). Very common facts ($5^2 = 25$, the primes below $20$) are fine | originality review |
 | Draw every diagram from scratch in our design; never trace a figure | originality review |
 | Fonts, pictures, sounds and voices only from sources whose licence allows this use; name source and licence in the README | by eye |
@@ -394,7 +394,7 @@ it can name the banned words in order to ban them.
 
 The notes are a **revision card** (the owner's rule, 20 December): what a kid needs the night
 before the exam and nothing else. The video teaches, the quiz practises, the card reminds. One
-topic per card, matching the book section. The old long notes (about 2 000 words, 12 phone
+topic per card, matching the lesson. The old long notes (about 2 000 words, 12 phone
 screens) are replaced card by card.
 
 Four parts, always in this order, `##` headings only:
@@ -529,19 +529,15 @@ caption band.
   3 800 narrated characters, at about 145 words a minute. Aim for 4 to 5 minutes.
 - Enforced: the renderer stops on a scene without a `**Narration:**` or `**Duration:** <n> s`.
 
-### Match the book
+### Cover the topic
 
-The owner's decision (15 Dec 2026), for every lesson. By eye.
+The owner's decision (31 Dec 2026, docs/adr/0185), for every new lesson. By eye. It replaces "Match the book" of 15 Dec 2026.
 
-Match the book: before writing a lesson, list every idea, term, method and exercise type of the
-book section(s) it covers, both years where they are combined, and show in the README's Coverage
-table where the lesson teaches each. Nothing in the section is left out; a lesson too big for one
-video is split into two lessons. Use the book's terms and conventions. Never copy the book's
-sentences, examples, exercises or figures.
+Before writing a lesson, list in your own words every idea, standard term, method and kind of question its topic needs, and show
+in the README's Coverage table where the lesson teaches each. A lesson too big for one video is split into two lessons. Plan
+from our topic list and the standard facts of mathematics, never from a published book or an exam paper.
 
-The Coverage table names each idea in your own words with the book's page numbers only, and the
-place that teaches it (video scene, notes step, worked example, quiz or exam). Example:
-`content/year-8/01-integers/1-1-factors-multiples-primes/README.md`.
+Older READMEs name the book pages they were checked against. Leave those tables as they are.
 
 ### Style: lively lessons
 
@@ -551,9 +547,9 @@ to give the kids the correct info. Can't teach them something wrong." Until he a
 new lessons this way but do not redo other existing lessons. All by eye.
 
 - **Correct first.** Humour never costs accuracy: every fact, definition, method and calculation
-  is exactly right and uses the book's terms (for example "product of prime factors", "index
-  notation", "highest common factor"). Check each one against the learner's book for the year;
-  the books are for checking only, never for copying (section 6).
+  is exactly right and uses the standard terms (for example "product of prime factors", "index
+  notation", "highest common factor"). Work out or prove each one yourself;
+  a published book is never the source (section 6).
 - **A hook in the first 10 seconds:** a question, a small mystery or a surprising fact a
   12-year-old in Cairo or Giza cares about, answered later in the video (1.1: two phones that
   ping every 18 and every 24 minutes; the answer comes in scene 6).
