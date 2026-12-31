@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Significant figures lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Significant figures<small>Learner 8, Chapter 3</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with places -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'The figures that count',
+          intro:
+            'The first significant figure is the first digit that is not 0. From there you count.',
+          round: [
+            {
+              q: 'Round 6374 to 1 significant figure.',
+              n: '6374',
+              s: 1,
+              opts: [
+                ['6', 'Fill the places with zeros. 6374 is not about 6.'],
+                ['6000', ''],
+                ['7000', '3 is less than 5, so the 6 stays.'],
+              ],
+              ok: 'Three zeros hold the places: 6000.',
+            },
+            {
+              q: 'Round 0.05072 to 3 significant figures.',
+              n: '0.05072',
+              s: 3,
+              opts: [
+                ['0.051', 'That has only 2 significant figures.'],
+                ['0.0507', ''],
+                ['0.0508', '2 is less than 5, so the 7 stays.'],
+                ['507', 'Keep the zeros in front. They hold the places.'],
+              ],
+              ok: 'The figures are 5, 0 and 7. A 0 between them counts.',
+            },
+            {
+              q: 'Round 25 650 to 2 significant figures.',
+              n: '25650',
+              s: 2,
+              opts: [
+                ['25 000', '6 is 5 or more, so the 5 goes up.'],
+                ['26 000', ''],
+                ['26', 'Fill the places with zeros.'],
+              ],
+              ok: '6 decides. The 5 after it does not count any more.',
+            },
+            {
+              q: 'Round 0.3961 to 2 significant figures.',
+              n: '0.3961',
+              s: 2,
+              opts: [
+                ['0.4', 'That shows only 1 significant figure.'],
+                ['0.39', '6 is 5 or more, so the 9 goes up.'],
+                ['0.40', ''],
+              ],
+              ok: '39 goes up to 40. Write the last 0: it is the second figure.',
+            },
+          ],
+          work: [
+            {
+              q: 'Round 407.0926 in three ways.',
+              parts: ['1 s.f.: ', 400, '\n3 s.f.: ', 407, '\n5 s.f.: ', 407.09],
+              why: [
+                [[4, 407, 407.09], 'Fill the places with zeros.'],
+                [[400, 407.093, 407.09], 'That has 3 decimal places. Count from the 4.'],
+                [[400, 407, 407.0926], 'That has 7 figures. Keep 5.'],
+              ],
+              hint: 'The figures are 4, 0, 7, 0, 9, 2, 6.',
+              ok: 's.f. is short for significant figures.',
+            },
+            {
+              q: 'A student rounds to 2 s.f.: 62 480 is 62, and 0.0738 is 0.07. Put both right.',
+              parts: ['62 480: ', 62000, '\n0.0738: ', 0.074],
+              why: [
+                [[62000, 0.07], '0.07 has only 1 significant figure.'],
+                [[62, 0.074], 'Fill the places with zeros.'],
+                [[62000, 0.073], '8 is 5 or more, so the 3 goes up.'],
+                [[63000, 0.074], '4 is less than 5, so the 2 stays.'],
+              ],
+              hint: 'A big number stays big. Zeros in front do not count.',
+              ok: '62 000 and 0.074.',
+            },
+            {
+              q: 'Estimate 0.412 × 583 ÷ 23. Round each number to 1 s.f. first.',
+              parts: ['0.412: ', 0.4, '\n583: ', 600, '\n23: ', 20, '\nEstimate: ', 12],
+              why: [
+                [[0, 600, 20, 0], 'The first significant figure of 0.412 is the 4.'],
+                [[0.4, 500, 20, 10], '8 is 5 or more: 583 goes up.'],
+                [[0.4, 580, 23, 10], 'Only 1 significant figure each.'],
+                [[0.4, 600, 20, 240], 'Now divide by 20.'],
+              ],
+              hint: '0.4 × 600 ÷ 20.',
+              ok: 'A calculator gives 10.4 (3 s.f.). That is close to 12, so it is probably right.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Round 3748 to 1 s.f.',
+              parts: [4000, ''],
+              why: [
+                [[3000], '7 is 5 or more, so the 3 goes up.'],
+                [[4], 'Fill the places with zeros.'],
+                [[3700], 'That has 2 significant figures.'],
+              ],
+              hint: 'The 7 decides.',
+              ok: 'It is also the nearest thousand.',
+            },
+            {
+              q: 'Round 0.00618 to 1 s.f.',
+              parts: [0.006, ''],
+              why: [
+                [[0.01], 'That is 2 decimal places. Count from the 6.'],
+                [[6], 'Keep the zeros in front.'],
+                [[0.0062], 'That has 2 significant figures.'],
+                [[0.007], '1 is less than 5, so the 6 stays.'],
+              ],
+              hint: 'The first significant figure is the 6.',
+              ok: 'The 1 decides, so the 6 stays.',
+            },
+            {
+              q: 'Round 52.47 to 3 s.f.',
+              parts: [52.5, ''],
+              why: [
+                [[52.4], '7 is 5 or more, so the 4 goes up.'],
+                [[52], 'That has 2 significant figures.'],
+                [[52.47], 'That has 4 significant figures.'],
+              ],
+              hint: 'The figures are 5, 2, 4. The 7 decides.',
+              ok: 'The figures before the point count too.',
+            },
+            {
+              q: 'Round 0.8046 to 2 s.f.',
+              options: ['0.8', '0.80', '0.81'],
+              a: 1,
+              why: [
+                'That shows only 1 significant figure.',
+                '',
+                '4 is less than 5, so the 0 stays.',
+              ],
+              hint: 'The figures are 8 and 0.',
+              ok: 'The last 0 shows that you rounded to 2 figures.',
+            },
+            {
+              q: 'Round 96 500 to 1 s.f.',
+              parts: [100000, ''],
+              why: [
+                [[90000], '6 is 5 or more, so the 9 goes up.'],
+                [[10000], 'Then it is much too small.'],
+                [[97000], 'That has 2 significant figures.'],
+              ],
+              hint: 'The 9 goes up to 10.',
+              ok: '9 ten thousands go up to 10 ten thousands.',
+            },
+            {
+              q: 'Round 19.974 to 3 s.f.',
+              cols: 2,
+              options: ['19.9', '19.97', '20', '20.0'],
+              a: 3,
+              why: [
+                '7 is 5 or more, so the 9 goes up.',
+                'That has 4 significant figures.',
+                'You cannot see 3 figures there.',
+                '',
+              ],
+              hint: '199 goes up to 200.',
+              ok: 'The figures are 2, 0 and 0.',
+            },
+            {
+              q: 'Tap every number with exactly 3 significant figures.',
+              cols: 2,
+              options: ['0.0507', '5.07', '0.057', '5.070', '50.7'],
+              a: ['0.0507', '5.07', '50.7'],
+              why: {
+                0.057: 'Only 5 and 7 count.',
+                '5.070': 'A 0 at the end after the point counts too: 4 figures.',
+              },
+              hint: 'Zeros in front do not count. Zeros between do.',
+              ok: '5, 0 and 7 are the figures in all three.',
+            },
+            {
+              q: '47 385 people come on Friday and 28 940 on Saturday. How many together, to 2 s.f.?',
+              parts: [76000, ''],
+              why: [
+                [[76325], 'Now round to 2 significant figures.'],
+                [[77000], '3 is less than 5, so the 6 stays.'],
+                [[76300], 'That has 3 significant figures.'],
+                [[76], 'Fill the places with zeros.'],
+              ],
+              hint: 'Add first, then round.',
+              ok: '47 385 + 28 940 = 76 325.',
+            },
+            {
+              q: 'A bag of 240 nuts weighs 155 g. Find the mean mass of one nut to 1 s.f.',
+              parts: [0.6, ' g'],
+              why: [
+                [[2], 'That is 240 ÷ 155.'],
+                [[0.65], 'That has 2 significant figures.'],
+                [[1], 'The first significant figure is the 6 in 0.645.'],
+                [[0.7], '4 is less than 5, so the 6 stays.'],
+              ],
+              hint: '155 ÷ 240 = 0.6458…',
+              ok: '0.6458… is 0.6 to 1 s.f.',
+            },
+            {
+              q: 'A rectangle is 8.4 m long and 0.63 m wide. Both are measured to 2 s.f. Find the area.',
+              parts: ['Exact: ', 5.292, ' m²\nTo 2 s.f.: ', 5.3, ' m²'],
+              why: [
+                [[5.292, 5.29], 'That has 3 significant figures.'],
+                [[5.292, 5.2], '9 is 5 or more, so the 2 goes up.'],
+                [[52.92, 53], '0.63 is less than 1, so the area is less than 8.4.'],
+                [[18.06, 18], 'That is the way round it.'],
+              ],
+              hint: '8.4 × 0.63.',
+              ok: 'An answer is not more exact than what you measured.',
+            },
+          ],
+          end: 'You can round to significant figures.',
+          how: [
+            'For every question',
+            'Find the first digit that is not 0.',
+            'Count, then look at the next digit.',
+            'Big numbers: fill up with zeros.',
+          ],
+          words: [
+            ['Significant figure', 'A digit that counts (s.f.)'],
+            ['0.0507', '3 s.f.: zeros in front do not count'],
+            ['0.40', '2 s.f.: this last 0 counts'],
+            ['5 or more', 'The digit before goes up'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Places.pictures,
+            steps: [
+              Places.roundStep(
+                {
+                  id: 'round',
+                  tab: 'Digit by digit',
+                  how: [
+                    'What to look for',
+                    'Where is the first digit that is not 0?',
+                    'How many do you keep?',
+                    'The next digit decides.',
+                  ],
+                },
+                DATA.round,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three steps',
+                  'Count the figures.',
+                  'Look at the next digit.',
+                  'Is it about as big as before?',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

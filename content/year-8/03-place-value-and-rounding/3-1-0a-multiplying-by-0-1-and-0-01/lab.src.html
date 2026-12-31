@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Multiplying by 0.1 and 0.01 lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Multiplying by 0.1 and 0.01<small>Learner 8, Chapter 3</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with places -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'A tenth of it',
+          intro:
+            '× 0.1 takes a tenth of a number. × 0.01 takes a hundredth. The digits move to the right.',
+          move: [
+            {
+              q: 'Work out 47 × 0.1.',
+              n: '47',
+              op: '×',
+              by: 0.1,
+              hi: 2,
+              lo: -2,
+              ok: 'Each digit moves one place to the right: 4.7.',
+            },
+            {
+              q: 'Work out 5.8 × 0.01.',
+              n: '5.8',
+              op: '×',
+              by: 0.01,
+              hi: 1,
+              lo: -3,
+              ok: 'Two places to the right. A 0 fills the empty place: 0.058.',
+            },
+            {
+              q: 'Work out 3060 × 0.01.',
+              n: '3060',
+              op: '×',
+              by: 0.01,
+              hi: 3,
+              lo: -2,
+              ok: 'The 0 between 3 and 6 stays. 30.60 is 30.6.',
+            },
+          ],
+          work: [
+            {
+              q: 'Work out 63 × 0.1 with a division.',
+              parts: ['63 × 0.1 = 63 ÷ ', 10, '\n= ', 6.3],
+              why: [
+                [[0.1, 630], '63 ÷ 0.1 is bigger than 63.'],
+                [[100, 0.63], '0.1 is a tenth: divide by 10.'],
+                [[10, 630], 'Divide: the number gets smaller.'],
+              ],
+              hint: '0.1 is a tenth.',
+              ok: '63 ÷ 10 = 6.3.',
+            },
+            {
+              q: 'Omar writes 23.6 × 0.01 = 2.36. He checks: 2.36 × 100. Find what he gets and the right answer.',
+              parts: ['2.36 × 100 = ', 236, '\n23.6 × 0.01 = ', 0.236],
+              why: [
+                [[23.6, 0.236], '2.36 × 10 is 23.6. He multiplies by 100.'],
+                [[236, 2.36], 'The check did not give 23.6, so 2.36 is wrong.'],
+                [[236, 0.0236], 'Two places to the right, not three.'],
+              ],
+              hint: 'The check must give 23.6 again.',
+              ok: '236 is not 23.6. And 0.236 × 100 = 23.6.',
+            },
+            {
+              q: 'A shop takes 0.01 of the price off: *D* = 0.01*C*. Find *D* when *C* = 195 dollars.',
+              parts: ['*D* = ', 1.95, ' dollars\nThat is ', 1, '% of the price'],
+              why: [
+                [[19.5, 10], 'That is × 0.1.'],
+                [[1.95, 0.01], '0.01 is one hundredth, and % means hundredths.'],
+                [[19500, 1], 'Divide by 100, do not multiply.'],
+              ],
+              hint: '195 ÷ 100.',
+              ok: '0.01 = [[1/100]] = 1%.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Work out 84 × 0.1.',
+              parts: [8.4, ''],
+              why: [
+                [[840], '× 0.1 makes it smaller.'],
+                [[0.84], 'That is × 0.01.'],
+              ],
+              hint: '84 ÷ 10.',
+              ok: 'One place to the right.',
+            },
+            {
+              q: 'Work out 730 × 0.01.',
+              parts: [7.3, ''],
+              why: [
+                [[73], 'That is × 0.1.'],
+                [[0.73], 'Two places to the right, not three.'],
+                [[73000], '× 0.01 makes it smaller.'],
+              ],
+              hint: '730 ÷ 100.',
+              ok: '7.30 is 7.3.',
+            },
+            {
+              q: 'Work out 2.6 × 0.1.',
+              parts: [0.26, ''],
+              why: [
+                [[26], '× 0.1 makes it smaller.'],
+                [[0.026], 'That is × 0.01.'],
+              ],
+              hint: '2.6 ÷ 10.',
+              ok: 'The 2 goes from the ones to the tenths.',
+            },
+            {
+              q: 'Work out 9 × 0.01.',
+              parts: [0.09, ''],
+              why: [
+                [[0.9], 'That is × 0.1.'],
+                [[900], '× 0.01 makes it smaller.'],
+                [[0.009], 'Two places to the right, not three.'],
+              ],
+              hint: '9 ÷ 100.',
+              ok: '9 hundredths. A 0 fills the tenths.',
+            },
+            {
+              q: 'What goes in the gap?',
+              eq: '37 × ? = 0.37',
+              options: ['0.1', '0.01', '100'],
+              a: 1,
+              why: ['37 × 0.1 is 3.7.', '', 'Then it is 3700.'],
+              hint: 'How many places did the digits move?',
+              ok: 'Two places: 37 ÷ 100 = 0.37.',
+            },
+            {
+              q: 'Tap every calculation that gives 5.3.',
+              cols: 2,
+              options: ['53 × 0.1', '530 × 0.01', '5.3 × 0.1', '5300 × 0.01', '0.53 × 10'],
+              a: ['53 × 0.1', '530 × 0.01', '0.53 × 10'],
+              why: { '5.3 × 0.1': 'That is 0.53.', '5300 × 0.01': 'That is 53.' },
+              hint: 'Write each one with ÷ 10 or ÷ 100.',
+              ok: '53 ÷ 10, 530 ÷ 100 and 0.53 × 10.',
+            },
+            {
+              q: 'A ring is made of silver and copper. The copper is 0.1 of its mass. The ring has 8.5 g.',
+              parts: ['Copper: ', 0.85, ' g\nSilver: ', 7.65, ' g'],
+              why: [
+                [[0.085, 8.415], 'That is × 0.01.'],
+                [[0.85, 8.5], '8.5 g is the whole ring.'],
+                [[85, 7.65], 'The copper is only a part of the ring.'],
+              ],
+              hint: '8.5 × 0.1. Then take it away from 8.5.',
+              ok: 'The silver is 8.5 − 0.85 = 7.65 g.',
+            },
+            {
+              q: 'A wall is 4 m long and 2.5 m high. Tiles break, so you order 0.1 of the area more.',
+              parts: ['Area: ', 10, ' m²\nYou order: ', 11, ' m²'],
+              why: [
+                [[10, 1], 'That is only the extra part. You need the wall too.'],
+                [[10, 10.1], '0.1 of 10 is 1, not 0.1.'],
+                [[6.5, 7.15], 'Area is length × height.'],
+              ],
+              hint: 'The extra part is 10 × 0.1.',
+              ok: '10 + 1 = 11 m².',
+            },
+            {
+              q: 'Which sign goes in the gap?',
+              eq: '6.4 ? 0.01 = 0.064',
+              options: ['×', '÷'],
+              a: 0,
+              why: ['', '6.4 ÷ 0.01 is 640.'],
+              hint: 'Did the number get bigger or smaller?',
+              ok: 'It got smaller, so it is × 0.01.',
+            },
+            {
+              q: 'A student says: "× 0.1 always makes a number smaller." Which number shows that this is not true?',
+              options: ['0.4', '25', '−30'],
+              a: 2,
+              why: ['0.04 is smaller than 0.4.', '2.5 is smaller than 25.', ''],
+              hint: 'Try each one. Think of the number line.',
+              ok: '−30 × 0.1 = −3, and −3 is greater than −30.',
+            },
+          ],
+          end: 'You can multiply by 0.1 and 0.01.',
+          how: [
+            'For every question',
+            '× 0.1 is ÷ 10. One place to the right.',
+            '× 0.01 is ÷ 100. Two places to the right.',
+            'Check: multiply back.',
+          ],
+          words: [
+            ['0.1', '[[1/10]], a tenth'],
+            ['0.01', '[[1/100]], a hundredth'],
+            ['The digits move', 'The point stays where it is'],
+            ['Empty place', 'A 0 holds it'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Places.pictures,
+            steps: [
+              Places.moveStep(
+                {
+                  id: 'move',
+                  tab: 'Move',
+                  how: [
+                    'What to look for',
+                    'What is it the same as?',
+                    'Smaller: digits to the right.',
+                    '÷ 10: one place. ÷ 100: two.',
+                  ],
+                },
+                DATA.move,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three steps',
+                  'Write it as a division.',
+                  'Move the digits.',
+                  'Check: multiply back.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
