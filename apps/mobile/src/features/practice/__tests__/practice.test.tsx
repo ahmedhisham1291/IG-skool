@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { assessmentSamples } from '@/features/assessments';
 import { strings } from '@/strings';
 import { drawRound, fetchMistakes, markPractice } from '../api/practice';
+import { askForHelp } from '@/features/assessments/api/help';
 import { PracticeCard } from '../components/PracticeCard';
 import { PracticeScreen } from '../screens/PracticeScreen';
 
@@ -15,6 +16,7 @@ jest.mock('../api/practice', () => ({
   fetchMistakes: jest.fn(),
   markPractice: jest.fn(),
 }));
+jest.mock('@/features/assessments/api/help', () => ({ askForHelp: jest.fn() }));
 jest.mock('expo-router', () => ({
   router: { canGoBack: () => true, back: () => mockBack() },
   useRouter: () => ({ push: mockPush }),
@@ -68,6 +70,20 @@ it('asks a missed question, marks it and counts what was put right', async () =>
   // Two of the three mistakes are still open.
   await press(words.done.another);
   expect(drawRound).toHaveBeenCalledTimes(2);
+});
+
+it('does not count a question as put right when a hint was used', async () => {
+  jest.mocked(markPractice).mockResolvedValue(marked(true));
+  jest.mocked(askForHelp).mockResolvedValue({ text_md: null, removed: ['a'], more: false });
+  await render(<PracticeScreen onOpenLesson={openLesson} />, { wrapper });
+  await fireEvent.press(await screen.findByTestId('help-button'));
+  await screen.findByText(strings.assessments.help.removed(1));
+  await fireEvent.press(screen.getByRole('radio', { name: strings.assessments.choice('B') }));
+  await press(strings.assessments.quiz.check);
+  expect(await screen.findByText(words.helped)).toBeTruthy();
+  await press(words.finish);
+  expect(screen.getByText(words.done.title(0, 1))).toBeTruthy();
+  expect(screen.getByText(words.done.someLeft)).toBeTruthy();
 });
 
 it('says when a question is no longer on the list', async () => {

@@ -3,7 +3,7 @@ import { questionHelpResponse } from '@ig-skool/shared';
 import { abuseTests } from '../_shared/testing/abuse.ts';
 import { call, setup, type TestEnv } from '../_shared/testing/fakes.ts';
 import { LEARN } from '../_shared/testing/fake_learning.ts';
-import { KID1, KID3, registerKid3, start } from '../_shared/testing/learning_calls.ts';
+import { answer, KID1, KID3, registerKid3, start } from '../_shared/testing/learning_calls.ts';
 import { spec } from './logic.ts';
 
 abuseTests({
@@ -47,6 +47,30 @@ Deno.test('question-help: a lesson closed to the kid gives none', async () => {
   env.learning.canFinishAttempt = () => Promise.resolve(false);
   assert.equal((await ask(env, attempt.id, LEARN.qMcq)).body.error?.code, 'forbidden');
 });
+
+Deno.test('question-help: notes the help of the quiz and of a later try apart', async () => {
+  const env = setup();
+  const { attempt } = await start(env, LEARN.quiz1);
+  await ask(env, attempt.id, LEARN.qNum);
+  assert.deepEqual([...env.learning.help], [`${attempt.id}:${LEARN.qNum}:false`]);
+  await answer(env, attempt.id, LEARN.qNum, { text: '0.4' });
+  await ask(env, attempt.id, LEARN.qNum);
+  assert.ok(env.learning.help.has(`${attempt.id}:${LEARN.qNum}:true`));
+});
+
+Deno.test(
+  'question-help: a refused request, or a question without a hint, notes nothing',
+  async () => {
+    const env = setup();
+    registerKid3(env);
+    const { attempt } = await start(env, LEARN.quiz1);
+    await ask(env, attempt.id, LEARN.qNum, 1, KID3);
+    // Two options only: nothing can be crossed out.
+    const res = await ask(env, attempt.id, LEARN.qMcq);
+    assert.deepEqual(questionHelpResponse.parse(res.body.data).removed, []);
+    assert.equal(env.learning.help.size, 0);
+  },
+);
 
 Deno.test('question-help: refuses a third step', async () => {
   assert.equal((await ask(setup(), LEARN.quiz1, LEARN.qMcq, 3)).body.error?.code, 'bad_request');

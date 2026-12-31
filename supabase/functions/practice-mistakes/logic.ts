@@ -1,8 +1,8 @@
-// practice-mistakes: a kid tries again the quiz questions they last answered wrong (docs/adr/0160).
+// practice-mistakes: a kid tries again the quiz questions they last answered wrong, or right only with help (docs/adr/0160).
 // - draw: a round of at most PRACTICE_ROUND of them, without key or solution. Those not practised
 //   yet come first, the newest mistake first; then the ones practised longest ago.
-// - answer: marks one of them and answers with the worked solution. Right closes the mistake, wrong
-//   leaves it open for another round. A question that is no open mistake of the kid is not_found,
+// - answer: marks one of them and answers with the worked solution. Right without help closes the
+//   mistake; wrong, or right with help (docs/adr/0178), leaves it open for another round. A question that is no open mistake of the kid is not_found,
 //   so this can never be used to read the key of any other question.
 // Nothing here touches an attempt, a grade or the completion of a lesson.
 import { AppError, PRACTICE_ROUND } from '@ig-skool/shared';
@@ -37,7 +37,8 @@ async function answer(ctx: Ctx, body: Extract<Input, { action: 'answer' }>): Pro
   );
   const marked = mistake && (await markRound(ctx, 'practice-mistakes', mistake, body.answer));
   if (!marked) throw new AppError('not_found', 'Not an open mistake.');
-  await learning.recordPractice(caller.id, body.question_id, marked.right, ctx.now());
+  const helped = await learning.takePracticeHelp(mistake.attempt_id, body.question_id);
+  await learning.recordPractice(caller.id, body.question_id, marked.right && !helped, ctx.now());
   return { result: marked.result };
 }
 

@@ -3077,6 +3077,50 @@ export type Database = {
           },
         ];
       };
+      question_help: {
+        Row: {
+          asked_at: string;
+          attempt_id: string;
+          in_practice: boolean;
+          question_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          asked_at?: string;
+          attempt_id: string;
+          in_practice: boolean;
+          question_id: string;
+        };
+        Update: {
+          asked_at?: string;
+          attempt_id?: string;
+          in_practice?: boolean;
+          question_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'question_help_attempt_id_fkey';
+            columns: ['attempt_id'];
+            isOneToOne: false;
+            referencedRelation: 'attempts';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'question_help_attempt_id_fkey';
+            columns: ['attempt_id'];
+            isOneToOne: false;
+            referencedRelation: 'v_attempt_history';
+            referencedColumns: ['attempt_id'];
+          },
+          {
+            foreignKeyName: 'question_help_question_id_fkey';
+            columns: ['question_id'];
+            isOneToOne: false;
+            referencedRelation: 'questions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       question_keys: {
         Row: {
           answer_key: NonNullable<Json>;

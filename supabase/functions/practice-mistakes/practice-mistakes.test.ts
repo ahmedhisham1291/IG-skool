@@ -4,6 +4,7 @@ import { abuseTests } from '../_shared/testing/abuse.ts';
 import { call, setup, type TestEnv } from '../_shared/testing/fakes.ts';
 import { LEARN } from '../_shared/testing/fake_learning.ts';
 import { answer, KID1, KID3, registerKid3, start } from '../_shared/testing/learning_calls.ts';
+import { spec as help } from '../question-help/logic.ts';
 import { spec } from './logic.ts';
 
 abuseTests({
@@ -57,6 +58,31 @@ Deno.test('practice-mistakes: wrong keeps it, right closes it, the grade stays',
   assert.equal((await draw(env)).total, 0);
   assert.deepEqual(env.learning.attempts, before, 'no attempt changed');
 });
+
+Deno.test(
+  'practice-mistakes: right only with a hint waits here until right without one',
+  async () => {
+    const env = setup();
+    const { attempt } = await start(env, LEARN.quiz1);
+    const hint = () =>
+      call(help, env, KID1, { attempt_id: attempt.id, question_id: LEARN.qNum, step: 1 });
+    await hint();
+    await answer(env, attempt.id, LEARN.qNum, { text: '0.4' });
+    assert.deepEqual(
+      (await draw(env)).questions.map((q) => q.question_id),
+      [LEARN.qNum],
+      'right in the quiz, but with a hint',
+    );
+    await hint();
+    const helped = practiceMarked.parse(
+      (await practise(env, LEARN.qNum, { text: '0.4' })).body.data,
+    );
+    assert.equal(helped.result.is_correct, true, 'the answer is marked as it is');
+    assert.equal((await draw(env)).total, 1, 'with a hint again: it stays');
+    await practise(env, LEARN.qNum, { text: '0.4' });
+    assert.equal((await draw(env)).total, 0, 'without a hint: it is mastered');
+  },
+);
 
 Deno.test('practice-mistakes: gives the key of no other question away', async () => {
   const env = await quizTaken();

@@ -14,7 +14,7 @@ The owner wants a kid who is stuck to get help in steps: a hint, then a step, th
 - For multiple choice, help crosses out wrong options and leaves the right one and one wrong one. Which ones go depends on the question only, so asking again tells nothing new.
 - The function `question-help` does this on the server for a question of the kid's own quiz attempt. An exam gives no help. The key and the full solution still leave the server only after an answer.
 - After the last step of a typed question the kid may ask for the answer. That sends an empty answer: it is wrong, and the solution comes back as after any answer. The quiz can be taken again without limit.
-- Asking for help is not stored, costs no marks and is not shown to parents: asking should be easy.
+- Asking for help costs no marks: asking should be easy. (That it was not stored is replaced by 0178.)
 
 ## Consequences
 

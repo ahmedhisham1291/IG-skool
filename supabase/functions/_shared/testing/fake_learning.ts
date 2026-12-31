@@ -82,7 +82,11 @@ const QUESTIONS: Record<string, FakeQuestion> = {
 
 const KEYS: QuestionKey[] = [
   { question_id: LEARN.qMcq, answer_key: { correct: 'b' }, solution_md: '$2+2=4$' },
-  { question_id: LEARN.qNum, answer_key: { value: 0.4 }, solution_md: '$2 \\div 5 = 0.4$' },
+  {
+    question_id: LEARN.qNum,
+    answer_key: { value: 0.4 },
+    solution_md: 'Divide the top by the bottom: $2 \\div 5 = 0.4$',
+  },
   { question_id: LEARN.qExact, answer_key: { accepted: ['25pi'] }, solution_md: '$\\pi r^2$' },
 ];
 
@@ -210,7 +214,7 @@ export class FakeLearning implements LearningStore {
         marks: link.marks,
         missed_at: a.answered_at,
         practised_at: this.practice.get(`${kidId}:${a.question_id}`)?.answered_at ?? null,
-        right: a.is_correct === true,
+        right: a.is_correct === true && !this.help.has(`${attempt.id}:${a.question_id}:false`),
       });
     }
     const open: Mistake[] = [];
@@ -267,6 +271,15 @@ export class FakeLearning implements LearningStore {
   }
   lessonTitles(ids: string[]) {
     return Promise.resolve(new Map(ids.map((id) => [id, `Lesson ${id.slice(-2)}`])));
+  }
+  /** question_help, as `<attempt>:<question>:<in practice>`. */
+  readonly help = new Set<string>();
+  recordHelp(attemptId: string, questionId: string, inPractice: boolean) {
+    this.help.add(`${attemptId}:${questionId}:${inPractice}`);
+    return Promise.resolve();
+  }
+  takePracticeHelp(attemptId: string, questionId: string) {
+    return Promise.resolve(this.help.delete(`${attemptId}:${questionId}:true`));
   }
   recordPractice(kidId: string, questionId: string, isCorrect: boolean, at: Date) {
     this.practice.set(`${kidId}:${questionId}`, {

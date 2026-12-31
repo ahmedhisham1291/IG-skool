@@ -33,6 +33,8 @@ async function answer(ctx: Ctx, body: Extract<Input, { action: 'answer' }>): Pro
   // The write counts only while the question is open: of two answers at once, one is refused.
   if (!marked || !(await learning.recordDaily(caller.id, item, marked.right, ctx.now())))
     throw new AppError('not_found', 'Not an open question of the challenge.');
+  // Help read here says nothing about the next try in Master My Mistakes.
+  await learning.takePracticeHelp(item.attempt_id, body.question_id);
   return { result: marked.result };
 }
 

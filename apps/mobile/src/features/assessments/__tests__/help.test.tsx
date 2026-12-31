@@ -7,8 +7,8 @@ import { askForHelp } from '../api/help';
 import { useHelp } from '../hooks/useHelp';
 import { useQuestionRound } from '../hooks/useQuestionRound';
 import { QuizView } from '../screens/QuizScreen';
-import { SAMPLE_QUESTIONS } from '../screens/samples';
-import type { AttemptQuestion } from '../model/types';
+import { SAMPLE_MARKED, SAMPLE_QUESTIONS } from '../screens/samples';
+import type { AttemptQuestion, MarkedAnswer } from '../model/types';
 
 jest.mock('../api/help', () => ({ askForHelp: jest.fn() }));
 
@@ -22,7 +22,7 @@ function wrapper({ children }: { children: ReactNode }) {
   return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
 }
 
-function Player({ question }: { question: AttemptQuestion }) {
+function Player({ question, result }: { question: AttemptQuestion; result?: MarkedAnswer }) {
   const mark = { mutate, reset: jest.fn(), isPending: false, error: null };
   const q = useQuestionRound([question], [], mark, () => ({ message: '' }) as never);
   const help = useHelp('attempt', question.question_id);
@@ -34,7 +34,8 @@ function Player({ question }: { question: AttemptQuestion }) {
       total={1}
       answered={0}
       draft={q.draft}
-      result={undefined}
+      result={result}
+      helpedNote={words.toMistakes}
       keyboard={q.keyboard}
       help={help}
       onGiveUp={q.giveUp}
@@ -87,6 +88,20 @@ it('crosses out wrong options, and takes back a choice that was one of them', as
   expect(screen.queryByTestId('help-button')).toBeNull();
   await fireEvent.press(await button(strings.assessments.quiz.check));
   expect(mutate).not.toHaveBeenCalled();
+});
+
+it('says that a right answer with a hint goes to Master My Mistakes, and only then', async () => {
+  const right = { ...SAMPLE_MARKED[0]!, question_id: mcq.question_id, is_correct: true };
+  jest.mocked(askForHelp).mockResolvedValue({ text_md: null, removed: ['a'], more: false });
+  const { rerender } = await render(<Player question={mcq} result={right} />, { wrapper });
+  expect(screen.queryByText(words.toMistakes)).toBeNull();
+  await rerender(<Player question={mcq} />);
+  await fireEvent.press(await button(words.hint));
+  await screen.findByText(words.removed(1));
+  await rerender(<Player question={mcq} result={{ ...right, is_correct: false }} />);
+  expect(screen.queryByText(words.toMistakes)).toBeNull();
+  await rerender(<Player question={mcq} result={right} />);
+  expect(screen.getByText(words.toMistakes)).toBeTruthy();
 });
 
 it('says when there is no hint or it cannot be read', async () => {

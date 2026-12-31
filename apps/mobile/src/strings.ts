@@ -407,6 +407,9 @@ export const strings = {
         n === 1 ? 'One wrong answer is crossed out.' : `${n} wrong answers are crossed out.`,
       none: 'There is no hint for this question. The lesson’s notes can help you.',
       crossedOut: (choice: string) => `${choice}, crossed out`,
+      /** After a right answer that needed help (docs/adr/0178). */
+      toMistakes:
+        'You used a hint, so this question waits in Master My Mistakes. Try it there without one.',
     },
     quiz: {
       title: 'Quiz',
@@ -687,15 +690,18 @@ export const strings = {
     done: {
       title: (right: number, total: number) => `${right} of ${total} put right`,
       allRight: 'Those questions are off your list. Your quiz grades stay as they are.',
-      someLeft: 'The ones you missed stay on your list for another try.',
+      someLeft: 'The ones you missed, or needed a hint for, stay on your list for another try.',
       arc: 'Put right',
       another: 'Another round',
       back: 'Back to Learn',
     },
     empty: {
       title: 'Nothing to put right',
-      body: 'Questions you miss in a quiz wait here until you get them right.',
+      body: 'Questions you miss in a quiz, or need a hint for, wait here until you get them right without one.',
     },
+    /** After a right answer that needed help (docs/adr/0178). */
+    helped:
+      'You used a hint, so this question stays on your list. Get it right without one to take it off.',
     gone: 'This question is not on your list any more. Go back and start a new round.',
   },
   learn: {

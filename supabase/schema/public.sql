@@ -4616,7 +4616,10 @@ CREATE OR REPLACE FUNCTION "public"."open_mistakes"("p_kid" "uuid") RETURNS TABL
     select l.*, p.answered_at as practised_at
     from latest l
     left join public.practice_answers p on p.kid_id = p_kid and p.question_id = l.question_id
-    where l.is_correct is false
+    where (l.is_correct is false or exists (
+        select 1 from public.question_help h
+        where h.attempt_id = l.attempt_id and h.question_id = l.question_id and not h.in_practice
+      ))
       and not (p.question_id is not null and p.is_correct and p.answered_at > l.answered_at)
   ), open_lessons as materialized (
     -- The rule of can_access_lesson() for a kid. That function answers a signed-in caller about
@@ -4634,7 +4637,7 @@ $$;
 ALTER FUNCTION "public"."open_mistakes"("p_kid" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."open_mistakes"("p_kid" "uuid") IS 'The quiz questions a kid last answered wrong and has not put right in practice (docs/adr/0160). Service role only.';
+COMMENT ON FUNCTION "public"."open_mistakes"("p_kid" "uuid") IS 'The quiz questions a kid last answered wrong, or right only after help, and has not put right in practice without help (docs/adr/0160, 0178). Service role only.';
 
 
 
@@ -8241,6 +8244,21 @@ CREATE TABLE IF NOT EXISTS "public"."push_tokens" (
 ALTER TABLE "public"."push_tokens" OWNER TO "postgres";
 
 
+CREATE TABLE IF NOT EXISTS "public"."question_help" (
+    "attempt_id" "uuid" NOT NULL,
+    "question_id" "uuid" NOT NULL,
+    "in_practice" boolean NOT NULL,
+    "asked_at" timestamp with time zone DEFAULT "now"() NOT NULL
+);
+
+
+ALTER TABLE "public"."question_help" OWNER TO "postgres";
+
+
+COMMENT ON TABLE "public"."question_help" IS 'Quiz questions a kid read a hint or the method of (docs/adr/0178). Functions only.';
+
+
+
 CREATE TABLE IF NOT EXISTS "public"."question_keys" (
     "question_id" "uuid" NOT NULL,
     "answer_key" "jsonb" NOT NULL,
@@ -8816,6 +8834,11 @@ ALTER TABLE ONLY "public"."push_tokens"
 
 
 
+ALTER TABLE ONLY "public"."question_help"
+    ADD CONSTRAINT "question_help_pkey" PRIMARY KEY ("attempt_id", "question_id", "in_practice");
+
+
+
 ALTER TABLE ONLY "public"."question_keys"
     ADD CONSTRAINT "question_keys_pkey" PRIMARY KEY ("question_id");
 
@@ -9152,6 +9175,10 @@ CREATE INDEX "push_tickets_user_idx" ON "public"."push_tickets" USING "btree" ("
 
 
 CREATE INDEX "push_tokens_token_idx" ON "public"."push_tokens" USING "btree" ("token");
+
+
+
+CREATE INDEX "question_help_question_idx" ON "public"."question_help" USING "btree" ("question_id");
 
 
 
@@ -9829,6 +9856,16 @@ ALTER TABLE ONLY "public"."push_tokens"
 
 
 
+ALTER TABLE ONLY "public"."question_help"
+    ADD CONSTRAINT "question_help_attempt_id_fkey" FOREIGN KEY ("attempt_id") REFERENCES "public"."attempts"("id") ON DELETE CASCADE;
+
+
+
+ALTER TABLE ONLY "public"."question_help"
+    ADD CONSTRAINT "question_help_question_id_fkey" FOREIGN KEY ("question_id") REFERENCES "public"."questions"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."question_keys"
     ADD CONSTRAINT "question_keys_question_id_fkey" FOREIGN KEY ("question_id") REFERENCES "public"."questions"("id") ON DELETE CASCADE;
 
@@ -10289,6 +10326,9 @@ CREATE POLICY "push_tokens: own read" ON "public"."push_tokens" FOR SELECT TO "a
 
 
 
+ALTER TABLE "public"."question_help" ENABLE ROW LEVEL SECURITY;
+
+
 ALTER TABLE "public"."question_keys" ENABLE ROW LEVEL SECURITY;
 
 
@@ -10532,6 +10572,10 @@ CREATE POLICY "strong_session" ON "public"."push_tickets" AS RESTRICTIVE TO "aut
 
 
 CREATE POLICY "strong_session" ON "public"."push_tokens" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
+
+
+
+CREATE POLICY "strong_session" ON "public"."question_help" AS RESTRICTIVE TO "authenticated" USING (( SELECT "public"."strong_session"() AS "strong_session")) WITH CHECK (( SELECT "public"."strong_session"() AS "strong_session"));
 
 
 
@@ -12323,6 +12367,10 @@ GRANT ALL ON TABLE "public"."push_tickets" TO "service_role";
 
 GRANT ALL ON TABLE "public"."push_tokens" TO "service_role";
 GRANT SELECT,DELETE ON TABLE "public"."push_tokens" TO "authenticated";
+
+
+
+GRANT ALL ON TABLE "public"."question_help" TO "service_role";
 
 
 
