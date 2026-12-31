@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Standard form for large numbers lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Standard form for large numbers<small>Learner 9, Chapter 1</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'One figure, then the point',
+          intro:
+            '4 650 000 is long. In standard form it is 4.65 × 10^{6}: a number from 1 up to 10, times a power of 10.',
+          form: [
+            {
+              q: 'Write 4 650 000 in standard form.',
+              n: '4650000',
+              ok: 'The point moves 6 places, so 10^{6}. The zeros at the end go away.',
+            },
+            {
+              q: 'Write 308 000 in standard form.',
+              n: '308000',
+              ok: 'The point moves 5 places. The 0 between 3 and 8 stays.',
+            },
+            {
+              q: 'Write 72 000 000 000 in standard form.',
+              n: '72000000000',
+              ok: '10 places. That is 72 billion.',
+            },
+          ],
+          work: [
+            {
+              q: 'Write both numbers in full.',
+              parts: ['6.2 × 10^{4} = ', 62000, '\n1.45 × 10^{6} = ', 1450000],
+              why: [
+                [[620000, 14500000], 'Move the point 4 and 6 places. Do not add 4 and 6 zeros.'],
+                [[62000, 145000], 'That is only 5 places. Move 6.'],
+                [[6200, 145000], 'One place more in both.'],
+              ],
+              hint: '10^{4} = 10 000.',
+              ok: 'The point moves to the right. Zeros fill the empty places.',
+            },
+            {
+              q: 'Why is 36 × 10^{5} not in standard form? Put it right.',
+              parts: [
+                '36 = 3.6 × 10',
+                { v: 1, up: 1 },
+                '\n36 × 10^{5} = 3.6 × 10',
+                { v: 6, up: 1 },
+              ],
+              why: [
+                [[1, 4], '3.6 is smaller than 36, so the power has to be bigger.'],
+                [[1, 5], '3.6 × 10^{5} is ten times too small.'],
+                [[1, 50], 'Add 1 to the index.'],
+              ],
+              hint: '3.6 is 10 times smaller. What must the power do?',
+              ok: 'The first number must be less than 10.',
+            },
+            {
+              q: 'Add 8.4 × 10^{5} and 9.3 × 10^{5}.',
+              parts: ['= ', 17.7, ' × 10^{5}\n= ', 1.77, ' × 10', { v: 6, up: 1 }],
+              why: [
+                [[17.7, 1.77, 5], '1.77 is 10 times smaller, so the power is one more.'],
+                [[17.7, 17.7, 5], '17.7 is more than 10. That is not standard form.'],
+                [[17.7, 1.77, 10], 'You add the numbers in front, not the indices.'],
+                [[17.7, 1.77, 4], '1.77 is smaller than 17.7, so the power has to be bigger.'],
+              ],
+              hint: 'Both have 10^{5}: add 8.4 and 9.3.',
+              ok: '840 000 + 930 000 = 1 770 000.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Write 920 000 in standard form.',
+              parts: [9.2, ' × 10', { v: 5, up: 1 }],
+              why: [
+                [[92, 4], '92 is more than 10.'],
+                [[9.2, 4], 'Count the places, not the zeros.'],
+                [[9.2, 6], 'Count the places from the end to behind the 9.'],
+              ],
+              hint: 'The point goes behind the 9.',
+              ok: 'The point moves 5 places.',
+            },
+            {
+              q: 'Write 34 million in standard form.',
+              parts: [3.4, ' × 10', { v: 7, up: 1 }],
+              why: [
+                [[34, 6], '34 is more than 10.'],
+                [[3.4, 6], '3.4 × 10^{6} is only 3.4 million.'],
+                [[3.4, 8], 'That is 340 million.'],
+              ],
+              hint: '1 million = 10^{6}.',
+              ok: '34 × 10^{6} = 3.4 × 10^{7}.',
+            },
+            {
+              q: 'Write 5.08 × 10^{4} in full.',
+              parts: [50800, ''],
+              why: [
+                [[5080000], 'Move the point 4 places. Do not add 4 zeros.'],
+                [[5080], 'One place more.'],
+                [[508000], 'One place less.'],
+              ],
+              hint: '5.08 × 10 000.',
+              ok: 'Two places for 0 and 8, two more for zeros.',
+            },
+            {
+              q: 'Which one is in standard form?',
+              cols: 2,
+              options: ['12 × 10^{4}', '0.8 × 10^{6}', '3 × 10^{5}', '4.5 × 100^{2}'],
+              a: 2,
+              why: ['12 is more than 10.', '0.8 is less than 1.', '', 'It must be a power of 10.'],
+              hint: 'First number: 1 or more, but less than 10.',
+              ok: '3 is between 1 and 10.',
+            },
+            {
+              q: 'Write 640 × 10^{4} in standard form.',
+              parts: [6.4, ' × 10', { v: 6, up: 1 }],
+              why: [
+                [[6.4, 2], '6.4 is smaller than 640, so the power has to be bigger.'],
+                [[6.4, 4], '640 = 6.4 × 10^{2}.'],
+                [[64, 5], '64 is more than 10.'],
+              ],
+              hint: '640 = 6.4 × 10^{2}.',
+              ok: '2 + 4 = 6.',
+            },
+            {
+              q: 'Write 2.6 billion in standard form.',
+              parts: [2.6, ' × 10', { v: 9, up: 1 }],
+              why: [
+                [[2.6, 6], 'That is 2.6 million.'],
+                [[2.6, 12], 'A billion has 9 zeros.'],
+                [[2.6, 8], 'A billion has 9 zeros.'],
+              ],
+              hint: '1 billion = 1 000 000 000.',
+              ok: '1 billion = 10^{9}.',
+            },
+            {
+              q: 'Which number is the greatest?',
+              options: ['8.9 × 10^{5}', '1.2 × 10^{6}', '9.9 × 10^{4}'],
+              a: 1,
+              why: ['That is 890 000. Look at the powers first.', '', 'That is only 99 000.'],
+              hint: 'First compare the powers of 10.',
+              ok: '1 200 000 is the greatest. The power decides first.',
+            },
+            {
+              q: 'How many times as big as 4.1 × 10^{5} is 4.1 × 10^{7}?',
+              parts: [100, ' times'],
+              why: [
+                [[2], 'Two powers of 10 more: 10 × 10.'],
+                [[20], '10 × 10, not 10 + 10.'],
+                [[10], 'The index is 2 more, not 1.'],
+              ],
+              hint: '10^{7} ÷ 10^{5}.',
+              ok: '10^{7} ÷ 10^{5} = 10^{2} = 100.',
+            },
+            {
+              q: 'Add 2.7 × 10^{6} and 4.1 × 10^{6}.',
+              parts: [6.8, ' × 10', { v: 6, up: 1 }],
+              why: [
+                [[6.8, 12], 'Both are millions. The sum is in millions too.'],
+                [[68, 6], '2.7 + 4.1 is 6.8.'],
+              ],
+              hint: '2.7 million + 4.1 million.',
+              ok: '6.8 million.',
+            },
+            {
+              q: 'You write 7.35 × 10^{22} in full. How many zeros are at the end?',
+              parts: [20, ' zeros'],
+              why: [
+                [[22], 'Two of the 22 places are for 3 and 5.'],
+                [[19], '7.35 has 2 figures after the point, not 3.'],
+                [[23], 'That is the number of all digits.'],
+              ],
+              hint: 'The point moves 22 places. The figures 3 and 5 use two of them.',
+              ok: '22 − 2 = 20.',
+            },
+          ],
+          end: 'You can write large numbers in standard form.',
+          how: [
+            'For every number',
+            'Put the point behind the first figure.',
+            'Count the places it moved.',
+            'That is the index of 10.',
+          ],
+          words: [
+            ['Standard form', '*a* × 10^{*n*}, *a* from 1 up to 10'],
+            ['Million', '10^{6}'],
+            ['Billion', '10^{9}'],
+            ['36 × 10^{5}', 'Not yet: 3.6 × 10^{6}'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Powers.pictures,
+            steps: [
+              Powers.formStep(
+                {
+                  id: 'form',
+                  tab: 'Move the point',
+                  how: [
+                    'What to look for',
+                    'Where is the first figure?',
+                    'The point goes behind it.',
+                    'Count the places.',
+                  ],
+                },
+                DATA.form,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'The first number is less than 10.',
+                  '10 times smaller in front: the index is 1 more.',
+                  'Add only when the powers are the same.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

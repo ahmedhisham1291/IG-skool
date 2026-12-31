@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Negative indices lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Negative indices<small>Learner 9, Chapter 1</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Down past 1',
+          intro:
+            'One less in the index: divide by the base. Go on like this and you come to 1, and then to fractions.',
+          down: [
+            {
+              q: 'Fill the table for 2, from the top down.',
+              base: 2,
+              from: 3,
+              to: -3,
+              ok: '2^{0} = 1, 2^{−1} = [[1/2]], 2^{−2} = [[1/4]]. A negative index is a fraction, not a negative number.',
+            },
+            {
+              q: 'Fill the table for 5.',
+              base: 5,
+              from: 2,
+              to: -2,
+              ok: '5^{−2} = [[1/25]], and 25 is 5^{2}.',
+            },
+            {
+              q: 'Fill the table for 10.',
+              base: 10,
+              from: 2,
+              to: -3,
+              ok: '10^{−3} = [[1/1000]] = 0.001.',
+            },
+          ],
+          cancel: [
+            {
+              q: 'Write 2^{5} × 2^{−2} as one power.',
+              base: 2,
+              up: 5,
+              down: 2,
+              ok: 'Add the indices: 5 + (−2) = 3.',
+            },
+            {
+              q: 'Write 3^{2} ÷ 3^{5} as one power.',
+              base: 3,
+              up: 2,
+              down: 5,
+              ok: 'Subtract the indices: 2 − 5 = −3.',
+            },
+            {
+              q: 'Write 5^{−1} × 5^{−2} as one power. Both stand below the line.',
+              base: 5,
+              up: 0,
+              down: 3,
+              ok: 'Nothing cancels: −1 + (−2) = −3.',
+            },
+            {
+              q: 'Write 4 ÷ 4^{−2} as one power. Dividing by [[1/16]] is the same as × 16.',
+              base: 4,
+              up: 3,
+              down: 0,
+              ok: '4 is 4^{1}. Subtract: 1 − (−2) = 3.',
+            },
+          ],
+          work: [
+            {
+              q: 'Write 4^{−2} as a fraction.',
+              parts: ['4^{2} = ', 16, '\n4^{−2} = 1 over ', 16],
+              why: [
+                [[8, 8], '4^{2} is 4 × 4, not 4 × 2.'],
+                [[16, 8], 'Use the 16 from the first line.'],
+                [[16, 2], 'It is 1 over 4^{2}.'],
+              ],
+              hint: '4^{−2} = 1 over 4^{2}.',
+              ok: '4^{−2} = [[1/16]].',
+            },
+            {
+              q: 'Write [[1/125]] as a power of 5.',
+              parts: ['125 = 5', { v: 3, up: 1 }, '\n[[1/125]] = 5', { v: -3, up: 1 }],
+              neg: true,
+              why: [
+                [[3, 3], '1 over it: the index is negative.'],
+                [[25, -25], '5^{25} is not 125. Count the fives.'],
+                [[2, -2], '5^{2} = 25.'],
+              ],
+              hint: '5 × 5 × 5 = 125.',
+              ok: '1 over 5^{3} is 5^{−3}.',
+            },
+            {
+              q: 'Find the values when *x* = 4.',
+              parts: ['*x*^{2} = ', 16, '\n*x*^{0} = ', 1, '\n*x*^{−1} = ', 0.25],
+              why: [
+                [[16, 0, 0.25], '4 ÷ 4 = 1, so 4^{0} = 1.'],
+                [[8, 1, 0.25], '4^{2} is 4 × 4.'],
+                [[16, 4, 0.25], '4^{1} = 4. One step down is 1.'],
+              ],
+              hint: '*x*^{−1} = [[1/4]].',
+              ok: '[[1/4]] = 0.25.',
+            },
+            {
+              q: 'Write 12^{3} ÷ 12^{−2} as one power.',
+              parts: ['3 − (−2) = ', 5, '\n12', { v: 5, up: 1 }],
+              neg: true,
+              why: [
+                [[1, 1], 'Minus −2 is plus 2.'],
+                [[-6, -6], 'Subtract the indices, do not multiply.'],
+                [[-1, -1], 'Minus −2 is plus 2.'],
+              ],
+              hint: 'Divide: subtract the indices.',
+              ok: 'Dividing by a small number makes it bigger.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Write 3^{−3} as a fraction.',
+              parts: ['1 over ', 27],
+              why: [
+                [[9], '3^{3} is 3 × 3 × 3.'],
+                [[6], '3 × 3 × 3, not 3 + 3.'],
+              ],
+              hint: '3^{3} goes below the line.',
+              ok: '3^{−3} = [[1/27]].',
+            },
+            {
+              q: 'Which number is the smallest?',
+              cols: 2,
+              options: ['3^{−2}', '2^{−4}', '5^{−1}', '6^{0}'],
+              a: 1,
+              why: ['That is [[1/9]].', '', 'That is [[1/5]].', 'That is 1.'],
+              hint: 'Write each one as a fraction.',
+              ok: '[[1/16]] is less than [[1/9]], [[1/5]] and 1.',
+            },
+            {
+              q: 'Write 0.001 as a power of 10.',
+              parts: ['10', { v: -3, up: 1 }],
+              neg: true,
+              why: [
+                [[3], '10^{3} = 1000.'],
+                [[-2], '10^{−2} = 0.01.'],
+              ],
+              hint: '0.001 = [[1/1000]].',
+              ok: '1000 = 10^{3}.',
+            },
+            {
+              q: 'Write [[1/64]] in three ways.',
+              parts: ['8', { v: -2, up: 1 }, ' = 4', { v: -3, up: 1 }, ' = 2', { v: -6, up: 1 }],
+              neg: true,
+              why: [
+                [[2, 3, 6], '1 over it: the indices are negative.'],
+                [[-8, -16, -32], 'Count how often you multiply. 8 × 8 = 64.'],
+                [[-2, -3, -5], '2^{5} = 32.'],
+              ],
+              hint: '64 = 8^{2} = 4^{3} = 2^{6}.',
+              ok: 'And 64^{−1} is a fourth way.',
+            },
+            {
+              q: 'Write 8^{−1} as a power of 2.',
+              parts: ['2', { v: -3, up: 1 }],
+              neg: true,
+              why: [
+                [[3], '2^{3} = 8. You need [[1/8]].'],
+                [[-4], '8 is not 2 × 4 here. Count the twos: 2 × 2 × 2.'],
+                [[-1], '2^{−1} = [[1/2]].'],
+              ],
+              hint: '8 = 2^{3}.',
+              ok: '8^{−1} = [[1/8]] = 2^{−3}.',
+            },
+            {
+              q: 'Work out 7^{1} + 7^{0} + 10^{−1}.',
+              parts: [8.1, ''],
+              why: [
+                [[7.1], '7^{0} = 1, not 0.'],
+                [[18], '10^{−1} = 0.1.'],
+                [[7.2], '7^{0} = 1, and 10^{−1} = 0.1.'],
+              ],
+              hint: '7 + 1 + 0.1.',
+              ok: '7 + 1 + 0.1 = 8.1.',
+            },
+            {
+              q: 'Find *x*^{−2} when *x* = 10.',
+              parts: [0.01, ''],
+              why: [
+                [[0.1], 'That is *x*^{−1}.'],
+                [[100], 'That is *x*^{2}.'],
+                [[0.001], 'That is *x*^{−3}.'],
+              ],
+              hint: '[[1/100]] as a decimal.',
+              ok: '[[1/100]] = 0.01.',
+            },
+            {
+              q: 'A student writes 5^{−2} = −25. What is right?',
+              options: ['−25', '−10', '[[1/25]]'],
+              a: 2,
+              why: ['A negative index does not make a negative number.', 'It is not 5 × (−2).', ''],
+              hint: 'Go down from 5^{0} = 1: ÷ 5, ÷ 5.',
+              ok: '1 ÷ 5 ÷ 5 = [[1/25]].',
+            },
+            {
+              q: '*y* = *x*^{0} + *x*^{−1} + *x*^{−2}. Find *y* when *x* = 2.',
+              parts: ['*y* = ', 1.75],
+              why: [
+                [[0.75], '2^{0} = 1, not 0.'],
+                [[7], 'The indices are negative: [[1/2]] and [[1/4]].'],
+                [[2], '2^{−2} = [[1/4]], not [[1/2]].'],
+              ],
+              hint: '1 + [[1/2]] + [[1/4]].',
+              ok: '1 + 0.5 + 0.25 = 1.75.',
+            },
+            {
+              q: '*x* is a positive integer and *x*^{2} + *x*^{−2} = 100.01. Find *x*.',
+              parts: ['*x* = ', 10],
+              why: [
+                [[100], '*x*^{2} is about 100, not *x*.'],
+                [[50], '*x*^{2} is *x* × *x*.'],
+              ],
+              hint: 'Which square is 100?',
+              ok: '10^{2} + 10^{−2} = 100 + 0.01.',
+            },
+            {
+              q: 'Write 11^{−4} × 11^{−6} as one power.',
+              parts: ['11', { v: -10, up: 1 }],
+              neg: true,
+              why: [
+                [[10], 'Both are negative.'],
+                [[24], 'Add, do not multiply.'],
+                [[2], 'Multiply: add the indices.'],
+              ],
+              hint: '−4 + (−6).',
+              ok: 'Four and six factors below the line.',
+            },
+            {
+              q: 'Write 6^{2} ÷ 6^{5} as one power.',
+              parts: ['6', { v: -3, up: 1 }],
+              neg: true,
+              why: [
+                [[3], '2 − 5 is negative.'],
+                [[7], 'Divide: subtract the indices.'],
+              ],
+              hint: '2 − 5.',
+              ok: 'Three 6s are left below the line.',
+            },
+            {
+              q: 'Write 9^{−3} ÷ 9^{−5} as one power.',
+              parts: ['9', { v: 2, up: 1 }],
+              neg: true,
+              why: [
+                [[-8], 'Minus −5 is plus 5.'],
+                [[-2], '−3 + 5 is 2.'],
+                [[8], 'The −3 stays negative.'],
+              ],
+              hint: '−3 − (−5).',
+              ok: '−3 + 5 = 2.',
+            },
+            {
+              q: 'Find *y*: 10^{6} ÷ 10^{*y*} = 10^{8}.',
+              parts: ['*y* = ', -2],
+              neg: true,
+              why: [
+                [[2], '6 − 2 is 4.'],
+                [[14], '6 − 14 is −8.'],
+              ],
+              hint: '6 − *y* = 8.',
+              ok: '6 − (−2) = 8.',
+            },
+            {
+              q: 'Write 27^{−2} as a power of 3 and as a power of 9.',
+              parts: ['3', { v: -6, up: 1 }, ' and 9', { v: -3, up: 1 }],
+              neg: true,
+              why: [
+                [[-5, -3], 'Three 3s, two times: multiply.'],
+                [[-6, -6], 'One 9 is two 3s.'],
+                [[6, 3], 'Keep the minus.'],
+                [[-6, -4], 'One 9 is two 3s: −6 ÷ 2.'],
+              ],
+              hint: '27 = 3^{3}, and 9 = 3^{2}.',
+              ok: '3 × (−2) = −6. Six 3s are three 9s.',
+            },
+          ],
+          end: 'You can work with negative indices.',
+          how: [
+            'For every question',
+            'Any number (not 0) to the power 0 is 1.',
+            '*a*^{−*n*} is 1 over *a*^{*n*}.',
+            'It is a small number, not a negative one.',
+          ],
+          words: [
+            ['3^{0}', '1'],
+            ['3^{−1}', '[[1/3]]'],
+            ['*a*^{*m*} × *a*^{*n*}', '*a*^{*m* + *n*}'],
+            ['*a*^{*m*} ÷ *a*^{*n*}', '*a*^{*m* − *n*}'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Powers.pictures,
+            steps: [
+              Powers.downStep(
+                {
+                  id: 'down',
+                  tab: 'Go down',
+                  how: [
+                    'What to look for',
+                    'The index is one less each time.',
+                    'The value is divided by the base.',
+                    'It never becomes 0 or negative.',
+                  ],
+                },
+                DATA.down,
+              ),
+              Powers.cancelStep(
+                {
+                  id: 'cancel',
+                  tab: 'Cancel',
+                  how: [
+                    'What to look for',
+                    'Positive index: on top.',
+                    'Negative index: below the line.',
+                    '×: add the indices. ÷: subtract them.',
+                  ],
+                },
+                DATA.cancel,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Work out the power without the minus.',
+                  'Put it below the line, 1 on top.',
+                  '×: add the indices. ÷: subtract them.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
