@@ -56,7 +56,7 @@ export const privacyPolicy: LegalDocument = {
         p('From children, through the account the parent creates:'),
         list(
           'A username, a first name and the school year the parent chooses. The username is shown over the lesson video. We do not ask a child for an email address, a phone number, a password, a photo or a date of birth.',
-          'Learning records: how much of each lesson video was watched, quiz and exam answers, scores, grades, completed lessons and study points, and what a parent or child sets for studying: a weekly goal, a reminder and a gift the parent promises. These are the service itself: they show progress to the child and the parent.',
+          'Learning records: how much of each lesson video was watched, quiz and exam answers, scores, grades, completed lessons and study points, and what a parent or child sets for studying: a weekly goal, a reminder, the date of a school exam and a gift the parent promises. These are the service itself: they show progress to the child and the parent.',
           'Files and links our staff add for that one child.',
           'A scrambled form of a random identifier that the app creates for the phone the child signs in on (not a hardware or advertising identifier), so that a child is signed in on one phone at a time.',
           'The one-time sign-in codes that the parent, or an administrator helping them, creates (8 digits, valid for 10 minutes, used once), kept only in a scrambled form.',

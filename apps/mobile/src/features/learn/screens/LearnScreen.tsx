@@ -10,7 +10,7 @@ import { View } from 'react-native';
 import { assessmentRoutes } from '@/features/assessments';
 import { useCurrentName, useCurrentUserId } from '@/features/auth';
 import { ChallengeRow, PracticeCard } from '@/features/practice';
-import { PointsRow, StreakRow } from '@/features/rewards';
+import { PointsCell, StreakCell } from '@/features/rewards';
 import { strings } from '@/strings';
 import {
   EmptyState,
@@ -21,21 +21,25 @@ import {
   Skeleton,
   SkeletonGroup,
   SkeletonRow,
+  StatStrip,
   radius,
   Disclosure,
 } from '@/ui';
 import { ContinueCard } from '../components/ContinueCard';
 import { ChapterList } from '../components/ChapterList';
-import { GoalRow } from '../components/GoalRow';
+import { ExamRow } from '../components/ExamRow';
+import { GoalCell } from '../components/GoalCell';
 import { CountsArc, countsText } from '../components/OutlineRows';
 import { sectionCounts, sumCounts } from '../model/chapter';
 import { useOpenParts } from '@/lib/openPartsStore';
 import { chapterKey, isOpen, type OpenState } from '@/lib/openParts';
+import { useExamPlan } from '../hooks/useExamPlan';
 import { useGoalState } from '../hooks/useGoal';
 import { useOutline } from '../hooks/useLearn';
 import { useSavedLessons } from '../hooks/useSaved';
 import { useRefreshOnFocus } from '@/lib/refreshOnFocus';
 import { toViewState, type ViewState } from '@/lib/viewState';
+import type { ExamPlan } from '../model/examPlan';
 import type { GoalState } from '../model/goal';
 import type { Outline, OutlineSection } from '../model/outline';
 import { learnRoutes } from '../model/routes';
@@ -50,8 +54,12 @@ export interface LearnViewProps {
   onSearch?: () => void;
   /** The week's goal; left out until it is known. */
   goal?: { state: GoalState; onOpen: () => void };
-  /** The daily challenge, the streak and the points (docs/adr/0170 to 0172). */
+  /** The figures beside the week's goal: the streak and the points (docs/adr/0170, 0171). */
   rewards?: ReactNode;
+  /** The daily challenge (docs/adr/0172). */
+  challenge?: ReactNode;
+  /** The school exam; a null plan offers to make one, left out there is no line. */
+  exam?: { plan: ExamPlan | null; onOpen: () => void };
   /** How many lessons the kid saved, and where they are; none, no line. */
   saved?: { count: number; onOpen: () => void };
   /** The highlighted card of quiz questions to put right (docs/adr/0160, 0168); none, no card. */
@@ -134,10 +142,16 @@ function OutlineBody(props: Omit<LearnViewProps, 'title' | 'state'> & { outline:
       {outline.open ? null : (
         <Notice message={outline.someOpen ? words.lockedSomeNotice : words.lockedNotice} />
       )}
-      {props.rewards || props.goal || props.onSearch || props.saved ? (
-        <View>
+      {props.goal ? (
+        <StatStrip>
           {props.rewards}
-          {props.goal ? <GoalRow {...props.goal} /> : null}
+          <GoalCell {...props.goal} />
+        </StatStrip>
+      ) : null}
+      {props.challenge || props.exam || props.onSearch || props.saved ? (
+        <View>
+          {props.challenge}
+          {props.exam ? <ExamRow {...props.exam} /> : null}
           {props.onSearch ? (
             <Row
               icon={Search}
@@ -210,6 +224,7 @@ export function LearnScreen() {
   const outline = useOutline();
   const saved = useSavedLessons(outline.data);
   const week = useGoalState(outline.data);
+  const plan = useExamPlan(outline.data);
   const { open, toggle } = useOpenParts(useCurrentUserId());
   return (
     <LearnView
@@ -229,13 +244,9 @@ export function LearnScreen() {
       }}
       onSearch={() => router.push(learnRoutes.search)}
       mistakes={<PracticeCard />}
-      rewards={
-        <>
-          <ChallengeRow />
-          <StreakRow />
-          <PointsRow />
-        </>
-      }
+      rewards={[<StreakCell key="streak" />, <PointsCell key="points" />]}
+      challenge={<ChallengeRow />}
+      exam={plan === undefined ? undefined : { plan, onOpen: () => router.push(learnRoutes.exam) }}
     />
   );
 }

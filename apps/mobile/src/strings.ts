@@ -61,6 +61,28 @@ export const strings = {
       `Too many tries. Wait ${minutes} ${minutes === 1 ? 'minute' : 'minutes'} and try again.`,
   },
   kit: {
+    /** A month to pick a day from. */
+    calendar: {
+      previous: 'Previous month',
+      next: 'Next month',
+      weekdays: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+      months: [
+        'January',
+        'February',
+        'March',
+        'April',
+        'May',
+        'June',
+        'July',
+        'August',
+        'September',
+        'October',
+        'November',
+        'December',
+      ],
+      month: (name: string, year: number) => `${name} ${year}`,
+      day: (n: number, month: string) => `${n} ${month}`,
+    },
     /** A collapsible heading (docs/adr/0112). */
     disclosure: {
       expand: (title: string) => `${title}, collapsed. Show its contents`,
@@ -526,6 +548,7 @@ export const strings = {
     points: {
       title: 'Your points',
       total: (n: number) => (n === 1 ? '1 point' : `${n} points`),
+      cell: (n: number) => (n === 1 ? 'point' : 'points'),
       earn: 'Earn points for lessons, quizzes and fixed mistakes.',
       arc: 'Points towards your gift',
       toGo: (n: number, gift: string) => `${n} more for “${gift}”`,
@@ -570,6 +593,7 @@ export const strings = {
     streak: {
       title: 'Your streak',
       days: (n: number) => (n === 1 ? '1-day streak' : `${n}-day streak`),
+      cell: 'day streak',
       start: 'Start a streak',
       doneToday: 'You studied today. Well done.',
       howToday: 'Finish a lesson, a quiz or the daily challenge.',
@@ -654,9 +678,49 @@ export const strings = {
       reached: 'Goal reached. Well done.',
       streak: (weeks: number) => `${weeks} weeks in a row`,
       count: (done: number, goal: number) => `${done}/${goal}`,
+      cell: 'this week',
       arc: 'Lessons finished this week',
       choose: 'Lessons a week',
       hint: 'A week begins on Sunday. Pick a goal you can keep: small and steady works best.',
+    },
+    /** Getting ready for an exam at school (docs/adr/0174). */
+    exam: {
+      title: 'School exam',
+      start: 'Exam coming up?',
+      startHint: 'See what to do each day until then.',
+      countdown: (days: number) =>
+        days === 0
+          ? 'Your exam is today'
+          : days === 1
+            ? 'Exam tomorrow'
+            : `${days} days to your exam`,
+      today: (n: number) => (n === 1 ? 'Today: 1 lesson' : `Today: ${n} lessons`),
+      todayDone: 'Today’s lessons are done. Well done.',
+      allDone: 'Every lesson is finished. Go over your mistakes and take the chapter exams.',
+      revise: 'No new lessons now. Go over your mistakes and take the chapter exams.',
+      intro:
+        'Tell us when your exam is and which book it covers. We share out the lessons you have left and keep the last days free for going over them.',
+      book: 'Book',
+      day: 'Day of the exam',
+      chosen: (day: string) => `Day of the exam: ${day}`,
+      save: 'Make my timetable',
+      saved: 'Your timetable is ready',
+      left: (days: number, book: string) =>
+        days === 0
+          ? `Today is your ${book} exam`
+          : days === 1
+            ? `day to your ${book} exam`
+            : `days to your ${book} exam`,
+      pace: (lessons: number, perDay: number) => {
+        const left = lessons === 1 ? '1 lesson left' : `${lessons} lessons left`;
+        if (perDay === 0) return left;
+        return `${left}, up to ${perDay === 1 ? '1 lesson' : `${perDay} lessons`} a day`;
+      },
+      tight:
+        'There are more lessons than days for them. Begin with the topics you find hardest, or ask your teacher which chapters are in the exam.',
+      todayTitle: 'Today',
+      remove: 'Remove this exam',
+      removed: 'Exam removed',
     },
     /** Lessons a kid marked to come back to (docs/adr/0162). */
     saved: {

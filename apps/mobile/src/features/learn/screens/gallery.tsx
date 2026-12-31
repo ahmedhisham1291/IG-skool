@@ -6,9 +6,10 @@ import type { ReactNode } from 'react';
 import { formatClock } from '@/lib/format';
 import type { ViewState } from '@/lib/viewState';
 import { ChallengeRowView, PracticeCardView } from '@/features/practice';
-import { PointsRowView, StreakRowView, rewardSamples, streakSamples } from '@/features/rewards';
+import { PointsCellView, StreakCellView, rewardSamples, streakSamples } from '@/features/rewards';
 import { strings } from '@/strings';
 import { Slot, samplePictureUri, type GalleryEntry, type SlotSample } from '@/ui';
+import { ExamPlanView } from './ExamPlanScreen';
 import { PlayerToolbar } from '../components/PlayerToolbar';
 import { VideoComing } from '../components/VideoComing';
 import { VideoFrame, VideoLoading, VideoMessage, VideoStill } from '../components/VideoFrame';
@@ -16,6 +17,7 @@ import { bookKey, chapterKey, type OpenState } from '@/lib/openParts';
 import type { LessonDetail, LessonTab } from '../model/lesson';
 import { findLesson, findSection, type OutlineLesson } from '../model/outline';
 import {
+  sampleExamPlan,
   sampleId,
   sampleLabLesson,
   sampleLesson,
@@ -150,13 +152,15 @@ const learn = (state: Parameters<typeof LearnView>[0]['state'], openParts: OpenS
     onOpenChapterLab={noop}
     onOpenUnitTest={noop}
     openParts={openParts}
-    rewards={
-      <>
-        <ChallengeRowView state={{ total: 5, answered: 0, right: 0 }} onOpen={noop} />
-        <StreakRowView state={streakSamples.running} onOpen={noop} />
-        <PointsRowView rewards={rewardSamples.onTheWay} onOpen={noop} />
-      </>
-    }
+    rewards={[
+      <StreakCellView key="streak" state={streakSamples.running} onOpen={noop} />,
+      <PointsCellView key="points" rewards={rewardSamples.onTheWay} onOpen={noop} />,
+    ]}
+    challenge={<ChallengeRowView state={{ total: 5, answered: 0, right: 0 }} onOpen={noop} />}
+    goal={{ state: { goal: 3, done: 2, reached: false, streak: 0 }, onOpen: noop }}
+    exam={{ plan: sampleExamPlan, onOpen: noop }}
+    onSearch={noop}
+    saved={{ count: 3, onOpen: noop }}
     mistakes={<PracticeCardView count={4} onOpen={noop} />}
     onToggle={noop}
   />
@@ -668,4 +672,35 @@ export const learnGallery: GalleryEntry[] = [
   })),
   ...watermarkGallery,
   ...miniPlayerGallery,
+  ...(
+    [
+      ['exam-plan', 'School exam, the plan', { plan: sampleExamPlan, books: [] }],
+      [
+        'exam-plan-tight',
+        'School exam, more lessons than days',
+        { plan: { ...sampleExamPlan, daysLeft: 9, perDay: 3, tight: true }, books: [] },
+      ],
+      [
+        'exam-plan-new',
+        'School exam, choosing the day',
+        { plan: null, books: ['Learner 7', 'Learner 8', 'Learner 9'] },
+      ],
+    ] as const
+  ).map(([id, title, data]) => ({
+    id,
+    group: 'Learn',
+    title,
+    render: () => (
+      <ExamPlanView
+        state={{ status: 'ready', data: { ...data, books: [...data.books] } }}
+        now={new Date(2026, 11, 31)}
+        saving={false}
+        error={null}
+        onSave={noop}
+        onOpenLesson={noop}
+        onRetry={noop}
+        onBack={noop}
+      />
+    ),
+  })),
 ];

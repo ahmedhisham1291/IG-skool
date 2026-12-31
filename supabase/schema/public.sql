@@ -6272,6 +6272,38 @@ $$;
 ALTER FUNCTION "public"."set_exam_defaults"() OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."set_exam_plan"("p_date" "date", "p_book" "text") RETURNS "void"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_kid uuid := public.assert_strong_user();
+  v_today date := (now() at time zone public.study_zone())::date;
+begin
+  if public.current_app_role() is distinct from 'kid' then
+    raise exception 'only a kid plans their own exam' using errcode = '42501';
+  end if;
+  -- Both or neither; a day of margin for a phone in another time zone.
+  if (p_date is null) <> (p_book is null)
+    or (p_date is not null and p_date not between v_today - 1 and v_today + 400)
+    or (p_book is not null and not exists (
+      select 1 from public.sections s where s.book = p_book and s.published)) then
+    raise exception 'not an exam plan' using errcode = '22023';
+  end if;
+  insert into public.study_plans as sp (kid_id, exam_on, exam_book) values (v_kid, p_date, p_book)
+  on conflict (kid_id) do update
+    set exam_on = excluded.exam_on, exam_book = excluded.exam_book, updated_at = now();
+end;
+$$;
+
+
+ALTER FUNCTION "public"."set_exam_plan"("p_date" "date", "p_book" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."set_exam_plan"("p_date" "date", "p_book" "text") IS 'A kid sets the date and the book of their school exam; two nulls take it away (docs/adr/0174).';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."set_gift"("p_kid" "uuid", "p_title" "text", "p_points" integer) RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -8201,6 +8233,10 @@ CREATE TABLE IF NOT EXISTS "public"."study_plans" (
     "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "reminder_days" smallint[] DEFAULT '{}'::smallint[] NOT NULL,
     "reminder_minute" smallint DEFAULT 1080 NOT NULL,
+    "exam_on" "date",
+    "exam_book" "text",
+    CONSTRAINT "study_plans_exam_book_check" CHECK ((("char_length"("exam_book") >= 1) AND ("char_length"("exam_book") <= 80))),
+    CONSTRAINT "study_plans_exam_check" CHECK ((("exam_on" IS NULL) = ("exam_book" IS NULL))),
     CONSTRAINT "study_plans_reminder_days_check" CHECK ((("reminder_days" <@ ARRAY[(0)::smallint, (1)::smallint, (2)::smallint, (3)::smallint, (4)::smallint, (5)::smallint, (6)::smallint]) AND ("cardinality"("reminder_days") <= 7))),
     CONSTRAINT "study_plans_reminder_minute_check" CHECK (((("reminder_minute" >= 420) AND ("reminder_minute" <= 1260)) AND ((("reminder_minute")::integer % 30) = 0))),
     CONSTRAINT "study_plans_weekly_goal_check" CHECK ((("weekly_goal" >= 1) AND ("weekly_goal" <= 14)))
@@ -8210,7 +8246,7 @@ CREATE TABLE IF NOT EXISTS "public"."study_plans" (
 ALTER TABLE "public"."study_plans" OWNER TO "postgres";
 
 
-COMMENT ON TABLE "public"."study_plans" IS 'What a kid plans to study: the weekly goal (docs/adr/0163) and the parent''s reminder (docs/adr/0164). No row: the defaults. Written by set_weekly_goal() and set_study_reminder().';
+COMMENT ON TABLE "public"."study_plans" IS 'What a kid plans to study: the weekly goal (docs/adr/0163), the parent''s reminder (docs/adr/0164) and the school exam (docs/adr/0174). No row: the defaults. Written by set_weekly_goal(), set_study_reminder() and set_exam_plan().';
 
 
 
@@ -11630,6 +11666,12 @@ GRANT ALL ON FUNCTION "public"."set_ever_published"() TO "service_role";
 
 REVOKE ALL ON FUNCTION "public"."set_exam_defaults"() FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."set_exam_defaults"() TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."set_exam_plan"("p_date" "date", "p_book" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."set_exam_plan"("p_date" "date", "p_book" "text") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."set_exam_plan"("p_date" "date", "p_book" "text") TO "service_role";
 
 
 

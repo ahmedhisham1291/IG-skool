@@ -15,6 +15,8 @@ export { sectionCounts } from './model/chapter';
 export { unitTestLine } from './components/UnitTestRow';
 export type { OutlineUnitTest } from './model/unitTest';
 export { ChapterLabScreen } from './screens/ChapterLabScreen';
+export { KidExamRow } from './components/ExamRow';
+export { ExamPlanScreen } from './screens/ExamPlanScreen';
 export { GoalScreen } from './screens/GoalScreen';
 export { LearnScreen } from './screens/LearnScreen';
 export { LessonScreen } from './screens/LessonScreen';

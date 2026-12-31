@@ -1,8 +1,8 @@
-// The kid's points as one line of the home, with what is left to the promised gift.
+// The kid's points as a figure of the home, and what is left to the promised gift.
 import type { KidRewards } from '@ig-skool/shared';
 import { useRouter } from 'expo-router';
 import { strings } from '@/strings';
-import { Arc, Row } from '@/ui';
+import { Arc, StatCell } from '@/ui';
 import { Gift } from '@/ui/icons';
 import { useRewards } from '../hooks/useRewards';
 import { giftProgress } from '../model/gift';
@@ -16,32 +16,33 @@ export function giftLine({ points, gift }: KidRewards): string | null {
   return gift.reached_at ? words.reached(gift.title) : words.toGo(gift.points - points, gift.title);
 }
 
-export function PointsRowView({ rewards, onOpen }: { rewards: KidRewards; onOpen: () => void }) {
+export function PointsCellView({ rewards, onOpen }: { rewards: KidRewards; onOpen: () => void }) {
   const { points, gift } = rewards;
   return (
-    <Row
+    <StatCell
       icon={Gift}
-      title={words.total(points)}
-      subtitle={giftLine(rewards) ?? words.earn}
-      trailing={
+      // With a gift ahead, the arc fills on the way to it.
+      mark={
         gift ? (
           <Arc
             progress={gift.reached_at ? 1 : giftProgress(points, gift.points)}
-            size={32}
+            size={26}
             accessibilityLabel={words.arc}
           />
-        ) : null
+        ) : undefined
       }
+      value={String(points)}
+      label={words.cell(points)}
+      accessibilityLabel={`${words.total(points)}. ${giftLine(rewards) ?? words.earn}`}
       onPress={onOpen}
-      last
-      testID="points-row"
+      testID="points-cell"
     />
   );
 }
 
-export function PointsRow() {
+export function PointsCell() {
   const router = useRouter();
   const { data } = useRewards();
   if (!data) return null;
-  return <PointsRowView rewards={data} onOpen={() => router.push(rewardRoutes.points)} />;
+  return <PointsCellView rewards={data} onOpen={() => router.push(rewardRoutes.points)} />;
 }

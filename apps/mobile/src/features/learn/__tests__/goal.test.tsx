@@ -4,7 +4,7 @@ import { AppError } from '@ig-skool/shared';
 import type { ReactNode } from 'react';
 import { strings } from '@/strings';
 import { fetchWeeklyGoal, saveWeeklyGoal } from '../api/plan';
-import { GoalRow } from '../components/GoalRow';
+import { GoalCell } from '../components/GoalCell';
 import { finishedAt, goalState, weekStart } from '../model/goal';
 import { sampleOutline } from '../model/samples';
 import { GoalScreen } from '../screens/GoalScreen';
@@ -63,11 +63,11 @@ describe('the week', () => {
 
 it('says what is done, and the row from the second week on', async () => {
   const state = { goal: 3, done: 1, reached: false, streak: 1 };
-  await render(<GoalRow state={state} onOpen={jest.fn()} />);
-  expect(screen.getByText(words.done(1, 3))).toBeTruthy();
-  expect(screen.queryByText(words.streak(1))).toBeNull();
-  await screen.rerender(<GoalRow state={{ ...state, streak: 2 }} onOpen={jest.fn()} />);
-  expect(screen.getByText(words.streak(2))).toBeTruthy();
+  await render(<GoalCell state={state} onOpen={jest.fn()} />);
+  expect(screen.getByText(words.count(1, 3))).toBeTruthy();
+  expect(screen.getByLabelText(`${words.title}. ${words.done(1, 3)}`)).toBeTruthy();
+  await screen.rerender(<GoalCell state={{ ...state, streak: 2 }} onOpen={jest.fn()} />);
+  expect(screen.getByLabelText(new RegExp(words.streak(2)))).toBeTruthy();
 });
 
 it('changes the goal at once, and puts it back when it was not saved', async () => {

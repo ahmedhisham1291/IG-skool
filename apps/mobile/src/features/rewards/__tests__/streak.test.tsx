@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
 import { strings } from '@/strings';
 import { fetchStudyDays } from '../api/studyDays';
-import { KidStreakRow, StreakRow } from '../components/StreakRow';
+import { KidStreakRow, StreakCell } from '../components/Streak';
 import { dayKey, streakState } from '../model/streak';
 import { StreakScreen } from '../screens/StreakScreen';
 
@@ -67,9 +67,9 @@ describe('on the screens', () => {
 
   it('leads from the home to the streak', async () => {
     jest.mocked(fetchStudyDays).mockResolvedValue([today]);
-    await render(<StreakRow />, { wrapper });
-    await fireEvent.press(await screen.findByTestId('streak-row'));
-    expect(screen.getByText(words.days(1))).toBeTruthy();
+    await render(<StreakCell />, { wrapper });
+    await fireEvent.press(await screen.findByTestId('streak-cell'));
+    expect(screen.getByLabelText(`${words.days(1)}. ${words.doneToday}`)).toBeTruthy();
     expect(mockPush).toHaveBeenCalledWith('/kid/streak');
   });
 

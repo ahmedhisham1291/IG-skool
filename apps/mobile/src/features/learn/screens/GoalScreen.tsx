@@ -16,7 +16,7 @@ import {
   space,
   type ErrorWords,
 } from '@/ui';
-import { streakLine } from '../components/GoalRow';
+import { streakLine } from '../components/GoalCell';
 import { useGoalState, useSaveGoal, useWeeklyGoal } from '../hooks/useGoal';
 import { useOutline } from '../hooks/useLearn';
 import { GOALS, type GoalState } from '../model/goal';
