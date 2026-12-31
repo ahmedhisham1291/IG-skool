@@ -136,7 +136,21 @@ export interface DailyQuestion {
   is_correct: boolean | null;
 }
 
+/** A question of a kid's latest placement test (docs/adr/0176). */
+export interface PlacementQuestion {
+  question_id: string;
+  lesson_id: string;
+  marks: number;
+  is_correct: boolean | null;
+}
+
 export interface LearningStore {
+  /** Draws a new test of the book in place of the kid's older one. */
+  drawPlacement(kidId: string, book: string): Promise<void>;
+  /** The questions of the kid's latest test, in order. */
+  listPlacement(kidId: string): Promise<PlacementQuestion[]>;
+  /** Stores the answer; false when the question was answered meanwhile. */
+  recordPlacement(kidId: string, questionId: string, right: boolean, at: Date): Promise<boolean>;
   /** Today's challenge, drawn at the first call of the day; empty with too few questions. */
   drawDaily(kidId: string): Promise<DailyQuestion[]>;
   /** The question while it waits for an answer in the kid's latest challenge that asked it. */

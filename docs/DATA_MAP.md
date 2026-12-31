@@ -40,6 +40,7 @@ a first name and a school year**; everything else about a kid is learning data t
 | Points (what earned them, and when) | `point_events` | The points on the kid's home | Until the kid is deleted | The kid, the parent, admin, as a sum; written by triggers only |
 | A promised gift: a few words of the parent, points, when it was reached and given | `gifts` | The goal the points are for | Until the parent takes it back or the kid is deleted | The kid, the parent, admin |
 | Daily challenge (which five questions, right or wrong, and when) | `daily_questions` | The daily challenge; which question comes next | Until the kid is deleted | Functions only; the kid reads today's count |
+| Placement test (one question of each chapter, right or wrong, and when) | `placement_questions` | Where to begin | Until the next test, or the kid is deleted | Functions only; the kid reads the chapters and what came out |
 | Video progress, completion | `lesson_progress` | Completion rule, "continue" | Until the kid is deleted | Same as above |
 | The kid's last lesson list on the phone: titles, grades, progress (adr 0153) | A file in the app's cache directory on that phone, in no backup | The app opens with it | Sign-out, or when the system clears the cache; not shown after 14 days | The kid on that phone |
 | Class membership | `class_members` | Teachers see their own classes' kids | Until the kid or class is deleted | The kid, the parent, the class teacher, admin |

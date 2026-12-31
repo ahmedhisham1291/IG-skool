@@ -163,3 +163,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0173](0173-help-before-the-answer.md) | A hint, then the method, then the answer: help on a quiz question is cut from its worked solution on the server and never holds the answer |
 | [0174](0174-school-exam-timetable.md) | A kid sets the date and the book of a school exam; the phone shares the lessons left over the days, three a day at most, and keeps the last days free |
 | [0175](0175-badges-and-certificates.md) | Badges are read from what is finished, nothing is stored; a finished chapter has a certificate that only the parent can share |
+| [0176](0176-placement-test.md) | One question from each chapter of a book shows a new kid where to begin; no grade, no points, and every chapter stays open |

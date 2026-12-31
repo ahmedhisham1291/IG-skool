@@ -7,7 +7,7 @@
 import { AppError } from '@ig-skool/shared';
 import type { z } from 'zod';
 import type { Ctx, FunctionSpec } from '../_shared/handler.ts';
-import { markRound, sendRound } from '../_shared/rounds.ts';
+import { markRound, sendAttemptRound } from '../_shared/rounds.ts';
 import { input, type output } from './schema.ts';
 
 type Input = z.infer<typeof input>;
@@ -22,7 +22,7 @@ async function draw(ctx: Ctx): Promise<Output> {
     total: five.length,
     answered: five.length - open.length,
     right: five.filter((q) => q.is_correct === true).length,
-    questions: await sendRound(ctx, NAME, open),
+    questions: await sendAttemptRound(ctx, NAME, open),
   };
 }
 

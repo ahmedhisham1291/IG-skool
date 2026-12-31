@@ -7,6 +7,8 @@ import { ChallengeRowView } from '../components/ChallengeRow';
 import { LessonLink } from '../components/LessonLink';
 import { PracticeCardView } from '../components/PracticeCard';
 import { ChallengeDoneView, ChallengeEmptyView } from './ChallengeScreen';
+import { placementSample } from '../model/samples';
+import { PlacementIntro, PlacementResult } from './PlacementScreen';
 import { PracticeDoneView, PracticeEmptyView } from './PracticeScreen';
 
 const noop = () => undefined;
@@ -89,6 +91,35 @@ export const practiceGallery: GalleryEntry[] = [
     group,
     title: 'Too few finished lessons for a challenge',
     render: () => <ChallengeEmptyView onClose={noop} />,
+  },
+  {
+    id: 'placement-intro',
+    group,
+    title: 'Placement test, choosing a book',
+    render: () => (
+      <PlacementIntro
+        books={['Learner 7', 'Learner 8', 'Learner 9']}
+        open={null}
+        starting={false}
+        error={null}
+        onBegin={noop}
+        onClose={noop}
+      />
+    ),
+  },
+  {
+    id: 'placement-result',
+    group,
+    title: 'Placement test, the result',
+    render: () => (
+      <PlacementResult
+        begin={placementSample.filter((r) => r.is_correct === false)}
+        known={placementSample.filter((r) => r.is_correct === true)}
+        onOpenChapter={noop}
+        onAgain={noop}
+        onClose={noop}
+      />
+    ),
   },
   {
     id: 'practice-empty',

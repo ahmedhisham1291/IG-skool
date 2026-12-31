@@ -26,6 +26,7 @@ export { default as CircleX } from 'lucide-react-native/icons/circle-x';
 export { default as Clapperboard } from 'lucide-react-native/icons/clapperboard';
 export { default as ClipboardCheck } from 'lucide-react-native/icons/clipboard-check';
 export { default as Clock } from 'lucide-react-native/icons/clock';
+export { default as Compass } from 'lucide-react-native/icons/compass';
 export { default as Delete } from 'lucide-react-native/icons/delete';
 export { default as Expand } from 'lucide-react-native/icons/expand';
 export { default as ExternalLink } from 'lucide-react-native/icons/external-link';

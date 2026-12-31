@@ -3,6 +3,7 @@
 import type { AttemptHistoryRow } from '@ig-skool/shared';
 import { useRouter } from 'expo-router';
 import { Award, ChartLine, ListChecks } from '@/ui/icons';
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import {
   countsText,
@@ -13,6 +14,7 @@ import {
   type OutlineBook,
   type OutlineSection,
 } from '@/features/learn';
+import { PlacementRow } from '@/features/practice';
 import { formatPercent } from '@/lib/format';
 import { useRefreshOnFocus } from '@/lib/refreshOnFocus';
 import { toViewState, type ViewState } from '@/lib/viewState';
@@ -49,6 +51,8 @@ export interface ProgressViewProps {
   onGoLearn: () => void;
   /** The kid's badges; left out, there is no line. */
   onBadges?: () => void;
+  /** The placement test and its result (docs/adr/0176). */
+  placement?: ReactNode;
 }
 
 function Failed({ state, onRetry }: { state: ViewState<unknown>; onRetry: () => void }) {
@@ -193,6 +197,7 @@ export function ProgressView(props: ProgressViewProps) {
               testID="badges-row"
             />
           ) : null}
+          {props.placement}
           <SectionGrades books={books} onOpen={onOpenSection} />
           <History {...props} />
         </>
@@ -217,6 +222,7 @@ export function ProgressScreen() {
       onRetry={() => void outline.refetch()}
       onRetryHistory={() => void history.refetch()}
       onOpenSection={(id) => router.push(learnRoutes.section(id))}
+      placement={<PlacementRow />}
       onBadges={() => router.push(progressRoutes.badges)}
       onGoLearn={() => router.navigate(learnRoutes.home)}
     />

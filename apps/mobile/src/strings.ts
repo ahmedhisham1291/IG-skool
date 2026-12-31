@@ -636,6 +636,31 @@ export const strings = {
       },
     },
   },
+  /** One question of each chapter, to find where to begin (docs/adr/0176). */
+  placement: {
+    title: 'Find your starting point',
+    offer: 'A short test shows where to begin.',
+    goOn: (answered: number, total: number) => `${answered} of ${total} answered`,
+    seeResult: 'See your result',
+    intro:
+      'You get one question from each chapter of a book. It takes about 15 minutes, and you can stop and go on later.',
+    calm: 'It is not an exam: it gives no grade, and nobody expects you to know everything.',
+    book: 'Book',
+    begin: 'Begin',
+    resume: 'Go on where you stopped',
+    restart: 'Begin again',
+    nothing: 'This book has no questions for a test yet. Choose another book.',
+    gone: 'This question is already answered. Close the test and open it again.',
+    result: (known: number, total: number) => `You knew ${known} of ${total} chapters`,
+    meaning:
+      'One question cannot say everything about a chapter, but it is a good place to begin. Every chapter stays open to you.',
+    allKnown:
+      'You answered every question right. Try the next book, or look for the harder lessons in this one.',
+    beginWith: 'Begin with these',
+    known: 'You are doing well in these',
+    start: (chapter: number) => `Begin with Chapter ${chapter}`,
+    again: 'Take the test again',
+  },
   /** Five questions a day from finished lessons (docs/adr/0172). */
   challenge: {
     title: 'Daily challenge',

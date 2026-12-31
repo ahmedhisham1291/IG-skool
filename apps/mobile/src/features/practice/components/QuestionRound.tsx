@@ -1,10 +1,10 @@
-// Questions asked one by one outside an attempt, each with the way to its lesson: a round of mistakes
-// and the daily challenge.
+// Questions asked one by one outside an attempt: a round of mistakes and the daily challenge, each
+// question with help and the way to its lesson, and the placement test, which has neither.
 import {
   isAppError,
   type AnswerInput,
   type MarkedAnswer,
-  type PracticeQuestion,
+  type AttemptQuestion,
 } from '@ig-skool/shared';
 import type { UseMutationResult } from '@tanstack/react-query';
 import {
@@ -17,9 +17,16 @@ import { showError } from '@/lib/errors';
 import { strings } from '@/strings';
 import { LessonLink } from './LessonLink';
 
+/** A question, and where it was first asked: only then it has help and a lesson to open. */
+export type RoundQuestion = AttemptQuestion & {
+  lesson_id: string;
+  lesson_title: string;
+  attempt_id?: string;
+};
+
 export interface QuestionRoundProps {
   title: string;
-  questions: PracticeQuestion[];
+  questions: RoundQuestion[];
   mark: UseMutationResult<
     { result: MarkedAnswer },
     Error,
@@ -29,7 +36,8 @@ export interface QuestionRoundProps {
   goneMessage: string;
   onFinish: (right: number) => void;
   onClose: () => void;
-  onOpenLesson: (lessonId: string) => void;
+  /** Left out in a test. */
+  onOpenLesson?: (lessonId: string) => void;
 }
 
 export function QuestionRound(props: QuestionRoundProps) {
@@ -41,6 +49,39 @@ export function QuestionRound(props: QuestionRoundProps) {
   const asked = props.questions[q.number - 1];
   const help = useHelp(asked?.attempt_id ?? '', asked?.question_id);
   if (!q.question || !asked) return null;
+  const { onOpenLesson } = props;
+  const view = (
+    <QuizView
+      title={props.title}
+      source={
+        onOpenLesson ? (
+          <LessonLink title={asked.lesson_title} onOpen={() => onOpenLesson(asked.lesson_id)} />
+        ) : undefined
+      }
+      help={asked.attempt_id ? help : undefined}
+      onGiveUp={q.giveUp}
+      finishLabel={strings.practice.finish}
+      question={q.question}
+      number={q.number}
+      total={q.total}
+      answered={q.answered}
+      draft={q.draft}
+      result={q.result}
+      keyboard={q.keyboard}
+      onSelect={q.onSelect}
+      onChangeText={q.onChangeText}
+      onKey={q.onKey}
+      onKeyboard={q.setKeyboard}
+      onCheck={q.check}
+      checking={q.checking}
+      error={q.error}
+      isLast={q.isLast}
+      onNext={q.next}
+      onFinish={() => props.onFinish(q.right)}
+      onClose={props.onClose}
+    />
+  );
+  if (!asked.attempt_id) return view;
   return (
     // Each question's picture is renewed through the attempt it was asked in.
     <QuestionImagesProvider
@@ -48,36 +89,7 @@ export function QuestionRound(props: QuestionRoundProps) {
       attemptId={asked.attempt_id}
       questions={[asked]}
     >
-      <QuizView
-        title={props.title}
-        source={
-          <LessonLink
-            title={asked.lesson_title}
-            onOpen={() => props.onOpenLesson(asked.lesson_id)}
-          />
-        }
-        help={help}
-        onGiveUp={q.giveUp}
-        finishLabel={strings.practice.finish}
-        question={q.question}
-        number={q.number}
-        total={q.total}
-        answered={q.answered}
-        draft={q.draft}
-        result={q.result}
-        keyboard={q.keyboard}
-        onSelect={q.onSelect}
-        onChangeText={q.onChangeText}
-        onKey={q.onKey}
-        onKeyboard={q.setKeyboard}
-        onCheck={q.check}
-        checking={q.checking}
-        error={q.error}
-        isLast={q.isLast}
-        onNext={q.next}
-        onFinish={() => props.onFinish(q.right)}
-        onClose={props.onClose}
-      />
+      {view}
     </QuestionImagesProvider>
   );
 }

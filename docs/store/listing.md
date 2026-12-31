@@ -82,7 +82,7 @@ First release of IG-Skool: a first set of maths lessons for Years 8 and 9 with v
 Version 1.1.0:
 
 ```
-Review the questions you got wrong, find a lesson by typing a word, save lessons for later, set a weekly goal, and study in a dark theme. Parents see which lessons need practice and can set a study reminder. Lesson videos start by themselves, and the app opens and signs in faster. New app icon.
+Keep a daily streak, earn points for study, and take a five-question daily challenge. Ask for a hint or the method in a quiz, get a timetable to your school exam, find your starting point with a short test, and collect badges. Review the questions you got wrong, search and save lessons. Light, dark or system look. Parents can promise a gift for points, share a chapter certificate, set a study reminder and see which lessons need practice. Videos start by themselves, and sign-in is faster.
 ```
 
 Later releases: one or two plain sentences on what changed for the user, for example "Lessons now remember where you stopped in the video." No marketing words, no emoji.
