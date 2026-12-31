@@ -252,7 +252,8 @@ and each merge leaves a green "Production panel" run with the same note.
    still merge alone) and **Require status checks to pass**; inside it tick **Require branches to
    be up to date before merging**, then **Add checks** and add each of: `checks`, `web-build`,
    `mobile-bundle`, `db`, `e2e (turnstile off)`, `e2e (turnstile on)`, `functions`, `secrets`,
-   `content-pipeline`, `supply-chain`, `codeql (actions)`, `codeql (javascript-typescript)`.
+   `content-pipeline`, `supply-chain`, `code scan`, `codeql (actions)`, `codeql (javascript-typescript)`
+   (leave the last two out while the repository is private).
    Click **Create**. What it changes: GitHub refuses to merge a pull request until all those
    checks are green on its newest commit and that commit contains everything on `main`. The
    agents merge through GitHub's REST interface, which then answers "405" or "409" when a check is

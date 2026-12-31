@@ -572,3 +572,7 @@ Order changed by the owner on 30 December 2026: Learner 8 chapter 16 (W439) and 
 ## W460 The chapter lab holds every lab
 
 Asked by the owner on 30 December 2026: in the chapter lab each title is written once, and every lab of the chapter is there, also when its lesson is still hidden (docs/adr/0157). Done when: the list is live, the lessons themselves stay hidden, and CI is green.
+
+## W493 Ready for a private repository
+
+Asked by the owner on 31 December 2026: the repository becomes private in the near future, and everything must go on working (docs/adr/0180). Done when: every check passes in a private repository as in a public one, a code scan runs in both, and `docs/SETUP.md` says what the owner does before the switch.

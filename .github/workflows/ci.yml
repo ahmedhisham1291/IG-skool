@@ -22,7 +22,8 @@ jobs:
   checks:
     name: checks
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # The machines of a private repository have half the processors (docs/adr/0180).
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -40,8 +41,14 @@ jobs:
       # A merged migration is never edited, deleted or renamed: `db push` would skip the edit. The
       # last 200 commits of main tell what main holds, also on main itself (docs/adr/0091).
       - name: New migrations sort after main
+        # The checkout keeps no credentials, and a private repository answers nobody without them:
+        # this fetch alone gets the read-only token of the run.
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git fetch --no-tags --depth=200 origin +refs/heads/main:refs/remotes/origin/main
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
+            fetch --no-tags --depth=200 origin +refs/heads/main:refs/remotes/origin/main
           node --test tooling/migration-order/*.test.mjs
           node tooling/migration-order/check.mjs
       # Scripts and workflows that only run by hand (W45): shell syntax and shellcheck, actionlint
@@ -140,8 +147,8 @@ jobs:
     runs-on: ubuntu-latest
     # About twice what it takes. A run cut by this limit ends as cancelled, which holds back the
     # server deploy and the website (docs/adr/0091). The labs step stays short because the labs'
-    # waits pass at once (docs/adr/0149).
-    timeout-minutes: 20
+    # waits pass at once (docs/adr/0149). In a private repository it needed more than 20.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

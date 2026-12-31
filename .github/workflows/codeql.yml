@@ -16,6 +16,9 @@ permissions:
 
 jobs:
   analyze:
+    # GitHub offers CodeQL for a private repository only on paid plans above Pro. There the workflow
+    # "Code scan" stands alone (docs/adr/0180).
+    if: ${{ !github.event.repository.private }}
     name: codeql (${{ matrix.language }})
     runs-on: ubuntu-latest
     timeout-minutes: 30

@@ -354,7 +354,7 @@ order: the sheet of the exercise, the draft, the number test, the touch test, lo
 - **The report with a video**: contact sheet (jpg, 1920 px wide, two frames a row, 6 to 8 frames or more, every scene, readable numbers); path of the mp4; length; each join time and "all silent" as measured; loudness and peak; every number with its working; the three kids and who slips; credits used.
 - **One lesson, one branch, one pull request**: video, notes, quiz, exam questions, lab. The body says what was made, the picture count, how to test, what a human must do. Keep it short.
 - **Before every push** run `precheck.sh`: format, names, content, labs, the lab count, numbers, typecheck, keys and figures, phone bundle.
-- **13 checks must be green**: checks, content-pipeline, db, functions, web-build, mobile-bundle, e2e (twice), secrets, supply-chain, CodeQL (three). A failed job gets one re-run at most, and only when the fault is not the pull request's (a download refused, a timing limit). Never skip, loosen or change a check. Fewer than 13 is not green: a pull request in conflict with main never starts the three code scans. `gate.sh` asks for all 13 by name.
+- **14 checks must be green**: checks, content-pipeline, db, functions, web-build, mobile-bundle, e2e (twice), secrets, supply-chain, code scan, CodeQL (three; they do not run while the repository is private, then it is 11, docs/adr/0180). A failed job gets one re-run at most, and only when the fault is not the pull request's (a download refused, a timing limit). Never skip, loosen or change a check. Fewer is not green: a pull request in conflict with main never starts the code scans. `gate.sh` asks for all of them by name.
 - "Any video finish, merge it directly." Once approved and green, merge it yourself, in its turn. About 6 videos a day is a good pace.
 - **Hand over the take right before the merge**, so its address is fresh and the row is read by your run. On the **test** project only (named `ig-skool-test`; read the project's name before you write, because production has a connector too), one row ([details](CONTENT_PIPELINE.md#rich-videos-docsadr0116)):
   `insert into public.content_narration_sources (lesson_key, url, narration_hash, edits) values ('year-8/<chapter>/<lesson>', '<take address>', '<sha256 of video-rich/voice.json>', '[]');`
@@ -405,7 +405,7 @@ Before you merge:
 - [ ] Quiz: 10 or 11 slots of 3, solutions, answer checks, pictures looked at, count in the pull request
 - [ ] Exam still 40 marks (or 30), covers every lesson, spares only
 - [ ] Lab walked by touch at 360 px and at tablet size, every random order forced, and looked at; generated files committed; lab count raised
-- [ ] README and `script.md` written; `precheck.sh` ends without a failure; 13 checks green on this head
+- [ ] README and `script.md` written; `precheck.sh` ends without a failure; every check green on this head (`gate.sh`)
 - [ ] Row handed over on test; the gate says go; handover file is current
 
 ## Rules log
