@@ -6,6 +6,7 @@ import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
 import { ErrorState, Icon, Screen, Skeleton, SkeletonGroup, Text, space } from '@/ui';
 import { Flame } from '@/ui/icons';
+import { StreakRewards, nextReward } from '../components/StreakRewards';
 import { WeekDays } from '../components/WeekDays';
 import { useStreak } from '../hooks/useStreak';
 import { rewardRoutes } from '../model/routes';
@@ -20,6 +21,7 @@ export interface StreakViewProps {
 }
 
 function Streak({ state }: { state: StreakState }) {
+  const next = nextReward(state.days);
   return (
     <>
       <View style={styles.lead}>
@@ -30,6 +32,11 @@ function Streak({ state }: { state: StreakState }) {
         <Text variant="body" tone="textMuted" align="center">
           {state.studiedToday ? words.doneToday : words.howToday}
         </Text>
+        {next ? (
+          <Text variant="label" tone="brassText" align="center">
+            {words.nextReward(next.days - state.days, next.points)}
+          </Text>
+        ) : null}
         {state.best > state.days ? (
           <Text variant="body" tone="textMuted" align="center">
             {words.best(state.best)}
@@ -41,6 +48,7 @@ function Streak({ state }: { state: StreakState }) {
         <WeekDays week={state.week} />
         <Text variant="body">{words.restLeft(state.restLeft)}</Text>
       </View>
+      <StreakRewards best={state.best} />
       <View style={styles.rules}>
         <Text variant="label">{words.rulesTitle}</Text>
         {words.rules.map((rule) => (

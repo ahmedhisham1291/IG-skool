@@ -5069,7 +5069,14 @@ export type Database = {
       storage_cleanup_done: { Args: { p_buckets: string[]; p_paths: string[] }; Returns: number };
       storage_cleanup_failed: { Args: { p_buckets: string[]; p_paths: string[] }; Returns: number };
       storage_path_in_use: { Args: { p_bucket: string; p_path: string }; Returns: boolean };
+      streak_with_today: { Args: { p_kid: string }; Returns: number };
       strong_session: { Args: Record<PropertyKey, never>; Returns: boolean };
+      study_days_of: {
+        Args: { p_kid: string; p_zone: string };
+        Returns: {
+          day: string;
+        }[];
+      };
       study_zone: { Args: Record<PropertyKey, never>; Returns: string };
       subject_progress_of_kids: {
         Args: { p_kids: string[] };

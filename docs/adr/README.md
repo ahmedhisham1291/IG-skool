@@ -166,3 +166,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0176](0176-placement-test.md) | One question from each chapter of a book shows a new kid where to begin; no grade, no points, and every chapter stays open |
 | [0177](0177-a-chapter-with-labs-is-always-shown.md) | A chapter that has a lab is always shown with its chapter lab, also while none of its lessons is complete |
 | [0178](0178-a-hint-is-not-mastery.md) | A quiz question right only after a hint waits in Master My Mistakes until it is right without one: `question_help` |
+| [0179](0179-streak-rewards.md) | A daily streak earns a named badge and points at 3, 7, 14, 30, 60 and 100 days, on top of the 200 points a day |

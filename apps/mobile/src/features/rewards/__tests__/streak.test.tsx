@@ -5,6 +5,7 @@ import { strings } from '@/strings';
 import { fetchStudyDays } from '../api/studyDays';
 import { KidStreakRow, StreakCell } from '../components/Streak';
 import { dayKey, streakState } from '../model/streak';
+import { nextReward } from '../components/StreakRewards';
 import { StreakScreen } from '../screens/StreakScreen';
 
 jest.mock('../api/studyDays', () => ({ fetchStudyDays: jest.fn() }));
@@ -78,6 +79,16 @@ describe('on the screens', () => {
     await render(<StreakScreen />, { wrapper });
     expect(await screen.findByText(words.restLeft(2))).toBeTruthy();
     expect(screen.getByText(words.rules[0]!)).toBeTruthy();
+  });
+
+  it('names the next reward and marks the ones a best streak has reached', async () => {
+    const back = (n: number) => dayKey(new Date(Date.now() - n * 24 * 3600 * 1000));
+    jest.mocked(fetchStudyDays).mockResolvedValue([0, 1, 2, 3].map(back));
+    await render(<StreakScreen />, { wrapper });
+    expect(await screen.findByText(words.nextReward(3, 50))).toBeTruthy();
+    expect(screen.getByLabelText(words.spoken(words.names[3], 3, 20, true))).toBeTruthy();
+    expect(screen.getByLabelText(words.spoken(words.names[7], 7, 50, false))).toBeTruthy();
+    expect(nextReward(100)).toBeNull();
   });
 
   it('shows a parent nothing before there is a streak', async () => {

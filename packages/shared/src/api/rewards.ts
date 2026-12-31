@@ -30,3 +30,17 @@ export const kidRewardsSchema = z.object({
   ),
 });
 export type KidRewards = z.infer<typeof kidRewardsSchema>;
+
+/**
+ * What a daily streak pays when it reaches a number of days (docs/adr/0179): the numbers of
+ * points_for_streak() in SQL.
+ */
+export const STREAK_REWARDS = [
+  { days: 3, points: 20 },
+  { days: 7, points: 50 },
+  { days: 14, points: 100 },
+  { days: 30, points: 250 },
+  { days: 60, points: 500 },
+  { days: 100, points: 1000 },
+] as const;
+export type StreakDays = (typeof STREAK_REWARDS)[number]['days'];

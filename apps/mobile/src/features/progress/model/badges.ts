@@ -1,4 +1,5 @@
 // The kid's badges (docs/adr/0175), read from what is finished: nothing is stored. Pure.
+import { STREAK_REWARDS } from '@ig-skool/shared';
 import type { Outline, OutlineSection } from '@/features/learn';
 
 export type Badge =
@@ -12,7 +13,8 @@ export interface Badges {
 }
 
 export const LESSON_BADGES = [1, 10, 25, 50, 100, 200] as const;
-export const STREAK_BADGES = [7, 30, 100] as const;
+/** One for each number of days that earns points (docs/adr/0179). */
+export const STREAK_BADGES = STREAK_REWARDS.map((r) => r.days);
 /** A chapter exam from here puts a star on the chapter's badge. */
 export const STAR_PCT = 80;
 
