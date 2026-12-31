@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Surface area of a triangular prism lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          Surface area of a triangular prism<small>Learner 9, Chapter 14</small>
+        </div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with shapes solids -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'First the missing side',
+          intro:
+            'In a right-angled triangle, *a*² + *b*² = *c*², and *c* is the longest side. Then add up all five faces.',
+          ask: [
+            {
+              q: 'The sloping side is missing. Find the surface area.',
+              pic: ['prism', { b: 8, h: 6, a: 0, l: 10 }],
+              asks: [
+                {
+                  say: 'How long is the sloping side?',
+                  tiles: [
+                    ['8 + 6 = 14 cm', 'The straight way is shorter than that.'],
+                    ['√(8² + 6²) = 10 cm', ''],
+                    ['√(8² − 6²) = 5.3 cm', 'It is the longest side, so add the squares.'],
+                  ],
+                  got: 'Sloping side = 10 cm',
+                },
+                {
+                  say: 'What is the area of the three rectangles?',
+                  tiles: [
+                    ['(8 + 6) × 10 = 140 cm²', 'The sloping rectangle is missing.'],
+                    ['(8 + 6 + 10) × 10 = 240 cm²', ''],
+                  ],
+                  got: 'Rectangles = 240 cm²',
+                },
+                {
+                  say: 'And the two triangles?',
+                  tiles: [
+                    ['2 × ½ × 8 × 6 = 48 cm²', ''],
+                    ['½ × 8 × 6 = 24 cm²', 'There are two ends.'],
+                    ['2 × ½ × 8 × 10 = 80 cm²', 'The height is 6 cm. 10 cm is the sloping side.'],
+                  ],
+                  got: 'Triangles = 48 cm²',
+                },
+              ],
+              ok: '240 + 48 = 288 cm².',
+            },
+            {
+              q: 'Now the sloping side is 13 cm and the height is missing.',
+              pic: ['prism', { b: 5, h: 12, a: 0, l: 8, t: { h: '?', s: '13 cm' } }],
+              asks: [
+                {
+                  say: 'How high is the triangle?',
+                  tiles: [
+                    ['√(13² + 5²) = 13.9 cm', '13 cm is the longest side. The height is shorter.'],
+                    ['13 − 5 = 8 cm', 'Subtract the squares, not the lengths.'],
+                    ['√(13² − 5²) = 12 cm', ''],
+                  ],
+                  got: 'Height = 12 cm',
+                },
+                {
+                  say: 'What is the area of the three rectangles?',
+                  tiles: [
+                    ['(5 + 12 + 13) × 8 = 240 cm²', ''],
+                    ['(5 + 13) × 8 = 144 cm²', 'The upright rectangle is missing.'],
+                  ],
+                  got: 'Rectangles = 240 cm²',
+                },
+                {
+                  say: 'And the two triangles?',
+                  tiles: [
+                    ['2 × ½ × 5 × 13 = 65 cm²', 'The height is 12 cm.'],
+                    ['2 × ½ × 5 × 12 = 60 cm²', ''],
+                  ],
+                  got: 'Triangles = 60 cm²',
+                },
+              ],
+              ok: '240 + 60 = 300 cm².',
+            },
+            {
+              q: 'Here two sides are equal: 10 cm. The base is 16 cm.',
+              pic: ['prism', { b: 16, h: 6, l: 9, t: { h: '?', s: '10 cm' } }],
+              asks: [
+                {
+                  say: 'How high is the triangle?',
+                  tiles: [
+                    ['√(10² − 16²)', 'That is not possible. The height cuts the base in half.'],
+                    ['√(10² − 8²) = 6 cm', ''],
+                    ['10 cm', 'The height is shorter than the sloping side.'],
+                  ],
+                  got: 'Height = 6 cm',
+                },
+                {
+                  say: 'What is the area of the three rectangles?',
+                  tiles: [
+                    ['(16 + 10) × 9 = 234 cm²', 'There are two sloping rectangles.'],
+                    ['(16 + 10 + 10) × 9 = 324 cm²', ''],
+                  ],
+                  got: 'Rectangles = 324 cm²',
+                },
+                {
+                  say: 'And the two triangles?',
+                  tiles: [
+                    ['2 × ½ × 16 × 6 = 96 cm²', ''],
+                    ['2 × ½ × 8 × 6 = 48 cm²', 'The base of the whole triangle is 16 cm.'],
+                  ],
+                  got: 'Triangles = 96 cm²',
+                },
+              ],
+              ok: '324 + 96 = 420 cm².',
+            },
+          ],
+          work: [
+            {
+              q: 'The two short sides of a right-angled triangle are 9 cm and 12 cm. Find the longest side.',
+              parts: [15, ' cm'],
+              why: [
+                [[21], 'Add the squares, not the lengths.'],
+                [[225], 'Now find the square root.'],
+                [[7.9], 'It is the longest side: add the squares.'],
+              ],
+              hint: '81 + 144 = 225.',
+              ok: '√225 = 15.',
+            },
+            {
+              q: 'The longest side is 25 cm and one short side is 7 cm. Find the other short side.',
+              parts: [24, ' cm'],
+              why: [
+                [[26], 'Subtract the squares here: it is shorter than 25 cm.'],
+                [[18], 'Subtract the squares, not the lengths.'],
+                [[576], 'Now find the square root.'],
+              ],
+              hint: '625 − 49 = 576.',
+              ok: '√576 = 24.',
+            },
+            {
+              q: 'A prism is 20 cm long. Its end is a right-angled triangle with short sides 8 cm and 15 cm.',
+              parts: [
+                'Longest side: ',
+                17,
+                ' cm\nRectangles: ',
+                800,
+                ' cm²\nBoth triangles: ',
+                120,
+                ' cm²\nTotal: ',
+                920,
+                ' cm²',
+              ],
+              why: [
+                [[17, 460, 120, 580], 'The third rectangle is 17 cm by 20 cm.'],
+                [[17, 800, 60, 860], 'There are two triangles.'],
+                [[23, 920, 120, 1040], 'Add the squares, then find the square root.'],
+              ],
+              hint: '(8 + 15 + 17) × 20.',
+              ok: '800 + 120 = 920.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find the surface area.',
+              pic: ['prism', { b: 12, h: 5, a: 0, l: 20 }],
+              parts: ['Longest side: ', 13, ' cm\nTotal: ', 660, ' cm²'],
+              why: [
+                [[13, 630], 'There are two triangles.'],
+                [[17, 740], 'Add the squares, not the lengths.'],
+                [[13, 400], 'The sloping rectangle is missing.'],
+              ],
+              hint: '(12 + 5 + 13) × 20 and 2 × 30.',
+              ok: '600 + 60 = 660.',
+            },
+            {
+              q: 'Find the surface area. The two sloping sides are equal.',
+              pic: ['prism', { b: 10, h: 12, l: 6 }],
+              parts: ['Sloping side: ', 13, ' cm\nTotal: ', 336, ' cm²'],
+              why: [
+                [
+                  [15.6, 367.4],
+                  'Only half of the base, 5 cm, belongs to the right-angled triangle.',
+                ],
+                [[13, 276], 'There are two triangles.'],
+                [[13, 258], 'There are two sloping rectangles.'],
+              ],
+              hint: '5² + 12². Then (10 + 13 + 13) × 6 + 120.',
+              ok: '216 + 120 = 336.',
+            },
+            {
+              q: 'The short sides of the end are 15 mm and 20 mm. The prism is 40 mm long. Find the surface area.',
+              parts: [2700, ' mm²'],
+              why: [
+                [[2550], 'There are two triangles.'],
+                [[1700], 'The sloping rectangle is missing: 25 × 40.'],
+                [[2400], 'The triangles are missing.'],
+              ],
+              hint: 'The longest side is 25 mm.',
+              ok: '60 × 40 + 300 = 2700.',
+            },
+            {
+              q: 'The longest side of the end is 10 cm and one short side is 8 cm. The prism is 12 cm long.',
+              parts: ['Other short side: ', 6, ' cm\nTotal: ', 336, ' cm²'],
+              why: [
+                [[12.8, 471.9], '10 cm is the longest side. Subtract the squares.'],
+                [[2, 256], 'Subtract the squares, not the lengths.'],
+                [[6, 312], 'There are two triangles.'],
+              ],
+              hint: '100 − 64 = 36.',
+              ok: '24 × 12 + 48 = 336.',
+            },
+            {
+              q: 'A tent is a triangular prism, 8 m long. The base is 6 m wide and the sloping sides are 5 m. It has two ends but no floor. How much cloth is needed?',
+              pic: ['prism', { b: 6, h: 4, l: 8, unit: 'm', t: { h: '?', s: '5 m' } }],
+              parts: ['Height: ', 4, ' m\nCloth: ', 104, ' m²'],
+              why: [
+                [[4, 152], 'There is no floor.'],
+                [[4, 92], 'There are two ends.'],
+                [[4, 64], 'There are two sloping sides.'],
+              ],
+              hint: 'Half of the base is 3 m. Two sides and two ends.',
+              ok: '2 × 40 + 2 × 12 = 104.',
+            },
+            {
+              q: 'The short sides are 5 cm and 12 cm. A student says that the longest side is 17 cm. What is right?',
+              options: [
+                '13 cm, because √(25 + 144) = 13',
+                '17 cm, because 5 + 12 = 17',
+                '169 cm, because 25 + 144 = 169',
+                '10.9 cm, because √(144 − 25) = 10.9',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Then the triangle would be flat.',
+                'Find the square root of it.',
+                'That is for a short side.',
+              ],
+              hint: 'Add the squares, then √.',
+              ok: '√169 = 13.',
+            },
+            {
+              q: 'The short sides are 4 cm and 6 cm. The prism is 10 cm long. Work to 1 decimal place.',
+              parts: ['Longest side: ', 7.2, ' cm\nTotal: ', 196.1, ' cm²'],
+              why: [
+                [[10, 224], 'Add the squares, then find the square root.'],
+                [[7.2, 184.1], 'There are two triangles.'],
+                [[52, 644], 'Find the square root of 52.'],
+              ],
+              hint: '√52. Do not round before the end.',
+              ok: '24 + (10 + 7.211) × 10 = 196.1.',
+            },
+            {
+              q: 'The end of a prism is a triangle with three equal sides of 6 cm. The prism is 10 cm long. Find the area of all its rectangles.',
+              parts: [180, ' cm²'],
+              why: [
+                [[60], 'That is only one of them.'],
+                [[120], 'There are three equal rectangles.'],
+                [[36], 'Each one is 6 cm by 10 cm.'],
+              ],
+              hint: 'Three equal rectangles.',
+              ok: '3 × 60 = 180.',
+            },
+            {
+              q: 'The end has the sides 6 cm, 8 cm and 10 cm. The surface area is 480 cm². How long is the prism?',
+              parts: [18, ' cm'],
+              why: [
+                [[20], 'Take the two triangles away first.'],
+                [[19], 'There are two triangles: 48 cm².'],
+                [[10], 'The rectangles make 432 cm². Divide by 24.'],
+              ],
+              hint: '480 − 48 = 432.',
+              ok: '432 ÷ 24 = 18.',
+            },
+            {
+              q: 'A ramp is a prism. Its end is a right-angled triangle, 4 m long and 3 m high. The ramp is 2 m wide. All faces are painted, but not the floor.',
+              pic: ['prism', { b: 4, h: 3, a: 0, l: 2, unit: 'm' }],
+              parts: ['Sloping side: ', 5, ' m\nPainted: ', 28, ' m²'],
+              why: [
+                [[5, 36], 'The floor is not painted.'],
+                [[5, 22], 'There are two triangles.'],
+                [[7, 32], 'Add the squares, then find the square root.'],
+              ],
+              hint: '(3 + 5) × 2 and 2 × 6.',
+              ok: '16 + 12 = 28.',
+            },
+          ],
+          end: 'You can find a missing side and the surface area.',
+          how: [
+            'For every question',
+            'Longest side missing: add the squares.',
+            'Short side missing: subtract the squares.',
+            'Three rectangles and two triangles.',
+          ],
+          words: [
+            ['Hypotenuse', 'The longest side, across from the right angle'],
+            ['Pythagoras', '*a*² + *b*² = *c*²'],
+            ['Two equal sides', 'The height cuts the base in half'],
+            ['Five faces', '2 triangles and 3 rectangles'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Solids.pictures,
+            steps: [
+              Solids.askStep(
+                {
+                  id: 'ask',
+                  tab: 'Step by step',
+                  how: [
+                    'What to look for',
+                    'Which side is missing?',
+                    'Is it the longest one?',
+                    'Then count the faces.',
+                  ],
+                },
+                DATA.ask,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three steps',
+                  'Find the missing side.',
+                  'Three rectangles.',
+                  'Two triangles.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

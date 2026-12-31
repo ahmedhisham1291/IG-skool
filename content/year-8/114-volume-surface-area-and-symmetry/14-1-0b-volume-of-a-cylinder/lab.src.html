@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Volume of a cylinder lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Volume of a cylinder<small>Learner 9, Chapter 14</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with shapes solids -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'A circle, all the way up',
+          intro: 'A cylinder is a prism with a circle as its end. Volume = π × *r*² × *h*.',
+          tin: [
+            {
+              q: 'Make the volume 45π cm³. Change only the radius.',
+              r: 1,
+              h: 5,
+              most: [5, 5],
+              free: 'r',
+              want: 3,
+              ok: 'π × 3² × 5 = 45π. That is about 141.4 cm³.',
+            },
+            {
+              q: 'Make the volume 4 times as big. Change only the radius.',
+              r: 2,
+              h: 3,
+              most: [6, 3],
+              free: 'r',
+              want: 4,
+              ok: 'Twice the radius is enough: 2² = 4.',
+            },
+            {
+              q: 'Make the volume 3 times as big. Change only the height.',
+              r: 4,
+              h: 2,
+              most: [4, 8],
+              free: 'h',
+              want: 6,
+              ok: 'The height counts only once: 3 times as high.',
+            },
+          ],
+          work: [
+            {
+              q: 'The radius is 5 cm and the height is 8 cm. Find the volume.',
+              parts: ['π × 5² × 8 = ', 200, 'π cm³\nTo 1 decimal place: ', 628.3, ' cm³'],
+              why: [
+                [[40, 125.7], 'Square the radius: 5² = 25.'],
+                [[80, 251.3], '5² is 25, not 10.'],
+                [[320, 1005.3], 'Square the radius, not the height.'],
+              ],
+              hint: '25 × 8.',
+              ok: '200 × π = 628.3.',
+            },
+            {
+              q: 'The diameter is 10 cm and the height is 4 cm. Find the volume.',
+              parts: ['Radius: ', 5, ' cm\nVolume: ', 100, 'π cm³'],
+              why: [
+                [[10, 400], 'The radius is half of the diameter.'],
+                [[5, 20], 'Square the radius.'],
+                [[20, 1600], 'Halve the diameter, do not double it.'],
+              ],
+              hint: '10 ÷ 2. Then 5² × 4.',
+              ok: '25 × 4 = 100.',
+            },
+            {
+              q: 'The volume is 180π cm³ and the height is 5 cm. Find the radius.',
+              parts: ['*r*² = ', 36, '\n*r* = ', 6, ' cm'],
+              why: [
+                [[36, 18], 'Find the square root, do not halve.'],
+                [[900, 30], 'Divide 180 by 5.'],
+                [[175, 13.2], 'Divide by the height, do not subtract.'],
+              ],
+              hint: '180 ÷ 5 = 36.',
+              ok: 'π × 6² × 5 = 180π.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find the volume.',
+              pic: ['tin', { r: 3, h: 10, most: [5, 10] }],
+              parts: ['', 90, 'π cm³\nTo 1 decimal place: ', 282.7, ' cm³'],
+              why: [
+                [[30, 94.2], 'Square the radius: 3² = 9.'],
+                [[60, 188.5], '3² is 9, not 6.'],
+                [[300, 942.5], 'Square the radius, not the height.'],
+              ],
+              hint: '3² × 10.',
+              ok: '90 × π = 282.7.',
+            },
+            {
+              q: 'Find the volume. Look at what is given.',
+              pic: ['tin', { r: 4, h: 5, t: { d: '8 cm' } }],
+              parts: ['', 80, 'π cm³\nTo 1 decimal place: ', 251.3, ' cm³'],
+              why: [
+                [[320, 1005.3], '8 cm is the diameter. Halve it first.'],
+                [[20, 62.8], 'Square the radius: 4² = 16.'],
+                [[40, 125.7], 'Halve the 8, then square it.'],
+              ],
+              hint: 'The radius is 4 cm.',
+              ok: '4² × 5 = 80.',
+            },
+            {
+              q: 'The radius is 30 mm and the height is 12 cm. Find the volume in cm³, to 1 decimal place.',
+              parts: ['Radius: ', 3, ' cm\nVolume: ', 339.3, ' cm³'],
+              why: [
+                [[30, 33929.2], 'Use the same unit: 30 mm = 3 cm.'],
+                [[3, 113.1], 'Square the radius.'],
+                [[0.3, 3.4], '30 mm is 3 cm.'],
+              ],
+              hint: '30 mm = 3 cm.',
+              ok: 'π × 9 × 12 = 339.3.',
+            },
+            {
+              q: 'The circle of a cylinder has an area of 20 cm². The height is 7.5 cm. Find the volume.',
+              parts: [150, ' cm³'],
+              why: [
+                [[471.2], 'π is already in the area.'],
+                [[3000], 'Do not square the area.'],
+                [[27.5], 'Multiply, do not add.'],
+              ],
+              hint: 'Area × height.',
+              ok: '20 × 7.5 = 150.',
+            },
+            {
+              q: 'The volume is 500 cm³ and the radius is 4 cm. Find the height to 1 decimal place.',
+              parts: [9.9, ' cm'],
+              why: [
+                [[39.8], 'Divide by π × 4², not by π × 4.'],
+                [[31.3], 'Divide by π too.'],
+                [[2.5], 'Divide by π × 4², and do not square it again.'],
+              ],
+              hint: '500 ÷ (π × 16).',
+              ok: '500 ÷ 50.27 = 9.9.',
+            },
+            {
+              q: 'The volume is 1000 cm³ and the height is 12 cm. Find the radius to 1 decimal place.',
+              parts: [5.2, ' cm'],
+              why: [
+                [[26.5], 'That is *r*². Now find the square root.'],
+                [[13.3], 'Find the square root, do not halve.'],
+                [[9.1], 'Divide by π too.'],
+              ],
+              hint: '1000 ÷ (π × 12) = 26.5.',
+              ok: '√26.5 = 5.2 (rounded).',
+            },
+            {
+              q: 'A student uses the diameter in place of the radius. How many times too big is the volume?',
+              parts: [4, ' times'],
+              why: [
+                [[2], 'The radius is squared, so 2 is squared too.'],
+                [[8], 'The height is right. Only the radius is twice as big.'],
+                [[3.14], 'Try it: radius 1 and 2, height 1.'],
+              ],
+              hint: 'Twice the radius, and it is squared.',
+              ok: '2² = 4.',
+            },
+            {
+              q: 'Both tins are 10 cm high. The small one has the radius 3 cm and costs $2. The big one has the radius 6 cm and costs $6. Which one is the better buy?',
+              options: [
+                'The big one: 4 times as much for 3 times the price',
+                'The small one, it is cheaper',
+                'Both are the same: twice the radius, twice as much',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Compare what you get for your money.',
+                'Twice the radius gives 4 times as much.',
+              ],
+              hint: 'Find both volumes: 90π and ?',
+              ok: '360π is 4 times 90π.',
+            },
+            {
+              q: 'A pipe is 20 cm long. The outer radius is 5 cm, the inner radius is 4 cm. How much material is in it?',
+              parts: ['', 180, 'π cm³\nTo 1 decimal place: ', 565.5, ' cm³'],
+              why: [
+                [[20, 62.8], '5² − 4² is 25 − 16, not 1².'],
+                [[500, 1570.8], 'That is a full cylinder. Take the hole away.'],
+                [[820, 2576.1], 'Take the hole away, do not add it.'],
+              ],
+              hint: '(5² − 4²) × 20.',
+              ok: '9 × 20 = 180.',
+            },
+            {
+              q: 'A trough is half of a cylinder. The radius is 10 cm and the length is 50 cm. Find the volume, and give the litres to 1 decimal place.',
+              pic: [
+                'block',
+                {
+                  arch: 10,
+                  len: 50,
+                  marks: [
+                    [15, 0, 0, '10 cm', 0, 20, 'deep'],
+                    [20, 0, 25, '50 cm', 28, 12, 'green'],
+                  ],
+                  dashes: [
+                    [
+                      [10, 0],
+                      [20, 0],
+                    ],
+                  ],
+                },
+              ],
+              parts: ['', 2500, 'π cm³\nIn litres: ', 7.9, ' L'],
+              why: [
+                [[5000, 15.7], 'It is only half of a cylinder.'],
+                [[250, 0.8], 'Square the radius: 10² = 100.'],
+                [[2500, 78.5], '1 litre is 1000 cm³.'],
+              ],
+              hint: '½ × 100 × 50. And 1 L = 1000 cm³.',
+              ok: '2500 × π = 7854 cm³ = 7.9 L.',
+            },
+          ],
+          end: 'You can find the volume of a cylinder.',
+          how: [
+            'For every question',
+            'Radius or diameter? Halve the diameter.',
+            'Square the radius, then × height.',
+            'Round only at the end.',
+          ],
+          words: [
+            ['*r*', 'The radius: from the middle to the edge'],
+            ['Diameter', 'Twice the radius'],
+            ['45π', 'An exact answer: 45 × π'],
+            ['1 litre', '1000 cm³'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Solids.pictures,
+            steps: [
+              Solids.tinStep(
+                {
+                  id: 'tin',
+                  tab: 'Change',
+                  how: [
+                    'What to look for',
+                    'Each layer is 1 cm high.',
+                    'The radius changes every layer.',
+                    'The height only adds layers.',
+                  ],
+                },
+                DATA.tin,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three steps',
+                  'Find the radius.',
+                  '*r*² × *h*, then × π.',
+                  'Going back: divide, then √.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -2,7 +2,7 @@
 
 The whole method, so that any agent makes the same lab with the same quality. The owner approved this style on
 30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Learner 8 chapters 1, 2, 4, 12, 13, 15 and 16 and of
-Learner 9 chapters 7, 9, 12, 13 and 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
+Learner 9 chapters 7, 9 and 12 to 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
 wins, and you correct this page in the same pull request.
 
 What the owner asked for, in short: like the recap labs, elegant and clear, no stories. Real questions of the kind the
@@ -134,6 +134,7 @@ write a space: `24 000`.
 | `with chances events`, `Events` | balls (`balls`), a tree with probabilities (`branches`), spinners (`spinners`), relative frequency (`graph`); `eitherStep` (A or B), `givenStep` (does it change the chance), `branchStep`, `settleStep` (many trials). The throws come from `chances`, so write both names |
 | `with bearings`, `Bearings` | a map with north arrows, in centimetres (`map`); `drawStep` (turn and draw to scale), `crossStep` (two bearings), `homeStep` (the way back) |
 | `with plane`, `Plane` | a coordinate grid with shapes, points, rays and a mirror line (`grid`); `alongStep` (a part of a line), `moveStep` (one transformation after another), `matchStep` (describe a transformation or an enlargement), `sizeStep` (perimeter and area), `cornerStep` (enlarge corner by corner) |
+| `with shapes solids`, `Solids` | a prism with any end, half of a cylinder too, with slices and cutting planes (`block`), a cylinder (`tin`) and its net (`tinNet`), a pyramid on any polygon (`spire`), all pictures of `Shapes`; `sliceStep` (area of the end, then slices), `tinStep` (change radius or height), `askStep` (a solid or net with one question after another), `planeStep` (is it a plane of symmetry?) |
 
 The comment above each step in `tooling/labs/kit/<part>.js` says what its data is. **A chapter with its own kind of drawing gets a
 new part**, not code copied into its labs: `kit/<name>.js` and `.css`, the name in `EXTRAS` of `kit.mjs` and in `NAMES` of
@@ -161,6 +162,8 @@ node tooling/labs/make/list-questions.mjs content/year-8/12-ratio-and-proportion
   `termsOf`), names the kind of a sequence (`kind`) and runs the machine of a picture (`outputs`, `machine`).
 - **Maps and grids**: `tooling/labs/plane-check.mjs` reads the points of a question (`points`) and does bearings, reflections, turns
   and enlargements on its own.
+- **Solids**: `tooling/labs/solid-check.mjs` works out volumes and surface areas, reflects every corner in a plane (`mirrors`) and
+  counts the planes of symmetry (`planes`).
 - Test the step's tasks too: the goal can be reached, exactly once; the numbers in its `ok` text are right.
 - Test that the thing can exist: a pyramid that stands, a net that folds, a sloping side as long as it says, a hidden length that
   the drawing really has.

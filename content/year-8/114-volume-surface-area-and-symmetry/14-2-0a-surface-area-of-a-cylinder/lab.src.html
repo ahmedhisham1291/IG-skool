@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Surface area of a cylinder lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Surface area of a cylinder<small>Learner 9, Chapter 14</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with shapes solids -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Roll it out',
+          intro:
+            'The side of a cylinder rolls out to a rectangle. It is as long as the way round the circle.',
+          ask: [
+            {
+              q: 'A closed tin with radius 3 cm and height 8 cm. Find the area of its net.',
+              pic: ['tinNet', { r: 3, h: 8, t: { w: '6π cm' } }],
+              asks: [
+                {
+                  pic: ['tinNet', { r: 3, h: 8 }],
+                  say: 'How long is the rectangle?',
+                  tiles: [
+                    ['π × 3 = 3π cm', 'The way round is π × diameter.'],
+                    ['π × 6 = 6π cm', ''],
+                    ['6 cm', 'That is only the diameter, straight across.'],
+                  ],
+                  got: 'Length = 6π cm',
+                },
+                {
+                  pic: ['tinNet', { r: 3, h: 8, t: { w: '6π cm' } }],
+                  say: 'What is the area of the rectangle?',
+                  tiles: [
+                    ['6π × 8 = 48π cm²', ''],
+                    ['6π + 8 cm²', 'Length × width, do not add.'],
+                  ],
+                  got: 'Rectangle = 48π cm²',
+                  on: ['R'],
+                },
+                {
+                  pic: ['tinNet', { r: 3, h: 8, t: { w: '6π cm' } }],
+                  say: 'And the circles?',
+                  tiles: [
+                    ['π × 3² = 9π cm²', 'A closed tin has two ends.'],
+                    ['2 × π × 6² = 72π cm²', '6 cm is the diameter.'],
+                    ['2 × π × 3² = 18π cm²', ''],
+                  ],
+                  got: 'Circles = 18π cm²',
+                  on: ['C'],
+                },
+              ],
+              ok: '48π + 18π = 66π. That is about 207.3 cm².',
+            },
+            {
+              q: 'An open tin, without a lid. The radius is 5 cm and the height is 4 cm.',
+              pic: ['tinNet', { r: 5, h: 4, ends: 1, t: { w: '10π cm' } }],
+              asks: [
+                {
+                  pic: ['tinNet', { r: 5, h: 4, ends: 1 }],
+                  say: 'What is the area of the rectangle?',
+                  tiles: [
+                    ['5π × 4 = 20π cm²', 'The length is π × diameter: 10π.'],
+                    ['10 × 4 = 40 cm²', 'The length is 10π, not 10.'],
+                    ['10π × 4 = 40π cm²', ''],
+                  ],
+                  got: 'Rectangle = 40π cm²',
+                  on: ['R'],
+                },
+                {
+                  pic: ['tinNet', { r: 5, h: 4, ends: 1, t: { w: '10π cm' } }],
+                  say: 'And the circle?',
+                  tiles: [
+                    ['π × 5² = 25π cm²', ''],
+                    ['2 × π × 5² = 50π cm²', 'There is no lid: only one circle.'],
+                  ],
+                  got: 'Circle = 25π cm²',
+                  on: ['C'],
+                },
+              ],
+              ok: '40π + 25π = 65π. That is about 204.2 cm².',
+            },
+            {
+              q: 'The label of a tin goes once around it. The diameter is 8 cm and the height is 10 cm.',
+              pic: ['tinNet', { r: 4, h: 10, ends: 0, t: { w: '8π cm' } }],
+              asks: [
+                {
+                  pic: ['tin', { r: 4, h: 10, t: { d: '8 cm' } }],
+                  say: 'How many circles does the label have?',
+                  tiles: [
+                    ['None', ''],
+                    ['One', 'The label is only around the side.'],
+                    ['Two', 'The label is only around the side.'],
+                  ],
+                  got: 'Only the rectangle',
+                },
+                {
+                  pic: ['tinNet', { r: 4, h: 10, ends: 0 }],
+                  say: 'What is the area of the label?',
+                  tiles: [
+                    ['16π × 10 = 160π cm²', '8 cm is the diameter already.'],
+                    ['8π × 10 = 80π cm²', ''],
+                    ['π × 4² × 10 = 160π cm³', 'That is the volume.'],
+                  ],
+                  got: 'Label = 80π cm²',
+                  on: ['R'],
+                },
+              ],
+              ok: '80π is about 251.3 cm².',
+            },
+          ],
+          work: [
+            {
+              q: 'A closed cylinder has the radius 4 cm and the height 10 cm. Give the total to 1 decimal place.',
+              parts: [
+                'Two circles: ',
+                32,
+                'π cm²\nRectangle: ',
+                80,
+                'π cm²\nTotal: ',
+                351.9,
+                ' cm²',
+              ],
+              why: [
+                [[16, 80, 301.6], 'There are two circles.'],
+                [[32, 40, 226.2], 'The rectangle is π × 8 long: use the diameter.'],
+                [[128, 80, 653.5], 'Use the radius for the circles: 4² = 16.'],
+              ],
+              hint: '2 × 16 and 8 × 10.',
+              ok: '112π = 351.9.',
+            },
+            {
+              q: 'A closed cylinder has the diameter 6 cm and the height 5 cm.',
+              parts: ['Two circles: ', 18, 'π cm²\nRectangle: ', 30, 'π cm²\nTotal: ', 48, 'π cm²'],
+              why: [
+                [[72, 30, 102], '6 cm is the diameter. The radius is 3 cm.'],
+                [[18, 15, 33], 'The rectangle is π × 6 long.'],
+                [[9, 30, 39], 'There are two circles.'],
+              ],
+              hint: '2 × 3² and 6 × 5.',
+              ok: '18 + 30 = 48.',
+            },
+            {
+              q: 'Which formula gives the area of a closed cylinder?',
+              options: ['2π*r*² + π*rh*', '2π*r*² + 2π*rh*', 'π*r*²*h*'],
+              a: 1,
+              why: ['The way round is 2π*r*.', '', 'That is the volume.'],
+              hint: 'Two circles, and a rectangle 2π*r* by *h*.',
+              ok: 'Two circles and one rectangle.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find the surface area of this closed cylinder.',
+              pic: ['tin', { r: 2, h: 7 }],
+              parts: ['', 36, 'π cm²\nTo 1 decimal place: ', 113.1, ' cm²'],
+              why: [
+                [[32, 100.5], 'There are two circles.'],
+                [[22, 69.1], 'The rectangle is 4π long.'],
+                [[28, 88], 'That is the volume, or only the rectangle.'],
+              ],
+              hint: '2 × 4 and 4 × 7.',
+              ok: '8π + 28π = 36π.',
+            },
+            {
+              q: 'The radius is 2.5 cm and the height is 12 cm. Find the surface area to 1 decimal place.',
+              parts: [227.8, ' cm²'],
+              why: [
+                [[208.1], 'There are two circles.'],
+                [[133.5], 'The rectangle is π × 5 long.'],
+                [[235.6], 'That is the volume.'],
+              ],
+              hint: '2 × 6.25 + 5 × 12 = 72.5.',
+              ok: '72.5π = 227.8.',
+            },
+            {
+              q: 'The radius is 20 mm and the height is 35 mm. Find the surface area.',
+              parts: ['', 2200, 'π mm²\nIn cm²: ', 22, 'π cm²'],
+              why: [
+                [[2200, 220], '1 cm² is 100 mm².'],
+                [[1800, 18], 'There are two circles.'],
+                [[1500, 15], 'The rectangle is 40π long.'],
+              ],
+              hint: '800 + 1400. And 1 cm² = 100 mm².',
+              ok: '2200 ÷ 100 = 22.',
+            },
+            {
+              q: 'The height of a cylinder is five times its radius. The radius is 3 cm. Find the surface area to 3 significant figures.',
+              parts: [339, ' cm²'],
+              why: [
+                [[424], 'That is the volume.'],
+                [[311], 'There are two circles.'],
+                [[339.3], 'Only 3 significant figures.'],
+              ],
+              hint: 'The height is 15 cm: 18 + 90.',
+              ok: '108π = 339.3, and that is 339.',
+            },
+            {
+              q: '10 biscuits are stacked in a paper tube. Each biscuit has the radius 4 cm and is 0.8 cm high. The tube has a paper base and a plastic lid. How much paper is needed, to 1 decimal place?',
+              parts: ['Height of the tube: ', 8, ' cm\nPaper: ', 251.3, ' cm²'],
+              why: [
+                [[8, 301.6], 'The lid is plastic: only one circle is paper.'],
+                [[0.8, 70.4], 'All 10 biscuits must fit in.'],
+                [[8, 201.1], 'The base is paper too.'],
+              ],
+              hint: '8π × 8, and one circle 16π.',
+              ok: '64π + 16π = 80π.',
+            },
+            {
+              q: 'A greenhouse is half of a cylinder. The radius is 4 m and the length is 20 m. It has two half circles as ends and no floor. How much plastic is needed, to 1 decimal place?',
+              pic: [
+                'block',
+                {
+                  arch: 4,
+                  len: 20,
+                  marks: [
+                    [6, 0, 0, '4 m', 0, 20, 'deep'],
+                    [8, 0, 10, '20 m', 26, 12, 'green'],
+                  ],
+                  dashes: [
+                    [
+                      [4, 0],
+                      [8, 0],
+                    ],
+                  ],
+                },
+              ],
+              parts: ['Round part: ', 80, 'π m²\nBoth ends: ', 16, 'π m²\nTotal: ', 301.6, ' m²'],
+              why: [
+                [[160, 16, 552.9], 'The round part is only half of the way round.'],
+                [[80, 32, 351.9], 'Two half circles make one full circle.'],
+                [[80, 8, 276.5], 'There are two ends.'],
+              ],
+              hint: '½ × 8π × 20. Two half circles make one.',
+              ok: '96π = 301.6. So 300 m² are not enough.',
+            },
+            {
+              q: 'The side of a tin rolls out to a rectangle. It is 31.4 cm long. Find the radius of the tin to the nearest cm.',
+              parts: [5, ' cm'],
+              why: [
+                [[10], 'That is the diameter.'],
+                [[3], 'Divide by π, then halve.'],
+                [[16], 'Divide by π, do not only halve.'],
+              ],
+              hint: '31.4 ÷ π = 10.',
+              ok: '10 ÷ 2 = 5.',
+            },
+            {
+              q: 'A cylinder with radius 3 cm and height 10 cm is cut in half, straight down through the middle. How much new surface is there?',
+              parts: [120, ' cm²'],
+              why: [
+                [[60], 'Each half has a new face: two rectangles.'],
+                [[30], 'The new face is as wide as the diameter.'],
+                [[56.5], 'The cut goes down, not across. The faces are rectangles.'],
+              ],
+              hint: 'Two rectangles, 6 cm by 10 cm.',
+              ok: '2 × 6 × 10 = 120.',
+            },
+            {
+              q: 'A student writes: surface area = π × 5² + 10π × 12 for a closed tin with radius 5 cm and height 12 cm. What is wrong?',
+              options: [
+                'One circle is missing',
+                'The rectangle should be 5π × 12',
+                'Nothing is wrong',
+              ],
+              a: 0,
+              why: ['', '10π is right: π × diameter.', 'Count the circles of a closed tin.'],
+              hint: 'How many ends does a closed tin have?',
+              ok: '2 × π × 5² + 10π × 12.',
+            },
+            {
+              q: 'A label goes around a tin with diameter 7 cm and height 11 cm. It is 1 cm longer than the way round, for the glue. Find its area to 1 decimal place.',
+              parts: [252.9, ' cm²'],
+              why: [
+                [[241.9], 'The extra 1 cm is missing.'],
+                [[242.9], 'Add 1 cm to the length first, then multiply.'],
+                [[494.8], '7 cm is the diameter already.'],
+              ],
+              hint: '(7π + 1) × 11.',
+              ok: '22.99 × 11 = 252.9.',
+            },
+          ],
+          end: 'You can find the surface area of a cylinder.',
+          how: [
+            'For every question',
+            'How many circles: 2, 1 or none?',
+            'Rectangle: π × diameter × height.',
+            'Add. Round only at the end.',
+          ],
+          words: [
+            ['Surface area', 'The area of the whole net'],
+            ['The way round', 'Circumference: π × diameter'],
+            ['Closed', 'Two circles'],
+            ['Open', 'One circle, no lid'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Solids.pictures,
+            steps: [
+              Solids.askStep(
+                {
+                  id: 'ask',
+                  tab: 'Net',
+                  how: [
+                    'What to look for',
+                    'The rectangle is the side, rolled out.',
+                    'Its length is the way round the circle.',
+                    'Count the circles.',
+                  ],
+                },
+                DATA.ask,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: ['Three steps', 'The circles.', 'The rectangle.', 'Add them.'],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

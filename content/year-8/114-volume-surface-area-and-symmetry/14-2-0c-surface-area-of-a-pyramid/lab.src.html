@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Surface area of a pyramid lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Surface area of a pyramid<small>Learner 9, Chapter 14</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with shapes solids -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'The height of a face',
+          intro:
+            'For the triangles you need the height of the sloping face, not the height of the pyramid.',
+          ask: [
+            {
+              q: 'The base is 10 cm wide. The pyramid is 12 cm high (red). Find the surface area.',
+              pic: [
+                'net',
+                {
+                  kind: 'pyramid',
+                  b: 10,
+                  h: 13,
+                  lines: [[10, 0, 10, -13]],
+                  marks: [
+                    [5, 0, '10', 0, -9],
+                    [10, -6.5, '13', 14, 0],
+                  ],
+                },
+              ],
+              asks: [
+                {
+                  pic: ['pyramid', { b: 10, h: 13, v: 12, t: { h: '?', v: '12 cm' } }],
+                  say: 'How high is a sloping face?',
+                  tiles: [
+                    ['12 cm', 'That is the height of the pyramid, straight up.'],
+                    ['√(12² + 10²) = 15.6 cm', 'From the middle to the edge it is only 5 cm.'],
+                    ['√(12² + 5²) = 13 cm', ''],
+                  ],
+                  got: 'Face height = 13 cm',
+                },
+                {
+                  say: 'What is the area of the four triangles?',
+                  tiles: [
+                    ['4 × ½ × 10 × 13 = 260 cm²', ''],
+                    ['4 × 10 × 13 = 520 cm²', 'The half is missing.'],
+                    ['½ × 10 × 13 = 65 cm²', 'There are four of them.'],
+                  ],
+                  got: 'Triangles = 260 cm²',
+                  on: ['B', 'C', 'D', 'E'],
+                },
+                {
+                  say: 'And the base?',
+                  tiles: [
+                    ['10 × 4 = 40 cm²', 'That is the way round the base.'],
+                    ['10 × 10 = 100 cm²', ''],
+                  ],
+                  got: 'Base = 100 cm²',
+                  on: ['A'],
+                },
+              ],
+              ok: '260 + 100 = 360 cm².',
+            },
+            {
+              q: 'The base is 6 cm wide. The sloping edges, from a corner to the top, are 5 cm.',
+              pic: [
+                'net',
+                {
+                  kind: 'pyramid',
+                  b: 6,
+                  h: 4,
+                  lines: [[6, 0, 6, -4]],
+                  marks: [
+                    [3, 0, '6', 0, -9],
+                    [6, -2, '4', 12, 0],
+                  ],
+                },
+              ],
+              asks: [
+                {
+                  pic: ['pyramid', { b: 6, h: 4, t: { h: '?' } }],
+                  say: 'How high is a sloping face?',
+                  tiles: [
+                    ['√(5² − 3²) = 4 cm', ''],
+                    ['5 cm', 'That is the edge. The height is shorter.'],
+                    ['√(5² + 3²) = 5.8 cm', 'The edge is the longest side: subtract.'],
+                  ],
+                  got: 'Face height = 4 cm',
+                },
+                {
+                  say: 'What is the area of the whole net?',
+                  tiles: [
+                    ['4 × 12 = 48 cm²', 'The base is missing.'],
+                    ['36 + 4 × 12 = 84 cm²', ''],
+                    ['36 + 12 = 48 cm²', 'There are four triangles.'],
+                  ],
+                  got: 'Total = 84 cm²',
+                  on: ['A', 'B', 'C', 'D', 'E'],
+                },
+              ],
+              ok: 'Half of the base is 3 cm: 3, 4, 5.',
+            },
+            {
+              q: 'All faces of this pyramid are the same triangle: base 8 cm, height 6.9 cm.',
+              pic: [
+                'net',
+                {
+                  kind: 'pyramid',
+                  three: true,
+                  b: 8,
+                  h: 6.9,
+                  lines: [[8, 0, 8, -6.9]],
+                  marks: [
+                    [4, 0, '8', 0, 10],
+                    [8, -3.45, '6.9', 14, 0],
+                  ],
+                },
+              ],
+              asks: [
+                {
+                  say: 'How many faces does it have?',
+                  tiles: [
+                    ['3', 'The base is a triangle too.'],
+                    ['4', ''],
+                    ['5', 'That is for a square base.'],
+                  ],
+                  got: '4 equal triangles',
+                },
+                {
+                  say: 'What is the surface area?',
+                  tiles: [
+                    ['4 × 8 × 6.9 = 220.8 cm²', 'The half is missing.'],
+                    ['3 × 27.6 = 82.8 cm²', 'The base counts too.'],
+                    ['4 × ½ × 8 × 6.9 = 110.4 cm²', ''],
+                  ],
+                  got: 'Total = 110.4 cm²',
+                  on: ['A', 'B', 'C', 'D'],
+                },
+              ],
+              ok: 'A pyramid with 4 equal triangles is a tetrahedron.',
+            },
+          ],
+          work: [
+            {
+              q: 'A square pyramid has a base 8 cm wide. The faces are 5 cm high.',
+              parts: ['Base: ', 64, ' cm²\nFour triangles: ', 80, ' cm²\nTotal: ', 144, ' cm²'],
+              why: [
+                [[64, 160, 224], 'The half is missing in the triangles.'],
+                [[64, 20, 84], 'There are four triangles.'],
+                [[32, 80, 112], 'The base is 8 × 8.'],
+              ],
+              hint: '8 × 8 and 4 × ½ × 8 × 5.',
+              ok: '64 + 80 = 144.',
+            },
+            {
+              q: 'A square pyramid has a base 18 cm wide and is 12 cm high. Find the height of a face first.',
+              parts: ['Height of a face: ', 15, ' cm\nTotal: ', 864, ' cm²'],
+              why: [
+                [[12, 756], '12 cm is straight up. The face is sloping, so it is longer.'],
+                [[21.6, 1102.8], 'Use half of the base: 9 cm.'],
+                [[15, 540], 'The base is missing.'],
+              ],
+              hint: '√(12² + 9²).',
+              ok: '324 + 540 = 864.',
+            },
+            {
+              q: 'All faces of a tetrahedron are the same triangle: base 12 cm, height 10.4 cm.',
+              parts: ['One face: ', 62.4, ' cm²\nTotal: ', 249.6, ' cm²'],
+              why: [
+                [[124.8, 499.2], 'The half is missing.'],
+                [[62.4, 187.2], 'It has 4 faces, not 3.'],
+              ],
+              hint: '½ × 12 × 10.4. Then × 4.',
+              ok: '4 × 62.4 = 249.6.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find the surface area.',
+              pic: ['pyramid', { b: 6, h: 7 }],
+              parts: [120, ' cm²'],
+              why: [
+                [[84], 'The base is missing.'],
+                [[57], 'There are four triangles.'],
+                [[204], 'The half is missing in the triangles.'],
+              ],
+              hint: '36 + 4 × 21.',
+              ok: '36 + 84 = 120.',
+            },
+            {
+              q: 'All faces are the same triangle. Find the surface area.',
+              pic: ['pyramid', { three: true, b: 10, h: 8.7 }],
+              parts: [174, ' cm²'],
+              why: [
+                [[130.5], 'The base counts too: 4 faces.'],
+                [[348], 'The half is missing.'],
+                [[43.5], 'That is only one face.'],
+              ],
+              hint: '4 × ½ × 10 × 8.7.',
+              ok: '4 × 43.5 = 174.',
+            },
+            {
+              q: 'Find the surface area. The red line is the height of the pyramid.',
+              pic: ['pyramid', { b: 16, h: 10, v: 6, t: { h: '?' } }],
+              parts: ['Height of a face: ', 10, ' cm\nTotal: ', 576, ' cm²'],
+              why: [
+                [[6, 448], '6 cm is straight up. You need the sloping face.'],
+                [[17.1, 802.8], 'Use half of the base: 8 cm.'],
+                [[10, 320], 'The base is missing.'],
+              ],
+              hint: '√(6² + 8²).',
+              ok: '256 + 320 = 576.',
+            },
+            {
+              q: 'The base of a square pyramid is 10 cm wide. The sloping edges are 13 cm.',
+              parts: ['Height of a face: ', 12, ' cm\nTotal: ', 340, ' cm²'],
+              why: [
+                [[13, 360], '13 cm is the edge. The height of the face is shorter.'],
+                [[13.9, 378.6], 'The edge is the longest side: subtract.'],
+                [[12, 240], 'The base is missing.'],
+              ],
+              hint: '√(13² − 5²).',
+              ok: '100 + 240 = 340.',
+            },
+            {
+              q: 'Which solid has the bigger surface area? The pyramid has a square base 8 cm wide and faces 10 cm high. The closed cylinder has the radius 3 cm and the height 9 cm. Work to 1 decimal place.',
+              parts: ['Pyramid: ', 224, ' cm²\nCylinder: ', 226.2, ' cm²'],
+              why: [
+                [[384, 226.2], 'The half is missing in the triangles.'],
+                [[224, 197.9], 'The cylinder has two circles.'],
+                [[224, 254.5], 'That is the volume of the cylinder.'],
+              ],
+              hint: '64 + 160, and 18π + 54π.',
+              ok: 'The cylinder, but only just.',
+            },
+            {
+              q: 'A square pyramid has a base 5 cm wide and a surface area of 105 cm². How high are the faces?',
+              parts: [8, ' cm'],
+              why: [
+                [[4], 'The triangles are half of base × height.'],
+                [[10.5], 'Take the base away first: 105 − 25.'],
+                [[16], 'The four triangles make 80 cm², so one is 20 cm².'],
+              ],
+              hint: '105 − 25 = 80. One triangle is 20 cm².',
+              ok: '½ × 5 × 8 = 20.',
+            },
+            {
+              q: 'The surface area of a tetrahedron is 100 cm². What is the area of one face?',
+              parts: [25, ' cm²'],
+              why: [
+                [[33.3], 'It has 4 faces.'],
+                [[20], 'That is for 5 faces. A tetrahedron has 4.'],
+                [[50], 'All 4 faces are the same.'],
+              ],
+              hint: 'How many faces?',
+              ok: '100 ÷ 4 = 25.',
+            },
+            {
+              q: 'A roof is a square pyramid, 12 m wide and 8 m high. How much roof is there? There is no base.',
+              parts: ['Height of a face: ', 10, ' m\nRoof: ', 240, ' m²'],
+              why: [
+                [[8, 192], 'Use the sloping height.'],
+                [[10, 384], 'The base is not a part of the roof.'],
+                [[14.4, 345.6], 'Use half of the width: 6 m.'],
+              ],
+              hint: '√(8² + 6²). Then four triangles.',
+              ok: '4 × ½ × 12 × 10 = 240.',
+            },
+            {
+              q: 'The base of a pyramid is a regular pentagon with an area of 43 cm² and sides of 5 cm. The faces are 8 cm high.',
+              pic: ['spire', { n: 5 }],
+              parts: ['Number of triangles: ', 5, '\nTotal: ', 143, ' cm²'],
+              why: [
+                [[4, 123], 'A pentagon has 5 sides, so there are 5 triangles.'],
+                [[5, 243], 'The half is missing in the triangles.'],
+                [[5, 100], 'The base is missing.'],
+              ],
+              hint: '5 × ½ × 5 × 8 = 100.',
+              ok: '43 + 100 = 143.',
+            },
+            {
+              q: 'A pyramid has a square base 6 cm wide and is 4 cm high. A student writes: 36 + 4 × ½ × 6 × 4 = 84. What is wrong?',
+              options: [
+                '4 cm is the height of the pyramid, not of a face',
+                'The base should be 24',
+                'Nothing is wrong',
+              ],
+              a: 0,
+              why: ['', 'The base is 6 × 6 = 36. That is right.', 'Look at what 4 cm means.'],
+              hint: 'The faces are sloping: √(4² + 3²).',
+              ok: 'The faces are 5 cm high: 36 + 60 = 96.',
+            },
+          ],
+          end: 'You can find the surface area of a pyramid.',
+          how: [
+            'For every question',
+            'Is the height of a face given?',
+            'If not: use half of the base and Pythagoras.',
+            'Triangles and base.',
+          ],
+          words: [
+            ['Height of a face', 'From the middle of an edge up to the top'],
+            ['Height of the pyramid', 'Straight up from the middle of the base'],
+            ['Tetrahedron', 'A pyramid with 4 equal triangles'],
+            ['Half of the base', 'From the middle to the edge'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Solids.pictures,
+            steps: [
+              Solids.askStep(
+                {
+                  id: 'ask',
+                  tab: 'Step by step',
+                  how: [
+                    'What to look for',
+                    'Red is straight up.',
+                    'Gold is the height of a face.',
+                    'Green parts are counted already.',
+                  ],
+                },
+                DATA.ask,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: ['Three steps', 'The height of a face.', 'The triangles.', 'The base.'],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

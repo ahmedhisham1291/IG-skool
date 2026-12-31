@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Planes of symmetry lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Planes of symmetry<small>Learner 9, Chapter 14</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with shapes solids -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Cut it into two mirror halves',
+          intro:
+            'A plane of symmetry cuts a solid into two parts. Each part is the mirror image of the other.',
+          plane: [
+            {
+              q: 'A cuboid with three different lengths. Check each red plane.',
+              solid: {
+                face: [
+                  [0, 0],
+                  [4, 0],
+                  [4, 3],
+                  [0, 3],
+                ],
+                len: 7,
+              },
+              planes: [
+                [
+                  [
+                    [2, 0, 0],
+                    [2, 3, 0],
+                    [2, 3, 7],
+                    [2, 0, 7],
+                  ],
+                  true,
+                  'Left and right are the same. It is one.',
+                ],
+                [
+                  [
+                    [0, 3, 0],
+                    [4, 0, 0],
+                    [4, 0, 7],
+                    [0, 3, 7],
+                  ],
+                  false,
+                  'The parts are equal, but not mirror images. A corner does not land on a corner.',
+                ],
+                [
+                  [
+                    [0, 1.5, 0],
+                    [4, 1.5, 0],
+                    [4, 1.5, 7],
+                    [0, 1.5, 7],
+                  ],
+                  true,
+                  'Top and bottom are the same. It is one.',
+                ],
+                [
+                  [
+                    [0, 0, 3.5],
+                    [4, 0, 3.5],
+                    [4, 3, 3.5],
+                    [0, 3, 3.5],
+                  ],
+                  true,
+                  'Front and back are the same. It is one.',
+                ],
+              ],
+              ok: 'A cuboid with three different lengths has 3 planes.',
+            },
+            {
+              q: 'Now the end is a square. Check each plane.',
+              solid: {
+                face: [
+                  [0, 0],
+                  [4, 0],
+                  [4, 4],
+                  [0, 4],
+                ],
+                len: 7,
+              },
+              planes: [
+                [
+                  [
+                    [0, 4, 0],
+                    [4, 0, 0],
+                    [4, 0, 7],
+                    [0, 4, 7],
+                  ],
+                  true,
+                  'In a square the diagonal is a mirror line. So it is one.',
+                ],
+                [
+                  [
+                    [0, 0, 0],
+                    [4, 4, 0],
+                    [4, 4, 7],
+                    [0, 0, 7],
+                  ],
+                  true,
+                  'In a square the diagonal is a mirror line. So it is one.',
+                ],
+                [
+                  [
+                    [0, 0, 0],
+                    [4, 0, 0],
+                    [4, 4, 7],
+                    [0, 4, 7],
+                  ],
+                  false,
+                  'This one goes through a side that is not a square. The parts are not mirror images.',
+                ],
+                [
+                  [
+                    [2, 0, 0],
+                    [2, 4, 0],
+                    [2, 4, 7],
+                    [2, 0, 7],
+                  ],
+                  true,
+                  'Left and right are the same. It is one.',
+                ],
+                [
+                  [
+                    [0, 2, 0],
+                    [4, 2, 0],
+                    [4, 2, 7],
+                    [0, 2, 7],
+                  ],
+                  true,
+                  'Top and bottom are the same. It is one.',
+                ],
+                [
+                  [
+                    [0, 0, 3.5],
+                    [4, 0, 3.5],
+                    [4, 4, 3.5],
+                    [0, 4, 3.5],
+                  ],
+                  true,
+                  'Front and back are the same. It is one.',
+                ],
+              ],
+              ok: '4 mirror lines of the square, and 1 across the middle: 5 planes.',
+            },
+            {
+              q: 'A prism with two equal sloping sides.',
+              solid: {
+                face: [
+                  [0, 0],
+                  [5, 0],
+                  [2.5, 4],
+                ],
+                len: 7,
+              },
+              planes: [
+                [
+                  [
+                    [2.5, 0, 0],
+                    [2.5, 4, 0],
+                    [2.5, 4, 7],
+                    [2.5, 0, 7],
+                  ],
+                  true,
+                  'Left and right are the same. It is one.',
+                ],
+                [
+                  [
+                    [1.25, 2, 0],
+                    [3.75, 2, 0],
+                    [3.75, 2, 7],
+                    [1.25, 2, 7],
+                  ],
+                  false,
+                  'The top part is much smaller than the bottom part.',
+                ],
+                [
+                  [
+                    [0, 0, 3.5],
+                    [5, 0, 3.5],
+                    [2.5, 4, 3.5],
+                  ],
+                  true,
+                  'Front and back are the same. It is one.',
+                ],
+              ],
+              ok: '1 mirror line of the triangle, and 1 across the middle: 2 planes.',
+            },
+          ],
+          work: [
+            {
+              q: 'How many mirror lines do the ends have? How many planes of symmetry do the prisms have?',
+              parts: [
+                'Regular hexagon: ',
+                6,
+                ' lines\nHexagonal prism: ',
+                7,
+                ' planes\nRegular octagon: ',
+                8,
+                ' lines\nOctagonal prism: ',
+                9,
+                ' planes',
+              ],
+              why: [
+                [[6, 6, 8, 8], 'There is one more plane, across the middle of its length.'],
+                [[3, 4, 4, 5], 'A regular hexagon has 6 mirror lines, an octagon has 8.'],
+              ],
+              hint: 'A regular polygon has as many mirror lines as sides.',
+              ok: 'A prism always has one more: across the middle.',
+            },
+            {
+              q: 'How many planes of symmetry do these pyramids have? The base is a regular polygon.',
+              parts: ['Square base: ', 4, '\nPentagon: ', 5, '\nHexagon: ', 6],
+              why: [
+                [[5, 6, 7], 'There is no plane across the middle: the top is not like the bottom.'],
+                [[2, 5, 3], 'Count the diagonals too.'],
+              ],
+              hint: 'Each plane goes through the top and a mirror line of the base.',
+              ok: 'As many as the mirror lines of the base.',
+            },
+            {
+              q: 'How many planes of symmetry does a cube have?',
+              parts: [
+                'Between opposite faces: ',
+                3,
+                '\nThrough opposite edges: ',
+                6,
+                '\nAll together: ',
+                9,
+              ],
+              why: [
+                [[3, 3, 6], 'Each pair of faces has two diagonals: 3 × 2.'],
+                [[3, 0, 3], 'The diagonal planes count too.'],
+                [[6, 6, 12], 'Opposite faces share one plane.'],
+              ],
+              hint: '3 directions, and 2 diagonals in each.',
+              ok: '3 + 6 = 9.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Is the red plane a plane of symmetry?',
+              pic: [
+                'block',
+                {
+                  face: [
+                    [0, 0],
+                    [6, 0],
+                    [6, 3],
+                    [0, 3],
+                  ],
+                  len: 6,
+                  cuts: [
+                    [
+                      [0, 3, 0],
+                      [6, 0, 0],
+                      [6, 0, 6],
+                      [0, 3, 6],
+                    ],
+                  ],
+                },
+              ],
+              options: ['Yes, both parts are equal', 'No, the parts are not mirror images in it'],
+              a: 1,
+              why: ['Equal is not enough. One part must be the mirror image of the other.', ''],
+              hint: 'Fold the blue rectangle along its diagonal. Do the corners meet?',
+              ok: 'A rectangle has no diagonal mirror line.',
+            },
+            {
+              q: 'Both arms of the L are the same. How many planes of symmetry does this prism have?',
+              pic: [
+                'block',
+                {
+                  face: [
+                    [0, 0],
+                    [5, 0],
+                    [5, 2],
+                    [2, 2],
+                    [2, 5],
+                    [0, 5],
+                  ],
+                  len: 4,
+                },
+              ],
+              parts: [2, ''],
+              why: [
+                [[1], 'There is one across the middle of its length, and one more.'],
+                [[0], 'Look at the diagonal of the L.'],
+                [[3], 'The L has only one mirror line.'],
+              ],
+              hint: 'The L has one mirror line, through its corner.',
+              ok: '1 for the L, and 1 across the middle.',
+            },
+            {
+              q: 'How many planes of symmetry does a cylinder have?',
+              options: ['2', '4', 'More than you can count'],
+              a: 2,
+              why: [
+                'A circle has more mirror lines than that.',
+                'A circle has more mirror lines than that.',
+                '',
+              ],
+              hint: 'How many mirror lines does a circle have?',
+              ok: 'Every line through the middle of a circle is a mirror line.',
+            },
+            {
+              q: 'The two sloping sides of the end are equal. How many planes of symmetry does this prism have?',
+              pic: [
+                'block',
+                {
+                  face: [
+                    [0, 0],
+                    [7, 0],
+                    [5, 3],
+                    [2, 3],
+                  ],
+                  len: 6,
+                },
+              ],
+              parts: [2, ''],
+              why: [
+                [[1], 'There is also one across the middle of its length.'],
+                [[3], 'Top and bottom are not the same.'],
+                [[4], 'The end has only one mirror line.'],
+              ],
+              hint: 'How many mirror lines does the blue end have?',
+              ok: '1 for the end, and 1 across the middle.',
+            },
+            {
+              q: 'How many planes of symmetry does this pyramid have? The base is a square.',
+              pic: ['pyramid', { b: 6, h: 6, t: { b: '', h: '' } }],
+              parts: [4, ''],
+              why: [
+                [[5], 'There is no plane across: the top is a point.'],
+                [[2], 'The diagonals of the square count too.'],
+                [[1], 'A square has 4 mirror lines.'],
+              ],
+              hint: 'How many mirror lines does a square have?',
+              ok: '2 through the edges and 2 through the corners.',
+            },
+            {
+              q: 'The base of a pyramid has 10 equal sides. The end of a prism has 12 equal sides. Both are regular polygons. How many planes of symmetry are there?',
+              parts: ['Pyramid: ', 10, '\nPrism: ', 13],
+              why: [
+                [[11, 13], 'A pyramid has no plane across the middle.'],
+                [[10, 12], 'A prism has one more, across the middle.'],
+                [[5, 7], 'A polygon with 10 sides has 10 mirror lines.'],
+              ],
+              hint: 'Pyramid: as many as sides. Prism: one more.',
+              ok: '10 and 12 + 1.',
+            },
+            {
+              q: 'The end of a prism is a triangle with three different sides. How many planes of symmetry does the prism have?',
+              parts: [1, ''],
+              why: [
+                [[0], 'What about the middle of its length?'],
+                [[2], 'This triangle has no mirror line.'],
+                [[3], 'This triangle has no mirror line.'],
+              ],
+              hint: 'The triangle has no mirror line.',
+              ok: 'Only the one across the middle.',
+            },
+            {
+              q: 'A prism has 12 planes of symmetry. Its end is a regular polygon. How many sides does the end have?',
+              parts: [11, ''],
+              why: [
+                [[12], 'One of the planes goes across the middle.'],
+                [[13], 'Take one away, do not add one.'],
+                [[6], 'It has as many mirror lines as sides.'],
+              ],
+              hint: 'One plane is across the middle.',
+              ok: '12 − 1 = 11.',
+            },
+            {
+              q: 'You see one half of a solid. The blue face is on the plane of symmetry. Find the volume of the whole solid.',
+              pic: [
+                'block',
+                {
+                  face: [
+                    [0, 0],
+                    [5, 0],
+                    [5, 3],
+                    [0, 3],
+                  ],
+                  len: 3,
+                  marks: [
+                    [2.5, 0, 0, '5 cm', 0, 20],
+                    [0, 1.5, 0, '3 cm', -24, 5, 'deep'],
+                    [5, 0, 1.5, '3 cm', 24, 12, 'green'],
+                  ],
+                },
+              ],
+              parts: [90, ' cm³'],
+              why: [
+                [[45], 'That is only one half.'],
+                [[22.5], 'The whole solid is bigger, not smaller.'],
+                [[360], 'Only one length is doubled.'],
+              ],
+              hint: 'One half is 5 × 3 × 3.',
+              ok: '2 × 45 = 90.',
+            },
+            {
+              q: 'How many planes of symmetry are there? A is a cuboid, 4 cm by 4 cm by 1 cm. B is a cuboid, 4 cm by 3 cm by 1 cm. C is a prism. Its end is a triangle with three equal sides.',
+              parts: ['A: ', 5, '\nB: ', 3, '\nC: ', 4],
+              why: [
+                [[3, 3, 4], 'Two lengths of A are equal: the diagonals count.'],
+                [[5, 5, 4], 'No side of B is a square.'],
+                [[5, 3, 3], 'C has one more, across the middle.'],
+                [[9, 3, 4], 'That is for a cube.'],
+              ],
+              hint: 'Is there a square? Then the diagonals count.',
+              ok: '4 + 1, then 3, then 3 + 1.',
+            },
+          ],
+          end: 'You can find planes of symmetry.',
+          how: [
+            'For every question',
+            'Find the mirror lines of the end or the base.',
+            'Prism: one more, across the middle.',
+            'Pyramid: no extra plane.',
+          ],
+          words: [
+            ['Plane of symmetry', 'A cut into two mirror images'],
+            ['Regular polygon', 'All sides and angles are the same'],
+            ['Prism', 'Mirror lines of the end + 1'],
+            ['Pyramid', 'Mirror lines of the base'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Solids.pictures,
+            steps: [
+              Solids.planeStep(
+                {
+                  id: 'plane',
+                  tab: 'Planes',
+                  how: [
+                    'What to look for',
+                    'Think of the red plane as a mirror.',
+                    'Does each corner land on a corner?',
+                    'Equal parts are not enough.',
+                  ],
+                },
+                DATA.plane,
+              ),
+              {
+                id: 'work',
+                tab: 'Count',
+                how: [
+                  'Three facts',
+                  'Regular polygon: as many mirror lines as sides.',
+                  'Prism: + 1.',
+                  'Pyramid: + 0.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
