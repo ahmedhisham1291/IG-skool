@@ -1,12 +1,17 @@
 #!/bin/bash
 # gate.sh <head sha> <commit production must contain, or -> [tries, 28 s apart, default 10] : prints GO when
-# every one of the 13 named checks is green on exactly this commit, production has published a commit
+# every named check is green on exactly this commit (14, or 11 while the repository is private: CodeQL
+# runs only in a public one, docs/adr/0180), production has published a commit
 # that contains the previous lesson merge, and no lessons run is active. With `-` (a pull request that
 # changes no lesson) only the checks count.
 set -uo pipefail
 R=repos/ahmedhisham1291/ig-skool; tries=${3:-10}
 # A pull request in conflict with main never starts the code scan, so "every check it has" is not enough.
-names='["checks","content-pipeline","db","functions","web-build","mobile-bundle","e2e (turnstile off)","e2e (turnstile on)","secrets","supply-chain","CodeQL","codeql (actions)","codeql (javascript-typescript)"]'
+names='["checks","content-pipeline","db","functions","web-build","mobile-bundle","e2e (turnstile off)","e2e (turnstile on)","secrets","supply-chain","code scan"]'
+count=11
+if [ "$(gh api "$R" --jq .private)" != true ]; then
+  names="${names%]},\"CodeQL\",\"codeql (actions)\",\"codeql (javascript-typescript)\"]"; count=14
+fi
 # One word for each named check, from the newest run of that name; every other check may not be red.
 read_checks='(.check_runs|group_by(.name)|map(max_by([.started_at,.id]))) as $runs
   | def word: if .status!="completed" then "WAIT" elif (.conclusion|IN("success","skipped","neutral")) then "ok" else "RED" end;
@@ -29,11 +34,11 @@ for i in $(seq 1 "$tries"); do
     fi
   fi
   case "$checks" in *RED=*) echo "RED: $checks"; exit 1 ;; esac
-  if [ "$checks" = "ok=13" ] && [ "$prod" != no ] && [ "$active" = 0 ]; then
+  if [ "$checks" = "ok=$count" ] && [ "$prod" != no ] && [ "$active" = 0 ]; then
     echo "GO checks[$checks] production=$prod"; exit 0
   fi
   [ "$i" = "$tries" ] || sleep 28
 done
 echo "WAIT checks[$checks] production=$prod active=$active"
-case "$checks" in *MISSING=*CodeQL*) echo "The code scan has not started: open the pull request, or rebase it when it conflicts with main." ;; esac
+case "$checks" in *MISSING=*code*) echo "The code scan has not started: open the pull request, or rebase it when it conflicts with main." ;; esac
 exit 2

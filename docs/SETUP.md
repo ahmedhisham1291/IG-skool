@@ -248,6 +248,16 @@ The functions import `packages/shared`. So that everything a function needs lies
 1. Apply the migrations: they add the private `lesson-images` bucket (PNG, JPEG or WebP up to 2 MB), `reorder_content()` and `admin_question_misses()`. Nothing to set by hand.
 2. The panel shows pictures through signed Supabase Storage links, which the panel's Content-Security-Policy already allows (`img-src` names the Supabase origin).
 
+## Before the repository becomes private (owner)
+
+The code is ready for it (docs/adr/0180). These three points are settings and money, so only the owner can do them, and before the switch:
+
+1. **GitHub Pro.** With GitHub Free the environment `production` and its secrets are ignored in a private repository, so the server, the lessons and the app are no longer updated. Pro keeps them.
+2. **Run minutes.** They are free only for a public repository. On 30 December 2026 the runs took roughly 6 800 minutes in one day (an estimate from samples). GitHub Pro includes $18 a month, about 3 000 minutes at $0.006. When it is used up, every run stops, unless a payment method and a budget are set (Settings of the account, Billing and licensing).
+3. **The rule on `main`**, when it exists: take the CodeQL checks out of it and add `code scan` (docs/PRODUCTION_ENVIRONMENT.md).
+
+After the switch: run Actions, "Production environment" once and look that it is green. The other way, which keeps the runs free: the code stays public and only `content/` with its answer keys moves to a private repository (docs/REVIEW_LOG.md, O-28).
+
 ## Repository settings (optional)
 
 - Branch protection on `main` that requires the CI jobs `checks`, `web-build`, `mobile-bundle`, `db`, `functions`, `secrets` and `supply-chain`, and the `CodeQL` checks. Agents do not change repository settings.

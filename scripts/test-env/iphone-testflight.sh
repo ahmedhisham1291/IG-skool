@@ -56,7 +56,8 @@ root=$(git -C "$here" rev-parse --show-toplevel 2>/dev/null || true)
 if [ -z "$root" ] || [ ! -f "$root/apps/mobile/eas.json" ]; then
   root="$HOME/ig-skool-test-build"
   if [ -d "$root/.git" ]; then git -C "$root" pull --ff-only; else
-    git clone --depth 1 https://github.com/ahmedhisham1291/ig-skool.git "$root"
+    git clone --depth 1 https://github.com/ahmedhisham1291/ig-skool.git "$root" ||
+      { echo "GitHub refused the copy. While the repository is private, sign in first: gh auth login, then gh auth setup-git."; exit 1; }
   fi
 fi
 (cd "$root" && npx --yes pnpm@10.28.0 install --frozen-lockfile --filter '@ig-skool/mobile...' >/dev/null)
