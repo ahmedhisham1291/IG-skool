@@ -1608,41 +1608,6 @@ COMMENT ON FUNCTION "public"."complete_lessons_only"() IS 'Whether kids and pare
 
 
 
-CREATE OR REPLACE FUNCTION "public"."lab_section_ids"() RETURNS "uuid"[]
-    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-begin
-  if (select auth.uid()) is not null and not public.strong_session() then
-    return '{}';
-  end if;
-  return array(
-    select s.id
-    from public.sections s
-    join public.subjects su on su.id = s.subject_id
-    where s.published and su.published
-      and s.id in (
-        select shown.section_id
-        from (
-          select l.section_id, l.id as lesson_id from public.lessons l
-          union all
-          select lp.section_id, lp.lesson_id from public.lesson_placements lp
-        ) shown
-        join public.v_lesson_state v on v.lesson_id = shown.lesson_id
-        where v.published and v.in_use and v.has_lab and v.kind = 'lesson'
-      )
-  );
-end;
-$$;
-
-
-ALTER FUNCTION "public"."lab_section_ids"() OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."lab_section_ids"() IS 'Every published unit with a lab in its chapter lab: it is shown also while none of its lessons is complete (adr 0177). Nothing for a signed-in caller whose session is not strong.';
-
-
-
 CREATE OR REPLACE FUNCTION "public"."lesson_is_complete"("p_lesson" "uuid") RETURNS boolean
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -3962,6 +3927,41 @@ ALTER FUNCTION "public"."kids_who_can_open"("p_lesson" "uuid") OWNER TO "postgre
 
 
 COMMENT ON FUNCTION "public"."kids_who_can_open"("p_lesson" "uuid") IS 'Every active kid can_access_lesson() says yes to for this lesson, the lesson''s part of the rule asked once. For notification_audience(): it names other families'' kids, so no client may call it.';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."lab_section_ids"() RETURNS "uuid"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if (select auth.uid()) is not null and not public.strong_session() then
+    return '{}';
+  end if;
+  return array(
+    select s.id
+    from public.sections s
+    join public.subjects su on su.id = s.subject_id
+    where s.published and su.published
+      and s.id in (
+        select shown.section_id
+        from (
+          select l.section_id, l.id as lesson_id from public.lessons l
+          union all
+          select lp.section_id, lp.lesson_id from public.lesson_placements lp
+        ) shown
+        join public.v_lesson_state v on v.lesson_id = shown.lesson_id
+        where v.published and v.in_use and v.has_lab and v.kind = 'lesson'
+      )
+  );
+end;
+$$;
+
+
+ALTER FUNCTION "public"."lab_section_ids"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."lab_section_ids"() IS 'Every published unit with a lab in its chapter lab: it is shown also while none of its lessons is complete (adr 0177). Nothing for a signed-in caller whose session is not strong.';
 
 
 
@@ -10937,12 +10937,6 @@ GRANT ALL ON FUNCTION "public"."complete_lessons_only"() TO "service_role";
 
 
 
-REVOKE ALL ON FUNCTION "public"."lab_section_ids"() FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."lab_section_ids"() TO "authenticated";
-GRANT ALL ON FUNCTION "public"."lab_section_ids"() TO "service_role";
-
-
-
 REVOKE ALL ON FUNCTION "public"."lesson_is_complete"("p_lesson" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."lesson_is_complete"("p_lesson" "uuid") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."lesson_is_complete"("p_lesson" "uuid") TO "service_role";
@@ -11393,6 +11387,12 @@ GRANT ALL ON FUNCTION "public"."kids_progress_summary"("p_class" "uuid", "p_subj
 
 
 REVOKE ALL ON FUNCTION "public"."kids_who_can_open"("p_lesson" "uuid") FROM PUBLIC;
+
+
+
+REVOKE ALL ON FUNCTION "public"."lab_section_ids"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."lab_section_ids"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."lab_section_ids"() TO "service_role";
 
 
 
