@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Making decimal calculations easier lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          Making decimal calculations easier<small>Learner 8, Chapter 4</small>
+        </div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra decimals -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Look before you start',
+          intro: 'The order of a product does not matter. So start with the easy pair.',
+          pairs: [
+            {
+              q: 'Tap the two numbers that are easy to multiply first.',
+              list: [2.5, 7.3, 4],
+              easy: 10,
+              ok: '2.5 × 4 = 10, and 10 × 7.3 is only a move of the point.',
+            },
+            {
+              q: 'Tap the easy pair.',
+              list: [8, 1.3, 2.5],
+              easy: 20,
+              ok: '8 × 2.5 = 20. Then 20 × 1.3 = 2 × 13 = 26.',
+            },
+            {
+              q: 'Tap the easy pair.',
+              list: [0.5, 37, 0.2],
+              easy: 0.1,
+              ok: '0.5 × 0.2 = 0.1, and × 0.1 is ÷ 10.',
+            },
+          ],
+          work: [
+            {
+              q: 'Work out (0.7 + 0.2) × 0.6.',
+              parts: ['0.7 + 0.2 = ', 0.9, '\n0.9 × 0.6 = ', 0.54],
+              why: [
+                [[0.9, 5.4], 'One place and one place make two.'],
+                [[0.9, 0.82], 'The bracket comes first. All of it is × 0.6.'],
+              ],
+              hint: 'The bracket first.',
+              ok: 'First add, then multiply once.',
+            },
+            {
+              q: 'Work out 35 × 0.9 as 35 × (1 − 0.1).',
+              parts: ['35 × 0.1 = ', 3.5, '\n35 − 3.5 = ', 31.5],
+              why: [
+                [[35, 0], '35 × 0.1 is 35 ÷ 10.'],
+                [[3.5, 38.5], '0.9 is less than 1. Take the 3.5 away.'],
+                [[0.35, 34.65], '× 0.1 is ÷ 10, not ÷ 100.'],
+              ],
+              hint: 'Ten tenths, minus one tenth.',
+              ok: '× 0.9 is the number minus a tenth of it.',
+            },
+            {
+              q: 'Work out 14 × 0.35 with 0.35 = 0.5 × 0.7.',
+              parts: ['14 × 0.5 = ', 7, '\n7 × 0.7 = ', 4.9],
+              why: [
+                [[28, 19.6], '× 0.5 is half.'],
+                [[7, 49], '7 × 0.7 has one decimal place.'],
+                [[7, 7.7], 'Multiply by 0.7, do not add.'],
+              ],
+              hint: 'Half of 14. Then × 7 ÷ 10.',
+              ok: 'Two easy steps instead of one hard one.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Work out 36 × 9.9.',
+              parts: [356.4, ''],
+              why: [
+                [[363.6], '9.9 is less than 10. Take 3.6 away.'],
+                [[324], 'Take away 36 × 0.1, not 36.'],
+                [[359.64], '9.9 is 10 − 0.1, not 10 − 0.01.'],
+              ],
+              hint: '36 × 10 − 36 × 0.1.',
+              ok: '360 − 3.6 = 356.4.',
+            },
+            {
+              q: 'Work out 52 × 0.99.',
+              parts: [51.48, ''],
+              why: [
+                [[46.8], '0.99 is 1 − 0.01, not 1 − 0.1.'],
+                [[52.52], '0.99 is less than 1.'],
+                [[51], 'Take away 52 × 0.01, not 1.'],
+              ],
+              hint: '52 − 0.52.',
+              ok: '52 − 0.52 = 51.48.',
+            },
+            {
+              q: 'Work out (340 + 160) × 0.07.',
+              parts: [35, ''],
+              why: [
+                [[350], '500 × 0.07: ÷ 100, then × 7.'],
+                [[3.5], '500 ÷ 100 = 5, and 5 × 7 = 35.'],
+                [[351.2], 'The bracket comes first.'],
+              ],
+              hint: '500 ÷ 100 × 7.',
+              ok: '500 × 0.07 = 35.',
+            },
+            {
+              q: 'Work out [[0.6 × 1.7/0.1]].',
+              parts: [10.2, ''],
+              why: [
+                [[0.102], '÷ 0.1 is × 10, not ÷ 10.'],
+                [[1.02], 'Now divide by 0.1.'],
+                [[102], '0.6 ÷ 0.1 = 6, and 6 × 1.7 = 10.2.'],
+              ],
+              hint: '0.6 ÷ 0.1 = 6 first.',
+              ok: '6 × 1.7 = 10.2.',
+            },
+            {
+              q: 'Find the area of the rectangle.',
+              pic: [
+                'figure',
+                {
+                  pts: [
+                    [0, 0],
+                    [7.6, 0],
+                    [7.6, 2.4],
+                    [0, 2.4],
+                  ],
+                  text: [
+                    [0, '7.6 m'],
+                    [1, '0.9 m'],
+                  ],
+                },
+              ],
+              parts: [6.84, ' m²'],
+              why: [
+                [[8.36], '× 0.9: take a tenth away, do not add it.'],
+                [[17], 'That is the perimeter.'],
+                [[68.4], 'One place and one place make two.'],
+              ],
+              hint: '7.6 − 0.76.',
+              ok: '7.6 − 0.76 = 6.84.',
+            },
+            {
+              q: 'A square has sides of 1.99 m. Find its perimeter.',
+              parts: [7.96, ' m'],
+              why: [
+                [[8], 'That is 4 × 2. Now take 4 × 0.01 away.'],
+                [[7.6], 'Take away 4 × 0.01, not 4 × 0.1.'],
+                [[3.98], 'A square has four sides.'],
+              ],
+              hint: '4 × 2 − 4 × 0.01.',
+              ok: '8 − 0.04 = 7.96.',
+            },
+            {
+              q: 'Use *S* = [[*a*/1 − *r*]] with *a* = 4.2 and *r* = 0.4.',
+              parts: ['*S* = ', 7],
+              why: [
+                [[3.8], 'All of 1 − *r* is at the bottom.'],
+                [[10.5], 'Divide by 1 − 0.4, not by 0.4.'],
+                [[0.7], '4.2 ÷ 0.6 = 42 ÷ 6.'],
+                [[2.52], 'Divide by 0.6, do not multiply.'],
+              ],
+              hint: '1 − 0.4 = 0.6.',
+              ok: '4.2 ÷ 0.6 = 7.',
+            },
+            {
+              q: 'Work out 240 × 0.15 with 0.15 = 0.3 × 0.5.',
+              parts: [36, ''],
+              why: [
+                [[360], '240 × 0.5 = 120, and 120 × 0.3 = 36.'],
+                [[3.6], '240 × 0.5 = 120, and 120 × 0.3 = 36.'],
+                [[192], 'Multiply both parts, do not add them.'],
+              ],
+              hint: 'Half of 240 is 120. Then × 0.3.',
+              ok: '120 × 0.3 = 36.',
+            },
+            {
+              q: 'The formula is *F* = *ma*. Find *m* when *F* = 20.4 and *a* = 0.4.',
+              parts: ['*m* = ', 51],
+              why: [
+                [[8.16], 'Divide by *a*, do not multiply.'],
+                [[5.1], 'Both × 10: 204 ÷ 4.'],
+                [[20], '*ma* means *m* × *a*.'],
+              ],
+              hint: '20.4 ÷ 0.4 = 204 ÷ 4.',
+              ok: 'Check: 51 × 0.4 = 20.4.',
+            },
+            {
+              q: 'What is the easiest start for 25 × 3.9 × 0.4?',
+              options: ['25 × 3.9', '3.9 × 0.4', '25 × 0.4'],
+              a: 2,
+              why: [
+                'That gives 97.5. It is right, but hard.',
+                'That gives 1.56. It is right, but hard.',
+                '',
+              ],
+              hint: 'Which two make 10?',
+              ok: '25 × 0.4 = 10, and 10 × 3.9 = 39.',
+            },
+          ],
+          end: 'You can find an easier way.',
+          how: [
+            'For every question',
+            'Look for a pair that makes 1, 10 or 100.',
+            'Near a whole number? Take a little away.',
+            'Or split a number into factors.',
+          ],
+          words: [
+            ['Factor', 'A number in a product'],
+            ['× 0.9', 'The number minus a tenth of it'],
+            ['× 9.9', '10 times the number minus a tenth of it'],
+            ['× 0.35', '× 0.5, then × 0.7'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Decimals.pictures,
+            steps: [
+              Decimals.pairStep(
+                {
+                  id: 'pairs',
+                  tab: 'Pairs',
+                  how: [
+                    'What to look for',
+                    'You may start with any two.',
+                    'Which two make 10, 20 or 0.1?',
+                    'Then the rest is quick.',
+                  ],
+                },
+                DATA.pairs,
+              ),
+              {
+                id: 'work',
+                tab: 'Tricks',
+                how: [
+                  'Three tricks',
+                  'The bracket first.',
+                  '0.9 is 1 − 0.1.',
+                  '0.35 is 0.5 × 0.7.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

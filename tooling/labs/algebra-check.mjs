@@ -95,7 +95,7 @@ const given = (text) =>
   );
 /**
  * The answer of a question that says all it needs, proved from its words: "Expand ...", "Expand and
- * simplify ...", "Factorise ...", "Solve ...", "Find ... when ...". Gives the answer back, for `hand`.
+ * simplify ...", "Factorise ...", "Solve ...", "Work out ...", "Find ... when ...". Gives the answer back, for `hand`.
  */
 export function proved(q) {
   const lines = filled(q);
@@ -108,6 +108,12 @@ export function proved(q) {
   if (eq) {
     const at = given(lines.at(-1));
     for (const l of [eq, ...lines]) assert.ok(holdsAt(l, at), `${q.q}: ${l}`);
+    return slotsOf(q);
+  }
+  const [, sum] = /^Work out ([^a-zA-Z*]+)\.(?= |$)/.exec(q.q) ?? [];
+  if (sum) {
+    for (const l of lines.filter((s) => s.includes('='))) assert.ok(holdsAt(l), `${q.q}: ${l}`);
+    assert.ok(near(calc(sum), slotsOf(q).at(-1)), q.q);
     return slotsOf(q);
   }
   const [, what, when] = /^Find (.+) when (.+)\.$/.exec(q.q) ?? [];

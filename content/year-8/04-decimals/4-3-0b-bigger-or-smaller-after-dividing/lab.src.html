@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Bigger or smaller after dividing lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Bigger or smaller after dividing<small>Learner 8, Chapter 4</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra decimals -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'More than 1 or less than 1?',
+          intro: 'Dividing does not always make a number smaller. Look at the divisor.',
+          size: [
+            {
+              q: 'Find the divisor that gives 12 again.',
+              n: 12,
+              list: [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4],
+              start: 5,
+              want: 12,
+              ok: '÷ 1 changes nothing. That is the border.',
+            },
+            {
+              q: 'Find the divisor that gives 24, twice as much as 12.',
+              n: 12,
+              list: [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4],
+              start: 4,
+              want: 24,
+              ok: 'Halves are small, so many of them fit in: 12 ÷ 0.5 = 24.',
+            },
+            {
+              q: 'Find the divisor that gives 8, less than 12.',
+              n: 12,
+              list: [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4],
+              start: 1,
+              want: 8,
+              ok: '1.5 is a decimal too, but it is more than 1. So the answer is smaller.',
+            },
+          ],
+          work: [
+            {
+              q: 'Work out 10 ÷ 0.1.',
+              parts: [100, ''],
+              why: [
+                [[1], 'That is 10 × 0.1.'],
+                [[10], 'Ten tenths fit into 1, so 100 fit into 10.'],
+              ],
+              hint: 'How many tenths are in 1? And in 10?',
+              ok: '÷ 0.1 is the same as × 10.',
+            },
+            {
+              q: 'Work out 7 ÷ 0.01.',
+              parts: [700, ''],
+              why: [
+                [[70], 'That is 7 ÷ 0.1.'],
+                [[0.07], 'That is 7 × 0.01.'],
+              ],
+              hint: '100 hundredths fit into 1.',
+              ok: '÷ 0.01 is the same as × 100.',
+            },
+            {
+              q: 'Do not work it out. Which one is more than 20?',
+              options: ['20 ÷ 1.25', '20 ÷ 0.8', '20 × 0.8'],
+              a: 1,
+              why: [
+                '1.25 is more than 1, so the answer is smaller than 20.',
+                '',
+                'Times a number less than 1 makes it smaller.',
+              ],
+              hint: 'Is the divisor more or less than 1?',
+              ok: 'It is 25.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Which answers are more than 45? Do not work them out.',
+              cols: 2,
+              options: ['45 ÷ 0.9', '45 ÷ 1.2', '45 × 0.9', '45 ÷ 0.05', '45 × 1.2'],
+              a: ['45 ÷ 0.9', '45 ÷ 0.05', '45 × 1.2'],
+              why: {
+                '45 ÷ 1.2': 'Dividing by more than 1 makes it smaller.',
+                '45 × 0.9': 'Times less than 1 makes it smaller.',
+              },
+              hint: 'Compare the second number with 1.',
+              ok: '÷ less than 1, or × more than 1.',
+            },
+            {
+              q: 'Work out both.',
+              parts: ['8 ÷ 0.5 = ', 16, '\n8 × 0.5 = ', 4],
+              why: [
+                [[4, 16], 'How many halves fit into 8?'],
+                [[4, 4], '÷ 0.5 asks: how many halves fit into 8?'],
+                [[16, 16], '× 0.5 is half of 8.'],
+              ],
+              hint: '80 ÷ 5. Then half of 8.',
+              ok: '÷ 0.5 doubles, × 0.5 halves.',
+            },
+            {
+              q: 'Find the missing number: 18 ÷ ? = 36',
+              parts: [0.5, ''],
+              why: [
+                [[2], '18 ÷ 2 is 9.'],
+                [[18], '18 ÷ 18 is 1.'],
+                [[0.2], '18 ÷ 0.2 is 90.'],
+              ],
+              hint: 'The answer is twice as big. What divides into halves?',
+              ok: '18 ÷ 0.5 = 36.',
+            },
+            {
+              q: 'Which one gives the biggest answer?',
+              options: ['30 ÷ 0.2', '30 ÷ 0.5', '30 × 0.5', '30 ÷ 1.5'],
+              a: 0,
+              why: [
+                '',
+                'Halves are bigger than fifths, so fewer fit in.',
+                'That is only 15.',
+                'That is only 20.',
+              ],
+              hint: 'The smaller the pieces, the more fit in.',
+              ok: '150, 60, 15 and 20.',
+            },
+            {
+              q: '3 litres of juice go into glasses of 0.25 litres. How many glasses is that?',
+              parts: [12, ' glasses'],
+              why: [
+                [[0.75], 'That is 3 × 0.25.'],
+                [[7.5], '1 litre fills 4 glasses.'],
+                [[4], 'That is only 1 litre.'],
+              ],
+              hint: '300 ÷ 25.',
+              ok: '4 glasses for each litre.',
+            },
+            {
+              q: 'Work out −6 ÷ 0.5. Is the answer greater or less than −6?',
+              options: ['−12, less than −6', '−12, greater than −6', '−3, greater than −6'],
+              a: 0,
+              why: ['', '−12 is further to the left than −6.', 'That is −6 × 0.5.'],
+              hint: '−60 ÷ 5. Then look at the number line.',
+              ok: 'For a negative number the answer goes further to the left.',
+            },
+            {
+              q: 'A student says: when you divide, the answer is always smaller. Which one shows that this is wrong?',
+              options: ['10 ÷ 4 = 2.5', '10 ÷ 0.4 = 25', '10 ÷ 1.6 = 6.25'],
+              a: 1,
+              why: [
+                '2.5 is smaller than 10. This fits the sentence.',
+                '',
+                '6.25 is smaller than 10. This fits the sentence.',
+              ],
+              hint: 'Look for an answer that is more than 10.',
+              ok: 'One example is enough to show that a rule is wrong.',
+            },
+            {
+              q: '÷ 0.25 is the same as ...',
+              options: ['× 4', '÷ 4', '× 25'],
+              a: 0,
+              why: [
+                '',
+                'Try 1 ÷ 0.25: a quarter fits 4 times into 1.',
+                'Try 1 ÷ 0.25: a quarter fits 4 times into 1.',
+              ],
+              hint: '0.25 is a quarter. How many quarters are in 1?',
+              ok: '4 quarters in every 1.',
+            },
+            {
+              q: 'A sequence: 5, 6.5, 8.45. Each term is multiplied by the same number. Find this number.',
+              parts: [1.3, ''],
+              why: [
+                [[0.77], 'The terms get bigger, so the number is more than 1.'],
+                [[1.5], '6.5 − 5 is what you add. Divide instead.'],
+                [[0.8], 'The terms get bigger, so the number is more than 1.'],
+              ],
+              hint: '6.5 ÷ 5.',
+              ok: '5 × 1.3 = 6.5 and 6.5 × 1.3 = 8.45.',
+            },
+            {
+              q: '*n* is a positive number. When is *n* ÷ *d* bigger than *n*?',
+              options: ['When *d* is more than 1', 'When *d* is between 0 and 1', 'Always'],
+              a: 1,
+              why: ['Try 12 ÷ 2.', '', 'Try 12 ÷ 2.'],
+              hint: 'Try 12 ÷ 2 and 12 ÷ 0.5.',
+              ok: 'Small pieces: many fit in.',
+            },
+          ],
+          end: 'You can say if an answer is bigger or smaller.',
+          how: [
+            'For every question',
+            'Compare the divisor with 1.',
+            '÷ less than 1: bigger.',
+            '÷ more than 1: smaller. For × it is the other way round.',
+          ],
+          words: [
+            ['÷ 0.1', 'The same as × 10'],
+            ['÷ 0.5', 'The same as × 2'],
+            ['÷ 0.25', 'The same as × 4'],
+            ['÷ 1', 'Changes nothing'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Decimals.pictures,
+            steps: [
+              Decimals.sizeStep(
+                {
+                  id: 'size',
+                  tab: 'Change',
+                  how: [
+                    'What to look for',
+                    'Gold is the number at the start.',
+                    'The other bar is the answer.',
+                    'Where is the border between longer and shorter?',
+                  ],
+                },
+                DATA.size,
+              ),
+              {
+                id: 'work',
+                tab: 'Rules',
+                how: [
+                  'Three rules',
+                  '÷ 0.1 is × 10.',
+                  '÷ 0.01 is × 100.',
+                  'Less than 1: more pieces.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

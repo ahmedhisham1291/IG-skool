@@ -30,10 +30,10 @@ Which pages of the owner's two workbooks a lab is made from. The method is in
 | 2.6 | 36 to 41 | `2-6-0a-inequalities-on-a-number-line`<br>`2-6-0b-two-sided-inequalities`<br>`2-6-0c-joining-inequalities` | done: play it | done: `list-questions.mjs` |
 | 3.1 | 41 to 44 | `3-1-0a-multiplying-by-0-1-and-0-01`<br>`3-1-0b-dividing-by-0-1-and-0-01` | digits that move in a place table | × 0.1 makes smaller, ÷ 0.1 makes bigger, which operation was it |
 | 3.2 | 44 to 48 | `3-2-0a-significant-figures` | a number between two marks on a line | a 9 that rounds up, zeros that count, one significant figure below 1 |
-| 4.1 | 48 to 51 | `4-1-0a-ordering-decimals` | decimals on a line that zooms | different numbers of places, negative decimals, mixed units |
-| 4.2 | 51 to 55 | `4-2-0a-multiplying-decimals`<br>`4-2-0b-using-a-known-product` | estimate, whole numbers, then the point | zeros at the end, two decimals, a minus |
-| 4.3 | 55 to 59 | `4-3-0a-dividing-by-a-decimal`<br>`4-3-0b-bigger-or-smaller-after-dividing` | multiply both by 10 until the divisor is whole | a remainder that goes on, dividing by less than 1 gives more |
-| 4.4 | 59 to 63 | `4-4-0a-making-decimal-calculations-easier` | split or swap to an easier sum | which way is easy, factors, brackets |
+| 4.1 | 48 to 51 | `4-1-0a-ordering-decimals` | done: play it | done: `list-questions.mjs` |
+| 4.2 | 51 to 55 | `4-2-0a-multiplying-decimals`<br>`4-2-0b-using-a-known-product` | done: play it | done: `list-questions.mjs` |
+| 4.3 | 55 to 59 | `4-3-0a-dividing-by-a-decimal`<br>`4-3-0b-bigger-or-smaller-after-dividing` | done: play it | done: `list-questions.mjs` |
+| 4.4 | 59 to 63 | `4-4-0a-making-decimal-calculations-easier` | done: play it | done: `list-questions.mjs` |
 | 5.1 | 63 to 66 | `5-1-0a-vertically-opposite-angles`<br>`5-1-0b-angles-and-parallel-lines` | turn a line and see equal angles stay equal | not parallel, several angles, reasons in words |
 | 5.2 | 66 to 68 | `5-2-0a-the-exterior-angle-of-a-triangle` | move a corner, the exterior angle follows | isosceles triangle, algebra, two triangles |
 | 5.3 | 68 to 70 | `5-3-0a-the-perpendicular-bisector`<br>`5-3-0b-the-angle-bisector`<br>`5-3-0c-triangles-from-three-sides`<br>`5-3-0d-triangles-from-sides-and-angles`<br>`5-3-0e-right-angled-triangles` | compass arcs one after another | arcs too small, 60° and 30°, a perpendicular from a point |
