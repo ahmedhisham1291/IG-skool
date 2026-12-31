@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Testing predictions lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Testing predictions<small>Level 9, Chapter 6</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers charts surveys -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Say it, then measure it',
+          intro:
+            'A prediction says what you expect. Data can support it or not. A few results can be luck, so measure more.',
+          words: [
+            ['Prediction', 'what you expect to find'],
+            ['Support', 'the data agree with it'],
+            ['Trial', 'a small test before the real one'],
+            ['Conclusion', 'what the data tell you'],
+          ],
+          gather: [
+            {
+              q: 'Prediction: people catch a falling ruler sooner with the hand they write with. How far does it fall?',
+              names: ['Writing hand', 'Other hand'],
+              unit: 'cm',
+              v: [
+                [14, 15, 13, 16, 14, 17, 15, 13, 16, 17, 14, 16],
+                [19, 20, 18, 17, 21, 19, 18, 22, 20, 19, 18, 17],
+              ],
+              by: 3,
+              lo: 12,
+              hi: 23,
+              tiles: [
+                ['The data support the prediction', ''],
+                [
+                  'The data do not support it',
+                  'The ruler falls less far with the writing hand: 15 cm and 19 cm.',
+                ],
+                ['It is proved for everybody', 'You measured 24 results, not everybody.'],
+              ],
+              ok: 'The difference was there from the start, and it stayed.',
+            },
+            {
+              q: 'Prediction: paper planes with a clip fly further. How far do they fly?',
+              names: ['With a clip', 'Without a clip'],
+              unit: 'm',
+              v: [
+                [8, 9, 10, 6, 5, 7, 7, 6, 8, 5, 7, 6],
+                [5, 6, 7, 8, 9, 7, 6, 8, 7, 9, 5, 7],
+              ],
+              by: 3,
+              lo: 4,
+              hi: 11,
+              tiles: [
+                [
+                  'The data support the prediction',
+                  'That was so after 3 flights. Look at the means now.',
+                ],
+                ['The data do not support it', ''],
+              ],
+              ok: 'After 3 flights it looked true. After 12 both means are 7 m: the start was luck.',
+            },
+          ],
+          kinds: [
+            {
+              q: 'What kind of data is it?',
+              groups: ['Words', 'Counted', 'Measured'],
+              items: [
+                ['Colour of a kite', 0, 'A colour is a word, not a number.'],
+                ['Number of brothers', 1, 'You count brothers: 0, 1, 2 …'],
+                ['Length of a jump', 2, 'A length can have any value, like 1.83 m.'],
+                ['Time to tie a knot', 2, 'You measure a time with a clock.'],
+                ['Way to school', 0, 'Walk, bus, car: these are words.'],
+              ],
+              ok: 'Counted data jump from number to number. Measured data can have any value.',
+            },
+            {
+              q: 'Prediction: older pupils sleep less. What do you need to ask?',
+              groups: ['You need it', 'You do not need it'],
+              items: [
+                ['Age', 0, 'The prediction is about older pupils.'],
+                ['Hours of sleep last night', 0, 'The prediction is about sleep.'],
+                ['Favourite colour', 1, 'It tells you nothing about age or sleep.'],
+                ['Height', 1, 'A tall pupil can be young.'],
+              ],
+              ok: 'Two things are in the prediction, so ask for these two.',
+            },
+          ],
+          work: [
+            {
+              q: 'Prediction: more birds come to the feeder in the morning. Find the mean for each part of the day.',
+              pic: [
+                'table',
+                [
+                  ['', 'Sun', 'Mon', 'Tue'],
+                  ['Morning', '14', '9', '13'],
+                  ['Evening', '6', '11', '4'],
+                ],
+                'Birds at the feeder',
+              ],
+              parts: ['Morning: ', 12, '\nEvening: ', 7],
+              why: [
+                [[36, 21], 'That is the total. Divide by 3 days.'],
+                [[7, 12], 'It is the other way round.'],
+                [[14, 11], 'Use all three days, not only the best one.'],
+              ],
+              hint: '36 ÷ 3 and 21 ÷ 3.',
+              ok: 'The data support the prediction. But on Monday it was the other way round.',
+            },
+            {
+              q: 'Prediction: more than a third of the pupils have a pet. You asked 240 pupils, and 90 have one.',
+              parts: ['A third of 240: ', 80, '\nPupils with a pet: ', 37.5, '%'],
+              why: [
+                [[80, 90], '90 is the number. Divide it by 240 for the percentage.'],
+                [[72, 37.5], 'A third is ÷ 3.'],
+                [[80, 62.5], 'That is the part without a pet.'],
+              ],
+              hint: '240 ÷ 3, and 90 ÷ 240 × 100.',
+              ok: '90 is more than 80, so the data support it.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Which one is a prediction that data can test?',
+              options: [
+                'Is music good for you?',
+                'Pupils who walk to school arrive earlier than pupils who come by car',
+                'Everybody should walk to school',
+                'How do you come to school?',
+              ],
+              a: 1,
+              why: [
+                'It is a question, and "good" is not clear.',
+                '',
+                'It says what people should do. No data can test it.',
+                'It is a question for the survey, not a prediction.',
+              ],
+              hint: 'It says what you expect, and you can check it.',
+              ok: 'You can write down the way and the time.',
+            },
+            {
+              q: 'Prediction: cats sleep longer than dogs. Which data test it?',
+              options: [
+                'The hours of sleep of 30 cats',
+                'The hours of sleep of 30 cats and 30 dogs',
+                'The names of 30 cats and 30 dogs',
+                'What 60 people think about cats',
+              ],
+              a: 1,
+              why: [
+                'Then you have nothing to compare with.',
+                '',
+                'A name says nothing about sleep.',
+                'What people think is not a measurement.',
+              ],
+              hint: 'Two groups are in the prediction.',
+              ok: 'The same measurement for both groups.',
+            },
+            {
+              q: 'Prediction: tall pupils jump further. What do you measure for each pupil?',
+              cols: 2,
+              options: ['Height', 'Length of the jump', 'Colour of the shoes', 'Favourite sport'],
+              a: ['Height', 'Length of the jump'],
+              why: {
+                'Colour of the shoes': 'It is not in the prediction.',
+                'Favourite sport': 'It is not in the prediction.',
+              },
+              hint: 'Which two things are in the prediction?',
+              ok: 'Two numbers for each pupil.',
+            },
+            {
+              q: 'A memory game: words remembered by five people in the morning and five in the evening. Find both means.',
+              pic: [
+                'table',
+                [
+                  ['Morning', '12', '15', '9', '14', '10'],
+                  ['Evening', '11', '13', '9', '8', '9'],
+                ],
+                'Words remembered',
+              ],
+              parts: ['Morning: ', 12, '\nEvening: ', 10],
+              why: [
+                [[60, 50], 'That is the total. Divide by 5.'],
+                [[10, 12], 'It is the other way round.'],
+                [[12, 9], '9 is the mode and the median of the evening, not the mean.'],
+              ],
+              hint: '60 ÷ 5 and 50 ÷ 5.',
+              ok: '12 is more than 10.',
+            },
+            {
+              q: 'Prediction: new shoes make runners faster. Five runners with new shoes need 14.1 s, five with old shoes need 14.6 s (means). What is the best conclusion?',
+              options: [
+                'It is proved that new shoes make everybody faster',
+                'The data support it, but the groups are small',
+                'The data do not support it',
+              ],
+              a: 1,
+              why: [
+                'Five runners cannot prove it for everybody.',
+                '',
+                'A shorter time is faster: 14.1 s is less than 14.6 s.',
+              ],
+              hint: 'Which time is faster? And is five a lot?',
+              ok: 'Next: more runners, or the same runners with both shoes.',
+            },
+            {
+              q: 'You have a plan for a big survey. What do you do before you start?',
+              options: [
+                'A small trial with a few people',
+                'Write the conclusion',
+                'Change the prediction',
+              ],
+              a: 0,
+              why: ['', 'First the data, then the conclusion.', 'You have no data yet.'],
+              hint: 'Test the test.',
+              ok: 'A trial shows you what does not work.',
+            },
+            {
+              q: 'In a trial, 7 of 10 pupils do not understand question 3. What do you do?',
+              options: [
+                'Leave question 3 as it is',
+                'Change question 3, then try it again',
+                'Ask only the 3 pupils who understand it',
+              ],
+              a: 1,
+              why: [
+                'Then most answers in the real survey are useless.',
+                '',
+                'Then you leave out most of the pupils.',
+              ],
+              hint: 'What is a trial for?',
+              ok: 'It is easy to change now. Later it is not.',
+            },
+            {
+              q: 'You asked pupils of one school. Which conclusion goes too far?',
+              pic: [
+                'table',
+                [
+                  ['Age', '11', '13', '15'],
+                  ['Mean time', '40 min', '55 min', '70 min'],
+                ],
+                'Homework in a day',
+              ],
+              options: [
+                'In this school, older pupils spend more time on homework',
+                'All 15-year-olds in the world do 70 minutes',
+                'The mean goes up by 15 minutes every two years here',
+              ],
+              a: 1,
+              why: ['The table says so.', '', '40, 55, 70: that is right for this school.'],
+              hint: 'Who was asked?',
+              ok: 'One school does not speak for the world.',
+            },
+            {
+              q: 'Prediction: people in towns and in villages read the same number of books. The means are 4.1 and 4.0 books a month, 60 people in each group. What do the data say?',
+              options: [
+                'They support it: the difference is tiny',
+                'They do not support it: 4.1 is not 4.0',
+                'Nothing: you need whole numbers',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Two means are rarely exactly equal. 0.1 of a book is very little.',
+                'A mean can be a decimal.',
+              ],
+              hint: 'How big is 0.1 of a book?',
+              ok: 'Look at the size of a difference, not only at which one is greater.',
+            },
+            {
+              q: '"Good sleepers get better marks." Before you collect data, you must say what a good sleeper is. Which one can you measure?',
+              options: [
+                'Somebody with a nice bed',
+                'Somebody who sleeps at least 8 hours',
+                'Somebody who likes to sleep',
+              ],
+              a: 1,
+              why: [
+                '"Nice" means something different to everybody.',
+                '',
+                'To like it is not to do it.',
+              ],
+              hint: 'You need a number.',
+              ok: 'Now everybody measures the same thing.',
+            },
+          ],
+          end: 'You can test a prediction with data.',
+          how: [
+            'For every question',
+            'What does the prediction compare?',
+            'Do the data agree with it?',
+            'Were there enough results?',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Surveys.pictures,
+            steps: [
+              Surveys.gatherStep(
+                {
+                  id: 'gather',
+                  tab: 'Measure',
+                  how: [
+                    'What to look for',
+                    'Look at the dashed lines: the means.',
+                    'Measure more. Do they stay apart?',
+                    'Then say what the data show.',
+                  ],
+                },
+                DATA.gather,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'kinds',
+                  tab: 'Plan',
+                  how: [
+                    'What to look for',
+                    'Words, or numbers?',
+                    'Counted: whole numbers. Measured: any value.',
+                    'Ask only what the prediction needs.',
+                  ],
+                },
+                DATA.kinds,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three steps',
+                  'Work out the means or the percentage.',
+                  'Compare.',
+                  'Say if the data support it.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

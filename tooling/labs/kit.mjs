@@ -48,6 +48,7 @@ const EXTRAS = [
   'products',
   'changes',
   'angles',
+  'surveys',
 ];
 const PLAIN = '<!-- lab-kit: plain -->';
 const WITH = /<!-- lab-kit: with ([a-z]+(?: [a-z]+)*) -->/;

@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Biased questions lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Biased questions<small>Level 9, Chapter 6</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers charts surveys -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Ask, do not push',
+          intro:
+            'Some words push people to one answer. A fair question lets every answer be easy to give.',
+          words: [
+            ['Leading', 'it pushes to one answer'],
+            ['Neutral', 'it does not push'],
+            ['Gap', 'an answer that has no box'],
+            ['Overlap', 'an answer that fits two boxes'],
+          ],
+          mend: [
+            {
+              q: 'Tap the two parts that push people to one answer.',
+              parts: [
+                ['Surely you like', true, 'It tells people what to say.'],
+                ['the new school logo,', false, ''],
+                ['don’t you?', true, 'It asks people to agree.'],
+              ],
+              fair: 'What do you think of the new school logo?',
+              ok: 'Now "I do not like it" is easy to say too.',
+            },
+            {
+              q: 'Tap the part that pushes.',
+              parts: [
+                ['How often do you', false, ''],
+                ['waste your time', true, 'It says that games are bad.'],
+                ['with video games?', false, ''],
+              ],
+              fair: 'How many hours did you play video games last week?',
+              ok: 'No judging word, and an answer that is a number.',
+            },
+            {
+              q: 'Tap the part that pushes.',
+              parts: [
+                [
+                  'All clever people read every day.',
+                  true,
+                  'Nobody wants to say: I am not clever.',
+                ],
+                ['How many days last week', false, ''],
+                ['did you read a book?', false, ''],
+              ],
+              fair: 'How many days last week did you read a book?',
+              ok: 'Leave the first sentence out, and the question is fair.',
+            },
+          ],
+          boxes: [
+            {
+              q: '"How many glasses of water did you drink yesterday?" Look at the answer boxes.',
+              groups: ['Good', 'A gap', 'An overlap'],
+              items: [
+                ['0–2,  3–5,  6 or more', 0, 'Every number has exactly one box.'],
+                ['1–3,  4–6,  7 or more', 1, 'Where is the box for 0?'],
+                ['0–2,  2–4,  5 or more', 2, 'Where do you put 2?'],
+                ['0–3,  4–7', 1, 'Where is the box for 8?'],
+                ['0,  1–4,  5 or more', 0, 'Every number has exactly one box.'],
+              ],
+              ok: 'Try 0, try a very large number, and try the ends of the boxes.',
+            },
+          ],
+          work: [
+            {
+              q: 'The same day, the same school, two questions. 120 pupils answer each one.',
+              eq: 'A: You love our garden, don’t you?   90 say yes\nB: Do you like the garden?   54 say yes',
+              parts: ['A: ', 75, '%\nB: ', 45, '%\nDifference: ', 30, ' percentage points'],
+              why: [
+                [[90, 54, 36], 'Divide by 120 for the percentage.'],
+                [[75, 54, 21], '54 ÷ 120.'],
+                [[75, 45, 40], '75 − 45.'],
+              ],
+              hint: '90 ÷ 120 and 54 ÷ 120.',
+              ok: 'Only the words changed. So words can change a result.',
+            },
+            {
+              q: '200 people get the question "Was the film great or fantastic?" 118 say great and 82 say fantastic.',
+              parts: ['Great: ', 59, '%\nPeople who could say "bad": ', 0],
+              why: [
+                [[118, 0], 'Divide 118 by 200.'],
+                [[59, 82], '82 said fantastic. Is there a box for bad?'],
+                [[41, 0], 'That is fantastic.'],
+              ],
+              hint: '118 ÷ 200. Then look at the question.',
+              ok: '100% say something good, because nothing else was possible.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Which question is neutral?',
+              options: [
+                'How boring was the film?',
+                'Was the film as wonderful as everybody says?',
+                'What did you think of the film?',
+                'You enjoyed the film, right?',
+              ],
+              a: 2,
+              why: [
+                'It says that the film was boring.',
+                'It says that everybody liked it.',
+                '',
+                'It asks people to agree.',
+              ],
+              hint: 'Is every answer easy to give?',
+              ok: 'It does not say what you should think.',
+            },
+            {
+              q: 'Which is the best way to write "How terrible was the trip?"',
+              options: [
+                'The trip was terrible, wasn’t it?',
+                'How great was the trip?',
+                'How was the trip: good, all right or bad?',
+                'Why was the trip terrible?',
+              ],
+              a: 2,
+              why: [
+                'It still pushes to "terrible".',
+                'Now it pushes the other way.',
+                '',
+                'It says already that it was terrible.',
+              ],
+              hint: 'Good and bad must both be possible.',
+              ok: 'Good and bad have the same chance.',
+            },
+            {
+              q: 'Which question will many people not answer honestly in front of others?',
+              options: [
+                'How many windows does your classroom have?',
+                'Do you copy homework?',
+                'Which fruit do you like?',
+                'How do you get to school?',
+              ],
+              a: 1,
+              why: [
+                'There is no reason to hide it.',
+                '',
+                'There is no reason to hide it.',
+                'There is no reason to hide it.',
+              ],
+              hint: 'What would you not like to say aloud?',
+              ok: 'Let people answer on paper, without a name.',
+            },
+            {
+              q: 'What is wrong with "Do you read a lot?"',
+              options: [
+                '"A lot" is not the same for everybody',
+                'It is too long',
+                'It has a gap',
+                'Nothing',
+              ],
+              a: 0,
+              why: ['', 'It is short.', 'It has no boxes.', 'Two books a month: is that a lot?'],
+              hint: 'Two pupils read one book a week. Do both say yes?',
+              ok: 'Better: How many books did you read last month?',
+            },
+            {
+              q: 'What is wrong with "Do you like maths and music?"',
+              options: [
+                'It pushes to yes',
+                'It asks two things at once',
+                'It is too personal',
+                'Nothing',
+              ],
+              a: 1,
+              why: [
+                'It does not say what you should think.',
+                '',
+                'These are school subjects.',
+                'What do you say when you like only one of them?',
+              ],
+              hint: 'You like only music. What do you say?',
+              ok: 'Make two questions of it.',
+            },
+            {
+              q: 'Question 1: "Did you hear about the accident at the crossing?" Question 2: "Is the crossing safe?" What is the problem?',
+              options: [
+                'Question 2 asks two things',
+                'Question 1 pushes people before they answer question 2',
+                'Question 2 has no answer',
+                'There is no problem',
+              ],
+              a: 1,
+              why: [
+                'It asks only one thing.',
+                '',
+                'Yes and no are both possible.',
+                'What do people think of when they read question 2?',
+              ],
+              hint: 'What are people thinking of after question 1?',
+              ok: 'The order can push too. Ask about safety first.',
+            },
+            {
+              q: 'Boxes for "How old are you?" are 10–12, 12–14 and 15 or more. What must change?',
+              options: [
+                '10–12, 13–14, 15 or more, and one more box: under 10',
+                '10–12, 12–14, 14–16',
+                'Only a box for "I do not know"',
+                'Nothing',
+              ],
+              a: 0,
+              why: [
+                '',
+                '12 and 14 fit two boxes.',
+                'Where does a 12-year-old put the tick?',
+                'Where does a 12-year-old put the tick?',
+              ],
+              hint: 'Try 12, and try 9.',
+              ok: 'No overlap at 12, and no gap below 10.',
+            },
+            {
+              q: 'Which question gets the most exact answers?',
+              options: [
+                'How many times did you laugh last year?',
+                'How long did you sleep last night?',
+                'How much water did you drink last month?',
+              ],
+              a: 1,
+              why: ['Nobody can count that.', '', 'Nobody remembers a month.'],
+              hint: 'What can people remember?',
+              ok: 'Ask about yesterday, not about last year.',
+            },
+            {
+              q: 'The boxes are "Excellent", "Very good", "Good" and "All right". What is the problem?',
+              options: [
+                'There is no box for "Bad"',
+                'There are too many boxes',
+                'The boxes overlap',
+                'There is no problem',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Four boxes are fine.',
+                'They are different words.',
+                'You did not like it. Which box do you take?',
+              ],
+              hint: 'You did not like it. Which box do you take?',
+              ok: 'Good and bad need the same number of boxes.',
+            },
+            {
+              q: 'With "Don’t you want longer breaks?" 171 of 180 pupils say yes. With "How long should a break be?" 99 of 180 want a longer one.',
+              parts: ['First question: ', 95, '%\nSecond question: ', 55, '%'],
+              why: [
+                [[171, 99], 'Divide by 180.'],
+                [[95, 99], '99 ÷ 180.'],
+                [[55, 95], 'It is the other way round.'],
+              ],
+              hint: '171 ÷ 180 and 99 ÷ 180.',
+              ok: 'The second one is the better number: its question does not push.',
+            },
+          ],
+          end: 'You can find and mend a biased question.',
+          how: [
+            'For every question',
+            'Does a word push or judge?',
+            'Can everybody answer, honestly and exactly?',
+            'Does every answer have one box?',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Surveys.pictures,
+            steps: [
+              Surveys.mendStep(
+                {
+                  id: 'mend',
+                  tab: 'Mend',
+                  how: [
+                    'What to look for',
+                    'Words like "surely" and "don’t you".',
+                    'Words that judge.',
+                    'What other people think.',
+                  ],
+                },
+                DATA.mend,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'boxes',
+                  tab: 'Boxes',
+                  how: [
+                    'What to look for',
+                    'Try 0.',
+                    'Try the end of each box.',
+                    'Try a very large number.',
+                  ],
+                },
+                DATA.boxes,
+              ),
+              {
+                id: 'work',
+                tab: 'Compare',
+                how: [
+                  'Good to know',
+                  'Number of answers ÷ all × 100.',
+                  'Same people, other words: other result?',
+                  'Which answers were possible?',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

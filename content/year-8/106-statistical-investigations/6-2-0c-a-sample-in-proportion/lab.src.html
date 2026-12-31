@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>A sample in proportion lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">A sample in proportion<small>Level 9, Chapter 6</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with charts surveys -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'A small copy of everybody',
+          intro:
+            'A good sample is a small copy. Each group has the same share in the sample as it has in the whole.',
+          words: [
+            ['In proportion', 'the same share in both'],
+            ['Share of a group', 'group ÷ everybody'],
+            ['Sample from a group', 'share × size of the sample'],
+            ['Check', 'all groups together make the sample'],
+          ],
+          quota: [
+            {
+              q: 'A chess club has 60 beginners and 40 experts. Share a sample of 20 fairly.',
+              groups: [
+                ['Beginners', 60],
+                ['Experts', 40],
+              ],
+              first: [10, 10],
+              ok: '60 of 100 are beginners, so 12 of 20 too.',
+            },
+            {
+              q: 'A bus line has 90 morning, 60 evening and 150 weekend riders. Share a sample of 30.',
+              groups: [
+                ['Morning', 90],
+                ['Evening', 60],
+                ['Weekend', 150],
+              ],
+              first: [10, 10, 10],
+              ok: '300 riders, 30 in the sample: one of every ten.',
+            },
+            {
+              q: 'An orchard has 45 apple, 75 orange and 30 fig trees. Share a sample of 20 trees.',
+              groups: [
+                ['Apple', 45],
+                ['Orange', 75],
+                ['Fig', 30],
+              ],
+              first: [8, 8, 4],
+              ok: 'Half of the trees are orange trees, so half of the sample too.',
+            },
+          ],
+          work: [
+            {
+              q: '320 families of a town live in flats and 480 in houses. You ask 50 families.',
+              parts: ['All families: ', 800, '\nFlats: ', 20, '\nHouses: ', 30],
+              why: [
+                [[800, 25, 25], 'The groups are not equally large.'],
+                [[800, 30, 20], 'It is the other way round.'],
+                [[160, 20, 30], 'Add the two groups.'],
+              ],
+              hint: '320 ÷ 800 × 50.',
+              ok: '20 + 30 = 50. Always check the sum.',
+            },
+            {
+              q: 'A building has 75 small, 110 medium and 65 large rooms. You check 40 of the 250 rooms.',
+              parts: ['Small: ', 12, '\nMedium: 17.6, so ', 18, '\nLarge: 10.4, so ', 10],
+              why: [
+                [[12, 17, 10], '17.6 is nearer to 18.'],
+                [[12, 18, 11], '10.4 is nearer to 10, and the sum must be 40.'],
+                [[13, 14, 13], 'The groups are not equally large.'],
+              ],
+              hint: '75 ÷ 250 × 40, and so on.',
+              ok: '12 + 18 + 10 = 40. Round, then check the sum.',
+            },
+            {
+              q: 'A quarter of the visitors of a park are children. Your sample has 18 children and 18 adults. Mend it, but keep it at 36 people.',
+              parts: ['Children: ', 9, '\nAdults: ', 27],
+              why: [
+                [[18, 18], 'Then half of them are children, not a quarter.'],
+                [[27, 9], 'It is the other way round.'],
+                [[18, 54], 'The shares are right, but that makes 72 people.'],
+              ],
+              hint: '36 ÷ 4.',
+              ok: '9 of 36 is a quarter: 9 adults take the places of 9 children.',
+            },
+          ],
+          practice: [
+            {
+              q: '240 of 400 pupils walk to school. How many walkers are in a fair sample of 50?',
+              parts: [30, ''],
+              why: [
+                [[25], 'More than half of the pupils walk.'],
+                [[20], 'These are the ones who do not walk.'],
+                [[120], 'A sample of 50 cannot have 120 walkers.'],
+              ],
+              hint: '240 ÷ 400 = 0.6.',
+              ok: '0.6 × 50 = 30.',
+            },
+            {
+              q: 'A sports hall has 84 swimmers and 36 judo players. Share a sample of 20.',
+              parts: ['Swimmers: ', 14, '\nJudo: ', 6],
+              why: [
+                [[10, 10], 'There are more swimmers.'],
+                [[6, 14], 'It is the other way round.'],
+                [[16, 4], '84 ÷ 120 = 0.7.'],
+              ],
+              hint: '84 + 36 = 120.',
+              ok: '0.7 × 20 = 14, and 14 + 6 = 20.',
+            },
+            {
+              q: 'Red, blue and green tickets were sold in the ratio 3 : 2 : 1. Share a sample of 42.',
+              parts: ['Red: ', 21, '\nBlue: ', 14, '\nGreen: ', 7],
+              why: [
+                [[14, 14, 14], 'The groups are not equally large.'],
+                [[3, 2, 1], 'That is one part each. How much is one part?'],
+                [[7, 14, 21], 'It is the other way round.'],
+              ],
+              hint: '42 ÷ 6 = 7 for one part.',
+              ok: '21 + 14 + 7 = 42.',
+            },
+            {
+              q: 'Which samples are in proportion to 120 cats and 180 dogs?',
+              cols: 2,
+              options: [
+                '10 cats, 15 dogs',
+                '20 cats, 30 dogs',
+                '15 cats, 20 dogs',
+                '12 cats, 18 dogs',
+                '25 cats, 25 dogs',
+              ],
+              a: ['10 cats, 15 dogs', '20 cats, 30 dogs', '12 cats, 18 dogs'],
+              why: {
+                '15 cats, 20 dogs': '15 : 20 is 3 : 4, not 2 : 3.',
+                '25 cats, 25 dogs': 'There are more dogs.',
+              },
+              hint: '120 : 180 = 2 : 3.',
+              ok: 'All three are 2 : 3.',
+            },
+            {
+              q: 'Three classes have 50 pupils each. You want a sample of 20 in proportion. Which one is best?',
+              cols: 2,
+              options: ['7, 7 and 7', '7, 7 and 6', '10, 5 and 5', '20, 0 and 0'],
+              a: 1,
+              why: [
+                'That makes 21.',
+                '',
+                'The classes are equally large.',
+                'Then two classes are left out.',
+              ],
+              hint: '20 ÷ 3 is about 6.7, and the sum must be 20.',
+              ok: 'It cannot be exact, but it is as close as possible.',
+            },
+            {
+              q: '396 pupils of a school come by bus or on foot, and 4 come by boat. In a sample of 40, the fair share of the boat group is 0.4 of a pupil. What do you do?',
+              options: [
+                'Take nobody: 0.4 rounds to 0',
+                'Take one of them',
+                'Ask only the 4 who come by boat',
+              ],
+              a: 1,
+              why: ['Then nobody speaks for them.', '', 'Then nobody speaks for the other 396.'],
+              hint: 'Whose voice is missing with 0?',
+              ok: 'A very small group still needs a voice. Say in your report that you did it.',
+            },
+            {
+              q: '30% of the members of a choir are adults. In a sample of 48 there are 12 adults.',
+              parts: ['Adults in the sample: ', 25, '%\nFair number, rounded: ', 14],
+              why: [
+                [[12, 14], '12 is the number. Divide it by 48.'],
+                [[25, 15], '0.3 × 48 = 14.4, and that rounds to 14.'],
+                [[25, 30], '30 is the percentage. Take it of 48.'],
+              ],
+              hint: '12 ÷ 48, and 0.3 × 48.',
+              ok: '12 is a little too few: two more adults.',
+            },
+            {
+              q: 'A fair sample of 60 pupils has 9 with glasses. The school has 2400 pupils. How many of them wear glasses?',
+              parts: ['About ', 360, ''],
+              why: [
+                [[540], '2400 ÷ 60 is 40, not 60.'],
+                [[216], '9 ÷ 60 = 0.15.'],
+                [[2349], 'Multiply the share, do not subtract.'],
+              ],
+              hint: '9 ÷ 60 × 2400.',
+              ok: '15% of 2400. A fair sample lets you go back to everybody.',
+            },
+            {
+              q: 'A student shares a sample of 30 between 200 cars and 100 vans. He takes 15 of each. What is wrong?',
+              options: [
+                'There are twice as many cars, so it should be 20 and 10',
+                'The sample is too small',
+                'It should be 10 cars and 20 vans',
+                'Nothing',
+              ],
+              a: 0,
+              why: [
+                '',
+                'The size is not the problem.',
+                'It is the other way round.',
+                'Compare 200 and 100.',
+              ],
+              hint: '200 : 100 = 2 : 1.',
+              ok: 'Equal numbers are fair only for equal groups.',
+            },
+            {
+              q: 'Five eighths of the guests of a cinema have a cheap seat. You ask 64 guests, in proportion.',
+              parts: ['With a cheap seat: ', 40, '\nOther guests: ', 24],
+              why: [
+                [[8, 56], '64 ÷ 8 is one eighth. Take five of them.'],
+                [[24, 40], 'It is the other way round.'],
+                [[32, 32], 'Five eighths is more than a half.'],
+              ],
+              hint: '64 ÷ 8 × 5.',
+              ok: '40 + 24 = 64.',
+            },
+          ],
+          end: 'You can choose a sample in proportion.',
+          how: [
+            'For every question',
+            'Add all groups.',
+            'Share of the group × size of the sample.',
+            'Round, and check the sum.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Surveys.pictures,
+            steps: [
+              Surveys.quotaStep(
+                {
+                  id: 'quota',
+                  tab: 'Balance',
+                  how: [
+                    'What to look for',
+                    'The top bar is everybody.',
+                    'Make the cuts stand under each other.',
+                    'The sample keeps its size.',
+                  ],
+                },
+                DATA.quota,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three steps',
+                  'Everybody: add the groups.',
+                  'Group ÷ everybody × sample.',
+                  'Check the sum.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
