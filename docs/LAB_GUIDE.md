@@ -1,7 +1,7 @@
 # How to make a lesson lab
 
 The whole method, so that any agent makes the same lab with the same quality. The owner approved this style on
-30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Learner 8 chapters 1, 2, 12, 13, 15 and 16 and of
+30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Learner 8 chapters 1, 2, 4, 12, 13, 15 and 16 and of
 Learner 9 chapters 7 and 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
 wins, and you correct this page in the same pull request.
 
@@ -129,6 +129,7 @@ write a space: `24 000`.
 | `with charts pairs`, `Pairs` | frequency polygons (`poly`), scatter graphs with a line (`dots`), back-to-back stem-and-leaf (`back`); `pointStep`, `fitStep`, `backStep`, `placeStep`. It builds on `charts`, so write both names |
 | `with algebra`, `Algebra` | shapes with words (`figure`), a bracket in boxes (`boxes`); `chainStep`, `valueStep`, `billStep`, `moveStep`, `boxStep`, `collectStep`, `balanceStep`, `roundStep` |
 | `with intervals`, `Intervals` | open and closed circles on a number line (`line`); `rayStep`, `fitStep` |
+| `with decimals`, `Decimals` | decimals in columns, a line with tenths (`scale`), a point that moves, a bar in pieces; `orderStep`, `pointStep`, `piecesStep`, `sizeStep`, `pairStep`. For shapes too, write `algebra decimals` |
 
 The comment above each step in `tooling/labs/kit/<part>.js` says what its data is. **A chapter with its own kind of drawing gets a
 new part**, not code copied into its labs: `kit/<name>.js` and `.css`, the name in `EXTRAS` of `kit.mjs` and in `NAMES` of

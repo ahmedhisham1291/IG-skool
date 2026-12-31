@@ -26,6 +26,7 @@ const NAMES = {
   pairs: 'Pairs',
   algebra: 'Algebra',
   intervals: 'Intervals',
+  decimals: 'Decimals',
 };
 const last = part?.split(' ').at(-1);
 if (part && !part.split(' ').every((name) => NAMES[name]))

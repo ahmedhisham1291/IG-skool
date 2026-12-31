@@ -35,6 +35,7 @@ const EXTRAS = [
   'pairs',
   'algebra',
   'intervals',
+  'decimals',
 ];
 const PLAIN = '<!-- lab-kit: plain -->';
 const WITH = /<!-- lab-kit: with ([a-z]+(?: [a-z]+)*) -->/;

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Dividing by a decimal lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Dividing by a decimal<small>Learner 8, Chapter 4</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra decimals -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Make the divisor whole',
+          intro:
+            'How many pieces fit in? When both numbers are 10 times as big, the same number of pieces fits in.',
+          pieces: [
+            {
+              q: 'How many times does 0.3 fit into 1.5? Make 0.3 a whole number.',
+              a: 1.5,
+              b: 0.3,
+              ok: '15 ÷ 3 = 5. Both are 10 times as big, so 1.5 ÷ 0.3 = 5 too.',
+            },
+            {
+              q: 'How many times does 0.06 fit into 0.48? Make 0.06 a whole number.',
+              a: 0.48,
+              b: 0.06,
+              ok: 'Two steps this time: 48 ÷ 6 = 8.',
+            },
+            {
+              q: 'How many times does 0.5 fit into 6? Make 0.5 a whole number.',
+              a: 6,
+              b: 0.5,
+              ok: '60 ÷ 5 = 12. The 6 must be multiplied as well.',
+            },
+          ],
+          work: [
+            {
+              q: 'Work out 4.2 ÷ 0.6.',
+              eq: '[[4.2/0.6]] = [[42/6]]',
+              parts: ['4.2 ÷ 0.6 = ', 7],
+              why: [
+                [[0.7], 'Do not divide by 10 at the end. 42 ÷ 6 has the same answer.'],
+                [[70], '42 ÷ 6, not 420 ÷ 6.'],
+              ],
+              hint: '42 ÷ 6.',
+              ok: 'Check: 7 × 0.6 = 4.2.',
+            },
+            {
+              q: 'Work out 8.46 ÷ 0.3.',
+              parts: ['8.46 × 10 = ', 84.6, '\n0.3 × 10 = ', 3, '\n84.6 ÷ 3 = ', 28.2],
+              why: [
+                [[846, 3, 282], 'Both numbers × 10, not × 100 for one of them.'],
+                [[84.6, 3, 2.82], '84 ÷ 3 = 28, so the answer is near 28.'],
+              ],
+              hint: 'Only the divisor must be whole.',
+              ok: '84.6 may stay a decimal.',
+            },
+            {
+              q: 'Work out −24 ÷ 0.4.',
+              neg: true,
+              parts: [-60, ''],
+              why: [
+                [[60], 'Negative ÷ positive is negative.'],
+                [[-6], 'Multiply the 24 by 10 too: −240 ÷ 4.'],
+                [[-600], 'Both × 10: −240 ÷ 4.'],
+              ],
+              hint: '−240 ÷ 4.',
+              ok: '−240 ÷ 4 = −60.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Work out 3 ÷ 0.6.',
+              parts: [5, ''],
+              why: [
+                [[0.5], 'Multiply the 3 by 10 too: 30 ÷ 6.'],
+                [[2], '30 ÷ 6, not 6 ÷ 3.'],
+                [[50], '30 ÷ 6 = 5.'],
+              ],
+              hint: '30 ÷ 6.',
+              ok: 'Check: 5 × 0.6 = 3.',
+            },
+            {
+              q: 'Work out 0.92 ÷ 0.4.',
+              parts: [2.3, ''],
+              why: [
+                [[23], '0.92 × 10 is 9.2, not 92.'],
+                [[0.23], '9.2 ÷ 4 is more than 2.'],
+              ],
+              hint: '9.2 ÷ 4.',
+              ok: 'Check: 2.3 × 0.4 = 0.92.',
+            },
+            {
+              q: 'A student writes 40 ÷ 0.8 = [[40/0.8 × 10]] = [[40/8]] = 5. What is the right answer?',
+              parts: [50, ''],
+              why: [
+                [[5], 'The top must be multiplied by 10 too.'],
+                [[500], '400 ÷ 8 = 50.'],
+                [[32], 'That is 40 × 0.8.'],
+              ],
+              hint: 'Top and bottom × 10: 400 ÷ 8.',
+              ok: 'The student multiplied only the bottom.',
+            },
+            {
+              q: 'A ribbon of 0.7 m costs $3.36. What does 1 m cost?',
+              parts: ['$', 4.8],
+              why: [
+                [[2.35], 'That is 3.36 × 0.7. One metre costs more.'],
+                [[0.48], '33.6 ÷ 7 is more than 4.'],
+                [[48], '3.36 × 10 is 33.6, not 336.'],
+              ],
+              hint: 'Price ÷ length: 33.6 ÷ 7.',
+              ok: '0.7 m is less than 1 m, so 1 m costs more.',
+            },
+            {
+              q: 'The table helps you with 17. Work out 79.22 ÷ 1.7.',
+              pic: [
+                'table',
+                [
+                  ['×', 1, 2, 3, 4, 5, 6],
+                  ['17', 17, 34, 51, 68, 85, 102],
+                ],
+              ],
+              parts: [46.6, ''],
+              why: [
+                [[4.66], '79.22 × 10 = 792.2. The estimate is 800 ÷ 20 = 40.'],
+                [[466], '79.22 × 10 = 792.2. The estimate is 800 ÷ 20 = 40.'],
+              ],
+              hint: '792.2 ÷ 17: 79 ÷ 17 is 4, remainder 11.',
+              ok: 'Check: 46.6 × 1.7 = 79.22.',
+            },
+            {
+              q: 'Work out 58.8 ÷ 0.6. First estimate with 60 ÷ 0.6.',
+              parts: ['Estimate: ', 100, '\nExact: ', 98],
+              why: [
+                [[10, 9.8], '60 ÷ 0.6 = 600 ÷ 6.'],
+                [[100, 9.8], 'The exact answer must be near 100.'],
+              ],
+              hint: '600 ÷ 6 and 588 ÷ 6.',
+              ok: '98 is near 100.',
+            },
+            {
+              q: 'Work out 2.5 ÷ 0.7. Give the answer to 1 decimal place.',
+              parts: [3.6, ''],
+              why: [
+                [[3.5], '25 ÷ 7 = 3.57... The 7 rounds up.'],
+                [[3.57], 'Only one decimal place.'],
+                [[0.4], '25 ÷ 7, not 2.5 ÷ 7.'],
+              ],
+              hint: '25 ÷ 7 = 3.57...',
+              ok: 'Work out one place more than you need, then round.',
+            },
+            {
+              q: 'The area of the triangle is 7.92 m². How high is it?',
+              pic: [
+                'figure',
+                {
+                  pts: [
+                    [0, 0],
+                    [4.8, 0],
+                    [2, 3.3],
+                  ],
+                  cuts: [[2, 0, 2, 3.3]],
+                  text: [
+                    [0, '4.8 m'],
+                    [2.75, 1, 'h = ?', 'deep'],
+                  ],
+                },
+              ],
+              parts: [3.3, ' m'],
+              why: [
+                [[1.65], 'Area = ½ × base × height. First double the area.'],
+                [[6.6], 'You doubled twice. 15.84 ÷ 4.8.'],
+                [[19.01], 'Divide by the base, do not multiply.'],
+              ],
+              hint: '7.92 × 2 = 15.84. Then ÷ 4.8.',
+              ok: '158.4 ÷ 48 = 3.3.',
+            },
+            {
+              q: 'Which one is different from the others?',
+              options: ['30 ÷ 0.5', '12 ÷ 0.2', '24 ÷ 0.4', '18 ÷ 0.2'],
+              a: 3,
+              why: ['300 ÷ 5 = 60.', '120 ÷ 2 = 60.', '240 ÷ 4 = 60.', ''],
+              hint: 'Work out each one.',
+              ok: '180 ÷ 2 = 90. The others are 60.',
+            },
+            {
+              q: '48 × 26 = 1248. Use it for these three.',
+              parts: ['1248 ÷ 2.6 = ', 480, '\n124.8 ÷ 2.6 = ', 48, '\n12.48 ÷ 2.6 = ', 4.8],
+              why: [
+                [[48, 4.8, 0.48], '1248 ÷ 2.6 = 12 480 ÷ 26.'],
+                [[4.8, 48, 480], 'A smaller number gives a smaller answer.'],
+              ],
+              hint: '1248 ÷ 2.6 is 12 480 ÷ 26.',
+              ok: 'Each time the first number is 10 times smaller, and so is the answer.',
+            },
+          ],
+          end: 'You can divide by a decimal.',
+          how: [
+            'For every question',
+            'Multiply both numbers by 10 or 100.',
+            'Stop when the divisor is whole.',
+            'Check: answer × divisor.',
+          ],
+          words: [
+            ['Divisor', 'The number that you divide by'],
+            ['4.2 ÷ 0.6 and 42 ÷ 6', 'The same answer'],
+            ['Estimate', 'Use numbers that divide easily'],
+            ['Reverse', 'Multiply to check a division'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Decimals.pictures,
+            steps: [
+              Decimals.piecesStep(
+                {
+                  id: 'pieces',
+                  tab: 'Pieces',
+                  how: [
+                    'What to look for',
+                    'The bar is the first number.',
+                    'Each piece is the second number.',
+                    'The number of pieces stays the same.',
+                  ],
+                },
+                DATA.pieces,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three steps',
+                  'How many decimal places does the divisor have?',
+                  'Both × 10 or × 100.',
+                  'Divide as usual.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

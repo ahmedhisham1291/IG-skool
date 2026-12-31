@@ -37,5 +37,7 @@ test('a wrong answer is not proved', () => {
   assert.throws(() => proved(q('Solve 6*x* + 5 = 47.', '*x* = ', 8)));
   assert.deepEqual(proved(q('Find 3*x* − 7 when *x* = −4.', -19, '')), [-19]);
   assert.throws(() => proved(q('Find 3*x* − 7 when *x* = −4.', 5, '')));
+  assert.deepEqual(proved(q('Work out −24 ÷ 0.4.', -60, '')), [-60]);
+  assert.throws(() => proved(q('Work out 0.07 × 0.9.', 0.63, '')));
   assert.throws(() => onlyOne({ q: '', a: 0, options: ['2*x*', '*x* + *x*'] }, '2*x*'));
 });

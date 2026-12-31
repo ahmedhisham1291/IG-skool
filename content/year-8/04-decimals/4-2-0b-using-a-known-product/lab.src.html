@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Using a known product lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Using a known product<small>Learner 8, Chapter 4</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra decimals -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'The digits stay the same',
+          intro: 'When you know one product, you know many. Only the point moves.',
+          point: [
+            {
+              q: 'You know 27 × 43 = 1161. Move the point to get 2.7 × 4.3.',
+              a: 2.7,
+              b: 4.3,
+              ok: 'About 3 × 4 = 12, so 11.61 fits.',
+            },
+            {
+              q: 'You know 27 × 43 = 1161. Move the point to get 0.27 × 4.3.',
+              a: 0.27,
+              b: 4.3,
+              ok: 'Two places and one place: 1.161.',
+            },
+            {
+              q: 'You know 27 × 43 = 1161. Move the point to get 0.027 × 0.43.',
+              a: 0.027,
+              b: 0.43,
+              ok: 'Five places, so a zero comes in front: 0.01161.',
+            },
+          ],
+          work: [
+            {
+              q: '26 × 34 = 884. Use it for these three.',
+              parts: ['2.6 × 3.4 = ', 8.84, '\n26 × 0.34 = ', 8.84, '\n0.26 × 3.4 = ', 0.884],
+              why: [
+                [[88.4, 8.84, 0.884], '2.6 and 3.4 have one place each. That makes two.'],
+                [[8.84, 88.4, 0.884], '0.34 has two places.'],
+                [[8.84, 8.84, 8.84], '0.26 has two places and 3.4 has one.'],
+              ],
+              hint: 'Count the places in both numbers.',
+              ok: 'Two places, two places, three places.',
+            },
+            {
+              q: '26 × 34 = 884. How big is 260 × 34?',
+              parts: [8840, ''],
+              why: [
+                [[88.4], '260 is 10 times as big as 26.'],
+                [[88400], 'Only one number is 10 times as big.'],
+                [[884], '260 is not 26.'],
+              ],
+              hint: '10 times as much as 884.',
+              ok: 'Bigger numbers move the point the other way.',
+            },
+            {
+              q: '26 × 34 = 884. Find the missing number: ? × 3.4 = 88.4',
+              parts: [26, ''],
+              why: [
+                [[2.6], '2.6 × 3.4 is only 8.84.'],
+                [[260], '260 × 3.4 is 884.'],
+              ],
+              hint: '88.4 has one place. 3.4 has one place already.',
+              ok: '26 has no decimal place.',
+            },
+          ],
+          practice: [
+            {
+              q: 'You know 4 × 7 = 28. Which one is 0.4 × 0.07?',
+              options: ['0.28', '0.028', '0.0028'],
+              a: 1,
+              why: ['1 place and 2 places make 3.', '', '1 place and 2 places make 3, not 4.'],
+              hint: 'Count: 1 + 2.',
+              ok: 'Three places: 0.028.',
+            },
+            {
+              q: '234 × 56 = 13 104. Work out 23.4 × 0.56.',
+              parts: [13.104, ''],
+              why: [
+                [[131.04], '23.4 has one place and 0.56 has two.'],
+                [[1.3104], 'Three places, not four.'],
+                [[1310.4], 'Count the places: 1 + 2 = 3.'],
+              ],
+              hint: 'Three decimal places.',
+              ok: 'About 20 × 0.6 = 12, so 13.104 fits.',
+            },
+            {
+              q: '125 × 32 = 4000. Work out 1.25 × 3.2.',
+              parts: [4, ''],
+              why: [
+                [[40], 'Three places: 4.000.'],
+                [[0.4], 'Three places: 4.000. Count the zeros too.'],
+                [[0.004], 'The zeros of 4000 are digits too: 4.000.'],
+              ],
+              hint: 'Put three places into 4000.',
+              ok: '4.000 = 4.',
+            },
+            {
+              q: 'Which ones are equal to 1.8 × 0.4?',
+              cols: 2,
+              options: ['18 × 0.04', '0.18 × 4', '180 × 0.04', '0.18 × 0.4', '0.018 × 40'],
+              a: ['18 × 0.04', '0.18 × 4', '0.018 × 40'],
+              why: {
+                '180 × 0.04': 'That is 7.2, ten times too big.',
+                '0.18 × 0.4': 'That is 0.072, ten times too small.',
+              },
+              hint: '1.8 × 0.4 = 0.72.',
+              ok: 'One number 10 times bigger, the other 10 times smaller: the same.',
+            },
+            {
+              q: '63 × 48 = 3024. Without the exact place of the point: is 6.3 × 0.48 more or less than 6.3?',
+              options: ['More', 'Less', 'The same'],
+              a: 1,
+              why: [
+                '0.48 is less than 1, so you take only a part of 6.3.',
+                '',
+                '× 1 keeps it the same. Here it is × 0.48.',
+              ],
+              hint: 'Is 0.48 more or less than 1?',
+              ok: 'It is 3.024, about half of 6.3.',
+            },
+            {
+              q: 'A student knows 36 × 14 = 504 and writes 3.6 × 1.4 = 50.4. Which answer is right?',
+              parts: [5.04, ''],
+              why: [
+                [[50.4], 'That is the answer of the student. 4 × 1 is only 4.'],
+                [[0.504], '4 × 1 = 4, so 0.504 is too small.'],
+              ],
+              hint: 'About 4 × 1.',
+              ok: 'Two places: 5.04.',
+            },
+            {
+              q: 'A pattern: 3 × 6 = 18 and 0.3 × 6 = 1.8. Go on.',
+              parts: ['0.3 × 0.6 = ', 0.18, '\n0.3 × 0.06 = ', 0.018, '\n0.3 × 0.006 = ', 0.0018],
+              why: [
+                [[0.18, 0.18, 0.18], 'Each time one more place.'],
+                [[1.8, 0.18, 0.018], '0.3 × 0.6 has two places.'],
+              ],
+              hint: 'Two, three and four places.',
+              ok: 'Each answer is one tenth of the one before.',
+            },
+            {
+              q: '−17 × 24 = −408. Work out −1.7 × 2.4.',
+              options: ['−40.8', '−4.08', '4.08', '−0.408'],
+              a: 1,
+              why: [
+                'One place and one place make two.',
+                '',
+                'Negative times positive is negative.',
+                'That has three places.',
+              ],
+              hint: 'The sign stays. Count the places.',
+              ok: 'About −2 × 2 = −4.',
+            },
+            {
+              q: 'One litre of petrol needs 31.5 mL of oil. You know 315 × 24 = 7560. How much oil do 2.4 litres need?',
+              parts: [75.6, ' mL'],
+              why: [
+                [[756], '31.5 and 2.4 have one place each.'],
+                [[7.56], 'The estimate is 30 × 2 = 60.'],
+                [[33.9], 'Multiply, do not add.'],
+              ],
+              hint: '31.5 × 2.4 has two places.',
+              ok: '75.60 = 75.6 mL.',
+            },
+            {
+              q: '58 × 37 = 2146. Which one is wrong?',
+              options: ['5.8 × 3.7 = 21.46', '0.58 × 37 = 21.46', '5.8 × 0.37 = 21.46'],
+              a: 2,
+              why: ['One place and one place: 21.46 is right.', 'Two places: 21.46 is right.', ''],
+              hint: 'Count the places in each one.',
+              ok: '1 + 2 = 3 places: 2.146.',
+            },
+          ],
+          end: 'You can use one product for many others.',
+          how: [
+            'For every question',
+            'The digits stay the same.',
+            'Count the decimal places.',
+            'Does the size fit the estimate?',
+          ],
+          words: [
+            ['Known product', 'A product that you know already'],
+            ['× a number less than 1', 'Makes a positive number smaller'],
+            ['10 times bigger', 'The point moves one place to the right'],
+            ['10 times smaller', 'The point moves one place to the left'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Decimals.pictures,
+            steps: [
+              Decimals.pointStep(
+                {
+                  id: 'point',
+                  tab: 'Point',
+                  how: [
+                    'What to look for',
+                    'The digits never change.',
+                    'Only the point moves.',
+                    'More places in the question, more in the answer.',
+                  ],
+                },
+                DATA.point,
+              ),
+              {
+                id: 'work',
+                tab: 'Use it',
+                how: [
+                  'Three steps',
+                  'Write the known digits.',
+                  'Count the places.',
+                  'Check the size.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
