@@ -519,6 +519,10 @@ Asked by the owner on 30 December 2026: highlight the round of missed questions 
 
 Asked by the owner on 31 December 2026: the app may follow the phone's own look (docs/adr/0169). Done when: System is in the settings of every role, a change of the phone never interrupts an exam, a video or a form, and CI is green. It needs a new build.
 
+## W480 A daily streak
+
+Asked by the owner on 31 December 2026 (docs/adr/0170). Done when: a kid sees the days in a row on the home and on its own screen, two missed days a week keep it, a parent sees it on the child's page, and CI is green.
+
 ## W437 A plain lab for the area of a parallelogram
 
 Asked by the owner on 30 December 2026: lesson labs should look and teach like the recap labs (docs/adr/0156). Done when: the lab of L8-15.2a is replaced, its number test and its touch test pass, CI is green and the update is out.

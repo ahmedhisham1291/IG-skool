@@ -157,3 +157,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0167](0167-asking-for-a-rating.md) | A parent is asked for a rating with the system's sheet after a good exam result, seldom; it needs a new build |
 | [0168](0168-master-my-mistakes-stands-out.md) | "Master My Mistakes" is a brass card on the kid's home, each question links to its lesson, and a check keeps one spelling in the app texts |
 | [0169](0169-the-look-of-the-phone.md) | "System" beside Light and Dark: the app follows the phone's look and restarts only on a tab screen; it needs a new build |
+| [0170](0170-a-daily-streak.md) | The daily streak counts days of real study, read from dates already stored; two missed days a week are rest days |

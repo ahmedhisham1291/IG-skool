@@ -3360,6 +3360,41 @@ $$;
 ALTER FUNCTION "public"."kid_section_progress"("p_kid" "uuid", "p_subject" "uuid") OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."kid_study_days"("p_kid" "uuid", "p_zone" "text") RETURNS TABLE("day" "date")
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+declare
+  v_since timestamptz := now() - interval '400 days';
+begin
+  perform public.assert_can_see_kid(p_kid);
+  if p_zone is null or length(p_zone) > 64 then
+    raise exception 'not a time zone' using errcode = '22023';
+  end if;
+  -- An unknown name ends here with the same code, whatever the kid studied.
+  perform now() at time zone p_zone;
+  return query
+    select (lp.completed_at at time zone p_zone)::date from public.lesson_progress lp
+      where lp.kid_id = p_kid and lp.completed_at >= v_since
+    union
+    select (a.submitted_at at time zone p_zone)::date from public.attempts a
+      where a.kid_id = p_kid and a.status = 'submitted' and a.score > 0 and a.submitted_at >= v_since
+    union
+    select (pa.answered_at at time zone p_zone)::date from public.practice_answers pa
+      where pa.kid_id = p_kid and pa.is_correct and pa.answered_at >= v_since
+      group by 1 having count(*) >= 3
+    order by 1;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."kid_study_days"("p_kid" "uuid", "p_zone" "text") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."kid_study_days"("p_kid" "uuid", "p_zone" "text") IS 'The days of the last 400 on which a kid studied (docs/adr/0170). For the kid, their parent, their teachers and admins.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."subject_progress_of_kids"("p_kids" "uuid"[]) RETURNS TABLE("kid_id" "uuid", "subject_id" "uuid", "subject_slug" "text", "subject_title" "text", "subject_position" integer, "lessons_total" bigint, "lessons_completed" bigint, "completed_pct" numeric, "avg_best_exam_pct" numeric, "last_activity_at" timestamp with time zone)
     LANGUAGE "sql" STABLE
     SET "search_path" TO ''
@@ -10539,6 +10574,12 @@ GRANT SELECT ON TABLE "public"."v_section_progress" TO "authenticated";
 REVOKE ALL ON FUNCTION "public"."kid_section_progress"("p_kid" "uuid", "p_subject" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."kid_section_progress"("p_kid" "uuid", "p_subject" "uuid") TO "service_role";
 GRANT ALL ON FUNCTION "public"."kid_section_progress"("p_kid" "uuid", "p_subject" "uuid") TO "authenticated";
+
+
+
+REVOKE ALL ON FUNCTION "public"."kid_study_days"("p_kid" "uuid", "p_zone" "text") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."kid_study_days"("p_kid" "uuid", "p_zone" "text") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."kid_study_days"("p_kid" "uuid", "p_zone" "text") TO "service_role";
 
 
 

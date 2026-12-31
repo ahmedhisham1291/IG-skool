@@ -31,6 +31,7 @@ export { default as Eye } from 'lucide-react-native/icons/eye';
 export { default as EyeOff } from 'lucide-react-native/icons/eye-off';
 export { default as FileText } from 'lucide-react-native/icons/file-text';
 export { default as Flag } from 'lucide-react-native/icons/flag';
+export { default as Flame } from 'lucide-react-native/icons/flame';
 export { default as FlaskConical } from 'lucide-react-native/icons/flask-conical';
 export { default as Hourglass } from 'lucide-react-native/icons/hourglass';
 export { default as Image } from 'lucide-react-native/icons/image';
