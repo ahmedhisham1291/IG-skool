@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Dividing by 0.1 and 0.01 lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Dividing by 0.1 and 0.01<small>Learner 8, Chapter 3</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with decimals places -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'How many fit in?',
+          intro:
+            '1.2 ÷ 0.1 asks: how many pieces of 0.1 fit into 1.2? Many. So the answer is bigger.',
+          pieces: [
+            {
+              q: 'Work out 1.2 ÷ 0.1. Make the pieces whole numbers.',
+              a: 1.2,
+              b: 0.1,
+              ok: '12 pieces. 1.2 ÷ 0.1 is the same as 1.2 × 10.',
+            },
+            { q: 'Work out 0.7 ÷ 0.1.', a: 0.7, b: 0.1, ok: '7 pieces of 0.1 fit into 0.7.' },
+            {
+              q: 'Work out 0.08 ÷ 0.01. You need more than one step.',
+              a: 0.08,
+              b: 0.01,
+              ok: 'Two times × 10 is × 100. So ÷ 0.01 is the same as × 100.',
+            },
+          ],
+          move: [
+            {
+              q: 'Work out 6.4 ÷ 0.1.',
+              n: '6.4',
+              op: '÷',
+              by: 0.1,
+              hi: 2,
+              lo: -2,
+              ok: 'Each digit moves one place to the left: 64.',
+            },
+            {
+              q: 'Work out 3.25 ÷ 0.01.',
+              n: '3.25',
+              op: '÷',
+              by: 0.01,
+              hi: 3,
+              lo: -2,
+              ok: 'Two places to the left: 325.',
+            },
+            {
+              q: 'Work out 0.5 ÷ 0.01.',
+              n: '0.5',
+              op: '÷',
+              by: 0.01,
+              hi: 3,
+              lo: -2,
+              ok: 'A 0 fills the ones: 50, not 5.',
+            },
+          ],
+          work: [
+            {
+              q: 'Work out 8.4 ÷ 0.01. Multiply both numbers by 10, again and again.',
+              parts: ['84 ÷ ', 0.1, '\n= 840 ÷ ', 1, '\n= ', 840],
+              why: [
+                [[0.01, 0.01, 840], 'Both numbers times 10, not only the first.'],
+                [[0.1, 1, 84], '840 ÷ 1 is 840.'],
+                [[0.001, 0.0001, 840], '0.01 × 10 is bigger than 0.01.'],
+              ],
+              hint: '0.01 × 10 = 0.1.',
+              ok: 'Both times 10 changes nothing. ÷ 1 is easy.',
+            },
+            {
+              q: 'You think of a number. You multiply it by 0.1. Then you divide by 0.01. You get 350. Go back.',
+              parts: ['350 × 0.01 = ', 3.5, '\nThen ÷ 0.1: ', 35],
+              why: [
+                [[3.5, 0.35], '÷ 0.1 makes it bigger.'],
+                [[35000, 350000], '× 0.01 makes it smaller.'],
+                [[35, 350], 'That is 350 × 0.1.'],
+              ],
+              hint: 'The inverse of ÷ 0.01 is × 0.01.',
+              ok: 'Check: 35 × 0.1 = 3.5 and 3.5 ÷ 0.01 = 350.',
+            },
+            {
+              q: 'What goes in the gap?',
+              eq: '0.06 ÷ ? = 6',
+              options: ['0.1', '0.01', '100'],
+              a: 1,
+              why: ['0.06 ÷ 0.1 is 0.6.', '', 'That makes it smaller.'],
+              hint: 'How many places did the digits move?',
+              ok: '0.06 × 100 = 6, so it is ÷ 0.01.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Work out 7 ÷ 0.1.',
+              parts: [70, ''],
+              why: [
+                [[0.7], '÷ 0.1 makes it bigger.'],
+                [[700], 'That is ÷ 0.01.'],
+              ],
+              hint: '7 × 10.',
+              ok: '70 pieces of 0.1 fit into 7.',
+            },
+            {
+              q: 'Work out 0.53 ÷ 0.1.',
+              parts: [5.3, ''],
+              why: [
+                [[53], 'That is ÷ 0.01.'],
+                [[0.053], '÷ 0.1 makes it bigger.'],
+              ],
+              hint: '0.53 × 10.',
+              ok: 'One place to the left.',
+            },
+            {
+              q: 'Work out 4 ÷ 0.01.',
+              parts: [400, ''],
+              why: [
+                [[40], 'That is ÷ 0.1.'],
+                [[0.04], '÷ 0.01 makes it bigger.'],
+                [[4000], 'Two places to the left, not three.'],
+              ],
+              hint: '4 × 100.',
+              ok: 'Two zeros fill the empty places.',
+            },
+            {
+              q: 'Work out 0.068 ÷ 0.01.',
+              parts: [6.8, ''],
+              why: [
+                [[0.68], 'That is ÷ 0.1.'],
+                [[68], 'Two places to the left, not three.'],
+              ],
+              hint: '0.068 × 100.',
+              ok: 'The 6 goes from the hundredths to the ones.',
+            },
+            {
+              q: 'Which sign goes in the gap?',
+              eq: '4.5 ? 0.1 = 45',
+              options: ['×', '÷'],
+              a: 1,
+              why: ['4.5 × 0.1 is 0.45.', ''],
+              hint: 'Did the number get bigger or smaller?',
+              ok: 'It got bigger, so it is ÷ 0.1.',
+            },
+            {
+              q: 'Three of these give the same answer. Which one does not?',
+              cols: 2,
+              options: ['0.72 ÷ 0.1', '72 × 0.1', '7.2 ÷ 0.01', '720 × 0.01'],
+              a: 2,
+              why: [
+                'That is 7.2. Work out the others.',
+                'That is 7.2. Work out the others.',
+                '',
+                'That is 7.2. Work out the others.',
+              ],
+              hint: 'Write each one with 10 or 100.',
+              ok: '7.2 ÷ 0.01 = 720. The others give 7.2.',
+            },
+            {
+              q: 'You cut 3.4 m into pieces of 0.1 m, and 0.75 m into pieces of 0.01 m. How many pieces do you get?',
+              parts: ['3.4 m: ', 34, ' pieces\n0.75 m: ', 75, ' pieces'],
+              why: [
+                [[0.34, 0.0075], 'Many small pieces: the answers are bigger.'],
+                [[34, 7.5], 'That is 0.75 ÷ 0.1.'],
+                [[340, 75], 'That is 3.4 ÷ 0.01.'],
+              ],
+              hint: '3.4 × 10 and 0.75 × 100.',
+              ok: '34 and 75 pieces.',
+            },
+            {
+              q: 'A triangle has the area 0.9 m² and the height 0.1 m. How long is its base?',
+              parts: [18, ' m'],
+              why: [
+                [[9], 'A triangle is half of base × height.'],
+                [[0.18], '÷ 0.1 makes it bigger.'],
+                [[4.5], 'Multiply 0.9 by 2, do not halve it.'],
+              ],
+              hint: 'Base = 2 × area ÷ height.',
+              ok: '2 × 0.9 = 1.8, and 1.8 ÷ 0.1 = 18.',
+            },
+            {
+              q: 'You think of a number. You divide by 0.01, multiply by 0.1 and divide by 0.01. You get 4500. Find the number.',
+              parts: [4.5, ''],
+              why: [
+                [[45], 'That is only the first step back. Go on.'],
+                [[450], 'You still have to undo the first ÷ 0.01.'],
+                [[4500000], 'Go back: use the inverse each time.'],
+              ],
+              hint: 'Back: × 0.01, ÷ 0.1, × 0.01.',
+              ok: '4500, 45, 450, 4.5.',
+            },
+            {
+              q: 'A student says: "÷ 0.01 always gives a number greater than 100." Which number shows that this is not true?',
+              options: ['0.6', '1.5', '23.4'],
+              a: 0,
+              why: ['', '1.5 ÷ 0.01 is 150.', '23.4 ÷ 0.01 is 2340.'],
+              hint: 'Try each one: × 100.',
+              ok: '0.6 ÷ 0.01 = 60. Numbers less than 1 stay below 100.',
+            },
+          ],
+          end: 'You can divide by 0.1 and 0.01.',
+          how: [
+            'For every question',
+            '÷ 0.1 is × 10. One place to the left.',
+            '÷ 0.01 is × 100. Two places to the left.',
+            'Check: multiply back.',
+          ],
+          words: [
+            ['÷ 0.1', 'How many tenths fit in?'],
+            ['Bigger', '÷ by a number less than 1'],
+            ['Inverse', '× 0.1 and ÷ 0.1 undo each other'],
+            ['Both × 10', 'The answer of a division stays the same'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Places.pictures,
+            steps: [
+              Decimals.piecesStep(
+                {
+                  id: 'pieces',
+                  tab: 'Pieces',
+                  how: [
+                    'What to look for',
+                    'The bar is the first number.',
+                    'Each piece is the second number.',
+                    'Count the pieces.',
+                  ],
+                },
+                DATA.pieces,
+              ),
+              Places.moveStep(
+                {
+                  id: 'move',
+                  tab: 'Move',
+                  how: [
+                    'What to look for',
+                    'What is it the same as?',
+                    'Bigger: digits to the left.',
+                    '× 10: one place. × 100: two.',
+                  ],
+                },
+                DATA.move,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three steps',
+                  'Write it with × 10 or × 100.',
+                  'Move the digits.',
+                  'Check: go back.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

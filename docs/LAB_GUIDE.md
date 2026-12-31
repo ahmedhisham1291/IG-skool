@@ -1,7 +1,7 @@
 # How to make a lesson lab
 
 The whole method, so that any agent makes the same lab with the same quality. The owner approved this style on
-30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Learner 8 chapters 1, 2, 4, 11, 12, 13, 15 and 16 and of
+30 December 2026 ([ADR 0156](adr/0156-plain-labs.md)); the labs of Learner 8 chapters 1, 2, 3, 4, 11, 12, 13, 15 and 16 and of
 Learner 9 chapters 4, 7, 9 and 12 to 15 were made with it. The short rules are in [`LESSON_RULES.md`](LESSON_RULES.md#lab); when this page and the code disagree, the code
 wins, and you correct this page in the same pull request.
 
@@ -140,6 +140,7 @@ write a space: `24 000`.
 | `with shapes solids`, `Solids` | a prism with any end, half of a cylinder too, with slices and cutting planes (`block`), a cylinder (`tin`) and its net (`tinNet`), a pyramid on any polygon (`spire`), all pictures of `Shapes`; `sliceStep` (area of the end, then slices), `tinStep` (change radius or height), `askStep` (a solid or net with one question after another), `planeStep` (is it a plane of symmetry?) |
 | `with graphs`, `Graphs` | axes with any scale, lines and graphs with several parts (`graph`), three small graphs without numbers (`minis`), a jar (`jar`); `plotStep` (a line point by point), `pickStep` (which points fit), `climbStep` (across and up: gradient or speed), `lineStep` (turn and lift a line), `rideStep` (a point that runs along the graph), `pourStep` (fill a jar) |
 | `with equations`, `Equations` | `scaleStep` (two bars of the same length, the letter in both), `shareStep` (a letter below the line: into how many pieces?), `flipStep` (the same to both numbers: does the sign turn?); the pictures of `algebra` and `intervals` when they come before it |
+| `with places`, `Places` | `moveStep` (× or ÷ 0.1 and 0.01: what is it the same as, then the digits move in a place table), `roundStep` (significant figures, digit by digit); numbers are text, because their zeros matter |
 
 The comment above each step in `tooling/labs/kit/<part>.js` says what its data is. **A chapter with its own kind of drawing gets a
 new part**, not code copied into its labs: `kit/<name>.js` and `.css`, the name in `EXTRAS` of `kit.mjs` and in `NAMES` of

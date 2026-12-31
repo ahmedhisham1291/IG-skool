@@ -13,7 +13,7 @@ Which pages of the owner's two workbooks a lab is made from. The method is in
 - **The last two columns are a start, not the sheet.** Where a chapter is done, the lab itself is the record. For the
   others they are ideas from the topic; the workbook decides, and every kind of question in it must be covered.
 - **The learner's book of the year has the same section numbers.** Its text can be read page by page; the exercise
-  stands under "Exercise 13.2". Learner 8 chapters 2, 11, 13 and 15 and Learner 9 chapters 4, 13 and 15 were compared
+  stands under "Exercise 13.2". Learner 8 chapters 2, 3, 11, 13 and 15 and Learner 9 chapters 4, 13 and 15 were compared
   with both books of their year. The other finished chapters were made from the workbook alone.
 - What is done today: `node tooling/labs/make/progress.mjs`.
 
@@ -31,8 +31,8 @@ Which pages of the owner's two workbooks a lab is made from. The method is in
 | 2.4 | 27 to 30 | `2-4-0a-factorising` | done: play it | done: `list-questions.mjs` |
 | 2.5 | 30 to 36 | `2-5-0a-solving-equations`<br>`2-5-0b-equations-with-brackets`<br>`2-5-0c-writing-equations` | done: play it | done: `list-questions.mjs` |
 | 2.6 | 36 to 41 | `2-6-0a-inequalities-on-a-number-line`<br>`2-6-0b-two-sided-inequalities`<br>`2-6-0c-joining-inequalities` | done: play it | done: `list-questions.mjs` |
-| 3.1 | 41 to 44 | `3-1-0a-multiplying-by-0-1-and-0-01`<br>`3-1-0b-dividing-by-0-1-and-0-01` | digits that move in a place table | × 0.1 makes smaller, ÷ 0.1 makes bigger, which operation was it |
-| 3.2 | 44 to 48 | `3-2-0a-significant-figures` | a number between two marks on a line | a 9 that rounds up, zeros that count, one significant figure below 1 |
+| 3.1 | 41 to 44 | `3-1-0a-multiplying-by-0-1-and-0-01`<br>`3-1-0b-dividing-by-0-1-and-0-01` | done: play it | done: `list-questions.mjs` |
+| 3.2 | 44 to 48 | `3-2-0a-significant-figures` | done: play it | done: `list-questions.mjs` |
 | 4.1 | 48 to 51 | `4-1-0a-ordering-decimals` | done: play it | done: `list-questions.mjs` |
 | 4.2 | 51 to 55 | `4-2-0a-multiplying-decimals`<br>`4-2-0b-using-a-known-product` | done: play it | done: `list-questions.mjs` |
 | 4.3 | 55 to 59 | `4-3-0a-dividing-by-a-decimal`<br>`4-3-0b-bigger-or-smaller-after-dividing` | done: play it | done: `list-questions.mjs` |
