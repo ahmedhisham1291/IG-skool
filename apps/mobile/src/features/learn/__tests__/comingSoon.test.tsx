@@ -12,7 +12,6 @@ import {
   sampleId,
   sampleSoonLesson,
   sampleSoonLessonNoRecap,
-  sampleLabsOnly,
   sampleSoonOutline,
 } from '../model/samples';
 import { countsText } from '../components/OutlineRows';
@@ -44,21 +43,11 @@ describe('counts', () => {
     expect(countsProgress(c)).toBe(0.75);
   });
   it('says coming soon, with no arc, while none is ready', () => {
-    expect(countsText({ done: 0, ready: 0, planned: 1 })).toBe('Coming soon: 1 lesson');
-    expect(countsText({ done: 0, ready: 0, planned: 15 })).toBe('Coming soon: 15 lessons');
+    expect(countsText({ done: 0, ready: 0, planned: 1 })).toBe('Coming Soon: 1 lesson');
+    expect(countsText({ done: 0, ready: 0, planned: 15 })).toBe('Coming Soon: 15 lessons');
     expect(countsProgress({ done: 0, ready: 0, planned: 15 })).toBeNull();
     // Recap items only: no "0 of 0 lessons done" (docs/adr/0137).
     expect(countsText({ done: 0, ready: 0, planned: 0 })).toBe('Recap videos');
-  });
-  it('says how many labs a chapter with no lesson yet has, and only then (docs/adr/0177)', () => {
-    const labs = sectionCounts(sampleLabsOnly());
-    expect(countsText(labs)).toBe('2 labs, lessons coming soon');
-    expect(countsText({ ...labs, labs: 1 })).toBe('1 lab, lessons coming soon');
-    expect(countsProgress(labs)).toBeNull();
-    // Beside a chapter with lessons, the book counts the lessons.
-    expect(countsText(sumCounts([labs, { done: 2, ready: 5, planned: 5 }]))).toBe(
-      '2 of 5 lessons done',
-    );
   });
   it('adds a book up from its chapters', () => {
     const outline = sampleSoonOutline();
@@ -67,7 +56,6 @@ describe('counts', () => {
       done: 4,
       ready: 6,
       planned: 11,
-      labs: 0,
     });
   });
 });
@@ -112,13 +100,14 @@ describe('the Learn page', () => {
       />,
     );
     expect(screen.getByText('3 of 4 done, 4 of 6 ready')).toBeTruthy();
-    expect(screen.getByText('Coming soon: 2 lessons')).toBeTruthy();
+    expect(screen.getByText('Coming Soon: 2 lessons')).toBeTruthy();
     expect(screen.getByText('4 of 6 done, 6 of 11 ready')).toBeTruthy();
     const row = screen.getByLabelText(`5. Upper and lower bounds, ${words.lesson.comingSoon}`);
     expect(row).toBeTruthy();
-    expect(screen.getAllByText(words.lesson.comingSoon).length).toBe(4);
+    // Four lessons, and the lab and the exam of both open chapters.
+    expect(screen.getAllByText(words.lesson.comingSoon).length).toBe(8);
   });
-  it('opens a lesson coming soon like any other', async () => {
+  it('does not open a lesson coming soon', async () => {
     const open = jest.fn();
     await render(
       <LearnView
@@ -133,7 +122,7 @@ describe('the Learn page', () => {
     await fireEvent.press(
       screen.getByLabelText(`1. Angles and parallel lines, ${words.lesson.comingSoon}`),
     );
-    expect(open).toHaveBeenCalledWith(sampleId(120));
+    expect(open).not.toHaveBeenCalled();
   });
 });
 

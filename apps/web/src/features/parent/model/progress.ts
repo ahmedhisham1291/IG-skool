@@ -43,7 +43,7 @@ export function childBooks(
   }));
 }
 
-/** "4 of 5 lessons, chapter exam 90%"; "Recap videos" or "Coming soon" where no lesson counts. */
+/** "4 of 5 lessons, chapter exam 90%"; "Recap videos" or "Coming Soon" where no lesson counts. */
 export function chapterText({ section, recapsOnly }: Chapter): string {
   if (recapsOnly) return t.recapsOnly;
   if (section.lessons_total === 0) return t.lesson.comingSoon;
@@ -57,7 +57,7 @@ export function percentText(value: number | null): string {
   return value === null ? t.noGrade : `${wholePercent(value)}%`;
 }
 
-/** "Completed", "Video 40% watched", "Not started" or "Coming soon". */
+/** "Completed", "Video 40% watched", "Not started" or "Coming Soon". */
 export function lessonStatusText(row: LessonProgressRow): string {
   if (isComingSoonLesson(row)) return t.lesson.comingSoon;
   if (row.status === 'completed') return t.lesson.completed;

@@ -61,13 +61,13 @@ describe('a published lesson that is not complete', () => {
     editor(complete);
     expect(text()).toContain(t.editor.liveNote);
     expect(text()).toContain('Students also see this lesson in Learner 9 › Fractions');
-    expect(text()).not.toContain('Hidden from kids');
+    expect(text()).not.toContain('Coming Soon for kids');
   });
 
   it('keeps the draft note for a draft, whatever it misses', () => {
     editor({ ...incomplete, status: 'draft' });
     expect(text()).toContain(t.editor.draftNote);
-    expect(text()).not.toContain('Hidden from kids');
+    expect(text()).not.toContain('Coming Soon for kids');
   });
 
   it('says the same sentence in the student preview, and nothing once it is complete', () => {
@@ -76,7 +76,7 @@ describe('a published lesson that is not complete', () => {
     expect(text()).not.toContain(t.preview.draftBadge);
     cleanup();
     render(<LessonPreviewScreen lesson={complete} signPictures={mockSignLessonImages} />);
-    expect(text()).not.toContain('Hidden from kids');
+    expect(text()).not.toContain('Coming Soon for kids');
   });
 });
 

@@ -313,15 +313,15 @@ export function sampleChapterOutline(open = true): Outline {
   });
 }
 
-/** A chapter with two labs and no lesson that kids may see yet (docs/adr/0177). */
-export function sampleLabsOnly(): OutlineSection {
+/** A chapter of three lessons that all wait for a part, with two labs or none (docs/adr/0182). */
+export function sampleComingSoonChapter(labs = true): OutlineSection {
   const id = sampleId(14);
-  const row = sampleSectionRows[0]!;
+  const titles = ['Independent events', 'Tree diagrams', 'Chance experiments'];
   const outline = buildOutline({
     subjects: sampleSubjectRows,
     sections: [
       {
-        ...row,
+        ...sampleSectionRows[0]!,
         section_id: id,
         section_title: 'Probability',
         section_position: 212,
@@ -332,12 +332,25 @@ export function sampleLabsOnly(): OutlineSection {
         avg_best_exam_pct: null,
       },
     ],
-    lessons: [],
+    lessons: titles.map((title, i) => ({
+      ...sampleLessonRows[5]!,
+      section_id: id,
+      lesson_id: sampleId(140 + i),
+      lesson_title: title,
+      lesson_position: i + 1,
+      status: 'not_started',
+      watched_pct: 0,
+      best_quiz_pct: null,
+      best_exam_pct: null,
+      completable: false,
+    })),
     open: true,
-    chapterLabs: [
-      { sectionId: id, title: 'Independent events', slug: 'y8-1-3-square-cube-roots' },
-      { sectionId: id, title: 'Tree diagrams', slug: 'y8-1-4-indices' },
-    ],
+    chapterLabs: labs
+      ? [
+          { sectionId: id, title: titles[0]!, slug: 'y8-1-3-square-cube-roots' },
+          { sectionId: id, title: titles[1]!, slug: 'y8-1-4-indices' },
+        ]
+      : [],
   });
   return outline.subjects[0]!.sections[0]!;
 }

@@ -6,12 +6,11 @@ import { Arc, Badge, Row, Text, space } from '@/ui';
 import { countsLine, countsProgress, type ChapterCounts } from '../model/chapter';
 import type { OutlineLesson } from '../model/outline';
 
-/** "2 of 5 lessons done", "2 of 5 done, 5 of 15 ready", "4 labs, lessons coming soon" and so on. */
+/** "2 of 5 lessons done", "2 of 5 done, 5 of 15 ready" or "Coming Soon: 15 lessons". */
 export function countsText(counts: ChapterCounts): string {
   const line = countsLine(counts);
   const words = strings.learn;
   if (line.kind === 'recaps') return words.recapsOnly;
-  if (line.kind === 'labs') return words.labsOnly(line.labs);
   if (line.kind === 'soon') return words.allSoon(line.planned);
   if (line.kind === 'some_ready') return words.someReady(line.done, line.ready, line.planned);
   return words.sectionSubtitle(line.done, line.total);
@@ -84,7 +83,7 @@ export function LessonRow({
           subtitle={soon ? undefined : line}
           quiet={soon}
           trailing={<LessonMark lesson={lesson} />}
-          onPress={lesson.state === 'locked' ? undefined : () => onOpen(lesson.id)}
+          onPress={lesson.state === 'locked' || soon ? undefined : () => onOpen(lesson.id)}
           accessibilityLabel={`${index + 1}. ${lesson.title}, ${line}`}
           last={last}
           testID={`lesson-${lesson.id}`}

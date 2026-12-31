@@ -18,6 +18,8 @@ export const palette = {
   brassSoft: '#FAF4E6',
   sky: '#3498DB',
   skyDeep: '#1C6FB7',
+  /** Behind a card highlighted in sky: sky at about 20% on white. */
+  skySoft: '#D6EBF8',
   success: '#0E7A5B',
   successSoft: '#E3F6EF',
   successOnInk: '#6EE7B7',
@@ -67,10 +69,12 @@ export const lightColors = {
   /** A revision card's formula box and its hairline (docs/adr/0112). */
   formulaSurface: palette.brassSoft,
   formulaLine: palette.brass,
-  /** The one offer a screen points at (docs/adr/0168): soft brass with a brass edge. `onLight` is
-   * the icon on its brass disc. */
+  /** A highlighted card (docs/adr/0168, 0182): soft brass with a brass edge, or soft sky with a sky
+   * edge. `onLight` is the icon on its disc. */
   highlightSurface: palette.chartBrass,
   highlightLine: palette.brass,
+  highlightSkySurface: palette.skySoft,
+  highlightSkyLine: palette.sky,
   /** A revision card's "Watch out": the soft danger surface with a danger side line. */
   warningSurface: palette.dangerSoft,
   warningLine: palette.danger,
@@ -130,6 +134,7 @@ export const darkColors: Record<ColorToken, string> = {
   onStatus: '#0B1626',
   formulaSurface: '#2A2619',
   highlightSurface: '#4A3D20',
+  highlightSkySurface: '#183F60',
   warningSurface: '#42202A',
   warningLine: '#FF9A9A',
   scrim: 'rgba(0,0,0,0.60)',

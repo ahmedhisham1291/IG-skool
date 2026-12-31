@@ -1,13 +1,13 @@
 // A chapter's list (docs/adr/0112): its lessons in book order with each recap item where it sits
-// (after the lessons it covers), then the chapter lab when the chapter has any lab, then the
-// chapter exam. Used inside an open chapter of the Learn page and on the chapter screen.
+// (after the lessons it covers), then the chapter lab and the chapter exam, highlighted in two
+// colours and always there (docs/adr/0182): coming soon while the chapter has none. Used inside an open chapter of the Learn page and on the chapter screen.
 import { FlaskConical, PlayCircle } from '@/ui/icons';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { strings } from '@/strings';
-import { Notice, Row, Text } from '@/ui';
+import { HighlightCard, Notice, Row, space } from '@/ui';
 import type { OutlineLesson, OutlineSection } from '../model/outline';
 import { LessonRow } from './OutlineRows';
-import { UnitTestRow } from './UnitTestRow';
+import { UnitTestCard } from './UnitTestCard';
 
 export interface ChapterListProps {
   section: OutlineSection;
@@ -51,30 +51,28 @@ export function ChapterList({
             lesson={item}
             index={index}
             onOpen={onOpenLesson}
-            last={i === section.lessons.length - 1 && labs.length === 0 && !section.unitTest}
+            last={i === section.lessons.length - 1}
           />
         );
       })}
-      {labs.length > 0 ? (
-        <Row
+      <View style={styles.extras}>
+        <HighlightCard
           icon={FlaskConical}
+          tone="sky"
           title={words.chapterLab.title}
-          subtitle={words.chapterLab.count(labs.length)}
-          onPress={section.locked ? undefined : () => onOpenChapterLab(section.id)}
+          subtitle={labs.length > 0 ? words.chapterLab.count(labs.length) : words.lesson.comingSoon}
+          onPress={
+            section.locked || labs.length === 0 ? undefined : () => onOpenChapterLab(section.id)
+          }
           testID={`chapter-lab-${section.id}`}
         />
-      ) : null}
-      {section.unitTest ? (
-        <View>
-          <Text variant="label" tone="textMuted">
-            {words.unitTest.heading}
-          </Text>
-          {section.unitTest.state === 'lessons_left' ? (
-            <Notice message={words.unitTest.lessonsFirst} />
-          ) : null}
-          <UnitTestRow test={section.unitTest} onOpen={onOpenUnitTest} />
-        </View>
-      ) : null}
+        {section.unitTest?.state === 'lessons_left' ? (
+          <Notice message={words.unitTest.lessonsFirst} />
+        ) : null}
+        <UnitTestCard test={section.unitTest} onOpen={onOpenUnitTest} />
+      </View>
     </View>
   );
 }
+
+const styles = StyleSheet.create({ extras: { gap: space(3), paddingVertical: space(4) } });

@@ -2,7 +2,8 @@
 // attempts left. It opens the exam screens of the assessments feature.
 import { formatPercent } from '@/lib/format';
 import { strings } from '@/strings';
-import { Arc, Badge, Row } from '@/ui';
+import { Arc, Badge, HighlightCard } from '@/ui';
+import { ClipboardCheck } from '@/ui/icons';
 import type { OutlineUnitTest } from '../model/unitTest';
 
 /** What the unit test row says under its title. */
@@ -43,23 +44,24 @@ function Mark({ test }: { test: OutlineUnitTest }) {
   return null;
 }
 
-export function UnitTestRow({
+/** The chapter's exam, highlighted in brass; coming soon while the chapter has none to show. */
+export function UnitTestCard({
   test,
   onOpen,
 }: {
-  test: OutlineUnitTest;
+  test: OutlineUnitTest | null;
   onOpen: (assessmentId: string) => void;
 }) {
-  const line = unitTestLine(test);
+  const words = strings.learn;
   return (
-    <Row
-      title={test.title}
-      subtitle={line}
-      trailing={<Mark test={test} />}
-      onPress={closed(test) ? undefined : () => onOpen(test.id)}
-      accessibilityLabel={`${test.title}, ${line}`}
-      last
-      testID={`unit-test-${test.id}`}
+    <HighlightCard
+      icon={ClipboardCheck}
+      tone="brass"
+      title={words.unitTest.heading}
+      subtitle={test ? unitTestLine(test) : words.lesson.comingSoon}
+      trailing={test ? <Mark test={test} /> : undefined}
+      onPress={!test || closed(test) ? undefined : () => onOpen(test.id)}
+      testID={test ? `unit-test-${test.id}` : 'unit-test-soon'}
     />
   );
 }

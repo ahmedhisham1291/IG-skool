@@ -16,7 +16,7 @@ import { buildOutline, findSection } from '../model/outline';
 import {
   sampleChapterOutline,
   sampleId,
-  sampleLabsOnly,
+  sampleComingSoonChapter,
   sampleLessonRows,
   sampleSectionRows,
   sampleSubjectRows,
@@ -184,23 +184,38 @@ describe.each([
   });
 });
 
-describe('a chapter with labs and no lesson yet (docs/adr/0177)', () => {
-  it('opens its chapter lab, and does not say that it is empty', async () => {
-    const onOpenChapterLab = jest.fn();
+describe('a chapter whose lessons are all coming soon (docs/adr/0182)', () => {
+  const renderSection = async (labs: boolean) => {
+    const open = { lesson: jest.fn(), lab: jest.fn(), exam: jest.fn() };
     await render(
       <SectionView
-        state={{ status: 'ready', data: sampleLabsOnly() }}
+        state={{ status: 'ready', data: sampleComingSoonChapter(labs) }}
         onBack={jest.fn()}
         onRetry={jest.fn()}
-        onOpenLesson={jest.fn()}
-        onOpenUnitTest={jest.fn()}
-        onOpenChapterLab={onOpenChapterLab}
+        onOpenLesson={open.lesson}
+        onOpenUnitTest={open.exam}
+        onOpenChapterLab={open.lab}
       />,
     );
-    expect(screen.queryByText(words.sectionEmpty.title)).toBeNull();
-    expect(screen.getByText(words.chapterLab.count(2))).toBeTruthy();
+    return open;
+  };
+
+  it('lists them closed, and opens its chapter lab', async () => {
+    const open = await renderSection(true);
+    await fireEvent.press(screen.getByText('Tree diagrams'));
+    expect(open.lesson).not.toHaveBeenCalled();
+    expect(screen.getByLabelText(`2. Tree diagrams, ${words.lesson.comingSoon}`)).toBeTruthy();
     await fireEvent.press(screen.getByTestId(`chapter-lab-${sampleId(14)}`));
-    expect(onOpenChapterLab).toHaveBeenCalledWith(sampleId(14));
+    expect(open.lab).toHaveBeenCalledWith(sampleId(14));
+  });
+
+  it('always has a chapter lab and a chapter exam, coming soon when there is none', async () => {
+    const open = await renderSection(false);
+    const soon = words.lesson.comingSoon;
+    await fireEvent.press(screen.getByLabelText(`${words.chapterLab.title}, ${soon}`));
+    await fireEvent.press(screen.getByLabelText(`${words.unitTest.heading}, ${soon}`));
+    expect(open.lab).not.toHaveBeenCalled();
+    expect(open.exam).not.toHaveBeenCalled();
   });
 });
 

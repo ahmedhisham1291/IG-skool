@@ -30,7 +30,7 @@ describe('the words of a row', () => {
     );
     expect(lessonStatusText(mockLesson({ status: 'not_started' }))).toBe('Not started');
     expect(lessonStatusText(mockLesson({ status: 'not_started', completable: false }))).toBe(
-      'Coming soon',
+      'Coming Soon',
     );
   });
 

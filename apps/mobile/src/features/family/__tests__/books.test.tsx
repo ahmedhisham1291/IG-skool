@@ -23,7 +23,7 @@ describe("the parent's page of a child", () => {
     expect(screen.queryByText(/Number$/)).toBeNull();
   });
 
-  it('does not promise lessons in a chapter that has nothing to finish (D-41)', async () => {
+  it('says coming soon for a chapter that has nothing to finish yet (docs/adr/0182)', async () => {
     const other = '80000000-0000-4000-8000-000000000009'; // Another child: every book is closed.
     const none = { lessons_total: 0, lessons_completed: 0 };
     const recaps = { ...rows[0]!, ...none, kid_id: other, book: 'Learner 7' };
@@ -31,7 +31,6 @@ describe("the parent's page of a child", () => {
     await fireEvent.press(
       screen.getByRole('button', { name: strings.kit.disclosure.expand('Learner 7') }),
     );
-    expect(screen.queryByText(strings.family.lesson.comingSoon)).toBeNull();
-    expect(screen.getAllByText('No lessons to finish yet')).toHaveLength(2);
+    expect(screen.getAllByText('Coming Soon')).toHaveLength(2);
   });
 });

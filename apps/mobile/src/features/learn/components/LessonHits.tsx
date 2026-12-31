@@ -18,7 +18,7 @@ function HitRow({
   onOpen: (lessonId: string) => void;
 }) {
   const { lesson, section, book } = hit;
-  const locked = lesson.state === 'locked';
+  const closed = lesson.state === 'locked' || lesson.comingSoon;
   const place = words.chapterInBook(book, section.number, section.title);
   return (
     <Row
@@ -26,7 +26,7 @@ function HitRow({
       title={lesson.title}
       subtitle={lesson.kind === 'recap' ? place : [place, lessonLine(lesson)]}
       quiet={lesson.comingSoon}
-      onPress={locked ? undefined : () => onOpen(lesson.id)}
+      onPress={closed ? undefined : () => onOpen(lesson.id)}
       last={last}
       testID={`hit-${lesson.id}`}
     />

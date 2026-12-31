@@ -20,7 +20,7 @@ import {
   sampleExamPlan,
   sampleId,
   sampleLabLesson,
-  sampleLabsOnly,
+  sampleComingSoonChapter,
   sampleLesson,
   sampleBooksOutline,
   sampleThreeBooksOutline,
@@ -277,12 +277,12 @@ export const learnGallery: GalleryEntry[] = [
     ),
   },
   {
-    id: 'learn-section-labs-only',
-    title: 'Section, its labs only: no lesson is complete yet',
+    id: 'learn-section-all-soon',
+    title: 'Section, every lesson coming soon, with labs',
     group: g,
     render: () => (
       <SectionView
-        state={{ status: 'ready', data: sampleLabsOnly() }}
+        state={{ status: 'ready', data: sampleComingSoonChapter() }}
         onBack={noop}
         onRetry={noop}
         onOpenLesson={noop}

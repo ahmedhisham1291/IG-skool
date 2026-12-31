@@ -1,6 +1,6 @@
 -- docs/adr/0157: the chapter lab holds every lab of its chapter, also those of published lessons that kids
--- do not see yet; never a draft, a withdrawn lesson or a recap item. docs/adr/0177: a chapter with a lab
--- is always shown, one without a lab and without a complete lesson is not.
+-- do not see yet; never a draft, a withdrawn lesson or a recap item. docs/adr/0182: every
+-- chapter with a published lesson is shown, with a lab or not.
 begin;
 create extension if not exists pgtap with schema extensions;
 
@@ -58,11 +58,11 @@ select is(pg_temp.labs('open'), 'whole, no video', 'a kid gets the labs of the w
 select is(pg_temp.labs('other'), 'no video, whole too', 'and the lab of a lesson placed in a chapter, at its place there');
 select is(pg_temp.labs('shut'), 'alone', 'a chapter with no complete lesson has its lab too');
 select is(pg_temp.labs('bare'), null, 'a draft, a withdrawn lesson and a recap item give a chapter no lab');
-select is(pg_temp.chapters(), 'lent, open, other, shut', 'the kid sees every chapter with a lab, its own or a placed one, and no other');
+select is(pg_temp.chapters(), 'bare, lent, open, other, shut', 'the kid sees every published chapter with a lesson, its own or a placed one');
 select is(
   (select string_agg(x->>'section_title' || ' ' || (x->>'lessons_total'), ', ' order by x->>'section_title')
    from jsonb_array_elements(public.kid_outline(tests.uid('kid1'))->'sections') x where x->>'subject_id' = pg_temp.id('s')::text),
-  'lent 0, open 1, other 1, shut 0', 'the lesson list has the same chapters, and counts no unfinished lesson');
+  'bare 0, lent 0, open 1, other 1, shut 0', 'the lesson list has the same chapters, and counts no unfinished lesson');
 select is((select count(*)::int from public.lessons where section_id = pg_temp.id('shut')), 0, 'the lesson of such a chapter stays hidden');
 select is((select count(*)::int from public.assessments where id = pg_temp.id('exam')), 0, 'and so does its exam');
 select is(pg_temp.labs('off'), null, 'nor does a chapter that is not published');
@@ -74,8 +74,8 @@ select is(
   (select array_agg(k order by k) from (select distinct jsonb_object_keys(x) k from jsonb_array_elements(public.kid_outline(tests.uid('kid1'))->'chapter_labs') x) y),
   array['lab_position', 'lab_slug', 'section_id', 'title'], 'with no lesson id');
 select is(
-  (select count(*)::int from jsonb_array_elements(public.kid_outline(tests.uid('kid1'))->'lessons') l where l->>'lesson_id' = pg_temp.id('l:no video')::text),
-  0, 'and does not list the unfinished lesson');
+  (select l->>'completable' from jsonb_array_elements(public.kid_outline(tests.uid('kid1'))->'lessons') l where l->>'lesson_id' = pg_temp.id('l:no video')::text),
+  'false', 'and lists the unfinished lesson as coming soon');
 
 select tests.clear_authentication();
 select tests.authenticate_as(tests.uid('kid1'), 'aal1', gen_random_uuid());
@@ -83,11 +83,11 @@ select is((select count(*)::int from public.chapter_labs()), 0, 'a kid session t
 select tests.clear_authentication();
 select tests.authenticate_as(tests.uid('parent1'));
 select is(pg_temp.labs('open'), 'whole, no video', 'a parent gets the same list');
-select is(pg_temp.chapters(), 'lent, open, other, shut', 'and the same chapters');
+select is(pg_temp.chapters(), 'bare, lent, open, other, shut', 'and the same chapters');
 select tests.clear_authentication();
 select tests.authenticate_as(tests.uid('parent1'), 'aal1');
 select is((select count(*)::int from public.chapter_labs()), 0, 'a weak parent session gets nothing');
-select is(public.lab_section_ids(), '{}'::uuid[], 'nor the ids of chapters with a lab');
+select is(public.listed_section_ids(), '{}'::uuid[], 'nor the ids of the chapters');
 select tests.clear_authentication();
 select tests.authenticate_anon();
 select throws_ok('select * from public.chapter_labs()', '42501', null, 'signed out, it cannot be called');
