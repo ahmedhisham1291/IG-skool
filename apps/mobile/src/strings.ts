@@ -508,6 +508,40 @@ export const strings = {
     turnedOff: 'Reminder turned off',
     push: { title: 'Time for maths', body: 'Your next lesson is waiting.' },
   },
+  /** What study earns (docs/adr/0170). */
+  rewards: {
+    streak: {
+      title: 'Your streak',
+      days: (n: number) => (n === 1 ? '1-day streak' : `${n}-day streak`),
+      start: 'Start a streak',
+      doneToday: 'You studied today. Well done.',
+      howToday: 'Finish a lesson or a quiz, or fix 3 mistakes.',
+      kidToday: 'Studied today',
+      kidNotToday: 'Not studied yet today',
+      best: (n: number) => `Your best so far: ${n === 1 ? '1 day' : `${n} days`}`,
+      thisWeek: 'This week',
+      restLeft: (n: number) =>
+        n === 0
+          ? 'No rest days left this week'
+          : n === 1
+            ? '1 rest day left this week'
+            : `${n} rest days left this week`,
+      rulesTitle: 'How it works',
+      rules: [
+        'A day counts when you finish a lesson, hand in a quiz or an exam with at least one right answer, or fix 3 mistakes.',
+        'You may miss two days each week. They are rest days and your streak stays.',
+        'A week begins on Sunday.',
+      ],
+      dayNames: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      marks: {
+        studied: 'studied',
+        rest: 'rest day',
+        today: 'today',
+        ahead: 'still to come',
+        none: 'no study',
+      },
+    },
+  },
   /** Questions a kid got wrong in a quiz, asked again (docs/adr/0160). */
   practice: {
     title: 'Master My Mistakes',

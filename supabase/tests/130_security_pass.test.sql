@@ -35,7 +35,7 @@ select set_eq(
     'live_lesson_ids()', 'live_section_ids()', 'live_exam_section_ids()',
     'fresh_question_assessments()',
     'section_is_live(section uuid)', 'kid_unit_test_progress(p_kid uuid, p_subject uuid)',
-    'kid_subject_progress(p_kid uuid)', 'kid_outline(p_kid uuid)', 'chapter_labs()', 'kid_mistakes(p_kid uuid)', 'kid_time_spent(p_kid uuid)',
+    'kid_subject_progress(p_kid uuid)', 'kid_outline(p_kid uuid)', 'chapter_labs()', 'kid_mistakes(p_kid uuid)', 'kid_study_days(p_kid uuid, p_zone text)', 'kid_time_spent(p_kid uuid)',
     'kid_attempt_history(p_kid uuid, p_lesson uuid, p_limit integer, p_before timestamp with time zone)',
     'class_lesson_progress(p_class uuid)', 'kids_progress_summary(p_class uuid, p_subject uuid)',
     'class_progress_by_kid(p_class uuid)',

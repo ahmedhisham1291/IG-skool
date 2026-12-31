@@ -4182,6 +4182,12 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      kid_study_days: {
+        Args: { p_kid: string; p_zone: string };
+        Returns: {
+          day: string;
+        }[];
+      };
       kid_subject_progress: {
         Args: { p_kid: string };
         Returns: {
