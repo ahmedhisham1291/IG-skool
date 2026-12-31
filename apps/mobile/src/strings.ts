@@ -498,6 +498,18 @@ export const strings = {
       body: 'This chapter is closed for now. Your result will show when it is open again.',
       done: 'Go back',
     },
+    /** The report of a finished exam: its first page, before the questions (docs/adr/0186). */
+    report: {
+      title: 'Exam report',
+      student: 'Student',
+      date: 'Date',
+      mistakes: 'Mistakes to learn from',
+      noMistakes: 'Every answer is right. Well done.',
+      mistake: (n: number, lesson: string | null) =>
+        lesson === null ? `Question ${n}` : `Question ${n}: ${lesson}`,
+      mistakeHint: 'Shows the question with the correct answer',
+      questions: 'Questions and answers',
+    },
     review: {
       title: 'Review',
       filter: 'Show',
@@ -509,6 +521,14 @@ export const strings = {
       wrongBadge: 'Wrong',
       lesson: (title: string) => `Lesson: ${title}`,
       lessonHint: 'Opens the lesson that teaches this question',
+      correctAnswer: 'Correct answer',
+      /** The pages of a long review (docs/adr/0186). */
+      pages: {
+        range: (from: number, to: number, total: number) =>
+          from === to ? `Question ${from} of ${total}` : `Questions ${from} to ${to} of ${total}`,
+        previous: 'Previous page',
+        next: 'Next page',
+      },
       locked: {
         kid: 'Solutions open after your last attempt. See which answers were wrong, then try again.',
         other: 'Worked solutions open after the last attempt or a full-marks attempt.',
@@ -1048,6 +1068,16 @@ export const strings = {
     unitTestLine: (grade: string | null) =>
       grade === null ? 'Chapter exam: not taken yet' : `Chapter exam: ${grade}`,
     sectionArc: (title: string) => `${title} lessons done`,
+    /** Every finished exam with its report (docs/adr/0186). */
+    reports: {
+      title: 'Exam reports',
+      hint: 'Your finished exams, with the correct answers',
+      hintFor: (name: string) => `${name}’s finished exams, with the correct answers`,
+      empty: {
+        title: 'No exam reports yet',
+        body: 'After an exam, its report is kept here with the grade, the mistakes and the correct answers.',
+      },
+    },
     attempts: 'Attempts',
     kind: { quiz: 'Quiz', exam: 'Exam' },
     attemptLine: (kind: string, n: number, max: number | null) =>

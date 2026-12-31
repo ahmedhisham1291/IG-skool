@@ -31,6 +31,7 @@ import {
 } from '../../packages/shared/src/lesson-pack/pictures.ts';
 import {
   CHAPTER_EXAM_SIZES,
+  TRAINING_EXAM_SIZE,
   LESSON_MIN_QUIZ,
 } from '../../packages/shared/src/lesson-pack/course-rules.ts';
 import { groupSlots, poolReport } from '../../packages/shared/src/pools/index.ts';
@@ -297,10 +298,18 @@ const sizeText = (s) =>
 /**
  * A chapter exam is one of CHAPTER_EXAM_SIZES (CLAUDE.md, Product rules): its marks a try (`marks`,
  * one question per slot, as unitTestPool counts them), its `time_limit_s` and its `max_attempts`.
+ * A training exam, whose items name the lesson that teaches them, is the one TRAINING_EXAM_SIZE.
  */
 export function unitTestSizeProblems(test, marks) {
   const size = { marks, time_limit_s: test.time_limit_s, max_attempts: test.max_attempts };
-  if (CHAPTER_EXAM_SIZES.some((s) => Object.keys(s).every((k) => s[k] === size[k]))) return [];
+  const fits = (s) => Object.keys(s).every((k) => s[k] === size[k]);
+  if (test.items?.some((item) => item.teaches)) {
+    if (fits(TRAINING_EXAM_SIZE)) return [];
+    return [
+      `the training exam has ${sizeText(size)}; it must have ${sizeText(TRAINING_EXAM_SIZE)} (TRAINING_EXAM_SIZE)`,
+    ];
+  }
+  if (CHAPTER_EXAM_SIZES.some(fits)) return [];
   return [
     `the chapter exam has ${sizeText(size)}; a chapter exam has ${CHAPTER_EXAM_SIZES.map(sizeText).join(', or ')} (CHAPTER_EXAM_SIZES)`,
   ];

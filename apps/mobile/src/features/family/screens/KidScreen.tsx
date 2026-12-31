@@ -14,11 +14,12 @@ import { KidExamRow } from '@/features/learn';
 import { GiftRows, KidStreakRow } from '@/features/rewards';
 import { useFeature } from '@/lib/featureSwitches';
 import { StyleSheet, View } from 'react-native';
+import { FileText } from '@/ui/icons';
 import { showError } from '@/lib/errors';
 import { useRefreshOnFocus } from '@/lib/refreshOnFocus';
 import { toViewState, type ViewState } from '@/lib/viewState';
 import { strings } from '@/strings';
-import { Screen, Segmented, Slot, hasSlot, space, toast, type ErrorWords } from '@/ui';
+import { Row, Screen, Segmented, Slot, hasSlot, space, toast, type ErrorWords } from '@/ui';
 import { KidConsent } from '../components/KidConsent';
 import { KidGate } from '../components/KidGate';
 import { KidDevice, type KidDeviceState } from '../components/KidDevice';
@@ -56,6 +57,8 @@ export interface KidViewProps {
   files?: ReactNode;
   /** The consent kept for this child; absent until it is read. */
   consent?: Consent | null;
+  /** The child's finished exams with their reports (docs/adr/0186); left out, there is no line. */
+  onReports?: () => void;
   onDeviceCode: () => void;
   onEdit: () => void;
   onRemove: () => void;
@@ -84,6 +87,16 @@ export function KidView(props: KidViewProps) {
       onBack={props.onBack}
     >
       <KidSummaryCard kid={props.kid} onDeviceCode={props.onDeviceCode} />
+      {props.onReports ? (
+        <Row
+          icon={FileText}
+          title={strings.progress.reports.title}
+          subtitle={strings.progress.reports.hintFor(name)}
+          onPress={props.onReports}
+          last
+          testID="kid-reports-row"
+        />
+      ) : null}
       {props.rewards}
       {props.weak}
       {props.timeSpent ? <TimeSpent state={props.timeSpent} /> : null}
@@ -192,6 +205,7 @@ export function KidScreen({ kidId }: { kidId: string }) {
             ) : undefined
           }
           consent={consent.data}
+          onReports={() => router.push(familyRoutes.reports(kidId))}
           onDeviceCode={() => router.push(familyRoutes.deviceCode(kidId))}
           onEdit={() => router.push(familyRoutes.edit(kidId))}
           rewards={

@@ -1,5 +1,6 @@
 // Route entries: read and check the id in the address, then show the screen for it.
 import { Redirect, useLocalSearchParams } from 'expo-router';
+import { useCurrentName } from '@/features/auth';
 import { assessmentRoutes, idParam } from '../model/routes';
 import { ExamScreen } from './ExamScreen';
 import { QuizScreen } from './QuizScreen';
@@ -28,8 +29,9 @@ export function ResultsRoute() {
 
 export function ReviewRoute() {
   const id = useId('attemptId');
+  const name = useCurrentName();
   return id ? (
-    <ReviewScreen key={id} attemptId={id} canTryAgain />
+    <ReviewScreen key={id} attemptId={id} canTryAgain student={name ?? undefined} />
   ) : (
     <Redirect href={assessmentRoutes.home} />
   );

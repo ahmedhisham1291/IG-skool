@@ -2,7 +2,7 @@
 // its book (each book once, docs/adr/0118), then every quiz and exam attempt, newest first.
 import type { AttemptHistoryRow } from '@ig-skool/shared';
 import { useRouter } from 'expo-router';
-import { Award, ChartLine, ListChecks } from '@/ui/icons';
+import { Award, ChartLine, FileText, ListChecks } from '@/ui/icons';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import {
@@ -14,6 +14,7 @@ import {
   type OutlineBook,
   type OutlineSection,
 } from '@/features/learn';
+import { assessmentRoutes } from '@/features/assessments';
 import { PlacementRow } from '@/features/practice';
 import { formatPercent } from '@/lib/format';
 import { useRefreshOnFocus } from '@/lib/refreshOnFocus';
@@ -51,6 +52,10 @@ export interface ProgressViewProps {
   onGoLearn: () => void;
   /** The kid's badges; left out, there is no line. */
   onBadges?: () => void;
+  /** The kid's finished exams; left out, there is no line. */
+  onReports?: () => void;
+  /** Opens the answers of a finished attempt. */
+  onOpenAttempt?: (attemptId: string) => void;
   /** The placement test and its result (docs/adr/0176). */
   placement?: ReactNode;
 }
@@ -120,7 +125,7 @@ function SectionGrades({ books, onOpen }: { books: OutlineBook[]; onOpen: (id: s
 }
 
 function History(props: ProgressViewProps) {
-  const { history, hasMore, loadingMore, onMore, onRetryHistory, onGoLearn } = props;
+  const { history, hasMore, loadingMore, onMore, onRetryHistory, onGoLearn, onOpenAttempt } = props;
   const words = strings.progress;
   return (
     <View>
@@ -143,7 +148,12 @@ function History(props: ProgressViewProps) {
       ) : null}
       {history.status === 'ready'
         ? history.data.map((row, i) => (
-            <AttemptRow key={row.attempt_id} row={row} last={i === history.data.length - 1} />
+            <AttemptRow
+              key={row.attempt_id}
+              row={row}
+              onOpen={onOpenAttempt}
+              last={i === history.data.length - 1}
+            />
           ))
         : null}
       {hasMore ? (
@@ -187,6 +197,16 @@ export function ProgressView(props: ProgressViewProps) {
       {state.status === 'ready' && state.data.lessonCount > 0 ? (
         <>
           <SummaryCard summary={summarize(state.data.subjects)} />
+          {props.onReports ? (
+            <Row
+              icon={FileText}
+              title={words.reports.title}
+              subtitle={words.reports.hint}
+              onPress={props.onReports}
+              last={!props.onBadges}
+              testID="reports-row"
+            />
+          ) : null}
           {props.onBadges ? (
             <Row
               icon={Award}
@@ -223,6 +243,8 @@ export function ProgressScreen() {
       onRetryHistory={() => void history.refetch()}
       onOpenSection={(id) => router.push(learnRoutes.section(id))}
       placement={<PlacementRow />}
+      onReports={() => router.push(progressRoutes.reports)}
+      onOpenAttempt={(id) => router.push(assessmentRoutes.review(id))}
       onBadges={() => router.push(progressRoutes.badges)}
       onGoLearn={() => router.navigate(learnRoutes.home)}
     />

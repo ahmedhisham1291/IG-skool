@@ -1,11 +1,14 @@
 // Route entries of the parent's child pages: read and check the ids in the address, then show
 // the screen. A malformed id goes back to the family home.
-import { Redirect, useLocalSearchParams } from 'expo-router';
+import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { ReviewScreen, useAttemptReview } from '@/features/assessments';
+import { ReportsScreen } from '@/features/progress';
 import { useRatingAfter } from '@/features/rating';
 import { idParam } from '@/lib/routeParams';
 import { useBack } from '../hooks/useBack';
+import { useKid } from '../hooks/useFamily';
 import { familyRoutes } from '../model/routes';
+import { kidName } from '../model/summary';
 import { DeviceCodeScreen } from './DeviceCodeScreen';
 import { EditKidScreen } from './EditKidScreen';
 import { KidScreen } from './KidScreen';
@@ -42,11 +45,33 @@ export function SectionRoute() {
   return kidId && sectionId ? <SectionScreen kidId={kidId} sectionId={sectionId} /> : home;
 }
 
+function KidReports({ kidId }: { kidId: string }) {
+  const router = useRouter();
+  const back = useBack(familyRoutes.kid(kidId));
+  const { kid } = useKid(kidId);
+  return (
+    <ReportsScreen
+      kidId={kidId}
+      name={kid ? kidName(kid) : undefined}
+      onOpen={(attemptId) => router.push(familyRoutes.review(kidId, attemptId))}
+      onBack={back}
+    />
+  );
+}
+
+export function KidReportsRoute() {
+  const { kidId } = useIds();
+  return kidId ? <KidReports key={kidId} kidId={kidId} /> : home;
+}
+
 function KidReview({ kidId, attemptId }: { kidId: string; attemptId: string }) {
   const back = useBack(familyRoutes.kid(kidId));
   // A good result is the moment to ask for a rating, once the parent has read it (docs/adr/0167).
   useRatingAfter(useAttemptReview(attemptId).data?.attempt);
-  return <ReviewScreen attemptId={attemptId} onBack={back} />;
+  const { kid } = useKid(kidId);
+  return (
+    <ReviewScreen attemptId={attemptId} onBack={back} student={kid ? kidName(kid) : undefined} />
+  );
 }
 
 export function KidReviewRoute() {

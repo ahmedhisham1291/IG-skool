@@ -167,7 +167,7 @@ export function examFile(exam, number) {
     format: 'ig-skool/unit-test',
     version: 1,
     title: `Year 8 Final Exam Training ${number}`,
-    time_limit_s: 2700,
+    time_limit_s: 3000,
     max_attempts: 2,
     questions,
     items,

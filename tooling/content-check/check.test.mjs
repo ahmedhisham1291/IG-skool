@@ -286,6 +286,17 @@ test('a chapter exam is 40 marks, 45 minutes and 2 attempts, or 30, 35 and 2 (CL
   refused({}, 40);
 });
 
+test('a training exam is 40 marks, 50 minutes and 2 attempts (docs/adr/0183)', () => {
+  const items = [{ ref: 'a', teaches: 'year-8/01-integers/1-4-indices' }];
+  const training = { time_limit_s: 3000, max_attempts: 2, items };
+  assert.deepEqual(unitTestSizeProblems(training, 40), []);
+  assert.match(
+    unitTestSizeProblems({ ...training, time_limit_s: 2700 }, 40)[0],
+    /TRAINING_EXAM_SIZE/,
+  );
+  assert.equal(unitTestSizeProblems({ ...training, items: [{ ref: 'a' }] }, 40).length, 1);
+});
+
 test('the size of a pooled chapter exam counts one question per slot', () => {
   const packs = { l1: { questions: Array.from({ length: 40 }, (_, n) => q(`p${n}`, 2)) } };
   const items = Array.from({ length: 40 }, (_, n) => ({

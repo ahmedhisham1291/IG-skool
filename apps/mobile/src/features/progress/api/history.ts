@@ -16,3 +16,24 @@ export async function fetchAttemptHistory(
   });
   return parseResult(z.array(attemptHistoryRow), result, 'attempt history');
 }
+
+/**
+ * The kid's finished exams, newest first (docs/adr/0186). The view runs as the reader, so the rules
+ * of the attempts table decide whose rows come back: the kid's own, or a parent's kid's.
+ */
+export async function fetchExamReports(
+  kidId: string,
+  before: string | undefined,
+): Promise<AttemptHistoryRow[]> {
+  const finished = db()
+    .from('v_attempt_history')
+    .select('*')
+    .eq('kid_id', kidId)
+    .eq('kind', 'exam')
+    .neq('status', 'in_progress');
+  const result = await (before ? finished.lt('started_at', before) : finished)
+    .order('started_at', { ascending: false })
+    .order('attempt_id')
+    .limit(HISTORY_PAGE);
+  return parseResult(z.array(attemptHistoryRow), result, 'exam reports');
+}

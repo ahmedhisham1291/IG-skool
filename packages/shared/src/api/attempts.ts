@@ -166,6 +166,8 @@ export const reviewQuestion = attemptQuestion.extend({
   marks_awarded: z.number(),
   /** Absent until the solutions are open (see `solutions_open`). */
   correct_choice: z.string().nullable().optional(),
+  /** The right answer to a typed question, in words a kid would type; absent like the solution. */
+  correct_answer: z.string().optional(),
   /** Absent until the solutions are open (see `solutions_open`). */
   solution_md: z.string().optional(),
   /** Only ever beside solution_md; absent without a figure. */

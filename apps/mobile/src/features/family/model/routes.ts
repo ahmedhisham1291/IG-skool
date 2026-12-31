@@ -10,6 +10,7 @@ export const familyRoutes = {
   kid: (kidId: string) => kid(kidId) as Href,
   edit: (kidId: string) => `${kid(kidId)}/edit` as Href,
   deviceCode: (kidId: string) => `${kid(kidId)}/device-code` as Href,
+  reports: (kidId: string) => `${kid(kidId)}/reports` as Href,
   section: (kidId: string, sectionId: string) =>
     `${kid(kidId)}/section/${encodeURIComponent(sectionId)}` as Href,
   review: (kidId: string, attemptId: string) =>

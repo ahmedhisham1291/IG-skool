@@ -1,5 +1,7 @@
 // Every question of a closed attempt with the kid's answer and, once the server opens them, the
 // worked solutions. Before that (an exam with attempts left) it says why and offers one next step.
+// For an exam it is a report (docs/adr/0186): the grade, the numbers and the mistakes come first. It
+// is only ever drawn on the screen: there is no file to save, share or print.
 import { isAppError } from '@ig-skool/shared';
 import { router } from 'expo-router';
 import { CircleCheck } from '@/ui/icons';
@@ -17,13 +19,17 @@ import {
   Skeleton,
   SkeletonGroup,
   SkeletonText,
+  Text,
   space,
 } from '@/ui';
+import { Pages } from '../components/Pages';
+import { ReportHead, type ReportHeadProps } from '../components/ReportHead';
 import { ReviewItem } from '../components/ReviewItem';
 import { useAttemptReview } from '../hooks/useAttempts';
 import { QuestionImagesProvider } from '../hooks/useQuestionImages';
 import { leave } from '../hooks/useLeave';
-import { filterReview, type ReviewFilter } from '../model/results';
+import { pageOf, pageWith } from '../model/pages';
+import { filterReview, summarise, type ReviewFilter } from '../model/results';
 import { assessmentRoutes } from '../model/routes';
 import type { ReviewQuestion } from '../model/types';
 
@@ -39,6 +45,10 @@ export interface ReviewViewProps {
   solutionsOpen?: boolean;
   /** The kid's own copy only: start the exam again. */
   onTryAgain?: () => void;
+  /** An exam's report; left out for a quiz. */
+  report?: Pick<ReportHeadProps, 'student' | 'date' | 'summary'>;
+  /** The page shown first (gallery). */
+  startPage?: number;
   /** The kid's own copy only: opens the lesson that teaches a question. */
   onOpenLesson?: (lessonId: string) => void;
 }
@@ -52,21 +62,45 @@ export function ReviewView({
   solutionsOpen = true,
   onTryAgain,
   onOpenLesson,
+  report,
+  startPage = 0,
 }: ReviewViewProps) {
+  const [page, setPage] = useState(startPage);
   const shown = filterReview(questions, filter);
+  const onPage = pageOf(shown, page);
   const locked = !solutionsOpen;
+  const choose = (next: ReviewFilter) => {
+    setPage(0);
+    onFilter(next);
+  };
+  const openQuestion = (index: number) => {
+    onFilter('all');
+    setPage(pageWith(index));
+  };
   return (
     <Screen
+      // A new page starts at its top.
+      key={`page-${page}`}
       testID="review"
-      title={words.title}
-      subtitle={title}
+      title={report ? strings.assessments.report.title : words.title}
+      // The report's first page carries the exam's name on its card.
+      subtitle={report && page === 0 ? undefined : title}
       onBack={onBack}
       footer={
-        locked && onTryAgain ? (
-          <Button label={words.locked.tryAgain} onPress={onTryAgain} />
-        ) : undefined
+        onTryAgain ? <Button label={words.locked.tryAgain} onPress={onTryAgain} /> : undefined
       }
     >
+      {report && page === 0 ? (
+        <>
+          <ReportHead
+            {...report}
+            title={title}
+            questions={questions}
+            onOpenQuestion={openQuestion}
+          />
+          <Text variant="heading">{strings.assessments.report.questions}</Text>
+        </>
+      ) : null}
       {locked ? <Notice message={onTryAgain ? words.locked.kid : words.locked.other} /> : null}
       <Segmented
         accessibilityLabel={words.filter}
@@ -75,7 +109,7 @@ export function ReviewView({
           { value: 'wrong', label: words.wrong },
         ]}
         value={filter}
-        onChange={onFilter}
+        onChange={choose}
       />
       {shown.length === 0 ? (
         <EmptyState
@@ -83,22 +117,23 @@ export function ReviewView({
           title={words.allRight.title}
           body={words.allRight.body}
           actionLabel={words.all}
-          onAction={() => onFilter('all')}
+          onAction={() => choose('all')}
         />
       ) : (
         <View style={styles.list}>
-          {shown.map((q, i) => (
+          {onPage.map((q, i) => (
             <ReviewItem
               key={q.question_id}
               question={q}
               number={questions.indexOf(q) + 1}
               total={questions.length}
-              last={i === shown.length - 1}
+              last={i === onPage.length - 1}
               onOpenLesson={onOpenLesson}
             />
           ))}
         </View>
       )}
+      <Pages page={page} total={shown.length} onPage={setPage} />
     </Screen>
   );
 }
@@ -125,10 +160,13 @@ export function ReviewScreen({
   attemptId,
   onBack = leave,
   canTryAgain = false,
+  student,
 }: {
   attemptId: string;
   onBack?: () => void;
   canTryAgain?: boolean;
+  /** Whose report it is. */
+  student?: string;
 }) {
   const review = useAttemptReview(attemptId);
   const [filter, setFilter] = useState<ReviewFilter>('all');
@@ -146,19 +184,30 @@ export function ReviewScreen({
     );
   }
   if (!review.data) return <ReviewLoading onBack={onBack} />;
-  const { assessment_id: assessmentId } = review.data.attempt;
+  const { attempt, attempts_left: attemptsLeft, solutions_open: solutionsOpen } = review.data;
+  // Solutions that are open leave the exam to be taken again only where an attempt is left.
+  const again = canTryAgain && (!solutionsOpen || (attemptsLeft ?? 0) > 0);
   return (
     <QuestionImagesProvider attemptId={attemptId} questions={review.data.questions}>
       <ReviewView
-        title={review.data.attempt.title}
+        title={attempt.title}
         questions={review.data.questions}
         filter={filter}
         onFilter={setFilter}
         onBack={onBack}
-        solutionsOpen={review.data.solutions_open}
+        solutionsOpen={solutionsOpen}
+        report={
+          attempt.kind === 'exam'
+            ? {
+                ...(student ? { student } : {}),
+                date: attempt.submitted_at ?? attempt.started_at,
+                summary: summarise(review.data),
+              }
+            : undefined
+        }
         onOpenLesson={canTryAgain ? (id) => router.push(assessmentRoutes.lesson(id)) : undefined}
         onTryAgain={
-          canTryAgain ? () => router.replace(assessmentRoutes.exam(assessmentId)) : undefined
+          again ? () => router.replace(assessmentRoutes.exam(attempt.assessment_id)) : undefined
         }
       />
     </QuestionImagesProvider>
