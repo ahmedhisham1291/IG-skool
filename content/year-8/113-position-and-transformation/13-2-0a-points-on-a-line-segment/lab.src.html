@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Points on a line segment lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Points on a line segment<small>Learner 9, Chapter 13</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with plane -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Walk along the line',
+          intro:
+            'Cut the line into equal parts. Every part goes the same number across and the same number up.',
+          along: [
+            {
+              q: 'Move the point to [[2/3]] of the way from O to A.',
+              box: [0, 0, 8, 9],
+              a: [0, 0],
+              b: [6, 9],
+              names: ['O', 'A'],
+              pieces: 3,
+              want: 2,
+              ok: 'One part is 2 across and 3 up. Two parts: (4, 6).',
+            },
+            {
+              q: 'Now the line does not start at O. Move to [[3/4]] of the way from A to B.',
+              box: [0, 0, 10, 6],
+              a: [1, 1],
+              b: [9, 5],
+              names: ['A', 'B'],
+              pieces: 4,
+              want: 3,
+              ok: 'Start at (1, 1), then 3 times 2 across and 1 up: (7, 4).',
+            },
+            {
+              q: 'And with negative numbers: [[2/5]] of the way from P to Q.',
+              box: [-5, -4, 7, 8],
+              a: [-4, -3],
+              b: [6, 7],
+              names: ['P', 'Q'],
+              pieces: 5,
+              want: 2,
+              ok: 'From −4 to 6 is 10, so one part is 2. (−4 + 4, −3 + 4) = (0, 1).',
+            },
+          ],
+          work: [
+            {
+              q: 'O is (0, 0) and B is (12, 20). Find these points on OB.',
+              parts: [
+                '[[1/4]] of the way: (',
+                3,
+                ', ',
+                5,
+                ')\n[[3/4]] of the way: (',
+                9,
+                ', ',
+                15,
+                ')',
+              ],
+              why: [
+                [[4, 4, 12, 12], 'Divide 12 by 4 and 20 by 4.'],
+                [[3, 5, 3, 5], '[[3/4]] is 3 times as far as [[1/4]].'],
+                [[5, 3, 15, 9], 'Across comes first.'],
+              ],
+              hint: '12 ÷ 4 and 20 ÷ 4.',
+              ok: '(3, 5), and 3 times that.',
+            },
+            {
+              q: 'C is (2, 1) and D is (11, 13). Find the point [[1/3]] of the way from C to D.',
+              parts: ['One part: (', 3, ', ', 4, ')\nThe point: (', 5, ', ', 5, ')'],
+              why: [
+                [[3, 4, 3, 4], 'That is only the step. Start from C.'],
+                [[9, 12, 11, 13], 'Divide 9 and 12 by 3.'],
+              ],
+              hint: '11 − 2 = 9 and 13 − 1 = 12.',
+              ok: '(2 + 3, 1 + 4) = (5, 5).',
+            },
+            {
+              q: 'O, A, B, C ... are equally spaced on a line. A is (3, 5). A is the 1st point.',
+              parts: ['B: (', 6, ', ', 10, ')\nThe 10th point: (', 30, ', ', 50, ')'],
+              why: [
+                [[4, 6, 13, 15], 'Every step adds 3 across and 5 up.'],
+                [[6, 10, 33, 55], 'A is the 1st point, so the 10th is 10 steps from O.'],
+              ],
+              hint: '10 × 3 and 10 × 5.',
+              ok: 'The *n*th point is (3*n*, 5*n*).',
+            },
+          ],
+          practice: [
+            {
+              q: 'O is (0, 0) and G is (15, 35). Which point is [[2/5]] of the way along OG?',
+              options: ['(3, 7)', '(14, 6)', '(6, 14)', '(10, 30)'],
+              a: 2,
+              why: [
+                'That is [[1/5]] of the way.',
+                'Across comes first.',
+                '',
+                'Divide by 5, do not subtract 5.',
+              ],
+              hint: '15 ÷ 5 × 2.',
+              ok: '(3 × 2, 7 × 2).',
+            },
+            {
+              q: 'O is (0, 0) and H is (24, 16). Find the point [[5/8]] of the way along OH.',
+              parts: ['(', 15, ', ', 10, ')'],
+              why: [
+                [[3, 2], 'That is [[1/8]] of the way.'],
+                [[10, 15], 'Across comes first.'],
+                [[9, 6], 'That is [[3/8]]: the rest of the way.'],
+              ],
+              hint: '24 ÷ 8 = 3 and 16 ÷ 8 = 2.',
+              ok: '(3 × 5, 2 × 5).',
+            },
+            {
+              q: 'O (0, 0), A (4, 7), B, C, D ... are equally spaced on a line. Find these.',
+              parts: ['C: (', 12, ', ', 21, ')\nT, the 20th: (', 80, ', ', 140, ')'],
+              why: [
+                [[8, 14, 80, 140], 'That is B. C is the 3rd letter.'],
+                [[12, 21, 24, 27], 'Multiply by 20, do not add.'],
+              ],
+              hint: 'C is the 3rd letter: × 3.',
+              ok: 'The *n*th letter is (4*n*, 7*n*).',
+            },
+            {
+              q: 'O is (0, 0) and J is (30, 42). E, F, G, H and I are equally spaced between them. Find H.',
+              parts: ['(', 20, ', ', 28, ')'],
+              why: [
+                [[24, 33.6], '5 points make 6 parts, not 5.'],
+                [[15, 21], 'That is G, in the middle.'],
+                [[25, 35], 'That is I.'],
+              ],
+              hint: '5 points between them make 6 parts.',
+              ok: 'One part is (5, 7), and H is the 4th point.',
+            },
+            {
+              q: 'F is (1, 4) and G is (11, 24). Find the point [[3/5]] of the way along FG.',
+              parts: ['(', 7, ', ', 16, ')'],
+              why: [
+                [[6, 12], 'Add that to F.'],
+                [[6.6, 14.4], 'Take the difference first: 10 and 20.'],
+                [[5, 12], 'That is [[2/5]] of the way.'],
+              ],
+              hint: 'One part is 2 across and 4 up.',
+              ok: '(1 + 6, 4 + 12).',
+            },
+            {
+              q: 'O is (0, 0) and A is (6, 8). A is [[2/5]] of the way along OB. Find B.',
+              parts: ['B: (', 15, ', ', 20, ')'],
+              why: [
+                [[2.4, 3.2], 'B is further away than A.'],
+                [[3, 4], 'That is [[1/5]] of the way.'],
+                [[30, 40], '6 is 2 parts, not 1 part.'],
+              ],
+              hint: '2 parts are 6 across. 1 part is 3.',
+              ok: '5 parts: 5 × 3 and 5 × 4.',
+            },
+            {
+              q: 'A is [[2/5]] of the way along OB. What is OA : AB?',
+              options: ['2 : 5', '2 : 3', '3 : 2', '5 : 2'],
+              a: 1,
+              why: ['That is OA : OB.', '', 'That is AB : OA.', 'That is OB : OA.'],
+              hint: 'How many parts are left after A?',
+              ok: '2 parts and 3 parts.',
+            },
+            {
+              q: 'K is (−8, −10) and L is (2, 5). Find the point [[3/5]] of the way along KL.',
+              neg: true,
+              parts: ['(', -2, ', ', -1, ')'],
+              why: [
+                [[6, 9], 'Add that to K.'],
+                [[-14, -19], 'From −8 to 2 goes up: add.'],
+                [[-4, -4], 'That is [[2/5]] of the way.'],
+              ],
+              hint: 'One part is 2 across and 3 up.',
+              ok: '(−8 + 6, −10 + 9).',
+            },
+            {
+              q: 'E is (5, 4). It lies on the line from C (3, 2) to D (9, 8). How far along CD is E?',
+              options: ['[[1/2]]', '[[1/3]]', '[[2/3]]', '[[1/4]]'],
+              a: 1,
+              why: [
+                'The middle is (6, 5).',
+                '',
+                'That is from D to E.',
+                'From 3 to 9 is 6, and from 3 to 5 is 2.',
+              ],
+              hint: 'From 3 to 5, and from 3 to 9.',
+              ok: '2 out of 6 is [[1/3]].',
+            },
+            {
+              q: 'P is (−5, −7) and V is (7, 11). Q, R, S, T and U are equally spaced between them. One of them has two equal coordinates.',
+              neg: true,
+              parts: ['*x* = *y*: (', -1, ', ', -1, ')\nS: (', 1, ', ', 2, ')'],
+              why: [
+                [[-3, -4, -1, -1], 'Which one has two equal numbers?'],
+                [[1, 1, 1, 2], '5 points make 6 parts: 2 across and 3 up.'],
+              ],
+              hint: 'One part is 2 across and 3 up. Write all the points.',
+              ok: '(−3, −4), (−1, −1), (1, 2), (3, 5), (5, 8).',
+            },
+          ],
+          end: 'You can find a point on a line segment.',
+          how: [
+            'For every question',
+            'How far across and up is the whole line?',
+            'Divide by the number of parts.',
+            'Multiply, then add to the first point.',
+          ],
+          words: [
+            ['Line segment', 'A line with two ends'],
+            ['Equally spaced', 'The same distance each time'],
+            ['Coordinates', '(across, up)'],
+            ['5 points between', 'Make 6 parts'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Plane.pictures,
+            steps: [
+              Plane.alongStep(
+                {
+                  id: 'along',
+                  tab: 'Walk',
+                  how: [
+                    'What to look for',
+                    'Gold shows one part: across, then up.',
+                    'All parts are the same.',
+                    'Where does the walk start?',
+                  ],
+                },
+                DATA.along,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: ['Three steps', 'Find one part.', 'Multiply.', 'Add to the first point.'],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

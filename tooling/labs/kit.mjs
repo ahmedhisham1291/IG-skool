@@ -38,6 +38,8 @@ const EXTRAS = [
   'decimals',
   'sequences',
   'events',
+  'bearings',
+  'plane',
 ];
 const PLAIN = '<!-- lab-kit: plain -->';
 const WITH = /<!-- lab-kit: with ([a-z]+(?: [a-z]+)*) -->/;

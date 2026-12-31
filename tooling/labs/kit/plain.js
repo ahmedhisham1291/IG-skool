@@ -28,12 +28,21 @@ var Lab = (function () {
       .replace(/(\([−\d.]+), (?=[−\d.]+\))/g, '$1,\u00a0')
       .replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')
       .replace(/(\d) : (?=[\d*])/g, '$1\u00a0:\u00a0')
-      .split(/(\n|\^\{[^{}]*\}|\[\[[^[\]]*\]\]|\*[a-zA-Z]+\*)/)
+      .split(/(\n|\^\{[^{}]*\}|\[\[[^[\]]*\]\]|\{\{[^{}]*\}\}|\*[a-zA-Z]+\*)/)
       .forEach(function (bit) {
         if (!bit) return;
         if (bit === '\n') target.appendChild(make('br'));
         else if (bit.slice(0, 2) === '^{') {
           target.appendChild(text(make('sup'), bit.slice(2, -1)));
+        } else if (bit.slice(0, 2) === '{{') {
+          var v = make('span', { cls: 'vec' });
+          bit
+            .slice(2, -2)
+            .split('|')
+            .forEach(function (t) {
+              v.appendChild(text(make('span'), t));
+            });
+          target.appendChild(v);
         } else if (bit.slice(0, 2) === '[[') {
           var p = bit.slice(2, -2).split('/');
           var f = make('span', { cls: 'frac' });
@@ -51,6 +60,7 @@ var Lab = (function () {
   function plain(content) {
     return String(content)
       .replace(/\^\{([^{}]*)\}/g, ' to the power $1')
+      .replace(/\{\{([^{}|]*)\|([^{}]*)\}\}/g, 'vector $1 across, $2 up')
       .replace(/\[\[([^[\]/]*)\/([^[\]/]*)\]\]/g, '$1 over $2')
       .replace(/\*([a-zA-Z]+)\*/g, '$1');
   }

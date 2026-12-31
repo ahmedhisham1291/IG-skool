@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Perimeter and area after enlarging lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          Perimeter and area after enlarging<small>Learner 9, Chapter 13</small>
+        </div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with plane -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Once for lengths, twice for areas',
+          intro:
+            'With scale factor *k* the perimeter is *k* times as long, but the area is *k*² times as big.',
+          size: [
+            {
+              q: 'Make every side 3 times as long. Watch the area.',
+              w: 2,
+              h: 1,
+              most: 5,
+              want: 3,
+              ok: 'The perimeter is × 3. The area is × 9: 3 rows with 3 copies.',
+            },
+            {
+              q: 'Make the area 16 times as big.',
+              w: 2,
+              h: 1,
+              most: 5,
+              want: 4,
+              ok: 'Scale factor 4, because 4 × 4 = 16.',
+            },
+            {
+              q: 'Make the perimeter 20 cm.',
+              w: 3,
+              h: 2,
+              most: 4,
+              want: 2,
+              ok: 'The perimeter is × 2, and the area is × 4: 24 cm².',
+            },
+          ],
+          work: [
+            {
+              q: 'A square has the perimeter 20 cm and the area 25 cm². It is enlarged with scale factor 3.',
+              parts: ['Perimeter: 20 × 3 = ', 60, ' cm\nArea: 25 × 3² = ', 225, ' cm²'],
+              why: [
+                [[60, 75], 'For the area multiply by 3², that is 9.'],
+                [[180, 225], 'For the perimeter multiply only by 3.'],
+                [[60, 150], '3² is 9, not 6.'],
+              ],
+              hint: '20 × 3 and 25 × 9.',
+              ok: 'Check: the side is 15 cm, and 15 × 15 = 225.',
+            },
+            {
+              q: 'A trapezium has the perimeter 16 cm and the area 15 cm². It is enlarged with scale factor 2.',
+              parts: ['New perimeter: ', 32, ' cm\nNew area: ', 60, ' cm²'],
+              why: [
+                [[32, 30], 'For the area multiply by 2², that is 4.'],
+                [[64, 60], 'For the perimeter multiply only by 2.'],
+              ],
+              hint: '× 2 and × 4.',
+              ok: '16 × 2 = 32 and 15 × 4 = 60.',
+            },
+            {
+              q: 'The area of a shape becomes 25 times as big. What is the scale factor?',
+              parts: [5, ''],
+              why: [
+                [[25], 'That is for the area. Which number times itself is 25?'],
+                [[12.5], 'Find the square root, do not halve.'],
+                [[625], 'Find the square root, do not square.'],
+              ],
+              hint: '*k*² = 25.',
+              ok: '5² = 25.',
+            },
+          ],
+          practice: [
+            {
+              q: 'A triangle has the perimeter 12 cm and the area 6 cm². It is enlarged with scale factor 4.',
+              parts: ['New perimeter: ', 48, ' cm\nNew area: ', 96, ' cm²'],
+              why: [
+                [[48, 24], 'For the area multiply by 4², that is 16.'],
+                [[192, 96], 'For the perimeter multiply only by 4.'],
+                [[48, 48], '4² is 16, not 8.'],
+              ],
+              hint: '× 4 and × 16.',
+              ok: '12 × 4 and 6 × 16.',
+            },
+            {
+              q: 'H is an enlargement of K with scale factor 3. H has the perimeter 45 cm and the area 63 cm². Find K.',
+              parts: ['Perimeter of K: ', 15, ' cm\nArea of K: ', 7, ' cm²'],
+              why: [
+                [[135, 567], 'K is the smaller one. Divide.'],
+                [[15, 21], 'For the area divide by 9.'],
+                [[5, 7], 'For the perimeter divide only by 3.'],
+              ],
+              hint: '45 ÷ 3 and 63 ÷ 9.',
+              ok: 'Back means divide.',
+            },
+            {
+              q: 'The lengths of two shapes are in the ratio 1 : 4. What is the ratio of their areas?',
+              options: ['1 : 4', '1 : 8', '1 : 16'],
+              a: 2,
+              why: ['That is for the lengths.', '4² is 16, not 8.', ''],
+              hint: 'Square both numbers.',
+              ok: '1² : 4².',
+            },
+            {
+              q: 'A circle has the radius 3 cm. It is enlarged with scale factor 2. Find these as a number times π.',
+              parts: [
+                'Old circumference: ',
+                6,
+                'π cm\nNew circumference: ',
+                12,
+                'π cm\nOld area: ',
+                9,
+                'π cm²\nNew area: ',
+                36,
+                'π cm²',
+              ],
+              why: [
+                [[6, 12, 9, 18], 'The area is × 2², that is 4.'],
+                [[3, 6, 9, 36], 'The circumference is 2 × π × radius.'],
+              ],
+              hint: '2 × 3 and 3². Then × 2 and × 4.',
+              ok: 'Check: the new radius is 6, and 6² = 36.',
+            },
+            {
+              q: 'The paint for a sign costs $2. Another sign has sides 3 times as long. What does its paint cost?',
+              parts: ['$', 18],
+              why: [
+                [[6], 'You paint an area, so it is × 9.'],
+                [[12], '3² is 9, not 6.'],
+                [[5], 'Multiply, do not add.'],
+              ],
+              hint: 'Paint covers the area: × 3².',
+              ok: '2 × 9 = 18.',
+            },
+            {
+              q: 'The area grows from 8 cm² to 72 cm². The old perimeter is 12 cm.',
+              parts: ['Scale factor: ', 3, '\nNew perimeter: ', 36, ' cm'],
+              why: [
+                [[9, 108], '9 is for the area. The scale factor is its square root.'],
+                [[3, 108], 'The perimeter is × 3, not × 9.'],
+                [[64, 76], 'Divide 72 by 8, do not subtract.'],
+              ],
+              hint: '72 ÷ 8 = 9.',
+              ok: '3² = 9, so the perimeter is × 3.',
+            },
+            {
+              q: 'A student says: the sides are twice as long, so the area is twice as big. Which drawing shows that this is wrong?',
+              options: [
+                'A 1 by 1 square and a 2 by 2 square',
+                'A 1 by 1 square and a 2 by 1 rectangle',
+                'Two 1 by 1 squares',
+              ],
+              a: 0,
+              why: ['', 'There only one side is twice as long.', 'There no side is longer.'],
+              hint: 'All sides must be twice as long.',
+              ok: '4 small squares fit into the 2 by 2 square.',
+            },
+            {
+              q: 'A triangle has the base 4 cm and the height 3 cm. It is enlarged with scale factor 2.5.',
+              parts: ['Old area: ', 6, ' cm²\nNew area: ', 37.5, ' cm²'],
+              why: [
+                [[12, 75], 'A triangle is half of base × height.'],
+                [[6, 15], 'For the area multiply by 2.5², that is 6.25.'],
+                [[6, 30], '2.5² is 6.25, not 5.'],
+              ],
+              hint: '6 × 2.5 × 2.5.',
+              ok: 'Check: 10 × 7.5 ÷ 2 = 37.5.',
+            },
+            {
+              q: 'A photo is 10 cm by 14 cm. It is enlarged with scale factor 1.5.',
+              parts: ['New size: ', 15, ' cm by ', 21, ' cm\nNew area: ', 315, ' cm²'],
+              why: [
+                [[15, 21, 210], 'The area is × 1.5², not only × 1.5.'],
+                [[11.5, 15.5, 178.25], 'Multiply the sides, do not add.'],
+              ],
+              hint: '15 × 21.',
+              ok: '140 × 2.25 = 315 too.',
+            },
+            {
+              q: 'What stays the same in an enlargement?',
+              cols: 2,
+              options: ['The angles', 'The perimeter', 'The area', 'The shape'],
+              a: ['The angles', 'The shape'],
+              why: {
+                'The perimeter': 'It is multiplied by the scale factor.',
+                'The area': 'It is multiplied by the square of the scale factor.',
+              },
+              hint: 'Think of a photo that gets bigger.',
+              ok: 'Same shape, other size.',
+            },
+          ],
+          end: 'You know how perimeter and area grow.',
+          how: [
+            'For every question',
+            'A length: multiply by *k*.',
+            'An area: multiply by *k*².',
+            'Back to the small shape: divide.',
+          ],
+          words: [
+            ['*k*', 'The scale factor'],
+            ['Perimeter', 'The way round the shape: × *k*'],
+            ['Area', '× *k* and × *k* again'],
+            ['Circumference', 'The way round a circle: 2 × π × radius'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Plane.pictures,
+            steps: [
+              Plane.sizeStep(
+                {
+                  id: 'size',
+                  tab: 'Grow',
+                  how: [
+                    'What to look for',
+                    'Gold is the first rectangle.',
+                    'How many copies fit in?',
+                    'Compare × for the perimeter and × for the area.',
+                  ],
+                },
+                DATA.size,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three facts',
+                  'Perimeter: × *k*.',
+                  'Area: × *k*².',
+                  'Area known: take the square root.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

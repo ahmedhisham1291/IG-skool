@@ -39,6 +39,21 @@ sup {
 .frac > span + span {
   border-top: 1.5px solid currentColor;
 }
+.vec {
+  display: inline-block;
+  vertical-align: middle;
+  text-align: center;
+  line-height: 1.15;
+  margin: 0 3px;
+  padding: 0 7px;
+  font-size: 0.86em;
+  border: 1.5px solid currentColor;
+  border-width: 0 1.5px;
+  border-radius: 12px;
+}
+.vec > span {
+  display: block;
+}
 .eqline {
   line-height: 38px;
 }

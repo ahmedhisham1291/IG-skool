@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Enlarging from a centre inside a shape lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          Enlarging from a centre inside a shape<small>Learner 9, Chapter 13</small>
+        </div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with plane -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Count from the centre',
+          intro:
+            'For every corner: how far is it from the centre? Multiply that, and count again from the centre.',
+          corner: [
+            {
+              q: 'Enlarge the square with scale factor 3. The cross is the centre.',
+              box: [0, 0, 8, 6],
+              pts: [
+                [3, 2],
+                [5, 2],
+                [5, 4],
+                [3, 4],
+              ],
+              c: [4, 3],
+              k: 3,
+              places: [1, 0, 2, 1],
+              ok: 'The shape grows to all sides, because the centre is inside.',
+            },
+            {
+              q: 'Now scale factor 2, and the centre is not in the middle.',
+              box: [0, 0, 8, 6],
+              pts: [
+                [2, 2],
+                [5, 2],
+                [5, 4],
+                [2, 4],
+              ],
+              c: [3, 3],
+              k: 2,
+              places: [0, 2, 1, 0],
+              ok: 'It grows more to the right, because the centre is on the left.',
+            },
+            {
+              q: 'A triangle with scale factor 2.',
+              box: [0, 0, 8, 8],
+              pts: [
+                [2, 2],
+                [5, 2],
+                [3, 5],
+              ],
+              c: [3, 3],
+              k: 2,
+              places: [2, 1, 0],
+              ok: 'The top corner is right above the centre. It stays above it.',
+            },
+          ],
+          work: [
+            {
+              q: 'The centre is (4, 4) and the scale factor is 3. A corner is 2 right and 1 up from the centre.',
+              parts: ['Right: ', 6, '\nUp: ', 3, '\nThe image: (', 10, ', ', 7, ')'],
+              why: [
+                [[5, 4, 9, 8], 'Multiply the steps by 3, do not add 3.'],
+                [[6, 3, 6, 3], 'Count from the centre (4, 4), not from (0, 0).'],
+              ],
+              hint: '3 × 2 and 3 × 1.',
+              ok: '(4 + 6, 4 + 3).',
+            },
+            {
+              q: 'The centre is (4, 4) and the scale factor is 2. Where does the corner (3, 2) go?',
+              parts: ['(', 2, ', ', 0, ')'],
+              why: [
+                [[6, 4], 'That multiplies the coordinates. Count from the centre.'],
+                [[1, 0], '(3, 2) is only 1 to the left: 2 × 1 = 2.'],
+                [[6, 8], 'The image is on the same side of the centre.'],
+              ],
+              hint: '1 left and 2 down.',
+              ok: '2 left and 4 down: (4 − 2, 4 − 4).',
+            },
+            {
+              q: 'The centre of enlargement is the corner (4, 4) itself. Where does it go?',
+              options: ['(4, 4)', '(8, 8)', '(0, 0)'],
+              a: 0,
+              why: [
+                '',
+                'It is 0 away from the centre, and 2 × 0 = 0.',
+                'It is 0 away from the centre. It does not move.',
+              ],
+              hint: 'How far is it from the centre?',
+              ok: 'The centre never moves.',
+            },
+          ],
+          practice: [
+            {
+              q: 'The centre is (3, 3) and the scale factor is 2. Where does the corner (5, 3) go?',
+              parts: ['(', 7, ', ', 3, ')'],
+              why: [
+                [[10, 6], 'That multiplies the coordinates.'],
+                [[7, 6], 'It is not above the centre: 2 × 0 = 0.'],
+                [[9, 3], '5 is 2 right of the centre: 2 × 2 = 4.'],
+              ],
+              hint: '2 right and 0 up.',
+              ok: '4 right: 3 + 4.',
+            },
+            {
+              q: 'The centre is (3, 4) and the scale factor is 3. Where does the corner (2, 5) go?',
+              parts: ['(', 0, ', ', 7, ')'],
+              why: [
+                [[6, 15], 'That multiplies the coordinates.'],
+                [[6, 7], '2 is to the left of the centre.'],
+                [[0, 8], '1 up becomes 3 up: 4 + 3.'],
+              ],
+              hint: '1 left and 1 up.',
+              ok: '3 left and 3 up.',
+            },
+            {
+              q: 'Enlarge the trapezium with scale factor 2. The cross is the centre.',
+              pic: [
+                'grid',
+                {
+                  box: [0, 0, 8, 5],
+                  shapes: [
+                    [
+                      '',
+                      [
+                        [2, 1],
+                        [5, 1],
+                        [4, 3],
+                        [2, 3],
+                      ],
+                      'a',
+                    ],
+                  ],
+                  cross: [[3, 2]],
+                },
+              ],
+              parts: ['(5, 1) goes to (', 7, ', ', 0, ')\n(4, 3) goes to (', 5, ', ', 4, ')'],
+              why: [
+                [[10, 2, 8, 6], 'That multiplies the coordinates.'],
+                [[7, 3, 5, 0], 'The image is on the same side of the centre.'],
+              ],
+              hint: '(5, 1) is 2 right and 1 down.',
+              ok: '4 right and 2 down. 2 right and 2 up.',
+            },
+            {
+              q: 'The centre is (4, 4) and the scale factor is 2. A student says: (5, 6) goes to (10, 12). What is right?',
+              parts: ['(', 6, ', ', 8, ')'],
+              why: [
+                [
+                  [10, 12],
+                  'That multiplies the coordinates. It is right only for the centre (0, 0).',
+                ],
+                [[7, 8], '1 right becomes 2 right: 4 + 2.'],
+                [[2, 4], 'Those are the steps. Add them to the centre.'],
+              ],
+              hint: '1 right and 2 up from the centre.',
+              ok: '(4 + 2, 4 + 4).',
+            },
+            {
+              q: 'A rectangle is 3 wide and 2 high. It is enlarged with scale factor 3 from a centre inside it.',
+              parts: ['Width: ', 9, '\nHeight: ', 6, '\nArea: ', 54],
+              why: [
+                [[9, 6, 18], 'The area is width × height of the image.'],
+                [[6, 5, 30], 'Multiply by 3, do not add 3.'],
+              ],
+              hint: '3 × 3 and 2 × 3.',
+              ok: 'The size does not depend on where the centre is.',
+            },
+            {
+              q: 'The centre is (3, 4) and the scale factor is 3. The image of a corner is (9, 1). Where was the corner?',
+              parts: ['(', 5, ', ', 3, ')'],
+              why: [
+                [[3, 0.33], 'Count from the centre first: 6 right and 3 down.'],
+                [[21, 5], 'Go back: divide by 3.'],
+                [[5, 5], '1 is below the centre, so the corner is below too.'],
+              ],
+              hint: '6 right and 3 down. Divide by 3.',
+              ok: '2 right and 1 down: (5, 3).',
+            },
+            {
+              q: 'The centre is (2, 2). The corner (3, 4) goes to (6, 10). What is the scale factor?',
+              parts: [4, ''],
+              why: [
+                [[2], '6 ÷ 3 = 2 counts from (0, 0). Count from the centre.'],
+                [[3], 'From 3 to 6 is a difference. Divide the steps.'],
+                [[2.5], '10 ÷ 4 counts from (0, 0).'],
+              ],
+              hint: '1 right and 2 up becomes 4 right and 8 up.',
+              ok: '4 ÷ 1 = 4 and 8 ÷ 2 = 4.',
+            },
+            {
+              q: 'The centre is in the middle of a square. The scale factor is 2. What is true?',
+              options: [
+                'The image touches the square',
+                'The square lies inside the image',
+                'The image lies inside the square',
+              ],
+              a: 1,
+              why: ['All corners move away from the centre.', '', 'It gets bigger, not smaller.'],
+              hint: 'All corners move away from the centre.',
+              ok: 'The image goes all the way round it.',
+            },
+            {
+              q: 'The centre is (1, 1) and the scale factor is 2. Where does the corner (−1, 2) go?',
+              neg: true,
+              parts: ['(', -3, ', ', 3, ')'],
+              why: [
+                [[-2, 4], 'That multiplies the coordinates.'],
+                [[5, 3], '−1 is to the left of the centre.'],
+                [[-4, 3], 'It is 2 left: 4 left of 1 is −3.'],
+              ],
+              hint: '2 left and 1 up.',
+              ok: '4 left and 2 up: (1 − 4, 1 + 2).',
+            },
+            {
+              q: 'The image has the right size, but it is in the wrong place. What did the student probably do?',
+              options: [
+                'Counted from (0, 0) and not from the centre',
+                'Used the wrong scale factor',
+                'Changed the angles',
+              ],
+              a: 0,
+              why: ['', 'Then the size would be wrong.', 'Then the shape would be wrong.'],
+              hint: 'The size is right.',
+              ok: 'Check one corner: count from the centre.',
+            },
+          ],
+          end: 'You can enlarge a shape from a centre inside it.',
+          how: [
+            'For every question',
+            'Count from the centre to the corner.',
+            'Multiply both steps.',
+            'Count again from the centre.',
+          ],
+          words: [
+            ['Centre', 'The point that does not move'],
+            ['Scale factor 2', 'Twice as far from the centre'],
+            ['Corner', 'A point where two sides meet'],
+            ['Image', 'The shape after the enlargement'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Plane.pictures,
+            steps: [
+              Plane.cornerStep(
+                {
+                  id: 'corner',
+                  tab: 'Corners',
+                  how: [
+                    'What to look for',
+                    'The red line goes to the next corner.',
+                    'Multiply its steps.',
+                    'The new corner is on the same line.',
+                  ],
+                },
+                DATA.corner,
+              ),
+              {
+                id: 'work',
+                tab: 'Points',
+                how: [
+                  'Three steps',
+                  'How far right and up from the centre?',
+                  'Multiply both.',
+                  'Add to the centre.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
