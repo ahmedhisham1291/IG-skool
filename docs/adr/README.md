@@ -164,3 +164,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0174](0174-school-exam-timetable.md) | A kid sets the date and the book of a school exam; the phone shares the lessons left over the days, three a day at most, and keeps the last days free |
 | [0175](0175-badges-and-certificates.md) | Badges are read from what is finished, nothing is stored; a finished chapter has a certificate that only the parent can share |
 | [0176](0176-placement-test.md) | One question from each chapter of a book shows a new kid where to begin; no grade, no points, and every chapter stays open |
+| [0177](0177-a-chapter-with-labs-is-always-shown.md) | A chapter that has a lab is always shown with its chapter lab, also while none of its lessons is complete |

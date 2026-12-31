@@ -8,7 +8,7 @@ import type {
   UnitTestProgressRow,
 } from '@ig-skool/shared';
 import type { LessonDetail } from './lesson';
-import { buildOutline, type Outline } from './outline';
+import { buildOutline, type Outline, type OutlineSection } from './outline';
 
 export const sampleId = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 
@@ -311,6 +311,35 @@ export function sampleChapterOutline(open = true): Outline {
       lessonId: sampleId(n),
     })),
   });
+}
+
+/** A chapter with two labs and no lesson that kids may see yet (docs/adr/0177). */
+export function sampleLabsOnly(): OutlineSection {
+  const id = sampleId(14);
+  const row = sampleSectionRows[0]!;
+  const outline = buildOutline({
+    subjects: sampleSubjectRows,
+    sections: [
+      {
+        ...row,
+        section_id: id,
+        section_title: 'Probability',
+        section_position: 212,
+        book: 'Learner 9',
+        lessons_total: 0,
+        lessons_completed: 0,
+        completed_pct: 0,
+        avg_best_exam_pct: null,
+      },
+    ],
+    lessons: [],
+    open: true,
+    chapterLabs: [
+      { sectionId: id, title: 'Independent events', slug: 'y8-1-3-square-cube-roots' },
+      { sectionId: id, title: 'Tree diagrams', slug: 'y8-1-4-indices' },
+    ],
+  });
+  return outline.subjects[0]!.sections[0]!;
 }
 
 /** Units of the second book (W181): a lesson of each first-book unit is also shown here. */

@@ -1,6 +1,6 @@
 # 0157 The chapter lab holds every lab
 
-- Status: accepted
+- Status: accepted; that a chapter with nothing live hides its chapter lab is replaced by 0177
 - Date: 2026-12-30
 - Work item: W460
 - Changes: the chapter lab of 0112, and for labs only what 0137 hides

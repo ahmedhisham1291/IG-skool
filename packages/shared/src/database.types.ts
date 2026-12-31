@@ -4685,6 +4685,7 @@ export type Database = {
         }[];
       };
       kids_who_can_open: { Args: { p_lesson: string }; Returns: string[] };
+      lab_section_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
       lesson_completable: { Args: { p_lesson: string }; Returns: boolean };
       lesson_is_complete: { Args: { p_lesson: string }; Returns: boolean };
       lesson_is_live: { Args: { lesson: string }; Returns: boolean };

@@ -16,12 +16,14 @@ import { buildOutline, findSection } from '../model/outline';
 import {
   sampleChapterOutline,
   sampleId,
+  sampleLabsOnly,
   sampleLessonRows,
   sampleSectionRows,
   sampleSubjectRows,
 } from '../model/samples';
 import { ChapterLabView } from '../screens/ChapterLabScreen';
 import { LearnView } from '../screens/LearnScreen';
+import { SectionView } from '../screens/SectionScreen';
 
 const words = strings.learn;
 const BOOK = bookKey(sampleId(1), 0);
@@ -179,6 +181,26 @@ describe.each([
     await fireEvent.press(screen.getByTestId(`chapter-lab-${sampleId(10)}`));
     expect(props.onOpenChapterLab).toHaveBeenCalledWith(sampleId(10));
     expect(screen.getByText(words.unitTest.heading)).toBeTruthy();
+  });
+});
+
+describe('a chapter with labs and no lesson yet (docs/adr/0177)', () => {
+  it('opens its chapter lab, and does not say that it is empty', async () => {
+    const onOpenChapterLab = jest.fn();
+    await render(
+      <SectionView
+        state={{ status: 'ready', data: sampleLabsOnly() }}
+        onBack={jest.fn()}
+        onRetry={jest.fn()}
+        onOpenLesson={jest.fn()}
+        onOpenUnitTest={jest.fn()}
+        onOpenChapterLab={onOpenChapterLab}
+      />,
+    );
+    expect(screen.queryByText(words.sectionEmpty.title)).toBeNull();
+    expect(screen.getByText(words.chapterLab.count(2))).toBeTruthy();
+    await fireEvent.press(screen.getByTestId(`chapter-lab-${sampleId(14)}`));
+    expect(onOpenChapterLab).toHaveBeenCalledWith(sampleId(14));
   });
 });
 

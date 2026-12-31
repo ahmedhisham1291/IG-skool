@@ -12,6 +12,7 @@ import {
   sampleId,
   sampleSoonLesson,
   sampleSoonLessonNoRecap,
+  sampleLabsOnly,
   sampleSoonOutline,
 } from '../model/samples';
 import { countsText } from '../components/OutlineRows';
@@ -49,10 +50,25 @@ describe('counts', () => {
     // Recap items only: no "0 of 0 lessons done" (docs/adr/0137).
     expect(countsText({ done: 0, ready: 0, planned: 0 })).toBe('Recap videos');
   });
+  it('says how many labs a chapter with no lesson yet has, and only then (docs/adr/0177)', () => {
+    const labs = sectionCounts(sampleLabsOnly());
+    expect(countsText(labs)).toBe('2 labs, lessons coming soon');
+    expect(countsText({ ...labs, labs: 1 })).toBe('1 lab, lessons coming soon');
+    expect(countsProgress(labs)).toBeNull();
+    // Beside a chapter with lessons, the book counts the lessons.
+    expect(countsText(sumCounts([labs, { done: 2, ready: 5, planned: 5 }]))).toBe(
+      '2 of 5 lessons done',
+    );
+  });
   it('adds a book up from its chapters', () => {
     const outline = sampleSoonOutline();
     const sections = outline.subjects[0]!.sections;
-    expect(sumCounts(sections.map(sectionCounts))).toEqual({ done: 4, ready: 6, planned: 11 });
+    expect(sumCounts(sections.map(sectionCounts))).toEqual({
+      done: 4,
+      ready: 6,
+      planned: 11,
+      labs: 0,
+    });
   });
 });
 
@@ -63,10 +79,10 @@ describe('the outline', () => {
     expect(number.lessons.filter((l) => l.comingSoon).map((l) => l.id)).toEqual(
       SAMPLE_SOON.slice(0, 2),
     );
-    expect(sectionCounts(number)).toEqual({ done: 3, ready: 4, planned: 6 });
+    expect(sectionCounts(number)).toMatchObject({ done: 3, ready: 4, planned: 6 });
     const geometry = findSection(outline, sampleId(12))!;
     expect(geometry.lessons).toHaveLength(2);
-    expect(sectionCounts(geometry)).toEqual({ done: 0, ready: 0, planned: 2 });
+    expect(sectionCounts(geometry)).toMatchObject({ done: 0, ready: 0, planned: 2 });
   });
   it('never leads the Continue card to a lesson coming soon', () => {
     const outline = sampleSoonOutline();
