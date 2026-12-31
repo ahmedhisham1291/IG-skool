@@ -83,7 +83,8 @@ export function ReviewView({
       key={`page-${page}`}
       testID="review"
       title={report ? strings.assessments.report.title : words.title}
-      subtitle={title}
+      // The report's first page carries the exam's name on its card.
+      subtitle={report && page === 0 ? undefined : title}
       onBack={onBack}
       footer={
         onTryAgain ? <Button label={words.locked.tryAgain} onPress={onTryAgain} /> : undefined
