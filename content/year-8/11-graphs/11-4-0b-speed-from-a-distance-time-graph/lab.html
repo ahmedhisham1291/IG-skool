@@ -1197,7 +1197,7 @@
               '$1$2\u00a0$3\u00a0$4',
             )
             .replace(/\) = (?=[\d[])/g, ')\u00a0=\u00a0')
-            .replace(/(\*[a-zA-Z]+\*) = (?=[−\d])/g, '$1\u00a0=\u00a0')
+            .replace(/(\*[a-zA-Z]+\*) = (?=[−\d*])/g, '$1\u00a0=\u00a0')
             .replace(/(\*[a-z]+\*[²³]?) ([+−]) (?=\d)/g, '$1\u00a0$2\u00a0')
             .replace(/(\d|\*[a-z]+\*) ([+−]) (?=\d*\*[a-z]+\*)/g, '$1\u00a0$2\u00a0')
             .replace(/(\d) (?=(?:mm|cm|m|km|g|kg|s|L|mL)(?![a-z]))/g, '$1\u00a0')
@@ -2765,7 +2765,9 @@
                 ui.line(
                   seen
                     .map(function (r) {
-                      return (r[1] ? r[1] + ': ' : 'Height: ') + num(r[0]) + ' ' + t.yu;
+                      return (
+                        (r[1] ? r[1] + ': ' : 'Height: ') + num(r[0]) + (t.yu ? ' ' + t.yu : '')
+                      );
                     })
                     .join(', '),
                 );

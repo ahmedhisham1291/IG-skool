@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Solving inequalities lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Solving inequalities<small>Learner 9, Chapter 4</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with intervals -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'A whole piece of the line',
+          intro:
+            'Solve an inequality like an equation. The answer is not one number but all numbers on one side.',
+          ray: [
+            {
+              q: 'Solve 3*x* + 1 ≥ 13. Set the line to the answer.',
+              letter: 'x',
+              from: -2,
+              to: 8,
+              start: { at: 2, in: false, dir: 1 },
+              want: { at: 4, in: true, dir: 1 },
+              ok: '3*x* ≥ 12, so *x* ≥ 4. The circle is full: 4 fits too.',
+            },
+            {
+              q: 'Solve 5*x* − 3 < 12. Set the line to the answer.',
+              letter: 'x',
+              from: -2,
+              to: 8,
+              start: { at: 5, in: false, dir: 1 },
+              want: { at: 3, in: false, dir: -1 },
+              ok: '5*x* < 15, so *x* < 3. The circle is empty: 3 does not fit.',
+            },
+            {
+              q: 'Solve 2(*x* + 5) ≤ 4. Set the line to the answer.',
+              letter: 'x',
+              from: -7,
+              to: 3,
+              start: { at: 0, in: false, dir: -1 },
+              want: { at: -3, in: true, dir: -1 },
+              ok: '*x* + 5 ≤ 2, so *x* ≤ −3.',
+            },
+          ],
+          work: [
+            {
+              q: 'Solve 7*x* − 5 < 3*x* + 19.',
+              parts: ['4*x* < ', 24, '\n*x* < ', 6],
+              why: [
+                [[14, 3.5], 'Undo − 5: add 5 to both sides.'],
+                [[24, 96], 'Divide by 4, do not multiply.'],
+              ],
+              hint: 'Take 3*x* from both sides. Then add 5.',
+              ok: 'Try 5: 30 < 34 is true. Try 6: 37 < 37 is not.',
+            },
+            {
+              q: 'Solve 3(*x* − 4) ≥ 9.',
+              parts: ['3*x* ≥ ', 21, '\n*x* ≥ ', 7],
+              why: [
+                [[13, 4.33], '3 times the 4 too: 3*x* − 12.'],
+                [[21, 18], 'Divide by 3, do not subtract.'],
+              ],
+              hint: '3*x* − 12 ≥ 9.',
+              ok: 'Or divide by 3 first: *x* − 4 ≥ 3.',
+            },
+            {
+              q: '*N* is an integer. Read the end of each one.',
+              parts: ['*N* ≥ 7.3: smallest is ', 8, '\n*N* < −2: greatest is ', -3],
+              neg: true,
+              why: [
+                [[7, -3], '7 is less than 7.3.'],
+                [[8, -2], '−2 is not less than −2.'],
+                [[8, -1], '−1 is greater than −2.'],
+              ],
+              hint: 'Which integer comes first after 7.3?',
+              ok: '8 is the first integer from 7.3 on. −3 is the last one below −2.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Solve 6*x* + 4 > 46.',
+              parts: ['*x* > ', 7],
+              why: [
+                [[42], 'Now divide by 6.'],
+                [[8.33], 'Take 4 away, do not add it.'],
+              ],
+              hint: '6*x* > 42.',
+              ok: 'Try 8: 52 > 46 is true.',
+            },
+            {
+              q: 'Solve 10*x* ≥ 4.',
+              parts: ['*x* ≥ ', 0.4],
+              why: [
+                [[2.5], 'Divide 4 by 10, not 10 by 4.'],
+                [[40], 'Divide, do not multiply.'],
+              ],
+              hint: '4 ÷ 10.',
+              ok: 'The end need not be a whole number.',
+            },
+            {
+              q: 'Solve 20 > 2(*x* + 3). Write *x* on the left.',
+              parts: ['*x* < ', 7],
+              why: [
+                [[13], 'Divide 20 by 2, then take 3 away.'],
+                [[8.5], '2 times the 3 too: 2*x* + 6.'],
+                [[10], 'Now take 3 away.'],
+              ],
+              hint: '10 > *x* + 3.',
+              ok: '7 > *x* says the same as *x* < 7.',
+            },
+            {
+              q: 'Which inequality has this answer?',
+              pic: ['line', { from: -5, to: 4, rays: [{ at: -2, in: false, dir: 1 }] }],
+              options: ['2*x* + 5 > 1', '2*x* + 5 ≥ 1', '2*x* + 5 < 1'],
+              a: 0,
+              why: ['', 'Then the circle is full.', 'Then the arrow goes to the left.'],
+              hint: 'The line shows *x* > −2.',
+              ok: '2*x* > −4, so *x* > −2.',
+            },
+            {
+              q: 'Solve *x* + 6 > 14 − *x*.',
+              parts: ['*x* > ', 4],
+              why: [
+                [[8], '2*x* > 8. Divide by 2.'],
+                [[10], 'Take 6 away, do not add it.'],
+              ],
+              hint: 'Add *x* to both sides.',
+              ok: 'Try 5: 11 > 9 is true. Try 4: 10 > 10 is not.',
+            },
+            {
+              q: 'The sides of a triangle are *x* cm, *x* + 2 cm and *x* + 3 cm. Its perimeter is at least 41 cm.',
+              parts: ['3*x* + 5 ≥ ', 41, '\n*x* ≥ ', 12],
+              why: [
+                [[41, 15.33], 'Take 5 away, do not add it.'],
+                [[41, 36], 'Now divide by 3.'],
+              ],
+              hint: 'Add the three sides. "At least" means ≥.',
+              ok: '12 + 14 + 15 = 41.',
+            },
+            {
+              q: 'Solve 5(2 + *x*) ≤ 10*x*. Write *x* on the left.',
+              parts: ['*x* ≥ ', 2],
+              why: [
+                [[10], '10 ≤ 5*x*. Divide by 5.'],
+                [[0.4], '5 times the 2 too: 10.'],
+                [[0.67], '10*x* − 5*x* is 5*x*.'],
+              ],
+              hint: '10 + 5*x* ≤ 10*x*.',
+              ok: '10 ≤ 5*x*, so 2 ≤ *x*. That is *x* ≥ 2.',
+            },
+            {
+              q: 'Omar has 80 dollars. He gives *a* dollars to his brother, 5 dollars more to his sister, and twice as much as his sister gets to a friend. Some money is left.',
+              parts: ['4*a* + ', 15, ' < 80\n*a* < ', 16.25],
+              why: [
+                [[5, 18.75], 'The friend gets 2(*a* + 5) = 2*a* + 10.'],
+                [[15, 23.75], 'Take 15 away, do not add it.'],
+                [[15, 65], 'Now divide by 4.'],
+              ],
+              hint: '*a* + (*a* + 5) + 2(*a* + 5).',
+              ok: '*a* + *a* + 5 + 2*a* + 10 = 4*a* + 15.',
+            },
+            {
+              q: '*N* is an integer and *N* ≤ 4. Which one must be true?',
+              options: ['*N* = 4', '*N* < 5', '*N* < 0', '*N* ≥ 5'],
+              a: 1,
+              why: [
+                'It can be 4, but also 3.',
+                '',
+                'It can be, but *N* can also be 2.',
+                'That is never true.',
+              ],
+              hint: 'Take 4, 2 and −3. Which one is true for all?',
+              ok: 'Every integer up to 4 is less than 5.',
+            },
+            {
+              q: 'A student solves 3(*x* + 2) < 2*x* + 10 and writes 3*x* + 2 < 2*x* + 10, so *x* < 8. What is right?',
+              options: ['*x* < 8', '*x* < 4', '*x* < 12'],
+              a: 1,
+              why: ['Try 6: 24 < 22 is not true.', '', 'Try 6: 24 < 22 is not true.'],
+              hint: '3 times the 2 too.',
+              ok: '3*x* + 6 < 2*x* + 10 gives *x* < 4.',
+            },
+          ],
+          end: 'You can solve an inequality.',
+          how: [
+            'For every question',
+            'Do the same to both sides, as in an equation.',
+            '< or >: empty circle. ≤ or ≥: full circle.',
+            'Try one number that must fit.',
+          ],
+          words: [
+            ['Solution set', 'All numbers that fit'],
+            ['At least 41', '≥ 41'],
+            ['Not more than 30', '≤ 30'],
+            ['7 > *x*', 'The same as *x* < 7'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Intervals.pictures,
+            steps: [
+              Intervals.rayStep(
+                {
+                  id: 'ray',
+                  tab: 'Set the line',
+                  how: [
+                    'What to look for',
+                    'Solve it on paper first.',
+                    'Where does it end? Is the end in?',
+                    'Which way does the arrow go?',
+                  ],
+                },
+                DATA.ray,
+              ),
+              {
+                id: 'work',
+                tab: 'Solve',
+                how: ['Three steps', 'Brackets first.', 'The letter on one side.', 'Then divide.'],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
