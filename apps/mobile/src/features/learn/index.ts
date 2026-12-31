@@ -14,7 +14,7 @@ export { countsText } from './components/OutlineRows';
 export { examBooks as booksToLearn } from './model/examPlan';
 export { sectionCounts } from './model/chapter';
 /** The end-of-unit test of a section (W66c): its line for the progress and teaching screens. */
-export { unitTestLine } from './components/UnitTestRow';
+export { unitTestLine } from './components/UnitTestCard';
 export type { OutlineUnitTest } from './model/unitTest';
 export { ChapterLabScreen } from './screens/ChapterLabScreen';
 export { KidExamRow } from './components/ExamRow';

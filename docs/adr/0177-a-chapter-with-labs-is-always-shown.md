@@ -1,6 +1,6 @@
 # 0177 A chapter with labs is always shown
 
-- Status: accepted
+- Status: replaced by 0182, which shows every chapter
 - Date: 2026-12-31
 - Work item: W490
 - Changes: 0157 (a chapter with nothing live hid its chapter lab), and which chapters 0137 hides

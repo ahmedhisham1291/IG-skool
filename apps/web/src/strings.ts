@@ -484,7 +484,7 @@ export const strings = {
         `${questions} ${questions === 1 ? 'question' : 'questions'}`,
       /** A published unit test kids and parents do not see yet (docs/adr/0137). */
       unitTestHidden:
-        'Hidden from kids until the section has a published lesson and all of them are complete',
+        'Coming Soon for kids until the section has a published lesson and all of them are complete',
       unitTestOpen: (title: string) => `Open the unit test ${title}`,
     },
     lessonRow: {
@@ -494,7 +494,7 @@ export const strings = {
       comingSoon: 'Coming soon: no video or quiz yet',
       /** Why kids and parents do not see a published lesson (docs/adr/0137). */
       hiddenFromKids: (parts: string[]) =>
-        `Hidden from kids: ${parts.map((part) => `no ${part}`).join(', ')}`,
+        `Coming Soon for kids: ${parts.map((part) => `no ${part}`).join(', ')}`,
       alsoIn: (units: string) => `Also in ${units}`,
     },
     /** Which lessons are free (docs/adr/0127). */
@@ -1654,7 +1654,7 @@ export const strings = {
         },
         complete_lessons_only: {
           label: 'Complete lessons only',
-          hint: 'When on, students and parents see a lesson only once it has a video, notes, a quiz and a lab.',
+          hint: 'When on, a lesson opens for students and parents only once it has a video, notes, a quiz and a lab. Until then it is listed as Coming Soon.',
         },
         question_figures: {
           label: 'Pictures in questions',
@@ -1964,7 +1964,7 @@ export const strings = {
     lesson: {
       completed: 'Completed',
       notStarted: 'Not started',
-      comingSoon: 'Coming soon',
+      comingSoon: 'Coming Soon',
       watched: (percent: number) => `Video ${percent}% watched`,
       quiz: (percent: number) => `Quiz ${percent}%`,
     },

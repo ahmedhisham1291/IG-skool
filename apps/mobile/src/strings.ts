@@ -814,12 +814,9 @@ export const strings = {
       `${done} of ${ready} done, ${ready} of ${planned} ready`,
     /** A chapter or book whose lessons are all coming soon. */
     allSoon: (planned: number) =>
-      planned === 1 ? 'Coming soon: 1 lesson' : `Coming soon: ${planned} lessons`,
+      planned === 1 ? 'Coming Soon: 1 lesson' : `Coming Soon: ${planned} lessons`,
     /** A chapter or book that shows recap videos and no lesson yet (docs/adr/0137). */
     recapsOnly: 'Recap videos',
-    /** A chapter with its chapter lab and no lesson yet (docs/adr/0177). */
-    labsOnly: (n: number) =>
-      n === 1 ? '1 lab, lessons coming soon' : `${n} labs, lessons coming soon`,
     /** A book unit as a chapter (docs/adr/0112): "Chapter 1: Integers". */
     chapter: (n: number, title: string) => `Chapter ${n}: ${title}`,
     chapterInBook: (book: string, n: number, title: string) => `${book} · Chapter ${n}: ${title}`,
@@ -866,7 +863,7 @@ export const strings = {
       watched: (pct: string) => `${pct} watched`,
       notStarted: 'Not started',
       /** A lesson with nothing in it yet (docs/adr/0117). */
-      comingSoon: 'Coming soon',
+      comingSoon: 'Coming Soon',
     },
     /** A lesson opened before anything is in it (docs/adr/0117). */
     comingSoon: {
@@ -1158,7 +1155,7 @@ export const strings = {
       more: 'Show more',
       section: (done: number, total: number) => `${done} of ${total}`,
       /** A chapter or book with recap videos only, or with lessons that are coming soon. */
-      nothingYet: 'No lessons to finish yet',
+      nothingYet: 'Coming Soon',
       /** A chapter row's grade: the best of its chapter exam (docs/adr/0112). */
       chapterExam: (pct: string) => `Chapter exam ${pct}`,
       consent: {
@@ -1187,7 +1184,7 @@ export const strings = {
       watched: (pct: string) => `Video ${pct} watched`,
       notStarted: 'Not started',
       /** A lesson with nothing in it yet (docs/adr/0117). */
-      comingSoon: 'Coming soon',
+      comingSoon: 'Coming Soon',
       grade: 'Lesson grade',
       noLessons: {
         title: 'No lessons in this section',

@@ -2100,6 +2100,58 @@ COMMENT ON FUNCTION "public"."clear_password_lock"() IS 'A new password lifts th
 
 
 
+CREATE OR REPLACE FUNCTION "public"."coming_soon_lessons"("p_kid" "uuid") RETURNS SETOF "public"."v_lesson_progress"
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  perform public.assert_can_see_kid(p_kid);
+  if public.is_editor() or not public.complete_lessons_only() then
+    return;
+  end if;
+  return query
+    select p_kid, su.id, su.position, s.id, s.position, l.id, l.title, l.position,
+      0::numeric(5,2), 0, 0, null::numeric, 0, null::integer, null::numeric,
+      null::timestamptz, null::timestamptz, 'not_started'::text, l.kind, false
+    from public.v_lesson_state v
+    join public.lessons l on l.id = v.lesson_id
+    join public.sections s on s.id = l.section_id
+    join public.subjects su on su.id = s.subject_id
+    where v.published and v.in_use and v.kind = 'lesson'
+      and not (v.has_video and v.has_notes and v.has_quiz and v.has_lab);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."coming_soon_lessons"("p_kid" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."coming_soon_lessons"("p_kid" "uuid") IS 'The published lessons that wait for a part, for the lists of a kid and their parent (adr 0182): title and place only. The lesson itself stays closed (adr 0137).';
+
+
+
+CREATE OR REPLACE FUNCTION "public"."coming_soon_placements"("p_kid" "uuid") RETURNS TABLE("lesson_id" "uuid", "section_id" "uuid", "position" integer)
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  return query
+    select p.lesson_id, p.section_id, p.position
+    from public.lesson_placements p
+    join public.sections s on s.id = p.section_id and s.published
+    join public.subjects su on su.id = s.subject_id and su.published
+    where p.lesson_id in (select c.lesson_id from public.coming_soon_lessons(p_kid) c);
+end;
+$$;
+
+
+ALTER FUNCTION "public"."coming_soon_placements"("p_kid" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."coming_soon_placements"("p_kid" "uuid") IS 'The other chapters of the lessons of coming_soon_lessons() (adr 0182), under the same guard.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."completable"("l" "public"."lessons") RETURNS boolean
     LANGUAGE "sql" STABLE
     SET "search_path" TO ''
@@ -3358,21 +3410,26 @@ CREATE OR REPLACE FUNCTION "public"."kid_lesson_placements"("p_kid" "uuid") RETU
     AS $$
 begin
   perform public.assert_can_see_kid(p_kid);
-  -- A placement is listed when its lesson has a row of v_lesson_progress for the kid: the kid's
-  -- profile and the live lesson (its home unit and subject published) readable by the caller.
+  -- A placement is listed when its lesson has a row of kid_lesson_progress(): one the caller may
+  -- read, or one that is coming soon.
   return query
-    select p.lesson_id, p.section_id, p.position
-    from public.lesson_placements p
-    join public.sections s on s.id = p.section_id and s.published
-    where exists (select 1 from public.profiles k where k.id = p_kid and k.role = 'kid')
-      and exists (
-        select 1
-        from public.lessons l
-        join public.sections hs on hs.id = l.section_id
-        join public.subjects su on su.id = hs.subject_id
-        where l.id = p.lesson_id and l.status = 'published' and hs.published and su.published
-      )
-    order by s.position, p.position, p.lesson_id;
+    select x.lesson_id, x.section_id, x.position
+    from (
+      select p.lesson_id, p.section_id, p.position
+      from public.lesson_placements p
+      where exists (select 1 from public.profiles k where k.id = p_kid and k.role = 'kid')
+        and exists (
+          select 1
+          from public.lessons l
+          join public.sections hs on hs.id = l.section_id
+          join public.subjects su on su.id = hs.subject_id
+          where l.id = p.lesson_id and l.status = 'published' and hs.published and su.published
+        )
+      union all
+      select c.lesson_id, c.section_id, c.position from public.coming_soon_placements(p_kid) c
+    ) x
+    join public.sections s on s.id = x.section_id and s.published
+    order by s.position, x.position, x.lesson_id;
 end;
 $$;
 
@@ -3387,9 +3444,13 @@ CREATE OR REPLACE FUNCTION "public"."kid_lesson_progress"("p_kid" "uuid", "p_sub
 begin
   perform public.assert_can_see_kid(p_kid);
   return query
-    select v.* from public.v_lesson_progress v
-    where v.kid_id = p_kid and (p_subject is null or v.subject_id = p_subject)
-    order by v.subject_position, v.section_position, v.lesson_position, v.lesson_title, v.lesson_id;
+    select x.* from (
+      select v.* from public.v_lesson_progress v where v.kid_id = p_kid
+      union all
+      select c.* from public.coming_soon_lessons(p_kid) c
+    ) x
+    where p_subject is null or x.subject_id = p_subject
+    order by x.subject_position, x.section_position, x.lesson_position, x.lesson_title, x.lesson_id;
 end;
 $$;
 
@@ -3572,7 +3633,7 @@ begin
           select 1 from public.lesson_placements pl
           where pl.section_id = v.section_id and public.lesson_is_live(pl.lesson_id)
         )
-        or v.section_id = any ((select public.lab_section_ids())::uuid[])
+        or v.section_id = any ((select public.listed_section_ids())::uuid[])
       )
     order by v.section_position, v.section_title, v.section_id;
 end;
@@ -3915,41 +3976,6 @@ COMMENT ON FUNCTION "public"."kids_who_can_open"("p_lesson" "uuid") IS 'Every ac
 
 
 
-CREATE OR REPLACE FUNCTION "public"."lab_section_ids"() RETURNS "uuid"[]
-    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
-    SET "search_path" TO ''
-    AS $$
-begin
-  if (select auth.uid()) is not null and not public.strong_session() then
-    return '{}';
-  end if;
-  return array(
-    select s.id
-    from public.sections s
-    join public.subjects su on su.id = s.subject_id
-    where s.published and su.published
-      and s.id in (
-        select shown.section_id
-        from (
-          select l.section_id, l.id as lesson_id from public.lessons l
-          union all
-          select lp.section_id, lp.lesson_id from public.lesson_placements lp
-        ) shown
-        join public.v_lesson_state v on v.lesson_id = shown.lesson_id
-        where v.published and v.in_use and v.has_lab and v.kind = 'lesson'
-      )
-  );
-end;
-$$;
-
-
-ALTER FUNCTION "public"."lab_section_ids"() OWNER TO "postgres";
-
-
-COMMENT ON FUNCTION "public"."lab_section_ids"() IS 'Every published unit with a lab in its chapter lab: it is shown also while none of its lessons is complete (adr 0177). Nothing for a signed-in caller whose session is not strong.';
-
-
-
 CREATE OR REPLACE FUNCTION "public"."lesson_completable"("p_lesson" "uuid") RETURNS boolean
     LANGUAGE "plpgsql" STABLE
     SET "search_path" TO ''
@@ -4133,6 +4159,41 @@ COMMENT ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_sub
 
 
 
+CREATE OR REPLACE FUNCTION "public"."listed_section_ids"() RETURNS "uuid"[]
+    LANGUAGE "plpgsql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+begin
+  if (select auth.uid()) is not null and not public.strong_session() then
+    return '{}';
+  end if;
+  return array(
+    select s.id
+    from public.sections s
+    join public.subjects su on su.id = s.subject_id
+    where s.published and su.published
+      and s.id in (
+        select shown.section_id
+        from (
+          select l.section_id, l.id as lesson_id from public.lessons l
+          union all
+          select lp.section_id, lp.lesson_id from public.lesson_placements lp
+        ) shown
+        join public.v_lesson_state v on v.lesson_id = shown.lesson_id
+        where v.published and v.in_use and v.kind = 'lesson'
+      )
+  );
+end;
+$$;
+
+
+ALTER FUNCTION "public"."listed_section_ids"() OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."listed_section_ids"() IS 'Every published unit with a published one-topic lesson in use, finished or not: it is shown (adr 0182). Nothing for a signed-in caller whose session is not strong.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."live_exam_section_ids"() RETURNS "uuid"[]
     LANGUAGE "plpgsql" STABLE SECURITY DEFINER
     SET "search_path" TO ''
@@ -4190,7 +4251,7 @@ begin
         select lp.section_id from public.lesson_placements lp
         where lp.lesson_id = any ((select public.live_lesson_ids())::uuid[])
         union all
-        select unnest((select public.lab_section_ids())::uuid[])
+        select unnest((select public.listed_section_ids())::uuid[])
       ))
   );
 end;
@@ -6193,7 +6254,7 @@ begin
   return public.section_is_published(section)
     and (not public.complete_lessons_only()
       or exists (select 1 from public.section_lesson_ids(section) as x(id) where public.lesson_is_live(x.id))
-      or section = any (public.lab_section_ids()));
+      or section = any (public.listed_section_ids()));
 end;
 $$;
 
@@ -6201,7 +6262,7 @@ $$;
 ALTER FUNCTION "public"."section_is_live"("section" "uuid") OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."section_is_live"("section" "uuid") IS 'Whether kids and parents may see the unit: published in a published subject, with at least one live lesson (adr 0137) or one lab (adr 0177) while complete_lessons_only().';
+COMMENT ON FUNCTION "public"."section_is_live"("section" "uuid") IS 'Whether kids and parents may see the unit: published in a published subject, with a live lesson (adr 0137) or a one-topic lesson that is coming soon (adr 0182) while complete_lessons_only().';
 
 
 
@@ -11159,6 +11220,18 @@ GRANT ALL ON FUNCTION "public"."clear_password_lock"() TO "service_role";
 
 
 
+REVOKE ALL ON FUNCTION "public"."coming_soon_lessons"("p_kid" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."coming_soon_lessons"("p_kid" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."coming_soon_lessons"("p_kid" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."coming_soon_placements"("p_kid" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."coming_soon_placements"("p_kid" "uuid") TO "authenticated";
+GRANT ALL ON FUNCTION "public"."coming_soon_placements"("p_kid" "uuid") TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."completable"("l" "public"."lessons") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."completable"("l" "public"."lessons") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."completable"("l" "public"."lessons") TO "service_role";
@@ -11523,12 +11596,6 @@ REVOKE ALL ON FUNCTION "public"."kids_who_can_open"("p_lesson" "uuid") FROM PUBL
 
 
 
-REVOKE ALL ON FUNCTION "public"."lab_section_ids"() FROM PUBLIC;
-GRANT ALL ON FUNCTION "public"."lab_section_ids"() TO "authenticated";
-GRANT ALL ON FUNCTION "public"."lab_section_ids"() TO "service_role";
-
-
-
 REVOKE ALL ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."lesson_completable"("p_lesson" "uuid") TO "service_role";
@@ -11564,6 +11631,12 @@ GRANT ALL ON FUNCTION "public"."lesson_open_to"("user" "uuid", "lesson" "uuid", 
 REVOKE ALL ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject" "uuid") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."lesson_progress_of_kids"("p_kids" "uuid"[], "p_subject" "uuid") TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."listed_section_ids"() FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."listed_section_ids"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."listed_section_ids"() TO "service_role";
 
 
 

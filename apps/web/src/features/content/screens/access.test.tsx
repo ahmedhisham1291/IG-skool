@@ -66,7 +66,7 @@ const first = chapter.lessons[0]!;
 describe('the chapter list', () => {
   it('says what hides a published lesson from kids (docs/adr/0137)', () => {
     subject({ openToAll: true, setFree: null });
-    expect(screen.getAllByText('Hidden from kids: no video, no quiz, no lab')).toHaveLength(1);
+    expect(screen.getAllByText('Coming Soon for kids: no video, no quiz, no lab')).toHaveLength(1);
   });
 
   it('lets an admin change one lesson from its row', () => {

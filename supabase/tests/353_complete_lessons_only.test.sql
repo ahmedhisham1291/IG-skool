@@ -151,13 +151,13 @@ create function pg_temp.chapters() returns text language sql as $$
 create function pg_temp.exam_open(p_user text, p_section uuid) returns boolean language sql as $$
   select public.can_access_section(tests.uid(p_user), p_section) $$;
 select tests.authenticate_kid(tests.uid('kid1'));
-select is(pg_temp.chapters(), 'Test section, Two lessons | Chapter exam',
-  'the kid sees the chapters with a complete lesson, and the exam of the chapter that is whole');
+select is(pg_temp.chapters(), 'Test section, Two lessons, Empty shells | Chapter exam',
+  'the kid sees every chapter with a lesson (docs/adr/0182), and the exam of the chapter that is whole');
 select set_eq(format($$ select section_title from public.kid_section_progress(%L) where subject_id = %L $$,
-  tests.uid('kid1'), tests.uid('subject')), array['Test section', 'Two lessons'], 'the outline agrees');
+  tests.uid('kid1'), tests.uid('subject')), array['Test section', 'Two lessons', 'Empty shells'], 'the outline agrees');
 select is((select count(*) from public.kid_unit_test_progress(tests.uid('kid1'))), 1::bigint, 'and the list of exams');
 select tests.authenticate_as(tests.uid('parent1'));
-select is(pg_temp.chapters(), 'Test section, Two lessons | Chapter exam', 'the parent sees the same');
+select is(pg_temp.chapters(), 'Test section, Two lessons, Empty shells | Chapter exam', 'the parent sees the same');
 select tests.authenticate_as(tests.uid('editor'));
 select is(pg_temp.chapters(), 'Test section, Two lessons, Empty shells | Chapter exam, Exam of shells', 'an editor sees all');
 select tests.authenticate_as(tests.uid('admin'));
@@ -181,10 +181,10 @@ select is(array[pg_temp.exam_open('kid1', pg_temp.id(1)), public.section_is_live
   'one incomplete lesson closes the exam; the chapter stays');
 select is_empty($$ select 1 from public.chapter_exam_bests(array[tests.uid('kid1')]) $$, 'its grade waits with it');
 select tests.authenticate_kid(tests.uid('kid1'));
-select is(pg_temp.chapters(), 'Test section, Two lessons | Chapter exam',
+select is(pg_temp.chapters(), 'Test section, Two lessons, Empty shells | Chapter exam',
   'the kid still sees the exam they have open (355)');
 select tests.authenticate_as(tests.uid('parent1'));
-select is(pg_temp.chapters(), 'Test section, Two lessons | no exam', 'the parent sees no exam then');
+select is(pg_temp.chapters(), 'Test section, Two lessons, Empty shells | no exam', 'the parent sees no exam then');
 select tests.clear_authentication();
 update public.lessons set lab_slug = null where id = pg_temp.id(11);
 

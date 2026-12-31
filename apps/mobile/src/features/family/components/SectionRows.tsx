@@ -70,8 +70,7 @@ function SectionLine({
   onOpen: (sectionId: string) => void;
   last: boolean;
 }) {
-  // Recap videos only (adr 0137) or lessons that are coming soon (adr 0117): the row does not say
-  // which, so the words are true of both. Nothing to count: no share, no arc.
+  // Every lesson is coming soon (adr 0182). Nothing to count: no share, no arc.
   const empty = section.lessons_total === 0;
   const value = empty
     ? words.kid.nothingYet

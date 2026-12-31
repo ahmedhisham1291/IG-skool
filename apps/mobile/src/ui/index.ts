@@ -20,6 +20,7 @@ export { FigurePage } from './components/FigureFullScreen';
 export { FigureAside } from './components/FigureParts';
 export { HeaderButton, type HeaderButtonProps } from './components/HeaderButton';
 export { Hero } from './components/Hero';
+export { HighlightCard, type HighlightCardProps } from './components/HighlightCard';
 export { Icon } from './components/Icon';
 export { Input, type InputProps } from './components/Input';
 export { MathView, type MathViewProps } from './components/MathView';

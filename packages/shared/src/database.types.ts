@@ -4411,6 +4411,45 @@ export type Database = {
           lessons: Json;
         }[];
       };
+      coming_soon_lessons: {
+        Args: { p_kid: string };
+        Returns: {
+          best_exam_pct: number | null;
+          best_quiz_pct: number | null;
+          completable: boolean | null;
+          completed_at: string | null;
+          exam_attempts_used: number | null;
+          exam_max_attempts: number | null;
+          kid_id: string;
+          kind: string;
+          last_activity_at: string | null;
+          last_position_s: number | null;
+          lesson_id: string;
+          lesson_position: number;
+          lesson_title: string;
+          quiz_attempts_submitted: number | null;
+          section_id: string;
+          section_position: number;
+          status: string | null;
+          subject_id: string;
+          subject_position: number;
+          watched_pct: number | null;
+        }[];
+        SetofOptions: {
+          from: '*';
+          to: 'v_lesson_progress';
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
+      };
+      coming_soon_placements: {
+        Args: { p_kid: string };
+        Returns: {
+          lesson_id: string;
+          position: number;
+          section_id: string;
+        }[];
+      };
       completable: {
         Args: {
           l: Omit<
@@ -4729,7 +4768,6 @@ export type Database = {
         }[];
       };
       kids_who_can_open: { Args: { p_lesson: string }; Returns: string[] };
-      lab_section_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
       lesson_completable: { Args: { p_lesson: string }; Returns: boolean };
       lesson_is_complete: { Args: { p_lesson: string }; Returns: boolean };
       lesson_is_live: { Args: { lesson: string }; Returns: boolean };
@@ -4768,6 +4806,7 @@ export type Database = {
           isSetofReturn: true;
         };
       };
+      listed_section_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
       live_exam_section_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
       live_lesson_ids: { Args: Record<PropertyKey, never>; Returns: string[] };
       live_section_ids: { Args: Record<PropertyKey, never>; Returns: string[] };

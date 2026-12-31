@@ -203,7 +203,7 @@ describe('SectionView unit test (W66c)', () => {
     expect(screen.getByText(/1 attempt left/)).toBeTruthy();
   });
 
-  it('keeps a locked test shut and shows no row without a test', async () => {
+  it('keeps a locked test shut and says coming soon without a test', async () => {
     const { element, onOpenUnitTest } = view(
       [{ attempts_used: 0, best_pct: null, status: 'not_started' }],
       false,
@@ -212,7 +212,9 @@ describe('SectionView unit test (W66c)', () => {
     await fireEvent.press(screen.getByTestId(`unit-test-${sampleId(600)}`));
     expect(onOpenUnitTest).not.toHaveBeenCalled();
     await shown.rerender(view([]).element);
-    expect(screen.queryByText(unit.heading)).toBeNull();
+    expect(
+      screen.getByLabelText(`${unit.heading}, ${strings.learn.lesson.comingSoon}`),
+    ).toBeTruthy();
   });
 });
 
