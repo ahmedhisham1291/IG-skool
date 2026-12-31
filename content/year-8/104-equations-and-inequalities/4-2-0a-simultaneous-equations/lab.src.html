@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Simultaneous equations lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Simultaneous equations<small>Learner 9, Chapter 4</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra graphs -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'One pair for both',
+          intro:
+            'Two equations, two letters. You look for the one pair *x* and *y* that fits both.',
+          ride: [
+            {
+              q: 'Line A is *y* = 2*x* + 1. Line B is *y* = *x* + 4. Ride to the *x* where both give the same *y*.',
+              graph: {
+                x: [0, 6, 1],
+                y: [0, 14, 1, 2],
+                xn: 'x',
+                yn: 'y',
+                lines: [
+                  { m: 2, c: 1, name: 'A', tag: [5.1, 12.6] },
+                  { m: 1, c: 4, name: 'B', tag: [0.6, 5.8] },
+                ],
+              },
+              by: 1,
+              want: 3,
+              yu: '',
+              no: 'Here A and B give two different numbers.',
+              ok: '*x* = 3 and *y* = 7 fit both: the lines cross at (3, 7).',
+            },
+            {
+              q: 'Line A is *y* = 10 − 2*x*. Line B is *y* = *x* + 4. Ride to the *x* where both give the same *y*.',
+              graph: {
+                x: [0, 6, 1],
+                y: [0, 12, 1, 2],
+                xn: 'x',
+                yn: 'y',
+                lines: [
+                  {
+                    pts: [
+                      [0, 10],
+                      [5, 0],
+                    ],
+                    name: 'A',
+                    tag: [0.8, 9.6],
+                  },
+                  { m: 1, c: 4, name: 'B', tag: [5.2, 10.2] },
+                ],
+              },
+              by: 1,
+              want: 2,
+              yu: '',
+              no: 'Here A and B give two different numbers.',
+              ok: '*x* = 2 and *y* = 6. Without a graph: 10 − 2*x* = *x* + 4.',
+            },
+          ],
+          move: [
+            {
+              q: 'Make one letter go away. Then find *x* and *y*.',
+              lines: ['2*x* + *y* = 17\n*x* − *y* = 4', '3*x* = 21', '*x* = 7', '*y* = 3'],
+              moves: [
+                [
+                  [
+                    'Subtract the equations',
+                    'That gives *x* + 2*y* = 13. Both letters are still there.',
+                  ],
+                  ['Add the equations', ''],
+                ],
+                [
+                  ['*x* = 7', ''],
+                  ['*x* = 18', '3*x* means 3 × *x*. Divide.'],
+                ],
+                [
+                  ['*y* = 11', '7 − 11 is −4, not 4.'],
+                  ['*y* = 3', ''],
+                ],
+              ],
+              ok: '+*y* and −*y* go away when you add. Check: 14 + 3 = 17 and 7 − 3 = 4.',
+            },
+            {
+              q: 'Here both equations have +*x*. Find *x* and *y*.',
+              lines: ['*x* + 5*y* = 23\n*x* + 2*y* = 11', '3*y* = 12', '*y* = 4', '*x* = 3'],
+              moves: [
+                [
+                  [
+                    'Add the equations',
+                    'That gives 2*x* + 7*y* = 34. Both letters are still there.',
+                  ],
+                  ['Subtract the equations', ''],
+                ],
+                [
+                  ['*y* = 4', ''],
+                  ['*y* = 9', '3*y* means 3 × *y*. Divide.'],
+                ],
+                [
+                  ['*x* = 3', ''],
+                  ['*x* = 7', '7 + 5 × 4 is 27, not 23.'],
+                ],
+              ],
+              ok: 'The same letter with the same sign goes away when you subtract.',
+            },
+            {
+              q: 'Take care with the minus. Find *x* and *y*.',
+              lines: ['3*x* + 2*y* = 24\n3*x* − *y* = 15', '3*y* = 9', '*y* = 3', '*x* = 6'],
+              moves: [
+                [
+                  ['Subtract: *y* = 9', '2*y* − (−*y*) is 2*y* + *y*.'],
+                  ['Subtract: 3*y* = 9', ''],
+                  ['Add: 6*x* + *y* = 39', 'Both letters are still there.'],
+                ],
+                [
+                  ['*y* = 6', '3*y* means 3 × *y*. Divide.'],
+                  ['*y* = 3', ''],
+                ],
+                [
+                  ['*x* = 6', ''],
+                  ['*x* = 18', '3*x* = 18. Now divide by 3.'],
+                ],
+              ],
+              ok: 'Check: 18 + 6 = 24 and 18 − 3 = 15.',
+            },
+          ],
+          work: [
+            {
+              q: 'Solve *y* = 5*x* − 4 and *y* = 2*x* + 11.',
+              parts: ['3*x* = ', 15, '\n*x* = ', 5, '\n*y* = ', 21],
+              why: [
+                [[7, 2.33, 7.67], 'Undo − 4: add 4 to both sides.'],
+                [[15, 5, 5], 'Now put *x* = 5 into one of the equations.'],
+              ],
+              hint: 'Both are *y*, so 5*x* − 4 = 2*x* + 11.',
+              ok: '5 × 5 − 4 = 21 and 2 × 5 + 11 = 21.',
+            },
+            {
+              q: 'Solve *y* = 2*x* and *x* + *y* = 18.',
+              parts: ['3*x* = ', 18, '\n*x* = ', 6, '\n*y* = ', 12],
+              why: [
+                [[18, 9, 18], '*x* + 2*x* is 3*x*.'],
+                [[18, 6, 6], '*y* is 2 times *x*.'],
+              ],
+              hint: 'Write 2*x* in the place of *y*: *x* + 2*x* = 18.',
+              ok: '12 is 2 × 6, and 6 + 12 = 18.',
+            },
+            {
+              q: '2 cakes and 3 teas cost 16 dollars. 2 cakes and 1 tea cost 10 dollars. Find both prices.',
+              parts: [
+                '2 teas: ',
+                6,
+                ' dollars\nOne tea: ',
+                3,
+                ' dollars\nOne cake: ',
+                3.5,
+                ' dollars',
+              ],
+              why: [
+                [[6, 3, 7], 'That is for 2 cakes.'],
+                [[6, 6, 2], '6 dollars are for 2 teas.'],
+                [[26, 13, 0], 'Subtract: then the cakes go away.'],
+              ],
+              hint: 'What is more in the first bill? How much more is it?',
+              ok: '2 × 3.5 + 3 = 10.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Solve *y* = 3*x* and *y* = *x* + 8.',
+              parts: ['*x* = ', 4, '\n*y* = ', 12],
+              why: [
+                [[2, 6], '3*x* − *x* is 2*x*, not 4*x*.'],
+                [[8, 24], '2*x* = 8. Divide by 2.'],
+                [[4, 4], 'Put *x* = 4 into 3*x*.'],
+              ],
+              hint: '3*x* = *x* + 8.',
+              ok: '3 × 4 = 12 and 4 + 8 = 12.',
+            },
+            {
+              q: 'Solve *y* = 2*x* + 3 and *y* = 15 − *x*.',
+              parts: ['*x* = ', 4, '\n*y* = ', 11],
+              why: [
+                [[12, 27], 'Add *x* to both sides: 3*x* = 12.'],
+                [[6, 15], '2*x* + *x* = 15 − 3.'],
+                [[4, 19], '15 − 4, not 15 + 4.'],
+              ],
+              hint: '2*x* + 3 = 15 − *x*. Add *x* to both sides.',
+              ok: '8 + 3 = 11 and 15 − 4 = 11.',
+            },
+            {
+              q: 'Solve *y* = 4*x* + 1 and *y* = 2*x* − 5.',
+              parts: ['*x* = ', -3, '\n*y* = ', -11],
+              neg: true,
+              why: [
+                [[3, 13], '2*x* = −6, so *x* is negative.'],
+                [[-3, 11], '4 × (−3) + 1 = −11.'],
+                [[-2, -7], '−5 − 1 is −6.'],
+              ],
+              hint: '4*x* + 1 = 2*x* − 5.',
+              ok: '−12 + 1 = −11 and −6 − 5 = −11.',
+            },
+            {
+              q: 'Solve *x* + *y* = 20 and *x* − *y* = 6.',
+              parts: ['*x* = ', 13, '\n*y* = ', 7],
+              why: [
+                [[7, 13], '7 − 13 is −6.'],
+                [[26, 6], '2*x* = 26. Divide by 2.'],
+                [[14, 6], '14 − 6 is 8.'],
+              ],
+              hint: 'Add: 2*x* = 26.',
+              ok: '13 + 7 = 20 and 13 − 7 = 6.',
+            },
+            {
+              q: 'Solve 3*x* + *y* = 27 and 2*x* − *y* = 13.',
+              parts: ['*x* = ', 8, '\n*y* = ', 3],
+              why: [
+                [[40, 67], '5*x* = 40. Divide by 5.'],
+                [[8, 24], 'That is 3*x*. Take it from 27.'],
+                [[14, 15], 'Add the equations. Then *y* goes away.'],
+              ],
+              hint: 'Add or subtract? *y* must go away.',
+              ok: '24 + 3 = 27 and 16 − 3 = 13.',
+            },
+            {
+              q: 'Solve 3*x* + 2*y* = 34 and *x* + 2*y* = 18.',
+              parts: ['*x* = ', 8, '\n*y* = ', 5],
+              why: [
+                [[8, 10], '2*y* = 10. Divide by 2.'],
+                [[16, 1], '2*x* = 16. Divide by 2.'],
+              ],
+              hint: 'Both have +2*y*. Add or subtract?',
+              ok: '24 + 10 = 34 and 8 + 10 = 18.',
+            },
+            {
+              q: 'Solve *x* = *y* − 5 and *y* = 2*x*.',
+              parts: ['*x* = ', 5, '\n*y* = ', 10],
+              why: [
+                [[10, 5], '*y* is 2 times *x*, so *y* is bigger.'],
+                [[-5, -10], 'Take *x* from both sides: 0 = *x* − 5.'],
+              ],
+              neg: true,
+              hint: 'Write 2*x* in the place of *y*: *x* = 2*x* − 5.',
+              ok: '10 − 5 = 5 and 2 × 5 = 10.',
+            },
+            {
+              q: 'The lines are *y* = 7 − *x* and *y* = 2*x* + 1. Read the pair that fits both.',
+              pic: [
+                'graph',
+                {
+                  x: [-2, 6, 1],
+                  y: [-1, 9, 1, 2],
+                  lines: [
+                    { m: -1, c: 7, name: 'A', tag: [5.3, 2.8] },
+                    { m: 2, c: 1, name: 'B', tag: [2.7, 8] },
+                  ],
+                },
+              ],
+              parts: ['*x* = ', 2, '\n*y* = ', 5],
+              why: [
+                [[5, 2], '*x* is read along the bottom.'],
+                [[0, 1], 'That is only on line B.'],
+                [[0, 7], 'That is only on line A.'],
+              ],
+              hint: 'Where do the lines cross?',
+              ok: '7 − 2 = 5 and 2 × 2 + 1 = 5.',
+            },
+            {
+              q: '*x* + *y* = 17 and *x* − *y* = 3. Find 2*x* + 3*y*.',
+              parts: ['*x* = ', 10, '\n*y* = ', 7, '\n2*x* + 3*y* = ', 41],
+              why: [
+                [[7, 10, 44], '7 − 10 is −3.'],
+                [[10, 7, 17], '2 × 10 + 3 × 7.'],
+                [[20, -3, 31], '2*x* = 20. Divide by 2.'],
+              ],
+              neg: true,
+              hint: 'First find *x* and *y*.',
+              ok: '20 + 21 = 41.',
+            },
+            {
+              q: 'Which pair fits *y* = 3(*x* + 2) and *x* + *y* = 2?',
+              options: ['*x* = 1, *y* = 1', '*x* = −1, *y* = 3', '*x* = 0, *y* = 6'],
+              a: 1,
+              why: [
+                'It fits only the second one: 3 × 3 = 9.',
+                '',
+                'It fits only the first one: 0 + 6 = 6.',
+              ],
+              hint: 'Put each pair into both equations.',
+              ok: '3 × 1 = 3 and −1 + 3 = 2.',
+            },
+          ],
+          end: 'You can solve two equations together.',
+          how: [
+            'For every question',
+            'Both begin with *y* = ? Make them equal.',
+            'If not: add or subtract, so that one letter goes away.',
+            'Check the pair in both equations.',
+          ],
+          words: [
+            ['Simultaneous', 'Both at the same time'],
+            ['On a graph', 'The point where the lines cross'],
+            ['Add', 'When you have +*y* and −*y*'],
+            ['Subtract', 'When both have the same, such as +2*y*'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Graphs.pictures,
+            steps: [
+              Graphs.rideStep(
+                {
+                  id: 'ride',
+                  tab: 'Meet',
+                  how: [
+                    'What to look for',
+                    'Each line shows all pairs of one equation.',
+                    'Read both *y* below the graph.',
+                    'Where are they the same?',
+                  ],
+                },
+                DATA.ride,
+              ),
+              Algebra.moveStep(
+                {
+                  id: 'move',
+                  tab: 'Add or subtract',
+                  how: [
+                    'What to look for',
+                    'Which letter can go away?',
+                    '+*y* and −*y*: add.',
+                    'The same twice: subtract.',
+                  ],
+                },
+                DATA.move,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three steps',
+                  'Get one equation with one letter.',
+                  'Solve it.',
+                  'Put it in to find the other letter.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

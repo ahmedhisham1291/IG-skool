@@ -651,7 +651,7 @@ var Graphs = (function () {
           ui.line(
             seen
               .map(function (r) {
-                return (r[1] ? r[1] + ': ' : 'Height: ') + num(r[0]) + ' ' + t.yu;
+                return (r[1] ? r[1] + ': ' : 'Height: ') + num(r[0]) + (t.yu ? ' ' + t.yu : '');
               })
               .join(', '),
           );

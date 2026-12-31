@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Solving two-sided inequalities lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Solving two-sided inequalities<small>Learner 9, Chapter 4</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra intervals -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Three parts at once',
+          intro:
+            'In 4 < *x* + 1 ≤ 9 the letter stands in the middle. Do the same to all three parts.',
+          move: [
+            {
+              q: 'Get *x* alone in the middle.',
+              lines: ['4 < *x* + 1 ≤ 9', '3 < *x* ≤ 8'],
+              moves: [
+                [
+                  [
+                    'Take 1 from the middle only',
+                    'Then the three parts do not belong together any more.',
+                  ],
+                  ['Take 1 from all three parts', ''],
+                  ['Take 1 from 4 only', 'Do the same to all three parts.'],
+                ],
+              ],
+              ok: 'Check 8: 8 + 1 = 9, and 9 ≤ 9 is true.',
+            },
+            {
+              q: 'Get *n* alone in the middle.',
+              lines: ['−6 ≤ 2*n* < 10', '−3 ≤ *n* < 5'],
+              moves: [
+                [
+                  ['Take 2 from all three parts', '2*n* means 2 × *n*.'],
+                  ['Divide the middle and 10 by 2', 'The −6 too.'],
+                  ['Divide all three parts by 2', ''],
+                ],
+              ],
+              ok: '2 is positive, so both signs stay.',
+            },
+            {
+              q: 'Get *x* alone in the middle. This one takes two moves.',
+              lines: ['1 < 3*x* − 5 ≤ 16', '6 < 3*x* ≤ 21', '2 < *x* ≤ 7'],
+              moves: [
+                [
+                  ['Divide all three parts by 3', 'The − 5 came last. Undo it first.'],
+                  ['Add 5 to all three parts', ''],
+                ],
+                [
+                  ['Divide all three parts by 3', ''],
+                  ['Take 3 from all three parts', '3*x* means 3 × *x*.'],
+                ],
+              ],
+              ok: 'Check 7: 21 − 5 = 16, and 16 ≤ 16 is true.',
+            },
+          ],
+          fit: [
+            {
+              q: 'The line shows the answer of −1 < *x* + 2 ≤ 4. Tap every integer that fits.',
+              letter: 'x',
+              eq: '−1 < *x* + 2 ≤ 4',
+              join: '−3 < *x* ≤ 2',
+              from: -5,
+              to: 4,
+              ends: [
+                { at: -3, in: false, dir: 1 },
+                { at: 2, in: true, dir: -1 },
+              ],
+              seg: true,
+              ok: '−2, −1, 0, 1 and 2. The −3 is not in.',
+            },
+            {
+              q: 'The line shows the answer of 0 ≤ 2*x* + 4 < 12. Tap every integer that fits.',
+              letter: 'x',
+              eq: '0 ≤ 2*x* + 4 < 12',
+              join: '−2 ≤ *x* < 4',
+              from: -4,
+              to: 5,
+              ends: [
+                { at: -2, in: true, dir: 1 },
+                { at: 4, in: false, dir: -1 },
+              ],
+              seg: true,
+              ok: 'From −2 to 3. The 4 is not in.',
+            },
+          ],
+          work: [
+            {
+              q: 'Solve 3 < *x* + 5 ≤ 12. Find both ends.',
+              parts: ['Left end: ', -2, '\nRight end: ', 7],
+              neg: true,
+              why: [
+                [[3, 7], 'Take 5 from the left part too.'],
+                [[-2, 12], 'Take 5 from the right part too.'],
+                [[8, 17], 'Undo + 5: take it away.'],
+              ],
+              hint: '3 − 5 and 12 − 5.',
+              ok: '−2 < *x* ≤ 7.',
+            },
+            {
+              q: 'Solve −8 ≤ 4*x* < 20. Find both ends.',
+              parts: ['Left end: ', -2, '\nRight end: ', 5],
+              neg: true,
+              why: [
+                [[-8, 5], 'Divide the −8 too.'],
+                [[-12, 16], '4*x* means 4 × *x*.'],
+                [[2, 5], '−8 ÷ 4 is −2.'],
+              ],
+              hint: 'Divide all three parts by 4.',
+              ok: '−2 ≤ *x* < 5.',
+            },
+            {
+              q: 'Solve 7 ≤ 2*x* + 1 < 15. Find both ends.',
+              parts: ['Left end: ', 3, '\nRight end: ', 7],
+              why: [
+                [[6, 14], 'Now divide by 2.'],
+                [[4, 8], 'Take 1 away, do not add it.'],
+                [[2.5, 6.5], 'Take 1 away before you divide.'],
+              ],
+              hint: 'First take 1 from all three parts.',
+              ok: '6 ≤ 2*x* < 14, so 3 ≤ *x* < 7.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Solve 2 < *x* − 3 ≤ 6. Find both ends.',
+              parts: ['Left end: ', 5, '\nRight end: ', 9],
+              why: [
+                [[-1, 3], 'Undo − 3: add 3.'],
+                [[2, 9], 'Add 3 to the left part too.'],
+              ],
+              neg: true,
+              hint: '2 + 3 and 6 + 3.',
+              ok: '5 < *x* ≤ 9.',
+            },
+            {
+              q: 'Solve 0 < 5*m* < 35. Find both ends.',
+              parts: ['Left end: ', 0, '\nRight end: ', 7],
+              neg: true,
+              why: [
+                [[-5, 30], '5*m* means 5 × *m*.'],
+                [[5, 7], '0 ÷ 5 is 0.'],
+              ],
+              hint: '0 ÷ 5 and 35 ÷ 5.',
+              ok: '0 < *m* < 7.',
+            },
+            {
+              q: 'Which inequality has this answer?',
+              pic: ['line', { from: -4, to: 5, seg: { lo: -1, loIn: false, hi: 3, hiIn: true } }],
+              options: ['1 ≤ *x* + 2 < 5', '−3 < *x* + 2 ≤ 1', '1 < *x* + 2 ≤ 5'],
+              a: 2,
+              why: ['Look again: which circle is full?', 'That goes from −5 to −1.', ''],
+              hint: 'The line shows −1 < *x* ≤ 3. Add 2.',
+              ok: 'Take 2 from all three parts: −1 < *x* ≤ 3.',
+            },
+            {
+              q: 'How many integers fit 6 < 3*n* ≤ 18?',
+              parts: [4, ' integers'],
+              why: [
+                [[12], 'First divide all three parts by 3.'],
+                [[5], '2 is not in.'],
+                [[3], '6 is in.'],
+              ],
+              hint: '2 < *n* ≤ 6.',
+              ok: '3, 4, 5 and 6.',
+            },
+            {
+              q: 'Solve −3 ≤ [[*x*/2]] < 4. Find both ends.',
+              parts: ['Left end: ', -6, '\nRight end: ', 8],
+              neg: true,
+              why: [
+                [[-1, 6], '*x* is divided by 2. Multiply by 2.'],
+                [[-3, 8], 'Multiply the −3 too.'],
+              ],
+              hint: 'Multiply all three parts by 2.',
+              ok: '−6 ≤ *x* < 8.',
+            },
+            {
+              q: 'Solve −4 < −*x* ≤ 2.',
+              options: ['4 < *x* ≤ −2', '−2 ≤ *x* < 4', '−4 < *x* ≤ 2'],
+              a: 1,
+              why: [
+                'No number is above 4 and below −2.',
+                '',
+                'Try 3: −4 < −3 is true, so 3 must fit.',
+              ],
+              hint: 'Times −1: both signs turn.',
+              ok: '4 > *x* ≥ −2 is the same as −2 ≤ *x* < 4.',
+            },
+            {
+              q: 'A rectangle is *x* cm by 5 cm. Its perimeter is more than 18 cm and at most 30 cm. Find both ends for *x*.',
+              parts: ['Left end: ', 4, '\nRight end: ', 10],
+              why: [
+                [[8, 20], 'Now divide by 2.'],
+                [[13, 25], 'The perimeter is 2*x* + 10.'],
+                [[14, 20], 'Take 10 away, do not add it.'],
+              ],
+              hint: '18 < 2*x* + 10 ≤ 30.',
+              ok: '4 < *x* ≤ 10.',
+            },
+            {
+              q: 'Find the smallest and the greatest integer for −2.5 ≤ *x* − 1 < 3.',
+              parts: ['Smallest: ', -1, '\nGreatest: ', 3],
+              neg: true,
+              why: [
+                [[-2, 2], 'Add 1 to all three parts first.'],
+                [[-1, 4], '4 is not in.'],
+                [[-2, 3], '−2 is less than −1.5.'],
+              ],
+              hint: '−1.5 ≤ *x* < 4.',
+              ok: '−1 is the first integer after −1.5.',
+            },
+            {
+              q: 'How many integers fit 5 < 2*x* < 7?',
+              options: ['None', 'One', 'Two'],
+              a: 1,
+              why: ['*x* lies between 2.5 and 3.5.', '', '2 and 4 do not fit: 4 and 8.'],
+              hint: '2.5 < *x* < 3.5.',
+              ok: 'Only 3: 5 < 6 < 7.',
+            },
+            {
+              q: 'A student solves 1 < *x* + 3 ≤ 7 and writes −2 < *x* ≤ 7. What is right?',
+              options: ['−2 < *x* ≤ 4', '4 < *x* ≤ 10', 'The student is right'],
+              a: 0,
+              why: ['', 'Undo + 3: take it away.', 'Try 7: 10 ≤ 7 is not true.'],
+              hint: 'Was 3 taken from all three parts?',
+              ok: '7 − 3 = 4.',
+            },
+          ],
+          end: 'You can solve a two-sided inequality.',
+          how: [
+            'For every question',
+            'Do the same to all three parts.',
+            'Undo what came last first.',
+            'Try both ends.',
+          ],
+          words: [
+            ['4 < *x* ≤ 9', '*x* is more than 4 and at most 9'],
+            ['All three parts', 'Left, middle and right'],
+            ['Times −1', 'Both signs turn'],
+            ['Integer', '…, −2, −1, 0, 1, 2, …'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Intervals.pictures,
+            steps: [
+              Algebra.moveStep(
+                {
+                  id: 'move',
+                  tab: 'Three parts',
+                  how: [
+                    'What to look for',
+                    'What was done to the letter last?',
+                    'Undo it in all three parts.',
+                    'Then the next one.',
+                  ],
+                },
+                DATA.move,
+              ),
+              Intervals.fitStep(
+                {
+                  id: 'fit',
+                  tab: 'Which fit',
+                  how: [
+                    'What to look for',
+                    'Full circle: the end is in.',
+                    'Empty circle: the end is out.',
+                    'Everything between fits.',
+                  ],
+                },
+                DATA.fit,
+              ),
+              {
+                id: 'work',
+                tab: 'Solve',
+                how: [
+                  'Three steps',
+                  'Plus and minus first.',
+                  'Then multiply or divide.',
+                  'In all three parts.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

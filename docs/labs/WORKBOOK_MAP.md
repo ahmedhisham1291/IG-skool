@@ -97,9 +97,9 @@ Which pages of the owner's two workbooks a lab is made from. The method is in
 | 3.2 | 42 to 46 | `3-2-0a-estimating-with-decimals`<br>`3-2-0b-decimals-and-negative-numbers` | whole numbers, then the point | estimate, dividing by less than 1 |
 | 3.3 | 46 to 51 | `3-3-0a-compound-percentages` | a multiplier again and again | up then down is not the start, more than two years |
 | 3.4 | 51 to 56 | `3-4-0a-upper-and-lower-bounds` | the part of the line that rounds to the number | upper bound is not in it, bounds of a sum and of an area |
-| 4.1 | 56 to 60 | `4-1-0a-the-unknown-on-both-sides`<br>`4-1-0b-equations-with-fractions` | a balance with the letter on both sides | brackets, fractions, a letter below the line |
-| 4.2 | 60 to 64 | `4-2-0a-simultaneous-equations` | two bars, or two lines that cross | add or subtract, multiply one first, negative answers |
-| 4.3 | 64 to 67 | `4-3-0a-solving-inequalities`<br>`4-3-0b-multiplying-by-a-negative`<br>`4-3-0c-solving-two-sided-inequalities` | two signs on one number line | multiply by a minus, letter on both sides, whole numbers that fit |
+| 4.1 | 56 to 60 | `4-1-0a-the-unknown-on-both-sides`<br>`4-1-0b-equations-with-fractions` | done: play it | done: `list-questions.mjs` |
+| 4.2 | 60 to 64 | `4-2-0a-simultaneous-equations` | done: play it | done: `list-questions.mjs` |
+| 4.3 | 64 to 67 | `4-3-0a-solving-inequalities`<br>`4-3-0b-multiplying-by-a-negative`<br>`4-3-0c-solving-two-sided-inequalities` | done: play it | done: `list-questions.mjs` |
 | 5.1 | 67 to 69 | `5-1-0a-calculating-angles` | follow the angles through a drawing | reasons in words, algebra, parallel lines with triangles |
 | 5.2 | 69 to 72 | `5-2-0a-interior-angles-of-polygons` | cut a polygon into triangles | find the number of sides, one angle missing, not regular |
 | 5.3 | 72 to 73 | `5-3-0a-exterior-angles-of-polygons` | walk round the polygon: 360° | angles that no regular polygon has, tiling |

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Equations with fractions lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Equations with fractions<small>Learner 9, Chapter 4</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra equations -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'The letter below the line',
+          intro: '36 ÷ *c* = 4 asks: into how many pieces do you cut 36, so that each piece is 4?',
+          share: [
+            {
+              q: 'Solve [[36/*c*]] = 4. Change *c* until each piece is 4.',
+              letter: 'c',
+              total: 36,
+              each: 4,
+              start: 3,
+              most: 12,
+              ok: '36 ÷ 9 = 4. So 4 × *c* = 36.',
+            },
+            {
+              q: 'Solve [[63/*y* + 2]] = 9. The number of pieces is *y* + 2.',
+              letter: 'y',
+              total: 63,
+              add: 2,
+              each: 9,
+              start: 1,
+              most: 10,
+              ok: '7 pieces, so *y* + 2 = 7 and *y* = 5.',
+            },
+            {
+              q: 'Solve [[45/*n* − 1]] = 5. The number of pieces is *n* − 1.',
+              letter: 'n',
+              total: 45,
+              add: -1,
+              each: 5,
+              start: 4,
+              most: 12,
+              ok: '9 pieces, so *n* − 1 = 9 and *n* = 10.',
+            },
+          ],
+          move: [
+            {
+              q: 'Solve [[48/*c*]] = 6. Choose the next move.',
+              lines: ['[[48/*c*]] = 6', '48 = 6*c*', '*c* = 8'],
+              moves: [
+                [
+                  ['Multiply both sides by *c*', ''],
+                  ['Divide both sides by 48', 'Then *c* is still below the line.'],
+                  ['Divide both sides by 6', 'Then *c* is still below the line.'],
+                ],
+                [
+                  ['Take 6 from both sides', '6*c* means 6 × *c*.'],
+                  ['Divide both sides by 6', ''],
+                ],
+              ],
+              ok: 'First get the letter out from below. Check: 48 ÷ 8 = 6.',
+            },
+            {
+              q: 'Solve [[*x* + 6/3]] = 5.',
+              lines: ['[[*x* + 6/3]] = 5', '*x* + 6 = 15', '*x* = 9'],
+              moves: [
+                [
+                  ['Take 6 from both sides', 'All of *x* + 6 is divided by 3. Undo that first.'],
+                  ['Multiply both sides by 3', ''],
+                ],
+                [
+                  ['Take 6 from both sides', ''],
+                  ['Add 6 to both sides', 'Undo + 6.'],
+                ],
+              ],
+              ok: 'The line works like a bracket. Check: 15 ÷ 3 = 5.',
+            },
+            {
+              q: 'Solve [[3*y*/4]] + 1 = 7.',
+              lines: ['[[3*y*/4]] + 1 = 7', '[[3*y*/4]] = 6', '3*y* = 24', '*y* = 8'],
+              moves: [
+                [
+                  ['Take 1 from both sides', ''],
+                  [
+                    'Multiply only the fraction by 4',
+                    'A move is made on everything on both sides.',
+                  ],
+                ],
+                [
+                  ['Divide both sides by 4', 'The fraction is divided by 4 already. Undo that.'],
+                  ['Multiply both sides by 4', ''],
+                ],
+                [
+                  ['Divide both sides by 3', ''],
+                  ['Take 3 from both sides', '3*y* means 3 × *y*.'],
+                ],
+              ],
+              ok: 'Check: 24 ÷ 4 = 6, and 6 + 1 = 7.',
+            },
+          ],
+          work: [
+            {
+              q: 'Solve [[28/*d* − 1]] = 4.',
+              parts: ['*d* − 1 = ', 7, '\n*d* = ', 8],
+              why: [
+                [[7, 6], 'Undo − 1: add 1.'],
+                [[112, 113], 'Divide 28 by 4, do not multiply.'],
+              ],
+              hint: '28 divided by what is 4?',
+              ok: 'Check: 28 ÷ 7 = 4.',
+            },
+            {
+              q: '*x* children share 150 dollars. Each one gets 25 dollars. Tap every equation that fits.',
+              cols: 2,
+              options: ['[[150/*x*]] = 25', '[[*x*/150]] = 25', '25*x* = 150', '150*x* = 25'],
+              a: ['[[150/*x*]] = 25', '25*x* = 150'],
+              why: {
+                '[[*x*/150]] = 25': 'The money is shared, not the children.',
+                '150*x* = 25': 'Then *x* is less than 1 child.',
+              },
+              hint: 'Money ÷ children = what each one gets.',
+              ok: 'Both give *x* = 6.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Solve [[*x*/5]] − 2 = 4.',
+              parts: ['*x* = ', 30],
+              why: [
+                [[10], 'Undo − 2: add 2 first.'],
+                [[1.2], 'Multiply by 5, do not divide.'],
+                [[22], 'Undo − 2 before you multiply.'],
+              ],
+              hint: '[[*x*/5]] = 6.',
+              ok: '30 ÷ 5 − 2 = 4.',
+            },
+            {
+              q: 'Solve [[54/*a*]] = 6.',
+              parts: ['*a* = ', 9],
+              why: [
+                [[324], 'Then 54 ÷ 324 would be 6. It is much too small.'],
+                [[48], '54 is divided by *a*.'],
+              ],
+              hint: '54 = 6*a*.',
+              ok: '54 ÷ 9 = 6.',
+            },
+            {
+              q: 'Solve [[3/*b*]] = 12. The answer is less than 1.',
+              parts: ['*b* = ', 0.25],
+              why: [
+                [[4], '3 ÷ 4 is 0.75.'],
+                [[36], '3 ÷ 36 is very small.'],
+              ],
+              hint: '3 = 12*b*.',
+              ok: '3 ÷ 0.25 = 12.',
+            },
+            {
+              q: 'Solve [[40/*c* + 3]] = 5.',
+              parts: ['*c* = ', 5],
+              why: [
+                [[8], 'That is *c* + 3.'],
+                [[11], 'Take 3 away, do not add it.'],
+                [[197], 'Divide 40 by 5.'],
+              ],
+              hint: '*c* + 3 = 8.',
+              ok: '40 ÷ 8 = 5.',
+            },
+            {
+              q: 'Solve [[18/*d* − 2]] = 4.',
+              parts: ['*d* = ', 6.5],
+              why: [
+                [[4.5], 'That is *d* − 2.'],
+                [[2.5], 'Undo − 2: add 2.'],
+              ],
+              hint: '18 ÷ 4 = 4.5.',
+              ok: '18 ÷ 4.5 = 4.',
+            },
+            {
+              q: 'Solve [[2*x* + 1/3]] = 7.',
+              parts: ['*x* = ', 10],
+              why: [
+                [[20], 'Now divide by 2.'],
+                [[9], 'Multiply by 3 first, then take 1 away.'],
+                [[11], 'Take 1 away, do not add it.'],
+              ],
+              hint: '2*x* + 1 = 21.',
+              ok: '21 ÷ 3 = 7.',
+            },
+            {
+              q: 'Solve [[*x*/3]] = *x* − 8.',
+              parts: ['*x* = ', 12],
+              why: [
+                [[4], '3 times the 8 too: 3*x* − 24.'],
+                [[24], 'Now divide by 2.'],
+                [[6], '3*x* − *x* is 2*x*, not 4*x*.'],
+              ],
+              hint: 'Multiply both sides by 3: *x* = 3(*x* − 8).',
+              ok: '12 ÷ 3 = 4 and 12 − 8 = 4.',
+            },
+            {
+              q: 'A pie chart has *n* equal sectors of 40° each. Find *n*.',
+              parts: ['*n* = ', 9],
+              why: [
+                [[320], '360° are divided, not reduced.'],
+                [[4.5], 'A full circle has 360°.'],
+                [[14400], 'Divide 360 by 40.'],
+              ],
+              hint: '[[360/*n*]] = 40.',
+              ok: '9 × 40 = 360.',
+            },
+            {
+              q: 'You think of a number. You add 5 to it. You divide 72 by the result and get 8. Find the number.',
+              parts: [4, ''],
+              why: [
+                [[9], 'That is the number with 5 added.'],
+                [[14], 'Take 5 away, do not add it.'],
+                [[571], 'Divide 72 by 8.'],
+              ],
+              hint: '[[72/*n* + 5]] = 8.',
+              ok: '72 ÷ 9 = 8.',
+            },
+            {
+              q: 'A student writes: [[36/*c*]] = 4, so *c* = 36 × 4 = 144. What is right?',
+              options: ['The student is right', '*c* = 36 − 4 = 32', '*c* = 36 ÷ 4 = 9'],
+              a: 2,
+              why: ['36 ÷ 144 is 0.25, not 4.', '36 ÷ 32 is not 4.', ''],
+              hint: 'Put each answer into 36 ÷ *c*.',
+              ok: '36 = 4*c*, so *c* = 9.',
+            },
+          ],
+          end: 'You can solve an equation with a fraction.',
+          how: [
+            'For every question',
+            'A letter below the line: multiply by it.',
+            'The line works like a bracket.',
+            'Put your answer in and check it.',
+          ],
+          words: [
+            ['Below the line', 'What you divide by'],
+            ['[[36/*c*]] = 4', '36 = 4*c*'],
+            ['Like a bracket', '*x* + 6 is divided as a whole'],
+            ['Pieces', 'The number below the line'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Equations.pictures,
+            steps: [
+              Equations.shareStep(
+                {
+                  id: 'share',
+                  tab: 'Pieces',
+                  how: [
+                    'What to look for',
+                    'The bar is the number above the line.',
+                    'The pieces are the number below the line.',
+                    'More pieces: each one is smaller.',
+                  ],
+                },
+                DATA.share,
+              ),
+              Algebra.moveStep(
+                {
+                  id: 'move',
+                  tab: 'Step by step',
+                  how: [
+                    'What to look for',
+                    'What was done last?',
+                    'Undo that first.',
+                    'Get the letter out from below.',
+                  ],
+                },
+                DATA.move,
+              ),
+              {
+                id: 'work',
+                tab: 'Solve',
+                how: [
+                  'Three steps',
+                  'Find what is below the line.',
+                  'Then find the letter.',
+                  'Check with a division.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

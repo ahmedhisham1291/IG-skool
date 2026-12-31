@@ -42,6 +42,7 @@ const EXTRAS = [
   'plane',
   'solids',
   'graphs',
+  'equations',
 ];
 const PLAIN = '<!-- lab-kit: plain -->';
 const WITH = /<!-- lab-kit: with ([a-z]+(?: [a-z]+)*) -->/;

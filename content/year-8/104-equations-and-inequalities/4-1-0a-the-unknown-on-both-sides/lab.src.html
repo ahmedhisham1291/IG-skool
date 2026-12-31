@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>The unknown on both sides lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">The unknown on both sides<small>Learner 9, Chapter 4</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with algebra equations -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'The same on both sides',
+          intro:
+            'Both bars are equally long. Take the same away from both, until *x* stands alone.',
+          scale: [
+            {
+              q: 'Solve 3*x* + 2 = *x* + 10. Choose a move.',
+              letter: 'x',
+              l: [3, 2],
+              r: [1, 10],
+              ops: [
+                ['Take *x* from both sides', 'x', 1],
+                ['Take 2 from both sides', 'n', 2],
+                ['Divide both sides by 2', 'div', 2],
+                ['Take 10 from both sides', 'n', 10],
+              ],
+              ok: '2*x* = 8, so *x* = 4. Check: 3 × 4 + 2 = 14 and 4 + 10 = 14.',
+            },
+            {
+              q: 'Solve 2*x* + 9 = 5*x* + 3. Here the right side has more *x*.',
+              letter: 'x',
+              l: [2, 9],
+              r: [5, 3],
+              ops: [
+                ['Take 5*x* from both sides', 'x', 5],
+                ['Take 2*x* from both sides', 'x', 2],
+                ['Take 3 from both sides', 'n', 3],
+                ['Divide both sides by 3', 'div', 3],
+              ],
+              ok: '6 = 3*x*, so *x* = 2. The letter may stand on the right.',
+            },
+            {
+              q: 'Solve 4*x* + 1 = 2*x* + 8.',
+              letter: 'x',
+              l: [4, 1],
+              r: [2, 8],
+              ops: [
+                ['Divide both sides by 4', 'div', 4],
+                ['Take 2*x* from both sides', 'x', 2],
+                ['Take 1 from both sides', 'n', 1],
+                ['Divide both sides by 2', 'div', 2],
+              ],
+              ok: '2*x* = 7, so *x* = 3.5. The answer can be a decimal.',
+            },
+          ],
+          work: [
+            {
+              q: 'Solve 7*x* − 3 = 4*x* + 18.',
+              parts: ['3*x* − 3 = ', 18, '\n3*x* = ', 21, '\n*x* = ', 7],
+              why: [
+                [[18, 15, 5], 'Undo − 3: add 3 to both sides.'],
+                [[18, 21, 63], 'Divide by 3, do not multiply.'],
+              ],
+              hint: 'Take 4*x* from both sides. Then add 3.',
+              ok: 'Check: 49 − 3 = 46 and 28 + 18 = 46.',
+            },
+            {
+              q: 'Solve 3(*x* + 4) = 2(21 − *x*).',
+              parts: ['3*x* + ', 12, ' = ', 42, ' − 2*x*\n5*x* = ', 30, '\n*x* = ', 6],
+              why: [
+                [[4, 42, 38, 7.6], '3 times the 4 too: 12.'],
+                [[12, 21, 9, 1.8], '2 times the 21 too: 42.'],
+                [[12, 42, 54, 10.8], 'Take 12 away from both sides.'],
+              ],
+              hint: 'Multiply out both brackets. Then add 2*x* to both sides.',
+              ok: 'Check: 3 × 10 = 30 and 2 × 15 = 30.',
+            },
+            {
+              q: 'Solve 10 − 3*x* = 2*x*.',
+              parts: ['10 = ', 5, '*x*\n*x* = ', 2],
+              why: [
+                [[1, 10], 'Add 3*x* to both sides: 2*x* + 3*x*.'],
+                [[5, 50], 'Divide 10 by 5.'],
+                [[5, 5], 'Divide 10 by 5, do not subtract.'],
+              ],
+              hint: 'Add 3*x* to both sides.',
+              ok: 'Adding 3*x* makes the minus go away. Check: 10 − 6 = 4.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Solve 9*x* + 4 = 6*x* + 22.',
+              parts: ['*x* = ', 6],
+              why: [
+                [[18], 'Now divide by 3.'],
+                [[1.2], 'Take 6*x* away, do not add it.'],
+                [[8.67], 'Take 4 away, do not add it.'],
+              ],
+              hint: 'Take 6*x* and 4 from both sides.',
+              ok: '3*x* = 18.',
+            },
+            {
+              q: 'Solve 12 − 3*x* = 27.',
+              parts: ['*x* = ', -5],
+              neg: true,
+              why: [
+                [[5], '−3*x* = 15, so *x* is negative.'],
+                [[-13], 'Take 12 away from both sides.'],
+                [[-45], 'Divide by −3, do not multiply.'],
+              ],
+              hint: 'Take 12 from both sides: −3*x* = 15.',
+              ok: '12 − 3 × (−5) = 12 + 15 = 27.',
+            },
+            {
+              q: 'Solve 4(*x* − 5) = *x* + 7.',
+              parts: ['*x* = ', 9],
+              why: [
+                [[4], '4 times the 5 too: 4*x* − 20.'],
+                [[27], 'Now divide by 3.'],
+                [[5.4], 'Take *x* away from 4*x*, do not add it.'],
+              ],
+              hint: '4*x* − 20 = *x* + 7.',
+              ok: '3*x* = 27. Check: 4 × 4 = 16 and 9 + 7 = 16.',
+            },
+            {
+              q: 'Solve 5(*x* + 1) + 3(*x* − 2) = 23.',
+              parts: ['8*x* − ', 1, ' = 23\n*x* = ', 3],
+              why: [
+                [[11, 4.25], '5 − 6 is −1.'],
+                [[1, 2.75], 'Add 1 to both sides.'],
+              ],
+              hint: '5*x* + 5 + 3*x* − 6.',
+              ok: '8 × 3 − 1 = 23.',
+            },
+            {
+              q: 'Solve 0 = 3(12 + 4*x*).',
+              parts: ['*x* = ', -3],
+              neg: true,
+              why: [
+                [[3], '4*x* = −12, so *x* is negative.'],
+                [[0], 'Then it is 3 × 12 = 36.'],
+                [[-12], 'Divide by 4.'],
+              ],
+              hint: 'The bracket must be 0.',
+              ok: '12 + 4 × (−3) = 0.',
+            },
+            {
+              q: 'You think of a number *n*. You take 4 away and multiply by 6. You get the same as when you add 1 and multiply by 4. Find *n*.',
+              parts: ['6*n* − ', 24, ' = 4*n* + ', 4, '\n*n* = ', 14],
+              why: [
+                [[4, 4, 4], '6 times the 4 too: 24.'],
+                [[24, 1, 12.5], '4 times the 1 too: 4.'],
+                [[24, 4, 28], 'Now divide by 2.'],
+              ],
+              hint: '6(*n* − 4) = 4(*n* + 1).',
+              ok: '6 × 10 = 60 and 4 × 15 = 60.',
+            },
+            {
+              q: 'The perimeter of this triangle is 1 metre. Find *s* and the longest side.',
+              pic: [
+                'figure',
+                {
+                  pts: [
+                    [0, 0],
+                    [3.6, 0],
+                    [1.6, 4.4],
+                  ],
+                  text: [
+                    [0, 's cm'],
+                    [1, '2s + 10 cm', 'deep'],
+                    [2, '2s cm'],
+                  ],
+                },
+              ],
+              parts: ['*s* = ', 18, '\nLongest side: ', 46, ' cm'],
+              why: [
+                [[18, 36], 'The longest side is 2*s* + 10.'],
+                [[22, 54], 'Take 10 away, do not add it.'],
+              ],
+              hint: '1 metre is 100 cm: 5*s* + 10 = 100.',
+              ok: '18 + 36 + 46 = 100.',
+            },
+            {
+              q: 'In 12 years Ali will be twice as old as he was 3 years ago. How old is he now?',
+              parts: [18, ' years'],
+              why: [
+                [[15], 'Twice (*a* − 3) is 2*a* − 6.'],
+                [[9], 'Twice the age 3 years ago, not twice the age now.'],
+                [[30], 'That is his age in 12 years.'],
+              ],
+              hint: '*a* + 12 = 2(*a* − 3).',
+              ok: '18 + 12 = 30, and 2 × 15 = 30.',
+            },
+            {
+              q: 'A student solves 4(*x* + 3) = 2(15 − *x*) and writes 4*x* + 3 = 30 − 2*x*. What is the mistake?',
+              options: ['4 × 3 is 12, not 3', '2 × 15 is not 30', 'There is no mistake'],
+              a: 0,
+              why: ['', '2 × 15 = 30 is right.', 'Multiply out the first bracket again.'],
+              hint: 'Each number in a bracket is multiplied.',
+              ok: '4*x* + 12 = 30 − 2*x* gives *x* = 3.',
+            },
+            {
+              q: 'Two sides of a square are *a* cm and 3*a* − 10 cm long. Find *a* and the perimeter of the square.',
+              parts: ['*a* = ', 5, '\nPerimeter: ', 20, ' cm'],
+              why: [
+                [[10, 40], '2*a* = 10. Divide by 2.'],
+                [[5, 5], 'That is one side. A square has four.'],
+                [[2.5, 10], 'Take *a* away from 3*a*: 2*a*.'],
+              ],
+              hint: 'The sides of a square are equal.',
+              ok: '3 × 5 − 10 = 5, and 4 × 5 = 20.',
+            },
+          ],
+          end: 'You can solve an equation with the letter on both sides.',
+          how: [
+            'For every question',
+            'Multiply out the brackets.',
+            'Get the letter on one side, the numbers on the other.',
+            'Put your answer into both sides to check.',
+          ],
+          words: [
+            ['Solve', 'Find the number that makes both sides equal'],
+            ['Both sides', 'Every move is made on both'],
+            ['Where more *x* is', 'Keep the letter there'],
+            ['Check', 'Both sides must give the same'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Equations.pictures,
+            steps: [
+              Equations.scaleStep(
+                {
+                  id: 'scale',
+                  tab: 'Balance',
+                  how: [
+                    'What to look for',
+                    'Blue is *x*, gold is a number.',
+                    'What is in both bars?',
+                    'Take it away from both.',
+                  ],
+                },
+                DATA.scale,
+              ),
+              {
+                id: 'work',
+                tab: 'Solve',
+                how: ['Three steps', 'Brackets first.', 'The letter on one side.', 'Then divide.'],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

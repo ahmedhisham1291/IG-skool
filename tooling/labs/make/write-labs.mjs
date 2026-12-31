@@ -33,6 +33,7 @@ const NAMES = {
   plane: 'Plane',
   solids: 'Solids',
   graphs: 'Graphs',
+  equations: 'Equations',
 };
 const last = part?.split(' ').at(-1);
 if (part && !part.split(' ').every((name) => NAMES[name]))
