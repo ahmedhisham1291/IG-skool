@@ -13,6 +13,7 @@ const back = (q, y) => {
 };
 
 const hand = {
+  'work 4': [(-3) ** 2 - 4, 0 - 4, 3 ** 2 - 4],
   'work 1': outputs,
   'work 2': outputs,
   'work 3': outputs,

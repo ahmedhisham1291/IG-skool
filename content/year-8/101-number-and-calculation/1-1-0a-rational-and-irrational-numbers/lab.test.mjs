@@ -16,6 +16,7 @@ const kind = (t) => {
 };
 
 const hand = {
+  'work 4': 'There is no such number on the number line',
   'work 1': () => [Math.round(Math.sqrt(1.21) * 100) / 100, Math.sqrt(121)],
   'work 2': [2 * 8, Math.sqrt(2 * 8)],
   'work 3': [5 - 1, 20 - 1],

@@ -79,6 +79,20 @@
               hint: 'The radius is half of 10.',
               ok: '3.142 × 25 = 78.55.',
             },
+            {
+              q: 'A circle has a radius of 10 cm. With π = 3 its area is 300 cm². A calculator gives 314.2 cm². How far is 300 from 314.2? Round the percentage to 1 decimal place.',
+              parts: ['Difference: ', 14.2, ' cm²\nAs a percentage of 314.2: ', 4.5, '%'],
+              why: [
+                [[14.2, 4.7], 'You divided by 300. Divide by the area from the calculator, 314.2.'],
+                [[14.2, 14.2], '14.2 is the difference in cm². Divide it by 314.2.'],
+                [
+                  [14.2, 95.5],
+                  'That is 300 as a part of 314.2. You want the part that is missing.',
+                ],
+              ],
+              hint: '14.2 ÷ 314.2 × 100.',
+              ok: 'π = 3 is quick, but the area is about 4.5% too small.',
+            },
           ],
           practice: [
             {

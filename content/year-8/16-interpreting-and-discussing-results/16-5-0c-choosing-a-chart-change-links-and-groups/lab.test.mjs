@@ -5,6 +5,8 @@ import { test } from 'node:test';
 import { checkLab, leaves, sum } from '../../../../tooling/labs/plain-check.mjs';
 
 const hand = {
+  'practice 10': 'An infographic',
+  'practice 9': 'A Carroll diagram',
   'venn 1': (q) => [q.pic[2][0] + q.pic[3][0]],
   'venn 2': (q) => [30 - q.pic[2][0] - q.pic[3][0] - q.pic[4][0]],
   'practice 4': (q) => [sum(q.pic[1].v.filter((_, i) => q.pic[1].edges[i + 1] <= 60))],

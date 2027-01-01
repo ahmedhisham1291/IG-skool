@@ -11,6 +11,7 @@ const area = (r) => PI * r * r;
 const round = (r) => 2 * PI * r;
 
 const hand = {
+  'work 3': [14.2, Number(((14.2 / 314.2) * 100).toFixed(1))],
   'work 1': (q) => [q.pic[1].r ** 2, dp(3.14 * q.pic[1].r ** 2, 2)],
   'work 2': (q) => [q.pic[1].r, dp(3.142 * q.pic[1].r ** 2, 2)],
   'practice 1': (q) => [sf(area(q.pic[1].r))],

@@ -12,6 +12,7 @@ const seen =
     names.map((n) => letter(q.pic[1], n));
 
 const hand = {
+  'work 4': [4],
   'work 1': seen('x', 'y'),
   'work 2': seen('x', 'y'),
   'work 3': '*l* and *n*',

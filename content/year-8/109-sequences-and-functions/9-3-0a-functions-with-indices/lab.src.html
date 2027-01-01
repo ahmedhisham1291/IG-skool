@@ -93,6 +93,26 @@
               hint: '8 + 4 and −8 + 4.',
               ok: '12 and −4.',
             },
+            {
+              q: 'Draw the mapping diagram in your head: an arrow goes from each *x* to its *y*.',
+              eq: '*y* = *x*^{2} − 4',
+              neg: true,
+              parts: [
+                'The arrow from −3 goes to ',
+                5,
+                '\nThe arrow from 0 goes to ',
+                -4,
+                '\nThe arrow from 3 goes to ',
+                5,
+              ],
+              why: [
+                [[-13, -4, 5], '(−3) × (−3) is 9, not −9.'],
+                [[5, 0, 5], '0 − 4 is below zero.'],
+                [[-10, -4, 2], 'Square *x*, do not double it.'],
+              ],
+              hint: 'Square first, then subtract 4.',
+              ok: 'Two arrows can end at the same number: −3 and 3 both go to 5.',
+            },
           ],
           practice: [
             {

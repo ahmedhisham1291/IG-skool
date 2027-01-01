@@ -4701,6 +4701,25 @@
               hint: '45 ÷ 3.',
               ok: '5, 15, 45.',
             },
+            {
+              q: 'The first term is 2[[1/4]]. The rule is \"add 1[[1/2]]\". Find the next two terms.',
+              parts: [
+                'Second term: ',
+                3,
+                3,
+                { v: 4, low: 1 },
+                '\nThird term: ',
+                5,
+                1,
+                { v: 4, low: 1 },
+              ],
+              why: [
+                [[3, 2, 6, 4, 3, 8], 'Do not add the tops and the bottoms. [[1/2]] is [[2/4]].'],
+                [[3, 3, 4, 4, 1, 4], '3[[3/4]] + 1[[1/2]] is more than 5.'],
+              ],
+              hint: '[[1/4]] + [[2/4]] = [[3/4]].',
+              ok: '3[[3/4]] + 1[[2/4]] = 4[[5/4]] = 5[[1/4]].',
+            },
           ],
           practice: [
             {

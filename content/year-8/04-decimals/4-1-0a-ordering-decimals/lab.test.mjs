@@ -13,6 +13,11 @@ const small = (text) => {
 };
 
 const hand = {
+  'work 4': (o) => {
+    const unit = { km: 1e6, m: 1000, cm: 10, mm: 1, L: 1000, mL: 1, kg: 1000, g: 1 };
+    const [a, b] = o.split(/ [=≠] /).map((x) => parseFloat(x) * unit[x.split(' ')[1]]);
+    return Math.abs(a - b) < 1e-9 === o.includes('=');
+  },
   'work 2': [3.4 * 100],
   'practice 2': (t) => small(t.split(' and ')[0]) === small(t.split(' and ')[1]),
   'practice 4': [1.35 * 1000, 0.8 * 1000, 0.095 * 1000],

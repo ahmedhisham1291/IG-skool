@@ -87,6 +87,28 @@
               hint: '100% − 6% = 94%.',
               ok: '350 × 0.94.',
             },
+            {
+              q: 'The price of a bag goes from 80 dollars to 92 dollars. Find the multiplier: new price ÷ old price.',
+              parts: ['Multiplier: ', 1.15, '\nIt goes up by ', 15, '%'],
+              why: [
+                [[12, 15], '12 dollars is the change. Divide 92 by 80.'],
+                [[1.15, 115], '115% is the new price. The increase is the part above 100%.'],
+                [[1.15, 12], '12 is the change in dollars, not in percent.'],
+              ],
+              hint: '92 ÷ 80.',
+              ok: '1.15 is 100% and 15% more.',
+            },
+            {
+              q: 'The mass of a load goes from 150 kg to 129 kg. Find the multiplier first.',
+              parts: ['Multiplier: ', 0.86, '\nIt goes down by ', 14, '%'],
+              why: [
+                [[0.86, 86], '86% is what is left. How much is missing from 100%?'],
+                [[21, 14], '21 kg is the change. Divide 129 by 150.'],
+                [[1.16, 16], '150 ÷ 129 is about 1.16. Divide the new mass by the old one.'],
+              ],
+              hint: '129 ÷ 150.',
+              ok: 'Less than 1: it goes down. 100% − 86% = 14%.',
+            },
           ],
           practice: [
             {
