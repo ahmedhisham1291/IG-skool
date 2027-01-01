@@ -46,7 +46,34 @@
       "solution_md": "He goes $9$ km in $30$ minutes, which is half an hour. Speed $= 9 \\div \\frac{1}{2} = 18$ km/h. Or $9 \\div 30 \\times 60 = 18$. The answer $0.3$ is in km per minute, not km/h.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "distance-time graphs", "speed"]
+      "tags": ["level-1", "fluency", "distance-time graphs", "speed"],
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 30,
+          "step": 5,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [30, 9]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "9*2 = 18"
+      }
     },
     {
       "ref": "ig04-steeper-faster",
@@ -159,7 +186,34 @@
       "solution_md": "$4.5 \\div 18 = 0.25$ km per minute, and $0.25 \\times 60 = 15$ km/h. $0.25$ is the speed per minute, not per hour.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "distance-time graphs", "speed"]
+      "tags": ["level-2", "multi-step", "distance-time graphs", "speed"],
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 20,
+          "step": 2,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 5,
+          "step": 0.5,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [18, 4.5]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4.5*60/18 = 15"
+      }
     },
     {
       "ref": "ig53-candle-rate",
@@ -197,7 +251,34 @@
       "solution_md": "$40$ km in $20$ minutes is $2$ km per minute. There are $60$ minutes in an hour: $2 \\times 60 = 120$ km/h. The answer $2$ is the speed in km per minute.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "fluency", "distance-time graphs", "speed"]
+      "tags": ["level-1", "fluency", "distance-time graphs", "speed"],
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 20,
+          "step": 2,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 40,
+          "step": 5,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [20, 40]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "40*3 = 120"
+      }
     },
     {
       "ref": "ig30-copies-rate",

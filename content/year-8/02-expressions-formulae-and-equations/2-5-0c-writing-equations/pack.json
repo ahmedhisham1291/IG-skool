@@ -77,7 +77,27 @@
       "solution_md": "Angles on a straight line add up to $180^\\circ$: $3x + 15 + 2x + 15 = 180$. Collect like terms: $5x + 30 = 180$. Subtract $30$: $5x = 150$. Divide by $5$: **$x = 30$**.\n\nCheck: the angles are $105^\\circ$ and $75^\\circ$, which add up to $180^\\circ$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "constructing", "angles", "context", "equations"]
+      "tags": ["level-2", "constructing", "angles", "context", "equations"],
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "point",
+          "angles": [
+            {
+              "size": 105,
+              "text": "3x + 15"
+            },
+            {
+              "size": 75,
+              "text": "2x + 15"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "5x+30 = 180"
+      }
     },
     {
       "ref": "eq19-rectangle-length",
@@ -91,7 +111,31 @@
       "solution_md": "Perimeter $= 2x + 2(2x + 3) = 6x + 6$, so $6x + 6 = 54$. Subtract $6$: $6x = 48$. Divide by $6$: $x = 8$.\n\nThe length is $2 \\times 8 + 3 =$ **$19$ cm**. Check: $2 \\times 8 + 2 \\times 19 = 54$. The answer $8$ is the width, not the length; and adding only one width and one length gives $3x + 3 = 54$, which is half the perimeter.",
       "marks": 3,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "constructing", "perimeter", "context", "equations"]
+      "tags": ["level-3", "problem solving", "constructing", "perimeter", "context", "equations"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 18,
+            "height": 5
+          }
+        ],
+        "scale": "sketch",
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "2x + 3"
+          },
+          {
+            "of": "BC",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "6x+6 = 54"
+      }
     },
     {
       "ref": "eq35-spare-quadrilateral",
@@ -104,7 +148,44 @@
       "solution_md": "The angles of a quadrilateral add up to $360^\\circ$: $x + 2x + 3x + 90 = 360$. So $6x + 90 = 360$, $6x = 270$ and $x = 45$.\n\nThe angles are $45^\\circ$, $90^\\circ$, $135^\\circ$ and $90^\\circ$. The largest is **$135^\\circ$**. Check: $45 + 90 + 135 + 90 = 360$. The answer $45$ is $x$, not the largest angle.",
       "marks": 3,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "constructing", "angles", "context", "equations"]
+      "tags": ["level-3", "problem solving", "constructing", "angles", "context", "equations"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [8, 0],
+              [6.5, 5],
+              [0, 7]
+            ],
+            "names": ["A", "B", "C", "D"]
+          }
+        ],
+        "scale": "sketch",
+        "angles": [
+          {
+            "at": "DAB",
+            "right": true
+          },
+          {
+            "at": "ABC",
+            "text": "2x"
+          },
+          {
+            "at": "BCD",
+            "text": "3x"
+          },
+          {
+            "at": "CDA",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "6x+90 = 360"
+      }
     },
     {
       "ref": "eq18-pens-money",
@@ -130,7 +211,38 @@
       "solution_md": "The angles add up to $180^\\circ$: $x + x + 25 + 2x - 5 = 180$. Collect like terms: $4x + 20 = 180$, so $4x = 160$ and $x = 40$.\n\nThe angles are $40^\\circ$, $65^\\circ$ and $2 \\times 40 - 5 = 75^\\circ$. The largest is **$75^\\circ$**. Check: $40 + 65 + 75 = 180$. The answer $40$ is $x$, not the largest angle.",
       "marks": 3,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "constructing", "angles", "context", "equations"]
+      "tags": ["level-3", "problem solving", "constructing", "angles", "context", "equations"],
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 8,
+              "left_angle": 65,
+              "right_angle": 75
+            }
+          }
+        ],
+        "angles": [
+          {
+            "at": "CAB",
+            "text": "2x − 5"
+          },
+          {
+            "at": "ABC",
+            "text": "x + 25"
+          },
+          {
+            "at": "BCA",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4x+20 = 180"
+      }
     },
     {
       "ref": "eq21-ages",

@@ -50,7 +50,34 @@
       "solution_md": "$50$ miles is $80$ km, so $10$ miles is $16$ km and $20$ miles is $2 \\times 16 = 32$ km. Reading $12.5$ goes the wrong way: that changes $20$ km into miles.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "context", "conversion graphs"]
+      "tags": ["level-2", "context", "conversion graphs"],
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "label": "Miles"
+        },
+        "y": {
+          "min": 0,
+          "max": 80,
+          "step": 10,
+          "label": "Kilometres"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [50, 80]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "20*80/50 = 32"
+      }
     },
     {
       "ref": "pg12-sensible-range",
@@ -93,7 +120,34 @@
       "solution_md": "$80$ km is $50$ miles, so $8$ km is $5$ miles. $56$ km is $7 \\times 8$ km, so it is $7 \\times 5 = 35$ miles. The answer $89.6$ changes miles into km, the wrong way.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "context", "conversion graphs"]
+      "tags": ["level-2", "context", "conversion graphs"],
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 80,
+          "step": 8,
+          "label": "Kilometres"
+        },
+        "y": {
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "label": "Miles"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [80, 50]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "56*50/80 = 35"
+      }
     },
     {
       "ref": "ex18-off-the-graph",

@@ -300,7 +300,38 @@
       "solution_md": "Test both points. $4x + y = 8$: $0 + 8 = 8$ and $8 + 0 = 8$. So the answer is **$4x + y = 8$**.\n\n$x + 4y = 8$ crosses the axes at $(0, 2)$ and $(8, 0)$; $y = 4x$ goes through the origin; $2x + y = 8$ crosses the $x$-axis at $(4, 0)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "families of lines"]
+      "tags": ["level-2", "reasoning", "families of lines"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 9,
+          "step": 1
+        },
+        "square": false,
+        "points": [
+          {
+            "at": [0, 8]
+          },
+          {
+            "at": [2, 0]
+          }
+        ],
+        "lines": [
+          {
+            "m": -4,
+            "c": 8
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "gradient -4"
+      }
     },
     {
       "ref": "ex24-common-point",

@@ -379,7 +379,17 @@
       "solution_md": "Middle row: $3 \\times (-2) = -6$ and $(-2) \\times (-4) = 8$.\n\nTop: $(-6) \\times 8 = -48$.\n\n$48$ comes from a sign slip in the middle row; $24$ comes from multiplying only the three bottom numbers.",
       "marks": 2,
       "calculator": false,
-      "tags": ["integers", "multiplying and dividing", "level-2", "multi-step", "pyramid"]
+      "tags": ["integers", "multiplying and dividing", "level-2", "multi-step", "pyramid"],
+      "figure": {
+        "kind": "bricks",
+        "rule": "multiply",
+        "rows": [[null], [null, null], ["3", "−2", "−4"]]
+      },
+      "figure_check": {
+        "measure": "brick",
+        "row": 0,
+        "column": 0
+      }
     },
     {
       "ref": "mul-neg-neg",
@@ -549,7 +559,15 @@
         "multi-step",
         "problem solving",
         "pyramid"
-      ]
+      ],
+      "figure": {
+        "kind": "bricks",
+        "rule": "multiply",
+        "rows": [["90"], [null, null], ["−5", "3", null]]
+      },
+      "figure_check": {
+        "by_eye": "-5*3*3*x = 90, x = -2"
+      }
     },
     {
       "ref": "pyramid-order-claim",

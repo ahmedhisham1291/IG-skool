@@ -36,7 +36,39 @@
       "solution_md": "The run is $3 - 1 = 2$ and the rise is $8 - 2 = 6$. Gradient $= \\frac{6}{2} = 3$. The answer $\\frac{1}{3}$ divides the run by the rise: it is upside down.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "gradient"]
+      "tags": ["level-1", "fluency", "gradient"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 9,
+          "step": 1
+        },
+        "square": false,
+        "points": [
+          {
+            "at": [1, 2]
+          },
+          {
+            "at": [3, 8]
+          }
+        ],
+        "lines": [
+          {
+            "m": 3,
+            "c": -1
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "gradient 3"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "gi02-downhill-sign",
@@ -92,7 +124,39 @@
       "solution_md": "The run is $4$ and the rise is $3 - 1 = 2$. Gradient $= \\frac{2}{4} = \\frac{1}{2} = 0.5$. The answer $2$ is the run over the rise.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "gradient"]
+      "tags": ["level-1", "fluency", "gradient"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "square": false,
+        "points": [
+          {
+            "at": [0, 1]
+          },
+          {
+            "at": [4, 3]
+          }
+        ],
+        "lines": [
+          {
+            "m": 0.5,
+            "c": 1
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "gradient 0.5"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "gi12-rate-meaning",
@@ -135,7 +199,39 @@
       "solution_md": "The run is $2 - (-1) = 3$. The rise is $-2 - 7 = -9$. Gradient $= \\frac{-9}{3} = -3$. The line goes down from left to right, so the gradient is negative; $3$ loses the sign, and a run of $1$ comes from forgetting that $2 - (-1) = 3$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "gradient"]
+      "tags": ["level-1", "fluency", "gradient"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -2,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -3,
+          "max": 8,
+          "step": 1
+        },
+        "square": false,
+        "points": [
+          {
+            "at": [-1, 7]
+          },
+          {
+            "at": [2, -2]
+          }
+        ],
+        "lines": [
+          {
+            "m": -3,
+            "c": 4
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "gradient -3"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "gi37-rise-from-gradient",
@@ -173,7 +269,38 @@
       "solution_md": "The run is $1 - (-3) = 4$ and the rise is $7 - (-1) = 8$. Gradient $= \\frac{8}{4} = 2$. The answer $\\frac{1}{2}$ is the run over the rise.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "gradient"]
+      "tags": ["level-1", "fluency", "gradient"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -4,
+          "max": 2,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 8,
+          "step": 1
+        },
+        "square": false,
+        "points": [
+          {
+            "at": [-3, -1]
+          },
+          {
+            "at": [1, 7]
+          }
+        ],
+        "lines": [
+          {
+            "m": 2,
+            "c": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "gradient 2"
+      }
     },
     {
       "ref": "gi45-spare-fuel",
@@ -213,7 +340,38 @@
       "solution_md": "The run is $6 - 0 = 6$. The rise is $2 - (-2) = 4$. Gradient $= \\frac{4}{6} = \\frac{2}{3}$. A rise of $0$ comes from $2 - 2$ instead of $2 - (-2)$, and $\\frac{3}{2}$ is the run over the rise.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "fluency", "gradient"]
+      "tags": ["level-1", "fluency", "gradient"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": -3,
+          "max": 3,
+          "step": 1
+        },
+        "square": false,
+        "points": [
+          {
+            "at": [0, -2]
+          },
+          {
+            "at": [6, 2]
+          }
+        ],
+        "lines": [
+          {
+            "m": 0.6667,
+            "c": -2
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "gradient 0.6667"
+      }
     },
     {
       "ref": "gi26-zero-gradient",

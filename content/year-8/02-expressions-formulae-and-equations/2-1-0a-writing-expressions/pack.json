@@ -176,7 +176,31 @@
       "solution_md": "Add the four sides: $x + 4 + x + 4$. Collect the $x$ terms: $2x$. Add the numbers: $8$. The perimeter is $2x + 8$ cm, which can also be written $2(x + 4)$. $4x$ is the area, not the perimeter.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "perimeter", "expressions"]
+      "tags": ["level-2", "multi-step", "perimeter", "expressions"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 18,
+            "height": 4
+          }
+        ],
+        "scale": "sketch",
+        "unit": "cm",
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "x"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2x+8"
+      }
     },
     {
       "ref": "e03-like-pair",
@@ -260,7 +284,31 @@
       "solution_md": "Add the four sides: $(3n + 2) + n + (3n + 2) + n$. The $n$ terms: $3n + n + 3n + n = 8n$. The numbers: $2 + 2 = 4$. Perimeter: $8n + 4$ cm, which can also be written $4(2n + 1)$. $4n + 2$ is only half the way round.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "perimeter", "expressions"]
+      "tags": ["level-2", "multi-step", "perimeter", "expressions"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 18,
+            "height": 5
+          }
+        ],
+        "scale": "sketch",
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "3n + 2"
+          },
+          {
+            "of": "BC",
+            "text": "n"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "8n+4"
+      }
     },
     {
       "ref": "q16-words-for-expression",
@@ -389,7 +437,34 @@
       "solution_md": "The perimeter adds the four sides: $s + s + s + s = 4s$. $s^2$ is the area, $s^4$ multiplies four $s$'s, and $s + 4$ adds $4$ only once.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "perimeter", "expressions"]
+      "tags": ["level-1", "fluency", "perimeter", "expressions"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 5,
+            "height": 5
+          }
+        ],
+        "scale": "sketch",
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "s"
+          }
+        ],
+        "equal": [["AB", "BC", "CD", "DA"]],
+        "angles": [
+          {
+            "at": "DAB",
+            "right": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the perimeter is 4s"
+      }
     },
     {
       "ref": "e10-taxi",
@@ -418,7 +493,31 @@
       "solution_md": "Add the four sides: $3x + (x + 5) + 3x + (x + 5)$. The $x$ terms: $3x + x + 3x + x = 8x$. The numbers: $5 + 5 = 10$. Perimeter: $8x + 10$ cm. $4x + 5$ is only half of the way round.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "perimeter", "expressions"]
+      "tags": ["level-2", "multi-step", "perimeter", "expressions"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 18,
+            "height": 5
+          }
+        ],
+        "scale": "sketch",
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "3x"
+          },
+          {
+            "of": "BC",
+            "text": "x + 5"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "8x+10"
+      }
     },
     {
       "ref": "e16-cut-corner-perimeter",
@@ -433,7 +532,46 @@
       "solution_md": "Go round the L-shape. The bottom is $5x$ and the left side is $3x$. Along the top: $5x - x = 4x$. Down the cut: $x$. Across the cut: $x$. Down the right side: $3x - x = 2x$. Add: $5x + 3x + 4x + x + x + 2x = 16x$. The two short sides of the cut replace the parts that were removed, so the perimeter stays the same as the rectangle's. $14x$ forgets those two sides.",
       "marks": 3,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "perimeter", "multi-step", "expressions"]
+      "tags": ["level-3", "problem solving", "perimeter", "multi-step", "expressions"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [10, 0],
+              [10, 4],
+              [8, 4],
+              [8, 6],
+              [0, 6]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F"]
+          }
+        ],
+        "scale": "sketch",
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "5x"
+          },
+          {
+            "of": "CD",
+            "text": "x"
+          },
+          {
+            "of": "DE",
+            "text": "x"
+          },
+          {
+            "of": "FA",
+            "text": "3x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "16x"
+      }
     },
     {
       "ref": "e24-valid-value",
@@ -445,7 +583,32 @@
       "solution_md": "Try values. With $a = 2$ the first side is $3 \\times 2 - 7 = -1$ cm: impossible. With $a = 3$ it is $2$ cm and the other side is $5$ cm: both positive. So $a = 3$. ($a + 2$ is positive for every whole number $a$ from $0$ up, so only $3a - 7$ matters.)",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "reasoning", "substitution", "perimeter and area", "expressions"]
+      "tags": ["level-3", "reasoning", "substitution", "perimeter and area", "expressions"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 18,
+            "height": 5
+          }
+        ],
+        "scale": "sketch",
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "3a − 7"
+          },
+          {
+            "of": "BC",
+            "text": "a + 2"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3a-7 > 0"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "bank-t009-1",

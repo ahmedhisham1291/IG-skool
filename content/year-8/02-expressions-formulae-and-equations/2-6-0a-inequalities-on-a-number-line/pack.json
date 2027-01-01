@@ -83,7 +83,28 @@
       "solution_md": "A closed circle means $3$ is included, so the sign has an \"or equal to\" part. The arrow to the left covers the numbers smaller than $3$. So it shows $x \\le 3$. $x < 3$ would need an open circle, and $x \\ge 3$ would need the arrow to the right.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "inequalities", "number line"]
+      "tags": ["level-1", "fluency", "inequalities", "number line"],
+      "figure": {
+        "kind": "number_line",
+        "axis": {
+          "min": -7,
+          "max": 7,
+          "step": 1
+        },
+        "ranges": [
+          {
+            "from": null,
+            "to": {
+              "at": 3,
+              "included": true
+            }
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "x <= 3"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "iq07-not-a-solution",
@@ -143,7 +164,31 @@
       "solution_md": "The open circle means $-3$ is not included, so that end has $<$. The closed circle means $2$ is included, so that end has $\\le$. The line between them gives $-3 < x \\le 2$. Option a has the circles the other way round.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "inequalities", "number line"]
+      "tags": ["level-1", "fluency", "inequalities", "number line"],
+      "figure": {
+        "kind": "number_line",
+        "axis": {
+          "min": -7,
+          "max": 7,
+          "step": 1
+        },
+        "ranges": [
+          {
+            "from": {
+              "at": -3,
+              "included": false
+            },
+            "to": {
+              "at": 2,
+              "included": true
+            }
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "-3 < x <= 2"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "is01-which-solution",
@@ -233,7 +278,28 @@
       "solution_md": "An open circle means $-1$ is not included, so the sign is $<$ or $>$. The arrow to the right covers the bigger numbers, so it shows $x > -1$. A closed circle would mean $x \\ge -1$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "inequalities", "number line"]
+      "tags": ["level-1", "fluency", "inequalities", "number line"],
+      "figure": {
+        "kind": "number_line",
+        "axis": {
+          "min": -7,
+          "max": 7,
+          "step": 1
+        },
+        "ranges": [
+          {
+            "from": {
+              "at": -1,
+              "included": false
+            },
+            "to": null
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "x > -1"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "ie22-which-line",
@@ -300,7 +366,30 @@
       "solution_md": "The closed circle means $-5$ is included ($\\le$), and the open circle means $0$ is not ($<$). So $-5 \\le x < 0$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "fluency", "inequalities", "number line"]
+      "tags": ["level-2", "fluency", "inequalities", "number line"],
+      "figure": {
+        "kind": "number_line",
+        "axis": {
+          "min": -7,
+          "max": 7,
+          "step": 1
+        },
+        "ranges": [
+          {
+            "from": {
+              "at": -5,
+              "included": true
+            },
+            "to": {
+              "at": 0,
+              "included": false
+            }
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "-5 <= x < 0"
+      }
     },
     {
       "ref": "bank-t016-1",

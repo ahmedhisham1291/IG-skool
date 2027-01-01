@@ -106,7 +106,35 @@
       "solution_md": "The fixed charge is what you pay for $0$ hours: the $y$-intercept. The line passes through $(0, 15)$, so the fixed charge is $15$ pounds. $75$ is the cost of $4$ hours, and $60$ is only the part paid for the hours.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "cost graphs", "y-intercept"]
+      "tags": ["level-1", "fluency", "cost graphs", "y-intercept"],
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 4,
+          "step": 1,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 80,
+          "step": 5,
+          "label": "Cost (pounds)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 15],
+              [4, 75]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line starts at 15"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "ig47-charge-per-km",
@@ -119,7 +147,34 @@
       "solution_md": "The charge per km is the gradient: $\\dfrac{17 - 5}{3 - 0} = \\dfrac{12}{3} = 4$ pounds per km. Dividing $17$ by $3$ forgets the fixed charge of $5$ pounds.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "cost graphs", "gradient as a rate"]
+      "tags": ["level-1", "fluency", "cost graphs", "gradient as a rate"],
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 3,
+          "step": 1,
+          "label": "Distance (km)"
+        },
+        "y": {
+          "min": 0,
+          "max": 18,
+          "step": 1,
+          "label": "Fare (pounds)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 5],
+              [3, 17]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(17-5)/3 = 4"
+      }
     },
     {
       "ref": "ig49-equation-origin",
