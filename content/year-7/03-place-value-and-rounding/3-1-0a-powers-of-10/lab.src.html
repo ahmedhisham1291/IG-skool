@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Powers of 10 lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Powers of 10<small>Level 7, Chapter 3</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with places -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Count the places',
+          intro:
+            '10^{4} is 10 × 10 × 10 × 10 = 10 000. The index tells you how many places the digits move.',
+          move: [
+            {
+              q: 'Work out 5.2 × 10^{4}.',
+              n: '5.2',
+              op: '×',
+              k: 4,
+              hi: 4,
+              lo: -1,
+              ok: 'Four places to the left. A 0 fills each empty place.',
+            },
+            {
+              q: 'Work out 80 000 ÷ 10^{3}.',
+              n: '80000',
+              op: '÷',
+              k: 3,
+              hi: 4,
+              lo: -1,
+              ok: 'Three places to the right. The number gets smaller.',
+            },
+            {
+              q: 'Work out 36 ÷ 10^{4}.',
+              n: '36',
+              op: '÷',
+              k: 4,
+              hi: 1,
+              lo: -4,
+              ok: 'Past the decimal point, with zeros in the empty places.',
+            },
+          ],
+          work: [
+            {
+              q: 'Write these powers of 10 as numbers.',
+              parts: ['10^{2} = ', 100, '\n10^{3} = ', 1000, '\n10^{5} = ', 100000],
+              why: [
+                [[20, 30, 50], '10^{2} is 10 × 10, not 10 × 2.'],
+                [[10, 100, 10000], '10^{1} is 10. 10^{2} has one more zero.'],
+              ],
+              hint: 'A 1, and as many zeros as the index says.',
+              ok: '10^{2} is “ten squared”, 10^{3} is “ten cubed”, 10^{5} is “ten to the power of 5”.',
+            },
+            {
+              q: '1 m is 10^{3} mm. Change 38 m into mm.',
+              parts: ['38 × ', 1000, ' = ', 38000, ' mm'],
+              why: [
+                [[30, 1140], '10^{3} is 10 × 10 × 10, not 10 × 3.'],
+                [[1000, 3800], 'Three places, not two.'],
+              ],
+              hint: '10^{3} is a 1 with three zeros.',
+              ok: 'Three places to the left.',
+            },
+            {
+              q: 'Divide 7300 by two powers of 10.',
+              parts: ['7300 ÷ 10^{2} = ', 73, '\n7300 ÷ 10^{4} = ', 0.73],
+              why: [
+                [[73, 7.3], '10^{4} moves the digits four places.'],
+                [[73, 0.073], 'Four places, not five.'],
+                [[730000, 73000000], 'Divide: the number gets smaller.'],
+              ],
+              hint: 'Two places to the right. Then four places.',
+              ok: 'Two places more, so the second answer is 100 times smaller.',
+            },
+            {
+              q: 'Work out 8 × 10^{5} ÷ 10^{3}.',
+              parts: ['8 × 10^{5} = ', 800000, '\nThen ÷ 10^{3} = ', 800],
+              why: [
+                [[800000, 8000], 'Three places back, not two.'],
+                [[80000, 80], '10^{5} has five zeros.'],
+              ],
+              hint: 'First five places to the left, then three back.',
+              ok: 'Five places to the left and three back: two places, so × 10^{2}.',
+            },
+          ],
+          practice: [
+            {
+              q: 'How do you say 10^{8} in words?',
+              options: ['Eighty', 'Ten million', 'One hundred million'],
+              a: 2,
+              why: ['10^{8} is not 10 × 8.', 'That is 10^{7}.', ''],
+              hint: 'A 1 with eight zeros.',
+              ok: '100 000 000 is one hundred million.',
+            },
+            {
+              q: 'Write 1 000 000 000 as a power of 10.',
+              parts: ['10', { v: 9, up: 1 }],
+              why: [
+                [[10], 'Count only the zeros, not the 1.'],
+                [[8], 'Count the zeros again: three groups of three.'],
+              ],
+              hint: 'How many zeros are there?',
+              ok: 'Nine zeros: one thousand million, a billion.',
+            },
+            {
+              q: 'Work out 6.04 × 10^{4} + 600.',
+              parts: ['6.04 × 10^{4} = ', 60400, '\nTogether: ', 61000],
+              why: [
+                [[6.04, 606.04], 'A 0 at the end of a decimal changes nothing. Move the digits.'],
+                [[604, 1204], 'Four places, not two.'],
+                [[604000, 604600], 'Four places, not five.'],
+              ],
+              hint: 'First the power: four places to the left.',
+              ok: 'Multiply first, then add.',
+            },
+            {
+              q: 'Work out 92 000 ÷ 10^{5}.',
+              parts: [0.92, ''],
+              why: [
+                [[9.2], 'Five places, not four.'],
+                [[92], 'You took off the three zeros. Two places more.'],
+                [[0.092], 'Five places, not six.'],
+              ],
+              hint: 'Three places take you to 92. Two more.',
+              ok: '92 000 is less than 100 000, so the answer is less than 1.',
+            },
+            {
+              q: 'Find the missing index.',
+              parts: ['0.51 × 10', { v: 5, up: 1 }, ' = 51 000'],
+              why: [
+                [[3], 'Three zeros, but the digits start after the point.'],
+                [[2], 'That gives 51.'],
+                [[4], 'That gives 5100.'],
+              ],
+              hint: '0.51 → 5.1 → 51 → …',
+              ok: 'The 5 moves from the tenths to the ten thousands: five places.',
+            },
+            {
+              q: 'Find the missing number.',
+              parts: [470, ' ÷ 10^{3} = 0.47'],
+              why: [
+                [[0.00047], 'Go back: multiply by 10^{3}.'],
+                [[47], 'That is only two places.'],
+                [[4700], 'That is four places.'],
+              ],
+              hint: 'Go back: 0.47 × 10^{3}.',
+              ok: '470 ÷ 1000 = 0.47.',
+            },
+            {
+              q: 'Classify these numbers: which ones have the value 640?',
+              cols: 1,
+              options: [
+                '6.4 × 10^{2}',
+                '64 × 10^{2}',
+                '64 000 ÷ 10^{2}',
+                '0.064 × 10^{4}',
+                '6 400 000 ÷ 10^{3}',
+              ],
+              a: ['6.4 × 10^{2}', '64 000 ÷ 10^{2}', '0.064 × 10^{4}'],
+              why: { '64 × 10^{2}': 'That is 6400.', '6 400 000 ÷ 10^{3}': 'That is 6400.' },
+              hint: 'Work out each one.',
+              ok: 'Many calculations can have the same value.',
+            },
+            {
+              q: 'The formula is mg = kg × 10^{6}. Change 2.7 kg into mg, and 450 000 mg into kg.',
+              parts: ['2.7 kg = ', 2700000, ' mg\n450 000 mg = ', 0.45, ' kg'],
+              why: [
+                [[2700, 450], '10^{3} changes kg into g. For mg you need 10^{6}.'],
+                [[2700000, 4.5], 'Divide by 10^{6}: six places.'],
+                [[270000, 0.45], 'Six places, not five.'],
+              ],
+              hint: '× 10^{6} from kg to mg, and ÷ 10^{6} back.',
+              ok: 'Back is the inverse: kg = mg ÷ 10^{6}.',
+            },
+            {
+              q: 'Which number is the greatest?',
+              options: ['9.6 × 10^{3}', '0.7 × 10^{5}', '8.1 × 10^{4}'],
+              a: 2,
+              why: ['That is 9600.', 'That is 70 000. The greatest index does not always win.', ''],
+              hint: 'Write all three as plain numbers.',
+              ok: '81 000 is greater than 70 000 and 9600.',
+            },
+            {
+              q: 'A student says: “For × 10^{3}, write three zeros at the end.” Where is this wrong?',
+              options: ['45 × 10^{3}', '4.5 × 10^{3}', '450 × 10^{3}'],
+              a: 1,
+              why: ['45 000 is right.', '', '450 000 is right.'],
+              hint: 'What is 4.5000?',
+              ok: '4.5000 is still 4.5. Move the digits: 4500. The rule works for whole numbers only.',
+            },
+          ],
+          end: 'You can multiply and divide by powers of 10.',
+          how: [
+            'For every question',
+            'The index says how many places.',
+            '×: to the left, greater. ÷: to the right, smaller.',
+            'Fill empty places with 0.',
+          ],
+          words: [
+            ['10^{3}', '10 × 10 × 10 = 1000'],
+            ['Index, indices', 'The small raised number, or several of them'],
+            ['10^{1}', '10'],
+            ['Classify', 'Put into groups'],
+            ['× 10^{3}', 'Three places to the left'],
+            ['÷ 10^{3}', 'Three places to the right'],
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Places.pictures,
+            steps: [
+              Places.powerStep(
+                {
+                  id: 'move',
+                  tab: 'Move',
+                  how: [
+                    'What to look for',
+                    'How many zeros has the power?',
+                    'Does the number get greater or smaller?',
+                    'As many places as the index says.',
+                  ],
+                },
+                DATA.move,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Three steps',
+                  'Write the power as a number.',
+                  'Move the digits.',
+                  'Is the answer greater or smaller, as it must be?',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

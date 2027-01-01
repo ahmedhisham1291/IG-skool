@@ -238,10 +238,14 @@ var Places = (function () {
 
   /**
    * Round to s significant figures: tap the first one, then the digit that decides, then the result. Tasks [{ q, n:
-   * '0.05072', s, opts: [[number, reason]], ok }].
+   * '0.05072', s, opts: [[number, reason]], ok }]. With d instead of s it rounds to d decimal places: tap the last
+   * digit to keep first.
    */
   function roundStep(base, d) {
+    var NTH = ['', '1st', '2nd', '3rd', '4th', '5th'];
     var find = function (t) {
+      var point = t.n.indexOf('.');
+      if (t.d) return [point + t.d, point + t.d + 1];
       var a = t.n.search(/[1-9]/);
       var list = [];
       for (var i = a; i < t.n.length; i += 1) if (t.n[i] !== '.') list.push(i);
@@ -260,12 +264,14 @@ var Places = (function () {
           };
           head(ui, s, d, ok, 'Number');
           var figures = find(t);
-          var key = figures[t.s];
+          var key = figures[t.d ? 1 : t.s];
           var said = '';
           ui.board(
             t.n.split('').map(function (c, i) {
               if (c === '.') return { t: '.', cls: 'bare' };
-              var kept = k && figures.indexOf(i) >= 0 && i < (k > 1 ? key : figures[0] + 1);
+              var kept = t.d
+                ? k && i <= figures[0]
+                : k && figures.indexOf(i) >= 0 && i < (k > 1 ? key : figures[0] + 1);
               return {
                 t: c,
                 label: 'Digit ' + (t.n.slice(0, i).replace('.', '').length + 1) + ': ' + c,
@@ -288,6 +294,28 @@ var Places = (function () {
           );
           if (ok(s.at)) return Lab.finish(ui, s, d.length, ok, t.ok, 'number');
           var some = t.s === 1 ? 'the first figure' : 'the first ' + t.s + ' figures';
+          if (k < 2 && t.d) {
+            ui.line(
+              k
+                ? 'You keep the green digits. Tap the digit that decides.'
+                : 'Tap the digit in the ' + NTH[t.d] + ' decimal place.',
+            );
+            if (s.bad !== null) {
+              var tapped = Number(String(s.bad).slice(1));
+              if (!k)
+                said =
+                  tapped < t.n.indexOf('.')
+                    ? 'That digit is in front of the decimal point.'
+                    : 'Count from the decimal point to the right: 1st, 2nd, 3rd.';
+              else
+                said =
+                  tapped < key
+                    ? 'You keep that one. Look at the next digit.'
+                    : 'Only the next digit decides.';
+              ui.say(said, 'bad');
+            }
+            return undefined;
+          }
           if (k < 2) {
             ui.line(
               k
