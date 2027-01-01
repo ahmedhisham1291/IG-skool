@@ -68,10 +68,19 @@ function failures(keys: Keyed[], find: (k: Keyed) => string[]): string[] {
   return keys.flatMap((k) => find(k).map((text) => `${k.where}: ${text}`));
 }
 
-// Every key is marked tens of times: seconds in all, more on a busy CI machine.
+/**
+ * The keys in equal parts, each a test of its own: every key is marked tens of times, which takes a
+ * minute in all on a busy CI machine, and the time limit holds for one test.
+ */
+const PARTS = Array.from(
+  { length: 10 },
+  (_, part) => [part + 1, KEYS.filter((_key, i) => i % 10 === part)] as const,
+);
+
 describe('exact keys in content/ and answers with a name', { timeout: 60_000 }, () => {
   it('has keys and points to check', () => {
     expect(KEYS.length).toBeGreaterThan(600);
+    expect(PARTS.flatMap(([, keys]) => keys)).toHaveLength(KEYS.length);
     expect(POINTS.length).toBeGreaterThan(200);
   });
 
@@ -79,8 +88,8 @@ describe('exact keys in content/ and answers with a name', { timeout: 60_000 }, 
     expect(failures(KEYS, (k) => k.right.filter((text) => !isRight(k.key, text)))).toEqual([]);
   });
 
-  it('accepts a name and = before each of them', () => {
-    const missed = failures(KEYS, (k) =>
+  it.each(PARTS)('accepts a name and = before each of them, part %i', (_part, keys) => {
+    const missed = failures(keys, (k) =>
       nameable(k.right)
         .flatMap((text) => NAMES.map((name) => name + text))
         .filter((text) => !isRight(k.key, text)),
@@ -99,8 +108,8 @@ describe('exact keys in content/ and answers with a name', { timeout: 60_000 }, 
     expect(missed).toEqual([]);
   });
 
-  it('refuses each wrong answer, also with a name or a label before it', () => {
-    const leaked = failures(KEYS, (k) =>
+  it.each(PARTS)('refuses each wrong answer, also with a name, part %i', (_part, keys) => {
+    const leaked = failures(keys, (k) =>
       k.wrong
         .flatMap((text) => ['', ...NAMES, ...LABELS].map((before) => before + text))
         .filter((text) => isRight(k.key, text)),
@@ -108,8 +117,8 @@ describe('exact keys in content/ and answers with a name', { timeout: 60_000 }, 
     expect(leaked).toEqual([]);
   });
 
-  it('refuses other shapes around a right answer', () => {
-    const leaked = failures(KEYS, (k) =>
+  it.each(PARTS)('refuses other shapes around a right answer, part %i', (_part, keys) => {
+    const leaked = failures(keys, (k) =>
       nameable(k.right)
         .flatMap((t) => [
           `not ${t}`,
