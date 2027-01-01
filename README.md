@@ -72,4 +72,4 @@ pnpm functions:sync && (cd supabase/functions && deno test --allow-all)   # Edge
 pnpm format      # fix formatting
 ```
 
-CI jobs: `checks` (install, lint, typecheck, unit tests), `web-build`, `mobile-bundle`, `db` (Supabase start, `db reset`, `test db`), `functions` (`deno lint`, `deno test`, every function bundles for deployment), `secrets` (gitleaks) and `supply-chain` (actions pinned to SHAs, `pnpm audit --audit-level high`). The `CodeQL` workflow scans the code on every pull request and weekly.
+CI jobs: `checks` (install, lint, typecheck, unit tests), `web-pages` and `labs` (in three parts), which `web-build` sums up, `mobile-bundle`, `db` (Supabase start, `db reset`, `test db`), `functions` (`deno lint`, `deno test`, every function bundles for deployment), `secrets` (gitleaks) and `supply-chain` (actions pinned to SHAs, `pnpm audit --audit-level high`). The `CodeQL` workflow scans the code on every pull request and weekly.

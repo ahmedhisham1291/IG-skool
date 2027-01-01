@@ -176,3 +176,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0186](0186-exam-reports.md) | The report of a finished exam, kept in both accounts, shown on the screen only |
 | [0187](0187-quiz-banks.md) | A lesson quiz shows 10 questions from a bank of any size, and the question bank joins the quizzes |
 | [0188](0188-chapter-exam-banks.md) | Every chapter exam has 24 questions and 40 marks, drawn from a bank that holds the question bank |
+| [0189](0189-labs-check-in-parts.md) | The lab check runs in three parts at the same time; `web-build` is green only when all of them are |
