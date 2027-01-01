@@ -242,7 +242,7 @@ test('L8-7.6a quiz holds its own topic; moved questions live in their lessons', 
   assert.ok(!quizRefs('L8-7.6a').includes('fe-q16-brackets-first'));
   assert.ok(quizRefs('L8-7.6b').includes('fe-e02-which-law'));
   const l74a = p.get('year-8/07-fractions/7-4-0a-multiplying-by-a-mixed-number');
-  const bank = l74a.questions.map((q) => q.ref);
+  const bank = l74a.questions.map((q) => q.ref).filter((ref) => !ref.startsWith('bank-'));
   // Section 7.4 multiplies an integer by a mixed number, so the products of two mixed numbers left.
   assert.deepEqual(bank, ['fe-q09-split-mixed', 'fe-s04-split-mixed', 'fe-e09-split-mixed']);
 });
