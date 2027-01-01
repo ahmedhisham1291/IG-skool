@@ -661,6 +661,10 @@ Decided by the owner on 1 January 2027: no attempt at an exam repeats a question
 
 Asked by the owner on 1 January 2027: 4 attempts at each exam with the grade of each kept, and every question a kid could not solve joins the questions to review again (docs/adr/0192). Done when: every chapter exam has 4 attempts that share no question, the exam's first page lists the grade of each attempt, a question missed in a handed-in exam is in Master My Mistakes, tests cover who sees what and when, and CI is green.
 
+## W563 Pictures for the shape questions of the other Level 9 chapters
+
+Approved as W561. 78 questions of Chapters 2, 4, 5, 7, 8 and 15: lengths with letters, angles on a line and round a point, circles, frequency polygons and lines of best fit. The back-to-back stem-and-leaf diagrams keep their rows in the text: there is no drawing of that kind yet. Questions that ask for the type of a correlation, a formula or a number of sides stay without a picture: it would be the answer. Done when: as in W556.
+
 ## W540 The question bank in the chapter exams
 
 Asked by the owner on 1 January 2027: each chapter exam holds every question of the bank (docs/adr/0183) that belongs to its chapter, next to the questions it has, which stay; a chapter without an exam gets one. The same day: every chapter exam has the same time, the same number of questions and the same marks, weighted by the marks in the twenty papers. Done when: every bank question is in its chapter's exam, all 31 exams of Levels 8 and 9 have 24 questions, 40 marks, 45 minutes and 2 attempts, every attempt asks about every lesson of the chapter, no old question is changed or removed, and CI is green (docs/adr/0188).

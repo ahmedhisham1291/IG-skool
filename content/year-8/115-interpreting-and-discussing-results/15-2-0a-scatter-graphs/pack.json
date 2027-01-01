@@ -396,7 +396,34 @@
       "solution_md": "Start at $6$ on the horizontal axis. Go up to the line, then across to the vertical axis: it reads $29.7$.\n\nTo the nearest whole number the estimate is **$30$**. It is an estimate, because the real points are not all on the line.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"]
+      "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"],
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 8,
+          "step": 1,
+          "label": "Revision (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 40,
+          "step": 5,
+          "label": "Mark"
+        },
+        "paths": [
+          {
+            "points": [
+              [2, 17.9],
+              [8, 35.6]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line of best fit of the question"
+      }
     },
     {
       "ref": "sg12-est-temp",
@@ -409,7 +436,34 @@
       "solution_md": "Start at $5$ on the horizontal axis. Go up to the line, then across to the vertical axis: it reads $40.2$.\n\nTo the nearest whole number the estimate is **$40$**. It is an estimate, because the real points are not all on the line.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"]
+      "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"],
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 7,
+          "step": 1,
+          "label": "Screen time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 90,
+          "step": 10,
+          "label": "Battery left (%)"
+        },
+        "paths": [
+          {
+            "points": [
+              [1, 87.6],
+              [7, 16.5]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line of best fit of the question"
+      }
     },
     {
       "ref": "sg13-est-scooter",
@@ -421,7 +475,34 @@
       "solution_md": "Start at $3$ on the horizontal axis. Go up to the line, then across to the vertical axis: it reads $38.4$.\n\nTo the nearest whole number the estimate is **$38$**. It is an estimate, because the real points are not all on the line.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"]
+      "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"],
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 7,
+          "step": 1,
+          "label": "Age (years)"
+        },
+        "y": {
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "label": "Price (thousand pounds)"
+        },
+        "paths": [
+          {
+            "points": [
+              [1, 46.2],
+              [7, 22.8]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line of best fit of the question"
+      }
     },
     {
       "ref": "sg14-line-where",
@@ -773,7 +854,34 @@
         "multi-step",
         "scatter graphs",
         "correlation"
-      ]
+      ],
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 60,
+          "step": 10,
+          "label": "Age (years)"
+        },
+        "y": {
+          "min": 0,
+          "max": 35,
+          "step": 5,
+          "label": "Time (minutes)"
+        },
+        "paths": [
+          {
+            "points": [
+              [20, 22],
+              [60, 34]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line of best fit of the question"
+      }
     },
     {
       "ref": "x15-sg-est-phone",
@@ -794,7 +902,35 @@
         "multi-step",
         "scatter graphs",
         "correlation"
-      ]
+      ],
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 18,
+          "step": 2,
+          "label": "Screen size (cm)"
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "step": 2,
+          "label": "Price (thousand pounds)"
+        },
+        "paths": [
+          {
+            "points": [
+              [12, 8],
+              [18, 20]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line of best fit of the question"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "x15-sg-outlier-taxi",
@@ -1107,7 +1243,34 @@
       "solution_md": "This time the value you know is on the **vertical** axis. Start at $14$ there, go across to the line, then down to the horizontal axis: it reads $4$.\n\nThe estimate is **$4$** hours.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"]
+      "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"],
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 8,
+          "step": 1,
+          "label": "Practice (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 18,
+          "step": 2,
+          "label": "Mistakes"
+        },
+        "paths": [
+          {
+            "points": [
+              [2, 18],
+              [8, 6]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line of best fit of the question"
+      }
     },
     {
       "ref": "sg24-back-dog",
@@ -1121,7 +1284,34 @@
       "solution_md": "This time the value you know is on the **vertical** axis. Start at $270$ there, go across to the line, then down to the horizontal axis: it reads $15$.\n\nThe estimate is **$15$** kg.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"]
+      "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"],
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 20,
+          "step": 2,
+          "label": "Mass (kg)"
+        },
+        "y": {
+          "min": 0,
+          "max": 350,
+          "step": 50,
+          "label": "Food (g)"
+        },
+        "paths": [
+          {
+            "points": [
+              [5, 110],
+              [20, 350]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line of best fit of the question"
+      }
     },
     {
       "ref": "sg25-back-stall",
@@ -1134,7 +1324,35 @@
       "solution_md": "This time the value you know is on the **vertical** axis. Start at $55$ there, go across to the line, then down to the horizontal axis: it reads $40$.\n\nThe estimate is **$40$** pounds.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"]
+      "tags": ["level-2", "reasoning", "line of best fit", "scatter graphs", "correlation"],
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 5,
+          "label": "Price (pounds)"
+        },
+        "y": {
+          "min": 0,
+          "max": 90,
+          "step": 10,
+          "label": "Number sold"
+        },
+        "paths": [
+          {
+            "points": [
+              [20, 85],
+              [50, 40]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the line of best fit of the question"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "sg26-odd-dog",

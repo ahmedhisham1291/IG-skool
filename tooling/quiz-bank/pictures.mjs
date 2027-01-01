@@ -74,7 +74,35 @@ export const circle = (show, value, unit, text) => ({
   round: [{ part: 0, show, ...(text ? { text } : {}) }],
 });
 
+/** Angles next to each other on a straight line or round a point, and the one that is left. */
+const leftOver = ({ s }) => {
+  const sizes = degrees(s);
+  const [n] = numbers(s);
+  const given = /^Mona/.test(s) ? Array(n).fill(sizes.at(-1)) : sizes;
+  const turn = /round a point/.test(s) ? 360 : 180;
+  const left = turn - given.reduce((a, b) => a + b, 0);
+  // Three angles that fill half a turn leave no room for the letter.
+  return (
+    left > 0 &&
+    left !== 180 && {
+      f: {
+        kind: 'lines',
+        scale: 'sketch',
+        figure: {
+          form: 'point',
+          angles: [...given.map((size) => ({ size })), { size: left, text: 'x' }],
+        },
+      },
+      c: says(`${turn} - ${given.join(' - ')} = ${left}`),
+      // What is left may be as big as an angle that is given.
+      ...(given.includes(left) ? { reads: true } : {}),
+    }
+  );
+};
+
 const RULES = {
+  'own-105-5-4-0a-k4': leftOver,
+  'own-105-5-4-0b-k4': leftOver,
   'own-5-5-2-0a-k3': ({ s }) => exteriors(degrees(s)),
   'own-5-5-3-0b-k4': ({ s }) => bisected(degrees(s)),
   'own-5-5-3-0c-k2': ({ s }) =>

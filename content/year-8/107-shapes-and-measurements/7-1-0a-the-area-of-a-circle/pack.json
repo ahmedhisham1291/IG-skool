@@ -338,7 +338,26 @@
       "solution_md": "With $3.14$: $3.14 \\times 20^2 = 3.14 \\times 400 = 1256$ cm$^2$. The difference is $1256.637... - 1256 = 0.637...$ Percentage difference $= 0.637... \\div 1256.637... \\times 100 = 0.0507...$, so $0.05\\%$. Dividing by $1256$ in place of the accurate answer gives the same to $2$ decimal places here, but the rule divides by the accurate answer.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-3", "multi-step", "area", "pi"]
+      "tags": ["level-3", "multi-step", "area", "pi"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 20
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the circle of the question"
+      }
     },
     {
       "ref": "e03-area-decimal",
@@ -469,7 +488,44 @@
       "solution_md": "Large: $r = 15$, area $= 225\\pi$. Small: $r = 10$, area $= 100\\pi$ each, so $200\\pi$ for two. Difference: $225\\pi - 200\\pi = 25\\pi = 78.539...$, so $78.5$ cm$^2$. Comparing one small pizza gives $392.7$, which answers a different question.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "problem solving", "area", "multi-step", "context"]
+      "tags": ["level-3", "problem solving", "area", "multi-step", "context"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 15
+          },
+          {
+            "shape": "circle",
+            "radius": 10,
+            "at": [27.4, 0]
+          },
+          {
+            "shape": "circle",
+            "radius": 10,
+            "at": [49.2, 0]
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          },
+          {
+            "part": 1,
+            "show": "diameter"
+          },
+          {
+            "part": 2,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*(30^2 - 2*20^2)/4"
+      }
     },
     {
       "ref": "c01-what-is-r",
@@ -1084,7 +1140,44 @@
       "solution_md": "Large: $r = 4.5$, area $= 20.25\\pi$. Small: $r = 3$, area $= 9\\pi$ each, so $18\\pi$ for two. Difference: $20.25\\pi - 18\\pi = 2.25\\pi = 7.068...$, so $7.1$ m$^2$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "problem solving", "area", "multi-step", "context"]
+      "tags": ["level-3", "problem solving", "area", "multi-step", "context"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 4.5
+          },
+          {
+            "shape": "circle",
+            "radius": 3,
+            "at": [8.22, 0]
+          },
+          {
+            "shape": "circle",
+            "radius": 3,
+            "at": [14.76, 0]
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          },
+          {
+            "part": 1,
+            "show": "diameter"
+          },
+          {
+            "part": 2,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "pi*(9^2 - 2*6^2)/4"
+      }
     },
     {
       "ref": "bank-t189-1",
