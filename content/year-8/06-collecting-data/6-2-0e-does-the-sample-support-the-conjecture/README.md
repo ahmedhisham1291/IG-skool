@@ -8,3 +8,5 @@ One-topic lesson L8-6.2e (docs/adr/0112): Say whether the results of a sample su
 - No video and no lab yet.
 
 All questions, solutions and texts are our own work: our own stories, names and numbers.
+
+- Lab: `lab.src.html`, a plain lab (docs/adr/0156), "What do the results say?". Steps: Again, Work out; then ten practice questions of every type of our topic list, with the special cases. Our own numbers and words.

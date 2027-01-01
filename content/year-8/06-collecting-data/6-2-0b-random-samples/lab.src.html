@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Choosing a sample lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Choosing a sample<small>Level 8, Chapter 6</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers charts surveys samples -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Let chance decide',
+          intro: 'In a random sample everybody has the same chance. Nobody chooses, not even you.',
+          words: [
+            ['Random', 'chosen by chance'],
+            ['A full list', 'everybody has a number'],
+            ['The same number again', 'leave it out and draw again'],
+            ['Advantage', 'what is good about a way'],
+            ['Disadvantage', 'what is not so good'],
+          ],
+          draw: [
+            {
+              q: '20 pupils have a number. Choose 5 of them by chance.',
+              all: 20,
+              across: 10,
+              need: 5,
+              draws: [13, 4, 13, 18, 7, 11],
+              ok: 'The 13 came twice. A person can be in the sample only once.',
+            },
+            {
+              q: 'Now 24 pupils. The machine gives numbers from 1 to 30. Choose 6.',
+              all: 24,
+              across: 8,
+              need: 6,
+              draws: [9, 27, 2, 16, 9, 21, 30, 5, 12],
+              ok: '27 and 30 are not on the list, and 9 came twice. Just draw again.',
+            },
+          ],
+          good: [
+            {
+              q: 'Is it an advantage or a disadvantage?',
+              groups: ['Advantage', 'Disadvantage'],
+              items: [
+                ['Names from a hat: everybody has the same chance', 0, 'This is what you want.'],
+                ['The 20 pupils in the front row: it is quick', 0, 'Quick is good.'],
+                [
+                  'The 20 pupils in the front row: they may be alike',
+                  1,
+                  'Pupils from the back are missing.',
+                ],
+                ['Names from a hat: you need a full list', 1, 'Making the list takes work.'],
+                [
+                  'Only your friends: they may all think the same',
+                  1,
+                  'Then you hear only one opinion.',
+                ],
+              ],
+              ok: 'Every way has both. Say both before you choose.',
+            },
+          ],
+          work: [
+            {
+              q: 'You draw 15 names from a list of 300.',
+              parts: ['The chance to be chosen: 1 in ', 20, '\nAs a percentage: ', 5, '%'],
+              why: [
+                [[15, 5], 'Divide 300 by 15.'],
+                [[20, 20], '15 ÷ 300 = 0.05.'],
+                [[285, 5], 'Divide, do not subtract.'],
+              ],
+              hint: '300 ÷ 15. And 15 ÷ 300 × 100.',
+              ok: 'Everybody has the same chance: 1 in 20.',
+            },
+            {
+              q: 'A club has 90 children and 60 adults. You want 10 people, in the same parts, each group drawn by chance.',
+              parts: ['Children: ', 6, '\nAdults: ', 4],
+              why: [
+                [[5, 5], 'There are more children than adults.'],
+                [[4, 6], 'It is the other way round.'],
+                [[9, 1], '90 of 150 is 60%.'],
+              ],
+              hint: '90 ÷ 150 = 0.6.',
+              ok: '60% of 10 is 6. So every group is in the sample.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Which way is random?',
+              options: [
+                'Choose 12 pupils who look nice',
+                'Write all names on cards, mix them, draw 12',
+                'Take the first 12 in the list',
+                'Ask who wants to take part',
+              ],
+              a: 1,
+              why: [
+                'Then you decide, not chance.',
+                '',
+                'Only the first 12 names have a chance.',
+                'Then you get only people who like surveys.',
+              ],
+              hint: 'Who decides?',
+              ok: 'Every card has the same chance.',
+            },
+            {
+              q: 'You draw 8 numbers for a list of 50: 31, 7, 44, 7, 62, 19, 50, 3. How many people do you have so far?',
+              parts: [6, ' people'],
+              why: [
+                [[8], 'One number came twice, and one is not on the list.'],
+                [[7], 'Look for two problems, not one.'],
+                [[5], '50 is on the list.'],
+              ],
+              hint: 'Leave out the second 7 and the 62.',
+              ok: '31, 7, 44, 19, 50 and 3.',
+            },
+            {
+              q: 'You want to know how much pupils read. You ask 30 pupils in the library at break. What is the disadvantage?',
+              options: [
+                'It takes too long',
+                '30 is too many',
+                'You need a full list',
+                'Pupils who never go to the library are missing',
+              ],
+              a: 3,
+              why: [
+                'It is quick. That is an advantage.',
+                'More people are better.',
+                'You need no list for it.',
+                '',
+              ],
+              hint: 'Who is not in the library?',
+              ok: 'One place leaves people out.',
+            },
+            {
+              q: 'How do you make this better: "I ask 24 pupils in the library how much they read"?',
+              options: [
+                'Ask 48 pupils in the library',
+                'Draw 4 names from each of 6 classes',
+                'Ask the same 24 pupils again',
+                'Ask only pupils with a book',
+              ],
+              a: 1,
+              why: [
+                'Pupils who never go there are still missing.',
+                '',
+                'You get the same answers.',
+                'That leaves out even more pupils.',
+              ],
+              hint: 'Who is missing now?',
+              ok: 'The same number of pupils, but more kinds of pupils.',
+            },
+            {
+              q: 'Could all 10 people in a random sample be boys, when half of the pupils are girls?',
+              options: [
+                'Yes, but it is very unlikely',
+                'No, this is impossible',
+                'Yes, it happens most of the time',
+              ],
+              a: 0,
+              why: ['', 'Chance has no rule against it.', 'Most samples have about 5 girls.'],
+              hint: 'Think of ten heads in a row with a coin.',
+              ok: 'Random does not promise a perfect copy. Larger samples are safer.',
+            },
+            {
+              q: 'You think that young and old people answer differently. What do you do?',
+              options: [
+                'Take only young people',
+                'Do not ask about the age',
+                'Take people of every age group',
+                'Ask only people of 40, in the middle',
+              ],
+              a: 2,
+              why: [
+                'Then the old ones are missing.',
+                'Then you never find out.',
+                '',
+                'They do not speak for the young and the old.',
+              ],
+              hint: 'Both groups must be in the sample.',
+              ok: 'Age is a factor here. Include every group.',
+            },
+            {
+              q: 'A list has 240 names. Each one has a chance of 1 in 12. How many names are in the sample?',
+              parts: [20, ' names'],
+              why: [
+                [[12], 'That is not the number of names. Divide 240 by 12.'],
+                [[2880], 'Divide, do not multiply.'],
+                [[228], 'Divide, do not subtract.'],
+              ],
+              hint: '240 ÷ 12.',
+              ok: '20 of 240 is 1 in 12.',
+            },
+            {
+              q: 'You use a dice to choose one of 6 teams. What must be true for a fair choice?',
+              options: [
+                'The 6 comes more often',
+                'You throw it on a table',
+                'Each side has the same chance',
+                'The teams are equally good',
+              ],
+              a: 2,
+              why: [
+                'Then team 6 has a better chance.',
+                'The place does not matter.',
+                '',
+                'The choice is fair also for bad teams.',
+              ],
+              hint: 'What does "random" mean?',
+              ok: '1 in 6 for each team.',
+            },
+            {
+              q: 'Tap all ways where chance decides.',
+              cols: 2,
+              options: [
+                'A computer picks 50 numbers',
+                'You close your eyes and draw a card',
+                'You pick names that you know',
+                'You take the tallest pupils',
+              ],
+              a: ['A computer picks 50 numbers', 'You close your eyes and draw a card'],
+              why: {
+                'You pick names that you know': 'You decide.',
+                'You take the tallest pupils': 'The height decides.',
+              },
+              hint: 'Could you know the result before?',
+              ok: 'Nobody can know these two before.',
+            },
+            {
+              q: 'A list has 24 children and 36 adults. You draw one name by chance. What is the probability of a child?',
+              parts: [40, '%'],
+              why: [
+                [[24], '24 is the number. Divide it by 60.'],
+                [[60], 'That is the probability of an adult.'],
+                [[66.7], 'Divide by all people, not by the adults.'],
+              ],
+              hint: '24 ÷ 60 × 100.',
+              ok: 'So in a large random sample about 40% are children.',
+            },
+          ],
+          end: 'You can choose a sample by chance.',
+          how: [
+            'For every question',
+            'Does everybody have the same chance?',
+            'Who is left out?',
+            'What is good, and what is not?',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Samples.pictures,
+            steps: [
+              Samples.drawStep(
+                {
+                  id: 'draw',
+                  tab: 'Draw',
+                  how: [
+                    'What to look for',
+                    'Is the number on the list?',
+                    'Did it come before?',
+                    'Then leave it out and go on.',
+                  ],
+                },
+                DATA.draw,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'good',
+                  tab: 'Weigh',
+                  how: [
+                    'What to look for',
+                    'Quick, cheap, fair: good.',
+                    'Somebody is missing: not good.',
+                    'Much work: not good.',
+                  ],
+                },
+                DATA.good,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'List ÷ sample: 1 in how many.',
+                  'Groups: keep the same parts.',
+                  'Then draw in each group.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

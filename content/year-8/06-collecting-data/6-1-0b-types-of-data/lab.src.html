@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Types of data lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Types of data<small>Level 8, Chapter 6</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers charts surveys samples -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'A word, a count or a measurement?',
+          intro:
+            'Look between two values. Is there always another one? Then you measure. If not, you count.',
+          words: [
+            ['Categorical', 'words: a colour, a day'],
+            ['Discrete', 'counted: 0, 1, 2, 3'],
+            ['Continuous', 'measured: every value is possible'],
+            ['Be careful', 'some numbers are only names'],
+          ],
+          between: [
+            {
+              q: 'The number of eggs in a nest.',
+              line: [3, 4, 'eggs'],
+              more: [],
+              tiles: [
+                ['Continuous', 'There are no 3.5 eggs in a nest.'],
+                ['Discrete', ''],
+                ['Categorical', 'It is a number, and you can count it.'],
+              ],
+              ok: 'You count eggs. Between 3 and 4 there is nothing: discrete.',
+            },
+            {
+              q: 'The mass of one egg.',
+              line: [58, 59, 'g'],
+              more: [58.3, 58.52, 58.8],
+              tiles: [
+                ['Discrete', 'You do not count grams one by one. You use a scale.'],
+                ['Categorical', 'It is a number, not a word.'],
+                ['Continuous', ''],
+              ],
+              ok: 'You measure it. Between two values there is always another one: continuous.',
+            },
+            {
+              q: 'The colour of an egg.',
+              line: false,
+              words: ['white', 'brown', 'blue'],
+              tiles: [
+                ['Categorical', ''],
+                ['Discrete', 'You can count eggs, but a colour is a word.'],
+                ['Continuous', 'You cannot measure "brown" here.'],
+              ],
+              ok: 'The values are words: categorical.',
+            },
+          ],
+          sort: [
+            {
+              q: 'Be careful: what kind is it?',
+              groups: ['Categorical', 'Discrete', 'Continuous'],
+              items: [
+                ['Seats in a bus', 1, 'You count them.'],
+                [
+                  'Number on the front of a bus: 7, 12, 40',
+                  0,
+                  'Bus 40 is not "more" than bus 7. The number is a name.',
+                ],
+                ['Time for one trip', 2, 'You measure it with a clock.'],
+                ['Tickets sold in a day', 1, 'You count them.'],
+                ['Petrol in the tank', 2, '30.25 L is possible.'],
+              ],
+              ok: 'A number can be a name. Ask: does it make sense to add them?',
+            },
+          ],
+          work: [
+            {
+              q: 'A lift takes 10 people at a time. 87 people wait. People are discrete: you cannot send a part of a person.',
+              parts: ['87 ÷ 10 = ', 8.7, '\nThe lift goes ', 9, ' times'],
+              why: [
+                [[8.7, 8], 'Then 7 people are still waiting.'],
+                [[8.7, 8.7], 'The lift cannot go 8.7 times.'],
+                [[8.7, 10], '9 times 10 is already 90.'],
+              ],
+              hint: '8 trips take 80 people. And the other 7?',
+              ok: 'A count needs a whole number, so think which one.',
+            },
+            {
+              q: 'You pour 18.5 L of juice into 5 equal jugs. The amount of juice is continuous.',
+              parts: ['In each jug: ', 3.7, ' L'],
+              why: [
+                [[4], 'An amount can be a decimal. Do not round.'],
+                [[3.5], '5 × 3.5 = 17.5.'],
+                [[92.5], 'Divide by 5, do not multiply.'],
+              ],
+              hint: '18.5 ÷ 5.',
+              ok: '5 × 3.7 = 18.5. A measurement can have a decimal.',
+            },
+          ],
+          practice: [
+            {
+              q: 'What kind of data is the number of windows in a house?',
+              options: ['Continuous', 'Categorical', 'Discrete'],
+              a: 2,
+              why: ['There are no 6.5 windows.', 'It is a number that you count.', ''],
+              hint: 'Do you count or measure?',
+              ok: 'You count windows.',
+            },
+            {
+              q: 'What kind of data is the temperature in a room?',
+              options: ['Discrete', 'Continuous', 'Categorical'],
+              a: 1,
+              why: [
+                'Between 21° and 22° there is 21.4°.',
+                '',
+                '"Warm" is a word, but 21.4° is a measurement.',
+              ],
+              hint: 'Is there a value between 21° and 22°?',
+              ok: 'A thermometer measures.',
+            },
+            {
+              q: 'Tap everything that is categorical.',
+              cols: 2,
+              options: [
+                'Kind of tree',
+                'Number of leaves',
+                'Day of the week',
+                'Mass of a bag',
+                'Way to school',
+              ],
+              a: ['Kind of tree', 'Day of the week', 'Way to school'],
+              why: {
+                'Number of leaves': 'You count leaves.',
+                'Mass of a bag': 'You measure a mass.',
+              },
+              hint: 'Which values are words?',
+              ok: 'Palm, Monday, by bus: words.',
+            },
+            {
+              q: 'Shoe sizes are 38, 38.5, 39, 39.5. Why are they discrete?',
+              options: [
+                'They are decimals',
+                'Feet are all different',
+                'They are not discrete',
+                'There is no size between 38 and 38.5',
+              ],
+              a: 3,
+              why: [
+                'A decimal alone does not decide it.',
+                'The length of a foot is continuous, but the size is not.',
+                'Can you buy size 38.2?',
+                '',
+              ],
+              hint: 'Can you buy size 38.2?',
+              ok: 'Discrete data can have decimals, when there are gaps between the values.',
+            },
+            {
+              q: 'Tap every value that is not possible for the number of goals in a match.',
+              cols: 3,
+              options: ['0', '2.5', '3', '−1', '11'],
+              a: ['2.5', '−1'],
+              why: {
+                0: 'A match can end without a goal.',
+                3: '3 goals are possible.',
+                11: 'It is a lot, but it is possible.',
+              },
+              hint: 'Goals are counted from 0.',
+              ok: 'Only 0, 1, 2, 3 and so on.',
+            },
+            {
+              q: 'Three pupils measure the same table: 1.5 m, 1.52 m and 1.518 m. Who is wrong?',
+              options: [
+                'The first one',
+                'Nobody: they measured more or less exactly',
+                'The last one',
+                'All three',
+              ],
+              a: 1,
+              why: [
+                '1.5 m is right to one decimal place.',
+                '',
+                '1.518 m is the most exact one.',
+                'All three can be right.',
+              ],
+              hint: 'Round 1.518 to 2 and to 1 decimal places.',
+              ok: 'Every measurement is rounded.',
+            },
+            {
+              q: 'The mean number of brothers and sisters in a class is 1.6. Is this possible?',
+              options: [
+                'Yes, a mean can be a decimal',
+                'No, there is no 0.6 of a brother',
+                'No, it must be rounded to 2',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Nobody has 1.6. It is sum ÷ number of pupils.',
+                'A rounded mean is less exact.',
+              ],
+              hint: 'How do you work out a mean?',
+              ok: 'The data are discrete, but their mean need not be a whole number.',
+            },
+            {
+              q: 'You are "13" for a whole year. What kind of data is your age, really?',
+              options: ['Discrete', 'Categorical', 'Continuous'],
+              a: 2,
+              why: [
+                'We only say whole years. You get older every second.',
+                'It is a number that you can measure.',
+                '',
+              ],
+              hint: 'Are you older today than last month?',
+              ok: 'Age is time. We only round it down.',
+            },
+            {
+              q: 'Which sentence about data is true?',
+              options: [
+                'All numbers are continuous',
+                'Words are discrete',
+                'A phone number is categorical',
+                'A count can be 4.2',
+              ],
+              a: 2,
+              why: [
+                'Counts are numbers too, and they are discrete.',
+                'Words are categorical.',
+                '',
+                'A count is a whole number.',
+              ],
+              hint: 'Does it make sense to add two phone numbers?',
+              ok: 'It is only a name for a phone.',
+            },
+            {
+              q: '19 pupils make groups of at most 4. How many groups do they need?',
+              parts: [5, ' groups'],
+              why: [
+                [[4.75], 'A group is a whole group.'],
+                [[4], 'Then 3 pupils have no group.'],
+                [[76], 'Divide, do not multiply.'],
+              ],
+              hint: '19 ÷ 4 = 4.75.',
+              ok: '4 groups of 4, and one group of 3.',
+            },
+          ],
+          end: 'You can tell the three kinds of data apart.',
+          how: [
+            'For every question',
+            'Is the value a word or a name? Categorical.',
+            'Do you count? Discrete.',
+            'Do you measure? Continuous.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Samples.pictures,
+            steps: [
+              Samples.betweenStep(
+                {
+                  id: 'between',
+                  tab: 'Look',
+                  how: [
+                    'What to look for',
+                    'Is the value a number?',
+                    'Look between two of them.',
+                    'Nothing there? It is a count.',
+                  ],
+                },
+                DATA.between,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'sort',
+                  tab: 'Sort',
+                  how: [
+                    'What to look for',
+                    'Count, measure or name?',
+                    'Is the number only a name?',
+                    'Is a half possible?',
+                  ],
+                },
+                DATA.sort,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Counts are whole numbers.',
+                  'Measurements can have decimals.',
+                  'Think before you round.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

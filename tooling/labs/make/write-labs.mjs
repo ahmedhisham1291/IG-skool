@@ -44,6 +44,7 @@ const NAMES = {
   curves: 'Curves',
   proportions: 'Proportions',
   builds: 'Builds',
+  samples: 'Samples',
 };
 const last = part?.split(' ').at(-1);
 if (part && !part.split(' ').every((name) => NAMES[name]))

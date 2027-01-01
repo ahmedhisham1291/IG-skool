@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Comparing sampling methods lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Comparing sampling methods<small>Level 8, Chapter 6</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers charts surveys samples -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Which way is better here?',
+          intro:
+            'There is no best way for everything. Say what is good, say what is not, then choose.',
+          words: [
+            ['Advantage', 'quick, cheap, fair'],
+            ['Disadvantage', 'slow, or somebody is missing'],
+            ['Who is missing?', 'always ask this first'],
+            ['More people', 'do not repair a wrong place'],
+          ],
+          crowd: [
+            {
+              q: 'A filled dot likes the new bus plan. 20 of 50 people do. Which way gives the best picture?',
+              crowd: '.x...x..x.x...x.x....x..x......xx.xxxxxxxxxx......',
+              across: 10,
+              yes: 'like it',
+              ways: [
+                [
+                  'All 20 people in the new bus',
+                  [30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49],
+                ],
+                ['Five neighbours', [2, 3, 4, 12, 13]],
+                [
+                  'Every 5th person on a list, from number 5',
+                  [4, 9, 14, 19, 24, 29, 34, 39, 44, 49],
+                ],
+              ],
+              best: 2,
+              no: [
+                '20 is a lot, but they all use this bus.',
+                'Five people who live next to each other are not enough.',
+                '',
+              ],
+              ok: 'Only ten people, but from the whole list: 40%, the same as in the whole group.',
+            },
+          ],
+          good: [
+            {
+              q: 'You ask 50 people in a park on a Sunday. Good or not so good?',
+              groups: ['Advantage', 'Disadvantage'],
+              items: [
+                ['It takes only one hour', 0, 'Quick is good.'],
+                ['You need no list of names', 0, 'That saves work.'],
+                ['People who work on Sunday are missing', 1, 'Some have no chance to be asked.'],
+                ['People who do not like parks are missing', 1, 'Some have no chance to be asked.'],
+                ['Most people there have time to answer', 0, 'So more people answer.'],
+              ],
+              ok: 'It is easy, but it leaves people out. Is that bad? It depends on your question.',
+            },
+          ],
+          work: [
+            {
+              q: 'Plan A: 80 interviews of 6 minutes each. Plan B: 80 sheets that people fill in at the same time. It takes 15 minutes, and 2 hours to read them.',
+              parts: ['Plan A: ', 8, ' hours\nPlan B: ', 2.25, ' hours'],
+              why: [
+                [[480, 135], 'That is in minutes. Divide by 60.'],
+                [[8, 2.15], '15 minutes are 0.25 of an hour.'],
+                [[8, 22], 'They all write at the same time: 15 minutes only once.'],
+              ],
+              hint: '80 × 6 minutes. And 2 hours + 15 minutes.',
+              ok: 'Plan B is faster. Plan A lets you explain and ask more.',
+            },
+            {
+              q: 'Sample 1: 200 people outside a sports hall, 150 do sport. Sample 2: 60 people from a full list, 27 do sport.',
+              parts: ['Sample 1: ', 75, '%\nSample 2: ', 45, '%'],
+              why: [
+                [[150, 27], 'Divide by the number of people.'],
+                [[75, 27], '27 ÷ 60.'],
+                [[45, 75], 'It is the other way round.'],
+              ],
+              hint: '150 ÷ 200 and 27 ÷ 60.',
+              ok: 'Sample 2 is smaller, but better: its people come from the whole list.',
+            },
+          ],
+          practice: [
+            {
+              q: 'You want to know how often people of a town go to the theatre. Which place is the worst for your questions?',
+              options: [
+                'At four places in the town',
+                'At the doors of homes in every street',
+                'At the theatre',
+                'At a street market and at a station',
+              ],
+              a: 2,
+              why: [
+                'Several places give a better mix.',
+                'That is slow, but good.',
+                '',
+                'Two places are better than one.',
+              ],
+              hint: 'Where does everybody say "often"?',
+              ok: 'Everybody there goes to the theatre.',
+            },
+            {
+              q: 'You want to know how people of a town travel. You ask on a website for cyclists. Who is missing most?',
+              options: [
+                'People who ride every day',
+                'People who like bikes',
+                'People who never ride a bike',
+                'People who have two bikes',
+              ],
+              a: 2,
+              why: [
+                'They visit this website.',
+                'They visit this website.',
+                '',
+                'They visit this website.',
+              ],
+              hint: 'Who does not open this website?',
+              ok: 'Ask in a place that all kinds of people use.',
+            },
+            {
+              q: 'What is the disadvantage of a random sample from a full list?',
+              options: [
+                'Some people have no chance',
+                'To make the list takes time',
+                'You choose your friends',
+                'It is never fair',
+              ],
+              a: 1,
+              why: [
+                'Everybody on the list has the same chance.',
+                '',
+                'Chance chooses.',
+                'It is the fairest way.',
+              ],
+              hint: 'What do you need before you can draw?',
+              ok: 'It is fair, but it is more work.',
+            },
+            {
+              q: 'A bigger sample from the same wrong place: does it help?',
+              options: [
+                'No, the same people are missing',
+                'Yes, more is always better',
+                'Yes, if it is at least 1000',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Who is missing with 10 people is also missing with 1000.',
+                '1000 people at a stadium still like sport.',
+              ],
+              hint: 'Who was missing before?',
+              ok: 'First the right place, then the right size.',
+            },
+            {
+              q: 'You have one day and want to test the water of a long river. Which plan is best?',
+              options: [
+                '20 tests at the bridge',
+                'One test every 2 km',
+                'One test at the start',
+                'Ask people on the river',
+              ],
+              a: 1,
+              why: [
+                'They all show the same place.',
+                '',
+                'The water can change on its way.',
+                'They cannot measure it with their eyes.',
+              ],
+              hint: 'The water can be different from place to place.',
+              ok: 'Equal steps along the river: a systematic sample.',
+            },
+            {
+              q: 'People pay 5 dollars to take part in a survey. What is the problem?',
+              options: [
+                'Few people will do it, and they are not like the others',
+                'It is too cheap',
+                'You get too many answers',
+                'There is no problem',
+              ],
+              a: 0,
+              why: ['', 'Would you pay for it?', 'The other way round.', 'Would you pay for it?'],
+              hint: 'Who pays to answer questions?',
+              ok: 'Only people with a very strong opinion will pay.',
+            },
+            {
+              q: 'Tap the two things that make this plan better: "I ask 30 pupils of grade 7 about school trips."',
+              cols: 2,
+              options: [
+                'Ask pupils of every grade',
+                'Choose them by chance',
+                'Ask 60 pupils of grade 7',
+                'Ask on a trip only',
+              ],
+              a: ['Ask pupils of every grade', 'Choose them by chance'],
+              why: {
+                'Ask 60 pupils of grade 7': 'The other grades are still missing.',
+                'Ask on a trip only': 'Then you miss pupils who stay at home.',
+              },
+              hint: 'Who is missing? Who decides?',
+              ok: 'Every group is in it, and nobody chooses friends.',
+            },
+            {
+              q: 'You have 600 dollars. One interview costs 4 dollars. One letter costs 1.50 dollars. How many more people can you reach with letters?',
+              parts: [250, ' people'],
+              why: [
+                [[400], 'That is the number of letters. Take the interviews away.'],
+                [[150], 'That is the number of interviews.'],
+                [[2.5], 'That is the difference in price.'],
+              ],
+              hint: '600 ÷ 1.5 and 600 ÷ 4.',
+              ok: '400 − 150. But many people never answer a letter.',
+            },
+            {
+              q: 'You send a form to 300 families, and 20% answer. Or you ask 75 parents at a sports day, and all answer. How many answers do you get?',
+              parts: ['Form: ', 60, ' answers\nThe sports day gives ', 15, ' more'],
+              why: [
+                [[300, 225], 'Only 20% of the families answer.'],
+                [[240, 165], 'That is how many do not answer.'],
+                [[60, 135], 'Subtract: 75 − 60.'],
+              ],
+              hint: '300 ÷ 5.',
+              ok: 'Count the answers, not the forms.',
+            },
+            {
+              q: 'Which sentence is a good reason for a choice?',
+              options: [
+                'I take a list, because it looks better',
+                'I take my friends, because they are nice',
+                'I take a list, because then everybody has a chance',
+                'I take the first five, because I am tired',
+              ],
+              a: 2,
+              why: [
+                'The look does not matter.',
+                'Nice people can all think the same.',
+                '',
+                'That is honest, but it is no good reason.',
+              ],
+              hint: 'Which reason is about the quality of the answer?',
+              ok: 'A good reason says why the result can be trusted.',
+            },
+          ],
+          end: 'You can compare ways to choose a sample.',
+          how: [
+            'For every question',
+            'Who is missing?',
+            'How much time and money?',
+            'Choose, and say why.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Samples.pictures,
+            steps: [
+              Surveys.crowdStep(
+                {
+                  id: 'crowd',
+                  tab: 'Try',
+                  how: [
+                    'What to look for',
+                    'A ring: this person is asked.',
+                    'Compare with "Everybody".',
+                    'More people is not always better.',
+                  ],
+                },
+                DATA.crowd,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'good',
+                  tab: 'Weigh',
+                  how: [
+                    'What to look for',
+                    'Does it save time or work?',
+                    'Does somebody have no chance?',
+                    'Both can be true for one way.',
+                  ],
+                },
+                DATA.good,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Compare percentages, not numbers.',
+                  '60 minutes are 1 hour.',
+                  'The better place beats the larger number.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

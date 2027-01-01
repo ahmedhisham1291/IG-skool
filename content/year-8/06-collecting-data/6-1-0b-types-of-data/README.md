@@ -8,3 +8,5 @@ One-topic lesson L8-6.1b (docs/adr/0112): Tell discrete, continuous and categori
 - No video and no lab yet.
 
 All questions, solutions and texts are our own work: our own stories, names and numbers.
+
+- Lab: `lab.src.html`, a plain lab (docs/adr/0156), "A word, a count or a measurement?". Steps: Look, Sort, Work out; then ten practice questions of every type of our topic list, with the special cases. Our own numbers and words.

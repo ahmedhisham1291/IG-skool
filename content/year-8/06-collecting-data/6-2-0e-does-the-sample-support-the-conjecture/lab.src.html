@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Does the sample support the conjecture? lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          Does the sample support the conjecture?<small>Level 8, Chapter 6</small>
+        </div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers charts surveys samples -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'What do the results say?',
+          intro:
+            'A conjecture is a sentence that may be true. The sample can support it or not. Another sample may look different.',
+          words: [
+            ['Conjecture', 'what you think, before you test it'],
+            ['Support', 'the results agree with it'],
+            ['Mode', 'the value that comes most often'],
+            ['Another sample', 'other people, a little different'],
+          ],
+          again: [
+            {
+              q: 'Conjecture: "The monkeys are the favourite animal of the visitors." Take all three samples.',
+              names: ['Monkeys', 'Lions', 'Birds'],
+              samples: [
+                [11, 6, 3],
+                [12, 5, 3],
+                [10, 7, 3],
+              ],
+              max: 12,
+              step: 3,
+              tiles: [
+                ['The samples support it', ''],
+                [
+                  'The samples do not support it',
+                  'In every sample the monkeys have the highest bar.',
+                ],
+                ['It is proved', 'You asked 60 people, not all visitors.'],
+              ],
+              ok: 'The numbers change a little, but the monkeys win each time: 33 of 60.',
+            },
+            {
+              q: 'Conjecture: "More people come by train than by car." Take all three samples.',
+              names: ['Train', 'Car', 'On foot'],
+              samples: [
+                [9, 7, 4],
+                [6, 10, 4],
+                [6, 10, 4],
+              ],
+              max: 12,
+              step: 3,
+              tiles: [
+                ['The samples support it', 'Only the first one did. Look at all three together.'],
+                ['The samples do not support it', ''],
+              ],
+              ok: 'Together: 21 by train, 27 by car. The first sample was not like the others.',
+            },
+          ],
+          work: [
+            {
+              q: 'Conjecture: "More than half of the pupils eat breakfast." In a sample of 80 pupils, 52 do.',
+              parts: ['Half of the sample: ', 40, '\nWith breakfast: ', 65, '%'],
+              why: [
+                [[40, 52], '52 is the number. Divide it by 80.'],
+                [[26, 65], 'Half of the sample, not half of 52.'],
+                [[40, 35], 'That is the part without breakfast.'],
+              ],
+              hint: '80 ÷ 2, and 52 ÷ 80 × 100.',
+              ok: '65% is more than 50%: the sample supports it.',
+            },
+            {
+              q: 'Conjecture: "The most common number of children is 2." Read the table.',
+              pic: [
+                'table',
+                [
+                  ['Children', '1', '2', '3', '4'],
+                  ['Families', '8', '11', '15', '6'],
+                ],
+                'A sample of families',
+              ],
+              parts: ['The mode is ', 3, ' children\nFamilies with 2 children: ', 11, ' of ', 40],
+              why: [
+                [[15, 11, 40], '15 is the frequency. The mode is the number of children.'],
+                [[2, 11, 40], 'Look for the highest frequency.'],
+                [[3, 11, 4], 'Add all frequencies.'],
+              ],
+              hint: 'Which frequency is the highest? Then 8 + 11 + 15 + 6.',
+              ok: 'The sample does not support it: 3 children come most often.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Conjecture: "Most pupils take more than 20 minutes to get to school." In a sample of 50, 19 take more than 20 minutes. What do you say?',
+              options: [
+                'The sample supports it',
+                'The conjecture is proved to be wrong',
+                'The sample does not support it',
+              ],
+              a: 2,
+              why: ['19 is less than half of 50.', 'You asked only 50 pupils.', ''],
+              hint: 'Is 19 more than half of 50?',
+              ok: '19 of 50 is 38%.',
+            },
+            {
+              q: 'Which sentence is a conjecture that you can test?',
+              options: ['Are cats nice?', 'Cats sleep longer than dogs', 'Cats!', 'I have a cat'],
+              a: 1,
+              why: [
+                'It is a question, and "nice" is not clear.',
+                '',
+                'It says nothing.',
+                'That is a fact about you, and you know it already.',
+              ],
+              hint: 'A sentence that may be true or false.',
+              ok: 'Measure the sleep of many cats and dogs.',
+            },
+            {
+              q: 'Two groups use the same questions, but their results are different. Why can this be? Tap every good reason.',
+              cols: 2,
+              options: [
+                'They asked other people',
+                'They asked at another time',
+                'They asked in another place',
+                'One group must be lying',
+              ],
+              a: [
+                'They asked other people',
+                'They asked at another time',
+                'They asked in another place',
+              ],
+              why: { 'One group must be lying': 'Two honest samples are nearly never the same.' },
+              hint: 'Two samples, two sets of people.',
+              ok: 'This is normal. Compare several samples.',
+            },
+            {
+              q: 'Conjecture: "The most common number of eggs in a nest is 4." Does the sample support it?',
+              pic: [
+                'table',
+                [
+                  ['Eggs', '2', '3', '4', '5', '6'],
+                  ['Nests', '3', '6', '11', '8', '2'],
+                ],
+                'Eggs in a nest',
+              ],
+              options: [
+                'No, the most common number is 11',
+                'No, 6 is the highest number',
+                'Yes, because 4 is in the middle',
+                'Yes, 4 has the highest frequency',
+              ],
+              a: 3,
+              why: [
+                '11 is the number of nests, not of eggs.',
+                '6 eggs came only twice.',
+                'The place in the table is no reason.',
+                '',
+              ],
+              hint: 'Find the highest frequency.',
+              ok: '11 of 30 nests. The mode is 4.',
+            },
+            {
+              q: 'In one sample 12 of 30 people like tea best. In another one 20 of 40 do. Put both together: which percentage, to 1 decimal place?',
+              parts: ['About ', 45.7, '%'],
+              why: [
+                [
+                  [45],
+                  'You cannot take the middle of 40% and 50%: the samples are not equally large.',
+                ],
+                [[32], 'That is the number of people. Divide it by 70.'],
+                [[90], 'Do not add percentages.'],
+              ],
+              hint: '32 ÷ 70 × 100.',
+              ok: '12 + 20 = 32 of 30 + 40 = 70.',
+            },
+            {
+              q: 'A sample of 5 people supports a conjecture. What do you do next?',
+              options: [
+                'Write "It is proved"',
+                'Ask many more people',
+                'Change the answers',
+                'Nothing, 5 are enough',
+              ],
+              a: 1,
+              why: [
+                'Five people cannot prove it.',
+                '',
+                'That is cheating.',
+                'The next five may say something else.',
+              ],
+              hint: 'How sure are you with 5 people?',
+              ok: 'With a larger sample you can be surer.',
+            },
+            {
+              q: 'Conjecture: "At least a third of the cars are white." You count 90 cars, and 27 are white. Work out both numbers.',
+              parts: ['A third of 90: ', 30, '\nWhite: ', 30, '%'],
+              why: [
+                [[27, 30], 'A third of 90 is 90 ÷ 3.'],
+                [[30, 27], '27 is the number. Divide it by 90.'],
+                [[45, 30], 'That is a half.'],
+              ],
+              hint: '90 ÷ 3, and 27 ÷ 90 × 100.',
+              ok: '27 is a little less than 30: the sample does not support it, but it is close.',
+            },
+            {
+              q: 'The mean of sample A is 7.9 hours of sleep, the mean of sample B is 8.1 hours. Both samples are from the same school. What is the best answer?',
+              options: [
+                'About 8 hours, samples differ a little',
+                'One of the samples is wrong',
+                'The school has two kinds of pupils',
+                'Pupils slept longer because of B',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Two samples are nearly never exactly the same.',
+                'A difference of 0.2 hours is small.',
+                'A sample does not change the sleep.',
+              ],
+              hint: 'How big is 0.2 hours?',
+              ok: '12 minutes. Such small differences are normal.',
+            },
+            {
+              q: 'Conjecture: "People at the beach swim more often than people in the city." The sample has only people at the beach. What is missing?',
+              options: [
+                'A larger beach',
+                'The age of the people',
+                'A sample from the city',
+                'Nothing',
+              ],
+              a: 2,
+              why: [
+                'The beach is not the problem.',
+                'The sentence is not about age.',
+                '',
+                'You cannot compare with one group.',
+              ],
+              hint: 'Which two groups are in the sentence?',
+              ok: 'You need both groups to compare.',
+            },
+            {
+              q: 'You write a report. Which ending is best?',
+              options: [
+                'I was right',
+                'Everybody in the world agrees',
+                '24 of 40 agreed, so my sample supports the conjecture',
+                'The conjecture is good',
+              ],
+              a: 2,
+              why: [
+                'Give the reason from the results.',
+                'You asked 40 people.',
+                '',
+                '"Good" says nothing about the results.',
+              ],
+              hint: 'Result first, then what it means.',
+              ok: 'The numbers and the word "supports" belong together.',
+            },
+          ],
+          end: 'You can test a conjecture with a sample.',
+          how: [
+            'For every question',
+            'What does the conjecture say exactly?',
+            'Which number in the results tests it?',
+            'Support, or not? Give the reason.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Samples.pictures,
+            steps: [
+              Samples.againStep(
+                {
+                  id: 'again',
+                  tab: 'Again',
+                  how: [
+                    'What to look for',
+                    'Which bar is the highest?',
+                    'Take the next sample. Is it still so?',
+                    'Look at all samples together.',
+                  ],
+                },
+                DATA.again,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  '"Most" or "more than half": over 50%.',
+                  'The mode has the highest frequency.',
+                  'Support is not proof.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

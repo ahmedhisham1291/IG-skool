@@ -53,6 +53,7 @@ const EXTRAS = [
   'curves',
   'proportions',
   'builds',
+  'samples',
 ];
 const PLAIN = '<!-- lab-kit: plain -->';
 const WITH = /<!-- lab-kit: with ([a-z]+(?: [a-z]+)*) -->/;
