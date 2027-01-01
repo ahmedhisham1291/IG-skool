@@ -120,22 +120,338 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "curves"]
+    },
+    {
+      "ref": "bank-t164-1",
+      "stem_md": "The curve $y = x^2 + 1$ passes through the points $(-3, p)$ and $(2, q)$.\n\nWork out the value of $p - q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put each $x$ into the equation.\n\n$p = (-3)^2 + 1 = 10$ and $q = 2^2 + 1 = 5$.\n\n$p - q = 5$. The square of $-3$ is positive.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5
+      }
+    },
+    {
+      "ref": "bank-t164-2",
+      "stem_md": "The curve $y = x^2 + 2$ passes through the points $(-4, p)$ and $(3, q)$.\n\nWork out the value of $p - q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put each $x$ into the equation.\n\n$p = (-4)^2 + 2 = 18$ and $q = 3^2 + 2 = 11$.\n\n$p - q = 7$. The square of $-4$ is positive.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7
+      }
+    },
+    {
+      "ref": "bank-t164-3",
+      "stem_md": "The curve $y = x^2 - 3$ passes through the points $(-2, p)$ and $(1, q)$.\n\nWork out the value of $p - q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put each $x$ into the equation.\n\n$p = (-2)^2 - 3 = 1$ and $q = 1^2 - 3 = -2$.\n\n$p - q = 3$. The square of $-2$ is positive.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3
+      }
+    },
+    {
+      "ref": "bank-t164-4",
+      "stem_md": "The curve $y = x^2 - 1$ passes through the points $(-5, p)$ and $(4, q)$.\n\nWork out the value of $p - q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put each $x$ into the equation.\n\n$p = (-5)^2 - 1 = 24$ and $q = 4^2 - 1 = 15$.\n\n$p - q = 9$. The square of $-5$ is positive.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      }
+    },
+    {
+      "ref": "bank-t165-1",
+      "stem_md": "The diagram shows a curve.\n\nWhat is its equation?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The curve is the shape of $y = x^2$, moved up or down. Read where it crosses the $y$-axis: at $1$.\n\nCheck with one more point: when $x = 2$, $y = 5$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": -3,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 12,
+          "step": 2
+        },
+        "curves": [
+          {
+            "a": 1,
+            "b": 0,
+            "c": 1
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "lowest point (0, 1), so y = x^2 + 1"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 2x + 1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = x^2 - 1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = x^2 + 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = (x + 1)^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t165-2",
+      "stem_md": "The diagram shows a curve.\n\nWhat is its equation?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The curve is the shape of $y = x^2$, moved up or down. Read where it crosses the $y$-axis: at $2$.\n\nCheck with one more point: when $x = 2$, $y = 6$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": -3,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 12,
+          "step": 2
+        },
+        "curves": [
+          {
+            "a": 1,
+            "b": 0,
+            "c": 2
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "lowest point (0, 2), so y = x^2 + 2"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = (x + 2)^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = x^2 - 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = x^2 + 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 2x + 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t165-3",
+      "stem_md": "The diagram shows a curve.\n\nWhat is its equation?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The curve is the shape of $y = x^2$, moved up or down. Read where it crosses the $y$-axis: at $-1$.\n\nCheck with one more point: when $x = 2$, $y = 3$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": -3,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 12,
+          "step": 2
+        },
+        "curves": [
+          {
+            "a": 1,
+            "b": 0,
+            "c": -1
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "lowest point (0, -1), so y = x^2 - 1"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = x^2 + 1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 2x - 1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = (x - 1)^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = x^2 - 1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t165-4",
+      "stem_md": "The diagram shows a curve.\n\nWhat is its equation?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The curve is the shape of $y = x^2$, moved up or down. Read where it crosses the $y$-axis: at $3$.\n\nCheck with one more point: when $x = 2$, $y = 7$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": -3,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 12,
+          "step": 2
+        },
+        "curves": [
+          {
+            "a": 1,
+            "b": 0,
+            "c": 3
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "lowest point (0, 3), so y = x^2 + 3"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = (x + 3)^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = x^2 + 3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = x^2 - 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 3x + 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
     }
   ],
   "quiz": {
     "title": "Plotting curves: quiz",
     "questions": [
       {
-        "ref": "pg14-curve-table"
+        "ref": "bank-t165-3",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "pg15-join-curve"
+        "ref": "bank-t165-4",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "pg16-lowest-point"
+        "ref": "pg15-join-curve",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "pg18-two-x-values"
+        "ref": "pg16-lowest-point",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "pg18-two-x-values",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t165-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t165-2",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t164-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t164-4",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "pg14-curve-table",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t164-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t164-2",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

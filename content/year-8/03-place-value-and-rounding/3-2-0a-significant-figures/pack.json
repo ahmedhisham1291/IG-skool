@@ -4,7 +4,893 @@
   "lesson": {
     "title": "Significant figures",
     "summary": "Round a number to a given number of significant figures.",
-    "coming_soon": true
+    "skill": ["arithmetic"]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t023-1",
+      "stem_md": "Which of these is $806317$ correct to $3$ significant figures?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The first three significant figures end in the thousands. Look at the next digit, the hundreds, to decide whether to round up.\n\nThen fill the empty places with zeros, so that the number keeps its size.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$810\\,000$"
+        },
+        {
+          "id": "b",
+          "text_md": "$806\\,000$"
+        },
+        {
+          "id": "c",
+          "text_md": "$806\\,300$"
+        },
+        {
+          "id": "d",
+          "text_md": "$806.3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t023-2",
+      "stem_md": "Which of these is $207499$ correct to $3$ significant figures?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The first three significant figures end in the thousands. Look at the next digit, the hundreds, to decide whether to round up.\n\nThen fill the empty places with zeros, so that the number keeps its size.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$207.5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$210\\,000$"
+        },
+        {
+          "id": "c",
+          "text_md": "$207\\,000$"
+        },
+        {
+          "id": "d",
+          "text_md": "$207\\,500$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t023-3",
+      "stem_md": "Which of these is $593842$ correct to $3$ significant figures?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The first three significant figures end in the thousands. Look at the next digit, the hundreds, to decide whether to round up.\n\nThen fill the empty places with zeros, so that the number keeps its size.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$594\\,000$"
+        },
+        {
+          "id": "b",
+          "text_md": "$593.8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$590\\,000$"
+        },
+        {
+          "id": "d",
+          "text_md": "$593\\,800$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t023-4",
+      "stem_md": "Which of these is $418650$ correct to $3$ significant figures?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The first three significant figures end in the thousands. Look at the next digit, the hundreds, to decide whether to round up.\n\nThen fill the empty places with zeros, so that the number keeps its size.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$420\\,000$"
+        },
+        {
+          "id": "b",
+          "text_md": "$418\\,700$"
+        },
+        {
+          "id": "c",
+          "text_md": "$418.7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$419\\,000$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t024-1",
+      "stem_md": "Write $0.03478$ correct to $3$ significant figures.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Zeros at the front are not significant. Start counting at the first digit that is not zero.\n\nKeep three figures and look at the next one: $0.03478 \\approx 0.0348$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.0348,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t024-2",
+      "stem_md": "Write $0.070654$ correct to $3$ significant figures.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Zeros at the front are not significant. Start counting at the first digit that is not zero.\n\nKeep three figures and look at the next one: $0.070654 \\approx 0.0707$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.0707,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t024-3",
+      "stem_md": "Write $0.0082461$ correct to $3$ significant figures.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Zeros at the front are not significant. Start counting at the first digit that is not zero.\n\nKeep three figures and look at the next one: $0.0082461 \\approx 0.00825$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.00825,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t024-4",
+      "stem_md": "Write $0.059137$ correct to $3$ significant figures.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Zeros at the front are not significant. Start counting at the first digit that is not zero.\n\nKeep three figures and look at the next one: $0.059137 \\approx 0.0591$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.0591,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t025-1",
+      "stem_md": "Write $3.9962$ correct to $3$ significant figures. Keep every zero that is needed.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Keep $3$ figures from the first one that is not zero, and look at the next digit.\n\n$3.9962 \\approx 4.00$. A zero at the end of a decimal shows that the figure was rounded, so it stays.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3.9962,
+        "sig_figs": 3,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t025-2",
+      "stem_md": "Write $0.29981$ correct to $3$ significant figures. Keep every zero that is needed.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Keep $3$ figures from the first one that is not zero, and look at the next digit.\n\n$0.29981 \\approx 0.300$. A zero at the end of a decimal shows that the figure was rounded, so it stays.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.29981,
+        "sig_figs": 3,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t025-3",
+      "stem_md": "Write $7.0349$ correct to $3$ significant figures. Keep every zero that is needed.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Keep $3$ figures from the first one that is not zero, and look at the next digit.\n\n$7.0349 \\approx 7.03$. A zero at the end of a decimal shows that the figure was rounded, so it stays.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7.0349,
+        "sig_figs": 3,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t025-4",
+      "stem_md": "Write $19.973$ correct to $3$ significant figures. Keep every zero that is needed.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Keep $3$ figures from the first one that is not zero, and look at the next digit.\n\n$19.973 \\approx 20.0$. A zero at the end of a decimal shows that the figure was rounded, so it stays.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 19.973,
+        "sig_figs": 3,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t026-1",
+      "stem_md": "Work out an estimate of $19.8 \\times 0.52$. Round each number to $1$ significant figure first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Round each number to one significant figure: $19.8 \\approx 20$ and $0.52 \\approx 0.5$.\n\nThen multiply: $20 \\times 0.5 = 10$. Do not round $0.52$ to $0$ or $1$: that is too rough.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t026-2",
+      "stem_md": "Work out an estimate of $41.3 \\times 0.196$. Round each number to $1$ significant figure first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Round each number to one significant figure: $41.3 \\approx 40$ and $0.196 \\approx 0.2$.\n\nThen multiply: $40 \\times 0.2 = 8$. Do not round $0.196$ to $0$ or $1$: that is too rough.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t026-3",
+      "stem_md": "Work out an estimate of $78.6 \\times 0.41$. Round each number to $1$ significant figure first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Round each number to one significant figure: $78.6 \\approx 80$ and $0.41 \\approx 0.4$.\n\nThen multiply: $80 \\times 0.4 = 32$. Do not round $0.41$ to $0$ or $1$: that is too rough.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 32,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t026-4",
+      "stem_md": "Work out an estimate of $6.07 \\times 0.297$. Round each number to $1$ significant figure first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Round each number to one significant figure: $6.07 \\approx 6$ and $0.297 \\approx 0.3$.\n\nThen multiply: $6 \\times 0.3 = 1.8$. Do not round $0.297$ to $0$ or $1$: that is too rough.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1.8,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t027-1",
+      "stem_md": "A number is $3.87$ when it is rounded to $2$ decimal places.\n\nWhich of these could be the number?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number lies from $3.865$ up to, but not including, $3.875$.\n\nCheck each one against these two limits. Only one lies between them.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3.8752$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3.8641$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3.8649$"
+        },
+        {
+          "id": "d",
+          "text_md": "$3.8749$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t027-2",
+      "stem_md": "A number is $5.24$ when it is rounded to $2$ decimal places.\n\nWhich of these could be the number?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number lies from $5.235$ up to, but not including, $5.245$.\n\nCheck each one against these two limits. Only one lies between them.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5.2349$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5.2341$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5.2449$"
+        },
+        {
+          "id": "d",
+          "text_md": "$5.2452$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t027-3",
+      "stem_md": "A number is $8.65$ when it is rounded to $2$ decimal places.\n\nWhich of these could be the number?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number lies from $8.645$ up to, but not including, $8.655$.\n\nCheck each one against these two limits. Only one lies between them.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8.6441$"
+        },
+        {
+          "id": "b",
+          "text_md": "$8.6549$"
+        },
+        {
+          "id": "c",
+          "text_md": "$8.6552$"
+        },
+        {
+          "id": "d",
+          "text_md": "$8.6449$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t027-4",
+      "stem_md": "A number is $2.43$ when it is rounded to $2$ decimal places.\n\nWhich of these could be the number?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number lies from $2.425$ up to, but not including, $2.435$.\n\nCheck each one against these two limits. Only one lies between them.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2.4249$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2.4352$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2.4241$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2.4349$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t028-1",
+      "stem_md": "48 260 pounds is shared equally among $11$ people.\n\nWork out how much each person gets, in pounds. Give your answer correct to $2$ significant figures.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Divide first, and round only at the end.\n\n$48260 \\div 11 = 4387.27\\ldots$, which is $4400$ pounds correct to $2$ significant figures. The zeros keep the size of the number.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4387.272727272727,
+        "sig_figs": 2,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t028-2",
+      "stem_md": "73 950 pounds is shared equally among $19$ people.\n\nWork out how much each person gets, in pounds. Give your answer correct to $2$ significant figures.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Divide first, and round only at the end.\n\n$73950 \\div 19 = 3892.11\\ldots$, which is $3900$ pounds correct to $2$ significant figures. The zeros keep the size of the number.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3892.1052631578946,
+        "sig_figs": 2,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t028-3",
+      "stem_md": "29 480 pounds is shared equally among $6$ people.\n\nWork out how much each person gets, in pounds. Give your answer correct to $2$ significant figures.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Divide first, and round only at the end.\n\n$29480 \\div 6 = 4913.33\\ldots$, which is $4900$ pounds correct to $2$ significant figures. The zeros keep the size of the number.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4913.333333333333,
+        "sig_figs": 2,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t028-4",
+      "stem_md": "58 300 pounds is shared equally among $21$ people.\n\nWork out how much each person gets, in pounds. Give your answer correct to $2$ significant figures.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Divide first, and round only at the end.\n\n$58300 \\div 21 = 2776.19\\ldots$, which is $2800$ pounds correct to $2$ significant figures. The zeros keep the size of the number.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2776.190476190476,
+        "sig_figs": 2,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t031-1",
+      "stem_md": "Round $307021$ to $2$ significant figures and $0.0389647$ to $1$ significant figure. Then multiply your two answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$307021 \\approx 310000$ and $0.0389647 \\approx 0.04$.\n\nMultiply the rounded numbers: $12400$. Zeros at the front of a decimal are not significant.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12400,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t031-2",
+      "stem_md": "Round $614380$ to $2$ significant figures and $0.0076512$ to $1$ significant figure. Then multiply your two answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$614380 \\approx 610000$ and $0.0076512 \\approx 0.008$.\n\nMultiply the rounded numbers: $4880$. Zeros at the front of a decimal are not significant.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4880,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t031-3",
+      "stem_md": "Round $952604$ to $2$ significant figures and $0.0415093$ to $1$ significant figure. Then multiply your two answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$952604 \\approx 950000$ and $0.0415093 \\approx 0.04$.\n\nMultiply the rounded numbers: $38000$. Zeros at the front of a decimal are not significant.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 38000,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t031-4",
+      "stem_md": "Round $285117$ to $2$ significant figures and $0.0620488$ to $1$ significant figure. Then multiply your two answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$285117 \\approx 290000$ and $0.0620488 \\approx 0.06$.\n\nMultiply the rounded numbers: $17400$. Zeros at the front of a decimal are not significant.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 17400,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t032-1",
+      "stem_md": "Work out an estimate of $5.96 \\div 0.31$. Round each number to $1$ significant figure first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Round each number to one significant figure: $5.96 \\approx 6$ and $0.31 \\approx 0.3$.\n\n$6 \\div 0.3$ is the same as $60 \\div 3$. The answer is larger than $6$, because you divide by a number less than $1$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "mixed_number", "simplest_fraction"]
+      }
+    },
+    {
+      "ref": "bank-t032-2",
+      "stem_md": "Work out an estimate of $8.13 \\div 0.42$. Round each number to $1$ significant figure first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Round each number to one significant figure: $8.13 \\approx 8$ and $0.42 \\approx 0.4$.\n\n$8 \\div 0.4$ is the same as $80 \\div 4$. The answer is larger than $8$, because you divide by a number less than $1$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "mixed_number", "simplest_fraction"]
+      }
+    },
+    {
+      "ref": "bank-t032-3",
+      "stem_md": "Work out an estimate of $3.88 \\div 0.19$. Round each number to $1$ significant figure first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Round each number to one significant figure: $3.88 \\approx 4$ and $0.19 \\approx 0.2$.\n\n$4 \\div 0.2$ is the same as $40 \\div 2$. The answer is larger than $4$, because you divide by a number less than $1$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "mixed_number", "simplest_fraction"]
+      }
+    },
+    {
+      "ref": "bank-t032-4",
+      "stem_md": "Work out an estimate of $61.2 \\div 0.58$. Round each number to $1$ significant figure first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Round each number to one significant figure: $61.2 \\approx 60$ and $0.58 \\approx 0.6$.\n\n$60 \\div 0.6$ is the same as $600 \\div 6$. The answer is larger than $60$, because you divide by a number less than $1$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 100,
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "mixed_number", "simplest_fraction"]
+      }
+    },
+    {
+      "ref": "bank-t033-1",
+      "stem_md": "Omar rounds $7.846$ to $2$ decimal places. Hana rounds it to $1$ significant figure.\n\nWork out the difference between their answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Omar counts the places after the decimal point: $7.85$.\n\nHana keeps one figure from the first digit that is not zero: $8$.\n\nThe difference is $0.15$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.15,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t033-2",
+      "stem_md": "Omar rounds $12.0573$ to $3$ decimal places. Hana rounds it to $1$ significant figure.\n\nWork out the difference between their answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Omar counts the places after the decimal point: $12.057$.\n\nHana keeps one figure from the first digit that is not zero: $10$.\n\nThe difference is $2.057$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2.057,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t033-3",
+      "stem_md": "Omar rounds $0.6281$ to $1$ decimal place. Hana rounds it to $1$ significant figure.\n\nWork out the difference between their answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Omar counts the places after the decimal point: $0.6$.\n\nHana keeps one figure from the first digit that is not zero: $0.6$.\n\nThe difference is $0$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t033-4",
+      "stem_md": "Omar rounds $5.4962$ to $2$ decimal places. Hana rounds it to $1$ significant figure.\n\nWork out the difference between their answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Omar counts the places after the decimal point: $5.5$.\n\nHana keeps one figure from the first digit that is not zero: $5$.\n\nThe difference is $0.5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t263-1",
+      "stem_md": "$a$ is a whole number, and $\\dfrac{a}{27}$ is $0.37$ correct to $2$ significant figures.\n\nWork out the value of $a$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiply back: $0.37 \\times 27 = 9.99$, so $a$ is close to that.\n\n$\\frac{10}{27} = 0.37037\\ldots$, which rounds to $0.37$. The whole numbers on each side of $10$ do not.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t263-2",
+      "stem_md": "$a$ is a whole number, and $\\dfrac{a}{64}$ is $0.58$ correct to $2$ significant figures.\n\nWork out the value of $a$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiply back: $0.58 \\times 64 = 37.12$, so $a$ is close to that.\n\n$\\frac{37}{64} = 0.57813\\ldots$, which rounds to $0.58$. The whole numbers on each side of $37$ do not.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 37,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t263-3",
+      "stem_md": "$a$ is a whole number, and $\\dfrac{a}{125}$ is $0.208$ correct to $3$ significant figures.\n\nWork out the value of $a$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiply back: $0.208 \\times 125 = 26$, so $a$ is close to that.\n\n$\\frac{26}{125} = 0.20800\\ldots$, which rounds to $0.208$. The whole numbers on each side of $26$ do not.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 26,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t263-4",
+      "stem_md": "$a$ is a whole number, and $\\dfrac{a}{36}$ is $0.31$ correct to $2$ significant figures.\n\nWork out the value of $a$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiply back: $0.31 \\times 36 = 11.16$, so $a$ is close to that.\n\n$\\frac{11}{36} = 0.30556\\ldots$, which rounds to $0.31$. The whole numbers on each side of $11$ do not.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11,
+        "form": "number"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Significant figures: practice",
+    "questions": [
+      {
+        "ref": "bank-t023-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t023-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t023-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t023-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t024-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t024-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t024-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t024-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t027-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t027-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t027-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t027-4",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t025-1",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t025-2",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t025-3",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t025-4",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t026-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t026-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t026-3",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t026-4",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t028-1",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t028-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t028-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t028-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t031-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t031-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t031-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t031-4",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t032-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t032-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t032-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t032-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t033-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t033-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t033-3",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t033-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t263-1",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t263-2",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t263-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t263-4",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
 }

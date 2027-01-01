@@ -253,7 +253,7 @@ What chapters 15 and 16 have, and what a new lesson needs:
 
 | | |
 | --- | --- |
-| Questions a try | 10 or 11 (never under 10) |
+| Questions a try | 10, from a bank of any size ([ADR 0187](adr/0187-quiz-banks.md)) |
 | Alternatives | 3 in each slot, so 30 or 33 questions in the pool. The next try shows different ones ([ADR 0115](adr/0115-fresh-questions-each-try.md)) |
 | A slot | one skill: same kind, same difficulty, **same marks**, other numbers and story |
 | Marks | mostly 1 and 2, a few 3: one mark per step. A choice question is 1 mark |
@@ -418,6 +418,7 @@ Before you merge:
 
 Newest first. Add one line per new rule, with its date.
 
+- 1 Jan 2027: a lesson quiz shows 10 questions a try, its bank holds any number, and each try asks other ones; the question bank of the training exams is in the quizzes too; an old quiz question is never removed or replaced (ADR 0187)
 - 31 Dec 2026: new lessons, labs and questions are planned from our own topic list, not from a book, workbook or exam paper; what exists stays as it is (ADR 0185). This replaces the older lines below that say to follow the books
 - 30 Dec 2026: every agent makes labs the same way, from `LAB_GUIDE.md`: same books, same kinds of question, same checks, same quality
 - 30 Dec 2026: every lesson's lab is plain, like the recap labs: no story, one clear task, every question type of the workbook exercise with the hard cases; it replaces the old lab

@@ -853,129 +853,331 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "return journey", "bearings", "needs figure"]
+    },
+    {
+      "ref": "bank-t205-1",
+      "stem_md": "A ship sails from $P$ to $Q$ on a bearing of $250^\\circ$. Then it sails straight back to $P$.\n\nWork out the bearing for the return journey.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back the ship turns through $180^\\circ$. Adding $180$ would pass $360^\\circ$, so subtract.\n\n$250 - 180 = 70$, written with three figures: $070^\\circ$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 70,
+        "kind": "bearing"
+      },
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "P",
+        "legs": [
+          {
+            "from": "P",
+            "to": "Q",
+            "bearing": 250,
+            "distance": 5
+          }
+        ],
+        "north": ["P", "Q"],
+        "angles": [
+          {
+            "at": "P",
+            "to": "Q"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "Q",
+        "to": "P"
+      }
+    },
+    {
+      "ref": "bank-t205-2",
+      "stem_md": "A ship sails from $P$ to $Q$ on a bearing of $235^\\circ$. Then it sails straight back to $P$.\n\nWork out the bearing for the return journey.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back the ship turns through $180^\\circ$. Adding $180$ would pass $360^\\circ$, so subtract.\n\n$235 - 180 = 55$, written with three figures: $055^\\circ$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 55,
+        "kind": "bearing"
+      },
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "P",
+        "legs": [
+          {
+            "from": "P",
+            "to": "Q",
+            "bearing": 235,
+            "distance": 5
+          }
+        ],
+        "north": ["P", "Q"],
+        "angles": [
+          {
+            "at": "P",
+            "to": "Q"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "Q",
+        "to": "P"
+      }
+    },
+    {
+      "ref": "bank-t205-3",
+      "stem_md": "A ship sails from $P$ to $Q$ on a bearing of $198^\\circ$. Then it sails straight back to $P$.\n\nWork out the bearing for the return journey.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back the ship turns through $180^\\circ$. Adding $180$ would pass $360^\\circ$, so subtract.\n\n$198 - 180 = 18$, written with three figures: $018^\\circ$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "kind": "bearing"
+      },
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "P",
+        "legs": [
+          {
+            "from": "P",
+            "to": "Q",
+            "bearing": 198,
+            "distance": 5
+          }
+        ],
+        "north": ["P", "Q"],
+        "angles": [
+          {
+            "at": "P",
+            "to": "Q"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "Q",
+        "to": "P"
+      }
+    },
+    {
+      "ref": "bank-t205-4",
+      "stem_md": "A ship sails from $P$ to $Q$ on a bearing of $214^\\circ$. Then it sails straight back to $P$.\n\nWork out the bearing for the return journey.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back the ship turns through $180^\\circ$. Adding $180$ would pass $360^\\circ$, so subtract.\n\n$214 - 180 = 34$, written with three figures: $034^\\circ$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 34,
+        "kind": "bearing"
+      },
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "P",
+        "legs": [
+          {
+            "from": "P",
+            "to": "Q",
+            "bearing": 214,
+            "distance": 5
+          }
+        ],
+        "north": ["P", "Q"],
+        "angles": [
+          {
+            "at": "P",
+            "to": "Q"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "Q",
+        "to": "P"
+      }
     }
   ],
   "quiz": {
     "title": "The return journey: quiz",
     "questions": [
       {
-        "ref": "rj01-method-a",
+        "ref": "bank-t205-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t205-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t205-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t205-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "rj01-method-a",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "rj02-method-b",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "rj03-method-c",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "rj16-measured-a",
-        "slot": 2
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "rj17-measured-b",
-        "slot": 2
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "rj18-measured-c",
-        "slot": 2
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "rj28-scale-a",
-        "slot": 3
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "rj29-scale-b",
-        "slot": 3
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "rj30-scale-c",
-        "slot": 3
-      },
-      {
-        "ref": "rj04-dist-a",
+        "marks": 1,
         "slot": 4
-      },
-      {
-        "ref": "rj05-dist-b",
-        "slot": 4
-      },
-      {
-        "ref": "rj06-dist-c",
-        "slot": 4
-      },
-      {
-        "ref": "rj07-far-a",
-        "slot": 5
-      },
-      {
-        "ref": "rj08-far-b",
-        "slot": 5
-      },
-      {
-        "ref": "rj09-far-c",
-        "slot": 5
-      },
-      {
-        "ref": "rj10-bearing-a",
-        "slot": 6
-      },
-      {
-        "ref": "rj11-bearing-b",
-        "slot": 6
-      },
-      {
-        "ref": "rj12-bearing-c",
-        "slot": 6
-      },
-      {
-        "ref": "rj13-turn-a",
-        "slot": 7
-      },
-      {
-        "ref": "rj14-turn-b",
-        "slot": 7
-      },
-      {
-        "ref": "rj15-turn-c",
-        "slot": 7
-      },
-      {
-        "ref": "rj19-ratio-a",
-        "slot": 8
-      },
-      {
-        "ref": "rj20-ratio-b",
-        "slot": 8
-      },
-      {
-        "ref": "rj21-ratio-c",
-        "slot": 8
       },
       {
         "ref": "rj22-mistake-a",
-        "slot": 9
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "rj23-mistake-b",
-        "slot": 9
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "rj24-mistake-c",
-        "slot": 9
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "rj04-dist-a",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "rj05-dist-b",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "rj06-dist-c",
+        "marks": 2,
+        "slot": 6
       },
       {
         "ref": "rj25-total-a",
-        "slot": 10
+        "marks": 2,
+        "slot": 6
       },
       {
         "ref": "rj26-total-b",
-        "slot": 10
+        "marks": 2,
+        "slot": 6
       },
       {
         "ref": "rj27-total-c",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "rj07-far-a",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "rj08-far-b",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "rj09-far-c",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "rj10-bearing-a",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "rj11-bearing-b",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "rj12-bearing-c",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "rj13-turn-a",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "rj14-turn-b",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "rj15-turn-c",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "rj19-ratio-a",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "rj20-ratio-b",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "rj21-ratio-c",
+        "marks": 2,
         "slot": 10
       }
     ]

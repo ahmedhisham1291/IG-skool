@@ -936,129 +936,435 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-3", "problem solving", "multi-step", "translation", "column vectors"]
+    },
+    {
+      "ref": "bank-t091-1",
+      "stem_md": "The point $P(-3, 9)$ is translated by the vector $\\begin{pmatrix} 8 \\\\ 2 \\end{pmatrix}$.\n\nWork out the coordinates of its image.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The top number moves the point across and the bottom number moves it up or down.\n\n$-3 + 8 = 5$ and $9 + 2 = 11$, so the image is $(5, 11)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(5, 11)"]
+      }
+    },
+    {
+      "ref": "bank-t091-2",
+      "stem_md": "The point $P(4, -1)$ is translated by the vector $\\begin{pmatrix} -6 \\\\ 5 \\end{pmatrix}$.\n\nWork out the coordinates of its image.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The top number moves the point across and the bottom number moves it up or down.\n\n$4 - 6 = -2$ and $-1 + 5 = 4$, so the image is $(-2, 4)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-2, 4)"]
+      }
+    },
+    {
+      "ref": "bank-t091-3",
+      "stem_md": "The point $P(-2, -5)$ is translated by the vector $\\begin{pmatrix} 7 \\\\ -3 \\end{pmatrix}$.\n\nWork out the coordinates of its image.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The top number moves the point across and the bottom number moves it up or down.\n\n$-2 + 7 = 5$ and $-5 - 3 = -8$, so the image is $(5, -8)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(5, -8)"]
+      }
+    },
+    {
+      "ref": "bank-t091-4",
+      "stem_md": "The point $P(6, 2)$ is translated by the vector $\\begin{pmatrix} -9 \\\\ -4 \\end{pmatrix}$.\n\nWork out the coordinates of its image.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The top number moves the point across and the bottom number moves it up or down.\n\n$6 - 9 = -3$ and $2 - 4 = -2$, so the image is $(-3, -2)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-3, -2)"]
+      }
+    },
+    {
+      "ref": "bank-t341-1",
+      "stem_md": "The point $A(1, 2)$ is translated by $\\begin{pmatrix} -3 \\\\ 1 \\end{pmatrix}$ to the point $B$. Then $B$ is translated by $\\begin{pmatrix} 0 \\\\ -5 \\end{pmatrix}$ to the point $C$.\n\nWork out the coordinates of $C$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The top number moves across and the bottom number moves up.\n\n$B$ is $(-2, 3)$. Then $C$ is $(-2, -2)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-2, -2)"]
+      }
+    },
+    {
+      "ref": "bank-t341-2",
+      "stem_md": "The point $A(4, -1)$ is translated by $\\begin{pmatrix} 2 \\\\ 6 \\end{pmatrix}$ to the point $B$. Then $B$ is translated by $\\begin{pmatrix} -7 \\\\ 1 \\end{pmatrix}$ to the point $C$.\n\nWork out the coordinates of $C$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The top number moves across and the bottom number moves up.\n\n$B$ is $(6, 5)$. Then $C$ is $(-1, 6)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-1, 6)"]
+      }
+    },
+    {
+      "ref": "bank-t341-3",
+      "stem_md": "The point $A(-2, 5)$ is translated by $\\begin{pmatrix} 6 \\\\ -3 \\end{pmatrix}$ to the point $B$. Then $B$ is translated by $\\begin{pmatrix} 1 \\\\ 4 \\end{pmatrix}$ to the point $C$.\n\nWork out the coordinates of $C$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The top number moves across and the bottom number moves up.\n\n$B$ is $(4, 2)$. Then $C$ is $(5, 6)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(5, 6)"]
+      }
+    },
+    {
+      "ref": "bank-t341-4",
+      "stem_md": "The point $A(3, 3)$ is translated by $\\begin{pmatrix} -4 \\\\ -6 \\end{pmatrix}$ to the point $B$. Then $B$ is translated by $\\begin{pmatrix} 9 \\\\ 2 \\end{pmatrix}$ to the point $C$.\n\nWork out the coordinates of $C$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The top number moves across and the bottom number moves up.\n\n$B$ is $(-1, -3)$. Then $C$ is $(8, -1)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(8, -1)"]
+      }
+    },
+    {
+      "ref": "bank-t342-1",
+      "stem_md": "The vector $\\begin{pmatrix} -25 \\\\ 40 \\end{pmatrix}$ translates the point $C$ to the point $D$.\n\nWhich vector translates $D$ back to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back, move the opposite way in both directions, so both signs change: $\\begin{pmatrix} 25 \\\\ -40 \\end{pmatrix}$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 25 \\\\ 40 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} -25 \\\\ -40 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 25 \\\\ -40 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} 40 \\\\ -25 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t342-2",
+      "stem_md": "The vector $\\begin{pmatrix} 18 \\\\ -7 \\end{pmatrix}$ translates the point $C$ to the point $D$.\n\nWhich vector translates $D$ back to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back, move the opposite way in both directions, so both signs change: $\\begin{pmatrix} -18 \\\\ 7 \\end{pmatrix}$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} -7 \\\\ 18 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} -18 \\\\ 7 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} -18 \\\\ -7 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} 18 \\\\ 7 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t342-3",
+      "stem_md": "The vector $\\begin{pmatrix} -6 \\\\ -13 \\end{pmatrix}$ translates the point $C$ to the point $D$.\n\nWhich vector translates $D$ back to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back, move the opposite way in both directions, so both signs change: $\\begin{pmatrix} 6 \\\\ 13 \\end{pmatrix}$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 6 \\\\ -13 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} 6 \\\\ 13 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} -6 \\\\ 13 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} -13 \\\\ -6 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t342-4",
+      "stem_md": "The vector $\\begin{pmatrix} 32 \\\\ 9 \\end{pmatrix}$ translates the point $C$ to the point $D$.\n\nWhich vector translates $D$ back to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back, move the opposite way in both directions, so both signs change: $\\begin{pmatrix} -32 \\\\ -9 \\end{pmatrix}$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 32 \\\\ -9 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} 9 \\\\ 32 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} -32 \\\\ -9 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} -32 \\\\ 9 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
     }
   ],
   "quiz": {
     "title": "Translating 2D shapes: quiz",
     "questions": [
       {
-        "ref": "tr01-words-a",
+        "ref": "bank-t091-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t091-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t091-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t091-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t342-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t342-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t342-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t342-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "tr01-words-a",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "tr02-words-b",
-        "slot": 1
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "tr03-words-c",
-        "slot": 1
-      },
-      {
-        "ref": "tr04-meaning-a",
-        "slot": 2
-      },
-      {
-        "ref": "tr05-meaning-b",
-        "slot": 2
-      },
-      {
-        "ref": "tr06-meaning-c",
-        "slot": 2
-      },
-      {
-        "ref": "tr07-image-a",
+        "marks": 1,
         "slot": 3
-      },
-      {
-        "ref": "tr08-image-b",
-        "slot": 3
-      },
-      {
-        "ref": "tr09-image-c",
-        "slot": 3
-      },
-      {
-        "ref": "tr10-image-neg-a",
-        "slot": 4
-      },
-      {
-        "ref": "tr11-image-neg-b",
-        "slot": 4
-      },
-      {
-        "ref": "tr12-image-neg-c",
-        "slot": 4
-      },
-      {
-        "ref": "k-notation-a",
-        "slot": 5
-      },
-      {
-        "ref": "k-notation-b",
-        "slot": 5
-      },
-      {
-        "ref": "k-notation-c",
-        "slot": 5
       },
       {
         "ref": "tr13-vector-a",
-        "slot": 6
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "tr14-vector-b",
-        "slot": 6
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "tr15-vector-c",
-        "slot": 6
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "tr04-meaning-a",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "tr05-meaning-b",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "tr06-meaning-c",
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "tr16-back-a",
-        "slot": 7
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "tr17-back-b",
-        "slot": 7
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "tr18-back-c",
-        "slot": 7
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "tr19-object-a",
-        "slot": 8
+        "ref": "tr07-image-a",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "tr20-object-b",
-        "slot": 8
+        "ref": "tr08-image-b",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "tr21-object-c",
-        "slot": 8
-      },
-      {
-        "ref": "k-vertices-a",
-        "slot": 9
-      },
-      {
-        "ref": "k-vertices-b",
-        "slot": 9
-      },
-      {
-        "ref": "k-vertices-c",
-        "slot": 9
+        "ref": "tr09-image-c",
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "tr22-congruent-angles",
-        "slot": 10
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "tr23-what-changes",
-        "slot": 10
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "tr24-congruent-word",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "tr10-image-neg-a",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "tr11-image-neg-b",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "tr12-image-neg-c",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "k-notation-a",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "k-notation-b",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "k-notation-c",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t341-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t341-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t341-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t341-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "tr19-object-a",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "tr20-object-b",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "tr21-object-c",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "k-vertices-a",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "k-vertices-b",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "k-vertices-c",
+        "marks": 2,
         "slot": 10
       }
     ]

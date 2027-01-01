@@ -151,22 +151,170 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "intercepts"]
+    },
+    {
+      "ref": "bank-t163-1",
+      "stem_md": "The graph of $3x + 5y = 60$ crosses the $x$-axis at $P$ and the $y$-axis at $Q$.\n\nWork out the coordinates of $P$ and $Q$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "On the $x$-axis $y = 0$: $3x = 60$, so $x = 20$ and $P = (20, 0)$.\n\nOn the $y$-axis $x = 0$: $5y = 60$, so $y = 12$ and $Q = (0, 12)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(20, 0), (0, 12)", "(20, 0) and (0, 12)", "P(20, 0), Q(0, 12)"]
+      }
+    },
+    {
+      "ref": "bank-t163-2",
+      "stem_md": "The graph of $4x + 5y = 40$ crosses the $x$-axis at $P$ and the $y$-axis at $Q$.\n\nWork out the coordinates of $P$ and $Q$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "On the $x$-axis $y = 0$: $4x = 40$, so $x = 10$ and $P = (10, 0)$.\n\nOn the $y$-axis $x = 0$: $5y = 40$, so $y = 8$ and $Q = (0, 8)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(10, 0), (0, 8)", "(10, 0) and (0, 8)", "P(10, 0), Q(0, 8)"]
+      }
+    },
+    {
+      "ref": "bank-t163-3",
+      "stem_md": "The graph of $2x + 7y = 28$ crosses the $x$-axis at $P$ and the $y$-axis at $Q$.\n\nWork out the coordinates of $P$ and $Q$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "On the $x$-axis $y = 0$: $2x = 28$, so $x = 14$ and $P = (14, 0)$.\n\nOn the $y$-axis $x = 0$: $7y = 28$, so $y = 4$ and $Q = (0, 4)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(14, 0), (0, 4)", "(14, 0) and (0, 4)", "P(14, 0), Q(0, 4)"]
+      }
+    },
+    {
+      "ref": "bank-t163-4",
+      "stem_md": "The graph of $3x + 4y = 36$ crosses the $x$-axis at $P$ and the $y$-axis at $Q$.\n\nWork out the coordinates of $P$ and $Q$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "On the $x$-axis $y = 0$: $3x = 36$, so $x = 12$ and $P = (12, 0)$.\n\nOn the $y$-axis $x = 0$: $4y = 36$, so $y = 9$ and $Q = (0, 9)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(12, 0), (0, 9)", "(12, 0) and (0, 9)", "P(12, 0), Q(0, 9)"]
+      }
+    },
+    {
+      "ref": "bank-t306-1",
+      "stem_md": "The point $(3, 2)$ is on the line $2x + 3y = k$.\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The coordinates fit the equation, so put them in: $2 \\times 3 + 3 \\times 2 = 12$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t306-2",
+      "stem_md": "The point $(2, 5)$ is on the line $3x + 4y = k$.\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The coordinates fit the equation, so put them in: $3 \\times 2 + 4 \\times 5 = 26$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 26,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t306-3",
+      "stem_md": "The point $(4, -3)$ is on the line $5x + 2y = k$.\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The coordinates fit the equation, so put them in: $5 \\times 4 + 2 \\times (-3) = 14$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t306-4",
+      "stem_md": "The point $(-2, 5)$ is on the line $4x + 3y = k$.\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The coordinates fit the equation, so put them in: $4 \\times (-2) + 3 \\times 5 = 7$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Lines from two intercepts: quiz",
     "questions": [
       {
-        "ref": "pg06-y-intercept"
+        "ref": "bank-t306-3",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "pg07-x-intercept"
+        "ref": "bank-t306-4",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "sp04-both-intercepts"
+        "ref": "pg06-y-intercept",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "sp06-triangle-area"
+        "ref": "pg07-x-intercept",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t306-1",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t306-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t163-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t163-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "sp04-both-intercepts",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t163-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t163-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "sp06-triangle-area",
+        "marks": 3,
+        "slot": 10
       }
     ]
   }

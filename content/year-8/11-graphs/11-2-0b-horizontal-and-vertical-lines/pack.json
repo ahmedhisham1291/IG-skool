@@ -259,34 +259,280 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "bank-t351-1",
+      "stem_md": "What is the equation of the line?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Every point on the line has the same $x$-coordinate, $5$, so the equation is $x = 5$. A vertical line crosses the $x$-axis, not the $y$-axis.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 5,
+          "step": 1
+        },
+        "lines": [
+          {
+            "x": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "every point has x = 5"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 5x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x + y = 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t351-2",
+      "stem_md": "What is the equation of the line?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Every point on the line has the same $y$-coordinate, $3$, so the equation is $y = 3$. A horizontal line crosses the $y$-axis, not the $x$-axis.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 5,
+          "step": 1
+        },
+        "lines": [
+          {
+            "m": 0,
+            "c": 3
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "every point has y = 3"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 3x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = 3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x + y = 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t351-3",
+      "stem_md": "What is the equation of the line?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Every point on the line has the same $x$-coordinate, $-2$, so the equation is $x = -2$. A vertical line crosses the $x$-axis, not the $y$-axis.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 5,
+          "step": 1
+        },
+        "lines": [
+          {
+            "x": -2
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "every point has x = -2"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = -2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = -2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = -2x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x + y = -2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t351-4",
+      "stem_md": "What is the equation of the line?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Every point on the line has the same $y$-coordinate, $-3$, so the equation is $y = -3$. A horizontal line crosses the $y$-axis, not the $x$-axis.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 5,
+          "step": 1
+        },
+        "lines": [
+          {
+            "m": 0,
+            "c": -3
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "every point has y = -3"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = -3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = -3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x + y = -3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = -3x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
     }
   ],
   "quiz": {
     "title": "Horizontal and vertical lines: quiz",
     "questions": [
       {
-        "ref": "pg03-horizontal-line"
+        "ref": "bank-t351-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "pg04-vertical-equation"
+        "ref": "bank-t351-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "pg08-lines-meet"
+        "ref": "bank-t351-3",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "pg13-who-is-right"
+        "ref": "bank-t351-4",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "ex08-lines-meet"
+        "ref": "pg03-horizontal-line",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "sp02-x-axis-equation"
+        "ref": "pg04-vertical-equation",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "sp03-which-horizontal"
+        "ref": "pg08-lines-meet",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "sp07-do-they-meet"
+        "ref": "pg13-who-is-right",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "ex08-lines-meet",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "sp02-x-axis-equation",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "sp03-which-horizontal",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "sp07-do-they-meet",
+        "marks": 1,
+        "slot": 10
       }
     ]
   }

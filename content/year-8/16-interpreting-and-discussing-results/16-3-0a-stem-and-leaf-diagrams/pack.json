@@ -631,129 +631,444 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "bank-t098-1",
+      "stem_md": "The stem-and-leaf diagram shows the times, in seconds, that some adults took to run a race.\n\nHow many adults took longer than $80$ seconds?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the stems $8$ and $9$ and count the leaves that make more than $80$.\n\nThere are $7$. A time of exactly $80$ is not longer than $80$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["adults"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Race times",
+        "stems": [6, 7, 8, 9],
+        "right": [
+          [2, 4, 6],
+          [0, 2, 2, 7, 9],
+          [1, 1, 1, 7],
+          [3, 4, 8]
+        ],
+        "key": {
+          "stem": 6,
+          "leaf": 2,
+          "means": "62 seconds"
+        }
+      },
+      "figure_check": {
+        "by_eye": "leaves above 80: 7"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t098-2",
+      "stem_md": "The stem-and-leaf diagram shows the times, in seconds, that some adults took to run a race.\n\nHow many adults took longer than $80$ seconds?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the stems $8$ and $9$ and count the leaves that make more than $80$.\n\nThere are $7$. A time of exactly $80$ is not longer than $80$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["adults"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Race times",
+        "stems": [6, 7, 8, 9],
+        "right": [
+          [1, 5],
+          [0, 3, 6, 8],
+          [2, 2, 4, 9],
+          [1, 5, 7]
+        ],
+        "key": {
+          "stem": 6,
+          "leaf": 1,
+          "means": "61 seconds"
+        }
+      },
+      "figure_check": {
+        "by_eye": "leaves above 80: 7"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t098-3",
+      "stem_md": "The stem-and-leaf diagram shows the times, in seconds, that some adults took to run a race.\n\nHow many adults took longer than $80$ seconds?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the stems $8$ and $9$ and count the leaves that make more than $80$.\n\nThere are $5$. A time of exactly $80$ is not longer than $80$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["adults"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Race times",
+        "stems": [6, 7, 8, 9],
+        "right": [
+          [3, 7, 8],
+          [1, 1, 5],
+          [0, 4, 4, 6],
+          [2, 9]
+        ],
+        "key": {
+          "stem": 6,
+          "leaf": 3,
+          "means": "63 seconds"
+        }
+      },
+      "figure_check": {
+        "by_eye": "leaves above 80: 5"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t098-4",
+      "stem_md": "The stem-and-leaf diagram shows the times, in seconds, that some adults took to run a race.\n\nHow many adults took longer than $80$ seconds?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the stems $8$ and $9$ and count the leaves that make more than $80$.\n\nThere are $6$. A time of exactly $80$ is not longer than $80$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["adults"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Race times",
+        "stems": [6, 7, 8, 9],
+        "right": [
+          [0, 2, 9],
+          [4, 5, 5, 8],
+          [3, 6, 7],
+          [0, 1, 8]
+        ],
+        "key": {
+          "stem": 6,
+          "leaf": 0,
+          "means": "60 seconds"
+        }
+      },
+      "figure_check": {
+        "by_eye": "leaves above 80: 6"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t373-1",
+      "stem_md": "The stem-and-leaf diagram shows the marks of class A in a test. The marks of class B have the same range. The lowest mark in class B is $9$.\n\nWork out the highest mark in class B.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The range of class A is $41 - 14 = 27$.\n\nIn class B the highest mark is $27$ more than the lowest: $9 + 27 = 36$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Marks of class A",
+        "stems": [1, 2, 3, 4],
+        "right": [[4, 8, 9], [0, 3, 6, 7], [2, 2, 5], [1]],
+        "key": {
+          "stem": 1,
+          "leaf": 4,
+          "means": "14 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "range 41 - 14 = 27, 9 + 27 = 36"
+      }
+    },
+    {
+      "ref": "bank-t373-2",
+      "stem_md": "The stem-and-leaf diagram shows the marks of class A in a test. The marks of class B have the same range. The lowest mark in class B is $14$.\n\nWork out the highest mark in class B.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The range of class A is $46 - 12 = 34$.\n\nIn class B the highest mark is $34$ more than the lowest: $14 + 34 = 48$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 48,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Marks of class A",
+        "stems": [1, 2, 3, 4],
+        "right": [
+          [2, 5],
+          [1, 4, 4, 8],
+          [0, 3, 7],
+          [2, 6]
+        ],
+        "key": {
+          "stem": 1,
+          "leaf": 2,
+          "means": "12 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "range 46 - 12 = 34, 14 + 34 = 48"
+      }
+    },
+    {
+      "ref": "bank-t373-3",
+      "stem_md": "The stem-and-leaf diagram shows the marks of class A in a test. The marks of class B have the same range. The lowest mark in class B is $11$.\n\nWork out the highest mark in class B.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The range of class A is $43 - 16 = 27$.\n\nIn class B the highest mark is $27$ more than the lowest: $11 + 27 = 38$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 38,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Marks of class A",
+        "stems": [1, 2, 3, 4],
+        "right": [[6, 7, 9], [2, 5, 5], [1, 4, 8, 8], [3]],
+        "key": {
+          "stem": 1,
+          "leaf": 6,
+          "means": "16 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "range 43 - 16 = 27, 11 + 27 = 38"
+      }
+    },
+    {
+      "ref": "bank-t373-4",
+      "stem_md": "The stem-and-leaf diagram shows the marks of class A in a test. The marks of class B have the same range. The lowest mark in class B is $17$.\n\nWork out the highest mark in class B.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The range of class A is $44 - 11 = 33$.\n\nIn class B the highest mark is $33$ more than the lowest: $17 + 33 = 50$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Marks of class A",
+        "stems": [1, 2, 3, 4],
+        "right": [[1, 3], [0, 6, 7, 9], [2, 3, 5, 8], [4]],
+        "key": {
+          "stem": 1,
+          "leaf": 1,
+          "means": "11 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "range 44 - 11 = 33, 17 + 33 = 50"
+      }
     }
   ],
   "quiz": {
     "title": "Stem-and-leaf diagrams: build and read: quiz",
     "questions": [
       {
-        "ref": "sl01-key-jump",
+        "ref": "bank-t098-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t098-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t098-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t098-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "sl01-key-jump",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "sl02-key-minutes",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "sr01-key-zero",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "sl17-over-a",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "sl18-over-b",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "sl19-over-c",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "sr02-split-value",
-        "slot": 2
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "sr03-one-digit",
-        "slot": 2
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "sl03-needs-key",
-        "slot": 2
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "sr05-leaf-alone",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "sr06-lost-leaf",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "sr07-less-than",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "sl20-order-3",
-        "slot": 3
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "sl21-order-5",
-        "slot": 3
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "sl22-order-2",
-        "slot": 3
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "sl23-why-ordered",
-        "slot": 4
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "sl04-why-in-line",
-        "slot": 4
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "sr04-build-row",
-        "slot": 4
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "sl05-count-a",
-        "slot": 5
+        "marks": 1,
+        "slot": 6
       },
       {
         "ref": "sl06-count-b",
-        "slot": 5
+        "marks": 1,
+        "slot": 6
       },
       {
         "ref": "sl07-count-c",
-        "slot": 5
+        "marks": 1,
+        "slot": 6
       },
       {
         "ref": "sl08-mode-a",
-        "slot": 6
+        "marks": 1,
+        "slot": 7
       },
       {
         "ref": "sl09-mode-b",
-        "slot": 6
+        "marks": 1,
+        "slot": 7
       },
       {
         "ref": "sl10-mode-c",
-        "slot": 6
-      },
-      {
-        "ref": "sl11-median-a",
-        "slot": 7
-      },
-      {
-        "ref": "sl12-median-b",
-        "slot": 7
-      },
-      {
-        "ref": "sl13-median-c",
+        "marks": 1,
         "slot": 7
       },
       {
         "ref": "sl14-range-a",
+        "marks": 1,
         "slot": 8
       },
       {
         "ref": "sl15-range-b",
+        "marks": 1,
         "slot": 8
       },
       {
         "ref": "sl16-range-c",
+        "marks": 1,
         "slot": 8
       },
       {
-        "ref": "sl17-over-a",
+        "ref": "bank-t373-1",
+        "marks": 2,
         "slot": 9
       },
       {
-        "ref": "sl18-over-b",
+        "ref": "bank-t373-2",
+        "marks": 2,
         "slot": 9
       },
       {
-        "ref": "sl19-over-c",
+        "ref": "bank-t373-3",
+        "marks": 2,
         "slot": 9
       },
       {
-        "ref": "sr05-leaf-alone",
+        "ref": "bank-t373-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "sl11-median-a",
+        "marks": 2,
         "slot": 10
       },
       {
-        "ref": "sr06-lost-leaf",
+        "ref": "sl12-median-b",
+        "marks": 2,
         "slot": 10
       },
       {
-        "ref": "sr07-less-than",
+        "ref": "sl13-median-c",
+        "marks": 2,
         "slot": 10
       }
     ]

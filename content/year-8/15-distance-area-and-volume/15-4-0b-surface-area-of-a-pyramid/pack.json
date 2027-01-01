@@ -922,6 +922,106 @@
       "figure_check": {
         "by_eye": "one face 1/2*9*8=36, four faces 144, with the base 225"
       }
+    },
+    {
+      "ref": "bank-t097-1",
+      "stem_md": "A pyramid has a square base with sides of $12$ cm. Each of its four triangular faces has a height of $7$ cm.\n\nWork out the total surface area.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the square and the four triangles.\n\nSquare: $12 \\times 12 = 144$ cm². One triangle: $\\frac{1}{2} \\times 12 \\times 7 = 42$ cm².\n\nTotal: $144 + 4 \\times 42 = 312$ cm².",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 312,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "net",
+        "unit": "cm",
+        "net": {
+          "form": "square_pyramid",
+          "base": 12,
+          "slant": 7
+        }
+      },
+      "figure_check": {
+        "measure": "surface_area"
+      }
+    },
+    {
+      "ref": "bank-t097-2",
+      "stem_md": "A pyramid has a square base with sides of $10$ cm. Each of its four triangular faces has a height of $12$ cm.\n\nWork out the total surface area.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the square and the four triangles.\n\nSquare: $10 \\times 10 = 100$ cm². One triangle: $\\frac{1}{2} \\times 10 \\times 12 = 60$ cm².\n\nTotal: $100 + 4 \\times 60 = 340$ cm².",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 340,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "net",
+        "unit": "cm",
+        "net": {
+          "form": "square_pyramid",
+          "base": 10,
+          "slant": 12
+        }
+      },
+      "figure_check": {
+        "measure": "surface_area"
+      }
+    },
+    {
+      "ref": "bank-t097-3",
+      "stem_md": "A pyramid has a square base with sides of $8$ cm. Each of its four triangular faces has a height of $9$ cm.\n\nWork out the total surface area.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the square and the four triangles.\n\nSquare: $8 \\times 8 = 64$ cm². One triangle: $\\frac{1}{2} \\times 8 \\times 9 = 36$ cm².\n\nTotal: $64 + 4 \\times 36 = 208$ cm².",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 208,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "net",
+        "unit": "cm",
+        "net": {
+          "form": "square_pyramid",
+          "base": 8,
+          "slant": 9
+        }
+      },
+      "figure_check": {
+        "measure": "surface_area"
+      }
+    },
+    {
+      "ref": "bank-t097-4",
+      "stem_md": "A pyramid has a square base with sides of $6$ cm. Each of its four triangular faces has a height of $11$ cm.\n\nWork out the total surface area.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the square and the four triangles.\n\nSquare: $6 \\times 6 = 36$ cm². One triangle: $\\frac{1}{2} \\times 6 \\times 11 = 33$ cm².\n\nTotal: $36 + 4 \\times 33 = 168$ cm².",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 168,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "net",
+        "unit": "cm",
+        "net": {
+          "form": "square_pyramid",
+          "base": 6,
+          "slant": 11
+        }
+      },
+      "figure_check": {
+        "measure": "surface_area"
+      }
     }
   ],
   "quiz": {
@@ -929,135 +1029,188 @@
     "questions": [
       {
         "ref": "q04-pyramid-one-face",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "s01-pyramid-face",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "py01-face",
+        "marks": 1,
         "slot": 1
       },
       {
-        "ref": "q05-pyramid-total",
-        "slot": 2
-      },
-      {
-        "ref": "py02-total",
-        "slot": 2
-      },
-      {
-        "ref": "py03-total-two",
-        "slot": 2
-      },
-      {
         "ref": "q06-slant-height",
-        "slot": 3
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "py04-which-height",
-        "slot": 3
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "py05-which-height-two",
-        "slot": 3
-      },
-      {
-        "ref": "q12-tetra-equal-faces",
-        "slot": 4
-      },
-      {
-        "ref": "py06-tetra",
-        "slot": 4
-      },
-      {
-        "ref": "py07-tetra-two",
-        "slot": 4
-      },
-      {
-        "ref": "e15-find-the-mistake",
-        "slot": 5
-      },
-      {
-        "ref": "py08-mistake",
-        "slot": 5
-      },
-      {
-        "ref": "py09-mistake-two",
-        "slot": 5
-      },
-      {
-        "ref": "s06-find-slant",
-        "slot": 6
-      },
-      {
-        "ref": "py10-find-height",
-        "slot": 6
-      },
-      {
-        "ref": "py11-find-height-two",
-        "slot": 6
-      },
-      {
-        "ref": "s07-pyramid-letters",
-        "slot": 7
-      },
-      {
-        "ref": "py12-letters",
-        "slot": 7
-      },
-      {
-        "ref": "py13-letters-two",
-        "slot": 7
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "py14-net-square",
-        "slot": 8
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "py15-net-triangle",
-        "slot": 8
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "py16-net-triangular",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t097-1",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t097-2",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t097-3",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t097-4",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "q05-pyramid-total",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "py02-total",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "py03-total-two",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "py20-cuboid",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "py21-cuboid-two",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "py22-cuboid-three",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "q12-tetra-equal-faces",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "py06-tetra",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "py07-tetra-two",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "py23-formula",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "py24-formula-two",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "py25-formula-three",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "e15-find-the-mistake",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "py08-mistake",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "py09-mistake-two",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "s07-pyramid-letters",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "py12-letters",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "py13-letters-two",
+        "marks": 2,
         "slot": 8
       },
       {
         "ref": "py17-other-base",
+        "marks": 2,
         "slot": 9
       },
       {
         "ref": "py18-other-base-two",
+        "marks": 2,
         "slot": 9
       },
       {
         "ref": "py19-other-base-three",
+        "marks": 2,
         "slot": 9
       },
       {
-        "ref": "py20-cuboid",
+        "ref": "s06-find-slant",
+        "marks": 3,
         "slot": 10
       },
       {
-        "ref": "py21-cuboid-two",
+        "ref": "py10-find-height",
+        "marks": 3,
         "slot": 10
       },
       {
-        "ref": "py22-cuboid-three",
+        "ref": "py11-find-height-two",
+        "marks": 3,
         "slot": 10
-      },
-      {
-        "ref": "py23-formula",
-        "slot": 11
-      },
-      {
-        "ref": "py24-formula-two",
-        "slot": 11
-      },
-      {
-        "ref": "py25-formula-three",
-        "slot": 11
       }
     ]
   }

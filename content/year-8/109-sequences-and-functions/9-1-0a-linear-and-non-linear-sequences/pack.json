@@ -186,22 +186,94 @@
       "marks": 2,
       "calculator": false,
       "tags": ["sequences", "level-2", "reasoning", "linear sequences", "decimals"]
+    },
+    {
+      "ref": "bank-t301-1",
+      "stem_md": "The first term of a sequence is $-0.7$. The rule from term to term is \"multiply by $-1$ and then add $0.5$\".\n\nWork out the sum of the first $12$ terms.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first terms are $-0.7, \\; 1.2, \\; -0.7, \\; 1.2$. They repeat in pairs.\n\nEach pair has the sum $-0.7 + 1.2 = 0.5$. There are $6$ pairs, so the sum is $6 \\times 0.5 = 3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t301-2",
+      "stem_md": "The first term of a sequence is $0.4$. The rule from term to term is \"multiply by $-1$ and then add $1.5$\".\n\nWork out the sum of the first $10$ terms.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first terms are $0.4, \\; 1.1, \\; 0.4, \\; 1.1$. They repeat in pairs.\n\nEach pair has the sum $0.4 + 1.1 = 1.5$. There are $5$ pairs, so the sum is $5 \\times 1.5 = 7.5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7.5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t301-3",
+      "stem_md": "The first term of a sequence is $-1.2$. The rule from term to term is \"multiply by $-1$ and then add $2.5$\".\n\nWork out the sum of the first $8$ terms.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first terms are $-1.2, \\; 3.7, \\; -1.2, \\; 3.7$. They repeat in pairs.\n\nEach pair has the sum $-1.2 + 3.7 = 2.5$. There are $4$ pairs, so the sum is $4 \\times 2.5 = 10$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t301-4",
+      "stem_md": "The first term of a sequence is $0.9$. The rule from term to term is \"multiply by $-1$ and then add $0.2$\".\n\nWork out the sum of the first $40$ terms.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first terms are $0.9, \\; -0.7, \\; 0.9, \\; -0.7$. They repeat in pairs.\n\nEach pair has the sum $0.9 + (-0.7) = 0.2$. There are $20$ pairs, so the sum is $20 \\times 0.2 = 4$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Linear and non-linear sequences: quiz",
     "questions": [
       {
-        "ref": "gs-04-which-linear"
+        "ref": "gs-04-which-linear",
+        "marks": 1
       },
       {
-        "ref": "gs-11-changing-differences"
+        "ref": "gs-11-changing-differences",
+        "marks": 2
       },
       {
-        "ref": "gs-28-linear-claim"
+        "ref": "gs-28-linear-claim",
+        "marks": 1
       },
       {
-        "ref": "gs-36-differences-one-up"
+        "ref": "gs-36-differences-one-up",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t301-1",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t301-2",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t301-3",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t301-4",
+        "marks": 2
       }
     ]
   }

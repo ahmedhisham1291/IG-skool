@@ -509,6 +509,142 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "missing length", "triangular prism"]
+    },
+    {
+      "ref": "bank-t096-1",
+      "stem_md": "The volume of the triangular prism is $1269$ cm³.\n\nWork out the length $a$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Volume $=$ area of the end $\\times$ length.\n\nThe area of the end is $\\frac{1}{2} \\times 12 \\times 9 = 54$ cm².\n\nDivide: $1269 \\div 54 = 23.5$ cm. Do not forget the half in the area of the triangle.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 23.5,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 12,
+          "height": 9,
+          "apex": 0,
+          "length": 23.5
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": "a"
+        }
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "a"
+      }
+    },
+    {
+      "ref": "bank-t096-2",
+      "stem_md": "The volume of the triangular prism is $750$ cm³.\n\nWork out the length $a$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Volume $=$ area of the end $\\times$ length.\n\nThe area of the end is $\\frac{1}{2} \\times 15 \\times 8 = 60$ cm².\n\nDivide: $750 \\div 60 = 12.5$ cm. Do not forget the half in the area of the triangle.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12.5,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 15,
+          "height": 8,
+          "apex": 0,
+          "length": 12.5
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": "a"
+        }
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "a"
+      }
+    },
+    {
+      "ref": "bank-t096-3",
+      "stem_md": "The volume of the triangular prism is $399$ cm³.\n\nWork out the length $a$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Volume $=$ area of the end $\\times$ length.\n\nThe area of the end is $\\frac{1}{2} \\times 14 \\times 6 = 42$ cm².\n\nDivide: $399 \\div 42 = 9.5$ cm. Do not forget the half in the area of the triangle.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9.5,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 14,
+          "height": 6,
+          "apex": 0,
+          "length": 9.5
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": "a"
+        }
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "a"
+      }
+    },
+    {
+      "ref": "bank-t096-4",
+      "stem_md": "The volume of the triangular prism is $560$ cm³.\n\nWork out the length $a$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Volume $=$ area of the end $\\times$ length.\n\nThe area of the end is $\\frac{1}{2} \\times 7 \\times 10 = 35$ cm².\n\nDivide: $560 \\div 35 = 16$ cm. Do not forget the half in the area of the triangle.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 7,
+          "height": 10,
+          "apex": 0,
+          "length": 16
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": "a"
+        }
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "a"
+      }
     }
   ],
   "quiz": {
@@ -516,99 +652,143 @@
     "questions": [
       {
         "ref": "q15-area-from-volume",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "ml01-area",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "ml02-area-two",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "ml03-length",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "ml04-length-two",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "ml05-length-m",
+        "marks": 1,
         "slot": 2
       },
       {
-        "ref": "s04-missing-length",
-        "slot": 3
-      },
-      {
-        "ref": "ml06-length-tri",
-        "slot": 3
-      },
-      {
-        "ref": "ml07-length-tri-two",
-        "slot": 3
-      },
-      {
-        "ref": "q13-missing-height",
-        "slot": 4
-      },
-      {
-        "ref": "e16-missing-height",
-        "slot": 4
-      },
-      {
-        "ref": "ml08-height",
-        "slot": 4
-      },
-      {
-        "ref": "ml09-base",
-        "slot": 5
-      },
-      {
-        "ref": "ml10-base-two",
-        "slot": 5
-      },
-      {
-        "ref": "ml11-base-m",
-        "slot": 5
-      },
-      {
         "ref": "ml12-mistake-times",
-        "slot": 6
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "ml13-mistake-height",
-        "slot": 6
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "ml14-mistake-length",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "s04-missing-length",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "ml06-length-tri",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "ml07-length-tri-two",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "q13-missing-height",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "e16-missing-height",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "ml08-height",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "ml09-base",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "ml10-base-two",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "ml11-base-m",
+        "marks": 2,
         "slot": 6
       },
       {
         "ref": "ml15-ramp",
+        "marks": 2,
         "slot": 7
       },
       {
         "ref": "ml16-chocolate",
+        "marks": 2,
         "slot": 7
       },
       {
         "ref": "ml17-tent",
+        "marks": 2,
         "slot": 7
       },
       {
-        "ref": "s06-trough-length",
+        "ref": "bank-t096-1",
+        "marks": 2,
         "slot": 8
+      },
+      {
+        "ref": "bank-t096-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t096-3",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t096-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "s06-trough-length",
+        "marks": 3,
+        "slot": 10
       },
       {
         "ref": "ml18-trough",
-        "slot": 8
+        "marks": 3,
+        "slot": 10
       },
       {
         "ref": "ml19-gutter",
-        "slot": 8
+        "marks": 3,
+        "slot": 10
       }
     ]
   }

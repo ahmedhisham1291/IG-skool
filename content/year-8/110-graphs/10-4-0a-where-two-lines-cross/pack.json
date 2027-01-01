@@ -4,7 +4,77 @@
   "lesson": {
     "title": "Where two lines cross",
     "summary": "Read and explain where two graphs cross.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t170-1",
+      "stem_md": "The lines $y = 2x - 5$ and $y = -x + 4$ cross at one point.\n\nWork out the coordinates of this point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "At the crossing point both equations give the same $y$: $2x - 5 = -x + 4$.\n\n$3x = 9$, so $x = 3$.\n\nThen $y = 2 \\times 3 - 5 = 1$. The point is $(3, 1)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(3, 1)"]
+      }
+    },
+    {
+      "ref": "bank-t170-2",
+      "stem_md": "The lines $y = 3x - 4$ and $y = x + 2$ cross at one point.\n\nWork out the coordinates of this point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "At the crossing point both equations give the same $y$: $3x - 4 = x + 2$.\n\n$2x = 6$, so $x = 3$.\n\nThen $y = 3 \\times 3 - 4 = 5$. The point is $(3, 5)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(3, 5)"]
+      }
+    },
+    {
+      "ref": "bank-t170-3",
+      "stem_md": "The lines $y = x + 3$ and $y = -2x + 9$ cross at one point.\n\nWork out the coordinates of this point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "At the crossing point both equations give the same $y$: $x + 3 = -2x + 9$.\n\n$3x = 6$, so $x = 2$.\n\nThen $y = 1 \\times 2 + 3 = 5$. The point is $(2, 5)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(2, 5)"]
+      }
+    },
+    {
+      "ref": "bank-t170-4",
+      "stem_md": "The lines $y = 4x - 7$ and $y = x + 5$ cross at one point.\n\nWork out the coordinates of this point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "At the crossing point both equations give the same $y$: $4x - 7 = x + 5$.\n\n$3x = 12$, so $x = 4$.\n\nThen $y = 4 \\times 4 - 7 = 9$. The point is $(4, 9)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(4, 9)"]
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Where two lines cross: practice",
+    "questions": [
+      {
+        "ref": "bank-t170-1",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t170-2",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t170-3",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t170-4",
+        "marks": 2
+      }
+    ]
+  }
 }

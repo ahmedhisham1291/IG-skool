@@ -569,6 +569,182 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "multi-step", "area", "parallelogram"]
+    },
+    {
+      "ref": "bank-t324-1",
+      "stem_md": "Work out the area of the parallelogram.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Area $=$ base $\\times$ height, and the height is at right angles to the base.\n\n$7.5 \\times 6 = 45$ cm². The sloping side is not the height.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 7.5,
+            "height": 6,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB",
+            "text": "6 cm"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "bank-t324-2",
+      "stem_md": "Work out the area of the parallelogram.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Area $=$ base $\\times$ height, and the height is at right angles to the base.\n\n$6.5 \\times 4 = 26$ cm². The sloping side is not the height.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 26,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 6.5,
+            "height": 4,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB",
+            "text": "4 cm"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "bank-t324-3",
+      "stem_md": "Work out the area of the parallelogram.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Area $=$ base $\\times$ height, and the height is at right angles to the base.\n\n$9.5 \\times 8 = 76$ cm². The sloping side is not the height.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 76,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 9.5,
+            "height": 8,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB",
+            "text": "8 cm"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "bank-t324-4",
+      "stem_md": "Work out the area of the parallelogram.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Area $=$ base $\\times$ height, and the height is at right angles to the base.\n\n$8.5 \\times 6 = 51$ cm². The sloping side is not the height.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 51,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 8.5,
+            "height": 6,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB",
+            "text": "6 cm"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     }
   ],
   "quiz": {
@@ -576,99 +752,143 @@
     "questions": [
       {
         "ref": "pg01-area",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "pg02-area-tile",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "pg03-area-bed",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "pg04-slant",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "pg05-slant-two",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "pg06-slant-m",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "pg07-decimal",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "pg08-decimal-cm",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "pg09-decimal-m",
+        "marks": 1,
         "slot": 3
       },
       {
-        "ref": "pg10-units-mm",
-        "slot": 4
-      },
-      {
-        "ref": "pg11-units-to-mm",
-        "slot": 4
-      },
-      {
-        "ref": "pg12-units-cm",
-        "slot": 4
-      },
-      {
-        "ref": "pg13-missing-base",
-        "slot": 5
-      },
-      {
-        "ref": "pg14-missing-height",
-        "slot": 5
-      },
-      {
-        "ref": "pg15-missing-base-m",
-        "slot": 5
-      },
-      {
         "ref": "pg16-mistake",
-        "slot": 6
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "pg17-mistake-two",
-        "slot": 6
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "pg18-mistake-m",
-        "slot": 6
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "pg19-why-bh",
-        "slot": 7
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "pg20-same-as-rectangle",
-        "slot": 7
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "pg21-leaning",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t324-1",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t324-2",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t324-3",
+        "marks": 1,
         "slot": 7
       },
       {
-        "ref": "pg22-compare",
+        "ref": "bank-t324-4",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "pg10-units-mm",
+        "marks": 2,
         "slot": 8
+      },
+      {
+        "ref": "pg11-units-to-mm",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "pg12-units-cm",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "pg13-missing-base",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "pg14-missing-height",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "pg15-missing-base-m",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "pg22-compare",
+        "marks": 2,
+        "slot": 10
       },
       {
         "ref": "pg23-compare-two",
-        "slot": 8
+        "marks": 2,
+        "slot": 10
       },
       {
         "ref": "pg24-compare-m",
-        "slot": 8
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

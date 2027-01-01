@@ -4,7 +4,329 @@
   "lesson": {
     "title": "Inverse proportion",
     "summary": "Solve an inverse proportion problem.",
-    "coming_soon": true
+    "skill": ["arithmetic"]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t225-1",
+      "stem_md": "$7$ workers need $6$ days to pick some oranges. All the workers work at the same speed.\n\nHow many workers are needed to pick the oranges in $3$ days?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Fewer days need more workers, so this is inverse proportion.\n\nThe work is $7 \\times 6 = 42$ days for one worker. Divide by $3$: $14$ workers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14,
+        "units": ["workers"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t225-2",
+      "stem_md": "$5$ workers need $12$ days to pick some oranges. All the workers work at the same speed.\n\nHow many workers are needed to pick the oranges in $4$ days?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Fewer days need more workers, so this is inverse proportion.\n\nThe work is $5 \\times 12 = 60$ days for one worker. Divide by $4$: $15$ workers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["workers"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t225-3",
+      "stem_md": "$8$ workers need $9$ days to pick some oranges. All the workers work at the same speed.\n\nHow many workers are needed to pick the oranges in $6$ days?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Fewer days need more workers, so this is inverse proportion.\n\nThe work is $8 \\times 9 = 72$ days for one worker. Divide by $6$: $12$ workers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["workers"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t225-4",
+      "stem_md": "$4$ workers need $15$ days to pick some oranges. All the workers work at the same speed.\n\nHow many workers are needed to pick the oranges in $10$ days?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Fewer days need more workers, so this is inverse proportion.\n\nThe work is $4 \\times 15 = 60$ days for one worker. Divide by $10$: $6$ workers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["workers"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t226-1",
+      "stem_md": "A journey takes $16$ minutes. The next day Karim makes the same journey at half of the speed.\n\nHow many minutes does it take?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The distance is the same. When the speed is divided by $2$, the time is multiplied by $2$.\n\n$16 \\times 2 = 32$ minutes.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 32,
+        "units": ["minutes", "min", "mins"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t226-2",
+      "stem_md": "A journey takes $24$ minutes. The next day Karim makes the same journey at one third of the speed.\n\nHow many minutes does it take?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The distance is the same. When the speed is divided by $3$, the time is multiplied by $3$.\n\n$24 \\times 3 = 72$ minutes.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 72,
+        "units": ["minutes", "min", "mins"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t226-3",
+      "stem_md": "A journey takes $15$ minutes. The next day Karim makes the same journey at one quarter of the speed.\n\nHow many minutes does it take?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The distance is the same. When the speed is divided by $4$, the time is multiplied by $4$.\n\n$15 \\times 4 = 60$ minutes.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["minutes", "min", "mins"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t226-4",
+      "stem_md": "A journey takes $18$ minutes. The next day Karim makes the same journey at half of the speed.\n\nHow many minutes does it take?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The distance is the same. When the speed is divided by $2$, the time is multiplied by $2$.\n\n$18 \\times 2 = 36$ minutes.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["minutes", "min", "mins"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t227-1",
+      "stem_md": "It takes Hana $20$ seconds to walk the length of a garden at $4$ km/h.\n\nHow many seconds does it take her at $5$ km/h?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The distance stays the same, so speed $\\times$ time stays the same.\n\n$20 \\times 4 = 80$, and $80 \\div 5 = 16$ seconds. A higher speed takes less time.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16,
+        "units": ["seconds", "s"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t227-2",
+      "stem_md": "It takes Hana $36$ seconds to walk the length of a garden at $5$ km/h.\n\nHow many seconds does it take her at $6$ km/h?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The distance stays the same, so speed $\\times$ time stays the same.\n\n$36 \\times 5 = 180$, and $180 \\div 6 = 30$ seconds. A higher speed takes less time.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["seconds", "s"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t227-3",
+      "stem_md": "It takes Hana $24$ seconds to walk the length of a garden at $6$ km/h.\n\nHow many seconds does it take her at $8$ km/h?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The distance stays the same, so speed $\\times$ time stays the same.\n\n$24 \\times 6 = 144$, and $144 \\div 8 = 18$ seconds. A higher speed takes less time.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "units": ["seconds", "s"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t227-4",
+      "stem_md": "It takes Hana $45$ seconds to walk the length of a garden at $4$ km/h.\n\nHow many seconds does it take her at $10$ km/h?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The distance stays the same, so speed $\\times$ time stays the same.\n\n$45 \\times 4 = 180$, and $180 \\div 10 = 18$ seconds. A higher speed takes less time.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "units": ["seconds", "s"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t307-1",
+      "stem_md": "$3$ electricians need $40$ hours for a job. All electricians work at the same speed.\n\nHow many hours do $5$ electricians need for the same job?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The job is $3 \\times 40 = 120$ hours of work for one electrician.\n\nShare it among $5$: $120 \\div 5 = 24$ hours. More workers need less time.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "units": ["hours", "h"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t307-2",
+      "stem_md": "$4$ electricians need $15$ hours for a job. All electricians work at the same speed.\n\nHow many hours do $6$ electricians need for the same job?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The job is $4 \\times 15 = 60$ hours of work for one electrician.\n\nShare it among $6$: $60 \\div 6 = 10$ hours. More workers need less time.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "units": ["hours", "h"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t307-3",
+      "stem_md": "$6$ electricians need $20$ hours for a job. All electricians work at the same speed.\n\nHow many hours do $8$ electricians need for the same job?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The job is $6 \\times 20 = 120$ hours of work for one electrician.\n\nShare it among $8$: $120 \\div 8 = 15$ hours. More workers need less time.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["hours", "h"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t307-4",
+      "stem_md": "$5$ electricians need $28$ hours for a job. All electricians work at the same speed.\n\nHow many hours do $7$ electricians need for the same job?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The job is $5 \\times 28 = 140$ hours of work for one electrician.\n\nShare it among $7$: $140 \\div 7 = 20$ hours. More workers need less time.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "units": ["hours", "h"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Inverse proportion: practice",
+    "questions": [
+      {
+        "ref": "bank-t225-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t225-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t226-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t226-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t226-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t226-4",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t225-1",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t225-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t227-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t227-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t307-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t307-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t307-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t307-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t227-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t227-2",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
 }

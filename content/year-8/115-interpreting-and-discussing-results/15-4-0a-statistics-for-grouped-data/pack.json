@@ -1158,146 +1158,1076 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "reasoning", "multi-step", "two sets of data", "grouped data", "averages"]
+    },
+    {
+      "ref": "bank-t240-1",
+      "stem_md": "The table shows information about $70$ boxes.\n\nWork out an estimate of the mean. Give your answer correct to $1$ decimal place.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "Use the middle of each class: $15, 17, 19, 21, 23$.\n\nMultiply each by its frequency and add: $1396$.\n\nDivide by the total frequency: $1396 \\div 70 = 19.943\\ldots$, which is $19.9$ kg. Divide by $70$, not by the number of classes.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 19.942857142857143,
+        "decimal_places": 1,
+        "units": ["kg"]
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Mass, m (kg)", "Frequency"],
+          ["14 ≤ m < 16", "10"],
+          ["16 ≤ m < 18", "7"],
+          ["18 ≤ m < 20", "13"],
+          ["20 ≤ m < 22", "20"],
+          ["22 ≤ m < 24", "20"]
+        ]
+      },
+      "figure_check": {
+        "measure": "grouped_mean"
+      }
+    },
+    {
+      "ref": "bank-t240-2",
+      "stem_md": "The table shows information about $100$ runners.\n\nWork out an estimate of the mean. Give your answer correct to $1$ decimal place.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "Use the middle of each class: $25, 35, 45, 55$.\n\nMultiply each by its frequency and add: $3840$.\n\nDivide by the total frequency: $3840 \\div 100 = 38.400\\ldots$, which is $38.4$ years. Divide by $100$, not by the number of classes.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 38.4,
+        "decimal_places": 1,
+        "units": ["years"]
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Age, a (years)", "Frequency"],
+          ["20 ≤ a < 30", "34"],
+          ["30 ≤ a < 40", "18"],
+          ["40 ≤ a < 50", "28"],
+          ["50 ≤ a < 60", "20"]
+        ]
+      },
+      "figure_check": {
+        "measure": "grouped_mean"
+      }
+    },
+    {
+      "ref": "bank-t240-3",
+      "stem_md": "The table shows information about $50$ chicks.\n\nWork out an estimate of the mean. Give your answer correct to $1$ decimal place.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "Use the middle of each class: $35, 45, 55, 65$.\n\nMultiply each by its frequency and add: $2200$.\n\nDivide by the total frequency: $2200 \\div 50 = 44.000\\ldots$, which is $44.0$ g. Divide by $50$, not by the number of classes.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 44,
+        "decimal_places": 1,
+        "units": ["g"]
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Mass, m (g)", "Frequency"],
+          ["30 ≤ m < 40", "24"],
+          ["40 ≤ m < 50", "12"],
+          ["50 ≤ m < 60", "9"],
+          ["60 ≤ m < 70", "5"]
+        ]
+      },
+      "figure_check": {
+        "measure": "grouped_mean"
+      }
+    },
+    {
+      "ref": "bank-t240-4",
+      "stem_md": "The table shows information about $40$ students.\n\nWork out an estimate of the mean. Give your answer correct to $1$ decimal place.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "Use the middle of each class: $2, 6, 10, 14, 18$.\n\nMultiply each by its frequency and add: $388$.\n\nDivide by the total frequency: $388 \\div 40 = 9.700\\ldots$, which is $9.7$ minutes. Divide by $40$, not by the number of classes.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9.7,
+        "decimal_places": 1,
+        "units": ["minutes"]
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Time, t (minutes)", "Frequency"],
+          ["0 ≤ t < 4", "5"],
+          ["4 ≤ t < 8", "9"],
+          ["8 ≤ t < 12", "14"],
+          ["12 ≤ t < 16", "8"],
+          ["16 ≤ t < 20", "4"]
+        ]
+      },
+      "figure_check": {
+        "measure": "grouped_mean"
+      }
+    },
+    {
+      "ref": "bank-t241-1",
+      "stem_md": "The table shows information about $70$ boxes.\n\nWhich class contains the median?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The median is in the middle of the $70$ values, at about position $35$.\n\nAdd the frequencies from the top until you reach it: there are $30$ values before $20 \\le m < 22$ and $50$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Mass, m (kg)", "Frequency"],
+          ["14 ≤ m < 16", "10"],
+          ["16 ≤ m < 18", "7"],
+          ["18 ≤ m < 20", "13"],
+          ["20 ≤ m < 22", "20"],
+          ["22 ≤ m < 24", "20"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "half of 70 is 35; before the class 30, with it 50"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$14 \\le m < 16$"
+        },
+        {
+          "id": "b",
+          "text_md": "$16 \\le m < 18$"
+        },
+        {
+          "id": "c",
+          "text_md": "$18 \\le m < 20$"
+        },
+        {
+          "id": "d",
+          "text_md": "$20 \\le m < 22$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t241-2",
+      "stem_md": "The table shows information about $100$ runners.\n\nWhich class contains the median?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The median is in the middle of the $100$ values, at about position $50$.\n\nAdd the frequencies from the top until you reach it: there are $34$ values before $30 \\le a < 40$ and $52$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Age, a (years)", "Frequency"],
+          ["20 ≤ a < 30", "34"],
+          ["30 ≤ a < 40", "18"],
+          ["40 ≤ a < 50", "28"],
+          ["50 ≤ a < 60", "20"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "half of 100 is 50; before the class 34, with it 52"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$30 \\le a < 40$"
+        },
+        {
+          "id": "b",
+          "text_md": "$20 \\le a < 30$"
+        },
+        {
+          "id": "c",
+          "text_md": "$50 \\le a < 60$"
+        },
+        {
+          "id": "d",
+          "text_md": "$40 \\le a < 50$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t241-3",
+      "stem_md": "The table shows information about $50$ chicks.\n\nWhich class contains the median?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The median is in the middle of the $50$ values, at about position $25$.\n\nAdd the frequencies from the top until you reach it: there are $24$ values before $40 \\le m < 50$ and $36$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Mass, m (g)", "Frequency"],
+          ["30 ≤ m < 40", "24"],
+          ["40 ≤ m < 50", "12"],
+          ["50 ≤ m < 60", "9"],
+          ["60 ≤ m < 70", "5"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "half of 50 is 25; before the class 24, with it 36"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$50 \\le m < 60$"
+        },
+        {
+          "id": "b",
+          "text_md": "$40 \\le m < 50$"
+        },
+        {
+          "id": "c",
+          "text_md": "$30 \\le m < 40$"
+        },
+        {
+          "id": "d",
+          "text_md": "$60 \\le m < 70$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t241-4",
+      "stem_md": "The table shows information about $40$ students.\n\nWhich class contains the median?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The median is in the middle of the $40$ values, at about position $20$.\n\nAdd the frequencies from the top until you reach it: there are $14$ values before $8 \\le t < 12$ and $28$ up to its end. The class with the highest frequency is the modal class, which may be another one.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Time, t (minutes)", "Frequency"],
+          ["0 ≤ t < 4", "5"],
+          ["4 ≤ t < 8", "9"],
+          ["8 ≤ t < 12", "14"],
+          ["12 ≤ t < 16", "8"],
+          ["16 ≤ t < 20", "4"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "half of 40 is 20; before the class 14, with it 28"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$12 \\le t < 16$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0 \\le t < 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$4 \\le t < 8$"
+        },
+        {
+          "id": "d",
+          "text_md": "$8 \\le t < 12$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t377-1",
+      "stem_md": "Which is the modal class in the table?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The modal class is the class with the highest frequency: $24$. That is $30 \\le m < 40$. The answer is the class, not the frequency.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Mass, m (g)", "Frequency"],
+          ["30 ≤ m < 40", "24"],
+          ["40 ≤ m < 50", "12"],
+          ["50 ≤ m < 60", "9"],
+          ["60 ≤ m < 70", "5"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "highest frequency 24: 30 to 40"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$50 \\le m < 60$"
+        },
+        {
+          "id": "b",
+          "text_md": "$30 \\le m < 40$"
+        },
+        {
+          "id": "c",
+          "text_md": "$60 \\le m < 70$"
+        },
+        {
+          "id": "d",
+          "text_md": "$40 \\le m < 50$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t377-2",
+      "stem_md": "Which is the modal class in the table?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The modal class is the class with the highest frequency: $13$. That is $120 \\le h < 140$. The answer is the class, not the frequency.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Height, h (cm)", "Frequency"],
+          ["100 ≤ h < 120", "7"],
+          ["120 ≤ h < 140", "13"],
+          ["140 ≤ h < 160", "10"],
+          ["160 ≤ h < 180", "4"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "highest frequency 13: 120 to 140"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$100 \\le h < 120$"
+        },
+        {
+          "id": "b",
+          "text_md": "$160 \\le h < 180$"
+        },
+        {
+          "id": "c",
+          "text_md": "$140 \\le h < 160$"
+        },
+        {
+          "id": "d",
+          "text_md": "$120 \\le h < 140$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t377-3",
+      "stem_md": "Which is the modal class in the table?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The modal class is the class with the highest frequency: $17$. That is $30 \\le t < 35$. The answer is the class, not the frequency.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Time, t (s)", "Frequency"],
+          ["20 ≤ t < 25", "6"],
+          ["25 ≤ t < 30", "9"],
+          ["30 ≤ t < 35", "17"],
+          ["35 ≤ t < 40", "11"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "highest frequency 17: 30 to 35"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$30 \\le t < 35$"
+        },
+        {
+          "id": "b",
+          "text_md": "$35 \\le t < 40$"
+        },
+        {
+          "id": "c",
+          "text_md": "$25 \\le t < 30$"
+        },
+        {
+          "id": "d",
+          "text_md": "$20 \\le t < 25$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t377-4",
+      "stem_md": "Which is the modal class in the table?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The modal class is the class with the highest frequency: $12$. That is $12 \\le l < 16$. The answer is the class, not the frequency.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Length, l (m)", "Frequency"],
+          ["0 ≤ l < 4", "3"],
+          ["4 ≤ l < 8", "8"],
+          ["8 ≤ l < 12", "5"],
+          ["12 ≤ l < 16", "12"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "highest frequency 12: 12 to 16"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8 \\le l < 12$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4 \\le l < 8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0 \\le l < 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$12 \\le l < 16$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t378-1",
+      "stem_md": "The table shows the times of some runners. The slowest time was $24.1$ seconds.\n\nWhich of these could be the range of the times?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The fastest time is in the first class: more than $20$ and at most $21$ seconds.\n\nSo the range is at least $24.1 - 21 = 3.1$ and less than $24.1 - 20 = 4.1$. Only $3.6$ is between them.",
+      "tags": ["level-2"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Time, t (seconds)", "Frequency"],
+          ["20 < t ≤ 21", "5"],
+          ["21 < t ≤ 22", "12"],
+          ["22 < t ≤ 23", "17"],
+          ["23 < t ≤ 24", "22"],
+          ["24 < t ≤ 25", "3"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "fastest between 20 and 21, range between 3.1 and 4.1"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5.1$ seconds"
+        },
+        {
+          "id": "b",
+          "text_md": "$4.3$ seconds"
+        },
+        {
+          "id": "c",
+          "text_md": "$3.6$ seconds"
+        },
+        {
+          "id": "d",
+          "text_md": "$2.8$ seconds"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t378-2",
+      "stem_md": "The table shows the times of some runners. The slowest time was $34.6$ seconds.\n\nWhich of these could be the range of the times?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The fastest time is in the first class: more than $30$ and at most $31$ seconds.\n\nSo the range is at least $34.6 - 31 = 3.6$ and less than $34.6 - 30 = 4.6$. Only $4.1$ is between them.",
+      "tags": ["level-2"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Time, t (seconds)", "Frequency"],
+          ["30 < t ≤ 31", "5"],
+          ["31 < t ≤ 32", "12"],
+          ["32 < t ≤ 33", "17"],
+          ["33 < t ≤ 34", "22"],
+          ["34 < t ≤ 35", "3"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "fastest between 30 and 31, range between 3.6 and 4.6"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3.3$ seconds"
+        },
+        {
+          "id": "b",
+          "text_md": "$5.6$ seconds"
+        },
+        {
+          "id": "c",
+          "text_md": "$4.1$ seconds"
+        },
+        {
+          "id": "d",
+          "text_md": "$4.8$ seconds"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t378-3",
+      "stem_md": "The table shows the times of some runners. The slowest time was $16.3$ seconds.\n\nWhich of these could be the range of the times?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The fastest time is in the first class: more than $12$ and at most $13$ seconds.\n\nSo the range is at least $16.3 - 13 = 3.3$ and less than $16.3 - 12 = 4.3$. Only $3.8$ is between them.",
+      "tags": ["level-2"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Time, t (seconds)", "Frequency"],
+          ["12 < t ≤ 13", "5"],
+          ["13 < t ≤ 14", "12"],
+          ["14 < t ≤ 15", "17"],
+          ["15 < t ≤ 16", "22"],
+          ["16 < t ≤ 17", "3"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "fastest between 12 and 13, range between 3.3 and 4.3"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3.8$ seconds"
+        },
+        {
+          "id": "b",
+          "text_md": "$5.3$ seconds"
+        },
+        {
+          "id": "c",
+          "text_md": "$3$ seconds"
+        },
+        {
+          "id": "d",
+          "text_md": "$4.5$ seconds"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t378-4",
+      "stem_md": "The table shows the times of some runners. The slowest time was $54.8$ seconds.\n\nWhich of these could be the range of the times?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The fastest time is in the first class: more than $50$ and at most $51$ seconds.\n\nSo the range is at least $54.8 - 51 = 3.8$ and less than $54.8 - 50 = 4.8$. Only $4.3$ is between them.",
+      "tags": ["level-2"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Time, t (seconds)", "Frequency"],
+          ["50 < t ≤ 51", "5"],
+          ["51 < t ≤ 52", "12"],
+          ["52 < t ≤ 53", "17"],
+          ["53 < t ≤ 54", "22"],
+          ["54 < t ≤ 55", "3"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "fastest between 50 and 51, range between 3.8 and 4.8"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3.5$ seconds"
+        },
+        {
+          "id": "b",
+          "text_md": "$5$ seconds"
+        },
+        {
+          "id": "c",
+          "text_md": "$5.8$ seconds"
+        },
+        {
+          "id": "d",
+          "text_md": "$4.3$ seconds"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t379-1",
+      "stem_md": "The frequency polygon shows the masses of some strawberries. The first class starts at $10$ g, and all the classes are $10$ g wide.\n\nWork out an estimate of the mean mass. Give your answer correct to $1$ decimal place.",
+      "marks": 4,
+      "calculator": true,
+      "solution_md": "The points stand above the middle of each class: $15, 25, 35, 45$. Their heights are the frequencies: $4, 9, 12, 5$.\n\n$4 \\times 15 + 9 \\times 25 + 12 \\times 35 + 5 \\times 45 = 930$.\n\nThere are $30$ strawberries: $930 \\div 30 = 31$, so the estimate is $31.0$ g.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 31,
+        "decimal_places": 1,
+        "units": ["g"]
+      },
+      "figure": {
+        "kind": "frequency",
+        "title": "Masses of strawberries",
+        "x": {
+          "min": 0,
+          "max": 60,
+          "step": 5,
+          "label": "Mass (g)"
+        },
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "edges": [10, 20, 30, 40, 50],
+        "polygons": [
+          {
+            "values": [4, 9, 12, 5]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "930 / 30 = 31.0"
+      }
+    },
+    {
+      "ref": "bank-t379-2",
+      "stem_md": "The frequency polygon shows the masses of some strawberries. The first class starts at $0$ g, and all the classes are $4$ g wide.\n\nWork out an estimate of the mean mass. Give your answer correct to $1$ decimal place.",
+      "marks": 4,
+      "calculator": true,
+      "solution_md": "The points stand above the middle of each class: $2, 6, 10, 14$. Their heights are the frequencies: $6, 11, 8, 5$.\n\n$6 \\times 2 + 11 \\times 6 + 8 \\times 10 + 5 \\times 14 = 228$.\n\nThere are $30$ strawberries: $228 \\div 30 = 7.6$, so the estimate is $7.6$ g.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7.6,
+        "decimal_places": 1,
+        "units": ["g"]
+      },
+      "figure": {
+        "kind": "frequency",
+        "title": "Masses of strawberries",
+        "x": {
+          "min": 0,
+          "max": 20,
+          "step": 2,
+          "label": "Mass (g)"
+        },
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "edges": [0, 4, 8, 12, 16],
+        "polygons": [
+          {
+            "values": [6, 11, 8, 5]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "228 / 30 = 7.6"
+      }
+    },
+    {
+      "ref": "bank-t379-3",
+      "stem_md": "The frequency polygon shows the masses of some strawberries. The first class starts at $20$ g, and all the classes are $10$ g wide.\n\nWork out an estimate of the mean mass. Give your answer correct to $1$ decimal place.",
+      "marks": 4,
+      "calculator": true,
+      "solution_md": "The points stand above the middle of each class: $25, 35, 45, 55$. Their heights are the frequencies: $3, 7, 14, 10$.\n\n$3 \\times 25 + 7 \\times 35 + 14 \\times 45 + 10 \\times 55 = 1500$.\n\nThere are $34$ strawberries: $1500 \\div 34 = 44.117\\ldots$, so the estimate is $44.1$ g.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 44.11764705882353,
+        "decimal_places": 1,
+        "units": ["g"]
+      },
+      "figure": {
+        "kind": "frequency",
+        "title": "Masses of strawberries",
+        "x": {
+          "min": 10,
+          "max": 70,
+          "step": 5,
+          "label": "Mass (g)"
+        },
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "edges": [20, 30, 40, 50, 60],
+        "polygons": [
+          {
+            "values": [3, 7, 14, 10]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "1500 / 34 = 44.1"
+      }
+    },
+    {
+      "ref": "bank-t379-4",
+      "stem_md": "The frequency polygon shows the masses of some strawberries. The first class starts at $5$ g, and all the classes are $2$ g wide.\n\nWork out an estimate of the mean mass. Give your answer correct to $1$ decimal place.",
+      "marks": 4,
+      "calculator": true,
+      "solution_md": "The points stand above the middle of each class: $6, 8, 10, 12$. Their heights are the frequencies: $8, 13, 6, 5$.\n\n$8 \\times 6 + 13 \\times 8 + 6 \\times 10 + 5 \\times 12 = 272$.\n\nThere are $32$ strawberries: $272 \\div 32 = 8.5$, so the estimate is $8.5$ g.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8.5,
+        "decimal_places": 1,
+        "units": ["g"]
+      },
+      "figure": {
+        "kind": "frequency",
+        "title": "Masses of strawberries",
+        "x": {
+          "min": 3,
+          "max": 15,
+          "step": 1,
+          "label": "Mass (g)"
+        },
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "edges": [5, 7, 9, 11, 13],
+        "polygons": [
+          {
+            "values": [8, 13, 6, 5]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "272 / 32 = 8.5"
+      }
     }
   ],
   "quiz": {
     "title": "Statistics for grouped data: quiz",
     "questions": [
       {
-        "ref": "gd01-modal-wait",
+        "ref": "bank-t241-1",
+        "marks": 1,
         "slot": 1
       },
       {
-        "ref": "gd02-modal-mass",
+        "ref": "bank-t241-2",
+        "marks": 1,
         "slot": 1
       },
       {
-        "ref": "gd03-modal-phone",
+        "ref": "bank-t241-3",
+        "marks": 1,
         "slot": 1
       },
       {
-        "ref": "gd04-median-wait",
-        "slot": 2
-      },
-      {
-        "ref": "gd05-median-travel",
-        "slot": 2
-      },
-      {
-        "ref": "gd06-median-bags",
-        "slot": 2
-      },
-      {
-        "ref": "gd13-range-height",
-        "slot": 3
-      },
-      {
-        "ref": "gd14-range-travel",
-        "slot": 3
-      },
-      {
-        "ref": "gd15-range-bags",
-        "slot": 3
-      },
-      {
-        "ref": "gd07-total-planes",
-        "slot": 4
-      },
-      {
-        "ref": "gd08-total-homework",
-        "slot": 4
-      },
-      {
-        "ref": "gd09-total-books",
-        "slot": 4
-      },
-      {
-        "ref": "gd11-mean-mass",
-        "slot": 5
-      },
-      {
-        "ref": "gd20-mean-travel",
-        "slot": 5
-      },
-      {
-        "ref": "gd25-mean-music",
-        "slot": 5
-      },
-      {
-        "ref": "gd10-mean-wait",
-        "slot": 6
-      },
-      {
-        "ref": "gd12-mean-phone",
-        "slot": 6
-      },
-      {
-        "ref": "gd19-mean-height",
-        "slot": 6
-      },
-      {
-        "ref": "gd21-mean-bags",
-        "slot": 6
-      },
-      {
-        "ref": "gd16-why-estimate",
-        "slot": 7
-      },
-      {
-        "ref": "gd17-why-not-sure",
-        "slot": 7
-      },
-      {
-        "ref": "gd18-midpoint-stands",
-        "slot": 7
-      },
-      {
-        "ref": "gd26-smallest-value",
-        "slot": 8
-      },
-      {
-        "ref": "gd27-greatest-value",
-        "slot": 8
-      },
-      {
-        "ref": "gd28-both-ends",
-        "slot": 8
-      },
-      {
-        "ref": "gd22-mistake-start",
-        "slot": 9
-      },
-      {
-        "ref": "gd23-mistake-classes",
-        "slot": 9
-      },
-      {
-        "ref": "gd24-mistake-start-b",
-        "slot": 9
-      },
-      {
-        "ref": "gd29-compare-jumps",
-        "slot": 10
-      },
-      {
-        "ref": "gd30-compare-batteries",
-        "slot": 10
-      },
-      {
-        "ref": "gd31-compare-steps",
-        "slot": 10
+        "ref": "bank-t241-4",
+        "marks": 1,
+        "slot": 1
       },
       {
         "ref": "gd32-prefer-barber",
-        "slot": 11
+        "marks": 1,
+        "slot": 1
       },
       {
         "ref": "gd33-prefer-bakery",
-        "slot": 11
+        "marks": 1,
+        "slot": 1
       },
       {
         "ref": "gd34-prefer-ride",
-        "slot": 11
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t377-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t377-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t377-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t377-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "gd01-modal-wait",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "gd02-modal-mass",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "gd03-modal-phone",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "gd16-why-estimate",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "gd17-why-not-sure",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "gd18-midpoint-stands",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "gd04-median-wait",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "gd05-median-travel",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "gd06-median-bags",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "gd26-smallest-value",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "gd27-greatest-value",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "gd28-both-ends",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "gd13-range-height",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "gd14-range-travel",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "gd15-range-bags",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "gd22-mistake-start",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "gd23-mistake-classes",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "gd24-mistake-start-b",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "gd07-total-planes",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "gd08-total-homework",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "gd09-total-books",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "gd29-compare-jumps",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "gd30-compare-batteries",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "gd31-compare-steps",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "gd10-mean-wait",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "gd12-mean-phone",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "gd19-mean-height",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "gd21-mean-bags",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "gd11-mean-mass",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "gd20-mean-travel",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "gd25-mean-music",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t378-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t378-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t378-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t378-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t240-1",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t240-2",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t240-3",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t240-4",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t379-1",
+        "marks": 4,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t379-2",
+        "marks": 4,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t379-3",
+        "marks": 4,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t379-4",
+        "marks": 4,
+        "slot": 10
       }
     ]
   }

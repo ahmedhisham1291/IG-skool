@@ -252,25 +252,247 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "reasoning", "explain", "powers", "functions"]
+    },
+    {
+      "ref": "bank-t159-1",
+      "stem_md": "A function machine multiplies the input by $2$ and then cubes the result.\n\nThe output is $-64$. Work out the input.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work backwards with the opposite steps in the opposite order.\n\nCube root first: $\\sqrt[3]{-64} = -4$. Then divide by $2$: $-4 \\div 2 = -2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -2,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t159-2",
+      "stem_md": "A function machine multiplies the input by $3$ and then cubes the result.\n\nThe output is $216$. Work out the input.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work backwards with the opposite steps in the opposite order.\n\nCube root first: $\\sqrt[3]{216} = 6$. Then divide by $3$: $6 \\div 3 = 2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t159-3",
+      "stem_md": "A function machine multiplies the input by $2$ and then cubes the result.\n\nThe output is $1000$. Work out the input.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work backwards with the opposite steps in the opposite order.\n\nCube root first: $\\sqrt[3]{1000} = 10$. Then divide by $2$: $10 \\div 2 = 5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t159-4",
+      "stem_md": "A function machine multiplies the input by $4$ and then cubes the result.\n\nThe output is $-512$. Work out the input.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work backwards with the opposite steps in the opposite order.\n\nCube root first: $\\sqrt[3]{-512} = -8$. Then divide by $4$: $-8 \\div 4 = -2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -2,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t160-1",
+      "stem_md": "A function is $y = 4x^2$.\n\nWork out the two inputs that give the output $100$. Give the smaller one first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide by $4$ first: $x^2 = 25$.\n\nThen take the square root. A positive and a negative number both work: $-5$ and $5$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["-5, 5", "-5 and 5"]
+      }
+    },
+    {
+      "ref": "bank-t160-2",
+      "stem_md": "A function is $y = 4x^2$.\n\nWork out the two inputs that give the output $36$. Give the smaller one first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide by $4$ first: $x^2 = 9$.\n\nThen take the square root. A positive and a negative number both work: $-3$ and $3$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["-3, 3", "-3 and 3"]
+      }
+    },
+    {
+      "ref": "bank-t160-3",
+      "stem_md": "A function is $y = 5x^2$.\n\nWork out the two inputs that give the output $180$. Give the smaller one first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide by $5$ first: $x^2 = 36$.\n\nThen take the square root. A positive and a negative number both work: $-6$ and $6$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["-6, 6", "-6 and 6"]
+      }
+    },
+    {
+      "ref": "bank-t160-4",
+      "stem_md": "A function is $y = 3x^2$.\n\nWork out the two inputs that give the output $147$. Give the smaller one first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide by $3$ first: $x^2 = 49$.\n\nThen take the square root. A positive and a negative number both work: $-7$ and $7$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["-7, 7", "-7 and 7"]
+      }
+    },
+    {
+      "ref": "bank-t305-1",
+      "stem_md": "A function is $y = 5x^2$. When the input is the negative integer $a$, the output is $180$.\n\nWork out the output when the input is $a + 1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$x^2 = 180 \\div 5 = 36$. $a$ is negative, so $a = -6$.\n\nThen $a + 1 = -5$, not $-7$. The output is $5 \\times (-5)^2 = 125$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 125,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t305-2",
+      "stem_md": "A function is $y = 4x^2$. When the input is the negative integer $a$, the output is $196$.\n\nWork out the output when the input is $a + 1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$x^2 = 196 \\div 4 = 49$. $a$ is negative, so $a = -7$.\n\nThen $a + 1 = -6$, not $-8$. The output is $4 \\times (-6)^2 = 144$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 144,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t305-3",
+      "stem_md": "A function is $y = 3x^2$. When the input is the negative integer $a$, the output is $243$.\n\nWork out the output when the input is $a + 1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$x^2 = 243 \\div 3 = 81$. $a$ is negative, so $a = -9$.\n\nThen $a + 1 = -8$, not $-10$. The output is $3 \\times (-8)^2 = 192$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 192,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t305-4",
+      "stem_md": "A function is $y = 2x^2$. When the input is the negative integer $a$, the output is $128$.\n\nWork out the output when the input is $a + 1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$x^2 = 128 \\div 2 = 64$. $a$ is negative, so $a = -8$.\n\nThen $a + 1 = -7$, not $-9$. The output is $2 \\times (-7)^2 = 98$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 98,
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Functions with indices: quiz",
     "questions": [
       {
-        "ref": "fn11-square-negative"
+        "ref": "fn11-square-negative",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fn14-square-table"
+        "ref": "fn14-square-table",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "fn15-square-backwards"
+        "ref": "bank-t305-1",
+        "marks": 2,
+        "slot": 3
       },
       {
-        "ref": "fn66-cube-backwards"
+        "ref": "bank-t305-2",
+        "marks": 2,
+        "slot": 3
       },
       {
-        "ref": "fn67-square-plus-or-minus"
+        "ref": "bank-t159-1",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t159-2",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t159-3",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t159-4",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t160-1",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t160-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t160-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t160-4",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "fn15-square-backwards",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t305-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "fn66-cube-backwards",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t305-3",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "fn67-square-plus-or-minus",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

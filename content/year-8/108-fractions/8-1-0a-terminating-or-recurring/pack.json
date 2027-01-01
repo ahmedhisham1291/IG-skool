@@ -247,25 +247,247 @@
       },
       "solution_md": "In its simplest form, a denominator that is a multiple of $7$ keeps the prime $7$, which is not $2$ or $5$, so the decimal recurs. Khaled's $\\frac{7}{14}$ breaks the other three: its numerator $7$ is odd, its denominator $14$ is bigger than $7$ and even, yet $\\frac{7}{14} = \\frac{1}{2} = 0.5$ terminates.",
       "tags": ["level-3", "problem solving", "explain", "terminating decimals"]
+    },
+    {
+      "ref": "bank-t214-1",
+      "stem_md": "Which fraction is equivalent to a terminating decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In its simplest form, a fraction gives a terminating decimal only when the denominator has no prime factors except $2$ and $5$.\n\n$40$ is made of $2$s and $5$s only. The other denominators have another prime factor, so their decimals recur.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{6}{11}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{3}{7}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{9}{27}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{7}{40}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t214-2",
+      "stem_md": "Which fraction is equivalent to a terminating decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In its simplest form, a fraction gives a terminating decimal only when the denominator has no prime factors except $2$ and $5$.\n\n$25$ is made of $2$s and $5$s only. The other denominators have another prime factor, so their decimals recur.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{7}{27}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{2}{11}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{5}{7}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{3}{25}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t214-3",
+      "stem_md": "Which fraction is equivalent to a terminating decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In its simplest form, a fraction gives a terminating decimal only when the denominator has no prime factors except $2$ and $5$.\n\n$80$ is made of $2$s and $5$s only. The other denominators have another prime factor, so their decimals recur.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{4}{7}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{9}{80}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{11}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{8}{27}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t214-4",
+      "stem_md": "Which fraction is equivalent to a terminating decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In its simplest form, a fraction gives a terminating decimal only when the denominator has no prime factors except $2$ and $5$.\n\n$50$ is made of $2$s and $5$s only. The other denominators have another prime factor, so their decimals recur.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{7}{13}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{10}{27}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{11}{50}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{5}{11}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t215-1",
+      "stem_md": "$n$ is a whole number from $1$ to $14$. $\\dfrac{n}{15}$ is equivalent to a terminating decimal.\n\nHow many possible values of $n$ are there?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$15$ has the prime factor $3$. The decimal ends only when it cancels.\n\nSo $n$ must be a multiple of $3$ that is less than $15$. There are $4$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "bank-t215-2",
+      "stem_md": "$n$ is a whole number from $1$ to $11$. $\\dfrac{n}{12}$ is equivalent to a terminating decimal.\n\nHow many possible values of $n$ are there?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$12$ has the prime factor $3$. The decimal ends only when it cancels.\n\nSo $n$ must be a multiple of $3$ that is less than $12$. There are $3$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "bank-t215-3",
+      "stem_md": "$n$ is a whole number from $1$ to $17$. $\\dfrac{n}{18}$ is equivalent to a terminating decimal.\n\nHow many possible values of $n$ are there?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$18$ has the prime factor $3$, twice. The decimal ends only when it cancels.\n\nSo $n$ must be a multiple of $9$ that is less than $18$. There is only $1$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "bank-t215-4",
+      "stem_md": "$n$ is a whole number from $1$ to $29$. $\\dfrac{n}{30}$ is equivalent to a terminating decimal.\n\nHow many possible values of $n$ are there?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$30$ has the prime factor $3$. The decimal ends only when it cancels.\n\nSo $n$ must be a multiple of $3$ that is less than $30$. There are $9$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["values"]
+      }
     }
   ],
   "quiz": {
     "title": "Terminating or recurring: quiz",
     "questions": [
       {
-        "ref": "p08-which-terminates"
+        "ref": "bank-t214-3",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "p09-claim-three-fifteenths"
+        "ref": "bank-t214-4",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "s02-which-terminates"
+        "ref": "bank-t215-1",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "p17-minutes-fraction"
+        "ref": "bank-t215-2",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "s07-thirty-seconds"
+        "ref": "bank-t215-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t215-4",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "p08-which-terminates",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "p09-claim-three-fifteenths",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "s02-which-terminates",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "p17-minutes-fraction",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t214-1",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t214-2",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "s07-thirty-seconds",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

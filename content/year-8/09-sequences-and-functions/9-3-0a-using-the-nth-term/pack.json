@@ -411,46 +411,210 @@
       "marks": 3,
       "calculator": false,
       "tags": ["sequences", "nth term", "level-3", "problem solving", "patterns", "context"]
+    },
+    {
+      "ref": "bank-t058-1",
+      "stem_md": "The $n$th term of a sequence is $\\frac{n}{2} + 5$.\n\nWork out the $6$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $n = 6$ into the rule.\n\n$6 \\div 2 + 5 = 3 + 5 = 8$. Divide before you add.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8
+      }
+    },
+    {
+      "ref": "bank-t058-2",
+      "stem_md": "The $n$th term of a sequence is $\\frac{n}{3} + 4$.\n\nWork out the $12$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $n = 12$ into the rule.\n\n$12 \\div 3 + 4 = 4 + 4 = 8$. Divide before you add.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8
+      }
+    },
+    {
+      "ref": "bank-t058-3",
+      "stem_md": "The $n$th term of a sequence is $\\frac{n}{4} + 7$.\n\nWork out the $20$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $n = 20$ into the rule.\n\n$20 \\div 4 + 7 = 5 + 7 = 12$. Divide before you add.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12
+      }
+    },
+    {
+      "ref": "bank-t058-4",
+      "stem_md": "The $n$th term of a sequence is $\\frac{n}{5} + 2$.\n\nWork out the $15$th term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $n = 15$ into the rule.\n\n$15 \\div 5 + 2 = 3 + 2 = 5$. Divide before you add.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5
+      }
+    },
+    {
+      "ref": "bank-t274-1",
+      "stem_md": "Look at the pattern in these calculations.\n\n$3^2 - 1^2 = 8$\n\n$4^2 - 2^2 = 12$\n\n$5^2 - 3^2 = 16$\n\nWork out the answer of the $10$th calculation.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The answers go up by $4$ each time, from $8$.\n\nThe $10$th answer is $8 + 9 \\times 4 = 44$. Check: $12^2 - 10^2 = 44$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 44,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t274-2",
+      "stem_md": "Look at the pattern in these calculations.\n\n$4^2 - 1^2 = 15$\n\n$5^2 - 2^2 = 21$\n\n$6^2 - 3^2 = 27$\n\nWork out the answer of the $9$th calculation.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The answers go up by $6$ each time, from $15$.\n\nThe $9$th answer is $15 + 8 \\times 6 = 63$. Check: $12^2 - 9^2 = 63$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 63,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t274-3",
+      "stem_md": "Look at the pattern in these calculations.\n\n$5^2 - 1^2 = 24$\n\n$6^2 - 2^2 = 32$\n\n$7^2 - 3^2 = 40$\n\nWork out the answer of the $8$th calculation.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The answers go up by $8$ each time, from $24$.\n\nThe $8$th answer is $24 + 7 \\times 8 = 80$. Check: $12^2 - 8^2 = 80$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 80,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t274-4",
+      "stem_md": "Look at the pattern in these calculations.\n\n$6^2 - 1^2 = 35$\n\n$7^2 - 2^2 = 45$\n\n$8^2 - 3^2 = 55$\n\nWork out the answer of the $12$th calculation.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The answers go up by $10$ each time, from $35$.\n\nThe $12$th answer is $35 + 11 \\times 10 = 145$. Check: $17^2 - 12^2 = 145$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 145,
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Using the nth term: quiz",
     "questions": [
       {
-        "ref": "q01-first-term"
+        "ref": "bank-t058-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q02-tenth-term"
+        "ref": "bank-t058-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q03-first-three"
+        "ref": "q01-first-term",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "q04-difference"
+        "ref": "q10-sticks",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "q05-which-nth-term"
+        "ref": "q02-tenth-term",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "q06-find-nth-term"
+        "ref": "s01-twelfth",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "q10-sticks"
+        "ref": "q03-first-three",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "q13-same-position"
+        "ref": "s02-nth-term",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "s01-twelfth"
+        "ref": "q04-difference",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "s02-nth-term"
+        "ref": "q17-compare-cards",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "s06-two-terms"
+        "ref": "q05-which-nth-term",
+        "marks": 1,
+        "slot": 6
       },
       {
-        "ref": "q17-compare-cards"
+        "ref": "bank-t058-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "q06-find-nth-term",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t058-3",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t274-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t274-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t274-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "q13-same-position",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t274-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "s06-two-terms",
+        "marks": 3,
+        "slot": 10
       }
     ]
   }

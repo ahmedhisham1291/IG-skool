@@ -4,7 +4,745 @@
   "lesson": {
     "title": "Finding the hypotenuse",
     "summary": "Use Pythagoras' theorem to find the longest side.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t184-1",
+      "stem_md": "A ramp is a prism. Its end is a right-angled triangle. The two shorter sides of the triangle are $16$ cm and $30$ cm, and the ramp is $51$ cm wide. The sloping face is a rectangle.\n\nWork out the area of the sloping face.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the sloping side of the triangle with Pythagoras.\n\n$16^2 + 30^2 = 1156$ and $\\sqrt{1156} = 34$ cm.\n\nThe face is a rectangle: $34 \\times 51 = 1734$ cm².",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1734,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 30,
+          "height": 16,
+          "apex": 0,
+          "length": 51
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "sqrt(16^2+30^2)*51 = 1734"
+      }
+    },
+    {
+      "ref": "bank-t184-2",
+      "stem_md": "A ramp is a prism. Its end is a right-angled triangle. The two shorter sides of the triangle are $9$ cm and $12$ cm, and the ramp is $20$ cm wide. The sloping face is a rectangle.\n\nWork out the area of the sloping face.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the sloping side of the triangle with Pythagoras.\n\n$9^2 + 12^2 = 225$ and $\\sqrt{225} = 15$ cm.\n\nThe face is a rectangle: $15 \\times 20 = 300$ cm².",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 300,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 12,
+          "height": 9,
+          "apex": 0,
+          "length": 20
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "sqrt(9^2+12^2)*20 = 300"
+      }
+    },
+    {
+      "ref": "bank-t184-3",
+      "stem_md": "A ramp is a prism. Its end is a right-angled triangle. The two shorter sides of the triangle are $8$ cm and $15$ cm, and the ramp is $30$ cm wide. The sloping face is a rectangle.\n\nWork out the area of the sloping face.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the sloping side of the triangle with Pythagoras.\n\n$8^2 + 15^2 = 289$ and $\\sqrt{289} = 17$ cm.\n\nThe face is a rectangle: $17 \\times 30 = 510$ cm².",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 510,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 15,
+          "height": 8,
+          "apex": 0,
+          "length": 30
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "sqrt(8^2+15^2)*30 = 510"
+      }
+    },
+    {
+      "ref": "bank-t184-4",
+      "stem_md": "A ramp is a prism. Its end is a right-angled triangle. The two shorter sides of the triangle are $20$ cm and $21$ cm, and the ramp is $40$ cm wide. The sloping face is a rectangle.\n\nWork out the area of the sloping face.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the sloping side of the triangle with Pythagoras.\n\n$20^2 + 21^2 = 841$ and $\\sqrt{841} = 29$ cm.\n\nThe face is a rectangle: $29 \\times 40 = 1160$ cm².",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1160,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 21,
+          "height": 20,
+          "apex": 0,
+          "length": 40
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "sqrt(20^2+21^2)*40 = 1160"
+      }
+    },
+    {
+      "ref": "bank-t185-1",
+      "stem_md": "Work out the length of $BC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$BC$ is opposite the right angle, so it is the hypotenuse.\n\n$BC^2 = 6^2 + 8^2 = 100$\n\n$BC = \\sqrt{100} = 10$ cm. Do not just add the two sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 8,
+              "height": 6,
+              "apex": 0
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "right": true
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "BC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "BC"
+      }
+    },
+    {
+      "ref": "bank-t185-2",
+      "stem_md": "Work out the length of $BC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$BC$ is opposite the right angle, so it is the hypotenuse.\n\n$BC^2 = 5^2 + 12^2 = 169$\n\n$BC = \\sqrt{169} = 13$ cm. Do not just add the two sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 12,
+              "height": 5,
+              "apex": 0
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "right": true
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "BC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "BC"
+      }
+    },
+    {
+      "ref": "bank-t185-3",
+      "stem_md": "Work out the length of $BC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$BC$ is opposite the right angle, so it is the hypotenuse.\n\n$BC^2 = 7^2 + 24^2 = 625$\n\n$BC = \\sqrt{625} = 25$ cm. Do not just add the two sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 24,
+              "height": 7,
+              "apex": 0
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "right": true
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "BC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "BC"
+      }
+    },
+    {
+      "ref": "bank-t185-4",
+      "stem_md": "Work out the length of $BC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$BC$ is opposite the right angle, so it is the hypotenuse.\n\n$BC^2 = 10^2 + 24^2 = 676$\n\n$BC = \\sqrt{676} = 26$ cm. Do not just add the two sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 26,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 24,
+              "height": 10,
+              "apex": 0
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "right": true
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "BC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "BC"
+      }
+    },
+    {
+      "ref": "bank-t187-1",
+      "stem_md": "A garden has the shape of a rectangle with a right-angled triangle on its right side, as the diagram shows. A fence goes all round it and costs $23$ pounds for each metre.\n\nWork out the total cost of the fence.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "One side is not marked. It is the hypotenuse of a right-angled triangle with sides $12$ m and $20 - 11 = 9$ m.\n\n$\\sqrt{12^2 + 9^2} = \\sqrt{225} = 15$ m.\n\nThe top is $16$ m. The fence is $16 + 11 + 12 + 15 + 16 + 20 = 90$ m long.\n\nCost: $90 \\times 23 = 2070$ pounds.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2070,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [16, 0],
+              [16, 11],
+              [28, 11],
+              [16, 20],
+              [0, 20]
+            ],
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CD"
+          },
+          {
+            "of": "FA"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(16+11+12+15+16+20)*23 = 2070"
+      }
+    },
+    {
+      "ref": "bank-t187-2",
+      "stem_md": "A garden has the shape of a rectangle with a right-angled triangle on its right side, as the diagram shows. A fence goes all round it and costs $15$ pounds for each metre.\n\nWork out the total cost of the fence.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "One side is not marked. It is the hypotenuse of a right-angled triangle with sides $8$ m and $17 - 11 = 6$ m.\n\n$\\sqrt{8^2 + 6^2} = \\sqrt{100} = 10$ m.\n\nThe top is $12$ m. The fence is $12 + 11 + 8 + 10 + 12 + 17 = 70$ m long.\n\nCost: $70 \\times 15 = 1050$ pounds.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1050,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [12, 0],
+              [12, 11],
+              [20, 11],
+              [12, 17],
+              [0, 17]
+            ],
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CD"
+          },
+          {
+            "of": "FA"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(12+11+8+10+12+17)*15 = 1050"
+      }
+    },
+    {
+      "ref": "bank-t187-3",
+      "stem_md": "A garden has the shape of a rectangle with a right-angled triangle on its right side, as the diagram shows. A fence goes all round it and costs $20$ pounds for each metre.\n\nWork out the total cost of the fence.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "One side is not marked. It is the hypotenuse of a right-angled triangle with sides $12$ m and $22 - 13 = 9$ m.\n\n$\\sqrt{12^2 + 9^2} = \\sqrt{225} = 15$ m.\n\nThe top is $14$ m. The fence is $14 + 13 + 12 + 15 + 14 + 22 = 90$ m long.\n\nCost: $90 \\times 20 = 1800$ pounds.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1800,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [14, 0],
+              [14, 13],
+              [26, 13],
+              [14, 22],
+              [0, 22]
+            ],
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CD"
+          },
+          {
+            "of": "FA"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(14+13+12+15+14+22)*20 = 1800"
+      }
+    },
+    {
+      "ref": "bank-t187-4",
+      "stem_md": "A garden has the shape of a rectangle with a right-angled triangle on its right side, as the diagram shows. A fence goes all round it and costs $25$ pounds for each metre.\n\nWork out the total cost of the fence.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "One side is not marked. It is the hypotenuse of a right-angled triangle with sides $16$ m and $20 - 8 = 12$ m.\n\n$\\sqrt{16^2 + 12^2} = \\sqrt{400} = 20$ m.\n\nThe top is $10$ m. The fence is $10 + 8 + 16 + 20 + 10 + 20 = 84$ m long.\n\nCost: $84 \\times 25 = 2100$ pounds.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2100,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [10, 0],
+              [10, 8],
+              [26, 8],
+              [10, 20],
+              [0, 20]
+            ],
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CD"
+          },
+          {
+            "of": "FA"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(10+8+16+20+10+20)*25 = 2100"
+      }
+    },
+    {
+      "ref": "bank-t317-1",
+      "stem_md": "The rule $a^2 + b^2 = c^2$ is true for one of these triangles, where $c$ is the longest side. Two angles of each triangle are given.\n\nWhich triangle is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The rule is true only for a right-angled triangle, so the third angle must be $90^\\circ$.\n\n$180 - 56 - 34 = 90$. In the others the third angles are $70^\\circ$, $80^\\circ$ and $60^\\circ$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$72^\\circ$ and $28^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$60^\\circ$ and $60^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$56^\\circ$ and $34^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$66^\\circ$ and $44^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t317-2",
+      "stem_md": "The rule $a^2 + b^2 = c^2$ is true for one of these triangles, where $c$ is the longest side. Two angles of each triangle are given.\n\nWhich triangle is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The rule is true only for a right-angled triangle, so the third angle must be $90^\\circ$.\n\n$180 - 24 - 66 = 90$. In the others the third angles are $80^\\circ$, $80^\\circ$ and $60^\\circ$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$60^\\circ$ and $60^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$48^\\circ$ and $52^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$24^\\circ$ and $66^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$36^\\circ$ and $64^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t317-3",
+      "stem_md": "The rule $a^2 + b^2 = c^2$ is true for one of these triangles, where $c$ is the longest side. Two angles of each triangle are given.\n\nWhich triangle is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The rule is true only for a right-angled triangle, so the third angle must be $90^\\circ$.\n\n$180 - 39 - 51 = 90$. In the others the third angles are $80^\\circ$, $100^\\circ$ and $60^\\circ$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$41^\\circ$ and $59^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$30^\\circ$ and $50^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$60^\\circ$ and $60^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$39^\\circ$ and $51^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t317-4",
+      "stem_md": "The rule $a^2 + b^2 = c^2$ is true for one of these triangles, where $c$ is the longest side. Two angles of each triangle are given.\n\nWhich triangle is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The rule is true only for a right-angled triangle, so the third angle must be $90^\\circ$.\n\n$180 - 17 - 73 = 90$. In the others the third angles are $80^\\circ$, $80^\\circ$ and $60^\\circ$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$60^\\circ$ and $60^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$27^\\circ$ and $73^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$17^\\circ$ and $73^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$45^\\circ$ and $55^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Finding the hypotenuse: practice",
+    "questions": [
+      {
+        "ref": "bank-t317-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t317-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t317-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t317-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t184-3",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t184-4",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t185-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t185-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t185-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t185-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t184-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t184-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t187-1",
+        "marks": 4,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t187-2",
+        "marks": 4,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t187-3",
+        "marks": 4,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t187-4",
+        "marks": 4,
+        "slot": 10
+      }
+    ]
+  }
 }

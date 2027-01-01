@@ -4,7 +4,85 @@
   "lesson": {
     "title": "Dividing by a fraction",
     "summary": "Divide an integer by a proper fraction.",
-    "coming_soon": true
+    "skill": ["arithmetic"]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t051-1",
+      "stem_md": "A jug holds $12$ litres. A cup holds $\\frac{3}{4}$ of a litre.\n\nHow many cups can be filled from the jug?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the amount in the jug by the amount in a cup. To divide by a fraction, multiply by the fraction turned upside down.\n\n$12 \\div \\frac{3}{4} = 12 \\times \\frac{4}{3} = 16$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16,
+        "units": ["cups"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t051-2",
+      "stem_md": "A jug holds $15$ litres. A cup holds $\\frac{5}{6}$ of a litre.\n\nHow many cups can be filled from the jug?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the amount in the jug by the amount in a cup. To divide by a fraction, multiply by the fraction turned upside down.\n\n$15 \\div \\frac{5}{6} = 15 \\times \\frac{6}{5} = 18$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "units": ["cups"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t051-3",
+      "stem_md": "A jug holds $14$ litres. A cup holds $\\frac{2}{7}$ of a litre.\n\nHow many cups can be filled from the jug?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the amount in the jug by the amount in a cup. To divide by a fraction, multiply by the fraction turned upside down.\n\n$14 \\div \\frac{2}{7} = 14 \\times \\frac{7}{2} = 49$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 49,
+        "units": ["cups"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t051-4",
+      "stem_md": "A jug holds $18$ litres. A cup holds $\\frac{3}{5}$ of a litre.\n\nHow many cups can be filled from the jug?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the amount in the jug by the amount in a cup. To divide by a fraction, multiply by the fraction turned upside down.\n\n$18 \\div \\frac{3}{5} = 18 \\times \\frac{5}{3} = 30$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["cups"],
+        "form": "number"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Dividing by a fraction: practice",
+    "questions": [
+      {
+        "ref": "bank-t051-1",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t051-2",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t051-3",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t051-4",
+        "marks": 2
+      }
+    ]
+  }
 }

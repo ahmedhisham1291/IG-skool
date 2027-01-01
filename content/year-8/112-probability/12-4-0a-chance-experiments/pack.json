@@ -4,7 +4,149 @@
   "lesson": {
     "title": "Chance experiments",
     "summary": "Compare relative frequency with probability as samples grow.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t236-1",
+      "stem_md": "Laila writes down the colours of the cars that pass. The relative frequency of blue cars is $0.18$ and of grey cars $0.45$. The next day $600$ cars pass.\n\nHow many of these does she expect to be blue or grey?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the two relative frequencies: $0.18 + 0.45 = 0.63$.\n\nExpected number $=$ probability $\\times$ number of cars: $0.63 \\times 600 = 378$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 378,
+        "units": ["cars"]
+      }
+    },
+    {
+      "ref": "bank-t236-2",
+      "stem_md": "Laila writes down the colours of the cars that pass. The relative frequency of blue cars is $0.24$ and of grey cars $0.31$. The next day $200$ cars pass.\n\nHow many of these does she expect to be blue or grey?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the two relative frequencies: $0.24 + 0.31 = 0.55$.\n\nExpected number $=$ probability $\\times$ number of cars: $0.55 \\times 200 = 110$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 110,
+        "units": ["cars"]
+      }
+    },
+    {
+      "ref": "bank-t236-3",
+      "stem_md": "Laila writes down the colours of the cars that pass. The relative frequency of blue cars is $0.12$ and of grey cars $0.38$. The next day $700$ cars pass.\n\nHow many of these does she expect to be blue or grey?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the two relative frequencies: $0.12 + 0.38 = 0.5$.\n\nExpected number $=$ probability $\\times$ number of cars: $0.5 \\times 700 = 350$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 350,
+        "units": ["cars"]
+      }
+    },
+    {
+      "ref": "bank-t236-4",
+      "stem_md": "Laila writes down the colours of the cars that pass. The relative frequency of blue cars is $0.35$ and of grey cars $0.15$. The next day $400$ cars pass.\n\nHow many of these does she expect to be blue or grey?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the two relative frequencies: $0.35 + 0.15 = 0.5$.\n\nExpected number $=$ probability $\\times$ number of cars: $0.5 \\times 400 = 200$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 200,
+        "units": ["cars"]
+      }
+    },
+    {
+      "ref": "bank-t237-1",
+      "stem_md": "The probability that a spinner lands on red is $\\frac{2}{5}$. It is spun $1500$ times.\n\nHow many times do you expect it to land on red?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply the probability by the number of spins.\n\n$\\frac{2}{5} \\times 1500 = 1500 \\div 5 \\times 2 = 600$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 600,
+        "units": ["times"]
+      }
+    },
+    {
+      "ref": "bank-t237-2",
+      "stem_md": "The probability that a spinner lands on red is $\\frac{3}{8}$. It is spun $400$ times.\n\nHow many times do you expect it to land on red?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply the probability by the number of spins.\n\n$\\frac{3}{8} \\times 400 = 400 \\div 8 \\times 3 = 150$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 150,
+        "units": ["times"]
+      }
+    },
+    {
+      "ref": "bank-t237-3",
+      "stem_md": "The probability that a spinner lands on red is $\\frac{5}{6}$. It is spun $300$ times.\n\nHow many times do you expect it to land on red?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply the probability by the number of spins.\n\n$\\frac{5}{6} \\times 300 = 300 \\div 6 \\times 5 = 250$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 250,
+        "units": ["times"]
+      }
+    },
+    {
+      "ref": "bank-t237-4",
+      "stem_md": "The probability that a spinner lands on red is $\\frac{4}{9}$. It is spun $450$ times.\n\nHow many times do you expect it to land on red?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply the probability by the number of spins.\n\n$\\frac{4}{9} \\times 450 = 450 \\div 9 \\times 4 = 200$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 200,
+        "units": ["times"]
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Chance experiments: practice",
+    "questions": [
+      {
+        "ref": "bank-t236-1",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t236-2",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t236-3",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t236-4",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t237-1",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t237-2",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t237-3",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t237-4",
+        "marks": 1
+      }
+    ]
+  }
 }

@@ -1140,129 +1140,299 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "planning", "explain"]
+    },
+    {
+      "ref": "bank-t364-1",
+      "stem_md": "Omar wants to know his heart rate after exercise. He can count the beats with two fingers on his wrist, or use a digital monitor.\n\nWhy may the monitor be better?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A person can miss a beat or count one twice, so the count may not be accurate. Both ways give a number of beats, so both give data in numbers.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The monitor needs no measurement"
+        },
+        {
+          "id": "b",
+          "text_md": "The monitor makes his heart beat faster"
+        },
+        {
+          "id": "c",
+          "text_md": "Counting gives data in words"
+        },
+        {
+          "id": "d",
+          "text_md": "He may count the beats wrongly"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t364-2",
+      "stem_md": "Laila measures how long a ball takes to fall. She can use a clock on the wall or a digital timer that shows hundredths of a second.\n\nWhy is the timer better?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A fall takes about a second or less. A clock that shows only whole seconds is not accurate enough.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The ball falls faster with a timer"
+        },
+        {
+          "id": "b",
+          "text_md": "The timer gives a larger number"
+        },
+        {
+          "id": "c",
+          "text_md": "The time is very short, so she needs an accurate reading"
+        },
+        {
+          "id": "d",
+          "text_md": "A clock does not measure time"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t364-3",
+      "stem_md": "Sherif wants to know how tall the plants in a garden are. He can guess each height or use a tape measure.\n\nWhy is the tape measure better?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Guesses are not accurate, and some are too large while others are too small. The number of plants in the sample is the same in both ways.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The tape measure makes the sample larger"
+        },
+        {
+          "id": "b",
+          "text_md": "A guess is not a number"
+        },
+        {
+          "id": "c",
+          "text_md": "Guessing takes longer"
+        },
+        {
+          "id": "d",
+          "text_md": "His guesses may be wrong by different amounts"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t364-4",
+      "stem_md": "Mona counts the cars on a busy road. She can count them by eye or make a video and count later.\n\nWhy may the video be better?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "On a busy road it is easy to miss a car. With a video she can stop and count again. The number of cars is the same.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "More cars will pass"
+        },
+        {
+          "id": "b",
+          "text_md": "She can stop it and check her count"
+        },
+        {
+          "id": "c",
+          "text_md": "A video gives data in words"
+        },
+        {
+          "id": "d",
+          "text_md": "She does not have to count"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
     }
   ],
   "quiz": {
     "title": "Planning an investigation: quiz",
     "questions": [
       {
-        "ref": "pi01-sleep-data",
+        "ref": "bank-t364-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t364-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t364-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t364-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "pi01-sleep-data",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "pi02-battery-data",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "pi03-water-data",
-        "slot": 1
-      },
-      {
-        "ref": "pi04-swim-three",
+        "marks": 1,
         "slot": 2
-      },
-      {
-        "ref": "pi05-club-three",
-        "slot": 2
-      },
-      {
-        "ref": "pi06-library-three",
-        "slot": 2
-      },
-      {
-        "ref": "pi07-cannot-older",
-        "slot": 3
-      },
-      {
-        "ref": "pi08-cannot-snack",
-        "slot": 3
-      },
-      {
-        "ref": "pi09-cannot-plants",
-        "slot": 3
-      },
-      {
-        "ref": "pi10-missing-girls",
-        "slot": 4
-      },
-      {
-        "ref": "pi11-missing-age",
-        "slot": 4
-      },
-      {
-        "ref": "pi12-missing-sport",
-        "slot": 4
-      },
-      {
-        "ref": "pi13-extra-name",
-        "slot": 5
-      },
-      {
-        "ref": "pi14-extra-shoe",
-        "slot": 5
-      },
-      {
-        "ref": "pi15-extra-phone",
-        "slot": 5
-      },
-      {
-        "ref": "pi16-data-type-jump",
-        "slot": 6
-      },
-      {
-        "ref": "pi17-data-type-pets",
-        "slot": 6
-      },
-      {
-        "ref": "pi18-data-type-trip",
-        "slot": 6
-      },
-      {
-        "ref": "pi19-which-question-a",
-        "slot": 7
-      },
-      {
-        "ref": "pi20-which-question-b",
-        "slot": 7
-      },
-      {
-        "ref": "pi21-which-question-c",
-        "slot": 7
-      },
-      {
-        "ref": "pi22-first-step",
-        "slot": 8
-      },
-      {
-        "ref": "pi23-next-step",
-        "slot": 8
-      },
-      {
-        "ref": "pi24-order-steps",
-        "slot": 8
-      },
-      {
-        "ref": "q15-trial-purpose",
-        "slot": 9
-      },
-      {
-        "ref": "pi25-trial-sheet",
-        "slot": 9
-      },
-      {
-        "ref": "pi26-trial-question",
-        "slot": 9
       },
       {
         "ref": "s06-will-it-answer",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "pi27-plan-breakfast",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "pi28-plan-reading",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "pi04-swim-three",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "pi05-club-three",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "pi06-library-three",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "pi07-cannot-older",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "pi08-cannot-snack",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "pi09-cannot-plants",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "pi10-missing-girls",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "pi11-missing-age",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "pi12-missing-sport",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "pi13-extra-name",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "pi14-extra-shoe",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "pi15-extra-phone",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "pi16-data-type-jump",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "pi17-data-type-pets",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "pi18-data-type-trip",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "pi19-which-question-a",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "pi20-which-question-b",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "pi21-which-question-c",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "pi22-first-step",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "pi23-next-step",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "pi24-order-steps",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "q15-trial-purpose",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "pi25-trial-sheet",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "pi26-trial-question",
+        "marks": 1,
         "slot": 10
       }
     ]

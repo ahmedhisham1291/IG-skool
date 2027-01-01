@@ -34,6 +34,25 @@ export function lessonKey(short) {
   if (!lesson) throw new Error(`no lesson ${short}`);
   return `year-8/${folder}/${lesson}`;
 }
+/**
+ * Templates whose lesson in the bank is not the one that teaches them (found in W522). The bank's
+ * own lesson still places them in the exams, so that the published exams keep their questions.
+ */
+const TAUGHT_IN = {
+  t113: '101:1-3-0a', // index laws with a negative index
+  t114: '101:1-3-0a',
+  t116: '1:1-4-0a', // 16 as a power in different ways
+  t140: '4:4-2-0b', // a product from a known product
+  t158: '109:9-1-0b', // a rule that squares
+  t169: '11:11-2-0a', // a point on y = mx + c
+  t171: '11:11-3-0b', // two y-intercepts
+  t172: '11:11-4-0b', // a speed from a distance-time graph
+  t174: '11:11-2-0c', // a conversion graph
+  t190: '8:8-2-0d', // the perimeter of a semicircle
+  t308: '5:5-1-0a', // vertically opposite angles
+};
+/** The content key of the lesson that teaches a template. */
+export const lessonOf = (t) => lessonKey(TAUGHT_IN[t.id] ?? t.lesson);
 const unitOf = (t) => Number(t.lesson.split(':')[0]);
 const weightOf = (t) => {
   const [unit, prefix] = t.lesson.split(':');
@@ -160,7 +179,7 @@ export function examFile(exam, number) {
     ['a', 'b'].forEach((letter, k) => {
       const ref = `${t.id}-${letter}${half + 1}`;
       questions.push(question(t, half * 2 + k, ref));
-      items.push({ ref, slot: i + 1, marks: t.marks, teaches: lessonKey(t.lesson) });
+      items.push({ ref, slot: i + 1, marks: t.marks, teaches: lessonOf(t) });
     });
   });
   return {
@@ -175,9 +194,13 @@ export function examFile(exam, number) {
 }
 
 export const folderOf = (n) => `${200 + n}-final-exam-training-${n}`;
-export async function build() {
+/** Every template of the bank, in its order. */
+export async function bankTemplates() {
   for (const bank of BANKS) await import(`./bank/${bank}.mjs`);
-  return plan(templates()).map((e, i) => examFile(e, i + 1));
+  return templates();
+}
+export async function build() {
+  return plan(await bankTemplates()).map((e, i) => examFile(e, i + 1));
 }
 
 if (process.argv[1] === import.meta.filename) {

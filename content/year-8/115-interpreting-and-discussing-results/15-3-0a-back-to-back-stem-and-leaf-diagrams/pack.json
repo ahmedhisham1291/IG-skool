@@ -913,154 +913,598 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "drawing charts", "stem-and-leaf", "two sets of data"]
+    },
+    {
+      "ref": "bank-t238-1",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the marks of class A and class B in a test.\n\nWork out the difference between the two median marks.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each class has $11$ marks, so the median is the $6$th mark, counted from the smallest.\n\nClass A: $48$. Class B: $46$. In class A the leaves start beside the stem and go to the left.\n\nThe difference is $2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Test marks",
+        "stems": [3, 4, 5, 6],
+        "left": [
+          [2, 7],
+          [1, 4, 6, 8],
+          [0, 5, 9],
+          [3, 7]
+        ],
+        "right": [
+          [5, 8, 9],
+          [0, 2, 6],
+          [4, 4, 7],
+          [1, 6]
+        ],
+        "left_name": "Class A",
+        "right_name": "Class B",
+        "key": {
+          "stem": 3,
+          "leaf": 5,
+          "means": "35 marks"
+        },
+        "left_key": {
+          "stem": 3,
+          "leaf": 2,
+          "means": "32 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "medians 48 and 46, difference 2"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t238-2",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the marks of class A and class B in a test.\n\nWork out the difference between the two median marks.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each class has $11$ marks, so the median is the $6$th mark, counted from the smallest.\n\nClass A: $52$. Class B: $49$. In class A the leaves start beside the stem and go to the left.\n\nThe difference is $3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Test marks",
+        "stems": [3, 4, 5, 6],
+        "left": [
+          [4, 9],
+          [0, 3, 5],
+          [2, 2, 6, 8],
+          [1, 5]
+        ],
+        "right": [
+          [1, 6],
+          [3, 7, 7, 9],
+          [0, 4, 8],
+          [2, 4]
+        ],
+        "left_name": "Class A",
+        "right_name": "Class B",
+        "key": {
+          "stem": 3,
+          "leaf": 1,
+          "means": "31 marks"
+        },
+        "left_key": {
+          "stem": 3,
+          "leaf": 4,
+          "means": "34 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "medians 52 and 49, difference 3"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t238-3",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the marks of class A and class B in a test.\n\nWork out the difference between the two median marks.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each class has $11$ marks, so the median is the $6$th mark, counted from the smallest.\n\nClass A: $46$. Class B: $52$. In class A the leaves start beside the stem and go to the left.\n\nThe difference is $6$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Test marks",
+        "stems": [3, 4, 5, 6],
+        "left": [
+          [1, 5, 8],
+          [2, 6, 6],
+          [3, 7, 9],
+          [0, 4]
+        ],
+        "right": [
+          [3, 7],
+          [1, 5, 8],
+          [2, 2, 6, 9],
+          [5, 8]
+        ],
+        "left_name": "Class A",
+        "right_name": "Class B",
+        "key": {
+          "stem": 3,
+          "leaf": 3,
+          "means": "33 marks"
+        },
+        "left_key": {
+          "stem": 3,
+          "leaf": 1,
+          "means": "31 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "medians 46 and 52, difference 6"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t238-4",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the marks of class A and class B in a test.\n\nWork out the difference between the two median marks.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each class has $11$ marks, so the median is the $6$th mark, counted from the smallest.\n\nClass A: $49$. Class B: $48$. In class A the leaves start beside the stem and go to the left.\n\nThe difference is $1$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Test marks",
+        "stems": [3, 4, 5, 6],
+        "left": [
+          [6, 8],
+          [0, 1, 5, 9],
+          [3, 4, 7],
+          [2, 6]
+        ],
+        "right": [
+          [2, 4, 9],
+          [3, 6, 8],
+          [1, 5, 5],
+          [0, 7]
+        ],
+        "left_name": "Class A",
+        "right_name": "Class B",
+        "key": {
+          "stem": 3,
+          "leaf": 2,
+          "means": "32 marks"
+        },
+        "left_key": {
+          "stem": 3,
+          "leaf": 6,
+          "means": "36 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "medians 49 and 48, difference 1"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t239-1",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the marks of two groups in a test.\n\nWork out the range of the marks for group P.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Group P is on the left. Its leaves are read from the stem outwards.\n\nHighest: $67$. Lowest: $32$. The range is $67 - 32 = 35$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 35,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Test marks",
+        "stems": [3, 4, 5, 6],
+        "left": [
+          [2, 7],
+          [1, 4, 6, 8],
+          [0, 5, 9],
+          [3, 7]
+        ],
+        "right": [
+          [5, 8, 9],
+          [0, 2, 6],
+          [4, 4, 7],
+          [1, 6]
+        ],
+        "left_name": "Group P",
+        "right_name": "Group Q",
+        "key": {
+          "stem": 3,
+          "leaf": 5,
+          "means": "35 marks"
+        },
+        "left_key": {
+          "stem": 3,
+          "leaf": 2,
+          "means": "32 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "67 - 32 = 35"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t239-2",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the marks of two groups in a test.\n\nWork out the range of the marks for group P.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Group P is on the left. Its leaves are read from the stem outwards.\n\nHighest: $65$. Lowest: $34$. The range is $65 - 34 = 31$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 31,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Test marks",
+        "stems": [3, 4, 5, 6],
+        "left": [
+          [4, 9],
+          [0, 3, 5],
+          [2, 2, 6, 8],
+          [1, 5]
+        ],
+        "right": [
+          [1, 6],
+          [3, 7, 7, 9],
+          [0, 4, 8],
+          [2, 4]
+        ],
+        "left_name": "Group P",
+        "right_name": "Group Q",
+        "key": {
+          "stem": 3,
+          "leaf": 1,
+          "means": "31 marks"
+        },
+        "left_key": {
+          "stem": 3,
+          "leaf": 4,
+          "means": "34 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "65 - 34 = 31"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t239-3",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the marks of two groups in a test.\n\nWork out the range of the marks for group P.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Group P is on the left. Its leaves are read from the stem outwards.\n\nHighest: $64$. Lowest: $31$. The range is $64 - 31 = 33$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 33,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Test marks",
+        "stems": [3, 4, 5, 6],
+        "left": [
+          [1, 5, 8],
+          [2, 6, 6],
+          [3, 7, 9],
+          [0, 4]
+        ],
+        "right": [
+          [3, 7],
+          [1, 5, 8],
+          [2, 2, 6, 9],
+          [5, 8]
+        ],
+        "left_name": "Group P",
+        "right_name": "Group Q",
+        "key": {
+          "stem": 3,
+          "leaf": 3,
+          "means": "33 marks"
+        },
+        "left_key": {
+          "stem": 3,
+          "leaf": 1,
+          "means": "31 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "64 - 31 = 33"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t239-4",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the marks of two groups in a test.\n\nWork out the range of the marks for group P.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Group P is on the left. Its leaves are read from the stem outwards.\n\nHighest: $66$. Lowest: $36$. The range is $66 - 36 = 30$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Test marks",
+        "stems": [3, 4, 5, 6],
+        "left": [
+          [6, 8],
+          [0, 1, 5, 9],
+          [3, 4, 7],
+          [2, 6]
+        ],
+        "right": [
+          [2, 4, 9],
+          [3, 6, 8],
+          [1, 5, 5],
+          [0, 7]
+        ],
+        "left_name": "Group P",
+        "right_name": "Group Q",
+        "key": {
+          "stem": 3,
+          "leaf": 2,
+          "means": "32 marks"
+        },
+        "left_key": {
+          "stem": 3,
+          "leaf": 6,
+          "means": "36 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "66 - 36 = 30"
+      },
+      "figure_reads_answer": true
     }
   ],
   "quiz": {
     "title": "Back-to-back stem-and-leaf diagrams: quiz",
     "questions": [
       {
-        "ref": "bb37-stem-tens",
+        "ref": "bank-t239-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t239-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t239-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t239-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bb37-stem-tens",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "bb38-stem-ones",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "bb39-stem-hundreds",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bb19-compare-a",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bb20-compare-b",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bb21-compare-c",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "bb04-write-row-3",
-        "slot": 2
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "bb05-write-row-5",
-        "slot": 2
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "bb06-write-row-2",
-        "slot": 2
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bb31-key-swim",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bb32-key-mango",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bb33-key-jump",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "bb01-smallest-p",
-        "slot": 3
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "bb02-smallest-x",
-        "slot": 3
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "bb03-smallest-9a",
-        "slot": 3
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bb34-conclude-swim",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bb35-conclude-mango",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bb36-conclude-jump",
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "bb10-mode-p",
-        "slot": 4
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "bb11-mode-x",
-        "slot": 4
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "bb12-mode-9a",
-        "slot": 4
-      },
-      {
-        "ref": "bb13-median-q",
+        "marks": 1,
         "slot": 5
       },
       {
-        "ref": "bb14-median-y",
+        "ref": "bb22-claim-faster",
+        "marks": 1,
         "slot": 5
       },
       {
-        "ref": "bb15-median-9b",
+        "ref": "bb23-claim-range",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bb24-claim-size",
+        "marks": 1,
         "slot": 5
       },
       {
         "ref": "bb16-range-p",
+        "marks": 1,
         "slot": 6
       },
       {
         "ref": "bb17-range-x",
+        "marks": 1,
         "slot": 6
       },
       {
         "ref": "bb18-range-9a",
+        "marks": 1,
         "slot": 6
       },
       {
-        "ref": "bb28-mean-p",
-        "slot": 7
-      },
-      {
-        "ref": "bb29-mean-x",
-        "slot": 7
-      },
-      {
-        "ref": "bb30-mean-y",
-        "slot": 7
-      },
-      {
         "ref": "bb25-pct-p",
-        "slot": 8
+        "marks": 1,
+        "slot": 7
       },
       {
         "ref": "bb26-pct-x",
-        "slot": 8
+        "marks": 1,
+        "slot": 7
       },
       {
         "ref": "bb27-pct-p-low",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t238-1",
+        "marks": 2,
         "slot": 8
       },
       {
-        "ref": "bb19-compare-a",
+        "ref": "bank-t238-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t238-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t238-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bb13-median-q",
+        "marks": 2,
         "slot": 9
       },
       {
-        "ref": "bb20-compare-b",
+        "ref": "bb14-median-y",
+        "marks": 2,
         "slot": 9
       },
       {
-        "ref": "bb21-compare-c",
+        "ref": "bb15-median-9b",
+        "marks": 2,
         "slot": 9
       },
       {
-        "ref": "bb31-key-swim",
+        "ref": "bb28-mean-p",
+        "marks": 2,
         "slot": 10
       },
       {
-        "ref": "bb32-key-mango",
+        "ref": "bb29-mean-x",
+        "marks": 2,
         "slot": 10
       },
       {
-        "ref": "bb33-key-jump",
+        "ref": "bb30-mean-y",
+        "marks": 2,
         "slot": 10
-      },
-      {
-        "ref": "bb34-conclude-swim",
-        "slot": 11
-      },
-      {
-        "ref": "bb35-conclude-mango",
-        "slot": 11
-      },
-      {
-        "ref": "bb36-conclude-jump",
-        "slot": 11
-      },
-      {
-        "ref": "bb22-claim-faster",
-        "slot": 12
-      },
-      {
-        "ref": "bb23-claim-range",
-        "slot": 12
-      },
-      {
-        "ref": "bb24-claim-size",
-        "slot": 12
       }
     ]
   }

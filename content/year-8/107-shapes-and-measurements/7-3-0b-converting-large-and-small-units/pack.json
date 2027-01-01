@@ -524,7 +524,10 @@
       "ref": "v28-bytes",
       "type": "numeric",
       "stem_md": "About $300$ photos fit on $1$ GB of memory. About how many photos fit on a card of $64$ GB?",
-      "answer_key": { "value": 19200, "units": ["photos"] },
+      "answer_key": {
+        "value": 19200,
+        "units": ["photos"]
+      },
       "solution_md": "$64 \\times 300 = 19\\,200$ photos.",
       "marks": 1,
       "calculator": true,
@@ -534,7 +537,10 @@
       "ref": "v29-bytes",
       "type": "numeric",
       "stem_md": "About $200$ films fit on $1$ TB of memory. About how many films fit on a drive of $6$ TB?",
-      "answer_key": { "value": 1200, "units": ["films"] },
+      "answer_key": {
+        "value": 1200,
+        "units": ["films"]
+      },
       "solution_md": "$6 \\times 200 = 1200$ films.",
       "marks": 1,
       "calculator": true,
@@ -739,7 +745,10 @@
       "ref": "x7-bytes-a",
       "type": "numeric",
       "stem_md": "About $250$ songs fit on $1$ GB of memory. About how many songs fit on $16$ GB?",
-      "answer_key": { "value": 4000, "units": ["songs"] },
+      "answer_key": {
+        "value": 4000,
+        "units": ["songs"]
+      },
       "solution_md": "$16 \\times 250 = 4000$ songs.",
       "marks": 1,
       "calculator": true,
@@ -749,147 +758,403 @@
       "ref": "x7-bytes-b",
       "type": "numeric",
       "stem_md": "About $400$ photos fit on $1$ GB of memory. About how many photos fit on $8$ GB?",
-      "answer_key": { "value": 3200, "units": ["photos"] },
+      "answer_key": {
+        "value": 3200,
+        "units": ["photos"]
+      },
       "solution_md": "$8 \\times 400 = 3200$ photos.",
       "marks": 1,
       "calculator": true,
       "tags": ["level-1", "units", "bytes"]
+    },
+    {
+      "ref": "bank-t193-1",
+      "stem_md": "Which length is the shortest?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the units first. A nanometre (nm) is one thousand-millionth of a metre, so even hundreds of nanometres are far less than a millimetre.\n\nThe number in front matters only when the units are equal.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "3 mm"
+        },
+        {
+          "id": "b",
+          "text_md": "0.4 m"
+        },
+        {
+          "id": "c",
+          "text_md": "500 nm"
+        },
+        {
+          "id": "d",
+          "text_md": "70 cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t193-2",
+      "stem_md": "Which length is the shortest?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the units first. A nanometre (nm) is one thousand-millionth of a metre, so even hundreds of nanometres are far less than a millimetre.\n\nThe number in front matters only when the units are equal.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "900 nm"
+        },
+        {
+          "id": "b",
+          "text_md": "25 cm"
+        },
+        {
+          "id": "c",
+          "text_md": "0.3 m"
+        },
+        {
+          "id": "d",
+          "text_md": "60 mm"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t193-3",
+      "stem_md": "Which length is the shortest?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the units first. A nanometre (nm) is one thousand-millionth of a metre, so even hundreds of nanometres are far less than a millimetre.\n\nThe number in front matters only when the units are equal.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "0.05 m"
+        },
+        {
+          "id": "b",
+          "text_md": "4 mm"
+        },
+        {
+          "id": "c",
+          "text_md": "200 nm"
+        },
+        {
+          "id": "d",
+          "text_md": "8 cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t193-4",
+      "stem_md": "Which length is the shortest?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the units first. A nanometre (nm) is one thousand-millionth of a metre, so even hundreds of nanometres are far less than a millimetre.\n\nThe number in front matters only when the units are equal.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "0.6 m"
+        },
+        {
+          "id": "b",
+          "text_md": "45 cm"
+        },
+        {
+          "id": "c",
+          "text_md": "20 mm"
+        },
+        {
+          "id": "d",
+          "text_md": "750 nm"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t327-1",
+      "stem_md": "Change $1200$ mm² to cm².",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$1$ cm is $10$ mm, so $1$ cm² is $10 \\times 10 = 100$ mm².\n\n$1200 \\div 100 = 12$ cm². Dividing by $10$ changes only a length.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["cm^2"],
+        "unit_asked": true,
+        "units_strict": true
+      }
+    },
+    {
+      "ref": "bank-t327-2",
+      "stem_md": "Change $350$ mm² to cm².",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$1$ cm is $10$ mm, so $1$ cm² is $10 \\times 10 = 100$ mm².\n\n$350 \\div 100 = 3.5$ cm². Dividing by $10$ changes only a length.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3.5,
+        "units": ["cm^2"],
+        "unit_asked": true,
+        "units_strict": true
+      }
+    },
+    {
+      "ref": "bank-t327-3",
+      "stem_md": "Change $4800$ mm² to cm².",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$1$ cm is $10$ mm, so $1$ cm² is $10 \\times 10 = 100$ mm².\n\n$4800 \\div 100 = 48$ cm². Dividing by $10$ changes only a length.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 48,
+        "units": ["cm^2"],
+        "unit_asked": true,
+        "units_strict": true
+      }
+    },
+    {
+      "ref": "bank-t327-4",
+      "stem_md": "Change $90$ mm² to cm².",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$1$ cm is $10$ mm, so $1$ cm² is $10 \\times 10 = 100$ mm².\n\n$90 \\div 100 = 0.9$ cm². Dividing by $10$ changes only a length.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.9,
+        "units": ["cm^2"],
+        "unit_asked": true,
+        "units_strict": true
+      }
     }
   ],
   "quiz": {
     "title": "Converting large and small units: quiz",
     "questions": [
       {
-        "ref": "v01-large-length",
+        "ref": "bank-t193-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t193-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t193-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t193-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t327-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t327-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t327-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t327-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "v01-large-length",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "v02-large-length",
-        "slot": 1
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "v03-large-length",
-        "slot": 1
-      },
-      {
-        "ref": "v04-large-unit",
-        "slot": 2
-      },
-      {
-        "ref": "v05-large-unit",
-        "slot": 2
-      },
-      {
-        "ref": "v06-large-unit",
-        "slot": 2
-      },
-      {
-        "ref": "v07-small-unit",
+        "marks": 1,
         "slot": 3
-      },
-      {
-        "ref": "v08-small-unit",
-        "slot": 3
-      },
-      {
-        "ref": "v09-small-unit",
-        "slot": 3
-      },
-      {
-        "ref": "v10-very-small",
-        "slot": 4
-      },
-      {
-        "ref": "v11-very-small",
-        "slot": 4
-      },
-      {
-        "ref": "v12-very-small",
-        "slot": 4
-      },
-      {
-        "ref": "v13-to-large",
-        "slot": 5
-      },
-      {
-        "ref": "v14-to-large",
-        "slot": 5
-      },
-      {
-        "ref": "v15-to-large",
-        "slot": 5
-      },
-      {
-        "ref": "v16-to-small",
-        "slot": 6
-      },
-      {
-        "ref": "v17-to-small",
-        "slot": 6
-      },
-      {
-        "ref": "v18-to-small",
-        "slot": 6
-      },
-      {
-        "ref": "v19-two-steps",
-        "slot": 7
-      },
-      {
-        "ref": "v20-two-steps",
-        "slot": 7
-      },
-      {
-        "ref": "v21-two-steps",
-        "slot": 7
-      },
-      {
-        "ref": "v22-same",
-        "slot": 8
-      },
-      {
-        "ref": "v23-same",
-        "slot": 8
-      },
-      {
-        "ref": "v24-same",
-        "slot": 8
       },
       {
         "ref": "v25-light-year",
-        "slot": 9
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "v26-light-year",
-        "slot": 9
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "v27-light-year",
-        "slot": 9
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "v04-large-unit",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "v05-large-unit",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "v06-large-unit",
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "v28-bytes",
-        "slot": 10
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "v29-bytes",
-        "slot": 10
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "v30-bytes",
-        "slot": 10
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "v07-small-unit",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "v08-small-unit",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "v09-small-unit",
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "v31-fastest",
-        "slot": 11
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "v32-mistake-multiply",
-        "slot": 11
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "v33-mistake-steps",
-        "slot": 11
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "v10-very-small",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "v11-very-small",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "v12-very-small",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "v13-to-large",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "v14-to-large",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "v15-to-large",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "v16-to-small",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "v17-to-small",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "v18-to-small",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "v22-same",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "v23-same",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "v24-same",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "v19-two-steps",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "v20-two-steps",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "v21-two-steps",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

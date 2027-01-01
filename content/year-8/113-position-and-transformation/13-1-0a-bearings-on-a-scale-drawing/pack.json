@@ -792,6 +792,62 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "scale drawings", "bearings", "needs figure"]
+    },
+    {
+      "ref": "bank-t204-1",
+      "stem_md": "On a map, $1$ cm represents $50$ m. A restaurant is $220$ m from a library.\n\nHow far apart are they on the map, in centimetres?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Every $50$ m is $1$ cm on the map, so divide.\n\n$220 \\div 50 = 4.4$ cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4.4,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t204-2",
+      "stem_md": "On a map, $1$ cm represents $20$ m. A restaurant is $170$ m from a library.\n\nHow far apart are they on the map, in centimetres?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Every $20$ m is $1$ cm on the map, so divide.\n\n$170 \\div 20 = 8.5$ cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8.5,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t204-3",
+      "stem_md": "On a map, $1$ cm represents $25$ m. A restaurant is $160$ m from a library.\n\nHow far apart are they on the map, in centimetres?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Every $25$ m is $1$ cm on the map, so divide.\n\n$160 \\div 25 = 6.4$ cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6.4,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t204-4",
+      "stem_md": "On a map, $1$ cm represents $40$ m. A restaurant is $260$ m from a library.\n\nHow far apart are they on the map, in centimetres?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Every $40$ m is $1$ cm on the map, so divide.\n\n$260 \\div 40 = 6.5$ cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6.5,
+        "units": ["cm"],
+        "unit_asked": true
+      }
     }
   ],
   "quiz": {
@@ -799,122 +855,172 @@
     "questions": [
       {
         "ref": "q14-scale-length",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "sd01-drawing-length-a",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "sd02-drawing-length-b",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "e25-second-leg",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "sd13-legs-ship",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "sd14-legs-yacht",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "e23-scale-real",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "sd03-real-a",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "sd04-real-b",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "sd21-one-cm-a",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "sd22-one-cm-b",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "sd23-one-cm-c",
+        "marks": 1,
         "slot": 3
       },
       {
-        "ref": "q15-ratio-scale",
-        "slot": 4
-      },
-      {
-        "ref": "sd05-ratio-real-a",
-        "slot": 4
-      },
-      {
-        "ref": "sd06-ratio-real-b",
-        "slot": 4
-      },
-      {
-        "ref": "sd07-ratio-drawing-a",
-        "slot": 5
-      },
-      {
-        "ref": "sd08-ratio-drawing-b",
-        "slot": 5
-      },
-      {
-        "ref": "sd09-ratio-drawing-c",
-        "slot": 5
-      },
-      {
         "ref": "sd27-one-a",
-        "slot": 6
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "sd28-one-b",
-        "slot": 6
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "sd29-one-c",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t204-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t204-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t204-3",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t204-4",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "q15-ratio-scale",
+        "marks": 2,
         "slot": 6
       },
       {
-        "ref": "e25-second-leg",
+        "ref": "sd05-ratio-real-a",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "sd06-ratio-real-b",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "sd07-ratio-drawing-a",
+        "marks": 2,
         "slot": 7
       },
       {
-        "ref": "sd13-legs-ship",
+        "ref": "sd08-ratio-drawing-b",
+        "marks": 2,
         "slot": 7
       },
       {
-        "ref": "sd14-legs-yacht",
+        "ref": "sd09-ratio-drawing-c",
+        "marks": 2,
         "slot": 7
       },
       {
         "ref": "sd24-gap-a",
+        "marks": 2,
         "slot": 8
       },
       {
         "ref": "sd25-gap-b",
+        "marks": 2,
         "slot": 8
       },
       {
         "ref": "sd26-gap-c",
+        "marks": 2,
         "slot": 8
       },
       {
         "ref": "sd30-place-a",
+        "marks": 2,
         "slot": 9
       },
       {
         "ref": "sd31-place-b",
+        "marks": 2,
         "slot": 9
       },
       {
         "ref": "sd32-place-c",
+        "marks": 2,
         "slot": 9
       },
       {
         "ref": "sd33-route-a",
+        "marks": 2,
         "slot": 10
       },
       {
         "ref": "sd34-route-b",
+        "marks": 2,
         "slot": 10
       },
       {
         "ref": "sd35-route-c",
+        "marks": 2,
         "slot": 10
       }
     ]

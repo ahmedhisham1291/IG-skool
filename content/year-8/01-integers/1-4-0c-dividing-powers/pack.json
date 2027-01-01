@@ -136,19 +136,90 @@
       "marks": 2,
       "calculator": false,
       "tags": ["indices", "level-3", "multi-step", "power of a power"]
+    },
+    {
+      "ref": "bank-t007-1",
+      "stem_md": "Work out the value of $7^{20} \\div 7^{18}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bases are the same, so subtract the indices: $20 - 18 = 2$.\n\n$7^{2} = 49$. The base does not cancel to $1$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 49,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t007-2",
+      "stem_md": "Work out the value of $12^{9} \\div 12^{7}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bases are the same, so subtract the indices: $9 - 7 = 2$.\n\n$12^{2} = 144$. The base does not cancel to $1$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 144,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t007-3",
+      "stem_md": "Work out the value of $6^{15} \\div 6^{12}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bases are the same, so subtract the indices: $15 - 12 = 3$.\n\n$6^{3} = 216$. The base does not cancel to $1$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 216,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t007-4",
+      "stem_md": "Work out the value of $11^{14} \\div 11^{12}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bases are the same, so subtract the indices: $14 - 12 = 2$.\n\n$11^{2} = 121$. The base does not cancel to $1$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 121,
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Dividing powers: quiz",
     "questions": [
       {
-        "ref": "q21-mixed-numbers"
+        "ref": "q21-mixed-numbers",
+        "marks": 2
       },
       {
-        "ref": "q18-divide-then-evaluate"
+        "ref": "q18-divide-then-evaluate",
+        "marks": 2
       },
       {
-        "ref": "q28-fraction-value"
+        "ref": "q28-fraction-value",
+        "marks": 3
+      },
+      {
+        "ref": "bank-t007-1",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t007-2",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t007-3",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t007-4",
+        "marks": 1
       }
     ]
   }

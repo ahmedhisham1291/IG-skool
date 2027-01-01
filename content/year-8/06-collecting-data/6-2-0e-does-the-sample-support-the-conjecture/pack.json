@@ -1067,129 +1067,299 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "conjecture", "different samples", "explain"]
+    },
+    {
+      "ref": "bank-t044-1",
+      "stem_md": "A factory has $400$ workers. Rana asks $5$ of them how happy they are at work. All $5$ are unhappy. She says: \"All the workers are unhappy.\"\n\nWhy may she be wrong?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the size of the sample with the size of the group. Only $5$ of $400$ workers were asked.\n\nA very small sample may not show what the whole group thinks.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She should have asked the same workers twice"
+        },
+        {
+          "id": "b",
+          "text_md": "She should have asked only happy workers"
+        },
+        {
+          "id": "c",
+          "text_md": "Happiness can never be asked about"
+        },
+        {
+          "id": "d",
+          "text_md": "Her sample is much too small"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t044-2",
+      "stem_md": "A factory has $900$ workers. Rana asks $6$ of them how happy they are at work. All $6$ are unhappy. She says: \"All the workers are unhappy.\"\n\nWhy may she be wrong?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the size of the sample with the size of the group. Only $6$ of $900$ workers were asked.\n\nA very small sample may not show what the whole group thinks.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She should have asked the same workers twice"
+        },
+        {
+          "id": "b",
+          "text_md": "Happiness can never be asked about"
+        },
+        {
+          "id": "c",
+          "text_md": "She should have asked only happy workers"
+        },
+        {
+          "id": "d",
+          "text_md": "Her sample is much too small"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t044-3",
+      "stem_md": "A factory has $650$ workers. Rana asks $8$ of them how happy they are at work. All $8$ are unhappy. She says: \"All the workers are unhappy.\"\n\nWhy may she be wrong?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the size of the sample with the size of the group. Only $8$ of $650$ workers were asked.\n\nA very small sample may not show what the whole group thinks.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She should have asked only happy workers"
+        },
+        {
+          "id": "b",
+          "text_md": "Her sample is much too small"
+        },
+        {
+          "id": "c",
+          "text_md": "She should have asked the same workers twice"
+        },
+        {
+          "id": "d",
+          "text_md": "Happiness can never be asked about"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t044-4",
+      "stem_md": "A factory has $1200$ workers. Rana asks $10$ of them how happy they are at work. All $10$ are unhappy. She says: \"All the workers are unhappy.\"\n\nWhy may she be wrong?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the size of the sample with the size of the group. Only $10$ of $1200$ workers were asked.\n\nA very small sample may not show what the whole group thinks.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Her sample is much too small"
+        },
+        {
+          "id": "b",
+          "text_md": "She should have asked the same workers twice"
+        },
+        {
+          "id": "c",
+          "text_md": "She should have asked only happy workers"
+        },
+        {
+          "id": "d",
+          "text_md": "Happiness can never be asked about"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
     }
   ],
   "quiz": {
     "title": "Does the sample support the conjecture: quiz",
     "questions": [
       {
-        "ref": "sc01-mode-pets",
+        "ref": "bank-t044-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t044-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t044-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t044-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "sc01-mode-pets",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "sc02-mode-boat",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "sc03-mode-scoops",
-        "slot": 1
-      },
-      {
-        "ref": "sc04-support-music",
+        "marks": 1,
         "slot": 2
-      },
-      {
-        "ref": "sc05-support-lights",
-        "slot": 2
-      },
-      {
-        "ref": "sc06-support-spicy",
-        "slot": 2
-      },
-      {
-        "ref": "sc07-not-support-bags",
-        "slot": 3
-      },
-      {
-        "ref": "sc08-not-support-trips",
-        "slot": 3
-      },
-      {
-        "ref": "sc09-not-support-price",
-        "slot": 3
-      },
-      {
-        "ref": "sc10-mode-conjecture-a",
-        "slot": 4
-      },
-      {
-        "ref": "sc11-mode-conjecture-b",
-        "slot": 4
-      },
-      {
-        "ref": "sc12-mode-conjecture-c",
-        "slot": 4
-      },
-      {
-        "ref": "sc13-two-surveys-bench",
-        "slot": 5
-      },
-      {
-        "ref": "sc14-two-surveys-bell",
-        "slot": 5
-      },
-      {
-        "ref": "sc15-two-surveys-menu",
-        "slot": 5
-      },
-      {
-        "ref": "sc16-why-times",
-        "slot": 6
-      },
-      {
-        "ref": "sc17-why-times-shop",
-        "slot": 6
-      },
-      {
-        "ref": "sc18-why-times-beach",
-        "slot": 6
-      },
-      {
-        "ref": "sc19-why-people-park",
-        "slot": 7
-      },
-      {
-        "ref": "sc20-why-people-food",
-        "slot": 7
-      },
-      {
-        "ref": "sc21-why-people-night",
-        "slot": 7
-      },
-      {
-        "ref": "sc22-similar-a",
-        "slot": 8
-      },
-      {
-        "ref": "sc23-similar-b",
-        "slot": 8
-      },
-      {
-        "ref": "sc24-similar-c",
-        "slot": 8
-      },
-      {
-        "ref": "sc25-different-a",
-        "slot": 9
-      },
-      {
-        "ref": "sc26-different-b",
-        "slot": 9
-      },
-      {
-        "ref": "sc27-different-c",
-        "slot": 9
       },
       {
         "ref": "sc28-statement-prove",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "sc29-statement-one-wrong",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "sc30-statement-friends",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "sc04-support-music",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "sc05-support-lights",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "sc06-support-spicy",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "sc07-not-support-bags",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "sc08-not-support-trips",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "sc09-not-support-price",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "sc10-mode-conjecture-a",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "sc11-mode-conjecture-b",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "sc12-mode-conjecture-c",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "sc13-two-surveys-bench",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "sc14-two-surveys-bell",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "sc15-two-surveys-menu",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "sc16-why-times",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "sc17-why-times-shop",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "sc18-why-times-beach",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "sc19-why-people-park",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "sc20-why-people-food",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "sc21-why-people-night",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "sc22-similar-a",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "sc23-similar-b",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "sc24-similar-c",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "sc25-different-a",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "sc26-different-b",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "sc27-different-c",
+        "marks": 1,
         "slot": 10
       }
     ]

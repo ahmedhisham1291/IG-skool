@@ -285,28 +285,184 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "reasoning", "explain", "between 0 and 1", "multiplying decimals"]
+    },
+    {
+      "ref": "bank-t037-1",
+      "stem_md": "$239 \\times 428 = 102292$\n\nUse this to work out $23.9 \\times 4.28$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare each number with the one you know. $23.9$ is $10$ times smaller and $4.28$ is $100$ times smaller, so the product is $1000$ times smaller.\n\n$102292 \\div 1000 = 102.292$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 102.292,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t037-2",
+      "stem_md": "$314 \\times 256 = 80384$\n\nUse this to work out $31.4 \\times 2.56$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare each number with the one you know. $31.4$ is $10$ times smaller and $2.56$ is $100$ times smaller, so the product is $1000$ times smaller.\n\n$80384 \\div 1000 = 80.384$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 80.384,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t037-3",
+      "stem_md": "$187 \\times 463 = 86581$\n\nUse this to work out $18.7 \\times 4.63$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare each number with the one you know. $18.7$ is $10$ times smaller and $4.63$ is $100$ times smaller, so the product is $1000$ times smaller.\n\n$86581 \\div 1000 = 86.581$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 86.581,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t037-4",
+      "stem_md": "$526 \\times 134 = 70484$\n\nUse this to work out $52.6 \\times 1.34$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare each number with the one you know. $52.6$ is $10$ times smaller and $1.34$ is $100$ times smaller, so the product is $1000$ times smaller.\n\n$70484 \\div 1000 = 70.484$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 70.484,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t140-1",
+      "stem_md": "$102\\,292 \\div 428 = 239$\n\nUse this to work out $4.28 \\times 23.9$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Turn the fact round: $428 \\times 239 = 102\\,292$.\n\n$4.28$ is $100$ times smaller and $23.9$ is $10$ times smaller, so divide by $1000$: $102.292$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 102.292,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t140-2",
+      "stem_md": "$87\\,552 \\div 342 = 256$\n\nUse this to work out $3.42 \\times 25.6$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Turn the fact round: $342 \\times 256 = 87\\,552$.\n\n$3.42$ is $100$ times smaller and $25.6$ is $10$ times smaller, so divide by $1000$: $87.552$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 87.552,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t140-3",
+      "stem_md": "$83\\,106 \\div 243 = 342$\n\nUse this to work out $2.43 \\times 34.2$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Turn the fact round: $243 \\times 342 = 83\\,106$.\n\n$2.43$ is $100$ times smaller and $34.2$ is $10$ times smaller, so divide by $1000$: $83.106$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 83.106,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t140-4",
+      "stem_md": "$97\\,416 \\div 264 = 369$\n\nUse this to work out $2.64 \\times 36.9$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Turn the fact round: $264 \\times 369 = 97\\,416$.\n\n$2.64$ is $100$ times smaller and $36.9$ is $10$ times smaller, so divide by $1000$: $97.416$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 97.416,
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Using a known product: quiz",
     "questions": [
       {
-        "ref": "md-q05-place-the-point"
+        "ref": "bank-t037-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "md-q09-which-smaller"
+        "ref": "bank-t037-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "md-q10-related"
+        "ref": "bank-t037-3",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "md-s05-related"
+        "ref": "bank-t037-4",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "md-s07-related-five-places"
+        "ref": "md-q05-place-the-point",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "md-q17-same-answer"
+        "ref": "md-q09-which-smaller",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "md-q10-related",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "md-q17-same-answer",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t140-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t140-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t140-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t140-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "md-s05-related",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "md-s07-related-five-places",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

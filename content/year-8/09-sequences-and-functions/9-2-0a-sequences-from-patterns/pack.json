@@ -120,28 +120,150 @@
       "marks": 1,
       "calculator": false,
       "tags": ["sequences", "level-1", "fluency", "patterns", "context"]
+    },
+    {
+      "ref": "bank-t272-1",
+      "stem_md": "The patterns are made from matchsticks. The next patterns grow in the same way.\n\nHow many matchsticks are in Pattern $20$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Pattern $1$ has $3$ matchsticks and Pattern $2$ has $5$, so each step adds $2$.\n\nPattern $n$ has $2n + 1$ matchsticks, so Pattern $20$ has $2 \\times 20 + 1 = 41$. Shapes that touch share a side, so do not count that side twice.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 41,
+        "units": ["matchsticks", "sticks"]
+      },
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 3,
+          "counts": [1, 2, 3]
+        }
+      },
+      "figure_check": {
+        "measure": "pattern_term",
+        "at": 20
+      }
+    },
+    {
+      "ref": "bank-t272-2",
+      "stem_md": "The patterns are made from matchsticks. The next patterns grow in the same way.\n\nHow many matchsticks are in Pattern $15$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Pattern $1$ has $4$ matchsticks and Pattern $2$ has $7$, so each step adds $3$.\n\nPattern $n$ has $3n + 1$ matchsticks, so Pattern $15$ has $3 \\times 15 + 1 = 46$. Shapes that touch share a side, so do not count that side twice.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 46,
+        "units": ["matchsticks", "sticks"]
+      },
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 4,
+          "counts": [1, 2, 3]
+        }
+      },
+      "figure_check": {
+        "measure": "pattern_term",
+        "at": 15
+      }
+    },
+    {
+      "ref": "bank-t272-3",
+      "stem_md": "The patterns are made from matchsticks. The next patterns grow in the same way.\n\nHow many matchsticks are in Pattern $12$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Pattern $1$ has $6$ matchsticks and Pattern $2$ has $11$, so each step adds $5$.\n\nPattern $n$ has $5n + 1$ matchsticks, so Pattern $12$ has $5 \\times 12 + 1 = 61$. Shapes that touch share a side, so do not count that side twice.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 61,
+        "units": ["matchsticks", "sticks"]
+      },
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 6,
+          "counts": [1, 2, 3]
+        }
+      },
+      "figure_check": {
+        "measure": "pattern_term",
+        "at": 12
+      }
+    },
+    {
+      "ref": "bank-t272-4",
+      "stem_md": "The patterns are made from matchsticks. The next patterns grow in the same way.\n\nHow many matchsticks are in Pattern $25$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Pattern $1$ has $5$ matchsticks and Pattern $2$ has $9$, so each step adds $4$.\n\nPattern $n$ has $4n + 1$ matchsticks, so Pattern $25$ has $4 \\times 25 + 1 = 101$. Shapes that touch share a side, so do not count that side twice.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 101,
+        "units": ["matchsticks", "sticks"]
+      },
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 3,
+          "counts": [2, 4, 6]
+        }
+      },
+      "figure_check": {
+        "measure": "pattern_term",
+        "at": 25
+      }
     }
   ],
   "quiz": {
     "title": "Sequences from patterns: quiz",
     "questions": [
       {
-        "ref": "gs-05-matchstick-triangles"
+        "ref": "gs-05-matchstick-triangles",
+        "marks": 1
       },
       {
-        "ref": "gs-08-triangular-sixth"
+        "ref": "gs-08-triangular-sixth",
+        "marks": 1
       },
       {
-        "ref": "gs-24-dot-crosses"
+        "ref": "gs-24-dot-crosses",
+        "marks": 2
       },
       {
-        "ref": "gs-25-which-pattern"
+        "ref": "gs-25-which-pattern",
+        "marks": 2
       },
       {
-        "ref": "gs-30-triangular-overtake"
+        "ref": "gs-30-triangular-overtake",
+        "marks": 3
       },
       {
-        "ref": "gs-35-which-square-pattern"
+        "ref": "gs-35-which-square-pattern",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t272-1",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t272-2",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t272-3",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t272-4",
+        "marks": 2
       }
     ]
   }

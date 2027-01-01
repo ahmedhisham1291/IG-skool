@@ -4,7 +4,149 @@
   "lesson": {
     "title": "Bigger or smaller after dividing",
     "summary": "Say whether dividing by a decimal makes a number bigger or smaller.",
-    "coming_soon": true
+    "skill": ["arithmetic"]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t264-1",
+      "stem_md": "Which calculation has an answer greater than $20$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Dividing by a number between $0$ and $1$ makes a positive number bigger: $20 \\div 0.4 = 50$. Multiplying by a number less than $1$ makes it smaller.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$20 \\times 0.4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$20 \\times 0.99$"
+        },
+        {
+          "id": "c",
+          "text_md": "$20 \\div 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$20 \\div 0.4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t264-2",
+      "stem_md": "Which calculation has an answer less than $50$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by a number between $0$ and $1$ makes a positive number smaller: $50 \\times 0.8 = 40$. Dividing by such a number makes it bigger.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$50 \\times 0.8$"
+        },
+        {
+          "id": "b",
+          "text_md": "$50 \\div 0.8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$50 \\div 0.08$"
+        },
+        {
+          "id": "d",
+          "text_md": "$50 \\times 1.08$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t264-3",
+      "stem_md": "Which calculation has an answer greater than $36$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Dividing by a number between $0$ and $1$ makes a positive number bigger: $36 \\div 0.9 = 40$. Dividing by $1.2$, which is more than $1$, makes it smaller.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$36 \\div 0.9$"
+        },
+        {
+          "id": "b",
+          "text_md": "$36 \\div 1.2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$36 \\times 0.09$"
+        },
+        {
+          "id": "d",
+          "text_md": "$36 \\times 0.9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t264-4",
+      "stem_md": "Which calculation has an answer less than $12$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Dividing by a number greater than $1$ makes a positive number smaller: $12 \\div 1.5 = 8$. Dividing by a number less than $1$ makes it bigger.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$12 \\div 0.15$"
+        },
+        {
+          "id": "b",
+          "text_md": "$12 \\times 1.5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$12 \\div 1.5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$12 \\div 0.5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Bigger or smaller after dividing: practice",
+    "questions": [
+      {
+        "ref": "bank-t264-1",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t264-2",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t264-3",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t264-4",
+        "marks": 1
+      }
+    ]
+  }
 }

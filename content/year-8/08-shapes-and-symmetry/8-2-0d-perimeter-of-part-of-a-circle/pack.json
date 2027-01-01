@@ -170,19 +170,361 @@
       "marks": 1,
       "calculator": true,
       "tags": ["level-2", "reasoning", "perimeter", "semicircle"]
+    },
+    {
+      "ref": "bank-t190-1",
+      "stem_md": "Work out the perimeter of the semicircle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "The perimeter is the curved part and the straight part.\n\nCurved: $\\frac{1}{2} \\times \\pi \\times 14.3 = 22.462\\ldots$ Straight: $14.3$.\n\nTotal: $36.8$ cm. Do not forget the diameter.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36.762387473167024,
+        "decimal_places": 1,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 7.15
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "perimeter"
+      }
+    },
+    {
+      "ref": "bank-t190-2",
+      "stem_md": "Work out the perimeter of the semicircle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "The perimeter is the curved part and the straight part.\n\nCurved: $\\frac{1}{2} \\times \\pi \\times 18 = 28.274\\ldots$ Straight: $18$.\n\nTotal: $46.3$ cm. Do not forget the diameter.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 46.27433388230814,
+        "decimal_places": 1,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 9
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "perimeter"
+      }
+    },
+    {
+      "ref": "bank-t190-3",
+      "stem_md": "Work out the perimeter of the semicircle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "The perimeter is the curved part and the straight part.\n\nCurved: $\\frac{1}{2} \\times \\pi \\times 9.6 = 15.080\\ldots$ Straight: $9.6$.\n\nTotal: $24.7$ cm. Do not forget the diameter.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24.67964473723101,
+        "decimal_places": 1,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 4.8
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "perimeter"
+      }
+    },
+    {
+      "ref": "bank-t190-4",
+      "stem_md": "Work out the perimeter of the semicircle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "The perimeter is the curved part and the straight part.\n\nCurved: $\\frac{1}{2} \\times \\pi \\times 22.4 = 35.186\\ldots$ Straight: $22.4$.\n\nTotal: $57.6$ cm. Do not forget the diameter.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 57.58583772020568,
+        "decimal_places": 1,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 11.2
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "perimeter"
+      }
+    },
+    {
+      "ref": "bank-t321-1",
+      "stem_md": "The shape is a rectangle joined to a semicircle.\n\nWork out the perimeter of the whole shape. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "The outside has three sides of the rectangle and the curved part.\n\nStraight: $20 + 8 + 8 = 36$ cm. Curved: $\\frac{1}{2} \\times \\pi \\times 20 = 31.416\\ldots$ cm.\n\nTotal: $67.4$ cm. The line between the two parts is inside, so do not count it.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 67.41592653589794,
+        "decimal_places": 1,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 20,
+            "height": 8
+          },
+          {
+            "shape": "semicircle",
+            "at": [10, 8],
+            "radius": 10
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "20 + 2*8 + pi*20/2 = 67.4"
+      }
+    },
+    {
+      "ref": "bank-t321-2",
+      "stem_md": "The shape is a rectangle joined to a semicircle.\n\nWork out the perimeter of the whole shape. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "The outside has three sides of the rectangle and the curved part.\n\nStraight: $14 + 9 + 9 = 32$ cm. Curved: $\\frac{1}{2} \\times \\pi \\times 14 = 21.991\\ldots$ cm.\n\nTotal: $54.0$ cm. The line between the two parts is inside, so do not count it.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 53.99114857512855,
+        "decimal_places": 1,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 14,
+            "height": 9
+          },
+          {
+            "shape": "semicircle",
+            "at": [7, 9],
+            "radius": 7
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "14 + 2*9 + pi*14/2 = 54.0"
+      }
+    },
+    {
+      "ref": "bank-t321-3",
+      "stem_md": "The shape is a rectangle joined to a semicircle.\n\nWork out the perimeter of the whole shape. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "The outside has three sides of the rectangle and the curved part.\n\nStraight: $12 + 11 + 11 = 34$ cm. Curved: $\\frac{1}{2} \\times \\pi \\times 12 = 18.850\\ldots$ cm.\n\nTotal: $52.8$ cm. The line between the two parts is inside, so do not count it.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 52.84955592153876,
+        "decimal_places": 1,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 12,
+            "height": 11
+          },
+          {
+            "shape": "semicircle",
+            "at": [6, 11],
+            "radius": 6
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "12 + 2*11 + pi*12/2 = 52.8"
+      }
+    },
+    {
+      "ref": "bank-t321-4",
+      "stem_md": "The shape is a rectangle joined to a semicircle.\n\nWork out the perimeter of the whole shape. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "The outside has three sides of the rectangle and the curved part.\n\nStraight: $18 + 7 + 7 = 32$ cm. Curved: $\\frac{1}{2} \\times \\pi \\times 18 = 28.274\\ldots$ cm.\n\nTotal: $60.3$ cm. The line between the two parts is inside, so do not count it.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60.27433388230814,
+        "decimal_places": 1,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 18,
+            "height": 7
+          },
+          {
+            "shape": "semicircle",
+            "at": [9, 7],
+            "radius": 9
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "18 + 2*7 + pi*18/2 = 60.3"
+      }
     }
   ],
   "quiz": {
     "title": "Perimeter of part of a circle: quiz",
     "questions": [
       {
-        "ref": "c11-semicircle-314"
+        "ref": "bank-t190-3",
+        "marks": 2,
+        "slot": 1
       },
       {
-        "ref": "s05-quarter-exact"
+        "ref": "bank-t190-4",
+        "marks": 2,
+        "slot": 1
       },
       {
-        "ref": "s09-compound-shape"
+        "ref": "c11-semicircle-314",
+        "marks": 2,
+        "slot": 2
+      },
+      {
+        "ref": "s05-quarter-exact",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t190-1",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t190-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "s09-compound-shape",
+        "marks": 3,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t321-1",
+        "marks": 3,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t321-2",
+        "marks": 3,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t321-3",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t321-4",
+        "marks": 3,
+        "slot": 10
       }
     ]
   }

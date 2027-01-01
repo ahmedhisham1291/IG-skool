@@ -4,7 +4,81 @@
   "lesson": {
     "title": "Expanding a bracket",
     "summary": "Multiply every term inside a bracket by the term outside.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t013-1",
+      "stem_md": "Expand $5t(t^2 + 2t - 3)$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply every term in the bracket by $5t$.\n\n$5t \\times t^2 = 5t^3$, $5t \\times 2t = 10t^2$ and $5t \\times (-3) = -15t$.\n\nTogether: $5t^3 + 10t^2 - 15t$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5t^3+10t^2-15t"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "bank-t013-2",
+      "stem_md": "Expand $4t(t^2 + 3t - 5)$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply every term in the bracket by $4t$.\n\n$4t \\times t^2 = 4t^3$, $4t \\times 3t = 12t^2$ and $4t \\times (-5) = -20t$.\n\nTogether: $4t^3 + 12t^2 - 20t$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4t^3+12t^2-20t"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "bank-t013-3",
+      "stem_md": "Expand $3t(t^2 + 4t - 2)$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply every term in the bracket by $3t$.\n\n$3t \\times t^2 = 3t^3$, $3t \\times 4t = 12t^2$ and $3t \\times (-2) = -6t$.\n\nTogether: $3t^3 + 12t^2 - 6t$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3t^3+12t^2-6t"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "bank-t013-4",
+      "stem_md": "Expand $6t(t^2 + 2t - 7)$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply every term in the bracket by $6t$.\n\n$6t \\times t^2 = 6t^3$, $6t \\times 2t = 12t^2$ and $6t \\times (-7) = -42t$.\n\nTogether: $6t^3 + 12t^2 - 42t$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6t^3+12t^2-42t"],
+        "form": "expanded"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Expanding a bracket: practice",
+    "questions": [
+      {
+        "ref": "bank-t013-1",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t013-2",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t013-3",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t013-4",
+        "marks": 1
+      }
+    ]
+  }
 }

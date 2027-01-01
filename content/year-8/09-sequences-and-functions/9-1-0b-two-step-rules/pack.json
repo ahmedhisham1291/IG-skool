@@ -4,7 +4,81 @@
   "lesson": {
     "title": "Two-step rules",
     "summary": "Make a sequence from a two-step term-to-term rule.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t271-1",
+      "stem_md": "A sequence begins $2, \\; 5, \\; 8, \\; 11$\n\nEach term is multiplied by $2$, then $2$ is added, and then the result is divided by $3$. This makes a new sequence.\n\nBy how much does the new sequence go up from term to term?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first sequence goes up by $3$.\n\nMultiplying by $2$ makes the steps $2$ times as big: $6$. Adding $2$ moves every term by the same amount, so the steps do not change. Dividing by $3$ gives $6 \\div 3 = 2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t271-2",
+      "stem_md": "A sequence begins $4, \\; 10, \\; 16, \\; 22$\n\nEach term is multiplied by $3$, then $1$ is added, and then the result is divided by $2$. This makes a new sequence.\n\nBy how much does the new sequence go up from term to term?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first sequence goes up by $6$.\n\nMultiplying by $3$ makes the steps $3$ times as big: $18$. Adding $1$ moves every term by the same amount, so the steps do not change. Dividing by $2$ gives $18 \\div 2 = 9$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t271-3",
+      "stem_md": "A sequence begins $5, \\; 9, \\; 13, \\; 17$\n\nEach term is multiplied by $3$, then $2$ is added, and then the result is divided by $4$. This makes a new sequence.\n\nBy how much does the new sequence go up from term to term?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first sequence goes up by $4$.\n\nMultiplying by $3$ makes the steps $3$ times as big: $12$. Adding $2$ moves every term by the same amount, so the steps do not change. Dividing by $4$ gives $12 \\div 4 = 3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t271-4",
+      "stem_md": "A sequence begins $1, \\; 6, \\; 11, \\; 16$\n\nEach term is multiplied by $4$, then $3$ is added, and then the result is divided by $2$. This makes a new sequence.\n\nBy how much does the new sequence go up from term to term?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first sequence goes up by $5$.\n\nMultiplying by $4$ makes the steps $4$ times as big: $20$. Adding $3$ moves every term by the same amount, so the steps do not change. Dividing by $2$ gives $20 \\div 2 = 10$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "form": "number"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Two-step rules: practice",
+    "questions": [
+      {
+        "ref": "bank-t271-1",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t271-2",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t271-3",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t271-4",
+        "marks": 2
+      }
+    ]
+  }
 }

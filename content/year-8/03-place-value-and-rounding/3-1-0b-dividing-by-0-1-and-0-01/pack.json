@@ -4,7 +4,377 @@
   "lesson": {
     "title": "Dividing by 0.1 and 0.01",
     "summary": "Divide by 0.1 or 0.01 as multiplying by 10 or 100.",
-    "coming_soon": true
+    "skill": ["arithmetic"]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t018-1",
+      "stem_md": "Work out $7.2 \\div 0.01$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Dividing by $0.01$ is the same as multiplying by $100$, because there are $100$ hundredths in $1$.\n\n$7.2 \\times 100 = 720$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 720,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t018-2",
+      "stem_md": "Work out $45.3 \\div 0.01$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Dividing by $0.01$ is the same as multiplying by $100$, because there are $100$ hundredths in $1$.\n\n$45.3 \\times 100 = 4530$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4530,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t018-3",
+      "stem_md": "Work out $0.86 \\div 0.01$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Dividing by $0.01$ is the same as multiplying by $100$, because there are $100$ hundredths in $1$.\n\n$0.86 \\times 100 = 86$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 86,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t018-4",
+      "stem_md": "Work out $3.12 \\div 0.01$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Dividing by $0.01$ is the same as multiplying by $100$, because there are $100$ hundredths in $1$.\n\n$3.12 \\times 100 = 312$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 312,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t020-1",
+      "stem_md": "Work out $4.8 \\div 0.1 \\times 0.01$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work from left to right.\n\nDividing by $0.1$ is multiplying by $10$: $4.8 \\times 10 = 48$.\n\nMultiplying by $0.01$ is dividing by $100$: $48 \\div 100 = 0.48$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.48,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t020-2",
+      "stem_md": "Work out $0.56 \\div 0.01 \\times 0.1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work from left to right.\n\nDividing by $0.01$ is multiplying by $100$: $0.56 \\times 100 = 56$.\n\nMultiplying by $0.1$ is dividing by $10$: $56 \\div 10 = 5.6$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5.6,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t020-3",
+      "stem_md": "Work out $73 \\div 0.1 \\times 0.01$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work from left to right.\n\nDividing by $0.1$ is multiplying by $10$: $73 \\times 10 = 730$.\n\nMultiplying by $0.01$ is dividing by $100$: $730 \\div 100 = 7.3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7.3,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t020-4",
+      "stem_md": "Work out $6.4 \\div 0.01 \\times 0.1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work from left to right.\n\nDividing by $0.01$ is multiplying by $100$: $6.4 \\times 100 = 640$.\n\nMultiplying by $0.1$ is dividing by $10$: $640 \\div 10 = 64$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 64,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t022-1",
+      "stem_md": "A ribbon is $3.5$ m long. It is cut into pieces that are each $0.1$ m long.\n\nHow many pieces are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the length of the ribbon by the length of a piece: $3.5 \\div 0.1$.\n\nDividing by $0.1$ is multiplying by $10$, so there are $35$ pieces.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 35,
+        "units": ["pieces"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t022-2",
+      "stem_md": "A ribbon is $0.42$ m long. It is cut into pieces that are each $0.01$ m long.\n\nHow many pieces are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the length of the ribbon by the length of a piece: $0.42 \\div 0.01$.\n\nDividing by $0.01$ is multiplying by $100$, so there are $42$ pieces.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 42,
+        "units": ["pieces"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t022-3",
+      "stem_md": "A ribbon is $18$ m long. It is cut into pieces that are each $0.1$ m long.\n\nHow many pieces are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the length of the ribbon by the length of a piece: $18 \\div 0.1$.\n\nDividing by $0.1$ is multiplying by $10$, so there are $180$ pieces.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 180,
+        "units": ["pieces"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t022-4",
+      "stem_md": "A ribbon is $2.9$ m long. It is cut into pieces that are each $0.01$ m long.\n\nHow many pieces are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the length of the ribbon by the length of a piece: $2.9 \\div 0.01$.\n\nDividing by $0.01$ is multiplying by $100$, so there are $290$ pieces.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 290,
+        "units": ["pieces"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t029-1",
+      "stem_md": "A number is multiplied by $0.1$ again and again. After $3$ times the result is $0.4$.\n\nWhat was the number at the start?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work backwards. The opposite of multiplying by $0.1$ is dividing by $0.1$, which is multiplying by $10$.\n\nDo it $3$ times: $0.4 \\times 1000 = 400$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 400,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t029-2",
+      "stem_md": "A number is multiplied by $0.1$ again and again. After $2$ times the result is $0.7$.\n\nWhat was the number at the start?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work backwards. The opposite of multiplying by $0.1$ is dividing by $0.1$, which is multiplying by $10$.\n\nDo it $2$ times: $0.7 \\times 100 = 70$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 70,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t029-3",
+      "stem_md": "A number is multiplied by $0.1$ again and again. After $3$ times the result is $1.6$.\n\nWhat was the number at the start?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work backwards. The opposite of multiplying by $0.1$ is dividing by $0.1$, which is multiplying by $10$.\n\nDo it $3$ times: $1.6 \\times 1000 = 1600$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1600,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t029-4",
+      "stem_md": "A number is multiplied by $0.1$ again and again. After $2$ times the result is $0.09$.\n\nWhat was the number at the start?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work backwards. The opposite of multiplying by $0.1$ is dividing by $0.1$, which is multiplying by $10$.\n\nDo it $2$ times: $0.09 \\times 100 = 9$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t034-1",
+      "stem_md": "Work out the difference between $6 \\div 0.01$ and $6 \\div 0.1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Dividing by $0.1$ is multiplying by $10$, and dividing by $0.01$ is multiplying by $100$.\n\n$6 \\times 100 = 600$ and $6 \\times 10 = 60$.\n\nThe difference is $600 - 60 = 540$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 540,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t034-2",
+      "stem_md": "Work out the difference between $2.5 \\div 0.1$ and $2.5 \\div 0.01$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Dividing by $0.1$ is multiplying by $10$, and dividing by $0.01$ is multiplying by $100$.\n\n$2.5 \\times 100 = 250$ and $2.5 \\times 10 = 25$.\n\nThe difference is $250 - 25 = 225$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 225,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t034-3",
+      "stem_md": "Work out the difference between $0.8 \\div 0.01$ and $0.8 \\div 0.1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Dividing by $0.1$ is multiplying by $10$, and dividing by $0.01$ is multiplying by $100$.\n\n$0.8 \\times 100 = 80$ and $0.8 \\times 10 = 8$.\n\nThe difference is $80 - 8 = 72$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 72,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t034-4",
+      "stem_md": "Work out the difference between $14 \\div 0.1$ and $14 \\div 0.01$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Dividing by $0.1$ is multiplying by $10$, and dividing by $0.01$ is multiplying by $100$.\n\n$14 \\times 100 = 1400$ and $14 \\times 10 = 140$.\n\nThe difference is $1400 - 140 = 1260$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1260,
+        "form": "number"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Dividing by 0.1 and 0.01: practice",
+    "questions": [
+      {
+        "ref": "bank-t018-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t018-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t018-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t018-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t020-1",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t020-2",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t020-3",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t020-4",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t022-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t022-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t022-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t022-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t029-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t029-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t029-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t029-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t034-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t034-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t034-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t034-4",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
 }

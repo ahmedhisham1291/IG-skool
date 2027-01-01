@@ -4,7 +4,229 @@
   "lesson": {
     "title": "Exterior angles of polygons",
     "summary": "Use the fact that the exterior angles add up to 360°.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t180-1",
+      "stem_md": "Each interior angle of a regular polygon is $150^\\circ$.\n\nHow many sides does the polygon have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the exterior angle first: $180 - 150 = 30^\\circ$.\n\nThe exterior angles add up to $360^\\circ$, so there are $360 \\div 30 = 12$ sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["sides"]
+      }
+    },
+    {
+      "ref": "bank-t180-2",
+      "stem_md": "Each interior angle of a regular polygon is $170^\\circ$.\n\nHow many sides does the polygon have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the exterior angle first: $180 - 170 = 10^\\circ$.\n\nThe exterior angles add up to $360^\\circ$, so there are $360 \\div 10 = 36$ sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["sides"]
+      }
+    },
+    {
+      "ref": "bank-t180-3",
+      "stem_md": "Each interior angle of a regular polygon is $144^\\circ$.\n\nHow many sides does the polygon have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the exterior angle first: $180 - 144 = 36^\\circ$.\n\nThe exterior angles add up to $360^\\circ$, so there are $360 \\div 36 = 10$ sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "units": ["sides"]
+      }
+    },
+    {
+      "ref": "bank-t180-4",
+      "stem_md": "Each interior angle of a regular polygon is $162^\\circ$.\n\nHow many sides does the polygon have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the exterior angle first: $180 - 162 = 18^\\circ$.\n\nThe exterior angles add up to $360^\\circ$, so there are $360 \\div 18 = 20$ sides.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "units": ["sides"]
+      }
+    },
+    {
+      "ref": "bank-t181-1",
+      "stem_md": "Work out the size of one exterior angle of a regular polygon with $10$ sides.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The exterior angles of any polygon add up to $360^\\circ$. In a regular polygon they are all equal.\n\n$360 \\div 10 = 36^\\circ$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t181-2",
+      "stem_md": "Work out the size of one exterior angle of a regular polygon with $12$ sides.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The exterior angles of any polygon add up to $360^\\circ$. In a regular polygon they are all equal.\n\n$360 \\div 12 = 30^\\circ$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t181-3",
+      "stem_md": "Work out the size of one exterior angle of a regular polygon with $9$ sides.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The exterior angles of any polygon add up to $360^\\circ$. In a regular polygon they are all equal.\n\n$360 \\div 9 = 40^\\circ$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t181-4",
+      "stem_md": "Work out the size of one exterior angle of a regular polygon with $15$ sides.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The exterior angles of any polygon add up to $360^\\circ$. In a regular polygon they are all equal.\n\n$360 \\div 15 = 24^\\circ$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t182-1",
+      "stem_md": "A polygon has $5$ sides. $4$ of its exterior angles are $75^\\circ$ each.\n\nWork out the size of the other exterior angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The exterior angles add up to $360^\\circ$, whatever the number of sides.\n\n$4 \\times 75 = 300$ and $360 - 300 = 60$, so the angle is $60^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t182-2",
+      "stem_md": "A polygon has $4$ sides. $3$ of its exterior angles are $88^\\circ$ each.\n\nWork out the size of the other exterior angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The exterior angles add up to $360^\\circ$, whatever the number of sides.\n\n$3 \\times 88 = 264$ and $360 - 264 = 96$, so the angle is $96^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 96,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t182-3",
+      "stem_md": "A polygon has $6$ sides. $5$ of its exterior angles are $54^\\circ$ each.\n\nWork out the size of the other exterior angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The exterior angles add up to $360^\\circ$, whatever the number of sides.\n\n$5 \\times 54 = 270$ and $360 - 270 = 90$, so the angle is $90^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 90,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t182-4",
+      "stem_md": "A polygon has $5$ sides. $4$ of its exterior angles are $81^\\circ$ each.\n\nWork out the size of the other exterior angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The exterior angles add up to $360^\\circ$, whatever the number of sides.\n\n$4 \\times 81 = 324$ and $360 - 324 = 36$, so the angle is $36^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["°", "degrees"]
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Exterior angles of polygons: practice",
+    "questions": [
+      {
+        "ref": "bank-t181-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t181-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t181-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t181-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t182-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t182-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t182-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t182-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t180-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t180-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t180-3",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t180-4",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
 }

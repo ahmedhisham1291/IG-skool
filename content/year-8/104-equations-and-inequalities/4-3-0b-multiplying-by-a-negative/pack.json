@@ -219,28 +219,102 @@
       "marks": 3,
       "calculator": false,
       "tags": ["level-3", "multi-step", "inequalities", "negative", "unknown on both sides"]
+    },
+    {
+      "ref": "bank-t155-1",
+      "stem_md": "Solve $11 - 2x \\le 21$. Type $\\ge$ as >= if you need it.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Subtract $11$ from both sides: $-2x \\le 10$.\n\nDivide by $-2$ and turn the sign round: $x \\ge -5$. The sign always turns when you divide by a negative number.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x>=-5", "-5<=x"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t155-2",
+      "stem_md": "Solve $7 - 3x \\le 22$. Type $\\ge$ as >= if you need it.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Subtract $7$ from both sides: $-3x \\le 15$.\n\nDivide by $-3$ and turn the sign round: $x \\ge -5$. The sign always turns when you divide by a negative number.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x>=-5", "-5<=x"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t155-3",
+      "stem_md": "Solve $10 - 4x \\le 26$. Type $\\ge$ as >= if you need it.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Subtract $10$ from both sides: $-4x \\le 16$.\n\nDivide by $-4$ and turn the sign round: $x \\ge -4$. The sign always turns when you divide by a negative number.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x>=-4", "-4<=x"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t155-4",
+      "stem_md": "Solve $5 - 2x \\le 17$. Type $\\ge$ as >= if you need it.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Subtract $5$ from both sides: $-2x \\le 12$.\n\nDivide by $-2$ and turn the sign round: $x \\ge -6$. The sign always turns when you divide by a negative number.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x>=-6", "-6<=x"],
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Multiplying by a negative: quiz",
     "questions": [
       {
-        "ref": "iq10-divide-negative"
+        "ref": "iq10-divide-negative",
+        "marks": 1
       },
       {
-        "ref": "iq13-your-turn"
+        "ref": "iq13-your-turn",
+        "marks": 2
       },
       {
-        "ref": "iq14-find-mistake"
+        "ref": "iq14-find-mistake",
+        "marks": 1
       },
       {
-        "ref": "is06-both-sides-negative"
+        "ref": "is06-both-sides-negative",
+        "marks": 2
       },
       {
-        "ref": "is15-number-on-left"
+        "ref": "is15-number-on-left",
+        "marks": 1
       },
       {
-        "ref": "is16-two-methods"
+        "ref": "is16-two-methods",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t155-1",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t155-2",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t155-3",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t155-4",
+        "marks": 2
       }
     ]
   }

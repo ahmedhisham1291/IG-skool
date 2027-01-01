@@ -446,58 +446,234 @@
       "marks": 1,
       "calculator": false,
       "tags": ["sequences", "level-1", "fluency", "missing terms", "decimals"]
+    },
+    {
+      "ref": "bank-t059-1",
+      "stem_md": "The rule from term to term is \"subtract $1.5$\". The 3rd term is $7$.\n\nWork out the 1st term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go backwards, so do the opposite: add $1.5$ for each step.\n\nFrom term 3 to term 1 there are $2$ steps: $7 + 2 \\times 1.5 = 10$. Counting $3$ steps is one too many.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t059-2",
+      "stem_md": "The rule from term to term is \"subtract $2.5$\". The 3rd term is $4$.\n\nWork out the 1st term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go backwards, so do the opposite: add $2.5$ for each step.\n\nFrom term 3 to term 1 there are $2$ steps: $4 + 2 \\times 2.5 = 9$. Counting $3$ steps is one too many.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t059-3",
+      "stem_md": "The rule from term to term is \"subtract $0.5$\". The 4th term is $9$.\n\nWork out the 1st term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go backwards, so do the opposite: add $0.5$ for each step.\n\nFrom term 4 to term 1 there are $3$ steps: $9 + 3 \\times 0.5 = 10.5$. Counting $4$ steps is one too many.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10.5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t059-4",
+      "stem_md": "The rule from term to term is \"subtract $1.5$\". The 3rd term is $2$.\n\nWork out the 1st term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go backwards, so do the opposite: add $1.5$ for each step.\n\nFrom term 3 to term 1 there are $2$ steps: $2 + 2 \\times 1.5 = 5$. Counting $3$ steps is one too many.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t270-1",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by 2\". The sum of the first term and the third term is $35$.\n\nWork out the sum of the first two terms.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Call the first term $a$. The next terms are $2a$ and $4a$.\n\n$a + 4a = 35$, so $5a = 35$ and $a = 7$.\n\nThe first two terms are $7$ and $14$, and their sum is $21$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 21,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t270-2",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by 3\". The sum of the first term and the third term is $60$.\n\nWork out the sum of the first two terms.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Call the first term $a$. The next terms are $3a$ and $9a$.\n\n$a + 9a = 60$, so $10a = 60$ and $a = 6$.\n\nThe first two terms are $6$ and $18$, and their sum is $24$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t270-3",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by 2\". The sum of the first term and the third term is $45$.\n\nWork out the sum of the first two terms.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Call the first term $a$. The next terms are $2a$ and $4a$.\n\n$a + 4a = 45$, so $5a = 45$ and $a = 9$.\n\nThe first two terms are $9$ and $18$, and their sum is $27$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 27,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t270-4",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by 4\". The sum of the first term and the third term is $51$.\n\nWork out the sum of the first two terms.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Call the first term $a$. The next terms are $4a$ and $16a$.\n\n$a + 16a = 51$, so $17a = 51$ and $a = 3$.\n\nThe first two terms are $3$ and $12$, and their sum is $15$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Term-to-term rules: quiz",
     "questions": [
       {
-        "ref": "gs-01-next-add"
+        "ref": "bank-t059-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "gs-02-rule-subtract"
+        "ref": "bank-t059-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "gs-03-generate-multiply"
+        "ref": "bank-t059-3",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "gs-06-missing-one"
+        "ref": "bank-t059-4",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "gs-09-position-rule"
+        "ref": "gs-01-next-add",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "gs-10-below-zero"
+        "ref": "gs-12-find-mistake-multiply",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "gs-12-find-mistake-multiply"
+        "ref": "gs-54-fraction-down",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "gs-13-position-subtract"
+        "ref": "gs-02-rule-subtract",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "gs-27-bike-hire"
+        "ref": "gs-13-position-subtract",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "gs-32-generate-add"
+        "ref": "gs-03-generate-multiply",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "gs-33-position-seventh"
+        "ref": "gs-32-generate-add",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "gs-34-two-gaps-down"
+        "ref": "gs-06-missing-one",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "gs-37-over-hundred"
+        "ref": "gs-33-position-seventh",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "gs-40-fraction-step"
+        "ref": "gs-09-position-rule",
+        "marks": 1,
+        "slot": 6
       },
       {
-        "ref": "gs-41-decimal-rule"
+        "ref": "gs-40-fraction-step",
+        "marks": 1,
+        "slot": 6
       },
       {
-        "ref": "gs-54-fraction-down"
+        "ref": "gs-10-below-zero",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "gs-41-decimal-rule",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "gs-27-bike-hire",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "gs-34-two-gaps-down",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "gs-37-over-hundred",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t270-1",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t270-2",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t270-3",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t270-4",
+        "marks": 3,
+        "slot": 10
       }
     ]
   }

@@ -227,17 +227,19 @@ test('htmlText drops tags and maths by a scan and decodes entities once', () => 
 const q = (ref, marks = 1) => ({ ref, type: 'numeric', stem_md: ref, marks });
 
 test('a quiz with slots counts its slots and needs two alternatives each', () => {
-  const questions = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2', 'd1'].map((r) => q(r));
-  const slots = { a: 1, b: 2, c: 3, d: 4 };
-  const quiz = { questions: questions.map(({ ref }) => ({ ref, slot: slots[ref[0]] })) };
-  const problems = assessmentProblems({ lesson: {}, questions, quiz });
-  assert.deepEqual(problems, ['quiz: slot 4 has 1 question(s); a quiz slot needs at least 2']);
-  const three = { questions: quiz.questions.slice(0, 6) };
-  assert.deepEqual(assessmentProblems({ lesson: {}, questions, quiz: three }), []);
-  const two = { questions: quiz.questions.slice(0, 4) };
-  assert.deepEqual(assessmentProblems({ lesson: {}, questions, quiz: two }), [
-    'the quiz has 2 questions; a lesson needs at least 3',
+  const refs = [...'abcdefghij'].flatMap((slot) => [`${slot}1`, `${slot}2`]);
+  const questions = [...refs, 'a3'].map((r) => q(r));
+  const items = (some) => some.map((ref) => ({ ref, slot: 'abcdefghij'.indexOf(ref[0]) + 1 }));
+  const problems = (some) =>
+    assessmentProblems({ lesson: {}, questions, quiz: { questions: items(some) } });
+  assert.deepEqual(problems(refs), []);
+  assert.deepEqual(problems([...refs.slice(0, 19), 'a3']), [
+    'quiz: slot 10 has 1 question(s); a quiz slot needs at least 2',
   ]);
+  assert.deepEqual(problems(refs.slice(0, 16)), [
+    'quiz: the quiz shows 8 questions a try; it must show 10',
+  ]);
+  assert.deepEqual(problems(['a1', 'b1']), ['the quiz has 2 questions; a lesson needs at least 3']);
 });
 
 test('a chapter exam pool reads marks from the lesson packs and checks its slots', () => {

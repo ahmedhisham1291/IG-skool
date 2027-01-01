@@ -4,7 +4,261 @@
   "lesson": {
     "title": "The exterior angle of a triangle",
     "summary": "Use the fact that an exterior angle equals the two opposite interior angles.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t041-1",
+      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An exterior angle of a triangle is equal to the sum of the two interior angles at the other corners.\n\n$x = 61 + 42 = 103$. You can check: the third angle is $77^\\circ$, and it makes $180^\\circ$ with $x$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 103,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 61,
+              "right_angle": 77
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC"
+          },
+          {
+            "at": "ACB"
+          },
+          {
+            "at": "DBC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "DBC"
+      }
+    },
+    {
+      "ref": "bank-t041-2",
+      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An exterior angle of a triangle is equal to the sum of the two interior angles at the other corners.\n\n$x = 48 + 57 = 105$. You can check: the third angle is $75^\\circ$, and it makes $180^\\circ$ with $x$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 105,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 48,
+              "right_angle": 75
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC"
+          },
+          {
+            "at": "ACB"
+          },
+          {
+            "at": "DBC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "DBC"
+      }
+    },
+    {
+      "ref": "bank-t041-3",
+      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An exterior angle of a triangle is equal to the sum of the two interior angles at the other corners.\n\n$x = 73 + 39 = 112$. You can check: the third angle is $68^\\circ$, and it makes $180^\\circ$ with $x$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 112,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 73,
+              "right_angle": 68
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC"
+          },
+          {
+            "at": "ACB"
+          },
+          {
+            "at": "DBC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "DBC"
+      }
+    },
+    {
+      "ref": "bank-t041-4",
+      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An exterior angle of a triangle is equal to the sum of the two interior angles at the other corners.\n\n$x = 55 + 66 = 121$. You can check: the third angle is $59^\\circ$, and it makes $180^\\circ$ with $x$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 121,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 55,
+              "right_angle": 59
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC"
+          },
+          {
+            "at": "ACB"
+          },
+          {
+            "at": "DBC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "DBC"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "The exterior angle of a triangle: practice",
+    "questions": [
+      {
+        "ref": "bank-t041-1",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t041-2",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t041-3",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t041-4",
+        "marks": 1
+      }
+    ]
+  }
 }

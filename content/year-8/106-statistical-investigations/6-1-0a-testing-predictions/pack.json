@@ -4,7 +4,149 @@
   "lesson": {
     "title": "Testing predictions",
     "summary": "Plan data to test predictions and draw an inference.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t366-1",
+      "stem_md": "Yara predicts: \"Older students sleep less than younger students.\"\n\nWhich data should she collect to test this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The prediction joins two things, age and sleep, so she needs both for each student. With sleep alone she cannot see who is older.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The age and the height of each student"
+        },
+        {
+          "id": "b",
+          "text_md": "The age and the hours of sleep of each student"
+        },
+        {
+          "id": "c",
+          "text_md": "Only the ages of the students"
+        },
+        {
+          "id": "d",
+          "text_md": "Only the hours of sleep of each student"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t366-2",
+      "stem_md": "Karim predicts: \"Taller people have longer feet.\"\n\nWhich data should he collect to test this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The prediction joins height and foot length, so he needs both for each person. A mean of the group does not show how the two go together.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The height and the foot length of each person"
+        },
+        {
+          "id": "b",
+          "text_md": "The mean height of the group"
+        },
+        {
+          "id": "c",
+          "text_md": "Only the foot length of each person"
+        },
+        {
+          "id": "d",
+          "text_md": "The foot length and the age of each person"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t366-3",
+      "stem_md": "Mariam predicts: \"More people visit the park on warm days.\"\n\nWhich data should she collect to test this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "She needs both quantities for many days, warm and cool. One warm day alone gives nothing to compare with.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only the number of visitors on each day"
+        },
+        {
+          "id": "b",
+          "text_md": "The temperature and the number of visitors on each day"
+        },
+        {
+          "id": "c",
+          "text_md": "The number of visitors on the warmest day"
+        },
+        {
+          "id": "d",
+          "text_md": "The temperature on each day"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t366-4",
+      "stem_md": "Omar predicts: \"Boys and girls spend the same time on homework.\"\n\nWhich data should he collect to test this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "He compares two groups, so he needs the homework time of both. The number of students does not tell how long they work.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The number of boys and girls in the school"
+        },
+        {
+          "id": "b",
+          "text_md": "The homework time of a sample of boys only"
+        },
+        {
+          "id": "c",
+          "text_md": "The favourite subject of each student"
+        },
+        {
+          "id": "d",
+          "text_md": "The homework time of a sample of boys and a sample of girls"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Testing predictions: practice",
+    "questions": [
+      {
+        "ref": "bank-t366-1",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t366-2",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t366-3",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t366-4",
+        "marks": 1
+      }
+    ]
+  }
 }

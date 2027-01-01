@@ -303,37 +303,127 @@
       "marks": 2,
       "calculator": false,
       "tags": ["roots", "level-3", "reasoning", "multi-step"]
+    },
+    {
+      "ref": "bank-t005-1",
+      "stem_md": "Work out $\\sqrt[3]{-125}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the number that gives $-125$ when it is multiplied by itself three times.\n\n$(-5) \\times (-5) \\times (-5) = -125$, so the cube root is $-5$. A negative number has a negative cube root.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t005-2",
+      "stem_md": "Work out $\\sqrt[3]{-64}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the number that gives $-64$ when it is multiplied by itself three times.\n\n$(-4) \\times (-4) \\times (-4) = -64$, so the cube root is $-4$. A negative number has a negative cube root.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -4,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t005-3",
+      "stem_md": "Work out $\\sqrt[3]{-1000}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the number that gives $-1000$ when it is multiplied by itself three times.\n\n$(-10) \\times (-10) \\times (-10) = -1000$, so the cube root is $-10$. A negative number has a negative cube root.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -10,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t005-4",
+      "stem_md": "Work out $\\sqrt[3]{-216}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the number that gives $-216$ when it is multiplied by itself three times.\n\n$(-6) \\times (-6) \\times (-6) = -216$, so the cube root is $-6$. A negative number has a negative cube root.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -6,
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Cubes and cube roots: quiz",
     "questions": [
       {
-        "ref": "cube-neg-4"
+        "ref": "bank-t005-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "cbrt-1000"
+        "ref": "bank-t005-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "cube-neg-1"
+        "ref": "cube-neg-4",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "cbrt-27"
+        "ref": "bank-t005-4",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "two-cbrt-plus"
+        "ref": "cbrt-1000",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "cbrt-plus-sqrt"
+        "ref": "bank-t005-3",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "cube-box-face"
+        "ref": "cube-neg-1",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "multi-step-roots"
+        "ref": "cbrt-27",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "pattern-negative-x"
+        "ref": "cbrt-plus-sqrt",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "pattern-negative-x",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "two-cbrt-plus",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "cube-box-face",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "multi-step-roots",
+        "marks": 3,
+        "slot": 10
       }
     ]
   }

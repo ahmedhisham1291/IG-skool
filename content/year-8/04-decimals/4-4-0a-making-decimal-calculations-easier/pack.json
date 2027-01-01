@@ -4,7 +4,217 @@
   "lesson": {
     "title": "Making decimal calculations easier",
     "summary": "Choose a strategy that makes a decimal calculation easier.",
-    "coming_soon": true
+    "skill": ["arithmetic"]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t036-1",
+      "stem_md": "One pair of brackets makes this true:\n\n$0.6 - 0.2 \\times 2 + 0.1 = 0.18$\n\nWhich calculation has the brackets in the right place?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Work out each calculation, brackets first.\n\n$2 + 0.1 = 2.1$, then $0.2 \\times 2.1 = 0.42$, and $0.6 - 0.42 = 0.18$. Brackets round a multiplication change nothing.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.6 - (0.2 \\times 2) + 0.1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.6 - 0.2 \\times (2 + 0.1)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(0.6 - 0.2 \\times 2) + 0.1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(0.6 - 0.2) \\times 2 + 0.1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t036-2",
+      "stem_md": "One pair of brackets makes this true:\n\n$0.9 - 0.4 \\times 3 + 0.2 = -0.38$\n\nWhich calculation has the brackets in the right place?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Work out each calculation, brackets first.\n\n$3 + 0.2 = 3.2$, then $0.4 \\times 3.2 = 1.28$, and $0.9 - 1.28 = -0.38$. Brackets round a multiplication change nothing.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.9 - 0.4 \\times (3 + 0.2)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.9 - (0.4 \\times 3) + 0.2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(0.9 - 0.4 \\times 3) + 0.2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(0.9 - 0.4) \\times 3 + 0.2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t036-3",
+      "stem_md": "One pair of brackets makes this true:\n\n$0.8 - 0.5 \\times 4 + 0.1 = -1.25$\n\nWhich calculation has the brackets in the right place?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Work out each calculation, brackets first.\n\n$4 + 0.1 = 4.1$, then $0.5 \\times 4.1 = 2.05$, and $0.8 - 2.05 = -1.25$. Brackets round a multiplication change nothing.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.8 - 0.5 \\times (4 + 0.1)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.8 - (0.5 \\times 4) + 0.1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(0.8 - 0.5) \\times 4 + 0.1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(0.8 - 0.5 \\times 4) + 0.1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t036-4",
+      "stem_md": "One pair of brackets makes this true:\n\n$0.7 - 0.3 \\times 2 + 0.3 = 0.01$\n\nWhich calculation has the brackets in the right place?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Work out each calculation, brackets first.\n\n$2 + 0.3 = 2.3$, then $0.3 \\times 2.3 = 0.69$, and $0.7 - 0.69 = 0.01$. Brackets round a multiplication change nothing.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.7 - 0.3 \\times (2 + 0.3)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(0.7 - 0.3 \\times 2) + 0.3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.7 - (0.3 \\times 2) + 0.3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(0.7 - 0.3) \\times 2 + 0.3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t267-1",
+      "stem_md": "Work out $1.5 \\times 1.5 \\times 28$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$28 = 2 \\times 2 \\times 7$, so double each decimal to make whole numbers.\n\n$1.5 \\times 1.5 \\times 28 = 3 \\times 3 \\times 7 = 63$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 63,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t267-2",
+      "stem_md": "Work out $2.5 \\times 2.5 \\times 12$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$12 = 2 \\times 2 \\times 3$, so double each decimal to make whole numbers.\n\n$2.5 \\times 2.5 \\times 12 = 5 \\times 5 \\times 3 = 75$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 75,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t267-3",
+      "stem_md": "Work out $3.5 \\times 3.5 \\times 8$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$8 = 2 \\times 2 \\times 2$, so double each decimal to make whole numbers.\n\n$3.5 \\times 3.5 \\times 8 = 7 \\times 7 \\times 2 = 98$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 98,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t267-4",
+      "stem_md": "Work out $4.5 \\times 4.5 \\times 12$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$12 = 2 \\times 2 \\times 3$, so double each decimal to make whole numbers.\n\n$4.5 \\times 4.5 \\times 12 = 9 \\times 9 \\times 3 = 243$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 243,
+        "form": "number"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Making decimal calculations easier: practice",
+    "questions": [
+      {
+        "ref": "bank-t036-1",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t036-2",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t036-3",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t036-4",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t267-1",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t267-2",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t267-3",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t267-4",
+        "marks": 2
+      }
+    ]
+  }
 }

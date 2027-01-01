@@ -147,28 +147,176 @@
         "inverse operations",
         "multi-step"
       ]
+    },
+    {
+      "ref": "bank-t156-1",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$11, \\; 14, \\; 19, \\; 26, \\; 35$\n\nWork out the next two terms. Give them in order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Look at the differences: $3, 5, 7, 9$. They go up by $2$ each time.\n\nThe next differences are $11$ and $13$.\n\nSo the next terms are $35 + 11 = 46$ and $46 + 13 = 59$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["46, 59", "46 and 59"]
+      }
+    },
+    {
+      "ref": "bank-t156-2",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$2, \\; 5, \\; 10, \\; 17, \\; 26$\n\nWork out the next two terms. Give them in order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Look at the differences: $3, 5, 7, 9$. They go up by $2$ each time.\n\nThe next differences are $11$ and $13$.\n\nSo the next terms are $26 + 11 = 37$ and $37 + 13 = 50$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["37, 50", "37 and 50"]
+      }
+    },
+    {
+      "ref": "bank-t156-3",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$5, \\; 10, \\; 17, \\; 26, \\; 37$\n\nWork out the next two terms. Give them in order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Look at the differences: $5, 7, 9, 11$. They go up by $2$ each time.\n\nThe next differences are $13$ and $15$.\n\nSo the next terms are $37 + 13 = 50$ and $50 + 15 = 65$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["50, 65", "50 and 65"]
+      }
+    },
+    {
+      "ref": "bank-t156-4",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$7, \\; 10, \\; 15, \\; 22, \\; 31$\n\nWork out the next two terms. Give them in order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Look at the differences: $3, 5, 7, 9$. They go up by $2$ each time.\n\nThe next differences are $11$ and $13$.\n\nSo the next terms are $31 + 11 = 42$ and $42 + 13 = 55$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["42, 55", "42 and 55"]
+      }
+    },
+    {
+      "ref": "bank-t158-1",
+      "stem_md": "The first term of a sequence is $3$. The rule from term to term is \"square then subtract 5\".\n\nWork out the 3rd term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use the rule on each term to get the next one.\n\nTerm 2: $4$. Term 3: $11$.\n\nUse the rule on the last term you found, not on the first term again.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "bank-t158-2",
+      "stem_md": "The first term of a sequence is $2$. The rule from term to term is \"square then subtract 1\".\n\nWork out the 4th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use the rule on each term to get the next one.\n\nTerm 2: $3$. Term 3: $8$. Term 4: $63$.\n\nUse the rule on the last term you found, not on the first term again.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 63
+      }
+    },
+    {
+      "ref": "bank-t158-3",
+      "stem_md": "The first term of a sequence is $4$. The rule from term to term is \"square then subtract 13\".\n\nWork out the 3rd term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use the rule on each term to get the next one.\n\nTerm 2: $3$. Term 3: $-4$.\n\nUse the rule on the last term you found, not on the first term again.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -4
+      }
+    },
+    {
+      "ref": "bank-t158-4",
+      "stem_md": "The first term of a sequence is $2$. The rule from term to term is \"cube then subtract 5\".\n\nWork out the 3rd term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use the rule on each term to get the next one.\n\nTerm 2: $3$. Term 3: $22$.\n\nUse the rule on the last term you found, not on the first term again.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 22
+      }
     }
   ],
   "quiz": {
     "title": "Sequences with squares: quiz",
     "questions": [
       {
-        "ref": "gs-07-square-eighth"
+        "ref": "gs-07-square-eighth",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "gs-17-square-list"
+        "ref": "gs-43-square-rule",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "gs-38-square-gap"
+        "ref": "gs-17-square-list",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "gs-43-square-rule"
+        "ref": "bank-t156-3",
+        "marks": 2,
+        "slot": 3
       },
       {
-        "ref": "gs-45-backwards-one"
+        "ref": "bank-t156-4",
+        "marks": 2,
+        "slot": 3
       },
       {
-        "ref": "gs-53-same-every-time"
+        "ref": "bank-t158-1",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t158-2",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t158-3",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t158-4",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "gs-38-square-gap",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "gs-45-backwards-one",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "gs-53-same-every-time",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t156-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t156-2",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

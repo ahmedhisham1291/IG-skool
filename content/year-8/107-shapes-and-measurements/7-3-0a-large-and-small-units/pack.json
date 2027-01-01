@@ -560,7 +560,11 @@
       "ref": "u25-times",
       "type": "numeric",
       "stem_md": "How many times larger is $1$ Mm than $1$ km?",
-      "answer_key": { "value": 1000, "units": ["times larger"], "kind": "multiplier" },
+      "answer_key": {
+        "value": 1000,
+        "units": ["times larger"],
+        "kind": "multiplier"
+      },
       "solution_md": "$1$ Mm $= 10^{6}$ m and $1$ km $= 10^{3}$ m. The step from one power to the other is $10^{3} = 1\\,000$. So it is $1\\,000$ times larger.",
       "marks": 2,
       "calculator": false,
@@ -570,7 +574,11 @@
       "ref": "u26-times",
       "type": "numeric",
       "stem_md": "How many times larger is $1$ mL than $1$ nL?",
-      "answer_key": { "value": 1000000, "units": ["times larger"], "kind": "multiplier" },
+      "answer_key": {
+        "value": 1000000,
+        "units": ["times larger"],
+        "kind": "multiplier"
+      },
       "solution_md": "$1$ mL $= 10^{-3}$ L and $1$ nL $= 10^{-9}$ L. The step from one power to the other is $10^{6} = 1\\,000\\,000$. So it is $1\\,000\\,000$ times larger.",
       "marks": 2,
       "calculator": false,
@@ -580,7 +588,11 @@
       "ref": "u27-times",
       "type": "numeric",
       "stem_md": "How many times larger is $1$ cm than $1$ µm?",
-      "answer_key": { "value": 10000, "units": ["times larger"], "kind": "multiplier" },
+      "answer_key": {
+        "value": 10000,
+        "units": ["times larger"],
+        "kind": "multiplier"
+      },
       "solution_md": "$1$ cm $= 10^{-2}$ m and $1$ µm $= 10^{-6}$ m. The step from one power to the other is $10^{4} = 10\\,000$. So it is $10\\,000$ times larger.",
       "marks": 2,
       "calculator": false,
@@ -849,142 +861,455 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "units", "prefix", "order"]
+    },
+    {
+      "ref": "bank-t192-1",
+      "stem_md": "Which is the largest amount of computer memory?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each unit is about $1000$ times the one before it: KB, MB, GB, TB.\n\nChange them all to GB to compare. A big number in front does not make a big amount when the unit is small.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "1 TB"
+        },
+        {
+          "id": "b",
+          "text_md": "32 GB"
+        },
+        {
+          "id": "c",
+          "text_md": "500 000 MB"
+        },
+        {
+          "id": "d",
+          "text_md": "4000 KB"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t192-2",
+      "stem_md": "Which is the largest amount of computer memory?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each unit is about $1000$ times the one before it: KB, MB, GB, TB.\n\nChange them all to GB to compare. A big number in front does not make a big amount when the unit is small.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "3 TB"
+        },
+        {
+          "id": "b",
+          "text_md": "70 000 MB"
+        },
+        {
+          "id": "c",
+          "text_md": "900 GB"
+        },
+        {
+          "id": "d",
+          "text_md": "8 GB"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t192-3",
+      "stem_md": "Which is the largest amount of computer memory?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each unit is about $1000$ times the one before it: KB, MB, GB, TB.\n\nChange them all to GB to compare. A big number in front does not make a big amount when the unit is small.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "2 TB"
+        },
+        {
+          "id": "b",
+          "text_md": "1500 GB"
+        },
+        {
+          "id": "c",
+          "text_md": "600 000 MB"
+        },
+        {
+          "id": "d",
+          "text_md": "90 GB"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t192-4",
+      "stem_md": "Which is the largest amount of computer memory?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each unit is about $1000$ times the one before it: KB, MB, GB, TB.\n\nChange them all to GB to compare. A big number in front does not make a big amount when the unit is small.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "400 000 MB"
+        },
+        {
+          "id": "b",
+          "text_md": "700 GB"
+        },
+        {
+          "id": "c",
+          "text_md": "5 TB"
+        },
+        {
+          "id": "d",
+          "text_md": "64 GB"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t328-1",
+      "stem_md": "Which unit is best for the mass of a ship?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A ship is very heavy, and $1$ tonne is $1000$ kg. A light year is a distance, and a megabyte measures computer memory.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "milligrams"
+        },
+        {
+          "id": "b",
+          "text_md": "light years"
+        },
+        {
+          "id": "c",
+          "text_md": "megabytes"
+        },
+        {
+          "id": "d",
+          "text_md": "tonnes"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t328-2",
+      "stem_md": "Which unit is best for the volume of a drop of rain?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A drop is very small, and $1$ microlitre is a millionth of a litre. A micrometre is a length, not a volume.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "microlitres"
+        },
+        {
+          "id": "b",
+          "text_md": "litres"
+        },
+        {
+          "id": "c",
+          "text_md": "tonnes"
+        },
+        {
+          "id": "d",
+          "text_md": "micrometres"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t328-3",
+      "stem_md": "Which unit is best for the distance to a star?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Stars are very far away, and a light year is the distance that light travels in one year. Kilometres per hour measure a speed.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "nanometres"
+        },
+        {
+          "id": "b",
+          "text_md": "tonnes"
+        },
+        {
+          "id": "c",
+          "text_md": "kilometres per hour"
+        },
+        {
+          "id": "d",
+          "text_md": "light years"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t328-4",
+      "stem_md": "Which unit is best for the thickness of a hair?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A hair is much thinner than $1$ mm, and $1$ micrometre is a thousandth of a millimetre. A microlitre is a volume, not a length.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "micrometres"
+        },
+        {
+          "id": "b",
+          "text_md": "light years"
+        },
+        {
+          "id": "c",
+          "text_md": "microlitres"
+        },
+        {
+          "id": "d",
+          "text_md": "megabytes"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
     }
   ],
   "quiz": {
     "title": "Large and small units: quiz",
     "questions": [
       {
-        "ref": "u01-prefix",
+        "ref": "bank-t192-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t192-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t192-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t192-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t328-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t328-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t328-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t328-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "u01-prefix",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "u02-prefix",
-        "slot": 1
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "u03-prefix",
-        "slot": 1
-      },
-      {
-        "ref": "u04-letters",
-        "slot": 2
-      },
-      {
-        "ref": "u05-letters",
-        "slot": 2
-      },
-      {
-        "ref": "u06-letters",
-        "slot": 2
-      },
-      {
-        "ref": "u07-power",
+        "marks": 1,
         "slot": 3
-      },
-      {
-        "ref": "u08-power",
-        "slot": 3
-      },
-      {
-        "ref": "u09-power",
-        "slot": 3
-      },
-      {
-        "ref": "u10-in-large",
-        "slot": 4
-      },
-      {
-        "ref": "u11-in-large",
-        "slot": 4
-      },
-      {
-        "ref": "u12-in-large",
-        "slot": 4
-      },
-      {
-        "ref": "u13-in-one",
-        "slot": 5
-      },
-      {
-        "ref": "u14-in-one",
-        "slot": 5
-      },
-      {
-        "ref": "u15-in-one",
-        "slot": 5
-      },
-      {
-        "ref": "u16-describe",
-        "slot": 6
-      },
-      {
-        "ref": "u17-describe",
-        "slot": 6
-      },
-      {
-        "ref": "u18-describe",
-        "slot": 6
-      },
-      {
-        "ref": "u19-order",
-        "slot": 7
-      },
-      {
-        "ref": "u20-order",
-        "slot": 7
-      },
-      {
-        "ref": "u21-order",
-        "slot": 7
       },
       {
         "ref": "u22-tonne",
-        "slot": 8
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "u23-tonne",
-        "slot": 8
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "u24-tonne",
-        "slot": 8
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "u25-times",
-        "slot": 9
+        "ref": "u04-letters",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "u26-times",
-        "slot": 9
+        "ref": "u05-letters",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "u27-times",
-        "slot": 9
+        "ref": "u06-letters",
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "u28-true",
-        "slot": 10
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "u29-true",
-        "slot": 10
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "u30-true",
-        "slot": 10
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "u07-power",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "u08-power",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "u09-power",
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "u31-mistake-letter",
-        "slot": 11
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "u32-mistake-power",
-        "slot": 11
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "u33-mistake-size",
-        "slot": 11
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "u10-in-large",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "u11-in-large",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "u12-in-large",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "u13-in-one",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "u14-in-one",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "u15-in-one",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "u16-describe",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "u17-describe",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "u18-describe",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "u19-order",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "u20-order",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "u21-order",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "u25-times",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "u26-times",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "u27-times",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

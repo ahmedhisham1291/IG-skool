@@ -209,22 +209,162 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-3", "problem solving", "grouped data", "class boundaries", "multi-step"]
+    },
+    {
+      "ref": "bank-t367-1",
+      "stem_md": "A table groups the lengths of leaves, $l$ cm, in the classes $l < 10$, $10 < l < 20$, $20 < l < 30$ and $l > 30$.\n\nWhat is wrong with the classes?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The classes leave out $10$, $20$ and $30$ exactly. With $10 \\le l < 20$ and $20 \\le l < 30$ every length has one class.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There are too many classes"
+        },
+        {
+          "id": "b",
+          "text_md": "A leaf of $35$ cm has no class"
+        },
+        {
+          "id": "c",
+          "text_md": "A leaf of $15$ cm is in two classes"
+        },
+        {
+          "id": "d",
+          "text_md": "A leaf of exactly $20$ cm has no class"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t367-2",
+      "stem_md": "A table groups masses, $m$ kg, in the classes $0 \\le m \\le 5$, $5 \\le m \\le 10$ and $10 \\le m \\le 15$.\n\nWhat is wrong with the classes?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$5$ belongs to the first and to the second class. With $0 \\le m < 5$ and $5 \\le m < 10$ every mass has one class.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A mass of $12$ kg is in two classes"
+        },
+        {
+          "id": "b",
+          "text_md": "The classes are not equally wide"
+        },
+        {
+          "id": "c",
+          "text_md": "A mass of $7$ kg has no class"
+        },
+        {
+          "id": "d",
+          "text_md": "A mass of exactly $5$ kg is in two classes"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t367-3",
+      "stem_md": "Test marks go from $45$ to $74$. A table groups them in the classes $20$ to $39$, $40$ to $59$, $60$ to $79$ and $80$ to $99$.\n\nWhy are the classes not a good choice?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "All the marks are in only two classes. Smaller classes, such as $45$ to $49$ and $50$ to $54$, show how the marks are spread.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A mark of $59$ is in two classes"
+        },
+        {
+          "id": "b",
+          "text_md": "A mark of $50$ has no class"
+        },
+        {
+          "id": "c",
+          "text_md": "Two classes are empty, so the table shows little"
+        },
+        {
+          "id": "d",
+          "text_md": "The classes are not equally wide"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t367-4",
+      "stem_md": "A table groups times, $t$ minutes, in the classes $0 \\le t < 10$, $10 \\le t < 20$ and $25 \\le t < 35$.\n\nWhat is wrong with the classes?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There is a gap between $20$ and $25$. Every possible time must have exactly one class.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A time of $30$ minutes has no class"
+        },
+        {
+          "id": "b",
+          "text_md": "A time of $10$ minutes is in two classes"
+        },
+        {
+          "id": "c",
+          "text_md": "The first class is too wide"
+        },
+        {
+          "id": "d",
+          "text_md": "A time of $22$ minutes has no class"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
     }
   ],
   "quiz": {
     "title": "Grouping data: quiz",
     "questions": [
       {
-        "ref": "q10-boundary"
+        "ref": "q10-boundary",
+        "marks": 1
       },
       {
-        "ref": "q11-class-count"
+        "ref": "q11-class-count",
+        "marks": 1
       },
       {
-        "ref": "e24-correct-classes"
+        "ref": "e24-correct-classes",
+        "marks": 1
       },
       {
-        "ref": "s05-baby-masses"
+        "ref": "s05-baby-masses",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t367-1",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t367-2",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t367-3",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t367-4",
+        "marks": 1
       }
     ]
   }

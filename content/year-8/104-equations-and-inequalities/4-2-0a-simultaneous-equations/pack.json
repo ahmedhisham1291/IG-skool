@@ -4,7 +4,145 @@
   "lesson": {
     "title": "Simultaneous equations",
     "summary": "Solve two equations with two unknowns together.",
-    "coming_soon": true
+    "skill": ["arithmetic"]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t153-1",
+      "stem_md": "Solve the simultaneous equations.\n\n$x - 3y = 21$\n\n$2x + y = 7$\n\nGive your answer in the form $x = \\ldots, y = \\ldots$",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Multiply one or both equations so that one letter has the same number in both, then add or subtract to remove it.\n\nMultiply the first by $1$ and the second by $3$: the $y$ terms become equal in size.\n\nThis gives $x = 6$. Put it in the first equation to find $y = -5$. Check both values in the second equation.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x = 6, y = -5", "y = -5, x = 6", "x = 6 and y = -5", "x = 6 y = -5"]
+      }
+    },
+    {
+      "ref": "bank-t153-2",
+      "stem_md": "Solve the simultaneous equations.\n\n$2x - y = 17$\n\n$x + 3y = -2$\n\nGive your answer in the form $x = \\ldots, y = \\ldots$",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Multiply one or both equations so that one letter has the same number in both, then add or subtract to remove it.\n\nMultiply the first by $3$ and the second by $1$: the $y$ terms become equal in size.\n\nThis gives $x = 7$. Put it in the first equation to find $y = -3$. Check both values in the second equation.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x = 7, y = -3", "y = -3, x = 7", "x = 7 and y = -3", "x = 7 y = -3"]
+      }
+    },
+    {
+      "ref": "bank-t153-3",
+      "stem_md": "Solve the simultaneous equations.\n\n$3x + y = 14$\n\n$5x + 2y = 25$\n\nGive your answer in the form $x = \\ldots, y = \\ldots$",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Multiply one or both equations so that one letter has the same number in both, then add or subtract to remove it.\n\nMultiply the first by $2$ and the second by $1$: the $y$ terms become equal in size.\n\nThis gives $x = 3$. Put it in the first equation to find $y = 5$. Check both values in the second equation.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x = 3, y = 5", "y = 5, x = 3", "x = 3 and y = 5", "x = 3 y = 5"]
+      }
+    },
+    {
+      "ref": "bank-t153-4",
+      "stem_md": "Solve the simultaneous equations.\n\n$x + 4y = 16$\n\n$3x + 8y = 28$\n\nGive your answer in the form $x = \\ldots, y = \\ldots$",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Multiply one or both equations so that one letter has the same number in both, then add or subtract to remove it.\n\nMultiply the first by $8$ and the second by $4$: the $y$ terms become equal in size.\n\nThis gives $x = -4$. Put it in the first equation to find $y = 5$. Check both values in the second equation.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x = -4, y = 5", "y = 5, x = -4", "x = -4 and y = 5", "x = -4 y = 5"]
+      }
+    },
+    {
+      "ref": "bank-t297-1",
+      "stem_md": "$y = 4x - 2$\n\n$3y = 7x + 14$\n\nWork out the value of $2x - y$.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Put the first equation into the second: $3(4x - 2) = 7x + 14$.\n\n$12x - 6 = 7x + 14$, so $5x = 20$ and $x = 4$.\n\n$y = 4 \\times 4 - 2 = 14$.\n\n$2x - y = 8 - 14 = -6$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -6,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t297-2",
+      "stem_md": "$y = 3x + 1$\n\n$2y = 4x + 10$\n\nWork out the value of $2x - y$.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Put the first equation into the second: $2(3x + 1) = 4x + 10$.\n\n$6x + 2 = 4x + 10$, so $2x = 8$ and $x = 4$.\n\n$y = 3 \\times 4 + 1 = 13$.\n\n$2x - y = 8 - 13 = -5$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t297-3",
+      "stem_md": "$y = 2x + 5$\n\n$3y = 5x + 18$\n\nWork out the value of $3x - y$.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Put the first equation into the second: $3(2x + 5) = 5x + 18$.\n\n$6x + 15 = 5x + 18$, so $x = 3$ and $x = 3$.\n\n$y = 2 \\times 3 + 5 = 11$.\n\n$3x - y = 9 - 11 = -2$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -2,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t297-4",
+      "stem_md": "$y = 5x - 4$\n\n$2y = 7x + 1$\n\nWork out the value of $5x - y$.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Put the first equation into the second: $2(5x - 4) = 7x + 1$.\n\n$10x - 8 = 7x + 1$, so $3x = 9$ and $x = 3$.\n\n$y = 5 \\times 3 - 4 = 11$.\n\n$5x - y = 15 - 11 = 4$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "form": "number"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Simultaneous equations: practice",
+    "questions": [
+      {
+        "ref": "bank-t153-1",
+        "marks": 3
+      },
+      {
+        "ref": "bank-t153-2",
+        "marks": 3
+      },
+      {
+        "ref": "bank-t153-3",
+        "marks": 3
+      },
+      {
+        "ref": "bank-t153-4",
+        "marks": 3
+      },
+      {
+        "ref": "bank-t297-1",
+        "marks": 4
+      },
+      {
+        "ref": "bank-t297-2",
+        "marks": 4
+      },
+      {
+        "ref": "bank-t297-3",
+        "marks": 4
+      },
+      {
+        "ref": "bank-t297-4",
+        "marks": 4
+      }
+    ]
+  }
 }

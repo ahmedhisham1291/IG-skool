@@ -4,7 +4,81 @@
   "lesson": {
     "title": "Constructing 60° and 30°",
     "summary": "Construct angles of 60° and 30° with compasses.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t183-1",
+      "stem_md": "Hossam draws an angle of $60^\\circ$ with a ruler and compasses only. Then he bisects it.\n\nWhat is the size of the angle he gets?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Start from $60^\\circ$ and follow the steps. To bisect or halve an angle is to divide it by $2$. Two equal angles side by side are added.\n\n$60 \\div 2 = 30$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t183-2",
+      "stem_md": "Hossam draws an angle of $60^\\circ$ with a ruler and compasses only. Then he bisects it twice.\n\nWhat is the size of the angle he gets?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Start from $60^\\circ$ and follow the steps. To bisect or halve an angle is to divide it by $2$. Two equal angles side by side are added.\n\n$60 \\div 2 = 30$, then $30 \\div 2 = 15$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t183-3",
+      "stem_md": "Hossam draws an angle of $60^\\circ$ with a ruler and compasses only. Then he draws another one beside it.\n\nWhat is the size of the angle he gets in total?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Start from $60^\\circ$ and follow the steps. To bisect or halve an angle is to divide it by $2$. Two equal angles side by side are added.\n\n$60 + 60 = 120$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 120,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t183-4",
+      "stem_md": "Hossam draws an angle of $60^\\circ$ with a ruler and compasses only. Then he halves it with compasses.\n\nWhat is the size of the angle he gets?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Start from $60^\\circ$ and follow the steps. To bisect or halve an angle is to divide it by $2$. Two equal angles side by side are added.\n\n$60 \\div 2 = 30$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["°", "degrees"]
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Constructing 60° and 30°: practice",
+    "questions": [
+      {
+        "ref": "bank-t183-1",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t183-2",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t183-3",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t183-4",
+        "marks": 1
+      }
+    ]
+  }
 }

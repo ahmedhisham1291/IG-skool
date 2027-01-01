@@ -4,7 +4,297 @@
   "lesson": {
     "title": "Interior angles of polygons",
     "summary": "Find the sum of the interior angles of a polygon.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t178-1",
+      "stem_md": "A polygon has $7$ sides. The sizes of $6$ of its interior angles add up to $855^\\circ$.\n\nWork out the size of the other interior angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The interior angles add up to $(n - 2) \\times 180$: $5 \\times 180 = 900^\\circ$.\n\nSubtract the angles you know: $900 - 855 = 45^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t178-2",
+      "stem_md": "A polygon has $6$ sides. The sizes of $5$ of its interior angles add up to $610^\\circ$.\n\nWork out the size of the other interior angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The interior angles add up to $(n - 2) \\times 180$: $4 \\times 180 = 720^\\circ$.\n\nSubtract the angles you know: $720 - 610 = 110^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 110,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t178-3",
+      "stem_md": "A polygon has $8$ sides. The sizes of $7$ of its interior angles add up to $962^\\circ$.\n\nWork out the size of the other interior angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The interior angles add up to $(n - 2) \\times 180$: $6 \\times 180 = 1080^\\circ$.\n\nSubtract the angles you know: $1080 - 962 = 118^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 118,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t178-4",
+      "stem_md": "A polygon has $5$ sides. The sizes of $4$ of its interior angles add up to $432^\\circ$.\n\nWork out the size of the other interior angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The interior angles add up to $(n - 2) \\times 180$: $3 \\times 180 = 540^\\circ$.\n\nSubtract the angles you know: $540 - 432 = 108^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 108,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t179-1",
+      "stem_md": "A polygon has $7$ sides. The mean of its $6$ smallest interior angles is $115^\\circ$.\n\nWork out the size of the largest interior angle.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "All the interior angles add up to $5 \\times 180 = 900^\\circ$.\n\nThe $6$ smallest add up to $6 \\times 115 = 690^\\circ$.\n\nThe largest is $900 - 690 = 210^\\circ$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 210,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t179-2",
+      "stem_md": "A polygon has $6$ sides. The mean of its $5$ smallest interior angles is $112^\\circ$.\n\nWork out the size of the largest interior angle.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "All the interior angles add up to $4 \\times 180 = 720^\\circ$.\n\nThe $5$ smallest add up to $5 \\times 112 = 560^\\circ$.\n\nThe largest is $720 - 560 = 160^\\circ$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 160,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t179-3",
+      "stem_md": "A polygon has $8$ sides. The mean of its $7$ smallest interior angles is $126^\\circ$.\n\nWork out the size of the largest interior angle.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "All the interior angles add up to $6 \\times 180 = 1080^\\circ$.\n\nThe $7$ smallest add up to $7 \\times 126 = 882^\\circ$.\n\nThe largest is $1080 - 882 = 198^\\circ$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 198,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t179-4",
+      "stem_md": "A polygon has $5$ sides. The mean of its $4$ smallest interior angles is $94^\\circ$.\n\nWork out the size of the largest interior angle.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "All the interior angles add up to $3 \\times 180 = 540^\\circ$.\n\nThe $4$ smallest add up to $4 \\times 94 = 376^\\circ$.\n\nThe largest is $540 - 376 = 164^\\circ$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 164,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t312-1",
+      "stem_md": "A regular polygon tessellates on its own. Which could be the size of one interior angle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The angles that meet at a point must add up to $360^\\circ$, so the angle must divide $360$. $360 \\div 120 = 3$. The others do not divide $360$ exactly.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$120^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$135^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$108^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$140^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t312-2",
+      "stem_md": "One interior angle of a regular polygon is given. Which regular polygon does not tessellate on its own?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The angle must divide $360$ exactly. $360 \\div 60 = 6$, $360 \\div 90 = 4$ and $360 \\div 120 = 3$, but $360 \\div 108$ is not a whole number.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "One with an angle of $90^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "One with an angle of $108^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "One with an angle of $120^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "One with an angle of $60^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t312-3",
+      "stem_md": "Which regular polygon tessellates on its own?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "One interior angle of a regular hexagon is $120^\\circ$, and three of them make $360^\\circ$. The angles of the others are $108^\\circ$, $135^\\circ$ and $144^\\circ$, which do not divide $360$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pentagon"
+        },
+        {
+          "id": "b",
+          "text_md": "A decagon"
+        },
+        {
+          "id": "c",
+          "text_md": "A hexagon"
+        },
+        {
+          "id": "d",
+          "text_md": "An octagon"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t312-4",
+      "stem_md": "Six identical regular polygons meet at a point with no gap. Which polygon is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$360 \\div 6 = 60$, so one interior angle is $60^\\circ$. That is an equilateral triangle. Only three hexagons fit around a point.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A square"
+        },
+        {
+          "id": "b",
+          "text_md": "A hexagon"
+        },
+        {
+          "id": "c",
+          "text_md": "An equilateral triangle"
+        },
+        {
+          "id": "d",
+          "text_md": "A pentagon"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Interior angles of polygons: practice",
+    "questions": [
+      {
+        "ref": "bank-t312-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t312-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t312-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t312-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t178-3",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t178-4",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t178-1",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t178-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t179-3",
+        "marks": 3,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t179-4",
+        "marks": 3,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t179-1",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t179-2",
+        "marks": 3,
+        "slot": 10
+      }
+    ]
+  }
 }

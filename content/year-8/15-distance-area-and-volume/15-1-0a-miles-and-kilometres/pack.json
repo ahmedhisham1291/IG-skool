@@ -868,142 +868,327 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "comparing", "context", "miles and kilometres"]
+    },
+    {
+      "ref": "bank-t094-1",
+      "stem_md": "Use $5$ miles $\\approx 8$ km.\n\n$56$ km $+ 4.3$ miles $= x$ miles. Work out the value of $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Change the kilometres to miles first: $56 \\div 8 \\times 5 = 35$ miles.\n\nThen add: $35 + 4.3 = 39.3$. A distance in miles is a smaller number than in kilometres.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 39.3,
+        "units": ["miles"]
+      }
+    },
+    {
+      "ref": "bank-t094-2",
+      "stem_md": "Use $5$ miles $\\approx 8$ km.\n\n$40$ km $+ 6.5$ miles $= x$ miles. Work out the value of $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Change the kilometres to miles first: $40 \\div 8 \\times 5 = 25$ miles.\n\nThen add: $25 + 6.5 = 31.5$. A distance in miles is a smaller number than in kilometres.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 31.5,
+        "units": ["miles"]
+      }
+    },
+    {
+      "ref": "bank-t094-3",
+      "stem_md": "Use $5$ miles $\\approx 8$ km.\n\n$72$ km $+ 3.8$ miles $= x$ miles. Work out the value of $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Change the kilometres to miles first: $72 \\div 8 \\times 5 = 45$ miles.\n\nThen add: $45 + 3.8 = 48.8$. A distance in miles is a smaller number than in kilometres.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 48.8,
+        "units": ["miles"]
+      }
+    },
+    {
+      "ref": "bank-t094-4",
+      "stem_md": "Use $5$ miles $\\approx 8$ km.\n\n$24$ km $+ 9.4$ miles $= x$ miles. Work out the value of $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Change the kilometres to miles first: $24 \\div 8 \\times 5 = 15$ miles.\n\nThen add: $15 + 9.4 = 24.4$. A distance in miles is a smaller number than in kilometres.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24.4,
+        "units": ["miles"]
+      }
+    },
+    {
+      "ref": "bank-t329-1",
+      "stem_md": "Use $5$ miles $\\approx 8$ km.\n\nHow many kilometres are about the same as $35$ miles?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$35 \\div 5 = 7$, so there are $7$ lots of $5$ miles.\n\n$7 \\times 8 = 56$ km. The number of kilometres is larger, because a kilometre is shorter than a mile.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 56,
+        "units": ["km", "kilometres"],
+        "unit_asked": true,
+        "units_strict": false
+      }
+    },
+    {
+      "ref": "bank-t329-2",
+      "stem_md": "Use $5$ miles $\\approx 8$ km.\n\nHow many kilometres are about the same as $45$ miles?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$45 \\div 5 = 9$, so there are $9$ lots of $5$ miles.\n\n$9 \\times 8 = 72$ km. The number of kilometres is larger, because a kilometre is shorter than a mile.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 72,
+        "units": ["km", "kilometres"],
+        "unit_asked": true,
+        "units_strict": false
+      }
+    },
+    {
+      "ref": "bank-t329-3",
+      "stem_md": "Use $5$ miles $\\approx 8$ km.\n\nHow many kilometres are about the same as $60$ miles?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$60 \\div 5 = 12$, so there are $12$ lots of $5$ miles.\n\n$12 \\times 8 = 96$ km. The number of kilometres is larger, because a kilometre is shorter than a mile.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 96,
+        "units": ["km", "kilometres"],
+        "unit_asked": true,
+        "units_strict": false
+      }
+    },
+    {
+      "ref": "bank-t329-4",
+      "stem_md": "Use $5$ miles $\\approx 8$ km.\n\nHow many kilometres are about the same as $85$ miles?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$85 \\div 5 = 17$, so there are $17$ lots of $5$ miles.\n\n$17 \\times 8 = 136$ km. The number of kilometres is larger, because a kilometre is shorter than a mile.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 136,
+        "units": ["km", "kilometres"],
+        "unit_asked": true,
+        "units_strict": false
+      }
     }
   ],
   "quiz": {
     "title": "Miles and kilometres: quiz",
     "questions": [
       {
-        "ref": "mk01-same-number",
+        "ref": "bank-t329-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t329-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t329-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t329-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "mk01-same-number",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "mk02-same-number-run",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "mk03-same-number-speed",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "mk22-mistake-miles",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "mk23-mistake-km",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "mk24-mistake-trip",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "mk04-which-km-miles",
-        "slot": 2
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "mk05-which-miles-km",
-        "slot": 2
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "mk06-next-step",
-        "slot": 2
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "mk25-easier-miles",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "mk26-easier-km",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "mk27-easier-miles-two",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "mk07-km-to-miles",
-        "slot": 3
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "mk08-km-to-miles-trip",
-        "slot": 3
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "mk09-km-to-miles-ride",
-        "slot": 3
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "mk31-fit-miles",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "mk32-fit-km",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "mk33-fit-miles-two",
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "mk10-miles-to-km",
-        "slot": 4
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "mk11-miles-to-km-drive",
-        "slot": 4
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "mk12-miles-to-km-flight",
-        "slot": 4
-      },
-      {
-        "ref": "mk13-mixed-miles",
-        "slot": 5
-      },
-      {
-        "ref": "mk14-mixed-km",
-        "slot": 5
-      },
-      {
-        "ref": "mk15-mixed-miles-two",
+        "marks": 1,
         "slot": 5
       },
       {
         "ref": "mk16-compare-km",
+        "marks": 1,
         "slot": 6
       },
       {
         "ref": "mk17-compare-miles",
+        "marks": 1,
         "slot": 6
       },
       {
         "ref": "mk18-compare-same",
+        "marks": 1,
         "slot": 6
       },
       {
-        "ref": "mk19-milometer",
+        "ref": "bank-t094-1",
+        "marks": 2,
         "slot": 7
+      },
+      {
+        "ref": "bank-t094-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t094-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t094-4",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "mk13-mixed-miles",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "mk14-mixed-km",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "mk15-mixed-miles-two",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "mk19-milometer",
+        "marks": 2,
+        "slot": 9
       },
       {
         "ref": "mk20-bus-return",
-        "slot": 7
+        "marks": 2,
+        "slot": 9
       },
       {
         "ref": "mk21-training",
-        "slot": 7
-      },
-      {
-        "ref": "mk22-mistake-miles",
-        "slot": 8
-      },
-      {
-        "ref": "mk23-mistake-km",
-        "slot": 8
-      },
-      {
-        "ref": "mk24-mistake-trip",
-        "slot": 8
-      },
-      {
-        "ref": "mk25-easier-miles",
-        "slot": 9
-      },
-      {
-        "ref": "mk26-easier-km",
-        "slot": 9
-      },
-      {
-        "ref": "mk27-easier-miles-two",
+        "marks": 2,
         "slot": 9
       },
       {
         "ref": "mk28-milometer-pay",
+        "marks": 3,
         "slot": 10
       },
       {
         "ref": "mk29-milometer-fuel",
+        "marks": 3,
         "slot": 10
       },
       {
         "ref": "mk30-milometer-hire",
+        "marks": 3,
         "slot": 10
-      },
-      {
-        "ref": "mk31-fit-miles",
-        "slot": 11
-      },
-      {
-        "ref": "mk32-fit-km",
-        "slot": 11
-      },
-      {
-        "ref": "mk33-fit-miles-two",
-        "slot": 11
       }
     ]
   }

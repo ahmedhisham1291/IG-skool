@@ -1989,6 +1989,138 @@
       "figure_check": {
         "by_eye": "a quarter of pi r^2"
       }
+    },
+    {
+      "ref": "bank-t322-1",
+      "stem_md": "Work out the area of the semicircle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "The area of the whole circle is $\\pi \\times 3^2 = 28.274\\ldots$\n\nHalf of it is $14.1$ cm². Do not forget to halve.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14.137166941154069,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 3
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "bank-t322-2",
+      "stem_md": "Work out the area of the semicircle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "The area of the whole circle is $\\pi \\times 4.5^2 = 63.617\\ldots$\n\nHalf of it is $31.8$ cm². Do not forget to halve.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 31.808625617596654,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 4.5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "bank-t322-3",
+      "stem_md": "Work out the area of the semicircle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "The area of the whole circle is $\\pi \\times 6.2^2 = 120.763\\ldots$\n\nHalf of it is $60.4$ cm². Do not forget to halve.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60.38141080199583,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 6.2
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "bank-t322-4",
+      "stem_md": "Work out the area of the semicircle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "The area of the whole circle is $\\pi \\times 7.8^2 = 191.134\\ldots$\n\nHalf of it is $95.6$ cm². Do not forget to halve.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 95.56724852220151,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 7.8
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     }
   ],
   "quiz": {
@@ -1996,135 +2128,188 @@
     "questions": [
       {
         "ref": "c01-part-of-area",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "c02-part-of-area",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "c03-part-of-area",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "c23-compare",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "c24-compare",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "c25-compare",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "q08-semicircle-area-in-pi",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "c04-semicircle-area-in-pi",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "c05-semicircle-area-in-pi",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "c26-mistake-half-radius",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "c27-mistake-whole",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "c28-mistake-doubled",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "c06-quarter-area-in-pi",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "c07-quarter-area-in-pi",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "c08-quarter-area-in-pi",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "s08-semicircle-show",
+        "marks": 1,
         "slot": 4
       },
       {
         "ref": "c09-semicircle-diameter-in-pi",
+        "marks": 1,
         "slot": 4
       },
       {
         "ref": "c10-semicircle-diameter-in-pi",
+        "marks": 1,
         "slot": 4
       },
       {
         "ref": "q09-quarter-area",
+        "marks": 1,
         "slot": 5
       },
       {
         "ref": "c11-quarter-area",
+        "marks": 1,
         "slot": 5
       },
       {
         "ref": "c12-quarter-area",
+        "marks": 1,
         "slot": 5
       },
       {
-        "ref": "s04-semicircle-area",
-        "slot": 6
-      },
-      {
-        "ref": "c13-semicircle-area",
-        "slot": 6
-      },
-      {
-        "ref": "c14-semicircle-area",
-        "slot": 6
-      },
-      {
         "ref": "c15-estimate",
-        "slot": 7
+        "marks": 1,
+        "slot": 6
       },
       {
         "ref": "c16-estimate",
-        "slot": 7
+        "marks": 1,
+        "slot": 6
       },
       {
         "ref": "c17-estimate",
-        "slot": 7
-      },
-      {
-        "ref": "q12-semicircle-perimeter",
-        "slot": 8
-      },
-      {
-        "ref": "c18-semicircle-perimeter",
-        "slot": 8
-      },
-      {
-        "ref": "c19-semicircle-perimeter",
-        "slot": 8
+        "marks": 1,
+        "slot": 6
       },
       {
         "ref": "c20-perimeter-in-pi",
-        "slot": 9
+        "marks": 1,
+        "slot": 7
       },
       {
         "ref": "c21-perimeter-in-pi",
-        "slot": 9
+        "marks": 1,
+        "slot": 7
       },
       {
         "ref": "c22-perimeter-in-pi",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t322-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t322-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t322-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t322-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "s04-semicircle-area",
+        "marks": 2,
         "slot": 9
       },
       {
-        "ref": "c23-compare",
+        "ref": "c13-semicircle-area",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "c14-semicircle-area",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "q12-semicircle-perimeter",
+        "marks": 2,
         "slot": 10
       },
       {
-        "ref": "c24-compare",
+        "ref": "c18-semicircle-perimeter",
+        "marks": 2,
         "slot": 10
       },
       {
-        "ref": "c25-compare",
+        "ref": "c19-semicircle-perimeter",
+        "marks": 2,
         "slot": 10
-      },
-      {
-        "ref": "c26-mistake-half-radius",
-        "slot": 11
-      },
-      {
-        "ref": "c27-mistake-whole",
-        "slot": 11
-      },
-      {
-        "ref": "c28-mistake-doubled",
-        "slot": 11
       }
     ]
   }

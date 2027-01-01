@@ -1156,129 +1156,299 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "types of data", "explain"]
+    },
+    {
+      "ref": "bank-t042-1",
+      "stem_md": "Quantitative data are numbers that are counted or measured. Qualitative data are words that describe.\n\nWhich of these is quantitative?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Ask whether the data are numbers that you count or measure, or words that describe.\n\nCounting and measuring give quantitative data. Names, colours and types are qualitative.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The number of books a person owns"
+        },
+        {
+          "id": "b",
+          "text_md": "The colour of a car"
+        },
+        {
+          "id": "c",
+          "text_md": "The name of a school"
+        },
+        {
+          "id": "d",
+          "text_md": "The country where a person was born"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t042-2",
+      "stem_md": "Quantitative data are numbers that are counted or measured. Qualitative data are words that describe.\n\nWhich of these is quantitative?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Ask whether the data are numbers that you count or measure, or words that describe.\n\nCounting and measuring give quantitative data. Names, colours and types are qualitative.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The type of a phone"
+        },
+        {
+          "id": "b",
+          "text_md": "The mass of a parcel"
+        },
+        {
+          "id": "c",
+          "text_md": "The month of a birthday"
+        },
+        {
+          "id": "d",
+          "text_md": "The eye colour of a person"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t042-3",
+      "stem_md": "Quantitative data are numbers that are counted or measured. Qualitative data are words that describe.\n\nWhich of these is quantitative?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Ask whether the data are numbers that you count or measure, or words that describe.\n\nCounting and measuring give quantitative data. Names, colours and types are qualitative.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The number of goals in a match"
+        },
+        {
+          "id": "b",
+          "text_md": "A favourite food"
+        },
+        {
+          "id": "c",
+          "text_md": "The team a person supports"
+        },
+        {
+          "id": "d",
+          "text_md": "The brand of a shoe"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t042-4",
+      "stem_md": "Quantitative data are numbers that are counted or measured. Qualitative data are words that describe.\n\nWhich of these is quantitative?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Ask whether the data are numbers that you count or measure, or words that describe.\n\nCounting and measuring give quantitative data. Names, colours and types are qualitative.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The flavour of a juice"
+        },
+        {
+          "id": "b",
+          "text_md": "The make of a bicycle"
+        },
+        {
+          "id": "c",
+          "text_md": "The language of a book"
+        },
+        {
+          "id": "d",
+          "text_md": "The time taken to run a race"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
     }
   ],
   "quiz": {
     "title": "Types of data: quiz",
     "questions": [
       {
-        "ref": "q01-categorical",
+        "ref": "bank-t042-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t042-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t042-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t042-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "q01-categorical",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "ty01-cat-flavour",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "ty02-cat-instrument",
-        "slot": 1
-      },
-      {
-        "ref": "ty03-dis-messages",
+        "marks": 1,
         "slot": 2
-      },
-      {
-        "ref": "ty04-dis-tickets",
-        "slot": 2
-      },
-      {
-        "ref": "ty05-dis-goals",
-        "slot": 2
-      },
-      {
-        "ref": "q02-continuous",
-        "slot": 3
-      },
-      {
-        "ref": "ty06-con-water",
-        "slot": 3
-      },
-      {
-        "ref": "ty07-con-temperature",
-        "slot": 3
-      },
-      {
-        "ref": "ty28-name-eyes",
-        "slot": 4
-      },
-      {
-        "ref": "ty08-name-opinion",
-        "slot": 4
-      },
-      {
-        "ref": "ty09-name-spinner",
-        "slot": 4
-      },
-      {
-        "ref": "ty10-rounded-sleep",
-        "slot": 5
-      },
-      {
-        "ref": "ty11-rounded-height",
-        "slot": 5
-      },
-      {
-        "ref": "ty12-rounded-mass",
-        "slot": 5
-      },
-      {
-        "ref": "ty13-only-discrete",
-        "slot": 6
-      },
-      {
-        "ref": "ty14-only-continuous",
-        "slot": 6
-      },
-      {
-        "ref": "ty15-only-categorical",
-        "slot": 6
-      },
-      {
-        "ref": "ty16-three-types-a",
-        "slot": 7
-      },
-      {
-        "ref": "ty17-three-types-b",
-        "slot": 7
-      },
-      {
-        "ref": "ty18-three-types-c",
-        "slot": 7
-      },
-      {
-        "ref": "ty19-why-discrete",
-        "slot": 8
-      },
-      {
-        "ref": "ty20-why-continuous",
-        "slot": 8
-      },
-      {
-        "ref": "ty21-why-categorical",
-        "slot": 8
-      },
-      {
-        "ref": "ty22-mistake-number",
-        "slot": 9
-      },
-      {
-        "ref": "ty23-mistake-price",
-        "slot": 9
-      },
-      {
-        "ref": "ty24-mistake-yes-no",
-        "slot": 9
       },
       {
         "ref": "ty25-question-type-stairs",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "ty26-question-type-cups",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "ty27-question-type-far",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "ty03-dis-messages",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "ty04-dis-tickets",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "ty05-dis-goals",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "q02-continuous",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "ty06-con-water",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "ty07-con-temperature",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "ty28-name-eyes",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "ty08-name-opinion",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "ty09-name-spinner",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "ty10-rounded-sleep",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "ty11-rounded-height",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "ty12-rounded-mass",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "ty13-only-discrete",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "ty14-only-continuous",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "ty15-only-categorical",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "ty16-three-types-a",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "ty17-three-types-b",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "ty18-three-types-c",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "ty19-why-discrete",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "ty20-why-continuous",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "ty21-why-categorical",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "ty22-mistake-number",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "ty23-mistake-price",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "ty24-mistake-yes-no",
+        "marks": 1,
         "slot": 10
       }
     ]

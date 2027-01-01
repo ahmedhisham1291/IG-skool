@@ -171,25 +171,166 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "context", "fractions to decimals"]
+    },
+    {
+      "ref": "bank-t268-1",
+      "stem_md": "Which row shows the same number three times?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$\\frac{3}{100} = 3 \\div 100 = 0.03$, and $0.03 \\times 100 = 3$, so it is $3\\%$. $0.3$ is $30\\%$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{3}{100}$, $0.3$, $3\\%$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{3}{10}$, $0.03$, $3\\%$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{3}{100}$, $0.03$, $30\\%$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{3}{100}$, $0.03$, $3\\%$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t268-2",
+      "stem_md": "Which row shows the same number three times?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$\\frac{9}{20} = \\frac{45}{100} = 0.45$, which is $45\\%$. To change a decimal to a percentage, multiply by $100$, not by $10$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{4}{5}$, $0.45$, $45\\%$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{9}{20}$, $0.9$, $45\\%$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{9}{20}$, $0.45$, $4.5\\%$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{9}{20}$, $0.45$, $45\\%$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t268-3",
+      "stem_md": "Which row shows the same number three times?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$\\frac{3}{2} = 3 \\div 2 = 1.5$, and $1.5 \\times 100 = 150$, so it is $150\\%$. A number greater than $1$ is more than $100\\%$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{1}{5}$, $1.5$, $150\\%$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{3}{2}$, $0.15$, $15\\%$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{3}{2}$, $1.5$, $150\\%$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{3}{2}$, $1.5$, $15\\%$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t268-4",
+      "stem_md": "Which row shows the same number three times?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$1 \\div 8 = 0.125$, and $0.125 \\times 100 = 12.5$, so it is $12.5\\%$. The digits of the fraction are not the digits of the decimal.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{1}{8}$, $0.8$, $80\\%$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{1}{8}$, $0.125$, $1.25\\%$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{8}$, $0.18$, $18\\%$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{1}{8}$, $0.125$, $12.5\\%$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
     }
   ],
   "quiz": {
     "title": "Fractions to decimals: quiz",
     "questions": [
       {
-        "ref": "p01-fraction-is-division"
+        "ref": "p01-fraction-is-division",
+        "marks": 1
       },
       {
-        "ref": "p02-nine-twentieths"
+        "ref": "p02-nine-twentieths",
+        "marks": 1
       },
       {
-        "ref": "p03-five-eighths"
+        "ref": "p03-five-eighths",
+        "marks": 1
       },
       {
-        "ref": "s01-seventeen-twentieths"
+        "ref": "s01-seventeen-twentieths",
+        "marks": 1
       },
       {
-        "ref": "p14-build-from-sixteenth"
+        "ref": "p14-build-from-sixteenth",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t268-1",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t268-2",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t268-3",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t268-4",
+        "marks": 1
       }
     ]
   }

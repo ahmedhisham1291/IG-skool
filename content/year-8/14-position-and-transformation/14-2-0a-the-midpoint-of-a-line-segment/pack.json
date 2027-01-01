@@ -901,142 +901,379 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "other end", "midpoint", "coordinates"]
+    },
+    {
+      "ref": "bank-t090-1",
+      "stem_md": "$M(1, 3)$ is the midpoint of the line segment $AB$. $A$ is the point $(-2, -1)$.\n\nWork out the coordinates of $B$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nAcross: from $-2$ to $1$ is $3$. Up: from $-1$ to $3$ is $4$.\n\nTake the same step again from $M$: $B = (4, 7)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(4, 7)"]
+      }
+    },
+    {
+      "ref": "bank-t090-2",
+      "stem_md": "$M(2, 5)$ is the midpoint of the line segment $AB$. $A$ is the point $(-3, 7)$.\n\nWork out the coordinates of $B$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nAcross: from $-3$ to $2$ is $5$. Up: from $7$ to $5$ is $-2$.\n\nTake the same step again from $M$: $B = (7, 3)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(7, 3)"]
+      }
+    },
+    {
+      "ref": "bank-t090-3",
+      "stem_md": "$M(-1, 2)$ is the midpoint of the line segment $AB$. $A$ is the point $(3, -4)$.\n\nWork out the coordinates of $B$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nAcross: from $3$ to $-1$ is $-4$. Up: from $-4$ to $2$ is $6$.\n\nTake the same step again from $M$: $B = (-5, 8)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-5, 8)"]
+      }
+    },
+    {
+      "ref": "bank-t090-4",
+      "stem_md": "$M(4, -1)$ is the midpoint of the line segment $AB$. $A$ is the point $(-2, 6)$.\n\nWork out the coordinates of $B$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nAcross: from $-2$ to $4$ is $6$. Up: from $6$ to $-1$ is $-7$.\n\nTake the same step again from $M$: $B = (10, -8)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(10, -8)"]
+      }
+    },
+    {
+      "ref": "bank-t339-1",
+      "stem_md": "$A$ is the point $(4, -6)$ and $B$ is the point $(-4, 5)$.\n\nWork out the coordinates of the midpoint of $AB$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two $x$-coordinates and halve: $0 \\div 2 = 0$.\n\nDo the same with $y$: $-1 \\div 2 = -0.5$. The midpoint is $(0, -0.5)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, -0.5)"]
+      }
+    },
+    {
+      "ref": "bank-t339-2",
+      "stem_md": "$A$ is the point $(-3, 7)$ and $B$ is the point $(5, -2)$.\n\nWork out the coordinates of the midpoint of $AB$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two $x$-coordinates and halve: $2 \\div 2 = 1$.\n\nDo the same with $y$: $5 \\div 2 = 2.5$. The midpoint is $(1, 2.5)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(1, 2.5)"]
+      }
+    },
+    {
+      "ref": "bank-t339-3",
+      "stem_md": "$A$ is the point $(-8, -1)$ and $B$ is the point $(2, 6)$.\n\nWork out the coordinates of the midpoint of $AB$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two $x$-coordinates and halve: $-6 \\div 2 = -3$.\n\nDo the same with $y$: $5 \\div 2 = 2.5$. The midpoint is $(-3, 2.5)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-3, 2.5)"]
+      }
+    },
+    {
+      "ref": "bank-t339-4",
+      "stem_md": "$A$ is the point $(9, -3)$ and $B$ is the point $(-5, 8)$.\n\nWork out the coordinates of the midpoint of $AB$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two $x$-coordinates and halve: $4 \\div 2 = 2$.\n\nDo the same with $y$: $5 \\div 2 = 2.5$. The midpoint is $(2, 2.5)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(2, 2.5)"]
+      }
+    },
+    {
+      "ref": "bank-t340-1",
+      "stem_md": "$ABCD$ is a rectangle. $M(5, 4)$ is the midpoint of the diagonal $BD$, and $C$ is the point $(6, 1)$.\n\nWork out the coordinates of $A$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two diagonals of a rectangle cross in the middle, so $M$ is also the midpoint of $AC$.\n\nFrom $C$ to $M$ is $-1$ across and $3$ up. Go the same way again from $M$: $A$ is $(4, 7)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(4, 7)"]
+      }
+    },
+    {
+      "ref": "bank-t340-2",
+      "stem_md": "$ABCD$ is a rectangle. $M(3, 5)$ is the midpoint of the diagonal $BD$, and $C$ is the point $(7, 2)$.\n\nWork out the coordinates of $A$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two diagonals of a rectangle cross in the middle, so $M$ is also the midpoint of $AC$.\n\nFrom $C$ to $M$ is $-4$ across and $3$ up. Go the same way again from $M$: $A$ is $(-1, 8)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-1, 8)"]
+      }
+    },
+    {
+      "ref": "bank-t340-3",
+      "stem_md": "$ABCD$ is a rectangle. $M(4, 6)$ is the midpoint of the diagonal $BD$, and $C$ is the point $(9, 3)$.\n\nWork out the coordinates of $A$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two diagonals of a rectangle cross in the middle, so $M$ is also the midpoint of $AC$.\n\nFrom $C$ to $M$ is $-5$ across and $3$ up. Go the same way again from $M$: $A$ is $(-1, 9)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-1, 9)"]
+      }
+    },
+    {
+      "ref": "bank-t340-4",
+      "stem_md": "$ABCD$ is a rectangle. $M(2, 7)$ is the midpoint of the diagonal $BD$, and $C$ is the point $(5, 4)$.\n\nWork out the coordinates of $A$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two diagonals of a rectangle cross in the middle, so $M$ is also the midpoint of $AC$.\n\nFrom $C$ to $M$ is $-3$ across and $3$ up. Go the same way again from $M$: $A$ is $(-1, 10)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-1, 10)"]
+      }
     }
   ],
   "quiz": {
     "title": "The midpoint of a line segment: quiz",
     "questions": [
       {
-        "ref": "mp01-level-a",
+        "ref": "bank-t339-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t339-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t339-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t339-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "mp01-level-a",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "mp02-level-c",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "mp03-level-e",
-        "slot": 1
-      },
-      {
-        "ref": "k-half-the-move-a",
+        "marks": 1,
         "slot": 2
-      },
-      {
-        "ref": "k-half-the-move-b",
-        "slot": 2
-      },
-      {
-        "ref": "k-half-the-move-c",
-        "slot": 2
-      },
-      {
-        "ref": "mp04-means-a",
-        "slot": 3
-      },
-      {
-        "ref": "mp05-means-b",
-        "slot": 3
-      },
-      {
-        "ref": "mp06-means-c",
-        "slot": 3
-      },
-      {
-        "ref": "mp07-halves-a",
-        "slot": 4
-      },
-      {
-        "ref": "mp08-halves-b",
-        "slot": 4
-      },
-      {
-        "ref": "mp09-halves-c",
-        "slot": 4
-      },
-      {
-        "ref": "mp10-negative-a",
-        "slot": 5
-      },
-      {
-        "ref": "mp11-negative-b",
-        "slot": 5
-      },
-      {
-        "ref": "mp12-negative-c",
-        "slot": 5
-      },
-      {
-        "ref": "k-order-a",
-        "slot": 6
-      },
-      {
-        "ref": "k-order-b",
-        "slot": 6
-      },
-      {
-        "ref": "k-order-c",
-        "slot": 6
       },
       {
         "ref": "mp13-mistake-a",
-        "slot": 7
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "mp14-mistake-b",
-        "slot": 7
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "mp15-mistake-c",
-        "slot": 7
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "k-half-the-move-a",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "k-half-the-move-b",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "k-half-the-move-c",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "k-triangle-a",
-        "slot": 8
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "k-triangle-b",
-        "slot": 8
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "k-triangle-c",
-        "slot": 8
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "mp16-other-end-a",
-        "slot": 9
+        "ref": "mp04-means-a",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "mp17-other-end-b",
-        "slot": 9
+        "ref": "mp05-means-b",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "mp18-other-end-c",
-        "slot": 9
+        "ref": "mp06-means-c",
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "mp19-diagonals-a",
-        "slot": 10
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "mp20-diagonals-b",
-        "slot": 10
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "mp21-diagonals-c",
-        "slot": 10
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "mp07-halves-a",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "mp08-halves-b",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "mp09-halves-c",
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "k-pair-up-a",
-        "slot": 11
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "k-pair-up-b",
-        "slot": 11
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "k-pair-up-c",
-        "slot": 11
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "mp10-negative-a",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "mp11-negative-b",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "mp12-negative-c",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "k-order-a",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "k-order-b",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "k-order-c",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t090-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t090-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t090-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t090-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t340-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t340-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t340-3",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t340-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "mp16-other-end-a",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "mp17-other-end-b",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "mp18-other-end-c",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

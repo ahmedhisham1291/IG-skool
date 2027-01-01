@@ -41,7 +41,10 @@
       "ref": "fmp-14-gift-bags",
       "type": "numeric",
       "stem_md": "Nour has $72$ chocolates and $96$ biscuits. She puts them into identical gift bags with none left over. What is the greatest number of bags she can make?",
-      "answer_key": { "value": 24, "units": ["bags", "gift bags"] },
+      "answer_key": {
+        "value": 24,
+        "units": ["bags", "gift bags"]
+      },
       "solution_md": "The number of bags must divide both $72$ and $96$, and we want the largest, so find the HCF.\n\n$72 = 2^3 \\times 3^2$ and $96 = 2^5 \\times 3$. HCF $= 2^3 \\times 3 =$ **$24$**.\n\nEach bag has $72 \\div 24 = 3$ chocolates and $96 \\div 24 = 4$ biscuits.",
       "marks": 2,
       "calculator": false,
@@ -94,7 +97,10 @@
       "ref": "fmp-15-tiles",
       "type": "numeric",
       "stem_md": "A rectangular floor is $84$ cm by $60$ cm. It is covered with identical square tiles, as large as possible, with no tiles cut. How many tiles are needed?",
-      "answer_key": { "value": 35, "units": ["tiles"] },
+      "answer_key": {
+        "value": 35,
+        "units": ["tiles"]
+      },
       "solution_md": "The side of a tile must divide both $84$ and $60$. The largest such side is the HCF.\n\n$84 = 2^2 \\times 3 \\times 7$ and $60 = 2^2 \\times 3 \\times 5$, so HCF $= 2^2 \\times 3 = 12$ cm.\n\nAlong the length: $84 \\div 12 = 7$ tiles. Along the width: $60 \\div 12 = 5$ tiles.\n\nNumber of tiles $= 7 \\times 5 =$ **$35$**.",
       "marks": 3,
       "calculator": false,
@@ -141,19 +147,169 @@
       "marks": 2,
       "calculator": false,
       "tags": ["factors multiples primes", "hcf", "multi-step", "find the mistake", "level-2"]
+    },
+    {
+      "ref": "bank-t001-1",
+      "stem_md": "Two ropes are $180$ cm and $252$ cm long. Both are cut into pieces of the same length, with nothing left over.\n\nWork out the greatest possible length of a piece.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The length must divide both numbers, so find the highest common factor.\n\n$180 = 2^2 \\times 3^2 \\times 5$ and $252 = 2^2 \\times 3^2 \\times 7$.\n\nMultiply the primes they share, each with the smaller power: $36$ cm. A smaller common factor also cuts both ropes, but the pieces are not the longest.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["cm"]
+      }
+    },
+    {
+      "ref": "bank-t001-2",
+      "stem_md": "Two ropes are $168$ cm and $280$ cm long. Both are cut into pieces of the same length, with nothing left over.\n\nWork out the greatest possible length of a piece.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The length must divide both numbers, so find the highest common factor.\n\n$168 = 2^3 \\times 3 \\times 7$ and $280 = 2^3 \\times 5 \\times 7$.\n\nMultiply the primes they share, each with the smaller power: $56$ cm. A smaller common factor also cuts both ropes, but the pieces are not the longest.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 56,
+        "units": ["cm"]
+      }
+    },
+    {
+      "ref": "bank-t001-3",
+      "stem_md": "Two ropes are $210$ cm and $315$ cm long. Both are cut into pieces of the same length, with nothing left over.\n\nWork out the greatest possible length of a piece.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The length must divide both numbers, so find the highest common factor.\n\n$210 = 2 \\times 3 \\times 5 \\times 7$ and $315 = 3^2 \\times 5 \\times 7$.\n\nMultiply the primes they share, each with the smaller power: $105$ cm. A smaller common factor also cuts both ropes, but the pieces are not the longest.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 105,
+        "units": ["cm"]
+      }
+    },
+    {
+      "ref": "bank-t001-4",
+      "stem_md": "Two ropes are $144$ cm and $216$ cm long. Both are cut into pieces of the same length, with nothing left over.\n\nWork out the greatest possible length of a piece.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The length must divide both numbers, so find the highest common factor.\n\n$144 = 2^4 \\times 3^2$ and $216 = 2^3 \\times 3^3$.\n\nMultiply the primes they share, each with the smaller power: $72$ cm. A smaller common factor also cuts both ropes, but the pieces are not the longest.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 72,
+        "units": ["cm"]
+      }
+    },
+    {
+      "ref": "bank-t245-1",
+      "stem_md": "$A = 2^5 \\times 3 \\times 5^2$\n\n$B = 2^3 \\times 3^2 \\times 5^3$\n\nWork out the highest common factor of $A$ and $B$. Give your answer as an ordinary number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Take each prime that both numbers have, with the smaller power.\n\n$2^3 \\times 3 \\times 5^2 = 600$. The larger powers give the lowest common multiple, not the highest common factor.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 600,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t245-2",
+      "stem_md": "$A = 2^2 \\times 3^3 \\times 5$\n\n$B = 2^4 \\times 3 \\times 5^2$\n\nWork out the highest common factor of $A$ and $B$. Give your answer as an ordinary number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Take each prime that both numbers have, with the smaller power.\n\n$2^2 \\times 3 \\times 5 = 60$. The larger powers give the lowest common multiple, not the highest common factor.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t245-3",
+      "stem_md": "$A = 2^3 \\times 3^2 \\times 5$\n\n$B = 2 \\times 3^4 \\times 5^2$\n\nWork out the highest common factor of $A$ and $B$. Give your answer as an ordinary number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Take each prime that both numbers have, with the smaller power.\n\n$2 \\times 3^2 \\times 5 = 90$. The larger powers give the lowest common multiple, not the highest common factor.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 90,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t245-4",
+      "stem_md": "$A = 2^3 \\times 3^2 \\times 5^2$\n\n$B = 2^2 \\times 3^3 \\times 5$\n\nWork out the highest common factor of $A$ and $B$. Give your answer as an ordinary number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Take each prime that both numbers have, with the smaller power.\n\n$2^2 \\times 3^2 \\times 5 = 180$. The larger powers give the lowest common multiple, not the highest common factor.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 180,
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Highest common factor: quiz",
     "questions": [
       {
-        "ref": "fmp-08-hcf-48-180"
+        "ref": "fmp-26-which-method",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fmp-14-gift-bags"
+        "ref": "bank-t245-3",
+        "marks": 2,
+        "slot": 2
       },
       {
-        "ref": "fmp-26-which-method"
+        "ref": "bank-t245-4",
+        "marks": 2,
+        "slot": 2
+      },
+      {
+        "ref": "fmp-08-hcf-48-180",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "fmp-14-gift-bags",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t001-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t001-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t001-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t001-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t245-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t245-2",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

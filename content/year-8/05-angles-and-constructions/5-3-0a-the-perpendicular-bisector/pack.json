@@ -244,25 +244,166 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "context", "reasoning", "constructions"]
+    },
+    {
+      "ref": "bank-t314-1",
+      "stem_md": "$AB$ is $10$ cm long. Yara draws the perpendicular bisector of $AB$ with compasses. She draws two arcs from $A$ and two from $B$, all with the same radius.\n\nWhich radius can she use?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The arcs from $A$ and $B$ must cross at two points, so the radius must be more than half of $AB$.\n\nHalf of $AB$ is $5$ cm. With exactly $5$ cm the arcs only touch, and with less they do not meet.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "$3$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$4$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$7$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t314-2",
+      "stem_md": "$AB$ is $12$ cm long. Yara draws the perpendicular bisector of $AB$ with compasses. She draws two arcs from $A$ and two from $B$, all with the same radius.\n\nWhich radius can she use?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The arcs from $A$ and $B$ must cross at two points, so the radius must be more than half of $AB$.\n\nHalf of $AB$ is $6$ cm. With exactly $6$ cm the arcs only touch, and with less they do not meet.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "$6$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$4$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$8$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t314-3",
+      "stem_md": "$AB$ is $16$ cm long. Yara draws the perpendicular bisector of $AB$ with compasses. She draws two arcs from $A$ and two from $B$, all with the same radius.\n\nWhich radius can she use?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The arcs from $A$ and $B$ must cross at two points, so the radius must be more than half of $AB$.\n\nHalf of $AB$ is $8$ cm. With exactly $8$ cm the arcs only touch, and with less they do not meet.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "$7$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$6$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$10$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t314-4",
+      "stem_md": "$AB$ is $18$ cm long. Yara draws the perpendicular bisector of $AB$ with compasses. She draws two arcs from $A$ and two from $B$, all with the same radius.\n\nWhich radius can she use?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The arcs from $A$ and $B$ must cross at two points, so the radius must be more than half of $AB$.\n\nHalf of $AB$ is $9$ cm. With exactly $9$ cm the arcs only touch, and with less they do not meet.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$11$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "$8$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$7$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$9$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
     }
   ],
   "quiz": {
     "title": "The perpendicular bisector: quiz",
     "questions": [
       {
-        "ref": "c01-name-the-line"
+        "ref": "c01-name-the-line",
+        "marks": 1
       },
       {
-        "ref": "c02-half-of-twelve"
+        "ref": "c02-half-of-twelve",
+        "marks": 1
       },
       {
-        "ref": "c04-angle-with-segment"
+        "ref": "c04-angle-with-segment",
+        "marks": 1
       },
       {
-        "ref": "c05-compass-width"
+        "ref": "c05-compass-width",
+        "marks": 1
       },
       {
-        "ref": "c07-equal-distance"
+        "ref": "c07-equal-distance",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t314-1",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t314-2",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t314-3",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t314-4",
+        "marks": 1
       }
     ]
   }

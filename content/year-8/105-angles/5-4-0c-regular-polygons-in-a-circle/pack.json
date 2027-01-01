@@ -56,7 +56,10 @@
       "ref": "k27-octagon-points",
       "type": "numeric",
       "stem_md": "You inscribe a square in a circle, then bisect the four right angles at the centre. How many points on the circle do you have now?",
-      "answer_key": { "value": 8, "units": ["points"] },
+      "answer_key": {
+        "value": 8,
+        "units": ["points"]
+      },
       "solution_md": "The two diameters give $4$ points. Bisecting the four right angles adds a diameter at $45^\\circ$ each way, giving $4$ more points: $8$, the corners of a regular octagon.",
       "marks": 1,
       "calculator": false,
@@ -126,7 +129,10 @@
       "ref": "k06-steps",
       "type": "numeric",
       "stem_md": "You keep the compasses at the radius of a circle and step round the circle. How many steps fit exactly round it?",
-      "answer_key": { "value": 6, "units": ["steps"] },
+      "answer_key": {
+        "value": 6,
+        "units": ["steps"]
+      },
       "solution_md": "Each step makes an equilateral triangle with the centre, with $60^\\circ$ at the centre: $360 \\div 60 = 6$.",
       "marks": 1,
       "calculator": false,
@@ -184,22 +190,94 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-3", "multi-step", "polygons", "constructions"]
+    },
+    {
+      "ref": "bank-t313-1",
+      "stem_md": "A regular octagon is drawn inside a circle, with all its corners on the circle. A line is drawn from the centre to each corner.\n\nWork out the size of the angle at the centre between two lines that are next to each other.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The lines share the full turn at the centre equally: $360 \\div 8 = 45$ degrees. This is not the interior angle of the polygon.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t313-2",
+      "stem_md": "A regular hexagon is drawn inside a circle, with all its corners on the circle. A line is drawn from the centre to each corner.\n\nWork out the size of the angle at the centre between two lines that are next to each other.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The lines share the full turn at the centre equally: $360 \\div 6 = 60$ degrees. This is not the interior angle of the polygon.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t313-3",
+      "stem_md": "A regular polygon with $12$ sides is drawn inside a circle, with all its corners on the circle. A line is drawn from the centre to each corner.\n\nWork out the size of the angle at the centre between two lines that are next to each other.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The lines share the full turn at the centre equally: $360 \\div 12 = 30$ degrees. This is not the interior angle of the polygon.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "bank-t313-4",
+      "stem_md": "A regular pentagon is drawn inside a circle, with all its corners on the circle. A line is drawn from the centre to each corner.\n\nWork out the size of the angle at the centre between two lines that are next to each other.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The lines share the full turn at the centre equally: $360 \\div 5 = 72$ degrees. This is not the interior angle of the polygon.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 72,
+        "units": ["°", "degrees"]
+      }
     }
   ],
   "quiz": {
     "title": "Regular polygons in a circle: quiz",
     "questions": [
       {
-        "ref": "k25-square-diagonal"
+        "ref": "k25-square-diagonal",
+        "marks": 1
       },
       {
-        "ref": "k26-hexagon-centre"
+        "ref": "k26-hexagon-centre",
+        "marks": 1
       },
       {
-        "ref": "k27-octagon-points"
+        "ref": "k27-octagon-points",
+        "marks": 1
       },
       {
-        "ref": "k28-why-six"
+        "ref": "k28-why-six",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t313-1",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t313-2",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t313-3",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t313-4",
+        "marks": 1
       }
     ]
   }

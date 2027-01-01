@@ -651,6 +651,126 @@
       "marks": 3,
       "calculator": true,
       "tags": ["level-2", "multi-step", "rounding", "surface area", "cylinder"]
+    },
+    {
+      "ref": "bank-t209-1",
+      "stem_md": "A solid cylinder has a height of $18$ cm. The area of its curved surface is $845$ cm².\n\nWork out the area of its circular top. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "The curved surface is $2 \\pi r h$, so find $r$ first.\n\n$r = 845 \\div (2 \\times \\pi \\times 18) = 7.471\\ldots$ cm.\n\nTop: $\\pi r^2 = 175.371\\ldots$, which is $175.4$ cm². Keep the full value of $r$ on the calculator.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 175.37130901418297,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 7.5,
+          "height": 18
+        },
+        "show": {
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "r = 845/(2*pi*18), pi*r^2 = 175.4"
+      }
+    },
+    {
+      "ref": "bank-t209-2",
+      "stem_md": "A solid cylinder has a height of $12$ cm. The area of its curved surface is $520$ cm².\n\nWork out the area of its circular top. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "The curved surface is $2 \\pi r h$, so find $r$ first.\n\n$r = 520 \\div (2 \\times \\pi \\times 12) = 6.897\\ldots$ cm.\n\nTop: $\\pi r^2 = 149.429\\ldots$, which is $149.4$ cm². Keep the full value of $r$ on the calculator.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 149.42880768072396,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 6.9,
+          "height": 12
+        },
+        "show": {
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "r = 520/(2*pi*12), pi*r^2 = 149.4"
+      }
+    },
+    {
+      "ref": "bank-t209-3",
+      "stem_md": "A solid cylinder has a height of $15$ cm. The area of its curved surface is $930$ cm².\n\nWork out the area of its circular top. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "The curved surface is $2 \\pi r h$, so find $r$ first.\n\n$r = 930 \\div (2 \\times \\pi \\times 15) = 9.868\\ldots$ cm.\n\nTop: $\\pi r^2 = 305.896\\ldots$, which is $305.9$ cm². Keep the full value of $r$ on the calculator.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 305.89580062262286,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 9.9,
+          "height": 15
+        },
+        "show": {
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "r = 930/(2*pi*15), pi*r^2 = 305.9"
+      }
+    },
+    {
+      "ref": "bank-t209-4",
+      "stem_md": "A solid cylinder has a height of $20$ cm. The area of its curved surface is $1100$ cm².\n\nWork out the area of its circular top. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "The curved surface is $2 \\pi r h$, so find $r$ first.\n\n$r = 1100 \\div (2 \\times \\pi \\times 20) = 8.754\\ldots$ cm.\n\nTop: $\\pi r^2 = 240.722\\ldots$, which is $240.7$ cm². Keep the full value of $r$ on the calculator.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 240.72185142649164,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 8.8,
+          "height": 20
+        },
+        "show": {
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "r = 1100/(2*pi*20), pi*r^2 = 240.7"
+      }
     }
   ],
   "quiz": {
@@ -658,122 +778,172 @@
     "questions": [
       {
         "ref": "cs11-unrolls",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "cs12-net-circles",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "e01-cylinder-net",
+        "marks": 1,
         "slot": 1
       },
       {
-        "ref": "su01-ends",
-        "slot": 2
-      },
-      {
-        "ref": "su02-ends-two",
-        "slot": 2
-      },
-      {
-        "ref": "su03-ends-three",
-        "slot": 2
-      },
-      {
         "ref": "su04-rect-length",
-        "slot": 3
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "su05-rect-length-two",
-        "slot": 3
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "su06-rect-length-three",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "su01-ends",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "su02-ends-two",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "su03-ends-three",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "su19-tube",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "su20-tube-two",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "su21-tube-three",
+        "marks": 2,
         "slot": 3
       },
       {
         "ref": "su07-curved",
+        "marks": 2,
         "slot": 4
       },
       {
         "ref": "su08-curved-two",
+        "marks": 2,
         "slot": 4
       },
       {
         "ref": "su09-curved-three",
+        "marks": 2,
         "slot": 4
       },
       {
         "ref": "s04-cylinder-rounded",
+        "marks": 2,
         "slot": 5
       },
       {
         "ref": "cs09-rounded",
+        "marks": 2,
         "slot": 5
       },
       {
         "ref": "cs10-rounded-two",
+        "marks": 2,
         "slot": 5
       },
       {
         "ref": "su10-from-diameter",
+        "marks": 2,
         "slot": 6
       },
       {
         "ref": "su11-from-diameter-two",
+        "marks": 2,
         "slot": 6
       },
       {
         "ref": "su12-from-diameter-three",
+        "marks": 2,
         "slot": 6
       },
       {
         "ref": "su13-twice",
+        "marks": 2,
         "slot": 7
       },
       {
         "ref": "su14-four-times",
+        "marks": 2,
         "slot": 7
       },
       {
         "ref": "su15-five-times",
+        "marks": 2,
         "slot": 7
       },
       {
         "ref": "su16-pattern-six",
+        "marks": 2,
         "slot": 8
       },
       {
         "ref": "su17-pattern-seven",
+        "marks": 2,
         "slot": 8
       },
       {
         "ref": "su18-pattern-nine",
+        "marks": 2,
         "slot": 8
       },
       {
-        "ref": "su19-tube",
+        "ref": "bank-t209-1",
+        "marks": 3,
         "slot": 9
       },
       {
-        "ref": "su20-tube-two",
+        "ref": "bank-t209-2",
+        "marks": 3,
         "slot": 9
       },
       {
-        "ref": "su21-tube-three",
+        "ref": "bank-t209-3",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t209-4",
+        "marks": 3,
         "slot": 9
       },
       {
         "ref": "su22-labels",
+        "marks": 3,
         "slot": 10
       },
       {
         "ref": "su23-labels-two",
+        "marks": 3,
         "slot": 10
       },
       {
         "ref": "su24-labels-three",
+        "marks": 3,
         "slot": 10
       }
     ]

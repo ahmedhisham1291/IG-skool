@@ -830,129 +830,539 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "coordinates", "multi-step", "enlargement"]
+    },
+    {
+      "ref": "bank-t347-1",
+      "stem_md": "Triangle $Q$ is an enlargement of triangle $P$.\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare two matching sides. The horizontal side of $P$ is $2$ units long, and that of $Q$ is $6$ units.\n\n$6 \\div 2 = 3$. Divide, do not subtract.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 3],
+              [4, 3],
+              [2, 4]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [4, 5],
+              [10, 5],
+              [4, 8]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "matching sides 6 and 2"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t347-2",
+      "stem_md": "Triangle $Q$ is an enlargement of triangle $P$.\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare two matching sides. The horizontal side of $P$ is $2$ units long, and that of $Q$ is $4$ units.\n\n$4 \\div 2 = 2$. Divide, do not subtract.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [4, 2],
+              [6, 2],
+              [4, 5]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [6, 3],
+              [10, 3],
+              [6, 9]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "matching sides 4 and 2"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t347-3",
+      "stem_md": "Triangle $Q$ is an enlargement of triangle $P$.\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare two matching sides. The horizontal side of $P$ is $2$ units long, and that of $Q$ is $6$ units.\n\n$6 \\div 2 = 3$. Divide, do not subtract.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 4],
+              [3, 4],
+              [3, 5]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [3, 6],
+              [9, 6],
+              [9, 9]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "matching sides 6 and 2"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t347-4",
+      "stem_md": "Triangle $Q$ is an enlargement of triangle $P$.\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare two matching sides. The horizontal side of $P$ is $1$ unit long, and that of $Q$ is $4$ units.\n\n$4 \\div 1 = 4$. Divide, do not subtract.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 1],
+              [3, 1],
+              [2, 2]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [5, 4],
+              [9, 4],
+              [5, 8]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "matching sides 4 and 1"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t349-1",
+      "stem_md": "The rectangle is enlarged. The image is $12$ cm high.\n\nWork out the length of the image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The scale factor is $12 \\div 4 = 3$.\n\nMultiply the length by it too: $7 \\times 3 = 21$ cm. Adding $8$ cm to the length does not keep the shape.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 21,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 7,
+            "height": 4,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "7*12/4 = 21"
+      }
+    },
+    {
+      "ref": "bank-t349-2",
+      "stem_md": "The rectangle is enlarged. The image is $15$ cm high.\n\nWork out the length of the image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The scale factor is $15 \\div 6 = 2.5$.\n\nMultiply the length by it too: $9 \\times 2.5 = 22.5$ cm. Adding $9$ cm to the length does not keep the shape.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 22.5,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 9,
+            "height": 6,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "9*15/6 = 22.5"
+      }
+    },
+    {
+      "ref": "bank-t349-3",
+      "stem_md": "The rectangle is enlarged. The image is $20$ cm high.\n\nWork out the length of the image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The scale factor is $20 \\div 5 = 4$.\n\nMultiply the length by it too: $8 \\times 4 = 32$ cm. Adding $15$ cm to the length does not keep the shape.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 32,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 8,
+            "height": 5,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "8*20/5 = 32"
+      }
+    },
+    {
+      "ref": "bank-t349-4",
+      "stem_md": "The rectangle is enlarged. The image is $12$ cm high.\n\nWork out the length of the image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The scale factor is $12 \\div 3 = 4$.\n\nMultiply the length by it too: $11 \\times 4 = 44$ cm. Adding $9$ cm to the length does not keep the shape.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 44,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 11,
+            "height": 3,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "11*12/3 = 44"
+      }
     }
   ],
   "quiz": {
     "title": "Enlarging shapes: quiz",
     "questions": [
       {
-        "ref": "q02-k-from-lengths",
+        "ref": "bank-t347-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t347-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t347-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t347-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "q02-k-from-lengths",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "en14-k-from-lengths",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "en01-k-from-lengths",
-        "slot": 1
-      },
-      {
-        "ref": "q03-length-k4",
+        "marks": 1,
         "slot": 2
-      },
-      {
-        "ref": "en02-length-k3",
-        "slot": 2
-      },
-      {
-        "ref": "en03-length-k2",
-        "slot": 2
-      },
-      {
-        "ref": "q04-angle-same",
-        "slot": 3
-      },
-      {
-        "ref": "en15-angle-same",
-        "slot": 3
-      },
-      {
-        "ref": "en04-angle-same",
-        "slot": 3
-      },
-      {
-        "ref": "q01-origin-k2",
-        "slot": 4
-      },
-      {
-        "ref": "s01-origin-k2",
-        "slot": 4
-      },
-      {
-        "ref": "en13-origin-k2",
-        "slot": 4
-      },
-      {
-        "ref": "q06-centre-1-2",
-        "slot": 5
-      },
-      {
-        "ref": "en16-centre-2-1",
-        "slot": 5
-      },
-      {
-        "ref": "en06-centre-1-2",
-        "slot": 5
-      },
-      {
-        "ref": "k-distance-a",
-        "slot": 6
-      },
-      {
-        "ref": "k-distance-b",
-        "slot": 6
-      },
-      {
-        "ref": "k-distance-c",
-        "slot": 6
-      },
-      {
-        "ref": "q15-invariant-point",
-        "slot": 7
-      },
-      {
-        "ref": "en09-no-invariant",
-        "slot": 7
-      },
-      {
-        "ref": "en05-invariant-vertex",
-        "slot": 7
-      },
-      {
-        "ref": "s03-centre-2-3",
-        "slot": 8
-      },
-      {
-        "ref": "en17-centre-k3",
-        "slot": 8
-      },
-      {
-        "ref": "en18-centre-k2",
-        "slot": 8
       },
       {
         "ref": "k-centre-lines-a",
-        "slot": 9
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "k-centre-lines-b",
-        "slot": 9
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "k-centre-lines-c",
-        "slot": 9
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "q03-length-k4",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "en02-length-k3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "en03-length-k2",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "k-counter-a",
-        "slot": 10
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "k-counter-b",
-        "slot": 10
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "k-counter-c",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "q04-angle-same",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "en15-angle-same",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "en04-angle-same",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "q01-origin-k2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "s01-origin-k2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "en13-origin-k2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "q06-centre-1-2",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "en16-centre-2-1",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "en06-centre-1-2",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "k-distance-a",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "k-distance-b",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "k-distance-c",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "q15-invariant-point",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "en09-no-invariant",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "en05-invariant-vertex",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t349-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t349-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t349-3",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t349-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "s03-centre-2-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "en17-centre-k3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "en18-centre-k2",
+        "marks": 2,
         "slot": 10
       }
     ]

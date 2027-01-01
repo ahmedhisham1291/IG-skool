@@ -4,7 +4,149 @@
   "lesson": {
     "title": "Independent events",
     "summary": "Decide whether two events are independent.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t232-1",
+      "stem_md": "Two fair spinners each have the numbers $1$ to $7$. Both are spun.\n\nEvent $A$: the first spinner shows an even number. Event $B$: the second spinner shows $4$.\n\nWhich word describes the two events?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Ask whether one event changes the probability of the other.\n\nThe first spinner has no effect on the second, so the probabilities stay the same. The two events can also happen together.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Mutually exclusive"
+        },
+        {
+          "id": "b",
+          "text_md": "Impossible"
+        },
+        {
+          "id": "c",
+          "text_md": "Dependent"
+        },
+        {
+          "id": "d",
+          "text_md": "Independent"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t232-2",
+      "stem_md": "Two fair spinners each have the numbers $1$ to $6$. Both are spun.\n\nEvent $A$: the first spinner shows an even number. Event $B$: the second spinner shows $5$.\n\nWhich word describes the two events?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Ask whether one event changes the probability of the other.\n\nThe first spinner has no effect on the second, so the probabilities stay the same. The two events can also happen together.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Impossible"
+        },
+        {
+          "id": "b",
+          "text_md": "Mutually exclusive"
+        },
+        {
+          "id": "c",
+          "text_md": "Independent"
+        },
+        {
+          "id": "d",
+          "text_md": "Dependent"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t232-3",
+      "stem_md": "Two fair spinners each have the numbers $1$ to $8$. Both are spun.\n\nEvent $A$: the first spinner shows an even number. Event $B$: the second spinner shows $3$.\n\nWhich word describes the two events?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Ask whether one event changes the probability of the other.\n\nThe first spinner has no effect on the second, so the probabilities stay the same. The two events can also happen together.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Impossible"
+        },
+        {
+          "id": "b",
+          "text_md": "Independent"
+        },
+        {
+          "id": "c",
+          "text_md": "Mutually exclusive"
+        },
+        {
+          "id": "d",
+          "text_md": "Dependent"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t232-4",
+      "stem_md": "Two fair spinners each have the numbers $1$ to $5$. Both are spun.\n\nEvent $A$: the first spinner shows an even number. Event $B$: the second spinner shows $2$.\n\nWhich word describes the two events?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Ask whether one event changes the probability of the other.\n\nThe first spinner has no effect on the second, so the probabilities stay the same. The two events can also happen together.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Mutually exclusive"
+        },
+        {
+          "id": "b",
+          "text_md": "Independent"
+        },
+        {
+          "id": "c",
+          "text_md": "Impossible"
+        },
+        {
+          "id": "d",
+          "text_md": "Dependent"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Independent events: practice",
+    "questions": [
+      {
+        "ref": "bank-t232-1",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t232-2",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t232-3",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t232-4",
+        "marks": 1
+      }
+    ]
+  }
 }

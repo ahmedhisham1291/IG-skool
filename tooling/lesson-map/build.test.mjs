@@ -226,14 +226,14 @@ test('L9-1.3b promises what its quiz asks: powers of negative numbers', () => {
   }
 });
 
-// L8-7.6a's quiz is 8 slots on adding and subtracting fractions; the commutative law went to 7.6b
+// L8-7.6a's quiz is 10 slots on adding and subtracting fractions; the commutative law went to 7.6b
 // (reordering), the brackets question to 7.6a's bank, an integer times a mixed number to 7.4a's bank.
 test('L8-7.6a quiz holds its own topic; moved questions live in their lessons', () => {
   const p = packs();
   const quizRefs = (id) => p.get(map.applied[id]).quiz.questions.map((q) => q.ref);
   const p76a = p.get(map.applied['L8-7.6a']);
   const slots = new Set(p76a.quiz.questions.map((q) => q.slot));
-  assert.equal(slots.size, 8);
+  assert.equal(slots.size, 10);
   for (const ref of quizRefs('L8-7.6a'))
     assert.ok(
       p76a.questions.find((q) => q.ref === ref).tags.includes('adding and subtracting'),

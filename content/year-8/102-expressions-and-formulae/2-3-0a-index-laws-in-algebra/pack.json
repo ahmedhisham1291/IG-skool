@@ -174,25 +174,323 @@
         "dividing powers",
         "algebra"
       ]
+    },
+    {
+      "ref": "bank-t124-1",
+      "stem_md": "Simplify $x^4 \\times x^5$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The letter is the same, so add the indices.\n\n$4 + 5 = 9$, so the answer is $x^{9}$. Do not multiply the indices.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^9"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t124-2",
+      "stem_md": "Simplify $x^3 \\times x^8$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The letter is the same, so add the indices.\n\n$3 + 8 = 11$, so the answer is $x^{11}$. Do not multiply the indices.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^11"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t124-3",
+      "stem_md": "Simplify $x^7 \\times x^2$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The letter is the same, so add the indices.\n\n$7 + 2 = 9$, so the answer is $x^{9}$. Do not multiply the indices.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^9"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t124-4",
+      "stem_md": "Simplify $x^6 \\times x^9$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The letter is the same, so add the indices.\n\n$6 + 9 = 15$, so the answer is $x^{15}$. Do not multiply the indices.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^15"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t125-1",
+      "stem_md": "Simplify $18y^{15} \\div 3y^8$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the numbers and subtract the indices.\n\n$18 \\div 3 = 6$ and $15 - 8 = 7$, so the answer is $6y^{7}$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6y^7"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t125-2",
+      "stem_md": "Simplify $20y^{12} \\div 4y^7$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the numbers and subtract the indices.\n\n$20 \\div 4 = 5$ and $12 - 7 = 5$, so the answer is $5y^{5}$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5y^5"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t125-3",
+      "stem_md": "Simplify $12y^{14} \\div 3y^6$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the numbers and subtract the indices.\n\n$12 \\div 3 = 4$ and $14 - 6 = 8$, so the answer is $4y^{8}$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4y^8"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t125-4",
+      "stem_md": "Simplify $24y^{16} \\div 3y^9$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the numbers and subtract the indices.\n\n$24 \\div 3 = 8$ and $16 - 9 = 7$, so the answer is $8y^{7}$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["8y^7"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t126-1",
+      "stem_md": "Simplify $(a^3)^4$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$(a^3)^4$ means $a^3$ multiplied by itself $4$ times, so multiply the indices.\n\n$3 \\times 4 = 12$, which gives $a^{12}$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["a^12"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t126-2",
+      "stem_md": "Simplify $(a^5)^2$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$(a^5)^2$ means $a^5$ multiplied by itself $2$ times, so multiply the indices.\n\n$5 \\times 2 = 10$, which gives $a^{10}$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["a^10"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t126-3",
+      "stem_md": "Simplify $(a^2)^6$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$(a^2)^6$ means $a^2$ multiplied by itself $6$ times, so multiply the indices.\n\n$2 \\times 6 = 12$, which gives $a^{12}$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["a^12"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t126-4",
+      "stem_md": "Simplify $(a^4)^5$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$(a^4)^5$ means $a^4$ multiplied by itself $5$ times, so multiply the indices.\n\n$4 \\times 5 = 20$, which gives $a^{20}$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["a^20"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t288-1",
+      "stem_md": "$(w^k)^5 = w^{10}$\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For a power of a power, multiply the indices: $k \\times 5 = 10$, so $k = 2$. $10 - 5$ would be right only for a multiplication of powers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t288-2",
+      "stem_md": "$(y^k)^3 = y^{12}$\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For a power of a power, multiply the indices: $k \\times 3 = 12$, so $k = 4$. $12 - 3$ would be right only for a multiplication of powers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t288-3",
+      "stem_md": "$(m^k)^4 = m^{20}$\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For a power of a power, multiply the indices: $k \\times 4 = 20$, so $k = 5$. $20 - 4$ would be right only for a multiplication of powers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t288-4",
+      "stem_md": "$(p^k)^2 = p^{14}$\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For a power of a power, multiply the indices: $k \\times 2 = 14$, so $k = 7$. $14 - 2$ would be right only for a multiplication of powers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Index laws in algebra: quiz",
     "questions": [
       {
-        "ref": "q07-multiply-letters"
+        "ref": "bank-t288-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q14-coefficients-mult"
+        "ref": "bank-t288-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q15-coefficients-div"
+        "ref": "bank-t288-3",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q27-three-steps"
+        "ref": "bank-t124-1",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "q31-your-turn"
+        "ref": "bank-t124-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t124-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t124-4",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t126-1",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t126-2",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t126-3",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t126-4",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "q07-multiply-letters",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t288-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t125-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t125-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t125-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "q14-coefficients-mult",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "q31-your-turn",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "q15-coefficients-div",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t125-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "q27-three-steps",
+        "marks": 3,
+        "slot": 10
       }
     ]
   }

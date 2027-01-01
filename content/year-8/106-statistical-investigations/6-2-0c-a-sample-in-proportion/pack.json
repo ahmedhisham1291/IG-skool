@@ -4,7 +4,81 @@
   "lesson": {
     "title": "A sample in proportion",
     "summary": "Choose a sample in proportion to the groups of a population.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t212-1",
+      "stem_md": "A school has $500$ girls and $550$ boys. A sample of $105$ students must have girls and boys in the same proportion as the school.\n\nHow many girls should be in the sample?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Girls are $\\frac{500}{1050}$ of the school.\n\nTake the same fraction of the sample: $\\frac{500}{1050} \\times 105 = 50$. Half of the sample would be right only with equal numbers of girls and boys.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "units": ["girls"]
+      }
+    },
+    {
+      "ref": "bank-t212-2",
+      "stem_md": "A school has $300$ girls and $500$ boys. A sample of $80$ students must have girls and boys in the same proportion as the school.\n\nHow many girls should be in the sample?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Girls are $\\frac{300}{800}$ of the school.\n\nTake the same fraction of the sample: $\\frac{300}{800} \\times 80 = 30$. Half of the sample would be right only with equal numbers of girls and boys.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["girls"]
+      }
+    },
+    {
+      "ref": "bank-t212-3",
+      "stem_md": "A school has $240$ girls and $360$ boys. A sample of $50$ students must have girls and boys in the same proportion as the school.\n\nHow many girls should be in the sample?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Girls are $\\frac{240}{600}$ of the school.\n\nTake the same fraction of the sample: $\\frac{240}{600} \\times 50 = 20$. Half of the sample would be right only with equal numbers of girls and boys.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "units": ["girls"]
+      }
+    },
+    {
+      "ref": "bank-t212-4",
+      "stem_md": "A school has $450$ girls and $350$ boys. A sample of $48$ students must have girls and boys in the same proportion as the school.\n\nHow many girls should be in the sample?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Girls are $\\frac{450}{800}$ of the school.\n\nTake the same fraction of the sample: $\\frac{450}{800} \\times 48 = 27$. Half of the sample would be right only with equal numbers of girls and boys.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 27,
+        "units": ["girls"]
+      }
+    }
+  ],
+  "quiz": {
+    "title": "A sample in proportion: practice",
+    "questions": [
+      {
+        "ref": "bank-t212-1",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t212-2",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t212-3",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t212-4",
+        "marks": 2
+      }
+    ]
+  }
 }

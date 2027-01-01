@@ -445,49 +445,147 @@
       "marks": 2,
       "calculator": false,
       "tags": ["roots", "level-3", "prime factors", "problem solving"]
+    },
+    {
+      "ref": "bank-t006-1",
+      "stem_md": "Nour squares a number and gets $196$. There are two numbers she could have started with.\n\nWhat is the smaller one?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Both a positive number and its negative give the same square.\n\n$14^2 = 196$ and $(-14)^2 = 196$. The smaller number is $-14$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -14,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t006-2",
+      "stem_md": "Nour squares a number and gets $225$. There are two numbers she could have started with.\n\nWhat is the smaller one?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Both a positive number and its negative give the same square.\n\n$15^2 = 225$ and $(-15)^2 = 225$. The smaller number is $-15$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -15,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t006-3",
+      "stem_md": "Nour squares a number and gets $289$. There are two numbers she could have started with.\n\nWhat is the smaller one?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Both a positive number and its negative give the same square.\n\n$17^2 = 289$ and $(-17)^2 = 289$. The smaller number is $-17$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -17,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t006-4",
+      "stem_md": "Nour squares a number and gets $256$. There are two numbers she could have started with.\n\nWhat is the smaller one?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Both a positive number and its negative give the same square.\n\n$16^2 = 256$ and $(-16)^2 = 256$. The smaller number is $-16$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -16,
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Squares and square roots: quiz",
     "questions": [
       {
-        "ref": "sq-neg-6"
+        "ref": "bank-t006-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "sqrt-144"
+        "ref": "bank-t006-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "roots-of-169"
+        "ref": "sq-neg-6",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "no-real-root"
+        "ref": "mistake-sqrt-neg",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "minus-7-sq"
+        "ref": "sqrt-144",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "root-of-sum"
+        "ref": "sq-17",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "solve-square"
+        "ref": "roots-of-169",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "sqrt-of-square"
+        "ref": "true-statement-squares",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "mistake-sqrt-neg"
+        "ref": "no-real-root",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "courtyard-tiles"
+        "ref": "bank-t006-4",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "sq-17"
+        "ref": "minus-7-sq",
+        "marks": 1,
+        "slot": 6
       },
       {
-        "ref": "true-statement-squares"
+        "ref": "bank-t006-3",
+        "marks": 1,
+        "slot": 6
       },
       {
-        "ref": "two-solutions-quadratic"
+        "ref": "root-of-sum",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "sqrt-of-square",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "solve-square",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "two-solutions-quadratic",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "courtyard-tiles",
+        "marks": 3,
+        "slot": 10
       }
     ]
   }

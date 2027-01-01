@@ -446,58 +446,242 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-3", "reasoning", "substitution", "perimeter and area", "expressions"]
+    },
+    {
+      "ref": "bank-t009-1",
+      "stem_md": "Mariam has $p$ stickers. Omar has $3$ fewer than Mariam. Laila has $4$ times as many as Omar.\n\nWrite an expression for the total number of stickers. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write each person's number, then add.\n\nOmar has $p - 3$ and Laila has $4(p - 3) = 4p - 12$.\n\nThe total is $p + p - 3 + 4p - 12 = 6p - 15$. Remember to multiply the $3$ by $4$ too.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6p-15"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t009-2",
+      "stem_md": "Mariam has $p$ stickers. Omar has $5$ fewer than Mariam. Laila has $3$ times as many as Omar.\n\nWrite an expression for the total number of stickers. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write each person's number, then add.\n\nOmar has $p - 5$ and Laila has $3(p - 5) = 3p - 15$.\n\nThe total is $p + p - 5 + 3p - 15 = 5p - 20$. Remember to multiply the $5$ by $3$ too.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5p-20"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t009-3",
+      "stem_md": "Mariam has $p$ stickers. Omar has $2$ fewer than Mariam. Laila has $6$ times as many as Omar.\n\nWrite an expression for the total number of stickers. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write each person's number, then add.\n\nOmar has $p - 2$ and Laila has $6(p - 2) = 6p - 12$.\n\nThe total is $p + p - 2 + 6p - 12 = 8p - 14$. Remember to multiply the $2$ by $6$ too.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["8p-14"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t009-4",
+      "stem_md": "Mariam has $p$ stickers. Omar has $7$ fewer than Mariam. Laila has $2$ times as many as Omar.\n\nWrite an expression for the total number of stickers. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write each person's number, then add.\n\nOmar has $p - 7$ and Laila has $2(p - 7) = 2p - 14$.\n\nThe total is $p + p - 7 + 2p - 14 = 4p - 21$. Remember to multiply the $7$ by $2$ too.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4p-21"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t010-1",
+      "stem_md": "A rectangle is $(x + 3)$ cm wide. Its length is twice its width.\n\nWrite an expression for its perimeter in cm. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The length is $2(x + 3) = 2x + 6$.\n\nAdd two widths and two lengths: $2(x + 3) + 2(2x + 6) = 6x + 18$. Adding one width and one length gives only half of the perimeter.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6x+18", "6(x+3)"],
+        "form": "simplest",
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t010-2",
+      "stem_md": "A rectangle is $(x + 5)$ cm wide. Its length is twice its width.\n\nWrite an expression for its perimeter in cm. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The length is $2(x + 5) = 2x + 10$.\n\nAdd two widths and two lengths: $2(x + 5) + 2(2x + 10) = 6x + 30$. Adding one width and one length gives only half of the perimeter.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6x+30", "6(x+5)"],
+        "form": "simplest",
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t010-3",
+      "stem_md": "A rectangle is $(x + 7)$ cm wide. Its length is twice its width.\n\nWrite an expression for its perimeter in cm. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The length is $2(x + 7) = 2x + 14$.\n\nAdd two widths and two lengths: $2(x + 7) + 2(2x + 14) = 6x + 42$. Adding one width and one length gives only half of the perimeter.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6x+42", "6(x+7)"],
+        "form": "simplest",
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t010-4",
+      "stem_md": "A rectangle is $(x + 4)$ cm wide. Its length is twice its width.\n\nWrite an expression for its perimeter in cm. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The length is $2(x + 4) = 2x + 8$.\n\nAdd two widths and two lengths: $2(x + 4) + 2(2x + 8) = 6x + 24$. Adding one width and one length gives only half of the perimeter.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6x+24", "6(x+4)"],
+        "form": "simplest",
+        "units": ["cm"],
+        "unit_asked": true
+      }
     }
   ],
   "quiz": {
     "title": "Writing expressions: quiz",
     "questions": [
       {
-        "ref": "q01-more-than"
+        "ref": "q01-more-than",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q02-less-than"
+        "ref": "q07-collect-subtract",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q03-times-short"
+        "ref": "q16-words-for-expression",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q04-divided-by"
+        "ref": "q02-less-than",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "q05-coefficient"
+        "ref": "q08-collect-two-letters",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "q06-collect-one-letter"
+        "ref": "q17-equivalent",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "q07-collect-subtract"
+        "ref": "q03-times-short",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "q08-collect-two-letters"
+        "ref": "e03-like-pair",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "q11-rectangle-perimeter"
+        "ref": "q04-divided-by",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "e03-like-pair"
+        "ref": "e04-collect-with-number",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "e04-collect-with-number"
+        "ref": "q05-coefficient",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "s01-product-plus"
+        "ref": "s01-product-plus",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "s02-collect-y"
+        "ref": "q06-collect-one-letter",
+        "marks": 1,
+        "slot": 6
       },
       {
-        "ref": "s03-rectangle-perimeter"
+        "ref": "s02-collect-y",
+        "marks": 1,
+        "slot": 6
       },
       {
-        "ref": "q16-words-for-expression"
+        "ref": "bank-t009-1",
+        "marks": 2,
+        "slot": 7
       },
       {
-        "ref": "q17-equivalent"
+        "ref": "bank-t009-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t009-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t010-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t010-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t010-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "q11-rectangle-perimeter",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t009-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "s03-rectangle-perimeter",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t010-4",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

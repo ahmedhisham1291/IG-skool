@@ -4,7 +4,157 @@
   "lesson": {
     "title": "Lowest common multiple",
     "summary": "Find the LCM of two numbers from their prime factors.",
-    "coming_soon": true
+    "skill": ["arithmetic"]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t002-1",
+      "stem_md": "One bus leaves a station every $12$ minutes and another every $18$ minutes. They leave together at noon.\n\nAfter how many minutes do they next leave together?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "They leave together after a common multiple of both times, so find the lowest one.\n\n$12 = 2^2 \\times 3$ and $18 = 2 \\times 3^2$. Take the higher power of each prime: $36$ minutes. Multiplying $12 \\times 18$ gives a common multiple, but not the first.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["minutes", "min", "mins"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t002-2",
+      "stem_md": "One bus leaves a station every $16$ minutes and another every $24$ minutes. They leave together at noon.\n\nAfter how many minutes do they next leave together?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "They leave together after a common multiple of both times, so find the lowest one.\n\n$16 = 2^4$ and $24 = 2^3 \\times 3$. Take the higher power of each prime: $48$ minutes. Multiplying $16 \\times 24$ gives a common multiple, but not the first.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 48,
+        "units": ["minutes", "min", "mins"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t002-3",
+      "stem_md": "One bus leaves a station every $15$ minutes and another every $20$ minutes. They leave together at noon.\n\nAfter how many minutes do they next leave together?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "They leave together after a common multiple of both times, so find the lowest one.\n\n$15 = 3 \\times 5$ and $20 = 2^2 \\times 5$. Take the higher power of each prime: $60$ minutes. Multiplying $15 \\times 20$ gives a common multiple, but not the first.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["minutes", "min", "mins"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t002-4",
+      "stem_md": "One bus leaves a station every $18$ minutes and another every $24$ minutes. They leave together at noon.\n\nAfter how many minutes do they next leave together?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "They leave together after a common multiple of both times, so find the lowest one.\n\n$18 = 2 \\times 3^2$ and $24 = 2^3 \\times 3$. Take the higher power of each prime: $72$ minutes. Multiplying $18 \\times 24$ gives a common multiple, but not the first.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 72,
+        "units": ["minutes", "min", "mins"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t246-1",
+      "stem_md": "$A = 2^2 \\times 3 \\times 5$\n\n$B = 2 \\times 3^2 \\times 5$\n\nWork out the lowest common multiple of $A$ and $B$. Give your answer as an ordinary number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Take every prime, each with the larger power.\n\n$2^2 \\times 3^2 \\times 5 = 180$. Multiplying $A$ and $B$ also gives a common multiple, but not the lowest one.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 180,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t246-2",
+      "stem_md": "$A = 2^3 \\times 3 \\times 5$\n\n$B = 2 \\times 3 \\times 5^2$\n\nWork out the lowest common multiple of $A$ and $B$. Give your answer as an ordinary number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Take every prime, each with the larger power.\n\n$2^3 \\times 3 \\times 5^2 = 600$. Multiplying $A$ and $B$ also gives a common multiple, but not the lowest one.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 600,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t246-3",
+      "stem_md": "$A = 2 \\times 3^3 \\times 5$\n\n$B = 2^2 \\times 3 \\times 5$\n\nWork out the lowest common multiple of $A$ and $B$. Give your answer as an ordinary number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Take every prime, each with the larger power.\n\n$2^2 \\times 3^3 \\times 5 = 540$. Multiplying $A$ and $B$ also gives a common multiple, but not the lowest one.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 540,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t246-4",
+      "stem_md": "$A = 2^2 \\times 3^2 \\times 5$\n\n$B = 2 \\times 3 \\times 5^2$\n\nWork out the lowest common multiple of $A$ and $B$. Give your answer as an ordinary number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Take every prime, each with the larger power.\n\n$2^2 \\times 3^2 \\times 5^2 = 900$. Multiplying $A$ and $B$ also gives a common multiple, but not the lowest one.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 900,
+        "form": "number"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Lowest common multiple: practice",
+    "questions": [
+      {
+        "ref": "bank-t002-1",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t002-2",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t002-3",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t002-4",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t246-1",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t246-2",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t246-3",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t246-4",
+        "marks": 2
+      }
+    ]
+  }
 }

@@ -1085,6 +1085,142 @@
       "marks": 3,
       "calculator": true,
       "tags": ["level-3", "problem solving", "area", "multi-step", "context"]
+    },
+    {
+      "ref": "bank-t189-1",
+      "stem_md": "Work out the area of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Area $= \\pi r^2$. Square the radius first.\n\n$\\pi \\times 8.7^2 = 237.787\\ldots$, which is $237.8$ cm². $2 \\pi r$ is the circumference, not the area.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 237.78714795021142,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [0, 0],
+            "radius": 8.7
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "bank-t189-2",
+      "stem_md": "Work out the area of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Area $= \\pi r^2$. Square the radius first.\n\n$\\pi \\times 11.4^2 = 408.281\\ldots$, which is $408.3$ cm². $2 \\pi r$ is the circumference, not the area.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 408.28138126052954,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [0, 0],
+            "radius": 11.4
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "bank-t189-3",
+      "stem_md": "Work out the area of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Area $= \\pi r^2$. Square the radius first.\n\n$\\pi \\times 5.3^2 = 88.247\\ldots$, which is $88.2$ cm². $2 \\pi r$ is the circumference, not the area.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 88.24733763933727,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [0, 0],
+            "radius": 5.3
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "bank-t189-4",
+      "stem_md": "Work out the area of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Area $= \\pi r^2$. Square the radius first.\n\n$\\pi \\times 9.6^2 = 289.529\\ldots$, which is $289.5$ cm². $2 \\pi r$ is the circumference, not the area.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 289.52917895483534,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [0, 0],
+            "radius": 9.6
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     }
   ],
   "quiz": {
@@ -1092,99 +1228,143 @@
     "questions": [
       {
         "ref": "q03-which-formula",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "c01-what-is-r",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "c02-what-is-r-squared",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "q05-area-decimal-radius",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "e03-area-decimal",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "c03-radius-seven",
+        "marks": 1,
         "slot": 2
       },
       {
-        "ref": "q06-area-from-diameter",
-        "slot": 3
-      },
-      {
-        "ref": "e04-plate-area",
-        "slot": 3
-      },
-      {
-        "ref": "c04-diameter-eighteen",
-        "slot": 3
-      },
-      {
         "ref": "c05-in-terms-four",
-        "slot": 4
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "c06-in-terms-ten",
-        "slot": 4
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "c07-in-terms-seven",
-        "slot": 4
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "q11-area-with-units",
-        "slot": 5
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "c08-mat-units",
-        "slot": 5
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "c09-plate-units",
-        "slot": 5
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "q15-mistake-squared-pi",
-        "slot": 6
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "e13-mistake-diameter",
-        "slot": 6
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "c10-mistake-times-two",
-        "slot": 6
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "q14-area-22-7",
-        "slot": 7
+        "marks": 1,
+        "slot": 6
       },
       {
         "ref": "c11-area-22-7-seven",
-        "slot": 7
+        "marks": 1,
+        "slot": 6
       },
       {
         "ref": "c12-area-314-ten",
-        "slot": 7
+        "marks": 1,
+        "slot": 6
       },
       {
         "ref": "e15-double-radius",
-        "slot": 8
+        "marks": 1,
+        "slot": 7
       },
       {
         "ref": "c13-compare-two-six",
-        "slot": 8
+        "marks": 1,
+        "slot": 7
       },
       {
         "ref": "c14-compare-two-ten",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "q06-area-from-diameter",
+        "marks": 2,
         "slot": 8
+      },
+      {
+        "ref": "e04-plate-area",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "c04-diameter-eighteen",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t189-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t189-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t189-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t189-4",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

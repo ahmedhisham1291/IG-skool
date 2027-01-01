@@ -4,7 +4,6 @@
   "lesson": {
     "title": "Multiplying by a mixed number",
     "summary": "Multiply an integer by a mixed number by partitioning.",
-    "coming_soon": true,
     "skill": ["arithmetic"]
   },
   "questions": [
@@ -46,6 +45,95 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "fraction strategies", "partitioning", "mixed numbers"]
+    },
+    {
+      "ref": "bank-t048-1",
+      "stem_md": "Work out $4 \\times 1\\frac{5}{7}$. Give your answer as a fraction or a mixed number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the mixed number as an improper fraction, then multiply only the numerator.\n\n$4 \\times \\frac{12}{7} = \\frac{48}{7}$. The denominator does not change.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6.857142857142857,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t048-2",
+      "stem_md": "Work out $3 \\times 2\\frac{3}{8}$. Give your answer as a fraction or a mixed number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the mixed number as an improper fraction, then multiply only the numerator.\n\n$3 \\times \\frac{19}{8} = \\frac{57}{8}$. The denominator does not change.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7.125,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t048-3",
+      "stem_md": "Work out $5 \\times 1\\frac{2}{9}$. Give your answer as a fraction or a mixed number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the mixed number as an improper fraction, then multiply only the numerator.\n\n$5 \\times \\frac{11}{9} = \\frac{55}{9}$. The denominator does not change.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6.111111111111111,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t048-4",
+      "stem_md": "Work out $6 \\times 1\\frac{4}{11}$. Give your answer as a fraction or a mixed number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the mixed number as an improper fraction, then multiply only the numerator.\n\n$6 \\times \\frac{15}{11} = \\frac{90}{11}$. The denominator does not change.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8.181818181818182,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
     }
-  ]
+  ],
+  "quiz": {
+    "title": "Multiplying by a mixed number: practice",
+    "questions": [
+      {
+        "ref": "bank-t048-1",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t048-2",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t048-3",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t048-4",
+        "marks": 1
+      }
+    ]
+  }
 }

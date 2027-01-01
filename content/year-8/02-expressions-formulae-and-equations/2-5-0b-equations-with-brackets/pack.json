@@ -93,19 +93,90 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-1", "fluency", "brackets", "equations"]
+    },
+    {
+      "ref": "bank-t015-1",
+      "stem_md": "Solve $5(4x + 1) = 159 - 2x$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand the bracket, then collect the $x$ terms on one side.\n\n$20x + 5 = 159 - 2x$\n\n$22x = 154$\n\n$x = 7$. Add $2x$ to both sides; subtracting it is the usual mistake.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t015-2",
+      "stem_md": "Solve $3(5x + 1) = 41 - 4x$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand the bracket, then collect the $x$ terms on one side.\n\n$15x + 3 = 41 - 4x$\n\n$19x = 38$\n\n$x = 2$. Add $4x$ to both sides; subtracting it is the usual mistake.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t015-3",
+      "stem_md": "Solve $4(3x + 1) = 116 - 2x$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand the bracket, then collect the $x$ terms on one side.\n\n$12x + 4 = 116 - 2x$\n\n$14x = 112$\n\n$x = 8$. Add $2x$ to both sides; subtracting it is the usual mistake.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t015-4",
+      "stem_md": "Solve $6(2x + 1) = 81 - 3x$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand the bracket, then collect the $x$ terms on one side.\n\n$12x + 6 = 81 - 3x$\n\n$15x = 75$\n\n$x = 5$. Add $3x$ to both sides; subtracting it is the usual mistake.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Equations with brackets: quiz",
     "questions": [
       {
-        "ref": "eq03-bracket"
+        "ref": "eq03-bracket",
+        "marks": 1
       },
       {
-        "ref": "eq22-bracket-mistake"
+        "ref": "eq22-bracket-mistake",
+        "marks": 1
       },
       {
-        "ref": "eq44-two-brackets"
+        "ref": "eq44-two-brackets",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t015-1",
+        "marks": 3
+      },
+      {
+        "ref": "bank-t015-2",
+        "marks": 3
+      },
+      {
+        "ref": "bank-t015-3",
+        "marks": 3
+      },
+      {
+        "ref": "bank-t015-4",
+        "marks": 3
       }
     ]
   }

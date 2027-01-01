@@ -4,7 +4,229 @@
   "lesson": {
     "title": "Misleading conclusions",
     "summary": "Spot a misleading graph or conclusion.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t213-1",
+      "stem_md": "Why is this bar chart misleading?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the numbers on the axis. They begin at $90$, not at $0$.\n\nSo a small change, from $92$ to $96$, looks very big.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "bars",
+        "title": "Visitors are up!",
+        "categories": ["May", "June"],
+        "y": {
+          "min": 90,
+          "max": 98,
+          "step": 2,
+          "label": "Visitors",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [92, 96]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It has a title"
+        },
+        {
+          "id": "b",
+          "text_md": "The vertical axis does not start at zero"
+        },
+        {
+          "id": "c",
+          "text_md": "The two bars have the same width"
+        },
+        {
+          "id": "d",
+          "text_md": "It shows only whole numbers"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t213-2",
+      "stem_md": "Why is this bar chart misleading?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the numbers on the axis. They begin at $50$, not at $0$.\n\nSo a small change, from $51$ to $54$, looks very big.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "bars",
+        "title": "Visitors are up!",
+        "categories": ["May", "June"],
+        "y": {
+          "min": 50,
+          "max": 56,
+          "step": 2,
+          "label": "Visitors",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [51, 54]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It has a title"
+        },
+        {
+          "id": "b",
+          "text_md": "It shows only whole numbers"
+        },
+        {
+          "id": "c",
+          "text_md": "The two bars have the same width"
+        },
+        {
+          "id": "d",
+          "text_md": "The vertical axis does not start at zero"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t213-3",
+      "stem_md": "Why is this bar chart misleading?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the numbers on the axis. They begin at $200$, not at $0$.\n\nSo a small change, from $204$ to $210$, looks very big.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "bars",
+        "title": "Visitors are up!",
+        "categories": ["May", "June"],
+        "y": {
+          "min": 200,
+          "max": 214,
+          "step": 2,
+          "label": "Visitors",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [204, 210]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The two bars have the same width"
+        },
+        {
+          "id": "b",
+          "text_md": "It has a title"
+        },
+        {
+          "id": "c",
+          "text_md": "It shows only whole numbers"
+        },
+        {
+          "id": "d",
+          "text_md": "The vertical axis does not start at zero"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t213-4",
+      "stem_md": "Why is this bar chart misleading?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the numbers on the axis. They begin at $70$, not at $0$.\n\nSo a small change, from $73$ to $76$, looks very big.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "bars",
+        "title": "Visitors are up!",
+        "categories": ["May", "June"],
+        "y": {
+          "min": 70,
+          "max": 78,
+          "step": 2,
+          "label": "Visitors",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [73, 76]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The two bars have the same width"
+        },
+        {
+          "id": "b",
+          "text_md": "The vertical axis does not start at zero"
+        },
+        {
+          "id": "c",
+          "text_md": "It has a title"
+        },
+        {
+          "id": "d",
+          "text_md": "It shows only whole numbers"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Misleading conclusions: practice",
+    "questions": [
+      {
+        "ref": "bank-t213-1",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t213-2",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t213-3",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t213-4",
+        "marks": 1
+      }
+    ]
+  }
 }

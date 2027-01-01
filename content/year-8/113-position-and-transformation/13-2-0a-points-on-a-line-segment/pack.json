@@ -903,166 +903,413 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "line segment", "coordinates", "needs figure"]
+    },
+    {
+      "ref": "bank-t194-1",
+      "stem_md": "$A$ is the point $(-9, -4)$ and $C$ is the point $(21, 11)$. $B$ is on the line segment $AC$, and $AB : BC = 2 : 3$.\n\nWork out the coordinates of $B$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "There are $5$ parts, so $B$ is $\\frac{2}{5}$ of the way from $A$ to $C$.\n\nAcross: $\\frac{2}{5} \\times 30 = 12$. Up: $\\frac{2}{5} \\times 15 = 6$.\n\nAdd these to $A$: $B = (3, 2)$. The fraction is not $\\frac{2}{3}$.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(3, 2)"]
+      }
+    },
+    {
+      "ref": "bank-t194-2",
+      "stem_md": "$A$ is the point $(-6, -1)$ and $C$ is the point $(9, 14)$. $B$ is on the line segment $AC$, and $AB : BC = 1 : 4$.\n\nWork out the coordinates of $B$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "There are $5$ parts, so $B$ is $\\frac{1}{5}$ of the way from $A$ to $C$.\n\nAcross: $\\frac{1}{5} \\times 15 = 3$. Up: $\\frac{1}{5} \\times 15 = 3$.\n\nAdd these to $A$: $B = (-3, 2)$. The fraction is not $\\frac{1}{4}$.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-3, 2)"]
+      }
+    },
+    {
+      "ref": "bank-t194-3",
+      "stem_md": "$A$ is the point $(-4, 7)$ and $C$ is the point $(10, -7)$. $B$ is on the line segment $AC$, and $AB : BC = 3 : 4$.\n\nWork out the coordinates of $B$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "There are $7$ parts, so $B$ is $\\frac{3}{7}$ of the way from $A$ to $C$.\n\nAcross: $\\frac{3}{7} \\times 14 = 6$. Up: $\\frac{3}{7} \\times (-14) = -6$.\n\nAdd these to $A$: $B = (2, 1)$. The fraction is not $\\frac{3}{4}$.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(2, 1)"]
+      }
+    },
+    {
+      "ref": "bank-t194-4",
+      "stem_md": "$A$ is the point $(2, -8)$ and $C$ is the point $(14, 10)$. $B$ is on the line segment $AC$, and $AB : BC = 1 : 2$.\n\nWork out the coordinates of $B$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "There are $3$ parts, so $B$ is $\\frac{1}{3}$ of the way from $A$ to $C$.\n\nAcross: $\\frac{1}{3} \\times 12 = 4$. Up: $\\frac{1}{3} \\times 18 = 6$.\n\nAdd these to $A$: $B = (6, -2)$. The fraction is not $\\frac{1}{2}$.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(6, -2)"]
+      }
+    },
+    {
+      "ref": "bank-t195-1",
+      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(60, 11)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $60$, so $B$ is at $60 \\div 3 \\times 4 = 80$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $11 \\times 4 = 44$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 44), (80, 0)", "(0, 44) and (80, 0)", "A(0, 44), B(80, 0)"]
+      }
+    },
+    {
+      "ref": "bank-t195-2",
+      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(45, 6)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $45$, so $B$ is at $45 \\div 3 \\times 4 = 60$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $6 \\times 4 = 24$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 24), (60, 0)", "(0, 24) and (60, 0)", "A(0, 24), B(60, 0)"]
+      }
+    },
+    {
+      "ref": "bank-t195-3",
+      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(36, 9)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $36$, so $B$ is at $36 \\div 3 \\times 4 = 48$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $9 \\times 4 = 36$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 36), (48, 0)", "(0, 36) and (48, 0)", "A(0, 36), B(48, 0)"]
+      }
+    },
+    {
+      "ref": "bank-t195-4",
+      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(27, 13)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $27$, so $B$ is at $27 \\div 3 \\times 4 = 36$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $13 \\times 4 = 52$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 52), (36, 0)", "(0, 52) and (36, 0)", "A(0, 52), B(36, 0)"]
+      }
+    },
+    {
+      "ref": "bank-t350-1",
+      "stem_md": "$A$ is the point $(0, 0)$ and $C$ is the point $(12, 4)$. The point $B(x, 1)$ is on the line segment $AC$.\n\nWork out the value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$B$ is $\\frac{1}{4}$ of the way up from $A$ to $C$, so it is also $\\frac{1}{4}$ of the way across.\n\n$\\frac{1}{4} \\times 12 = 3$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t350-2",
+      "stem_md": "$A$ is the point $(0, 0)$ and $C$ is the point $(20, 5)$. The point $B(x, 2)$ is on the line segment $AC$.\n\nWork out the value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$B$ is $\\frac{2}{5}$ of the way up from $A$ to $C$, so it is also $\\frac{2}{5}$ of the way across.\n\n$\\frac{2}{5} \\times 20 = 8$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t350-3",
+      "stem_md": "$A$ is the point $(0, 0)$ and $C$ is the point $(18, 6)$. The point $B(x, 5)$ is on the line segment $AC$.\n\nWork out the value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$B$ is $\\frac{5}{6}$ of the way up from $A$ to $C$, so it is also $\\frac{5}{6}$ of the way across.\n\n$\\frac{5}{6} \\times 18 = 15$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t350-4",
+      "stem_md": "$A$ is the point $(0, 0)$ and $C$ is the point $(14, 7)$. The point $B(x, 3)$ is on the line segment $AC$.\n\nWork out the value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$B$ is $\\frac{3}{7}$ of the way up from $A$ to $C$, so it is also $\\frac{3}{7}$ of the way across.\n\n$\\frac{3}{7} \\times 14 = 6$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Points on a line segment: quiz",
     "questions": [
       {
-        "ref": "ls01-level-a",
+        "ref": "bank-t350-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t350-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t350-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t350-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "ls01-level-a",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "ls02-level-b",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "ls03-level-c",
-        "slot": 1
-      },
-      {
-        "ref": "ls04-origin-a",
+        "marks": 1,
         "slot": 2
-      },
-      {
-        "ref": "ls05-origin-b",
-        "slot": 2
-      },
-      {
-        "ref": "ls06-origin-c",
-        "slot": 2
-      },
-      {
-        "ref": "ls07-origin-part-a",
-        "slot": 3
-      },
-      {
-        "ref": "ls08-origin-part-b",
-        "slot": 3
-      },
-      {
-        "ref": "ls09-origin-part-c",
-        "slot": 3
-      },
-      {
-        "ref": "ls22-spaced-a",
-        "slot": 4
-      },
-      {
-        "ref": "ls23-spaced-b",
-        "slot": 4
-      },
-      {
-        "ref": "ls24-spaced-c",
-        "slot": 4
-      },
-      {
-        "ref": "ls27-later-a",
-        "slot": 5
-      },
-      {
-        "ref": "ls28-later-b",
-        "slot": 5
-      },
-      {
-        "ref": "ls29-later-c",
-        "slot": 5
-      },
-      {
-        "ref": "ls36-nth-a",
-        "slot": 6
-      },
-      {
-        "ref": "ls37-nth-b",
-        "slot": 6
-      },
-      {
-        "ref": "ls38-nth-c",
-        "slot": 6
-      },
-      {
-        "ref": "ls39-claim-a",
-        "slot": 7
-      },
-      {
-        "ref": "ls40-claim-b",
-        "slot": 7
-      },
-      {
-        "ref": "ls41-claim-c",
-        "slot": 7
       },
       {
         "ref": "ls16-mistake-a",
-        "slot": 8
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "ls17-mistake-b",
-        "slot": 8
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "ls18-mistake-c",
-        "slot": 8
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "ls10-start-a",
-        "slot": 9
+        "ref": "ls04-origin-a",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "ls11-start-b",
-        "slot": 9
+        "ref": "ls05-origin-b",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "ls12-start-c",
-        "slot": 9
-      },
-      {
-        "ref": "ls13-start-part-a",
-        "slot": 10
-      },
-      {
-        "ref": "ls25-start-part-d",
-        "slot": 10
-      },
-      {
-        "ref": "ls26-start-part-e",
-        "slot": 10
+        "ref": "ls06-origin-c",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "ls30-ratio-a",
-        "slot": 11
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "ls31-ratio-b",
-        "slot": 11
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "ls32-ratio-c",
-        "slot": 11
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "ls07-origin-part-a",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "ls08-origin-part-b",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "ls09-origin-part-c",
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "ls33-same-a",
-        "slot": 12
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "ls34-same-b",
-        "slot": 12
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "ls35-same-c",
-        "slot": 12
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "ls39-claim-a",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "ls40-claim-b",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "ls41-claim-c",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t195-1",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t195-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t195-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t195-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "ls22-spaced-a",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "ls23-spaced-b",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "ls24-spaced-c",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "ls10-start-a",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "ls11-start-b",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "ls12-start-c",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "ls27-later-a",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "ls28-later-b",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "ls29-later-c",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "ls13-start-part-a",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "ls25-start-part-d",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "ls26-start-part-e",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "ls36-nth-a",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "ls37-nth-b",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "ls38-nth-c",
+        "marks": 2,
+        "slot": 9
       },
       {
         "ref": "ls42-kite-a",
-        "slot": 13
+        "marks": 2,
+        "slot": 9
       },
       {
         "ref": "ls43-kite-b",
-        "slot": 13
+        "marks": 2,
+        "slot": 9
       },
       {
         "ref": "ls44-kite-c",
-        "slot": 13
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t194-1",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t194-2",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t194-3",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t194-4",
+        "marks": 3,
+        "slot": 10
       }
     ]
   }

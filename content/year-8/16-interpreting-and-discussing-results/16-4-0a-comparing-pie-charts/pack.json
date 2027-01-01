@@ -953,6 +953,134 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "problem solving", "pie charts"]
+    },
+    {
+      "ref": "bank-t374-1",
+      "stem_md": "The bar chart shows the sizes of the potatoes in a sack. Mazen draws a pie chart of the same data.\n\nWork out the angle of the sector for medium potatoes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $6 + 9 + 15 = 30$ potatoes, so one potato is $360 \\div 30 = 12$ degrees.\n\nMedium: $9 \\times 12 = 108$ degrees.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 108,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "bars",
+        "title": "Potatoes in a sack",
+        "categories": ["Small", "Medium", "Large"],
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "series": [
+          {
+            "values": [6, 9, 15]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "9/30*360 = 108"
+      }
+    },
+    {
+      "ref": "bank-t374-2",
+      "stem_md": "The bar chart shows the sizes of the potatoes in a sack. Mazen draws a pie chart of the same data.\n\nWork out the angle of the sector for medium potatoes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $5 + 10 + 9 = 24$ potatoes, so one potato is $360 \\div 24 = 15$ degrees.\n\nMedium: $10 \\times 15 = 150$ degrees.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 150,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "bars",
+        "title": "Potatoes in a sack",
+        "categories": ["Small", "Medium", "Large"],
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "series": [
+          {
+            "values": [5, 10, 9]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "10/24*360 = 150"
+      }
+    },
+    {
+      "ref": "bank-t374-3",
+      "stem_md": "The bar chart shows the sizes of the potatoes in a sack. Mazen draws a pie chart of the same data.\n\nWork out the angle of the sector for medium potatoes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $10 + 14 + 12 = 36$ potatoes, so one potato is $360 \\div 36 = 10$ degrees.\n\nMedium: $14 \\times 10 = 140$ degrees.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 140,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "bars",
+        "title": "Potatoes in a sack",
+        "categories": ["Small", "Medium", "Large"],
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "series": [
+          {
+            "values": [10, 14, 12]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "14/36*360 = 140"
+      }
+    },
+    {
+      "ref": "bank-t374-4",
+      "stem_md": "The bar chart shows the sizes of the potatoes in a sack. Mazen draws a pie chart of the same data.\n\nWork out the angle of the sector for medium potatoes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $7 + 5 + 8 = 20$ potatoes, so one potato is $360 \\div 20 = 18$ degrees.\n\nMedium: $5 \\times 18 = 90$ degrees.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 90,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "bars",
+        "title": "Potatoes in a sack",
+        "categories": ["Small", "Medium", "Large"],
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "series": [
+          {
+            "values": [7, 5, 8]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "5/20*360 = 90"
+      }
     }
   ],
   "quiz": {
@@ -960,122 +1088,172 @@
     "questions": [
       {
         "ref": "pn01-sector",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "pn02-what-shows",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "pn03-need-total",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "pc17-claim-football",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "pc18-claim-same-angle",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "pn13-claim-both",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "pc14-fraction-quarter",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "pc15-fraction-third",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "pc16-fraction-fifth",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "pc02-count-captain",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "pc03-count-boots",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "pc04-count-fans",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "pc11-prop-padel",
+        "marks": 1,
         "slot": 4
       },
       {
         "ref": "pc12-prop-walk",
+        "marks": 1,
         "slot": 4
       },
       {
         "ref": "pc13-prop-games",
+        "marks": 1,
         "slot": 4
       },
       {
-        "ref": "rd10-two-pies",
-        "slot": 5
-      },
-      {
-        "ref": "pc07-same-angle-clubs",
-        "slot": 5
-      },
-      {
-        "ref": "pc08-same-angle-schools",
-        "slot": 5
-      },
-      {
-        "ref": "rd53-two-pies-walk",
-        "slot": 6
-      },
-      {
-        "ref": "pc09-diff-angle-gym",
-        "slot": 6
-      },
-      {
-        "ref": "pc10-diff-angle-tickets",
-        "slot": 6
-      },
-      {
         "ref": "pn04-proportion-times",
-        "slot": 7
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "pn05-number-times",
-        "slot": 7
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "pn06-halved",
-        "slot": 7
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "pn07-same-money",
-        "slot": 8
+        "marks": 1,
+        "slot": 6
       },
       {
         "ref": "pn08-smaller-more",
-        "slot": 8
+        "marks": 1,
+        "slot": 6
       },
       {
         "ref": "pn09-different-same",
-        "slot": 8
+        "marks": 1,
+        "slot": 6
       },
       {
         "ref": "pn10-clubs-padel",
-        "slot": 9
+        "marks": 1,
+        "slot": 7
       },
       {
         "ref": "pn11-schools-walk",
-        "slot": 9
+        "marks": 1,
+        "slot": 7
       },
       {
         "ref": "pn12-shops-return",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t374-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t374-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t374-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t374-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "rd10-two-pies",
+        "marks": 2,
         "slot": 9
       },
       {
-        "ref": "pc17-claim-football",
+        "ref": "pc07-same-angle-clubs",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "pc08-same-angle-schools",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "rd53-two-pies-walk",
+        "marks": 2,
         "slot": 10
       },
       {
-        "ref": "pc18-claim-same-angle",
+        "ref": "pc09-diff-angle-gym",
+        "marks": 2,
         "slot": 10
       },
       {
-        "ref": "pn13-claim-both",
+        "ref": "pc10-diff-angle-tickets",
+        "marks": 2,
         "slot": 10
       }
     ]

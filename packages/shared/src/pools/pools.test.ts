@@ -128,10 +128,23 @@ describe('poolReport', () => {
   });
 
   it('refuses a pooled quiz slot with one question and warns below three', () => {
-    const items = [...pool(7, 2), { id: 'alone', position: 99, marks: 1 }];
+    const third = { id: 's1a3', position: 98, marks: 1, slot: 1 };
+    const items = [...pool(9, 2), third, { id: 'alone', position: 99, marks: 1 }];
     const report = poolReport(items, 'quiz');
     expect(report.problems).toEqual(['"alone" has 1 question(s); a quiz slot needs at least 2']);
-    expect(report.warnings).toHaveLength(7);
+    expect(report.warnings).toHaveLength(8);
+  });
+
+  it('lets a question of a small bank come back, so that the quiz still shows 10', () => {
+    const items = [...pool(9, 2), { id: 'alone', position: 99, marks: 1 }];
+    expect(poolReport(items, 'quiz')).toMatchObject({ slots: 10, problems: [] });
+  });
+
+  it('holds a quiz to 10 questions a try, or all it has', () => {
+    const shown = (n: number) => `the quiz shows ${n} questions a try; it must show 10`;
+    expect(poolReport(pool(8, 2), 'quiz').problems).toEqual([shown(8)]);
+    expect(poolReport(pool(11, 1), 'quiz').problems).toEqual([shown(11)]);
+    expect(poolReport(pool(4, 1), 'quiz').problems).toEqual([]);
   });
 
   it('checks a chapter exam: two alternatives, 40 marks', () => {

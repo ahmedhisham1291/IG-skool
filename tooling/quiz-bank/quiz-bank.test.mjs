@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { bankKinds, filled, isBank, lessonPacks, missing } from './fill.mjs';
+import { share } from './slots.mjs';
+
+const kind = (name, marks, n) =>
+  Array.from({ length: n }, (_, i) => ({ ref: `${name}-${i + 1}`, marks }));
+const bank = await bankKinds();
+const packs = lessonPacks();
+
+test('every question of the bank is in the quiz of its lesson, as the bank writes it', () => {
+  const keys = new Set(packs.map((p) => p.key));
+  for (const key of bank.keys()) assert.ok(keys.has(key), key);
+  for (const { key, pack } of packs) assert.deepEqual(missing(pack, bank.get(key) ?? []), [], key);
+});
+
+test('a quiz shows 10 questions, or all it has', () => {
+  const slots = share([kind('a', 1, 30), kind('b', 2, 9), kind('c', 1, 3)], 10);
+  assert.equal(slots.length, 10);
+  assert.equal(slots.flat().length, 42);
+  for (const slot of slots) {
+    assert.ok(slot.length >= 2);
+    assert.equal(new Set(slot.map((q) => q.marks)).size, 1);
+  }
+  assert.equal(share([kind('a', 1, 4), kind('b', 2, 3)], 10).length, 7);
+  assert.equal(share([kind('a', 1, 4), kind('b', 2, 8)], 10).length, 10);
+});
+
+test('adding the bank keeps the old questions, and adding it twice changes nothing', () => {
+  for (const { key, pack } of packs.filter((p) => bank.has(p.key)).slice(0, 40)) {
+    const kinds = bank.get(key);
+    const own = pack.questions.filter((q) => !isBank(q.ref));
+    const again = filled(pack, key, kinds);
+    assert.deepEqual(again.questions.slice(0, own.length), own, key);
+    const refs = (p) => p.quiz.questions.map((i) => i.ref).sort();
+    assert.deepEqual(refs(again), refs(pack), key);
+  }
+});

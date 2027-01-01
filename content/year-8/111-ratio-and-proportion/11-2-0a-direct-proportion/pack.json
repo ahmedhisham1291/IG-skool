@@ -4,7 +4,89 @@
   "lesson": {
     "title": "Direct proportion",
     "summary": "Solve a direct proportion problem.",
-    "coming_soon": true
+    "skill": ["arithmetic"]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t228-1",
+      "stem_md": "$5$ kg of grass seed covers $115$ m².\n\nHow many kilograms are needed to cover $1150$ m²?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Mass and area are in direct proportion.\n\n$1150 \\div 115 = 10$, so you need $10$ times as much seed: $10 \\times 5 = 50$ kg.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "units": ["kg"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t228-2",
+      "stem_md": "$4$ kg of grass seed covers $90$ m².\n\nHow many kilograms are needed to cover $630$ m²?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Mass and area are in direct proportion.\n\n$630 \\div 90 = 7$, so you need $7$ times as much seed: $7 \\times 4 = 28$ kg.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 28,
+        "units": ["kg"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t228-3",
+      "stem_md": "$3$ kg of grass seed covers $72$ m².\n\nHow many kilograms are needed to cover $612$ m²?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Mass and area are in direct proportion.\n\n$612 \\div 72 = 8.5$, so you need $8.5$ times as much seed: $8.5 \\times 3 = 25.5$ kg.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25.5,
+        "units": ["kg"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t228-4",
+      "stem_md": "$6$ kg of grass seed covers $150$ m².\n\nHow many kilograms are needed to cover $1125$ m²?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Mass and area are in direct proportion.\n\n$1125 \\div 150 = 7.5$, so you need $7.5$ times as much seed: $7.5 \\times 6 = 45$ kg.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
+        "units": ["kg"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Direct proportion: practice",
+    "questions": [
+      {
+        "ref": "bank-t228-1",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t228-2",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t228-3",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t228-4",
+        "marks": 2
+      }
+    ]
+  }
 }

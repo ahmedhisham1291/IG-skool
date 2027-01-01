@@ -4,7 +4,353 @@
   "lesson": {
     "title": "Mutually exclusive events",
     "summary": "Add the probabilities of events that cannot happen together.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t229-1",
+      "stem_md": "A ball is picked at random from a bag of red, green, blue and yellow balls. The table shows some of the probabilities.\n\nWork out the probability that the ball is blue or green.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "The probabilities add up to $1$.\n\n$0.3 + 0.1 + x + 1.5x = 1$, so $2.5x = 0.6$ and $x = 0.24$.\n\nBlue or green: $0.24 + 0.1 = 0.34$. Stop only after you add green.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.34,
+        "allow_fraction": true
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Colour", "Probability"],
+          ["Red", "0.3"],
+          ["Green", "0.1"],
+          ["Blue", "x"],
+          ["Yellow", "1.5x"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "x = (1-0.3-0.1)/2.5 = 0.24, x + 0.1 = 0.34"
+      }
+    },
+    {
+      "ref": "bank-t229-2",
+      "stem_md": "A ball is picked at random from a bag of red, green, blue and yellow balls. The table shows some of the probabilities.\n\nWork out the probability that the ball is blue or green.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "The probabilities add up to $1$.\n\n$0.25 + 0.15 + x + 2x = 1$, so $3x = 0.6$ and $x = 0.2$.\n\nBlue or green: $0.2 + 0.15 = 0.35$. Stop only after you add green.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.35,
+        "allow_fraction": true
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Colour", "Probability"],
+          ["Red", "0.25"],
+          ["Green", "0.15"],
+          ["Blue", "x"],
+          ["Yellow", "2x"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "x = (1-0.25-0.15)/3 = 0.2, x + 0.15 = 0.35"
+      }
+    },
+    {
+      "ref": "bank-t229-3",
+      "stem_md": "A ball is picked at random from a bag of red, green, blue and yellow balls. The table shows some of the probabilities.\n\nWork out the probability that the ball is blue or green.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "The probabilities add up to $1$.\n\n$0.2 + 0.1 + x + 2.5x = 1$, so $3.5x = 0.7$ and $x = 0.2$.\n\nBlue or green: $0.2 + 0.1 = 0.3$. Stop only after you add green.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.3,
+        "allow_fraction": true
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Colour", "Probability"],
+          ["Red", "0.2"],
+          ["Green", "0.1"],
+          ["Blue", "x"],
+          ["Yellow", "2.5x"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "x = (1-0.2-0.1)/3.5 = 0.2, x + 0.1 = 0.3"
+      }
+    },
+    {
+      "ref": "bank-t229-4",
+      "stem_md": "A ball is picked at random from a bag of red, green, blue and yellow balls. The table shows some of the probabilities.\n\nWork out the probability that the ball is blue or green.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "The probabilities add up to $1$.\n\n$0.35 + 0.05 + x + 3x = 1$, so $4x = 0.6$ and $x = 0.15$.\n\nBlue or green: $0.15 + 0.05 = 0.2$. Stop only after you add green.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.2,
+        "allow_fraction": true
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Colour", "Probability"],
+          ["Red", "0.35"],
+          ["Green", "0.05"],
+          ["Blue", "x"],
+          ["Yellow", "3x"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "x = (1-0.35-0.05)/4 = 0.15, x + 0.05 = 0.2"
+      }
+    },
+    {
+      "ref": "bank-t230-1",
+      "stem_md": "A bag has red, blue, green and yellow counters. The probability of picking red is $0.15$, blue $0.05$ and green $0.35$.\n\nWork out the probability of picking red or yellow.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find yellow first: $1 - 0.15 - 0.05 - 0.35 = 0.45$.\n\nThe events cannot happen together, so add: $0.15 + 0.45 = 0.6$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.6,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t230-2",
+      "stem_md": "A bag has red, blue, green and yellow counters. The probability of picking red is $0.22$, blue $0.18$ and green $0.4$.\n\nWork out the probability of picking red or yellow.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find yellow first: $1 - 0.22 - 0.18 - 0.4 = 0.2$.\n\nThe events cannot happen together, so add: $0.22 + 0.2 = 0.42$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.42,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t230-3",
+      "stem_md": "A bag has red, blue, green and yellow counters. The probability of picking red is $0.1$, blue $0.25$ and green $0.3$.\n\nWork out the probability of picking red or yellow.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find yellow first: $1 - 0.1 - 0.25 - 0.3 = 0.35$.\n\nThe events cannot happen together, so add: $0.1 + 0.35 = 0.45$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.45,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t230-4",
+      "stem_md": "A bag has red, blue, green and yellow counters. The probability of picking red is $0.3$, blue $0.05$ and green $0.45$.\n\nWork out the probability of picking red or yellow.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find yellow first: $1 - 0.3 - 0.05 - 0.45 = 0.2$.\n\nThe events cannot happen together, so add: $0.3 + 0.2 = 0.5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.5,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t231-1",
+      "stem_md": "In a game Omar can win, draw or lose. The probability that he loses is $50\\%$ and that he draws is $20\\%$.\n\nWork out the probability that he wins, as a percentage.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "One of the three must happen, so the probabilities add up to $100\\%$.\n\n$100\\% - 50\\% - 20\\% = 30\\%$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "bank-t231-2",
+      "stem_md": "In a game Omar can win, draw or lose. The probability that he loses is $45\\%$ and that he draws is $25\\%$.\n\nWork out the probability that he wins, as a percentage.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "One of the three must happen, so the probabilities add up to $100\\%$.\n\n$100\\% - 45\\% - 25\\% = 30\\%$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "bank-t231-3",
+      "stem_md": "In a game Omar can win, draw or lose. The probability that he loses is $35\\%$ and that he draws is $40\\%$.\n\nWork out the probability that he wins, as a percentage.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "One of the three must happen, so the probabilities add up to $100\\%$.\n\n$100\\% - 35\\% - 40\\% = 25\\%$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "bank-t231-4",
+      "stem_md": "In a game Omar can win, draw or lose. The probability that he loses is $60\\%$ and that he draws is $15\\%$.\n\nWork out the probability that he wins, as a percentage.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "One of the three must happen, so the probabilities add up to $100\\%$.\n\n$100\\% - 60\\% - 15\\% = 25\\%$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "bank-t361-1",
+      "stem_md": "A letter is picked at random from a book. The probability of $A$ is $0.08$, of $I$ is $0.05$, of $O$ is $0.09$ and of $U$ is $0.03$. The letter $E$ is twice as likely as the letter $I$.\n\n$A$, $E$, $I$, $O$ and $U$ are the vowels. Work out the probability that the letter is not a vowel.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "$E$: $2 \\times 0.05 = 0.1$.\n\nAll vowels: $0.08 + 0.1 + 0.05 + 0.09 + 0.03 = 0.35$.\n\nNot a vowel: $1 - 0.35 = 0.65$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.65,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t361-2",
+      "stem_md": "A letter is picked at random from a book. The probability of $A$ is $0.07$, of $I$ is $0.06$, of $O$ is $0.08$ and of $U$ is $0.05$. The letter $E$ is twice as likely as the letter $I$.\n\n$A$, $E$, $I$, $O$ and $U$ are the vowels. Work out the probability that the letter is not a vowel.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "$E$: $2 \\times 0.06 = 0.12$.\n\nAll vowels: $0.07 + 0.12 + 0.06 + 0.08 + 0.05 = 0.38$.\n\nNot a vowel: $1 - 0.38 = 0.62$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.62,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t361-3",
+      "stem_md": "A letter is picked at random from a book. The probability of $A$ is $0.1$, of $I$ is $0.04$, of $O$ is $0.12$ and of $U$ is $0.06$. The letter $E$ is twice as likely as the letter $I$.\n\n$A$, $E$, $I$, $O$ and $U$ are the vowels. Work out the probability that the letter is not a vowel.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "$E$: $2 \\times 0.04 = 0.08$.\n\nAll vowels: $0.1 + 0.08 + 0.04 + 0.12 + 0.06 = 0.4$.\n\nNot a vowel: $1 - 0.4 = 0.6$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.6,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t361-4",
+      "stem_md": "A letter is picked at random from a book. The probability of $A$ is $0.05$, of $I$ is $0.08$, of $O$ is $0.11$ and of $U$ is $0.03$. The letter $E$ is twice as likely as the letter $I$.\n\n$A$, $E$, $I$, $O$ and $U$ are the vowels. Work out the probability that the letter is not a vowel.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "$E$: $2 \\times 0.08 = 0.16$.\n\nAll vowels: $0.05 + 0.16 + 0.08 + 0.11 + 0.03 = 0.43$.\n\nNot a vowel: $1 - 0.43 = 0.57$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.57,
+        "allow_fraction": true
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Mutually exclusive events: practice",
+    "questions": [
+      {
+        "ref": "bank-t231-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t231-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t231-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t231-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t230-3",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t230-4",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t230-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t230-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t361-1",
+        "marks": 3,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t361-2",
+        "marks": 3,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t361-3",
+        "marks": 3,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t361-4",
+        "marks": 3,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t229-1",
+        "marks": 4,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t229-2",
+        "marks": 4,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t229-3",
+        "marks": 4,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t229-4",
+        "marks": 4,
+        "slot": 10
+      }
+    ]
+  }
 }

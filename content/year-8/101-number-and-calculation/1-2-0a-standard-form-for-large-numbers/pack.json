@@ -4,7 +4,149 @@
   "lesson": {
     "title": "Standard form for large numbers",
     "summary": "Write a large number in standard form.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t107-1",
+      "stem_md": "Write $70\\,000$ in standard form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write a number from $1$ up to $10$, then multiply by a power of $10$.\n\nThe digits move $4$ places, so $70\\,000 = 7 \\times 10^{4}$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7*10^4"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "bank-t107-2",
+      "stem_md": "Write $6\\,200\\,000$ in standard form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write a number from $1$ up to $10$, then multiply by a power of $10$.\n\nThe digits move $6$ places, so $6\\,200\\,000 = 6.2 \\times 10^{6}$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6.2*10^6"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "bank-t107-3",
+      "stem_md": "Write $450\\,000$ in standard form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write a number from $1$ up to $10$, then multiply by a power of $10$.\n\nThe digits move $5$ places, so $450\\,000 = 4.5 \\times 10^{5}$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4.5*10^5"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "bank-t107-4",
+      "stem_md": "Write $38\\,000$ in standard form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write a number from $1$ up to $10$, then multiply by a power of $10$.\n\nThe digits move $4$ places, so $38\\,000 = 3.8 \\times 10^{4}$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3.8*10^4"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "bank-t117-1",
+      "stem_md": "Work out $(3 \\times 10^5) \\div (2 \\times 10^4)$. Write your answer as an ordinary number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the first parts and the powers of $10$ apart.\n\n$3 \\div 2 = 1.5$ and $10^5 \\div 10^4 = 10^1$.\n\n$1.5 \\times 10 = 15$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t117-2",
+      "stem_md": "Work out $(4 \\times 10^6) \\div (2 \\times 10^3)$. Write your answer as an ordinary number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the first parts and the powers of $10$ apart.\n\n$4 \\div 2 = 2$ and $10^6 \\div 10^3 = 10^3$.\n\n$2 \\times 1000 = 2000$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2000,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t117-3",
+      "stem_md": "Work out $(2 \\times 10^7) \\div (4 \\times 10^5)$. Write your answer as an ordinary number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the first parts and the powers of $10$ apart.\n\n$2 \\div 4 = 0.5$ and $10^7 \\div 10^5 = 10^2$.\n\n$0.5 \\times 100 = 50$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t117-4",
+      "stem_md": "Work out $(6 \\times 10^5) \\div (1.5 \\times 10^4)$. Write your answer as an ordinary number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the first parts and the powers of $10$ apart.\n\n$6 \\div 1.5 = 4$ and $10^5 \\div 10^4 = 10^1$.\n\n$4 \\times 10 = 40$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "form": "number"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Standard form for large numbers: practice",
+    "questions": [
+      {
+        "ref": "bank-t107-1",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t107-2",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t107-3",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t107-4",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t117-1",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t117-2",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t117-3",
+        "marks": 2
+      },
+      {
+        "ref": "bank-t117-4",
+        "marks": 2
+      }
+    ]
+  }
 }

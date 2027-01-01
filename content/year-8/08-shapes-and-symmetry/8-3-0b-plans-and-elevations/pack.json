@@ -243,25 +243,152 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "reasoning", "3d shapes", "plans and elevations"]
+    },
+    {
+      "ref": "bank-t336-1",
+      "stem_md": "The shape is made from cubes with edges of $1$ cm. No cubes are hidden.\n\nHow many squares are in its plan view?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The plan is the view from above. Each pile of cubes shows one square, however high it is.\n\nThere are $4$ piles, so the plan has $4$ squares. It is not the number of cubes, $6$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["squares"]
+      },
+      "figure": {
+        "kind": "solid",
+        "solid": {
+          "form": "cubes",
+          "heights": [
+            [3, 1, 1],
+            [1, 0, 0]
+          ],
+          "paper": true
+        }
+      },
+      "figure_check": {
+        "measure": "plan_squares"
+      }
+    },
+    {
+      "ref": "bank-t336-2",
+      "stem_md": "The shape is made from cubes with edges of $1$ cm. No cubes are hidden.\n\nHow many squares are in its plan view?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The plan is the view from above. Each pile of cubes shows one square, however high it is.\n\nThere are $5$ piles, so the plan has $5$ squares. It is not the number of cubes, $6$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["squares"]
+      },
+      "figure": {
+        "kind": "solid",
+        "solid": {
+          "form": "cubes",
+          "heights": [
+            [2, 1],
+            [1, 1],
+            [1, 0]
+          ],
+          "paper": true
+        }
+      },
+      "figure_check": {
+        "measure": "plan_squares"
+      }
+    },
+    {
+      "ref": "bank-t336-3",
+      "stem_md": "The shape is made from cubes with edges of $1$ cm. No cubes are hidden.\n\nHow many squares are in its plan view?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The plan is the view from above. Each pile of cubes shows one square, however high it is.\n\nThere are $3$ piles, so the plan has $3$ squares. It is not the number of cubes, $6$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["squares"]
+      },
+      "figure": {
+        "kind": "solid",
+        "solid": {
+          "form": "cubes",
+          "heights": [[3, 2, 1]],
+          "paper": true
+        }
+      },
+      "figure_check": {
+        "measure": "plan_squares"
+      }
+    },
+    {
+      "ref": "bank-t336-4",
+      "stem_md": "The shape is made from cubes with edges of $1$ cm. No cubes are hidden.\n\nHow many squares are in its plan view?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The plan is the view from above. Each pile of cubes shows one square, however high it is.\n\nThere are $6$ piles, so the plan has $6$ squares. It is not the number of cubes, $7$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["squares"]
+      },
+      "figure": {
+        "kind": "solid",
+        "solid": {
+          "form": "cubes",
+          "heights": [
+            [2, 1, 1, 1],
+            [1, 1, 0, 0]
+          ],
+          "paper": true
+        }
+      },
+      "figure_check": {
+        "measure": "plan_squares"
+      }
     }
   ],
   "quiz": {
     "title": "Plans and elevations: quiz",
     "questions": [
       {
-        "ref": "q06-pyramid-front"
+        "ref": "q06-pyramid-front",
+        "marks": 1
       },
       {
-        "ref": "q13-name-from-views"
+        "ref": "q13-name-from-views",
+        "marks": 1
       },
       {
-        "ref": "e14-front-area"
+        "ref": "e14-front-area",
+        "marks": 2
       },
       {
-        "ref": "s4-cubes-plan"
+        "ref": "s4-cubes-plan",
+        "marks": 2
       },
       {
-        "ref": "q16-top-view-name"
+        "ref": "q16-top-view-name",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t336-1",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t336-2",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t336-3",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t336-4",
+        "marks": 1
       }
     ]
   }

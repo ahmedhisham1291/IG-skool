@@ -4,7 +4,149 @@
   "lesson": {
     "title": "Is it a term?",
     "summary": "Decide whether a number is in a linear sequence.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t275-1",
+      "stem_md": "A sequence begins $22, \\; 17, \\; 12, \\; 7$ and goes on in the same way.\n\nWhich of these numbers is in the sequence?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The sequence goes down by $5$ from $22$, so the distance from $22$ must be a multiple of $5$.\n\n$22 - (-23) = 45 = 9 \\times 5$, so $-23$ is in it. The other distances are not multiples of $5$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-24$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-30$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-20$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-23$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t275-2",
+      "stem_md": "A sequence begins $19, \\; 15, \\; 11, \\; 7$ and goes on in the same way.\n\nWhich of these numbers is in the sequence?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The sequence goes down by $4$ from $19$, so the distance from $19$ must be a multiple of $4$.\n\n$19 - (-21) = 40 = 10 \\times 4$, so $-21$ is in it. The other distances are not multiples of $4$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-20$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-23$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-21$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-18$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t275-3",
+      "stem_md": "A sequence begins $25, \\; 19, \\; 13, \\; 7$ and goes on in the same way.\n\nWhich of these numbers is in the sequence?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The sequence goes down by $6$ from $25$, so the distance from $25$ must be a multiple of $6$.\n\n$25 - (-17) = 42 = 7 \\times 6$, so $-17$ is in it. The other distances are not multiples of $6$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-17$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-15$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-20$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-25$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t275-4",
+      "stem_md": "A sequence begins $16, \\; 9, \\; 2, \\; -5$ and goes on in the same way.\n\nWhich of these numbers is in the sequence?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The sequence goes down by $7$ from $16$, so the distance from $16$ must be a multiple of $7$.\n\n$16 - (-26) = 42 = 6 \\times 7$, so $-26$ is in it. The other distances are not multiples of $7$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-28$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-30$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-20$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-26$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Is it a term?: practice",
+    "questions": [
+      {
+        "ref": "bank-t275-1",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t275-2",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t275-3",
+        "marks": 1
+      },
+      {
+        "ref": "bank-t275-4",
+        "marks": 1
+      }
+    ]
+  }
 }

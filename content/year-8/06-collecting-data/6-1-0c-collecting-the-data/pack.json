@@ -1140,129 +1140,299 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "data collection sheet", "explain"]
+    },
+    {
+      "ref": "bank-t045-1",
+      "stem_md": "Hana wants to find out what people think of the food in a canteen. She will talk to each person instead of giving them a questionnaire.\n\nWhat is one advantage of this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Think about what is different in an interview: two people talk to each other.\n\nSo a question can be explained. But interviews take a long time, and a questionnaire reaches many people faster.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nobody has to give an answer"
+        },
+        {
+          "id": "b",
+          "text_md": "She does not need to choose a sample"
+        },
+        {
+          "id": "c",
+          "text_md": "She can ask a very large number of people quickly"
+        },
+        {
+          "id": "d",
+          "text_md": "She can explain a question that is not understood"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t045-2",
+      "stem_md": "Hana wants to find out what people think of a new sports hall. She will talk to each person instead of giving them a questionnaire.\n\nWhat is one advantage of this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Think about what is different in an interview: two people talk to each other.\n\nSo a question can be explained. But interviews take a long time, and a questionnaire reaches many people faster.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nobody has to give an answer"
+        },
+        {
+          "id": "b",
+          "text_md": "She can ask a very large number of people quickly"
+        },
+        {
+          "id": "c",
+          "text_md": "She does not need to choose a sample"
+        },
+        {
+          "id": "d",
+          "text_md": "She can explain a question that is not understood"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t045-3",
+      "stem_md": "Hana wants to find out what people think of the school library. She will talk to each person instead of giving them a questionnaire.\n\nWhat is one advantage of this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Think about what is different in an interview: two people talk to each other.\n\nSo a question can be explained. But interviews take a long time, and a questionnaire reaches many people faster.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She does not need to choose a sample"
+        },
+        {
+          "id": "b",
+          "text_md": "Nobody has to give an answer"
+        },
+        {
+          "id": "c",
+          "text_md": "She can ask a very large number of people quickly"
+        },
+        {
+          "id": "d",
+          "text_md": "She can explain a question that is not understood"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t045-4",
+      "stem_md": "Hana wants to find out what people think of a swimming club. She will talk to each person instead of giving them a questionnaire.\n\nWhat is one advantage of this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Think about what is different in an interview: two people talk to each other.\n\nSo a question can be explained. But interviews take a long time, and a questionnaire reaches many people faster.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She can ask a very large number of people quickly"
+        },
+        {
+          "id": "b",
+          "text_md": "She can explain a question that is not understood"
+        },
+        {
+          "id": "c",
+          "text_md": "She does not need to choose a sample"
+        },
+        {
+          "id": "d",
+          "text_md": "Nobody has to give an answer"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
     }
   ],
   "quiz": {
     "title": "Collecting the data: quiz",
     "questions": [
       {
-        "ref": "q16-interview",
+        "ref": "bank-t045-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t045-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t045-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t045-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "q16-interview",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "cd01-questionnaire",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "cd02-observation",
-        "slot": 1
-      },
-      {
-        "ref": "cd03-best-birds",
+        "marks": 1,
         "slot": 2
-      },
-      {
-        "ref": "cd04-best-steps",
-        "slot": 2
-      },
-      {
-        "ref": "cd05-best-bin",
-        "slot": 2
-      },
-      {
-        "ref": "cd06-ask-opinion",
-        "slot": 3
-      },
-      {
-        "ref": "cd07-ask-dream-trip",
-        "slot": 3
-      },
-      {
-        "ref": "cd08-ask-story",
-        "slot": 3
-      },
-      {
-        "ref": "cd09-adv-interview",
-        "slot": 4
-      },
-      {
-        "ref": "cd10-adv-questionnaire",
-        "slot": 4
-      },
-      {
-        "ref": "cd11-adv-interview-explain",
-        "slot": 4
-      },
-      {
-        "ref": "cd12-dis-interview",
-        "slot": 5
-      },
-      {
-        "ref": "cd13-dis-questionnaire",
-        "slot": 5
-      },
-      {
-        "ref": "cd14-dis-questionnaire-clear",
-        "slot": 5
-      },
-      {
-        "ref": "e25-missing-column",
-        "slot": 6
-      },
-      {
-        "ref": "cd15-missing-age",
-        "slot": 6
-      },
-      {
-        "ref": "cd16-missing-day",
-        "slot": 6
-      },
-      {
-        "ref": "cd17-extra-column-name",
-        "slot": 7
-      },
-      {
-        "ref": "cd18-extra-column-phone",
-        "slot": 7
-      },
-      {
-        "ref": "cd19-extra-column-shirt",
-        "slot": 7
-      },
-      {
-        "ref": "cd20-better-sheet-swim",
-        "slot": 8
-      },
-      {
-        "ref": "cd21-better-sheet-read",
-        "slot": 8
-      },
-      {
-        "ref": "cd22-better-sheet-bus",
-        "slot": 8
-      },
-      {
-        "ref": "cd23-test-sheet-unit",
-        "slot": 9
-      },
-      {
-        "ref": "cd24-test-sheet-other",
-        "slot": 9
-      },
-      {
-        "ref": "cd25-test-sheet-fast",
-        "slot": 9
       },
       {
         "ref": "cd26-method-type-plants",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "cd27-method-type-dice",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "cd28-method-type-kite",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "cd03-best-birds",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "cd04-best-steps",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "cd05-best-bin",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "cd06-ask-opinion",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "cd07-ask-dream-trip",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "cd08-ask-story",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "cd09-adv-interview",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "cd10-adv-questionnaire",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "cd11-adv-interview-explain",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "cd12-dis-interview",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "cd13-dis-questionnaire",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "cd14-dis-questionnaire-clear",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "e25-missing-column",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "cd15-missing-age",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "cd16-missing-day",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "cd17-extra-column-name",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "cd18-extra-column-phone",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "cd19-extra-column-shirt",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "cd20-better-sheet-swim",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "cd21-better-sheet-read",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "cd22-better-sheet-bus",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "cd23-test-sheet-unit",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "cd24-test-sheet-other",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "cd25-test-sheet-fast",
+        "marks": 1,
         "slot": 10
       }
     ]

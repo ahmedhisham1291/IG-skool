@@ -206,34 +206,118 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "equation of a line", "rate of change"]
+    },
+    {
+      "ref": "bank-t080-1",
+      "stem_md": "Hiring a tent costs a fixed charge of $80$ pounds, and $50$ pounds for each day. The total cost for $n$ days is $380$ pounds.\n\nWork out the value of $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the cost as a formula: $50n + 80 = 380$.\n\nTake off the fixed charge, then divide: $300 \\div 50 = 6$. The fixed charge is paid only once.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
+      }
+    },
+    {
+      "ref": "bank-t080-2",
+      "stem_md": "Hiring a tent costs a fixed charge of $25$ pounds, and $40$ pounds for each day. The total cost for $n$ days is $385$ pounds.\n\nWork out the value of $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the cost as a formula: $40n + 25 = 385$.\n\nTake off the fixed charge, then divide: $360 \\div 40 = 9$. The fixed charge is paid only once.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      }
+    },
+    {
+      "ref": "bank-t080-3",
+      "stem_md": "Hiring a tent costs a fixed charge of $30$ pounds, and $65$ pounds for each day. The total cost for $n$ days is $290$ pounds.\n\nWork out the value of $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the cost as a formula: $65n + 30 = 290$.\n\nTake off the fixed charge, then divide: $260 \\div 65 = 4$. The fixed charge is paid only once.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      }
+    },
+    {
+      "ref": "bank-t080-4",
+      "stem_md": "Hiring a tent costs a fixed charge of $60$ pounds, and $35$ pounds for each day. The total cost for $n$ days is $340$ pounds.\n\nWork out the value of $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the cost as a formula: $35n + 60 = 340$.\n\nTake off the fixed charge, then divide: $280 \\div 35 = 8$. The fixed charge is paid only once.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8
+      }
     }
   ],
   "quiz": {
     "title": "A fixed charge and a rate: quiz",
     "questions": [
       {
-        "ref": "ig05-c-to-f"
+        "ref": "ig05-c-to-f",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "ig06-kg-to-lb"
+        "ref": "ig47-charge-per-km",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "ig25-inch-cm"
+        "ref": "ig06-kg-to-lb",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "ig41-not-through-zero"
+        "ref": "ig25-inch-cm",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "ig46-fixed-charge-read"
+        "ref": "ig41-not-through-zero",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "ig47-charge-per-km"
+        "ref": "ig46-fixed-charge-read",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "ig49-equation-origin"
+        "ref": "bank-t080-3",
+        "marks": 2,
+        "slot": 6
       },
       {
-        "ref": "ig57-exchange-rate"
+        "ref": "bank-t080-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "ig49-equation-origin",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "ig57-exchange-rate",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t080-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t080-2",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

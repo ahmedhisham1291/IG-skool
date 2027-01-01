@@ -807,129 +807,331 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "alternate angles", "bearings"]
+    },
+    {
+      "ref": "bank-t093-1",
+      "stem_md": "The bearing of $B$ from $A$ is $070^\\circ$.\n\nWork out the bearing of $A$ from $B$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back you turn half a circle, so add $180^\\circ$.\n\n$70 + 180 = 250$. The north lines are parallel, so you can also use the angles between parallel lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 250,
+        "kind": "bearing"
+      },
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "A",
+        "legs": [
+          {
+            "from": "A",
+            "to": "B",
+            "bearing": 70,
+            "distance": 5
+          }
+        ],
+        "north": ["A", "B"],
+        "angles": [
+          {
+            "at": "A",
+            "to": "B"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "B",
+        "to": "A"
+      }
+    },
+    {
+      "ref": "bank-t093-2",
+      "stem_md": "The bearing of $B$ from $A$ is $115^\\circ$.\n\nWork out the bearing of $A$ from $B$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back you turn half a circle, so add $180^\\circ$.\n\n$115 + 180 = 295$. The north lines are parallel, so you can also use the angles between parallel lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 295,
+        "kind": "bearing"
+      },
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "A",
+        "legs": [
+          {
+            "from": "A",
+            "to": "B",
+            "bearing": 115,
+            "distance": 5
+          }
+        ],
+        "north": ["A", "B"],
+        "angles": [
+          {
+            "at": "A",
+            "to": "B"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "B",
+        "to": "A"
+      }
+    },
+    {
+      "ref": "bank-t093-3",
+      "stem_md": "The bearing of $B$ from $A$ is $048^\\circ$.\n\nWork out the bearing of $A$ from $B$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back you turn half a circle, so add $180^\\circ$.\n\n$48 + 180 = 228$. The north lines are parallel, so you can also use the angles between parallel lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 228,
+        "kind": "bearing"
+      },
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "A",
+        "legs": [
+          {
+            "from": "A",
+            "to": "B",
+            "bearing": 48,
+            "distance": 5
+          }
+        ],
+        "north": ["A", "B"],
+        "angles": [
+          {
+            "at": "A",
+            "to": "B"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "B",
+        "to": "A"
+      }
+    },
+    {
+      "ref": "bank-t093-4",
+      "stem_md": "The bearing of $B$ from $A$ is $132^\\circ$.\n\nWork out the bearing of $A$ from $B$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back you turn half a circle, so add $180^\\circ$.\n\n$132 + 180 = 312$. The north lines are parallel, so you can also use the angles between parallel lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 312,
+        "kind": "bearing"
+      },
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "A",
+        "legs": [
+          {
+            "from": "A",
+            "to": "B",
+            "bearing": 132,
+            "distance": 5
+          }
+        ],
+        "north": ["A", "B"],
+        "angles": [
+          {
+            "at": "A",
+            "to": "B"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "B",
+        "to": "A"
+      }
     }
   ],
   "quiz": {
     "title": "Bearings using alternate angles: quiz",
     "questions": [
       {
-        "ref": "q07-back-bearing-040",
+        "ref": "bank-t093-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t093-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t093-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t093-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "q07-back-bearing-040",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "s02-back-168",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "bb13-back-072",
-        "slot": 1
-      },
-      {
-        "ref": "q08-back-bearing-250",
+        "marks": 1,
         "slot": 2
-      },
-      {
-        "ref": "bb01-back-205",
-        "slot": 2
-      },
-      {
-        "ref": "bb14-back-330",
-        "slot": 2
-      },
-      {
-        "ref": "k-rule-a",
-        "slot": 3
-      },
-      {
-        "ref": "k-rule-b",
-        "slot": 3
-      },
-      {
-        "ref": "k-rule-c",
-        "slot": 3
-      },
-      {
-        "ref": "k-alternate-a",
-        "slot": 4
-      },
-      {
-        "ref": "k-alternate-b",
-        "slot": 4
-      },
-      {
-        "ref": "k-alternate-c",
-        "slot": 4
-      },
-      {
-        "ref": "k-add-or-subtract-a",
-        "slot": 5
-      },
-      {
-        "ref": "k-add-or-subtract-b",
-        "slot": 5
-      },
-      {
-        "ref": "k-add-or-subtract-c",
-        "slot": 5
-      },
-      {
-        "ref": "e09-lighthouse-back",
-        "slot": 6
-      },
-      {
-        "ref": "bb02-farm-village",
-        "slot": 6
-      },
-      {
-        "ref": "bb03-tent-well",
-        "slot": 6
-      },
-      {
-        "ref": "k-small-a",
-        "slot": 7
-      },
-      {
-        "ref": "k-small-b",
-        "slot": 7
-      },
-      {
-        "ref": "k-small-c",
-        "slot": 7
-      },
-      {
-        "ref": "k-nearly-full-a",
-        "slot": 8
-      },
-      {
-        "ref": "k-nearly-full-b",
-        "slot": 8
-      },
-      {
-        "ref": "k-nearly-full-c",
-        "slot": 8
-      },
-      {
-        "ref": "q13-mona-back-bearing",
-        "slot": 9
-      },
-      {
-        "ref": "bb04-mistake-tamer",
-        "slot": 9
-      },
-      {
-        "ref": "bb05-mistake-salma",
-        "slot": 9
       },
       {
         "ref": "k-pair-a",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "k-pair-b",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "k-pair-c",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "q08-back-bearing-250",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bb01-back-205",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bb14-back-330",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "k-rule-a",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "k-rule-b",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "k-rule-c",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "k-alternate-a",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "k-alternate-b",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "k-alternate-c",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "k-add-or-subtract-a",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "k-add-or-subtract-b",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "k-add-or-subtract-c",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "e09-lighthouse-back",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bb02-farm-village",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bb03-tent-well",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "k-small-a",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "k-small-b",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "k-small-c",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "k-nearly-full-a",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "k-nearly-full-b",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "k-nearly-full-c",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "q13-mona-back-bearing",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "bb04-mistake-tamer",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "bb05-mistake-salma",
+        "marks": 1,
         "slot": 10
       }
     ]
