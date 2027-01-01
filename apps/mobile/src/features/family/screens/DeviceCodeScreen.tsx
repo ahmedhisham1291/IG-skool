@@ -176,8 +176,9 @@ export function DeviceCodeScreen({ kidId }: { kidId: string }) {
           error={failure ? showError(failure) : null}
           onRequest={() => code.mutate()}
           onShare={(value) =>
-            Share.share({ message: words.shareMessage(kidName(kid), formatKidCode(value)) }).catch(
-              () => logger.error('device_code_share_failed', { where: 'DeviceCodeScreen' }),
+            // The digits alone: the share sheet's Copy takes the whole message, and the child pastes it.
+            Share.share({ message: value }).catch(() =>
+              logger.error('device_code_share_failed', { where: 'DeviceCodeScreen' }),
             )
           }
           onUseHere={(value) => handOver.mutate(value)}

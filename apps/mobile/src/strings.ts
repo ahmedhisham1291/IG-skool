@@ -1276,8 +1276,6 @@ export const strings = {
       rules: (name: string) =>
         `The code works once, for ${name} only, for 10 minutes. Signing in on a new device signs the old one out.`,
       share: 'Share code',
-      shareMessage: (name: string, code: string) =>
-        `${name}, your IG-Skool sign-in code is ${code}. It works once, for 10 minutes.`,
       useHere: 'Use on this phone',
       useHereTitle: 'Use the code on this phone?',
       useHereBody: (name: string) =>

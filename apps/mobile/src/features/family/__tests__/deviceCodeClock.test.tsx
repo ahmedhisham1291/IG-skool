@@ -2,6 +2,7 @@
 // 11 minutes ahead showed no code at all (D-33, docs/adr/0142).
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { Share } from 'react-native';
 import { strings } from '@/strings';
 import { fetchKids, requestDeviceCode } from '../api/kids';
 import { SAMPLE_KID_ID, sampleKids } from '../model/samples';
@@ -65,6 +66,14 @@ it.each([
   await wait(6_000);
   expect(screen.queryByText('4820 7153')).toBeNull();
   expect(screen.getByText(words.expired)).toBeTruthy();
+});
+
+it('shares the eight digits and nothing else, so that a copy can be pasted', async () => {
+  const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction' });
+  await askFor(0);
+  await fireEvent.press(screen.getByText(words.share));
+  expect(share).toHaveBeenCalledWith({ message: '48207153' });
+  share.mockRestore();
 });
 
 it('has let the code go when the app comes back after its time, its timers asleep', async () => {
