@@ -69,7 +69,9 @@ it.each([
 });
 
 it('shares the eight digits and nothing else, so that a copy can be pasted', async () => {
-  const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction' });
+  const share = jest
+    .spyOn(Share, 'share')
+    .mockResolvedValue({ action: 'sharedAction', activityType: undefined });
   await askFor(0);
   await fireEvent.press(screen.getByText(words.share));
   expect(share).toHaveBeenCalledWith({ message: '48207153' });
