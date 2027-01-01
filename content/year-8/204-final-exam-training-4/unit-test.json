@@ -32,6 +32,19 @@
       }
     },
     {
+      "ref": "t237-c1",
+      "stem_md": "The probability that a spinner lands on red is $\\frac{3}{7}$. It is spun $210$ times.\n\nHow many times do you expect it to land on red?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply the probability by the number of spins.\n\n$\\frac{3}{7} \\times 210 = 210 \\div 7 \\times 3 = 90$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 90,
+        "units": ["times"]
+      }
+    },
+    {
       "ref": "t126-a1",
       "stem_md": "Simplify $(a^3)^4$.",
       "marks": 1,
@@ -54,6 +67,19 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["a^10"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "t126-c1",
+      "stem_md": "Simplify $(a^3)^5$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$(a^3)^5$ means $a^3$ multiplied by itself $5$ times, so multiply the indices.\n\n$3 \\times 5 = 15$, which gives $a^{15}$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["a^15"],
         "form": "simplest"
       }
     },
@@ -111,6 +137,36 @@
         {
           "id": "d",
           "text_md": "$30$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "t141-c2",
+      "stem_md": "Which is the best estimate of $311.5 \\times 0.0688$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Round each number to one significant figure, then multiply.\n\n$300 \\times 0.07$ gives the estimate. Do not round $0.0688$ to $1$ or $0$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$210$"
+        },
+        {
+          "id": "b",
+          "text_md": "$21$"
+        },
+        {
+          "id": "c",
+          "text_md": "$312$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2.1$"
         }
       ],
       "answer_key": {
@@ -178,6 +234,36 @@
       }
     },
     {
+      "ref": "t161-c1",
+      "stem_md": "Small packets hold $8$ pencils and large packets hold $12$ pencils. Ali buys $m$ small packets and $n$ large packets. He gets $132$ pencils.\n\nWhich equation shows this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Work out the pencils in each kind of packet, then add.\n\n$m$ small packets hold $8 \\times m$ pencils and $n$ large packets hold $12 \\times n$ pencils. Check that each letter stands beside the size of its own packet.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$20(m + n) = 132$"
+        },
+        {
+          "id": "b",
+          "text_md": "$8m + 12n = 132$"
+        },
+        {
+          "id": "c",
+          "text_md": "$12m + 8n = 132$"
+        },
+        {
+          "id": "d",
+          "text_md": "$m + n = 132$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
       "ref": "t108-a2",
       "stem_md": "Write $0.0407$ in standard form.",
       "marks": 1,
@@ -200,6 +286,19 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["5.6*10^-5"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "t108-c2",
+      "stem_md": "Write $0.000902$ in standard form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The first part must be from $1$ up to $10$: here it is $9.02$.\n\nThe digits move $4$ places, and the number is less than $1$, so the power is negative: $9.02 \\times 10^{-4}$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["9.02*10^-4"],
         "form": "standard_form"
       }
     },
@@ -230,6 +329,19 @@
       }
     },
     {
+      "ref": "t276-c1",
+      "stem_md": "A function machine subtracts $6$ and then adds $15$. Another machine does the same thing in one step: it adds a number.\n\nWhich number does it add?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtracting $6$ and adding $15$ together is $-6 + 15 = 9$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "form": "number"
+      }
+    },
+    {
       "ref": "t181-a1",
       "stem_md": "Work out the size of one exterior angle of a regular polygon with $10$ sides.",
       "marks": 1,
@@ -252,6 +364,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 30,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "t181-c1",
+      "stem_md": "Work out the size of one exterior angle of a regular polygon with $20$ sides.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The exterior angles of any polygon add up to $360^\\circ$. In a regular polygon they are all equal.\n\n$360 \\div 20 = 18^\\circ$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
         "units": ["°", "degrees"]
       }
     },
@@ -394,6 +519,75 @@
       }
     },
     {
+      "ref": "t198-c1",
+      "stem_md": "Triangle $Q$ is the image of triangle $P$.\n\nWhich transformation takes $P$ to $Q$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The triangle has turned, and it has not been turned over, so this is a rotation.\n\nFollow one corner: $(3, 1)$ goes to $(-1, 3)$. That is a quarter turn to the left about the origin.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -6,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 7,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [3, 1],
+              [6, 1],
+              [3, 3]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [-1, 3],
+              [-1, 6],
+              [-3, 3]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "transform": "rotation",
+        "of": "P",
+        "to": "Q",
+        "centre": [0, 0],
+        "angle": 90
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A rotation of $90^\\circ$ anticlockwise about $(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "A rotation of $90^\\circ$ clockwise about $(0, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "A rotation of $180^\\circ$ about $(0, 0)$"
+        },
+        {
+          "id": "d",
+          "text_md": "A reflection in the $y$-axis"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
       "ref": "t352-a1",
       "stem_md": "The end of a prism has an area of $10$ cm². The prism is $15$ cm long.\n\nWork out the volume of the prism.",
       "marks": 1,
@@ -460,6 +654,39 @@
       }
     },
     {
+      "ref": "t352-c1",
+      "stem_md": "The end of a prism has an area of $18$ cm². The prism is $11$ cm long.\n\nWork out the volume of the prism.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Volume of a prism $=$ area of the end $\\times$ length, whatever the shape of the end.\n\n$18 \\times 11 = 198$ cm³.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 198,
+        "units": ["cm^3"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "prism",
+          "section": [
+            [1, 0],
+            [5, 0],
+            [6, 3],
+            [3, 5],
+            [0, 3]
+          ],
+          "length": 7,
+          "sides": []
+        },
+        "show": {}
+      },
+      "figure_check": {
+        "by_eye": "18 * 11 = 198"
+      }
+    },
+    {
       "ref": "t267-a1",
       "stem_md": "Work out $1.5 \\times 1.5 \\times 28$.",
       "marks": 2,
@@ -486,6 +713,19 @@
       }
     },
     {
+      "ref": "t267-c1",
+      "stem_md": "Work out $5.5 \\times 5.5 \\times 8$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$8 = 2 \\times 2 \\times 2$, so double each decimal to make whole numbers.\n\n$5.5 \\times 5.5 \\times 8 = 11 \\times 11 \\times 2 = 242$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 242,
+        "form": "number"
+      }
+    },
+    {
       "ref": "t305-a1",
       "stem_md": "A function is $y = 5x^2$. When the input is the negative integer $a$, the output is $180$.\n\nWork out the output when the input is $a + 1$.",
       "marks": 2,
@@ -508,6 +748,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 144,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t305-c1",
+      "stem_md": "A function is $y = 2x^2$. When the input is the negative integer $a$, the output is $162$.\n\nWork out the output when the input is $a + 1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$x^2 = 162 \\div 2 = 81$. $a$ is negative, so $a = -9$.\n\nThen $a + 1 = -8$, not $-10$. The output is $2 \\times (-8)^2 = 128$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 128,
         "form": "number"
       }
     },
@@ -578,6 +831,39 @@
       }
     },
     {
+      "ref": "t322-c2",
+      "stem_md": "Work out the area of the semicircle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "The area of the whole circle is $\\pi \\times 8.5^2 = 226.980\\ldots$\n\nHalf of it is $113.5$ cm². Do not forget to halve.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 113.49003461093129,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 8.5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
       "ref": "t223-a1",
       "stem_md": "Two numbers are in the ratio $3 : 5$. One of the numbers is $4.5$.\n\nThe other number has two possible values. Work out the larger one.",
       "marks": 2,
@@ -600,6 +886,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 9,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "t223-c1",
+      "stem_md": "Two numbers are in the ratio $2 : 5$. One of the numbers is $7$.\n\nThe other number has two possible values. Work out the larger one.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$7$ may be the first or the second number.\n\nWhen it is the first: $7 \\div 2 \\times 5 = 17.5$.\n\nWhen it is the second: $7 \\div 5 \\times 2 = 2.8$. The larger one is $17.5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 17.5,
         "allow_fraction": true
       }
     },
@@ -630,6 +929,19 @@
       }
     },
     {
+      "ref": "t286-c1",
+      "stem_md": "$x$ is a whole number and $5 < \\sqrt[3]{x} < 6$.\n\nHow many possible values of $x$ are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Cube all three parts: $125 < x < 216$.\n\nThe whole numbers go from $126$ to $215$. That is $215 - 125 = 90$ numbers. $125$ and $216$ are not included.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 90,
+        "units": ["values"]
+      }
+    },
+    {
       "ref": "t212-a2",
       "stem_md": "A school has $240$ girls and $360$ boys. A sample of $50$ students must have girls and boys in the same proportion as the school.\n\nHow many girls should be in the sample?",
       "marks": 2,
@@ -652,6 +964,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 27,
+        "units": ["girls"]
+      }
+    },
+    {
+      "ref": "t212-c2",
+      "stem_md": "A school has $540$ girls and $360$ boys. A sample of $70$ students must have girls and boys in the same proportion as the school.\n\nHow many girls should be in the sample?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Girls are $\\frac{540}{900}$ of the school.\n\nTake the same fraction of the sample: $\\frac{540}{900} \\times 70 = 42$. Half of the sample would be right only with equal numbers of girls and boys.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 42,
         "units": ["girls"]
       }
     },
@@ -682,6 +1007,19 @@
       }
     },
     {
+      "ref": "t145-c2",
+      "stem_md": "A machine costs $30000$ pounds. Each year it loses $40\\%$ of the value it had at the start of that year.\n\nWork out its value after $2$ years.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Each year $60\\%$ of the value is left, so multiply by $0.6$.\n\n$30000 \\times 0.6^2 = 10800$ pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10800,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
       "ref": "t287-a2",
       "stem_md": "Work out the value of $2(n - 1)^4$ when $n = 4$.",
       "marks": 2,
@@ -708,6 +1046,19 @@
       }
     },
     {
+      "ref": "t287-c2",
+      "stem_md": "Work out the value of $6(n + 2)^3$ when $n = 1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket, then the power, then multiply.\n\n$1 + 2 = 3$ and $3^3 = 27$.\n\n$6 \\times 27 = 162$. Do not multiply by $6$ before the power.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 162,
+        "form": "number"
+      }
+    },
+    {
       "ref": "t009-a1",
       "stem_md": "Mariam has $p$ stickers. Omar has $3$ fewer than Mariam. Laila has $4$ times as many as Omar.\n\nWrite an expression for the total number of stickers. Give your answer in its simplest form.",
       "marks": 2,
@@ -730,6 +1081,19 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["5p-20"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "t009-c1",
+      "stem_md": "Mariam has $p$ stickers. Omar has $4$ fewer than Mariam. Laila has $5$ times as many as Omar.\n\nWrite an expression for the total number of stickers. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write each person's number, then add.\n\nOmar has $p - 4$ and Laila has $5(p - 4) = 5p - 20$.\n\nThe total is $p + p - 4 + 5p - 20 = 7p - 24$. Remember to multiply the $4$ by $5$ too.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7p-24"],
         "form": "simplest"
       }
     },
@@ -798,6 +1162,38 @@
       }
     },
     {
+      "ref": "t374-c1",
+      "stem_md": "The bar chart shows the sizes of the potatoes in a sack. Mazen draws a pie chart of the same data.\n\nWork out the angle of the sector for medium potatoes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $12 + 8 + 10 = 30$ potatoes, so one potato is $360 \\div 30 = 12$ degrees.\n\nMedium: $8 \\times 12 = 96$ degrees.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 96,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "bars",
+        "title": "Potatoes in a sack",
+        "categories": ["Small", "Medium", "Large"],
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "series": [
+          {
+            "values": [12, 8, 10]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "8/30*360 = 96"
+      }
+    },
+    {
       "ref": "t071-a1",
       "stem_md": "Shop A sells a phone for $1500$ pounds with $20\\%$ off. Shop B sells the same phone for $1500$ pounds with $250$ pounds off.\n\nWork out how much you save by buying from the cheaper shop.",
       "marks": 3,
@@ -820,6 +1216,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 140,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "t071-c1",
+      "stem_md": "Shop A sells a phone for $1800$ pounds with $15\\%$ off. Shop B sells the same phone for $1800$ pounds with $350$ pounds off.\n\nWork out how much you save by buying from the cheaper shop.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Find how much each shop takes off.\n\nShop A takes off $1800 \\times 0.15 = 270$ pounds. Shop B takes off $350$ pounds.\n\nThe difference is $80$ pounds.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 80,
         "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
       }
     },
@@ -854,6 +1263,24 @@
         "allow_fraction": true,
         "form": "fraction",
         "written_as": ["mixed_number"]
+      }
+    },
+    {
+      "ref": "t216-c2",
+      "stem_md": "Work out $\\frac{7}{9} + 1\\frac{1}{4} \\div \\frac{5}{6}$. Give your answer as a mixed number in its simplest form.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Divide before you add.\n\n$1\\frac{1}{4} = \\frac{5}{4}$, and $\\frac{5}{4} \\div \\frac{5}{6} = \\frac{5}{4} \\times \\frac{6}{5} = \\frac{3}{2}$.\n\n$\\frac{7}{9} + \\frac{3}{2} = 2\\frac{5}{18}$. Working from left to right gives a different, wrong answer.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2.2777777777777777,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["mixed_number"],
+        "tolerance": {
+          "abs": 0.00001
+        }
       }
     },
     {
@@ -933,6 +1360,45 @@
       "figure_check": {
         "by_eye": "228 / 30 = 7.6"
       }
+    },
+    {
+      "ref": "t379-c1",
+      "stem_md": "The frequency polygon shows the masses of some strawberries. The first class starts at $8$ g, and all the classes are $4$ g wide.\n\nWork out an estimate of the mean mass. Give your answer correct to $1$ decimal place.",
+      "marks": 4,
+      "calculator": true,
+      "solution_md": "The points stand above the middle of each class: $10, 14, 18, 22$. Their heights are the frequencies: $5, 13, 9, 4$.\n\n$5 \\times 10 + 13 \\times 14 + 9 \\times 18 + 4 \\times 22 = 482$.\n\nThere are $31$ strawberries: $482 \\div 31 = 15.548\\ldots$, so the estimate is $15.5$ g.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15.548387096774194,
+        "decimal_places": 1,
+        "units": ["g"]
+      },
+      "figure": {
+        "kind": "frequency",
+        "title": "Masses of strawberries",
+        "x": {
+          "min": 4,
+          "max": 28,
+          "step": 2,
+          "label": "Mass (g)"
+        },
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "edges": [8, 12, 16, 20, 24],
+        "polygons": [
+          {
+            "values": [5, 13, 9, 4]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "482 / 31 = 15.5"
+      }
     }
   ],
   "items": [
@@ -944,6 +1410,12 @@
     },
     {
       "ref": "t237-b1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-4-0a-chance-experiments"
+    },
+    {
+      "ref": "t237-c1",
       "slot": 1,
       "marks": 1,
       "teaches": "year-8/112-probability/12-4-0a-chance-experiments"
@@ -961,6 +1433,12 @@
       "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
     },
     {
+      "ref": "t126-c1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
       "ref": "t141-a2",
       "slot": 3,
       "marks": 1,
@@ -968,6 +1446,12 @@
     },
     {
       "ref": "t141-b2",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "t141-c2",
       "slot": 3,
       "marks": 1,
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
@@ -985,6 +1469,12 @@
       "teaches": "year-8/110-graphs/10-1-0a-functions-with-two-unknowns"
     },
     {
+      "ref": "t161-c1",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-1-0a-functions-with-two-unknowns"
+    },
+    {
       "ref": "t108-a2",
       "slot": 5,
       "marks": 1,
@@ -992,6 +1482,12 @@
     },
     {
       "ref": "t108-b2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-2-0b-standard-form-for-small-numbers"
+    },
+    {
+      "ref": "t108-c2",
       "slot": 5,
       "marks": 1,
       "teaches": "year-8/101-number-and-calculation/1-2-0b-standard-form-for-small-numbers"
@@ -1009,6 +1505,12 @@
       "teaches": "year-8/09-sequences-and-functions/9-4-0a-function-machines"
     },
     {
+      "ref": "t276-c1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0a-function-machines"
+    },
+    {
       "ref": "t181-a1",
       "slot": 7,
       "marks": 1,
@@ -1016,6 +1518,12 @@
     },
     {
       "ref": "t181-b1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "t181-c1",
       "slot": 7,
       "marks": 1,
       "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
@@ -1033,6 +1541,12 @@
       "teaches": "year-8/113-position-and-transformation/13-3-0b-describing-transformations"
     },
     {
+      "ref": "t198-c1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0b-describing-transformations"
+    },
+    {
       "ref": "t352-a1",
       "slot": 9,
       "marks": 1,
@@ -1040,6 +1554,12 @@
     },
     {
       "ref": "t352-b1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
+    },
+    {
+      "ref": "t352-c1",
       "slot": 9,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0a-volume-of-any-prism"
@@ -1057,6 +1577,12 @@
       "teaches": "year-8/04-decimals/4-4-0a-making-decimal-calculations-easier"
     },
     {
+      "ref": "t267-c1",
+      "slot": 10,
+      "marks": 2,
+      "teaches": "year-8/04-decimals/4-4-0a-making-decimal-calculations-easier"
+    },
+    {
       "ref": "t305-a1",
       "slot": 11,
       "marks": 2,
@@ -1064,6 +1590,12 @@
     },
     {
       "ref": "t305-b1",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
+      "ref": "t305-c1",
       "slot": 11,
       "marks": 2,
       "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
@@ -1081,6 +1613,12 @@
       "teaches": "year-8/107-shapes-and-measurements/7-1-0c-area-of-part-of-a-circle"
     },
     {
+      "ref": "t322-c2",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0c-area-of-part-of-a-circle"
+    },
+    {
       "ref": "t223-a1",
       "slot": 13,
       "marks": 2,
@@ -1088,6 +1626,12 @@
     },
     {
       "ref": "t223-b1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "t223-c1",
       "slot": 13,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
@@ -1105,6 +1649,12 @@
       "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
     },
     {
+      "ref": "t286-c1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
+    },
+    {
       "ref": "t212-a2",
       "slot": 15,
       "marks": 2,
@@ -1112,6 +1662,12 @@
     },
     {
       "ref": "t212-b2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
+      "ref": "t212-c2",
       "slot": 15,
       "marks": 2,
       "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
@@ -1129,6 +1685,12 @@
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
     },
     {
+      "ref": "t145-c2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
+    },
+    {
       "ref": "t287-a2",
       "slot": 17,
       "marks": 2,
@@ -1136,6 +1698,12 @@
     },
     {
       "ref": "t287-b2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
+    },
+    {
+      "ref": "t287-c2",
       "slot": 17,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
@@ -1153,6 +1721,12 @@
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
     },
     {
+      "ref": "t009-c1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+    },
+    {
       "ref": "t374-a1",
       "slot": 19,
       "marks": 2,
@@ -1160,6 +1734,12 @@
     },
     {
       "ref": "t374-b1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-4-0a-comparing-pie-charts"
+    },
+    {
+      "ref": "t374-c1",
       "slot": 19,
       "marks": 2,
       "teaches": "year-8/16-interpreting-and-discussing-results/16-4-0a-comparing-pie-charts"
@@ -1177,6 +1757,12 @@
       "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
     },
     {
+      "ref": "t071-c1",
+      "slot": 20,
+      "marks": 3,
+      "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
+    },
+    {
       "ref": "t216-a2",
       "slot": 21,
       "marks": 4,
@@ -1189,6 +1775,12 @@
       "teaches": "year-8/108-fractions/8-2-0a-fractions-and-the-order-of-operations"
     },
     {
+      "ref": "t216-c2",
+      "slot": 21,
+      "marks": 4,
+      "teaches": "year-8/108-fractions/8-2-0a-fractions-and-the-order-of-operations"
+    },
+    {
       "ref": "t379-a1",
       "slot": 22,
       "marks": 4,
@@ -1196,6 +1788,12 @@
     },
     {
       "ref": "t379-b1",
+      "slot": 22,
+      "marks": 4,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "t379-c1",
       "slot": 22,
       "marks": 4,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"

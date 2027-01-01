@@ -66,6 +66,36 @@
       }
     },
     {
+      "ref": "t383-c1",
+      "stem_md": "Salma has the temperature at noon for each day of one month. She wants to show how it changes.\n\nWhich chart is best?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A time series graph joins the points in order of time, so it shows a change. A stem-and-leaf diagram puts the values in order of size and loses the days.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A stem-and-leaf diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
       "ref": "t112-a2",
       "stem_md": "Work out $4^{-2}$. Give your answer as a fraction.",
       "marks": 1,
@@ -94,6 +124,23 @@
       }
     },
     {
+      "ref": "t112-c2",
+      "stem_md": "Work out $6^{-2}$. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A negative index means \"one over\" the positive power.\n\n$6^{-2} = \\frac{1}{6^2} = \\frac{1}{36}$. The answer is small, but it is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.027777777777777776,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
       "ref": "t018-a1",
       "stem_md": "Work out $7.2 \\div 0.01$.",
       "marks": 1,
@@ -116,6 +163,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 4530,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t018-c1",
+      "stem_md": "Work out $5.9 \\div 0.01$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Dividing by $0.01$ is the same as multiplying by $100$, because there are $100$ hundredths in $1$.\n\n$5.9 \\times 100 = 590$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 590,
         "form": "number"
       }
     },
@@ -173,6 +233,36 @@
         {
           "id": "d",
           "text_md": "$\\frac{4}{5}$, $0.45$, $45\\%$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "t268-c1",
+      "stem_md": "Which row shows the same number three times?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$\\frac{7}{20} = \\frac{35}{100} = 0.35$, which is $35\\%$. $\\frac{3}{5}$ is $0.6$, and $3.5\\%$ is $0.035$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{7}{20}$, $0.35$, $35\\%$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{7}{20}$, $0.35$, $3.5\\%$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{3}{5}$, $0.35$, $35\\%$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{7}{20}$, $0.7$, $35\\%$"
         }
       ],
       "answer_key": {
@@ -240,6 +330,36 @@
       }
     },
     {
+      "ref": "t328-c2",
+      "stem_md": "Which unit is best for the mass of a grain of sand?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A grain of sand is very light, and $1$ milligram is a thousandth of a gram. A millimetre is a length, not a mass.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "tonnes"
+        },
+        {
+          "id": "b",
+          "text_md": "millimetres"
+        },
+        {
+          "id": "c",
+          "text_md": "gigabytes"
+        },
+        {
+          "id": "d",
+          "text_md": "milligrams"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
       "ref": "t312-a1",
       "stem_md": "A regular polygon tessellates on its own. Which could be the size of one interior angle?",
       "marks": 1,
@@ -300,6 +420,36 @@
       }
     },
     {
+      "ref": "t312-c1",
+      "stem_md": "Three identical regular polygons meet at a point with no gap. Which polygon is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$360 \\div 3 = 120$, so one interior angle is $120^\\circ$. That is a regular hexagon. Four squares or six equilateral triangles fit around a point.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "An octagon"
+        },
+        {
+          "id": "b",
+          "text_md": "A hexagon"
+        },
+        {
+          "id": "c",
+          "text_md": "A square"
+        },
+        {
+          "id": "d",
+          "text_md": "An equilateral triangle"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
       "ref": "t141-a1",
       "stem_md": "Which is the best estimate of $104.37 \\times 0.615$?",
       "marks": 1,
@@ -353,6 +503,36 @@
         {
           "id": "d",
           "text_md": "$2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "t141-c1",
+      "stem_md": "Which is the best estimate of $92.6 \\times 0.418$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Round each number to one significant figure, then multiply.\n\n$90 \\times 0.4$ gives the estimate. Do not round $0.418$ to $1$ or $0$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3.6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$36$"
+        },
+        {
+          "id": "c",
+          "text_md": "$360$"
+        },
+        {
+          "id": "d",
+          "text_md": "$93$"
         }
       ],
       "answer_key": {
@@ -470,6 +650,61 @@
       }
     },
     {
+      "ref": "t165-c1",
+      "stem_md": "The diagram shows a curve.\n\nWhat is its equation?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The curve is the shape of $y = x^2$, moved up or down. Read where it crosses the $y$-axis: at $-2$.\n\nCheck with one more point: when $x = 2$, $y = 2$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": -3,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 12,
+          "step": 2
+        },
+        "curves": [
+          {
+            "a": 1,
+            "b": 0,
+            "c": -2
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "lowest point (0, -2), so y = x^2 - 2"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 2x - 2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = x^2 + 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = (x - 2)^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = x^2 - 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
       "ref": "t253-a1",
       "stem_md": "$y$ is $3$ more than the square of $x$.\n\nWrite an expression in terms of $x$ that is equal to $y$.",
       "marks": 1,
@@ -492,6 +727,19 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["x^2-5"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "t253-c1",
+      "stem_md": "$y$ is $9$ more than the square of $x$.\n\nWrite an expression in terms of $x$ that is equal to $y$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The square of $x$ is $x^2$. Then add $9$: $y = x^2 + 9$. Only $x$ is squared.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2+9"],
         "form": "formula"
       }
     },
@@ -564,6 +812,40 @@
       }
     },
     {
+      "ref": "t096-c1",
+      "stem_md": "The volume of the triangular prism is $340$ cm³.\n\nWork out the length $a$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Volume $=$ area of the end $\\times$ length.\n\nThe area of the end is $\\frac{1}{2} \\times 16 \\times 5 = 40$ cm².\n\nDivide: $340 \\div 40 = 8.5$ cm. Do not forget the half in the area of the triangle.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8.5,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 16,
+          "height": 5,
+          "apex": 0,
+          "length": 8.5
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": "a"
+        }
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "a"
+      }
+    },
+    {
       "ref": "t131-a2",
       "stem_md": "Simplify $\\dfrac{8nm + 12n}{4n}$.",
       "marks": 2,
@@ -586,6 +868,19 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["2k+3"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "t131-c2",
+      "stem_md": "Simplify $\\dfrac{20rs + 8r}{4r}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide each term on the top by $4r$.\n\n$20rs \\div 4r = 5s$ and $8r \\div 4r = 2$.\n\nThe answer is $5s + 2$. Both terms must be divided.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5s+2"],
         "form": "simplest"
       }
     },
@@ -616,6 +911,19 @@
       }
     },
     {
+      "ref": "t287-c1",
+      "stem_md": "Work out the value of $4(n - 3)^3$ when $n = 5$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket, then the power, then multiply.\n\n$5 - 3 = 2$ and $2^3 = 8$.\n\n$4 \\times 8 = 32$. Do not multiply by $4$ before the power.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 32,
+        "form": "number"
+      }
+    },
+    {
       "ref": "t251-a1",
       "stem_md": "The last digits of $7^1, 7^2, 7^3, 7^4$ are $7, 9, 3, 1$. After that the four digits repeat in the same order.\n\nWork out the last digit of $7^{22}$.",
       "marks": 2,
@@ -638,6 +946,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 7,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t251-c1",
+      "stem_md": "The last digits of $3^1, 3^2, 3^3, 3^4$ are $3, 9, 7, 1$. After that the four digits repeat in the same order.\n\nWork out the last digit of $3^{18}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The digits repeat every $4$ powers, so divide the power by $4$.\n\n$18 = 4 \\times 4 + 2$, so $3^{18}$ ends like $3^2$: with $9$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
         "form": "number"
       }
     },
@@ -668,6 +989,19 @@
       }
     },
     {
+      "ref": "t201-c1",
+      "stem_md": "Each side of a square is increased by $150\\%$.\n\nWork out the percentage increase in its area.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The sides are multiplied by $2.5$, so the area is multiplied by $2.5^2 = 6.25$.\n\nThat is $625\\%$ of the old area, an increase of $525\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 525,
+        "units": ["%"]
+      }
+    },
+    {
       "ref": "t343-a1",
       "stem_md": "The point $P(-3, 9)$ is reflected in the line $y = k$. The image is the point $(-3, 5)$.\n\nWork out the value of $k$.",
       "marks": 2,
@@ -694,6 +1028,19 @@
       }
     },
     {
+      "ref": "t343-c1",
+      "stem_md": "The point $P(-2, 12)$ is reflected in the line $y = k$. The image is the point $(-2, 4)$.\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The mirror line is halfway between the point and its image.\n\n$(12 + 4) \\div 2 = 8$, so the line is $y = 8$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "form": "number"
+      }
+    },
+    {
       "ref": "t065-a1",
       "stem_md": "The price of a ticket goes up from $80$ pounds to $92$ pounds.\n\nWork out the percentage increase.",
       "marks": 2,
@@ -716,6 +1063,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 24,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "t065-c1",
+      "stem_md": "The price of a ticket goes up from $120$ pounds to $150$ pounds.\n\nWork out the percentage increase.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the change, then compare it with the old price.\n\nThe change is $30$ pounds. $\\frac{30}{120} \\times 100 = 25\\%$. Divide by the old price, never by the new one.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
         "units": ["%"]
       }
     },
@@ -772,6 +1132,32 @@
       }
     },
     {
+      "ref": "t277-c1",
+      "stem_md": "The table shows inputs and outputs of a linear function.\n\nWork out the input that gives the last output.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "When the input goes up by $1$ the output goes up by $3$, so the function multiplies by $3$. From $1$ you get $1$, so it then subtracts $2$.\n\nGo back from $208$: $208 + 2 = 210$ and $210 \\div 3 = 70$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 70,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Input", "Output"],
+          ["1", "1"],
+          ["2", "4"],
+          ["7", "19"],
+          [null, "208"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(208 - (-2)) / 3 = 70"
+      }
+    },
+    {
       "ref": "t217-a2",
       "stem_md": "Work out $\\left(1 + \\frac{1}{6}\\right) \\div \\left(2 - \\frac{1}{5}\\right)$. Give your answer as a fraction in its simplest form.",
       "marks": 3,
@@ -808,6 +1194,24 @@
       }
     },
     {
+      "ref": "t217-c2",
+      "stem_md": "Work out $\\left(1 + \\frac{1}{5}\\right) \\div \\left(2 - \\frac{1}{4}\\right)$. Give your answer as a fraction in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Work out each bracket first.\n\n$1 + \\frac{1}{5} = \\frac{6}{5}$ and $2 - \\frac{1}{4} = \\frac{7}{4}$.\n\nThen multiply by the second fraction turned upside down: $\\frac{6}{5} \\times \\frac{4}{7} = \\frac{24}{35}$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.6857142857142857,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["simplest_fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
       "ref": "t224-a2",
       "stem_md": "Rectangles $A$ and $B$ both have a perimeter of $60$ cm. For $A$, length : width $= 7 : 3$. The length of $B$ is $2$ cm less than the length of $A$.\n\nWork out length : width for $B$ in its simplest form.",
       "marks": 3,
@@ -834,6 +1238,19 @@
       }
     },
     {
+      "ref": "t224-c2",
+      "stem_md": "Rectangles $A$ and $B$ both have a perimeter of $96$ cm. For $A$, length : width $= 5 : 3$. The length of $B$ is $2$ cm less than the length of $A$.\n\nWork out length : width for $B$ in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "One length and one width are half of the perimeter: $48$ cm.\n\nThe length of $A$ is $48 \\div 8 \\times 5 = 30$ cm, so the length of $B$ is $28$ cm.\n\nThe width of $B$ is $48 - 28 = 20$ cm.\n\n$28 : 20$ is $7 : 5$ in its simplest form.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7:5"],
+        "form": "ratio"
+      }
+    },
+    {
       "ref": "t297-a1",
       "stem_md": "$y = 4x - 2$\n\n$3y = 7x + 14$\n\nWork out the value of $2x - y$.",
       "marks": 4,
@@ -856,6 +1273,19 @@
       "type": "numeric",
       "answer_key": {
         "value": -5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t297-c1",
+      "stem_md": "$y = 2x + 3$\n\n$4y = 3x + 32$\n\nWork out the value of $3x - y$.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Put the first equation into the second: $4(2x + 3) = 3x + 32$.\n\n$8x + 12 = 3x + 32$, so $5x = 20$ and $x = 4$.\n\n$y = 2 \\times 4 + 3 = 11$.\n\n$3x - y = 12 - 11 = 1$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1,
         "form": "number"
       }
     },
@@ -964,6 +1394,59 @@
       "figure_check": {
         "by_eye": "p = 0.28/0.4 = 0.7, (1-0.4)*(1-0.7) = 0.18"
       }
+    },
+    {
+      "ref": "t234-c2",
+      "stem_md": "Karim and Salma each have a bag of red and blue counters. Each takes one counter at random from their own bag. The probability that Karim's is red is $0.7$. The probability that both are red is $0.28$.\n\nWork out the probability that both are blue.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Along the branches you multiply: $0.7 \\times p = 0.28$, so $p = 0.28 \\div 0.7 = 0.4$.\n\nThen Salma's blue is $1 - 0.4 = 0.6$ and Karim's blue is $1 - 0.7 = 0.3$.\n\nBoth blue: $0.3 \\times 0.6 = 0.18$. It is not $1 - 0.28$, because one red and one blue is possible too.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.18,
+        "allow_fraction": true
+      },
+      "figure": {
+        "kind": "tree",
+        "tree": {
+          "form": "outcomes",
+          "heads": ["Karim", "Salma"],
+          "branches": [
+            {
+              "text": "Red",
+              "chance": "0.7",
+              "next": [
+                {
+                  "text": "Red",
+                  "chance": "p"
+                },
+                {
+                  "text": "Blue",
+                  "chance": "q"
+                }
+              ]
+            },
+            {
+              "text": "Blue",
+              "chance": "r",
+              "next": [
+                {
+                  "text": "Red",
+                  "chance": "p"
+                },
+                {
+                  "text": "Blue",
+                  "chance": "q"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "p = 0.28/0.7 = 0.4, (1-0.7)*(1-0.4) = 0.18"
+      }
     }
   ],
   "items": [
@@ -975,6 +1458,12 @@
     },
     {
       "ref": "t383-b1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-5-0c-choosing-a-chart-change-links-and-groups"
+    },
+    {
+      "ref": "t383-c1",
       "slot": 1,
       "marks": 1,
       "teaches": "year-8/16-interpreting-and-discussing-results/16-5-0c-choosing-a-chart-change-links-and-groups"
@@ -992,6 +1481,12 @@
       "teaches": "year-8/101-number-and-calculation/1-3-0a-negative-indices"
     },
     {
+      "ref": "t112-c2",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-3-0a-negative-indices"
+    },
+    {
       "ref": "t018-a1",
       "slot": 3,
       "marks": 1,
@@ -999,6 +1494,12 @@
     },
     {
       "ref": "t018-b1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "t018-c1",
       "slot": 3,
       "marks": 1,
       "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
@@ -1016,6 +1517,12 @@
       "teaches": "year-8/07-fractions/7-1-0a-fractions-to-decimals"
     },
     {
+      "ref": "t268-c1",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/07-fractions/7-1-0a-fractions-to-decimals"
+    },
+    {
       "ref": "t328-a2",
       "slot": 5,
       "marks": 1,
@@ -1023,6 +1530,12 @@
     },
     {
       "ref": "t328-b2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
+    },
+    {
+      "ref": "t328-c2",
       "slot": 5,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
@@ -1040,6 +1553,12 @@
       "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
     },
     {
+      "ref": "t312-c1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
       "ref": "t141-a1",
       "slot": 7,
       "marks": 1,
@@ -1047,6 +1566,12 @@
     },
     {
       "ref": "t141-b1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "t141-c1",
       "slot": 7,
       "marks": 1,
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
@@ -1064,6 +1589,12 @@
       "teaches": "year-8/110-graphs/10-2-0b-plotting-curves"
     },
     {
+      "ref": "t165-c1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-2-0b-plotting-curves"
+    },
+    {
       "ref": "t253-a1",
       "slot": 9,
       "marks": 1,
@@ -1071,6 +1602,12 @@
     },
     {
       "ref": "t253-b1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
+    },
+    {
+      "ref": "t253-c1",
       "slot": 9,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
@@ -1088,6 +1625,12 @@
       "teaches": "year-8/15-distance-area-and-volume/15-3-0b-a-missing-length-from-a-volume"
     },
     {
+      "ref": "t096-c1",
+      "slot": 10,
+      "marks": 2,
+      "teaches": "year-8/15-distance-area-and-volume/15-3-0b-a-missing-length-from-a-volume"
+    },
+    {
       "ref": "t131-a2",
       "slot": 11,
       "marks": 2,
@@ -1095,6 +1638,12 @@
     },
     {
       "ref": "t131-b2",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "t131-c2",
       "slot": 11,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
@@ -1112,6 +1661,12 @@
       "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
     },
     {
+      "ref": "t287-c1",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-1-0a-substituting-into-expressions"
+    },
+    {
       "ref": "t251-a1",
       "slot": 13,
       "marks": 2,
@@ -1119,6 +1674,12 @@
     },
     {
       "ref": "t251-b1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
+    },
+    {
+      "ref": "t251-c1",
       "slot": 13,
       "marks": 2,
       "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
@@ -1136,6 +1697,12 @@
       "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
     },
     {
+      "ref": "t201-c1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
       "ref": "t343-a1",
       "slot": 15,
       "marks": 2,
@@ -1143,6 +1710,12 @@
     },
     {
       "ref": "t343-b1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-4-0a-reflecting-shapes"
+    },
+    {
+      "ref": "t343-c1",
       "slot": 15,
       "marks": 2,
       "teaches": "year-8/14-position-and-transformation/14-4-0a-reflecting-shapes"
@@ -1160,6 +1733,12 @@
       "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
     },
     {
+      "ref": "t065-c1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
+    },
+    {
       "ref": "t277-a1",
       "slot": 17,
       "marks": 3,
@@ -1167,6 +1746,12 @@
     },
     {
       "ref": "t277-b1",
+      "slot": 17,
+      "marks": 3,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0c-finding-the-function"
+    },
+    {
+      "ref": "t277-c1",
       "slot": 17,
       "marks": 3,
       "teaches": "year-8/09-sequences-and-functions/9-4-0c-finding-the-function"
@@ -1184,6 +1769,12 @@
       "teaches": "year-8/108-fractions/8-2-0a-fractions-and-the-order-of-operations"
     },
     {
+      "ref": "t217-c2",
+      "slot": 18,
+      "marks": 3,
+      "teaches": "year-8/108-fractions/8-2-0a-fractions-and-the-order-of-operations"
+    },
+    {
       "ref": "t224-a2",
       "slot": 19,
       "marks": 3,
@@ -1191,6 +1782,12 @@
     },
     {
       "ref": "t224-b2",
+      "slot": 19,
+      "marks": 3,
+      "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
+    },
+    {
+      "ref": "t224-c2",
       "slot": 19,
       "marks": 3,
       "teaches": "year-8/111-ratio-and-proportion/11-1-0a-using-ratios"
@@ -1208,6 +1805,12 @@
       "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
     },
     {
+      "ref": "t297-c1",
+      "slot": 20,
+      "marks": 4,
+      "teaches": "year-8/104-equations-and-inequalities/4-2-0a-simultaneous-equations"
+    },
+    {
       "ref": "t234-a2",
       "slot": 21,
       "marks": 4,
@@ -1215,6 +1818,12 @@
     },
     {
       "ref": "t234-b2",
+      "slot": 21,
+      "marks": 4,
+      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
+    },
+    {
+      "ref": "t234-c2",
       "slot": 21,
       "marks": 4,
       "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"

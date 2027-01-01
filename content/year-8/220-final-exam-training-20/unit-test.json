@@ -32,6 +32,19 @@
       }
     },
     {
+      "ref": "t149-c1",
+      "stem_md": "The time to solve a puzzle is $6.9$ minutes, correct to $1$ decimal place.\n\nWork out the lower bound of the time.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Half of the last decimal place is $0.05$.\n\nSubtract it: $6.9 - 0.05 = 6.85$ minutes.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6.85,
+        "units": ["minutes", "min", "mins"]
+      }
+    },
+    {
       "ref": "t375-a2",
       "stem_md": "The favourite colours of a class are red, blue, blue, green, blue and red. Which average can be used?",
       "marks": 1,
@@ -92,6 +105,36 @@
       }
     },
     {
+      "ref": "t375-c2",
+      "stem_md": "The prices of six flats in a street are $2, 2.1, 2.2, 2.3, 2.4$ and $15$ million pounds. Which average shows a usual price best?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The one very large price pulls the mean up to more than $4$ million pounds, which is not usual. The median is $2.25$ million. There is no mode, and the range is not an average.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The median"
+        },
+        {
+          "id": "b",
+          "text_md": "The range"
+        },
+        {
+          "id": "c",
+          "text_md": "The mean"
+        },
+        {
+          "id": "d",
+          "text_md": "The mode"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
       "ref": "t356-a1",
       "stem_md": "One bag holds $5$ counters, each with a different number. Another bag holds $10$ counters, each with a different letter. Salma picks one counter from each bag.\n\nHow many different outcomes are possible?",
       "marks": 1,
@@ -114,6 +157,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 28,
+        "units": ["outcomes"]
+      }
+    },
+    {
+      "ref": "t356-c1",
+      "stem_md": "One bag holds $8$ counters, each with a different number. Another bag holds $6$ counters, each with a different letter. Salma picks one counter from each bag.\n\nHow many different outcomes are possible?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each of the $8$ numbers can go with each of the $6$ letters: $8 \\times 6 = 48$. Adding $8 + 6$ counts the counters, not the pairs.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 48,
         "units": ["outcomes"]
       }
     },
@@ -178,6 +234,36 @@
       }
     },
     {
+      "ref": "t069-c1",
+      "stem_md": "A price is multiplied by $0.88$.\n\nWhat happens to the price?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$0.88 = 88\\%$, so the new price is $88\\%$ of the old one.\n\nCompare with $100\\%$: the difference is what was taken off.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It goes down by $88\\%$"
+        },
+        {
+          "id": "b",
+          "text_md": "It goes down by $12\\%$"
+        },
+        {
+          "id": "c",
+          "text_md": "It goes up by $12\\%$"
+        },
+        {
+          "id": "d",
+          "text_md": "It goes up by $88\\%$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
       "ref": "t314-a1",
       "stem_md": "$AB$ is $10$ cm long. Yara draws the perpendicular bisector of $AB$ with compasses. She draws two arcs from $A$ and two from $B$, all with the same radius.\n\nWhich radius can she use?",
       "marks": 1,
@@ -231,6 +317,36 @@
         {
           "id": "d",
           "text_md": "$8$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "t314-c1",
+      "stem_md": "$AB$ is $14$ cm long. Yara draws the perpendicular bisector of $AB$ with compasses. She draws two arcs from $A$ and two from $B$, all with the same radius.\n\nWhich radius can she use?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The arcs from $A$ and $B$ must cross at two points, so the radius must be more than half of $AB$.\n\nHalf of $AB$ is $7$ cm. With exactly $7$ cm the arcs only touch, and with less they do not meet.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$7$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "$6$ cm"
+        },
+        {
+          "id": "c",
+          "text_md": "$5$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$9$ cm"
         }
       ],
       "answer_key": {
@@ -295,6 +411,36 @@
       ],
       "answer_key": {
         "correct": "d"
+      }
+    },
+    {
+      "ref": "t193-c1",
+      "stem_md": "Which length is the shortest?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the units first. A nanometre (nm) is one thousand-millionth of a metre, so even hundreds of nanometres are far less than a millimetre.\n\nThe number in front matters only when the units are equal.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "600 nm"
+        },
+        {
+          "id": "b",
+          "text_md": "35 cm"
+        },
+        {
+          "id": "c",
+          "text_md": "7 mm"
+        },
+        {
+          "id": "d",
+          "text_md": "0.2 m"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
       }
     },
     {
@@ -403,6 +549,59 @@
       }
     },
     {
+      "ref": "t351-c1",
+      "stem_md": "What is the equation of the line?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Every point on the line has the same $y$-coordinate, $4$, so the equation is $y = 4$. A horizontal line crosses the $y$-axis, not the $x$-axis.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 5,
+          "step": 1
+        },
+        "lines": [
+          {
+            "m": 0,
+            "c": 4
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "every point has y = 4"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 4x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x + y = 4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
       "ref": "t366-a1",
       "stem_md": "Yara predicts: \"Older students sleep less than younger students.\"\n\nWhich data should she collect to test this?",
       "marks": 1,
@@ -463,6 +662,36 @@
       }
     },
     {
+      "ref": "t366-c1",
+      "stem_md": "Laila predicts: \"Students who live far from school are late more often.\"\n\nWhich data should she collect to test this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The prediction joins two things, distance and being late, so she needs both for each student. One alone shows no link.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The distance from home and the number of late days of each student"
+        },
+        {
+          "id": "b",
+          "text_md": "The distance from home and the age of each student"
+        },
+        {
+          "id": "c",
+          "text_md": "Only the number of late days of each student"
+        },
+        {
+          "id": "d",
+          "text_md": "Only the distance from home of each student"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
       "ref": "t005-a2",
       "stem_md": "Work out $\\sqrt[3]{-1000}$.",
       "marks": 1,
@@ -485,6 +714,19 @@
       "type": "numeric",
       "answer_key": {
         "value": -6,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t005-c2",
+      "stem_md": "Work out $\\sqrt[3]{-8}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the number that gives $-8$ when it is multiplied by itself three times.\n\n$(-2) \\times (-2) \\times (-2) = -8$, so the cube root is $-2$. A negative number has a negative cube root.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -2,
         "form": "number"
       }
     },
@@ -517,6 +759,20 @@
       }
     },
     {
+      "ref": "t204-c2",
+      "stem_md": "On a map, $1$ cm represents $250$ m. A restaurant is $900$ m from a library.\n\nHow far apart are they on the map, in centimetres?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Every $250$ m is $1$ cm on the map, so divide.\n\n$900 \\div 250 = 3.6$ cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3.6,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
       "ref": "t035-a1",
       "stem_md": "Work out $0.84 \\div 0.12$.",
       "marks": 2,
@@ -539,6 +795,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 6,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t035-c1",
+      "stem_md": "Work out $0.98 \\div 0.14$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiply both numbers by $100$, so that you divide by a whole number.\n\n$0.98 \\div 0.14 = 98 \\div 14 = 7$. Both numbers are multiplied by the same amount, so the answer does not change.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
         "form": "number"
       }
     },
@@ -569,6 +838,19 @@
       }
     },
     {
+      "ref": "t025-c1",
+      "stem_md": "Write $6.9957$ correct to $3$ significant figures. Keep every zero that is needed.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Keep $3$ figures from the first one that is not zero, and look at the next digit.\n\n$6.9957 \\approx 7.00$. A zero at the end of a decimal shows that the figure was rounded, so it stays.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6.9957,
+        "sig_figs": 3
+      }
+    },
+    {
       "ref": "t228-a1",
       "stem_md": "$5$ kg of grass seed covers $115$ m².\n\nHow many kilograms are needed to cover $1150$ m²?",
       "marks": 2,
@@ -592,6 +874,20 @@
       "type": "numeric",
       "answer_key": {
         "value": 28,
+        "units": ["kg"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "t228-c1",
+      "stem_md": "$2$ kg of grass seed covers $45$ m².\n\nHow many kilograms are needed to cover $360$ m²?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Mass and area are in direct proportion.\n\n$360 \\div 45 = 8$, so you need $8$ times as much seed: $8 \\times 2 = 16$ kg.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16,
         "units": ["kg"],
         "unit_asked": true
       }
@@ -681,6 +977,48 @@
       }
     },
     {
+      "ref": "t172-c2",
+      "stem_md": "The graph shows a journey. It is a straight line.\n\nWork out the speed in km/h.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Speed is distance divided by time. Read a point where both are easy: $140$ km after $2$ hours.\n\n$140 \\div 2 = 70$ km/h.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 70,
+        "units": ["km/h"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "title": "A journey",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 5,
+          "step": 0.5,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 20,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [2, 140]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "140 / 2 = 70"
+      }
+    },
+    {
       "ref": "t296-a2",
       "stem_md": "$5x = 18 - px$\n\n$p$ and $x$ are both positive integers.\n\nWork out the greatest possible value of $p$.",
       "marks": 2,
@@ -703,6 +1041,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 12,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t296-c2",
+      "stem_md": "$7x = 20 - px$\n\n$p$ and $x$ are both positive integers.\n\nWork out the greatest possible value of $p$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Collect the terms in $x$: $(7 + p)x = 20$.\n\n$p$ is greatest when $x$ is smallest, and the smallest positive integer is $x = 1$. Then $7 + p = 20$ and $p = 13$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13,
         "form": "number"
       }
     },
@@ -733,6 +1084,19 @@
       }
     },
     {
+      "ref": "t178-c1",
+      "stem_md": "A polygon has $11$ sides. The sizes of $10$ of its interior angles add up to $1490^\\circ$.\n\nWork out the size of the other interior angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The interior angles add up to $(n - 2) \\times 180$: $9 \\times 180 = 1620^\\circ$.\n\nSubtract the angles you know: $1620 - 1490 = 130^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 130,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
       "ref": "t182-a2",
       "stem_md": "A polygon has $6$ sides. $5$ of its exterior angles are $54^\\circ$ each.\n\nWork out the size of the other exterior angle.",
       "marks": 2,
@@ -755,6 +1119,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 36,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "t182-c2",
+      "stem_md": "A polygon has $7$ sides. $6$ of its exterior angles are $49^\\circ$ each.\n\nWork out the size of the other exterior angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The exterior angles add up to $360^\\circ$, whatever the number of sides.\n\n$6 \\times 49 = 294$ and $360 - 294 = 66$, so the angle is $66^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 66,
         "units": ["°", "degrees"]
       }
     },
@@ -783,6 +1160,18 @@
       }
     },
     {
+      "ref": "t160-c1",
+      "stem_md": "A function is $y = 2x^2$.\n\nWork out the two inputs that give the output $128$. Give the smaller one first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide by $2$ first: $x^2 = 64$.\n\nThen take the square root. A positive and a negative number both work: $-8$ and $8$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["-8, 8", "-8 and 8"]
+      }
+    },
+    {
       "ref": "t116-a2",
       "stem_md": "$a$ and $b$ are positive integers and $a^b = 81$.\n\nHow many different pairs of values are there for $a$ and $b$?",
       "marks": 2,
@@ -801,6 +1190,19 @@
       "marks": 2,
       "calculator": false,
       "solution_md": "Try each base in turn and look for a power that gives $256$. Do not forget the index $1$.\n\n$2^8$, $4^4$, $16^2$, $256^1$: that is $4$ pairs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["pairs"]
+      }
+    },
+    {
+      "ref": "t116-c2",
+      "stem_md": "$a$ and $b$ are positive integers and $a^b = 729$.\n\nHow many different pairs of values are there for $a$ and $b$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Try each base in turn and look for a power that gives $729$. Do not forget the index $1$.\n\n$3^6$, $9^3$, $27^2$, $729^1$: that is $4$ pairs.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
@@ -835,6 +1237,19 @@
       }
     },
     {
+      "ref": "t012-c1",
+      "stem_md": "$y = \\dfrac{x + 8}{3p + 4}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(3p + 4) = x + 8$\n\nThen subtract $8$: $x = y(3p + 4) - 8$. The bracket is needed, because all of the denominator is multiplied.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y(3p+4)-8", "3py+4y-8"],
+        "form": "formula"
+      }
+    },
+    {
       "ref": "t130-a2",
       "stem_md": "$(x + 5)^2 + c = (x - 3)(x + 8) + 5x$ is true for every value of $x$.\n\nWork out the value of $c$.",
       "marks": 3,
@@ -856,6 +1271,18 @@
       "type": "numeric",
       "answer_key": {
         "value": -28
+      }
+    },
+    {
+      "ref": "t130-c2",
+      "stem_md": "$(x + 6)^2 + c = (x - 4)(x + 9) + 7x$ is true for every value of $x$.\n\nWork out the value of $c$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand both sides.\n\nLeft: $x^2 + 12x + 36 + c$. Right: $x^2 + 5x - 36 + 7x = x^2 + 12x - 36$.\n\nThe $x^2$ and $x$ terms match, so the numbers must match too: $36 + c = -36$ and $c = -72$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -72
       }
     },
     {
@@ -914,6 +1341,33 @@
       }
     },
     {
+      "ref": "t240-c1",
+      "stem_md": "The table shows information about $39$ drivers.\n\nWork out an estimate of the mean. Give your answer correct to $1$ decimal place.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "Use the middle of each class: $2.5, 7.5, 12.5, 17.5$.\n\nMultiply each by its frequency and add: $392.5$.\n\nDivide by the total frequency: $392.5 \\div 39 = 10.064\\ldots$, which is $10.1$ minutes. Divide by $39$, not by the number of classes.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10.064102564102564,
+        "decimal_places": 1,
+        "units": ["minutes"]
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Time, t (minutes)", "Frequency"],
+          ["0 ≤ t < 5", "6"],
+          ["5 ≤ t < 10", "14"],
+          ["10 ≤ t < 15", "12"],
+          ["15 ≤ t < 20", "7"]
+        ]
+      },
+      "figure_check": {
+        "measure": "grouped_mean"
+      }
+    },
+    {
       "ref": "t320-a1",
       "stem_md": "A wire is bent into a square with sides of $23.8$ cm. The same wire is then bent into a circle.\n\nWork out the radius of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
       "marks": 3,
@@ -940,6 +1394,20 @@
         "decimal_places": 1,
         "units": ["cm"]
       }
+    },
+    {
+      "ref": "t320-c1",
+      "stem_md": "A wire is bent into a square with sides of $12.7$ cm. The same wire is then bent into a circle.\n\nWork out the radius of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "The length of the wire stays the same: $4 \\times 12.7 = 50.8$ cm.\n\n$2 \\pi r = 50.8$, so $r = 50.8 \\div (2 \\times \\pi) = 8.085\\ldots$, which is $8.1$ cm.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8.085071109068283,
+        "decimal_places": 1,
+        "units": ["cm"]
+      }
     }
   ],
   "items": [
@@ -951,6 +1419,12 @@
     },
     {
       "ref": "t149-b1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "t149-c1",
       "slot": 1,
       "marks": 1,
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
@@ -968,6 +1442,12 @@
       "teaches": "year-8/16-interpreting-and-discussing-results/16-6-0b-using-statistics-choose-the-average"
     },
     {
+      "ref": "t375-c2",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-6-0b-using-statistics-choose-the-average"
+    },
+    {
       "ref": "t356-a1",
       "slot": 3,
       "marks": 1,
@@ -975,6 +1455,12 @@
     },
     {
       "ref": "t356-b1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "t356-c1",
       "slot": 3,
       "marks": 1,
       "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
@@ -992,6 +1478,12 @@
       "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
     },
     {
+      "ref": "t069-c1",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
+    },
+    {
       "ref": "t314-a1",
       "slot": 5,
       "marks": 1,
@@ -999,6 +1491,12 @@
     },
     {
       "ref": "t314-b1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+    },
+    {
+      "ref": "t314-c1",
       "slot": 5,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
@@ -1016,6 +1514,12 @@
       "teaches": "year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units"
     },
     {
+      "ref": "t193-c1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units"
+    },
+    {
       "ref": "t351-a1",
       "slot": 7,
       "marks": 1,
@@ -1023,6 +1527,12 @@
     },
     {
       "ref": "t351-b1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0b-horizontal-and-vertical-lines"
+    },
+    {
+      "ref": "t351-c1",
       "slot": 7,
       "marks": 1,
       "teaches": "year-8/11-graphs/11-2-0b-horizontal-and-vertical-lines"
@@ -1040,6 +1550,12 @@
       "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
     },
     {
+      "ref": "t366-c1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
       "ref": "t005-a2",
       "slot": 9,
       "marks": 1,
@@ -1047,6 +1563,12 @@
     },
     {
       "ref": "t005-b2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-3-0b-cubes-and-cube-roots"
+    },
+    {
+      "ref": "t005-c2",
       "slot": 9,
       "marks": 1,
       "teaches": "year-8/01-integers/1-3-0b-cubes-and-cube-roots"
@@ -1064,6 +1586,12 @@
       "teaches": "year-8/113-position-and-transformation/13-1-0a-bearings-on-a-scale-drawing"
     },
     {
+      "ref": "t204-c2",
+      "slot": 10,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-1-0a-bearings-on-a-scale-drawing"
+    },
+    {
       "ref": "t035-a1",
       "slot": 11,
       "marks": 2,
@@ -1071,6 +1599,12 @@
     },
     {
       "ref": "t035-b1",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/04-decimals/4-3-0a-dividing-by-a-decimal"
+    },
+    {
+      "ref": "t035-c1",
       "slot": 11,
       "marks": 2,
       "teaches": "year-8/04-decimals/4-3-0a-dividing-by-a-decimal"
@@ -1088,6 +1622,12 @@
       "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
     },
     {
+      "ref": "t025-c1",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
       "ref": "t228-a1",
       "slot": 13,
       "marks": 2,
@@ -1095,6 +1635,12 @@
     },
     {
       "ref": "t228-b1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
+    },
+    {
+      "ref": "t228-c1",
       "slot": 13,
       "marks": 2,
       "teaches": "year-8/111-ratio-and-proportion/11-2-0a-direct-proportion"
@@ -1112,6 +1658,12 @@
       "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
     },
     {
+      "ref": "t172-c2",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+    },
+    {
       "ref": "t296-a2",
       "slot": 15,
       "marks": 2,
@@ -1119,6 +1671,12 @@
     },
     {
       "ref": "t296-b2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+    },
+    {
+      "ref": "t296-c2",
       "slot": 15,
       "marks": 2,
       "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
@@ -1136,6 +1694,12 @@
       "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
     },
     {
+      "ref": "t178-c1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
       "ref": "t182-a2",
       "slot": 17,
       "marks": 2,
@@ -1143,6 +1707,12 @@
     },
     {
       "ref": "t182-b2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "t182-c2",
       "slot": 17,
       "marks": 2,
       "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
@@ -1160,6 +1730,12 @@
       "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
     },
     {
+      "ref": "t160-c1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-3-0a-functions-with-indices"
+    },
+    {
       "ref": "t116-a2",
       "slot": 19,
       "marks": 2,
@@ -1167,6 +1743,12 @@
     },
     {
       "ref": "t116-b2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
+    },
+    {
+      "ref": "t116-c2",
       "slot": 19,
       "marks": 2,
       "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
@@ -1184,6 +1766,12 @@
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
     },
     {
+      "ref": "t012-c1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
+    },
+    {
       "ref": "t130-a2",
       "slot": 21,
       "marks": 3,
@@ -1191,6 +1779,12 @@
     },
     {
       "ref": "t130-b2",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
+    },
+    {
+      "ref": "t130-c2",
       "slot": 21,
       "marks": 3,
       "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
@@ -1208,6 +1802,12 @@
       "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
     },
     {
+      "ref": "t240-c1",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
       "ref": "t320-a1",
       "slot": 23,
       "marks": 3,
@@ -1215,6 +1815,12 @@
     },
     {
       "ref": "t320-b1",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/08-shapes-and-symmetry/8-2-0c-diameter-from-circumference"
+    },
+    {
+      "ref": "t320-c1",
       "slot": 23,
       "marks": 3,
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0c-diameter-from-circumference"

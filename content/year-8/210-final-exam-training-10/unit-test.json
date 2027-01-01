@@ -32,6 +32,19 @@
       }
     },
     {
+      "ref": "t132-c1",
+      "stem_md": "Simplify $\\dfrac{8n + 20}{4}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide each term on the top by $4$: $8n \\div 4$ and $20 \\div 4$.\n\nThis gives $2n + 5$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2n+5"],
+        "form": "simplest"
+      }
+    },
+    {
       "ref": "t366-a2",
       "stem_md": "Mariam predicts: \"More people visit the park on warm days.\"\n\nWhich data should she collect to test this?",
       "marks": 1,
@@ -89,6 +102,36 @@
       ],
       "answer_key": {
         "correct": "a"
+      }
+    },
+    {
+      "ref": "t366-c2",
+      "stem_md": "Adam predicts: \"Plants grow faster when they get more light.\"\n\nWhich data should he collect to test this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "He needs both quantities for plants with little light and plants with much light. One plant alone gives nothing to compare with.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only the growth of each plant"
+        },
+        {
+          "id": "b",
+          "text_md": "The hours of light and the colour of each pot"
+        },
+        {
+          "id": "c",
+          "text_md": "The hours of light and the growth of each plant"
+        },
+        {
+          "id": "d",
+          "text_md": "The height of the tallest plant"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
       }
     },
     {
@@ -168,6 +211,44 @@
       }
     },
     {
+      "ref": "t205-c1",
+      "stem_md": "A ship sails from $P$ to $Q$ on a bearing of $222^\\circ$. Then it sails straight back to $P$.\n\nWork out the bearing for the return journey.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To go back the ship turns through $180^\\circ$. Adding $180$ would pass $360^\\circ$, so subtract.\n\n$222 - 180 = 42$, written with three figures: $042^\\circ$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 42,
+        "kind": "bearing"
+      },
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "P",
+        "legs": [
+          {
+            "from": "P",
+            "to": "Q",
+            "bearing": 222,
+            "distance": 5
+          }
+        ],
+        "north": ["P", "Q"],
+        "angles": [
+          {
+            "at": "P",
+            "to": "Q"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "Q",
+        "to": "P"
+      }
+    },
+    {
       "ref": "t133-a2",
       "stem_md": "$p = \\sqrt{k} + 5$\n\nWhich rearrangement makes $k$ the subject?",
       "marks": 1,
@@ -228,6 +309,36 @@
       }
     },
     {
+      "ref": "t133-c2",
+      "stem_md": "$s = r^3 - 4$\n\nWhich rearrangement makes $r$ the subject?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Undo the steps in the opposite order, and do the same to the whole of the other side.\n\nThe opposite of adding is subtracting. The opposite of a power is the root, and the opposite of a root is the power. All of the other side goes under the root or the power.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$r = \\sqrt[3]{s + 4}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$r = \\sqrt[3]{s} + 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$r = \\frac{s + 4}{3}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$r = (s + 4)^3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
       "ref": "t006-a1",
       "stem_md": "Nour squares a number and gets $196$. There are two numbers she could have started with.\n\nWhat is the smaller one?",
       "marks": 1,
@@ -249,6 +360,18 @@
       "type": "numeric",
       "answer_key": {
         "value": -15
+      }
+    },
+    {
+      "ref": "t006-c1",
+      "stem_md": "Nour squares a number and gets $324$. There are two numbers she could have started with.\n\nWhat is the smaller one?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Both a positive number and its negative give the same square.\n\n$18^2 = 324$ and $(-18)^2 = 324$. The smaller number is $-18$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -18
       }
     },
     {
@@ -312,6 +435,36 @@
       }
     },
     {
+      "ref": "t259-c1",
+      "stem_md": "Which expression is factorised correctly and fully?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Expand each bracket to check. $6g(3g - 2) = 18g^2 - 12g$ is right. $5v(2v + 25)$ gives $125v$. In $2s(6s - 8)$ there is still a common factor $2$, and in the last one $z$ is still a common factor.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$7z^2 + 21z = 7(z^2 + 3z)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$18g^2 - 12g = 6g(3g - 2)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$12s^2 - 16s = 2s(6s - 8)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$10v^2 + 25v = 5v(2v + 25)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
       "ref": "t167-a2",
       "stem_md": "Work out the $y$-intercept of the line $5y = 2x + 35$.",
       "marks": 1,
@@ -333,6 +486,18 @@
       "type": "numeric",
       "answer_key": {
         "value": 4
+      }
+    },
+    {
+      "ref": "t167-c2",
+      "stem_md": "Work out the $y$-intercept of the line $6y = 5x + 15$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide every term by $6$, so that $y$ is alone: $y = \\frac{5}{6}x + 2.5$.\n\nThe number on its own is the $y$-intercept: $2.5$. It is not $15$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2.5
       }
     },
     {
@@ -362,6 +527,19 @@
       }
     },
     {
+      "ref": "t313-c1",
+      "stem_md": "A regular decagon is drawn inside a circle, with all its corners on the circle. A line is drawn from the centre to each corner.\n\nWork out the size of the angle at the centre between two lines that are next to each other.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The lines share the full turn at the centre equally: $360 \\div 10 = 36$ degrees. This is not the interior angle of the polygon.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
       "ref": "t231-a2",
       "stem_md": "In a game Omar can win, draw or lose. The probability that he loses is $35\\%$ and that he draws is $40\\%$.\n\nWork out the probability that he wins, as a percentage.",
       "marks": 1,
@@ -384,6 +562,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 25,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "t231-c2",
+      "stem_md": "In a game Omar can win, draw or lose. The probability that he loses is $48\\%$ and that he draws is $17\\%$.\n\nWork out the probability that he wins, as a percentage.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "One of the three must happen, so the probabilities add up to $100\\%$.\n\n$100\\% - 48\\% - 17\\% = 35\\%$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 35,
         "units": ["%"]
       }
     },
@@ -447,6 +638,38 @@
       }
     },
     {
+      "ref": "t373-c1",
+      "stem_md": "The stem-and-leaf diagram shows the marks of class A in a test. The marks of class B have the same range. The lowest mark in class B is $12$.\n\nWork out the highest mark in class B.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The range of class A is $47 - 15 = 32$.\n\nIn class B the highest mark is $32$ more than the lowest: $12 + 32 = 44$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 44,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Marks of class A",
+        "stems": [1, 2, 3, 4],
+        "right": [
+          [5, 8],
+          [2, 3, 9],
+          [0, 4, 6],
+          [1, 7]
+        ],
+        "key": {
+          "stem": 1,
+          "leaf": 5,
+          "means": "15 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "range 47 - 15 = 32, 12 + 32 = 44"
+      }
+    },
+    {
       "ref": "t142-a1",
       "stem_md": "The mass of a young animal is $4000$ g. Each month its mass goes up by $15\\%$ of its mass in the month before.\n\nWork out its mass after $2$ months.",
       "marks": 2,
@@ -469,6 +692,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 2880,
+        "units": ["g"]
+      }
+    },
+    {
+      "ref": "t142-c1",
+      "stem_md": "The mass of a young animal is $6000$ g. Each month its mass goes up by $10\\%$ of its mass in the month before.\n\nWork out its mass after $2$ months.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Multiply by $1.1$ for each month.\n\n$6000 \\times 1.1^2 = 7260$ g. Adding $20\\%$ is too small, because the second increase is of a bigger mass.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7260,
         "units": ["g"]
       }
     },
@@ -565,6 +801,52 @@
       "figure_reads_answer": true
     },
     {
+      "ref": "t238-c2",
+      "stem_md": "The back-to-back stem-and-leaf diagram shows the marks of class A and class B in a test.\n\nWork out the difference between the two median marks.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each class has $11$ marks, so the median is the $6$th mark, counted from the smallest.\n\nClass A: $49$. Class B: $54$. In class A the leaves start beside the stem and go to the left.\n\nThe difference is $5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Test marks",
+        "stems": [3, 4, 5, 6],
+        "left": [
+          [0, 5],
+          [2, 3, 7, 9],
+          [4, 6, 8],
+          [1, 9]
+        ],
+        "right": [
+          [2, 9],
+          [5, 8],
+          [3, 4, 6, 9],
+          [0, 4, 8]
+        ],
+        "left_name": "Class A",
+        "right_name": "Class B",
+        "key": {
+          "stem": 3,
+          "leaf": 2,
+          "means": "32 marks"
+        },
+        "left_key": {
+          "stem": 3,
+          "leaf": 0,
+          "means": "30 marks"
+        }
+      },
+      "figure_check": {
+        "by_eye": "medians 49 and 54, difference 5"
+      },
+      "figure_reads_answer": true
+    },
+    {
       "ref": "t189-a1",
       "stem_md": "Work out the area of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
       "marks": 2,
@@ -619,6 +901,40 @@
             "shape": "circle",
             "at": [0, 0],
             "radius": 11.4
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "t189-c1",
+      "stem_md": "Work out the area of the circle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Area $= \\pi r^2$. Square the radius first.\n\n$\\pi \\times 7.6^2 = 181.458\\ldots$, which is $181.5$ cm². $2 \\pi r$ is the circumference, not the area.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 181.45839167134645,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [0, 0],
+            "radius": 7.6
           }
         ],
         "round": [
@@ -692,6 +1008,36 @@
       }
     },
     {
+      "ref": "t359-c1",
+      "stem_md": "A fair spinner has the numbers $1$ to $5$. It is spun twice and the two numbers are added. The table shows the possible totals.\n\nWork out the probability that the total is $6$. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The table has $5 \\times 5 = 25$ equally likely totals.\n\nThe total $6$ is there $5$ times, so the probability is $\\frac{5}{25} = \\frac{1}{5}$. The totals themselves are not equally likely.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.2,
+        "allow_fraction": true,
+        "form": "fraction"
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "both",
+        "rows": [
+          [null, "1", "2", "3", "4", "5"],
+          ["1", "2", "3", "4", "5", "6"],
+          ["2", "3", "4", "5", "6", "7"],
+          ["3", "4", "5", "6", "7", "8"],
+          ["4", "5", "6", "7", "8", "9"],
+          ["5", "6", "7", "8", "9", "10"]
+        ]
+      },
+      "figure_check": {
+        "measure": "share_of_cells",
+        "value": "6"
+      }
+    },
+    {
       "ref": "t029-a1",
       "stem_md": "A number is multiplied by $0.1$ again and again. After $3$ times the result is $0.4$.\n\nWhat was the number at the start?",
       "marks": 2,
@@ -714,6 +1060,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 70,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t029-c1",
+      "stem_md": "A number is multiplied by $0.1$ again and again. After $3$ times the result is $0.25$.\n\nWhat was the number at the start?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work backwards. The opposite of multiplying by $0.1$ is dividing by $0.1$, which is multiplying by $10$.\n\nDo it $3$ times: $0.25 \\times 1000 = 250$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 250,
         "form": "number"
       }
     },
@@ -742,6 +1101,18 @@
       }
     },
     {
+      "ref": "t115-c1",
+      "stem_md": "$\\frac{1}{243} = 3^k$\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write $243$ as a power of $3$: $243 = 3^5$.\n\nOne over a power is a negative power, so $\\frac{1}{243} = 3^{-5}$ and $k = -5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -5
+      }
+    },
+    {
       "ref": "t301-a2",
       "stem_md": "The first term of a sequence is $-1.2$. The rule from term to term is \"multiply by $-1$ and then add $2.5$\".\n\nWork out the sum of the first $8$ terms.",
       "marks": 2,
@@ -764,6 +1135,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 4,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t301-c2",
+      "stem_md": "The first term of a sequence is $-0.4$. The rule from term to term is \"multiply by $-1$ and then add $3.5$\".\n\nWork out the sum of the first $8$ terms.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first terms are $-0.4, \\; 3.9, \\; -0.4, \\; 3.9$. They repeat in pairs.\n\nEach pair has the sum $-0.4 + 3.9 = 3.5$. There are $4$ pairs, so the sum is $4 \\times 3.5 = 14$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14,
         "form": "number"
       }
     },
@@ -794,6 +1178,19 @@
       }
     },
     {
+      "ref": "t155-c1",
+      "stem_md": "Solve $8 - 3x \\le 23$. Type $\\ge$ as >= if you need it.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Subtract $8$ from both sides: $-3x \\le 15$.\n\nDivide by $-3$ and turn the sign round: $x \\ge -5$. The sign always turns when you divide by a negative number.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x>=-5", "-5<=x"],
+        "form": "number"
+      }
+    },
+    {
       "ref": "t079-a2",
       "stem_md": "A graph is drawn of $y = 3 - 2x$. The point $(4, k)$ is on the line.\n\nWork out the value of $k$.",
       "marks": 2,
@@ -815,6 +1212,18 @@
       "type": "numeric",
       "answer_key": {
         "value": 5
+      }
+    },
+    {
+      "ref": "t079-c2",
+      "stem_md": "A graph is drawn of $y = 6 + 2x$. The point $(-5, k)$ is on the line.\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $x = -5$ into the equation.\n\n$2 \\times (-5) = -10$, so $k = 6 - 10 = -4$. Take care with the signs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -4
       }
     },
     {
@@ -878,6 +1287,36 @@
       }
     },
     {
+      "ref": "t206-c2",
+      "stem_md": "Work out the volume of the cylinder. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Volume $= \\pi r^2 \\times$ height.\n\n$\\pi \\times 2.7^2 \\times 14 = 320.631\\ldots$, which is $320.6$ cm³. Only the radius is squared.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 320.63094622537426,
+        "decimal_places": 1,
+        "units": ["cm^3"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 2.7,
+          "height": 14
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
+    },
+    {
       "ref": "t076-a1",
       "stem_md": "A shop sells $120$ loaves on Monday, $150$ on Tuesday and $135$ on Wednesday.\n\nWork out the percentage decrease from Tuesday to Wednesday.",
       "marks": 2,
@@ -896,6 +1335,19 @@
       "marks": 2,
       "calculator": false,
       "solution_md": "Use only the two days in the question. The change is $250 - 220 = 30$ loaves.\n\nCompare it with Tuesday, the day you start from: $\\frac{30}{250} \\times 100 = 12\\%$. Monday is not needed.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "t076-c1",
+      "stem_md": "A shop sells $90$ loaves on Monday, $125$ on Tuesday and $110$ on Wednesday.\n\nWork out the percentage decrease from Tuesday to Wednesday.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use only the two days in the question. The change is $125 - 110 = 15$ loaves.\n\nCompare it with Tuesday, the day you start from: $\\frac{15}{125} \\times 100 = 12\\%$. Monday is not needed.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
@@ -926,6 +1378,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 164,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "t179-c2",
+      "stem_md": "A polygon has $10$ sides. The mean of its $9$ smallest interior angles is $142^\\circ$.\n\nWork out the size of the largest interior angle.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "All the interior angles add up to $8 \\times 180 = 1440^\\circ$.\n\nThe $9$ smallest add up to $9 \\times 142 = 1278^\\circ$.\n\nThe largest is $1440 - 1278 = 162^\\circ$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 162,
         "units": ["°", "degrees"]
       }
     },
@@ -992,6 +1457,38 @@
       "figure_check": {
         "by_eye": "15*8/2*30 / (25*12) = 6"
       }
+    },
+    {
+      "ref": "t333-c1",
+      "stem_md": "The container is a prism, and its end is a right-angled triangle. It is full of water. All the water is poured into a tray in the shape of a cuboid. The tray is $30$ cm long and $14$ cm wide, and the water fills it exactly.\n\nWork out the height of the tray.",
+      "marks": 4,
+      "calculator": true,
+      "solution_md": "The volume of the water stays the same.\n\nPrism: $\\frac{1}{2} \\times 12 \\times 14 \\times 25 = 2100$ cm³.\n\nTray: $30 \\times 14 = 420$, so the height is $2100 \\div 420 = 5$ cm. Do not forget the half for the triangle.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 12,
+          "height": 14,
+          "apex": 0,
+          "length": 25
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "12*14/2*25 / (30*14) = 5"
+      }
     }
   ],
   "items": [
@@ -1003,6 +1500,12 @@
     },
     {
       "ref": "t132-b1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "t132-c1",
       "slot": 1,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
@@ -1020,6 +1523,12 @@
       "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
     },
     {
+      "ref": "t366-c2",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/106-statistical-investigations/6-1-0a-testing-predictions"
+    },
+    {
       "ref": "t205-a1",
       "slot": 3,
       "marks": 1,
@@ -1027,6 +1536,12 @@
     },
     {
       "ref": "t205-b1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-1-0c-the-return-journey"
+    },
+    {
+      "ref": "t205-c1",
       "slot": 3,
       "marks": 1,
       "teaches": "year-8/113-position-and-transformation/13-1-0c-the-return-journey"
@@ -1044,6 +1559,12 @@
       "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
     },
     {
+      "ref": "t133-c2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
+    },
+    {
       "ref": "t006-a1",
       "slot": 5,
       "marks": 1,
@@ -1051,6 +1572,12 @@
     },
     {
       "ref": "t006-b1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-3-0a-squares-and-square-roots"
+    },
+    {
+      "ref": "t006-c1",
       "slot": 5,
       "marks": 1,
       "teaches": "year-8/01-integers/1-3-0a-squares-and-square-roots"
@@ -1068,6 +1595,12 @@
       "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
     },
     {
+      "ref": "t259-c1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+    },
+    {
       "ref": "t167-a2",
       "slot": 7,
       "marks": 1,
@@ -1075,6 +1608,12 @@
     },
     {
       "ref": "t167-b2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-3-0a-rearranging-to-y-mx-c"
+    },
+    {
+      "ref": "t167-c2",
       "slot": 7,
       "marks": 1,
       "teaches": "year-8/110-graphs/10-3-0a-rearranging-to-y-mx-c"
@@ -1092,6 +1631,12 @@
       "teaches": "year-8/105-angles/5-4-0c-regular-polygons-in-a-circle"
     },
     {
+      "ref": "t313-c1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-4-0c-regular-polygons-in-a-circle"
+    },
+    {
       "ref": "t231-a2",
       "slot": 9,
       "marks": 1,
@@ -1099,6 +1644,12 @@
     },
     {
       "ref": "t231-b2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
+    },
+    {
+      "ref": "t231-c2",
       "slot": 9,
       "marks": 1,
       "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
@@ -1116,6 +1667,12 @@
       "teaches": "year-8/16-interpreting-and-discussing-results/16-3-0a-stem-and-leaf-diagrams"
     },
     {
+      "ref": "t373-c1",
+      "slot": 10,
+      "marks": 2,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-3-0a-stem-and-leaf-diagrams"
+    },
+    {
       "ref": "t142-a1",
       "slot": 11,
       "marks": 2,
@@ -1123,6 +1680,12 @@
     },
     {
       "ref": "t142-b1",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
+    },
+    {
+      "ref": "t142-c1",
       "slot": 11,
       "marks": 2,
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
@@ -1140,6 +1703,12 @@
       "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
     },
     {
+      "ref": "t238-c2",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
+    },
+    {
       "ref": "t189-a1",
       "slot": 13,
       "marks": 2,
@@ -1147,6 +1716,12 @@
     },
     {
       "ref": "t189-b1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/107-shapes-and-measurements/7-1-0a-the-area-of-a-circle"
+    },
+    {
+      "ref": "t189-c1",
       "slot": 13,
       "marks": 2,
       "teaches": "year-8/107-shapes-and-measurements/7-1-0a-the-area-of-a-circle"
@@ -1164,6 +1739,12 @@
       "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
     },
     {
+      "ref": "t359-c1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
       "ref": "t029-a1",
       "slot": 15,
       "marks": 2,
@@ -1171,6 +1752,12 @@
     },
     {
       "ref": "t029-b1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "t029-c1",
       "slot": 15,
       "marks": 2,
       "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
@@ -1188,6 +1775,12 @@
       "teaches": "year-8/101-number-and-calculation/1-3-0a-negative-indices"
     },
     {
+      "ref": "t115-c1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/101-number-and-calculation/1-3-0a-negative-indices"
+    },
+    {
       "ref": "t301-a2",
       "slot": 17,
       "marks": 2,
@@ -1195,6 +1788,12 @@
     },
     {
       "ref": "t301-b2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
+    },
+    {
+      "ref": "t301-c2",
       "slot": 17,
       "marks": 2,
       "teaches": "year-8/109-sequences-and-functions/9-1-0a-linear-and-non-linear-sequences"
@@ -1212,6 +1811,12 @@
       "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
     },
     {
+      "ref": "t155-c1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/104-equations-and-inequalities/4-3-0b-multiplying-by-a-negative"
+    },
+    {
       "ref": "t079-a2",
       "slot": 19,
       "marks": 2,
@@ -1219,6 +1824,12 @@
     },
     {
       "ref": "t079-b2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "ref": "t079-c2",
       "slot": 19,
       "marks": 2,
       "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
@@ -1236,6 +1847,12 @@
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
     },
     {
+      "ref": "t206-c2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-1-0b-volume-of-a-cylinder"
+    },
+    {
       "ref": "t076-a1",
       "slot": 21,
       "marks": 2,
@@ -1243,6 +1860,12 @@
     },
     {
       "ref": "t076-b1",
+      "slot": 21,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
+    },
+    {
+      "ref": "t076-c1",
       "slot": 21,
       "marks": 2,
       "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
@@ -1260,6 +1883,12 @@
       "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
     },
     {
+      "ref": "t179-c2",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/105-angles/5-2-0a-interior-angles-of-polygons"
+    },
+    {
       "ref": "t333-a1",
       "slot": 23,
       "marks": 4,
@@ -1267,6 +1896,12 @@
     },
     {
       "ref": "t333-b1",
+      "slot": 23,
+      "marks": 4,
+      "teaches": "year-8/15-distance-area-and-volume/15-3-0c-compound-prisms-and-equal-volumes"
+    },
+    {
+      "ref": "t333-c1",
       "slot": 23,
       "marks": 4,
       "teaches": "year-8/15-distance-area-and-volume/15-3-0c-compound-prisms-and-equal-volumes"

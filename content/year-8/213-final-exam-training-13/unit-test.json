@@ -32,6 +32,19 @@
       }
     },
     {
+      "ref": "t357-c2",
+      "stem_md": "A spinner can show the digits $1$, $2$ and $3$. Omar spins it $4$ times and writes the digits in order to make a number with $4$ digits.\n\nHow many different numbers can he make?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each spin has $3$ possible digits, and the same digit can come again.\n\n$3 \\times 3 \\times 3 \\times 3 = 81$ different numbers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 81,
+        "units": ["numbers"]
+      }
+    },
+    {
       "ref": "t102-a1",
       "stem_md": "$\\sqrt{68}$ lies between two whole numbers that are next to each other.\n\nWrite down the smaller one.",
       "marks": 1,
@@ -53,6 +66,18 @@
       "type": "numeric",
       "answer_key": {
         "value": 7
+      }
+    },
+    {
+      "ref": "t102-c1",
+      "stem_md": "$\\sqrt{45}$ lies between two whole numbers that are next to each other.\n\nWrite down the smaller one.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the square numbers on each side of $45$.\n\n$36 < 45 < 49$, so the root lies between $6$ and $7$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
       }
     },
     {
@@ -78,6 +103,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 8,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t350-c1",
+      "stem_md": "$A$ is the point $(0, 0)$ and $C$ is the point $(15, 5)$. The point $B(x, 3)$ is on the line segment $AC$.\n\nWork out the value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$B$ is $\\frac{3}{5}$ of the way up from $A$ to $C$, so it is also $\\frac{3}{5}$ of the way across.\n\n$\\frac{3}{5} \\times 15 = 9$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
         "form": "number"
       }
     },
@@ -142,6 +180,36 @@
       }
     },
     {
+      "ref": "t027-c1",
+      "stem_md": "A number is $6.19$ when it is rounded to $2$ decimal places.\n\nWhich of these could be the number?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number lies from $6.185$ up to, but not including, $6.195$.\n\nCheck each one against these two limits. Only one lies between them.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6.1949$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6.1841$"
+        },
+        {
+          "id": "c",
+          "text_md": "$6.1952$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6.1849$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
       "ref": "t092-a1",
       "stem_md": "The point $P(-3, 9)$ is reflected in the line $x = 2$.\n\nWork out the coordinates of its image.",
       "marks": 1,
@@ -163,6 +231,18 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(-6, 1)"]
+      }
+    },
+    {
+      "ref": "t092-c1",
+      "stem_md": "The point $P(6, -4)$ is reflected in the line $x = 2$.\n\nWork out the coordinates of its image.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The line $x = 2$ is vertical, so only the $x$-coordinate changes.\n\n$P$ is $4$ from the line. The image is $4$ on the other side: $(-2, -4)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-2, -4)"]
       }
     },
     {
@@ -226,6 +306,36 @@
       }
     },
     {
+      "ref": "t255-c2",
+      "stem_md": "$m$ metres is the same length as $c$ centimetres.\n\nWhich formula is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each metre has $100$ centimetres, so multiply the number of metres by $100$. Test it: $m = 3$ gives $c = 300$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$c = m + 100$"
+        },
+        {
+          "id": "b",
+          "text_md": "$m = 100c$"
+        },
+        {
+          "id": "c",
+          "text_md": "$c = 100m$"
+        },
+        {
+          "id": "d",
+          "text_md": "$c = \\frac{m}{100}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
       "ref": "t210-a2",
       "stem_md": "The end of a prism is a regular octagon. Its length is different from the sides of the end.\n\nHow many planes of symmetry does the prism have?",
       "marks": 1,
@@ -248,6 +358,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 4,
+        "units": ["planes"]
+      }
+    },
+    {
+      "ref": "t210-c2",
+      "stem_md": "The end of a prism is a regular polygon with $12$ sides. Its length is different from the sides of the end.\n\nHow many planes of symmetry does the prism have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each line of symmetry of the end gives one plane along the prism: $12$.\n\nOne more plane cuts the prism in half across its length.\n\n$12 + 1 = 13$. The last one is easy to miss.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13,
         "units": ["planes"]
       }
     },
@@ -312,6 +435,36 @@
       }
     },
     {
+      "ref": "t364-c1",
+      "stem_md": "Yasmin wants to know how long students take to walk to school. She can ask them to guess, or ask them to use a stopwatch for one week.\n\nWhy are the stopwatch times better?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "People often guess a time wrongly. A stopwatch measures it, so the times are more accurate. Both ways give numbers.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A guess may be far from the real time"
+        },
+        {
+          "id": "b",
+          "text_md": "A guess of a time is not a number"
+        },
+        {
+          "id": "c",
+          "text_md": "A stopwatch makes students walk faster"
+        },
+        {
+          "id": "d",
+          "text_md": "A stopwatch gives data in words"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
       "ref": "t182-a1",
       "stem_md": "A polygon has $5$ sides. $4$ of its exterior angles are $75^\\circ$ each.\n\nWork out the size of the other exterior angle.",
       "marks": 2,
@@ -334,6 +487,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 96,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "t182-c1",
+      "stem_md": "A polygon has $6$ sides. $5$ of its exterior angles are $58^\\circ$ each.\n\nWork out the size of the other exterior angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The exterior angles add up to $360^\\circ$, whatever the number of sides.\n\n$5 \\times 58 = 290$ and $360 - 290 = 70$, so the angle is $70^\\circ$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 70,
         "units": ["°", "degrees"]
       }
     },
@@ -362,6 +528,18 @@
       }
     },
     {
+      "ref": "t156-c2",
+      "stem_md": "Here are the first five terms of a sequence.\n\n$-3, \\; 2, \\; 9, \\; 18, \\; 29$\n\nWork out the next two terms. Give them in order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Look at the differences: $5, 7, 9, 11$. They go up by $2$ each time.\n\nThe next differences are $13$ and $15$.\n\nSo the next terms are $29 + 13 = 42$ and $42 + 15 = 57$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["42, 57", "42 and 57"]
+      }
+    },
+    {
       "ref": "t146-a1",
       "stem_md": "A price goes up by $20\\%$, and then the new price goes up by $25\\%$.\n\nWork out the total percentage increase.",
       "marks": 2,
@@ -384,6 +562,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 54,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "t146-c1",
+      "stem_md": "A price goes up by $30\\%$, and then the new price goes up by $20\\%$.\n\nWork out the total percentage increase.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiply the two multipliers: $1.3 \\times 1.2 = 1.56$.\n\nThis is an increase of $56\\%$. It is more than $30\\% + 20\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 56,
         "units": ["%"]
       }
     },
@@ -414,6 +605,19 @@
       }
     },
     {
+      "ref": "t212-c1",
+      "stem_md": "A school has $400$ girls and $600$ boys. A sample of $55$ students must have girls and boys in the same proportion as the school.\n\nHow many girls should be in the sample?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Girls are $\\frac{400}{1000}$ of the school.\n\nTake the same fraction of the sample: $\\frac{400}{1000} \\times 55 = 22$. Half of the sample would be right only with equal numbers of girls and boys.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 22,
+        "units": ["girls"]
+      }
+    },
+    {
       "ref": "t164-a1",
       "stem_md": "The curve $y = x^2 + 1$ passes through the points $(-3, p)$ and $(2, q)$.\n\nWork out the value of $p - q$.",
       "marks": 2,
@@ -435,6 +639,18 @@
       "type": "numeric",
       "answer_key": {
         "value": 7
+      }
+    },
+    {
+      "ref": "t164-c1",
+      "stem_md": "The curve $y = x^2 + 5$ passes through the points $(-6, p)$ and $(5, q)$.\n\nWork out the value of $p - q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put each $x$ into the equation.\n\n$p = (-6)^2 + 5 = 41$ and $q = 5^2 + 5 = 30$.\n\n$p - q = 11$. The square of $-6$ is positive.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
       }
     },
     {
@@ -460,6 +676,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 40,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t117-c2",
+      "stem_md": "Work out $(9 \\times 10^8) \\div (4 \\times 10^6)$. Write your answer as an ordinary number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the first parts and the powers of $10$ apart.\n\n$9 \\div 4 = 2.25$ and $10^8 \\div 10^6 = 10^2$.\n\n$2.25 \\times 100 = 225$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 225,
         "form": "number"
       }
     },
@@ -492,6 +721,20 @@
       }
     },
     {
+      "ref": "t002-c1",
+      "stem_md": "One bus leaves a station every $14$ minutes and another every $21$ minutes. They leave together at noon.\n\nAfter how many minutes do they next leave together?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "They leave together after a common multiple of both times, so find the lowest one.\n\n$14 = 2 \\times 7$ and $21 = 3 \\times 7$. Take the higher power of each prime: $42$ minutes. Multiplying $14 \\times 21$ gives a common multiple, but not the first.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 42,
+        "units": ["minutes", "min", "mins"],
+        "unit_asked": true
+      }
+    },
+    {
       "ref": "t038-a1",
       "stem_md": "Work out $0.4 \\times 1.7 \\times 0.5$.",
       "marks": 2,
@@ -514,6 +757,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 0.69,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t038-c1",
+      "stem_md": "Work out $0.6 \\times 3.1 \\times 0.5$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiply in the easiest order: $0.6 \\times 0.5 = 0.3$.\n\nThen $0.3 \\times 3.1 = 0.93$. Count the decimal places to check the size.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.93,
         "form": "number"
       }
     },
@@ -600,6 +856,47 @@
       }
     },
     {
+      "ref": "t381-c1",
+      "stem_md": "The graph shows the temperature of the water in a pool for the first $50$ minutes. The temperature goes on rising in the same way.\n\nWork out the temperature after $110$ minutes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "In $50$ minutes the temperature goes up from $24$ to $29$, so in $10$ minutes it goes up by $1$.\n\n$110$ minutes is $11$ times as long: $24 + 11 \\times 1 = 35$ °C. Do not forget the $24$ at the start.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 35,
+        "units": ["°C", "C", "degrees"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "title": "Water in a pool",
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 10,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 24,
+          "max": 34,
+          "step": 1,
+          "label": "Temperature (°C)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 24],
+              [50, 29]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "24 + 5/50*110 = 35"
+      }
+    },
+    {
       "ref": "t362-a2",
       "stem_md": "Dina takes one sweet at random from each of two bags. The probability that the first sweet is red is $0.8$. The probability that both sweets are red is $0.48$.\n\nWork out the probability that the second sweet is red.",
       "marks": 2,
@@ -622,6 +919,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 0.5,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "t362-c2",
+      "stem_md": "Dina takes one sweet at random from each of two bags. The probability that the first sweet is red is $0.2$. The probability that both sweets are red is $0.18$.\n\nWork out the probability that the second sweet is red.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The bags are independent, so the two probabilities are multiplied: $0.2 \\times p = 0.18$.\n\n$p = 0.18 \\div 0.2 = 0.9$. Subtracting $0.2$ and $0.18$ does not undo a multiplication.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.9,
         "allow_fraction": true
       }
     },
@@ -724,6 +1034,55 @@
       }
     },
     {
+      "ref": "t311-c2",
+      "stem_md": "$AB$ is parallel to $DC$, and $AC = BC$.\n\nWork out the size of angle $x$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Angle $BAC$ is alternate to angle $DCA$, so it is $44^\\circ$.\n\n$AC = BC$, so angle $ABC$ is also $44^\\circ$.\n\nThe angles of triangle $ABC$ add up to $180^\\circ$: $x = 180 - 44 - 44 = 92$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 92,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 12,
+            "top": 7,
+            "height": 5.7941326488,
+            "shift": -1,
+            "names": ["A", "B", "C", "D"]
+          }
+        ],
+        "lines": [
+          {
+            "from": "A",
+            "to": "C"
+          }
+        ],
+        "angles": [
+          {
+            "at": "DCA"
+          },
+          {
+            "at": "ACB",
+            "text": "x"
+          }
+        ],
+        "equal": [["AC", "BC"]],
+        "parallel": [["AB", "DC"]],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "ACB"
+      }
+    },
+    {
       "ref": "t219-a2",
       "stem_md": "Work out $\\frac{5}{8} \\div 1\\frac{7}{8}$. Give your answer as a fraction in its simplest form.",
       "marks": 3,
@@ -751,6 +1110,24 @@
       "type": "numeric",
       "answer_key": {
         "value": 0.3409090909090909,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["simplest_fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "t219-c2",
+      "stem_md": "Work out $\\frac{3}{10} \\div 2\\frac{1}{4}$. Give your answer as a fraction in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Write the mixed number as an improper fraction: $2\\frac{1}{4} = \\frac{9}{4}$.\n\nMultiply by it turned upside down, and cancel first: $\\frac{3}{10} \\times \\frac{4}{9} = \\frac{2}{15}$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.13333333333333333,
         "allow_fraction": true,
         "form": "fraction",
         "written_as": ["simplest_fraction"],
@@ -788,6 +1165,20 @@
       }
     },
     {
+      "ref": "t295-c1",
+      "stem_md": "Taxi A costs $18$ pounds and $5.5$ pounds for each kilometre. Taxi B costs $42$ pounds and $2.5$ pounds for each kilometre. For one distance the two taxis cost the same.\n\nWork out this distance in kilometres.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Call the distance $d$ km: $18 + 5.5d = 42 + 2.5d$.\n\n$3d = 24$, so $d = 8$.\n\nCheck: both cost $62$ pounds.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["km", "kilometres"],
+        "unit_asked": true
+      }
+    },
+    {
       "ref": "t291-a1",
       "stem_md": "$t - y = \\frac{1}{3}(t + y)$\n\nWrite $t$ in terms of $y$. Give your answer in its simplest form.",
       "marks": 3,
@@ -812,6 +1203,19 @@
         "accepted": ["3y"],
         "form": "simplest"
       }
+    },
+    {
+      "ref": "t291-c1",
+      "stem_md": "$t - y = \\frac{3}{4}(t + y)$\n\nWrite $t$ in terms of $y$. Give your answer in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Multiply both sides by $4$: $4(t - y) = 3(t + y)$.\n\nExpand and collect the terms in $t$: $t = 7y$.\n\nSo $t = 7y$. Multiply both terms of the left bracket by $4$.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7y"],
+        "form": "simplest"
+      }
     }
   ],
   "items": [
@@ -823,6 +1227,12 @@
     },
     {
       "ref": "t357-b2",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
+    },
+    {
+      "ref": "t357-c2",
       "slot": 1,
       "marks": 1,
       "teaches": "year-8/13-probability/13-1-0c-lists-and-tree-diagrams"
@@ -840,6 +1250,12 @@
       "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
     },
     {
+      "ref": "t102-c1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-1-0b-estimating-roots"
+    },
+    {
       "ref": "t350-a1",
       "slot": 3,
       "marks": 1,
@@ -847,6 +1263,12 @@
     },
     {
       "ref": "t350-b1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "ref": "t350-c1",
       "slot": 3,
       "marks": 1,
       "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
@@ -864,6 +1286,12 @@
       "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
     },
     {
+      "ref": "t027-c1",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
       "ref": "t092-a1",
       "slot": 5,
       "marks": 1,
@@ -871,6 +1299,12 @@
     },
     {
       "ref": "t092-b1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/14-position-and-transformation/14-4-0a-reflecting-shapes"
+    },
+    {
+      "ref": "t092-c1",
       "slot": 5,
       "marks": 1,
       "teaches": "year-8/14-position-and-transformation/14-4-0a-reflecting-shapes"
@@ -888,6 +1322,12 @@
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
+      "ref": "t255-c2",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
+    },
+    {
       "ref": "t210-a2",
       "slot": 7,
       "marks": 1,
@@ -895,6 +1335,12 @@
     },
     {
       "ref": "t210-b2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-3-0a-planes-of-symmetry"
+    },
+    {
+      "ref": "t210-c2",
       "slot": 7,
       "marks": 1,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-3-0a-planes-of-symmetry"
@@ -912,6 +1358,12 @@
       "teaches": "year-8/06-collecting-data/6-1-0a-planning-an-investigation"
     },
     {
+      "ref": "t364-c1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/06-collecting-data/6-1-0a-planning-an-investigation"
+    },
+    {
       "ref": "t182-a1",
       "slot": 9,
       "marks": 2,
@@ -919,6 +1371,12 @@
     },
     {
       "ref": "t182-b1",
+      "slot": 9,
+      "marks": 2,
+      "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
+    },
+    {
+      "ref": "t182-c1",
       "slot": 9,
       "marks": 2,
       "teaches": "year-8/105-angles/5-3-0a-exterior-angles-of-polygons"
@@ -936,6 +1394,12 @@
       "teaches": "year-8/109-sequences-and-functions/9-1-0b-sequences-with-squares"
     },
     {
+      "ref": "t156-c2",
+      "slot": 10,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-1-0b-sequences-with-squares"
+    },
+    {
       "ref": "t146-a1",
       "slot": 11,
       "marks": 2,
@@ -943,6 +1407,12 @@
     },
     {
       "ref": "t146-b1",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
+    },
+    {
+      "ref": "t146-c1",
       "slot": 11,
       "marks": 2,
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
@@ -960,6 +1430,12 @@
       "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
     },
     {
+      "ref": "t212-c1",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/106-statistical-investigations/6-2-0c-a-sample-in-proportion"
+    },
+    {
       "ref": "t164-a1",
       "slot": 13,
       "marks": 2,
@@ -967,6 +1443,12 @@
     },
     {
       "ref": "t164-b1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-2-0b-plotting-curves"
+    },
+    {
+      "ref": "t164-c1",
       "slot": 13,
       "marks": 2,
       "teaches": "year-8/110-graphs/10-2-0b-plotting-curves"
@@ -984,6 +1466,12 @@
       "teaches": "year-8/101-number-and-calculation/1-2-0a-standard-form-for-large-numbers"
     },
     {
+      "ref": "t117-c2",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/101-number-and-calculation/1-2-0a-standard-form-for-large-numbers"
+    },
+    {
       "ref": "t002-a1",
       "slot": 15,
       "marks": 2,
@@ -991,6 +1479,12 @@
     },
     {
       "ref": "t002-b1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-1-0f-lowest-common-multiple"
+    },
+    {
+      "ref": "t002-c1",
       "slot": 15,
       "marks": 2,
       "teaches": "year-8/01-integers/1-1-0f-lowest-common-multiple"
@@ -1008,6 +1502,12 @@
       "teaches": "year-8/04-decimals/4-2-0a-multiplying-decimals"
     },
     {
+      "ref": "t038-c1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/04-decimals/4-2-0a-multiplying-decimals"
+    },
+    {
       "ref": "t381-a1",
       "slot": 17,
       "marks": 2,
@@ -1015,6 +1515,12 @@
     },
     {
       "ref": "t381-b1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "t381-c1",
       "slot": 17,
       "marks": 2,
       "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
@@ -1032,6 +1538,12 @@
       "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
     },
     {
+      "ref": "t362-c2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
+    },
+    {
       "ref": "t311-a2",
       "slot": 19,
       "marks": 3,
@@ -1039,6 +1551,12 @@
     },
     {
       "ref": "t311-b2",
+      "slot": 19,
+      "marks": 3,
+      "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
+    },
+    {
+      "ref": "t311-c2",
       "slot": 19,
       "marks": 3,
       "teaches": "year-8/105-angles/5-1-0a-calculating-angles"
@@ -1056,6 +1574,12 @@
       "teaches": "year-8/108-fractions/8-4-0a-cancelling-before-dividing"
     },
     {
+      "ref": "t219-c2",
+      "slot": 20,
+      "marks": 3,
+      "teaches": "year-8/108-fractions/8-4-0a-cancelling-before-dividing"
+    },
+    {
       "ref": "t295-a1",
       "slot": 21,
       "marks": 3,
@@ -1068,6 +1592,12 @@
       "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
     },
     {
+      "ref": "t295-c1",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/104-equations-and-inequalities/4-1-0a-the-unknown-on-both-sides"
+    },
+    {
       "ref": "t291-a1",
       "slot": 22,
       "marks": 3,
@@ -1075,6 +1605,12 @@
     },
     {
       "ref": "t291-b1",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
+    },
+    {
+      "ref": "t291-c1",
       "slot": 22,
       "marks": 3,
       "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"

@@ -66,6 +66,36 @@
       }
     },
     {
+      "ref": "t050-c1",
+      "stem_md": "Which fraction is equivalent to a terminating decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the prime factors of the denominator. In its simplest form, a fraction gives a terminating decimal only when they are $2$s and $5$s.\n\n$25 = 5^2$, so $\\frac{1}{25} = 0.04$. The others have another prime factor.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{1}{25}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{1}{15}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{14}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{1}{24}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
       "ref": "t043-a1",
       "stem_md": "Sherif wants a random sample of 80 students. Which way of choosing is random?",
       "marks": 1,
@@ -123,6 +153,36 @@
       ],
       "answer_key": {
         "correct": "a"
+      }
+    },
+    {
+      "ref": "t043-c1",
+      "stem_md": "Sherif wants a random sample of 60 drivers. Which way of choosing is random?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In a random sample everyone has the same chance of being chosen.\n\nThe first to arrive, the youngest and volunteers are special groups, so the others have no chance.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Choose the first ones who arrive in the morning"
+        },
+        {
+          "id": "b",
+          "text_md": "Choose the youngest ones"
+        },
+        {
+          "id": "c",
+          "text_md": "Put the names of all the drivers in a box and take some out without looking"
+        },
+        {
+          "id": "d",
+          "text_md": "Ask for volunteers"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
       }
     },
     {
@@ -186,6 +246,36 @@
       }
     },
     {
+      "ref": "t376-c1",
+      "stem_md": "Two groups throw a ball. Group A has a median of $18$ m and a range of $9$ m. Group B has a median of $21$ m and a range of $14$ m.\n\nWhich statement is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The larger median is the better average throw: $21 > 18$, so group B. The larger range means less consistent results: $14 > 9$, so group B again.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Group A throws further on average and is more consistent"
+        },
+        {
+          "id": "b",
+          "text_md": "Group A throws further on average and is less consistent"
+        },
+        {
+          "id": "c",
+          "text_md": "Group B throws further on average and is more consistent"
+        },
+        {
+          "id": "d",
+          "text_md": "Group B throws further on average and is less consistent"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
       "ref": "t237-a2",
       "stem_md": "The probability that a spinner lands on red is $\\frac{5}{6}$. It is spun $300$ times.\n\nHow many times do you expect it to land on red?",
       "marks": 1,
@@ -208,6 +298,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 200,
+        "units": ["times"]
+      }
+    },
+    {
+      "ref": "t237-c2",
+      "stem_md": "The probability that a spinner lands on red is $\\frac{5}{8}$. It is spun $640$ times.\n\nHow many times do you expect it to land on red?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply the probability by the number of spins.\n\n$\\frac{5}{8} \\times 640 = 640 \\div 8 \\times 5 = 400$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 400,
         "units": ["times"]
       }
     },
@@ -272,6 +375,36 @@
       }
     },
     {
+      "ref": "t317-c1",
+      "stem_md": "The rule $a^2 + b^2 = c^2$ is true for one of these triangles, where $c$ is the longest side. Two angles of each triangle are given.\n\nWhich triangle is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The rule is true only for a right-angled triangle, so the third angle must be $90^\\circ$.\n\n$180 - 38 - 52 = 90$. In the others the third angles are $80^\\circ$, $80^\\circ$ and $60^\\circ$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$38^\\circ$ and $52^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$60^\\circ$ and $60^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$66^\\circ$ and $34^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$42^\\circ$ and $58^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
       "ref": "t023-a2",
       "stem_md": "Which of these is $593842$ correct to $3$ significant figures?",
       "marks": 1,
@@ -332,6 +465,36 @@
       }
     },
     {
+      "ref": "t023-c2",
+      "stem_md": "Which of these is $742391$ correct to $3$ significant figures?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The first three significant figures end in the thousands. Look at the next digit, the hundreds, to decide whether to round up.\n\nThen fill the empty places with zeros, so that the number keeps its size.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$740\\,000$"
+        },
+        {
+          "id": "b",
+          "text_md": "$742.4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$742\\,400$"
+        },
+        {
+          "id": "d",
+          "text_md": "$742\\,000$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
       "ref": "t017-a1",
       "stem_md": "Work out $7.2 \\times 0.1$.",
       "marks": 1,
@@ -354,6 +517,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 4.53,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t017-c1",
+      "stem_md": "Work out $56.8 \\times 0.1$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by $0.1$ is the same as dividing by $10$.\n\n$56.8 \\div 10 = 5.68$. The answer is smaller than $56.8$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5.68,
         "form": "number"
       }
     },
@@ -418,6 +594,36 @@
       }
     },
     {
+      "ref": "t256-c2",
+      "stem_md": "$w = \\frac{k}{5}$\n\nWhat must you do to make $k$ the subject?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The letter $k$ is divided by $5$, so do the opposite: multiply both sides by $5$. This gives $5w = k$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Multiply both sides by $5$"
+        },
+        {
+          "id": "b",
+          "text_md": "Divide both sides by $5$"
+        },
+        {
+          "id": "c",
+          "text_md": "Add $5$ to both sides"
+        },
+        {
+          "id": "d",
+          "text_md": "Subtract $5$ from both sides"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
       "ref": "t112-a1",
       "stem_md": "Work out $2^{-4}$. Give your answer as a fraction.",
       "marks": 1,
@@ -441,6 +647,23 @@
       "type": "numeric",
       "answer_key": {
         "value": 0.1111111111111111,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "t112-c1",
+      "stem_md": "Work out $2^{-5}$. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A negative index means \"one over\" the positive power.\n\n$2^{-5} = \\frac{1}{2^5} = \\frac{1}{32}$. The answer is small, but it is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.03125,
         "allow_fraction": true,
         "form": "fraction",
         "tolerance": {
@@ -509,6 +732,36 @@
       }
     },
     {
+      "ref": "t088-c1",
+      "stem_md": "A fair spinner has equal sections, and one of them is red. It is spun $1000$ times and lands on red $101$ times.\n\nHow many sections does the spinner most probably have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Work out the experimental probability of red: $101 \\div 1000 \\approx 0.10$.\n\nWith $10$ equal sections the probability would be $\\frac{1}{10} \\approx 0.10$, which is the closest.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$13$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$10$"
+        },
+        {
+          "id": "d",
+          "text_md": "$11$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
       "ref": "t302-a2",
       "stem_md": "The first term of a sequence is $30$. The rule from term to term is \"subtract $3.5$\".\n\nWork out the $11$th term.",
       "marks": 2,
@@ -531,6 +784,19 @@
       "type": "numeric",
       "answer_key": {
         "value": -3.2,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "t302-c2",
+      "stem_md": "The first term of a sequence is $40$. The rule from term to term is \"subtract $2.5$\".\n\nWork out the $9$th term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "From the first term to the $9$th term there are $8$ steps, not $9$.\n\n$40 - 8 \\times 2.5 = 40 - 20 = 20$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
         "form": "number"
       }
     },
@@ -585,6 +851,31 @@
       }
     },
     {
+      "ref": "t060-c1",
+      "stem_md": "Work out the output when the input is $-3$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go through the machine from left to right.\n\n$-3 \\times 5 = -15$, then $-15 - 6 = -21$. Subtracting from a negative number makes it smaller.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -21
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["× 5", "− 6"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "measure": "output",
+        "input": -3
+      }
+    },
+    {
       "ref": "t090-a1",
       "stem_md": "$M(1, 3)$ is the midpoint of the line segment $AB$. $A$ is the point $(-2, -1)$.\n\nWork out the coordinates of $B$.",
       "marks": 2,
@@ -606,6 +897,18 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(7, 3)"]
+      }
+    },
+    {
+      "ref": "t090-c1",
+      "stem_md": "$M(3, 2)$ is the midpoint of the line segment $AB$. $A$ is the point $(-1, 5)$.\n\nWork out the coordinates of $B$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The step from $A$ to $M$ is the same as the step from $M$ to $B$.\n\nAcross: from $-1$ to $3$ is $4$. Up: from $5$ to $2$ is $-3$.\n\nTake the same step again from $M$: $B = (7, -1)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(7, -1)"]
       }
     },
     {
@@ -631,6 +934,19 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["4x(2x+5-3y)"],
+        "form": "factorised"
+      }
+    },
+    {
+      "ref": "t014-c1",
+      "stem_md": "Factorise $18x^2 + 24x - 42xy$ fully.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the highest common factor of all three terms: the numbers share $6$ and every term has an $x$, so it is $6x$.\n\nDivide each term by $6x$: $6x(3x + 4 - 7y)$. Check it by expanding.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6x(3x+4-7y)"],
         "form": "factorised"
       }
     },
@@ -711,6 +1027,44 @@
       }
     },
     {
+      "ref": "t242-c1",
+      "stem_md": "The frequency polygon shows the lengths of some ribbons. The first class is from $30$ cm to $35$ cm, and all the classes are $5$ cm wide.\n\nHow many ribbons are shorter than $40$ cm?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each point stands over the middle of its class, and its height is the frequency.\n\nThe classes below $40$ cm are the first two: $6 + 9 = 15$ ribbons.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["ribbons"]
+      },
+      "figure": {
+        "kind": "frequency",
+        "title": "Lengths of ribbons",
+        "x": {
+          "min": 25,
+          "max": 60,
+          "step": 5,
+          "label": "Length (cm)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "edges": [30, 35, 40, 45, 50, 55],
+        "polygons": [
+          {
+            "values": [6, 9, 11, 4, 2]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "6 + 9 = 15"
+      }
+    },
+    {
       "ref": "t061-a1",
       "stem_md": "A car costs $9000$ pounds. Its value goes down by $15\\%$.\n\nWork out the new value.",
       "marks": 2,
@@ -737,6 +1091,19 @@
       }
     },
     {
+      "ref": "t061-c1",
+      "stem_md": "A car costs $7500$ pounds. Its value goes down by $12\\%$.\n\nWork out the new value.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find $12\\%$ of $7500$, then subtract it.\n\n$7500 \\times 0.12 = 900$ and $7500 - 900 = 6600$ pounds. The question asks for the new value, not for the change.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6600,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
       "ref": "t200-a1",
       "stem_md": "A shape has an area of $5$ cm². It is enlarged by scale factor $4$.\n\nWork out the area of the image.",
       "marks": 2,
@@ -759,6 +1126,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 63,
+        "units": ["cm^2"]
+      }
+    },
+    {
+      "ref": "t200-c1",
+      "stem_md": "A shape has an area of $8$ cm². It is enlarged by scale factor $3$.\n\nWork out the area of the image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Every length is multiplied by $3$, so the area is multiplied by $3^2 = 9$.\n\n$8 \\times 9 = 72$ cm². Multiplying by $3$ only once is the usual mistake.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 72,
         "units": ["cm^2"]
       }
     },
@@ -829,6 +1209,39 @@
       }
     },
     {
+      "ref": "t190-c2",
+      "stem_md": "Work out the perimeter of the semicircle. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "The perimeter is the curved part and the straight part.\n\nCurved: $\\frac{1}{2} \\times \\pi \\times 25 = 39.270\\ldots$ Straight: $25$.\n\nTotal: $64.3$ cm. Do not forget the diameter.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 64.26990816987242,
+        "decimal_places": 1,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "semicircle",
+            "radius": 12.5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "perimeter"
+      }
+    },
+    {
       "ref": "t164-a2",
       "stem_md": "The curve $y = x^2 - 3$ passes through the points $(-2, p)$ and $(1, q)$.\n\nWork out the value of $p - q$.",
       "marks": 2,
@@ -850,6 +1263,18 @@
       "type": "numeric",
       "answer_key": {
         "value": 9
+      }
+    },
+    {
+      "ref": "t164-c2",
+      "stem_md": "The curve $y = x^2 - 4$ passes through the points $(-7, p)$ and $(6, q)$.\n\nWork out the value of $p - q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put each $x$ into the equation.\n\n$p = (-7)^2 - 4 = 45$ and $q = 6^2 - 4 = 32$.\n\n$p - q = 13$. The square of $-7$ is positive.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13
       }
     },
     {
@@ -875,6 +1300,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 93.75,
+        "units": ["cm^2"]
+      }
+    },
+    {
+      "ref": "t150-c1",
+      "stem_md": "A rectangle is $10$ cm long and $6$ cm wide. Both are correct to the nearest centimetre.\n\nWork out the upper bound of its area.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "Find the upper bound of each length first: $10.5$ cm and $6.5$ cm.\n\nMultiply them: $10.5 \\times 6.5 = 68.25$ cm². Do not add a half to $60$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 68.25,
         "units": ["cm^2"]
       }
     },
@@ -939,6 +1377,36 @@
       }
     },
     {
+      "ref": "t209-c1",
+      "stem_md": "A solid cylinder has a height of $16$ cm. The area of its curved surface is $640$ cm².\n\nWork out the area of its circular top. Give your answer correct to $1$ decimal place. Use the $\\pi$ key on your calculator.",
+      "marks": 3,
+      "calculator": true,
+      "solution_md": "The curved surface is $2 \\pi r h$, so find $r$ first.\n\n$r = 640 \\div (2 \\times \\pi \\times 16) = 6.366\\ldots$ cm.\n\nTop: $\\pi r^2 = 127.324\\ldots$, which is $127.3$ cm². Keep the full value of $r$ on the calculator.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 127.32395447351628,
+        "decimal_places": 1,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 6.4,
+          "height": 16
+        },
+        "show": {
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "r = 640/(2*pi*16), pi*r^2 = 127.3"
+      }
+    },
+    {
       "ref": "t129-a2",
       "stem_md": "Expand and simplify $x(x + 6) + (x - 2)(x + 9)$.",
       "marks": 3,
@@ -961,6 +1429,19 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["2x^2+6x-40"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "t129-c2",
+      "stem_md": "Expand and simplify $x(x + 7) + (x - 4)(x + 5)$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand each part.\n\n$x(x + 7) = x^2 + 7x$\n\n$(x - 4)(x + 5) = x^2 + 5x - 4x - 20$\n\nCollect like terms: $2x^2 + 8x - 20$.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2x^2+8x-20"],
         "form": "expanded"
       }
     },
@@ -989,6 +1470,19 @@
         "value": 0.00041,
         "form": "number"
       }
+    },
+    {
+      "ref": "t137-c2",
+      "stem_md": "$0.27 \\times 10^n = 27$ and $3.9 \\times 10^p = 0.000039$.\n\nWork out the value of $0.054 \\div 10^{n + p}$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Count how far the digits move.\n\n$n = 2$ and $p = -5$, so $n + p = -3$.\n\n$0.054 \\div 10^{-3} = 54$. Dividing by a negative power of $10$ makes the number bigger.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 54,
+        "form": "number"
+      }
     }
   ],
   "items": [
@@ -1000,6 +1494,12 @@
     },
     {
       "ref": "t050-b1",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/07-fractions/7-1-0b-recurring-decimals"
+    },
+    {
+      "ref": "t050-c1",
       "slot": 1,
       "marks": 1,
       "teaches": "year-8/07-fractions/7-1-0b-recurring-decimals"
@@ -1017,6 +1517,12 @@
       "teaches": "year-8/06-collecting-data/6-2-0b-random-samples"
     },
     {
+      "ref": "t043-c1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/06-collecting-data/6-2-0b-random-samples"
+    },
+    {
       "ref": "t376-a1",
       "slot": 3,
       "marks": 1,
@@ -1024,6 +1530,12 @@
     },
     {
       "ref": "t376-b1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/16-interpreting-and-discussing-results/16-6-0a-comparing-with-averages-and-range"
+    },
+    {
+      "ref": "t376-c1",
       "slot": 3,
       "marks": 1,
       "teaches": "year-8/16-interpreting-and-discussing-results/16-6-0a-comparing-with-averages-and-range"
@@ -1041,6 +1553,12 @@
       "teaches": "year-8/112-probability/12-4-0a-chance-experiments"
     },
     {
+      "ref": "t237-c2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-4-0a-chance-experiments"
+    },
+    {
       "ref": "t317-a1",
       "slot": 5,
       "marks": 1,
@@ -1048,6 +1566,12 @@
     },
     {
       "ref": "t317-b1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
+    },
+    {
+      "ref": "t317-c1",
       "slot": 5,
       "marks": 1,
       "teaches": "year-8/105-angles/5-5-0a-finding-the-hypotenuse"
@@ -1065,6 +1589,12 @@
       "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
     },
     {
+      "ref": "t023-c2",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
       "ref": "t017-a1",
       "slot": 7,
       "marks": 1,
@@ -1072,6 +1602,12 @@
     },
     {
       "ref": "t017-b1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
+    },
+    {
+      "ref": "t017-c1",
       "slot": 7,
       "marks": 1,
       "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
@@ -1089,6 +1625,12 @@
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
     },
     {
+      "ref": "t256-c2",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
+    },
+    {
       "ref": "t112-a1",
       "slot": 9,
       "marks": 1,
@@ -1096,6 +1638,12 @@
     },
     {
       "ref": "t112-b1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/101-number-and-calculation/1-3-0a-negative-indices"
+    },
+    {
+      "ref": "t112-c1",
       "slot": 9,
       "marks": 1,
       "teaches": "year-8/101-number-and-calculation/1-3-0a-negative-indices"
@@ -1113,6 +1661,12 @@
       "teaches": "year-8/13-probability/13-2-0a-experimental-probability"
     },
     {
+      "ref": "t088-c1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/13-probability/13-2-0a-experimental-probability"
+    },
+    {
       "ref": "t302-a2",
       "slot": 11,
       "marks": 2,
@@ -1120,6 +1674,12 @@
     },
     {
       "ref": "t302-b2",
+      "slot": 11,
+      "marks": 2,
+      "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
+    },
+    {
+      "ref": "t302-c2",
       "slot": 11,
       "marks": 2,
       "teaches": "year-8/109-sequences-and-functions/9-2-0a-sequences-that-go-down"
@@ -1137,6 +1697,12 @@
       "teaches": "year-8/09-sequences-and-functions/9-4-0a-function-machines"
     },
     {
+      "ref": "t060-c1",
+      "slot": 12,
+      "marks": 2,
+      "teaches": "year-8/09-sequences-and-functions/9-4-0a-function-machines"
+    },
+    {
       "ref": "t090-a1",
       "slot": 13,
       "marks": 2,
@@ -1144,6 +1710,12 @@
     },
     {
       "ref": "t090-b1",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/14-position-and-transformation/14-2-0a-the-midpoint-of-a-line-segment"
+    },
+    {
+      "ref": "t090-c1",
       "slot": 13,
       "marks": 2,
       "teaches": "year-8/14-position-and-transformation/14-2-0a-the-midpoint-of-a-line-segment"
@@ -1161,6 +1733,12 @@
       "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
     },
     {
+      "ref": "t014-c1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+    },
+    {
       "ref": "t242-a1",
       "slot": 15,
       "marks": 2,
@@ -1168,6 +1746,12 @@
     },
     {
       "ref": "t242-b1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-1-0a-frequency-polygons"
+    },
+    {
+      "ref": "t242-c1",
       "slot": 15,
       "marks": 2,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-1-0a-frequency-polygons"
@@ -1185,6 +1769,12 @@
       "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
     },
     {
+      "ref": "t061-c1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
+    },
+    {
       "ref": "t200-a1",
       "slot": 17,
       "marks": 2,
@@ -1192,6 +1782,12 @@
     },
     {
       "ref": "t200-b1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "t200-c1",
       "slot": 17,
       "marks": 2,
       "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
@@ -1209,6 +1805,12 @@
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0d-perimeter-of-part-of-a-circle"
     },
     {
+      "ref": "t190-c2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/08-shapes-and-symmetry/8-2-0d-perimeter-of-part-of-a-circle"
+    },
+    {
       "ref": "t164-a2",
       "slot": 19,
       "marks": 2,
@@ -1216,6 +1818,12 @@
     },
     {
       "ref": "t164-b2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-2-0b-plotting-curves"
+    },
+    {
+      "ref": "t164-c2",
       "slot": 19,
       "marks": 2,
       "teaches": "year-8/110-graphs/10-2-0b-plotting-curves"
@@ -1233,6 +1841,12 @@
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
     },
     {
+      "ref": "t150-c1",
+      "slot": 20,
+      "marks": 3,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
       "ref": "t209-a1",
       "slot": 21,
       "marks": 3,
@@ -1240,6 +1854,12 @@
     },
     {
       "ref": "t209-b1",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
+    },
+    {
+      "ref": "t209-c1",
       "slot": 21,
       "marks": 3,
       "teaches": "year-8/114-volume-surface-area-and-symmetry/14-2-0a-surface-area-of-a-cylinder"
@@ -1257,6 +1877,12 @@
       "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
     },
     {
+      "ref": "t129-c2",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/102-expressions-and-formulae/2-4-0a-expanding-two-brackets"
+    },
+    {
       "ref": "t137-a2",
       "slot": 23,
       "marks": 3,
@@ -1264,6 +1890,12 @@
     },
     {
       "ref": "t137-b2",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
+    },
+    {
+      "ref": "t137-c2",
       "slot": 23,
       "marks": 3,
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"

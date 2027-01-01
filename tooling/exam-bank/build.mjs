@@ -3,11 +3,12 @@
 //   node tooling/exam-bank/build.mjs --check   fails when the files differ from the bank
 // Every exam has 40 marks. Odd exams need no calculator. A slot holds two sets of numbers of one
 // template, so the second attempt asks other questions; a template used in two exams gives each of
-// them its own numbers. The same bank always gives the same files.
+// them its own numbers. A third set (training-sets.mjs) stands in no quiz. The same bank always gives the same files.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { templates } from './lib.mjs';
+import { trainingSet } from './training-sets.mjs';
 
 const YEAR = path.resolve(import.meta.dirname, '..', '..', 'content', 'year-8');
 const WEIGHTS = JSON.parse(readFileSync(path.join(import.meta.dirname, 'weights.json'), 'utf8'));
@@ -182,6 +183,11 @@ export function examFile(exam, number) {
       questions.push(question(t, half * 2 + k, ref));
       items.push({ ref, slot: i + 1, marks: t.marks, teaches: lessonOf(t) });
     });
+    const extra = trainingSet(t.id, half);
+    if (!extra) return;
+    const ref = `${t.id}-c${half + 1}`;
+    questions.push(question({ ...t, values: [extra] }, 0, ref));
+    items.push({ ref, slot: i + 1, marks: t.marks, teaches: lessonOf(t) });
   });
   return {
     format: 'ig-skool/unit-test',
