@@ -13,6 +13,7 @@ import { ReviewLoading, ReviewView } from './ReviewScreen';
 import {
   SAMPLE_IDS,
   SAMPLE_INTRO,
+  sampleIntroAfter,
   SAMPLE_MARKED,
   SAMPLE_QUESTIONS,
   SAMPLE_REPORT,
@@ -259,12 +260,7 @@ export const assessmentsGallery: GalleryEntry[] = [
     title: 'Exam, last attempt, same questions',
     group: g,
     render: () => (
-      <ExamIntroView
-        {...intro}
-        intro={{ ...SAMPLE_INTRO, attemptsUsed: 1, lastClosedAttemptId: SAMPLE_IDS.attempt }}
-        action="start"
-        fresh={false}
-      />
+      <ExamIntroView {...intro} intro={sampleIntroAfter(3)} action="start" fresh={false} />
     ),
   },
   {
@@ -272,12 +268,7 @@ export const assessmentsGallery: GalleryEntry[] = [
     title: 'Exam, no attempts left',
     group: g,
     render: () => (
-      <ExamIntroView
-        {...intro}
-        intro={{ ...SAMPLE_INTRO, attemptsUsed: 2, lastClosedAttemptId: SAMPLE_IDS.attempt }}
-        action="none_left"
-        fresh={false}
-      />
+      <ExamIntroView {...intro} intro={sampleIntroAfter(4)} action="none_left" fresh={false} />
     ),
   },
   {

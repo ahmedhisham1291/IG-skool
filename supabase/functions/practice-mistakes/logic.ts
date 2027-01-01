@@ -1,4 +1,5 @@
-// practice-mistakes: a kid tries again the quiz questions they last answered wrong, or right only with help (docs/adr/0160).
+// practice-mistakes: a kid tries again the questions they did not solve in a quiz (docs/adr/0160) or an exam
+// (docs/adr/0192), or solved only with help.
 // - draw: a round of at most PRACTICE_ROUND of them, without key or solution. Those not practised
 //   yet come first, the newest mistake first; then the ones practised longest ago.
 // - answer: marks one of them and answers with the worked solution. Right without help closes the
@@ -27,7 +28,12 @@ function byNeed(a: Mistake, b: Mistake): number {
 async function draw(ctx: Ctx): Promise<Output> {
   const open = await ctx.learning.listMistakes(ctx.caller.id);
   const round = [...open].sort(byNeed).slice(0, PRACTICE_ROUND);
-  return { total: open.length, questions: await sendAttemptRound(ctx, 'practice-mistakes', round) };
+  const isOpen = new Map(round.map((m) => [m.question_id, m.lesson_open]));
+  const questions = await sendAttemptRound(ctx, 'practice-mistakes', round);
+  return {
+    total: open.length,
+    questions: questions.map((q) => ({ ...q, lesson_open: isOpen.get(q.question_id) ?? true })),
+  };
 }
 
 async function answer(ctx: Ctx, body: Extract<Input, { action: 'answer' }>): Promise<Output> {

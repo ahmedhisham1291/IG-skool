@@ -4951,7 +4951,9 @@ export type Database = {
         Args: { p_kid: string };
         Returns: {
           attempt_id: string;
+          in_exam: boolean;
           lesson_id: string;
+          lesson_open: boolean;
           marks: number;
           missed_at: string;
           practised_at: string;

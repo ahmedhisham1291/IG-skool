@@ -39,6 +39,7 @@ function intro(open: boolean, used = 1): ExamIntro {
     title: 'Fractions exam',
     timeLimitS: 1200,
     maxAttempts: 2,
+    grades: [],
     attemptsUsed: used,
     openAttempt: open
       ? { id: OPEN, deadlineAt: new Date(Date.now() + 5 * 60_000).toISOString() }

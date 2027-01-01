@@ -124,11 +124,26 @@ export const SAMPLE_INTRO: ExamIntro = {
   assessmentId: SAMPLE_IDS.assessment,
   title: 'Circles: exam',
   timeLimitS: 20 * 60,
-  maxAttempts: 2,
+  maxAttempts: 4,
   attemptsUsed: 0,
   openAttempt: null,
   lastClosedAttemptId: null,
+  grades: [],
 };
+
+/** An exam taken `n` times, each time a little better. */
+export const sampleIntroAfter = (n: number): ExamIntro => ({
+  ...SAMPLE_INTRO,
+  attemptsUsed: n,
+  lastClosedAttemptId: SAMPLE_IDS.attempt,
+  grades: Array.from({ length: n }, (_, i) => ({
+    attemptId: i === n - 1 ? SAMPLE_IDS.attempt : `${SAMPLE_IDS.attempt}-${i}`,
+    number: i + 1,
+    at: `2026-12-${String(2 + 3 * i).padStart(2, '0')}T17:02:00Z`,
+    percent: 55 + 12.5 * i,
+    late: false,
+  })),
+});
 
 export const SAMPLE_SUMMARY: ResultSummary = {
   kind: 'exam',

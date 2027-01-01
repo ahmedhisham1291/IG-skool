@@ -75,3 +75,35 @@ Deno.test(
 Deno.test('question-help: refuses a third step', async () => {
   assert.equal((await ask(setup(), LEARN.quiz1, LEARN.qMcq, 3)).body.error?.code, 'bad_request');
 });
+
+Deno.test(
+  'question-help: after an exam, help only for a question that waits in Master My Mistakes',
+  async () => {
+    const env = setup();
+    const { attempt } = await start(env, LEARN.exam1);
+    const mistake = {
+      question_id: LEARN.qExact,
+      lesson_id: LEARN.lesson1,
+      attempt_id: attempt.id,
+      marks: 3,
+      missed_at: '2026-12-01T10:00:00.000Z',
+      practised_at: null,
+      in_exam: true,
+      lesson_open: true,
+    };
+    const kid = env.learning.attempts.find((a) => a.id === attempt.id)!.kid_id;
+    env.learning.examMistakes.set(kid, [mistake]);
+    assert.equal(
+      (await ask(env, attempt.id, LEARN.qExact)).body.error?.code,
+      'forbidden',
+      'never while the exam runs',
+    );
+    const stored = env.learning.attempts.find((a) => a.id === attempt.id)!;
+    stored.status = 'submitted';
+    stored.submitted_at = '2026-12-01T10:00:00.000Z';
+    assert.equal((await ask(env, attempt.id, LEARN.qExact)).status, 200);
+    assert.ok(!env.learning.help.has(`${attempt.id}:${LEARN.qExact}:false`), 'a later try');
+    env.learning.examMistakes.set(kid, []);
+    assert.equal((await ask(env, attempt.id, LEARN.qExact)).body.error?.code, 'forbidden');
+  },
+);

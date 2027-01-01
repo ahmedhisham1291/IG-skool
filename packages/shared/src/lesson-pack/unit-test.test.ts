@@ -47,7 +47,7 @@ describe('the documented unit test', () => {
     const parsed = parseUnitTest(exampleText);
     if (!parsed.ok) throw new Error(parsed.issues.join('; '));
     expect(parsed.test.items).toHaveLength(3);
-    expect(parsed.test.time_limit_s).toBe(1500);
+    expect([parsed.test.time_limit_s, parsed.test.max_attempts]).toEqual([2700, 4]);
     expect(checkUnitTestRefs(parsed.test, packs)).toEqual([]);
     expect(checkQuestionKeys(parsed.test.questions ?? [])).toEqual([]);
   });

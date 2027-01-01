@@ -437,6 +437,13 @@ export const strings = {
         'You see your score after you submit. Solutions appear after your last attempt, or with full marks.',
       /** Only for an exam that draws new questions on each try (adr 0115). */
       fresh: 'New questions each try.',
+      mistakes: 'A question you get wrong or leave empty waits in Master My Mistakes.',
+      /** The grade of each attempt so far (docs/adr/0192). */
+      grades: {
+        title: 'Your attempts',
+        attempt: (n: number) => `Attempt ${n}`,
+        hint: 'Opens the results of this attempt',
+      },
       start: 'Start exam',
       resume: 'Resume exam',
       resumeNote: 'You have an exam in progress. The timer kept running.',
@@ -753,7 +760,7 @@ export const strings = {
     finish: 'Finish',
     done: {
       title: (right: number, total: number) => `${right} of ${total} put right`,
-      allRight: 'Those questions are off your list. Your quiz grades stay as they are.',
+      allRight: 'Those questions are off your list. Your grades stay as they are.',
       someLeft: 'The ones you missed, or needed a hint for, stay on your list for another try.',
       arc: 'Put right',
       another: 'Another round',
@@ -761,7 +768,7 @@ export const strings = {
     },
     empty: {
       title: 'Nothing to put right',
-      body: 'Questions you miss in a quiz, or need a hint for, wait here until you get them right without one.',
+      body: 'Questions you miss in a quiz or an exam, or need a hint for, wait here until you get them right without one.',
     },
     /** After a right answer that needed help (docs/adr/0178). */
     helped:
@@ -1196,7 +1203,7 @@ export const strings = {
       weak: {
         title: 'Needs practice',
         mistakes: (n: number) =>
-          n === 1 ? '1 quiz question to put right' : `${n} quiz questions to put right`,
+          n === 1 ? '1 question to put right' : `${n} questions to put right`,
         hint: (name: string) =>
           `${name} can try these again with “Master My Mistakes” on their own phone.`,
       },

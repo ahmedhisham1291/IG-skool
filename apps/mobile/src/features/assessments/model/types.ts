@@ -16,6 +16,17 @@ export interface SubmittedAnswerInput {
   answer: AnswerInput;
 }
 
+/** One closed attempt at an exam, with its grade. */
+export interface AttemptGrade {
+  attemptId: string;
+  /** 1 for the first attempt. */
+  number: number;
+  at: string;
+  percent: number | null;
+  /** Sent after the time limit, so it counts for no grade. */
+  late: boolean;
+}
+
 /** What the exam start screen knows before an attempt is started. */
 export interface ExamIntro {
   assessmentId: string;
@@ -27,4 +38,6 @@ export interface ExamIntro {
   openAttempt: { id: string; deadlineAt: string | null } | null;
   /** The latest closed attempt, for its results. */
   lastClosedAttemptId: string | null;
+  /** Every closed attempt, the first one first. */
+  grades: AttemptGrade[];
 }

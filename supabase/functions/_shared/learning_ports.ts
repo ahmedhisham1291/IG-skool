@@ -122,6 +122,10 @@ export interface Mistake {
   marks: number;
   missed_at: string;
   practised_at: string | null;
+  /** It was missed in an exam, a question of its own (docs/adr/0192). */
+  in_exam: boolean;
+  /** False while the lesson that teaches it is still coming soon. */
+  lesson_open: boolean;
 }
 
 /** One of the five questions of a kid's daily challenge (docs/adr/0172). */

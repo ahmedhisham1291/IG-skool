@@ -1,6 +1,6 @@
 // The exam start screen: whether to resume, start, or show that no attempts are left.
 import { AppError, attemptsLeft as left, canStartAttempt } from '@ig-skool/shared';
-import type { ExamIntro } from './types';
+import type { AttemptGrade, ExamIntro } from './types';
 
 export interface AssessmentRow {
   id: string;
@@ -15,6 +15,26 @@ export interface AttemptRow {
   status: 'in_progress' | 'submitted' | 'expired';
   started_at: string;
   deadline_at: string | null;
+  submitted_at: string | null;
+  score: number | null;
+  max_score: number | null;
+}
+
+/** The grades of the closed attempts, from attempts newest first to grades oldest first. */
+function gradesOf(attempts: AttemptRow[]): AttemptGrade[] {
+  return [...attempts].reverse().flatMap((a, i) =>
+    a.status === 'in_progress'
+      ? []
+      : [
+          {
+            attemptId: a.id,
+            number: i + 1,
+            at: a.submitted_at ?? a.started_at,
+            percent: a.score !== null && a.max_score ? (100 * a.score) / a.max_score : null,
+            late: a.status === 'expired',
+          },
+        ],
+  );
 }
 
 /**
@@ -36,6 +56,7 @@ export function toExamIntro(assessment: AssessmentRow, attempts: AttemptRow[]): 
     attemptsUsed: attempts.length,
     openAttempt: open ? { id: open.id, deadlineAt: open.deadline_at } : null,
     lastClosedAttemptId: closed?.id ?? null,
+    grades: gradesOf(attempts),
   };
 }
 

@@ -1,11 +1,18 @@
-// Above a question of the round: the lesson it comes from, one tap away.
+// Above a question of the round: the lesson it comes from, one tap away; or only its name while kids
+// cannot open that lesson yet (docs/adr/0192).
 import { Pressable, StyleSheet } from 'react-native';
 import { strings } from '@/strings';
 import { Icon, Text, layout, space } from '@/ui';
 import { BookOpen, ChevronRight } from '@/ui/icons';
 
-export function LessonLink({ title, onOpen }: { title: string; onOpen: () => void }) {
+export function LessonLink({ title, onOpen }: { title: string; onOpen?: () => void }) {
   const words = strings.practice;
+  if (!onOpen)
+    return (
+      <Text variant="body" tone="textMuted" testID="practice-lesson-name">
+        {words.lesson(title)}
+      </Text>
+    );
   return (
     <Pressable
       onPress={onOpen}

@@ -637,6 +637,10 @@ Asked by the owner on 1 January 2027: publish the newest build on the App Store.
 
 Asked by the owner on 1 January 2027: every topic of the learner's books of Levels 7, 8 and 9 has a place in our lessons and labs; what is missing is added, and teaching more is fine (docs/adr/0190). Order: the labs made from topic names first (Level 9 chapters 6, 8, 10 and 11, Level 8 chapters 5 to 10 and 14), then every other chapter goal by goal. Done when: every goal of every section is taught in a lesson and practised in a lab, and CI is green.
 
+## W549 Four attempts at a chapter exam, and exam mistakes to review
+
+Asked by the owner on 1 January 2027: 4 attempts at each exam with the grade of each kept, and every question a kid could not solve joins the questions to review again (docs/adr/0192). Done when: every chapter exam has 4 attempts that share no question, the exam's first page lists the grade of each attempt, a question missed in a handed-in exam is in Master My Mistakes, tests cover who sees what and when, and CI is green.
+
 ## W540 The question bank in the chapter exams
 
 Asked by the owner on 1 January 2027: each chapter exam holds every question of the bank (docs/adr/0183) that belongs to its chapter, next to the questions it has, which stay; a chapter without an exam gets one. The same day: every chapter exam has the same time, the same number of questions and the same marks, weighted by the marks in the twenty papers. Done when: every bank question is in its chapter's exam, all 31 exams of Levels 8 and 9 have 24 questions, 40 marks, 45 minutes and 2 attempts, every attempt asks about every lesson of the chapter, no old question is changed or removed, and CI is green (docs/adr/0188).

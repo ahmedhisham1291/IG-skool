@@ -56,17 +56,26 @@ async function resolveItems(
   });
 }
 
-/** The lesson of each own question that names one; a lesson not imported yet is left out. */
+/**
+ * The lesson of each question (docs/adr/0192): an own question by its ref, where it names one; a question
+ * of a lesson by its id. A lesson not imported yet is left out.
+ */
 async function lessonsByRef(
   deps: PublishDeps,
+  unitKey: string,
   items: UnitTest['items'],
 ): Promise<Record<string, string>> {
-  const own = items.flatMap((i) => (!isLessonItem(i) && i.teaches ? [[i.ref, i.teaches]] : []));
-  if (own.length === 0) return {};
-  const sources = await deps.content.sources([...new Set(own.map(([, key]) => key as string))]);
-  const ids = new Map(sources.map((s) => [s.source_key, s.lesson_id]));
+  const keyOf = (i: UnitTest['items'][number]) =>
+    isLessonItem(i) ? `${unitKey}/${i.lesson}` : i.teaches;
+  const keys = [...new Set(items.flatMap((i) => keyOf(i) ?? []))];
+  if (keys.length === 0) return {};
+  const sources = new Map((await deps.content.sources(keys)).map((s) => [s.source_key, s]));
   return Object.fromEntries(
-    own.flatMap(([ref, key]) => (ids.has(key as string) ? [[ref, ids.get(key as string)!]] : [])),
+    items.flatMap((i) => {
+      const source = sources.get(keyOf(i) ?? '');
+      const name = isLessonItem(i) ? source?.question_refs[i.ref] : i.ref;
+      return source && name ? [[name, source.lesson_id]] : [];
+    }),
   );
 }
 
@@ -101,8 +110,10 @@ export async function importUnitTest(deps: PublishDeps, body: Of<'unit_test'>): 
     });
   }
   // On every run: a lesson imported since the last one is found now.
-  if (parsed.test.questions?.length)
-    await deps.unitTests.setLessons(body.unit_key, await lessonsByRef(deps, parsed.test.items));
+  await deps.unitTests.setLessons(
+    body.unit_key,
+    await lessonsByRef(deps, body.unit_key, parsed.test.items),
+  );
   // The file no longer carries the marker (adr 0129).
   if (known?.withdrawn) await deps.unitTests.endWithdrawal(assessmentId);
   const waiting = body.publish ? await deps.unitTests.publishUnitTest(assessmentId) : null;

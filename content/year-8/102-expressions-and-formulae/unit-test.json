@@ -3,7 +3,7 @@
   "version": 1,
   "title": "Chapter 2: Expressions and formulae exam",
   "time_limit_s": 2700,
-  "max_attempts": 2,
+  "max_attempts": 4,
   "questions": [
     {
       "ref": "bank-t121-1",
@@ -354,84 +354,6 @@
       }
     },
     {
-      "ref": "bank-t124-1",
-      "stem_md": "Simplify $x^4 \\times x^5$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The letter is the same, so add the indices.\n\n$4 + 5 = 9$, so the answer is $x^{9}$. Do not multiply the indices.",
-      "tags": ["level-1"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["x^9"],
-        "form": "simplest"
-      }
-    },
-    {
-      "ref": "bank-t124-2",
-      "stem_md": "Simplify $x^3 \\times x^8$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The letter is the same, so add the indices.\n\n$3 + 8 = 11$, so the answer is $x^{11}$. Do not multiply the indices.",
-      "tags": ["level-1"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["x^11"],
-        "form": "simplest"
-      }
-    },
-    {
-      "ref": "bank-t124-3",
-      "stem_md": "Simplify $x^7 \\times x^2$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The letter is the same, so add the indices.\n\n$7 + 2 = 9$, so the answer is $x^{9}$. Do not multiply the indices.",
-      "tags": ["level-1"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["x^9"],
-        "form": "simplest"
-      }
-    },
-    {
-      "ref": "bank-t124-4",
-      "stem_md": "Simplify $x^6 \\times x^9$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The letter is the same, so add the indices.\n\n$6 + 9 = 15$, so the answer is $x^{15}$. Do not multiply the indices.",
-      "tags": ["level-1"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["x^15"],
-        "form": "simplest"
-      }
-    },
-    {
-      "ref": "bank-t124-5",
-      "stem_md": "Simplify $x^8 \\times x^3$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The letter is the same, so add the indices.\n\n$8 + 3 = 11$, so the answer is $x^{11}$. Do not multiply the indices.",
-      "tags": ["level-1"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["x^11"],
-        "form": "simplest"
-      }
-    },
-    {
-      "ref": "bank-t124-6",
-      "stem_md": "Simplify $x^5 \\times x^6$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The letter is the same, so add the indices.\n\n$5 + 6 = 11$, so the answer is $x^{11}$. Do not multiply the indices.",
-      "tags": ["level-1"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["x^11"],
-        "form": "simplest"
-      }
-    },
-    {
       "ref": "bank-t126-1",
       "stem_md": "Simplify $(a^3)^4$.",
       "marks": 1,
@@ -662,6 +584,58 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["3n+2"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "exam-102-2-5-0a-k1-1",
+      "stem_md": "Simplify $\\dfrac{x}{7} + \\dfrac{3x}{7}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The denominators are the same, so add only the numerators.\n\n$x + 3x = 4x$, and the denominator stays $7$.\n\nThe answer is **$\\dfrac{4x}{7}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4x/7"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "exam-102-2-5-0a-k1-2",
+      "stem_md": "Simplify $\\dfrac{2x}{9} + \\dfrac{5x}{9}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The denominators are the same, so add only the numerators.\n\n$2x + 5x = 7x$, and the denominator stays $9$.\n\nThe answer is **$\\dfrac{7x}{9}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7x/9"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "exam-102-2-5-0a-k1-3",
+      "stem_md": "Simplify $\\dfrac{4x}{11} + \\dfrac{6x}{11}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The denominators are the same, so add only the numerators.\n\n$4x + 6x = 10x$, and the denominator stays $11$.\n\nThe answer is **$\\dfrac{10x}{11}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["10x/11"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "exam-102-2-5-0a-k1-4",
+      "stem_md": "Simplify $\\dfrac{x}{5} + \\dfrac{2x}{5}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The denominators are the same, so add only the numerators.\n\n$x + 2x = 3x$, and the denominator stays $5$.\n\nThe answer is **$\\dfrac{3x}{5}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3x/5"],
         "form": "simplest"
       }
     },
@@ -1194,6 +1168,136 @@
       }
     },
     {
+      "ref": "bank-t124-1",
+      "stem_md": "Simplify $x^4 \\times x^5$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The letter is the same, so add the indices.\n\n$4 + 5 = 9$, so the answer is $x^{9}$. Do not multiply the indices.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^9"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t124-2",
+      "stem_md": "Simplify $x^3 \\times x^8$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The letter is the same, so add the indices.\n\n$3 + 8 = 11$, so the answer is $x^{11}$. Do not multiply the indices.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^11"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t124-3",
+      "stem_md": "Simplify $x^7 \\times x^2$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The letter is the same, so add the indices.\n\n$7 + 2 = 9$, so the answer is $x^{9}$. Do not multiply the indices.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^9"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t124-4",
+      "stem_md": "Simplify $x^6 \\times x^9$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The letter is the same, so add the indices.\n\n$6 + 9 = 15$, so the answer is $x^{15}$. Do not multiply the indices.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^15"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t124-5",
+      "stem_md": "Simplify $x^8 \\times x^3$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The letter is the same, so add the indices.\n\n$8 + 3 = 11$, so the answer is $x^{11}$. Do not multiply the indices.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^11"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t124-6",
+      "stem_md": "Simplify $x^5 \\times x^6$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The letter is the same, so add the indices.\n\n$5 + 6 = 11$, so the answer is $x^{11}$. Do not multiply the indices.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^11"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t125-1",
+      "stem_md": "Simplify $18y^{15} \\div 3y^8$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the numbers and subtract the indices.\n\n$18 \\div 3 = 6$ and $15 - 8 = 7$, so the answer is $6y^{7}$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6y^7"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t125-2",
+      "stem_md": "Simplify $20y^{12} \\div 4y^7$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the numbers and subtract the indices.\n\n$20 \\div 4 = 5$ and $12 - 7 = 5$, so the answer is $5y^{5}$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5y^5"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t125-3",
+      "stem_md": "Simplify $12y^{14} \\div 3y^6$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the numbers and subtract the indices.\n\n$12 \\div 3 = 4$ and $14 - 6 = 8$, so the answer is $4y^{8}$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4y^8"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t125-4",
+      "stem_md": "Simplify $24y^{16} \\div 3y^9$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the numbers and subtract the indices.\n\n$24 \\div 3 = 8$ and $16 - 9 = 7$, so the answer is $8y^{7}$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["8y^7"],
+        "form": "simplest"
+      }
+    },
+    {
       "ref": "own-102-2-6-0b-k1-1",
       "stem_md": "$A = \\dfrac{3bh}{2}$\n\nMake $h$ the subject of the formula. Type only what $h$ is equal to.",
       "marks": 2,
@@ -1269,246 +1373,6 @@
       "answer_key": {
         "accepted": ["2S/(9r)"],
         "form": "formula"
-      }
-    },
-    {
-      "ref": "own-102-2-6-0a-k4-1",
-      "stem_md": "Hala is paid $T = 60h + 40$ pounds for $h$ hours of work.\n\nHow many hours does she work when she is paid $340$ pounds?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Make $h$ the subject: subtract $40$, then divide by $60$.\n\n$340 - 40 = 300$, and $300 \\div 60 = 5$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 5,
-        "units": ["hours", "h"],
-        "unit_asked": true
-      }
-    },
-    {
-      "ref": "own-102-2-6-0a-k4-2",
-      "stem_md": "Hala is paid $T = 100h + 80$ pounds for $h$ hours of work.\n\nHow many hours does she work when she is paid $380$ pounds?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Make $h$ the subject: subtract $80$, then divide by $100$.\n\n$380 - 80 = 300$, and $300 \\div 100 = 3$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 3,
-        "units": ["hours", "h"],
-        "unit_asked": true
-      }
-    },
-    {
-      "ref": "own-102-2-6-0a-k4-3",
-      "stem_md": "Hala is paid $T = 40h + 50$ pounds for $h$ hours of work.\n\nHow many hours does she work when she is paid $410$ pounds?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Make $h$ the subject: subtract $50$, then divide by $40$.\n\n$410 - 50 = 360$, and $360 \\div 40 = 9$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 9,
-        "units": ["hours", "h"],
-        "unit_asked": true
-      }
-    },
-    {
-      "ref": "own-102-2-6-0a-k4-4",
-      "stem_md": "Hala is paid $T = 70h + 60$ pounds for $h$ hours of work.\n\nHow many hours does she work when she is paid $200$ pounds?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Make $h$ the subject: subtract $60$, then divide by $70$.\n\n$200 - 60 = 140$, and $140 \\div 70 = 2$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 2,
-        "units": ["hours", "h"],
-        "unit_asked": true
-      }
-    },
-    {
-      "ref": "own-102-2-6-0a-k4-5",
-      "stem_md": "Hala is paid $T = 80h + 50$ pounds for $h$ hours of work.\n\nHow many hours does she work when she is paid $530$ pounds?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Make $h$ the subject: subtract $50$, then divide by $80$.\n\n$530 - 50 = 480$, and $480 \\div 80 = 6$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 6,
-        "units": ["hours", "h"],
-        "unit_asked": true
-      }
-    },
-    {
-      "ref": "own-102-2-6-0a-k4-6",
-      "stem_md": "Hala is paid $T = 50h + 90$ pounds for $h$ hours of work.\n\nHow many hours does she work when she is paid $440$ pounds?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Make $h$ the subject: subtract $90$, then divide by $50$.\n\n$440 - 90 = 350$, and $350 \\div 50 = 7$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 7,
-        "units": ["hours", "h"],
-        "unit_asked": true
-      }
-    },
-    {
-      "ref": "own-102-2-6-0a-k2-1",
-      "stem_md": "A rectangle is $a$ cm long and $b$ cm wide.\n\nDerive a formula for its perimeter, $P$ cm. Type only what $P$ is equal to.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Go round the rectangle and add the four sides: $a + b + a + b$.\n\nThen collect the equal letters.\n\nThe answer is **$2a + 2b$**.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["2a+2b"],
-        "form": "formula"
-      }
-    },
-    {
-      "ref": "own-102-2-6-0a-k2-2",
-      "stem_md": "A rectangle is $p$ cm long and $q$ cm wide.\n\nDerive a formula for its perimeter, $P$ cm. Type only what $P$ is equal to.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Go round the rectangle and add the four sides: $p + q + p + q$.\n\nThen collect the equal letters.\n\nThe answer is **$2p + 2q$**.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["2p+2q"],
-        "form": "formula"
-      }
-    },
-    {
-      "ref": "own-102-2-6-0a-k2-3",
-      "stem_md": "A rectangle is $m$ cm long and $n$ cm wide.\n\nDerive a formula for its perimeter, $P$ cm. Type only what $P$ is equal to.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Go round the rectangle and add the four sides: $m + n + m + n$.\n\nThen collect the equal letters.\n\nThe answer is **$2m + 2n$**.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["2m+2n"],
-        "form": "formula"
-      }
-    },
-    {
-      "ref": "own-102-2-6-0a-k2-4",
-      "stem_md": "A rectangle is $x$ cm long and $y$ cm wide.\n\nDerive a formula for its perimeter, $P$ cm. Type only what $P$ is equal to.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Go round the rectangle and add the four sides: $x + y + x + y$.\n\nThen collect the equal letters.\n\nThe answer is **$2x + 2y$**.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["2x+2y"],
-        "form": "formula"
-      }
-    },
-    {
-      "ref": "own-102-2-6-0a-k3-1",
-      "stem_md": "Each pen costs $8$ pounds and each ruler costs $15$ pounds. Dina buys $x$ pens and $y$ rulers.\n\nDerive a formula for the total cost, $T$ pounds. Type only what $T$ is equal to.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Find the cost of each kind by itself: the price times how many.\n\nFor the pens that is $8$ times $x$, and for the rulers $15$ times $y$. Add the two.\n\nThe answer is **$8x + 15y$**.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["8x+15y"],
-        "form": "formula"
-      }
-    },
-    {
-      "ref": "own-102-2-6-0a-k3-2",
-      "stem_md": "Each apple costs $5$ pounds and each melon costs $30$ pounds. Dina buys $a$ apples and $m$ melons.\n\nDerive a formula for the total cost, $T$ pounds. Type only what $T$ is equal to.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Find the cost of each kind by itself: the price times how many.\n\nFor the apples that is $5$ times $a$, and for the melons $30$ times $m$. Add the two.\n\nThe answer is **$5a + 30m$**.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["5a+30m"],
-        "form": "formula"
-      }
-    },
-    {
-      "ref": "own-102-2-6-0a-k3-3",
-      "stem_md": "Each book costs $90$ pounds and each pencil costs $6$ pounds. Dina buys $b$ books and $p$ pencils.\n\nDerive a formula for the total cost, $T$ pounds. Type only what $T$ is equal to.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Find the cost of each kind by itself: the price times how many.\n\nFor the books that is $90$ times $b$, and for the pencils $6$ times $p$. Add the two.\n\nThe answer is **$90b + 6p$**.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["90b+6p"],
-        "form": "formula"
-      }
-    },
-    {
-      "ref": "own-102-2-6-0a-k3-4",
-      "stem_md": "Each cup costs $25$ pounds and each plate costs $40$ pounds. Dina buys $c$ cups and $p$ plates.\n\nDerive a formula for the total cost, $T$ pounds. Type only what $T$ is equal to.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Find the cost of each kind by itself: the price times how many.\n\nFor the cups that is $25$ times $c$, and for the plates $40$ times $p$. Add the two.\n\nThe answer is **$25c + 40p$**.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["25c+40p"],
-        "form": "formula"
-      }
-    },
-    {
-      "ref": "bank-t125-1",
-      "stem_md": "Simplify $18y^{15} \\div 3y^8$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Divide the numbers and subtract the indices.\n\n$18 \\div 3 = 6$ and $15 - 8 = 7$, so the answer is $6y^{7}$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["6y^7"],
-        "form": "simplest"
-      }
-    },
-    {
-      "ref": "bank-t125-2",
-      "stem_md": "Simplify $20y^{12} \\div 4y^7$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Divide the numbers and subtract the indices.\n\n$20 \\div 4 = 5$ and $12 - 7 = 5$, so the answer is $5y^{5}$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["5y^5"],
-        "form": "simplest"
-      }
-    },
-    {
-      "ref": "bank-t125-3",
-      "stem_md": "Simplify $12y^{14} \\div 3y^6$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Divide the numbers and subtract the indices.\n\n$12 \\div 3 = 4$ and $14 - 6 = 8$, so the answer is $4y^{8}$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["4y^8"],
-        "form": "simplest"
-      }
-    },
-    {
-      "ref": "bank-t125-4",
-      "stem_md": "Simplify $24y^{16} \\div 3y^9$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Divide the numbers and subtract the indices.\n\n$24 \\div 3 = 8$ and $16 - 9 = 7$, so the answer is $8y^{7}$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["8y^7"],
-        "form": "simplest"
       }
     },
     {
@@ -1743,6 +1607,194 @@
       "answer_key": {
         "accepted": ["3a-2"],
         "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k4-1",
+      "stem_md": "Hala is paid $T = 60h + 40$ pounds for $h$ hours of work.\n\nHow many hours does she work when she is paid $340$ pounds?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make $h$ the subject: subtract $40$, then divide by $60$.\n\n$340 - 40 = 300$, and $300 \\div 60 = 5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k4-2",
+      "stem_md": "Hala is paid $T = 100h + 80$ pounds for $h$ hours of work.\n\nHow many hours does she work when she is paid $380$ pounds?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make $h$ the subject: subtract $80$, then divide by $100$.\n\n$380 - 80 = 300$, and $300 \\div 100 = 3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k4-3",
+      "stem_md": "Hala is paid $T = 40h + 50$ pounds for $h$ hours of work.\n\nHow many hours does she work when she is paid $410$ pounds?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make $h$ the subject: subtract $50$, then divide by $40$.\n\n$410 - 50 = 360$, and $360 \\div 40 = 9$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k4-4",
+      "stem_md": "Hala is paid $T = 70h + 60$ pounds for $h$ hours of work.\n\nHow many hours does she work when she is paid $200$ pounds?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make $h$ the subject: subtract $60$, then divide by $70$.\n\n$200 - 60 = 140$, and $140 \\div 70 = 2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k4-5",
+      "stem_md": "Hala is paid $T = 80h + 50$ pounds for $h$ hours of work.\n\nHow many hours does she work when she is paid $530$ pounds?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make $h$ the subject: subtract $50$, then divide by $80$.\n\n$530 - 50 = 480$, and $480 \\div 80 = 6$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k4-6",
+      "stem_md": "Hala is paid $T = 50h + 90$ pounds for $h$ hours of work.\n\nHow many hours does she work when she is paid $440$ pounds?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make $h$ the subject: subtract $90$, then divide by $50$.\n\n$440 - 90 = 350$, and $350 \\div 50 = 7$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k2-1",
+      "stem_md": "A rectangle is $a$ cm long and $b$ cm wide.\n\nDerive a formula for its perimeter, $P$ cm. Type only what $P$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go round the rectangle and add the four sides: $a + b + a + b$.\n\nThen collect the equal letters.\n\nThe answer is **$2a + 2b$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2a+2b"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k2-2",
+      "stem_md": "A rectangle is $p$ cm long and $q$ cm wide.\n\nDerive a formula for its perimeter, $P$ cm. Type only what $P$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go round the rectangle and add the four sides: $p + q + p + q$.\n\nThen collect the equal letters.\n\nThe answer is **$2p + 2q$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2p+2q"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k2-3",
+      "stem_md": "A rectangle is $m$ cm long and $n$ cm wide.\n\nDerive a formula for its perimeter, $P$ cm. Type only what $P$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go round the rectangle and add the four sides: $m + n + m + n$.\n\nThen collect the equal letters.\n\nThe answer is **$2m + 2n$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2m+2n"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k2-4",
+      "stem_md": "A rectangle is $x$ cm long and $y$ cm wide.\n\nDerive a formula for its perimeter, $P$ cm. Type only what $P$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go round the rectangle and add the four sides: $x + y + x + y$.\n\nThen collect the equal letters.\n\nThe answer is **$2x + 2y$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2x+2y"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k3-1",
+      "stem_md": "Each pen costs $8$ pounds and each ruler costs $15$ pounds. Dina buys $x$ pens and $y$ rulers.\n\nDerive a formula for the total cost, $T$ pounds. Type only what $T$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the cost of each kind by itself: the price times how many.\n\nFor the pens that is $8$ times $x$, and for the rulers $15$ times $y$. Add the two.\n\nThe answer is **$8x + 15y$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["8x+15y"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k3-2",
+      "stem_md": "Each apple costs $5$ pounds and each melon costs $30$ pounds. Dina buys $a$ apples and $m$ melons.\n\nDerive a formula for the total cost, $T$ pounds. Type only what $T$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the cost of each kind by itself: the price times how many.\n\nFor the apples that is $5$ times $a$, and for the melons $30$ times $m$. Add the two.\n\nThe answer is **$5a + 30m$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5a+30m"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k3-3",
+      "stem_md": "Each book costs $90$ pounds and each pencil costs $6$ pounds. Dina buys $b$ books and $p$ pencils.\n\nDerive a formula for the total cost, $T$ pounds. Type only what $T$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the cost of each kind by itself: the price times how many.\n\nFor the books that is $90$ times $b$, and for the pencils $6$ times $p$. Add the two.\n\nThe answer is **$90b + 6p$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["90b+6p"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-102-2-6-0a-k3-4",
+      "stem_md": "Each cup costs $25$ pounds and each plate costs $40$ pounds. Dina buys $c$ cups and $p$ plates.\n\nDerive a formula for the total cost, $T$ pounds. Type only what $T$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the cost of each kind by itself: the price times how many.\n\nFor the cups that is $25$ times $c$, and for the plates $40$ times $p$. Add the two.\n\nThe answer is **$25c + 40p$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["25c+40p"],
+        "form": "formula"
       }
     },
     {
@@ -2642,145 +2694,133 @@
       "teaches": "year-8/102-expressions-and-formulae/2-2-0a-expressions-with-powers-and-several"
     },
     {
-      "ref": "bank-t124-1",
-      "slot": 4,
-      "marks": 1,
-      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
-    },
-    {
-      "ref": "bank-t124-2",
-      "slot": 4,
-      "marks": 1,
-      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
-    },
-    {
-      "ref": "bank-t124-3",
-      "slot": 4,
-      "marks": 1,
-      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
-    },
-    {
-      "ref": "bank-t124-4",
-      "slot": 4,
-      "marks": 1,
-      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
-    },
-    {
-      "ref": "bank-t124-5",
-      "slot": 4,
-      "marks": 1,
-      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
-    },
-    {
-      "ref": "bank-t124-6",
-      "slot": 4,
-      "marks": 1,
-      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
-    },
-    {
       "ref": "bank-t126-1",
-      "slot": 5,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
     },
     {
       "ref": "bank-t126-2",
-      "slot": 5,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
     },
     {
       "ref": "bank-t126-3",
-      "slot": 5,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
     },
     {
       "ref": "bank-t126-4",
-      "slot": 5,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
     },
     {
       "ref": "bank-t126-5",
-      "slot": 5,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
     },
     {
       "ref": "bank-t126-6",
-      "slot": 5,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
     },
     {
       "ref": "bank-t288-1",
-      "slot": 6,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
     },
     {
       "ref": "bank-t288-2",
-      "slot": 6,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
     },
     {
       "ref": "bank-t288-3",
-      "slot": 6,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
     },
     {
       "ref": "bank-t288-4",
-      "slot": 6,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
     },
     {
       "ref": "bank-t288-5",
-      "slot": 6,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
     },
     {
       "ref": "bank-t288-6",
-      "slot": 6,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
     },
     {
       "ref": "bank-t132-1",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "bank-t132-2",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "bank-t132-3",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "bank-t132-4",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "bank-t132-5",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "bank-t132-6",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "exam-102-2-5-0a-k1-1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "exam-102-2-5-0a-k1-2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "exam-102-2-5-0a-k1-3",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "exam-102-2-5-0a-k1-4",
       "slot": 7,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
@@ -2858,370 +2898,406 @@
       "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
     },
     {
-      "lesson": "2-2-0a-expressions-with-powers-and-several",
-      "ref": "e21-root-then-add",
-      "slot": 10,
-      "marks": 1
-    },
-    {
-      "lesson": "2-2-0a-expressions-with-powers-and-several",
-      "ref": "e05-cube-notation",
-      "slot": 10,
-      "marks": 1
-    },
-    {
-      "lesson": "2-2-0a-expressions-with-powers-and-several",
-      "ref": "e20-not-linear",
-      "slot": 10,
-      "marks": 1
-    },
-    {
-      "lesson": "2-3-0a-index-laws-in-algebra",
-      "ref": "q32-letter-index-form",
-      "slot": 11,
-      "marks": 1
-    },
-    {
-      "lesson": "2-3-0a-index-laws-in-algebra",
-      "ref": "q08-divide-letters",
-      "slot": 11,
-      "marks": 1
-    },
-    {
-      "lesson": "2-3-0a-index-laws-in-algebra",
-      "ref": "q11-hidden-one",
-      "slot": 11,
-      "marks": 1
-    },
-    {
       "ref": "bank-t133-1",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
     },
     {
       "ref": "bank-t133-2",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
     },
     {
       "ref": "bank-t133-3",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
     },
     {
       "ref": "bank-t133-4",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
     },
     {
       "ref": "bank-t133-5",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
     },
     {
       "ref": "bank-t133-6",
-      "slot": 12,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
     },
     {
       "ref": "bank-t290-1",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
     },
     {
       "ref": "bank-t290-3",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
     },
     {
       "ref": "bank-t290-4",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
     },
     {
-      "ref": "own-102-2-6-0b-k1-1",
+      "lesson": "2-2-0a-expressions-with-powers-and-several",
+      "ref": "e21-root-then-add",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "2-2-0a-expressions-with-powers-and-several",
+      "ref": "e05-cube-notation",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "2-2-0a-expressions-with-powers-and-several",
+      "ref": "e20-not-linear",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "ref": "bank-t124-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
+      "ref": "bank-t124-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
+      "ref": "bank-t124-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
+      "ref": "bank-t124-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
+      "ref": "bank-t124-5",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
+      "ref": "bank-t124-6",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
+      "lesson": "2-3-0a-index-laws-in-algebra",
+      "ref": "q32-letter-index-form",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "lesson": "2-3-0a-index-laws-in-algebra",
+      "ref": "q08-divide-letters",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "lesson": "2-3-0a-index-laws-in-algebra",
+      "ref": "q11-hidden-one",
+      "slot": 12,
+      "marks": 1
+    },
+    {
+      "ref": "bank-t125-1",
       "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
+      "ref": "bank-t125-2",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
+      "ref": "bank-t125-3",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
+      "ref": "bank-t125-4",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
+    },
+    {
+      "ref": "own-102-2-6-0b-k1-1",
+      "slot": 14,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
     },
     {
       "ref": "own-102-2-6-0b-k1-2",
-      "slot": 13,
+      "slot": 14,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
     },
     {
       "ref": "own-102-2-6-0b-k1-3",
-      "slot": 13,
+      "slot": 14,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
     },
     {
       "ref": "own-102-2-6-0b-k1-4",
-      "slot": 13,
+      "slot": 14,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
     },
     {
       "ref": "own-102-2-6-0b-k1-5",
-      "slot": 13,
+      "slot": 14,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
     },
     {
       "ref": "own-102-2-6-0b-k1-6",
-      "slot": 13,
+      "slot": 14,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-6-0b-rearranging-formulae"
     },
     {
       "lesson": "2-2-0a-expressions-with-powers-and-several",
       "ref": "e11-order-with-power",
-      "slot": 14,
+      "slot": 15,
       "marks": 2
     },
     {
       "lesson": "2-2-0a-expressions-with-powers-and-several",
       "ref": "e23-area-expand",
-      "slot": 14,
+      "slot": 15,
       "marks": 2
-    },
-    {
-      "ref": "own-102-2-6-0a-k4-1",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
-    },
-    {
-      "ref": "own-102-2-6-0a-k4-2",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
-    },
-    {
-      "ref": "own-102-2-6-0a-k4-3",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
-    },
-    {
-      "ref": "own-102-2-6-0a-k4-4",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
-    },
-    {
-      "ref": "own-102-2-6-0a-k4-5",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
-    },
-    {
-      "ref": "own-102-2-6-0a-k4-6",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
-    },
-    {
-      "ref": "own-102-2-6-0a-k2-1",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
-    },
-    {
-      "ref": "own-102-2-6-0a-k2-2",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
-    },
-    {
-      "ref": "own-102-2-6-0a-k2-3",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
-    },
-    {
-      "ref": "own-102-2-6-0a-k2-4",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
-    },
-    {
-      "ref": "own-102-2-6-0a-k3-1",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
-    },
-    {
-      "ref": "own-102-2-6-0a-k3-2",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
-    },
-    {
-      "ref": "own-102-2-6-0a-k3-3",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
-    },
-    {
-      "ref": "own-102-2-6-0a-k3-4",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
-    },
-    {
-      "ref": "bank-t125-1",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
-    },
-    {
-      "ref": "bank-t125-2",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
-    },
-    {
-      "ref": "bank-t125-3",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
-    },
-    {
-      "ref": "bank-t125-4",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/102-expressions-and-formulae/2-3-0a-index-laws-in-algebra"
     },
     {
       "lesson": "2-3-0a-index-laws-in-algebra",
       "ref": "q30-two-letters",
-      "slot": 16,
+      "slot": 15,
       "marks": 2
     },
     {
       "lesson": "2-3-0a-index-laws-in-algebra",
       "ref": "q37-missing-index-both",
-      "slot": 16,
+      "slot": 15,
       "marks": 2
     },
     {
       "ref": "own-102-2-5-0a-k1-1",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "own-102-2-5-0a-k1-2",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "own-102-2-5-0a-k1-3",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "own-102-2-5-0a-k1-4",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "own-102-2-5-0a-k2-1",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "own-102-2-5-0a-k2-2",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "own-102-2-5-0a-k2-3",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "own-102-2-5-0a-k2-4",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "bank-t131-1",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "bank-t131-2",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "bank-t131-3",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "bank-t131-4",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "bank-t131-5",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "bank-t131-6",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "own-102-2-5-0a-k3-1",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "own-102-2-5-0a-k3-2",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "own-102-2-5-0a-k3-3",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
     },
     {
       "ref": "own-102-2-5-0a-k3-4",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/102-expressions-and-formulae/2-5-0a-algebraic-fractions"
+    },
+    {
+      "ref": "own-102-2-6-0a-k4-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
+    },
+    {
+      "ref": "own-102-2-6-0a-k4-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
+    },
+    {
+      "ref": "own-102-2-6-0a-k4-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
+    },
+    {
+      "ref": "own-102-2-6-0a-k4-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
+    },
+    {
+      "ref": "own-102-2-6-0a-k4-5",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
+    },
+    {
+      "ref": "own-102-2-6-0a-k4-6",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
+    },
+    {
+      "ref": "own-102-2-6-0a-k2-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
+    },
+    {
+      "ref": "own-102-2-6-0a-k2-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
+    },
+    {
+      "ref": "own-102-2-6-0a-k2-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
+    },
+    {
+      "ref": "own-102-2-6-0a-k2-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
+    },
+    {
+      "ref": "own-102-2-6-0a-k3-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
+    },
+    {
+      "ref": "own-102-2-6-0a-k3-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
+    },
+    {
+      "ref": "own-102-2-6-0a-k3-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
+    },
+    {
+      "ref": "own-102-2-6-0a-k3-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/102-expressions-and-formulae/2-6-0a-deriving-formulae"
     },
     {
       "ref": "bank-t127-1",

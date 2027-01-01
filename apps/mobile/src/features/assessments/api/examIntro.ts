@@ -15,7 +15,7 @@ export async function fetchExamIntro(assessmentId: string): Promise<ExamIntro> {
       .maybeSingle(),
     supabase
       .from('attempts')
-      .select('id, status, started_at, deadline_at')
+      .select('id, status, started_at, deadline_at, submitted_at, score, max_score')
       .eq('assessment_id', assessmentId)
       .order('started_at', { ascending: false })
       .limit(100),

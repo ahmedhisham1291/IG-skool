@@ -46,12 +46,12 @@ const inScope = (number) => number < 200;
 const MADE_HERE = [3, 10, 101, 102, 103, 105, 106, 110, 111, 112];
 
 /**
- * Chapters whose old exam asked the same questions in both attempts, and whose bank has too few kinds
+ * Chapters whose old exam asked the same questions in every attempt, and whose bank has too few kinds
  * to give each of them a partner: the quizzes' own templates join too.
  */
 const TOPPED_UP = [4, 5, 7, 8, 9, 11, 104, 108, 109];
 /** The same, for the lessons of the chapter that the bank does not ask about. */
-const TOPPED_UP_IN_PART = [1];
+const TOPPED_UP_IN_PART = [1, 2];
 
 /** Spare questions that stay out: one says a word no new exam may hold, one is a bank question too. */
 const LEFT_OUT = new Set(['e17-change', 'k11-hexagon-perimeter']);
@@ -168,13 +168,25 @@ export function shares({ number, lessons }) {
   return new Map(lessons.map((l) => [l.key, weightOf(l) / all]));
 }
 
+/** True when the exam has the size of today, with a question in every slot for every attempt. */
+export function fits({ exam }) {
+  const slots = new Map();
+  for (const { slot } of exam?.items ?? []) slots.set(slot, (slots.get(slot) ?? 0) + 1);
+  return (
+    exam?.max_attempts === SIZE.max_attempts &&
+    exam.time_limit_s === SIZE.time_limit_s &&
+    slots.size === SIZE.questions &&
+    [...slots.values()].every((n) => n >= SIZE.max_attempts)
+  );
+}
+
 /** The exam of a chapter with the whole bank in it. */
 export function examOf(chapter, added) {
   const kinds = [...(MADE_HERE.includes(chapter.number) ? [] : oldKinds(chapter)), ...added];
   const part = shares(chapter);
   const lessonOfKind = (k) => k.teaches ?? `year-8/${chapter.folder}/${k.item.lesson}`;
   const mix = kinds.some((k) => k[0].marks === 4) ? MIX_WITH_FOUR : MIX;
-  const slots = arrange(kinds, mix, lessonOfKind, (lesson) => part.get(lesson));
+  const slots = arrange(kinds, mix, lessonOfKind, (lesson) => part.get(lesson), SIZE.max_attempts);
   const items = slots.flatMap((slot, n) =>
     slot.map(({ ref, marks, item, teaches }) => ({
       ...(item ?? { ref }),
@@ -227,9 +239,9 @@ if (process.argv[1] === import.meta.filename) {
   for (const chapter of chapters()) {
     const kinds = wanted(chapter, extra);
     const lacks = missing(chapter, kinds);
-    if (lacks.length === 0) continue;
+    if (lacks.length === 0 && fits(chapter)) continue;
     stale += 1;
-    if (check) console.error(`${chapter.file} lacks ${lacks.length} questions: ${lacks[0]}`);
+    if (check) console.error(`${chapter.file} lacks ${lacks.length} questions, or its size is old`);
     else {
       writeFileSync(chapter.file, `${JSON.stringify(examOf(chapter, kinds), null, 2)}\n`);
       files.push(chapter.file);

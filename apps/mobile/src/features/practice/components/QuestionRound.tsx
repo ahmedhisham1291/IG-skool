@@ -22,6 +22,7 @@ export type RoundQuestion = AttemptQuestion & {
   lesson_id: string;
   lesson_title: string;
   attempt_id?: string;
+  lesson_open?: boolean;
 };
 
 export interface QuestionRoundProps {
@@ -58,7 +59,10 @@ export function QuestionRound(props: QuestionRoundProps) {
       title={props.title}
       source={
         onOpenLesson ? (
-          <LessonLink title={asked.lesson_title} onOpen={() => onOpenLesson(asked.lesson_id)} />
+          <LessonLink
+            title={asked.lesson_title}
+            onOpen={asked.lesson_open === false ? undefined : () => onOpenLesson(asked.lesson_id)}
+          />
         ) : undefined
       }
       help={asked.attempt_id ? help : undefined}

@@ -24,14 +24,14 @@ test('every exam has the same size', () => {
     const marks = slots.reduce((n, s) => n + s[0].marks, 0);
     return [slots.length, marks, exam.time_limit_s, exam.max_attempts].join(' ');
   });
-  assert.deepEqual([...new Set(sizes)], ['24 40 2700 2']);
+  assert.deepEqual([...new Set(sizes)], ['24 40 2700 4']);
 });
 
 test('a template stays in one slot, so an attempt never asks it twice', () => {
   for (const { exam, folder } of all) {
     const home = new Map();
     slotsOf(exam).forEach((slot, n) => {
-      assert.ok(slot.length >= 2, `${folder} slot ${n + 1}`);
+      assert.ok(slot.length >= 4, `${folder} slot ${n + 1}`);
       for (const { ref, lesson } of slot) {
         const template = lesson ? undefined : ref.replace(/-\d+$/, '');
         if (!template) continue;
@@ -63,7 +63,7 @@ test('the slots follow the mix, and a lesson with a larger share keeps more of t
     [2, 2],
   ]);
   const shareOf = (lesson) => (lesson === 'x' ? 0.8 : 0.2);
-  const slots = arrange(kinds, mix, (k) => k.lesson, shareOf);
+  const slots = arrange(kinds, mix, (k) => k.lesson, shareOf, 2);
   assert.equal(slots.flat().length, 30);
   assert.deepEqual(
     slots.map((s) => s[0].marks),
@@ -73,7 +73,7 @@ test('the slots follow the mix, and a lesson with a larger share keeps more of t
   assert.equal(ones.filter((s) => s.every((k) => k.lesson === 'x')).length, 3);
   assert.ok(slots.every((s) => s.length >= 2));
   assert.throws(
-    () => arrange(kinds, new Map([[1, 9]]), (k) => k.lesson, shareOf),
+    () => arrange(kinds, new Map([[1, 9]]), (k) => k.lesson, shareOf, 2),
     /the exam needs/,
   );
 });

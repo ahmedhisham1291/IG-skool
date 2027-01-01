@@ -3,7 +3,7 @@
   "version": 1,
   "title": "Chapter 13: Position and transformation exam",
   "time_limit_s": 2700,
-  "max_attempts": 2,
+  "max_attempts": 4,
   "questions": [
     {
       "ref": "bank-t205-1",
@@ -231,6 +231,186 @@
         "measure": "bearing",
         "from": "Q",
         "to": "P"
+      }
+    },
+    {
+      "ref": "bank-t196-1",
+      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} -3 \\\\ 7 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$2 + (-3) = -1$ across and $1 + (7) = 8$ up. Two translations are always the same as one translation.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 5 \\\\ -6 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} 9 \\\\ -2 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 1 \\\\ -8 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} -1 \\\\ 8 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t196-2",
+      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} 4 \\\\ -2 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} 1 \\\\ 5 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$4 + (1) = 5$ across and $-2 + (5) = 3$ up. Two translations are always the same as one translation.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 9 \\\\ -1 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} 5 \\\\ 3 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} -5 \\\\ -3 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} 3 \\\\ -7 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t196-3",
+      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} -5 \\\\ 3 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} 2 \\\\ -8 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$-5 + (2) = -3$ across and $3 + (-8) = -5$ up. Two translations are always the same as one translation.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} -13 \\\\ 5 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} -7 \\\\ 11 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 3 \\\\ 5 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} -3 \\\\ -5 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t196-4",
+      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} 6 \\\\ 1 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} -9 \\\\ -4 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$6 + (-9) = -3$ across and $1 + (-4) = -3$ up. Two translations are always the same as one translation.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} -3 \\\\ -3 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} 15 \\\\ 5 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} 2 \\\\ -8 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t196-5",
+      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} 3 \\\\ -4 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} -5 \\\\ 9 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$3 + (-5) = -2$ across and $-4 + (9) = 5$ up. Two translations are always the same as one translation.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 8 \\\\ -13 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} 2 \\\\ -5 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} -2 \\\\ 5 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} 12 \\\\ -9 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t196-6",
+      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} -2 \\\\ 6 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} 8 \\\\ -1 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$-2 + (8) = 6$ across and $6 + (-1) = 5$ up. Two translations are always the same as one translation.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 6 \\\\ 5 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} -10 \\\\ 7 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} -6 \\\\ -5 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} -3 \\\\ 14 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
       }
     },
     {
@@ -828,58 +1008,6 @@
       }
     },
     {
-      "ref": "bank-t350-1",
-      "stem_md": "$A$ is the point $(0, 0)$ and $C$ is the point $(12, 4)$. The point $B(x, 1)$ is on the line segment $AC$.\n\nWork out the value of $x$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "$B$ is $\\frac{1}{4}$ of the way up from $A$ to $C$, so it is also $\\frac{1}{4}$ of the way across.\n\n$\\frac{1}{4} \\times 12 = 3$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 3,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t350-2",
-      "stem_md": "$A$ is the point $(0, 0)$ and $C$ is the point $(20, 5)$. The point $B(x, 2)$ is on the line segment $AC$.\n\nWork out the value of $x$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "$B$ is $\\frac{2}{5}$ of the way up from $A$ to $C$, so it is also $\\frac{2}{5}$ of the way across.\n\n$\\frac{2}{5} \\times 20 = 8$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 8,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t350-3",
-      "stem_md": "$A$ is the point $(0, 0)$ and $C$ is the point $(18, 6)$. The point $B(x, 5)$ is on the line segment $AC$.\n\nWork out the value of $x$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "$B$ is $\\frac{5}{6}$ of the way up from $A$ to $C$, so it is also $\\frac{5}{6}$ of the way across.\n\n$\\frac{5}{6} \\times 18 = 15$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 15,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t350-4",
-      "stem_md": "$A$ is the point $(0, 0)$ and $C$ is the point $(14, 7)$. The point $B(x, 3)$ is on the line segment $AC$.\n\nWork out the value of $x$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "$B$ is $\\frac{3}{7}$ of the way up from $A$ to $C$, so it is also $\\frac{3}{7}$ of the way across.\n\n$\\frac{3}{7} \\times 14 = 6$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 6,
-        "form": "number"
-      }
-    },
-    {
       "ref": "bank-t199-1",
       "stem_md": "A rectangle has an area of $2$ m². It is enlarged, and the image has an area of $72$ m².\n\nWork out the scale factor.",
       "marks": 1,
@@ -984,183 +1112,103 @@
       }
     },
     {
-      "ref": "bank-t196-1",
-      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} -3 \\\\ 7 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
+      "ref": "bank-t350-1",
+      "stem_md": "$A$ is the point $(0, 0)$ and $C$ is the point $(12, 4)$. The point $B(x, 1)$ is on the line segment $AC$.\n\nWork out the value of $x$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$2 + (-3) = -1$ across and $1 + (7) = 8$ up. Two translations are always the same as one translation.",
+      "solution_md": "$B$ is $\\frac{1}{4}$ of the way up from $A$ to $C$, so it is also $\\frac{1}{4}$ of the way across.\n\n$\\frac{1}{4} \\times 12 = 3$.",
       "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$\\begin{pmatrix} 5 \\\\ -6 \\end{pmatrix}$"
-        },
-        {
-          "id": "b",
-          "text_md": "$\\begin{pmatrix} 9 \\\\ -2 \\end{pmatrix}$"
-        },
-        {
-          "id": "c",
-          "text_md": "$\\begin{pmatrix} 1 \\\\ -8 \\end{pmatrix}$"
-        },
-        {
-          "id": "d",
-          "text_md": "$\\begin{pmatrix} -1 \\\\ 8 \\end{pmatrix}$"
-        }
-      ],
+      "type": "numeric",
       "answer_key": {
-        "correct": "d"
+        "value": 3,
+        "form": "number"
       }
     },
     {
-      "ref": "bank-t196-2",
-      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} 4 \\\\ -2 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} 1 \\\\ 5 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
+      "ref": "bank-t350-2",
+      "stem_md": "$A$ is the point $(0, 0)$ and $C$ is the point $(20, 5)$. The point $B(x, 2)$ is on the line segment $AC$.\n\nWork out the value of $x$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$4 + (1) = 5$ across and $-2 + (5) = 3$ up. Two translations are always the same as one translation.",
+      "solution_md": "$B$ is $\\frac{2}{5}$ of the way up from $A$ to $C$, so it is also $\\frac{2}{5}$ of the way across.\n\n$\\frac{2}{5} \\times 20 = 8$.",
       "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$\\begin{pmatrix} 9 \\\\ -1 \\end{pmatrix}$"
-        },
-        {
-          "id": "b",
-          "text_md": "$\\begin{pmatrix} 5 \\\\ 3 \\end{pmatrix}$"
-        },
-        {
-          "id": "c",
-          "text_md": "$\\begin{pmatrix} -5 \\\\ -3 \\end{pmatrix}$"
-        },
-        {
-          "id": "d",
-          "text_md": "$\\begin{pmatrix} 3 \\\\ -7 \\end{pmatrix}$"
-        }
-      ],
+      "type": "numeric",
       "answer_key": {
-        "correct": "b"
+        "value": 8,
+        "form": "number"
       }
     },
     {
-      "ref": "bank-t196-3",
-      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} -5 \\\\ 3 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} 2 \\\\ -8 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
+      "ref": "bank-t350-3",
+      "stem_md": "$A$ is the point $(0, 0)$ and $C$ is the point $(18, 6)$. The point $B(x, 5)$ is on the line segment $AC$.\n\nWork out the value of $x$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$-5 + (2) = -3$ across and $3 + (-8) = -5$ up. Two translations are always the same as one translation.",
+      "solution_md": "$B$ is $\\frac{5}{6}$ of the way up from $A$ to $C$, so it is also $\\frac{5}{6}$ of the way across.\n\n$\\frac{5}{6} \\times 18 = 15$.",
       "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$\\begin{pmatrix} -13 \\\\ 5 \\end{pmatrix}$"
-        },
-        {
-          "id": "b",
-          "text_md": "$\\begin{pmatrix} -7 \\\\ 11 \\end{pmatrix}$"
-        },
-        {
-          "id": "c",
-          "text_md": "$\\begin{pmatrix} 3 \\\\ 5 \\end{pmatrix}$"
-        },
-        {
-          "id": "d",
-          "text_md": "$\\begin{pmatrix} -3 \\\\ -5 \\end{pmatrix}$"
-        }
-      ],
+      "type": "numeric",
       "answer_key": {
-        "correct": "d"
+        "value": 15,
+        "form": "number"
       }
     },
     {
-      "ref": "bank-t196-4",
-      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} 6 \\\\ 1 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} -9 \\\\ -4 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
+      "ref": "bank-t350-4",
+      "stem_md": "$A$ is the point $(0, 0)$ and $C$ is the point $(14, 7)$. The point $B(x, 3)$ is on the line segment $AC$.\n\nWork out the value of $x$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$6 + (-9) = -3$ across and $1 + (-4) = -3$ up. Two translations are always the same as one translation.",
+      "solution_md": "$B$ is $\\frac{3}{7}$ of the way up from $A$ to $C$, so it is also $\\frac{3}{7}$ of the way across.\n\n$\\frac{3}{7} \\times 14 = 6$.",
       "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$\\begin{pmatrix} -3 \\\\ -3 \\end{pmatrix}$"
-        },
-        {
-          "id": "b",
-          "text_md": "$\\begin{pmatrix} 15 \\\\ 5 \\end{pmatrix}$"
-        },
-        {
-          "id": "c",
-          "text_md": "$\\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix}$"
-        },
-        {
-          "id": "d",
-          "text_md": "$\\begin{pmatrix} 2 \\\\ -8 \\end{pmatrix}$"
-        }
-      ],
+      "type": "numeric",
       "answer_key": {
-        "correct": "a"
+        "value": 6,
+        "form": "number"
       }
     },
     {
-      "ref": "bank-t196-5",
-      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} 3 \\\\ -4 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} -5 \\\\ 9 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
-      "marks": 1,
+      "ref": "exam-113-13-1-0b-k1-1",
+      "stem_md": "On a grid, north is up. $P$ is the point $(2, 3)$ and $Q$ is the point $(9, 8)$. A boat is on a bearing of $090^\\circ$ from $P$ and on a bearing of $180^\\circ$ from $Q$.\n\nWork out the coordinates of the boat.",
+      "marks": 2,
       "calculator": false,
-      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$3 + (-5) = -2$ across and $-4 + (9) = 5$ up. Two translations are always the same as one translation.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$\\begin{pmatrix} 8 \\\\ -13 \\end{pmatrix}$"
-        },
-        {
-          "id": "b",
-          "text_md": "$\\begin{pmatrix} 2 \\\\ -5 \\end{pmatrix}$"
-        },
-        {
-          "id": "c",
-          "text_md": "$\\begin{pmatrix} -2 \\\\ 5 \\end{pmatrix}$"
-        },
-        {
-          "id": "d",
-          "text_md": "$\\begin{pmatrix} 12 \\\\ -9 \\end{pmatrix}$"
-        }
-      ],
+      "solution_md": "$090^\\circ$ is east, so the boat is level with $P$: its second coordinate is $3$.\n\n$180^\\circ$ is south, so the boat is straight below $Q$: its first coordinate is $9$.\n\nThe answer is **$(9,\\; 3)$**.",
+      "tags": ["level-2"],
+      "type": "exact",
       "answer_key": {
-        "correct": "c"
+        "accepted": ["(9, 3)"]
       }
     },
     {
-      "ref": "bank-t196-6",
-      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} -2 \\\\ 6 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} 8 \\\\ -1 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
-      "marks": 1,
+      "ref": "exam-113-13-1-0b-k1-2",
+      "stem_md": "On a grid, north is up. $P$ is the point $(-4, 1)$ and $Q$ is the point $(5, 6)$. A boat is on a bearing of $090^\\circ$ from $P$ and on a bearing of $180^\\circ$ from $Q$.\n\nWork out the coordinates of the boat.",
+      "marks": 2,
       "calculator": false,
-      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$-2 + (8) = 6$ across and $6 + (-1) = 5$ up. Two translations are always the same as one translation.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$\\begin{pmatrix} 6 \\\\ 5 \\end{pmatrix}$"
-        },
-        {
-          "id": "b",
-          "text_md": "$\\begin{pmatrix} -10 \\\\ 7 \\end{pmatrix}$"
-        },
-        {
-          "id": "c",
-          "text_md": "$\\begin{pmatrix} -6 \\\\ -5 \\end{pmatrix}$"
-        },
-        {
-          "id": "d",
-          "text_md": "$\\begin{pmatrix} -3 \\\\ 14 \\end{pmatrix}$"
-        }
-      ],
+      "solution_md": "$090^\\circ$ is east, so the boat is level with $P$: its second coordinate is $1$.\n\n$180^\\circ$ is south, so the boat is straight below $Q$: its first coordinate is $5$.\n\nThe answer is **$(5,\\; 1)$**.",
+      "tags": ["level-2"],
+      "type": "exact",
       "answer_key": {
-        "correct": "a"
+        "accepted": ["(5, 1)"]
+      }
+    },
+    {
+      "ref": "exam-113-13-1-0b-k1-3",
+      "stem_md": "On a grid, north is up. $P$ is the point $(0, -2)$ and $Q$ is the point $(7, 3)$. A boat is on a bearing of $090^\\circ$ from $P$ and on a bearing of $180^\\circ$ from $Q$.\n\nWork out the coordinates of the boat.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$090^\\circ$ is east, so the boat is level with $P$: its second coordinate is $-2$.\n\n$180^\\circ$ is south, so the boat is straight below $Q$: its first coordinate is $7$.\n\nThe answer is **$(7,\\; -2)$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(7, -2)"]
+      }
+    },
+    {
+      "ref": "exam-113-13-1-0b-k1-4",
+      "stem_md": "On a grid, north is up. $P$ is the point $(-6, -5)$ and $Q$ is the point $(-1, 4)$. A boat is on a bearing of $090^\\circ$ from $P$ and on a bearing of $180^\\circ$ from $Q$.\n\nWork out the coordinates of the boat.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$090^\\circ$ is east, so the boat is level with $P$: its second coordinate is $-5$.\n\n$180^\\circ$ is south, so the boat is straight below $Q$: its first coordinate is $-1$.\n\nThe answer is **$(-1,\\; -5)$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-1, -5)"]
       }
     },
     {
@@ -1233,6 +1281,54 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(10, 3)"]
+      }
+    },
+    {
+      "ref": "bank-t195-1",
+      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(60, 11)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $60$, so $B$ is at $60 \\div 3 \\times 4 = 80$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $11 \\times 4 = 44$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 44), (80, 0)", "(0, 44) and (80, 0)", "A(0, 44), B(80, 0)"]
+      }
+    },
+    {
+      "ref": "bank-t195-2",
+      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(45, 6)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $45$, so $B$ is at $45 \\div 3 \\times 4 = 60$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $6 \\times 4 = 24$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 24), (60, 0)", "(0, 24) and (60, 0)", "A(0, 24), B(60, 0)"]
+      }
+    },
+    {
+      "ref": "bank-t195-3",
+      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(36, 9)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $36$, so $B$ is at $36 \\div 3 \\times 4 = 48$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $9 \\times 4 = 36$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 36), (48, 0)", "(0, 36) and (48, 0)", "A(0, 36), B(48, 0)"]
+      }
+    },
+    {
+      "ref": "bank-t195-4",
+      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(27, 13)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $27$, so $B$ is at $27 \\div 3 \\times 4 = 36$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $13 \\times 4 = 52$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 52), (36, 0)", "(0, 52) and (36, 0)", "A(0, 52), B(36, 0)"]
       }
     },
     {
@@ -1337,6 +1433,102 @@
       "answer_key": {
         "value": 1500,
         "units": ["%"]
+      }
+    },
+    {
+      "ref": "bank-t345-1",
+      "stem_md": "The point $P(2, 5)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -3)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(-2, -5)$.\n\nFor the second half turn the centre is the midpoint: $0 - (-2) = 2$ and $-6 - (-5) = -1$. $Q$ is $(2, -1)$.\n\nThe two rotations together are one translation down.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(2, -1)"]
+      }
+    },
+    {
+      "ref": "bank-t345-2",
+      "stem_md": "The point $P(4, 1)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -2)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(-4, -1)$.\n\nFor the second half turn the centre is the midpoint: $0 - (-4) = 4$ and $-4 - (-1) = -3$. $Q$ is $(4, -3)$.\n\nThe two rotations together are one translation down.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(4, -3)"]
+      }
+    },
+    {
+      "ref": "bank-t345-3",
+      "stem_md": "The point $P(-3, 6)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -4)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(3, -6)$.\n\nFor the second half turn the centre is the midpoint: $0 - (3) = -3$ and $-8 - (-6) = -2$. $Q$ is $(-3, -2)$.\n\nThe two rotations together are one translation down.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-3, -2)"]
+      }
+    },
+    {
+      "ref": "bank-t345-4",
+      "stem_md": "The point $P(5, -2)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -1)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(-5, 2)$.\n\nFor the second half turn the centre is the midpoint: $0 - (-5) = 5$ and $-2 - (2) = -4$. $Q$ is $(5, -4)$.\n\nThe two rotations together are one translation down.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(5, -4)"]
+      }
+    },
+    {
+      "ref": "bank-t346-1",
+      "stem_md": "The point $P(1, 5)$ is reflected in the line $y = 2$. Its image is then translated by $\\begin{pmatrix} 0 \\\\ -3 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is $3$ above the line, so the image is $3$ below it: $(1, -1)$.\n\nThen translate: $(1 + 0, -1 - 3) = (1, -4)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(1, -4)"]
+      }
+    },
+    {
+      "ref": "bank-t346-2",
+      "stem_md": "The point $P(3, 7)$ is reflected in the line $y = 4$. Its image is then translated by $\\begin{pmatrix} -5 \\\\ 2 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is $3$ above the line, so the image is $3$ below it: $(3, 1)$.\n\nThen translate: $(3 - 5, 1 + 2) = (-2, 3)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-2, 3)"]
+      }
+    },
+    {
+      "ref": "bank-t346-3",
+      "stem_md": "The point $P(-2, 1)$ is reflected in the line $y = 3$. Its image is then translated by $\\begin{pmatrix} 4 \\\\ -6 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is $2$ below the line, so the image is $2$ above it: $(-2, 5)$.\n\nThen translate: $(-2 + 4, 5 - 6) = (2, -1)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(2, -1)"]
+      }
+    },
+    {
+      "ref": "bank-t346-4",
+      "stem_md": "The point $P(6, 4)$ is reflected in the line $y = 1$. Its image is then translated by $\\begin{pmatrix} -3 \\\\ 5 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is $3$ above the line, so the image is $3$ below it: $(6, -2)$.\n\nThen translate: $(6 - 3, -2 + 5) = (3, 3)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(3, 3)"]
       }
     },
     {
@@ -1588,150 +1780,6 @@
       "figure_reads_answer": true
     },
     {
-      "ref": "bank-t195-1",
-      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(60, 11)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $60$, so $B$ is at $60 \\div 3 \\times 4 = 80$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $11 \\times 4 = 44$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["(0, 44), (80, 0)", "(0, 44) and (80, 0)", "A(0, 44), B(80, 0)"]
-      }
-    },
-    {
-      "ref": "bank-t195-2",
-      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(45, 6)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $45$, so $B$ is at $45 \\div 3 \\times 4 = 60$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $6 \\times 4 = 24$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["(0, 24), (60, 0)", "(0, 24) and (60, 0)", "A(0, 24), B(60, 0)"]
-      }
-    },
-    {
-      "ref": "bank-t195-3",
-      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(36, 9)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $36$, so $B$ is at $36 \\div 3 \\times 4 = 48$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $9 \\times 4 = 36$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["(0, 36), (48, 0)", "(0, 36) and (48, 0)", "A(0, 36), B(48, 0)"]
-      }
-    },
-    {
-      "ref": "bank-t195-4",
-      "stem_md": "$A$ is on the $y$-axis and $B$ is on the $x$-axis. $M$ is the midpoint of $AB$, and $P$ is the midpoint of $MB$. $P$ is the point $(27, 13)$.\n\nWork out the coordinates of $A$ and $B$, in this order.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "$P$ is three quarters of the way from $A$ to $B$.\n\nAcross: $x$ goes from $0$, and three quarters of the way is $27$, so $B$ is at $27 \\div 3 \\times 4 = 36$.\n\nUp: $y$ goes down to $0$, and one quarter is left at $P$, so $A$ is at $13 \\times 4 = 52$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["(0, 52), (36, 0)", "(0, 52) and (36, 0)", "A(0, 52), B(36, 0)"]
-      }
-    },
-    {
-      "ref": "bank-t345-1",
-      "stem_md": "The point $P(2, 5)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -3)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(-2, -5)$.\n\nFor the second half turn the centre is the midpoint: $0 - (-2) = 2$ and $-6 - (-5) = -1$. $Q$ is $(2, -1)$.\n\nThe two rotations together are one translation down.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["(2, -1)"]
-      }
-    },
-    {
-      "ref": "bank-t345-2",
-      "stem_md": "The point $P(4, 1)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -2)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(-4, -1)$.\n\nFor the second half turn the centre is the midpoint: $0 - (-4) = 4$ and $-4 - (-1) = -3$. $Q$ is $(4, -3)$.\n\nThe two rotations together are one translation down.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["(4, -3)"]
-      }
-    },
-    {
-      "ref": "bank-t345-3",
-      "stem_md": "The point $P(-3, 6)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -4)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(3, -6)$.\n\nFor the second half turn the centre is the midpoint: $0 - (3) = -3$ and $-8 - (-6) = -2$. $Q$ is $(-3, -2)$.\n\nThe two rotations together are one translation down.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["(-3, -2)"]
-      }
-    },
-    {
-      "ref": "bank-t345-4",
-      "stem_md": "The point $P(5, -2)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -1)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(-5, 2)$.\n\nFor the second half turn the centre is the midpoint: $0 - (-5) = 5$ and $-2 - (2) = -4$. $Q$ is $(5, -4)$.\n\nThe two rotations together are one translation down.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["(5, -4)"]
-      }
-    },
-    {
-      "ref": "bank-t346-1",
-      "stem_md": "The point $P(1, 5)$ is reflected in the line $y = 2$. Its image is then translated by $\\begin{pmatrix} 0 \\\\ -3 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "$P$ is $3$ above the line, so the image is $3$ below it: $(1, -1)$.\n\nThen translate: $(1 + 0, -1 - 3) = (1, -4)$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["(1, -4)"]
-      }
-    },
-    {
-      "ref": "bank-t346-2",
-      "stem_md": "The point $P(3, 7)$ is reflected in the line $y = 4$. Its image is then translated by $\\begin{pmatrix} -5 \\\\ 2 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "$P$ is $3$ above the line, so the image is $3$ below it: $(3, 1)$.\n\nThen translate: $(3 - 5, 1 + 2) = (-2, 3)$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["(-2, 3)"]
-      }
-    },
-    {
-      "ref": "bank-t346-3",
-      "stem_md": "The point $P(-2, 1)$ is reflected in the line $y = 3$. Its image is then translated by $\\begin{pmatrix} 4 \\\\ -6 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "$P$ is $2$ below the line, so the image is $2$ above it: $(-2, 5)$.\n\nThen translate: $(-2 + 4, 5 - 6) = (2, -1)$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["(2, -1)"]
-      }
-    },
-    {
-      "ref": "bank-t346-4",
-      "stem_md": "The point $P(6, 4)$ is reflected in the line $y = 1$. Its image is then translated by $\\begin{pmatrix} -3 \\\\ 5 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "$P$ is $3$ above the line, so the image is $3$ below it: $(6, -2)$.\n\nThen translate: $(6 - 3, -2 + 5) = (3, 3)$.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["(3, 3)"]
-      }
-    },
-    {
       "ref": "bank-t194-1",
       "stem_md": "$A$ is the point $(-9, -4)$ and $C$ is the point $(21, 11)$. $B$ is on the line segment $AC$, and $AB : BC = 2 : 3$.\n\nWork out the coordinates of $B$.",
       "marks": 3,
@@ -1958,136 +2006,172 @@
   ],
   "items": [
     {
-      "lesson": "13-1-0b-finding-a-position-from-two-bearings",
-      "ref": "x13-tb-meet-a",
-      "slot": 1,
-      "marks": 1
-    },
-    {
-      "lesson": "13-1-0b-finding-a-position-from-two-bearings",
-      "ref": "x13-tb-meet-b",
-      "slot": 1,
-      "marks": 1
-    },
-    {
-      "lesson": "13-3-0b-describing-transformations",
-      "ref": "x13-ct-describe-reflection",
-      "slot": 2,
-      "marks": 1
-    },
-    {
-      "lesson": "13-3-0b-describing-transformations",
-      "ref": "x13-ct-describe-rotation",
-      "slot": 2,
-      "marks": 1
-    },
-    {
       "ref": "bank-t205-1",
-      "slot": 3,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/113-position-and-transformation/13-1-0c-the-return-journey"
     },
     {
       "ref": "bank-t205-2",
-      "slot": 3,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/113-position-and-transformation/13-1-0c-the-return-journey"
     },
     {
       "ref": "bank-t205-3",
-      "slot": 3,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/113-position-and-transformation/13-1-0c-the-return-journey"
     },
     {
       "ref": "bank-t205-4",
-      "slot": 3,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/113-position-and-transformation/13-1-0c-the-return-journey"
     },
     {
       "ref": "bank-t205-5",
-      "slot": 3,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/113-position-and-transformation/13-1-0c-the-return-journey"
     },
     {
       "ref": "bank-t205-6",
-      "slot": 3,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/113-position-and-transformation/13-1-0c-the-return-journey"
     },
     {
+      "ref": "bank-t196-1",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "bank-t196-2",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "bank-t196-3",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "bank-t196-4",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "bank-t196-5",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "bank-t196-6",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
       "ref": "bank-t197-1",
-      "slot": 4,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
     },
     {
       "ref": "bank-t197-2",
-      "slot": 4,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
     },
     {
       "ref": "bank-t197-3",
-      "slot": 4,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
     },
     {
       "ref": "bank-t197-4",
-      "slot": 4,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
     },
     {
       "ref": "bank-t197-5",
-      "slot": 4,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
     },
     {
       "ref": "bank-t197-6",
-      "slot": 4,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
     },
     {
       "ref": "bank-t198-1",
-      "slot": 5,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/113-position-and-transformation/13-3-0b-describing-transformations"
     },
     {
       "ref": "bank-t198-2",
-      "slot": 5,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/113-position-and-transformation/13-3-0b-describing-transformations"
     },
     {
       "ref": "bank-t198-3",
-      "slot": 5,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/113-position-and-transformation/13-3-0b-describing-transformations"
     },
     {
       "ref": "bank-t198-4",
-      "slot": 5,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/113-position-and-transformation/13-3-0b-describing-transformations"
     },
     {
       "ref": "bank-t198-5",
-      "slot": 5,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/113-position-and-transformation/13-3-0b-describing-transformations"
     },
     {
       "ref": "bank-t198-6",
-      "slot": 5,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/113-position-and-transformation/13-3-0b-describing-transformations"
+    },
+    {
+      "lesson": "13-3-0a-combining-transformations",
+      "ref": "x13-ct-single-a",
+      "slot": 5,
+      "marks": 1
+    },
+    {
+      "lesson": "13-3-0a-combining-transformations",
+      "ref": "x13-ct-single-b",
+      "slot": 5,
+      "marks": 1
+    },
+    {
+      "lesson": "13-3-0a-combining-transformations",
+      "ref": "x13-ct-congruent-a",
+      "slot": 5,
+      "marks": 1
+    },
+    {
+      "lesson": "13-3-0a-combining-transformations",
+      "ref": "x13-ct-congruent-b",
+      "slot": 5,
+      "marks": 1
     },
     {
       "lesson": "13-1-0a-bearings-on-a-scale-drawing",
@@ -2104,169 +2188,85 @@
     {
       "lesson": "13-1-0a-bearings-on-a-scale-drawing",
       "ref": "x13-sd-real-a",
-      "slot": 7,
+      "slot": 6,
       "marks": 1
     },
     {
       "lesson": "13-1-0a-bearings-on-a-scale-drawing",
       "ref": "x13-sd-real-b",
-      "slot": 7,
-      "marks": 1
-    },
-    {
-      "lesson": "13-1-0a-bearings-on-a-scale-drawing",
-      "ref": "x13-sd-second-a",
-      "slot": 7,
-      "marks": 1
-    },
-    {
-      "lesson": "13-1-0a-bearings-on-a-scale-drawing",
-      "ref": "x13-sd-second-b",
-      "slot": 7,
+      "slot": 6,
       "marks": 1
     },
     {
       "lesson": "13-4-0a-describing-an-enlargement",
       "ref": "x13-de-sf-a",
-      "slot": 8,
+      "slot": 7,
       "marks": 1
     },
     {
       "lesson": "13-4-0a-describing-an-enlargement",
       "ref": "x13-de-sf-b",
-      "slot": 8,
+      "slot": 7,
       "marks": 1
     },
     {
       "lesson": "13-4-0a-describing-an-enlargement",
       "ref": "x13-de-describe-a",
-      "slot": 8,
+      "slot": 7,
       "marks": 1
     },
     {
       "lesson": "13-4-0a-describing-an-enlargement",
       "ref": "x13-de-describe-b",
+      "slot": 7,
+      "marks": 1
+    },
+    {
+      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
+      "ref": "x13-de-inside-a",
       "slot": 8,
       "marks": 1
     },
     {
-      "ref": "bank-t350-1",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
+      "ref": "x13-de-inside-b",
+      "slot": 8,
+      "marks": 1
     },
     {
-      "ref": "bank-t350-2",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
+      "ref": "x13-ei-place-a",
+      "slot": 8,
+      "marks": 1
     },
     {
-      "ref": "bank-t350-3",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
+      "ref": "x13-ei-place-b",
+      "slot": 8,
+      "marks": 1
     },
     {
-      "ref": "bank-t350-4",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
-    },
-    {
-      "lesson": "13-2-0a-points-on-a-line-segment",
-      "ref": "x13-ls-origin-a",
+      "lesson": "13-1-0b-finding-a-position-from-two-bearings",
+      "ref": "x13-tb-meet-a",
       "slot": 9,
       "marks": 1
     },
     {
-      "lesson": "13-2-0a-points-on-a-line-segment",
-      "ref": "x13-ls-origin-b",
+      "lesson": "13-1-0b-finding-a-position-from-two-bearings",
+      "ref": "x13-tb-meet-b",
       "slot": 9,
       "marks": 1
     },
     {
-      "lesson": "13-2-0a-points-on-a-line-segment",
-      "ref": "x13-ls-ratio-a",
+      "lesson": "13-3-0b-describing-transformations",
+      "ref": "x13-ct-describe-reflection",
       "slot": 9,
       "marks": 1
     },
     {
-      "lesson": "13-2-0a-points-on-a-line-segment",
-      "ref": "x13-ls-ratio-b",
+      "lesson": "13-3-0b-describing-transformations",
+      "ref": "x13-ct-describe-rotation",
       "slot": 9,
-      "marks": 1
-    },
-    {
-      "ref": "bank-t199-1",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
-    },
-    {
-      "ref": "bank-t199-2",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
-    },
-    {
-      "ref": "bank-t199-3",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
-    },
-    {
-      "ref": "bank-t199-4",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
-    },
-    {
-      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
-      "ref": "e07-perimeter-k2",
-      "slot": 10,
-      "marks": 1
-    },
-    {
-      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
-      "ref": "x13-pa-perimeter",
-      "slot": 10,
-      "marks": 1
-    },
-    {
-      "ref": "bank-t202-1",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
-    },
-    {
-      "ref": "bank-t202-2",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
-    },
-    {
-      "ref": "bank-t202-3",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
-    },
-    {
-      "ref": "bank-t202-4",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
-    },
-    {
-      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
-      "ref": "x13-pa-area-ratio-a",
-      "slot": 10,
-      "marks": 1
-    },
-    {
-      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
-      "ref": "x13-pa-area-ratio-b",
-      "slot": 10,
       "marks": 1
     },
     {
@@ -2282,434 +2282,506 @@
       "marks": 1
     },
     {
-      "ref": "bank-t196-1",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+      "lesson": "13-1-0a-bearings-on-a-scale-drawing",
+      "ref": "x13-sd-second-a",
+      "slot": 10,
+      "marks": 1
     },
     {
-      "ref": "bank-t196-2",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+      "lesson": "13-1-0a-bearings-on-a-scale-drawing",
+      "ref": "x13-sd-second-b",
+      "slot": 10,
+      "marks": 1
     },
     {
-      "ref": "bank-t196-3",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
-    },
-    {
-      "ref": "bank-t196-4",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
-    },
-    {
-      "ref": "bank-t196-5",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
-    },
-    {
-      "ref": "bank-t196-6",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
-    },
-    {
-      "lesson": "13-3-0a-combining-transformations",
-      "ref": "x13-ct-single-a",
+      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
+      "ref": "e07-perimeter-k2",
       "slot": 11,
       "marks": 1
     },
     {
-      "lesson": "13-3-0a-combining-transformations",
-      "ref": "x13-ct-single-b",
+      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
+      "ref": "x13-pa-perimeter",
       "slot": 11,
       "marks": 1
     },
     {
-      "lesson": "13-3-0a-combining-transformations",
-      "ref": "x13-ct-congruent-a",
+      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
+      "ref": "x13-pa-area-ratio-a",
       "slot": 11,
       "marks": 1
     },
     {
-      "lesson": "13-3-0a-combining-transformations",
-      "ref": "x13-ct-congruent-b",
+      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
+      "ref": "x13-pa-area-ratio-b",
       "slot": 11,
       "marks": 1
     },
     {
-      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
-      "ref": "x13-de-inside-a",
+      "ref": "bank-t199-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t199-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t199-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t199-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t202-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t202-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t202-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t202-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t350-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "ref": "bank-t350-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "ref": "bank-t350-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "ref": "bank-t350-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "lesson": "13-2-0a-points-on-a-line-segment",
+      "ref": "x13-ls-origin-a",
       "slot": 12,
       "marks": 1
     },
     {
-      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
-      "ref": "x13-de-inside-b",
+      "lesson": "13-2-0a-points-on-a-line-segment",
+      "ref": "x13-ls-origin-b",
       "slot": 12,
       "marks": 1
     },
     {
-      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
-      "ref": "x13-ei-place-a",
+      "lesson": "13-2-0a-points-on-a-line-segment",
+      "ref": "x13-ls-ratio-a",
       "slot": 12,
       "marks": 1
     },
     {
-      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
-      "ref": "x13-ei-place-b",
+      "lesson": "13-2-0a-points-on-a-line-segment",
+      "ref": "x13-ls-ratio-b",
       "slot": 12,
       "marks": 1
     },
     {
-      "lesson": "13-1-0c-the-return-journey",
-      "ref": "x13-rj-dist-a",
+      "ref": "exam-113-13-1-0b-k1-1",
       "slot": 13,
-      "marks": 2
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-1-0b-finding-a-position-from-two-bearings"
     },
     {
-      "lesson": "13-1-0c-the-return-journey",
-      "ref": "x13-rj-dist-b",
+      "ref": "exam-113-13-1-0b-k1-2",
       "slot": 13,
-      "marks": 2
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-1-0b-finding-a-position-from-two-bearings"
     },
     {
-      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
-      "ref": "x13-ei-vertex-a",
-      "slot": 14,
-      "marks": 2
+      "ref": "exam-113-13-1-0b-k1-3",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-1-0b-finding-a-position-from-two-bearings"
     },
     {
-      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
-      "ref": "x13-ei-vertex-b",
-      "slot": 14,
-      "marks": 2
+      "ref": "exam-113-13-1-0b-k1-4",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-1-0b-finding-a-position-from-two-bearings"
     },
     {
       "ref": "bank-t203-1",
-      "slot": 15,
+      "slot": 14,
       "marks": 2,
       "teaches": "year-8/113-position-and-transformation/13-4-0c-enlarging-from-a-centre-inside-a-shape"
     },
     {
       "ref": "bank-t203-2",
-      "slot": 15,
+      "slot": 14,
       "marks": 2,
       "teaches": "year-8/113-position-and-transformation/13-4-0c-enlarging-from-a-centre-inside-a-shape"
     },
     {
       "ref": "bank-t203-3",
-      "slot": 15,
+      "slot": 14,
       "marks": 2,
       "teaches": "year-8/113-position-and-transformation/13-4-0c-enlarging-from-a-centre-inside-a-shape"
     },
     {
       "ref": "bank-t203-4",
-      "slot": 15,
+      "slot": 14,
       "marks": 2,
       "teaches": "year-8/113-position-and-transformation/13-4-0c-enlarging-from-a-centre-inside-a-shape"
     },
     {
       "ref": "bank-t203-5",
-      "slot": 15,
+      "slot": 14,
       "marks": 2,
       "teaches": "year-8/113-position-and-transformation/13-4-0c-enlarging-from-a-centre-inside-a-shape"
     },
     {
       "ref": "bank-t203-6",
-      "slot": 15,
+      "slot": 14,
       "marks": 2,
       "teaches": "year-8/113-position-and-transformation/13-4-0c-enlarging-from-a-centre-inside-a-shape"
     },
     {
-      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
-      "ref": "x13-pa-rectangle",
-      "slot": 16,
-      "marks": 2
-    },
-    {
-      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
-      "ref": "x13-pa-rectangle-b",
-      "slot": 16,
-      "marks": 2
-    },
-    {
-      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
-      "ref": "e12-area-k3",
-      "slot": 16,
-      "marks": 2
-    },
-    {
-      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
-      "ref": "x13-pa-area-b",
-      "slot": 16,
-      "marks": 2
-    },
-    {
-      "ref": "bank-t200-1",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
-    },
-    {
-      "ref": "bank-t200-2",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
-    },
-    {
-      "ref": "bank-t200-3",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
-    },
-    {
-      "ref": "bank-t200-4",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
-    },
-    {
-      "ref": "bank-t201-1",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
-    },
-    {
-      "ref": "bank-t201-2",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
-    },
-    {
-      "ref": "bank-t201-3",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
-    },
-    {
-      "ref": "bank-t201-4",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
-    },
-    {
-      "lesson": "13-1-0a-bearings-on-a-scale-drawing",
-      "ref": "e24-ratio-scale",
-      "slot": 17,
-      "marks": 2
-    },
-    {
-      "lesson": "13-1-0a-bearings-on-a-scale-drawing",
-      "ref": "x13-sd-ratio-real",
-      "slot": 17,
-      "marks": 2
-    },
-    {
-      "ref": "bank-t204-1",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-1-0a-bearings-on-a-scale-drawing"
-    },
-    {
-      "ref": "bank-t204-2",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-1-0a-bearings-on-a-scale-drawing"
-    },
-    {
-      "ref": "bank-t204-3",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-1-0a-bearings-on-a-scale-drawing"
-    },
-    {
-      "ref": "bank-t204-4",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-1-0a-bearings-on-a-scale-drawing"
-    },
-    {
-      "lesson": "13-4-0a-describing-an-enlargement",
-      "ref": "x13-de-rect-centre-a",
-      "slot": 18,
-      "marks": 2
-    },
-    {
-      "lesson": "13-4-0a-describing-an-enlargement",
-      "ref": "x13-de-rect-centre-b",
-      "slot": 18,
-      "marks": 2
-    },
-    {
-      "ref": "bank-t348-1",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-4-0a-describing-an-enlargement"
-    },
-    {
-      "ref": "bank-t348-2",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-4-0a-describing-an-enlargement"
-    },
-    {
-      "ref": "bank-t348-3",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-4-0a-describing-an-enlargement"
-    },
-    {
-      "ref": "bank-t348-4",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-4-0a-describing-an-enlargement"
-    },
-    {
-      "lesson": "13-2-0a-points-on-a-line-segment",
-      "ref": "x13-ls-start-a",
-      "slot": 19,
-      "marks": 2
-    },
-    {
-      "lesson": "13-2-0a-points-on-a-line-segment",
-      "ref": "x13-ls-start-b",
-      "slot": 19,
-      "marks": 2
-    },
-    {
-      "lesson": "13-2-0a-points-on-a-line-segment",
-      "ref": "x13-ls-part-a",
-      "slot": 19,
-      "marks": 2
-    },
-    {
-      "lesson": "13-2-0a-points-on-a-line-segment",
-      "ref": "x13-ls-part-c",
-      "slot": 19,
-      "marks": 2
-    },
-    {
-      "ref": "bank-t195-1",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
-    },
-    {
-      "ref": "bank-t195-2",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
-    },
-    {
-      "ref": "bank-t195-3",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
-    },
-    {
-      "ref": "bank-t195-4",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
-    },
-    {
       "lesson": "13-2-0a-points-on-a-line-segment",
       "ref": "x13-ls-spaced-a",
-      "slot": 19,
+      "slot": 15,
       "marks": 2
     },
     {
       "lesson": "13-2-0a-points-on-a-line-segment",
       "ref": "x13-ls-spaced-b",
-      "slot": 19,
-      "marks": 2
-    },
-    {
-      "ref": "bank-t345-1",
-      "slot": 20,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
-    },
-    {
-      "ref": "bank-t345-2",
-      "slot": 20,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
-    },
-    {
-      "ref": "bank-t345-3",
-      "slot": 20,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
-    },
-    {
-      "ref": "bank-t345-4",
-      "slot": 20,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
-    },
-    {
-      "lesson": "13-3-0a-combining-transformations",
-      "ref": "x13-ct-tr-then-ry",
-      "slot": 20,
-      "marks": 2
-    },
-    {
-      "lesson": "13-3-0a-combining-transformations",
-      "ref": "x13-ct-tr-then-rx",
-      "slot": 20,
-      "marks": 2
-    },
-    {
-      "ref": "bank-t346-1",
-      "slot": 20,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
-    },
-    {
-      "ref": "bank-t346-2",
-      "slot": 20,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
-    },
-    {
-      "ref": "bank-t346-3",
-      "slot": 20,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
-    },
-    {
-      "ref": "bank-t346-4",
-      "slot": 20,
-      "marks": 2,
-      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
-    },
-    {
-      "lesson": "13-3-0a-combining-transformations",
-      "ref": "x13-ct-cw-then-tr",
-      "slot": 20,
-      "marks": 2
-    },
-    {
-      "lesson": "13-3-0a-combining-transformations",
-      "ref": "x13-ct-acw-then-tr",
-      "slot": 20,
+      "slot": 15,
       "marks": 2
     },
     {
       "lesson": "13-3-0a-combining-transformations",
       "ref": "x13-ct-order-a",
-      "slot": 20,
+      "slot": 15,
       "marks": 2
     },
     {
       "lesson": "13-3-0a-combining-transformations",
       "ref": "x13-ct-order-b",
+      "slot": 15,
+      "marks": 2
+    },
+    {
+      "ref": "bank-t195-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "ref": "bank-t195-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "ref": "bank-t195-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "ref": "bank-t195-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-2-0a-points-on-a-line-segment"
+    },
+    {
+      "lesson": "13-2-0a-points-on-a-line-segment",
+      "ref": "x13-ls-start-a",
+      "slot": 16,
+      "marks": 2
+    },
+    {
+      "lesson": "13-2-0a-points-on-a-line-segment",
+      "ref": "x13-ls-start-b",
+      "slot": 16,
+      "marks": 2
+    },
+    {
+      "lesson": "13-2-0a-points-on-a-line-segment",
+      "ref": "x13-ls-part-a",
+      "slot": 16,
+      "marks": 2
+    },
+    {
+      "lesson": "13-2-0a-points-on-a-line-segment",
+      "ref": "x13-ls-part-c",
+      "slot": 16,
+      "marks": 2
+    },
+    {
+      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
+      "ref": "x13-pa-rectangle",
+      "slot": 17,
+      "marks": 2
+    },
+    {
+      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
+      "ref": "x13-pa-rectangle-b",
+      "slot": 17,
+      "marks": 2
+    },
+    {
+      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
+      "ref": "e12-area-k3",
+      "slot": 17,
+      "marks": 2
+    },
+    {
+      "lesson": "13-4-0b-perimeter-and-area-after-enlarging",
+      "ref": "x13-pa-area-b",
+      "slot": 17,
+      "marks": 2
+    },
+    {
+      "ref": "bank-t200-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t200-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t200-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t200-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t201-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t201-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t201-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "ref": "bank-t201-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0b-perimeter-and-area-after-enlarging"
+    },
+    {
+      "lesson": "13-3-0a-combining-transformations",
+      "ref": "x13-ct-tr-then-ry",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "lesson": "13-3-0a-combining-transformations",
+      "ref": "x13-ct-tr-then-rx",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "lesson": "13-3-0a-combining-transformations",
+      "ref": "x13-ct-cw-then-tr",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "lesson": "13-3-0a-combining-transformations",
+      "ref": "x13-ct-acw-then-tr",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "ref": "bank-t345-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "bank-t345-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "bank-t345-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "bank-t345-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "bank-t346-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "bank-t346-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "bank-t346-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "bank-t346-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-3-0a-combining-transformations"
+    },
+    {
+      "ref": "bank-t204-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-1-0a-bearings-on-a-scale-drawing"
+    },
+    {
+      "ref": "bank-t204-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-1-0a-bearings-on-a-scale-drawing"
+    },
+    {
+      "ref": "bank-t204-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-1-0a-bearings-on-a-scale-drawing"
+    },
+    {
+      "ref": "bank-t204-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-1-0a-bearings-on-a-scale-drawing"
+    },
+    {
+      "ref": "bank-t348-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0a-describing-an-enlargement"
+    },
+    {
+      "ref": "bank-t348-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0a-describing-an-enlargement"
+    },
+    {
+      "ref": "bank-t348-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0a-describing-an-enlargement"
+    },
+    {
+      "ref": "bank-t348-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/113-position-and-transformation/13-4-0a-describing-an-enlargement"
+    },
+    {
+      "lesson": "13-1-0c-the-return-journey",
+      "ref": "x13-rj-dist-a",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0c-the-return-journey",
+      "ref": "x13-rj-dist-b",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
+      "ref": "x13-ei-vertex-a",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "lesson": "13-4-0c-enlarging-from-a-centre-inside-a-shape",
+      "ref": "x13-ei-vertex-b",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0a-bearings-on-a-scale-drawing",
+      "ref": "e24-ratio-scale",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "lesson": "13-1-0a-bearings-on-a-scale-drawing",
+      "ref": "x13-sd-ratio-real",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "lesson": "13-4-0a-describing-an-enlargement",
+      "ref": "x13-de-rect-centre-a",
+      "slot": 20,
+      "marks": 2
+    },
+    {
+      "lesson": "13-4-0a-describing-an-enlargement",
+      "ref": "x13-de-rect-centre-b",
       "slot": 20,
       "marks": 2
     },

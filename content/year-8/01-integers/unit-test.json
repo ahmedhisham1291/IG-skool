@@ -3,7 +3,7 @@
   "version": 1,
   "title": "Chapter 1: Integers exam",
   "time_limit_s": 2700,
-  "max_attempts": 2,
+  "max_attempts": 4,
   "questions": [
     {
       "ref": "own-1-1-2-0a-k1-1",
@@ -123,230 +123,6 @@
       ],
       "answer_key": {
         "correct": "c"
-      }
-    },
-    {
-      "ref": "bank-t249-1",
-      "stem_md": "Which number is an integer but not a natural number?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Integers are whole numbers: negative, zero or positive. Natural numbers are the counting numbers $1, 2, 3$ and so on. $-6$ is whole and negative, so it is an integer and not a natural number.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$-0.6$"
-        },
-        {
-          "id": "b",
-          "text_md": "$0.6$"
-        },
-        {
-          "id": "c",
-          "text_md": "$-6$"
-        },
-        {
-          "id": "d",
-          "text_md": "$6$"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      }
-    },
-    {
-      "ref": "bank-t249-2",
-      "stem_md": "Which number is rational but not an integer?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "A rational number can be written as a fraction. $-2.5 = -\\frac{5}{2}$ is rational, but it is not whole. $\\sqrt{25}$ is $5$, which is an integer.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$\\sqrt{25}$"
-        },
-        {
-          "id": "b",
-          "text_md": "$25$"
-        },
-        {
-          "id": "c",
-          "text_md": "$-25$"
-        },
-        {
-          "id": "d",
-          "text_md": "$-2.5$"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      }
-    },
-    {
-      "ref": "bank-t249-3",
-      "stem_md": "Which number is a natural number?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Natural numbers are the counting numbers. $\\sqrt{81} = 9$, so it is one of them, although it is written as a root. $-9$ is an integer but not a natural number.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$\\sqrt{81}$"
-        },
-        {
-          "id": "b",
-          "text_md": "$-9$"
-        },
-        {
-          "id": "c",
-          "text_md": "$\\frac{1}{9}$"
-        },
-        {
-          "id": "d",
-          "text_md": "$8.1$"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      }
-    },
-    {
-      "ref": "bank-t249-4",
-      "stem_md": "Which calculation has an answer that is a natural number?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Two negative numbers multiplied give a positive answer: $(-4)^2 = 16$. The other answers, $-64$, $-16$ and $-1$, are negative integers, not natural numbers.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$-4 \\times 4$"
-        },
-        {
-          "id": "b",
-          "text_md": "$(-4)^2$"
-        },
-        {
-          "id": "c",
-          "text_md": "$(-4)^3$"
-        },
-        {
-          "id": "d",
-          "text_md": "$4 \\div (-4)$"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      }
-    },
-    {
-      "ref": "bank-t007-1",
-      "stem_md": "Work out the value of $7^{20} \\div 7^{18}$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The bases are the same, so subtract the indices: $20 - 18 = 2$.\n\n$7^{2} = 49$. The base does not cancel to $1$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 49,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t007-2",
-      "stem_md": "Work out the value of $12^{9} \\div 12^{7}$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The bases are the same, so subtract the indices: $9 - 7 = 2$.\n\n$12^{2} = 144$. The base does not cancel to $1$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 144,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t007-3",
-      "stem_md": "Work out the value of $6^{15} \\div 6^{12}$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The bases are the same, so subtract the indices: $15 - 12 = 3$.\n\n$6^{3} = 216$. The base does not cancel to $1$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 216,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t007-4",
-      "stem_md": "Work out the value of $11^{14} \\div 11^{12}$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The bases are the same, so subtract the indices: $14 - 12 = 2$.\n\n$11^{2} = 121$. The base does not cancel to $1$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 121,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t005-1",
-      "stem_md": "Work out $\\sqrt[3]{-125}$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Find the number that gives $-125$ when it is multiplied by itself three times.\n\n$(-5) \\times (-5) \\times (-5) = -125$, so the cube root is $-5$. A negative number has a negative cube root.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": -5,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t005-2",
-      "stem_md": "Work out $\\sqrt[3]{-64}$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Find the number that gives $-64$ when it is multiplied by itself three times.\n\n$(-4) \\times (-4) \\times (-4) = -64$, so the cube root is $-4$. A negative number has a negative cube root.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": -4,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t005-3",
-      "stem_md": "Work out $\\sqrt[3]{-1000}$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Find the number that gives $-1000$ when it is multiplied by itself three times.\n\n$(-10) \\times (-10) \\times (-10) = -1000$, so the cube root is $-10$. A negative number has a negative cube root.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": -10,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t005-4",
-      "stem_md": "Work out $\\sqrt[3]{-216}$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Find the number that gives $-216$ when it is multiplied by itself three times.\n\n$(-6) \\times (-6) \\times (-6) = -216$, so the cube root is $-6$. A negative number has a negative cube root.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": -6,
-        "form": "number"
       }
     },
     {
@@ -470,6 +246,126 @@
       }
     },
     {
+      "ref": "bank-t249-1",
+      "stem_md": "Which number is an integer but not a natural number?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Integers are whole numbers: negative, zero or positive. Natural numbers are the counting numbers $1, 2, 3$ and so on. $-6$ is whole and negative, so it is an integer and not a natural number.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-0.6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.6$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t249-2",
+      "stem_md": "Which number is rational but not an integer?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A rational number can be written as a fraction. $-2.5 = -\\frac{5}{2}$ is rational, but it is not whole. $\\sqrt{25}$ is $5$, which is an integer.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\sqrt{25}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$25$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-25$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-2.5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t249-3",
+      "stem_md": "Which number is a natural number?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Natural numbers are the counting numbers. $\\sqrt{81} = 9$, so it is one of them, although it is written as a root. $-9$ is an integer but not a natural number.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\sqrt{81}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{9}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$8.1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t249-4",
+      "stem_md": "Which calculation has an answer that is a natural number?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Two negative numbers multiplied give a positive answer: $(-4)^2 = 16$. The other answers, $-64$, $-16$ and $-1$, are negative integers, not natural numbers.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-4 \\times 4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(-4)^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(-4)^3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4 \\div (-4)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
       "ref": "bank-t250-1",
       "stem_md": "Work out the value of $(2^3)^2 \\times 1^{30}$.",
       "marks": 1,
@@ -518,6 +414,178 @@
       "type": "numeric",
       "answer_key": {
         "value": 256,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t252-1",
+      "stem_md": "Which calculation is equal to $7^{6}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "When you multiply powers of the same number, add the indices. $7$ is $7^1$, and $1 + 5 = 6$.\n\n$7^{2} \\times 7^{3}$ is $7^{5}$: the indices are added, not multiplied.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$7 \\times 7^{5}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$7^{3} + 7^{3}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$7^{2} \\times 7^{3}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$7^{12} \\div 7^{2}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t252-2",
+      "stem_md": "Which calculation is equal to $5^{8}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "When you multiply powers of the same number, add the indices. $5$ is $5^1$, and $1 + 7 = 8$.\n\n$5^{2} \\times 5^{4}$ is $5^{6}$: the indices are added, not multiplied.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5^{16} \\div 5^{2}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5^{2} \\times 5^{4}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5 \\times 5^{7}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$5^{4} + 5^{4}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t252-3",
+      "stem_md": "Which calculation is equal to $9^{10}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "When you multiply powers of the same number, add the indices. $9$ is $9^1$, and $1 + 9 = 10$.\n\n$9^{2} \\times 9^{5}$ is $9^{7}$: the indices are added, not multiplied.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9^{2} \\times 9^{5}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9^{20} \\div 9^{2}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$9 \\times 9^{9}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$9^{5} + 9^{5}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t252-4",
+      "stem_md": "Which calculation is equal to $4^{12}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "When you multiply powers of the same number, add the indices. $4$ is $4^1$, and $1 + 11 = 12$.\n\n$4^{3} \\times 4^{4}$ is $4^{7}$: the indices are added, not multiplied.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4 \\times 4^{11}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4^{24} \\div 4^{2}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$4^{6} + 4^{6}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4^{3} \\times 4^{4}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t007-1",
+      "stem_md": "Work out the value of $7^{20} \\div 7^{18}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bases are the same, so subtract the indices: $20 - 18 = 2$.\n\n$7^{2} = 49$. The base does not cancel to $1$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 49,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t007-2",
+      "stem_md": "Work out the value of $12^{9} \\div 12^{7}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bases are the same, so subtract the indices: $9 - 7 = 2$.\n\n$12^{2} = 144$. The base does not cancel to $1$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 144,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t007-3",
+      "stem_md": "Work out the value of $6^{15} \\div 6^{12}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bases are the same, so subtract the indices: $15 - 12 = 3$.\n\n$6^{3} = 216$. The base does not cancel to $1$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 216,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t007-4",
+      "stem_md": "Work out the value of $11^{14} \\div 11^{12}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bases are the same, so subtract the indices: $14 - 12 = 2$.\n\n$11^{2} = 121$. The base does not cancel to $1$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 121,
         "form": "number"
       }
     },
@@ -1198,123 +1266,55 @@
       }
     },
     {
-      "ref": "bank-t252-1",
-      "stem_md": "Which calculation is equal to $7^{6}$?",
+      "ref": "bank-t005-1",
+      "stem_md": "Work out $\\sqrt[3]{-125}$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "When you multiply powers of the same number, add the indices. $7$ is $7^1$, and $1 + 5 = 6$.\n\n$7^{2} \\times 7^{3}$ is $7^{5}$: the indices are added, not multiplied.",
+      "solution_md": "Find the number that gives $-125$ when it is multiplied by itself three times.\n\n$(-5) \\times (-5) \\times (-5) = -125$, so the cube root is $-5$. A negative number has a negative cube root.",
       "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$7 \\times 7^{5}$"
-        },
-        {
-          "id": "b",
-          "text_md": "$7^{3} + 7^{3}$"
-        },
-        {
-          "id": "c",
-          "text_md": "$7^{2} \\times 7^{3}$"
-        },
-        {
-          "id": "d",
-          "text_md": "$7^{12} \\div 7^{2}$"
-        }
-      ],
+      "type": "numeric",
       "answer_key": {
-        "correct": "a"
+        "value": -5,
+        "form": "number"
       }
     },
     {
-      "ref": "bank-t252-2",
-      "stem_md": "Which calculation is equal to $5^{8}$?",
+      "ref": "bank-t005-2",
+      "stem_md": "Work out $\\sqrt[3]{-64}$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "When you multiply powers of the same number, add the indices. $5$ is $5^1$, and $1 + 7 = 8$.\n\n$5^{2} \\times 5^{4}$ is $5^{6}$: the indices are added, not multiplied.",
+      "solution_md": "Find the number that gives $-64$ when it is multiplied by itself three times.\n\n$(-4) \\times (-4) \\times (-4) = -64$, so the cube root is $-4$. A negative number has a negative cube root.",
       "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$5^{16} \\div 5^{2}$"
-        },
-        {
-          "id": "b",
-          "text_md": "$5^{2} \\times 5^{4}$"
-        },
-        {
-          "id": "c",
-          "text_md": "$5 \\times 5^{7}$"
-        },
-        {
-          "id": "d",
-          "text_md": "$5^{4} + 5^{4}$"
-        }
-      ],
+      "type": "numeric",
       "answer_key": {
-        "correct": "c"
+        "value": -4,
+        "form": "number"
       }
     },
     {
-      "ref": "bank-t252-3",
-      "stem_md": "Which calculation is equal to $9^{10}$?",
+      "ref": "bank-t005-3",
+      "stem_md": "Work out $\\sqrt[3]{-1000}$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "When you multiply powers of the same number, add the indices. $9$ is $9^1$, and $1 + 9 = 10$.\n\n$9^{2} \\times 9^{5}$ is $9^{7}$: the indices are added, not multiplied.",
+      "solution_md": "Find the number that gives $-1000$ when it is multiplied by itself three times.\n\n$(-10) \\times (-10) \\times (-10) = -1000$, so the cube root is $-10$. A negative number has a negative cube root.",
       "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$9^{2} \\times 9^{5}$"
-        },
-        {
-          "id": "b",
-          "text_md": "$9^{20} \\div 9^{2}$"
-        },
-        {
-          "id": "c",
-          "text_md": "$9 \\times 9^{9}$"
-        },
-        {
-          "id": "d",
-          "text_md": "$9^{5} + 9^{5}$"
-        }
-      ],
+      "type": "numeric",
       "answer_key": {
-        "correct": "c"
+        "value": -10,
+        "form": "number"
       }
     },
     {
-      "ref": "bank-t252-4",
-      "stem_md": "Which calculation is equal to $4^{12}$?",
+      "ref": "bank-t005-4",
+      "stem_md": "Work out $\\sqrt[3]{-216}$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "When you multiply powers of the same number, add the indices. $4$ is $4^1$, and $1 + 11 = 12$.\n\n$4^{3} \\times 4^{4}$ is $4^{7}$: the indices are added, not multiplied.",
+      "solution_md": "Find the number that gives $-216$ when it is multiplied by itself three times.\n\n$(-6) \\times (-6) \\times (-6) = -216$, so the cube root is $-6$. A negative number has a negative cube root.",
       "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$4 \\times 4^{11}$"
-        },
-        {
-          "id": "b",
-          "text_md": "$4^{24} \\div 4^{2}$"
-        },
-        {
-          "id": "c",
-          "text_md": "$4^{6} + 4^{6}$"
-        },
-        {
-          "id": "d",
-          "text_md": "$4^{3} \\times 4^{4}$"
-        }
-      ],
+      "type": "numeric",
       "answer_key": {
-        "correct": "a"
+        "value": -6,
+        "form": "number"
       }
     },
     {
@@ -1418,58 +1418,6 @@
       }
     },
     {
-      "ref": "bank-t245-1",
-      "stem_md": "$A = 2^5 \\times 3 \\times 5^2$\n\n$B = 2^3 \\times 3^2 \\times 5^3$\n\nWork out the highest common factor of $A$ and $B$. Give your answer as an ordinary number.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Take each prime that both numbers have, with the smaller power.\n\n$2^3 \\times 3 \\times 5^2 = 600$. The larger powers give the lowest common multiple, not the highest common factor.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 600,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t245-2",
-      "stem_md": "$A = 2^2 \\times 3^3 \\times 5$\n\n$B = 2^4 \\times 3 \\times 5^2$\n\nWork out the highest common factor of $A$ and $B$. Give your answer as an ordinary number.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Take each prime that both numbers have, with the smaller power.\n\n$2^2 \\times 3 \\times 5 = 60$. The larger powers give the lowest common multiple, not the highest common factor.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 60,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t245-3",
-      "stem_md": "$A = 2^3 \\times 3^2 \\times 5$\n\n$B = 2 \\times 3^4 \\times 5^2$\n\nWork out the highest common factor of $A$ and $B$. Give your answer as an ordinary number.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Take each prime that both numbers have, with the smaller power.\n\n$2 \\times 3^2 \\times 5 = 90$. The larger powers give the lowest common multiple, not the highest common factor.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 90,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t245-4",
-      "stem_md": "$A = 2^3 \\times 3^2 \\times 5^2$\n\n$B = 2^2 \\times 3^3 \\times 5$\n\nWork out the highest common factor of $A$ and $B$. Give your answer as an ordinary number.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Take each prime that both numbers have, with the smaller power.\n\n$2^2 \\times 3^2 \\times 5 = 180$. The larger powers give the lowest common multiple, not the highest common factor.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 180,
-        "form": "number"
-      }
-    },
-    {
       "ref": "bank-t001-1",
       "stem_md": "Two ropes are $180$ cm and $252$ cm long. Both are cut into pieces of the same length, with nothing left over.\n\nWork out the greatest possible length of a piece.",
       "marks": 2,
@@ -1522,103 +1470,55 @@
       }
     },
     {
-      "ref": "own-1-1-1-0c-k4-1",
-      "stem_md": "The product of two prime numbers is $21$. What are the two numbers? Write the smaller one first, with a comma between them.",
+      "ref": "bank-t245-1",
+      "stem_md": "$A = 2^5 \\times 3 \\times 5^2$\n\n$B = 2^3 \\times 3^2 \\times 5^3$\n\nWork out the highest common factor of $A$ and $B$. Give your answer as an ordinary number.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Divide $21$ by the primes in order: $2$, $3$, $5$, $7$ and so on.\n\nThe first one that divides exactly is $3$: $21 \\div 3 = 7$, and $7$ is prime too.\n\nThe answer is **$3,\\; 7$**.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["3, 7"]
-      }
-    },
-    {
-      "ref": "own-1-1-1-0c-k4-2",
-      "stem_md": "The product of two prime numbers is $55$. What are the two numbers? Write the smaller one first, with a comma between them.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Divide $55$ by the primes in order: $2$, $3$, $5$, $7$ and so on.\n\nThe first one that divides exactly is $5$: $55 \\div 5 = 11$, and $11$ is prime too.\n\nThe answer is **$5,\\; 11$**.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["5, 11"]
-      }
-    },
-    {
-      "ref": "own-1-1-1-0c-k4-3",
-      "stem_md": "The product of two prime numbers is $39$. What are the two numbers? Write the smaller one first, with a comma between them.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Divide $39$ by the primes in order: $2$, $3$, $5$, $7$ and so on.\n\nThe first one that divides exactly is $3$: $39 \\div 3 = 13$, and $13$ is prime too.\n\nThe answer is **$3,\\; 13$**.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["3, 13"]
-      }
-    },
-    {
-      "ref": "own-1-1-1-0c-k4-4",
-      "stem_md": "The product of two prime numbers is $77$. What are the two numbers? Write the smaller one first, with a comma between them.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Divide $77$ by the primes in order: $2$, $3$, $5$, $7$ and so on.\n\nThe first one that divides exactly is $7$: $77 \\div 7 = 11$, and $11$ is prime too.\n\nThe answer is **$7,\\; 11$**.",
-      "tags": ["level-2"],
-      "type": "exact",
-      "answer_key": {
-        "accepted": ["7, 11"]
-      }
-    },
-    {
-      "ref": "own-1-1-1-0c-k3-1",
-      "stem_md": "How many prime numbers are there between $20$ and $30$?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Leave out the even numbers and the numbers that end in $5$. Then test the rest with $3$ and $7$.\n\nThe primes are $23$, $29$.\n\nThe answer is **$2$** primes.",
+      "solution_md": "Take each prime that both numbers have, with the smaller power.\n\n$2^3 \\times 3 \\times 5^2 = 600$. The larger powers give the lowest common multiple, not the highest common factor.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 2,
-        "units": ["primes", "prime numbers", "numbers"]
+        "value": 600,
+        "form": "number"
       }
     },
     {
-      "ref": "own-1-1-1-0c-k3-2",
-      "stem_md": "How many prime numbers are there between $30$ and $40$?",
+      "ref": "bank-t245-2",
+      "stem_md": "$A = 2^2 \\times 3^3 \\times 5$\n\n$B = 2^4 \\times 3 \\times 5^2$\n\nWork out the highest common factor of $A$ and $B$. Give your answer as an ordinary number.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Leave out the even numbers and the numbers that end in $5$. Then test the rest with $3$ and $7$.\n\nThe primes are $31$, $37$.\n\nThe answer is **$2$** primes.",
+      "solution_md": "Take each prime that both numbers have, with the smaller power.\n\n$2^2 \\times 3 \\times 5 = 60$. The larger powers give the lowest common multiple, not the highest common factor.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 2,
-        "units": ["primes", "prime numbers", "numbers"]
+        "value": 60,
+        "form": "number"
       }
     },
     {
-      "ref": "own-1-1-1-0c-k3-3",
-      "stem_md": "How many prime numbers are there between $40$ and $50$?",
+      "ref": "bank-t245-3",
+      "stem_md": "$A = 2^3 \\times 3^2 \\times 5$\n\n$B = 2 \\times 3^4 \\times 5^2$\n\nWork out the highest common factor of $A$ and $B$. Give your answer as an ordinary number.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Leave out the even numbers and the numbers that end in $5$. Then test the rest with $3$ and $7$.\n\nThe primes are $41$, $43$, $47$.\n\nThe answer is **$3$** primes.",
+      "solution_md": "Take each prime that both numbers have, with the smaller power.\n\n$2 \\times 3^2 \\times 5 = 90$. The larger powers give the lowest common multiple, not the highest common factor.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 3,
-        "units": ["primes", "prime numbers", "numbers"]
+        "value": 90,
+        "form": "number"
       }
     },
     {
-      "ref": "own-1-1-1-0c-k3-4",
-      "stem_md": "How many prime numbers are there between $60$ and $80$?",
+      "ref": "bank-t245-4",
+      "stem_md": "$A = 2^3 \\times 3^2 \\times 5^2$\n\n$B = 2^2 \\times 3^3 \\times 5$\n\nWork out the highest common factor of $A$ and $B$. Give your answer as an ordinary number.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Leave out the even numbers and the numbers that end in $5$. Then test the rest with $3$ and $7$.\n\nThe primes are $61$, $67$, $71$, $73$, $79$.\n\nThe answer is **$5$** primes.",
+      "solution_md": "Take each prime that both numbers have, with the smaller power.\n\n$2^2 \\times 3^2 \\times 5 = 180$. The larger powers give the lowest common multiple, not the highest common factor.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 5,
-        "units": ["primes", "prime numbers", "numbers"]
+        "value": 180,
+        "form": "number"
       }
     },
     {
@@ -1730,6 +1630,114 @@
       "type": "numeric",
       "answer_key": {
         "value": 900,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t116-1",
+      "stem_md": "$a$ and $b$ are positive integers and $a^b = 16$.\n\nHow many different pairs of values are there for $a$ and $b$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Try each base in turn and look for a power that gives $16$. Do not forget the index $1$.\n\n$2^4$, $4^2$, $16^1$: that is $3$ pairs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["pairs"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t116-2",
+      "stem_md": "$a$ and $b$ are positive integers and $a^b = 64$.\n\nHow many different pairs of values are there for $a$ and $b$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Try each base in turn and look for a power that gives $64$. Do not forget the index $1$.\n\n$2^6$, $4^3$, $8^2$, $64^1$: that is $4$ pairs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["pairs"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t116-3",
+      "stem_md": "$a$ and $b$ are positive integers and $a^b = 81$.\n\nHow many different pairs of values are there for $a$ and $b$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Try each base in turn and look for a power that gives $81$. Do not forget the index $1$.\n\n$3^4$, $9^2$, $81^1$: that is $3$ pairs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["pairs"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t116-4",
+      "stem_md": "$a$ and $b$ are positive integers and $a^b = 256$.\n\nHow many different pairs of values are there for $a$ and $b$?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Try each base in turn and look for a power that gives $256$. Do not forget the index $1$.\n\n$2^8$, $4^4$, $16^2$, $256^1$: that is $4$ pairs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["pairs"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t251-1",
+      "stem_md": "The last digits of $7^1, 7^2, 7^3, 7^4$ are $7, 9, 3, 1$. After that the four digits repeat in the same order.\n\nWork out the last digit of $7^{22}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The digits repeat every $4$ powers, so divide the power by $4$.\n\n$22 = 4 \\times 5 + 2$, so $7^{22}$ ends like $7^2$: with $9$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t251-2",
+      "stem_md": "The last digits of $3^1, 3^2, 3^3, 3^4$ are $3, 9, 7, 1$. After that the four digits repeat in the same order.\n\nWork out the last digit of $3^{27}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The digits repeat every $4$ powers, so divide the power by $4$.\n\n$27 = 4 \\times 6 + 3$, so $3^{27}$ ends like $3^3$: with $7$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t251-3",
+      "stem_md": "The last digits of $2^1, 2^2, 2^3, 2^4$ are $2, 4, 8, 6$. After that the four digits repeat in the same order.\n\nWork out the last digit of $2^{39}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The digits repeat every $4$ powers, so divide the power by $4$.\n\n$39 = 4 \\times 9 + 3$, so $2^{39}$ ends like $2^3$: with $8$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t251-4",
+      "stem_md": "The last digits of $8^1, 8^2, 8^3, 8^4$ are $8, 4, 2, 6$. After that the four digits repeat in the same order.\n\nWork out the last digit of $8^{22}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The digits repeat every $4$ powers, so divide the power by $4$.\n\n$22 = 4 \\times 5 + 2$, so $8^{22}$ ends like $8^2$: with $4$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
         "form": "number"
       }
     },
@@ -1938,114 +1946,6 @@
       }
     },
     {
-      "ref": "bank-t116-1",
-      "stem_md": "$a$ and $b$ are positive integers and $a^b = 16$.\n\nHow many different pairs of values are there for $a$ and $b$?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Try each base in turn and look for a power that gives $16$. Do not forget the index $1$.\n\n$2^4$, $4^2$, $16^1$: that is $3$ pairs.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 3,
-        "units": ["pairs"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t116-2",
-      "stem_md": "$a$ and $b$ are positive integers and $a^b = 64$.\n\nHow many different pairs of values are there for $a$ and $b$?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Try each base in turn and look for a power that gives $64$. Do not forget the index $1$.\n\n$2^6$, $4^3$, $8^2$, $64^1$: that is $4$ pairs.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 4,
-        "units": ["pairs"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t116-3",
-      "stem_md": "$a$ and $b$ are positive integers and $a^b = 81$.\n\nHow many different pairs of values are there for $a$ and $b$?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Try each base in turn and look for a power that gives $81$. Do not forget the index $1$.\n\n$3^4$, $9^2$, $81^1$: that is $3$ pairs.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 3,
-        "units": ["pairs"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t116-4",
-      "stem_md": "$a$ and $b$ are positive integers and $a^b = 256$.\n\nHow many different pairs of values are there for $a$ and $b$?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Try each base in turn and look for a power that gives $256$. Do not forget the index $1$.\n\n$2^8$, $4^4$, $16^2$, $256^1$: that is $4$ pairs.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 4,
-        "units": ["pairs"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t251-1",
-      "stem_md": "The last digits of $7^1, 7^2, 7^3, 7^4$ are $7, 9, 3, 1$. After that the four digits repeat in the same order.\n\nWork out the last digit of $7^{22}$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "The digits repeat every $4$ powers, so divide the power by $4$.\n\n$22 = 4 \\times 5 + 2$, so $7^{22}$ ends like $7^2$: with $9$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 9,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t251-2",
-      "stem_md": "The last digits of $3^1, 3^2, 3^3, 3^4$ are $3, 9, 7, 1$. After that the four digits repeat in the same order.\n\nWork out the last digit of $3^{27}$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "The digits repeat every $4$ powers, so divide the power by $4$.\n\n$27 = 4 \\times 6 + 3$, so $3^{27}$ ends like $3^3$: with $7$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 7,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t251-3",
-      "stem_md": "The last digits of $2^1, 2^2, 2^3, 2^4$ are $2, 4, 8, 6$. After that the four digits repeat in the same order.\n\nWork out the last digit of $2^{39}$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "The digits repeat every $4$ powers, so divide the power by $4$.\n\n$39 = 4 \\times 9 + 3$, so $2^{39}$ ends like $2^3$: with $8$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 8,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t251-4",
-      "stem_md": "The last digits of $8^1, 8^2, 8^3, 8^4$ are $8, 4, 2, 6$. After that the four digits repeat in the same order.\n\nWork out the last digit of $8^{22}$.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "The digits repeat every $4$ powers, so divide the power by $4$.\n\n$22 = 4 \\times 5 + 2$, so $8^{22}$ ends like $8^2$: with $4$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 4,
-        "form": "number"
-      }
-    },
-    {
       "ref": "own-1-1-1-0b-k4-1",
       "stem_md": "How many numbers from $1$ to $40$ are multiples of both $4$ and $6$?",
       "marks": 2,
@@ -2098,55 +1998,103 @@
       }
     },
     {
-      "ref": "exam-1-1-2-0c-k1-1",
-      "stem_md": "Work out $(-8 \\times 5 + 4) \\div (-6) - 10$.",
-      "marks": 3,
+      "ref": "own-1-1-1-0c-k3-1",
+      "stem_md": "How many prime numbers are there between $20$ and $30$?",
+      "marks": 2,
       "calculator": false,
-      "solution_md": "The bracket comes first, and the multiplication in it before the addition: $-40 + 4 = -36$.\n\nDivide: $-36 \\div (-6) = 6$. Two negative numbers give a positive answer.\n\nThen subtract $10$.\n\nThe answer is **$-4$**.",
-      "tags": ["level-3"],
+      "solution_md": "Leave out the even numbers and the numbers that end in $5$. Then test the rest with $3$ and $7$.\n\nThe primes are $23$, $29$.\n\nThe answer is **$2$** primes.",
+      "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": -4,
-        "form": "number"
+        "value": 2,
+        "units": ["primes", "prime numbers", "numbers"]
       }
     },
     {
-      "ref": "exam-1-1-2-0c-k1-2",
-      "stem_md": "Work out $(-7 \\times 6 + 2) \\div (-8) - 12$.",
-      "marks": 3,
+      "ref": "own-1-1-1-0c-k3-2",
+      "stem_md": "How many prime numbers are there between $30$ and $40$?",
+      "marks": 2,
       "calculator": false,
-      "solution_md": "The bracket comes first, and the multiplication in it before the addition: $-42 + 2 = -40$.\n\nDivide: $-40 \\div (-8) = 5$. Two negative numbers give a positive answer.\n\nThen subtract $12$.\n\nThe answer is **$-7$**.",
-      "tags": ["level-3"],
+      "solution_md": "Leave out the even numbers and the numbers that end in $5$. Then test the rest with $3$ and $7$.\n\nThe primes are $31$, $37$.\n\nThe answer is **$2$** primes.",
+      "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": -7,
-        "form": "number"
+        "value": 2,
+        "units": ["primes", "prime numbers", "numbers"]
       }
     },
     {
-      "ref": "exam-1-1-2-0c-k1-3",
-      "stem_md": "Work out $(-9 \\times 4 + 6) \\div (-5) - 2$.",
-      "marks": 3,
+      "ref": "own-1-1-1-0c-k3-3",
+      "stem_md": "How many prime numbers are there between $40$ and $50$?",
+      "marks": 2,
       "calculator": false,
-      "solution_md": "The bracket comes first, and the multiplication in it before the addition: $-36 + 6 = -30$.\n\nDivide: $-30 \\div (-5) = 6$. Two negative numbers give a positive answer.\n\nThen subtract $2$.\n\nThe answer is **$4$**.",
-      "tags": ["level-3"],
+      "solution_md": "Leave out the even numbers and the numbers that end in $5$. Then test the rest with $3$ and $7$.\n\nThe primes are $41$, $43$, $47$.\n\nThe answer is **$3$** primes.",
+      "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 4,
-        "form": "number"
+        "value": 3,
+        "units": ["primes", "prime numbers", "numbers"]
       }
     },
     {
-      "ref": "exam-1-1-2-0c-k1-4",
-      "stem_md": "Work out $(-6 \\times 9 + 5) \\div (-7) - 15$.",
-      "marks": 3,
+      "ref": "own-1-1-1-0c-k3-4",
+      "stem_md": "How many prime numbers are there between $60$ and $80$?",
+      "marks": 2,
       "calculator": false,
-      "solution_md": "The bracket comes first, and the multiplication in it before the addition: $-54 + 5 = -49$.\n\nDivide: $-49 \\div (-7) = 7$. Two negative numbers give a positive answer.\n\nThen subtract $15$.\n\nThe answer is **$-8$**.",
-      "tags": ["level-3"],
+      "solution_md": "Leave out the even numbers and the numbers that end in $5$. Then test the rest with $3$ and $7$.\n\nThe primes are $61$, $67$, $71$, $73$, $79$.\n\nThe answer is **$5$** primes.",
+      "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": -8,
-        "form": "number"
+        "value": 5,
+        "units": ["primes", "prime numbers", "numbers"]
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k4-1",
+      "stem_md": "The product of two prime numbers is $21$. What are the two numbers? Write the smaller one first, with a comma between them.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide $21$ by the primes in order: $2$, $3$, $5$, $7$ and so on.\n\nThe first one that divides exactly is $3$: $21 \\div 3 = 7$, and $7$ is prime too.\n\nThe answer is **$3,\\; 7$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3, 7"]
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k4-2",
+      "stem_md": "The product of two prime numbers is $55$. What are the two numbers? Write the smaller one first, with a comma between them.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide $55$ by the primes in order: $2$, $3$, $5$, $7$ and so on.\n\nThe first one that divides exactly is $5$: $55 \\div 5 = 11$, and $11$ is prime too.\n\nThe answer is **$5,\\; 11$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5, 11"]
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k4-3",
+      "stem_md": "The product of two prime numbers is $39$. What are the two numbers? Write the smaller one first, with a comma between them.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide $39$ by the primes in order: $2$, $3$, $5$, $7$ and so on.\n\nThe first one that divides exactly is $3$: $39 \\div 3 = 13$, and $13$ is prime too.\n\nThe answer is **$3,\\; 13$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3, 13"]
+      }
+    },
+    {
+      "ref": "own-1-1-1-0c-k4-4",
+      "stem_md": "The product of two prime numbers is $77$. What are the two numbers? Write the smaller one first, with a comma between them.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide $77$ by the primes in order: $2$, $3$, $5$, $7$ and so on.\n\nThe first one that divides exactly is $7$: $77 \\div 7 = 11$, and $11$ is prime too.\n\nThe answer is **$7,\\; 11$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7, 11"]
       }
     },
     {
@@ -2252,6 +2200,110 @@
         "value": 13,
         "form": "number"
       }
+    },
+    {
+      "ref": "exam-1-1-4-0c-k1-1",
+      "stem_md": "Work out $2^9 \\div 2^5 + 5^2 \\times 5^0$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Subtract the indices to divide: $2^9 \\div 2^5 = 2^4 = 16$.\n\n$5^0 = 1$, so the second part is $5^2 = 25$.\n\nAdd the two parts.\n\nThe answer is **$41$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 41,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-1-1-4-0c-k1-2",
+      "stem_md": "Work out $3^8 \\div 3^5 + 2^3 \\times 2^0$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Subtract the indices to divide: $3^8 \\div 3^5 = 3^3 = 27$.\n\n$2^0 = 1$, so the second part is $2^3 = 8$.\n\nAdd the two parts.\n\nThe answer is **$35$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 35,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-1-1-4-0c-k1-3",
+      "stem_md": "Work out $4^7 \\div 4^5 + 3^2 \\times 3^0$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Subtract the indices to divide: $4^7 \\div 4^5 = 4^2 = 16$.\n\n$3^0 = 1$, so the second part is $3^2 = 9$.\n\nAdd the two parts.\n\nThe answer is **$25$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-1-1-4-0c-k1-4",
+      "stem_md": "Work out $10^9 \\div 10^7 + 7^2 \\times 7^0$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Subtract the indices to divide: $10^9 \\div 10^7 = 10^2 = 100$.\n\n$7^0 = 1$, so the second part is $7^2 = 49$.\n\nAdd the two parts.\n\nThe answer is **$149$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 149,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-1-1-2-0c-k1-1",
+      "stem_md": "Work out $(-8 \\times 5 + 4) \\div (-6) - 10$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The bracket comes first, and the multiplication in it before the addition: $-40 + 4 = -36$.\n\nDivide: $-36 \\div (-6) = 6$. Two negative numbers give a positive answer.\n\nThen subtract $10$.\n\nThe answer is **$-4$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -4,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-1-1-2-0c-k1-2",
+      "stem_md": "Work out $(-7 \\times 6 + 2) \\div (-8) - 12$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The bracket comes first, and the multiplication in it before the addition: $-42 + 2 = -40$.\n\nDivide: $-40 \\div (-8) = 5$. Two negative numbers give a positive answer.\n\nThen subtract $12$.\n\nThe answer is **$-7$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -7,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-1-1-2-0c-k1-3",
+      "stem_md": "Work out $(-9 \\times 4 + 6) \\div (-5) - 2$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The bracket comes first, and the multiplication in it before the addition: $-36 + 6 = -30$.\n\nDivide: $-30 \\div (-5) = 6$. Two negative numbers give a positive answer.\n\nThen subtract $2$.\n\nThe answer is **$4$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-1-1-2-0c-k1-4",
+      "stem_md": "Work out $(-6 \\times 9 + 5) \\div (-7) - 15$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The bracket comes first, and the multiplication in it before the addition: $-54 + 5 = -49$.\n\nDivide: $-49 \\div (-7) = 7$. Two negative numbers give a positive answer.\n\nThen subtract $15$.\n\nThe answer is **$-8$**.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -8,
+        "form": "number"
+      }
     }
   ],
   "items": [
@@ -2280,424 +2332,424 @@
       "teaches": "year-8/01-integers/1-2-0a-multiplying-integers"
     },
     {
-      "ref": "bank-t249-1",
-      "slot": 2,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-3-0c-types-of-number"
-    },
-    {
-      "ref": "bank-t249-2",
-      "slot": 2,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-3-0c-types-of-number"
-    },
-    {
-      "ref": "bank-t249-3",
-      "slot": 2,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-3-0c-types-of-number"
-    },
-    {
-      "ref": "bank-t249-4",
-      "slot": 2,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-3-0c-types-of-number"
-    },
-    {
-      "lesson": "1-4-0c-dividing-powers",
-      "ref": "q06-divide-numbers",
-      "marks": 1,
-      "slot": 3
-    },
-    {
-      "ref": "bank-t007-1",
-      "slot": 3,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-4-0c-dividing-powers"
-    },
-    {
-      "ref": "bank-t007-2",
-      "slot": 3,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-4-0c-dividing-powers"
-    },
-    {
-      "ref": "bank-t007-3",
-      "slot": 3,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-4-0c-dividing-powers"
-    },
-    {
-      "ref": "bank-t007-4",
-      "slot": 3,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-4-0c-dividing-powers"
-    },
-    {
-      "lesson": "1-3-0b-cubes-and-cube-roots",
-      "ref": "cbrt-neg-125",
-      "marks": 1,
-      "slot": 4
-    },
-    {
-      "ref": "bank-t005-1",
-      "slot": 4,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-3-0b-cubes-and-cube-roots"
-    },
-    {
-      "ref": "bank-t005-2",
-      "slot": 4,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-3-0b-cubes-and-cube-roots"
-    },
-    {
-      "ref": "bank-t005-3",
-      "slot": 4,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-3-0b-cubes-and-cube-roots"
-    },
-    {
-      "ref": "bank-t005-4",
-      "slot": 4,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-3-0b-cubes-and-cube-roots"
-    },
-    {
-      "lesson": "1-2-0b-dividing-integers",
-      "ref": "div-neg-neg",
-      "marks": 1,
-      "slot": 5
-    },
-    {
       "ref": "bank-t004-1",
-      "slot": 5,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/01-integers/1-2-0b-dividing-integers"
     },
     {
       "ref": "bank-t004-2",
-      "slot": 5,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/01-integers/1-2-0b-dividing-integers"
     },
     {
       "ref": "bank-t004-3",
-      "slot": 5,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/01-integers/1-2-0b-dividing-integers"
     },
     {
       "ref": "bank-t004-4",
-      "slot": 5,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/01-integers/1-2-0b-dividing-integers"
     },
     {
-      "lesson": "1-2-0a-multiplying-integers",
-      "ref": "sign-seven-negatives",
+      "ref": "bank-t249-1",
+      "slot": 3,
       "marks": 1,
-      "slot": 6
+      "teaches": "year-8/01-integers/1-3-0c-types-of-number"
     },
     {
-      "lesson": "1-2-0a-multiplying-integers",
-      "ref": "mul-neg-neg",
+      "ref": "bank-t249-2",
+      "slot": 3,
       "marks": 1,
-      "slot": 6
+      "teaches": "year-8/01-integers/1-3-0c-types-of-number"
     },
     {
-      "lesson": "1-2-0a-multiplying-integers",
-      "ref": "four-negatives",
+      "ref": "bank-t249-3",
+      "slot": 3,
       "marks": 1,
-      "slot": 6
+      "teaches": "year-8/01-integers/1-3-0c-types-of-number"
     },
     {
-      "lesson": "1-1-0d-prime-factors",
-      "ref": "fmp-34-largest-prime-factor",
+      "ref": "bank-t249-4",
+      "slot": 3,
       "marks": 1,
-      "slot": 7
-    },
-    {
-      "lesson": "1-2-0c-order-of-operations-with-integers",
-      "ref": "estimate-nearest-ten",
-      "marks": 1,
-      "slot": 7
+      "teaches": "year-8/01-integers/1-3-0c-types-of-number"
     },
     {
       "ref": "bank-t250-1",
-      "slot": 8,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
     },
     {
       "ref": "bank-t250-2",
-      "slot": 8,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
     },
     {
       "ref": "bank-t250-3",
-      "slot": 8,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
     },
     {
       "ref": "bank-t250-4",
-      "slot": 8,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
     },
     {
-      "lesson": "1-4-0a-powers-and-the-zero-index",
-      "ref": "q04-three-to-four",
-      "marks": 1,
-      "slot": 8
-    },
-    {
-      "lesson": "1-4-0a-powers-and-the-zero-index",
-      "ref": "q24-zero-reason",
-      "marks": 1,
-      "slot": 8
-    },
-    {
-      "ref": "own-1-1-1-0c-k5-1",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
-    },
-    {
-      "ref": "own-1-1-1-0c-k5-2",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
-    },
-    {
-      "ref": "own-1-1-1-0c-k5-3",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
-    },
-    {
-      "ref": "own-1-1-1-0c-k5-4",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
-    },
-    {
-      "ref": "own-1-1-1-0c-k1-1",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
-    },
-    {
-      "ref": "own-1-1-1-0c-k1-2",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
-    },
-    {
-      "ref": "own-1-1-1-0c-k1-3",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
-    },
-    {
-      "ref": "own-1-1-1-0c-k1-4",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
-    },
-    {
-      "ref": "own-1-1-1-0c-k2-1",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
-    },
-    {
-      "ref": "own-1-1-1-0c-k2-2",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
-    },
-    {
-      "ref": "own-1-1-1-0c-k2-3",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
-    },
-    {
-      "ref": "own-1-1-1-0c-k2-4",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
-    },
-    {
-      "ref": "own-1-1-1-0b-k1-1",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0b-multiples"
-    },
-    {
-      "ref": "own-1-1-1-0b-k1-2",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0b-multiples"
-    },
-    {
-      "ref": "own-1-1-1-0b-k1-3",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0b-multiples"
-    },
-    {
-      "ref": "own-1-1-1-0b-k1-4",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0b-multiples"
-    },
-    {
-      "ref": "own-1-1-1-0b-k2-1",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0b-multiples"
-    },
-    {
-      "ref": "own-1-1-1-0b-k2-2",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0b-multiples"
-    },
-    {
-      "ref": "own-1-1-1-0b-k2-3",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0b-multiples"
-    },
-    {
-      "ref": "own-1-1-1-0b-k2-4",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0b-multiples"
-    },
-    {
-      "ref": "own-1-1-1-0b-k3-1",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0b-multiples"
-    },
-    {
-      "ref": "own-1-1-1-0b-k3-2",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0b-multiples"
-    },
-    {
-      "ref": "own-1-1-1-0b-k3-3",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0b-multiples"
-    },
-    {
-      "ref": "own-1-1-1-0b-k3-4",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0b-multiples"
-    },
-    {
-      "ref": "own-1-1-1-0b-k5-1",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0b-multiples"
-    },
-    {
-      "ref": "own-1-1-1-0b-k5-2",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0b-multiples"
-    },
-    {
-      "ref": "own-1-1-1-0b-k5-3",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0b-multiples"
-    },
-    {
-      "ref": "own-1-1-1-0b-k5-4",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-1-0b-multiples"
-    },
-    {
-      "ref": "bank-t006-1",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-3-0a-squares-and-square-roots"
-    },
-    {
-      "ref": "bank-t006-2",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-3-0a-squares-and-square-roots"
-    },
-    {
-      "ref": "bank-t006-3",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-3-0a-squares-and-square-roots"
-    },
-    {
-      "ref": "bank-t006-4",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/01-integers/1-3-0a-squares-and-square-roots"
-    },
-    {
-      "lesson": "1-3-0a-squares-and-square-roots",
-      "ref": "sqrt-196",
-      "marks": 1,
-      "slot": 11
-    },
-    {
-      "lesson": "1-3-0a-squares-and-square-roots",
-      "ref": "root-then-add",
-      "marks": 1,
-      "slot": 11
-    },
-    {
       "ref": "bank-t252-1",
-      "slot": 12,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/01-integers/1-4-0b-multiplying-powers"
     },
     {
       "ref": "bank-t252-2",
-      "slot": 12,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/01-integers/1-4-0b-multiplying-powers"
     },
     {
       "ref": "bank-t252-3",
-      "slot": 12,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/01-integers/1-4-0b-multiplying-powers"
     },
     {
       "ref": "bank-t252-4",
-      "slot": 12,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/01-integers/1-4-0b-multiplying-powers"
+    },
+    {
+      "ref": "bank-t007-1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-4-0c-dividing-powers"
+    },
+    {
+      "ref": "bank-t007-2",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-4-0c-dividing-powers"
+    },
+    {
+      "ref": "bank-t007-3",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-4-0c-dividing-powers"
+    },
+    {
+      "ref": "bank-t007-4",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-4-0c-dividing-powers"
+    },
+    {
+      "lesson": "1-3-0a-squares-and-square-roots",
+      "ref": "sqrt-196",
+      "marks": 1,
+      "slot": 7
+    },
+    {
+      "lesson": "1-3-0a-squares-and-square-roots",
+      "ref": "root-then-add",
+      "marks": 1,
+      "slot": 7
     },
     {
       "lesson": "1-4-0b-multiplying-powers",
       "ref": "q35-multiply-fours",
       "marks": 1,
-      "slot": 12
+      "slot": 7
     },
     {
       "lesson": "1-4-0b-multiplying-powers",
       "ref": "q40-power-of-power",
       "marks": 1,
-      "slot": 12
+      "slot": 7
+    },
+    {
+      "lesson": "1-4-0c-dividing-powers",
+      "ref": "q06-divide-numbers",
+      "marks": 1,
+      "slot": 8
+    },
+    {
+      "lesson": "1-3-0b-cubes-and-cube-roots",
+      "ref": "cbrt-neg-125",
+      "marks": 1,
+      "slot": 8
+    },
+    {
+      "lesson": "1-2-0b-dividing-integers",
+      "ref": "div-neg-neg",
+      "marks": 1,
+      "slot": 8
+    },
+    {
+      "lesson": "1-1-0d-prime-factors",
+      "ref": "fmp-34-largest-prime-factor",
+      "marks": 1,
+      "slot": 8
+    },
+    {
+      "lesson": "1-2-0a-multiplying-integers",
+      "ref": "four-negatives",
+      "marks": 1,
+      "slot": 9
+    },
+    {
+      "lesson": "1-2-0a-multiplying-integers",
+      "ref": "sign-seven-negatives",
+      "marks": 1,
+      "slot": 9
+    },
+    {
+      "lesson": "1-2-0a-multiplying-integers",
+      "ref": "mul-neg-neg",
+      "marks": 1,
+      "slot": 9
+    },
+    {
+      "lesson": "1-2-0c-order-of-operations-with-integers",
+      "ref": "estimate-nearest-ten",
+      "marks": 1,
+      "slot": 9
+    },
+    {
+      "lesson": "1-4-0a-powers-and-the-zero-index",
+      "ref": "q04-three-to-four",
+      "marks": 1,
+      "slot": 9
+    },
+    {
+      "lesson": "1-4-0a-powers-and-the-zero-index",
+      "ref": "q24-zero-reason",
+      "marks": 1,
+      "slot": 9
+    },
+    {
+      "ref": "own-1-1-1-0c-k5-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
+    },
+    {
+      "ref": "own-1-1-1-0c-k5-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
+    },
+    {
+      "ref": "own-1-1-1-0c-k5-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
+    },
+    {
+      "ref": "own-1-1-1-0c-k5-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
+    },
+    {
+      "ref": "own-1-1-1-0c-k1-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
+    },
+    {
+      "ref": "own-1-1-1-0c-k1-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
+    },
+    {
+      "ref": "own-1-1-1-0c-k1-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
+    },
+    {
+      "ref": "own-1-1-1-0c-k1-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
+    },
+    {
+      "ref": "own-1-1-1-0c-k2-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
+    },
+    {
+      "ref": "own-1-1-1-0c-k2-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
+    },
+    {
+      "ref": "own-1-1-1-0c-k2-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
+    },
+    {
+      "ref": "own-1-1-1-0c-k2-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
+    },
+    {
+      "ref": "own-1-1-1-0b-k1-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0b-multiples"
+    },
+    {
+      "ref": "own-1-1-1-0b-k1-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0b-multiples"
+    },
+    {
+      "ref": "own-1-1-1-0b-k1-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0b-multiples"
+    },
+    {
+      "ref": "own-1-1-1-0b-k1-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0b-multiples"
+    },
+    {
+      "ref": "own-1-1-1-0b-k2-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0b-multiples"
+    },
+    {
+      "ref": "own-1-1-1-0b-k2-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0b-multiples"
+    },
+    {
+      "ref": "own-1-1-1-0b-k2-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0b-multiples"
+    },
+    {
+      "ref": "own-1-1-1-0b-k2-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0b-multiples"
+    },
+    {
+      "ref": "own-1-1-1-0b-k3-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0b-multiples"
+    },
+    {
+      "ref": "own-1-1-1-0b-k3-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0b-multiples"
+    },
+    {
+      "ref": "own-1-1-1-0b-k3-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0b-multiples"
+    },
+    {
+      "ref": "own-1-1-1-0b-k3-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0b-multiples"
+    },
+    {
+      "ref": "own-1-1-1-0b-k5-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0b-multiples"
+    },
+    {
+      "ref": "own-1-1-1-0b-k5-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0b-multiples"
+    },
+    {
+      "ref": "own-1-1-1-0b-k5-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0b-multiples"
+    },
+    {
+      "ref": "own-1-1-1-0b-k5-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-1-0b-multiples"
+    },
+    {
+      "ref": "bank-t006-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-3-0a-squares-and-square-roots"
+    },
+    {
+      "ref": "bank-t006-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-3-0a-squares-and-square-roots"
+    },
+    {
+      "ref": "bank-t006-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-3-0a-squares-and-square-roots"
+    },
+    {
+      "ref": "bank-t006-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-3-0a-squares-and-square-roots"
+    },
+    {
+      "ref": "bank-t005-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-3-0b-cubes-and-cube-roots"
+    },
+    {
+      "ref": "bank-t005-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-3-0b-cubes-and-cube-roots"
+    },
+    {
+      "ref": "bank-t005-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-3-0b-cubes-and-cube-roots"
+    },
+    {
+      "ref": "bank-t005-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/01-integers/1-3-0b-cubes-and-cube-roots"
     },
     {
       "ref": "bank-t244-1",
@@ -2724,12 +2776,6 @@
       "teaches": "year-8/01-integers/1-1-0a-factors"
     },
     {
-      "lesson": "1-1-0d-prime-factors",
-      "ref": "fmp-11-pf-495",
-      "marks": 2,
-      "slot": 14
-    },
-    {
       "ref": "bank-t008-1",
       "slot": 14,
       "marks": 2,
@@ -2752,36 +2798,6 @@
       "slot": 14,
       "marks": 2,
       "teaches": "year-8/01-integers/1-1-0d-prime-factors"
-    },
-    {
-      "ref": "bank-t245-1",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/01-integers/1-1-0e-highest-common-factor"
-    },
-    {
-      "ref": "bank-t245-2",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/01-integers/1-1-0e-highest-common-factor"
-    },
-    {
-      "ref": "bank-t245-3",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/01-integers/1-1-0e-highest-common-factor"
-    },
-    {
-      "ref": "bank-t245-4",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/01-integers/1-1-0e-highest-common-factor"
-    },
-    {
-      "lesson": "1-1-0e-highest-common-factor",
-      "ref": "fmp-06-hcf-index",
-      "marks": 2,
-      "slot": 15
     },
     {
       "ref": "bank-t001-1",
@@ -2808,106 +2824,124 @@
       "teaches": "year-8/01-integers/1-1-0e-highest-common-factor"
     },
     {
-      "ref": "own-1-1-1-0c-k4-1",
-      "slot": 16,
+      "ref": "bank-t245-1",
+      "slot": 15,
       "marks": 2,
-      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
+      "teaches": "year-8/01-integers/1-1-0e-highest-common-factor"
     },
     {
-      "ref": "own-1-1-1-0c-k4-2",
-      "slot": 16,
+      "ref": "bank-t245-2",
+      "slot": 15,
       "marks": 2,
-      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
+      "teaches": "year-8/01-integers/1-1-0e-highest-common-factor"
     },
     {
-      "ref": "own-1-1-1-0c-k4-3",
-      "slot": 16,
+      "ref": "bank-t245-3",
+      "slot": 15,
       "marks": 2,
-      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
+      "teaches": "year-8/01-integers/1-1-0e-highest-common-factor"
     },
     {
-      "ref": "own-1-1-1-0c-k4-4",
-      "slot": 16,
+      "ref": "bank-t245-4",
+      "slot": 15,
       "marks": 2,
-      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
-    },
-    {
-      "lesson": "1-1-0c-prime-numbers",
-      "ref": "fmp-04-sum-primes-20-40",
-      "marks": 2,
-      "slot": 16
-    },
-    {
-      "ref": "own-1-1-1-0c-k3-1",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
-    },
-    {
-      "ref": "own-1-1-1-0c-k3-2",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
-    },
-    {
-      "ref": "own-1-1-1-0c-k3-3",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
-    },
-    {
-      "ref": "own-1-1-1-0c-k3-4",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
+      "teaches": "year-8/01-integers/1-1-0e-highest-common-factor"
     },
     {
       "ref": "bank-t002-1",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/01-integers/1-1-0f-lowest-common-multiple"
     },
     {
       "ref": "bank-t002-2",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/01-integers/1-1-0f-lowest-common-multiple"
     },
     {
       "ref": "bank-t002-3",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/01-integers/1-1-0f-lowest-common-multiple"
     },
     {
       "ref": "bank-t002-4",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/01-integers/1-1-0f-lowest-common-multiple"
     },
     {
       "ref": "bank-t246-1",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/01-integers/1-1-0f-lowest-common-multiple"
     },
     {
       "ref": "bank-t246-2",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/01-integers/1-1-0f-lowest-common-multiple"
     },
     {
       "ref": "bank-t246-3",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/01-integers/1-1-0f-lowest-common-multiple"
     },
     {
       "ref": "bank-t246-4",
-      "slot": 17,
+      "slot": 16,
       "marks": 2,
       "teaches": "year-8/01-integers/1-1-0f-lowest-common-multiple"
+    },
+    {
+      "ref": "bank-t116-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
+    },
+    {
+      "ref": "bank-t116-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
+    },
+    {
+      "ref": "bank-t116-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
+    },
+    {
+      "ref": "bank-t116-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
+    },
+    {
+      "ref": "bank-t251-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
+    },
+    {
+      "ref": "bank-t251-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
+    },
+    {
+      "ref": "bank-t251-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
+    },
+    {
+      "ref": "bank-t251-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
     },
     {
       "ref": "bank-t248-1",
@@ -2982,76 +3016,52 @@
       "teaches": "year-8/01-integers/1-2-0c-order-of-operations-with-integers"
     },
     {
-      "ref": "bank-t116-1",
-      "slot": 19,
+      "lesson": "1-2-0c-order-of-operations-with-integers",
+      "ref": "estimate-quotient",
       "marks": 2,
-      "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
+      "slot": 19
     },
     {
-      "ref": "bank-t116-2",
-      "slot": 19,
+      "lesson": "1-2-0c-order-of-operations-with-integers",
+      "ref": "index-order",
       "marks": 2,
-      "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
-    },
-    {
-      "ref": "bank-t116-3",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
-    },
-    {
-      "ref": "bank-t116-4",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
-    },
-    {
-      "ref": "bank-t251-1",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
-    },
-    {
-      "ref": "bank-t251-2",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
-    },
-    {
-      "ref": "bank-t251-3",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
-    },
-    {
-      "ref": "bank-t251-4",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/01-integers/1-4-0a-powers-and-the-zero-index"
+      "slot": 19
     },
     {
       "lesson": "1-2-0b-dividing-integers",
       "ref": "mixed-left-right",
       "marks": 2,
-      "slot": 20
+      "slot": 19
     },
     {
       "lesson": "1-2-0b-dividing-integers",
       "ref": "missing-divisor",
       "marks": 2,
-      "slot": 20
+      "slot": 19
+    },
+    {
+      "lesson": "1-1-0d-prime-factors",
+      "ref": "fmp-11-pf-495",
+      "marks": 2,
+      "slot": 19
+    },
+    {
+      "lesson": "1-1-0e-highest-common-factor",
+      "ref": "fmp-06-hcf-index",
+      "marks": 2,
+      "slot": 19
+    },
+    {
+      "lesson": "1-1-0c-prime-numbers",
+      "ref": "fmp-04-sum-primes-20-40",
+      "marks": 2,
+      "slot": 19
     },
     {
       "lesson": "1-3-0b-cubes-and-cube-roots",
       "ref": "sq-plus-cube",
       "marks": 2,
-      "slot": 20
-    },
-    {
-      "lesson": "1-4-0c-dividing-powers",
-      "ref": "q13-missing-index-div",
-      "marks": 2,
-      "slot": 20
+      "slot": 19
     },
     {
       "ref": "own-1-1-1-0b-k4-1",
@@ -3078,94 +3088,136 @@
       "teaches": "year-8/01-integers/1-1-0b-multiples"
     },
     {
+      "lesson": "1-4-0c-dividing-powers",
+      "ref": "q13-missing-index-div",
+      "marks": 2,
+      "slot": 20
+    },
+    {
       "lesson": "1-3-0a-squares-and-square-roots",
       "ref": "root-of-diff",
       "marks": 2,
       "slot": 20
     },
     {
-      "lesson": "1-2-0c-order-of-operations-with-integers",
-      "ref": "estimate-quotient",
+      "ref": "own-1-1-1-0c-k3-1",
+      "slot": 20,
       "marks": 2,
-      "slot": 20
+      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
     },
     {
-      "lesson": "1-2-0c-order-of-operations-with-integers",
-      "ref": "index-order",
+      "ref": "own-1-1-1-0c-k3-2",
+      "slot": 20,
       "marks": 2,
-      "slot": 20
+      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
     },
     {
-      "ref": "exam-1-1-2-0c-k1-1",
-      "slot": 21,
-      "marks": 3,
-      "teaches": "year-8/01-integers/1-2-0c-order-of-operations-with-integers"
+      "ref": "own-1-1-1-0c-k3-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
     },
     {
-      "ref": "exam-1-1-2-0c-k1-2",
-      "slot": 21,
-      "marks": 3,
-      "teaches": "year-8/01-integers/1-2-0c-order-of-operations-with-integers"
+      "ref": "own-1-1-1-0c-k3-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
     },
     {
-      "ref": "exam-1-1-2-0c-k1-3",
-      "slot": 21,
-      "marks": 3,
-      "teaches": "year-8/01-integers/1-2-0c-order-of-operations-with-integers"
+      "ref": "own-1-1-1-0c-k4-1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
     },
     {
-      "ref": "exam-1-1-2-0c-k1-4",
-      "slot": 21,
-      "marks": 3,
-      "teaches": "year-8/01-integers/1-2-0c-order-of-operations-with-integers"
+      "ref": "own-1-1-1-0c-k4-2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
+    },
+    {
+      "ref": "own-1-1-1-0c-k4-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
+    },
+    {
+      "ref": "own-1-1-1-0c-k4-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/01-integers/1-1-0c-prime-numbers"
     },
     {
       "ref": "exam-1-1-3-0a-k1-1",
-      "slot": 22,
+      "slot": 21,
       "marks": 3,
       "teaches": "year-8/01-integers/1-3-0a-squares-and-square-roots"
     },
     {
       "ref": "exam-1-1-3-0a-k1-2",
-      "slot": 22,
+      "slot": 21,
       "marks": 3,
       "teaches": "year-8/01-integers/1-3-0a-squares-and-square-roots"
     },
     {
       "ref": "exam-1-1-3-0a-k1-3",
-      "slot": 22,
+      "slot": 21,
       "marks": 3,
       "teaches": "year-8/01-integers/1-3-0a-squares-and-square-roots"
     },
     {
       "ref": "exam-1-1-3-0a-k1-4",
-      "slot": 22,
+      "slot": 21,
       "marks": 3,
       "teaches": "year-8/01-integers/1-3-0a-squares-and-square-roots"
     },
     {
       "ref": "exam-1-1-3-0b-k1-1",
-      "slot": 23,
+      "slot": 22,
       "marks": 3,
       "teaches": "year-8/01-integers/1-3-0b-cubes-and-cube-roots"
     },
     {
       "ref": "exam-1-1-3-0b-k1-2",
-      "slot": 23,
+      "slot": 22,
       "marks": 3,
       "teaches": "year-8/01-integers/1-3-0b-cubes-and-cube-roots"
     },
     {
       "ref": "exam-1-1-3-0b-k1-3",
-      "slot": 23,
+      "slot": 22,
       "marks": 3,
       "teaches": "year-8/01-integers/1-3-0b-cubes-and-cube-roots"
     },
     {
       "ref": "exam-1-1-3-0b-k1-4",
-      "slot": 23,
+      "slot": 22,
       "marks": 3,
       "teaches": "year-8/01-integers/1-3-0b-cubes-and-cube-roots"
+    },
+    {
+      "ref": "exam-1-1-4-0c-k1-1",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/01-integers/1-4-0c-dividing-powers"
+    },
+    {
+      "ref": "exam-1-1-4-0c-k1-2",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/01-integers/1-4-0c-dividing-powers"
+    },
+    {
+      "ref": "exam-1-1-4-0c-k1-3",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/01-integers/1-4-0c-dividing-powers"
+    },
+    {
+      "ref": "exam-1-1-4-0c-k1-4",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/01-integers/1-4-0c-dividing-powers"
     },
     {
       "lesson": "1-1-0e-highest-common-factor",
@@ -3178,6 +3230,30 @@
       "ref": "fmp-19-missing-number",
       "marks": 3,
       "slot": 24
+    },
+    {
+      "ref": "exam-1-1-2-0c-k1-1",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/01-integers/1-2-0c-order-of-operations-with-integers"
+    },
+    {
+      "ref": "exam-1-1-2-0c-k1-2",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/01-integers/1-2-0c-order-of-operations-with-integers"
+    },
+    {
+      "ref": "exam-1-1-2-0c-k1-3",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/01-integers/1-2-0c-order-of-operations-with-integers"
+    },
+    {
+      "ref": "exam-1-1-2-0c-k1-4",
+      "slot": 24,
+      "marks": 3,
+      "teaches": "year-8/01-integers/1-2-0c-order-of-operations-with-integers"
     }
   ]
 }

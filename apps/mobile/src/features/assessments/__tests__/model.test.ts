@@ -251,6 +251,7 @@ describe('the quiz state', () => {
 });
 
 describe('the exam start screen', () => {
+  const ungraded = { submitted_at: null, score: null, max_score: null };
   const exam = {
     id: 'e',
     title: 'Exam',
@@ -276,6 +277,7 @@ describe('the exam start screen', () => {
       status: 'in_progress' as const,
       started_at: '2026-12-07T09:50:00Z',
       deadline_at: '2026-12-07T10:10:00Z',
+      ...ungraded,
     };
     const intro = toExamIntro(exam, [open]);
     expect(introAction(intro)).toBe('resume');
@@ -289,6 +291,7 @@ describe('the exam start screen', () => {
       status: 'submitted' as const,
       started_at: '2026-12-06T09:00:00Z',
       deadline_at: null,
+      ...ungraded,
     });
     const intro = toExamIntro(exam, [closed('b'), closed('a')]);
     expect(introAction(intro)).toBe('none_left');

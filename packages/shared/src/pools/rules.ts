@@ -11,13 +11,22 @@ export const POOL_RULES = {
    */
   quiz: { shown: 10, minAlternatives: 2, preferredAlternatives: 3 },
   /**
-   * A chapter exam: 2 alternatives a slot, so both attempts differ. Its marks, time and attempts
-   * are CHAPTER_EXAM_SIZES (lesson-pack/course-rules.ts), checked by the content check.
+   * A chapter exam: 4 alternatives a slot, one for each attempt, so that all four ask different
+   * questions (docs/adr/0192). Its marks, time and attempts are CHAPTER_EXAM_SIZES
+   * (lesson-pack/course-rules.ts), checked by the content check.
    */
-  chapterExam: { minAlternatives: 2, preferredAlternatives: 2 },
+  chapterExam: { minAlternatives: 4, preferredAlternatives: 4 },
+  /** A training exam has 2 attempts (docs/adr/0183). */
+  trainingExam: { minAlternatives: 2, preferredAlternatives: 2 },
 } as const;
 
 export type PoolKind = keyof typeof POOL_RULES;
+
+const NAMES: Record<PoolKind, string> = {
+  quiz: 'quiz',
+  chapterExam: 'chapter exam',
+  trainingExam: 'training exam',
+};
 
 export interface PoolReport {
   /** True when some slot has alternatives. */
@@ -54,7 +63,7 @@ export function poolReport(items: readonly SlotItem[], kind: PoolKind): PoolRepo
       );
       if (slot.length < rule.minAlternatives && (kind !== 'quiz' || spare))
         problems.push(
-          `${name} has ${slot.length} question(s); a ${kind === 'quiz' ? 'quiz' : 'chapter exam'} slot needs at least ${rule.minAlternatives}`,
+          `${name} has ${slot.length} question(s); a ${NAMES[kind]} slot needs at least ${rule.minAlternatives}`,
         );
       else if (slot.length < rule.preferredAlternatives)
         warnings.push(
