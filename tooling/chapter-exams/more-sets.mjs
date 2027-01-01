@@ -1,6 +1,11 @@
+import { ALGEBRA_AND_DECIMALS_8 } from './sets/algebra-and-decimals-8.mjs';
+import { ANGLES_AND_SURVEYS_9 } from './sets/angles-and-surveys-9.mjs';
 import { CHANCE_AND_RATIO } from './sets/chance-and-ratio.mjs';
 import { EQUATIONS_AND_GRAPHS } from './sets/equations-and-graphs.mjs';
+import { FRACTIONS_9 } from './sets/fractions-9.mjs';
+import { INTEGERS_ANGLES_FRACTIONS_8 } from './sets/integers-angles-fractions-8.mjs';
 import { NUMBER_AND_ALGEBRA_9 } from './sets/number-and-algebra-9.mjs';
+import { SHAPES_SEQUENCES_PERCENTAGES_8 } from './sets/shapes-sequences-percentages-8.mjs';
 
 // More sets of values for templates of the exam bank, in the chapter exams only and never in a quiz
 // (docs/adr/0191): a kid who has practised every question of a quiz still meets new numbers in the
@@ -10,6 +15,11 @@ export const MORE_SETS = {
   ...CHANCE_AND_RATIO,
   ...EQUATIONS_AND_GRAPHS,
   ...NUMBER_AND_ALGEBRA_9,
+  ...ANGLES_AND_SURVEYS_9,
+  ...FRACTIONS_9,
+  ...ALGEBRA_AND_DECIMALS_8,
+  ...INTEGERS_ANGLES_FRACTIONS_8,
+  ...SHAPES_SEQUENCES_PERCENTAGES_8,
   // Level 8 Chapter 15: distance, area and volume.
   t329: [[25], [70]],
   t324: [

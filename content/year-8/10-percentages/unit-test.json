@@ -66,6 +66,36 @@
       }
     },
     {
+      "ref": "bank-t279-5",
+      "stem_md": "A mass of $500$ kg goes down by $24\\%$.\n\nBy how many kilograms does it go down?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The question asks for the change, not for the new mass.\n\n$24\\%$ of $500$ is $500 \\times 0.24 = 120$ kg.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 120,
+        "units": ["kg"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t279-6",
+      "stem_md": "A mass of $160$ kg goes down by $35\\%$.\n\nBy how many kilograms does it go down?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The question asks for the change, not for the new mass.\n\n$35\\%$ of $160$ is $160 \\times 0.35 = 56$ kg.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 56,
+        "units": ["kg"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
       "ref": "exam-10-10-1-0a-k2-1",
       "stem_md": "Work out $15\\%$ of $80$.",
       "marks": 1,
@@ -402,6 +432,66 @@
       }
     },
     {
+      "ref": "bank-t062-5",
+      "stem_md": "Which calculation increases $150$ by $9\\%$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The new amount is $100\\% + 9\\% = 109\\%$ of the old one.\n\nAs a decimal this is $1.09$, so multiply by it. Multiplying by $0.09$ gives only the increase.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$150 \\times 1.09$"
+        },
+        {
+          "id": "b",
+          "text_md": "$150 \\times 0.09$"
+        },
+        {
+          "id": "c",
+          "text_md": "$150 + 0.09$"
+        },
+        {
+          "id": "d",
+          "text_md": "$150 \\times 1.9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t062-6",
+      "stem_md": "Which calculation increases $72$ by $16\\%$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The new amount is $100\\% + 16\\% = 116\\%$ of the old one.\n\nAs a decimal this is $1.16$, so multiply by it. Multiplying by $0.16$ gives only the increase.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$72 \\times 1.016$"
+        },
+        {
+          "id": "b",
+          "text_md": "$72 \\times 1.16$"
+        },
+        {
+          "id": "c",
+          "text_md": "$72 + 0.16$"
+        },
+        {
+          "id": "d",
+          "text_md": "$72 \\times 0.16$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
       "ref": "bank-t063-1",
       "stem_md": "To increase an amount by $0.5\\%$ you multiply it by a decimal. Which decimal?",
       "marks": 1,
@@ -453,6 +543,34 @@
       "type": "numeric",
       "answer_key": {
         "value": 1.008,
+        "kind": "multiplier",
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t063-5",
+      "stem_md": "To increase an amount by $3.5\\%$ you multiply it by a decimal. Which decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the increase to the whole: $100\\% + 3.5\\% = 103.5\\%$.\n\nDivide by $100$ to write it as a decimal: $1.035$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1.035,
+        "kind": "multiplier",
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t063-6",
+      "stem_md": "To increase an amount by $9\\%$ you multiply it by a decimal. Which decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the increase to the whole: $100\\% + 9\\% = 109\\%$.\n\nDivide by $100$ to write it as a decimal: $1.09$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1.09,
         "kind": "multiplier",
         "form": "number"
       }
@@ -575,6 +693,66 @@
       ],
       "answer_key": {
         "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t069-5",
+      "stem_md": "A price is multiplied by $0.88$.\n\nWhat happens to the price?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$0.88 = 88\\%$, so the new price is $88\\%$ of the old one.\n\nCompare with $100\\%$: the difference is what was taken off.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It goes down by $88\\%$"
+        },
+        {
+          "id": "b",
+          "text_md": "It goes up by $12\\%$"
+        },
+        {
+          "id": "c",
+          "text_md": "It goes up by $88\\%$"
+        },
+        {
+          "id": "d",
+          "text_md": "It goes down by $12\\%$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t069-6",
+      "stem_md": "A price is multiplied by $0.45$.\n\nWhat happens to the price?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$0.45 = 45\\%$, so the new price is $45\\%$ of the old one.\n\nCompare with $100\\%$: the difference is what was taken off.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It goes down by $55\\%$"
+        },
+        {
+          "id": "b",
+          "text_md": "It goes up by $45\\%$"
+        },
+        {
+          "id": "c",
+          "text_md": "It goes up by $55\\%$"
+        },
+        {
+          "id": "d",
+          "text_md": "It goes down by $45\\%$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
       }
     },
     {
@@ -918,6 +1096,34 @@
       }
     },
     {
+      "ref": "bank-t064-5",
+      "stem_md": "An amount is multiplied by $6$.\n\nWhat is the percentage increase?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiplying by $6$ gives $600\\%$ of the old amount.\n\nThe old amount is $100\\%$, so the increase is $600\\% - 100\\% = 500\\%$. Do not forget to take away the first $100\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 500,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t064-6",
+      "stem_md": "An amount is multiplied by $3.5$.\n\nWhat is the percentage increase?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiplying by $3.5$ gives $350\\%$ of the old amount.\n\nThe old amount is $100\\%$, so the increase is $350\\% - 100\\% = 250\\%$. Do not forget to take away the first $100\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 250,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
       "ref": "bank-t068-1",
       "stem_md": "After an increase of $25\\%$ a price is $100$ pounds.\n\nWork out the price before the increase.",
       "marks": 2,
@@ -974,6 +1180,34 @@
       }
     },
     {
+      "ref": "bank-t068-5",
+      "stem_md": "After an increase of $15\\%$ a price is $69$ pounds.\n\nWork out the price before the increase.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The new price is $115\\%$ of the old one, so the old price was multiplied by $1.15$.\n\nUndo it: $69 \\div 1.15 = 60$ pounds. Taking $15\\%$ off the new price is wrong, because it is $15\\%$ of a different amount.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t068-6",
+      "stem_md": "After an increase of $12\\%$ a price is $280$ pounds.\n\nWork out the price before the increase.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The new price is $112\\%$ of the old one, so the old price was multiplied by $1.12$.\n\nUndo it: $280 \\div 1.12 = 250$ pounds. Taking $12\\%$ off the new price is wrong, because it is $12\\%$ of a different amount.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 250,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
       "ref": "bank-t073-1",
       "stem_md": "A price of $200$ pounds goes up by $10\\%$. Then the new price goes down by $10\\%$.\n\nWork out the final price.",
       "marks": 2,
@@ -1025,6 +1259,34 @@
       "type": "numeric",
       "answer_key": {
         "value": 364,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t073-5",
+      "stem_md": "A price of $600$ pounds goes up by $20\\%$. Then the new price goes down by $10\\%$.\n\nWork out the final price.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use a multiplier for each change.\n\n$600 \\times 1.2 \\times 0.9 = 648$ pounds. It does not go back to $600$, because the decrease is taken from a bigger amount.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 648,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t073-6",
+      "stem_md": "A price of $800$ pounds goes up by $10\\%$. Then the new price goes down by $30\\%$.\n\nWork out the final price.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use a multiplier for each change.\n\n$800 \\times 1.1 \\times 0.7 = 616$ pounds. It does not go back to $800$, because the decrease is taken from a bigger amount.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 616,
         "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
         "form": "number"
       }
@@ -1138,62 +1400,6 @@
       "answer_key": {
         "value": 200,
         "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t070-1",
-      "stem_md": "A coat costs $62.5$ dollars. The price goes up by $4\\%$.\n\nWork out the new price.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "The new price is $104\\%$ of the old one.\n\n$62.5 \\times 1.04 = 65$ dollars.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 65,
-        "units": ["$", "dollars"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t070-2",
-      "stem_md": "A coat costs $84$ dollars. The price goes up by $5\\%$.\n\nWork out the new price.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "The new price is $105\\%$ of the old one.\n\n$84 \\times 1.05 = 88.2$ dollars.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 88.2,
-        "units": ["$", "dollars"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t070-3",
-      "stem_md": "A coat costs $36$ dollars. The price goes up by $15\\%$.\n\nWork out the new price.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "The new price is $115\\%$ of the old one.\n\n$36 \\times 1.15 = 41.4$ dollars.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 41.4,
-        "units": ["$", "dollars"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t070-4",
-      "stem_md": "A coat costs $120$ dollars. The price goes up by $7\\%$.\n\nWork out the new price.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "The new price is $107\\%$ of the old one.\n\n$120 \\times 1.07 = 128.4$ dollars.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 128.4,
-        "units": ["$", "dollars"],
         "form": "number"
       }
     },
@@ -1366,6 +1572,34 @@
       }
     },
     {
+      "ref": "bank-t061-5",
+      "stem_md": "A car costs $7500$ pounds. Its value goes down by $12\\%$.\n\nWork out the new value.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find $12\\%$ of $7500$, then subtract it.\n\n$7500 \\times 0.12 = 900$ and $7500 - 900 = 6600$ pounds. The question asks for the new value, not for the change.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6600,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t061-6",
+      "stem_md": "A car costs $5200$ pounds. Its value goes down by $25\\%$.\n\nWork out the new value.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find $25\\%$ of $5200$, then subtract it.\n\n$5200 \\times 0.25 = 1300$ and $5200 - 1300 = 3900$ pounds. The question asks for the new value, not for the change.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3900,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
       "ref": "bank-t067-1",
       "stem_md": "A tank holds $400$ litres of water. On Monday $50\\%$ of it is used. On Tuesday $25\\%$ of what is left is used.\n\nHow many litres are left?",
       "marks": 2,
@@ -1426,11 +1660,67 @@
       }
     },
     {
-      "ref": "bank-t072-1",
-      "stem_md": "There are $40$ seats on a bus. On Sunday $34$ seats are full. On Monday all the seats are full.\n\nWhat percentage of the seats was empty on Sunday?",
+      "ref": "bank-t070-1",
+      "stem_md": "A coat costs $62.5$ dollars. The price goes up by $4\\%$.\n\nWork out the new price.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find the number of empty seats: $40 - 34 = 6$.\n\nWrite it as a percentage of all the seats: $\\frac{6}{40} \\times 100 = 15\\%$.",
+      "solution_md": "The new price is $104\\%$ of the old one.\n\n$62.5 \\times 1.04 = 65$ dollars.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 65,
+        "units": ["$", "dollars"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t070-2",
+      "stem_md": "A coat costs $84$ dollars. The price goes up by $5\\%$.\n\nWork out the new price.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The new price is $105\\%$ of the old one.\n\n$84 \\times 1.05 = 88.2$ dollars.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 88.2,
+        "units": ["$", "dollars"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t070-3",
+      "stem_md": "A coat costs $36$ dollars. The price goes up by $15\\%$.\n\nWork out the new price.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The new price is $115\\%$ of the old one.\n\n$36 \\times 1.15 = 41.4$ dollars.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 41.4,
+        "units": ["$", "dollars"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t070-4",
+      "stem_md": "A coat costs $120$ dollars. The price goes up by $7\\%$.\n\nWork out the new price.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The new price is $107\\%$ of the old one.\n\n$120 \\times 1.07 = 128.4$ dollars.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 128.4,
+        "units": ["$", "dollars"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t065-1",
+      "stem_md": "The price of a ticket goes up from $80$ pounds to $92$ pounds.\n\nWork out the percentage increase.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the change, then compare it with the old price.\n\nThe change is $12$ pounds. $\\frac{12}{80} \\times 100 = 15\\%$. Divide by the old price, never by the new one.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
@@ -1440,25 +1730,25 @@
       }
     },
     {
-      "ref": "bank-t072-2",
-      "stem_md": "There are $25$ seats on a bus. On Sunday $21$ seats are full. On Monday all the seats are full.\n\nWhat percentage of the seats was empty on Sunday?",
+      "ref": "bank-t065-2",
+      "stem_md": "The price of a ticket goes up from $250$ pounds to $310$ pounds.\n\nWork out the percentage increase.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find the number of empty seats: $25 - 21 = 4$.\n\nWrite it as a percentage of all the seats: $\\frac{4}{25} \\times 100 = 16\\%$.",
+      "solution_md": "Find the change, then compare it with the old price.\n\nThe change is $60$ pounds. $\\frac{60}{250} \\times 100 = 24\\%$. Divide by the old price, never by the new one.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 16,
+        "value": 24,
         "units": ["%"],
         "form": "number"
       }
     },
     {
-      "ref": "bank-t072-3",
-      "stem_md": "There are $80$ seats on a bus. On Sunday $68$ seats are full. On Monday all the seats are full.\n\nWhat percentage of the seats was empty on Sunday?",
+      "ref": "bank-t065-3",
+      "stem_md": "The price of a ticket goes up from $60$ pounds to $69$ pounds.\n\nWork out the percentage increase.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find the number of empty seats: $80 - 68 = 12$.\n\nWrite it as a percentage of all the seats: $\\frac{12}{80} \\times 100 = 15\\%$.",
+      "solution_md": "Find the change, then compare it with the old price.\n\nThe change is $9$ pounds. $\\frac{9}{60} \\times 100 = 15\\%$. Divide by the old price, never by the new one.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
@@ -1468,25 +1758,25 @@
       }
     },
     {
-      "ref": "bank-t072-4",
-      "stem_md": "There are $50$ seats on a bus. On Sunday $43$ seats are full. On Monday all the seats are full.\n\nWhat percentage of the seats was empty on Sunday?",
+      "ref": "bank-t065-4",
+      "stem_md": "The price of a ticket goes up from $400$ pounds to $460$ pounds.\n\nWork out the percentage increase.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find the number of empty seats: $50 - 43 = 7$.\n\nWrite it as a percentage of all the seats: $\\frac{7}{50} \\times 100 = 14\\%$.",
+      "solution_md": "Find the change, then compare it with the old price.\n\nThe change is $60$ pounds. $\\frac{60}{400} \\times 100 = 15\\%$. Divide by the old price, never by the new one.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 14,
+        "value": 15,
         "units": ["%"],
         "form": "number"
       }
     },
     {
-      "ref": "bank-t074-1",
-      "stem_md": "A plant grows from $1.6$ m to $2$ m.\n\nWork out the percentage increase in its height.",
+      "ref": "bank-t065-5",
+      "stem_md": "The price of a ticket goes up from $120$ pounds to $150$ pounds.\n\nWork out the percentage increase.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The plant grew by $2 - 1.6 = 0.4$ m.\n\nCompare this with the first height: $0.4 \\div 1.6 \\times 100 = 25\\%$.",
+      "solution_md": "Find the change, then compare it with the old price.\n\nThe change is $30$ pounds. $\\frac{30}{120} \\times 100 = 25\\%$. Divide by the old price, never by the new one.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
@@ -1496,43 +1786,15 @@
       }
     },
     {
-      "ref": "bank-t074-2",
-      "stem_md": "A plant grows from $2.5$ m to $3$ m.\n\nWork out the percentage increase in its height.",
+      "ref": "bank-t065-6",
+      "stem_md": "The price of a ticket goes up from $350$ pounds to $392$ pounds.\n\nWork out the percentage increase.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "The plant grew by $3 - 2.5 = 0.5$ m.\n\nCompare this with the first height: $0.5 \\div 2.5 \\times 100 = 20\\%$.",
+      "solution_md": "Find the change, then compare it with the old price.\n\nThe change is $42$ pounds. $\\frac{42}{350} \\times 100 = 12\\%$. Divide by the old price, never by the new one.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 20,
-        "units": ["%"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t074-3",
-      "stem_md": "A plant grows from $0.8$ m to $1$ m.\n\nWork out the percentage increase in its height.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "The plant grew by $1 - 0.8 = 0.2$ m.\n\nCompare this with the first height: $0.2 \\div 0.8 \\times 100 = 25\\%$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 25,
-        "units": ["%"],
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t074-4",
-      "stem_md": "A plant grows from $1.2$ m to $1.5$ m.\n\nWork out the percentage increase in its height.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "The plant grew by $1.5 - 1.2 = 0.3$ m.\n\nCompare this with the first height: $0.3 \\div 1.2 \\times 100 = 25\\%$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 25,
+        "value": 12,
         "units": ["%"],
         "form": "number"
       }
@@ -1594,11 +1856,11 @@
       }
     },
     {
-      "ref": "bank-t065-1",
-      "stem_md": "The price of a ticket goes up from $80$ pounds to $92$ pounds.\n\nWork out the percentage increase.",
+      "ref": "bank-t072-1",
+      "stem_md": "There are $40$ seats on a bus. On Sunday $34$ seats are full. On Monday all the seats are full.\n\nWhat percentage of the seats was empty on Sunday?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find the change, then compare it with the old price.\n\nThe change is $12$ pounds. $\\frac{12}{80} \\times 100 = 15\\%$. Divide by the old price, never by the new one.",
+      "solution_md": "Find the number of empty seats: $40 - 34 = 6$.\n\nWrite it as a percentage of all the seats: $\\frac{6}{40} \\times 100 = 15\\%$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
@@ -1608,25 +1870,25 @@
       }
     },
     {
-      "ref": "bank-t065-2",
-      "stem_md": "The price of a ticket goes up from $250$ pounds to $310$ pounds.\n\nWork out the percentage increase.",
+      "ref": "bank-t072-2",
+      "stem_md": "There are $25$ seats on a bus. On Sunday $21$ seats are full. On Monday all the seats are full.\n\nWhat percentage of the seats was empty on Sunday?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find the change, then compare it with the old price.\n\nThe change is $60$ pounds. $\\frac{60}{250} \\times 100 = 24\\%$. Divide by the old price, never by the new one.",
+      "solution_md": "Find the number of empty seats: $25 - 21 = 4$.\n\nWrite it as a percentage of all the seats: $\\frac{4}{25} \\times 100 = 16\\%$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 24,
+        "value": 16,
         "units": ["%"],
         "form": "number"
       }
     },
     {
-      "ref": "bank-t065-3",
-      "stem_md": "The price of a ticket goes up from $60$ pounds to $69$ pounds.\n\nWork out the percentage increase.",
+      "ref": "bank-t072-3",
+      "stem_md": "There are $80$ seats on a bus. On Sunday $68$ seats are full. On Monday all the seats are full.\n\nWhat percentage of the seats was empty on Sunday?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find the change, then compare it with the old price.\n\nThe change is $9$ pounds. $\\frac{9}{60} \\times 100 = 15\\%$. Divide by the old price, never by the new one.",
+      "solution_md": "Find the number of empty seats: $80 - 68 = 12$.\n\nWrite it as a percentage of all the seats: $\\frac{12}{80} \\times 100 = 15\\%$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
@@ -1636,15 +1898,43 @@
       }
     },
     {
-      "ref": "bank-t065-4",
-      "stem_md": "The price of a ticket goes up from $400$ pounds to $460$ pounds.\n\nWork out the percentage increase.",
+      "ref": "bank-t072-4",
+      "stem_md": "There are $50$ seats on a bus. On Sunday $43$ seats are full. On Monday all the seats are full.\n\nWhat percentage of the seats was empty on Sunday?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Find the change, then compare it with the old price.\n\nThe change is $60$ pounds. $\\frac{60}{400} \\times 100 = 15\\%$. Divide by the old price, never by the new one.",
+      "solution_md": "Find the number of empty seats: $50 - 43 = 7$.\n\nWrite it as a percentage of all the seats: $\\frac{7}{50} \\times 100 = 14\\%$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 15,
+        "value": 14,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t072-5",
+      "stem_md": "There are $60$ seats on a bus. On Sunday $45$ seats are full. On Monday all the seats are full.\n\nWhat percentage of the seats was empty on Sunday?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the number of empty seats: $60 - 45 = 15$.\n\nWrite it as a percentage of all the seats: $\\frac{15}{60} \\times 100 = 25\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t072-6",
+      "stem_md": "There are $75$ seats on a bus. On Sunday $66$ seats are full. On Monday all the seats are full.\n\nWhat percentage of the seats was empty on Sunday?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the number of empty seats: $75 - 66 = 9$.\n\nWrite it as a percentage of all the seats: $\\frac{9}{75} \\times 100 = 12\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
         "units": ["%"],
         "form": "number"
       }
@@ -1706,6 +1996,62 @@
       }
     },
     {
+      "ref": "bank-t074-1",
+      "stem_md": "A plant grows from $1.6$ m to $2$ m.\n\nWork out the percentage increase in its height.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The plant grew by $2 - 1.6 = 0.4$ m.\n\nCompare this with the first height: $0.4 \\div 1.6 \\times 100 = 25\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t074-2",
+      "stem_md": "A plant grows from $2.5$ m to $3$ m.\n\nWork out the percentage increase in its height.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The plant grew by $3 - 2.5 = 0.5$ m.\n\nCompare this with the first height: $0.5 \\div 2.5 \\times 100 = 20\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t074-3",
+      "stem_md": "A plant grows from $0.8$ m to $1$ m.\n\nWork out the percentage increase in its height.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The plant grew by $1 - 0.8 = 0.2$ m.\n\nCompare this with the first height: $0.2 \\div 0.8 \\times 100 = 25\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t074-4",
+      "stem_md": "A plant grows from $1.2$ m to $1.5$ m.\n\nWork out the percentage increase in its height.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The plant grew by $1.5 - 1.2 = 0.3$ m.\n\nCompare this with the first height: $0.3 \\div 1.2 \\times 100 = 25\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
       "ref": "bank-t071-1",
       "stem_md": "Shop A sells a phone for $1500$ pounds with $20\\%$ off. Shop B sells the same phone for $1500$ pounds with $250$ pounds off.\n\nWork out how much you save by buying from the cheaper shop.",
       "marks": 3,
@@ -1757,6 +2103,34 @@
       "type": "numeric",
       "answer_key": {
         "value": 100,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t071-5",
+      "stem_md": "Shop A sells a phone for $1800$ pounds with $15\\%$ off. Shop B sells the same phone for $1800$ pounds with $350$ pounds off.\n\nWork out how much you save by buying from the cheaper shop.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Find how much each shop takes off.\n\nShop A takes off $1800 \\times 0.15 = 270$ pounds. Shop B takes off $350$ pounds.\n\nThe difference is $80$ pounds.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 80,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t071-6",
+      "stem_md": "Shop A sells a phone for $2600$ pounds with $35\\%$ off. Shop B sells the same phone for $2600$ pounds with $800$ pounds off.\n\nWork out how much you save by buying from the cheaper shop.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Find how much each shop takes off.\n\nShop A takes off $2600 \\times 0.35 = 910$ pounds. Shop B takes off $800$ pounds.\n\nThe difference is $110$ pounds.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 110,
         "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
         "form": "number"
       }
@@ -1960,6 +2334,18 @@
       "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
     },
     {
+      "ref": "bank-t279-5",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
+    },
+    {
+      "ref": "bank-t279-6",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
+    },
+    {
       "ref": "exam-10-10-1-0a-k2-1",
       "slot": 2,
       "marks": 1,
@@ -2080,6 +2466,18 @@
       "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
     },
     {
+      "ref": "bank-t062-5",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
+    },
+    {
+      "ref": "bank-t062-6",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
+    },
+    {
       "ref": "bank-t063-1",
       "slot": 7,
       "marks": 1,
@@ -2104,6 +2502,18 @@
       "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
     },
     {
+      "ref": "bank-t063-5",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
+    },
+    {
+      "ref": "bank-t063-6",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
+    },
+    {
       "ref": "bank-t069-1",
       "slot": 8,
       "marks": 1,
@@ -2123,6 +2533,18 @@
     },
     {
       "ref": "bank-t069-4",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
+    },
+    {
+      "ref": "bank-t069-5",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
+    },
+    {
+      "ref": "bank-t069-6",
       "slot": 8,
       "marks": 1,
       "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
@@ -2248,6 +2670,18 @@
       "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
     },
     {
+      "ref": "bank-t064-5",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
+    },
+    {
+      "ref": "bank-t064-6",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
+    },
+    {
       "ref": "bank-t068-1",
       "slot": 14,
       "marks": 2,
@@ -2272,6 +2706,18 @@
       "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
     },
     {
+      "ref": "bank-t068-5",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
+    },
+    {
+      "ref": "bank-t068-6",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
+    },
+    {
       "ref": "bank-t073-1",
       "slot": 15,
       "marks": 2,
@@ -2291,6 +2737,18 @@
     },
     {
       "ref": "bank-t073-4",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
+    },
+    {
+      "ref": "bank-t073-5",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
+    },
+    {
+      "ref": "bank-t073-6",
       "slot": 15,
       "marks": 2,
       "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
@@ -2342,30 +2800,6 @@
       "slot": 17,
       "marks": 2,
       "teaches": "year-8/10-percentages/10-2-0a-using-a-multiplier"
-    },
-    {
-      "ref": "bank-t070-1",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
-    },
-    {
-      "ref": "bank-t070-2",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
-    },
-    {
-      "ref": "bank-t070-3",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
-    },
-    {
-      "ref": "bank-t070-4",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
     },
     {
       "ref": "bank-t075-1",
@@ -2440,6 +2874,18 @@
       "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
     },
     {
+      "ref": "bank-t061-5",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
+    },
+    {
+      "ref": "bank-t061-6",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
+    },
+    {
       "ref": "bank-t067-1",
       "slot": 18,
       "marks": 2,
@@ -2464,97 +2910,121 @@
       "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
     },
     {
-      "ref": "bank-t072-1",
+      "ref": "bank-t070-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
+    },
+    {
+      "ref": "bank-t070-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
+    },
+    {
+      "ref": "bank-t070-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
+    },
+    {
+      "ref": "bank-t070-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
+    },
+    {
+      "ref": "bank-t065-1",
       "slot": 19,
       "marks": 2,
       "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
     },
     {
-      "ref": "bank-t072-2",
+      "ref": "bank-t065-2",
       "slot": 19,
       "marks": 2,
       "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
     },
     {
-      "ref": "bank-t072-3",
+      "ref": "bank-t065-3",
       "slot": 19,
       "marks": 2,
       "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
     },
     {
-      "ref": "bank-t072-4",
+      "ref": "bank-t065-4",
       "slot": 19,
       "marks": 2,
       "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
     },
     {
-      "ref": "bank-t074-1",
+      "ref": "bank-t065-5",
       "slot": 19,
       "marks": 2,
       "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
     },
     {
-      "ref": "bank-t074-2",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
-    },
-    {
-      "ref": "bank-t074-3",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
-    },
-    {
-      "ref": "bank-t074-4",
+      "ref": "bank-t065-6",
       "slot": 19,
       "marks": 2,
       "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
     },
     {
       "ref": "bank-t076-1",
-      "slot": 20,
+      "slot": 19,
       "marks": 2,
       "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
     },
     {
       "ref": "bank-t076-2",
-      "slot": 20,
+      "slot": 19,
       "marks": 2,
       "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
     },
     {
       "ref": "bank-t076-3",
-      "slot": 20,
+      "slot": 19,
       "marks": 2,
       "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
     },
     {
       "ref": "bank-t076-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
+    },
+    {
+      "ref": "bank-t072-1",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
     },
     {
-      "ref": "bank-t065-1",
+      "ref": "bank-t072-2",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
     },
     {
-      "ref": "bank-t065-2",
+      "ref": "bank-t072-3",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
     },
     {
-      "ref": "bank-t065-3",
+      "ref": "bank-t072-4",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
     },
     {
-      "ref": "bank-t065-4",
+      "ref": "bank-t072-5",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
+    },
+    {
+      "ref": "bank-t072-6",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
@@ -2584,6 +3054,30 @@
       "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
     },
     {
+      "ref": "bank-t074-1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
+    },
+    {
+      "ref": "bank-t074-2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
+    },
+    {
+      "ref": "bank-t074-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
+    },
+    {
+      "ref": "bank-t074-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/10-percentages/10-1-0b-a-change-as-a-percentage"
+    },
+    {
       "ref": "bank-t071-1",
       "slot": 21,
       "marks": 3,
@@ -2603,6 +3097,18 @@
     },
     {
       "ref": "bank-t071-4",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
+    },
+    {
+      "ref": "bank-t071-5",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"
+    },
+    {
+      "ref": "bank-t071-6",
       "slot": 21,
       "marks": 3,
       "teaches": "year-8/10-percentages/10-1-0a-percentage-increase-and-decrease"

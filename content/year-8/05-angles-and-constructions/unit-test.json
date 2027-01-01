@@ -146,6 +146,41 @@
       "figure_reads_answer": true
     },
     {
+      "ref": "own-5-5-1-0a-k1-5",
+      "stem_md": "Two straight lines cross.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Vertically opposite angles face each other where two lines cross, and they are equal.\n\nAngle $x$ faces the angle of $156^\\circ$, so it is the same size. The two angles beside it are $180^\\circ - 156^\\circ$.\n\nThe answer is **$156^\\circ$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 156,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "cross",
+          "angle": 156,
+          "labels": [
+            {
+              "spot": "above_right"
+            },
+            {
+              "spot": "below_left",
+              "text": "x"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "x"
+      },
+      "figure_reads_answer": true
+    },
+    {
       "ref": "own-5-5-1-0a-k2-1",
       "stem_md": "Two straight lines cross.\n\nWork out the size of angle $y$.",
       "marks": 1,
@@ -282,6 +317,40 @@
       }
     },
     {
+      "ref": "own-5-5-1-0a-k2-5",
+      "stem_md": "Two straight lines cross.\n\nWork out the size of angle $y$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Angle $y$ is next to the given angle on a straight line, not opposite to it. Angles on a line add up to $180^\\circ$.\n\n$180 - 83 = 97$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 97,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "cross",
+          "angle": 83,
+          "labels": [
+            {
+              "spot": "above_right"
+            },
+            {
+              "spot": "above_left",
+              "text": "y"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "y"
+      }
+    },
+    {
       "ref": "own-5-5-3-0b-k1-1",
       "stem_md": "An angle of $74^\\circ$ is bisected. What is the size of each part?",
       "marks": 1,
@@ -330,6 +399,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 47.5,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-5-5-3-0b-k1-5",
+      "stem_md": "An angle of $108^\\circ$ is bisected. What is the size of each part?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "To bisect is to cut into two equal parts.\n\n$108 \\div 2 = 54$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 54,
         "units": ["°", "degrees"]
       }
     },
@@ -451,590 +533,6 @@
       ],
       "answer_key": {
         "correct": "c"
-      }
-    },
-    {
-      "ref": "own-5-5-2-0a-k4-1",
-      "stem_md": "Each exterior angle of an equilateral triangle is the same. What is its size?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Each interior angle of an equilateral triangle is $60^\\circ$.\n\nThe exterior angle makes a straight line with it: $180 - 60$.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$120^\\circ$"
-        },
-        {
-          "id": "b",
-          "text_md": "$180^\\circ$"
-        },
-        {
-          "id": "c",
-          "text_md": "$60^\\circ$"
-        },
-        {
-          "id": "d",
-          "text_md": "$90^\\circ$"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      }
-    },
-    {
-      "ref": "own-5-5-2-0a-k4-2",
-      "stem_md": "Farida says: \"The exterior angles of my triangle are $100^\\circ$, $120^\\circ$ and $130^\\circ$.\" How do you know that she is wrong?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Add them: $100 + 120 + 130 = 350$.\n\nThe exterior angles of every triangle add up to one whole turn.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "They do not add up to $180^\\circ$"
-        },
-        {
-          "id": "b",
-          "text_md": "They do not add up to $360^\\circ$"
-        },
-        {
-          "id": "c",
-          "text_md": "They must all be equal"
-        },
-        {
-          "id": "d",
-          "text_md": "An exterior angle is never more than $90^\\circ$"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      }
-    },
-    {
-      "ref": "own-5-5-2-0a-k4-3",
-      "stem_md": "An exterior angle of a triangle is $90^\\circ$. What kind of triangle is it?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The interior angle beside it is $180 - 90 = 90$.\n\nSo the triangle has a right angle.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Right-angled"
-        },
-        {
-          "id": "b",
-          "text_md": "No such triangle exists"
-        },
-        {
-          "id": "c",
-          "text_md": "It has an obtuse angle"
-        },
-        {
-          "id": "d",
-          "text_md": "Equilateral"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      }
-    },
-    {
-      "ref": "own-5-5-2-0a-k4-4",
-      "stem_md": "An exterior angle of a triangle is acute. What do you know about the triangle?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The interior angle beside it is $180^\\circ$ minus an angle that is less than $90^\\circ$.\n\nSo that interior angle is more than $90^\\circ$.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "It has an obtuse angle at that corner"
-        },
-        {
-          "id": "b",
-          "text_md": "All its angles are acute"
-        },
-        {
-          "id": "c",
-          "text_md": "It has a right angle at that corner"
-        },
-        {
-          "id": "d",
-          "text_md": "It is equilateral"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      }
-    },
-    {
-      "ref": "bank-t041-1",
-      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $x$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "An exterior angle of a triangle is equal to the sum of the two interior angles at the other corners.\n\n$x = 61 + 42 = 103$. You can check: the third angle is $77^\\circ$, and it makes $180^\\circ$ with $x$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 103,
-        "units": ["°", "degrees"]
-      },
-      "figure": {
-        "kind": "shape",
-        "scale": "sketch",
-        "parts": [
-          {
-            "shape": "triangle",
-            "given": {
-              "base": 6,
-              "left_angle": 61,
-              "right_angle": 77
-            },
-            "names": ["A", "B", "C"]
-          }
-        ],
-        "points": [
-          {
-            "name": "D",
-            "on": "AB",
-            "ratio": 1.5
-          }
-        ],
-        "lines": [
-          {
-            "from": "B",
-            "to": "D"
-          }
-        ],
-        "angles": [
-          {
-            "at": "BAC"
-          },
-          {
-            "at": "ACB"
-          },
-          {
-            "at": "DBC",
-            "text": "x"
-          }
-        ],
-        "names_shown": true
-      },
-      "figure_check": {
-        "measure": "angle",
-        "of": "DBC"
-      }
-    },
-    {
-      "ref": "bank-t041-2",
-      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $x$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "An exterior angle of a triangle is equal to the sum of the two interior angles at the other corners.\n\n$x = 48 + 57 = 105$. You can check: the third angle is $75^\\circ$, and it makes $180^\\circ$ with $x$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 105,
-        "units": ["°", "degrees"]
-      },
-      "figure": {
-        "kind": "shape",
-        "scale": "sketch",
-        "parts": [
-          {
-            "shape": "triangle",
-            "given": {
-              "base": 6,
-              "left_angle": 48,
-              "right_angle": 75
-            },
-            "names": ["A", "B", "C"]
-          }
-        ],
-        "points": [
-          {
-            "name": "D",
-            "on": "AB",
-            "ratio": 1.5
-          }
-        ],
-        "lines": [
-          {
-            "from": "B",
-            "to": "D"
-          }
-        ],
-        "angles": [
-          {
-            "at": "BAC"
-          },
-          {
-            "at": "ACB"
-          },
-          {
-            "at": "DBC",
-            "text": "x"
-          }
-        ],
-        "names_shown": true
-      },
-      "figure_check": {
-        "measure": "angle",
-        "of": "DBC"
-      }
-    },
-    {
-      "ref": "bank-t041-3",
-      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $x$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "An exterior angle of a triangle is equal to the sum of the two interior angles at the other corners.\n\n$x = 73 + 39 = 112$. You can check: the third angle is $68^\\circ$, and it makes $180^\\circ$ with $x$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 112,
-        "units": ["°", "degrees"]
-      },
-      "figure": {
-        "kind": "shape",
-        "scale": "sketch",
-        "parts": [
-          {
-            "shape": "triangle",
-            "given": {
-              "base": 6,
-              "left_angle": 73,
-              "right_angle": 68
-            },
-            "names": ["A", "B", "C"]
-          }
-        ],
-        "points": [
-          {
-            "name": "D",
-            "on": "AB",
-            "ratio": 1.5
-          }
-        ],
-        "lines": [
-          {
-            "from": "B",
-            "to": "D"
-          }
-        ],
-        "angles": [
-          {
-            "at": "BAC"
-          },
-          {
-            "at": "ACB"
-          },
-          {
-            "at": "DBC",
-            "text": "x"
-          }
-        ],
-        "names_shown": true
-      },
-      "figure_check": {
-        "measure": "angle",
-        "of": "DBC"
-      }
-    },
-    {
-      "ref": "bank-t041-4",
-      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $x$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "An exterior angle of a triangle is equal to the sum of the two interior angles at the other corners.\n\n$x = 55 + 66 = 121$. You can check: the third angle is $59^\\circ$, and it makes $180^\\circ$ with $x$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 121,
-        "units": ["°", "degrees"]
-      },
-      "figure": {
-        "kind": "shape",
-        "scale": "sketch",
-        "parts": [
-          {
-            "shape": "triangle",
-            "given": {
-              "base": 6,
-              "left_angle": 55,
-              "right_angle": 59
-            },
-            "names": ["A", "B", "C"]
-          }
-        ],
-        "points": [
-          {
-            "name": "D",
-            "on": "AB",
-            "ratio": 1.5
-          }
-        ],
-        "lines": [
-          {
-            "from": "B",
-            "to": "D"
-          }
-        ],
-        "angles": [
-          {
-            "at": "BAC"
-          },
-          {
-            "at": "ACB"
-          },
-          {
-            "at": "DBC",
-            "text": "x"
-          }
-        ],
-        "names_shown": true
-      },
-      "figure_check": {
-        "measure": "angle",
-        "of": "DBC"
-      }
-    },
-    {
-      "ref": "own-5-5-2-0a-k1-1",
-      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $y$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The exterior angle is equal to the sum of the two interior angles at the other corners.\n\nSo $57 + y = 124$, and $y = 124 - 57 = 67$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 67,
-        "units": ["°", "degrees"]
-      },
-      "figure": {
-        "kind": "shape",
-        "scale": "sketch",
-        "parts": [
-          {
-            "shape": "triangle",
-            "given": {
-              "base": 6,
-              "left_angle": 57,
-              "right_angle": 56
-            },
-            "names": ["A", "B", "C"]
-          }
-        ],
-        "points": [
-          {
-            "name": "D",
-            "on": "AB",
-            "ratio": 1.5
-          }
-        ],
-        "lines": [
-          {
-            "from": "B",
-            "to": "D"
-          }
-        ],
-        "angles": [
-          {
-            "at": "BAC"
-          },
-          {
-            "at": "DBC"
-          },
-          {
-            "at": "ACB",
-            "text": "y"
-          }
-        ],
-        "names_shown": true
-      },
-      "figure_check": {
-        "measure": "angle",
-        "of": "ACB"
-      }
-    },
-    {
-      "ref": "own-5-5-2-0a-k1-2",
-      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $y$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The exterior angle is equal to the sum of the two interior angles at the other corners.\n\nSo $68 + y = 110$, and $y = 110 - 68 = 42$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 42,
-        "units": ["°", "degrees"]
-      },
-      "figure": {
-        "kind": "shape",
-        "scale": "sketch",
-        "parts": [
-          {
-            "shape": "triangle",
-            "given": {
-              "base": 6,
-              "left_angle": 68,
-              "right_angle": 70
-            },
-            "names": ["A", "B", "C"]
-          }
-        ],
-        "points": [
-          {
-            "name": "D",
-            "on": "AB",
-            "ratio": 1.5
-          }
-        ],
-        "lines": [
-          {
-            "from": "B",
-            "to": "D"
-          }
-        ],
-        "angles": [
-          {
-            "at": "BAC"
-          },
-          {
-            "at": "DBC"
-          },
-          {
-            "at": "ACB",
-            "text": "y"
-          }
-        ],
-        "names_shown": true
-      },
-      "figure_check": {
-        "measure": "angle",
-        "of": "ACB"
-      }
-    },
-    {
-      "ref": "own-5-5-2-0a-k1-3",
-      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $y$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The exterior angle is equal to the sum of the two interior angles at the other corners.\n\nSo $49 + y = 135$, and $y = 135 - 49 = 86$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 86,
-        "units": ["°", "degrees"]
-      },
-      "figure": {
-        "kind": "shape",
-        "scale": "sketch",
-        "parts": [
-          {
-            "shape": "triangle",
-            "given": {
-              "base": 6,
-              "left_angle": 49,
-              "right_angle": 45
-            },
-            "names": ["A", "B", "C"]
-          }
-        ],
-        "points": [
-          {
-            "name": "D",
-            "on": "AB",
-            "ratio": 1.5
-          }
-        ],
-        "lines": [
-          {
-            "from": "B",
-            "to": "D"
-          }
-        ],
-        "angles": [
-          {
-            "at": "BAC"
-          },
-          {
-            "at": "DBC"
-          },
-          {
-            "at": "ACB",
-            "text": "y"
-          }
-        ],
-        "names_shown": true
-      },
-      "figure_check": {
-        "measure": "angle",
-        "of": "ACB"
-      }
-    },
-    {
-      "ref": "own-5-5-2-0a-k1-4",
-      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $y$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The exterior angle is equal to the sum of the two interior angles at the other corners.\n\nSo $41 + y = 98$, and $y = 98 - 41 = 57$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 57,
-        "units": ["°", "degrees"]
-      },
-      "figure": {
-        "kind": "shape",
-        "scale": "sketch",
-        "parts": [
-          {
-            "shape": "triangle",
-            "given": {
-              "base": 6,
-              "left_angle": 41,
-              "right_angle": 82
-            },
-            "names": ["A", "B", "C"]
-          }
-        ],
-        "points": [
-          {
-            "name": "D",
-            "on": "AB",
-            "ratio": 1.5
-          }
-        ],
-        "lines": [
-          {
-            "from": "B",
-            "to": "D"
-          }
-        ],
-        "angles": [
-          {
-            "at": "BAC"
-          },
-          {
-            "at": "DBC"
-          },
-          {
-            "at": "ACB",
-            "text": "y"
-          }
-        ],
-        "names_shown": true
-      },
-      "figure_check": {
-        "measure": "angle",
-        "of": "ACB"
       }
     },
     {
@@ -1398,6 +896,940 @@
       }
     },
     {
+      "ref": "bank-t041-1",
+      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An exterior angle of a triangle is equal to the sum of the two interior angles at the other corners.\n\n$x = 61 + 42 = 103$. You can check: the third angle is $77^\\circ$, and it makes $180^\\circ$ with $x$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 103,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 61,
+              "right_angle": 77
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC"
+          },
+          {
+            "at": "ACB"
+          },
+          {
+            "at": "DBC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "DBC"
+      }
+    },
+    {
+      "ref": "bank-t041-2",
+      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An exterior angle of a triangle is equal to the sum of the two interior angles at the other corners.\n\n$x = 48 + 57 = 105$. You can check: the third angle is $75^\\circ$, and it makes $180^\\circ$ with $x$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 105,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 48,
+              "right_angle": 75
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC"
+          },
+          {
+            "at": "ACB"
+          },
+          {
+            "at": "DBC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "DBC"
+      }
+    },
+    {
+      "ref": "bank-t041-3",
+      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An exterior angle of a triangle is equal to the sum of the two interior angles at the other corners.\n\n$x = 73 + 39 = 112$. You can check: the third angle is $68^\\circ$, and it makes $180^\\circ$ with $x$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 112,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 73,
+              "right_angle": 68
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC"
+          },
+          {
+            "at": "ACB"
+          },
+          {
+            "at": "DBC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "DBC"
+      }
+    },
+    {
+      "ref": "bank-t041-4",
+      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An exterior angle of a triangle is equal to the sum of the two interior angles at the other corners.\n\n$x = 55 + 66 = 121$. You can check: the third angle is $59^\\circ$, and it makes $180^\\circ$ with $x$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 121,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 55,
+              "right_angle": 59
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC"
+          },
+          {
+            "at": "ACB"
+          },
+          {
+            "at": "DBC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "DBC"
+      }
+    },
+    {
+      "ref": "bank-t041-5",
+      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An exterior angle of a triangle is equal to the sum of the two interior angles at the other corners.\n\n$x = 52 + 71 = 123$. You can check: the third angle is $57^\\circ$, and it makes $180^\\circ$ with $x$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 123,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 52,
+              "right_angle": 57
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC"
+          },
+          {
+            "at": "ACB"
+          },
+          {
+            "at": "DBC",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "DBC"
+      }
+    },
+    {
+      "ref": "own-5-5-2-0a-k1-1",
+      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $y$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The exterior angle is equal to the sum of the two interior angles at the other corners.\n\nSo $57 + y = 124$, and $y = 124 - 57 = 67$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 67,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 57,
+              "right_angle": 56
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC"
+          },
+          {
+            "at": "DBC"
+          },
+          {
+            "at": "ACB",
+            "text": "y"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "ACB"
+      }
+    },
+    {
+      "ref": "own-5-5-2-0a-k1-2",
+      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $y$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The exterior angle is equal to the sum of the two interior angles at the other corners.\n\nSo $68 + y = 110$, and $y = 110 - 68 = 42$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 42,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 68,
+              "right_angle": 70
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC"
+          },
+          {
+            "at": "DBC"
+          },
+          {
+            "at": "ACB",
+            "text": "y"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "ACB"
+      }
+    },
+    {
+      "ref": "own-5-5-2-0a-k1-3",
+      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $y$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The exterior angle is equal to the sum of the two interior angles at the other corners.\n\nSo $49 + y = 135$, and $y = 135 - 49 = 86$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 86,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 49,
+              "right_angle": 45
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC"
+          },
+          {
+            "at": "DBC"
+          },
+          {
+            "at": "ACB",
+            "text": "y"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "ACB"
+      }
+    },
+    {
+      "ref": "own-5-5-2-0a-k1-4",
+      "stem_md": "$ABD$ is a straight line.\n\nWork out the size of angle $y$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The exterior angle is equal to the sum of the two interior angles at the other corners.\n\nSo $41 + y = 98$, and $y = 98 - 41 = 57$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 57,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 41,
+              "right_angle": 82
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "points": [
+          {
+            "name": "D",
+            "on": "AB",
+            "ratio": 1.5
+          }
+        ],
+        "lines": [
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC"
+          },
+          {
+            "at": "DBC"
+          },
+          {
+            "at": "ACB",
+            "text": "y"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "ACB"
+      }
+    },
+    {
+      "ref": "own-5-5-2-0a-k4-1",
+      "stem_md": "Each exterior angle of an equilateral triangle is the same. What is its size?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each interior angle of an equilateral triangle is $60^\\circ$.\n\nThe exterior angle makes a straight line with it: $180 - 60$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$120^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "$180^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "$60^\\circ$"
+        },
+        {
+          "id": "d",
+          "text_md": "$90^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-5-5-2-0a-k4-2",
+      "stem_md": "Farida says: \"The exterior angles of my triangle are $100^\\circ$, $120^\\circ$ and $130^\\circ$.\" How do you know that she is wrong?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add them: $100 + 120 + 130 = 350$.\n\nThe exterior angles of every triangle add up to one whole turn.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "They do not add up to $180^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "They do not add up to $360^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "They must all be equal"
+        },
+        {
+          "id": "d",
+          "text_md": "An exterior angle is never more than $90^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-5-5-2-0a-k4-3",
+      "stem_md": "An exterior angle of a triangle is $90^\\circ$. What kind of triangle is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The interior angle beside it is $180 - 90 = 90$.\n\nSo the triangle has a right angle.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Right-angled"
+        },
+        {
+          "id": "b",
+          "text_md": "No such triangle exists"
+        },
+        {
+          "id": "c",
+          "text_md": "It has an obtuse angle"
+        },
+        {
+          "id": "d",
+          "text_md": "Equilateral"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-5-5-2-0a-k4-4",
+      "stem_md": "An exterior angle of a triangle is acute. What do you know about the triangle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The interior angle beside it is $180^\\circ$ minus an angle that is less than $90^\\circ$.\n\nSo that interior angle is more than $90^\\circ$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It has an obtuse angle at that corner"
+        },
+        {
+          "id": "b",
+          "text_md": "All its angles are acute"
+        },
+        {
+          "id": "c",
+          "text_md": "It has a right angle at that corner"
+        },
+        {
+          "id": "d",
+          "text_md": "It is equilateral"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k1-1",
+      "stem_md": "Which facts are enough to draw exactly one triangle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Ask each time: can the triangle still change?\n\nWith two sides and the angle between them, the third side is fixed. Three angles fix the shape but not the size.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Two sides only"
+        },
+        {
+          "id": "b",
+          "text_md": "Two sides and the angle between them"
+        },
+        {
+          "id": "c",
+          "text_md": "One side and one angle"
+        },
+        {
+          "id": "d",
+          "text_md": "Three angles"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k1-2",
+      "stem_md": "You know two angles of a triangle and the side between them. What do you draw first?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Start with the part that has a length. Then there is a place for each angle.\n\nDraw the side, then one angle at each of its ends. The third corner is where the two arms cross.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The side"
+        },
+        {
+          "id": "b",
+          "text_md": "The smaller angle"
+        },
+        {
+          "id": "c",
+          "text_md": "An arc of a circle"
+        },
+        {
+          "id": "d",
+          "text_md": "The third angle"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k1-3",
+      "stem_md": "Salma wants to draw a triangle with angles of $95^\\circ$ and $88^\\circ$ at the ends of a side. Why is it impossible?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The three angles of a triangle add up to $180^\\circ$.\n\n$95 + 88 = 183$, so nothing is left for the third angle. The two arms move apart and never meet.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The two angles are more than $180^\\circ$ together"
+        },
+        {
+          "id": "b",
+          "text_md": "No angle can be more than $90^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "She needs compasses"
+        },
+        {
+          "id": "d",
+          "text_md": "The side is too short"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k1-4",
+      "stem_md": "Two triangles have angles of $50^\\circ$, $60^\\circ$ and $70^\\circ$. What is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Equal angles give the same shape.\n\nOne triangle can still be an enlargement of the other, because no length is given.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "They cannot both exist"
+        },
+        {
+          "id": "b",
+          "text_md": "They have the same shape but can have different sizes"
+        },
+        {
+          "id": "c",
+          "text_md": "They must have the same area"
+        },
+        {
+          "id": "d",
+          "text_md": "They must have the same sides"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k2-1",
+      "stem_md": "Rana draws a triangle from a side of $8$ cm and the angles at its two ends, $48^\\circ$ and $65^\\circ$.\n\nWhat size must the third angle be, if her drawing is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The angles of a triangle add up to $180^\\circ$, and this is a good way to check a drawing.\n\n$180 - 48 - 65 = 67$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 67,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k2-2",
+      "stem_md": "Rana draws a triangle from a side of $8$ cm and the angles at its two ends, $72^\\circ$ and $39^\\circ$.\n\nWhat size must the third angle be, if her drawing is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The angles of a triangle add up to $180^\\circ$, and this is a good way to check a drawing.\n\n$180 - 72 - 39 = 69$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 69,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k2-3",
+      "stem_md": "Rana draws a triangle from a side of $8$ cm and the angles at its two ends, $85^\\circ$ and $50^\\circ$.\n\nWhat size must the third angle be, if her drawing is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The angles of a triangle add up to $180^\\circ$, and this is a good way to check a drawing.\n\n$180 - 85 - 50 = 45$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k2-4",
+      "stem_md": "Rana draws a triangle from a side of $8$ cm and the angles at its two ends, $104^\\circ$ and $31^\\circ$.\n\nWhat size must the third angle be, if her drawing is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The angles of a triangle add up to $180^\\circ$, and this is a good way to check a drawing.\n\n$180 - 104 - 31 = 45$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k3-1",
+      "stem_md": "Triangle $ABC$ has $AB = 6$ cm, $AC = 7$ cm and angle $A = 40^\\circ$. In which order do you draw it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The known angle is at $A$, between the two known sides.\n\nSo draw one side, put the angle at $A$, and measure the other side along the new arm. $BC$ closes the triangle; its length is not given.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$AB$, then the angle at $A$, then $AC$ along its arm, then $BC$"
+        },
+        {
+          "id": "b",
+          "text_md": "$BC$, then the angle at $A$, then $AB$ and $AC$"
+        },
+        {
+          "id": "c",
+          "text_md": "$AC$, then an arc of $6$ cm from $C$, then $AB$"
+        },
+        {
+          "id": "d",
+          "text_md": "$AB$, then the angle at $B$, then $AC$, then $BC$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k3-2",
+      "stem_md": "Triangle $ABC$ has $AB = 9$ cm, $AC = 5$ cm and angle $A = 65^\\circ$. In which order do you draw it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The known angle is at $A$, between the two known sides.\n\nSo draw one side, put the angle at $A$, and measure the other side along the new arm. $BC$ closes the triangle; its length is not given.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$BC$, then the angle at $A$, then $AB$ and $AC$"
+        },
+        {
+          "id": "b",
+          "text_md": "$AC$, then an arc of $9$ cm from $C$, then $AB$"
+        },
+        {
+          "id": "c",
+          "text_md": "$AB$, then the angle at $B$, then $AC$, then $BC$"
+        },
+        {
+          "id": "d",
+          "text_md": "$AB$, then the angle at $A$, then $AC$ along its arm, then $BC$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k3-3",
+      "stem_md": "Triangle $ABC$ has $AB = 8$ cm, $AC = 4$ cm and angle $A = 110^\\circ$. In which order do you draw it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The known angle is at $A$, between the two known sides.\n\nSo draw one side, put the angle at $A$, and measure the other side along the new arm. $BC$ closes the triangle; its length is not given.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$AB$, then the angle at $A$, then $AC$ along its arm, then $BC$"
+        },
+        {
+          "id": "b",
+          "text_md": "$AC$, then an arc of $8$ cm from $C$, then $AB$"
+        },
+        {
+          "id": "c",
+          "text_md": "$BC$, then the angle at $A$, then $AB$ and $AC$"
+        },
+        {
+          "id": "d",
+          "text_md": "$AB$, then the angle at $B$, then $AC$, then $BC$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-5-5-3-0d-k3-4",
+      "stem_md": "Triangle $ABC$ has $AB = 7$ cm, $AC = 10$ cm and angle $A = 55^\\circ$. In which order do you draw it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The known angle is at $A$, between the two known sides.\n\nSo draw one side, put the angle at $A$, and measure the other side along the new arm. $BC$ closes the triangle; its length is not given.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$BC$, then the angle at $A$, then $AB$ and $AC$"
+        },
+        {
+          "id": "b",
+          "text_md": "$AB$, then the angle at $A$, then $AC$ along its arm, then $BC$"
+        },
+        {
+          "id": "c",
+          "text_md": "$AC$, then an arc of $7$ cm from $C$, then $AB$"
+        },
+        {
+          "id": "d",
+          "text_md": "$AB$, then the angle at $B$, then $AC$, then $BC$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
       "ref": "bank-t314-1",
       "stem_md": "$AB$ is $10$ cm long. Yara draws the perpendicular bisector of $AB$ with compasses. She draws two arcs from $A$ and two from $B$, all with the same radius.\n\nWhich radius can she use?",
       "marks": 1,
@@ -1747,298 +2179,6 @@
         "value": 8.4,
         "units": ["cm"],
         "unit_asked": true
-      }
-    },
-    {
-      "ref": "own-5-5-3-0d-k1-1",
-      "stem_md": "Which facts are enough to draw exactly one triangle?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Ask each time: can the triangle still change?\n\nWith two sides and the angle between them, the third side is fixed. Three angles fix the shape but not the size.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Two sides only"
-        },
-        {
-          "id": "b",
-          "text_md": "Two sides and the angle between them"
-        },
-        {
-          "id": "c",
-          "text_md": "One side and one angle"
-        },
-        {
-          "id": "d",
-          "text_md": "Three angles"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      }
-    },
-    {
-      "ref": "own-5-5-3-0d-k1-2",
-      "stem_md": "You know two angles of a triangle and the side between them. What do you draw first?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Start with the part that has a length. Then there is a place for each angle.\n\nDraw the side, then one angle at each of its ends. The third corner is where the two arms cross.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "The side"
-        },
-        {
-          "id": "b",
-          "text_md": "The smaller angle"
-        },
-        {
-          "id": "c",
-          "text_md": "An arc of a circle"
-        },
-        {
-          "id": "d",
-          "text_md": "The third angle"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      }
-    },
-    {
-      "ref": "own-5-5-3-0d-k1-3",
-      "stem_md": "Salma wants to draw a triangle with angles of $95^\\circ$ and $88^\\circ$ at the ends of a side. Why is it impossible?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The three angles of a triangle add up to $180^\\circ$.\n\n$95 + 88 = 183$, so nothing is left for the third angle. The two arms move apart and never meet.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "The two angles are more than $180^\\circ$ together"
-        },
-        {
-          "id": "b",
-          "text_md": "No angle can be more than $90^\\circ$"
-        },
-        {
-          "id": "c",
-          "text_md": "She needs compasses"
-        },
-        {
-          "id": "d",
-          "text_md": "The side is too short"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      }
-    },
-    {
-      "ref": "own-5-5-3-0d-k1-4",
-      "stem_md": "Two triangles have angles of $50^\\circ$, $60^\\circ$ and $70^\\circ$. What is true?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Equal angles give the same shape.\n\nOne triangle can still be an enlargement of the other, because no length is given.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "They cannot both exist"
-        },
-        {
-          "id": "b",
-          "text_md": "They have the same shape but can have different sizes"
-        },
-        {
-          "id": "c",
-          "text_md": "They must have the same area"
-        },
-        {
-          "id": "d",
-          "text_md": "They must have the same sides"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      }
-    },
-    {
-      "ref": "own-5-5-3-0d-k2-1",
-      "stem_md": "Rana draws a triangle from a side of $8$ cm and the angles at its two ends, $48^\\circ$ and $65^\\circ$.\n\nWhat size must the third angle be, if her drawing is correct?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The angles of a triangle add up to $180^\\circ$, and this is a good way to check a drawing.\n\n$180 - 48 - 65 = 67$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 67,
-        "units": ["°", "degrees"]
-      }
-    },
-    {
-      "ref": "own-5-5-3-0d-k2-2",
-      "stem_md": "Rana draws a triangle from a side of $8$ cm and the angles at its two ends, $72^\\circ$ and $39^\\circ$.\n\nWhat size must the third angle be, if her drawing is correct?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The angles of a triangle add up to $180^\\circ$, and this is a good way to check a drawing.\n\n$180 - 72 - 39 = 69$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 69,
-        "units": ["°", "degrees"]
-      }
-    },
-    {
-      "ref": "own-5-5-3-0d-k2-3",
-      "stem_md": "Rana draws a triangle from a side of $8$ cm and the angles at its two ends, $85^\\circ$ and $50^\\circ$.\n\nWhat size must the third angle be, if her drawing is correct?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The angles of a triangle add up to $180^\\circ$, and this is a good way to check a drawing.\n\n$180 - 85 - 50 = 45$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 45,
-        "units": ["°", "degrees"]
-      }
-    },
-    {
-      "ref": "own-5-5-3-0d-k2-4",
-      "stem_md": "Rana draws a triangle from a side of $8$ cm and the angles at its two ends, $104^\\circ$ and $31^\\circ$.\n\nWhat size must the third angle be, if her drawing is correct?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The angles of a triangle add up to $180^\\circ$, and this is a good way to check a drawing.\n\n$180 - 104 - 31 = 45$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 45,
-        "units": ["°", "degrees"]
-      }
-    },
-    {
-      "ref": "own-5-5-3-0d-k3-1",
-      "stem_md": "Triangle $ABC$ has $AB = 6$ cm, $AC = 7$ cm and angle $A = 40^\\circ$. In which order do you draw it?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The known angle is at $A$, between the two known sides.\n\nSo draw one side, put the angle at $A$, and measure the other side along the new arm. $BC$ closes the triangle; its length is not given.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$AB$, then the angle at $A$, then $AC$ along its arm, then $BC$"
-        },
-        {
-          "id": "b",
-          "text_md": "$BC$, then the angle at $A$, then $AB$ and $AC$"
-        },
-        {
-          "id": "c",
-          "text_md": "$AC$, then an arc of $6$ cm from $C$, then $AB$"
-        },
-        {
-          "id": "d",
-          "text_md": "$AB$, then the angle at $B$, then $AC$, then $BC$"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      }
-    },
-    {
-      "ref": "own-5-5-3-0d-k3-2",
-      "stem_md": "Triangle $ABC$ has $AB = 9$ cm, $AC = 5$ cm and angle $A = 65^\\circ$. In which order do you draw it?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The known angle is at $A$, between the two known sides.\n\nSo draw one side, put the angle at $A$, and measure the other side along the new arm. $BC$ closes the triangle; its length is not given.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$BC$, then the angle at $A$, then $AB$ and $AC$"
-        },
-        {
-          "id": "b",
-          "text_md": "$AC$, then an arc of $9$ cm from $C$, then $AB$"
-        },
-        {
-          "id": "c",
-          "text_md": "$AB$, then the angle at $B$, then $AC$, then $BC$"
-        },
-        {
-          "id": "d",
-          "text_md": "$AB$, then the angle at $A$, then $AC$ along its arm, then $BC$"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      }
-    },
-    {
-      "ref": "own-5-5-3-0d-k3-3",
-      "stem_md": "Triangle $ABC$ has $AB = 8$ cm, $AC = 4$ cm and angle $A = 110^\\circ$. In which order do you draw it?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The known angle is at $A$, between the two known sides.\n\nSo draw one side, put the angle at $A$, and measure the other side along the new arm. $BC$ closes the triangle; its length is not given.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$AB$, then the angle at $A$, then $AC$ along its arm, then $BC$"
-        },
-        {
-          "id": "b",
-          "text_md": "$AC$, then an arc of $8$ cm from $C$, then $AB$"
-        },
-        {
-          "id": "c",
-          "text_md": "$BC$, then the angle at $A$, then $AB$ and $AC$"
-        },
-        {
-          "id": "d",
-          "text_md": "$AB$, then the angle at $B$, then $AC$, then $BC$"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      }
-    },
-    {
-      "ref": "own-5-5-3-0d-k3-4",
-      "stem_md": "Triangle $ABC$ has $AB = 7$ cm, $AC = 10$ cm and angle $A = 55^\\circ$. In which order do you draw it?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The known angle is at $A$, between the two known sides.\n\nSo draw one side, put the angle at $A$, and measure the other side along the new arm. $BC$ closes the triangle; its length is not given.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$BC$, then the angle at $A$, then $AB$ and $AC$"
-        },
-        {
-          "id": "b",
-          "text_md": "$AB$, then the angle at $A$, then $AC$ along its arm, then $BC$"
-        },
-        {
-          "id": "c",
-          "text_md": "$AC$, then an arc of $7$ cm from $C$, then $AB$"
-        },
-        {
-          "id": "d",
-          "text_md": "$AB$, then the angle at $B$, then $AC$, then $BC$"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
       }
     },
     {
@@ -3678,6 +3818,42 @@
       }
     },
     {
+      "ref": "own-5-5-1-0b-k3-5",
+      "stem_md": "The lines with arrows are parallel.\n\nWork out the size of angle $z$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find an angle beside $z$ that you know. The corresponding angle at the second line is $78^\\circ$.\n\nIt makes a straight line with $z$, so $z = 180 - 78 = 102$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 102,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 78,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_right"
+            },
+            {
+              "line": 2,
+              "spot": "above_left",
+              "text": "z"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "z"
+      }
+    },
+    {
       "ref": "own-5-5-3-0d-k4-1",
       "stem_md": "A triangle has sides of $6$ cm and $11$ cm. The third side is a whole number of centimetres.\n\nWhat is the shortest it can be?",
       "marks": 2,
@@ -3734,6 +3910,20 @@
       }
     },
     {
+      "ref": "own-5-5-3-0d-k4-5",
+      "stem_md": "A triangle has sides of $9$ cm and $14$ cm. The third side is a whole number of centimetres.\n\nWhat is the shortest it can be?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two shorter sides together must be longer than the longest side, or the arcs do not meet.\n\n$14 - 9 = 5$, so a third side of $5$ cm only just reaches and makes a flat line. The third side must be longer than that.\n\nThe next whole number is the shortest length.\n\nThe answer is **$6$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
       "ref": "own-5-5-3-0c-k3-1",
       "stem_md": "Two sides of a triangle are $7$ cm and $4$ cm long. The third side is a whole number of centimetres.\n\nWhat is the greatest length, in cm, that the third side can have?",
       "marks": 2,
@@ -3785,6 +3975,20 @@
       "type": "numeric",
       "answer_key": {
         "value": 19,
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-5-5-3-0c-k3-5",
+      "stem_md": "Two sides of a triangle are $8$ cm and $11$ cm long. The third side is a whole number of centimetres.\n\nWhat is the greatest length, in cm, that the third side can have?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The third side must be shorter than the other two together, or the triangle does not close.\n\n$8 + 11 = 19$, so take the greatest whole number that is less than $19$.\n\nThe answer is **$18$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
         "units": ["cm"],
         "unit_asked": true
       }
@@ -4122,6 +4326,19 @@
       }
     },
     {
+      "ref": "own-5-5-2-0a-k3-5",
+      "stem_md": "A triangle has one exterior angle at each corner. Two of them are $112^\\circ$ and $125^\\circ$.\n\nWork out the size of the third one.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The three exterior angles of a triangle add up to $360^\\circ$, one whole turn.\n\n$360 - 112 - 125 = 123$.\n\nYou can check with the interior angles: $68 + 55 + 57 = 180$.\n\nThe answer is **$123^\\circ$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 123,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
       "ref": "own-5-5-3-0b-k2-1",
       "stem_md": "An angle is bisected. Then one of the two parts is bisected again. The smallest angle is now $18^\\circ$.\n\nWork out the size of the first angle.",
       "marks": 2,
@@ -4170,6 +4387,19 @@
       "type": "numeric",
       "answer_key": {
         "value": 164,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-5-5-3-0b-k2-5",
+      "stem_md": "An angle is bisected. Then one of the two parts is bisected again. The smallest angle is now $27^\\circ$.\n\nWork out the size of the first angle.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work backwards. Bisecting halves an angle, so undo it by doubling.\n\n$27 \\times 2 = 54$ and $54 \\times 2 = 108$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 108,
         "units": ["°", "degrees"]
       }
     },
@@ -5420,6 +5650,12 @@
       "teaches": "year-8/05-angles-and-constructions/5-1-0a-vertically-opposite-angles"
     },
     {
+      "ref": "own-5-5-1-0a-k1-5",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-1-0a-vertically-opposite-angles"
+    },
+    {
       "ref": "own-5-5-1-0a-k2-1",
       "slot": 2,
       "marks": 1,
@@ -5439,6 +5675,12 @@
     },
     {
       "ref": "own-5-5-1-0a-k2-4",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-1-0a-vertically-opposite-angles"
+    },
+    {
+      "ref": "own-5-5-1-0a-k2-5",
       "slot": 2,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-1-0a-vertically-opposite-angles"
@@ -5474,20 +5716,20 @@
       "slot": 4
     },
     {
-      "lesson": "5-3-0d-triangles-from-sides-and-angles",
-      "ref": "e07-arc-from-x",
-      "marks": 1,
-      "slot": 4
-    },
-    {
       "lesson": "5-3-0a-the-perpendicular-bisector",
       "ref": "e03-width-nine",
       "marks": 1,
       "slot": 4
     },
     {
+      "lesson": "5-3-0d-triangles-from-sides-and-angles",
+      "ref": "e06-cannot-build",
+      "marks": 1,
+      "slot": 4
+    },
+    {
       "lesson": "5-3-0e-right-angled-triangles",
-      "ref": "e08-first-step-from-point",
+      "ref": "e04-which-perpendicular",
       "marks": 1,
       "slot": 4
     },
@@ -5511,6 +5753,12 @@
     },
     {
       "ref": "own-5-5-3-0b-k1-4",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-3-0b-the-angle-bisector"
+    },
+    {
+      "ref": "own-5-5-3-0b-k1-5",
       "slot": 5,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0b-the-angle-bisector"
@@ -5540,340 +5788,346 @@
       "teaches": "year-8/05-angles-and-constructions/5-3-0b-the-angle-bisector"
     },
     {
-      "ref": "own-5-5-2-0a-k4-1",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
-    },
-    {
-      "ref": "own-5-5-2-0a-k4-2",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
-    },
-    {
-      "ref": "own-5-5-2-0a-k4-3",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
-    },
-    {
-      "ref": "own-5-5-2-0a-k4-4",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
-    },
-    {
-      "ref": "bank-t041-1",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
-    },
-    {
-      "ref": "bank-t041-2",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
-    },
-    {
-      "ref": "bank-t041-3",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
-    },
-    {
-      "ref": "bank-t041-4",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
-    },
-    {
-      "ref": "own-5-5-2-0a-k1-1",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
-    },
-    {
-      "ref": "own-5-5-2-0a-k1-2",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
-    },
-    {
-      "ref": "own-5-5-2-0a-k1-3",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
-    },
-    {
-      "ref": "own-5-5-2-0a-k1-4",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
-    },
-    {
       "ref": "own-5-5-3-0c-k5-1",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0c-triangles-from-three-sides"
     },
     {
       "ref": "own-5-5-3-0c-k5-2",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0c-triangles-from-three-sides"
     },
     {
       "ref": "own-5-5-3-0c-k5-3",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0c-triangles-from-three-sides"
     },
     {
       "ref": "own-5-5-3-0c-k5-4",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0c-triangles-from-three-sides"
     },
     {
       "ref": "own-5-5-3-0c-k1-1",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0c-triangles-from-three-sides"
     },
     {
       "ref": "own-5-5-3-0c-k1-2",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0c-triangles-from-three-sides"
     },
     {
       "ref": "own-5-5-3-0c-k1-3",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0c-triangles-from-three-sides"
     },
     {
       "ref": "own-5-5-3-0c-k1-4",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0c-triangles-from-three-sides"
     },
     {
       "ref": "own-5-5-3-0c-k2-1",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0c-triangles-from-three-sides"
     },
     {
       "ref": "own-5-5-3-0c-k2-2",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0c-triangles-from-three-sides"
     },
     {
       "ref": "own-5-5-3-0c-k2-3",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0c-triangles-from-three-sides"
     },
     {
       "ref": "own-5-5-3-0c-k2-4",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0c-triangles-from-three-sides"
     },
     {
-      "ref": "bank-t314-1",
-      "slot": 8,
+      "ref": "bank-t041-1",
+      "slot": 7,
       "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
     },
     {
-      "ref": "bank-t314-2",
-      "slot": 8,
+      "ref": "bank-t041-2",
+      "slot": 7,
       "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
     },
     {
-      "ref": "bank-t314-3",
-      "slot": 8,
+      "ref": "bank-t041-3",
+      "slot": 7,
       "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
     },
     {
-      "ref": "bank-t314-4",
-      "slot": 8,
+      "ref": "bank-t041-4",
+      "slot": 7,
       "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
     },
     {
-      "ref": "own-5-5-3-0a-k1-1",
-      "slot": 8,
+      "ref": "bank-t041-5",
+      "slot": 7,
       "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
     },
     {
-      "ref": "own-5-5-3-0a-k1-2",
-      "slot": 8,
+      "ref": "own-5-5-2-0a-k1-1",
+      "slot": 7,
       "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
     },
     {
-      "ref": "own-5-5-3-0a-k1-3",
-      "slot": 8,
+      "ref": "own-5-5-2-0a-k1-2",
+      "slot": 7,
       "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
     },
     {
-      "ref": "own-5-5-3-0a-k1-4",
-      "slot": 8,
+      "ref": "own-5-5-2-0a-k1-3",
+      "slot": 7,
       "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
     },
     {
-      "ref": "own-5-5-3-0a-k2-1",
-      "slot": 8,
+      "ref": "own-5-5-2-0a-k1-4",
+      "slot": 7,
       "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
     },
     {
-      "ref": "own-5-5-3-0a-k2-2",
-      "slot": 8,
+      "ref": "own-5-5-2-0a-k4-1",
+      "slot": 7,
       "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
     },
     {
-      "ref": "own-5-5-3-0a-k2-3",
-      "slot": 8,
+      "ref": "own-5-5-2-0a-k4-2",
+      "slot": 7,
       "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
     },
     {
-      "ref": "own-5-5-3-0a-k2-4",
-      "slot": 8,
+      "ref": "own-5-5-2-0a-k4-3",
+      "slot": 7,
       "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
     },
     {
-      "ref": "own-5-5-3-0a-k3-1",
-      "slot": 8,
+      "ref": "own-5-5-2-0a-k4-4",
+      "slot": 7,
       "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
-    },
-    {
-      "ref": "own-5-5-3-0a-k3-2",
-      "slot": 8,
-      "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
-    },
-    {
-      "ref": "own-5-5-3-0a-k3-3",
-      "slot": 8,
-      "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
-    },
-    {
-      "ref": "own-5-5-3-0a-k3-4",
-      "slot": 8,
-      "marks": 1,
-      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
     },
     {
       "ref": "own-5-5-3-0d-k1-1",
-      "slot": 9,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0d-triangles-from-sides-and-angles"
     },
     {
       "ref": "own-5-5-3-0d-k1-2",
-      "slot": 9,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0d-triangles-from-sides-and-angles"
     },
     {
       "ref": "own-5-5-3-0d-k1-3",
-      "slot": 9,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0d-triangles-from-sides-and-angles"
     },
     {
       "ref": "own-5-5-3-0d-k1-4",
-      "slot": 9,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0d-triangles-from-sides-and-angles"
     },
     {
       "ref": "own-5-5-3-0d-k2-1",
-      "slot": 9,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0d-triangles-from-sides-and-angles"
     },
     {
       "ref": "own-5-5-3-0d-k2-2",
-      "slot": 9,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0d-triangles-from-sides-and-angles"
     },
     {
       "ref": "own-5-5-3-0d-k2-3",
-      "slot": 9,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0d-triangles-from-sides-and-angles"
     },
     {
       "ref": "own-5-5-3-0d-k2-4",
-      "slot": 9,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0d-triangles-from-sides-and-angles"
     },
     {
       "ref": "own-5-5-3-0d-k3-1",
-      "slot": 9,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0d-triangles-from-sides-and-angles"
     },
     {
       "ref": "own-5-5-3-0d-k3-2",
-      "slot": 9,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0d-triangles-from-sides-and-angles"
     },
     {
       "ref": "own-5-5-3-0d-k3-3",
-      "slot": 9,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0d-triangles-from-sides-and-angles"
     },
     {
       "ref": "own-5-5-3-0d-k3-4",
-      "slot": 9,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/05-angles-and-constructions/5-3-0d-triangles-from-sides-and-angles"
     },
     {
       "lesson": "5-3-0d-triangles-from-sides-and-angles",
+      "ref": "e07-arc-from-x",
+      "marks": 1,
+      "slot": 8
+    },
+    {
+      "lesson": "5-3-0d-triangles-from-sides-and-angles",
       "ref": "e20-which-case",
       "marks": 1,
-      "slot": 9
+      "slot": 8
     },
     {
       "lesson": "5-3-0d-triangles-from-sides-and-angles",
       "ref": "e21-asa-angle",
       "marks": 1,
-      "slot": 9
+      "slot": 8
     },
     {
       "lesson": "5-3-0d-triangles-from-sides-and-angles",
       "ref": "e23-not-fixed",
       "marks": 1,
-      "slot": 9
+      "slot": 8
     },
     {
-      "lesson": "5-3-0d-triangles-from-sides-and-angles",
-      "ref": "e06-cannot-build",
+      "ref": "bank-t314-1",
+      "slot": 9,
       "marks": 1,
-      "slot": 9
+      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+    },
+    {
+      "ref": "bank-t314-2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+    },
+    {
+      "ref": "bank-t314-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+    },
+    {
+      "ref": "bank-t314-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+    },
+    {
+      "ref": "own-5-5-3-0a-k1-1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+    },
+    {
+      "ref": "own-5-5-3-0a-k1-2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+    },
+    {
+      "ref": "own-5-5-3-0a-k1-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+    },
+    {
+      "ref": "own-5-5-3-0a-k1-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+    },
+    {
+      "ref": "own-5-5-3-0a-k2-1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+    },
+    {
+      "ref": "own-5-5-3-0a-k2-2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+    },
+    {
+      "ref": "own-5-5-3-0a-k2-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+    },
+    {
+      "ref": "own-5-5-3-0a-k2-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+    },
+    {
+      "ref": "own-5-5-3-0a-k3-1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+    },
+    {
+      "ref": "own-5-5-3-0a-k3-2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+    },
+    {
+      "ref": "own-5-5-3-0a-k3-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
+    },
+    {
+      "ref": "own-5-5-3-0a-k3-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/05-angles-and-constructions/5-3-0a-the-perpendicular-bisector"
     },
     {
       "ref": "own-5-5-3-0e-k3-1",
@@ -5925,6 +6179,12 @@
     },
     {
       "lesson": "5-3-0e-right-angled-triangles",
+      "ref": "e08-first-step-from-point",
+      "marks": 1,
+      "slot": 10
+    },
+    {
+      "lesson": "5-3-0e-right-angled-triangles",
       "ref": "e16-why-at-point",
       "marks": 1,
       "slot": 10
@@ -5938,12 +6198,6 @@
     {
       "lesson": "5-3-0e-right-angled-triangles",
       "ref": "k07-rhs-arc",
-      "marks": 1,
-      "slot": 10
-    },
-    {
-      "lesson": "5-3-0e-right-angled-triangles",
-      "ref": "e04-which-perpendicular",
       "marks": 1,
       "slot": 10
     },
@@ -6140,6 +6394,12 @@
       "teaches": "year-8/05-angles-and-constructions/5-1-0b-angles-and-parallel-lines"
     },
     {
+      "ref": "own-5-5-1-0b-k3-5",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/05-angles-and-constructions/5-1-0b-angles-and-parallel-lines"
+    },
+    {
       "ref": "own-5-5-3-0d-k4-1",
       "slot": 14,
       "marks": 2,
@@ -6164,14 +6424,20 @@
       "teaches": "year-8/05-angles-and-constructions/5-3-0d-triangles-from-sides-and-angles"
     },
     {
-      "lesson": "5-3-0a-the-perpendicular-bisector",
-      "ref": "e10-rhombus-perimeter",
+      "ref": "own-5-5-3-0d-k4-5",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/05-angles-and-constructions/5-3-0d-triangles-from-sides-and-angles"
+    },
+    {
+      "lesson": "5-3-0e-right-angled-triangles",
+      "ref": "e13-foot-coordinate",
       "marks": 2,
       "slot": 15
     },
     {
-      "lesson": "5-3-0a-the-perpendicular-bisector",
-      "ref": "e11-isosceles-apex",
+      "lesson": "5-3-0e-right-angled-triangles",
+      "ref": "e14-triangle-qab",
       "marks": 2,
       "slot": 15
     },
@@ -6200,20 +6466,20 @@
       "slot": 16
     },
     {
-      "lesson": "5-3-0e-right-angled-triangles",
-      "ref": "e13-foot-coordinate",
-      "marks": 2,
-      "slot": 16
-    },
-    {
-      "lesson": "5-3-0e-right-angled-triangles",
-      "ref": "e14-triangle-qab",
-      "marks": 2,
-      "slot": 16
-    },
-    {
       "lesson": "5-3-0b-the-angle-bisector",
       "ref": "e12-coordinate-bisector",
+      "marks": 2,
+      "slot": 16
+    },
+    {
+      "lesson": "5-3-0a-the-perpendicular-bisector",
+      "ref": "e10-rhombus-perimeter",
+      "marks": 2,
+      "slot": 16
+    },
+    {
+      "lesson": "5-3-0a-the-perpendicular-bisector",
+      "ref": "e11-isosceles-apex",
       "marks": 2,
       "slot": 16
     },
@@ -6237,6 +6503,12 @@
     },
     {
       "ref": "own-5-5-3-0c-k3-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/05-angles-and-constructions/5-3-0c-triangles-from-three-sides"
+    },
+    {
+      "ref": "own-5-5-3-0c-k3-5",
       "slot": 17,
       "marks": 2,
       "teaches": "year-8/05-angles-and-constructions/5-3-0c-triangles-from-three-sides"
@@ -6314,6 +6586,12 @@
       "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
     },
     {
+      "ref": "own-5-5-2-0a-k3-5",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/05-angles-and-constructions/5-2-0a-the-exterior-angle-of-a-triangle"
+    },
+    {
       "ref": "own-5-5-3-0b-k2-1",
       "slot": 19,
       "marks": 2,
@@ -6333,6 +6611,12 @@
     },
     {
       "ref": "own-5-5-3-0b-k2-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/05-angles-and-constructions/5-3-0b-the-angle-bisector"
+    },
+    {
+      "ref": "own-5-5-3-0b-k2-5",
       "slot": 19,
       "marks": 2,
       "teaches": "year-8/05-angles-and-constructions/5-3-0b-the-angle-bisector"
