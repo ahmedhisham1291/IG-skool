@@ -13,6 +13,9 @@ const side = (q, name, unit = 1) =>
   );
 
 const hand = {
+  'read 6': 'A Venn diagram for each group',
+  'read 5': 'It is measured: make classes, then two frequency polygons',
+  'read 4': 'A two-way table',
   'read 1': (q) => q.pic[1].v.map(sum),
   'read 2': [24 / 4, 40 / 4],
   'read 3': (q) => [0, 1].map((i) => sum(q.pic[1].v.map((part) => part[i]))),

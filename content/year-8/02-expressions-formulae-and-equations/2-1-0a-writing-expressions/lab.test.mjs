@@ -6,6 +6,8 @@ import { onlyOne, same } from '../../../../tooling/labs/algebra-check.mjs';
 import { checkLab } from '../../../../tooling/labs/plain-check.mjs';
 
 const hand = {
+  'work 5': '*t* is the variable, and 11 is the constant',
+  'work 4': (o) => !o.includes('^{'),
   'work 3': [7],
   'practice 5': (t) => same(t, '7 ÷ 8 × *x*'),
   'practice 8': [2 * 8, 2 * 3, 8 * 3],

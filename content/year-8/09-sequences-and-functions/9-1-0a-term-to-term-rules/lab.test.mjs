@@ -15,6 +15,7 @@ const terms = (first, next, many) => {
 const list = (q) => q.eq.match(/−?[\d.]+/g).map((t) => Number(t.replace('−', '-')));
 
 const hand = {
+  'work 3': [3, 3, 4, 5, 1, 4],
   'work 1': terms(9, (x) => x + 8, 4).slice(1),
   'work 2': [45 / 3, 45 / 3 / 3],
   'practice 1': [terms(14, (x) => x + 9, 3)[2]],

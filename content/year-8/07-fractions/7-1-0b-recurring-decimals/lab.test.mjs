@@ -9,6 +9,7 @@ import { checkLab } from '../../../../tooling/labs/plain-check.mjs';
 const digits = (n, d, places) => Math.floor((n * 10 ** places) / d) / 10 ** places;
 
 const hand = {
+  'work 3': '2.6̇ h',
   'work 1': [digits(38, 99, 6), digits(35, 90, 6)],
   'work 2': [Math.floor(70 / 9), Math.round((16 / 9) * 100) / 100],
   'practice 1': '0.7̇',

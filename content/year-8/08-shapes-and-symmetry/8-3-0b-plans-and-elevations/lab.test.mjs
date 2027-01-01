@@ -11,6 +11,7 @@ const side = (map) => sum(map.map((r) => Math.max(...r)));
 const box = (q) => q.pic[1];
 
 const hand = {
+  'work 3': 'One is the mirror picture of the other',
   'work 1': (q) => [box(q).h, box(q).w],
   'work 2': (q) => [plan(q.pic[1]), sum(q.pic[1].flat())],
   'practice 1': (q) => [box(q).w, box(q).h],

@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { checkLab } from '../../../../tooling/labs/plain-check.mjs';
 
 const hand = {
+  'work 3': [2 * 4 - 3, 2 * -1 - 3, (9 + 3) / 2],
   'work 1': [3, 0, 10].map((x) => x * 5 + 2),
   'work 2': [2, 9].map((x) => 3 * x - 7),
   'practice 1': [(4 + 6) * 2],

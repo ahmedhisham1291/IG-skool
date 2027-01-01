@@ -2946,6 +2946,31 @@
               hint: 'It is the number in front of the letter.',
               ok: '7*w* is 7 × *w*, so the coefficient is 7.',
             },
+            {
+              q: 'In a linear expression the letter has no power: no *x*^{2} and no *x*^{3}. Tap every linear expression.',
+              cols: 2,
+              options: ['4*x* − 9', '*x*^{2} + 1', '[[*x*/2]] + 3', '7 − *x*', '2*x*^{3}'],
+              a: ['4*x* − 9', '[[*x*/2]] + 3', '7 − *x*'],
+              why: { '*x*^{2} + 1': 'Here *x* is squared.', '2*x*^{3}': 'Here *x* is cubed.' },
+              hint: 'Look for a small number above the letter.',
+              ok: 'You may multiply *x*, divide it, and add or subtract a number.',
+            },
+            {
+              q: 'A variable can change. A constant is a number that stands alone. What is right for 6*t* + 11?',
+              options: [
+                '6 is the variable, and *t* is the constant',
+                '11 is the variable, and 6 is the constant',
+                '*t* is the variable, and 11 is the constant',
+              ],
+              a: 2,
+              why: [
+                '6 is a fixed number. It is the coefficient of *t*.',
+                '11 is always 11. It cannot change.',
+                '',
+              ],
+              hint: 'Which one can have many values?',
+              ok: 'And 6 is the coefficient: it multiplies the variable.',
+            },
           ],
           practice: [
             {

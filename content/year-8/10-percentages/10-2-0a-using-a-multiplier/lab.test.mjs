@@ -9,6 +9,8 @@ const round = (x, places = 6) => Math.round(x * 10 ** places) / 10 ** places;
 const times = (percent) => round((100 + percent) / 100);
 
 const hand = {
+  'work 4': [129 / 150, 14],
+  'work 3': [92 / 80, 15],
   'work 1': [times(17), round(600 * times(17))],
   'work 2': [times(-6), round(350 * times(-6))],
   'practice 1': [times(90)],

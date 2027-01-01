@@ -4228,6 +4228,50 @@
               hint: 'How high is the whole bar?',
               ok: 'A compound bar shows each part and the total.',
             },
+            {
+              q: 'You want to show exactly how many boys and how many girls walk, cycle or take the bus. Everybody must see every number. What do you draw?',
+              options: ['A scatter graph', 'A pie chart for the whole class', 'A two-way table'],
+              a: 2,
+              why: [
+                'A scatter graph needs two measurements for each person.',
+                'Then you do not see the boys and the girls apart.',
+                '',
+              ],
+              hint: 'Two questions at once: boy or girl, and which way?',
+              ok: 'Rows for one question and columns for the other one.',
+            },
+            {
+              q: 'You have the heights of 80 plants in two gardens. Before you choose a chart you ask: is the data counted or measured? Which answer is right, and which chart fits?',
+              options: [
+                'It is counted: a bar for every height',
+                'It does not matter: a pie chart for each garden',
+                'It is measured: make classes, then two frequency polygons',
+              ],
+              a: 2,
+              why: [
+                'A height can have any value, like 12.7 cm. There would be too many bars.',
+                'A pie chart shows parts of a whole. It does not show the order of the heights.',
+                '',
+              ],
+              hint: 'Can a height be 12.7 cm?',
+              ok: 'Measured data is continuous, so you group it.',
+            },
+            {
+              q: 'You ask two groups: who plays chess, who plays music, and who does both? What shows this best?',
+              options: [
+                'A time series graph',
+                'A Venn diagram for each group',
+                'A stem-and-leaf diagram',
+              ],
+              a: 1,
+              why: [
+                'Nothing changes over time here.',
+                '',
+                'It shows numbers that you measured or counted for each person.',
+              ],
+              hint: 'Some people do both.',
+              ok: 'The part where the circles overlap shows who does both.',
+            },
           ],
           practice: [
             {

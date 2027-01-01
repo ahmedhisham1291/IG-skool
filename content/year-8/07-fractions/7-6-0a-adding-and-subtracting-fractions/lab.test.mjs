@@ -13,6 +13,7 @@ import {
 import { checkLab } from '../../../../tooling/labs/plain-check.mjs';
 
 const hand = {
+  'work 3': [5, 6, 1, 4],
   'work 1': (q) => [2 * 5, 3 * 7, ...asFraction(q.eq)],
   'work 2': (q) => [(6 * 9) / hcf(6, 9), ...asFraction(q.eq)],
   'practice 1': (q) => asFraction(q.eq),

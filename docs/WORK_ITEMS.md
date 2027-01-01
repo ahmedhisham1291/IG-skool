@@ -633,6 +633,10 @@ Asked by the owner on 31 December 2026: an Android app to install from a link th
 
 Asked by the owner on 1 January 2027: publish the newest build on the App Store. Done when: the pictures say "Level" and show the lab at its full size, the texts match what is live, and build 13 is on TestFlight.
 
+## W550 The parts of the books that no lab had
+
+Part of what the owner asked on 1 January 2027 (docs/adr/0190): a check of every section of the learner's books of Levels 8 and 9, goal by goal, found small parts that no lab practised. Done when: each of these parts has a question in its lab and CI is green. Still to write: notes and quiz questions of the parts that only a lab has, and a lesson of its own for the straight-line graphs from real life of Level 9 (10.4), which today stand in the labs of 10.4 and in the recap placed there. It must arrive with its video, notes, quiz and lab together, because an unfinished lesson hides the exam of its chapter.
+
 ## W548 Nothing in the books is missing: the labs
 
 Asked by the owner on 1 January 2027: every topic of the learner's books of Levels 7, 8 and 9 has a place in our lessons and labs; what is missing is added, and teaching more is fine (docs/adr/0190). Order: the labs made from topic names first (Level 9 chapters 6, 8, 10 and 11, Level 8 chapters 5 to 10 and 14), then every other chapter goal by goal. Done when: every goal of every section is taught in a lesson and practised in a lab, and CI is green.
