@@ -126,6 +126,66 @@
       }
     },
     {
+      "ref": "bank-t192-5",
+      "stem_md": "Which is the largest amount of computer memory?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each unit is about $1000$ times the one before it: KB, MB, GB, TB.\n\nChange them all to GB to compare. A big number in front does not make a big amount when the unit is small.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "75 000 KB"
+        },
+        {
+          "id": "b",
+          "text_md": "1.2 TB"
+        },
+        {
+          "id": "c",
+          "text_md": "1800 GB"
+        },
+        {
+          "id": "d",
+          "text_md": "900 000 MB"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t192-6",
+      "stem_md": "Which is the largest amount of computer memory?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each unit is about $1000$ times the one before it: KB, MB, GB, TB.\n\nChange them all to GB to compare. A big number in front does not make a big amount when the unit is small.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "95 GB"
+        },
+        {
+          "id": "b",
+          "text_md": "800 000 MB"
+        },
+        {
+          "id": "c",
+          "text_md": "2600 GB"
+        },
+        {
+          "id": "d",
+          "text_md": "2 TB"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
       "ref": "bank-t328-1",
       "stem_md": "Which unit is best for the mass of a ship?",
       "marks": 1,
@@ -239,6 +299,66 @@
         {
           "id": "d",
           "text_md": "megabytes"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t328-5",
+      "stem_md": "Which unit is best for the memory of a laptop?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A laptop stores a great deal, and $1$ gigabyte is about $1000$ megabytes. A milligram is a mass, and a microlitre is a volume.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "milligrams"
+        },
+        {
+          "id": "b",
+          "text_md": "kilometres"
+        },
+        {
+          "id": "c",
+          "text_md": "gigabytes"
+        },
+        {
+          "id": "d",
+          "text_md": "microlitres"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t328-6",
+      "stem_md": "Which unit is best for the mass of a grain of sand?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A grain of sand is very light, and $1$ milligram is a thousandth of a gram. A millimetre is a length, not a mass.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "milligrams"
+        },
+        {
+          "id": "b",
+          "text_md": "millimetres"
+        },
+        {
+          "id": "c",
+          "text_md": "gigabytes"
+        },
+        {
+          "id": "d",
+          "text_md": "tonnes"
         }
       ],
       "answer_key": {
@@ -366,6 +486,66 @@
       }
     },
     {
+      "ref": "bank-t193-5",
+      "stem_md": "Which length is the shortest?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the units first. A nanometre (nm) is one thousand-millionth of a metre, so even hundreds of nanometres are far less than a millimetre.\n\nThe number in front matters only when the units are equal.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "0.2 m"
+        },
+        {
+          "id": "b",
+          "text_md": "600 nm"
+        },
+        {
+          "id": "c",
+          "text_md": "7 mm"
+        },
+        {
+          "id": "d",
+          "text_md": "35 cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t193-6",
+      "stem_md": "Which length is the shortest?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the units first. A nanometre (nm) is one thousand-millionth of a metre, so even hundreds of nanometres are far less than a millimetre.\n\nThe number in front matters only when the units are equal.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "60 cm"
+        },
+        {
+          "id": "b",
+          "text_md": "850 nm"
+        },
+        {
+          "id": "c",
+          "text_md": "0.07 m"
+        },
+        {
+          "id": "d",
+          "text_md": "9 mm"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
       "ref": "bank-t327-1",
       "stem_md": "Change $1200$ mm² to cm².",
       "marks": 1,
@@ -420,6 +600,36 @@
       "type": "numeric",
       "answer_key": {
         "value": 0.9,
+        "units": ["cm^2"],
+        "unit_asked": true,
+        "units_strict": true
+      }
+    },
+    {
+      "ref": "bank-t327-5",
+      "stem_md": "Change $560$ mm² to cm².",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$1$ cm is $10$ mm, so $1$ cm² is $10 \\times 10 = 100$ mm².\n\n$560 \\div 100 = 5.6$ cm². Dividing by $10$ changes only a length.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5.6,
+        "units": ["cm^2"],
+        "unit_asked": true,
+        "units_strict": true
+      }
+    },
+    {
+      "ref": "bank-t327-6",
+      "stem_md": "Change $2400$ mm² to cm².",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$1$ cm is $10$ mm, so $1$ cm² is $10 \\times 10 = 100$ mm².\n\n$2400 \\div 100 = 24$ cm². Dividing by $10$ changes only a length.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
         "units": ["cm^2"],
         "unit_asked": true,
         "units_strict": true
@@ -1524,6 +1734,114 @@
       "figure_check": {
         "by_eye": "(50*60 + 50*24/2) / 500 = 7.20, round up"
       }
+    },
+    {
+      "ref": "bank-t326-5",
+      "stem_md": "The field is a rectangle joined to a triangle. One bag of grass seed covers $650$ m².\n\nHow many bags are needed to cover the whole field?",
+      "marks": 4,
+      "calculator": true,
+      "solution_md": "Rectangle: $90 \\times 40 = 3600$. Triangle: $\\frac{1}{2} \\times 90 \\times 20 = 900$. Together $4500$ m².\n\n$4500 \\div 650 = 6.92\\ldots$\n\n$6$ bags are not enough, so round up to $7$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["bags"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 90,
+            "height": 40,
+            "fill": "shaded"
+          },
+          {
+            "shape": "triangle",
+            "at": [0, 40],
+            "given": {
+              "base": 90,
+              "height": 20,
+              "apex": 45
+            },
+            "fill": "shaded",
+            "names": ["E", "F", "G"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "heights": [
+          {
+            "from": "G",
+            "to": "EF",
+            "text": "20 m"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(90*40 + 90*20/2) / 650 = 6.92, round up"
+      }
+    },
+    {
+      "ref": "bank-t326-6",
+      "stem_md": "The field is a rectangle joined to a triangle. One bag of grass seed covers $450$ m².\n\nHow many bags are needed to cover the whole field?",
+      "marks": 4,
+      "calculator": true,
+      "solution_md": "Rectangle: $70 \\times 40 = 2800$. Triangle: $\\frac{1}{2} \\times 70 \\times 30 = 1050$. Together $3850$ m².\n\n$3850 \\div 450 = 8.55\\ldots$\n\n$8$ bags are not enough, so round up to $9$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["bags"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 70,
+            "height": 40,
+            "fill": "shaded"
+          },
+          {
+            "shape": "triangle",
+            "at": [0, 40],
+            "given": {
+              "base": 70,
+              "height": 30,
+              "apex": 35
+            },
+            "fill": "shaded",
+            "names": ["E", "F", "G"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ],
+        "heights": [
+          {
+            "from": "G",
+            "to": "EF",
+            "text": "30 m"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(70*40 + 70*30/2) / 450 = 8.56, round up"
+      }
     }
   ],
   "items": [
@@ -1660,6 +1978,18 @@
       "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
     },
     {
+      "ref": "bank-t192-5",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
+    },
+    {
+      "ref": "bank-t192-6",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
+    },
+    {
       "ref": "bank-t328-1",
       "slot": 11,
       "marks": 1,
@@ -1679,6 +2009,18 @@
     },
     {
       "ref": "bank-t328-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
+    },
+    {
+      "ref": "bank-t328-5",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
+    },
+    {
+      "ref": "bank-t328-6",
       "slot": 11,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0a-large-and-small-units"
@@ -1708,6 +2050,18 @@
       "teaches": "year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units"
     },
     {
+      "ref": "bank-t193-5",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units"
+    },
+    {
+      "ref": "bank-t193-6",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units"
+    },
+    {
       "ref": "bank-t327-1",
       "slot": 13,
       "marks": 1,
@@ -1727,6 +2081,18 @@
     },
     {
       "ref": "bank-t327-4",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units"
+    },
+    {
+      "ref": "bank-t327-5",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units"
+    },
+    {
+      "ref": "bank-t327-6",
       "slot": 13,
       "marks": 1,
       "teaches": "year-8/107-shapes-and-measurements/7-3-0b-converting-large-and-small-units"
@@ -1816,18 +2182,6 @@
       "marks": 2
     },
     {
-      "lesson": "7-2-0a-areas-of-compound-shapes",
-      "ref": "x7-compound-in-pi-a",
-      "slot": 18,
-      "marks": 2
-    },
-    {
-      "lesson": "7-2-0a-areas-of-compound-shapes",
-      "ref": "x7-compound-in-pi-b",
-      "slot": 18,
-      "marks": 2
-    },
-    {
       "ref": "bank-t323-1",
       "slot": 18,
       "marks": 2,
@@ -1850,6 +2204,18 @@
       "slot": 18,
       "marks": 2,
       "teaches": "year-8/107-shapes-and-measurements/7-2-0a-areas-of-compound-shapes"
+    },
+    {
+      "lesson": "7-2-0a-areas-of-compound-shapes",
+      "ref": "x7-l-shape-a",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "lesson": "7-2-0a-areas-of-compound-shapes",
+      "ref": "x7-l-shape-b",
+      "slot": 18,
+      "marks": 2
     },
     {
       "ref": "bank-t325-1",
@@ -1877,6 +2243,18 @@
     },
     {
       "lesson": "7-2-0a-areas-of-compound-shapes",
+      "ref": "x7-compound-in-pi-a",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "lesson": "7-2-0a-areas-of-compound-shapes",
+      "ref": "x7-compound-in-pi-b",
+      "slot": 18,
+      "marks": 2
+    },
+    {
+      "lesson": "7-2-0a-areas-of-compound-shapes",
       "ref": "x7-hole-a",
       "slot": 18,
       "marks": 2
@@ -1884,18 +2262,6 @@
     {
       "lesson": "7-2-0a-areas-of-compound-shapes",
       "ref": "x7-hole-b",
-      "slot": 18,
-      "marks": 2
-    },
-    {
-      "lesson": "7-2-0a-areas-of-compound-shapes",
-      "ref": "x7-l-shape-a",
-      "slot": 18,
-      "marks": 2
-    },
-    {
-      "lesson": "7-2-0a-areas-of-compound-shapes",
-      "ref": "x7-l-shape-b",
       "slot": 18,
       "marks": 2
     },
@@ -2063,6 +2429,18 @@
     },
     {
       "ref": "bank-t326-4",
+      "slot": 24,
+      "marks": 4,
+      "teaches": "year-8/107-shapes-and-measurements/7-2-0a-areas-of-compound-shapes"
+    },
+    {
+      "ref": "bank-t326-5",
+      "slot": 24,
+      "marks": 4,
+      "teaches": "year-8/107-shapes-and-measurements/7-2-0a-areas-of-compound-shapes"
+    },
+    {
+      "ref": "bank-t326-6",
       "slot": 24,
       "marks": 4,
       "teaches": "year-8/107-shapes-and-measurements/7-2-0a-areas-of-compound-shapes"
