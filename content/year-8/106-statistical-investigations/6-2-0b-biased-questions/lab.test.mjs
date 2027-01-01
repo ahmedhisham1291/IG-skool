@@ -9,6 +9,7 @@ const percent = (part, all) => (part * 100) / all;
 const hand = {
   'work 1': [percent(90, 120), percent(54, 120), percent(90 - 54, 120)],
   'work 2': [percent(118, 200), 0],
+  'work 3': (o) => !/baker says|yesterday/.test(o),
   'practice 1': 'What did you think of the film?',
   'practice 2': 'How was the trip: good, all right or bad?',
   'practice 3': 'Do you copy homework?',

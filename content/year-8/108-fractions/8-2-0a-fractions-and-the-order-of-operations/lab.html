@@ -3569,6 +3569,17 @@
               hint: '1[[1/4]] + [[2/4]]. Then double it.',
               ok: '2 × 1[[3/4]] = 3[[1/2]].',
             },
+            {
+              q: 'Estimate first: round each number to the nearest whole number.',
+              eq: '6[[1/8]] − (1[[3/4]] + 2[[1/6]])',
+              parts: ['Estimate: ', 2, '\nExact: ', 2, 5, { v: 24, low: 1 }],
+              why: [
+                [[6, 2, 5, 24], 'Work out the bracket first: 2 + 2.'],
+                [[2, 3, 11, 12], 'That is the bracket. Take it away from 6[[1/8]].'],
+              ],
+              hint: '6 − (2 + 2), then 6[[1/8]] − 3[[11/12]].',
+              ok: 'The exact answer is close to the estimate.',
+            },
           ],
           practice: [
             {
@@ -3605,15 +3616,15 @@
               ok: '[[5/6]] − [[2/6]] = [[3/6]].',
             },
             {
-              q: 'Work out. Write the simplest form.',
-              eq: '([[2/3]])^{2} × [[3/4]]',
-              parts: [1, { v: 3, low: 1 }],
+              q: 'A square with side 1[[1/2]] m stands next to a rectangle that is 1[[1/2]] m wide and 2[[2/3]] m long. Find the total area.',
+              parts: [6, 1, { v: 4, low: 1 }, ' m²'],
               why: [
-                [[1, 4], 'You multiplied first. The power comes first.'],
-                [[1, 1], 'The bracket means: square the 3 too.'],
+                [[2, 1, 4], 'That is only the square.'],
+                [[4, 0, 1], 'That is only the rectangle.'],
+                [[5, 2, 3], 'Multiply for an area, do not add.'],
               ],
-              hint: '([[2/3]])^{2} = [[4/9]].',
-              ok: '[[4/9]] × [[3/4]] = [[1/3]].',
+              hint: '([[3/2]])^{2} and [[3/2]] × [[8/3]].',
+              ok: '[[9/4]] + 4 = 6[[1/4]].',
             },
             {
               q: 'What do you work out first?',
@@ -3653,15 +3664,14 @@
               ok: '[[8/8]] − [[1/8]].',
             },
             {
-              q: 'Work out from left to right.',
-              eq: '[[3/4]] ÷ [[3/8]] ÷ 2',
-              parts: [1, ''],
+              q: 'A triangle has a perimeter of 12 m. Two sides are 3[[3/4]] m and 4[[5/6]] m. How long is the third side?',
+              parts: [3, 5, { v: 12, low: 1 }, ' m'],
               why: [
-                [[4], 'You began with [[3/8]] ÷ 2. Go from left to right.'],
-                [[2], 'That is the first step. Now divide by 2.'],
+                [[8, 7, 12], 'These are the two sides together. Take them away from 12.'],
+                [[4, 5, 12], '12 − 8[[7/12]] is less than 4.'],
               ],
-              hint: '[[3/4]] × [[8/3]] = 2.',
-              ok: '2 ÷ 2 = 1.',
+              hint: '12 − (3[[3/4]] + 4[[5/6]]).',
+              ok: '3[[3/4]] + 4[[5/6]] = 8[[7/12]], and 12 − 8[[7/12]] = 3[[5/12]].',
             },
             {
               q: 'Find the value for *x* = [[1/2]] and *y* = [[2/3]].',

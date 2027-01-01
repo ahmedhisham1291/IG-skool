@@ -14,6 +14,8 @@ const seen =
 const hand = {
   'work 1': seen('x', 'y'),
   'work 2': (q) => [130, letter(q.pic[1], 'x')],
+  'work 3': [3, 4, 5].map((x) => (x * 360) / 12),
+  'work 4': [360 - 95 - 80 - 110, 180 - (360 - 95 - 80 - 110)],
   'practice 1': seen('x'),
   'practice 2': seen('x'),
   'practice 3': '*a* and *c*',
@@ -24,11 +26,7 @@ const hand = {
     assert.deepEqual([letter(q.pic[1], '2x'), letter(q.pic[1], '3x')], [2 * x, 3 * x]);
     return [x];
   },
-  'practice 7': (q) => {
-    const x = 84 / (4 - 1);
-    assert.deepEqual([letter(q.pic[1], 'x'), letter(q.pic[1], '4x')], [x, 4 * x]);
-    return [x];
-  },
+  'practice 7': 'No, the third one would be 185°',
   'practice 8': [360 - 130 - 110],
   'practice 9': 'Yes, when the angle next to it is more than 90°',
   'practice 10': seen('x', 'y'),

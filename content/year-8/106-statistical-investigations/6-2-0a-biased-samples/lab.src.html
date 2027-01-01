@@ -100,6 +100,25 @@
               ],
               ok: 'Ask three things: where, when, and who did not answer?',
             },
+            {
+              q: 'A school asks its parents about a new uniform. What is the weak point of each way?',
+              groups: ['It misses people', 'Few people answer', 'It takes long'],
+              items: [
+                [
+                  'You ask the parents who wait at the gate',
+                  0,
+                  'Parents of children who take the bus are not there.',
+                ],
+                ['You phone all 400 families one by one', 2, 'That is many evenings of work.'],
+                ['A paper form goes home in the school bags', 1, 'Many forms stay in the bags.'],
+                [
+                  'You ask at the evening for new parents',
+                  0,
+                  'Parents of older pupils are not there.',
+                ],
+              ],
+              ok: 'Every way has a weak point. Two ways together are often better.',
+            },
           ],
           work: [
             {
@@ -123,6 +142,17 @@
               ],
               hint: '300 ÷ 15.',
               ok: 'Everybody has the same chance.',
+            },
+            {
+              q: '480 families get a form about a new road. 168 forms come back.',
+              parts: ['Forms that came back: ', 35, '%\nFamilies who did not answer: ', 312],
+              why: [
+                [[168, 312], '168 is the number. Divide it by 480.'],
+                [[65, 312], 'That is the part that did not come back.'],
+                [[35, 168], 'These did answer.'],
+              ],
+              hint: '168 ÷ 480 × 100, and 480 − 168.',
+              ok: 'Families who are angry about the road may answer more often. That makes a bias.',
             },
           ],
           practice: [
@@ -188,12 +218,20 @@
               ok: 'In these three places there are more swimmers than in the whole town.',
             },
             {
-              q: 'How often do people fly? Which sample is better?',
-              options: ['1000 people at an airport', '50 people drawn from a list of everybody'],
-              a: 1,
-              why: ['It is large, but all of them are at an airport.', ''],
-              hint: 'What do the 1000 have in common?',
-              ok: 'More people do not repair a wrong place.',
+              q: 'A coach picks 6 of his 30 players. They say if the training is good. How can you make the sample fair?',
+              options: [
+                'He picks 10 players',
+                'Ask the 6 best players',
+                'Draw 6 of the 30 names from a box',
+              ],
+              a: 2,
+              why: [
+                'He can still pick the ones who like it.',
+                'They often like the training more.',
+                '',
+              ],
+              hint: 'Who chooses now?',
+              ok: 'Now luck chooses, not the coach.',
             },
             {
               q: 'A zoo counts its visitors every 7th day. The first day is a Friday. What is wrong?',

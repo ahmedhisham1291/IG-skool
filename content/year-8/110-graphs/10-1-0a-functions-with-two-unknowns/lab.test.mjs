@@ -17,17 +17,25 @@ const solve = (eq, letter, known = {}) => {
 const hand = {
   'work 1': (q) => [calc('2*k* + 0.5*m*', { k: 9, m: 14 }), solve(q.eq, 'm', { C: 40, k: 15 })],
   'work 2': (q) => [solve(q.eq, 'S', { r: 12, w: 5 }), solve(q.eq, 'w', { S: 30, r: 9 })],
-  'practice 1': '*T* = 9*x* + 4*y*',
-  'practice 2': (q) => [solve(q.eq, 'T', { x: 2, y: 5 })],
+  'practice 1': '*x* pens at 3 dollars and *y* books at 8 dollars cost 50 dollars',
+  'work 3': '*x* + *y* = 64',
+  'work 4': (q) => {
+    const [cards, score] = q.eq.split('\n');
+    const r = Array.from({ length: 13 }, (_, n) => n).find((n) =>
+      holdsAt(score, { s: n, l: solve(cards, 'l', { s: n }) }),
+    );
+    return [r, 12 - r];
+  },
+  'practice 2': '*m* = 2*z* − 5',
   'practice 3': (q) => [solve(q.eq, 'b', { a: 2 })],
   'practice 4': '*x* = 4, *y* = 2',
   'practice 5': [solve('*P* = 2*l* + 2*w*', 'l', { P: 30, w: 4 })],
   'practice 6': [
     Array.from({ length: 9 }, (_, long) => 32 - 8 * long).filter((r) => r >= 0).length,
   ],
-  'practice 7': (q) => [solve(q.eq, 'b', { a: 3 })],
+  'practice 7': (q) => [solve(q.eq, 'x', { y: 0 })],
   'practice 8': 'There is no half box',
-  'practice 9': (q) => [solve(q.eq, 'k', { s: 8, m: 12 })],
+  'practice 9': '*c* = 2*s*',
   'practice 10': 'It goes down by 3',
 };
 

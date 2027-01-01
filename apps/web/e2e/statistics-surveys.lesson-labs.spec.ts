@@ -77,6 +77,8 @@ const WALKS: Walk[] = [
       async (lab) => {
         const [where, when, who] = ['The place', 'The time', 'Who answers'];
         await play(lab, [where, when, who, where, who], 'where, when, and who');
+        const miss = 'It misses people';
+        await play(lab, [miss, 'It takes long', 'Few people answer', miss], 'Two ways together');
       },
       'work',
     ],

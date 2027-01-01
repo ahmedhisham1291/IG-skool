@@ -4196,6 +4196,27 @@
               hint: '*x* + *x* = 130.',
               ok: '65 + 65 + 50 = 180.',
             },
+            {
+              q: 'The three exterior angles of a triangle are in the ratio 3 : 4 : 5. Find them.',
+              parts: [90, '°, ', 120, '° and ', 150, '°'],
+              why: [
+                [[45, 60, 75], 'Exterior angles make 360° together, not 180°.'],
+                [[3, 4, 5], 'These are the parts. One part is 360° ÷ 12.'],
+              ],
+              hint: 'All exterior angles together make 360°, and 3 + 4 + 5 = 12.',
+              ok: 'One part is 30°. The angles inside are 90°, 60° and 30°.',
+              any: true,
+            },
+            {
+              q: 'Three angles of a quadrilateral are 95°, 80° and 110°. Find the fourth angle, and the exterior angle next to it.',
+              parts: ['Fourth angle: ', 75, '°\nExterior angle: ', 105, '°'],
+              why: [
+                [[105, 75], 'It is the other way round. The four angles inside make 360°.'],
+                [[75, 285], 'The exterior angle makes 180° with the angle inside, not 360°.'],
+              ],
+              hint: '360° − 95° − 80° − 110°.',
+              ok: '75 + 105 = 180.',
+            },
           ],
           practice: [
             {
@@ -4262,9 +4283,9 @@
                   ],
                 },
               ],
-              options: ['*a* and *b*', '*b* and *c*', '*a* and *c*', 'All three'],
-              a: 2,
-              why: ['*b* touches *d*.', '*b* touches *d*.', '', 'All three make 180°.'],
+              options: ['*a* and *b*', '*a* and *c*', '*b* and *c*', 'All three'],
+              a: 1,
+              why: ['*b* touches *d*.', '', '*b* touches *d*.', 'All three make 180°.'],
               hint: 'Take the two that do not touch *d*.',
               ok: '*a* + *c* = *d*.',
             },
@@ -4298,15 +4319,15 @@
             {
               q: 'The angles at A and B inside are 50° and 70°. A student says: "The exterior angle at B is 50° + 70° = 120°." What is wrong?',
               options: [
-                'The angles must be subtracted',
                 '70° is next to it, not far away',
+                'The angles must be subtracted',
                 'It must be 130°, because 180 − 50 = 130',
                 'Nothing is wrong',
               ],
-              a: 1,
+              a: 0,
               why: [
-                'The two far angles are added.',
                 '',
+                'The two far angles are added.',
                 '50° is not next to it.',
                 'Which two angles do not touch the exterior angle at B?',
               ],
@@ -4338,28 +4359,20 @@
               ok: 'The angles are 40° and 60°.',
             },
             {
-              q: 'Find *x*.',
-              pic: [
-                'fig',
-                {
-                  p: { A: [0, 0], B: [5, 0], C: [4.12, 2.19], D: [7.4, 0] },
-                  shapes: ['ABC'],
-                  lines: [['B', 'D']],
-                  arcs: [
-                    ['B', 'A', 'C', 'x'],
-                    ['A', 'C', 'B', '84°'],
-                    ['D', 'B', 'C', '4x'],
-                  ],
-                },
+              q: 'Can a triangle have exterior angles of 85° and 90° at two of its corners?',
+              options: [
+                'Yes, the third one is 185°',
+                'No, the third one would be 185°',
+                'Yes, every pair is possible',
               ],
-              parts: ['*x* = ', 28],
+              a: 1,
               why: [
-                [[21], '4*x* = *x* + 84. Take *x* away first.'],
-                [[112], 'That is 4*x*. Divide by 4.'],
-                [[24], '84° is not next to 4*x*. Use the two far angles.'],
+                'An exterior angle is less than 180°.',
+                '',
+                'Work out the two angles inside: 95° and 90°.',
               ],
-              hint: '*x* + 84 = 4*x*, so 3*x* = 84.',
-              ok: '28 + 84 = 112, and 4 × 28 = 112.',
+              hint: 'All three exterior angles make 360° together.',
+              ok: 'Inside there would be 95° and 90°: that is more than 180° already.',
             },
             {
               q: 'A triangle has one exterior angle at each corner. Two of them are 130° and 110°. Work out the third one.',

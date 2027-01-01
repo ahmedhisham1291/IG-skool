@@ -17,15 +17,16 @@ const SUM = (q) => asFraction(q.eq);
 const hand = {
   'work 1': (q) => [...asFraction('([[3/4]])^{2}'), ...asNumber(q.eq)],
   'work 2': (q) => [...asFraction('1[[3/4]]'), ...asMixed(q.eq)],
+  'work 4': (q) => [6 - (2 + 2), ...asMixed(q.eq)],
   'work 3': [...asMixed('1[[1/4]] + [[1/2]]'), ...asMixed('2 × (1[[1/4]] + [[1/2]])')],
   'practice 1': SUM,
   'practice 2': SUM,
   'practice 3': SUM,
-  'practice 4': SUM,
+  'practice 4': asMixed('(1[[1/2]])^{2} + 1[[1/2]] × 2[[2/3]]'),
   'practice 5': '1 − [[1/3]]',
   'practice 6': SUM,
   'practice 7': SUM,
-  'practice 8': (q) => asNumber(q.eq),
+  'practice 8': asMixed('12 − 3[[3/4]] − 4[[5/6]]'),
   'practice 9': asFraction('([[1/2]])^{2} + [[1/2]] × [[2/3]]'),
   'practice 10': '([[1/4]] + [[1/2]]) × [[1/2]]',
 };

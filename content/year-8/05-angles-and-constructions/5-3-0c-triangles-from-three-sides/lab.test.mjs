@@ -19,7 +19,7 @@ const hand = {
   'practice 2': 'Draw one side with the ruler',
   'practice 3': '5.5 cm',
   'practice 4': [whole.find((n) => closes(10, 4, n))],
-  'practice 5': [whole.findLast((n) => closes(10, 4, n))],
+  'practice 5': 'At B',
   'practice 6': 'Either: both triangles are the same size',
   'practice 7': [5.2],
   'practice 8': [18 - 5 - 7],

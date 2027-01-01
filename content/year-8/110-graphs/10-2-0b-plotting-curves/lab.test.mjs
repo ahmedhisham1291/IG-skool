@@ -14,6 +14,7 @@ const point = (o) => {
 
 const hand = {
   'work 1': (q) => [-2, 0, 3].map((x) => high(q, x)),
+  'work 3': (q) => [high(q, -12), high(q, 30), Math.sqrt(38 + 11)],
   'work 2': (q) => {
     const { k, c } = q.pic[1];
     const zeros = [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].filter((x) => k * x * x + c === 0);

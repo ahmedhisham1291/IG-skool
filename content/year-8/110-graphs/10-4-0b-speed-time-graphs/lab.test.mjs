@@ -23,6 +23,10 @@ const hand = {
     return [Math.max(...p.map((c) => c[1])), p[2][0] - p[1][0]];
   },
   'work 2': [12 / 4, 12 * 10],
+  'work 3': (q) =>
+    points(q)
+      .slice(1)
+      .map(([x, y], i) => (y - points(q)[i][1]) / (x - points(q)[i][0])),
   'practice 1': (q) => [speed(q, 10)],
   'practice 2': (q) => [points(q)[2][0] - points(q)[1][0]],
   'practice 3': 'It moves at 5 m/s all the time',

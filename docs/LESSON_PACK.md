@@ -219,7 +219,7 @@ right too. Use a comma list instead.
 Every lesson under `content/` is our own work, and the repository is public. The rule for notes,
 questions, keys, solutions, video scripts, narration, captions, diagrams and labs:
 
-- Labs are planned with the books of their level, and copy nothing from them (docs/adr/0190). The rest of this line is for everything else.
+- Every topic in the learner's book of the level has a place; more is fine (docs/adr/0190). The questions are ours:
 - Write from the topic list only: the names of the topics and the standard facts and definitions
   of mathematics. Never write from a textbook, a past paper or another course: not its wording, its
   worked examples, its exercises, its choice of questions or their order, the order of its

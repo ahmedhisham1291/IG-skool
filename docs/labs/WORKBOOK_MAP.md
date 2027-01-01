@@ -1,7 +1,7 @@
 # Workbook map for the lesson labs
 
 > **A record, no longer a method** (31 December 2026, [ADR 0185](../adr/0185-planned-from-our-topic-list.md)). It says how the labs
-> up to #581 of that day were planned. Since 1 January 2027 labs are planned with the books again ([ADR 0190](../adr/0190-labs-planned-with-the-books.md)), as [`LAB_GUIDE.md`](../LAB_GUIDE.md) says.
+> up to #581 of that day were planned. Today the books only show which topics must be there ([ADR 0190](../adr/0190-nothing-in-the-books-is-missing.md)), see [`LAB_GUIDE.md`](../LAB_GUIDE.md).
 > The text below is kept as it was.
 
 Which pages of the owner's two workbooks a lab is made from. The method is in

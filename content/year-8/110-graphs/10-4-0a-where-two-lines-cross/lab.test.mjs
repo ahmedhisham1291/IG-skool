@@ -24,10 +24,17 @@ const PAIR = (q) => {
 const hand = {
   'work 1': PAIR,
   'work 2': PAIR,
+  'real 1': (q) => {
+    const [[, top], [end]] = q.pic[1].lines[0].pts;
+    return [top, top / end];
+  },
+  'real 2': '*h* = 24 − 3*t*',
+  'real 3': [(50 - 20) / 5, (140 - 20) / ((50 - 20) / 5)],
+  'real 4': 'Car B',
   'practice 1': DRAWN,
   'practice 2': 'Printer A',
   'practice 3': '*x* = 3 and *y* = 7 make both equations true',
-  'practice 4': '(3, 8)',
+  'practice 4': (q) => [q.pic[1].lines[0].m, q.pic[1].lines[0].m * 26],
   'practice 5': [0],
   'practice 6': DRAWN,
   'practice 7': (q) => {
@@ -47,15 +54,6 @@ test('every answer of the lab is right', () => {
     assert.equal(x, t.want, t.q);
     assert.ok(Number.isInteger((x - t.from) / t.by) && Number.isInteger(y), t.q);
   }
-  const { eq, options, a } = data.practice[3];
-  options.forEach((o, i) => {
-    const [x, y] = o.match(/\d+/g).map(Number);
-    assert.equal(
-      eq.split('\n').every((e) => holdsAt(e, { x, y })),
-      i === a,
-      o,
-    );
-  });
   const cost = (q, x) => q.pic[1].lines.map((l) => l.m * x + l.c);
   assert.deepEqual(cost(data.practice[1], 6), [14, 18]);
   assert.deepEqual(cost(data.practice[1], 4), [12, 12]);

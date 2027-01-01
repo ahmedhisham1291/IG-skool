@@ -10,15 +10,19 @@ const to = (a, b, c) => (b * c) / a;
 const hand = {
   'work 1': [8 / 5, (8 * 7) / 5],
   'work 2': [10 / 4, to(4, 10, 6), to(10, 4, 35)],
+  'work 3': 'A straight line that starts at (0, 0)',
   'practice 1': [to(4, 26, 10)],
-  'practice 2': [to(6, 450, 4)],
+  'practice 2': [to(4, 300, 10), to(4, 1.2, 10)],
   'practice 3': 'Bag B',
   'practice 4': '2 → 7,  4 → 14,  6 → 21',
   'practice 5': [to(15, 18, 40)],
   'practice 6': 'No: 2 km cost 7 dollars, but 4 km cost 11',
   'practice 7': [to(8, 100, 30)],
   'practice 8': '6 pens cost 10 dollars',
-  'practice 9': [to(2.5, 180, 4)],
+  'practice 9': (q) => {
+    const [x, y] = q.pic[1].map((row) => row.slice(1).map(Number));
+    return [to(y[0], x[0], y[1]), to(x[0], y[0], x[2])];
+  },
   'practice 10': [to(54, 12, 360)],
 };
 

@@ -15,6 +15,7 @@ import { checkLab } from '../../../../tooling/labs/plain-check.mjs';
 const hand = {
   'work 1': [76 / 2],
   'work 2': [104 / 2, 104 / 2 / 2],
+  'work 3': 'They meet in one point inside the triangle',
   'practice 1': [134 / 2],
   'practice 2': (q) => [2 * letter(q.pic[1], '29°')],
   'practice 3': 'An arc from the vertex that cuts both arms',

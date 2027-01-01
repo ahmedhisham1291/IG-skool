@@ -170,9 +170,9 @@
             },
             {
               q: 'What is 0.9̇?',
-              options: ['Exactly 1', 'A little less than 1', '[[9/10]]'],
-              a: 0,
-              why: ['', 'It is 9 × [[1/9]]. How much is that?', '[[9/10]] is 0.9, and that ends.'],
+              options: ['A little less than 1', 'Exactly 1', '[[9/10]]'],
+              a: 1,
+              why: ['It is 9 × [[1/9]]. How much is that?', '', '[[9/10]] is 0.9, and that ends.'],
               hint: '0.1̇ is [[1/9]]. Take nine of them.',
               ok: '9 × [[1/9]] = 1. There is no number between 0.9̇ and 1.',
             },
@@ -189,12 +189,12 @@
             },
             {
               q: 'A student writes 0.4̇ = [[4/10]]. What is right?',
-              options: ['0.4̇ = [[2/5]]', 'The student is right', '0.4̇ = [[4/9]]', '0.4̇ = [[4/99]]'],
-              a: 2,
+              options: ['0.4̇ = [[4/9]]', '0.4̇ = [[2/5]]', 'The student is right', '0.4̇ = [[4/99]]'],
+              a: 0,
               why: [
+                '',
                 '[[2/5]] is the same as [[4/10]].',
                 '[[4/10]] is 0.4, and that ends.',
-                '',
                 '[[4/99]] is 0.0̇4̇.',
               ],
               hint: 'Divide 4 by 10. Does it repeat?',

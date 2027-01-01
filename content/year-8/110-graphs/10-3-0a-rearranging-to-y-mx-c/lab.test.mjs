@@ -27,7 +27,7 @@ const hand = {
   'practice 5': '6*x* − 2*y* = 5',
   'practice 6': '*y* = 3*x* + [[4/3]]',
   'practice 7': 'They are the same line',
-  'practice 8': (q) => [line(q.eq)[1]],
+  'practice 8': [6, 7 - 3],
   'practice 9': '3*x* − *y* = 2',
   'practice 10': READ,
 };

@@ -142,6 +142,7 @@ const WALKS: Walk[] = [
         await play(lab, [...times(RIDE, 5), HERE], 'both have 18 dollars');
       },
       'work',
+      'real',
     ],
   },
   {

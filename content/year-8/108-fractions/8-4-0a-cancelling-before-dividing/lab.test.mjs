@@ -20,14 +20,15 @@ const hand = {
   'work 3': SUM,
   'practice 1': '[[4/7]] × [[3/2]]',
   'practice 2': (q) => asMixed(q.eq),
-  'practice 3': SUM,
+  'work 4': (q) => [6 / 2, ...asMixed(q.eq)],
+  'practice 3': [...asNumber('9 ÷ [[3/5]]'), ...asNumber('9 ÷ [[3/5]] × 2[[1/3]]')],
   'practice 4': asNumber('12 ÷ [[3/4]]'),
   'practice 5': 'It is wrong: after turning, 8 and 4 are both on top',
-  'practice 6': (q) => asNumber(q.eq),
+  'practice 6': asMixed('3[[3/4]] ÷ 2[[1/2]]'),
   'practice 7': asFraction('[[7/12]] ÷ [[14/15]]'),
   'practice 8': asFraction('[[10/9]] × [[3/5]]'),
   'practice 9': 'The answer is greater than [[5/7]]',
-  'practice 10': (q) => asNumber(q.eq),
+  'practice 10': (q) => asMixed(q.eq),
 };
 
 test('every answer of the lab is right', () => {

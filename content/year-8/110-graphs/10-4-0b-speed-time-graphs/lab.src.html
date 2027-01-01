@@ -237,6 +237,44 @@
               hint: '12 ÷ 4, and 12 × 10.',
               ok: 'With a constant speed: distance = speed × time.',
             },
+            {
+              q: 'Be careful: this graph shows the distance, not the speed. Find the speed in each part.',
+              pic: [
+                'graph',
+                {
+                  x: [0, 50, 5, 2],
+                  y: [0, 240, 20, 2],
+                  xn: 'Seconds',
+                  yn: 'Distance in m',
+                  lines: [
+                    {
+                      pts: [
+                        [0, 0],
+                        [20, 100],
+                        [30, 100],
+                        [45, 220],
+                      ],
+                    },
+                  ],
+                },
+              ],
+              parts: [
+                '0 s to 20 s: ',
+                5,
+                ' m/s\n20 s to 30 s: ',
+                0,
+                ' m/s\n30 s to 45 s: ',
+                8,
+                ' m/s',
+              ],
+              why: [
+                [[100, 100, 220], 'These are distances. Divide by the time.'],
+                [[5, 10, 8], 'The distance stays at 100 m in the middle part.'],
+                [[5, 0, 4.9], 'In the last part it goes 220 − 100 = 120 m in 15 s.'],
+              ],
+              hint: 'How many metres in this part, and in how many seconds?',
+              ok: 'Here the gradient is the speed, and a flat part means: it stands still.',
+            },
           ],
           practice: [
             {
@@ -302,16 +340,16 @@
             {
               q: 'What does a flat part at 5 m/s mean?',
               options: [
-                'It moves at 5 m/s all the time',
                 'It stands still',
                 'It has gone 5 m',
+                'It moves at 5 m/s all the time',
                 'It gets 5 m/s faster',
               ],
-              a: 0,
+              a: 2,
               why: [
-                '',
                 'Then the line lies at 0.',
                 'The height is a speed, not a distance.',
+                '',
                 'Then the line goes up.',
               ],
               hint: 'What is the height of the graph?',
@@ -493,15 +531,15 @@
               ],
               options: [
                 'They are at the same place',
-                'A stops there',
                 'They are equally fast',
+                'A stops there',
                 'They have run equally far',
               ],
-              a: 2,
+              a: 1,
               why: [
                 'The graph shows the speed, not the place.',
-                'A still runs at 5 m/s there.',
                 '',
+                'A still runs at 5 m/s there.',
                 'A was faster until then, so A has run further.',
               ],
               hint: 'What is the height of the graph?',

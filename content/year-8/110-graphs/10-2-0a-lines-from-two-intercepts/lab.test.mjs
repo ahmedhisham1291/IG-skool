@@ -27,7 +27,8 @@ const hand = {
   'practice 6': BOTH,
   'practice 7': 'The point is (0, 10)',
   'practice 8': (q) => [(solve(q.eq, 'x', { y: 0 }) * solve(q.eq, 'y', { x: 0 })) / 2],
-  'practice 9': (q) => [solve(q.eq, 'x', { y: 0 })],
+  'work 4': 'They are parallel',
+  'practice 9': '(0, 9)',
   'practice 10': '3*x* + 2*y* = 0',
 };
 
@@ -54,6 +55,12 @@ test('every answer of the lab is right', () => {
     [8, 0],
     [0, 8],
   ]);
+  const shared = data.practice[8];
+  shared.options.forEach((o, i) => {
+    const [x, y] = o.match(/\d+/g).map(Number);
+    const all = shared.eq.split('\n').every((l) => holdsAt(l, { x, y }));
+    assert.equal(all, i === shared.a, o);
+  });
   on(data.practice[9], [
     [0, 0],
     [2, -3],
