@@ -6,6 +6,78 @@
   "max_attempts": 4,
   "questions": [
     {
+      "ref": "bank-t011-1",
+      "stem_md": "Work out the value of $10x^2$ when $x = -8$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square $x$ first, then multiply by $10$.\n\n$(-8)^2 = 64$ and $10 \\times 64 = 640$. The square of a negative number is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 640
+      }
+    },
+    {
+      "ref": "bank-t011-2",
+      "stem_md": "Work out the value of $5x^2$ when $x = -6$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square $x$ first, then multiply by $5$.\n\n$(-6)^2 = 36$ and $5 \\times 36 = 180$. The square of a negative number is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 180
+      }
+    },
+    {
+      "ref": "bank-t011-3",
+      "stem_md": "Work out the value of $3x^2$ when $x = -9$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square $x$ first, then multiply by $3$.\n\n$(-9)^2 = 81$ and $3 \\times 81 = 243$. The square of a negative number is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 243
+      }
+    },
+    {
+      "ref": "bank-t011-4",
+      "stem_md": "Work out the value of $4x^2$ when $x = -7$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square $x$ first, then multiply by $4$.\n\n$(-7)^2 = 49$ and $4 \\times 49 = 196$. The square of a negative number is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 196
+      }
+    },
+    {
+      "ref": "bank-t011-5",
+      "stem_md": "Work out the value of $6x^2$ when $x = -4$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square $x$ first, then multiply by $6$.\n\n$(-4)^2 = 16$ and $6 \\times 16 = 96$. The square of a negative number is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 96
+      }
+    },
+    {
+      "ref": "bank-t011-6",
+      "stem_md": "Work out the value of $2x^2$ when $x = -11$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square $x$ first, then multiply by $2$.\n\n$(-11)^2 = 121$ and $2 \\times 121 = 242$. The square of a negative number is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 242
+      }
+    },
+    {
       "ref": "bank-t256-1",
       "stem_md": "$\\pi d h + 2 \\pi r^2 = A$\n\nWhich letter is the subject of the formula?",
       "marks": 1,
@@ -126,6 +198,66 @@
       }
     },
     {
+      "ref": "bank-t256-5",
+      "stem_md": "$\\frac{bh}{2} + 5k = M$\n\nWhich letter is the subject of the formula?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The subject is the letter alone on one side of the equals sign. It can be on the right side. Here it is $M$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$b$"
+        },
+        {
+          "id": "b",
+          "text_md": "$h$"
+        },
+        {
+          "id": "c",
+          "text_md": "$M$"
+        },
+        {
+          "id": "d",
+          "text_md": "$k$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t256-6",
+      "stem_md": "$w = \\frac{k}{5}$\n\nWhat must you do to make $k$ the subject?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The letter $k$ is divided by $5$, so do the opposite: multiply both sides by $5$. This gives $5w = k$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Multiply both sides by $5$"
+        },
+        {
+          "id": "b",
+          "text_md": "Subtract $5$ from both sides"
+        },
+        {
+          "id": "c",
+          "text_md": "Divide both sides by $5$"
+        },
+        {
+          "id": "d",
+          "text_md": "Add $5$ to both sides"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
       "ref": "bank-t013-1",
       "stem_md": "Expand $5t(t^2 + 2t - 3)$.",
       "marks": 1,
@@ -174,6 +306,32 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["6t^3+12t^2-42t"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "bank-t013-5",
+      "stem_md": "Expand $2t(t^2 + 7t - 4)$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply every term in the bracket by $2t$.\n\n$2t \\times t^2 = 2t^3$, $2t \\times 7t = 14t^2$ and $2t \\times (-4) = -8t$.\n\nTogether: $2t^3 + 14t^2 - 8t$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2t^3+14t^2-8t"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "bank-t013-6",
+      "stem_md": "Expand $7t(t^2 + 3t - 2)$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply every term in the bracket by $7t$.\n\n$7t \\times t^2 = 7t^3$, $7t \\times 3t = 21t^2$ and $7t \\times (-2) = -14t$.\n\nTogether: $7t^3 + 21t^2 - 14t$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7t^3+21t^2-14t"],
         "form": "expanded"
       }
     },
@@ -227,366 +385,6 @@
       "answer_key": {
         "value": 2,
         "form": "number"
-      }
-    },
-    {
-      "ref": "own-2-2-6-0c-k4-1",
-      "stem_md": "Why can $x > 5$ and $x < 3$ not be joined into one inequality?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "A joined inequality says that the letter is between two numbers. So both parts must be true for the same number.\n\nTry a few numbers: none of them fits both parts.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Every number makes one of them true"
-        },
-        {
-          "id": "b",
-          "text_md": "No number is greater than $5$ and less than $3$"
-        },
-        {
-          "id": "c",
-          "text_md": "The signs must have a line under them"
-        },
-        {
-          "id": "d",
-          "text_md": "The letter is on the wrong side"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      }
-    },
-    {
-      "ref": "own-2-2-6-0c-k4-2",
-      "stem_md": "Why can $y < -4$ and $y > 1$ not be joined into one inequality?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "A joined inequality says that the letter is between two numbers. So both parts must be true for the same number.\n\nTry a few numbers: none of them fits both parts.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "The letter must be $x$"
-        },
-        {
-          "id": "b",
-          "text_md": "The signs must have a line under them"
-        },
-        {
-          "id": "c",
-          "text_md": "Negative numbers cannot be used"
-        },
-        {
-          "id": "d",
-          "text_md": "No number is less than $-4$ and greater than $1$"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      }
-    },
-    {
-      "ref": "own-2-2-6-0c-k4-3",
-      "stem_md": "Why can $n \\ge 9$ and $n \\le 2$ not be joined into one inequality?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "A joined inequality says that the letter is between two numbers. So both parts must be true for the same number.\n\nTry a few numbers: none of them fits both parts.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "No number is at least $9$ and at most $2$"
-        },
-        {
-          "id": "b",
-          "text_md": "Both signs have a line under them"
-        },
-        {
-          "id": "c",
-          "text_md": "The letter is on the wrong side"
-        },
-        {
-          "id": "d",
-          "text_md": "The numbers must be equal"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      }
-    },
-    {
-      "ref": "own-2-2-6-0c-k4-4",
-      "stem_md": "Why can $t > 12$ and $t < 12$ not be joined into one inequality?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "A joined inequality says that the letter is between two numbers. So both parts must be true for the same number.\n\nTry a few numbers: none of them fits both parts.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "The letter is on the wrong side"
-        },
-        {
-          "id": "b",
-          "text_md": "Every number except $12$ works"
-        },
-        {
-          "id": "c",
-          "text_md": "No number is greater than $12$ and less than $12$"
-        },
-        {
-          "id": "d",
-          "text_md": "The signs must point the same way"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      }
-    },
-    {
-      "ref": "own-2-2-6-0c-k1-1",
-      "stem_md": "Write $y > 3$ and $y \\le 11$ as one inequality.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Put the smaller number on the left and the greater one on the right, with the letter between them.\n\nEach number keeps its own sign: with a line under it only when that end is allowed.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$3 \\le y < 11$"
-        },
-        {
-          "id": "b",
-          "text_md": "$3 < y < 11$"
-        },
-        {
-          "id": "c",
-          "text_md": "$3 < y \\le 11$"
-        },
-        {
-          "id": "d",
-          "text_md": "$11 \\le y < 3$"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      }
-    },
-    {
-      "ref": "own-2-2-6-0c-k1-2",
-      "stem_md": "Write $x \\ge -5$ and $x < 2$ as one inequality.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Put the smaller number on the left and the greater one on the right, with the letter between them.\n\nEach number keeps its own sign: with a line under it only when that end is allowed.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$2 \\le x < -5$"
-        },
-        {
-          "id": "b",
-          "text_md": "$-5 \\le x < 2$"
-        },
-        {
-          "id": "c",
-          "text_md": "$-5 < x \\le 2$"
-        },
-        {
-          "id": "d",
-          "text_md": "$-5 \\le x \\le 2$"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      }
-    },
-    {
-      "ref": "own-2-2-6-0c-k1-3",
-      "stem_md": "Write $n < 20$ and $n > 8$ as one inequality.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Put the smaller number on the left and the greater one on the right, with the letter between them.\n\nEach number keeps its own sign: with a line under it only when that end is allowed.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$8 < n < 20$"
-        },
-        {
-          "id": "b",
-          "text_md": "$20 < n < 8$"
-        },
-        {
-          "id": "c",
-          "text_md": "$8 < n \\le 20$"
-        },
-        {
-          "id": "d",
-          "text_md": "$8 \\le n \\le 20$"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      }
-    },
-    {
-      "ref": "own-2-2-6-0c-k1-4",
-      "stem_md": "Write $t \\le 0$ and $t \\ge -9$ as one inequality.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Put the smaller number on the left and the greater one on the right, with the letter between them.\n\nEach number keeps its own sign: with a line under it only when that end is allowed.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$-9 < t \\le 0$"
-        },
-        {
-          "id": "b",
-          "text_md": "$-9 < t < 0$"
-        },
-        {
-          "id": "c",
-          "text_md": "$0 \\le t \\le -9$"
-        },
-        {
-          "id": "d",
-          "text_md": "$-9 \\le t \\le 0$"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      }
-    },
-    {
-      "ref": "own-2-2-6-0c-k2-1",
-      "stem_md": "Which inequality means the same as $10 > y \\ge 4$?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Read it from the other end. When the numbers change sides, the signs turn round too.\n\nThe sign next to each number keeps its line, or stays without one.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$4 \\ge y > 10$"
-        },
-        {
-          "id": "b",
-          "text_md": "$4 \\le y < 10$"
-        },
-        {
-          "id": "c",
-          "text_md": "$10 \\le y < 4$"
-        },
-        {
-          "id": "d",
-          "text_md": "$4 < y \\le 10$"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      }
-    },
-    {
-      "ref": "own-2-2-6-0c-k2-2",
-      "stem_md": "Which inequality means the same as $7 \\ge x > -1$?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Read it from the other end. When the numbers change sides, the signs turn round too.\n\nThe sign next to each number keeps its line, or stays without one.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$-1 < x \\le 7$"
-        },
-        {
-          "id": "b",
-          "text_md": "$-1 > x \\ge 7$"
-        },
-        {
-          "id": "c",
-          "text_md": "$-1 \\le x < 7$"
-        },
-        {
-          "id": "d",
-          "text_md": "$7 < x \\le -1$"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      }
-    },
-    {
-      "ref": "own-2-2-6-0c-k2-3",
-      "stem_md": "Which inequality means the same as $2 > n > -6$?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Read it from the other end. When the numbers change sides, the signs turn round too.\n\nThe sign next to each number keeps its line, or stays without one.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$2 < n < -6$"
-        },
-        {
-          "id": "b",
-          "text_md": "$-6 \\le n \\le 2$"
-        },
-        {
-          "id": "c",
-          "text_md": "$-6 > n > 2$"
-        },
-        {
-          "id": "d",
-          "text_md": "$-6 < n < 2$"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      }
-    },
-    {
-      "ref": "own-2-2-6-0c-k2-4",
-      "stem_md": "Which inequality means the same as $15 \\ge t \\ge 9$?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Read it from the other end. When the numbers change sides, the signs turn round too.\n\nThe sign next to each number keeps its line, or stays without one.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$9 \\le t \\le 15$"
-        },
-        {
-          "id": "b",
-          "text_md": "$15 \\le t \\le 9$"
-        },
-        {
-          "id": "c",
-          "text_md": "$9 \\ge t \\ge 15$"
-        },
-        {
-          "id": "d",
-          "text_md": "$9 < t < 15$"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
       }
     },
     {
@@ -878,29 +676,89 @@
       }
     },
     {
-      "ref": "own-2-2-1-0b-k3-1",
-      "stem_md": "Which words describe the expression $3a + 7$?",
+      "ref": "own-2-2-6-0c-k1-1",
+      "stem_md": "Write $y > 3$ and $y \\le 11$ as one inequality.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Follow the order of operations: brackets, then multiplying and dividing, then adding and subtracting.\n\nThe multiplication is done before the addition, because there is no bracket.",
+      "solution_md": "Put the smaller number on the left and the greater one on the right, with the letter between them.\n\nEach number keeps its own sign: with a line under it only when that end is allowed.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "Multiply $a$ by $3$, then add $7$"
+          "text_md": "$3 \\le y < 11$"
         },
         {
           "id": "b",
-          "text_md": "Add $3$ to $a$, then add $7$"
+          "text_md": "$3 < y < 11$"
         },
         {
           "id": "c",
-          "text_md": "Add $7$ to $a$, then multiply by $3$"
+          "text_md": "$3 < y \\le 11$"
         },
         {
           "id": "d",
-          "text_md": "Multiply $a$ by $7$, then add $3$"
+          "text_md": "$11 \\le y < 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k1-2",
+      "stem_md": "Write $x \\ge -5$ and $x < 2$ as one inequality.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the smaller number on the left and the greater one on the right, with the letter between them.\n\nEach number keeps its own sign: with a line under it only when that end is allowed.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2 \\le x < -5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-5 \\le x < 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-5 < x \\le 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-5 \\le x \\le 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k1-3",
+      "stem_md": "Write $n < 20$ and $n > 8$ as one inequality.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the smaller number on the left and the greater one on the right, with the letter between them.\n\nEach number keeps its own sign: with a line under it only when that end is allowed.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8 < n < 20$"
+        },
+        {
+          "id": "b",
+          "text_md": "$20 < n < 8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$8 < n \\le 20$"
+        },
+        {
+          "id": "d",
+          "text_md": "$8 \\le n \\le 20$"
         }
       ],
       "answer_key": {
@@ -908,29 +766,59 @@
       }
     },
     {
-      "ref": "own-2-2-1-0b-k3-2",
-      "stem_md": "Which words describe the expression $5(b - 2)$?",
+      "ref": "own-2-2-6-0c-k1-4",
+      "stem_md": "Write $t \\le 0$ and $t \\ge -9$ as one inequality.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Follow the order of operations: brackets, then multiplying and dividing, then adding and subtracting.\n\nThe bracket is worked out first.",
+      "solution_md": "Put the smaller number on the left and the greater one on the right, with the letter between them.\n\nEach number keeps its own sign: with a line under it only when that end is allowed.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "Subtract $2$ from $b$, then multiply by $5$"
+          "text_md": "$-9 < t \\le 0$"
         },
         {
           "id": "b",
-          "text_md": "Subtract $b$ from $2$, then multiply by $5$"
+          "text_md": "$-9 < t < 0$"
         },
         {
           "id": "c",
-          "text_md": "Subtract $5$ from $b$, then multiply by $2$"
+          "text_md": "$0 \\le t \\le -9$"
         },
         {
           "id": "d",
-          "text_md": "Multiply $b$ by $5$, then subtract $2$"
+          "text_md": "$-9 \\le t \\le 0$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k1-5",
+      "stem_md": "Write $w > -2$ and $w \\le 6$ as one inequality.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the smaller number on the left and the greater one on the right, with the letter between them.\n\nEach number keeps its own sign: with a line under it only when that end is allowed.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-2 < w \\le 6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-2 \\le w < 6$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-2 < w < 6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6 \\le w < -2$"
         }
       ],
       "answer_key": {
@@ -938,29 +826,119 @@
       }
     },
     {
-      "ref": "own-2-2-1-0b-k3-3",
-      "stem_md": "Which words describe the expression $\\dfrac{c}{4} + 9$?",
+      "ref": "own-2-2-6-0c-k1-6",
+      "stem_md": "Write $k < 14$ and $k \\ge 1$ as one inequality.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Follow the order of operations: brackets, then multiplying and dividing, then adding and subtracting.\n\nOnly $c$ stands above the line, so the division comes before the addition.",
+      "solution_md": "Put the smaller number on the left and the greater one on the right, with the letter between them.\n\nEach number keeps its own sign: with a line under it only when that end is allowed.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "Divide $c$ by $9$, then add $4$"
+          "text_md": "$1 < k \\le 14$"
         },
         {
           "id": "b",
-          "text_md": "Add $9$ to $c$, then divide by $4$"
+          "text_md": "$1 \\le k \\le 14$"
         },
         {
           "id": "c",
-          "text_md": "Divide $4$ by $c$, then add $9$"
+          "text_md": "$1 \\le k < 14$"
         },
         {
           "id": "d",
-          "text_md": "Divide $c$ by $4$, then add $9$"
+          "text_md": "$14 < k \\le 1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k2-1",
+      "stem_md": "Which inequality means the same as $10 > y \\ge 4$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read it from the other end. When the numbers change sides, the signs turn round too.\n\nThe sign next to each number keeps its line, or stays without one.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4 \\ge y > 10$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4 \\le y < 10$"
+        },
+        {
+          "id": "c",
+          "text_md": "$10 \\le y < 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4 < y \\le 10$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k2-2",
+      "stem_md": "Which inequality means the same as $7 \\ge x > -1$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read it from the other end. When the numbers change sides, the signs turn round too.\n\nThe sign next to each number keeps its line, or stays without one.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-1 < x \\le 7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-1 > x \\ge 7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-1 \\le x < 7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$7 < x \\le -1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k2-3",
+      "stem_md": "Which inequality means the same as $2 > n > -6$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read it from the other end. When the numbers change sides, the signs turn round too.\n\nThe sign next to each number keeps its line, or stays without one.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2 < n < -6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-6 \\le n \\le 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-6 > n > 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-6 < n < 2$"
         }
       ],
       "answer_key": {
@@ -968,33 +946,153 @@
       }
     },
     {
-      "ref": "own-2-2-1-0b-k3-4",
-      "stem_md": "Which words describe the expression $10 - 2d$?",
+      "ref": "own-2-2-6-0c-k2-4",
+      "stem_md": "Which inequality means the same as $15 \\ge t \\ge 9$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Follow the order of operations: brackets, then multiplying and dividing, then adding and subtracting.\n\nThe multiplication comes before the subtraction. Then $2d$ is taken away from $10$.",
+      "solution_md": "Read it from the other end. When the numbers change sides, the signs turn round too.\n\nThe sign next to each number keeps its line, or stays without one.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "Subtract $2$ from $10$, then multiply by $d$"
+          "text_md": "$9 \\le t \\le 15$"
         },
         {
           "id": "b",
-          "text_md": "Subtract $d$ from $10$, then multiply by $2$"
+          "text_md": "$15 \\le t \\le 9$"
         },
         {
           "id": "c",
-          "text_md": "Multiply $d$ by $2$, then subtract $10$"
+          "text_md": "$9 \\ge t \\ge 15$"
         },
         {
           "id": "d",
-          "text_md": "Multiply $d$ by $2$, then subtract the result from $10$"
+          "text_md": "$9 < t < 15$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k4-1",
+      "stem_md": "Why can $x > 5$ and $x < 3$ not be joined into one inequality?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A joined inequality says that the letter is between two numbers. So both parts must be true for the same number.\n\nTry a few numbers: none of them fits both parts.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Every number makes one of them true"
+        },
+        {
+          "id": "b",
+          "text_md": "No number is greater than $5$ and less than $3$"
+        },
+        {
+          "id": "c",
+          "text_md": "The signs must have a line under them"
+        },
+        {
+          "id": "d",
+          "text_md": "The letter is on the wrong side"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k4-2",
+      "stem_md": "Why can $y < -4$ and $y > 1$ not be joined into one inequality?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A joined inequality says that the letter is between two numbers. So both parts must be true for the same number.\n\nTry a few numbers: none of them fits both parts.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The letter must be $x$"
+        },
+        {
+          "id": "b",
+          "text_md": "The signs must have a line under them"
+        },
+        {
+          "id": "c",
+          "text_md": "Negative numbers cannot be used"
+        },
+        {
+          "id": "d",
+          "text_md": "No number is less than $-4$ and greater than $1$"
         }
       ],
       "answer_key": {
         "correct": "d"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k4-3",
+      "stem_md": "Why can $n \\ge 9$ and $n \\le 2$ not be joined into one inequality?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A joined inequality says that the letter is between two numbers. So both parts must be true for the same number.\n\nTry a few numbers: none of them fits both parts.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No number is at least $9$ and at most $2$"
+        },
+        {
+          "id": "b",
+          "text_md": "Both signs have a line under them"
+        },
+        {
+          "id": "c",
+          "text_md": "The letter is on the wrong side"
+        },
+        {
+          "id": "d",
+          "text_md": "The numbers must be equal"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k4-4",
+      "stem_md": "Why can $t > 12$ and $t < 12$ not be joined into one inequality?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A joined inequality says that the letter is between two numbers. So both parts must be true for the same number.\n\nTry a few numbers: none of them fits both parts.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The letter is on the wrong side"
+        },
+        {
+          "id": "b",
+          "text_md": "Every number except $12$ works"
+        },
+        {
+          "id": "c",
+          "text_md": "No number is greater than $12$ and less than $12$"
+        },
+        {
+          "id": "d",
+          "text_md": "The signs must point the same way"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
       }
     },
     {
@@ -1118,6 +1216,66 @@
       }
     },
     {
+      "ref": "own-2-2-1-0b-k1-5",
+      "stem_md": "Nour thinks of a number, $m$. She adds $5$, and then she multiplies the result by $7$. Which expression shows this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The addition comes first, so it needs a bracket.\n\nThe bracket holds $m$ plus $5$, and the $7$ multiplies the whole bracket. Without the bracket only $m$ is multiplied.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$7m + 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$m + 35$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5(m + 7)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$7(m + 5)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0b-k1-6",
+      "stem_md": "Nour thinks of a number, $c$. She adds $8$, and then she multiplies the result by $3$. Which expression shows this?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The addition comes first, so it needs a bracket.\n\nThe bracket holds $c$ plus $8$, and the $3$ multiplies the whole bracket. Without the bracket only $c$ is multiplied.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$c + 24$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3(c + 8)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3c + 8$"
+        },
+        {
+          "id": "d",
+          "text_md": "$8(c + 3)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
       "ref": "own-2-2-1-0b-k2-1",
       "stem_md": "Subtract $5$ from $x$, then divide the result by $8$. Which expression shows this?",
       "marks": 1,
@@ -1231,6 +1389,126 @@
         {
           "id": "d",
           "text_md": "$\\dfrac{p - 9}{4}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0b-k3-1",
+      "stem_md": "Which words describe the expression $3a + 7$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow the order of operations: brackets, then multiplying and dividing, then adding and subtracting.\n\nThe multiplication is done before the addition, because there is no bracket.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Multiply $a$ by $3$, then add $7$"
+        },
+        {
+          "id": "b",
+          "text_md": "Add $3$ to $a$, then add $7$"
+        },
+        {
+          "id": "c",
+          "text_md": "Add $7$ to $a$, then multiply by $3$"
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply $a$ by $7$, then add $3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0b-k3-2",
+      "stem_md": "Which words describe the expression $5(b - 2)$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow the order of operations: brackets, then multiplying and dividing, then adding and subtracting.\n\nThe bracket is worked out first.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Subtract $2$ from $b$, then multiply by $5$"
+        },
+        {
+          "id": "b",
+          "text_md": "Subtract $b$ from $2$, then multiply by $5$"
+        },
+        {
+          "id": "c",
+          "text_md": "Subtract $5$ from $b$, then multiply by $2$"
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply $b$ by $5$, then subtract $2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0b-k3-3",
+      "stem_md": "Which words describe the expression $\\dfrac{c}{4} + 9$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow the order of operations: brackets, then multiplying and dividing, then adding and subtracting.\n\nOnly $c$ stands above the line, so the division comes before the addition.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Divide $c$ by $9$, then add $4$"
+        },
+        {
+          "id": "b",
+          "text_md": "Add $9$ to $c$, then divide by $4$"
+        },
+        {
+          "id": "c",
+          "text_md": "Divide $4$ by $c$, then add $9$"
+        },
+        {
+          "id": "d",
+          "text_md": "Divide $c$ by $4$, then add $9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0b-k3-4",
+      "stem_md": "Which words describe the expression $10 - 2d$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow the order of operations: brackets, then multiplying and dividing, then adding and subtracting.\n\nThe multiplication comes before the subtraction. Then $2d$ is taken away from $10$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Subtract $2$ from $10$, then multiply by $d$"
+        },
+        {
+          "id": "b",
+          "text_md": "Subtract $d$ from $10$, then multiply by $2$"
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply $d$ by $2$, then subtract $10$"
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply $d$ by $2$, then subtract the result from $10$"
         }
       ],
       "answer_key": {
@@ -1478,6 +1756,66 @@
       }
     },
     {
+      "ref": "bank-t255-5",
+      "stem_md": "$k$ kilograms is the same mass as $g$ grams.\n\nWhich formula is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each kilogram has $1000$ grams, so multiply the number of kilograms by $1000$. Test it: $k = 2$ gives $g = 2000$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$g = k + 1000$"
+        },
+        {
+          "id": "b",
+          "text_md": "$g = 1000k$"
+        },
+        {
+          "id": "c",
+          "text_md": "$k = 1000g$"
+        },
+        {
+          "id": "d",
+          "text_md": "$g = \\frac{k}{1000}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t255-6",
+      "stem_md": "$m$ metres is the same length as $c$ centimetres.\n\nWhich formula is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each metre has $100$ centimetres, so multiply the number of metres by $100$. Test it: $m = 3$ gives $c = 300$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$c = \\frac{m}{100}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$c = 100m$"
+        },
+        {
+          "id": "c",
+          "text_md": "$m = 100c$"
+        },
+        {
+          "id": "d",
+          "text_md": "$c = m + 100$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
       "ref": "bank-t253-1",
       "stem_md": "$y$ is $3$ more than the square of $x$.\n\nWrite an expression in terms of $x$ that is equal to $y$.",
       "marks": 1,
@@ -1647,54 +1985,6 @@
       ],
       "answer_key": {
         "correct": "b"
-      }
-    },
-    {
-      "ref": "bank-t011-1",
-      "stem_md": "Work out the value of $10x^2$ when $x = -8$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Square $x$ first, then multiply by $10$.\n\n$(-8)^2 = 64$ and $10 \\times 64 = 640$. The square of a negative number is positive.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 640
-      }
-    },
-    {
-      "ref": "bank-t011-2",
-      "stem_md": "Work out the value of $5x^2$ when $x = -6$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Square $x$ first, then multiply by $5$.\n\n$(-6)^2 = 36$ and $5 \\times 36 = 180$. The square of a negative number is positive.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 180
-      }
-    },
-    {
-      "ref": "bank-t011-3",
-      "stem_md": "Work out the value of $3x^2$ when $x = -9$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Square $x$ first, then multiply by $3$.\n\n$(-9)^2 = 81$ and $3 \\times 81 = 243$. The square of a negative number is positive.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 243
-      }
-    },
-    {
-      "ref": "bank-t011-4",
-      "stem_md": "Work out the value of $4x^2$ when $x = -7$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Square $x$ first, then multiply by $4$.\n\n$(-7)^2 = 49$ and $4 \\times 49 = 196$. The square of a negative number is positive.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 196
       }
     },
     {
@@ -1934,6 +2224,114 @@
       }
     },
     {
+      "ref": "bank-t010-5",
+      "stem_md": "A rectangle is $(x + 6)$ cm wide. Its length is twice its width.\n\nWrite an expression for its perimeter in cm. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The length is $2(x + 6) = 2x + 12$.\n\nAdd two widths and two lengths: $2(x + 6) + 2(2x + 12) = 6x + 36$. Adding one width and one length gives only half of the perimeter.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6x+36", "6(x+6)"],
+        "form": "simplest",
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t010-6",
+      "stem_md": "A rectangle is $(x + 9)$ cm wide. Its length is twice its width.\n\nWrite an expression for its perimeter in cm. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The length is $2(x + 9) = 2x + 18$.\n\nAdd two widths and two lengths: $2(x + 9) + 2(2x + 18) = 6x + 54$. Adding one width and one length gives only half of the perimeter.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6x+54", "6(x+9)"],
+        "form": "simplest",
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t012-1",
+      "stem_md": "$y = \\dfrac{x + 7}{2p + 3}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(2p + 3) = x + 7$\n\nThen subtract $7$: $x = y(2p + 3) - 7$. The bracket is needed, because all of the denominator is multiplied.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y(2p+3)-7", "2py+3y-7"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t012-2",
+      "stem_md": "$y = \\dfrac{x + 4}{3p + 5}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(3p + 5) = x + 4$\n\nThen subtract $4$: $x = y(3p + 5) - 4$. The bracket is needed, because all of the denominator is multiplied.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y(3p+5)-4", "3py+5y-4"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t012-3",
+      "stem_md": "$y = \\dfrac{x + 9}{5p + 2}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(5p + 2) = x + 9$\n\nThen subtract $9$: $x = y(5p + 2) - 9$. The bracket is needed, because all of the denominator is multiplied.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y(5p+2)-9", "5py+2y-9"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t012-4",
+      "stem_md": "$y = \\dfrac{x + 6}{4p + 7}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(4p + 7) = x + 6$\n\nThen subtract $6$: $x = y(4p + 7) - 6$. The bracket is needed, because all of the denominator is multiplied.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y(4p+7)-6", "4py+7y-6"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t012-5",
+      "stem_md": "$y = \\dfrac{x + 8}{3p + 4}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(3p + 4) = x + 8$\n\nThen subtract $8$: $x = y(3p + 4) - 8$. The bracket is needed, because all of the denominator is multiplied.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y(3p+4)-8", "3py+4y-8"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t012-6",
+      "stem_md": "$y = \\dfrac{x + 5}{7p + 2}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(7p + 2) = x + 5$\n\nThen subtract $5$: $x = y(7p + 2) - 5$. The bracket is needed, because all of the denominator is multiplied.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y(7p+2)-5", "7py+2y-5"],
+        "form": "formula"
+      }
+    },
+    {
       "ref": "bank-t257-1",
       "stem_md": "Expand and simplify $3x(3 - 6x) + 2x(1 + 9x)$.",
       "marks": 2,
@@ -1986,55 +2384,29 @@
       }
     },
     {
-      "ref": "exam-2-2-6-0b-k1-1",
-      "stem_md": "How many integers $x$ satisfy $-3 < x \\le 5$?",
+      "ref": "bank-t257-5",
+      "stem_md": "Expand and simplify $3x(4 - 4x) + 6x(5 + 2x)$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "$-3$ itself is not allowed, so the smallest integer is $-2$.\n\n$5$ is allowed, so it is the largest. Count the integers from $-2$ to $5$, and do not forget $0$.\n\nThe answer is **$8$** integers.",
+      "solution_md": "Multiply out both brackets.\n\n$12x - 12x^2 + 30x + 12x^2$\n\nThe terms in $x^2$ cancel, and $12x + 30x = 42x$.",
       "tags": ["level-2"],
-      "type": "numeric",
+      "type": "exact",
       "answer_key": {
-        "value": 8,
-        "units": ["integers"]
+        "accepted": ["42x"],
+        "form": "simplest"
       }
     },
     {
-      "ref": "exam-2-2-6-0b-k1-2",
-      "stem_md": "How many integers $x$ satisfy $-7 < x \\le 2$?",
+      "ref": "bank-t257-6",
+      "stem_md": "Expand and simplify $5x(3 - 4x) + 2x(6 + 10x)$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "$-7$ itself is not allowed, so the smallest integer is $-6$.\n\n$2$ is allowed, so it is the largest. Count the integers from $-6$ to $2$, and do not forget $0$.\n\nThe answer is **$9$** integers.",
+      "solution_md": "Multiply out both brackets.\n\n$15x - 20x^2 + 12x + 20x^2$\n\nThe terms in $x^2$ cancel, and $15x + 12x = 27x$.",
       "tags": ["level-2"],
-      "type": "numeric",
+      "type": "exact",
       "answer_key": {
-        "value": 9,
-        "units": ["integers"]
-      }
-    },
-    {
-      "ref": "exam-2-2-6-0b-k1-3",
-      "stem_md": "How many integers $x$ satisfy $4 < x \\le 15$?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "$4$ itself is not allowed, so the smallest integer is $5$.\n\n$15$ is allowed, so it is the largest. Count the integers from $5$ to $15$.\n\nThe answer is **$11$** integers.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 11,
-        "units": ["integers"]
-      }
-    },
-    {
-      "ref": "exam-2-2-6-0b-k1-4",
-      "stem_md": "How many integers $x$ satisfy $-12 < x \\le -4$?",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "$-12$ itself is not allowed, so the smallest integer is $-11$.\n\n$-4$ is allowed, so it is the largest. Count the integers from $-11$ to $-4$.\n\nThe answer is **$8$** integers.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 8,
-        "units": ["integers"]
+        "accepted": ["27x"],
+        "form": "simplest"
       }
     },
     {
@@ -2086,6 +2458,32 @@
       "type": "numeric",
       "answer_key": {
         "value": 5,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k3-5",
+      "stem_md": "$-5 < x < 9$ and $2 < x < 14$, and $x$ is an integer.\n\nHow many values of $x$ make both inequalities true?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Both must be true at once. So $x$ is greater than the greater of the two lower ends, and less than the smaller of the two upper ends.\n\nThat gives $2 < x < 9$. Count the integers between them, without the ends.\n\nThe answer is **$6$** values.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "own-2-2-6-0c-k3-6",
+      "stem_md": "$-8 < x < 3$ and $-12 < x < 1$, and $x$ is an integer.\n\nHow many values of $x$ make both inequalities true?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Both must be true at once. So $x$ is greater than the greater of the two lower ends, and less than the smaller of the two upper ends.\n\nThat gives $-8 < x < 1$. Count the integers between them, without the ends.\n\nThe answer is **$8$** values.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
         "units": ["values"]
       }
     },
@@ -2254,6 +2652,36 @@
       }
     },
     {
+      "ref": "bank-t258-5",
+      "stem_md": "The area of a rectangle is $(12h^2 + 30h)$ cm². Its width is $6h$ cm.\n\nWrite an expression for its length in cm. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Length $=$ area $\\div$ width, so take $6h$ out as a common factor.\n\n$12h^2 + 30h = 6h(2h + 5)$, so the length is $2h + 5$. Divide both terms, not only the first.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2h+5"],
+        "form": "simplest",
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t258-6",
+      "stem_md": "The area of a rectangle is $(21h^2 + 12h)$ cm². Its width is $3h$ cm.\n\nWrite an expression for its length in cm. Give your answer in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Length $=$ area $\\div$ width, so take $3h$ out as a common factor.\n\n$21h^2 + 12h = 3h(7h + 4)$, so the length is $7h + 4$. Divide both terms, not only the first.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7h+4"],
+        "form": "simplest",
+        "units": ["cm"],
+        "unit_asked": true
+      }
+    },
+    {
       "ref": "own-2-2-1-0b-k4-1",
       "stem_md": "Start with $x$. Divide it by $3$. Then add $8$. Then multiply the result by $2$.\n\nWrite an expression for the result. You may use a bracket.",
       "marks": 2,
@@ -2306,55 +2734,55 @@
       }
     },
     {
-      "ref": "bank-t012-1",
-      "stem_md": "$y = \\dfrac{x + 7}{2p + 3}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
+      "ref": "exam-2-2-6-0b-k1-1",
+      "stem_md": "How many integers $x$ satisfy $-3 < x \\le 5$?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(2p + 3) = x + 7$\n\nThen subtract $7$: $x = y(2p + 3) - 7$. The bracket is needed, because all of the denominator is multiplied.",
+      "solution_md": "$-3$ itself is not allowed, so the smallest integer is $-2$.\n\n$5$ is allowed, so it is the largest. Count the integers from $-2$ to $5$, and do not forget $0$.\n\nThe answer is **$8$** integers.",
       "tags": ["level-2"],
-      "type": "exact",
+      "type": "numeric",
       "answer_key": {
-        "accepted": ["y(2p+3)-7", "2py+3y-7"],
-        "form": "formula"
+        "value": 8,
+        "units": ["integers"]
       }
     },
     {
-      "ref": "bank-t012-2",
-      "stem_md": "$y = \\dfrac{x + 4}{3p + 5}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
+      "ref": "exam-2-2-6-0b-k1-2",
+      "stem_md": "How many integers $x$ satisfy $-7 < x \\le 2$?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(3p + 5) = x + 4$\n\nThen subtract $4$: $x = y(3p + 5) - 4$. The bracket is needed, because all of the denominator is multiplied.",
+      "solution_md": "$-7$ itself is not allowed, so the smallest integer is $-6$.\n\n$2$ is allowed, so it is the largest. Count the integers from $-6$ to $2$, and do not forget $0$.\n\nThe answer is **$9$** integers.",
       "tags": ["level-2"],
-      "type": "exact",
+      "type": "numeric",
       "answer_key": {
-        "accepted": ["y(3p+5)-4", "3py+5y-4"],
-        "form": "formula"
+        "value": 9,
+        "units": ["integers"]
       }
     },
     {
-      "ref": "bank-t012-3",
-      "stem_md": "$y = \\dfrac{x + 9}{5p + 2}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
+      "ref": "exam-2-2-6-0b-k1-3",
+      "stem_md": "How many integers $x$ satisfy $4 < x \\le 15$?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(5p + 2) = x + 9$\n\nThen subtract $9$: $x = y(5p + 2) - 9$. The bracket is needed, because all of the denominator is multiplied.",
+      "solution_md": "$4$ itself is not allowed, so the smallest integer is $5$.\n\n$15$ is allowed, so it is the largest. Count the integers from $5$ to $15$.\n\nThe answer is **$11$** integers.",
       "tags": ["level-2"],
-      "type": "exact",
+      "type": "numeric",
       "answer_key": {
-        "accepted": ["y(5p+2)-9", "5py+2y-9"],
-        "form": "formula"
+        "value": 11,
+        "units": ["integers"]
       }
     },
     {
-      "ref": "bank-t012-4",
-      "stem_md": "$y = \\dfrac{x + 6}{4p + 7}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
+      "ref": "exam-2-2-6-0b-k1-4",
+      "stem_md": "How many integers $x$ satisfy $-12 < x \\le -4$?",
       "marks": 2,
       "calculator": false,
-      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(4p + 7) = x + 6$\n\nThen subtract $6$: $x = y(4p + 7) - 6$. The bracket is needed, because all of the denominator is multiplied.",
+      "solution_md": "$-12$ itself is not allowed, so the smallest integer is $-11$.\n\n$-4$ is allowed, so it is the largest. Count the integers from $-11$ to $-4$.\n\nThe answer is **$8$** integers.",
       "tags": ["level-2"],
-      "type": "exact",
+      "type": "numeric",
       "answer_key": {
-        "accepted": ["y(4p+7)-6", "4py+7y-6"],
-        "form": "formula"
+        "value": 8,
+        "units": ["integers"]
       }
     },
     {
@@ -2506,6 +2934,32 @@
       }
     },
     {
+      "ref": "bank-t015-5",
+      "stem_md": "Solve $2(5x + 1) = 80 - 3x$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand the bracket, then collect the $x$ terms on one side.\n\n$10x + 2 = 80 - 3x$\n\n$13x = 78$\n\n$x = 6$. Add $3x$ to both sides; subtracting it is the usual mistake.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t015-6",
+      "stem_md": "Solve $7(2x + 1) = 61 - 4x$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand the bracket, then collect the $x$ terms on one side.\n\n$14x + 7 = 61 - 4x$\n\n$18x = 54$\n\n$x = 3$. Add $4x$ to both sides; subtracting it is the usual mistake.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "form": "number"
+      }
+    },
+    {
       "ref": "exam-2-2-5-0c-k1-1",
       "stem_md": "Nour has $x$ marbles. Ziad has $6$ marbles more than Nour. Hana has twice as many as Nour. Together they have $62$ marbles.\n\nHow many marbles does Hana have?",
       "marks": 3,
@@ -2560,196 +3014,190 @@
   ],
   "items": [
     {
-      "ref": "bank-t256-1",
+      "ref": "bank-t011-1",
       "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
+    },
+    {
+      "ref": "bank-t011-2",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
+    },
+    {
+      "ref": "bank-t011-3",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
+    },
+    {
+      "ref": "bank-t011-4",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
+    },
+    {
+      "ref": "bank-t011-5",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
+    },
+    {
+      "ref": "bank-t011-6",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
+    },
+    {
+      "ref": "bank-t256-1",
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
     },
     {
       "ref": "bank-t256-2",
-      "slot": 1,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
     },
     {
       "ref": "bank-t256-3",
-      "slot": 1,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
     },
     {
       "ref": "bank-t256-4",
-      "slot": 1,
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
+    },
+    {
+      "ref": "bank-t256-5",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
+    },
+    {
+      "ref": "bank-t256-6",
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
     },
     {
       "ref": "bank-t013-1",
-      "slot": 2,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0a-expanding-a-bracket"
     },
     {
       "ref": "bank-t013-2",
-      "slot": 2,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0a-expanding-a-bracket"
     },
     {
       "ref": "bank-t013-3",
-      "slot": 2,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0a-expanding-a-bracket"
     },
     {
       "ref": "bank-t013-4",
-      "slot": 2,
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0a-expanding-a-bracket"
+    },
+    {
+      "ref": "bank-t013-5",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0a-expanding-a-bracket"
+    },
+    {
+      "ref": "bank-t013-6",
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0a-expanding-a-bracket"
     },
     {
       "ref": "exam-2-2-5-0a-k1-1",
-      "slot": 3,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0a-solving-equations"
     },
     {
       "ref": "exam-2-2-5-0a-k1-2",
-      "slot": 3,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0a-solving-equations"
     },
     {
       "ref": "exam-2-2-5-0a-k1-3",
-      "slot": 3,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0a-solving-equations"
     },
     {
       "ref": "exam-2-2-5-0a-k1-4",
-      "slot": 3,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0a-solving-equations"
     },
     {
-      "lesson": "2-1-0a-writing-expressions",
-      "ref": "e08-square-perimeter",
+      "lesson": "2-1-0b-order-of-operations-in-expressions",
+      "ref": "e19-fraction-then-add",
       "marks": 1,
-      "slot": 4
+      "slot": 5
     },
     {
-      "lesson": "2-1-0a-writing-expressions",
-      "ref": "e01-twice-plus",
+      "lesson": "2-1-0b-order-of-operations-in-expressions",
+      "ref": "e22-equivalent-order",
       "marks": 1,
-      "slot": 4
+      "slot": 5
     },
     {
       "lesson": "2-5-0a-solving-equations",
       "ref": "eq42-which-is-formula",
       "marks": 1,
-      "slot": 4
+      "slot": 5
     },
     {
       "lesson": "2-5-0a-solving-equations",
       "ref": "eq02-subtract-first",
       "marks": 1,
-      "slot": 4
+      "slot": 5
     },
     {
       "lesson": "2-1-0a-writing-expressions",
       "ref": "e02-divide-then-subtract",
       "marks": 1,
-      "slot": 5
-    },
-    {
-      "lesson": "2-6-0c-joining-inequalities",
-      "ref": "ie21-equivalent-add",
-      "marks": 1,
-      "slot": 5
+      "slot": 6
     },
     {
       "lesson": "2-5-0a-solving-equations",
       "ref": "eq08-which-solution",
       "marks": 1,
-      "slot": 5
+      "slot": 6
+    },
+    {
+      "lesson": "2-6-0b-two-sided-inequalities",
+      "ref": "ie03-list-integers",
+      "marks": 1,
+      "slot": 6
+    },
+    {
+      "lesson": "2-6-0c-joining-inequalities",
+      "ref": "ie18-write-closed",
+      "marks": 1,
+      "slot": 6
     },
     {
       "lesson": "2-6-0b-two-sided-inequalities",
       "ref": "ie06-count-integers",
       "marks": 1,
-      "slot": 5
-    },
-    {
-      "ref": "own-2-2-6-0c-k4-1",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
-    },
-    {
-      "ref": "own-2-2-6-0c-k4-2",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
-    },
-    {
-      "ref": "own-2-2-6-0c-k4-3",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
-    },
-    {
-      "ref": "own-2-2-6-0c-k4-4",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
-    },
-    {
-      "ref": "own-2-2-6-0c-k1-1",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
-    },
-    {
-      "ref": "own-2-2-6-0c-k1-2",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
-    },
-    {
-      "ref": "own-2-2-6-0c-k1-3",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
-    },
-    {
-      "ref": "own-2-2-6-0c-k1-4",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
-    },
-    {
-      "ref": "own-2-2-6-0c-k2-1",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
-    },
-    {
-      "ref": "own-2-2-6-0c-k2-2",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
-    },
-    {
-      "ref": "own-2-2-6-0c-k2-3",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
-    },
-    {
-      "ref": "own-2-2-6-0c-k2-4",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+      "slot": 7
     },
     {
       "lesson": "2-6-0b-two-sided-inequalities",
@@ -2766,12 +3214,6 @@
     {
       "lesson": "2-6-0b-two-sided-inequalities",
       "ref": "ie23-decimal-list",
-      "marks": 1,
-      "slot": 7
-    },
-    {
-      "lesson": "2-6-0b-two-sided-inequalities",
-      "ref": "ie03-list-integers",
       "marks": 1,
       "slot": 7
     },
@@ -2824,98 +3266,194 @@
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
     },
     {
-      "ref": "own-2-2-1-0b-k3-1",
+      "ref": "own-2-2-6-0c-k1-1",
       "slot": 8,
       "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
-      "ref": "own-2-2-1-0b-k3-2",
+      "ref": "own-2-2-6-0c-k1-2",
       "slot": 8,
       "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
-      "ref": "own-2-2-1-0b-k3-3",
+      "ref": "own-2-2-6-0c-k1-3",
       "slot": 8,
       "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
-      "ref": "own-2-2-1-0b-k3-4",
+      "ref": "own-2-2-6-0c-k1-4",
       "slot": 8,
       "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "ref": "own-2-2-6-0c-k1-5",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "ref": "own-2-2-6-0c-k1-6",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "ref": "own-2-2-6-0c-k2-1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "ref": "own-2-2-6-0c-k2-2",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "ref": "own-2-2-6-0c-k2-3",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "ref": "own-2-2-6-0c-k2-4",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "ref": "own-2-2-6-0c-k4-1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "ref": "own-2-2-6-0c-k4-2",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "ref": "own-2-2-6-0c-k4-3",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "ref": "own-2-2-6-0c-k4-4",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-1-0b-k1-1",
-      "slot": 8,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "own-2-2-1-0b-k1-2",
-      "slot": 8,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "own-2-2-1-0b-k1-3",
-      "slot": 8,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "own-2-2-1-0b-k1-4",
-      "slot": 8,
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0b-k1-5",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0b-k1-6",
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "own-2-2-1-0b-k2-1",
-      "slot": 8,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "own-2-2-1-0b-k2-2",
-      "slot": 8,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "own-2-2-1-0b-k2-3",
-      "slot": 8,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "own-2-2-1-0b-k2-4",
-      "slot": 8,
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0b-k3-1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0b-k3-2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0b-k3-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0b-k3-4",
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "bank-t016-1",
-      "slot": 9,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0a-inequalities-on-a-number-line"
     },
     {
       "ref": "bank-t016-2",
-      "slot": 9,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0a-inequalities-on-a-number-line"
     },
     {
       "ref": "bank-t016-3",
-      "slot": 9,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0a-inequalities-on-a-number-line"
     },
     {
       "ref": "bank-t016-4",
-      "slot": 9,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0a-inequalities-on-a-number-line"
     },
@@ -2923,143 +3461,155 @@
       "lesson": "2-6-0a-inequalities-on-a-number-line",
       "ref": "ie01-at-most",
       "marks": 1,
-      "slot": 9
+      "slot": 10
     },
     {
       "lesson": "2-6-0a-inequalities-on-a-number-line",
       "ref": "ie02-open-right",
       "marks": 1,
-      "slot": 9
+      "slot": 10
     },
     {
       "lesson": "2-6-0a-inequalities-on-a-number-line",
       "ref": "ie22-which-line",
       "marks": 1,
-      "slot": 9
+      "slot": 10
     },
     {
       "lesson": "2-6-0a-inequalities-on-a-number-line",
       "ref": "ie30-read-two-ends",
       "marks": 1,
-      "slot": 9
+      "slot": 10
     },
     {
       "ref": "bank-t255-1",
-      "slot": 10,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t255-2",
-      "slot": 10,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t255-3",
-      "slot": 10,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t255-4",
-      "slot": 10,
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
+    },
+    {
+      "ref": "bank-t255-5",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
+    },
+    {
+      "ref": "bank-t255-6",
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t253-1",
-      "slot": 10,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t253-2",
-      "slot": 10,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t253-3",
-      "slot": 10,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t253-4",
-      "slot": 10,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t254-1",
-      "slot": 10,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t254-2",
-      "slot": 10,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t254-3",
-      "slot": 10,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t254-4",
-      "slot": 10,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
-      "ref": "bank-t011-1",
-      "slot": 11,
+      "lesson": "2-6-0c-joining-inequalities",
+      "ref": "ie21-equivalent-add",
       "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
+      "slot": 12
     },
     {
-      "ref": "bank-t011-2",
-      "slot": 11,
+      "lesson": "2-6-0c-joining-inequalities",
+      "ref": "ie28-not-equivalent",
       "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
+      "slot": 12
     },
     {
-      "ref": "bank-t011-3",
-      "slot": 11,
+      "lesson": "2-1-0a-writing-expressions",
+      "ref": "e08-square-perimeter",
       "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
+      "slot": 12
     },
     {
-      "ref": "bank-t011-4",
-      "slot": 11,
+      "lesson": "2-1-0a-writing-expressions",
+      "ref": "e01-twice-plus",
       "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
+      "slot": 12
     },
     {
       "ref": "bank-t259-1",
-      "slot": 11,
+      "slot": 12,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
     },
     {
       "ref": "bank-t259-2",
-      "slot": 11,
+      "slot": 12,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
     },
     {
       "ref": "bank-t259-3",
-      "slot": 11,
+      "slot": 12,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
     },
     {
       "ref": "bank-t259-4",
-      "slot": 11,
+      "slot": 12,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
     },
@@ -3088,30 +3638,6 @@
       "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
     },
     {
-      "lesson": "2-1-0b-order-of-operations-in-expressions",
-      "ref": "e19-fraction-then-add",
-      "marks": 1,
-      "slot": 12
-    },
-    {
-      "lesson": "2-1-0b-order-of-operations-in-expressions",
-      "ref": "e22-equivalent-order",
-      "marks": 1,
-      "slot": 12
-    },
-    {
-      "lesson": "2-6-0c-joining-inequalities",
-      "ref": "ie28-not-equivalent",
-      "marks": 1,
-      "slot": 12
-    },
-    {
-      "lesson": "2-6-0c-joining-inequalities",
-      "ref": "ie18-write-closed",
-      "marks": 1,
-      "slot": 12
-    },
-    {
       "ref": "bank-t010-1",
       "slot": 13,
       "marks": 2,
@@ -3136,52 +3662,88 @@
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
     },
     {
-      "ref": "bank-t257-1",
+      "ref": "bank-t010-5",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+    },
+    {
+      "ref": "bank-t010-6",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+    },
+    {
+      "ref": "bank-t012-1",
       "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
+    },
+    {
+      "ref": "bank-t012-2",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
+    },
+    {
+      "ref": "bank-t012-3",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
+    },
+    {
+      "ref": "bank-t012-4",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
+    },
+    {
+      "ref": "bank-t012-5",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
+    },
+    {
+      "ref": "bank-t012-6",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
+    },
+    {
+      "ref": "bank-t257-1",
+      "slot": 15,
       "marks": 2,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0b-expanding-and-simplifying"
     },
     {
       "ref": "bank-t257-2",
-      "slot": 14,
+      "slot": 15,
       "marks": 2,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0b-expanding-and-simplifying"
     },
     {
       "ref": "bank-t257-3",
-      "slot": 14,
+      "slot": 15,
       "marks": 2,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0b-expanding-and-simplifying"
     },
     {
       "ref": "bank-t257-4",
-      "slot": 14,
+      "slot": 15,
       "marks": 2,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0b-expanding-and-simplifying"
     },
     {
-      "ref": "exam-2-2-6-0b-k1-1",
+      "ref": "bank-t257-5",
       "slot": 15,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0b-expanding-and-simplifying"
     },
     {
-      "ref": "exam-2-2-6-0b-k1-2",
+      "ref": "bank-t257-6",
       "slot": 15,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
-    },
-    {
-      "ref": "exam-2-2-6-0b-k1-3",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
-    },
-    {
-      "ref": "exam-2-2-6-0b-k1-4",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0b-expanding-and-simplifying"
     },
     {
       "ref": "own-2-2-6-0c-k3-1",
@@ -3208,14 +3770,26 @@
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
-      "lesson": "2-1-0a-writing-expressions",
-      "ref": "e07-collect-two-and-number",
+      "ref": "own-2-2-6-0c-k3-5",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "ref": "own-2-2-6-0c-k3-6",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "lesson": "2-1-0b-order-of-operations-in-expressions",
+      "ref": "e09-subtract-then-multiply",
       "marks": 2,
       "slot": 17
     },
     {
-      "lesson": "2-1-0a-writing-expressions",
-      "ref": "e10-taxi",
+      "lesson": "2-1-0b-order-of-operations-in-expressions",
+      "ref": "e15-ages",
       "marks": 2,
       "slot": 17
     },
@@ -3256,20 +3830,20 @@
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
     },
     {
-      "lesson": "2-1-0b-order-of-operations-in-expressions",
-      "ref": "e09-subtract-then-multiply",
-      "marks": 2,
-      "slot": 18
-    },
-    {
-      "lesson": "2-1-0b-order-of-operations-in-expressions",
-      "ref": "e15-ages",
-      "marks": 2,
-      "slot": 18
-    },
-    {
       "lesson": "2-6-0c-joining-inequalities",
       "ref": "ie27-join",
+      "marks": 2,
+      "slot": 18
+    },
+    {
+      "lesson": "2-1-0a-writing-expressions",
+      "ref": "e07-collect-two-and-number",
+      "marks": 2,
+      "slot": 18
+    },
+    {
+      "lesson": "2-1-0a-writing-expressions",
+      "ref": "e10-taxi",
       "marks": 2,
       "slot": 18
     },
@@ -3322,6 +3896,18 @@
       "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
     },
     {
+      "ref": "bank-t258-5",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+    },
+    {
+      "ref": "bank-t258-6",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+    },
+    {
       "ref": "own-2-2-1-0b-k4-1",
       "slot": 20,
       "marks": 2,
@@ -3346,28 +3932,28 @@
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
-      "ref": "bank-t012-1",
+      "ref": "exam-2-2-6-0b-k1-1",
       "slot": 20,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
     },
     {
-      "ref": "bank-t012-2",
+      "ref": "exam-2-2-6-0b-k1-2",
       "slot": 20,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
     },
     {
-      "ref": "bank-t012-3",
+      "ref": "exam-2-2-6-0b-k1-3",
       "slot": 20,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
     },
     {
-      "ref": "bank-t012-4",
+      "ref": "exam-2-2-6-0b-k1-4",
       "slot": 20,
       "marks": 2,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
     },
     {
       "ref": "exam-2-2-2-0a-k1-1",
@@ -3437,6 +4023,18 @@
     },
     {
       "ref": "bank-t015-4",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0b-equations-with-brackets"
+    },
+    {
+      "ref": "bank-t015-5",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0b-equations-with-brackets"
+    },
+    {
+      "ref": "bank-t015-6",
       "slot": 23,
       "marks": 3,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0b-equations-with-brackets"

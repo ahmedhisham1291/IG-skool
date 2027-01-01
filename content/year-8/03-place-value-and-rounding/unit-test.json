@@ -58,6 +58,32 @@
       }
     },
     {
+      "ref": "bank-t017-5",
+      "stem_md": "Work out $56.8 \\times 0.1$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by $0.1$ is the same as dividing by $10$.\n\n$56.8 \\div 10 = 5.68$. The answer is smaller than $56.8$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5.68,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t017-6",
+      "stem_md": "Work out $0.094 \\times 0.1$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by $0.1$ is the same as dividing by $10$.\n\n$0.094 \\div 10 = 0.0094$. The answer is smaller than $0.094$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.0094,
+        "form": "number"
+      }
+    },
+    {
       "ref": "bank-t019-1",
       "stem_md": "Which calculation has the same answer as $640 \\times 0.01$?",
       "marks": 1,
@@ -175,6 +201,66 @@
       ],
       "answer_key": {
         "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t019-5",
+      "stem_md": "Which calculation has the same answer as $470 \\times 0.1$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write $0.1$ as a fraction: $\\frac{1}{10}$. Multiplying by $\\frac{1}{10}$ is the same as dividing by $10$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$470 \\times 10$"
+        },
+        {
+          "id": "b",
+          "text_md": "$470 \\div 100$"
+        },
+        {
+          "id": "c",
+          "text_md": "$470 \\div 10$"
+        },
+        {
+          "id": "d",
+          "text_md": "$470 \\div 0.1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t019-6",
+      "stem_md": "Which calculation has the same answer as $82 \\times 0.01$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write $0.01$ as a fraction: $\\frac{1}{100}$. Multiplying by $\\frac{1}{100}$ is the same as dividing by $100$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$82 \\div 10$"
+        },
+        {
+          "id": "b",
+          "text_md": "$82 \\times 100$"
+        },
+        {
+          "id": "c",
+          "text_md": "$82 \\div 100$"
+        },
+        {
+          "id": "d",
+          "text_md": "$82 \\div 0.01$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
       }
     },
     {
@@ -298,6 +384,66 @@
       }
     },
     {
+      "ref": "own-3-3-1-0a-k1-5",
+      "stem_md": "$715 \\times \\square = 7.15$\n\nWhich number goes in the box?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The answer is smaller than $715$, so the box holds a number less than $1$. See how many places the digits moved.\n\nOne place is $\\times 0.1$, two places are $\\times 0.01$. Here $715 \\div 100 = 7.15$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$10$"
+        },
+        {
+          "id": "c",
+          "text_md": "$100$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.01$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-3-3-1-0a-k1-6",
+      "stem_md": "$36 \\times \\square = 3.6$\n\nWhich number goes in the box?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The answer is smaller than $36$, so the box holds a number less than $1$. See how many places the digits moved.\n\nOne place is $\\times 0.1$, two places are $\\times 0.01$. Here $36 \\div 10 = 3.6$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$100$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.01$"
+        },
+        {
+          "id": "d",
+          "text_md": "$10$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
       "ref": "exam-3-3-1-0a-k2-1",
       "stem_md": "A tank holds $350$ litres of water. A cup takes $0.01$ of the water.\n\nHow many litres are in the cup?",
       "marks": 1,
@@ -406,6 +552,32 @@
       "type": "numeric",
       "answer_key": {
         "value": 312,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t018-5",
+      "stem_md": "Work out $5.9 \\div 0.01$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Dividing by $0.01$ is the same as multiplying by $100$, because there are $100$ hundredths in $1$.\n\n$5.9 \\times 100 = 590$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 590,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t018-6",
+      "stem_md": "Work out $0.067 \\div 0.01$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Dividing by $0.01$ is the same as multiplying by $100$, because there are $100$ hundredths in $1$.\n\n$0.067 \\times 100 = 6.7$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6.7,
         "form": "number"
       }
     },
@@ -706,6 +878,66 @@
       }
     },
     {
+      "ref": "bank-t023-5",
+      "stem_md": "Which of these is $361728$ correct to $3$ significant figures?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The first three significant figures end in the thousands. Look at the next digit, the hundreds, to decide whether to round up.\n\nThen fill the empty places with zeros, so that the number keeps its size.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$362\\,000$"
+        },
+        {
+          "id": "b",
+          "text_md": "$361.7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$360\\,000$"
+        },
+        {
+          "id": "d",
+          "text_md": "$361\\,700$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t023-6",
+      "stem_md": "Which of these is $742391$ correct to $3$ significant figures?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The first three significant figures end in the thousands. Look at the next digit, the hundreds, to decide whether to round up.\n\nThen fill the empty places with zeros, so that the number keeps its size.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$742.4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$742\\,000$"
+        },
+        {
+          "id": "c",
+          "text_md": "$740\\,000$"
+        },
+        {
+          "id": "d",
+          "text_md": "$742\\,400$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
       "ref": "bank-t024-1",
       "stem_md": "Write $0.03478$ correct to $3$ significant figures.",
       "marks": 1,
@@ -754,6 +986,32 @@
       "type": "numeric",
       "answer_key": {
         "value": 0.0591,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t024-5",
+      "stem_md": "Write $0.04527$ correct to $3$ significant figures.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Zeros at the front are not significant. Start counting at the first digit that is not zero.\n\nKeep three figures and look at the next one: $0.04527 \\approx 0.0453$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.0453,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t024-6",
+      "stem_md": "Write $0.00061839$ correct to $3$ significant figures.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Zeros at the front are not significant. Start counting at the first digit that is not zero.\n\nKeep three figures and look at the next one: $0.00061839 \\approx 0.000618$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.000618,
         "form": "number"
       }
     },
@@ -878,6 +1136,66 @@
       }
     },
     {
+      "ref": "bank-t027-5",
+      "stem_md": "A number is $6.19$ when it is rounded to $2$ decimal places.\n\nWhich of these could be the number?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number lies from $6.185$ up to, but not including, $6.195$.\n\nCheck each one against these two limits. Only one lies between them.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6.1849$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6.1949$"
+        },
+        {
+          "id": "c",
+          "text_md": "$6.1841$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6.1952$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t027-6",
+      "stem_md": "A number is $9.43$ when it is rounded to $2$ decimal places.\n\nWhich of these could be the number?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number lies from $9.425$ up to, but not including, $9.435$.\n\nCheck each one against these two limits. Only one lies between them.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9.4352$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9.4241$"
+        },
+        {
+          "id": "c",
+          "text_md": "$9.4349$"
+        },
+        {
+          "id": "d",
+          "text_md": "$9.4249$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
       "ref": "exam-3-3-2-0a-k3-1",
       "stem_md": "How many significant figures does $0.0502$ have?",
       "marks": 1,
@@ -986,6 +1304,162 @@
       }
     },
     {
+      "ref": "bank-t026-1",
+      "stem_md": "Work out an estimate of $19.8 \\times 0.52$. Round each number to $1$ significant figure first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Round each number to one significant figure: $19.8 \\approx 20$ and $0.52 \\approx 0.5$.\n\nThen multiply: $20 \\times 0.5 = 10$. Do not round $0.52$ to $0$ or $1$: that is too rough.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t026-2",
+      "stem_md": "Work out an estimate of $41.3 \\times 0.196$. Round each number to $1$ significant figure first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Round each number to one significant figure: $41.3 \\approx 40$ and $0.196 \\approx 0.2$.\n\nThen multiply: $40 \\times 0.2 = 8$. Do not round $0.196$ to $0$ or $1$: that is too rough.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t026-3",
+      "stem_md": "Work out an estimate of $78.6 \\times 0.41$. Round each number to $1$ significant figure first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Round each number to one significant figure: $78.6 \\approx 80$ and $0.41 \\approx 0.4$.\n\nThen multiply: $80 \\times 0.4 = 32$. Do not round $0.41$ to $0$ or $1$: that is too rough.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 32,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t026-4",
+      "stem_md": "Work out an estimate of $6.07 \\times 0.297$. Round each number to $1$ significant figure first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Round each number to one significant figure: $6.07 \\approx 6$ and $0.297 \\approx 0.3$.\n\nThen multiply: $6 \\times 0.3 = 1.8$. Do not round $0.297$ to $0$ or $1$: that is too rough.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1.8,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t026-5",
+      "stem_md": "Work out an estimate of $31.6 \\times 0.48$. Round each number to $1$ significant figure first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Round each number to one significant figure: $31.6 \\approx 30$ and $0.48 \\approx 0.5$.\n\nThen multiply: $30 \\times 0.5 = 15$. Do not round $0.48$ to $0$ or $1$: that is too rough.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t026-6",
+      "stem_md": "Work out an estimate of $5.89 \\times 0.702$. Round each number to $1$ significant figure first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Round each number to one significant figure: $5.89 \\approx 6$ and $0.702 \\approx 0.7$.\n\nThen multiply: $6 \\times 0.7 = 4.2$. Do not round $0.702$ to $0$ or $1$: that is too rough.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4.2,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t031-1",
+      "stem_md": "Round $307021$ to $2$ significant figures and $0.0389647$ to $1$ significant figure. Then multiply your two answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$307021 \\approx 310000$ and $0.0389647 \\approx 0.04$.\n\nMultiply the rounded numbers: $12400$. Zeros at the front of a decimal are not significant.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12400,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t031-2",
+      "stem_md": "Round $614380$ to $2$ significant figures and $0.0076512$ to $1$ significant figure. Then multiply your two answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$614380 \\approx 610000$ and $0.0076512 \\approx 0.008$.\n\nMultiply the rounded numbers: $4880$. Zeros at the front of a decimal are not significant.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4880,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t031-3",
+      "stem_md": "Round $952604$ to $2$ significant figures and $0.0415093$ to $1$ significant figure. Then multiply your two answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$952604 \\approx 950000$ and $0.0415093 \\approx 0.04$.\n\nMultiply the rounded numbers: $38000$. Zeros at the front of a decimal are not significant.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 38000,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t031-4",
+      "stem_md": "Round $285117$ to $2$ significant figures and $0.0620488$ to $1$ significant figure. Then multiply your two answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$285117 \\approx 290000$ and $0.0620488 \\approx 0.06$.\n\nMultiply the rounded numbers: $17400$. Zeros at the front of a decimal are not significant.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 17400,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t031-5",
+      "stem_md": "Round $463800$ to $2$ significant figures and $0.0213$ to $1$ significant figure. Then multiply your two answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$463800 \\approx 460000$ and $0.0213 \\approx 0.02$.\n\nMultiply the rounded numbers: $9200$. Zeros at the front of a decimal are not significant.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9200,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t031-6",
+      "stem_md": "Round $158204$ to $2$ significant figures and $0.0587$ to $1$ significant figure. Then multiply your two answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$158204 \\approx 160000$ and $0.0587 \\approx 0.06$.\n\nMultiply the rounded numbers: $9600$. Zeros at the front of a decimal are not significant.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9600,
+        "form": "number"
+      }
+    },
+    {
       "ref": "bank-t032-1",
       "stem_md": "Work out an estimate of $5.96 \\div 0.31$. Round each number to $1$ significant figure first.",
       "marks": 2,
@@ -1046,6 +1520,36 @@
       }
     },
     {
+      "ref": "bank-t032-5",
+      "stem_md": "Work out an estimate of $7.92 \\div 0.41$. Round each number to $1$ significant figure first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Round each number to one significant figure: $7.92 \\approx 8$ and $0.41 \\approx 0.4$.\n\n$8 \\div 0.4$ is the same as $80 \\div 4$. The answer is larger than $8$, because you divide by a number less than $1$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "mixed_number", "simplest_fraction"]
+      }
+    },
+    {
+      "ref": "bank-t032-6",
+      "stem_md": "Work out an estimate of $2.94 \\div 0.47$. Round each number to $1$ significant figure first.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Round each number to one significant figure: $2.94 \\approx 3$ and $0.47 \\approx 0.5$.\n\n$3 \\div 0.5$ is the same as $30 \\div 5$. The answer is larger than $3$, because you divide by a number less than $1$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "mixed_number", "simplest_fraction"]
+      }
+    },
+    {
       "ref": "bank-t033-1",
       "stem_md": "Omar rounds $7.846$ to $2$ decimal places. Hana rounds it to $1$ significant figure.\n\nWork out the difference between their answers.",
       "marks": 2,
@@ -1094,6 +1598,32 @@
       "type": "numeric",
       "answer_key": {
         "value": 0.5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t033-5",
+      "stem_md": "Omar rounds $4.638$ to $2$ decimal places. Hana rounds it to $1$ significant figure.\n\nWork out the difference between their answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Omar counts the places after the decimal point: $4.64$.\n\nHana keeps one figure from the first digit that is not zero: $5$.\n\nThe difference is $0.36$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.36,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t033-6",
+      "stem_md": "Omar rounds $8.2749$ to $3$ decimal places. Hana rounds it to $1$ significant figure.\n\nWork out the difference between their answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Omar counts the places after the decimal point: $8.275$.\n\nHana keeps one figure from the first digit that is not zero: $8$.\n\nThe difference is $0.275$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.275,
         "form": "number"
       }
     },
@@ -1150,54 +1680,28 @@
       }
     },
     {
-      "ref": "exam-3-3-2-0a-k1-1",
-      "stem_md": "Round $48260$ to $2$ significant figures. Then round $48260$ to $1$ significant figure.\n\nWork out the difference between your two answers.",
+      "ref": "bank-t263-5",
+      "stem_md": "$a$ is a whole number, and $\\dfrac{a}{45}$ is $0.29$ correct to $2$ significant figures.\n\nWork out the value of $a$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "To $2$ significant figures $48260$ is $48000$. To $1$ significant figure it is $50000$. Both times, go back to the first number.\n\nSubtract the smaller answer from the larger one.\n\nThe answer is **$2000$**.",
+      "solution_md": "Multiply back: $0.29 \\times 45 = 13.05$, so $a$ is close to that.\n\n$\\frac{13}{45} = 0.28889\\ldots$, which rounds to $0.29$. The whole numbers on each side of $13$ do not.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 2000,
+        "value": 13,
         "form": "number"
       }
     },
     {
-      "ref": "exam-3-3-2-0a-k1-2",
-      "stem_md": "Round $36740$ to $2$ significant figures. Then round $36740$ to $1$ significant figure.\n\nWork out the difference between your two answers.",
+      "ref": "bank-t263-6",
+      "stem_md": "$a$ is a whole number, and $\\dfrac{a}{52}$ is $0.67$ correct to $2$ significant figures.\n\nWork out the value of $a$.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "To $2$ significant figures $36740$ is $37000$. To $1$ significant figure it is $40000$. Both times, go back to the first number.\n\nSubtract the smaller answer from the larger one.\n\nThe answer is **$3000$**.",
+      "solution_md": "Multiply back: $0.67 \\times 52 = 34.84$, so $a$ is close to that.\n\n$\\frac{35}{52} = 0.67308\\ldots$, which rounds to $0.67$. The whole numbers on each side of $35$ do not.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 3000,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "exam-3-3-2-0a-k1-3",
-      "stem_md": "Round $7284$ to $2$ significant figures. Then round $7284$ to $1$ significant figure.\n\nWork out the difference between your two answers.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "To $2$ significant figures $7284$ is $7300$. To $1$ significant figure it is $7000$. Both times, go back to the first number.\n\nSubtract the smaller answer from the larger one.\n\nThe answer is **$300$**.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 300,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "exam-3-3-2-0a-k1-4",
-      "stem_md": "Round $53900$ to $2$ significant figures. Then round $53900$ to $1$ significant figure.\n\nWork out the difference between your two answers.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "To $2$ significant figures $53900$ is $54000$. To $1$ significant figure it is $50000$. Both times, go back to the first number.\n\nSubtract the smaller answer from the larger one.\n\nThe answer is **$4000$**.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 4000,
+        "value": 35,
         "form": "number"
       }
     },
@@ -1630,6 +2134,58 @@
       }
     },
     {
+      "ref": "exam-3-3-2-0a-k1-1",
+      "stem_md": "Round $48260$ to $2$ significant figures. Then round $48260$ to $1$ significant figure.\n\nWork out the difference between your two answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "To $2$ significant figures $48260$ is $48000$. To $1$ significant figure it is $50000$. Both times, go back to the first number.\n\nSubtract the smaller answer from the larger one.\n\nThe answer is **$2000$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2000,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-3-3-2-0a-k1-2",
+      "stem_md": "Round $36740$ to $2$ significant figures. Then round $36740$ to $1$ significant figure.\n\nWork out the difference between your two answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "To $2$ significant figures $36740$ is $37000$. To $1$ significant figure it is $40000$. Both times, go back to the first number.\n\nSubtract the smaller answer from the larger one.\n\nThe answer is **$3000$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3000,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-3-3-2-0a-k1-3",
+      "stem_md": "Round $7284$ to $2$ significant figures. Then round $7284$ to $1$ significant figure.\n\nWork out the difference between your two answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "To $2$ significant figures $7284$ is $7300$. To $1$ significant figure it is $7000$. Both times, go back to the first number.\n\nSubtract the smaller answer from the larger one.\n\nThe answer is **$300$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 300,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "exam-3-3-2-0a-k1-4",
+      "stem_md": "Round $53900$ to $2$ significant figures. Then round $53900$ to $1$ significant figure.\n\nWork out the difference between your two answers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "To $2$ significant figures $53900$ is $54000$. To $1$ significant figure it is $50000$. Both times, go back to the first number.\n\nSubtract the smaller answer from the larger one.\n\nThe answer is **$4000$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4000,
+        "form": "number"
+      }
+    },
+    {
       "ref": "bank-t025-1",
       "stem_md": "Write $3.9962$ correct to $3$ significant figures. Keep every zero that is needed.",
       "marks": 2,
@@ -1682,58 +2238,6 @@
       "answer_key": {
         "value": 19.973,
         "sig_figs": 3,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t026-1",
-      "stem_md": "Work out an estimate of $19.8 \\times 0.52$. Round each number to $1$ significant figure first.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Round each number to one significant figure: $19.8 \\approx 20$ and $0.52 \\approx 0.5$.\n\nThen multiply: $20 \\times 0.5 = 10$. Do not round $0.52$ to $0$ or $1$: that is too rough.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 10,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t026-2",
-      "stem_md": "Work out an estimate of $41.3 \\times 0.196$. Round each number to $1$ significant figure first.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Round each number to one significant figure: $41.3 \\approx 40$ and $0.196 \\approx 0.2$.\n\nThen multiply: $40 \\times 0.2 = 8$. Do not round $0.196$ to $0$ or $1$: that is too rough.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 8,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t026-3",
-      "stem_md": "Work out an estimate of $78.6 \\times 0.41$. Round each number to $1$ significant figure first.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Round each number to one significant figure: $78.6 \\approx 80$ and $0.41 \\approx 0.4$.\n\nThen multiply: $80 \\times 0.4 = 32$. Do not round $0.41$ to $0$ or $1$: that is too rough.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 32,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t026-4",
-      "stem_md": "Work out an estimate of $6.07 \\times 0.297$. Round each number to $1$ significant figure first.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "Round each number to one significant figure: $6.07 \\approx 6$ and $0.297 \\approx 0.3$.\n\nThen multiply: $6 \\times 0.3 = 1.8$. Do not round $0.297$ to $0$ or $1$: that is too rough.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 1.8,
         "form": "number"
       }
     },
@@ -1798,58 +2302,6 @@
         "sig_figs": 2,
         "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
         "unit_asked": true,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t031-1",
-      "stem_md": "Round $307021$ to $2$ significant figures and $0.0389647$ to $1$ significant figure. Then multiply your two answers.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "$307021 \\approx 310000$ and $0.0389647 \\approx 0.04$.\n\nMultiply the rounded numbers: $12400$. Zeros at the front of a decimal are not significant.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 12400,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t031-2",
-      "stem_md": "Round $614380$ to $2$ significant figures and $0.0076512$ to $1$ significant figure. Then multiply your two answers.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "$614380 \\approx 610000$ and $0.0076512 \\approx 0.008$.\n\nMultiply the rounded numbers: $4880$. Zeros at the front of a decimal are not significant.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 4880,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t031-3",
-      "stem_md": "Round $952604$ to $2$ significant figures and $0.0415093$ to $1$ significant figure. Then multiply your two answers.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "$952604 \\approx 950000$ and $0.0415093 \\approx 0.04$.\n\nMultiply the rounded numbers: $38000$. Zeros at the front of a decimal are not significant.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 38000,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t031-4",
-      "stem_md": "Round $285117$ to $2$ significant figures and $0.0620488$ to $1$ significant figure. Then multiply your two answers.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "$285117 \\approx 290000$ and $0.0620488 \\approx 0.06$.\n\nMultiply the rounded numbers: $17400$. Zeros at the front of a decimal are not significant.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 17400,
         "form": "number"
       }
     },
@@ -2092,6 +2544,18 @@
       "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
     },
     {
+      "ref": "bank-t017-5",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t017-6",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
+    },
+    {
       "ref": "bank-t019-1",
       "slot": 2,
       "marks": 1,
@@ -2116,6 +2580,18 @@
       "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
     },
     {
+      "ref": "bank-t019-5",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t019-6",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
+    },
+    {
       "ref": "own-3-3-1-0a-k1-1",
       "slot": 3,
       "marks": 1,
@@ -2135,6 +2611,18 @@
     },
     {
       "ref": "own-3-3-1-0a-k1-4",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
+    },
+    {
+      "ref": "own-3-3-1-0a-k1-5",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
+    },
+    {
+      "ref": "own-3-3-1-0a-k1-6",
       "slot": 3,
       "marks": 1,
       "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
@@ -2183,6 +2671,18 @@
     },
     {
       "ref": "bank-t018-4",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t018-5",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t018-6",
       "slot": 5,
       "marks": 1,
       "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
@@ -2260,6 +2760,18 @@
       "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
     },
     {
+      "ref": "bank-t023-5",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t023-6",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
       "ref": "bank-t024-1",
       "slot": 9,
       "marks": 1,
@@ -2284,6 +2796,18 @@
       "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
     },
     {
+      "ref": "bank-t024-5",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t024-6",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
       "ref": "bank-t027-1",
       "slot": 10,
       "marks": 1,
@@ -2303,6 +2827,18 @@
     },
     {
       "ref": "bank-t027-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t027-5",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t027-6",
       "slot": 10,
       "marks": 1,
       "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
@@ -2356,338 +2892,422 @@
       "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
     },
     {
-      "ref": "bank-t032-1",
-      "slot": 13,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "bank-t032-2",
-      "slot": 13,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "bank-t032-3",
-      "slot": 13,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "bank-t032-4",
-      "slot": 13,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "bank-t033-1",
-      "slot": 14,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "bank-t033-2",
-      "slot": 14,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "bank-t033-3",
-      "slot": 14,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "bank-t033-4",
-      "slot": 14,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "bank-t263-1",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "bank-t263-2",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "bank-t263-3",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "bank-t263-4",
-      "slot": 15,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "exam-3-3-2-0a-k1-1",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "exam-3-3-2-0a-k1-2",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "exam-3-3-2-0a-k1-3",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "exam-3-3-2-0a-k1-4",
-      "slot": 16,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "bank-t029-1",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t029-2",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t029-3",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t029-4",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t034-1",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t034-2",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t034-3",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t034-4",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
-    },
-    {
-      "ref": "exam-3-3-1-0b-k1-1",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
-    },
-    {
-      "ref": "exam-3-3-1-0b-k1-2",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
-    },
-    {
-      "ref": "exam-3-3-1-0b-k1-3",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
-    },
-    {
-      "ref": "exam-3-3-1-0b-k1-4",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t020-1",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t020-2",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t020-3",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t020-4",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t022-1",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t022-2",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t022-3",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t022-4",
-      "slot": 17,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
-    },
-    {
-      "ref": "exam-3-3-1-0a-k1-1",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
-    },
-    {
-      "ref": "exam-3-3-1-0a-k1-2",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
-    },
-    {
-      "ref": "exam-3-3-1-0a-k1-3",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
-    },
-    {
-      "ref": "exam-3-3-1-0a-k1-4",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t021-1",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t021-2",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t021-3",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t021-4",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t030-1",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t030-2",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t030-3",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t030-4",
-      "slot": 18,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
-    },
-    {
-      "ref": "bank-t025-1",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "bank-t025-2",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "bank-t025-3",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "bank-t025-4",
-      "slot": 19,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
       "ref": "bank-t026-1",
-      "slot": 19,
+      "slot": 13,
       "marks": 2,
       "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
     },
     {
       "ref": "bank-t026-2",
-      "slot": 19,
+      "slot": 13,
       "marks": 2,
       "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
     },
     {
       "ref": "bank-t026-3",
-      "slot": 19,
+      "slot": 13,
       "marks": 2,
       "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
     },
     {
       "ref": "bank-t026-4",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t026-5",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t026-6",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t031-1",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t031-2",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t031-3",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t031-4",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t031-5",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t031-6",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t032-1",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t032-2",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t032-3",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t032-4",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t032-5",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t032-6",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t033-1",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t033-2",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t033-3",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t033-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t033-5",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t033-6",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t263-1",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t263-2",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t263-3",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t263-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t263-5",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t263-6",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t029-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t029-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t029-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t029-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t034-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t034-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t034-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t034-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "exam-3-3-1-0b-k1-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "exam-3-3-1-0b-k1-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "exam-3-3-1-0b-k1-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "exam-3-3-1-0b-k1-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t020-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t020-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t020-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t020-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t022-1",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t022-2",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t022-3",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t022-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0b-dividing-by-0-1-and-0-01"
+    },
+    {
+      "ref": "exam-3-3-1-0a-k1-1",
       "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
+    },
+    {
+      "ref": "exam-3-3-1-0a-k1-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
+    },
+    {
+      "ref": "exam-3-3-1-0a-k1-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
+    },
+    {
+      "ref": "exam-3-3-1-0a-k1-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t021-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t021-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t021-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t021-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t030-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t030-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t030-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
+    },
+    {
+      "ref": "bank-t030-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-1-0a-multiplying-by-0-1-and-0-01"
+    },
+    {
+      "ref": "exam-3-3-2-0a-k1-1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "exam-3-3-2-0a-k1-2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "exam-3-3-2-0a-k1-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "exam-3-3-2-0a-k1-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t025-1",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t025-2",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t025-3",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
+    },
+    {
+      "ref": "bank-t025-4",
+      "slot": 20,
       "marks": 2,
       "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
     },
@@ -2711,30 +3331,6 @@
     },
     {
       "ref": "bank-t028-4",
-      "slot": 20,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "bank-t031-1",
-      "slot": 20,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "bank-t031-2",
-      "slot": 20,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "bank-t031-3",
-      "slot": 20,
-      "marks": 2,
-      "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"
-    },
-    {
-      "ref": "bank-t031-4",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/03-place-value-and-rounding/3-2-0a-significant-figures"

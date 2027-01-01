@@ -101,9 +101,14 @@ test('an exam of a complete chapter has two questions in each slot that no quiz 
     ),
   );
   // docs/adr/0191: add a chapter here once its slots are filled (tooling/chapter-exams/more-sets.mjs).
-  for (const number of [
-    12, 13, 14, 15, 16, 101, 102, 103, 104, 107, 109, 110, 111, 112, 113, 114, 115,
-  ]) {
+  // An exam holds at most 200 questions: where that is too few for two in every slot, one is asked.
+  // Level 8 Chapters 5 and 11 (5, 11) are full with fewer and are not listed.
+  const least = new Map([[105, 1]]);
+  const numbers = [
+    1, 2, 3, 4, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 101, 102, 103, 104, 105, 106, 107, 108, 109,
+    110, 111, 112, 113, 114, 115,
+  ];
+  for (const number of numbers) {
     const { exam, folder, lessons } = all.find((c) => c.number === number);
     const own = new Map(exam.questions.map((q) => [q.ref, q]));
     const read = (i) =>
@@ -114,7 +119,7 @@ test('an exam of a complete chapter has two questions in each slot that no quiz 
         : own.get(i.ref);
     slotsOf(exam).forEach((slot, n) => {
       const only = slot.filter((i) => !inQuiz.has(face(read(i))));
-      assert.ok(only.length >= 2, `${folder} slot ${n + 1}: ${only.length}`);
+      assert.ok(only.length >= (least.get(number) ?? 2), `${folder} slot ${n + 1}: ${only.length}`);
     });
   }
 });

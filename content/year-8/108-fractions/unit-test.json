@@ -6,58 +6,6 @@
   "max_attempts": 4,
   "questions": [
     {
-      "ref": "bank-t215-1",
-      "stem_md": "$n$ is a whole number from $1$ to $14$. $\\dfrac{n}{15}$ is equivalent to a terminating decimal.\n\nHow many possible values of $n$ are there?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "$15$ has the prime factor $3$. The decimal ends only when it cancels.\n\nSo $n$ must be a multiple of $3$ that is less than $15$. There are $4$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 4,
-        "units": ["values"]
-      }
-    },
-    {
-      "ref": "bank-t215-2",
-      "stem_md": "$n$ is a whole number from $1$ to $11$. $\\dfrac{n}{12}$ is equivalent to a terminating decimal.\n\nHow many possible values of $n$ are there?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "$12$ has the prime factor $3$. The decimal ends only when it cancels.\n\nSo $n$ must be a multiple of $3$ that is less than $12$. There are $3$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 3,
-        "units": ["values"]
-      }
-    },
-    {
-      "ref": "bank-t215-3",
-      "stem_md": "$n$ is a whole number from $1$ to $17$. $\\dfrac{n}{18}$ is equivalent to a terminating decimal.\n\nHow many possible values of $n$ are there?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "$18$ has the prime factor $3$, twice. The decimal ends only when it cancels.\n\nSo $n$ must be a multiple of $9$ that is less than $18$. There is only $1$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 1,
-        "units": ["values"]
-      }
-    },
-    {
-      "ref": "bank-t215-4",
-      "stem_md": "$n$ is a whole number from $1$ to $29$. $\\dfrac{n}{30}$ is equivalent to a terminating decimal.\n\nHow many possible values of $n$ are there?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "$30$ has the prime factor $3$. The decimal ends only when it cancels.\n\nSo $n$ must be a multiple of $3$ that is less than $30$. There are $9$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 9,
-        "units": ["values"]
-      }
-    },
-    {
       "ref": "own-108-8-1-0a-k1-1",
       "stem_md": "All four fractions are in their simplest form. Which one is equal to a terminating decimal?",
       "marks": 1,
@@ -175,6 +123,66 @@
       ],
       "answer_key": {
         "correct": "a"
+      }
+    },
+    {
+      "ref": "own-108-8-1-0a-k1-5",
+      "stem_md": "All four fractions are in their simplest form. Which one is equal to a terminating decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the prime factors of each denominator. The decimal ends only when they are all $2$ or $5$.\n\n$20 = 2^2 \\times 5$. The other denominators have another prime factor, such as $3$, $7$ or $11$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{4}{33}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{5}{14}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{17}{20}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{7}{18}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-108-8-1-0a-k1-6",
+      "stem_md": "All four fractions are in their simplest form. Which one is equal to a terminating decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the prime factors of each denominator. The decimal ends only when they are all $2$ or $5$.\n\n$32 = 2^5$. The other denominators have another prime factor, such as $3$, $7$ or $11$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{8}{15}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{3}{32}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{9}{22}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{5}{36}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
       }
     },
     {
@@ -298,29 +306,29 @@
       }
     },
     {
-      "ref": "own-108-8-1-0b-k3-1",
-      "stem_md": "To write $0.\\dot{3}\\dot{6}$ as a fraction, you call it $x$. Which step is next?",
+      "ref": "own-108-8-1-0a-k2-5",
+      "stem_md": "Which of these fractions is equal to a terminating decimal?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The part that repeats has two digits, so the decimal must move by two places.\n\nThen the parts after the point are equal and cancel.",
+      "solution_md": "Simplify each one first. $15 = 3 \\times 5$, so the $3$ must cancel for the decimal to end.\n\nOnly $12$ is a multiple of $3$: $\\frac{12}{15} = \\frac{4}{5}$.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "Work out $100x + x$"
+          "text_md": "$\\frac{5}{15}$"
         },
         {
           "id": "b",
-          "text_md": "Work out $100x - x$"
+          "text_md": "$\\frac{12}{15}$"
         },
         {
           "id": "c",
-          "text_md": "Work out $10x - x$"
+          "text_md": "$\\frac{10}{15}$"
         },
         {
           "id": "d",
-          "text_md": "Work out $1000x - x$"
+          "text_md": "$\\frac{8}{15}$"
         }
       ],
       "answer_key": {
@@ -328,93 +336,33 @@
       }
     },
     {
-      "ref": "own-108-8-1-0b-k3-2",
-      "stem_md": "$x = 0.\\dot{7}$. What is $10x - x$?",
+      "ref": "own-108-8-1-0a-k2-6",
+      "stem_md": "Sami says: \"$\\frac{7}{20}$ is a recurring decimal, because $20$ is not $10$ or $100$.\" Is he right?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "$10x = 7.777\\ldots$ and $x = 0.777\\ldots$\n\nThe parts after the point are equal, so only the whole number is left.",
+      "solution_md": "A fraction in its simplest form ends when its denominator has no prime factors except $2$ and $5$.\n\n$20 = 2^2 \\times 5$, and $\\frac{7}{20} = \\frac{35}{100} = 0.35$.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$7.7$"
+          "text_md": "Yes, only tenths and hundredths end"
         },
         {
           "id": "b",
-          "text_md": "$70$"
+          "text_md": "No, $20$ has only the prime factors $2$ and $5$"
         },
         {
           "id": "c",
-          "text_md": "$0.7$"
+          "text_md": "Yes, because $7$ does not divide $20$"
         },
         {
           "id": "d",
-          "text_md": "$7$"
+          "text_md": "No, because $7$ is a prime number"
         }
       ],
       "answer_key": {
-        "correct": "d"
-      }
-    },
-    {
-      "ref": "own-108-8-1-0b-k3-3",
-      "stem_md": "Which fraction is equal to $0.\\dot{0}\\dot{5}$?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The digits that repeat are $0$ and $5$, so two digits. Use $100x - x = 99x$.\n\n$100x = 5.\\dot{0}\\dot{5}$, so $99x = 5$.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$\\frac{5}{99}$"
-        },
-        {
-          "id": "b",
-          "text_md": "$\\frac{5}{90}$"
-        },
-        {
-          "id": "c",
-          "text_md": "$\\frac{5}{9}$"
-        },
-        {
-          "id": "d",
-          "text_md": "$\\frac{1}{20}$"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      }
-    },
-    {
-      "ref": "own-108-8-1-0b-k3-4",
-      "stem_md": "$\\frac{1}{9} = 0.\\dot{1}$. What is $\\frac{6}{9}$ as a decimal?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "$\\frac{6}{9}$ is six times $\\frac{1}{9}$.\n\nMultiply each digit of $0.111\\ldots$ by $6$.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$0.1\\dot{6}$"
-        },
-        {
-          "id": "b",
-          "text_md": "$0.\\dot{1}\\dot{6}$"
-        },
-        {
-          "id": "c",
-          "text_md": "$0.\\dot{6}$"
-        },
-        {
-          "id": "d",
-          "text_md": "$0.6$"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
+        "correct": "b"
       }
     },
     {
@@ -490,6 +438,42 @@
       }
     },
     {
+      "ref": "own-108-8-1-0b-k4-5",
+      "stem_md": "Write $2.\\dot{1}$ as a fraction or a mixed number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Keep the whole number, and change only the recurring part: one repeating digit means ninths.\n\nThen put the two parts together, and simplify if you can.\n\nThe answer is **$\\frac{19}{9}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2.111111111111111,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["fraction", "mixed_number"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k4-6",
+      "stem_md": "Write $4.\\dot{3}$ as a fraction or a mixed number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Keep the whole number, and change only the recurring part: one repeating digit means ninths.\n\nThen put the two parts together, and simplify if you can.\n\nThe answer is **$\\frac{13}{3}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4.333333333333333,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["fraction", "mixed_number"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
       "ref": "own-108-8-4-0a-k1-1",
       "stem_md": "Work out $\\frac{3}{8} \\div \\frac{9}{16}$. Give your answer as a fraction in its simplest form.",
       "marks": 1,
@@ -550,6 +534,42 @@
         "allow_fraction": true,
         "form": "fraction",
         "written_as": ["simplest_fraction"]
+      }
+    },
+    {
+      "ref": "own-108-8-4-0a-k1-5",
+      "stem_md": "Work out $\\frac{5}{9} \\div \\frac{15}{16}$. Give your answer as a fraction in its simplest form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Turn the second fraction upside down and multiply: $\\frac{5}{9} \\times \\frac{16}{15}$.\n\nNow cancel: $5$ and $15$ share $5$, and $16$ and $9$ share $1$. Then multiply what is left.\n\nThe answer is **$\\frac{16}{27}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.5925925925925926,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["simplest_fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-108-8-4-0a-k1-6",
+      "stem_md": "Work out $\\frac{3}{10} \\div \\frac{9}{25}$. Give your answer as a fraction in its simplest form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Turn the second fraction upside down and multiply: $\\frac{3}{10} \\times \\frac{25}{9}$.\n\nNow cancel: $3$ and $9$ share $3$, and $25$ and $10$ share $5$. Then multiply what is left.\n\nThe answer is **$\\frac{5}{6}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.8333333333333334,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["simplest_fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
       }
     },
     {
@@ -673,173 +693,29 @@
       }
     },
     {
-      "ref": "own-108-8-1-0b-k1-1",
-      "stem_md": "Write $0.\\dot{2}$ as a fraction.",
+      "ref": "own-108-8-4-0a-k3-5",
+      "stem_md": "What is the reciprocal of $3\\frac{1}{5}$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Call the decimal $x$. Then $10x = 2.\\dot{2}$.\n\nSubtract $x$: the parts after the point cancel, so $9x = 2$. Divide by $9$.\n\nThe answer is **$\\frac{2}{9}$**.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 0.2222222222222222,
-        "allow_fraction": true,
-        "form": "fraction",
-        "written_as": ["fraction"],
-        "tolerance": {
-          "abs": 0.00001
-        }
-      }
-    },
-    {
-      "ref": "own-108-8-1-0b-k1-2",
-      "stem_md": "Write $0.\\dot{5}$ as a fraction.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Call the decimal $x$. Then $10x = 5.\\dot{5}$.\n\nSubtract $x$: the parts after the point cancel, so $9x = 5$. Divide by $9$.\n\nThe answer is **$\\frac{5}{9}$**.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 0.5555555555555556,
-        "allow_fraction": true,
-        "form": "fraction",
-        "written_as": ["fraction"],
-        "tolerance": {
-          "abs": 0.00001
-        }
-      }
-    },
-    {
-      "ref": "own-108-8-1-0b-k1-3",
-      "stem_md": "Write $0.\\dot{8}$ as a fraction.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Call the decimal $x$. Then $10x = 8.\\dot{8}$.\n\nSubtract $x$: the parts after the point cancel, so $9x = 8$. Divide by $9$.\n\nThe answer is **$\\frac{8}{9}$**.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 0.8888888888888888,
-        "allow_fraction": true,
-        "form": "fraction",
-        "written_as": ["fraction"],
-        "tolerance": {
-          "abs": 0.00001
-        }
-      }
-    },
-    {
-      "ref": "bank-t214-1",
-      "stem_md": "Which fraction is equivalent to a terminating decimal?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "In its simplest form, a fraction gives a terminating decimal only when the denominator has no prime factors except $2$ and $5$.\n\n$40$ is made of $2$s and $5$s only. The other denominators have another prime factor, so their decimals recur.",
+      "solution_md": "Write the mixed number as one fraction first: $\\frac{16}{5}$.\n\nThen turn it upside down. Their product must be $1$.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$\\frac{6}{11}$"
+          "text_md": "$\\frac{15}{1}$"
         },
         {
           "id": "b",
-          "text_md": "$\\frac{3}{7}$"
+          "text_md": "$\\frac{16}{5}$"
         },
         {
           "id": "c",
-          "text_md": "$\\frac{9}{27}$"
+          "text_md": "$\\frac{5}{16}$"
         },
         {
           "id": "d",
-          "text_md": "$\\frac{7}{40}$"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      }
-    },
-    {
-      "ref": "bank-t214-2",
-      "stem_md": "Which fraction is equivalent to a terminating decimal?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "In its simplest form, a fraction gives a terminating decimal only when the denominator has no prime factors except $2$ and $5$.\n\n$25$ is made of $2$s and $5$s only. The other denominators have another prime factor, so their decimals recur.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$\\frac{7}{27}$"
-        },
-        {
-          "id": "b",
-          "text_md": "$\\frac{2}{11}$"
-        },
-        {
-          "id": "c",
-          "text_md": "$\\frac{5}{7}$"
-        },
-        {
-          "id": "d",
-          "text_md": "$\\frac{3}{25}$"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      }
-    },
-    {
-      "ref": "bank-t214-3",
-      "stem_md": "Which fraction is equivalent to a terminating decimal?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "In its simplest form, a fraction gives a terminating decimal only when the denominator has no prime factors except $2$ and $5$.\n\n$80$ is made of $2$s and $5$s only. The other denominators have another prime factor, so their decimals recur.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$\\frac{4}{7}$"
-        },
-        {
-          "id": "b",
-          "text_md": "$\\frac{9}{80}$"
-        },
-        {
-          "id": "c",
-          "text_md": "$\\frac{1}{11}$"
-        },
-        {
-          "id": "d",
-          "text_md": "$\\frac{8}{27}$"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      }
-    },
-    {
-      "ref": "bank-t214-4",
-      "stem_md": "Which fraction is equivalent to a terminating decimal?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "In its simplest form, a fraction gives a terminating decimal only when the denominator has no prime factors except $2$ and $5$.\n\n$50$ is made of $2$s and $5$s only. The other denominators have another prime factor, so their decimals recur.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$\\frac{7}{13}$"
-        },
-        {
-          "id": "b",
-          "text_md": "$\\frac{10}{27}$"
-        },
-        {
-          "id": "c",
-          "text_md": "$\\frac{11}{50}$"
-        },
-        {
-          "id": "d",
-          "text_md": "$\\frac{5}{11}$"
+          "text_md": "$\\frac{1}{5}$"
         }
       ],
       "answer_key": {
@@ -847,89 +723,29 @@
       }
     },
     {
-      "ref": "own-108-8-3-0a-k2-1",
-      "stem_md": "Which calculation is equal to $\\frac{15}{16} \\times \\frac{8}{9}$, with every common factor cancelled?",
+      "ref": "own-108-8-4-0a-k3-6",
+      "stem_md": "Without working it out: which answer is greater than $\\frac{3}{4}$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "A factor can be cancelled between any top and any bottom of a multiplication.\n\n$15$ and $9$ share $3$. $8$ and $16$ share $8$.",
+      "solution_md": "Dividing by a number between $0$ and $1$ makes a positive number greater.\n\nMultiplying by it, or dividing by a number greater than $1$, makes it smaller.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$\\frac{3}{2} \\times \\frac{1}{3}$"
+          "text_md": "$\\frac{3}{4} \\div \\frac{1}{2}$"
         },
         {
           "id": "b",
-          "text_md": "$\\frac{5}{4} \\times \\frac{2}{9}$"
+          "text_md": "$\\frac{3}{4} \\times \\frac{5}{6}$"
         },
         {
           "id": "c",
-          "text_md": "$\\frac{5}{2} \\times \\frac{8}{3}$"
+          "text_md": "$\\frac{3}{4} \\times \\frac{1}{2}$"
         },
         {
           "id": "d",
-          "text_md": "$\\frac{5}{2} \\times \\frac{1}{3}$"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      }
-    },
-    {
-      "ref": "own-108-8-3-0a-k2-2",
-      "stem_md": "Which calculation is equal to $\\frac{6}{35} \\times \\frac{14}{9}$, with every common factor cancelled?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "A factor can be cancelled between any top and any bottom of a multiplication.\n\n$6$ and $9$ share $3$. $14$ and $35$ share $7$.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$\\frac{6}{5} \\times \\frac{2}{3}$"
-        },
-        {
-          "id": "b",
-          "text_md": "$\\frac{2}{7} \\times \\frac{2}{3}$"
-        },
-        {
-          "id": "c",
-          "text_md": "$\\frac{2}{5} \\times \\frac{14}{3}$"
-        },
-        {
-          "id": "d",
-          "text_md": "$\\frac{2}{5} \\times \\frac{2}{3}$"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      }
-    },
-    {
-      "ref": "own-108-8-3-0a-k2-3",
-      "stem_md": "Which calculation is equal to $\\frac{10}{21} \\times \\frac{7}{20}$, with every common factor cancelled?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "A factor can be cancelled between any top and any bottom of a multiplication.\n\n$10$ and $20$ share $10$. $7$ and $21$ share $7$.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$\\frac{1}{3} \\times \\frac{1}{2}$"
-        },
-        {
-          "id": "b",
-          "text_md": "$\\frac{2}{3} \\times \\frac{1}{2}$"
-        },
-        {
-          "id": "c",
-          "text_md": "$\\frac{1}{3} \\times \\frac{7}{2}$"
-        },
-        {
-          "id": "d",
-          "text_md": "$\\frac{1}{7} \\times \\frac{1}{2}$"
+          "text_md": "$\\frac{3}{4} \\div 2$"
         }
       ],
       "answer_key": {
@@ -937,33 +753,75 @@
       }
     },
     {
-      "ref": "own-108-8-3-0a-k2-4",
-      "stem_md": "Which calculation is equal to $\\frac{12}{25} \\times \\frac{5}{18}$, with every common factor cancelled?",
+      "ref": "own-108-8-5-0b-k2-1",
+      "stem_md": "Work out $0.25 \\times 84$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "A factor can be cancelled between any top and any bottom of a multiplication.\n\n$12$ and $18$ share $6$. $5$ and $25$ share $5$.",
+      "solution_md": "Change the decimal to a fraction: $0.25 = \\frac{1}{4}$.\n\n$84 \\div 4 = 21$, and then multiply by $1$.\n\nThe answer is **$21$**.",
       "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$\\frac{2}{25} \\times \\frac{1}{3}$"
-        },
-        {
-          "id": "b",
-          "text_md": "$\\frac{6}{5} \\times \\frac{1}{3}$"
-        },
-        {
-          "id": "c",
-          "text_md": "$\\frac{2}{5} \\times \\frac{1}{3}$"
-        },
-        {
-          "id": "d",
-          "text_md": "$\\frac{2}{5} \\times \\frac{5}{3}$"
-        }
-      ],
+      "type": "numeric",
       "answer_key": {
-        "correct": "c"
+        "value": 21
+      }
+    },
+    {
+      "ref": "own-108-8-5-0b-k2-2",
+      "stem_md": "Work out $0.75 \\times 36$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Change the decimal to a fraction: $0.75 = \\frac{3}{4}$.\n\n$36 \\div 4 = 9$, and then multiply by $3$.\n\nThe answer is **$27$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 27
+      }
+    },
+    {
+      "ref": "own-108-8-5-0b-k2-3",
+      "stem_md": "Work out $0.125 \\times 56$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Change the decimal to a fraction: $0.125 = \\frac{1}{8}$.\n\n$56 \\div 8 = 7$, and then multiply by $1$.\n\nThe answer is **$7$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7
+      }
+    },
+    {
+      "ref": "own-108-8-5-0b-k2-4",
+      "stem_md": "Work out $0.4 \\times 45$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Change the decimal to a fraction: $0.4 = \\frac{2}{5}$.\n\n$45 \\div 5 = 9$, and then multiply by $2$.\n\nThe answer is **$18$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18
+      }
+    },
+    {
+      "ref": "own-108-8-5-0b-k2-5",
+      "stem_md": "Work out $0.625 \\times 72$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Change the decimal to a fraction: $0.625 = \\frac{5}{8}$.\n\n$72 \\div 8 = 9$, and then multiply by $5$.\n\nThe answer is **$45$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45
+      }
+    },
+    {
+      "ref": "own-108-8-5-0b-k2-6",
+      "stem_md": "Work out $0.8 \\times 65$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Change the decimal to a fraction: $0.8 = \\frac{4}{5}$.\n\n$65 \\div 5 = 13$, and then multiply by $4$.\n\nThe answer is **$52$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 52
       }
     },
     {
@@ -1082,29 +940,119 @@
       }
     },
     {
-      "ref": "own-108-8-5-0b-k4-1",
-      "stem_md": "In which calculation is it better to use fractions than decimals?",
+      "ref": "own-108-8-3-0a-k1-5",
+      "stem_md": "Work out $\\frac{3}{14} \\times \\frac{7}{12}$. Give your answer as a fraction in its simplest form.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Change the fraction to a decimal in your head. Does the decimal end?\n\n$\\frac{1}{3} = 0.333\\ldots$ does not, so decimals are not exact there.",
+      "solution_md": "Cancel before you multiply: look for a number on top and one below with a common factor.\n\n$3$ and $12$ share $3$, and $7$ and $14$ share $7$. Divide them out, then multiply what is left.\n\nThe answer is **$\\frac{1}{8}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.125,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["simplest_fraction"]
+      }
+    },
+    {
+      "ref": "own-108-8-3-0a-k1-6",
+      "stem_md": "Work out $\\frac{9}{10} \\times \\frac{4}{15}$. Give your answer as a fraction in its simplest form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Cancel before you multiply: look for a number on top and one below with a common factor.\n\n$9$ and $15$ share $3$, and $4$ and $10$ share $2$. Divide them out, then multiply what is left.\n\nThe answer is **$\\frac{6}{25}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.24,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["simplest_fraction"]
+      }
+    },
+    {
+      "ref": "own-108-8-3-0a-k2-1",
+      "stem_md": "Which calculation is equal to $\\frac{15}{16} \\times \\frac{8}{9}$, with every common factor cancelled?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A factor can be cancelled between any top and any bottom of a multiplication.\n\n$15$ and $9$ share $3$. $8$ and $16$ share $8$.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$\\frac{1}{3} + 0.5$"
+          "text_md": "$\\frac{3}{2} \\times \\frac{1}{3}$"
         },
         {
           "id": "b",
-          "text_md": "$\\frac{1}{2} + 0.7$"
+          "text_md": "$\\frac{5}{4} \\times \\frac{2}{9}$"
         },
         {
           "id": "c",
-          "text_md": "$\\frac{3}{10} + 0.2$"
+          "text_md": "$\\frac{5}{2} \\times \\frac{8}{3}$"
         },
         {
           "id": "d",
-          "text_md": "$\\frac{1}{4} + 0.35$"
+          "text_md": "$\\frac{5}{2} \\times \\frac{1}{3}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-108-8-3-0a-k2-2",
+      "stem_md": "Which calculation is equal to $\\frac{6}{35} \\times \\frac{14}{9}$, with every common factor cancelled?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A factor can be cancelled between any top and any bottom of a multiplication.\n\n$6$ and $9$ share $3$. $14$ and $35$ share $7$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{6}{5} \\times \\frac{2}{3}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{2}{7} \\times \\frac{2}{3}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{2}{5} \\times \\frac{14}{3}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{2}{5} \\times \\frac{2}{3}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-108-8-3-0a-k2-3",
+      "stem_md": "Which calculation is equal to $\\frac{10}{21} \\times \\frac{7}{20}$, with every common factor cancelled?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A factor can be cancelled between any top and any bottom of a multiplication.\n\n$10$ and $20$ share $10$. $7$ and $21$ share $7$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{1}{3} \\times \\frac{1}{2}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{2}{3} \\times \\frac{1}{2}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{3} \\times \\frac{7}{2}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{1}{7} \\times \\frac{1}{2}$"
         }
       ],
       "answer_key": {
@@ -1112,89 +1060,29 @@
       }
     },
     {
-      "ref": "own-108-8-5-0b-k4-2",
-      "stem_md": "What is the exact answer to $\\frac{2}{3} \\times 0.9$?",
+      "ref": "own-108-8-3-0a-k2-4",
+      "stem_md": "Which calculation is equal to $\\frac{12}{25} \\times \\frac{5}{18}$, with every common factor cancelled?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "$\\frac{2}{3}$ is a recurring decimal, so change the $0.9$ to a fraction: $\\frac{9}{10}$.\n\n$\\frac{2}{3} \\times \\frac{9}{10}$ cancels to $\\frac{3}{5}$.",
+      "solution_md": "A factor can be cancelled between any top and any bottom of a multiplication.\n\n$12$ and $18$ share $6$. $5$ and $25$ share $5$.",
       "tags": ["level-1"],
       "type": "mcq",
       "options": [
         {
           "id": "a",
-          "text_md": "$0.6$"
+          "text_md": "$\\frac{2}{25} \\times \\frac{1}{3}$"
         },
         {
           "id": "b",
-          "text_md": "$0.594$"
+          "text_md": "$\\frac{6}{5} \\times \\frac{1}{3}$"
         },
         {
           "id": "c",
-          "text_md": "$0.59$"
+          "text_md": "$\\frac{2}{5} \\times \\frac{1}{3}$"
         },
         {
           "id": "d",
-          "text_md": "$0.66$"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      }
-    },
-    {
-      "ref": "own-108-8-5-0b-k4-3",
-      "stem_md": "Which is the easiest way to work out $3.5 \\times \\frac{4}{7}$?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "$\\frac{4}{7}$ does not give a decimal that ends.\n\nBut $3.5$ is an easy fraction, and then the $7$ cancels.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$3.5 \\times 0.571$"
-        },
-        {
-          "id": "b",
-          "text_md": "$\\frac{35}{100} \\times \\frac{4}{7}$"
-        },
-        {
-          "id": "c",
-          "text_md": "$\\frac{7}{2} \\times \\frac{4}{7}$"
-        },
-        {
-          "id": "d",
-          "text_md": "$3.5 \\times 4.7$"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      }
-    },
-    {
-      "ref": "own-108-8-5-0b-k4-4",
-      "stem_md": "Which pair has the same value?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Write each decimal over $100$ and simplify.\n\n$\\frac{45}{100}$: divide the top and the bottom by $5$.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$0.45$ and $\\frac{4}{5}$"
-        },
-        {
-          "id": "b",
-          "text_md": "$0.8$ and $\\frac{1}{8}$"
-        },
-        {
-          "id": "c",
-          "text_md": "$0.45$ and $\\frac{9}{20}$"
-        },
-        {
-          "id": "d",
-          "text_md": "$0.35$ and $\\frac{3}{5}$"
+          "text_md": "$\\frac{2}{5} \\times \\frac{5}{3}$"
         }
       ],
       "answer_key": {
@@ -1322,51 +1210,711 @@
       }
     },
     {
-      "ref": "own-108-8-5-0b-k2-1",
-      "stem_md": "Work out $0.25 \\times 84$.",
+      "ref": "own-108-8-5-0b-k1-5",
+      "stem_md": "You want to work out $0.875 \\times 40$ without a calculator. Which fraction can you put in the place of the decimal?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Change the decimal to a fraction: $0.25 = \\frac{1}{4}$.\n\n$84 \\div 4 = 21$, and then multiply by $1$.\n\nThe answer is **$21$**.",
+      "solution_md": "Write the decimal over $10$, $100$ or $1000$, and simplify.\n\nThe fraction must have the same value. Then divide the whole number by the denominator, which is easy here.",
       "tags": ["level-1"],
-      "type": "numeric",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{8}{7}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{87}{5}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{5}{8}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{7}{8}$"
+        }
+      ],
       "answer_key": {
-        "value": 21
+        "correct": "d"
       }
     },
     {
-      "ref": "own-108-8-5-0b-k2-2",
-      "stem_md": "Work out $0.75 \\times 36$.",
+      "ref": "own-108-8-5-0b-k1-6",
+      "stem_md": "You want to work out $0.2 \\times 45$ without a calculator. Which fraction can you put in the place of the decimal?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Change the decimal to a fraction: $0.75 = \\frac{3}{4}$.\n\n$36 \\div 4 = 9$, and then multiply by $3$.\n\nThe answer is **$27$**.",
+      "solution_md": "Write the decimal over $10$, $100$ or $1000$, and simplify.\n\nThe fraction must have the same value. Then divide the whole number by the denominator, which is easy here.",
       "tags": ["level-1"],
-      "type": "numeric",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{5}{1}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{1}{2}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{2}{100}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{1}{5}$"
+        }
+      ],
       "answer_key": {
-        "value": 27
+        "correct": "d"
       }
     },
     {
-      "ref": "own-108-8-5-0b-k2-3",
-      "stem_md": "Work out $0.125 \\times 56$.",
+      "ref": "own-108-8-5-0b-k4-1",
+      "stem_md": "In which calculation is it better to use fractions than decimals?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Change the decimal to a fraction: $0.125 = \\frac{1}{8}$.\n\n$56 \\div 8 = 7$, and then multiply by $1$.\n\nThe answer is **$7$**.",
+      "solution_md": "Change the fraction to a decimal in your head. Does the decimal end?\n\n$\\frac{1}{3} = 0.333\\ldots$ does not, so decimals are not exact there.",
       "tags": ["level-1"],
-      "type": "numeric",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{1}{3} + 0.5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{1}{2} + 0.7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{3}{10} + 0.2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{1}{4} + 0.35$"
+        }
+      ],
       "answer_key": {
-        "value": 7
+        "correct": "a"
       }
     },
     {
-      "ref": "own-108-8-5-0b-k2-4",
-      "stem_md": "Work out $0.4 \\times 45$.",
+      "ref": "own-108-8-5-0b-k4-2",
+      "stem_md": "What is the exact answer to $\\frac{2}{3} \\times 0.9$?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Change the decimal to a fraction: $0.4 = \\frac{2}{5}$.\n\n$45 \\div 5 = 9$, and then multiply by $2$.\n\nThe answer is **$18$**.",
+      "solution_md": "$\\frac{2}{3}$ is a recurring decimal, so change the $0.9$ to a fraction: $\\frac{9}{10}$.\n\n$\\frac{2}{3} \\times \\frac{9}{10}$ cancels to $\\frac{3}{5}$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.594$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.59$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.66$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-108-8-5-0b-k4-3",
+      "stem_md": "Which is the easiest way to work out $3.5 \\times \\frac{4}{7}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$\\frac{4}{7}$ does not give a decimal that ends.\n\nBut $3.5$ is an easy fraction, and then the $7$ cancels.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3.5 \\times 0.571$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{35}{100} \\times \\frac{4}{7}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{7}{2} \\times \\frac{4}{7}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$3.5 \\times 4.7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-108-8-5-0b-k4-4",
+      "stem_md": "Which pair has the same value?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write each decimal over $100$ and simplify.\n\n$\\frac{45}{100}$: divide the top and the bottom by $5$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.45$ and $\\frac{4}{5}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.8$ and $\\frac{1}{8}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.45$ and $\\frac{9}{20}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.35$ and $\\frac{3}{5}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k1-1",
+      "stem_md": "Write $0.\\dot{2}$ as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Call the decimal $x$. Then $10x = 2.\\dot{2}$.\n\nSubtract $x$: the parts after the point cancel, so $9x = 2$. Divide by $9$.\n\nThe answer is **$\\frac{2}{9}$**.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 18
+        "value": 0.2222222222222222,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k1-2",
+      "stem_md": "Write $0.\\dot{5}$ as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Call the decimal $x$. Then $10x = 5.\\dot{5}$.\n\nSubtract $x$: the parts after the point cancel, so $9x = 5$. Divide by $9$.\n\nThe answer is **$\\frac{5}{9}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.5555555555555556,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k1-3",
+      "stem_md": "Write $0.\\dot{8}$ as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Call the decimal $x$. Then $10x = 8.\\dot{8}$.\n\nSubtract $x$: the parts after the point cancel, so $9x = 8$. Divide by $9$.\n\nThe answer is **$\\frac{8}{9}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.8888888888888888,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k1-5",
+      "stem_md": "Write $0.\\dot{6}$ as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Call the decimal $x$. Then $10x = 6.\\dot{6}$.\n\nSubtract $x$: the parts after the point cancel, so $9x = 6$. Divide by $9$.\n\nThe answer is **$\\frac{2}{3}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.6666666666666666,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k1-6",
+      "stem_md": "Write $0.\\dot{1}$ as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Call the decimal $x$. Then $10x = 1.\\dot{1}$.\n\nSubtract $x$: the parts after the point cancel, so $9x = 1$. Divide by $9$.\n\nThe answer is **$\\frac{1}{9}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.1111111111111111,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k3-1",
+      "stem_md": "To write $0.\\dot{3}\\dot{6}$ as a fraction, you call it $x$. Which step is next?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The part that repeats has two digits, so the decimal must move by two places.\n\nThen the parts after the point are equal and cancel.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Work out $100x + x$"
+        },
+        {
+          "id": "b",
+          "text_md": "Work out $100x - x$"
+        },
+        {
+          "id": "c",
+          "text_md": "Work out $10x - x$"
+        },
+        {
+          "id": "d",
+          "text_md": "Work out $1000x - x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k3-2",
+      "stem_md": "$x = 0.\\dot{7}$. What is $10x - x$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$10x = 7.777\\ldots$ and $x = 0.777\\ldots$\n\nThe parts after the point are equal, so only the whole number is left.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$7.7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$70$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k3-3",
+      "stem_md": "Which fraction is equal to $0.\\dot{0}\\dot{5}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The digits that repeat are $0$ and $5$, so two digits. Use $100x - x = 99x$.\n\n$100x = 5.\\dot{0}\\dot{5}$, so $99x = 5$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{5}{99}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{5}{90}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{5}{9}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{1}{20}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k3-4",
+      "stem_md": "$\\frac{1}{9} = 0.\\dot{1}$. What is $\\frac{6}{9}$ as a decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$\\frac{6}{9}$ is six times $\\frac{1}{9}$.\n\nMultiply each digit of $0.111\\ldots$ by $6$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.1\\dot{6}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.\\dot{1}\\dot{6}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.\\dot{6}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k3-5",
+      "stem_md": "$x = 0.\\dot{2}\\dot{7}$. What is $100x - x$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$100x = 27.2727\\ldots$ and $x = 0.2727\\ldots$\n\nThe parts after the point are equal, so only the whole number is left.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.27$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2.7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$27$"
+        },
+        {
+          "id": "d",
+          "text_md": "$270$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k3-6",
+      "stem_md": "Which fraction is equal to $0.\\dot{1}\\dot{8}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Two digits repeat, so use $100x - x = 99x$: $99x = 18$.\n\n$\\frac{18}{99}$ simplifies: divide the top and the bottom by $9$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{2}{11}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{9}{50}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{8}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{1}{5}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t214-1",
+      "stem_md": "Which fraction is equivalent to a terminating decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In its simplest form, a fraction gives a terminating decimal only when the denominator has no prime factors except $2$ and $5$.\n\n$40$ is made of $2$s and $5$s only. The other denominators have another prime factor, so their decimals recur.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{6}{11}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{3}{7}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{9}{27}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{7}{40}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t214-2",
+      "stem_md": "Which fraction is equivalent to a terminating decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In its simplest form, a fraction gives a terminating decimal only when the denominator has no prime factors except $2$ and $5$.\n\n$25$ is made of $2$s and $5$s only. The other denominators have another prime factor, so their decimals recur.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{7}{27}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{2}{11}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{5}{7}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{3}{25}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t214-3",
+      "stem_md": "Which fraction is equivalent to a terminating decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In its simplest form, a fraction gives a terminating decimal only when the denominator has no prime factors except $2$ and $5$.\n\n$80$ is made of $2$s and $5$s only. The other denominators have another prime factor, so their decimals recur.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{4}{7}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{9}{80}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{11}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{8}{27}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t214-4",
+      "stem_md": "Which fraction is equivalent to a terminating decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In its simplest form, a fraction gives a terminating decimal only when the denominator has no prime factors except $2$ and $5$.\n\n$50$ is made of $2$s and $5$s only. The other denominators have another prime factor, so their decimals recur.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{7}{13}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{10}{27}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{11}{50}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{5}{11}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t214-5",
+      "stem_md": "Which fraction is equivalent to a terminating decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In its simplest form, a fraction gives a terminating decimal only when the denominator has no prime factors except $2$ and $5$.\n\n$40$ is made of $2$s and $5$s only. The other denominators have another prime factor, so their decimals recur.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{4}{7}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{10}{27}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{13}{40}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{8}{11}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t214-6",
+      "stem_md": "Which fraction is equivalent to a terminating decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In its simplest form, a fraction gives a terminating decimal only when the denominator has no prime factors except $2$ and $5$.\n\n$50$ is made of $2$s and $5$s only. The other denominators have another prime factor, so their decimals recur.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{5}{27}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{2}{11}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{21}{50}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{6}{7}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t215-1",
+      "stem_md": "$n$ is a whole number from $1$ to $14$. $\\dfrac{n}{15}$ is equivalent to a terminating decimal.\n\nHow many possible values of $n$ are there?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$15$ has the prime factor $3$. The decimal ends only when it cancels.\n\nSo $n$ must be a multiple of $3$ that is less than $15$. There are $4$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "bank-t215-2",
+      "stem_md": "$n$ is a whole number from $1$ to $11$. $\\dfrac{n}{12}$ is equivalent to a terminating decimal.\n\nHow many possible values of $n$ are there?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$12$ has the prime factor $3$. The decimal ends only when it cancels.\n\nSo $n$ must be a multiple of $3$ that is less than $12$. There are $3$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "bank-t215-3",
+      "stem_md": "$n$ is a whole number from $1$ to $17$. $\\dfrac{n}{18}$ is equivalent to a terminating decimal.\n\nHow many possible values of $n$ are there?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$18$ has the prime factor $3$, twice. The decimal ends only when it cancels.\n\nSo $n$ must be a multiple of $9$ that is less than $18$. There is only $1$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "bank-t215-4",
+      "stem_md": "$n$ is a whole number from $1$ to $29$. $\\dfrac{n}{30}$ is equivalent to a terminating decimal.\n\nHow many possible values of $n$ are there?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$30$ has the prime factor $3$. The decimal ends only when it cancels.\n\nSo $n$ must be a multiple of $3$ that is less than $30$. There are $9$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "bank-t215-5",
+      "stem_md": "$n$ is a whole number from $1$ to $23$. $\\dfrac{n}{24}$ is equivalent to a terminating decimal.\n\nHow many possible values of $n$ are there?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$24$ has the prime factor $3$. The decimal ends only when it cancels.\n\nSo $n$ must be a multiple of $3$ that is less than $24$. There are $7$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "bank-t215-6",
+      "stem_md": "$n$ is a whole number from $1$ to $59$. $\\dfrac{n}{60}$ is equivalent to a terminating decimal.\n\nHow many possible values of $n$ are there?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$60$ has the prime factor $3$. The decimal ends only when it cancels.\n\nSo $n$ must be a multiple of $3$ that is less than $60$. There are $19$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 19,
+        "units": ["values"]
       }
     },
     {
@@ -1421,6 +1969,34 @@
       "type": "numeric",
       "answer_key": {
         "value": 4.5,
+        "allow_fraction": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-108-8-3-0a-k3-5",
+      "stem_md": "Work out $1\\frac{3}{7} \\times 2\\frac{4}{5}$. Give your answer as a whole number, a mixed number or a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write both as improper fractions: $\\frac{10}{7} \\times \\frac{14}{5}$.\n\nCancel the common factors of a top and a bottom. Then multiply.\n\nThe answer is **$4$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "allow_fraction": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-108-8-3-0a-k3-6",
+      "stem_md": "Work out $2\\frac{5}{6} \\times 1\\frac{1}{2}$. Give your answer as a whole number, a mixed number or a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write both as improper fractions: $\\frac{17}{6} \\times \\frac{3}{2}$.\n\nCancel the common factors of a top and a bottom. Then multiply.\n\nThe answer is **$4.25$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4.25,
         "allow_fraction": true,
         "form": "number"
       }
@@ -1893,6 +2469,37 @@
       }
     },
     {
+      "ref": "own-108-8-4-0a-k2-5",
+      "stem_md": "Work out $3\\frac{3}{4} \\div 1\\frac{1}{4}$. Give your answer as a whole number, a fraction or a mixed number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write both as improper fractions, and turn the second one upside down: $\\frac{15}{4} \\times \\frac{4}{5}$.\n\nCancel the common factors, then multiply.\n\nThe answer is **$3$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "allow_fraction": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-108-8-4-0a-k2-6",
+      "stem_md": "Work out $1\\frac{5}{7} \\div 2\\frac{2}{5}$. Give your answer as a whole number, a fraction or a mixed number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write both as improper fractions, and turn the second one upside down: $\\frac{12}{7} \\times \\frac{5}{12}$.\n\nCancel the common factors, then multiply.\n\nThe answer is **$\\frac{5}{7}$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.7142857142857143,
+        "allow_fraction": true,
+        "tolerance": {
+          "abs": 0.00001
+        },
+        "form": "number"
+      }
+    },
+    {
       "ref": "own-108-8-4-0a-k4-1",
       "stem_md": "A bottle holds $\\frac{3}{4}$ of a litre. A small glass holds $\\frac{1}{16}$ of a litre.\n\nHow many glasses can be filled from the bottle?",
       "marks": 2,
@@ -2061,6 +2668,37 @@
       }
     },
     {
+      "ref": "own-108-8-2-0a-k2-5",
+      "stem_md": "Work out $\\left(\\frac{2}{3} - \\frac{1}{6}\\right)^2$. Give your answer as a fraction or a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket first: $\\frac{2}{3} - \\frac{1}{6} = \\frac{1}{2}$.\n\nThen square it: square the top and the bottom.\n\nThe answer is **$0.25$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.25,
+        "allow_fraction": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-108-8-2-0a-k2-6",
+      "stem_md": "Work out $\\left(\\frac{1}{4} + \\frac{5}{8}\\right)^2$. Give your answer as a fraction or a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket first: $\\frac{1}{4} + \\frac{5}{8} = \\frac{7}{8}$.\n\nThen square it: square the top and the bottom.\n\nThe answer is **$\\frac{49}{64}$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.765625,
+        "allow_fraction": true,
+        "tolerance": {
+          "abs": 0.00001
+        },
+        "form": "number"
+      }
+    },
+    {
       "ref": "bank-t218-1",
       "stem_md": "Work out $1\\frac{3}{5} \\times 4\\frac{1}{8}$. Give your answer as a mixed number in its simplest form.",
       "marks": 3,
@@ -2118,6 +2756,39 @@
       "type": "numeric",
       "answer_key": {
         "value": 3.9,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["mixed_number"]
+      }
+    },
+    {
+      "ref": "bank-t218-5",
+      "stem_md": "Work out $2\\frac{1}{4} \\times 1\\frac{2}{7}$. Give your answer as a mixed number in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Write both numbers as improper fractions: $\\frac{9}{4} \\times \\frac{9}{7}$.\n\nCancel common factors, then multiply the tops and the bottoms. The answer is $2\\frac{25}{28}$.\n\nMultiplying the whole numbers and the fractions apart misses two of the products.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2.892857142857143,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["mixed_number"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t218-6",
+      "stem_md": "Work out $3\\frac{3}{5} \\times 1\\frac{5}{6}$. Give your answer as a mixed number in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Write both numbers as improper fractions: $\\frac{18}{5} \\times \\frac{11}{6}$.\n\nCancel common factors, then multiply the tops and the bottoms. The answer is $6\\frac{3}{5}$.\n\nMultiplying the whole numbers and the fractions apart misses two of the products.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6.6,
         "allow_fraction": true,
         "form": "fraction",
         "written_as": ["mixed_number"]
@@ -2193,6 +2864,42 @@
       }
     },
     {
+      "ref": "bank-t219-5",
+      "stem_md": "Work out $\\frac{8}{9} \\div 1\\frac{3}{5}$. Give your answer as a fraction in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Write the mixed number as an improper fraction: $1\\frac{3}{5} = \\frac{8}{5}$.\n\nMultiply by it turned upside down, and cancel first: $\\frac{8}{9} \\times \\frac{5}{8} = \\frac{5}{9}$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.5555555555555556,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["simplest_fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t219-6",
+      "stem_md": "Work out $\\frac{3}{10} \\div 2\\frac{1}{4}$. Give your answer as a fraction in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Write the mixed number as an improper fraction: $2\\frac{1}{4} = \\frac{9}{4}$.\n\nMultiply by it turned upside down, and cancel first: $\\frac{3}{10} \\times \\frac{4}{9} = \\frac{2}{15}$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.13333333333333333,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["simplest_fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
       "ref": "bank-t217-1",
       "stem_md": "Work out $\\left(1 + \\frac{1}{5}\\right) \\div \\left(2 - \\frac{1}{2}\\right)$. Give your answer as a fraction in its simplest form.",
       "marks": 3,
@@ -2250,6 +2957,42 @@
       "type": "numeric",
       "answer_key": {
         "value": 0.7619047619047619,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["simplest_fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t217-5",
+      "stem_md": "Work out $\\left(1 + \\frac{1}{7}\\right) \\div \\left(2 - \\frac{1}{2}\\right)$. Give your answer as a fraction in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Work out each bracket first.\n\n$1 + \\frac{1}{7} = \\frac{8}{7}$ and $2 - \\frac{1}{2} = \\frac{3}{2}$.\n\nThen multiply by the second fraction turned upside down: $\\frac{8}{7} \\times \\frac{2}{3} = \\frac{16}{21}$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.7619047619047619,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["simplest_fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t217-6",
+      "stem_md": "Work out $\\left(1 + \\frac{1}{5}\\right) \\div \\left(2 - \\frac{1}{4}\\right)$. Give your answer as a fraction in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Work out each bracket first.\n\n$1 + \\frac{1}{5} = \\frac{6}{5}$ and $2 - \\frac{1}{4} = \\frac{7}{4}$.\n\nThen multiply by the second fraction turned upside down: $\\frac{6}{5} \\times \\frac{4}{7} = \\frac{24}{35}$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.6857142857142857,
         "allow_fraction": true,
         "form": "fraction",
         "written_as": ["simplest_fraction"],
@@ -2326,428 +3069,608 @@
         "form": "fraction",
         "written_as": ["mixed_number"]
       }
+    },
+    {
+      "ref": "bank-t216-5",
+      "stem_md": "Work out $\\frac{3}{4} + 2\\frac{2}{3} \\div \\frac{4}{5}$. Give your answer as a mixed number in its simplest form.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Divide before you add.\n\n$2\\frac{2}{3} = \\frac{8}{3}$, and $\\frac{8}{3} \\div \\frac{4}{5} = \\frac{8}{3} \\times \\frac{5}{4} = \\frac{10}{3}$.\n\n$\\frac{3}{4} + \\frac{10}{3} = 4\\frac{1}{12}$. Working from left to right gives a different, wrong answer.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4.083333333333333,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["mixed_number"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t216-6",
+      "stem_md": "Work out $\\frac{7}{9} + 1\\frac{1}{4} \\div \\frac{5}{6}$. Give your answer as a mixed number in its simplest form.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Divide before you add.\n\n$1\\frac{1}{4} = \\frac{5}{4}$, and $\\frac{5}{4} \\div \\frac{5}{6} = \\frac{5}{4} \\times \\frac{6}{5} = \\frac{3}{2}$.\n\n$\\frac{7}{9} + \\frac{3}{2} = 2\\frac{5}{18}$. Working from left to right gives a different, wrong answer.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2.2777777777777777,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["mixed_number"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
     }
   ],
   "items": [
     {
-      "ref": "bank-t215-1",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
-    },
-    {
-      "ref": "bank-t215-2",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
-    },
-    {
-      "ref": "bank-t215-3",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
-    },
-    {
-      "ref": "bank-t215-4",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
-    },
-    {
       "ref": "own-108-8-1-0a-k1-1",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
     },
     {
       "ref": "own-108-8-1-0a-k1-2",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
     },
     {
       "ref": "own-108-8-1-0a-k1-3",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
     },
     {
       "ref": "own-108-8-1-0a-k1-4",
-      "slot": 2,
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
+    },
+    {
+      "ref": "own-108-8-1-0a-k1-5",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
+    },
+    {
+      "ref": "own-108-8-1-0a-k1-6",
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
     },
     {
       "ref": "own-108-8-1-0a-k2-1",
-      "slot": 3,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
     },
     {
       "ref": "own-108-8-1-0a-k2-2",
-      "slot": 3,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
     },
     {
       "ref": "own-108-8-1-0a-k2-3",
-      "slot": 3,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
     },
     {
       "ref": "own-108-8-1-0a-k2-4",
-      "slot": 3,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
     },
     {
-      "ref": "own-108-8-1-0b-k3-1",
-      "slot": 4,
+      "ref": "own-108-8-1-0a-k2-5",
+      "slot": 2,
       "marks": 1,
-      "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
     },
     {
-      "ref": "own-108-8-1-0b-k3-2",
-      "slot": 4,
+      "ref": "own-108-8-1-0a-k2-6",
+      "slot": 2,
       "marks": 1,
-      "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
-    },
-    {
-      "ref": "own-108-8-1-0b-k3-3",
-      "slot": 4,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
-    },
-    {
-      "ref": "own-108-8-1-0b-k3-4",
-      "slot": 4,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
     },
     {
       "ref": "own-108-8-1-0b-k4-1",
-      "slot": 5,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
     },
     {
       "ref": "own-108-8-1-0b-k4-2",
-      "slot": 5,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
     },
     {
       "ref": "own-108-8-1-0b-k4-3",
-      "slot": 5,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
     },
     {
       "ref": "own-108-8-1-0b-k4-4",
-      "slot": 5,
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
+    },
+    {
+      "ref": "own-108-8-1-0b-k4-5",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
+    },
+    {
+      "ref": "own-108-8-1-0b-k4-6",
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
     },
     {
       "ref": "own-108-8-4-0a-k1-1",
-      "slot": 6,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-4-0a-cancelling-before-dividing"
     },
     {
       "ref": "own-108-8-4-0a-k1-2",
-      "slot": 6,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-4-0a-cancelling-before-dividing"
     },
     {
       "ref": "own-108-8-4-0a-k1-3",
-      "slot": 6,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-4-0a-cancelling-before-dividing"
     },
     {
       "ref": "own-108-8-4-0a-k1-4",
-      "slot": 6,
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-4-0a-cancelling-before-dividing"
+    },
+    {
+      "ref": "own-108-8-4-0a-k1-5",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-4-0a-cancelling-before-dividing"
+    },
+    {
+      "ref": "own-108-8-4-0a-k1-6",
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-4-0a-cancelling-before-dividing"
     },
     {
       "ref": "own-108-8-4-0a-k3-1",
-      "slot": 7,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-4-0a-cancelling-before-dividing"
     },
     {
       "ref": "own-108-8-4-0a-k3-2",
-      "slot": 7,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-4-0a-cancelling-before-dividing"
     },
     {
       "ref": "own-108-8-4-0a-k3-3",
-      "slot": 7,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-4-0a-cancelling-before-dividing"
     },
     {
       "ref": "own-108-8-4-0a-k3-4",
-      "slot": 7,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-4-0a-cancelling-before-dividing"
     },
     {
-      "lesson": "8-1-0b-recurring-decimals-to-fractions",
-      "ref": "e06-seven-recurring-fraction",
+      "ref": "own-108-8-4-0a-k3-5",
+      "slot": 5,
       "marks": 1,
-      "slot": 8
+      "teaches": "year-8/108-fractions/8-4-0a-cancelling-before-dividing"
     },
     {
-      "ref": "own-108-8-1-0b-k1-1",
-      "slot": 8,
+      "ref": "own-108-8-4-0a-k3-6",
+      "slot": 5,
       "marks": 1,
-      "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
-    },
-    {
-      "ref": "own-108-8-1-0b-k1-2",
-      "slot": 8,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
-    },
-    {
-      "ref": "own-108-8-1-0b-k1-3",
-      "slot": 8,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
-    },
-    {
-      "lesson": "8-5-0a-decimals-as-fractions",
-      "ref": "fd-e01-quarter",
-      "marks": 1,
-      "slot": 9
-    },
-    {
-      "lesson": "8-5-0a-decimals-as-fractions",
-      "ref": "fd-e02-two-and-a-half",
-      "marks": 1,
-      "slot": 9
-    },
-    {
-      "lesson": "8-5-0a-decimals-as-fractions",
-      "ref": "fd-e05-quarters-split",
-      "marks": 1,
-      "slot": 9
-    },
-    {
-      "lesson": "8-5-0a-decimals-as-fractions",
-      "ref": "fd-e07-two-fifths",
-      "marks": 1,
-      "slot": 9
-    },
-    {
-      "lesson": "8-5-0a-decimals-as-fractions",
-      "ref": "fd-e08-fifth",
-      "marks": 1,
-      "slot": 10
-    },
-    {
-      "lesson": "8-5-0a-decimals-as-fractions",
-      "ref": "fd-e13-box-volume",
-      "marks": 1,
-      "slot": 10
-    },
-    {
-      "lesson": "8-1-0a-terminating-or-recurring",
-      "ref": "e22-sevens-statement",
-      "marks": 1,
-      "slot": 10
-    },
-    {
-      "lesson": "8-1-0a-terminating-or-recurring",
-      "ref": "e04-which-recurs",
-      "marks": 1,
-      "slot": 10
-    },
-    {
-      "ref": "bank-t214-1",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
-    },
-    {
-      "ref": "bank-t214-2",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
-    },
-    {
-      "ref": "bank-t214-3",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
-    },
-    {
-      "ref": "bank-t214-4",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
-    },
-    {
-      "lesson": "8-1-0a-terminating-or-recurring",
-      "ref": "e12-claim-21-28",
-      "marks": 1,
-      "slot": 11
-    },
-    {
-      "lesson": "8-2-0a-fractions-and-the-order-of-operations",
-      "ref": "fd-e06-first-step",
-      "marks": 1,
-      "slot": 11
-    },
-    {
-      "ref": "own-108-8-3-0a-k2-1",
-      "slot": 12,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
-    },
-    {
-      "ref": "own-108-8-3-0a-k2-2",
-      "slot": 12,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
-    },
-    {
-      "ref": "own-108-8-3-0a-k2-3",
-      "slot": 12,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
-    },
-    {
-      "ref": "own-108-8-3-0a-k2-4",
-      "slot": 12,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
-    },
-    {
-      "ref": "bank-t299-1",
-      "slot": 12,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
-    },
-    {
-      "ref": "bank-t299-2",
-      "slot": 12,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
-    },
-    {
-      "ref": "bank-t299-3",
-      "slot": 12,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
-    },
-    {
-      "ref": "bank-t299-4",
-      "slot": 12,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
-    },
-    {
-      "ref": "own-108-8-3-0a-k1-1",
-      "slot": 12,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
-    },
-    {
-      "ref": "own-108-8-3-0a-k1-2",
-      "slot": 12,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
-    },
-    {
-      "ref": "own-108-8-3-0a-k1-3",
-      "slot": 12,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
-    },
-    {
-      "ref": "own-108-8-3-0a-k1-4",
-      "slot": 12,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
-    },
-    {
-      "ref": "own-108-8-5-0b-k4-1",
-      "slot": 13,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
-    },
-    {
-      "ref": "own-108-8-5-0b-k4-2",
-      "slot": 13,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
-    },
-    {
-      "ref": "own-108-8-5-0b-k4-3",
-      "slot": 13,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
-    },
-    {
-      "ref": "own-108-8-5-0b-k4-4",
-      "slot": 13,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
-    },
-    {
-      "ref": "own-108-8-5-0b-k1-1",
-      "slot": 13,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
-    },
-    {
-      "ref": "own-108-8-5-0b-k1-2",
-      "slot": 13,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
-    },
-    {
-      "ref": "own-108-8-5-0b-k1-3",
-      "slot": 13,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
-    },
-    {
-      "ref": "own-108-8-5-0b-k1-4",
-      "slot": 13,
-      "marks": 1,
-      "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
+      "teaches": "year-8/108-fractions/8-4-0a-cancelling-before-dividing"
     },
     {
       "ref": "own-108-8-5-0b-k2-1",
-      "slot": 13,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
     },
     {
       "ref": "own-108-8-5-0b-k2-2",
-      "slot": 13,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
     },
     {
       "ref": "own-108-8-5-0b-k2-3",
-      "slot": 13,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
     },
     {
       "ref": "own-108-8-5-0b-k2-4",
-      "slot": 13,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
+    },
+    {
+      "ref": "own-108-8-5-0b-k2-5",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
+    },
+    {
+      "ref": "own-108-8-5-0b-k2-6",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
+    },
+    {
+      "lesson": "8-5-0a-decimals-as-fractions",
+      "ref": "fd-e01-quarter",
+      "marks": 1,
+      "slot": 7
+    },
+    {
+      "lesson": "8-5-0a-decimals-as-fractions",
+      "ref": "fd-e02-two-and-a-half",
+      "marks": 1,
+      "slot": 7
+    },
+    {
+      "lesson": "8-5-0a-decimals-as-fractions",
+      "ref": "fd-e05-quarters-split",
+      "marks": 1,
+      "slot": 7
+    },
+    {
+      "lesson": "8-5-0a-decimals-as-fractions",
+      "ref": "fd-e07-two-fifths",
+      "marks": 1,
+      "slot": 7
+    },
+    {
+      "lesson": "8-5-0a-decimals-as-fractions",
+      "ref": "fd-e08-fifth",
+      "marks": 1,
+      "slot": 8
+    },
+    {
+      "lesson": "8-5-0a-decimals-as-fractions",
+      "ref": "fd-e13-box-volume",
+      "marks": 1,
+      "slot": 8
+    },
+    {
+      "lesson": "8-1-0a-terminating-or-recurring",
+      "ref": "e22-sevens-statement",
+      "marks": 1,
+      "slot": 8
+    },
+    {
+      "lesson": "8-1-0a-terminating-or-recurring",
+      "ref": "e04-which-recurs",
+      "marks": 1,
+      "slot": 8
+    },
+    {
+      "ref": "bank-t299-1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
+    },
+    {
+      "ref": "bank-t299-2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
+    },
+    {
+      "ref": "bank-t299-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
+    },
+    {
+      "ref": "bank-t299-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
+    },
+    {
+      "lesson": "8-2-0a-fractions-and-the-order-of-operations",
+      "ref": "fd-e06-first-step",
+      "marks": 1,
+      "slot": 9
+    },
+    {
+      "lesson": "8-1-0b-recurring-decimals-to-fractions",
+      "ref": "e06-seven-recurring-fraction",
+      "marks": 1,
+      "slot": 9
+    },
+    {
+      "lesson": "8-1-0a-terminating-or-recurring",
+      "ref": "e12-claim-21-28",
+      "marks": 1,
+      "slot": 9
+    },
+    {
+      "ref": "own-108-8-3-0a-k1-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
+    },
+    {
+      "ref": "own-108-8-3-0a-k1-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
+    },
+    {
+      "ref": "own-108-8-3-0a-k1-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
+    },
+    {
+      "ref": "own-108-8-3-0a-k1-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
+    },
+    {
+      "ref": "own-108-8-3-0a-k1-5",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
+    },
+    {
+      "ref": "own-108-8-3-0a-k1-6",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
+    },
+    {
+      "ref": "own-108-8-3-0a-k2-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
+    },
+    {
+      "ref": "own-108-8-3-0a-k2-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
+    },
+    {
+      "ref": "own-108-8-3-0a-k2-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
+    },
+    {
+      "ref": "own-108-8-3-0a-k2-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
+    },
+    {
+      "ref": "own-108-8-5-0b-k1-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
+    },
+    {
+      "ref": "own-108-8-5-0b-k1-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
+    },
+    {
+      "ref": "own-108-8-5-0b-k1-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
+    },
+    {
+      "ref": "own-108-8-5-0b-k1-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
+    },
+    {
+      "ref": "own-108-8-5-0b-k1-5",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
+    },
+    {
+      "ref": "own-108-8-5-0b-k1-6",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
+    },
+    {
+      "ref": "own-108-8-5-0b-k4-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
+    },
+    {
+      "ref": "own-108-8-5-0b-k4-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
+    },
+    {
+      "ref": "own-108-8-5-0b-k4-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
+    },
+    {
+      "ref": "own-108-8-5-0b-k4-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-5-0b-decimal-or-fraction"
+    },
+    {
+      "ref": "own-108-8-1-0b-k1-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
+    },
+    {
+      "ref": "own-108-8-1-0b-k1-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
+    },
+    {
+      "ref": "own-108-8-1-0b-k1-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
+    },
+    {
+      "ref": "own-108-8-1-0b-k1-5",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
+    },
+    {
+      "ref": "own-108-8-1-0b-k1-6",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
+    },
+    {
+      "ref": "own-108-8-1-0b-k3-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
+    },
+    {
+      "ref": "own-108-8-1-0b-k3-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
+    },
+    {
+      "ref": "own-108-8-1-0b-k3-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
+    },
+    {
+      "ref": "own-108-8-1-0b-k3-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
+    },
+    {
+      "ref": "own-108-8-1-0b-k3-5",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
+    },
+    {
+      "ref": "own-108-8-1-0b-k3-6",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0b-recurring-decimals-to-fractions"
+    },
+    {
+      "ref": "bank-t214-1",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
+    },
+    {
+      "ref": "bank-t214-2",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
+    },
+    {
+      "ref": "bank-t214-3",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
+    },
+    {
+      "ref": "bank-t214-4",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
+    },
+    {
+      "ref": "bank-t214-5",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
+    },
+    {
+      "ref": "bank-t214-6",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
+    },
+    {
+      "ref": "bank-t215-1",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
+    },
+    {
+      "ref": "bank-t215-2",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
+    },
+    {
+      "ref": "bank-t215-3",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
+    },
+    {
+      "ref": "bank-t215-4",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
+    },
+    {
+      "ref": "bank-t215-5",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
+    },
+    {
+      "ref": "bank-t215-6",
+      "slot": 13,
+      "marks": 1,
+      "teaches": "year-8/108-fractions/8-1-0a-terminating-or-recurring"
     },
     {
       "ref": "own-108-8-3-0a-k3-1",
@@ -2769,6 +3692,18 @@
     },
     {
       "ref": "own-108-8-3-0a-k3-4",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
+    },
+    {
+      "ref": "own-108-8-3-0a-k3-5",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
+    },
+    {
+      "ref": "own-108-8-3-0a-k3-6",
       "slot": 14,
       "marks": 2,
       "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
@@ -3014,6 +3949,18 @@
       "teaches": "year-8/108-fractions/8-4-0a-cancelling-before-dividing"
     },
     {
+      "ref": "own-108-8-4-0a-k2-5",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/108-fractions/8-4-0a-cancelling-before-dividing"
+    },
+    {
+      "ref": "own-108-8-4-0a-k2-6",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/108-fractions/8-4-0a-cancelling-before-dividing"
+    },
+    {
       "ref": "own-108-8-4-0a-k4-1",
       "slot": 19,
       "marks": 2,
@@ -3086,6 +4033,18 @@
       "teaches": "year-8/108-fractions/8-2-0a-fractions-and-the-order-of-operations"
     },
     {
+      "ref": "own-108-8-2-0a-k2-5",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/108-fractions/8-2-0a-fractions-and-the-order-of-operations"
+    },
+    {
+      "ref": "own-108-8-2-0a-k2-6",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/108-fractions/8-2-0a-fractions-and-the-order-of-operations"
+    },
+    {
       "ref": "bank-t218-1",
       "slot": 21,
       "marks": 3,
@@ -3110,6 +4069,18 @@
       "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
     },
     {
+      "ref": "bank-t218-5",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
+    },
+    {
+      "ref": "bank-t218-6",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/108-fractions/8-3-0a-cancelling-before-multiplying"
+    },
+    {
       "ref": "bank-t219-1",
       "slot": 22,
       "marks": 3,
@@ -3129,6 +4100,18 @@
     },
     {
       "ref": "bank-t219-4",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/108-fractions/8-4-0a-cancelling-before-dividing"
+    },
+    {
+      "ref": "bank-t219-5",
+      "slot": 22,
+      "marks": 3,
+      "teaches": "year-8/108-fractions/8-4-0a-cancelling-before-dividing"
+    },
+    {
+      "ref": "bank-t219-6",
       "slot": 22,
       "marks": 3,
       "teaches": "year-8/108-fractions/8-4-0a-cancelling-before-dividing"
@@ -3164,6 +4147,18 @@
       "teaches": "year-8/108-fractions/8-2-0a-fractions-and-the-order-of-operations"
     },
     {
+      "ref": "bank-t217-5",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/108-fractions/8-2-0a-fractions-and-the-order-of-operations"
+    },
+    {
+      "ref": "bank-t217-6",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/108-fractions/8-2-0a-fractions-and-the-order-of-operations"
+    },
+    {
       "ref": "bank-t216-1",
       "slot": 24,
       "marks": 4,
@@ -3183,6 +4178,18 @@
     },
     {
       "ref": "bank-t216-4",
+      "slot": 24,
+      "marks": 4,
+      "teaches": "year-8/108-fractions/8-2-0a-fractions-and-the-order-of-operations"
+    },
+    {
+      "ref": "bank-t216-5",
+      "slot": 24,
+      "marks": 4,
+      "teaches": "year-8/108-fractions/8-2-0a-fractions-and-the-order-of-operations"
+    },
+    {
+      "ref": "bank-t216-6",
       "slot": 24,
       "marks": 4,
       "teaches": "year-8/108-fractions/8-2-0a-fractions-and-the-order-of-operations"

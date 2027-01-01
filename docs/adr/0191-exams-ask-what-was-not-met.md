@@ -14,10 +14,10 @@ Chapter exams and lesson quizzes hold the same bank (docs/adr/0187, 0188), and a
 - **Met** is `questions_met(assessment, kid)` in SQL: shown in an attempt at another quiz or exam, or answered in the daily challenge or the placement test. The copies are rows of their own, so they are compared by what the kid sees: type, text, choices in any order, and the source of the picture.
 - **Service role only.** `start-attempt` calls it once, when a new exam attempt is drawn. Quizzes keep their draw: there, meeting a question again is practice.
 - **No content changes**, and no change in the apps.
-- **Questions for the exams alone** (W544). `tooling/chapter-exams/more-sets.mjs` gives templates of the bank more sets of values that join their slot in the chapter exam and no quiz. Chapters 12 to 16 of Level 8 and 1 to 4, 7 and 9 to 15 of Level 9 have at least two such questions in every slot, so both attempts can be new however often a kid did the quizzes. A test holds the chapters listed in it to that; the others follow as they are completed.
+- **Questions for the exams alone** (W544, W551). `tooling/chapter-exams/more-sets.mjs` gives templates of the bank more sets of values that join their slot in the chapter exam and no quiz. Every chapter exam has at least two such questions in every slot, so the first two attempts can be new however often a kid did the quizzes, except where an exam is full at 200 questions: Level 9 Chapter 5 has one or two, and Level 8 Chapters 5 and 11 have none in some slots. A test holds the others to it.
 
 ## Consequences
 
 - With the content of today, a kid who did each quiz once meets no question of it in the chapter exam (before: 24%), and after two rounds 31% (before: 48%). For training exams, after every quiz of every chapter once: 1% (before: 41%).
-- Kids who repeat the quizzes many times use up the bank of a slot. Only questions that stand in no quiz help there: the chapters above have them in every slot, the others in part, and the training exams have none yet.
+- Kids who repeat the quizzes many times use up the bank of a slot. Only questions that stand in no quiz help there: nearly every slot of the chapter exams has them now, and the training exams have none yet.
 - A picture uploaded as a file is not compared; the questions of the bank draw theirs from data.
