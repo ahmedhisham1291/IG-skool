@@ -1141,129 +1141,299 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "time series graphs", "choosing charts"]
+    },
+    {
+      "ref": "bank-t383-1",
+      "stem_md": "Yara has the number of visitors to a beach in each month of one year. She wants to show how the number changes.\n\nWhich chart is best?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A time series graph joins the points in order of time, so it shows a change. A pie chart shows shares of a whole, and a scatter graph needs two quantities for each person or thing.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A stem-and-leaf diagram"
+        },
+        {
+          "id": "d",
+          "text_md": "A time series graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t383-2",
+      "stem_md": "Karim has the height and the shoe size of $40$ people. He wants to see if the two go together.\n\nWhich chart is best?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A scatter graph shows two quantities for each person, one point for each person. A time series graph needs data from different times.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A stem-and-leaf diagram"
+        },
+        {
+          "id": "d",
+          "text_md": "A scatter graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t383-3",
+      "stem_md": "Mona has the test marks of $25$ students. She wants to see every mark and find the median.\n\nWhich chart is best?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A stem-and-leaf diagram keeps every value and puts them in order, so the median is easy to find. A pie chart shows only shares.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "d",
+          "text_md": "A stem-and-leaf diagram"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t383-4",
+      "stem_md": "Omar knows how much of his money he spends on food, books, sport and travel. He wants to show each part of the whole.\n\nWhich chart is best?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A pie chart shows how a whole is shared. The other charts do not show parts of a whole.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A pie chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A stem-and-leaf diagram"
+        },
+        {
+          "id": "d",
+          "text_md": "A time series graph"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
     }
   ],
   "quiz": {
     "title": "Choosing a chart: change, links and groups: quiz",
     "questions": [
       {
-        "ref": "rd01-type-time",
+        "ref": "bank-t383-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t383-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t383-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t383-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "rd01-type-time",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "rd02-type-siblings",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "rd50-type-car-colour",
-        "slot": 1
-      },
-      {
-        "ref": "rd03-chart-over-time",
+        "marks": 1,
         "slot": 2
-      },
-      {
-        "ref": "ch01-time-battery",
-        "slot": 2
-      },
-      {
-        "ref": "ch02-time-followers",
-        "slot": 2
-      },
-      {
-        "ref": "ch11-scatter-sleep",
-        "slot": 3
-      },
-      {
-        "ref": "ch12-scatter-armspan",
-        "slot": 3
-      },
-      {
-        "ref": "ch13-scatter-phones",
-        "slot": 3
-      },
-      {
-        "ref": "rd07-frequency-diagram",
-        "slot": 4
-      },
-      {
-        "ref": "ch16-group-bags",
-        "slot": 4
-      },
-      {
-        "ref": "cg01-freq-sleep",
-        "slot": 4
-      },
-      {
-        "ref": "rd11-stem-leaf-why",
-        "slot": 5
-      },
-      {
-        "ref": "cg02-stem-temps",
-        "slot": 5
-      },
-      {
-        "ref": "cg03-stem-why",
-        "slot": 5
-      },
-      {
-        "ref": "cg04-venn-sports",
-        "slot": 6
-      },
-      {
-        "ref": "cg05-carroll-numbers",
-        "slot": 6
-      },
-      {
-        "ref": "cg06-infographic",
-        "slot": 6
-      },
-      {
-        "ref": "cg07-time-grow",
-        "slot": 7
-      },
-      {
-        "ref": "cg08-time-temp",
-        "slot": 7
-      },
-      {
-        "ref": "cg09-time-fall",
-        "slot": 7
-      },
-      {
-        "ref": "cg10-shape-or-value",
-        "slot": 8
-      },
-      {
-        "ref": "cg11-exact-question",
-        "slot": 8
-      },
-      {
-        "ref": "cg12-both-tools",
-        "slot": 8
-      },
-      {
-        "ref": "ch17-mistake-pie-time",
-        "slot": 9
-      },
-      {
-        "ref": "ch18-mistake-bar-link",
-        "slot": 9
-      },
-      {
-        "ref": "cg13-mistake-join",
-        "slot": 9
       },
       {
         "ref": "cg14-comment-scatter",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "cg15-comment-time",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "cg16-comment-stem",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "rd03-chart-over-time",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "ch01-time-battery",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "ch02-time-followers",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "ch11-scatter-sleep",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "ch12-scatter-armspan",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "ch13-scatter-phones",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "rd07-frequency-diagram",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "ch16-group-bags",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "cg01-freq-sleep",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "rd11-stem-leaf-why",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "cg02-stem-temps",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "cg03-stem-why",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "cg04-venn-sports",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "cg05-carroll-numbers",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "cg06-infographic",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "cg07-time-grow",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "cg08-time-temp",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "cg09-time-fall",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "cg10-shape-or-value",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "cg11-exact-question",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "cg12-both-tools",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "ch17-mistake-pie-time",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "ch18-mistake-bar-link",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "cg13-mistake-join",
+        "marks": 1,
         "slot": 10
       }
     ]

@@ -4,7 +4,505 @@
   "lesson": {
     "title": "Changing the subject",
     "summary": "Rearrange a formula to make another letter the subject.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t012-1",
+      "stem_md": "$y = \\dfrac{x + 7}{2p + 3}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(2p + 3) = x + 7$\n\nThen subtract $7$: $x = y(2p + 3) - 7$. The bracket is needed, because all of the denominator is multiplied.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y(2p+3)-7", "2py+3y-7"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t012-2",
+      "stem_md": "$y = \\dfrac{x + 4}{3p + 5}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(3p + 5) = x + 4$\n\nThen subtract $4$: $x = y(3p + 5) - 4$. The bracket is needed, because all of the denominator is multiplied.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y(3p+5)-4", "3py+5y-4"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t012-3",
+      "stem_md": "$y = \\dfrac{x + 9}{5p + 2}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(5p + 2) = x + 9$\n\nThen subtract $9$: $x = y(5p + 2) - 9$. The bracket is needed, because all of the denominator is multiplied.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y(5p+2)-9", "5py+2y-9"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t012-4",
+      "stem_md": "$y = \\dfrac{x + 6}{4p + 7}$\n\nRearrange the formula to make $x$ the subject. Type only what $x$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the division first: multiply both sides by the whole denominator.\n\n$y(4p + 7) = x + 6$\n\nThen subtract $6$: $x = y(4p + 7) - 6$. The bracket is needed, because all of the denominator is multiplied.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y(4p+7)-6", "4py+7y-6"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t256-1",
+      "stem_md": "$\\pi d h + 2 \\pi r^2 = A$\n\nWhich letter is the subject of the formula?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The subject is the letter alone on one side of the equals sign. It can be on the right side. Here it is $A$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$r$"
+        },
+        {
+          "id": "b",
+          "text_md": "$A$"
+        },
+        {
+          "id": "c",
+          "text_md": "$h$"
+        },
+        {
+          "id": "d",
+          "text_md": "$d$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t256-2",
+      "stem_md": "$p + 3q = 2T$\n\nWhat must you do to make $T$ the subject?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$2T$ means $2 \\times T$. Dividing both sides by $2$ leaves $T$ alone: $T = \\frac{p + 3q}{2}$. Subtracting $2$ does not undo a multiplication.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Divide both sides by $2$"
+        },
+        {
+          "id": "b",
+          "text_md": "Subtract $3q$ from both sides"
+        },
+        {
+          "id": "c",
+          "text_md": "Subtract $2$ from both sides"
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply both sides by $2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t256-3",
+      "stem_md": "$\\frac{1}{2}(a + b)h = K$\n\nWhich letter is the subject of the formula?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The subject is the letter alone on one side of the equals sign. The left side holds three letters, and $K$ stands alone on the right.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$a$"
+        },
+        {
+          "id": "b",
+          "text_md": "$h$"
+        },
+        {
+          "id": "c",
+          "text_md": "$b$"
+        },
+        {
+          "id": "d",
+          "text_md": "$K$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t256-4",
+      "stem_md": "$m = \\frac{x + y}{4}$\n\nWhat must you do first to make $x$ the subject?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The whole of $x + y$ is divided by $4$, so undo that first: $4m = x + y$. Then subtract $y$. Subtracting $y$ first does not work, because $y$ is divided by $4$ too.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Divide both sides by $4$"
+        },
+        {
+          "id": "b",
+          "text_md": "Add $y$ to both sides"
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply both sides by $4$"
+        },
+        {
+          "id": "d",
+          "text_md": "Subtract $y$ from both sides"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-2-2-2-0c-k1-1",
+      "stem_md": "Make $x$ the subject of the formula $y = x - 9$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The subject stands alone on one side. Undo what is done to $x$, on both sides.\n\nAdd $9$ to both sides.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = 9y$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = y - 9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = y + 9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = 9 - y$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-2-2-2-0c-k1-2",
+      "stem_md": "Make $t$ the subject of the formula $p = 6t$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The subject stands alone on one side. Undo what is done to $t$, on both sides.\n\n$6t$ means $6$ times $t$, so divide both sides by $6$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$t = \\dfrac{p}{6}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$t = \\dfrac{6}{p}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$t = p - 6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$t = 6p$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-2-2-2-0c-k1-3",
+      "stem_md": "Make $n$ the subject of the formula $w = \\dfrac{n}{5}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The subject stands alone on one side. Undo what is done to $n$, on both sides.\n\n$n$ is divided by $5$, so multiply both sides by $5$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n = w + 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n = \\dfrac{w}{5}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n = w - 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n = 5w$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-2-2-2-0c-k1-4",
+      "stem_md": "Make $b$ the subject of the formula $a = b + c$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The subject stands alone on one side. Undo what is done to $b$, on both sides.\n\nSubtract $c$ from both sides.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$b = a + c$"
+        },
+        {
+          "id": "b",
+          "text_md": "$b = a - c$"
+        },
+        {
+          "id": "c",
+          "text_md": "$b = ac$"
+        },
+        {
+          "id": "d",
+          "text_md": "$b = c - a$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-2-2-2-0c-k2-1",
+      "stem_md": "$y = 3x + 7$\n\nMake $x$ the subject of the formula. Type only what $x$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the steps in the opposite order. The last step was to add $7$, so subtract $7$ first: $y - 7 = 3x$.\n\nThen divide the whole left side by $3$.\n\nThe answer is **$\\dfrac{y - 7}{3}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(y-7)/3"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-2-2-2-0c-k2-2",
+      "stem_md": "$P = 5n + 2$\n\nMake $n$ the subject of the formula. Type only what $n$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the steps in the opposite order. The last step was to add $2$, so subtract $2$ first: $P - 2 = 5n$.\n\nThen divide the whole left side by $5$.\n\nThe answer is **$\\dfrac{P - 2}{5}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(P-2)/5"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-2-2-2-0c-k2-3",
+      "stem_md": "$C = 8h + 15$\n\nMake $h$ the subject of the formula. Type only what $h$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the steps in the opposite order. The last step was to add $15$, so subtract $15$ first: $C - 15 = 8h$.\n\nThen divide the whole left side by $8$.\n\nThe answer is **$\\dfrac{C - 15}{8}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(C-15)/8"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-2-2-2-0c-k2-4",
+      "stem_md": "$T = 4k + 11$\n\nMake $k$ the subject of the formula. Type only what $k$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Undo the steps in the opposite order. The last step was to add $11$, so subtract $11$ first: $T - 11 = 4k$.\n\nThen divide the whole left side by $4$.\n\nThe answer is **$\\dfrac{T - 11}{4}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(T-11)/4"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-2-2-2-0c-k3-1",
+      "stem_md": "$D = wp + 4$\n\nWork out the value of $p$ when $D = 29$ and $w = 2.5$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make $p$ the subject: subtract $4$, then divide by $w$. So $p = \\dfrac{D - 4}{w}$.\n\n$29 - 4 = 25$, and $25 \\div 2.5 = 10$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10
+      }
+    },
+    {
+      "ref": "own-2-2-2-0c-k3-2",
+      "stem_md": "$D = wp + 7$\n\nWork out the value of $p$ when $D = 52$ and $w = 3$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make $p$ the subject: subtract $7$, then divide by $w$. So $p = \\dfrac{D - 7}{w}$.\n\n$52 - 7 = 45$, and $45 \\div 3 = 15$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15
+      }
+    },
+    {
+      "ref": "own-2-2-2-0c-k3-3",
+      "stem_md": "$D = wp + 6$\n\nWork out the value of $p$ when $D = 21$ and $w = 1.5$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make $p$ the subject: subtract $6$, then divide by $w$. So $p = \\dfrac{D - 6}{w}$.\n\n$21 - 6 = 15$, and $15 \\div 1.5 = 10$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10
+      }
+    },
+    {
+      "ref": "own-2-2-2-0c-k3-4",
+      "stem_md": "$D = wp + 9$\n\nWork out the value of $p$ when $D = 61$ and $w = 4$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make $p$ the subject: subtract $9$, then divide by $w$. So $p = \\dfrac{D - 9}{w}$.\n\n$61 - 9 = 52$, and $52 \\div 4 = 13$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Changing the subject: practice",
+    "questions": [
+      {
+        "ref": "bank-t256-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t256-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t256-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t256-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-2-2-2-0c-k1-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-2-2-2-0c-k1-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-2-2-2-0c-k1-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-2-2-2-0c-k1-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t012-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t012-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t012-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t012-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-2-2-2-0c-k2-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-2-2-2-0c-k2-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-2-2-2-0c-k2-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-2-2-2-0c-k2-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-2-2-2-0c-k3-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-2-2-2-0c-k3-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-2-2-2-0c-k3-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-2-2-2-0c-k3-4",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
 }

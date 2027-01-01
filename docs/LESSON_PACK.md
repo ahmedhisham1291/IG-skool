@@ -423,7 +423,7 @@ check once a quiz or exam uses slots; the chapter exam's marks, minutes and atte
 
 | | Shown per try | Alternatives per slot |
 | --- | --- | --- |
-| Lesson quiz | 8 slots | at least 2, 3 preferred |
+| Lesson quiz | 10 slots, or every question while it has fewer than 10 (docs/adr/0187) | at least 2, 3 preferred; 1 only while no other slot of the same marks has one to give |
 | Chapter exam (`unit-test.json`) | 40 marks, 45 minutes, 2 attempts | at least 2, so both attempts are fully different |
 | Chapter exam of a smaller chapter | 30 marks, 35 minutes (`2100`), 2 attempts; never below 30 marks (the owner's rule; the content check fails any other size) | at least 2 |
 

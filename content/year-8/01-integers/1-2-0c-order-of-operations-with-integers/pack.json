@@ -140,22 +140,366 @@
       "marks": 1,
       "calculator": false,
       "tags": ["integers", "multiplying and dividing", "level-2", "estimation"]
+    },
+    {
+      "ref": "bank-t003-1",
+      "stem_md": "Work out $60 - 90 + 8^2 \\times 2.5$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work in the right order: the power, then the multiplication, then add and subtract from left to right.\n\n$8^2 = 64$ and $64 \\times 2.5 = 160$.\n\n$60 - 90 = -30$, so the answer is $-30 + 160 = 130$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 130,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t003-2",
+      "stem_md": "Work out $40 - 70 + 6^2 \\times 1.5$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work in the right order: the power, then the multiplication, then add and subtract from left to right.\n\n$6^2 = 36$ and $36 \\times 1.5 = 54$.\n\n$40 - 70 = -30$, so the answer is $-30 + 54 = 24$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t003-3",
+      "stem_md": "Work out $30 - 95 + 10^2 \\times 0.5$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work in the right order: the power, then the multiplication, then add and subtract from left to right.\n\n$10^2 = 100$ and $100 \\times 0.5 = 50$.\n\n$30 - 95 = -65$, so the answer is $-65 + 50 = -15$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -15,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t003-4",
+      "stem_md": "Work out $20 - 60 + 4^2 \\times 3.5$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work in the right order: the power, then the multiplication, then add and subtract from left to right.\n\n$4^2 = 16$ and $16 \\times 3.5 = 56$.\n\n$20 - 60 = -40$, so the answer is $-40 + 56 = 16$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t247-1",
+      "stem_md": "Work out $\\sqrt[3]{8 \\times 3 + 3} + 2 \\times \\sqrt{36}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out what is under each root first.\n\n$8 \\times 3 + 3 = 27$ and $\\sqrt[3]{27} = 3$. $\\sqrt{36} = 6$.\n\nMultiply before you add: $3 + 2 \\times 6 = 15$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t247-2",
+      "stem_md": "Work out $\\sqrt[3]{5 \\times 12 + 4} + 3 \\times \\sqrt{49}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out what is under each root first.\n\n$5 \\times 12 + 4 = 64$ and $\\sqrt[3]{64} = 4$. $\\sqrt{49} = 7$.\n\nMultiply before you add: $4 + 3 \\times 7 = 25$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t247-3",
+      "stem_md": "Work out $\\sqrt[3]{6 \\times 20 + 5} + 4 \\times \\sqrt{81}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out what is under each root first.\n\n$6 \\times 20 + 5 = 125$ and $\\sqrt[3]{125} = 5$. $\\sqrt{81} = 9$.\n\nMultiply before you add: $5 + 4 \\times 9 = 41$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 41,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t247-4",
+      "stem_md": "Work out $\\sqrt[3]{2 \\times 3 + 2} + 5 \\times \\sqrt{64}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out what is under each root first.\n\n$2 \\times 3 + 2 = 8$ and $\\sqrt[3]{8} = 2$. $\\sqrt{64} = 8$.\n\nMultiply before you add: $2 + 5 \\times 8 = 42$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 42,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t248-1",
+      "stem_md": "In the square, the three numbers in each row, each column and each diagonal have the same total.\n\nWork out the value of $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first row is full, so it gives the total: $(-9) + (2) + (-8) = -15$.\n\nThe first column has the same total: $(-9) + (-4) + x = -15$.\n\n$-13 + x = -15$, so $x = -2$. Take care with the signs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -2,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "none",
+        "rows": [
+          ["−9", "2", "−8"],
+          ["−4", null, null],
+          ["x", null, null]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(-9) + (2) + (-8) - (-9) - (-4) = -2"
+      }
+    },
+    {
+      "ref": "bank-t248-2",
+      "stem_md": "In the square, the three numbers in each row, each column and each diagonal have the same total.\n\nWork out the value of $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first row is full, so it gives the total: $(-4) + (2) + (-7) = -9$.\n\nThe first column has the same total: $(-4) + (-6) + x = -9$.\n\n$-10 + x = -9$, so $x = 1$. Take care with the signs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "none",
+        "rows": [
+          ["−4", "2", "−7"],
+          ["−6", null, null],
+          ["x", null, null]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(-4) + (2) + (-7) - (-4) - (-6) = 1"
+      }
+    },
+    {
+      "ref": "bank-t248-3",
+      "stem_md": "In the square, the three numbers in each row, each column and each diagonal have the same total.\n\nWork out the value of $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first row is full, so it gives the total: $(-13) + (0) + (-11) = -24$.\n\nThe first column has the same total: $(-13) + (-6) + x = -24$.\n\n$-19 + x = -24$, so $x = -5$. Take care with the signs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -5,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "none",
+        "rows": [
+          ["−13", "0", "−11"],
+          ["−6", null, null],
+          ["x", null, null]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(-13) + (0) + (-11) - (-13) - (-6) = -5"
+      }
+    },
+    {
+      "ref": "bank-t248-4",
+      "stem_md": "In the square, the three numbers in each row, each column and each diagonal have the same total.\n\nWork out the value of $x$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first row is full, so it gives the total: $(-4) + (13) + (-3) = 6$.\n\nThe first column has the same total: $(-4) + (3) + x = 6$.\n\n$-1 + x = 6$, so $x = 7$. Take care with the signs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "none",
+        "rows": [
+          ["−4", "13", "−3"],
+          ["3", null, null],
+          ["x", null, null]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(-4) + (13) + (-3) - (-4) - (3) = 7"
+      }
+    },
+    {
+      "ref": "own-1-1-2-0c-k1-1",
+      "stem_md": "Work out $(4 + (-7)) \\times 3$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket first, then multiply.\n\n$4 + (-7) = -3$.\n\n$-3 \\times 3 = -9$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -9,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-2-0c-k1-2",
+      "stem_md": "Work out $(-5 + 2) \\times (-6)$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket first, then multiply.\n\n$-5 + 2 = -3$.\n\n$-3 \\times (-6) = 18$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-2-0c-k1-3",
+      "stem_md": "Work out $(8 + (-12)) \\times 5$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket first, then multiply.\n\n$8 + (-12) = -4$.\n\n$-4 \\times 5 = -20$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -20,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-2-0c-k1-4",
+      "stem_md": "Work out $(-9 + 3) \\times (-4)$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket first, then multiply.\n\n$-9 + 3 = -6$.\n\n$-6 \\times (-4) = 24$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Order of operations with integers: quiz",
     "questions": [
       {
-        "ref": "estimate-product"
+        "ref": "estimate-product",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "siwa-temperature"
+        "ref": "estimate-square-negative",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "bodmas-bracket-place"
+        "ref": "own-1-1-2-0c-k1-1",
+        "marks": 2,
+        "slot": 2
       },
       {
-        "ref": "estimate-square-negative"
+        "ref": "own-1-1-2-0c-k1-2",
+        "marks": 2,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t003-1",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t003-2",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t003-3",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t003-4",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t247-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t247-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t247-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t247-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t248-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t248-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t248-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t248-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "siwa-temperature",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-1-1-2-0c-k1-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bodmas-bracket-place",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "own-1-1-2-0c-k1-3",
+        "marks": 3,
+        "slot": 10
       }
     ]
   }

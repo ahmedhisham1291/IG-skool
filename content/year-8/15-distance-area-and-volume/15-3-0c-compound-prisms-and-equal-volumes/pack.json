@@ -839,6 +839,395 @@
       "figure_check": {
         "measure": "volume"
       }
+    },
+    {
+      "ref": "bank-t332-1",
+      "stem_md": "A cube has the same volume as the cuboid.\n\nWork out the length of one edge of the cube.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Volume of the cuboid: $16 \\times 8 \\times 4 = 512$ cm³.\n\nThe edge of the cube is the cube root: $\\sqrt[3]{512} = 8$ cm, because $8 \\times 8 \\times 8 = 512$. Do not divide by $3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cuboid",
+          "width": 16,
+          "height": 4,
+          "depth": 8
+        },
+        "show": {
+          "width": true,
+          "height": true,
+          "depth": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "cbrt(4*8*16) = cbrt(512) = 8"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t332-2",
+      "stem_md": "A cube has the same volume as the cuboid.\n\nWork out the length of one edge of the cube.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Volume of the cuboid: $8 \\times 9 \\times 3 = 216$ cm³.\n\nThe edge of the cube is the cube root: $\\sqrt[3]{216} = 6$ cm, because $6 \\times 6 \\times 6 = 216$. Do not divide by $3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cuboid",
+          "width": 8,
+          "height": 3,
+          "depth": 9
+        },
+        "show": {
+          "width": true,
+          "height": true,
+          "depth": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "cbrt(3*9*8) = cbrt(216) = 6"
+      }
+    },
+    {
+      "ref": "bank-t332-3",
+      "stem_md": "A cube has the same volume as the cuboid.\n\nWork out the length of one edge of the cube.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Volume of the cuboid: $40 \\times 5 \\times 5 = 1000$ cm³.\n\nThe edge of the cube is the cube root: $\\sqrt[3]{1000} = 10$ cm, because $10 \\times 10 \\times 10 = 1000$. Do not divide by $3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cuboid",
+          "width": 40,
+          "height": 5,
+          "depth": 5
+        },
+        "show": {
+          "width": true,
+          "height": true,
+          "depth": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "cbrt(5*5*40) = cbrt(1000) = 10"
+      }
+    },
+    {
+      "ref": "bank-t332-4",
+      "stem_md": "A cube has the same volume as the cuboid.\n\nWork out the length of one edge of the cube.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Volume of the cuboid: $8 \\times 4 \\times 2 = 64$ cm³.\n\nThe edge of the cube is the cube root: $\\sqrt[3]{64} = 4$ cm, because $4 \\times 4 \\times 4 = 64$. Do not divide by $3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cuboid",
+          "width": 8,
+          "height": 2,
+          "depth": 4
+        },
+        "show": {
+          "width": true,
+          "height": true,
+          "depth": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "cbrt(2*4*8) = cbrt(64) = 4"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t333-1",
+      "stem_md": "The container is a prism, and its end is a right-angled triangle. It is full of water. All the water is poured into a tray in the shape of a cuboid. The tray is $21$ cm long and $20$ cm wide, and the water fills it exactly.\n\nWork out the height of the tray.",
+      "marks": 4,
+      "calculator": true,
+      "solution_md": "The volume of the water stays the same.\n\nPrism: $\\frac{1}{2} \\times 12 \\times 10 \\times 28 = 1680$ cm³.\n\nTray: $21 \\times 20 = 420$, so the height is $1680 \\div 420 = 4$ cm. Do not forget the half for the triangle.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 12,
+          "height": 10,
+          "apex": 0,
+          "length": 28
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "12*10/2*28 / (21*20) = 4"
+      }
+    },
+    {
+      "ref": "bank-t333-2",
+      "stem_md": "The container is a prism, and its end is a right-angled triangle. It is full of water. All the water is poured into a tray in the shape of a cuboid. The tray is $25$ cm long and $12$ cm wide, and the water fills it exactly.\n\nWork out the height of the tray.",
+      "marks": 4,
+      "calculator": true,
+      "solution_md": "The volume of the water stays the same.\n\nPrism: $\\frac{1}{2} \\times 15 \\times 8 \\times 30 = 1800$ cm³.\n\nTray: $25 \\times 12 = 300$, so the height is $1800 \\div 300 = 6$ cm. Do not forget the half for the triangle.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 15,
+          "height": 8,
+          "apex": 0,
+          "length": 30
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "15*8/2*30 / (25*12) = 6"
+      }
+    },
+    {
+      "ref": "bank-t333-3",
+      "stem_md": "The container is a prism, and its end is a right-angled triangle. It is full of water. All the water is poured into a tray in the shape of a cuboid. The tray is $16$ cm long and $15$ cm wide, and the water fills it exactly.\n\nWork out the height of the tray.",
+      "marks": 4,
+      "calculator": true,
+      "solution_md": "The volume of the water stays the same.\n\nPrism: $\\frac{1}{2} \\times 14 \\times 10 \\times 24 = 1680$ cm³.\n\nTray: $16 \\times 15 = 240$, so the height is $1680 \\div 240 = 7$ cm. Do not forget the half for the triangle.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 14,
+          "height": 10,
+          "apex": 0,
+          "length": 24
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "14*10/2*24 / (16*15) = 7"
+      }
+    },
+    {
+      "ref": "bank-t333-4",
+      "stem_md": "The container is a prism, and its end is a right-angled triangle. It is full of water. All the water is poured into a tray in the shape of a cuboid. The tray is $18$ cm long and $10$ cm wide, and the water fills it exactly.\n\nWork out the height of the tray.",
+      "marks": 4,
+      "calculator": true,
+      "solution_md": "The volume of the water stays the same.\n\nPrism: $\\frac{1}{2} \\times 9 \\times 16 \\times 20 = 1440$ cm³.\n\nTray: $18 \\times 10 = 180$, so the height is $1440 \\div 180 = 8$ cm. Do not forget the half for the triangle.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 9,
+          "height": 16,
+          "apex": 0,
+          "length": 20
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "9*16/2*20 / (18*10) = 8"
+      }
+    },
+    {
+      "ref": "bank-t334-1",
+      "stem_md": "A box is a cuboid with edges of $4$ cm, $3$ cm and $5$ cm. It is full of water. All the water is poured into the empty prism. The end of the prism is a right-angled triangle.\n\nWhat fraction of the prism is filled? Give your answer in its simplest form.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Water: $4 \\times 3 \\times 5 = 60$ cm³.\n\nPrism: $\\frac{1}{2} \\times 6 \\times 8 \\times 4 = 96$ cm³.\n\n$\\frac{60}{96} = \\frac{5}{8}$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.625,
+        "allow_fraction": true,
+        "form": "fraction"
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 6,
+          "height": 8,
+          "apex": 0,
+          "length": 4
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "4*3*5 / (6*8*4/2) = 60/96"
+      }
+    },
+    {
+      "ref": "bank-t334-2",
+      "stem_md": "A box is a cuboid with edges of $2$ cm, $5$ cm and $6$ cm. It is full of water. All the water is poured into the empty prism. The end of the prism is a right-angled triangle.\n\nWhat fraction of the prism is filled? Give your answer in its simplest form.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Water: $2 \\times 5 \\times 6 = 60$ cm³.\n\nPrism: $\\frac{1}{2} \\times 10 \\times 6 \\times 3 = 90$ cm³.\n\n$\\frac{60}{90} = \\frac{2}{3}$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.6666666666666666,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 10,
+          "height": 6,
+          "apex": 0,
+          "length": 3
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "2*5*6 / (10*6*3/2) = 60/90"
+      }
+    },
+    {
+      "ref": "bank-t334-3",
+      "stem_md": "A box is a cuboid with edges of $3$ cm, $3$ cm and $4$ cm. It is full of water. All the water is poured into the empty prism. The end of the prism is a right-angled triangle.\n\nWhat fraction of the prism is filled? Give your answer in its simplest form.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Water: $3 \\times 3 \\times 4 = 36$ cm³.\n\nPrism: $\\frac{1}{2} \\times 8 \\times 6 \\times 2 = 48$ cm³.\n\n$\\frac{36}{48} = \\frac{3}{4}$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.75,
+        "allow_fraction": true,
+        "form": "fraction"
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 8,
+          "height": 6,
+          "apex": 0,
+          "length": 2
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "3*3*4 / (8*6*2/2) = 36/48"
+      }
+    },
+    {
+      "ref": "bank-t334-4",
+      "stem_md": "A box is a cuboid with edges of $4$ cm, $4$ cm and $3$ cm. It is full of water. All the water is poured into the empty prism. The end of the prism is a right-angled triangle.\n\nWhat fraction of the prism is filled? Give your answer in its simplest form.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Water: $4 \\times 4 \\times 3 = 48$ cm³.\n\nPrism: $\\frac{1}{2} \\times 12 \\times 10 \\times 2 = 120$ cm³.\n\n$\\frac{48}{120} = \\frac{2}{5}$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.4,
+        "allow_fraction": true,
+        "form": "fraction"
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 12,
+          "height": 10,
+          "apex": 0,
+          "length": 2
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "4*4*3 / (12*10*2/2) = 48/120"
+      }
     }
   ],
   "quiz": {
@@ -846,122 +1235,212 @@
     "questions": [
       {
         "ref": "cp01-parts",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "cp02-same-length",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "cp03-cross",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "cp19-same",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "cp20-same-two",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "cp21-same-three",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "cp04-area",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "cp05-area-two",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "cp06-area-three",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "cp07-from-areas",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "cp08-from-areas-two",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "cp09-from-areas-three",
+        "marks": 1,
         "slot": 3
       },
       {
-        "ref": "cp10-roof",
-        "slot": 4
-      },
-      {
-        "ref": "cp11-roof-two",
-        "slot": 4
-      },
-      {
-        "ref": "cp12-roof-three",
-        "slot": 4
-      },
-      {
-        "ref": "cp13-ramp",
-        "slot": 5
-      },
-      {
-        "ref": "cp14-ramp-two",
-        "slot": 5
-      },
-      {
-        "ref": "cp15-ramp-three",
-        "slot": 5
-      },
-      {
         "ref": "cp16-mistake-half",
-        "slot": 6
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "cp17-mistake-box",
-        "slot": 6
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "cp18-mistake-add",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t332-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t332-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t332-3",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t332-4",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "cp10-roof",
+        "marks": 2,
         "slot": 6
       },
       {
-        "ref": "cp19-same",
+        "ref": "cp11-roof-two",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "cp12-roof-three",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "cp25-cubes",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "cp26-cubes-two",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "cp27-cubes-three",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "cp13-ramp",
+        "marks": 2,
         "slot": 7
       },
       {
-        "ref": "cp20-same-two",
+        "ref": "cp14-ramp-two",
+        "marks": 2,
         "slot": 7
       },
       {
-        "ref": "cp21-same-three",
+        "ref": "cp15-ramp-three",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "cp28-melt",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "cp29-melt-two",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "cp30-melt-three",
+        "marks": 2,
         "slot": 7
       },
       {
         "ref": "cp22-length",
+        "marks": 2,
         "slot": 8
       },
       {
         "ref": "cp23-length-two",
+        "marks": 2,
         "slot": 8
       },
       {
         "ref": "cp24-length-three",
+        "marks": 2,
         "slot": 8
       },
       {
-        "ref": "cp25-cubes",
+        "ref": "bank-t333-1",
+        "marks": 4,
         "slot": 9
       },
       {
-        "ref": "cp26-cubes-two",
+        "ref": "bank-t333-2",
+        "marks": 4,
         "slot": 9
       },
       {
-        "ref": "cp27-cubes-three",
+        "ref": "bank-t333-3",
+        "marks": 4,
         "slot": 9
       },
       {
-        "ref": "cp28-melt",
+        "ref": "bank-t333-4",
+        "marks": 4,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t334-1",
+        "marks": 4,
         "slot": 10
       },
       {
-        "ref": "cp29-melt-two",
+        "ref": "bank-t334-2",
+        "marks": 4,
         "slot": 10
       },
       {
-        "ref": "cp30-melt-three",
+        "ref": "bank-t334-3",
+        "marks": 4,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t334-4",
+        "marks": 4,
         "slot": 10
       }
     ]

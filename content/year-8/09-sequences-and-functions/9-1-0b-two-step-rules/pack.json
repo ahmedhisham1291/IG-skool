@@ -4,7 +4,429 @@
   "lesson": {
     "title": "Two-step rules",
     "summary": "Make a sequence from a two-step term-to-term rule.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t271-1",
+      "stem_md": "A sequence begins $2, \\; 5, \\; 8, \\; 11$\n\nEach term is multiplied by $2$, then $2$ is added, and then the result is divided by $3$. This makes a new sequence.\n\nBy how much does the new sequence go up from term to term?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first sequence goes up by $3$.\n\nMultiplying by $2$ makes the steps $2$ times as big: $6$. Adding $2$ moves every term by the same amount, so the steps do not change. Dividing by $3$ gives $6 \\div 3 = 2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t271-2",
+      "stem_md": "A sequence begins $4, \\; 10, \\; 16, \\; 22$\n\nEach term is multiplied by $3$, then $1$ is added, and then the result is divided by $2$. This makes a new sequence.\n\nBy how much does the new sequence go up from term to term?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first sequence goes up by $6$.\n\nMultiplying by $3$ makes the steps $3$ times as big: $18$. Adding $1$ moves every term by the same amount, so the steps do not change. Dividing by $2$ gives $18 \\div 2 = 9$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t271-3",
+      "stem_md": "A sequence begins $5, \\; 9, \\; 13, \\; 17$\n\nEach term is multiplied by $3$, then $2$ is added, and then the result is divided by $4$. This makes a new sequence.\n\nBy how much does the new sequence go up from term to term?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first sequence goes up by $4$.\n\nMultiplying by $3$ makes the steps $3$ times as big: $12$. Adding $2$ moves every term by the same amount, so the steps do not change. Dividing by $4$ gives $12 \\div 4 = 3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t271-4",
+      "stem_md": "A sequence begins $1, \\; 6, \\; 11, \\; 16$\n\nEach term is multiplied by $4$, then $3$ is added, and then the result is divided by $2$. This makes a new sequence.\n\nBy how much does the new sequence go up from term to term?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The first sequence goes up by $5$.\n\nMultiplying by $4$ makes the steps $4$ times as big: $20$. Adding $3$ moves every term by the same amount, so the steps do not change. Dividing by $2$ gives $20 \\div 2 = 10$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k1-1",
+      "stem_md": "The first term of a sequence is $3$. The rule from term to term is \"multiply by $2$, then add $1$\".\n\nWork out the third term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Use the rule on the first term to get the second. Then use it again on the second term.\n\nSecond term: $3 \\times 2 + 1 = 7$.\n\nThird term: $7 \\times 2 + 1 = 15$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k1-2",
+      "stem_md": "The first term of a sequence is $2$. The rule from term to term is \"multiply by $3$, then subtract $1$\".\n\nWork out the third term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Use the rule on the first term to get the second. Then use it again on the second term.\n\nSecond term: $2 \\times 3 - 1 = 5$.\n\nThird term: $5 \\times 3 - 1 = 14$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k1-3",
+      "stem_md": "The first term of a sequence is $5$. The rule from term to term is \"multiply by $2$, then subtract $3$\".\n\nWork out the third term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Use the rule on the first term to get the second. Then use it again on the second term.\n\nSecond term: $5 \\times 2 - 3 = 7$.\n\nThird term: $7 \\times 2 - 3 = 11$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k1-4",
+      "stem_md": "The first term of a sequence is $1$. The rule from term to term is \"multiply by $4$, then add $2$\".\n\nWork out the third term.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Use the rule on the first term to get the second. Then use it again on the second term.\n\nSecond term: $1 \\times 4 + 2 = 6$.\n\nThird term: $6 \\times 4 + 2 = 26$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 26
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k2-1",
+      "stem_md": "The first term of a sequence is $40$. The rule from term to term is \"divide by $2$, then add $4$\".\n\nWork out the third term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Follow the two steps in order each time: first divide, then add.\n\nSecond term: $40 \\div 2 + 4 = 24$.\n\nThird term: $24 \\div 2 + 4 = 16$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k2-2",
+      "stem_md": "The first term of a sequence is $60$. The rule from term to term is \"divide by $2$, then add $6$\".\n\nWork out the third term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Follow the two steps in order each time: first divide, then add.\n\nSecond term: $60 \\div 2 + 6 = 36$.\n\nThird term: $36 \\div 2 + 6 = 24$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k2-3",
+      "stem_md": "The first term of a sequence is $100$. The rule from term to term is \"divide by $5$, then add $10$\".\n\nWork out the third term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Follow the two steps in order each time: first divide, then add.\n\nSecond term: $100 \\div 5 + 10 = 30$.\n\nThird term: $30 \\div 5 + 10 = 16$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k2-4",
+      "stem_md": "The first term of a sequence is $54$. The rule from term to term is \"divide by $3$, then add $3$\".\n\nWork out the third term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Follow the two steps in order each time: first divide, then add.\n\nSecond term: $54 \\div 3 + 3 = 21$.\n\nThird term: $21 \\div 3 + 3 = 10$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k3-1",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by $3$, then add $5$\". The second term is $41$.\n\nWork out the first term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go backwards: undo the steps in the opposite order.\n\nThe last step was to add $5$, so subtract it: $41 - 5 = 36$.\n\nThen divide by $3$.\n\nThe answer is **$12$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k3-2",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by $2$, then subtract $7$\". The second term is $23$.\n\nWork out the first term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go backwards: undo the steps in the opposite order.\n\nThe last step was to subtract $7$, so add it: $23 + 7 = 30$.\n\nThen divide by $2$.\n\nThe answer is **$15$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k3-3",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by $4$, then add $1$\". The second term is $45$.\n\nWork out the first term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go backwards: undo the steps in the opposite order.\n\nThe last step was to add $1$, so subtract it: $45 - 1 = 44$.\n\nThen divide by $4$.\n\nThe answer is **$11$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k3-4",
+      "stem_md": "The rule of a sequence from term to term is \"multiply by $5$, then subtract $2$\". The second term is $48$.\n\nWork out the first term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go backwards: undo the steps in the opposite order.\n\nThe last step was to subtract $2$, so add it: $48 + 2 = 50$.\n\nThen divide by $5$.\n\nThe answer is **$10$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k4-1",
+      "stem_md": "A sequence begins $2, \\; 5, \\; 11, \\; 23$\n\nWhich rule from term to term does it have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A rule must work for every step, not only for the first one. Test each rule on the second and the third term too.\n\n$2 \\times 2 + 1 = 5$, $5 \\times 2 + 1 = 11$ and $11 \\times 2 + 1 = 23$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Multiply by $2$, then add $1$"
+        },
+        {
+          "id": "b",
+          "text_md": "Multiply by $1$, then add $3$"
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply by $2$, then add $2$"
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply by $3$, then subtract $1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k4-2",
+      "stem_md": "A sequence begins $4, \\; 7, \\; 13, \\; 25$\n\nWhich rule from term to term does it have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A rule must work for every step, not only for the first one. Test each rule on the second and the third term too.\n\n$4 \\times 2 - 1 = 7$, $7 \\times 2 - 1 = 13$ and $13 \\times 2 - 1 = 25$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Multiply by $3$, then subtract $5$"
+        },
+        {
+          "id": "b",
+          "text_md": "Multiply by $1$, then add $3$"
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply by $2$, then subtract $1$"
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply by $2$, then add $1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k4-3",
+      "stem_md": "A sequence begins $1, \\; 5, \\; 17, \\; 53$\n\nWhich rule from term to term does it have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A rule must work for every step, not only for the first one. Test each rule on the second and the third term too.\n\n$1 \\times 3 + 2 = 5$, $5 \\times 3 + 2 = 17$ and $17 \\times 3 + 2 = 53$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Multiply by $5$, then add $0$"
+        },
+        {
+          "id": "b",
+          "text_md": "Multiply by $2$, then add $3$"
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply by $3$, then add $2$"
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply by $4$, then add $1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-9-9-1-0b-k4-4",
+      "stem_md": "A sequence begins $6, \\; 10, \\; 18, \\; 34$\n\nWhich rule from term to term does it have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A rule must work for every step, not only for the first one. Test each rule on the second and the third term too.\n\n$6 \\times 2 - 2 = 10$, $10 \\times 2 - 2 = 18$ and $18 \\times 2 - 2 = 34$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Multiply by $2$, then subtract $2$"
+        },
+        {
+          "id": "b",
+          "text_md": "Multiply by $3$, then subtract $8$"
+        },
+        {
+          "id": "c",
+          "text_md": "Multiply by $1$, then add $4$"
+        },
+        {
+          "id": "d",
+          "text_md": "Multiply by $2$, then add $2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Two-step rules: practice",
+    "questions": [
+      {
+        "ref": "own-9-9-1-0b-k1-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-9-9-1-0b-k1-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-9-9-1-0b-k1-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-9-9-1-0b-k1-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-9-9-1-0b-k4-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-9-9-1-0b-k4-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-9-9-1-0b-k4-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-9-9-1-0b-k4-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t271-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t271-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t271-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t271-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-9-9-1-0b-k2-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-9-9-1-0b-k2-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-9-9-1-0b-k2-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-9-9-1-0b-k2-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-9-9-1-0b-k3-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-9-9-1-0b-k3-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-9-9-1-0b-k3-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-9-9-1-0b-k3-4",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
 }

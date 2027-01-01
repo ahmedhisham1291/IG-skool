@@ -791,6 +791,134 @@
       "marks": 3,
       "calculator": false,
       "tags": ["level-3", "problem solving", "multi-step", "context", "volume", "triangular prism"]
+    },
+    {
+      "ref": "bank-t330-1",
+      "stem_md": "The end of the prism is a right-angled triangle.\n\nWork out the volume of the prism.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Area of the end: $\\frac{1}{2} \\times 7 \\times 4 = 14$ cm².\n\nVolume: $14 \\times 5 = 70$ cm³. $7 \\times 4 \\times 5$ is the volume of a cuboid, twice as much.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 70,
+        "units": ["cm^3"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 7,
+          "height": 4,
+          "apex": 0,
+          "length": 5
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
+    },
+    {
+      "ref": "bank-t330-2",
+      "stem_md": "The end of the prism is a right-angled triangle.\n\nWork out the volume of the prism.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Area of the end: $\\frac{1}{2} \\times 6 \\times 5 = 15$ cm².\n\nVolume: $15 \\times 9 = 135$ cm³. $6 \\times 5 \\times 9$ is the volume of a cuboid, twice as much.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 135,
+        "units": ["cm^3"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 6,
+          "height": 5,
+          "apex": 0,
+          "length": 9
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
+    },
+    {
+      "ref": "bank-t330-3",
+      "stem_md": "The end of the prism is a right-angled triangle.\n\nWork out the volume of the prism.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Area of the end: $\\frac{1}{2} \\times 8 \\times 3 = 12$ cm².\n\nVolume: $12 \\times 11 = 132$ cm³. $8 \\times 3 \\times 11$ is the volume of a cuboid, twice as much.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 132,
+        "units": ["cm^3"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 8,
+          "height": 3,
+          "apex": 0,
+          "length": 11
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
+    },
+    {
+      "ref": "bank-t330-4",
+      "stem_md": "The end of the prism is a right-angled triangle.\n\nWork out the volume of the prism.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Area of the end: $\\frac{1}{2} \\times 10 \\times 7 = 35$ cm².\n\nVolume: $35 \\times 6 = 210$ cm³. $10 \\times 7 \\times 6$ is the volume of a cuboid, twice as much.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 210,
+        "units": ["cm^3"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 10,
+          "height": 7,
+          "apex": 0,
+          "length": 6
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "volume"
+      }
     }
   ],
   "quiz": {
@@ -798,99 +926,143 @@
     "questions": [
       {
         "ref": "q03-which-formula",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "vt01-volume-rule",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "vt02-which-calc",
+        "marks": 1,
         "slot": 1
       },
       {
-        "ref": "q02-right-triangle-prism",
-        "slot": 2
-      },
-      {
-        "ref": "s01-triangle-prism",
-        "slot": 2
-      },
-      {
-        "ref": "q06-ramp",
-        "slot": 2
-      },
-      {
         "ref": "q07-which-unit",
-        "slot": 3
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "vt03-unit-m",
-        "slot": 3
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "vt04-unit-mm",
-        "slot": 3
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "q12-slant-side",
-        "slot": 4
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "vt05-mistake-half",
-        "slot": 4
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "vt06-mistake-slant",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "q02-right-triangle-prism",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "s01-triangle-prism",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "q06-ramp",
+        "marks": 2,
         "slot": 4
       },
       {
         "ref": "q16-mixed-units-mm",
+        "marks": 2,
         "slot": 5
       },
       {
         "ref": "vt07-units-mm",
+        "marks": 2,
         "slot": 5
       },
       {
         "ref": "vt08-units-m",
+        "marks": 2,
         "slot": 5
       },
       {
         "ref": "q14-half-cuboid",
+        "marks": 2,
         "slot": 6
       },
       {
         "ref": "vt09-half-cuboid",
+        "marks": 2,
         "slot": 6
       },
       {
         "ref": "vt10-half-cuboid-two",
+        "marks": 2,
         "slot": 6
       },
       {
         "ref": "vt11-compound-house",
+        "marks": 2,
         "slot": 7
       },
       {
         "ref": "vt12-compound-shed",
+        "marks": 2,
         "slot": 7
       },
       {
         "ref": "vt13-compound-box",
+        "marks": 2,
         "slot": 7
       },
       {
         "ref": "q11-trough-litres",
+        "marks": 2,
         "slot": 8
       },
       {
         "ref": "vt14-trough-feed",
+        "marks": 2,
         "slot": 8
       },
       {
         "ref": "vt15-trough-planter",
+        "marks": 2,
         "slot": 8
+      },
+      {
+        "ref": "bank-t330-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t330-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t330-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t330-4",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

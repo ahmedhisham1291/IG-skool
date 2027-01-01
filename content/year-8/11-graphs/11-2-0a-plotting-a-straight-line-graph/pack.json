@@ -233,7 +233,10 @@
       "ref": "ex06-scale-per-square",
       "type": "numeric",
       "stem_md": "A $y$-axis goes from $-12$ at the bottom to $12$ at the top, with $12$ equal squares. How many units does each square stand for?",
-      "answer_key": { "value": 2, "units": ["units"] },
+      "answer_key": {
+        "value": 2,
+        "units": ["units"]
+      },
       "solution_md": "From $-12$ to $12$ is $24$ units. Shared over $12$ squares, that is $24 \\div 12 = 2$ units a square. The answer $1$ forgets the negative half of the axis.",
       "marks": 1,
       "calculator": false,
@@ -310,34 +313,258 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-3", "problem solving", "families of lines"]
+    },
+    {
+      "ref": "bank-t079-1",
+      "stem_md": "A graph is drawn of $y = 1 - 2x$. The point $(-2, k)$ is on the line.\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $x = -2$ into the equation.\n\n$-2 \\times (-2) = 4$, so $k = 1 + 4 = 5$. Take care with the signs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5
+      }
+    },
+    {
+      "ref": "bank-t079-2",
+      "stem_md": "A graph is drawn of $y = 2 - x$. The point $(-3, k)$ is on the line.\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $x = -3$ into the equation.\n\n$-1 \\times (-3) = 3$, so $k = 2 + 3 = 5$. Take care with the signs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5
+      }
+    },
+    {
+      "ref": "bank-t079-3",
+      "stem_md": "A graph is drawn of $y = 3 - 2x$. The point $(4, k)$ is on the line.\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $x = 4$ into the equation.\n\n$-2 \\times 4 = -8$, so $k = 3 - 8 = -5$. Take care with the signs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -5
+      }
+    },
+    {
+      "ref": "bank-t079-4",
+      "stem_md": "A graph is drawn of $y = -1 + 2x$. The point $(3, k)$ is on the line.\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $x = 3$ into the equation.\n\n$2 \\times 3 = 6$, so $k = -1 + 6 = 5$. Take care with the signs.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5
+      }
+    },
+    {
+      "ref": "bank-t169-1",
+      "stem_md": "The point $(-3, y)$ is on the line $y = 5 - 2x$.\n\nWork out the value of $y$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $x = -3$ into the equation.\n\n$-2 \\times (-3) = 6$, so $y = 5 + 6 = 11$. Two negatives multiply to a positive.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "bank-t169-2",
+      "stem_md": "The point $(-2, y)$ is on the line $y = 7 - 3x$.\n\nWork out the value of $y$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $x = -2$ into the equation.\n\n$-3 \\times (-2) = 6$, so $y = 7 + 6 = 13$. Two negatives multiply to a positive.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13
+      }
+    },
+    {
+      "ref": "bank-t169-3",
+      "stem_md": "The point $(-5, y)$ is on the line $y = 4 - x$.\n\nWork out the value of $y$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $x = -5$ into the equation.\n\n$-1 \\times (-5) = 5$, so $y = 4 + 5 = 9$. Two negatives multiply to a positive.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      }
+    },
+    {
+      "ref": "bank-t169-4",
+      "stem_md": "The point $(-1, y)$ is on the line $y = 9 - 4x$.\n\nWork out the value of $y$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $x = -1$ into the equation.\n\n$-4 \\times (-1) = 4$, so $y = 9 + 4 = 13$. Two negatives multiply to a positive.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13
+      }
+    },
+    {
+      "ref": "bank-t282-1",
+      "stem_md": "The point $P$ is on the line $y = 5 - 2x$. Its $y$-coordinate is $11$.\n\nWork out its $x$-coordinate.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $y = 11$ into the equation: $11 = 5 - 2x$.\n\n$2x = 5 - 11 = -6$, so $x = -3$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -3,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t282-2",
+      "stem_md": "The point $P$ is on the line $y = 7 - 3x$. Its $y$-coordinate is $19$.\n\nWork out its $x$-coordinate.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $y = 19$ into the equation: $19 = 7 - 3x$.\n\n$3x = 7 - 19 = -12$, so $x = -4$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -4,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t282-3",
+      "stem_md": "The point $P$ is on the line $y = 4 - 5x$. Its $y$-coordinate is $29$.\n\nWork out its $x$-coordinate.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $y = 29$ into the equation: $29 = 4 - 5x$.\n\n$5x = 4 - 29 = -25$, so $x = -5$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t282-4",
+      "stem_md": "The point $P$ is on the line $y = 9 - 4x$. Its $y$-coordinate is $17$.\n\nWork out its $x$-coordinate.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $y = 17$ into the equation: $17 = 9 - 4x$.\n\n$4x = 9 - 17 = -8$, so $x = -2$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -2,
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Plotting a straight-line graph: quiz",
     "questions": [
       {
-        "ref": "pg01-half-negative"
+        "ref": "bank-t282-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "pg02-negative-coefficient"
+        "ref": "bank-t282-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "pg05-even-scale"
+        "ref": "pg01-half-negative",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "pg09-read-scale"
+        "ref": "sp01-third",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "ex14-uneven-axis"
+        "ref": "pg02-negative-coefficient",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "sp01-third"
+        "ref": "pg17-check-point",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "pg17-check-point"
+        "ref": "pg05-even-scale",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "sp08-family-describe"
+        "ref": "sp08-family-describe",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "pg09-read-scale",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t282-4",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "ex14-uneven-axis",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t282-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t079-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t079-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t079-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t079-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t169-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t169-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t169-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t169-4",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

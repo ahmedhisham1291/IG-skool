@@ -632,3 +632,7 @@ Asked by the owner on 31 December 2026: an Android app to install from a link th
 ## W522 The store texts and pictures for version 1.1.0
 
 Asked by the owner on 1 January 2027: publish the newest build on the App Store. Done when: the pictures say "Level" and show the lab at its full size, the texts match what is live, and build 13 is on TestFlight.
+
+## W524 The question bank in the lesson quizzes
+
+Asked by the owner on 1 January 2027: the questions of the bank (docs/adr/0183) join the quiz of the lesson they teach, a lesson without a quiz gets one, no old quiz question is removed or replaced, and each try shows 10 questions that change (docs/adr/0187). The same day he asked for new questions for the 121 lessons that still had fewer than 20. Done when: every question of the bank is in its lesson's quiz, every Year 8 lesson that is not withdrawn has 20 questions or more and shows 10, the old questions are unchanged, and CI is green.

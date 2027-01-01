@@ -777,129 +777,299 @@
         "averages",
         "comparing data"
       ]
+    },
+    {
+      "ref": "bank-t375-1",
+      "stem_md": "The marks of a student are $58, 62, 64, 67, 75, 77$. Which average does not exist for these marks?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The mode is the value that comes most often, and here every mark comes once. The mean and the median can always be worked out for a list of numbers.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The median"
+        },
+        {
+          "id": "b",
+          "text_md": "The mode"
+        },
+        {
+          "id": "c",
+          "text_md": "The mean"
+        },
+        {
+          "id": "d",
+          "text_md": "All three exist"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t375-2",
+      "stem_md": "The pay of five workers is $300, 310, 320, 330$ and $2400$ pounds a day. Which average shows the usual pay best?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The one very large number pulls the mean up to more than $700$, which is not usual. The median is $320$. There is no mode, and the range is not an average.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The mean"
+        },
+        {
+          "id": "b",
+          "text_md": "The range"
+        },
+        {
+          "id": "c",
+          "text_md": "The mode"
+        },
+        {
+          "id": "d",
+          "text_md": "The median"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t375-3",
+      "stem_md": "The favourite colours of a class are red, blue, blue, green, blue and red. Which average can be used?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The data are words, so they cannot be added or put in order of size. The mode is the colour that comes most often: blue.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The range"
+        },
+        {
+          "id": "b",
+          "text_md": "The median"
+        },
+        {
+          "id": "c",
+          "text_md": "The mean"
+        },
+        {
+          "id": "d",
+          "text_md": "The mode"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t375-4",
+      "stem_md": "The masses of five eggs are $58, 60, 61, 63$ and $68$ grams. Which average uses the size of every value?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For the mean you add all five values and divide by $5$, so each value counts. The median uses only the middle one. There is no mode here, and the range is not an average.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The median"
+        },
+        {
+          "id": "b",
+          "text_md": "The mean"
+        },
+        {
+          "id": "c",
+          "text_md": "The mode"
+        },
+        {
+          "id": "d",
+          "text_md": "The range"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
     }
   ],
   "quiz": {
     "title": "Using statistics: choose the average: quiz",
     "questions": [
       {
-        "ref": "ua01-which-is-which",
+        "ref": "bank-t375-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t375-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t375-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t375-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "ua01-which-is-which",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "ua02-three-right",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "ua03-names",
-        "slot": 1
-      },
-      {
-        "ref": "av04-median-laps",
+        "marks": 1,
         "slot": 2
-      },
-      {
-        "ref": "av05-median-times",
-        "slot": 2
-      },
-      {
-        "ref": "av06-median-minutes",
-        "slot": 2
-      },
-      {
-        "ref": "av07-mode-goals",
-        "slot": 3
-      },
-      {
-        "ref": "av08-mode-shoes",
-        "slot": 3
-      },
-      {
-        "ref": "av09-mode-siblings",
-        "slot": 3
-      },
-      {
-        "ref": "ua04-no-mode",
-        "slot": 4
-      },
-      {
-        "ref": "ua05-compare-modes",
-        "slot": 4
-      },
-      {
-        "ref": "ua06-true-mode",
-        "slot": 4
-      },
-      {
-        "ref": "ua07-one-changes",
-        "slot": 5
-      },
-      {
-        "ref": "ua08-how-many-above",
-        "slot": 5
-      },
-      {
-        "ref": "ua09-pulled-low",
-        "slot": 5
-      },
-      {
-        "ref": "ua10-table-mode",
-        "slot": 6
-      },
-      {
-        "ref": "ua14-table-total",
-        "slot": 6
-      },
-      {
-        "ref": "ua13-divide-by",
-        "slot": 6
-      },
-      {
-        "ref": "ua11-table-median",
-        "slot": 7
-      },
-      {
-        "ref": "ua12-table-mean",
-        "slot": 7
-      },
-      {
-        "ref": "ua15-table-three",
-        "slot": 7
-      },
-      {
-        "ref": "av22-best-pocket",
-        "slot": 8
-      },
-      {
-        "ref": "av23-best-level",
-        "slot": 8
-      },
-      {
-        "ref": "av24-best-sizes",
-        "slot": 8
-      },
-      {
-        "ref": "ua16-choose-cakes",
-        "slot": 9
-      },
-      {
-        "ref": "ua17-choose-close",
-        "slot": 9
-      },
-      {
-        "ref": "ua18-choose-advert",
-        "slot": 9
       },
       {
         "ref": "ua19-both-diff",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "ua20-both-half",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "ua21-both-equal",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "av04-median-laps",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "av05-median-times",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "av06-median-minutes",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "av07-mode-goals",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "av08-mode-shoes",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "av09-mode-siblings",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "ua04-no-mode",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "ua05-compare-modes",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "ua06-true-mode",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "ua07-one-changes",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "ua08-how-many-above",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "ua09-pulled-low",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "ua10-table-mode",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "ua14-table-total",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "ua13-divide-by",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "ua11-table-median",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "ua12-table-mean",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "ua15-table-three",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "av22-best-pocket",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "av23-best-level",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "av24-best-sizes",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "ua16-choose-cakes",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "ua17-choose-close",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "ua18-choose-advert",
+        "marks": 1,
         "slot": 10
       }
     ]

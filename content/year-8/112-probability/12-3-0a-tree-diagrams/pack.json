@@ -4,7 +4,556 @@
   "lesson": {
     "title": "Tree diagrams",
     "summary": "Find the probability of two independent events with a tree diagram.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t233-1",
+      "stem_md": "Two fair spinners each have the numbers $1$ to $7$. Both are spun.\n\nWork out the probability that both show an odd number. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $4$ odd numbers from $1$ to $7$, so the probability for one spinner is $\\frac{4}{7}$.\n\nThe spins are independent, so multiply: $\\frac{4}{7} \\times \\frac{4}{7} = \\frac{16}{49}$. Do not add them.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.32653061224489793,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t233-2",
+      "stem_md": "Two fair spinners each have the numbers $1$ to $9$. Both are spun.\n\nWork out the probability that both show an odd number. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $5$ odd numbers from $1$ to $9$, so the probability for one spinner is $\\frac{5}{9}$.\n\nThe spins are independent, so multiply: $\\frac{5}{9} \\times \\frac{5}{9} = \\frac{25}{81}$. Do not add them.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.30864197530864196,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t233-3",
+      "stem_md": "Two fair spinners each have the numbers $1$ to $5$. Both are spun.\n\nWork out the probability that both show an odd number. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $3$ odd numbers from $1$ to $5$, so the probability for one spinner is $\\frac{3}{5}$.\n\nThe spins are independent, so multiply: $\\frac{3}{5} \\times \\frac{3}{5} = \\frac{9}{25}$. Do not add them.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.36,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "bank-t233-4",
+      "stem_md": "Two fair spinners each have the numbers $1$ to $11$. Both are spun.\n\nWork out the probability that both show an odd number. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $6$ odd numbers from $1$ to $11$, so the probability for one spinner is $\\frac{6}{11}$.\n\nThe spins are independent, so multiply: $\\frac{6}{11} \\times \\frac{6}{11} = \\frac{36}{121}$. Do not add them.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.2975206611570248,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t234-1",
+      "stem_md": "Karim and Salma each have a bag of red and blue counters. Each takes one counter at random from their own bag. The probability that Karim's is red is $0.6$. The probability that both are red is $0.18$.\n\nWork out the probability that both are blue.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Along the branches you multiply: $0.6 \\times p = 0.18$, so $p = 0.18 \\div 0.6 = 0.3$.\n\nThen Salma's blue is $1 - 0.3 = 0.7$ and Karim's blue is $1 - 0.6 = 0.4$.\n\nBoth blue: $0.4 \\times 0.7 = 0.28$. It is not $1 - 0.18$, because one red and one blue is possible too.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.28,
+        "allow_fraction": true
+      },
+      "figure": {
+        "kind": "tree",
+        "tree": {
+          "form": "outcomes",
+          "heads": ["Karim", "Salma"],
+          "branches": [
+            {
+              "text": "Red",
+              "chance": "0.6",
+              "next": [
+                {
+                  "text": "Red",
+                  "chance": "p"
+                },
+                {
+                  "text": "Blue",
+                  "chance": "q"
+                }
+              ]
+            },
+            {
+              "text": "Blue",
+              "chance": "r",
+              "next": [
+                {
+                  "text": "Red",
+                  "chance": "p"
+                },
+                {
+                  "text": "Blue",
+                  "chance": "q"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "p = 0.18/0.6 = 0.3, (1-0.6)*(1-0.3) = 0.28"
+      }
+    },
+    {
+      "ref": "bank-t234-2",
+      "stem_md": "Karim and Salma each have a bag of red and blue counters. Each takes one counter at random from their own bag. The probability that Karim's is red is $0.3$. The probability that both are red is $0.12$.\n\nWork out the probability that both are blue.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Along the branches you multiply: $0.3 \\times p = 0.12$, so $p = 0.12 \\div 0.3 = 0.4$.\n\nThen Salma's blue is $1 - 0.4 = 0.6$ and Karim's blue is $1 - 0.3 = 0.7$.\n\nBoth blue: $0.7 \\times 0.6 = 0.42$. It is not $1 - 0.12$, because one red and one blue is possible too.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.42,
+        "allow_fraction": true
+      },
+      "figure": {
+        "kind": "tree",
+        "tree": {
+          "form": "outcomes",
+          "heads": ["Karim", "Salma"],
+          "branches": [
+            {
+              "text": "Red",
+              "chance": "0.3",
+              "next": [
+                {
+                  "text": "Red",
+                  "chance": "p"
+                },
+                {
+                  "text": "Blue",
+                  "chance": "q"
+                }
+              ]
+            },
+            {
+              "text": "Blue",
+              "chance": "r",
+              "next": [
+                {
+                  "text": "Red",
+                  "chance": "p"
+                },
+                {
+                  "text": "Blue",
+                  "chance": "q"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "p = 0.12/0.3 = 0.4, (1-0.3)*(1-0.4) = 0.42"
+      }
+    },
+    {
+      "ref": "bank-t234-3",
+      "stem_md": "Karim and Salma each have a bag of red and blue counters. Each takes one counter at random from their own bag. The probability that Karim's is red is $0.8$. The probability that both are red is $0.2$.\n\nWork out the probability that both are blue.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Along the branches you multiply: $0.8 \\times p = 0.2$, so $p = 0.2 \\div 0.8 = 0.25$.\n\nThen Salma's blue is $1 - 0.25 = 0.75$ and Karim's blue is $1 - 0.8 = 0.2$.\n\nBoth blue: $0.2 \\times 0.75 = 0.15$. It is not $1 - 0.2$, because one red and one blue is possible too.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.15,
+        "allow_fraction": true
+      },
+      "figure": {
+        "kind": "tree",
+        "tree": {
+          "form": "outcomes",
+          "heads": ["Karim", "Salma"],
+          "branches": [
+            {
+              "text": "Red",
+              "chance": "0.8",
+              "next": [
+                {
+                  "text": "Red",
+                  "chance": "p"
+                },
+                {
+                  "text": "Blue",
+                  "chance": "q"
+                }
+              ]
+            },
+            {
+              "text": "Blue",
+              "chance": "r",
+              "next": [
+                {
+                  "text": "Red",
+                  "chance": "p"
+                },
+                {
+                  "text": "Blue",
+                  "chance": "q"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "p = 0.2/0.8 = 0.25, (1-0.8)*(1-0.25) = 0.15"
+      }
+    },
+    {
+      "ref": "bank-t234-4",
+      "stem_md": "Karim and Salma each have a bag of red and blue counters. Each takes one counter at random from their own bag. The probability that Karim's is red is $0.4$. The probability that both are red is $0.28$.\n\nWork out the probability that both are blue.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Along the branches you multiply: $0.4 \\times p = 0.28$, so $p = 0.28 \\div 0.4 = 0.7$.\n\nThen Salma's blue is $1 - 0.7 = 0.3$ and Karim's blue is $1 - 0.4 = 0.6$.\n\nBoth blue: $0.6 \\times 0.3 = 0.18$. It is not $1 - 0.28$, because one red and one blue is possible too.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.18,
+        "allow_fraction": true
+      },
+      "figure": {
+        "kind": "tree",
+        "tree": {
+          "form": "outcomes",
+          "heads": ["Karim", "Salma"],
+          "branches": [
+            {
+              "text": "Red",
+              "chance": "0.4",
+              "next": [
+                {
+                  "text": "Red",
+                  "chance": "p"
+                },
+                {
+                  "text": "Blue",
+                  "chance": "q"
+                }
+              ]
+            },
+            {
+              "text": "Blue",
+              "chance": "r",
+              "next": [
+                {
+                  "text": "Red",
+                  "chance": "p"
+                },
+                {
+                  "text": "Blue",
+                  "chance": "q"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "p = 0.28/0.4 = 0.7, (1-0.4)*(1-0.7) = 0.18"
+      }
+    },
+    {
+      "ref": "bank-t235-1",
+      "stem_md": "Two friends each play a game. Each can win, draw or lose, and the games are independent. Omar wins with probability $0.3$ and draws with probability $0.1$. Hana wins with probability $0.5$ and draws with probability $0.2$.\n\nWork out the probability that both lose.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the probability of losing for each one.\n\nOmar: $1 - 0.3 - 0.1 = 0.6$. Hana: $1 - 0.5 - 0.2 = 0.3$.\n\nThe games are independent, so multiply: $0.6 \\times 0.3 = 0.18$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.18,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t235-2",
+      "stem_md": "Two friends each play a game. Each can win, draw or lose, and the games are independent. Omar wins with probability $0.4$ and draws with probability $0.2$. Hana wins with probability $0.6$ and draws with probability $0.1$.\n\nWork out the probability that both lose.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the probability of losing for each one.\n\nOmar: $1 - 0.4 - 0.2 = 0.4$. Hana: $1 - 0.6 - 0.1 = 0.3$.\n\nThe games are independent, so multiply: $0.4 \\times 0.3 = 0.12$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.12,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t235-3",
+      "stem_md": "Two friends each play a game. Each can win, draw or lose, and the games are independent. Omar wins with probability $0.5$ and draws with probability $0.3$. Hana wins with probability $0.2$ and draws with probability $0.4$.\n\nWork out the probability that both lose.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the probability of losing for each one.\n\nOmar: $1 - 0.5 - 0.3 = 0.2$. Hana: $1 - 0.2 - 0.4 = 0.4$.\n\nThe games are independent, so multiply: $0.2 \\times 0.4 = 0.08$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.08,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t235-4",
+      "stem_md": "Two friends each play a game. Each can win, draw or lose, and the games are independent. Omar wins with probability $0.2$ and draws with probability $0.3$. Hana wins with probability $0.7$ and draws with probability $0.1$.\n\nWork out the probability that both lose.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the probability of losing for each one.\n\nOmar: $1 - 0.2 - 0.3 = 0.5$. Hana: $1 - 0.7 - 0.1 = 0.2$.\n\nThe games are independent, so multiply: $0.5 \\times 0.2 = 0.1$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.1,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t362-1",
+      "stem_md": "Dina takes one sweet at random from each of two bags. The probability that the first sweet is red is $0.3$. The probability that both sweets are red is $0.12$.\n\nWork out the probability that the second sweet is red.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The bags are independent, so the two probabilities are multiplied: $0.3 \\times p = 0.12$.\n\n$p = 0.12 \\div 0.3 = 0.4$. Subtracting $0.3$ and $0.12$ does not undo a multiplication.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.4,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t362-2",
+      "stem_md": "Dina takes one sweet at random from each of two bags. The probability that the first sweet is red is $0.5$. The probability that both sweets are red is $0.35$.\n\nWork out the probability that the second sweet is red.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The bags are independent, so the two probabilities are multiplied: $0.5 \\times p = 0.35$.\n\n$p = 0.35 \\div 0.5 = 0.7$. Subtracting $0.5$ and $0.35$ does not undo a multiplication.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.7,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t362-3",
+      "stem_md": "Dina takes one sweet at random from each of two bags. The probability that the first sweet is red is $0.8$. The probability that both sweets are red is $0.48$.\n\nWork out the probability that the second sweet is red.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The bags are independent, so the two probabilities are multiplied: $0.8 \\times p = 0.48$.\n\n$p = 0.48 \\div 0.8 = 0.6$. Subtracting $0.8$ and $0.48$ does not undo a multiplication.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.6,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t362-4",
+      "stem_md": "Dina takes one sweet at random from each of two bags. The probability that the first sweet is red is $0.4$. The probability that both sweets are red is $0.2$.\n\nWork out the probability that the second sweet is red.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The bags are independent, so the two probabilities are multiplied: $0.4 \\times p = 0.2$.\n\n$p = 0.2 \\div 0.4 = 0.5$. Subtracting $0.4$ and $0.2$ does not undo a multiplication.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.5,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t363-1",
+      "stem_md": "Farida has white cards with the numbers $1$ to $5$ and grey cards with the numbers $2$ to $4$. She picks one white card and one grey card at random.\n\nWork out the probability that both numbers are greater than $3$. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "White: $2$ of the $5$ cards, so $\\frac{2}{5}$. Grey: $1$ of the $3$ cards, so $\\frac{1}{3}$.\n\nMultiply: $\\frac{2}{5} \\times \\frac{1}{3} = \\frac{2}{15}$. The number $3$ itself is not greater than $3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.13333333333333333,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t363-2",
+      "stem_md": "Farida has white cards with the numbers $1$ to $6$ and grey cards with the numbers $3$ to $6$. She picks one white card and one grey card at random.\n\nWork out the probability that both numbers are greater than $4$. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "White: $2$ of the $6$ cards, so $\\frac{2}{6}$. Grey: $2$ of the $4$ cards, so $\\frac{2}{4}$.\n\nMultiply: $\\frac{2}{6} \\times \\frac{2}{4} = \\frac{1}{6}$. The number $4$ itself is not greater than $4$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.16666666666666666,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t363-3",
+      "stem_md": "Farida has white cards with the numbers $1$ to $8$ and grey cards with the numbers $2$ to $6$. She picks one white card and one grey card at random.\n\nWork out the probability that both numbers are greater than $5$. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "White: $3$ of the $8$ cards, so $\\frac{3}{8}$. Grey: $1$ of the $5$ cards, so $\\frac{1}{5}$.\n\nMultiply: $\\frac{3}{8} \\times \\frac{1}{5} = \\frac{3}{40}$. The number $5$ itself is not greater than $5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.075,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "bank-t363-4",
+      "stem_md": "Farida has white cards with the numbers $1$ to $4$ and grey cards with the numbers $1$ to $5$. She picks one white card and one grey card at random.\n\nWork out the probability that both numbers are greater than $2$. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "White: $2$ of the $4$ cards, so $\\frac{2}{4}$. Grey: $3$ of the $5$ cards, so $\\frac{3}{5}$.\n\nMultiply: $\\frac{2}{4} \\times \\frac{3}{5} = \\frac{3}{10}$. The number $2$ itself is not greater than $2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.3,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Tree diagrams: practice",
+    "questions": [
+      {
+        "ref": "bank-t233-1",
+        "marks": 2,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t233-2",
+        "marks": 2,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t233-3",
+        "marks": 2,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t233-4",
+        "marks": 2,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t235-1",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t235-2",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t235-3",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t235-4",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t362-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t362-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t362-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t362-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t363-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t363-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t363-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t363-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t234-1",
+        "marks": 4,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t234-2",
+        "marks": 4,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t234-3",
+        "marks": 4,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t234-4",
+        "marks": 4,
+        "slot": 10
+      }
+    ]
+  }
 }

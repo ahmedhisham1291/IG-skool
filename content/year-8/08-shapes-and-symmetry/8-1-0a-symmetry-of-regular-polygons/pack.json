@@ -29,7 +29,10 @@
       "ref": "q04-square-lines",
       "type": "numeric",
       "stem_md": "How many lines of symmetry does a square have?",
-      "answer_key": { "value": 4, "units": ["lines", "lines of symmetry"] },
+      "answer_key": {
+        "value": 4,
+        "units": ["lines", "lines of symmetry"]
+      },
       "solution_md": "A square has $4$ lines of symmetry: the two diagonals, and the two lines through the middles of opposite sides. Counting only the diagonals gives $2$, which misses two lines.",
       "marks": 1,
       "calculator": false,
@@ -63,7 +66,10 @@
       "ref": "q13-hexagon-lines",
       "type": "numeric",
       "stem_md": "How many lines of symmetry does a regular hexagon have?",
-      "answer_key": { "value": 6, "units": ["lines", "lines of symmetry"] },
+      "answer_key": {
+        "value": 6,
+        "units": ["lines", "lines of symmetry"]
+      },
       "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry. A hexagon has $6$ sides, so $6$ lines: $3$ join opposite vertices and $3$ join the middles of opposite sides.",
       "marks": 1,
       "calculator": false,
@@ -85,7 +91,10 @@
       "ref": "s02-rhombus-lines",
       "type": "numeric",
       "stem_md": "A rhombus has no right angles. How many lines of symmetry does it have?",
-      "answer_key": { "value": 2, "units": ["lines", "lines of symmetry"] },
+      "answer_key": {
+        "value": 2,
+        "units": ["lines", "lines of symmetry"]
+      },
       "solution_md": "A rhombus folds onto itself along each of its two diagonals, so it has $2$ lines of symmetry. The lines through the middles of opposite sides do not work unless it is a square.",
       "marks": 1,
       "calculator": false,
@@ -149,7 +158,10 @@
       "ref": "e03-rectangle-lines",
       "type": "numeric",
       "stem_md": "A rectangle is $8$ cm long and $3$ cm wide. How many lines of symmetry does it have?",
-      "answer_key": { "value": 2, "units": ["lines", "lines of symmetry"] },
+      "answer_key": {
+        "value": 2,
+        "units": ["lines", "lines of symmetry"]
+      },
       "solution_md": "Fold the rectangle across its middle, either way: both folds match. Its diagonals are not lines of symmetry, because the halves do not fit when you fold along one. So it has $2$ lines. Only a square has $4$.",
       "marks": 1,
       "calculator": false,
@@ -171,7 +183,10 @@
       "ref": "e07-nonagon-lines",
       "type": "numeric",
       "stem_md": "How many lines of symmetry does a regular nonagon have?",
-      "answer_key": { "value": 9, "units": ["lines", "lines of symmetry"] },
+      "answer_key": {
+        "value": 9,
+        "units": ["lines", "lines of symmetry"]
+      },
       "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry. A nonagon has $9$ sides, so $9$ lines, each from a vertex to the middle of the opposite side.",
       "marks": 1,
       "calculator": false,
@@ -181,7 +196,10 @@
       "ref": "e14-regular-sum",
       "type": "numeric",
       "stem_md": "A regular polygon's number of lines of symmetry and its order of rotational symmetry add up to $14$. How many sides does it have?",
-      "answer_key": { "value": 7, "units": ["sides"] },
+      "answer_key": {
+        "value": 7,
+        "units": ["sides"]
+      },
       "solution_md": "A regular polygon with $n$ sides has $n$ lines and order $n$. So $n + n = 14$, and $n = 7$: a regular heptagon. $14$ counts both numbers together.",
       "marks": 2,
       "calculator": false,
@@ -191,7 +209,10 @@
       "ref": "e15-order-two-count",
       "type": "numeric",
       "stem_md": "Look at these six shapes: a square, a rectangle that is not a square, a rhombus that is not a square, a parallelogram with no right angles and unequal sides, a kite that is not a rhombus, and a trapezium. How many of them have rotational symmetry of order exactly $2$?",
-      "answer_key": { "value": 3, "units": ["shapes"] },
+      "answer_key": {
+        "value": 3,
+        "units": ["shapes"]
+      },
       "solution_md": "Square: order $4$. Rectangle: $2$. Rhombus: $2$. Parallelogram: $2$. Kite: $1$. Trapezium: $1$. So $3$ shapes have order exactly $2$. The square fits $4$ times, so it does not count.",
       "marks": 2,
       "calculator": false,
@@ -238,37 +259,267 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "symmetry", "polygons"]
+    },
+    {
+      "ref": "bank-t052-1",
+      "stem_md": "A regular polygon has exactly $13$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $13$. It is not double or half of it.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13
+      }
+    },
+    {
+      "ref": "bank-t052-2",
+      "stem_md": "A regular polygon has exactly $11$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $11$. It is not double or half of it.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "bank-t052-3",
+      "stem_md": "A regular polygon has exactly $9$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $9$. It is not double or half of it.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      }
+    },
+    {
+      "ref": "bank-t052-4",
+      "stem_md": "A regular polygon has exactly $15$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $15$. It is not double or half of it.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k1-1",
+      "stem_md": "How many lines of symmetry does a regular polygon with $9$ sides have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$9$** lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["lines", "lines of symmetry"]
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k1-2",
+      "stem_md": "How many lines of symmetry does a regular polygon with $12$ sides have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$12$** lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["lines", "lines of symmetry"]
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k1-3",
+      "stem_md": "How many lines of symmetry does a regular polygon with $15$ sides have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$15$** lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["lines", "lines of symmetry"]
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k1-4",
+      "stem_md": "How many lines of symmetry does a regular polygon with $20$ sides have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$20$** lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "units": ["lines", "lines of symmetry"]
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k2-1",
+      "stem_md": "A regular polygon with $8$ sides is turned about its centre until it looks the same again for the first time.\n\nThrough how many degrees is it turned?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Its order of rotational symmetry is equal to its number of sides, so it looks the same $8$ times in a whole turn.\n\nThe turns are equal: $360 \\div 8 = 45$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k2-2",
+      "stem_md": "A regular polygon with $9$ sides is turned about its centre until it looks the same again for the first time.\n\nThrough how many degrees is it turned?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Its order of rotational symmetry is equal to its number of sides, so it looks the same $9$ times in a whole turn.\n\nThe turns are equal: $360 \\div 9 = 40$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k2-3",
+      "stem_md": "A regular polygon with $10$ sides is turned about its centre until it looks the same again for the first time.\n\nThrough how many degrees is it turned?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Its order of rotational symmetry is equal to its number of sides, so it looks the same $10$ times in a whole turn.\n\nThe turns are equal: $360 \\div 10 = 36$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["°", "degrees"]
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k2-4",
+      "stem_md": "A regular polygon with $12$ sides is turned about its centre until it looks the same again for the first time.\n\nThrough how many degrees is it turned?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Its order of rotational symmetry is equal to its number of sides, so it looks the same $12$ times in a whole turn.\n\nThe turns are equal: $360 \\div 12 = 30$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["°", "degrees"]
+      }
     }
   ],
   "quiz": {
     "title": "Symmetry of regular polygons: quiz",
     "questions": [
       {
-        "ref": "q04-square-lines"
+        "ref": "bank-t052-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q05-parallelogram-order"
+        "ref": "bank-t052-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q09-octagon-order"
+        "ref": "own-8-8-1-0a-k1-1",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "q13-hexagon-lines"
+        "ref": "own-8-8-1-0a-k1-2",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "e20-coords-order"
+        "ref": "own-8-8-1-0a-k1-3",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "s02-rhombus-lines"
+        "ref": "q04-square-lines",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "s05-twelve-lines"
+        "ref": "s02-rhombus-lines",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "s06-parallelogram-claim"
+        "ref": "q05-parallelogram-order",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "s07-trapezium-vertex"
+        "ref": "s05-twelve-lines",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "q09-octagon-order",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "s06-parallelogram-claim",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "q13-hexagon-lines",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t052-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "e20-coords-order",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-8-8-1-0a-k1-4",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-8-8-1-0a-k2-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-8-8-1-0a-k2-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-8-8-1-0a-k2-3",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-8-8-1-0a-k2-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "s07-trapezium-vertex",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t052-3",
+        "marks": 3,
+        "slot": 10
       }
     ]
   }

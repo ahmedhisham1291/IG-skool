@@ -4,7 +4,393 @@
   "lesson": {
     "title": "A change as a percentage",
     "summary": "Write a change in value as a percentage of the original.",
-    "coming_soon": true
+    "skill": ["arithmetic"]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t065-1",
+      "stem_md": "The price of a ticket goes up from $80$ pounds to $92$ pounds.\n\nWork out the percentage increase.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the change, then compare it with the old price.\n\nThe change is $12$ pounds. $\\frac{12}{80} \\times 100 = 15\\%$. Divide by the old price, never by the new one.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t065-2",
+      "stem_md": "The price of a ticket goes up from $250$ pounds to $310$ pounds.\n\nWork out the percentage increase.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the change, then compare it with the old price.\n\nThe change is $60$ pounds. $\\frac{60}{250} \\times 100 = 24\\%$. Divide by the old price, never by the new one.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t065-3",
+      "stem_md": "The price of a ticket goes up from $60$ pounds to $69$ pounds.\n\nWork out the percentage increase.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the change, then compare it with the old price.\n\nThe change is $9$ pounds. $\\frac{9}{60} \\times 100 = 15\\%$. Divide by the old price, never by the new one.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t065-4",
+      "stem_md": "The price of a ticket goes up from $400$ pounds to $460$ pounds.\n\nWork out the percentage increase.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the change, then compare it with the old price.\n\nThe change is $60$ pounds. $\\frac{60}{400} \\times 100 = 15\\%$. Divide by the old price, never by the new one.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t066-1",
+      "stem_md": "In a sale, a jacket goes down from $75$ pounds to $60$ pounds.\n\nWork out the percentage decrease.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The change is $75 - 60 = 15$ pounds.\n\nCompare it with the first price: $\\frac{15}{75} \\times 100 = 20\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t066-2",
+      "stem_md": "In a sale, a jacket goes down from $240$ pounds to $180$ pounds.\n\nWork out the percentage decrease.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The change is $240 - 180 = 60$ pounds.\n\nCompare it with the first price: $\\frac{60}{240} \\times 100 = 25\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t066-3",
+      "stem_md": "In a sale, a jacket goes down from $50$ pounds to $41$ pounds.\n\nWork out the percentage decrease.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The change is $50 - 41 = 9$ pounds.\n\nCompare it with the first price: $\\frac{9}{50} \\times 100 = 18\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t066-4",
+      "stem_md": "In a sale, a jacket goes down from $320$ pounds to $272$ pounds.\n\nWork out the percentage decrease.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The change is $320 - 272 = 48$ pounds.\n\nCompare it with the first price: $\\frac{48}{320} \\times 100 = 15\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t072-1",
+      "stem_md": "There are $40$ seats on a bus. On Sunday $34$ seats are full. On Monday all the seats are full.\n\nWhat percentage of the seats was empty on Sunday?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the number of empty seats: $40 - 34 = 6$.\n\nWrite it as a percentage of all the seats: $\\frac{6}{40} \\times 100 = 15\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t072-2",
+      "stem_md": "There are $25$ seats on a bus. On Sunday $21$ seats are full. On Monday all the seats are full.\n\nWhat percentage of the seats was empty on Sunday?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the number of empty seats: $25 - 21 = 4$.\n\nWrite it as a percentage of all the seats: $\\frac{4}{25} \\times 100 = 16\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t072-3",
+      "stem_md": "There are $80$ seats on a bus. On Sunday $68$ seats are full. On Monday all the seats are full.\n\nWhat percentage of the seats was empty on Sunday?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the number of empty seats: $80 - 68 = 12$.\n\nWrite it as a percentage of all the seats: $\\frac{12}{80} \\times 100 = 15\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t072-4",
+      "stem_md": "There are $50$ seats on a bus. On Sunday $43$ seats are full. On Monday all the seats are full.\n\nWhat percentage of the seats was empty on Sunday?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the number of empty seats: $50 - 43 = 7$.\n\nWrite it as a percentage of all the seats: $\\frac{7}{50} \\times 100 = 14\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t074-1",
+      "stem_md": "A plant grows from $1.6$ m to $2$ m.\n\nWork out the percentage increase in its height.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The plant grew by $2 - 1.6 = 0.4$ m.\n\nCompare this with the first height: $0.4 \\div 1.6 \\times 100 = 25\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t074-2",
+      "stem_md": "A plant grows from $2.5$ m to $3$ m.\n\nWork out the percentage increase in its height.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The plant grew by $3 - 2.5 = 0.5$ m.\n\nCompare this with the first height: $0.5 \\div 2.5 \\times 100 = 20\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t074-3",
+      "stem_md": "A plant grows from $0.8$ m to $1$ m.\n\nWork out the percentage increase in its height.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The plant grew by $1 - 0.8 = 0.2$ m.\n\nCompare this with the first height: $0.2 \\div 0.8 \\times 100 = 25\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t074-4",
+      "stem_md": "A plant grows from $1.2$ m to $1.5$ m.\n\nWork out the percentage increase in its height.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The plant grew by $1.5 - 1.2 = 0.3$ m.\n\nCompare this with the first height: $0.3 \\div 1.2 \\times 100 = 25\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t076-1",
+      "stem_md": "A shop sells $120$ loaves on Monday, $150$ on Tuesday and $135$ on Wednesday.\n\nWork out the percentage decrease from Tuesday to Wednesday.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use only the two days in the question. The change is $150 - 135 = 15$ loaves.\n\nCompare it with Tuesday, the day you start from: $\\frac{15}{150} \\times 100 = 10\\%$. Monday is not needed.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t076-2",
+      "stem_md": "A shop sells $200$ loaves on Monday, $250$ on Tuesday and $220$ on Wednesday.\n\nWork out the percentage decrease from Tuesday to Wednesday.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use only the two days in the question. The change is $250 - 220 = 30$ loaves.\n\nCompare it with Tuesday, the day you start from: $\\frac{30}{250} \\times 100 = 12\\%$. Monday is not needed.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t076-3",
+      "stem_md": "A shop sells $160$ loaves on Monday, $200$ on Tuesday and $190$ on Wednesday.\n\nWork out the percentage decrease from Tuesday to Wednesday.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use only the two days in the question. The change is $200 - 190 = 10$ loaves.\n\nCompare it with Tuesday, the day you start from: $\\frac{10}{200} \\times 100 = 5\\%$. Monday is not needed.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t076-4",
+      "stem_md": "A shop sells $40$ loaves on Monday, $50$ on Tuesday and $47$ on Wednesday.\n\nWork out the percentage decrease from Tuesday to Wednesday.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use only the two days in the question. The change is $50 - 47 = 3$ loaves.\n\nCompare it with Tuesday, the day you start from: $\\frac{3}{50} \\times 100 = 6\\%$. Monday is not needed.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["%"],
+        "form": "number"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "A change as a percentage: practice",
+    "questions": [
+      {
+        "ref": "bank-t065-1",
+        "marks": 2,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t065-2",
+        "marks": 2,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t065-3",
+        "marks": 2,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t065-4",
+        "marks": 2,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t066-1",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t066-2",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t066-3",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t066-4",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t072-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t072-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t072-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t072-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t074-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t074-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t074-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t074-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t076-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t076-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t076-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t076-4",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
 }

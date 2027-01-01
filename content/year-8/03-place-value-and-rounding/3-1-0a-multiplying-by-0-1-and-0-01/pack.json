@@ -4,7 +4,517 @@
   "lesson": {
     "title": "Multiplying by 0.1 and 0.01",
     "summary": "Multiply by 0.1 or 0.01 as dividing by 10 or 100.",
-    "coming_soon": true
+    "skill": ["arithmetic"]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t017-1",
+      "stem_md": "Work out $7.2 \\times 0.1$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by $0.1$ is the same as dividing by $10$.\n\n$7.2 \\div 10 = 0.72$. The answer is smaller than $7.2$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.72,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t017-2",
+      "stem_md": "Work out $45.3 \\times 0.1$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by $0.1$ is the same as dividing by $10$.\n\n$45.3 \\div 10 = 4.53$. The answer is smaller than $45.3$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4.53,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t017-3",
+      "stem_md": "Work out $0.86 \\times 0.1$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by $0.1$ is the same as dividing by $10$.\n\n$0.86 \\div 10 = 0.086$. The answer is smaller than $0.86$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.086,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t017-4",
+      "stem_md": "Work out $312 \\times 0.1$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by $0.1$ is the same as dividing by $10$.\n\n$312 \\div 10 = 31.2$. The answer is smaller than $312$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 31.2,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t019-1",
+      "stem_md": "Which calculation has the same answer as $640 \\times 0.01$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write $0.01$ as a fraction: $\\frac{1}{100}$. Multiplying by $\\frac{1}{100}$ is the same as dividing by $100$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$640 \\div 0.01$"
+        },
+        {
+          "id": "b",
+          "text_md": "$640 \\div 100$"
+        },
+        {
+          "id": "c",
+          "text_md": "$640 \\times 100$"
+        },
+        {
+          "id": "d",
+          "text_md": "$640 \\div 10$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t019-2",
+      "stem_md": "Which calculation has the same answer as $58 \\times 0.1$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write $0.1$ as a fraction: $\\frac{1}{10}$. Multiplying by $\\frac{1}{10}$ is the same as dividing by $10$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$58 \\div 100$"
+        },
+        {
+          "id": "b",
+          "text_md": "$58 \\div 10$"
+        },
+        {
+          "id": "c",
+          "text_md": "$58 \\div 0.1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$58 \\times 10$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t019-3",
+      "stem_md": "Which calculation has the same answer as $903 \\times 0.01$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write $0.01$ as a fraction: $\\frac{1}{100}$. Multiplying by $\\frac{1}{100}$ is the same as dividing by $100$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$903 \\times 100$"
+        },
+        {
+          "id": "b",
+          "text_md": "$903 \\div 0.01$"
+        },
+        {
+          "id": "c",
+          "text_md": "$903 \\div 100$"
+        },
+        {
+          "id": "d",
+          "text_md": "$903 \\div 10$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t019-4",
+      "stem_md": "Which calculation has the same answer as $27 \\times 0.1$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write $0.1$ as a fraction: $\\frac{1}{10}$. Multiplying by $\\frac{1}{10}$ is the same as dividing by $10$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$27 \\div 10$"
+        },
+        {
+          "id": "b",
+          "text_md": "$27 \\times 10$"
+        },
+        {
+          "id": "c",
+          "text_md": "$27 \\div 100$"
+        },
+        {
+          "id": "d",
+          "text_md": "$27 \\div 0.1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t021-1",
+      "stem_md": "$0.36 \\times n = 0.036$\n\nWork out the value of $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Compare the place of the digits. They have moved $1$ place to the right, so $0.36$ was divided by $10$.\n\nDividing by $10$ is multiplying by $0.1$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.1,
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "fraction"]
+      }
+    },
+    {
+      "ref": "bank-t021-2",
+      "stem_md": "$5.2 \\times n = 0.052$\n\nWork out the value of $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Compare the place of the digits. They have moved $2$ places to the right, so $5.2$ was divided by $100$.\n\nDividing by $100$ is multiplying by $0.01$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.01,
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "fraction"]
+      }
+    },
+    {
+      "ref": "bank-t021-3",
+      "stem_md": "$81 \\times n = 0.81$\n\nWork out the value of $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Compare the place of the digits. They have moved $2$ places to the right, so $81$ was divided by $100$.\n\nDividing by $100$ is multiplying by $0.01$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.01,
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "fraction"]
+      }
+    },
+    {
+      "ref": "bank-t021-4",
+      "stem_md": "$0.7 \\times n = 0.07$\n\nWork out the value of $n$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Compare the place of the digits. They have moved $1$ place to the right, so $0.7$ was divided by $10$.\n\nDividing by $10$ is multiplying by $0.1$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.1,
+        "form": "number",
+        "allow_fraction": true,
+        "written_as": ["decimal", "fraction"]
+      }
+    },
+    {
+      "ref": "bank-t030-1",
+      "stem_md": "Work out $8 \\times 0.01 + 8 \\times 0.1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Do the two multiplications first, then add.\n\n$8 \\times 0.01 = 0.08$ and $8 \\times 0.1 = 0.8$.\n\n$0.08 + 0.8 = 0.88$. Line up the decimal points when you add.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.88,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t030-2",
+      "stem_md": "Work out $15 \\times 0.1 + 15 \\times 0.01$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Do the two multiplications first, then add.\n\n$15 \\times 0.1 = 1.5$ and $15 \\times 0.01 = 0.15$.\n\n$1.5 + 0.15 = 1.65$. Line up the decimal points when you add.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1.65,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t030-3",
+      "stem_md": "Work out $240 \\times 0.01 + 240 \\times 0.1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Do the two multiplications first, then add.\n\n$240 \\times 0.01 = 2.4$ and $240 \\times 0.1 = 24$.\n\n$2.4 + 24 = 26.4$. Line up the decimal points when you add.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 26.4,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t030-4",
+      "stem_md": "Work out $62 \\times 0.1 + 62 \\times 0.01$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Do the two multiplications first, then add.\n\n$62 \\times 0.1 = 6.2$ and $62 \\times 0.01 = 0.62$.\n\n$6.2 + 0.62 = 6.82$. Line up the decimal points when you add.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6.82,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-3-3-1-0a-k1-1",
+      "stem_md": "$52 \\times \\square = 5.2$\n\nWhich number goes in the box?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The answer is smaller than $52$, so the box holds a number less than $1$. See how many places the digits moved.\n\nOne place is $\\times 0.1$, two places are $\\times 0.01$. Here $52 \\div 10 = 5.2$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.01$"
+        },
+        {
+          "id": "b",
+          "text_md": "$100$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$10$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-3-3-1-0a-k1-2",
+      "stem_md": "$307 \\times \\square = 3.07$\n\nWhich number goes in the box?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The answer is smaller than $307$, so the box holds a number less than $1$. See how many places the digits moved.\n\nOne place is $\\times 0.1$, two places are $\\times 0.01$. Here $307 \\div 100 = 3.07$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$100$"
+        },
+        {
+          "id": "b",
+          "text_md": "$10$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.01$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-3-3-1-0a-k1-3",
+      "stem_md": "$8.4 \\times \\square = 0.84$\n\nWhich number goes in the box?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The answer is smaller than $8.4$, so the box holds a number less than $1$. See how many places the digits moved.\n\nOne place is $\\times 0.1$, two places are $\\times 0.01$. Here $8.4 \\div 10 = 0.84$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$100$"
+        },
+        {
+          "id": "b",
+          "text_md": "$10$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.01$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-3-3-1-0a-k1-4",
+      "stem_md": "$60 \\times \\square = 0.6$\n\nWhich number goes in the box?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The answer is smaller than $60$, so the box holds a number less than $1$. See how many places the digits moved.\n\nOne place is $\\times 0.1$, two places are $\\times 0.01$. Here $60 \\div 100 = 0.6$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.01$"
+        },
+        {
+          "id": "b",
+          "text_md": "$10$"
+        },
+        {
+          "id": "c",
+          "text_md": "$100$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Multiplying by 0.1 and 0.01: practice",
+    "questions": [
+      {
+        "ref": "bank-t017-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t017-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t017-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t017-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t019-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t019-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t019-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t019-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-3-3-1-0a-k1-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-3-3-1-0a-k1-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-3-3-1-0a-k1-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-3-3-1-0a-k1-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t021-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t021-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t021-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t021-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t030-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t030-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t030-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t030-4",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
 }

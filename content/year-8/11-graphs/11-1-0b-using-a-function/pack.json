@@ -864,106 +864,438 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "reasoning", "interpreting functions", "context"]
+    },
+    {
+      "ref": "bank-t280-1",
+      "stem_md": "The points in the table are all on one straight line.\n\nWork out the missing value of $y$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "When $x$ goes up by $1$, $y$ goes up by $5$.\n\nFrom $x = 11$ to $x = 14$ is $3$ steps: $57 + 3 \\times 5 = 72$. Do not add $5$ only once.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 72,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "y"],
+          ["5", "27"],
+          ["6", "32"],
+          ["7", "37"],
+          ["11", "57"],
+          ["14", null]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "57 + 3*5 = 72"
+      }
+    },
+    {
+      "ref": "bank-t280-2",
+      "stem_md": "The points in the table are all on one straight line.\n\nWork out the missing value of $y$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "When $x$ goes up by $1$, $y$ goes up by $4$.\n\nFrom $x = 11$ to $x = 14$ is $3$ steps: $41 + 3 \\times 4 = 53$. Do not add $4$ only once.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 53,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "y"],
+          ["5", "17"],
+          ["6", "21"],
+          ["7", "25"],
+          ["11", "41"],
+          ["14", null]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "41 + 3*4 = 53"
+      }
+    },
+    {
+      "ref": "bank-t280-3",
+      "stem_md": "The points in the table are all on one straight line.\n\nWork out the missing value of $y$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "When $x$ goes up by $1$, $y$ goes up by $3$.\n\nFrom $x = 11$ to $x = 14$ is $3$ steps: $41 + 3 \\times 3 = 50$. Do not add $3$ only once.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "y"],
+          ["5", "23"],
+          ["6", "26"],
+          ["7", "29"],
+          ["11", "41"],
+          ["14", null]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "41 + 3*3 = 50"
+      }
+    },
+    {
+      "ref": "bank-t280-4",
+      "stem_md": "The points in the table are all on one straight line.\n\nWork out the missing value of $y$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "When $x$ goes up by $1$, $y$ goes up by $6$.\n\nFrom $x = 11$ to $x = 14$ is $3$ steps: $61 + 3 \\times 6 = 79$. Do not add $6$ only once.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 79,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "y"],
+          ["5", "25"],
+          ["6", "31"],
+          ["7", "37"],
+          ["11", "61"],
+          ["14", null]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "61 + 3*6 = 79"
+      }
+    },
+    {
+      "ref": "bank-t281-1",
+      "stem_md": "$x$ is positive. In which function does $y$ go down when $x$ goes up?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try two values. For $x = 1$ and $x = 2$, $50 - x$ gives $49$ and then $48$: it goes down, because more is taken away. The other three go up.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 5x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = x + 3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = \\frac{x}{2}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 50 - x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t281-2",
+      "stem_md": "$x$ is positive. In which function does $y$ go up when $x$ goes up?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try two values. For $x = 1$ and $x = 2$, $4x - 9$ gives $-5$ and then $-1$: it goes up. The other three go down.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = \\frac{12}{x}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 9 - 4x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = -x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 4x - 9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t281-3",
+      "stem_md": "$x$ is positive. In which function does $y$ go down when $x$ goes up?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try two values. For $x = 1$ and $x = 2$, $\\frac{20}{x}$ gives $20$ and then $10$: dividing by a larger number gives less. The other three go up.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = \\frac{x}{20}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 20x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = x - 20$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = \\frac{20}{x}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t281-4",
+      "stem_md": "$x$ is positive. In which function does $y$ go up when $x$ goes up?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Try two values. For $x = 1$ and $x = 2$, $x^2 - 6$ gives $-5$ and then $-2$: it goes up. The other three go down.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 1 - 3x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = \\frac{6}{x}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 6 - x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = x^2 - 6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
     }
   ],
   "quiz": {
     "title": "Using a function: quiz",
     "questions": [
       {
-        "ref": "fn01-output"
+        "ref": "bank-t281-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fn02-negative-input"
+        "ref": "bank-t281-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fn03-which-table"
+        "ref": "bank-t281-3",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fn04-coordinates"
+        "ref": "bank-t281-4",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fn05-input-from-output"
+        "ref": "fn62-which-could-fit",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fn06-read-up-across"
+        "ref": "fn01-output",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "fn07-out-of-line"
+        "ref": "fn06-read-up-across",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "fn08-rearrange-sum"
+        "ref": "fn22-point-from-rule",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "fn09-point-on-line"
+        "ref": "fn34-point-other-form",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "fn10-half-form"
+        "ref": "fn02-negative-input",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "fn11-fix-the-table"
+        "ref": "fn07-out-of-line",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "fn12-solve-with-graph"
+        "ref": "fn24-read-half",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "fn13-who-is-right"
+        "ref": "fn37-two-lines",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "fn21-complete-table"
+        "ref": "fn03-which-table",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "fn22-point-from-rule"
+        "ref": "fn08-rearrange-sum",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "fn24-read-half"
+        "ref": "fn26-which-point",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "fn26-which-point"
+        "ref": "fn40-output-negative",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "fn30-find-c"
+        "ref": "fn04-coordinates",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "fn31-out-of-line"
+        "ref": "fn09-point-on-line",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "fn32-solve-half"
+        "ref": "fn31-out-of-line",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "fn33-sum-line-input"
+        "ref": "fn41-coordinates-negative",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "fn34-point-other-form"
+        "ref": "fn05-input-from-output",
+        "marks": 1,
+        "slot": 6
       },
       {
-        "ref": "fn37-two-lines"
+        "ref": "fn13-who-is-right",
+        "marks": 1,
+        "slot": 6
       },
       {
-        "ref": "fn38-find-k"
+        "ref": "fn33-sum-line-input",
+        "marks": 1,
+        "slot": 6
       },
       {
-        "ref": "fn40-output-negative"
+        "ref": "fn61-what-25-shows",
+        "marks": 1,
+        "slot": 6
       },
       {
-        "ref": "fn41-coordinates-negative"
+        "ref": "bank-t280-1",
+        "marks": 2,
+        "slot": 7
       },
       {
-        "ref": "fn42-rearrange-three"
+        "ref": "bank-t280-2",
+        "marks": 2,
+        "slot": 7
       },
       {
-        "ref": "fn43-solve-negative"
+        "ref": "bank-t280-3",
+        "marks": 2,
+        "slot": 7
       },
       {
-        "ref": "fn44-which-input-wrong"
+        "ref": "bank-t280-4",
+        "marks": 2,
+        "slot": 7
       },
       {
-        "ref": "fn45-two-steps"
+        "ref": "fn10-half-form",
+        "marks": 2,
+        "slot": 8
       },
       {
-        "ref": "fn61-what-25-shows"
+        "ref": "fn21-complete-table",
+        "marks": 2,
+        "slot": 8
       },
       {
-        "ref": "fn62-which-could-fit"
+        "ref": "fn38-find-k",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "fn44-which-input-wrong",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "fn11-fix-the-table",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "fn30-find-c",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "fn42-rearrange-three",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "fn45-two-steps",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "fn12-solve-with-graph",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "fn32-solve-half",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "fn43-solve-negative",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

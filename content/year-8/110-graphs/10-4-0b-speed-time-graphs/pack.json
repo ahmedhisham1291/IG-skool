@@ -4,7 +4,801 @@
   "lesson": {
     "title": "Speed-time graphs",
     "summary": "Read a speed-time graph.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t173-1",
+      "stem_md": "The speed-time graph shows a tram between two stops.\n\nWork out the distance it travels.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The distance is the area under a speed-time graph.\n\nThe rectangle in the middle: $20 \\times 12 = 240$. The two triangles: $\\frac{1}{2} \\times 10 \\times 12 = 60$ each.\n\nTotal: $240 + 120 = 360$ m.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 360,
+        "units": ["m", "metres"]
+      },
+      "figure": {
+        "kind": "grid",
+        "title": "A tram between two stops",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 80,
+          "step": 10,
+          "label": "Time (seconds)"
+        },
+        "y": {
+          "min": 0,
+          "max": 25,
+          "step": 5,
+          "label": "Speed (metres per second)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [10, 12],
+              [30, 12],
+              [40, 0]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "12*20 + 12*10 = 360"
+      }
+    },
+    {
+      "ref": "bank-t173-2",
+      "stem_md": "The speed-time graph shows a tram between two stops.\n\nWork out the distance it travels.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The distance is the area under a speed-time graph.\n\nThe rectangle in the middle: $30 \\times 15 = 450$. The two triangles: $\\frac{1}{2} \\times 10 \\times 15 = 75$ each.\n\nTotal: $450 + 150 = 600$ m.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 600,
+        "units": ["m", "metres"]
+      },
+      "figure": {
+        "kind": "grid",
+        "title": "A tram between two stops",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 80,
+          "step": 10,
+          "label": "Time (seconds)"
+        },
+        "y": {
+          "min": 0,
+          "max": 25,
+          "step": 5,
+          "label": "Speed (metres per second)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [10, 15],
+              [40, 15],
+              [50, 0]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "15*30 + 15*10 = 600"
+      }
+    },
+    {
+      "ref": "bank-t173-3",
+      "stem_md": "The speed-time graph shows a tram between two stops.\n\nWork out the distance it travels.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The distance is the area under a speed-time graph.\n\nThe rectangle in the middle: $40 \\times 10 = 400$. The two triangles: $\\frac{1}{2} \\times 20 \\times 10 = 100$ each.\n\nTotal: $400 + 200 = 600$ m.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 600,
+        "units": ["m", "metres"]
+      },
+      "figure": {
+        "kind": "grid",
+        "title": "A tram between two stops",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 80,
+          "step": 10,
+          "label": "Time (seconds)"
+        },
+        "y": {
+          "min": 0,
+          "max": 25,
+          "step": 5,
+          "label": "Speed (metres per second)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [20, 10],
+              [60, 10],
+              [80, 0]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "10*40 + 10*20 = 600"
+      }
+    },
+    {
+      "ref": "bank-t173-4",
+      "stem_md": "The speed-time graph shows a tram between two stops.\n\nWork out the distance it travels.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The distance is the area under a speed-time graph.\n\nThe rectangle in the middle: $15 \\times 20 = 300$. The two triangles: $\\frac{1}{2} \\times 5 \\times 20 = 50$ each.\n\nTotal: $300 + 100 = 400$ m.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 400,
+        "units": ["m", "metres"]
+      },
+      "figure": {
+        "kind": "grid",
+        "title": "A tram between two stops",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 80,
+          "step": 10,
+          "label": "Time (seconds)"
+        },
+        "y": {
+          "min": 0,
+          "max": 25,
+          "step": 5,
+          "label": "Speed (metres per second)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [5, 20],
+              [20, 20],
+              [25, 0]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "20*15 + 20*5 = 400"
+      }
+    },
+    {
+      "ref": "own-110-10-4-0b-k1-1",
+      "stem_md": "The speed-time graph shows a bike ride.\n\nFor how many seconds does the speed stay the same?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The height is the speed. It stays the same where the graph is flat and not at zero.\n\nThe flat part goes from $4$ to $12$ seconds. Subtract.\n\nThe answer is **$8$** seconds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["s", "seconds"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "label": "Time (seconds)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 2,
+          "label": "Speed (m/s)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [4, 10],
+              [12, 10],
+              [16, 0]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "flat_length",
+        "of": 0
+      }
+    },
+    {
+      "ref": "own-110-10-4-0b-k1-2",
+      "stem_md": "The speed-time graph shows a bike ride.\n\nFor how many seconds does the speed stay the same?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The height is the speed. It stays the same where the graph is flat and not at zero.\n\nThe flat part goes from $5$ to $15$ seconds. Subtract.\n\nThe answer is **$10$** seconds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "units": ["s", "seconds"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "label": "Time (seconds)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 2,
+          "label": "Speed (m/s)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [5, 12],
+              [15, 12],
+              [20, 0]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "flat_length",
+        "of": 0
+      }
+    },
+    {
+      "ref": "own-110-10-4-0b-k1-3",
+      "stem_md": "The speed-time graph shows a bike ride.\n\nFor how many seconds does the speed stay the same?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The height is the speed. It stays the same where the graph is flat and not at zero.\n\nThe flat part goes from $2$ to $9$ seconds. Subtract.\n\nThe answer is **$7$** seconds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["s", "seconds"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "label": "Time (seconds)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 2,
+          "label": "Speed (m/s)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [2, 6],
+              [9, 6],
+              [12, 0]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "flat_length",
+        "of": 0
+      }
+    },
+    {
+      "ref": "own-110-10-4-0b-k1-4",
+      "stem_md": "The speed-time graph shows a bike ride.\n\nFor how many seconds does the speed stay the same?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The height is the speed. It stays the same where the graph is flat and not at zero.\n\nThe flat part goes from $6$ to $10$ seconds. Subtract.\n\nThe answer is **$4$** seconds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["s", "seconds"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "label": "Time (seconds)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 2,
+          "label": "Speed (m/s)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [6, 14],
+              [10, 14],
+              [16, 0]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "flat_length",
+        "of": 0
+      }
+    },
+    {
+      "ref": "own-110-10-4-0b-k2-1",
+      "stem_md": "A runner has a steady speed of $9$ m/s for $6$ seconds. On a speed-time graph this is a flat line.\n\nWork out the area under the line. It is the distance in metres.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The area under a flat line is a rectangle: the time is its width and the speed is its height.\n\n$6 \\times 9 = 54$. This is the same as speed times time.\n\nThe answer is **$54$** m.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 54,
+        "units": ["m", "metres", "meters"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-110-10-4-0b-k2-2",
+      "stem_md": "A runner has a steady speed of $8$ m/s for $10$ seconds. On a speed-time graph this is a flat line.\n\nWork out the area under the line. It is the distance in metres.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The area under a flat line is a rectangle: the time is its width and the speed is its height.\n\n$10 \\times 8 = 80$. This is the same as speed times time.\n\nThe answer is **$80$** m.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 80,
+        "units": ["m", "metres", "meters"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-110-10-4-0b-k2-3",
+      "stem_md": "A runner has a steady speed of $12$ m/s for $5$ seconds. On a speed-time graph this is a flat line.\n\nWork out the area under the line. It is the distance in metres.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The area under a flat line is a rectangle: the time is its width and the speed is its height.\n\n$5 \\times 12 = 60$. This is the same as speed times time.\n\nThe answer is **$60$** m.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["m", "metres", "meters"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-110-10-4-0b-k2-4",
+      "stem_md": "A runner has a steady speed of $7$ m/s for $8$ seconds. On a speed-time graph this is a flat line.\n\nWork out the area under the line. It is the distance in metres.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The area under a flat line is a rectangle: the time is its width and the speed is its height.\n\n$8 \\times 7 = 56$. This is the same as speed times time.\n\nThe answer is **$56$** m.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 56,
+        "units": ["m", "metres", "meters"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-110-10-4-0b-k3-1",
+      "stem_md": "What does a flat part above zero on a speed-time graph show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read the vertical axis: it is the speed, not the distance.\n\nFlat means that the speed does not change. It is a stop only at the height zero.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A steady speed"
+        },
+        {
+          "id": "b",
+          "text_md": "A growing speed"
+        },
+        {
+          "id": "c",
+          "text_md": "A stop"
+        },
+        {
+          "id": "d",
+          "text_md": "The way back"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-110-10-4-0b-k3-2",
+      "stem_md": "A part of a speed-time graph goes down to zero. What does the car do?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The height is the speed, so the speed gets smaller.\n\nAt zero the car stands still. Nothing is said about the direction.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It drives at a steady speed"
+        },
+        {
+          "id": "b",
+          "text_md": "It slows down and stops"
+        },
+        {
+          "id": "c",
+          "text_md": "It drives down a hill"
+        },
+        {
+          "id": "d",
+          "text_md": "It drives back"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-110-10-4-0b-k3-3",
+      "stem_md": "Two graphs look the same: a straight line that goes up from $(0, 0)$. One is a distance-time graph, the other a speed-time graph. What is different?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In the first, equal times give equal distances.\n\nIn the second, the speed itself is greater each second.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nothing, they show the same"
+        },
+        {
+          "id": "b",
+          "text_md": "The first shows a growing speed, the second a steady speed"
+        },
+        {
+          "id": "c",
+          "text_md": "The first shows a steady speed, the second a growing speed"
+        },
+        {
+          "id": "d",
+          "text_md": "The first shows a stop"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-110-10-4-0b-k3-4",
+      "stem_md": "On a speed-time graph, line P is steeper than line Q, and both go up from zero. What is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The steepness shows how much the speed changes each second.\n\nSteeper means that the speed grows more in the same time.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "P starts later"
+        },
+        {
+          "id": "b",
+          "text_md": "P goes back"
+        },
+        {
+          "id": "c",
+          "text_md": "P gets faster more quickly"
+        },
+        {
+          "id": "d",
+          "text_md": "P is slower"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-110-10-4-0b-k4-1",
+      "stem_md": "The speed-time graph shows a car that starts from rest.\n\nWork out the distance in metres. It is the area under the graph.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The area under the line is a triangle with a base of $4$ seconds and a height of $12$ m/s.\n\n$\\frac{1}{2} \\times 4 \\times 12 = 24$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "units": ["m", "metres", "meters"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "label": "Time (seconds)"
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "step": 2,
+          "label": "Speed (m/s)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [4, 12]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4*12/2 = 24"
+      }
+    },
+    {
+      "ref": "own-110-10-4-0b-k4-2",
+      "stem_md": "The speed-time graph shows a car that starts from rest.\n\nWork out the distance in metres. It is the area under the graph.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The area under the line is a triangle with a base of $6$ seconds and a height of $18$ m/s.\n\n$\\frac{1}{2} \\times 6 \\times 18 = 54$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 54,
+        "units": ["m", "metres", "meters"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "label": "Time (seconds)"
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "step": 2,
+          "label": "Speed (m/s)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [6, 18]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "6*18/2 = 54"
+      }
+    },
+    {
+      "ref": "own-110-10-4-0b-k4-3",
+      "stem_md": "The speed-time graph shows a car that starts from rest.\n\nWork out the distance in metres. It is the area under the graph.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The area under the line is a triangle with a base of $5$ seconds and a height of $20$ m/s.\n\n$\\frac{1}{2} \\times 5 \\times 20 = 50$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "units": ["m", "metres", "meters"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "label": "Time (seconds)"
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "step": 2,
+          "label": "Speed (m/s)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [5, 20]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "5*20/2 = 50"
+      }
+    },
+    {
+      "ref": "own-110-10-4-0b-k4-4",
+      "stem_md": "The speed-time graph shows a car that starts from rest.\n\nWork out the distance in metres. It is the area under the graph.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The area under the line is a triangle with a base of $8$ seconds and a height of $10$ m/s.\n\n$\\frac{1}{2} \\times 8 \\times 10 = 40$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "units": ["m", "metres", "meters"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "label": "Time (seconds)"
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "step": 2,
+          "label": "Speed (m/s)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [8, 10]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "8*10/2 = 40"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Speed-time graphs: practice",
+    "questions": [
+      {
+        "ref": "own-110-10-4-0b-k1-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-110-10-4-0b-k1-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-110-10-4-0b-k1-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-110-10-4-0b-k1-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-110-10-4-0b-k3-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-110-10-4-0b-k3-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-110-10-4-0b-k3-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-110-10-4-0b-k3-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-110-10-4-0b-k2-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-110-10-4-0b-k2-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-110-10-4-0b-k2-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-110-10-4-0b-k2-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-110-10-4-0b-k4-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-110-10-4-0b-k4-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-110-10-4-0b-k4-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-110-10-4-0b-k4-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t173-1",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t173-2",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t173-3",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t173-4",
+        "marks": 3,
+        "slot": 10
+      }
+    ]
+  }
 }

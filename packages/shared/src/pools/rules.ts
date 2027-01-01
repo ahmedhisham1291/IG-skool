@@ -5,8 +5,11 @@
 import { attemptMarks, groupSlots, isPooled, type SlotItem, unevenSlots } from './slots.ts';
 
 export const POOL_RULES = {
-  /** A lesson quiz: 8 questions a try; 3 alternatives a slot preferred, 2 the least. */
-  quiz: { shown: 8, minAlternatives: 2, preferredAlternatives: 3 },
+  /**
+   * A lesson quiz: 10 questions a try (docs/adr/0187) from a bank of any size; 3 alternatives a
+   * slot preferred, 2 the least.
+   */
+  quiz: { shown: 10, minAlternatives: 2, preferredAlternatives: 3 },
   /**
    * A chapter exam: 2 alternatives a slot, so both attempts differ. Its marks, time and attempts
    * are CHAPTER_EXAM_SIZES (lesson-pack/course-rules.ts), checked by the content check.
@@ -43,7 +46,13 @@ export function poolReport(items: readonly SlotItem[], kind: PoolKind): PoolRepo
   if (pooled) {
     for (const slot of slots) {
       const name = slot[0]?.slot == null ? `"${slot[0]?.id}"` : `slot ${slot[0].slot}`;
-      if (slot.length < rule.minAlternatives)
+      // A quiz always shows its full number of questions, so one whose bank is small may hold a
+      // question without an alternative; it is a mistake only where another slot has one to give.
+      const marks = slot[0]?.marks;
+      const spare = slots.some(
+        (s) => s[0]?.marks === marks && s.length > rule.minAlternatives && s !== slot,
+      );
+      if (slot.length < rule.minAlternatives && (kind !== 'quiz' || spare))
         problems.push(
           `${name} has ${slot.length} question(s); a ${kind === 'quiz' ? 'quiz' : 'chapter exam'} slot needs at least ${rule.minAlternatives}`,
         );
@@ -52,10 +61,9 @@ export function poolReport(items: readonly SlotItem[], kind: PoolKind): PoolRepo
           `${name} has ${slot.length} questions; ${rule.preferredAlternatives} preferred`,
         );
     }
-    if (kind === 'quiz' && slots.length !== POOL_RULES.quiz.shown)
-      warnings.push(
-        `the quiz shows ${slots.length} questions a try; ${POOL_RULES.quiz.shown} preferred`,
-      );
   }
+  const due = Math.min(POOL_RULES.quiz.shown, items.length);
+  if (kind === 'quiz' && slots.length !== due)
+    problems.push(`the quiz shows ${slots.length} questions a try; it must show ${due}`);
   return { pooled, slots: slots.length, marks: attemptMarks(items), problems, warnings };
 }

@@ -4,7 +4,873 @@
   "lesson": {
     "title": "Misleading conclusions",
     "summary": "Spot a misleading graph or conclusion.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t213-1",
+      "stem_md": "Why is this bar chart misleading?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the numbers on the axis. They begin at $90$, not at $0$.\n\nSo a small change, from $92$ to $96$, looks very big.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "bars",
+        "title": "Visitors are up!",
+        "categories": ["May", "June"],
+        "y": {
+          "min": 90,
+          "max": 98,
+          "step": 2,
+          "label": "Visitors",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [92, 96]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It has a title"
+        },
+        {
+          "id": "b",
+          "text_md": "The vertical axis does not start at zero"
+        },
+        {
+          "id": "c",
+          "text_md": "The two bars have the same width"
+        },
+        {
+          "id": "d",
+          "text_md": "It shows only whole numbers"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t213-2",
+      "stem_md": "Why is this bar chart misleading?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the numbers on the axis. They begin at $50$, not at $0$.\n\nSo a small change, from $51$ to $54$, looks very big.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "bars",
+        "title": "Visitors are up!",
+        "categories": ["May", "June"],
+        "y": {
+          "min": 50,
+          "max": 56,
+          "step": 2,
+          "label": "Visitors",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [51, 54]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It has a title"
+        },
+        {
+          "id": "b",
+          "text_md": "It shows only whole numbers"
+        },
+        {
+          "id": "c",
+          "text_md": "The two bars have the same width"
+        },
+        {
+          "id": "d",
+          "text_md": "The vertical axis does not start at zero"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t213-3",
+      "stem_md": "Why is this bar chart misleading?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the numbers on the axis. They begin at $200$, not at $0$.\n\nSo a small change, from $204$ to $210$, looks very big.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "bars",
+        "title": "Visitors are up!",
+        "categories": ["May", "June"],
+        "y": {
+          "min": 200,
+          "max": 214,
+          "step": 2,
+          "label": "Visitors",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [204, 210]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The two bars have the same width"
+        },
+        {
+          "id": "b",
+          "text_md": "It has a title"
+        },
+        {
+          "id": "c",
+          "text_md": "It shows only whole numbers"
+        },
+        {
+          "id": "d",
+          "text_md": "The vertical axis does not start at zero"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t213-4",
+      "stem_md": "Why is this bar chart misleading?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the numbers on the axis. They begin at $70$, not at $0$.\n\nSo a small change, from $73$ to $76$, looks very big.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "bars",
+        "title": "Visitors are up!",
+        "categories": ["May", "June"],
+        "y": {
+          "min": 70,
+          "max": 78,
+          "step": 2,
+          "label": "Visitors",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [73, 76]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The two bars have the same width"
+        },
+        {
+          "id": "b",
+          "text_md": "The vertical axis does not start at zero"
+        },
+        {
+          "id": "c",
+          "text_md": "It has a title"
+        },
+        {
+          "id": "d",
+          "text_md": "It shows only whole numbers"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k1-1",
+      "stem_md": "The chart makes you think that twice as many people visit museum B. Why is it misleading?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read the two values on the axis: $520$ and $540$. They are nearly equal.\n\nLook at the lowest number on the axis. Only the tops of the bars are drawn, so a small difference looks big.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "bars",
+        "title": "Visitors",
+        "categories": ["Museum A", "Museum B"],
+        "y": {
+          "min": 500,
+          "max": 550,
+          "step": 10,
+          "label": "Visitors",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [520, 540]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There are too few bars"
+        },
+        {
+          "id": "b",
+          "text_md": "The numbers on the axis are not equally spaced"
+        },
+        {
+          "id": "c",
+          "text_md": "The vertical axis does not start at $0$"
+        },
+        {
+          "id": "d",
+          "text_md": "The bars have different widths"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k1-2",
+      "stem_md": "The chart makes you think that the price is four times as high in 2026. Why is it misleading?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read the two values on the axis: $82$ and $88$. They are nearly equal.\n\nLook at the lowest number on the axis. Only the tops of the bars are drawn, so a small difference looks big.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "bars",
+        "title": "Price of a ticket",
+        "categories": ["2025", "2026"],
+        "y": {
+          "min": 80,
+          "max": 90,
+          "step": 2,
+          "label": "Price of a ticket",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [82, 88]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The numbers on the axis are not equally spaced"
+        },
+        {
+          "id": "b",
+          "text_md": "There are too few bars"
+        },
+        {
+          "id": "c",
+          "text_md": "The vertical axis does not start at $0$"
+        },
+        {
+          "id": "d",
+          "text_md": "The bars have different widths"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k1-3",
+      "stem_md": "The chart makes you think that the blue team has three times as many points. Why is it misleading?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read the two values on the axis: $205$ and $215$. They are nearly equal.\n\nLook at the lowest number on the axis. Only the tops of the bars are drawn, so a small difference looks big.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "bars",
+        "title": "Points",
+        "categories": ["Red team", "Blue team"],
+        "y": {
+          "min": 200,
+          "max": 220,
+          "step": 5,
+          "label": "Points",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [205, 215]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The numbers on the axis are not equally spaced"
+        },
+        {
+          "id": "b",
+          "text_md": "There are too few bars"
+        },
+        {
+          "id": "c",
+          "text_md": "The vertical axis does not start at $0$"
+        },
+        {
+          "id": "d",
+          "text_md": "The bars have different widths"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k1-4",
+      "stem_md": "The chart makes you think that it rained three times as much in April. Why is it misleading?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read the two values on the axis: $44$ and $48$. They are nearly equal.\n\nLook at the lowest number on the axis. Only the tops of the bars are drawn, so a small difference looks big.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "bars",
+        "title": "Rain in mm",
+        "categories": ["March", "April"],
+        "y": {
+          "min": 42,
+          "max": 50,
+          "step": 2,
+          "label": "Rain in mm",
+          "zigzag": false
+        },
+        "series": [
+          {
+            "values": [44, 48]
+          }
+        ]
+      },
+      "figure_check": {
+        "axis_from_zero": false
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The numbers on the axis are not equally spaced"
+        },
+        {
+          "id": "b",
+          "text_md": "The vertical axis does not start at $0$"
+        },
+        {
+          "id": "c",
+          "text_md": "The bars have different widths"
+        },
+        {
+          "id": "d",
+          "text_md": "There are too few bars"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k2-1",
+      "stem_md": "An advert says: \"$8$ out of $10$ people like our juice.\" Only $10$ people were asked. What is the problem?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "With $10$ people, one person more or less changes the result by $10\\%$.\n\nAsk more people, chosen by chance, before you trust it.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "They must ask exactly $100$ people"
+        },
+        {
+          "id": "b",
+          "text_md": "The sample is too small"
+        },
+        {
+          "id": "c",
+          "text_md": "$8$ out of $10$ is less than half"
+        },
+        {
+          "id": "d",
+          "text_md": "Juice cannot be counted"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k2-2",
+      "stem_md": "Ice cream sales and the number of sunburns go up in the same months. Does ice cream cause sunburn?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Two things can go up together without one causing the other.\n\nLook for a third thing that changes both of them.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, they go up together"
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, but only in summer"
+        },
+        {
+          "id": "c",
+          "text_md": "No, hot sunny weather can explain both"
+        },
+        {
+          "id": "d",
+          "text_md": "No, the numbers must be wrong"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k2-3",
+      "stem_md": "A shop says: \"Sales have doubled!\" Last week it sold $2$ chairs, this week $4$. Why can this mislead?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The sentence is true, but it sounds like a great success.\n\nAlways ask how many it was before.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$ is not double $2$"
+        },
+        {
+          "id": "b",
+          "text_md": "The numbers are very small"
+        },
+        {
+          "id": "c",
+          "text_md": "Chairs are not sold in pairs"
+        },
+        {
+          "id": "d",
+          "text_md": "A week is too long"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k2-4",
+      "stem_md": "A newspaper says: \"Crime is up by $50\\%$.\" What must you know before you worry?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A percentage alone does not show a size.\n\nFrom $2$ to $3$ and from $2000$ to $3000$ are both up by $50\\%$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "How many crimes there were before"
+        },
+        {
+          "id": "b",
+          "text_md": "The name of the town"
+        },
+        {
+          "id": "c",
+          "text_md": "How many pages the newspaper has"
+        },
+        {
+          "id": "d",
+          "text_md": "How many people read it"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k3-1",
+      "stem_md": "The mean pay in a firm is $20\\,000$ pounds. The owner gets $150\\,000$, and the ten workers get much less. Which average is fairer for a worker?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "One very large number pulls the mean up, and nobody else earns that much.\n\nThe middle value is not changed by it.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The range"
+        },
+        {
+          "id": "b",
+          "text_md": "The median"
+        },
+        {
+          "id": "c",
+          "text_md": "The greatest value"
+        },
+        {
+          "id": "d",
+          "text_md": "The mean"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k3-2",
+      "stem_md": "\"Our team won more games than last year, so we are better.\" They played $40$ games this year and $20$ last year. What should they compare?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "With twice as many games it is easier to win more of them.\n\nA fair comparison uses a part of the whole.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The number of games played"
+        },
+        {
+          "id": "b",
+          "text_md": "The number of games lost"
+        },
+        {
+          "id": "c",
+          "text_md": "The percentage of games won"
+        },
+        {
+          "id": "d",
+          "text_md": "The number of players"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k3-3",
+      "stem_md": "A pie chart shows that $70\\%$ said yes. What important fact is missing?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A pie chart shows only shares.\n\n$70\\%$ of $10$ people and $70\\%$ of $10\\,000$ people look the same.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "How many people were asked"
+        },
+        {
+          "id": "b",
+          "text_md": "How many degrees the circle has"
+        },
+        {
+          "id": "c",
+          "text_md": "The percentage that said yes"
+        },
+        {
+          "id": "d",
+          "text_md": "The colour of the sectors"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k3-4",
+      "stem_md": "\"Sales in June were higher than in May, so the new advert works.\" Why is this weak?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The numbers went up after the advert, but that does not show why.\n\nThe weather, a holiday or a lower price could be the reason.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "June is shorter than May"
+        },
+        {
+          "id": "b",
+          "text_md": "Adverts never work"
+        },
+        {
+          "id": "c",
+          "text_md": "Sales cannot be compared"
+        },
+        {
+          "id": "d",
+          "text_md": "Something else could have changed too"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k4-1",
+      "stem_md": "A chart uses a picture of a bag for each year. In 2026 the bag is twice as high and twice as wide as in 2025. Sales doubled. Why does it mislead?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "When a picture is twice as high and also twice as wide, its area grows by $2 \\times 2$.\n\nThe eye sees the area, not the height.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Bags are not sold by year"
+        },
+        {
+          "id": "b",
+          "text_md": "The picture is four times as large"
+        },
+        {
+          "id": "c",
+          "text_md": "The picture should be smaller"
+        },
+        {
+          "id": "d",
+          "text_md": "The two years are too close"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k4-2",
+      "stem_md": "The numbers on an axis are $0$, $10$, $20$, $50$, $100$, equally far apart. What is wrong?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The step from $0$ to $10$ is as long as the step from $50$ to $100$.\n\nSo the growth at the top looks smaller than it is.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There are too many numbers"
+        },
+        {
+          "id": "b",
+          "text_md": "The axis must end at $50$"
+        },
+        {
+          "id": "c",
+          "text_md": "Equal steps on the axis do not show equal amounts"
+        },
+        {
+          "id": "d",
+          "text_md": "The axis must not start at $0$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k4-3",
+      "stem_md": "A line graph shows only the two best months of a year. Why can it mislead?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Somebody chose what you can see.\n\nThe ten months that are left out may tell another story.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The other months are hidden"
+        },
+        {
+          "id": "b",
+          "text_md": "Months cannot be compared"
+        },
+        {
+          "id": "c",
+          "text_md": "Two months are too many"
+        },
+        {
+          "id": "d",
+          "text_md": "A line graph needs bars"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-106-6-2-0d-k4-4",
+      "stem_md": "Which conclusion is fair, when $30$ of $60$ people in a random sample have a bike?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A sample gives an estimate for the whole group, not an exact number.\n\n$30$ of $60$ is a half, so \"most\" is wrong.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Exactly half of all people have a bike"
+        },
+        {
+          "id": "b",
+          "text_md": "Everybody should have a bike"
+        },
+        {
+          "id": "c",
+          "text_md": "About half of the people in the town may have a bike"
+        },
+        {
+          "id": "d",
+          "text_md": "Most people have a bike"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Misleading conclusions: practice",
+    "questions": [
+      {
+        "ref": "bank-t213-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t213-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t213-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t213-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-106-6-2-0d-k1-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-106-6-2-0d-k1-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-106-6-2-0d-k1-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-106-6-2-0d-k1-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-106-6-2-0d-k2-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-106-6-2-0d-k2-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-106-6-2-0d-k2-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-106-6-2-0d-k2-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-106-6-2-0d-k3-1",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-106-6-2-0d-k3-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-106-6-2-0d-k3-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-106-6-2-0d-k3-4",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-106-6-2-0d-k4-1",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "own-106-6-2-0d-k4-2",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "own-106-6-2-0d-k4-3",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "own-106-6-2-0d-k4-4",
+        "marks": 1,
+        "slot": 10
+      }
+    ]
+  }
 }

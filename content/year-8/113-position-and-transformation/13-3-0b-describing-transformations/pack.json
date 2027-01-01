@@ -1026,129 +1026,455 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "transformations", "describe", "needs figure"]
+    },
+    {
+      "ref": "bank-t198-1",
+      "stem_md": "Triangle $Q$ is the image of triangle $P$.\n\nWhich transformation takes $P$ to $Q$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The triangle has turned, and it has not been turned over, so this is a rotation.\n\nFollow one corner: $(2, 1)$ goes to $(-1, 2)$. That is a quarter turn to the left about the origin.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -6,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 7,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 1],
+              [5, 1],
+              [2, 3]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [-1, 2],
+              [-1, 5],
+              [-3, 2]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "transform": "rotation",
+        "of": "P",
+        "to": "Q",
+        "centre": [0, 0],
+        "angle": 90
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A rotation of $90^\\circ$ clockwise about $(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "A reflection in the $y$-axis"
+        },
+        {
+          "id": "c",
+          "text_md": "A rotation of $180^\\circ$ about $(0, 0)$"
+        },
+        {
+          "id": "d",
+          "text_md": "A rotation of $90^\\circ$ anticlockwise about $(0, 0)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t198-2",
+      "stem_md": "Triangle $Q$ is the image of triangle $P$.\n\nWhich transformation takes $P$ to $Q$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The triangle has turned, and it has not been turned over, so this is a rotation.\n\nFollow one corner: $(3, 2)$ goes to $(-2, 3)$. That is a quarter turn to the left about the origin.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -6,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 7,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [3, 2],
+              [6, 2],
+              [3, 4]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [-2, 3],
+              [-2, 6],
+              [-4, 3]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "transform": "rotation",
+        "of": "P",
+        "to": "Q",
+        "centre": [0, 0],
+        "angle": 90
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A rotation of $180^\\circ$ about $(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "A reflection in the $y$-axis"
+        },
+        {
+          "id": "c",
+          "text_md": "A rotation of $90^\\circ$ anticlockwise about $(0, 0)$"
+        },
+        {
+          "id": "d",
+          "text_md": "A rotation of $90^\\circ$ clockwise about $(0, 0)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t198-3",
+      "stem_md": "Triangle $Q$ is the image of triangle $P$.\n\nWhich transformation takes $P$ to $Q$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The triangle has turned, and it has not been turned over, so this is a rotation.\n\nFollow one corner: $(1, 3)$ goes to $(-3, 1)$. That is a quarter turn to the left about the origin.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -6,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 7,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 3],
+              [4, 3],
+              [1, 5]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [-3, 1],
+              [-3, 4],
+              [-5, 1]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "transform": "rotation",
+        "of": "P",
+        "to": "Q",
+        "centre": [0, 0],
+        "angle": 90
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A rotation of $90^\\circ$ anticlockwise about $(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "A rotation of $90^\\circ$ clockwise about $(0, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "A reflection in the $y$-axis"
+        },
+        {
+          "id": "d",
+          "text_md": "A rotation of $180^\\circ$ about $(0, 0)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t198-4",
+      "stem_md": "Triangle $Q$ is the image of triangle $P$.\n\nWhich transformation takes $P$ to $Q$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The triangle has turned, and it has not been turned over, so this is a rotation.\n\nFollow one corner: $(2, 2)$ goes to $(-2, 2)$. That is a quarter turn to the left about the origin.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -6,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 7,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 2],
+              [5, 2],
+              [2, 4]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [-2, 2],
+              [-2, 5],
+              [-4, 2]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "transform": "rotation",
+        "of": "P",
+        "to": "Q",
+        "centre": [0, 0],
+        "angle": 90
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A reflection in the $y$-axis"
+        },
+        {
+          "id": "b",
+          "text_md": "A rotation of $90^\\circ$ clockwise about $(0, 0)$"
+        },
+        {
+          "id": "c",
+          "text_md": "A rotation of $180^\\circ$ about $(0, 0)$"
+        },
+        {
+          "id": "d",
+          "text_md": "A rotation of $90^\\circ$ anticlockwise about $(0, 0)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
     }
   ],
   "quiz": {
     "title": "Describing transformations: quiz",
     "questions": [
       {
-        "ref": "ct01-needs-reflection",
+        "ref": "bank-t198-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t198-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t198-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t198-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "ct01-needs-reflection",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "ct02-needs-rotation",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "ct03-needs-translation",
-        "slot": 1
-      },
-      {
-        "ref": "dt10-kind-a",
+        "marks": 1,
         "slot": 2
-      },
-      {
-        "ref": "dt11-kind-b",
-        "slot": 2
-      },
-      {
-        "ref": "dt12-kind-c",
-        "slot": 2
-      },
-      {
-        "ref": "ct19-describe-reflection",
-        "slot": 3
-      },
-      {
-        "ref": "dt01-reflection-b",
-        "slot": 3
-      },
-      {
-        "ref": "dt02-reflection-c",
-        "slot": 3
-      },
-      {
-        "ref": "dt19-mirror-a",
-        "slot": 4
-      },
-      {
-        "ref": "dt20-mirror-b",
-        "slot": 4
-      },
-      {
-        "ref": "dt21-mirror-c",
-        "slot": 4
-      },
-      {
-        "ref": "ct20-describe-translation",
-        "slot": 5
-      },
-      {
-        "ref": "dt03-translation-b",
-        "slot": 5
-      },
-      {
-        "ref": "dt04-translation-c",
-        "slot": 5
-      },
-      {
-        "ref": "ct21-describe-rotation",
-        "slot": 6
-      },
-      {
-        "ref": "dt05-half-turn-b",
-        "slot": 6
-      },
-      {
-        "ref": "dt06-half-turn-c",
-        "slot": 6
-      },
-      {
-        "ref": "dt07-quarter-a",
-        "slot": 7
-      },
-      {
-        "ref": "dt08-quarter-b",
-        "slot": 7
-      },
-      {
-        "ref": "dt09-quarter-c",
-        "slot": 7
-      },
-      {
-        "ref": "dt13-missing-a",
-        "slot": 8
-      },
-      {
-        "ref": "dt14-missing-b",
-        "slot": 8
-      },
-      {
-        "ref": "dt15-missing-c",
-        "slot": 8
-      },
-      {
-        "ref": "dt16-back-a",
-        "slot": 9
-      },
-      {
-        "ref": "dt17-back-b",
-        "slot": 9
-      },
-      {
-        "ref": "dt18-back-c",
-        "slot": 9
       },
       {
         "ref": "dt22-combined-a",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "dt23-combined-b",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "dt24-combined-c",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "dt10-kind-a",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "dt11-kind-b",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "dt12-kind-c",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "ct19-describe-reflection",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "dt01-reflection-b",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "dt02-reflection-c",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "dt19-mirror-a",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "dt20-mirror-b",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "dt21-mirror-c",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "ct20-describe-translation",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "dt03-translation-b",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "dt04-translation-c",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "ct21-describe-rotation",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "dt05-half-turn-b",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "dt06-half-turn-c",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "dt07-quarter-a",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "dt08-quarter-b",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "dt09-quarter-c",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "dt13-missing-a",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "dt14-missing-b",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "dt15-missing-c",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "dt16-back-a",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "dt17-back-b",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "dt18-back-c",
+        "marks": 1,
         "slot": 10
       }
     ]

@@ -4,7 +4,917 @@
   "lesson": {
     "title": "Finding a shorter side",
     "summary": "Use Pythagoras' theorem to find a shorter side.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t186-1",
+      "stem_md": "Work out the length of $AC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$BC$ is the hypotenuse, so subtract the squares.\n\n$AC^2 = 13^2 - 12^2 = 169 - 144 = 25$\n\n$AC = \\sqrt{25} = 5$ cm. Adding the squares would make $AC$ longer than the hypotenuse.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 12,
+              "height": 5,
+              "apex": 0
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "right": true
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "CA"
+      }
+    },
+    {
+      "ref": "bank-t186-2",
+      "stem_md": "Work out the length of $AC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$BC$ is the hypotenuse, so subtract the squares.\n\n$AC^2 = 17^2 - 15^2 = 289 - 225 = 64$\n\n$AC = \\sqrt{64} = 8$ cm. Adding the squares would make $AC$ longer than the hypotenuse.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 15,
+              "height": 8,
+              "apex": 0
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "right": true
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "CA"
+      }
+    },
+    {
+      "ref": "bank-t186-3",
+      "stem_md": "Work out the length of $AC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$BC$ is the hypotenuse, so subtract the squares.\n\n$AC^2 = 25^2 - 24^2 = 625 - 576 = 49$\n\n$AC = \\sqrt{49} = 7$ cm. Adding the squares would make $AC$ longer than the hypotenuse.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 24,
+              "height": 7,
+              "apex": 0
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "right": true
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "CA"
+      }
+    },
+    {
+      "ref": "bank-t186-4",
+      "stem_md": "Work out the length of $AC$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$BC$ is the hypotenuse, so subtract the squares.\n\n$AC^2 = 20^2 - 16^2 = 400 - 256 = 144$\n\n$AC = \\sqrt{144} = 12$ cm. Adding the squares would make $AC$ longer than the hypotenuse.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 16,
+              "height": 12,
+              "apex": 0
+            },
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "BAC",
+            "right": true
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA",
+            "text": "x"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "CA"
+      }
+    },
+    {
+      "ref": "bank-t318-1",
+      "stem_md": "The height $h$ of the triangle is $12$ cm.\n\nWork out the length of $AB$, which is marked $x$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The dashed line makes two right-angled triangles.\n\nLeft: $\\sqrt{15^2 - 12^2} = \\sqrt{81} = 9$ cm. Right: $\\sqrt{13^2 - 12^2} = \\sqrt{25} = 5$ cm.\n\n$AB = 9 + 5 = 14$ cm. $15$ and $13$ are the longest sides of their triangles, so subtract.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [14, 0],
+              [9, 12]
+            ],
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "x"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA"
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB",
+            "text": "h"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "AB"
+      }
+    },
+    {
+      "ref": "bank-t318-2",
+      "stem_md": "The height $h$ of the triangle is $12$ cm.\n\nWork out the length of $AB$, which is marked $x$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The dashed line makes two right-angled triangles.\n\nLeft: $\\sqrt{20^2 - 12^2} = \\sqrt{256} = 16$ cm. Right: $\\sqrt{13^2 - 12^2} = \\sqrt{25} = 5$ cm.\n\n$AB = 16 + 5 = 21$ cm. $20$ and $13$ are the longest sides of their triangles, so subtract.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 21,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [21, 0],
+              [16, 12]
+            ],
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "x"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA"
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB",
+            "text": "h"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "AB"
+      }
+    },
+    {
+      "ref": "bank-t318-3",
+      "stem_md": "The height $h$ of the triangle is $8$ cm.\n\nWork out the length of $AB$, which is marked $x$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The dashed line makes two right-angled triangles.\n\nLeft: $\\sqrt{10^2 - 8^2} = \\sqrt{36} = 6$ cm. Right: $\\sqrt{17^2 - 8^2} = \\sqrt{225} = 15$ cm.\n\n$AB = 6 + 15 = 21$ cm. $10$ and $17$ are the longest sides of their triangles, so subtract.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 21,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [21, 0],
+              [6, 8]
+            ],
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "x"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA"
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB",
+            "text": "h"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "AB"
+      }
+    },
+    {
+      "ref": "bank-t318-4",
+      "stem_md": "The height $h$ of the triangle is $12$ cm.\n\nWork out the length of $AB$, which is marked $x$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The dashed line makes two right-angled triangles.\n\nLeft: $\\sqrt{13^2 - 12^2} = \\sqrt{25} = 5$ cm. Right: $\\sqrt{37^2 - 12^2} = \\sqrt{1225} = 35$ cm.\n\n$AB = 5 + 35 = 40$ cm. $13$ and $37$ are the longest sides of their triangles, so subtract.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [40, 0],
+              [5, 12]
+            ],
+            "names": ["A", "B", "C"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "x"
+          },
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA"
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB",
+            "text": "h"
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "AB"
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k1-1",
+      "stem_md": "Work out the length of $AB$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The hypotenuse $AC$ is known, so this time subtract the squares.\n\n$10^2 - 6^2 = 100 - 36 = 64$.\n\nThe length is the square root of this. It must be less than the hypotenuse.\n\nThe answer is **$8$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 6,
+              "left_angle": 90,
+              "left_side": 8
+            },
+            "names": ["B", "C", "A"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "AB",
+            "text": "x"
+          }
+        ],
+        "angles": [
+          {
+            "at": "ABC",
+            "right": true
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "AB"
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k1-2",
+      "stem_md": "Work out the length of $AB$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The hypotenuse $AC$ is known, so this time subtract the squares.\n\n$13^2 - 5^2 = 169 - 25 = 144$.\n\nThe length is the square root of this. It must be less than the hypotenuse.\n\nThe answer is **$12$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 5,
+              "left_angle": 90,
+              "left_side": 12
+            },
+            "names": ["B", "C", "A"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "AB",
+            "text": "x"
+          }
+        ],
+        "angles": [
+          {
+            "at": "ABC",
+            "right": true
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "AB"
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k1-3",
+      "stem_md": "Work out the length of $AB$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The hypotenuse $AC$ is known, so this time subtract the squares.\n\n$20^2 - 12^2 = 400 - 144 = 256$.\n\nThe length is the square root of this. It must be less than the hypotenuse.\n\nThe answer is **$16$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 12,
+              "left_angle": 90,
+              "left_side": 16
+            },
+            "names": ["B", "C", "A"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "AB",
+            "text": "x"
+          }
+        ],
+        "angles": [
+          {
+            "at": "ABC",
+            "right": true
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "AB"
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k1-4",
+      "stem_md": "Work out the length of $AB$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The hypotenuse $AC$ is known, so this time subtract the squares.\n\n$25^2 - 7^2 = 625 - 49 = 576$.\n\nThe length is the square root of this. It must be less than the hypotenuse.\n\nThe answer is **$24$** cm.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 7,
+              "left_angle": 90,
+              "left_side": 24
+            },
+            "names": ["B", "C", "A"]
+          }
+        ],
+        "lengths": [
+          {
+            "of": "BC"
+          },
+          {
+            "of": "CA"
+          },
+          {
+            "of": "AB",
+            "text": "x"
+          }
+        ],
+        "angles": [
+          {
+            "at": "ABC",
+            "right": true
+          }
+        ],
+        "names_shown": true
+      },
+      "figure_check": {
+        "measure": "length",
+        "of": "AB"
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k2-1",
+      "stem_md": "The hypotenuse of a right-angled triangle is $9$ cm and another side is $4$ cm. Which calculation gives the third side?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The squares of the two shorter sides add up to the square of the hypotenuse.\n\nSo take the known square away from the square of the hypotenuse. Do not forget the root.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9^2 - 4^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\sqrt{9^2 - 4^2}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\sqrt{9^2 + 4^2}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$9 - 4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k2-2",
+      "stem_md": "Lina finds a shorter side of a right-angled triangle. The hypotenuse is $10$ cm, and her answer is $11$ cm. How do you see that it is wrong?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The hypotenuse is opposite the right angle, the greatest angle of the triangle.\n\nSo it is the longest side. She added the squares instead of subtracting them.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The answer must be less than $5$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "The answer must be even"
+        },
+        {
+          "id": "c",
+          "text_md": "The answer must be a decimal"
+        },
+        {
+          "id": "d",
+          "text_md": "No side can be longer than the hypotenuse"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k2-3",
+      "stem_md": "Which three lengths make a right-angled triangle?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square the two shorter lengths and add. Compare with the square of the longest one.\n\n$9^2 + 40^2 = 81 + 1600 = 1681 = 41^2$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9$, $10$ and $11$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9$, $40$ and $41$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5$, $6$ and $11$"
+        },
+        {
+          "id": "d",
+          "text_md": "$8$, $9$ and $12$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k2-4",
+      "stem_md": "In a right-angled triangle $a^2 + b^2 = c^2$. Which formula gives $a$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Get $a^2$ alone: subtract $b^2$ from both sides.\n\nThen take the square root of the whole right side. The root of a difference is not the difference of the roots.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$a = \\sqrt{b^2 - c^2}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$a = \\sqrt{c^2 + b^2}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$a = c - b$"
+        },
+        {
+          "id": "d",
+          "text_md": "$a = \\sqrt{c^2 - b^2}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k3-1",
+      "stem_md": "A ladder is $10$ m long. Its foot is $6$ m from a vertical wall, on level ground.\n\nHow high up the wall does it reach, in metres?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The wall, the ground and the ladder make a right-angled triangle. The ladder is the hypotenuse.\n\n$10^2 - 6^2 = 100 - 36 = 64$.\n\nThe height is the square root of this.\n\nThe answer is **$8$** m.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["m", "metres", "meters"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k3-2",
+      "stem_md": "A ladder is $13$ m long. Its foot is $5$ m from a vertical wall, on level ground.\n\nHow high up the wall does it reach, in metres?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The wall, the ground and the ladder make a right-angled triangle. The ladder is the hypotenuse.\n\n$13^2 - 5^2 = 169 - 25 = 144$.\n\nThe height is the square root of this.\n\nThe answer is **$12$** m.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["m", "metres", "meters"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k3-3",
+      "stem_md": "A ladder is $17$ m long. Its foot is $15$ m from a vertical wall, on level ground.\n\nHow high up the wall does it reach, in metres?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The wall, the ground and the ladder make a right-angled triangle. The ladder is the hypotenuse.\n\n$17^2 - 15^2 = 289 - 225 = 64$.\n\nThe height is the square root of this.\n\nThe answer is **$8$** m.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["m", "metres", "meters"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-105-5-5-0b-k3-4",
+      "stem_md": "A ladder is $25$ m long. Its foot is $20$ m from a vertical wall, on level ground.\n\nHow high up the wall does it reach, in metres?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The wall, the ground and the ladder make a right-angled triangle. The ladder is the hypotenuse.\n\n$25^2 - 20^2 = 625 - 400 = 225$.\n\nThe height is the square root of this.\n\nThe answer is **$15$** m.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["m", "metres", "meters"],
+        "unit_asked": true
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Finding a shorter side: practice",
+    "questions": [
+      {
+        "ref": "own-105-5-5-0b-k2-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-105-5-5-0b-k2-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-105-5-5-0b-k2-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-105-5-5-0b-k2-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t186-1",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t186-2",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t186-3",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t186-4",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "own-105-5-5-0b-k1-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-105-5-5-0b-k1-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-105-5-5-0b-k1-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-105-5-5-0b-k1-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-105-5-5-0b-k3-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-105-5-5-0b-k3-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-105-5-5-0b-k3-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-105-5-5-0b-k3-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t318-1",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t318-2",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t318-3",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t318-4",
+        "marks": 3,
+        "slot": 10
+      }
+    ]
+  }
 }

@@ -732,6 +732,123 @@
       "marks": 3,
       "calculator": false,
       "tags": ["level-2", "multi-step", "averages", "stem-and-leaf"]
+    },
+    {
+      "ref": "bank-t372-1",
+      "stem_md": "The stem-and-leaf diagram shows the marks of a class in a test.\n\nWork out the median mark.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $11$ marks, already in order.\n\nThe middle one is number $6$: $26$. Read the stem and the leaf together, not only the leaf.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 26,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Marks of class A",
+        "stems": [1, 2, 3, 4],
+        "right": [[4, 8, 9], [0, 3, 6, 7], [2, 2, 5], [1]],
+        "key": {
+          "stem": 1,
+          "leaf": 4,
+          "means": "14 marks"
+        }
+      },
+      "figure_check": {
+        "measure": "median"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t372-2",
+      "stem_md": "The stem-and-leaf diagram shows the marks of a class in a test.\n\nWork out the median mark.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $11$ marks, already in order.\n\nThe middle one is number $6$: $28$. Read the stem and the leaf together, not only the leaf.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 28,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Marks of class A",
+        "stems": [1, 2, 3, 4],
+        "right": [
+          [2, 5],
+          [1, 4, 4, 8],
+          [0, 3, 7],
+          [2, 6]
+        ],
+        "key": {
+          "stem": 1,
+          "leaf": 2,
+          "means": "12 marks"
+        }
+      },
+      "figure_check": {
+        "measure": "median"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t372-3",
+      "stem_md": "The stem-and-leaf diagram shows the marks of a class in a test.\n\nWork out the median mark.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $11$ marks, already in order.\n\nThe middle one is number $6$: $25$. Read the stem and the leaf together, not only the leaf.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Marks of class A",
+        "stems": [1, 2, 3, 4],
+        "right": [[6, 7, 9], [2, 5, 5], [1, 4, 8, 8], [3]],
+        "key": {
+          "stem": 1,
+          "leaf": 6,
+          "means": "16 marks"
+        }
+      },
+      "figure_check": {
+        "measure": "median"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t372-4",
+      "stem_md": "The stem-and-leaf diagram shows the marks of a class in a test.\n\nWork out the median mark.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $11$ marks, already in order.\n\nThe middle one is number $6$: $29$. Read the stem and the leaf together, not only the leaf.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 29,
+        "units": ["marks"]
+      },
+      "figure": {
+        "kind": "stem",
+        "title": "Marks of class A",
+        "stems": [1, 2, 3, 4],
+        "right": [[1, 3], [0, 6, 7, 9], [2, 3, 5, 8], [4]],
+        "key": {
+          "stem": 1,
+          "leaf": 1,
+          "means": "11 marks"
+        }
+      },
+      "figure_check": {
+        "measure": "median"
+      },
+      "figure_reads_answer": true
     }
   ],
   "quiz": {
@@ -739,122 +856,172 @@
     "questions": [
       {
         "ref": "sm01-total-stickers",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "sm02-total-laps",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "sm03-total-books",
+        "marks": 1,
         "slot": 1
       },
       {
-        "ref": "sm04-mean-goals",
-        "slot": 2
-      },
-      {
-        "ref": "sm05-mean-minutes",
-        "slot": 2
-      },
-      {
-        "ref": "sm06-mean-eggs",
-        "slot": 2
-      },
-      {
-        "ref": "sm07-row-means",
-        "slot": 3
-      },
-      {
-        "ref": "sm08-right-way",
-        "slot": 3
-      },
-      {
-        "ref": "sm09-divide-by",
-        "slot": 3
-      },
-      {
-        "ref": "sm10-best-phone",
-        "slot": 4
-      },
-      {
-        "ref": "sm11-pulled-down",
-        "slot": 4
-      },
-      {
-        "ref": "sm12-mean-ok",
-        "slot": 4
-      },
-      {
-        "ref": "sm13-mode-poor",
-        "slot": 5
-      },
-      {
-        "ref": "sm14-mode-good",
-        "slot": 5
-      },
-      {
-        "ref": "sm15-median-monster",
-        "slot": 5
-      },
-      {
-        "ref": "sm16-pct-cards",
-        "slot": 6
-      },
-      {
-        "ref": "sm17-pct-pass",
-        "slot": 6
-      },
-      {
-        "ref": "sm18-pct-late",
-        "slot": 6
-      },
-      {
-        "ref": "sm19-frac-third",
-        "slot": 7
-      },
-      {
-        "ref": "sm20-frac-half",
-        "slot": 7
-      },
-      {
-        "ref": "sm21-frac-quarter",
-        "slot": 7
-      },
-      {
-        "ref": "sm22-nokey-mean",
-        "slot": 8
-      },
-      {
-        "ref": "sm23-nokey-row",
-        "slot": 8
-      },
-      {
-        "ref": "sm24-nokey-why",
-        "slot": 8
-      },
-      {
-        "ref": "sm25-three-shortest",
-        "slot": 9
-      },
-      {
-        "ref": "sm26-three-range",
-        "slot": 9
-      },
-      {
-        "ref": "sm27-three-mean",
-        "slot": 9
-      },
-      {
         "ref": "sm28-advantage",
-        "slot": 10
+        "marks": 1,
+        "slot": 1
       },
       {
         "ref": "sm29-disadvantage",
-        "slot": 10
+        "marks": 1,
+        "slot": 1
       },
       {
         "ref": "sm30-claim",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "sm07-row-means",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "sm08-right-way",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "sm09-divide-by",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "sm10-best-phone",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "sm11-pulled-down",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "sm12-mean-ok",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "sm13-mode-poor",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "sm14-mode-good",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "sm15-median-monster",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "sm16-pct-cards",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "sm17-pct-pass",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "sm18-pct-late",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "sm19-frac-third",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "sm20-frac-half",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "sm21-frac-quarter",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "sm22-nokey-mean",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "sm23-nokey-row",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "sm24-nokey-why",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "sm25-three-shortest",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "sm26-three-range",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "sm27-three-mean",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t372-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t372-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t372-3",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t372-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "sm04-mean-goals",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "sm05-mean-minutes",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "sm06-mean-eggs",
+        "marks": 2,
         "slot": 10
       }
     ]

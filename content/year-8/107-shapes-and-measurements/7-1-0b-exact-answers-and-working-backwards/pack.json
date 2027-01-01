@@ -972,6 +972,62 @@
       "marks": 3,
       "calculator": true,
       "tags": ["level-2", "inverse", "area", "circumference", "multi-step", "context"]
+    },
+    {
+      "ref": "bank-t191-1",
+      "stem_md": "Two circles have the same centre. Their radii are $7$ cm and $11$ cm.\n\nHow much longer is the circumference of the larger circle? Give your answer in terms of $\\pi$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use $C = 2 \\pi r$ for each circle.\n\n$2 \\times \\pi \\times 11 = 22\\pi$ and $2 \\times \\pi \\times 7 = 14\\pi$.\n\nThe difference is $22\\pi - 14\\pi = 8\\pi$ cm.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["8pi"],
+        "form": "in_terms_of_pi",
+        "units": ["cm"]
+      }
+    },
+    {
+      "ref": "bank-t191-2",
+      "stem_md": "Two circles have the same centre. Their radii are $5$ cm and $12$ cm.\n\nHow much longer is the circumference of the larger circle? Give your answer in terms of $\\pi$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use $C = 2 \\pi r$ for each circle.\n\n$2 \\times \\pi \\times 12 = 24\\pi$ and $2 \\times \\pi \\times 5 = 10\\pi$.\n\nThe difference is $24\\pi - 10\\pi = 14\\pi$ cm.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["14pi"],
+        "form": "in_terms_of_pi",
+        "units": ["cm"]
+      }
+    },
+    {
+      "ref": "bank-t191-3",
+      "stem_md": "Two circles have the same centre. Their radii are $3$ cm and $13$ cm.\n\nHow much longer is the circumference of the larger circle? Give your answer in terms of $\\pi$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use $C = 2 \\pi r$ for each circle.\n\n$2 \\times \\pi \\times 13 = 26\\pi$ and $2 \\times \\pi \\times 3 = 6\\pi$.\n\nThe difference is $26\\pi - 6\\pi = 20\\pi$ cm.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["20pi"],
+        "form": "in_terms_of_pi",
+        "units": ["cm"]
+      }
+    },
+    {
+      "ref": "bank-t191-4",
+      "stem_md": "Two circles have the same centre. Their radii are $8$ cm and $15$ cm.\n\nHow much longer is the circumference of the larger circle? Give your answer in terms of $\\pi$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use $C = 2 \\pi r$ for each circle.\n\n$2 \\times \\pi \\times 15 = 30\\pi$ and $2 \\times \\pi \\times 8 = 16\\pi$.\n\nThe difference is $30\\pi - 16\\pi = 14\\pi$ cm.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["14pi"],
+        "form": "in_terms_of_pi",
+        "units": ["cm"]
+      }
     }
   ],
   "quiz": {
@@ -979,135 +1035,188 @@
     "questions": [
       {
         "ref": "q02-circumference-in-pi",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "b01-circumference-in-pi",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "b02-circumference-in-pi",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "b24-mistake-root",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "b25-mistake-half",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "b26-mistake-pi",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "q04-area-in-pi",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "s01-area-quarter-units",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "b03-area-in-pi",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "q13-area-diameter-in-pi",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "b04-area-diameter-in-pi",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "b05-area-diameter-in-pi",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "b06-exact-or-rounded",
+        "marks": 1,
         "slot": 4
       },
       {
         "ref": "b07-in-terms-means",
+        "marks": 1,
         "slot": 4
       },
       {
         "ref": "b08-why-in-terms",
+        "marks": 1,
         "slot": 4
       },
       {
         "ref": "b09-radius-from-area-pi",
+        "marks": 1,
         "slot": 5
       },
       {
         "ref": "b10-radius-from-area-pi",
+        "marks": 1,
         "slot": 5
       },
       {
         "ref": "b11-radius-from-area-pi",
+        "marks": 1,
         "slot": 5
       },
       {
-        "ref": "b12-radius-from-area",
+        "ref": "bank-t191-1",
+        "marks": 2,
         "slot": 6
+      },
+      {
+        "ref": "bank-t191-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t191-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t191-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "b12-radius-from-area",
+        "marks": 2,
+        "slot": 7
       },
       {
         "ref": "b13-radius-from-area",
-        "slot": 6
+        "marks": 2,
+        "slot": 7
       },
       {
         "ref": "b14-radius-from-area",
-        "slot": 6
-      },
-      {
-        "ref": "s05-diameter-from-area",
+        "marks": 2,
         "slot": 7
-      },
-      {
-        "ref": "b15-diameter-from-area",
-        "slot": 7
-      },
-      {
-        "ref": "b16-diameter-from-area",
-        "slot": 7
-      },
-      {
-        "ref": "q10-radius-from-circumference",
-        "slot": 8
-      },
-      {
-        "ref": "s03-radius-from-circumference",
-        "slot": 8
-      },
-      {
-        "ref": "b17-radius-from-circumference",
-        "slot": 8
-      },
-      {
-        "ref": "b18-area-from-circumference",
-        "slot": 9
-      },
-      {
-        "ref": "b19-area-from-circumference",
-        "slot": 9
-      },
-      {
-        "ref": "b20-area-from-circumference",
-        "slot": 9
       },
       {
         "ref": "b21-circumference-from-area",
-        "slot": 10
+        "marks": 2,
+        "slot": 7
       },
       {
         "ref": "b22-circumference-from-area",
-        "slot": 10
+        "marks": 2,
+        "slot": 7
       },
       {
         "ref": "b23-circumference-from-area",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "s05-diameter-from-area",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "b15-diameter-from-area",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "b16-diameter-from-area",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "q10-radius-from-circumference",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "s03-radius-from-circumference",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "b17-radius-from-circumference",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "b18-area-from-circumference",
+        "marks": 2,
         "slot": 10
       },
       {
-        "ref": "b24-mistake-root",
-        "slot": 11
+        "ref": "b19-area-from-circumference",
+        "marks": 2,
+        "slot": 10
       },
       {
-        "ref": "b25-mistake-half",
-        "slot": 11
-      },
-      {
-        "ref": "b26-mistake-pi",
-        "slot": 11
+        "ref": "b20-area-from-circumference",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

@@ -138,25 +138,387 @@
       "marks": 1,
       "calculator": false,
       "tags": ["roots", "estimation", "level-2"]
+    },
+    {
+      "ref": "bank-t102-1",
+      "stem_md": "$\\sqrt{68}$ lies between two whole numbers that are next to each other.\n\nWrite down the smaller one.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the square numbers on each side of $68$.\n\n$64 < 68 < 81$, so the root lies between $8$ and $9$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8
+      }
+    },
+    {
+      "ref": "bank-t102-2",
+      "stem_md": "$\\sqrt{53}$ lies between two whole numbers that are next to each other.\n\nWrite down the smaller one.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the square numbers on each side of $53$.\n\n$49 < 53 < 64$, so the root lies between $7$ and $8$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7
+      }
+    },
+    {
+      "ref": "bank-t102-3",
+      "stem_md": "$\\sqrt{90}$ lies between two whole numbers that are next to each other.\n\nWrite down the smaller one.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the square numbers on each side of $90$.\n\n$81 < 90 < 100$, so the root lies between $9$ and $10$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      }
+    },
+    {
+      "ref": "bank-t102-4",
+      "stem_md": "$\\sqrt{130}$ lies between two whole numbers that are next to each other.\n\nWrite down the smaller one.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the square numbers on each side of $130$.\n\n$121 < 130 < 144$, so the root lies between $11$ and $12$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "bank-t103-1",
+      "stem_md": "Which whole number is closest to $\\sqrt[3]{60}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare with cube numbers.\n\n$3^3 = 27$, $4^3 = 64$ and $5^3 = 125$. The nearest to $60$ is $64$. This is a cube root: do not divide $60$ by $3$ or take the square root.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8$"
+        },
+        {
+          "id": "b",
+          "text_md": "$24$"
+        },
+        {
+          "id": "c",
+          "text_md": "$4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t103-2",
+      "stem_md": "Which whole number is closest to $\\sqrt[3]{120}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare with cube numbers.\n\n$4^3 = 64$, $5^3 = 125$ and $6^3 = 216$. The nearest to $120$ is $125$. This is a cube root: do not divide $120$ by $3$ or take the square root.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$10$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$48$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t103-3",
+      "stem_md": "Which whole number is closest to $\\sqrt[3]{30}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare with cube numbers.\n\n$2^3 = 8$, $3^3 = 27$ and $4^3 = 64$. The nearest to $30$ is $27$. This is a cube root: do not divide $30$ by $3$ or take the square root.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$12$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t103-4",
+      "stem_md": "Which whole number is closest to $\\sqrt[3]{200}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare with cube numbers.\n\n$5^3 = 125$, $6^3 = 216$ and $7^3 = 343$. The nearest to $200$ is $216$. This is a cube root: do not divide $200$ by $3$ or take the square root.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$80$"
+        },
+        {
+          "id": "c",
+          "text_md": "$12$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t106-1",
+      "stem_md": "$n$ is a whole number and $4 < \\sqrt{n} < 4.5$.\n\nHow many possible values of $n$ are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Square all three parts: $16 < n < 20.25$.\n\nThe whole numbers go from $17$ to $20$, so there are $4$. $16$ itself does not count, because its root is exactly $4$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "bank-t106-2",
+      "stem_md": "$n$ is a whole number and $6 < \\sqrt{n} < 6.5$.\n\nHow many possible values of $n$ are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Square all three parts: $36 < n < 42.25$.\n\nThe whole numbers go from $37$ to $42$, so there are $6$. $36$ itself does not count, because its root is exactly $6$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "bank-t106-3",
+      "stem_md": "$n$ is a whole number and $7 < \\sqrt{n} < 7.5$.\n\nHow many possible values of $n$ are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Square all three parts: $49 < n < 56.25$.\n\nThe whole numbers go from $50$ to $56$, so there are $7$. $49$ itself does not count, because its root is exactly $7$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "bank-t106-4",
+      "stem_md": "$n$ is a whole number and $9 < \\sqrt{n} < 9.5$.\n\nHow many possible values of $n$ are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Square all three parts: $81 < n < 90.25$.\n\nThe whole numbers go from $82$ to $90$, so there are $9$. $81$ itself does not count, because its root is exactly $9$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "bank-t286-1",
+      "stem_md": "$x$ is a whole number and $1 < \\sqrt[3]{x} < 2$.\n\nHow many possible values of $x$ are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Cube all three parts: $1 < x < 8$.\n\nThe whole numbers go from $2$ to $7$. That is $7 - 1 = 6$ numbers. $1$ and $8$ are not included.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "bank-t286-2",
+      "stem_md": "$x$ is a whole number and $2 < \\sqrt[3]{x} < 3$.\n\nHow many possible values of $x$ are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Cube all three parts: $8 < x < 27$.\n\nThe whole numbers go from $9$ to $26$. That is $26 - 8 = 18$ numbers. $8$ and $27$ are not included.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "bank-t286-3",
+      "stem_md": "$x$ is a whole number and $3 < \\sqrt[3]{x} < 4$.\n\nHow many possible values of $x$ are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Cube all three parts: $27 < x < 64$.\n\nThe whole numbers go from $28$ to $63$. That is $63 - 27 = 36$ numbers. $27$ and $64$ are not included.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["values"]
+      }
+    },
+    {
+      "ref": "bank-t286-4",
+      "stem_md": "$x$ is a whole number and $4 < \\sqrt[3]{x} < 5$.\n\nHow many possible values of $x$ are there?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Cube all three parts: $64 < x < 125$.\n\nThe whole numbers go from $65$ to $124$. That is $124 - 64 = 60$ numbers. $64$ and $125$ are not included.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["values"]
+      }
     }
   ],
   "quiz": {
     "title": "Estimating roots: quiz",
     "questions": [
       {
-        "ref": "between-50"
+        "ref": "bank-t102-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "between-90"
+        "ref": "bank-t102-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "nearer-40"
+        "ref": "bank-t103-1",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "between-cbrt-100"
+        "ref": "bank-t103-2",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "largest-root"
+        "ref": "bank-t103-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "between-50",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "largest-root",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "between-90",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t102-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "nearer-40",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t103-4",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "between-cbrt-100",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t102-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t106-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t106-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t106-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t106-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t286-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t286-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t286-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t286-4",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

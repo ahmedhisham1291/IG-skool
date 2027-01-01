@@ -989,129 +989,667 @@
         "lists and tree diagrams",
         "outcomes"
       ]
+    },
+    {
+      "ref": "bank-t087-1",
+      "stem_md": "Two fair spinners are spun. One has the numbers $1$ to $6$, the other $1$ to $4$. The diagram shows all the outcomes. The loop is round the outcomes where both numbers are the same.\n\nWork out the probability that the two numbers are different. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There are $4 \\times 6 = 24$ equally likely outcomes.\n\n$4$ of them have two equal numbers, so $20$ have different numbers.\n\nThe probability is $\\frac{20}{24} = \\frac{5}{6}$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.8333333333333334,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      },
+      "figure": {
+        "kind": "outcomes",
+        "across": ["1", "2", "3", "4", "5", "6"],
+        "up": ["1", "2", "3", "4"],
+        "across_label": "First spinner",
+        "up_label": "Second spinner",
+        "loops": [
+          {
+            "from": [0, 0],
+            "to": [3, 3],
+            "slant": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(4*6 - 4) / (4*6) = 20/24"
+      }
+    },
+    {
+      "ref": "bank-t087-2",
+      "stem_md": "Two fair spinners are spun. One has the numbers $1$ to $8$, the other $1$ to $5$. The diagram shows all the outcomes. The loop is round the outcomes where both numbers are the same.\n\nWork out the probability that the two numbers are different. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There are $5 \\times 8 = 40$ equally likely outcomes.\n\n$5$ of them have two equal numbers, so $35$ have different numbers.\n\nThe probability is $\\frac{35}{40} = \\frac{7}{8}$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.875,
+        "allow_fraction": true,
+        "form": "fraction"
+      },
+      "figure": {
+        "kind": "outcomes",
+        "across": ["1", "2", "3", "4", "5", "6", "7", "8"],
+        "up": ["1", "2", "3", "4", "5"],
+        "across_label": "First spinner",
+        "up_label": "Second spinner",
+        "loops": [
+          {
+            "from": [0, 0],
+            "to": [4, 4],
+            "slant": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(5*8 - 5) / (5*8) = 35/40"
+      }
+    },
+    {
+      "ref": "bank-t087-3",
+      "stem_md": "Two fair spinners are spun. One has the numbers $1$ to $8$, the other $1$ to $4$. The diagram shows all the outcomes. The loop is round the outcomes where both numbers are the same.\n\nWork out the probability that the two numbers are different. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There are $4 \\times 8 = 32$ equally likely outcomes.\n\n$4$ of them have two equal numbers, so $28$ have different numbers.\n\nThe probability is $\\frac{28}{32} = \\frac{7}{8}$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.875,
+        "allow_fraction": true,
+        "form": "fraction"
+      },
+      "figure": {
+        "kind": "outcomes",
+        "across": ["1", "2", "3", "4", "5", "6", "7", "8"],
+        "up": ["1", "2", "3", "4"],
+        "across_label": "First spinner",
+        "up_label": "Second spinner",
+        "loops": [
+          {
+            "from": [0, 0],
+            "to": [3, 3],
+            "slant": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(4*8 - 4) / (4*8) = 28/32"
+      }
+    },
+    {
+      "ref": "bank-t087-4",
+      "stem_md": "Two fair spinners are spun. One has the numbers $1$ to $6$, the other $1$ to $5$. The diagram shows all the outcomes. The loop is round the outcomes where both numbers are the same.\n\nWork out the probability that the two numbers are different. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There are $5 \\times 6 = 30$ equally likely outcomes.\n\n$5$ of them have two equal numbers, so $25$ have different numbers.\n\nThe probability is $\\frac{25}{30} = \\frac{5}{6}$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.8333333333333334,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      },
+      "figure": {
+        "kind": "outcomes",
+        "across": ["1", "2", "3", "4", "5", "6"],
+        "up": ["1", "2", "3", "4", "5"],
+        "across_label": "First spinner",
+        "up_label": "Second spinner",
+        "loops": [
+          {
+            "from": [0, 0],
+            "to": [4, 4],
+            "slant": true
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(5*6 - 5) / (5*6) = 25/30"
+      }
+    },
+    {
+      "ref": "bank-t356-1",
+      "stem_md": "One bag holds $5$ counters, each with a different number. Another bag holds $10$ counters, each with a different letter. Salma picks one counter from each bag.\n\nHow many different outcomes are possible?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each of the $5$ numbers can go with each of the $10$ letters: $5 \\times 10 = 50$. Adding $5 + 10$ counts the counters, not the pairs.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "units": ["outcomes"]
+      }
+    },
+    {
+      "ref": "bank-t356-2",
+      "stem_md": "One bag holds $4$ counters, each with a different number. Another bag holds $7$ counters, each with a different letter. Salma picks one counter from each bag.\n\nHow many different outcomes are possible?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each of the $4$ numbers can go with each of the $7$ letters: $4 \\times 7 = 28$. Adding $4 + 7$ counts the counters, not the pairs.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 28,
+        "units": ["outcomes"]
+      }
+    },
+    {
+      "ref": "bank-t356-3",
+      "stem_md": "One bag holds $6$ counters, each with a different number. Another bag holds $9$ counters, each with a different letter. Salma picks one counter from each bag.\n\nHow many different outcomes are possible?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each of the $6$ numbers can go with each of the $9$ letters: $6 \\times 9 = 54$. Adding $6 + 9$ counts the counters, not the pairs.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 54,
+        "units": ["outcomes"]
+      }
+    },
+    {
+      "ref": "bank-t356-4",
+      "stem_md": "One bag holds $3$ counters, each with a different number. Another bag holds $12$ counters, each with a different letter. Salma picks one counter from each bag.\n\nHow many different outcomes are possible?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each of the $3$ numbers can go with each of the $12$ letters: $3 \\times 12 = 36$. Adding $3 + 12$ counts the counters, not the pairs.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["outcomes"]
+      }
+    },
+    {
+      "ref": "bank-t357-1",
+      "stem_md": "A spinner can show the digits $1$ and $2$. Omar spins it $3$ times and writes the digits in order to make a number with $3$ digits.\n\nHow many different numbers can he make?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each spin has $2$ possible digits, and the same digit can come again.\n\n$2 \\times 2 \\times 2 = 8$ different numbers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "bank-t357-2",
+      "stem_md": "A spinner can show the digits $1$, $2$ and $3$. Omar spins it $2$ times and writes the digits in order to make a number with $2$ digits.\n\nHow many different numbers can he make?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each spin has $3$ possible digits, and the same digit can come again.\n\n$3 \\times 3 = 9$ different numbers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "bank-t357-3",
+      "stem_md": "A spinner can show the digits $1$ and $2$. Omar spins it $4$ times and writes the digits in order to make a number with $4$ digits.\n\nHow many different numbers can he make?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each spin has $2$ possible digits, and the same digit can come again.\n\n$2 \\times 2 \\times 2 \\times 2 = 16$ different numbers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "bank-t357-4",
+      "stem_md": "A spinner can show the digits $1$, $2$ and $3$. Omar spins it $3$ times and writes the digits in order to make a number with $3$ digits.\n\nHow many different numbers can he make?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each spin has $3$ possible digits, and the same digit can come again.\n\n$3 \\times 3 \\times 3 = 27$ different numbers.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 27,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "bank-t358-1",
+      "stem_md": "Hana has these number cards: $2, 2, 5, 5$. She puts all the cards in a row to make a number.\n\nHow many different numbers can she make?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work in order, starting with the smallest number: $2255, \\; 2525, \\; 2552, \\; 5225, \\; 5252, \\; 5522$.\n\nThat is $6$ numbers. Two cards with the same digit can change places without making a new number.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "bank-t358-2",
+      "stem_md": "Hana has these number cards: $3, 3, 3, 8$. She puts all the cards in a row to make a number.\n\nHow many different numbers can she make?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work in order, starting with the smallest number: $3338, \\; 3383, \\; 3833, \\; 8333$.\n\nThat is $4$ numbers. Two cards with the same digit can change places without making a new number.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "bank-t358-3",
+      "stem_md": "Hana has these number cards: $5, 5, 7$. She puts all the cards in a row to make a number.\n\nHow many different numbers can she make?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work in order, starting with the smallest number: $557, \\; 575, \\; 755$.\n\nThat is $3$ numbers. Two cards with the same digit can change places without making a new number.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "bank-t358-4",
+      "stem_md": "Hana has these number cards: $1, 4, 4, 6$. She puts all the cards in a row to make a number.\n\nHow many different numbers can she make?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work in order. With $1$ first there are $3$: $1446, 1464, 1644$. With $6$ first there are also $3$.\n\nWith $4$ first the cards $1, 4, 6$ are left, and they make $6$ orders.\n\n$3 + 3 + 6 = 12$. The two cards with $4$ can change places without making a new number.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["numbers"]
+      }
+    },
+    {
+      "ref": "bank-t359-1",
+      "stem_md": "A fair spinner has the numbers $1$ to $4$. It is spun twice and the two numbers are added. The table shows the possible totals.\n\nWork out the probability that the total is $5$. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The table has $4 \\times 4 = 16$ equally likely totals.\n\nThe total $5$ is there $4$ times, so the probability is $\\frac{4}{16} = \\frac{1}{4}$. The totals themselves are not equally likely.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.25,
+        "allow_fraction": true,
+        "form": "fraction"
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "both",
+        "rows": [
+          [null, "1", "2", "3", "4"],
+          ["1", "2", "3", "4", "5"],
+          ["2", "3", "4", "5", "6"],
+          ["3", "4", "5", "6", "7"],
+          ["4", "5", "6", "7", "8"]
+        ]
+      },
+      "figure_check": {
+        "measure": "share_of_cells",
+        "value": "5"
+      }
+    },
+    {
+      "ref": "bank-t359-2",
+      "stem_md": "A fair spinner has the numbers $1$ to $5$. It is spun twice and the two numbers are added. The table shows the possible totals.\n\nWork out the probability that the total is $4$. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The table has $5 \\times 5 = 25$ equally likely totals.\n\nThe total $4$ is there $3$ times, so the probability is $\\frac{3}{25}$. The totals themselves are not equally likely.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.12,
+        "allow_fraction": true,
+        "form": "fraction"
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "both",
+        "rows": [
+          [null, "1", "2", "3", "4", "5"],
+          ["1", "2", "3", "4", "5", "6"],
+          ["2", "3", "4", "5", "6", "7"],
+          ["3", "4", "5", "6", "7", "8"],
+          ["4", "5", "6", "7", "8", "9"],
+          ["5", "6", "7", "8", "9", "10"]
+        ]
+      },
+      "figure_check": {
+        "measure": "share_of_cells",
+        "value": "4"
+      }
+    },
+    {
+      "ref": "bank-t359-3",
+      "stem_md": "A fair spinner has the numbers $1$ to $6$. It is spun twice and the two numbers are added. The table shows the possible totals.\n\nWork out the probability that the total is $4$. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The table has $6 \\times 6 = 36$ equally likely totals.\n\nThe total $4$ is there $3$ times, so the probability is $\\frac{3}{36} = \\frac{1}{12}$. The totals themselves are not equally likely.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.08333333333333333,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "both",
+        "rows": [
+          [null, "1", "2", "3", "4", "5", "6"],
+          ["1", "2", "3", "4", "5", "6", "7"],
+          ["2", "3", "4", "5", "6", "7", "8"],
+          ["3", "4", "5", "6", "7", "8", "9"],
+          ["4", "5", "6", "7", "8", "9", "10"],
+          ["5", "6", "7", "8", "9", "10", "11"],
+          ["6", "7", "8", "9", "10", "11", "12"]
+        ]
+      },
+      "figure_check": {
+        "measure": "share_of_cells",
+        "value": "4"
+      }
+    },
+    {
+      "ref": "bank-t359-4",
+      "stem_md": "A fair spinner has the numbers $1$ to $4$. It is spun twice and the two numbers are added. The table shows the possible totals.\n\nWork out the probability that the total is $3$. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The table has $4 \\times 4 = 16$ equally likely totals.\n\nThe total $3$ is there $2$ times, so the probability is $\\frac{2}{16} = \\frac{1}{8}$. The totals themselves are not equally likely.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.125,
+        "allow_fraction": true,
+        "form": "fraction"
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "both",
+        "rows": [
+          [null, "1", "2", "3", "4"],
+          ["1", "2", "3", "4", "5"],
+          ["2", "3", "4", "5", "6"],
+          ["3", "4", "5", "6", "7"],
+          ["4", "5", "6", "7", "8"]
+        ]
+      },
+      "figure_check": {
+        "measure": "share_of_cells",
+        "value": "3"
+      }
     }
   ],
   "quiz": {
     "title": "Lists and tree diagrams: quiz",
     "questions": [
       {
-        "ref": "lt01-list-coins",
+        "ref": "bank-t087-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t087-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t087-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t087-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t356-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t356-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t356-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t356-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t357-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t357-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t357-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t357-4",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "lt01-list-coins",
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "lt02-list-counters",
-        "slot": 1
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "lt03-list-two-cards",
-        "slot": 1
-      },
-      {
-        "ref": "lt04-missing-149",
-        "slot": 2
-      },
-      {
-        "ref": "lt05-missing-358",
-        "slot": 2
-      },
-      {
-        "ref": "lt06-missing-267",
-        "slot": 2
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "lt07-two-tails",
-        "slot": 3
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "lt08-head-and-tail",
-        "slot": 3
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "lt09-not-two-reds",
-        "slot": 3
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "lt04-missing-149",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "lt05-missing-358",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "lt06-missing-267",
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "lt13-tree-path",
-        "slot": 4
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "lt14-tree-ends",
-        "slot": 4
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "lt15-tree-and-table",
-        "slot": 4
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t358-1",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t358-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t358-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t358-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t359-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t359-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t359-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t359-4",
+        "marks": 2,
+        "slot": 7
       },
       {
         "ref": "lt16-mistake-two-coins",
-        "slot": 5
+        "marks": 2,
+        "slot": 8
       },
       {
         "ref": "lt17-mistake-three-coins",
-        "slot": 5
+        "marks": 2,
+        "slot": 8
       },
       {
         "ref": "lt18-mistake-cards",
-        "slot": 5
-      },
-      {
-        "ref": "lt10-two-blues-one-red",
-        "slot": 6
-      },
-      {
-        "ref": "lt11-not-three-tails",
-        "slot": 6
-      },
-      {
-        "ref": "lt12-more-tails",
-        "slot": 6
+        "marks": 2,
+        "slot": 8
       },
       {
         "ref": "lt19-cards-over-300",
-        "slot": 7
+        "marks": 2,
+        "slot": 8
       },
       {
         "ref": "lt20-cards-even",
-        "slot": 7
+        "marks": 2,
+        "slot": 8
       },
       {
         "ref": "lt21-cards-under-500",
-        "slot": 7
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "lt10-two-blues-one-red",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "lt11-not-three-tails",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "lt12-more-tails",
+        "marks": 2,
+        "slot": 9
       },
       {
         "ref": "lt22-four-cards-even",
-        "slot": 8
+        "marks": 2,
+        "slot": 9
       },
       {
         "ref": "lt23-four-cards-includes-5",
-        "slot": 8
+        "marks": 2,
+        "slot": 9
       },
       {
         "ref": "lt24-four-cards-not-81",
-        "slot": 8
+        "marks": 2,
+        "slot": 9
       },
       {
         "ref": "lt25-three-of-four-odd",
-        "slot": 9
+        "marks": 3,
+        "slot": 10
       },
       {
         "ref": "lt26-three-of-four-under-400",
-        "slot": 9
+        "marks": 3,
+        "slot": 10
       },
       {
         "ref": "lt27-three-of-four-even",
-        "slot": 9
+        "marks": 3,
+        "slot": 10
       },
       {
         "ref": "lt28-four-coins-two-two",
+        "marks": 3,
         "slot": 10
       },
       {
         "ref": "lt29-four-coins-one-tail",
+        "marks": 3,
         "slot": 10
       },
       {
         "ref": "lt30-four-coins-not-all-heads",
+        "marks": 3,
         "slot": 10
       }
     ]

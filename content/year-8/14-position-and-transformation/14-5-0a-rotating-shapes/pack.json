@@ -726,6 +726,54 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "centre of rotation", "rotation"]
+    },
+    {
+      "ref": "bank-t344-1",
+      "stem_md": "The point $P(5, 3)$ is rotated $90^\\circ$ anticlockwise about the point $(2, 1)$.\n\nWork out the coordinates of its image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "From the centre to $P$ is $3$ across and $2$ up.\n\nAfter a quarter turn anticlockwise, across becomes up, and up becomes left. So go $2$ to the left and $3$ up: $(0, 4)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 4)"]
+      }
+    },
+    {
+      "ref": "bank-t344-2",
+      "stem_md": "The point $P(6, 4)$ is rotated $90^\\circ$ anticlockwise about the point $(1, 2)$.\n\nWork out the coordinates of its image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "From the centre to $P$ is $5$ across and $2$ up.\n\nAfter a quarter turn anticlockwise, across becomes up, and up becomes left. So go $2$ to the left and $5$ up: $(-1, 7)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-1, 7)"]
+      }
+    },
+    {
+      "ref": "bank-t344-3",
+      "stem_md": "The point $P(4, 7)$ is rotated $90^\\circ$ anticlockwise about the point $(3, 3)$.\n\nWork out the coordinates of its image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "From the centre to $P$ is $1$ across and $4$ up.\n\nAfter a quarter turn anticlockwise, across becomes up, and up becomes left. So go $4$ to the left and $1$ up: $(-1, 4)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-1, 4)"]
+      }
+    },
+    {
+      "ref": "bank-t344-4",
+      "stem_md": "The point $P(7, 6)$ is rotated $90^\\circ$ anticlockwise about the point $(2, 4)$.\n\nWork out the coordinates of its image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "From the centre to $P$ is $5$ across and $2$ up.\n\nAfter a quarter turn anticlockwise, across becomes up, and up becomes left. So go $2$ to the left and $5$ up: $(0, 9)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 9)"]
+      }
     }
   ],
   "quiz": {
@@ -733,122 +781,172 @@
     "questions": [
       {
         "ref": "k-tracing-a",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "k-tracing-b",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "k-tracing-c",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "k-wrong-centre-a",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "k-wrong-centre-b",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "k-wrong-centre-c",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "k-turn-the-line-a",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "k-turn-the-line-b",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "k-turn-the-line-c",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "k-centre-vertex-a",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "k-centre-vertex-b",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "k-centre-vertex-c",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "ro04-half-origin-a",
+        "marks": 1,
         "slot": 4
       },
       {
         "ref": "ro05-half-origin-b",
+        "marks": 1,
         "slot": 4
       },
       {
         "ref": "ro06-half-origin-c",
+        "marks": 1,
         "slot": 4
       },
       {
         "ref": "ro07-cw-origin-a",
+        "marks": 1,
         "slot": 5
       },
       {
         "ref": "ro08-cw-origin-b",
+        "marks": 1,
         "slot": 5
       },
       {
         "ref": "ro09-cw-origin-c",
+        "marks": 1,
         "slot": 5
       },
       {
         "ref": "ro10-acw-origin-a",
+        "marks": 1,
         "slot": 6
       },
       {
         "ref": "ro11-acw-origin-b",
+        "marks": 1,
         "slot": 6
       },
       {
         "ref": "ro12-acw-origin-c",
+        "marks": 1,
         "slot": 6
       },
       {
         "ref": "k-wrong-direction-a",
+        "marks": 1,
         "slot": 7
       },
       {
         "ref": "k-wrong-direction-b",
+        "marks": 1,
         "slot": 7
       },
       {
         "ref": "k-wrong-direction-c",
+        "marks": 1,
         "slot": 7
       },
       {
-        "ref": "k-wrong-centre-a",
+        "ref": "bank-t344-1",
+        "marks": 2,
         "slot": 8
       },
       {
-        "ref": "k-wrong-centre-b",
+        "ref": "bank-t344-2",
+        "marks": 2,
         "slot": 8
       },
       {
-        "ref": "k-wrong-centre-c",
+        "ref": "bank-t344-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t344-4",
+        "marks": 2,
         "slot": 8
       },
       {
         "ref": "ro16-half-centre-a",
+        "marks": 2,
         "slot": 9
       },
       {
         "ref": "ro17-half-centre-b",
+        "marks": 2,
         "slot": 9
       },
       {
         "ref": "ro18-half-centre-c",
+        "marks": 2,
         "slot": 9
       },
       {
         "ref": "ro13-quarter-centre-a",
+        "marks": 2,
         "slot": 10
       },
       {
         "ref": "ro14-quarter-centre-b",
+        "marks": 2,
         "slot": 10
       },
       {
         "ref": "ro15-quarter-centre-c",
+        "marks": 2,
         "slot": 10
       }
     ]

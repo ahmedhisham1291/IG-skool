@@ -188,8 +188,8 @@ A question:
 - `slot` on a quiz or exam item (and on a `unit-test.json` item) makes it an alternative: each
   try shows one question per slot, so a kid who tries again finds different questions (the owner,
   21 Dec; docs/adr/0115 and docs/LESSON_PACK.md, "Fresh questions on each try"). Alternatives of a
-  slot test the same skill at the same difficulty and carry the same marks. A lesson quiz shows 8
-  slots with at least 2 alternatives each (3 preferred, so 16 to 24 quiz questions); a chapter
+  slot test the same skill at the same difficulty and carry the same marks. A lesson quiz shows 10
+  slots with at least 2 alternatives each (3 preferred, so 20 to 30 quiz questions; docs/adr/0187); a chapter
   exam totals 40 marks a try with at least 2 alternatives a slot (80 marks of exam questions).
 - Quiz title: `"<Lesson title>: practice"` (the four lessons).
 - Question figures: a pack can carry them as data (`figure`, `solution_figure`, `figure_check`,
@@ -282,7 +282,7 @@ section "End-of-unit tests"; docs/adr/0112). Do not write an `exam` in a lesson 
 | Tries | unlimited | `max_attempts`: `2` |
 | Time | none | `time_limit_s`: `2700` (45 minutes), or `2100` (35 minutes) for a smaller chapter |
 | Feedback | right or wrong and the worked solution after each answer | score and which answers were wrong; solutions only after the last attempt or a full-marks attempt |
-| Questions | at least 3 (`LESSON_MIN_QUIZ`); 8 slots of 2 to 3 alternatives preferred (section 3, `slot`) | **40 marks** a try, or **30 marks** for a smaller chapter; never below 30 |
+| Questions | at least 3 (`LESSON_MIN_QUIZ`); 10 slots of 2 to 3 alternatives (section 3, `slot`) | **40 marks** a try, or **30 marks** for a smaller chapter; never below 30 |
 | Level mix | mostly `level-1`, some `level-2`, at most 3 `level-3` | by eye, across the chapter's lessons |
 
 - A lesson is complete when its video, if it has a ready one, is watched to 90% and its quiz, if it
@@ -299,8 +299,8 @@ section "End-of-unit tests"; docs/adr/0112). Do not write an `exam` in a lesson 
   `packages/shared/src/lesson-pack/course-rules.ts`; slots count once each), and one with an exam.
   It fails a `unit-test.json` that is not one of the two chapter exam sizes in marks a try,
   `time_limit_s` and `max_attempts` (`CHAPTER_EXAM_SIZES`, same file). With slots it fails a slot
-  with fewer than 2 alternatives and warns on fewer than preferred and on a quiz of other than 8
-  slots (`packages/shared/src/pools/rules.ts`). The level mix is by eye.
+  with fewer than 2 alternatives and a quiz that does not show 10 questions (or all it has), and
+  warns on fewer than preferred (`packages/shared/src/pools/rules.ts`). The level mix is by eye.
 - A single-choice question is worth 1 mark. The content check warns (does not fail) on one worth
   more, in the question or in its quiz or exam item.
 - The four lessons have 32 to 37 questions in their packs.
@@ -934,7 +934,7 @@ Layout
 
 Pack
 [ ] pack.json passes the schema; no lab_slug; calculator and tags on every question
-[ ] Quiz at least 3 questions (mostly level 1), 8 slots preferred; no exam in the pack
+[ ] Quiz at least 3 questions (mostly level 1), 10 slots; no exam in the pack
 [ ] Or: "coming_soon": true with no quiz, until the quiz has 3 questions
 [ ] No "always, sometimes or never true" question anywhere
 [ ] About 6 spare questions (levels 1 to 3) for the end-of-unit test

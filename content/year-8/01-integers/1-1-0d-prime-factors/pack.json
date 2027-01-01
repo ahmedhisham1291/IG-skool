@@ -144,7 +144,10 @@
       "ref": "fmp-29-count-factors-index",
       "type": "numeric",
       "stem_md": "How many factors does $2^3 \\times 3^2$ have?",
-      "answer_key": { "value": 12, "units": ["factors"] },
+      "answer_key": {
+        "value": 12,
+        "units": ["factors"]
+      },
       "solution_md": "A factor is $2^p \\times 3^q$ with $p = 0, 1, 2$ or $3$ (four choices) and $q = 0, 1$ or $2$ (three choices).\n\nNumber of factors $= 4 \\times 3 =$ **$12$**.\n\nCheck: $2^3 \\times 3^2 = 72$, with factors $1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72$.",
       "marks": 3,
       "calculator": false,
@@ -211,34 +214,276 @@
       "marks": 1,
       "calculator": false,
       "tags": ["factors multiples primes", "primes", "prime factorisation", "fluency", "level-1"]
+    },
+    {
+      "ref": "bank-t008-1",
+      "stem_md": "$6^5 \\times 120$ is written as a product of prime factors.\n\nWhat is the power of $2$ in the product?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write each part with prime factors, then add the indices of $2$.\n\n$6^5 = 2^5 \\times 3^5$ and $120 = 2^3 \\times 3 \\times 5$.\n\nThe index of $2$ is $8$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8
+      }
+    },
+    {
+      "ref": "bank-t008-2",
+      "stem_md": "$6^4 \\times 135$ is written as a product of prime factors.\n\nWhat is the power of $2$ in the product?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write each part with prime factors, then add the indices of $2$.\n\n$6^4 = 2^4 \\times 3^4$ and $135 = 3^3 \\times 5$.\n\nThe index of $2$ is $4$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      }
+    },
+    {
+      "ref": "bank-t008-3",
+      "stem_md": "$6^6 \\times 75$ is written as a product of prime factors.\n\nWhat is the power of $2$ in the product?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write each part with prime factors, then add the indices of $2$.\n\n$6^6 = 2^6 \\times 3^6$ and $75 = 3 \\times 5^2$.\n\nThe index of $2$ is $6$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
+      }
+    },
+    {
+      "ref": "bank-t008-4",
+      "stem_md": "$6^5 \\times 180$ is written as a product of prime factors.\n\nWhat is the power of $2$ in the product?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write each part with prime factors, then add the indices of $2$.\n\n$6^5 = 2^5 \\times 3^5$ and $180 = 2^2 \\times 3^2 \\times 5$.\n\nThe index of $2$ is $7$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7
+      }
+    },
+    {
+      "ref": "own-1-1-1-0d-k1-1",
+      "stem_md": "Write $84$ as a product of its prime factors. Use powers where you can, and write $\\times$ between the numbers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Draw a factor tree: split $84$ into two factors, and go on until every end is prime.\n\nThe ends are $2$, $2$, $3$, $7$. Equal primes make a power: $84 = 2^2 \\times 3 \\times 7$.\n\nThe answer is **$2^{2} \\times 3 \\times 7$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2^2*3*7"],
+        "form": "power"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0d-k1-2",
+      "stem_md": "Write $90$ as a product of its prime factors. Use powers where you can, and write $\\times$ between the numbers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Draw a factor tree: split $90$ into two factors, and go on until every end is prime.\n\nThe ends are $2$, $3$, $3$, $5$. Equal primes make a power: $90 = 2 \\times 3^2 \\times 5$.\n\nThe answer is **$2 \\times 3^{2} \\times 5$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2*3^2*5"],
+        "form": "power"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0d-k1-3",
+      "stem_md": "Write $126$ as a product of its prime factors. Use powers where you can, and write $\\times$ between the numbers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Draw a factor tree: split $126$ into two factors, and go on until every end is prime.\n\nThe ends are $2$, $3$, $3$, $7$. Equal primes make a power: $126 = 2 \\times 3^2 \\times 7$.\n\nThe answer is **$2 \\times 3^{2} \\times 7$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2*3^2*7"],
+        "form": "power"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0d-k1-4",
+      "stem_md": "Write $132$ as a product of its prime factors. Use powers where you can, and write $\\times$ between the numbers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Draw a factor tree: split $132$ into two factors, and go on until every end is prime.\n\nThe ends are $2$, $2$, $3$, $11$. Equal primes make a power: $132 = 2^2 \\times 3 \\times 11$.\n\nThe answer is **$2^{2} \\times 3 \\times 11$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2^2*3*11"],
+        "form": "power"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0d-k1-5",
+      "stem_md": "Write $140$ as a product of its prime factors. Use powers where you can, and write $\\times$ between the numbers.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Draw a factor tree: split $140$ into two factors, and go on until every end is prime.\n\nThe ends are $2$, $2$, $5$, $7$. Equal primes make a power: $140 = 2^2 \\times 5 \\times 7$.\n\nThe answer is **$2^{2} \\times 5 \\times 7$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2^2*5*7"],
+        "form": "power"
+      }
+    },
+    {
+      "ref": "own-1-1-1-0d-k2-1",
+      "stem_md": "A number is written as $2^3 \\times 3^2 \\times 5$.\n\nWhat is the number?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out each power first, then multiply.\n\n$8 \\times 9 \\times 5 = 360$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 360
+      }
+    },
+    {
+      "ref": "own-1-1-1-0d-k2-2",
+      "stem_md": "A number is written as $2^2 \\times 3 \\times 5^2$.\n\nWhat is the number?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out each power first, then multiply.\n\n$4 \\times 3 \\times 25 = 300$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 300
+      }
+    },
+    {
+      "ref": "own-1-1-1-0d-k2-3",
+      "stem_md": "A number is written as $2^4 \\times 3 \\times 5$.\n\nWhat is the number?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out each power first, then multiply.\n\n$16 \\times 3 \\times 5 = 240$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 240
+      }
+    },
+    {
+      "ref": "own-1-1-1-0d-k2-4",
+      "stem_md": "A number is written as $2 \\times 3^3 \\times 5$.\n\nWhat is the number?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out each power first, then multiply.\n\n$2 \\times 27 \\times 5 = 270$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 270
+      }
     }
   ],
   "quiz": {
     "title": "Prime factors: quiz",
     "questions": [
       {
-        "ref": "fmp-03-pf-60"
+        "ref": "fmp-10-pf-126",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fmp-10-pf-126"
+        "ref": "fmp-31-pf-1000",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fmp-21-find-powers"
+        "ref": "fmp-32-distinct-primes-210",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fmp-23-make-square"
+        "ref": "own-1-1-1-0d-k2-1",
+        "marks": 2,
+        "slot": 2
       },
       {
-        "ref": "fmp-24-mistake-tree"
+        "ref": "own-1-1-1-0d-k2-2",
+        "marks": 2,
+        "slot": 2
       },
       {
-        "ref": "fmp-29-count-factors-index"
+        "ref": "own-1-1-1-0d-k1-1",
+        "marks": 2,
+        "slot": 3
       },
       {
-        "ref": "fmp-31-pf-1000"
+        "ref": "own-1-1-1-0d-k1-2",
+        "marks": 2,
+        "slot": 3
       },
       {
-        "ref": "fmp-32-distinct-primes-210"
+        "ref": "own-1-1-1-0d-k1-4",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "own-1-1-1-0d-k1-5",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t008-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t008-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t008-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t008-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "fmp-03-pf-60",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-1-1-1-0d-k2-4",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "fmp-21-find-powers",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-1-1-1-0d-k2-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "fmp-24-mistake-tree",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-1-1-1-0d-k1-3",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "fmp-23-make-square",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "fmp-29-count-factors-index",
+        "marks": 3,
+        "slot": 10
       }
     ]
   }

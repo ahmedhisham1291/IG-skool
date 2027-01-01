@@ -4,7 +4,1357 @@
   "lesson": {
     "title": "Angles and parallel lines",
     "summary": "Find corresponding and alternate angles on parallel lines.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t040-1",
+      "stem_md": "The lines with arrows are parallel.\n\nWhich angle is corresponding to angle $b$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Corresponding angles are in the same position at each crossing: both above or both below the parallel line, and on the same side of the line across.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "lines",
+        "figure": {
+          "form": "parallel",
+          "angle": 58,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_left",
+              "text": "a"
+            },
+            {
+              "line": 1,
+              "spot": "above_right",
+              "text": "b"
+            },
+            {
+              "line": 1,
+              "spot": "below_left",
+              "text": "d"
+            },
+            {
+              "line": 1,
+              "spot": "below_right",
+              "text": "c"
+            },
+            {
+              "line": 2,
+              "spot": "above_left",
+              "text": "e"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "f"
+            },
+            {
+              "line": 2,
+              "spot": "below_left",
+              "text": "h"
+            },
+            {
+              "line": 2,
+              "spot": "below_right",
+              "text": "g"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "pair": "corresponding",
+        "of": ["b", "f"]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$f$"
+        },
+        {
+          "id": "b",
+          "text_md": "$g$"
+        },
+        {
+          "id": "c",
+          "text_md": "$e$"
+        },
+        {
+          "id": "d",
+          "text_md": "$h$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t040-2",
+      "stem_md": "The lines with arrows are parallel.\n\nWhich angle is alternate to angle $d$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Alternate angles are between the parallel lines, on opposite sides of the line across them. They make a Z shape.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "lines",
+        "figure": {
+          "form": "parallel",
+          "angle": 64,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_left",
+              "text": "a"
+            },
+            {
+              "line": 1,
+              "spot": "above_right",
+              "text": "b"
+            },
+            {
+              "line": 1,
+              "spot": "below_left",
+              "text": "d"
+            },
+            {
+              "line": 1,
+              "spot": "below_right",
+              "text": "c"
+            },
+            {
+              "line": 2,
+              "spot": "above_left",
+              "text": "e"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "f"
+            },
+            {
+              "line": 2,
+              "spot": "below_left",
+              "text": "h"
+            },
+            {
+              "line": 2,
+              "spot": "below_right",
+              "text": "g"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "pair": "alternate",
+        "of": ["d", "f"]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$h$"
+        },
+        {
+          "id": "b",
+          "text_md": "$g$"
+        },
+        {
+          "id": "c",
+          "text_md": "$f$"
+        },
+        {
+          "id": "d",
+          "text_md": "$e$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t040-3",
+      "stem_md": "The lines with arrows are parallel.\n\nWhich angle is corresponding to angle $c$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Corresponding angles are in the same position at each crossing: both above or both below the parallel line, and on the same side of the line across.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "lines",
+        "figure": {
+          "form": "parallel",
+          "angle": 71,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_left",
+              "text": "a"
+            },
+            {
+              "line": 1,
+              "spot": "above_right",
+              "text": "b"
+            },
+            {
+              "line": 1,
+              "spot": "below_left",
+              "text": "d"
+            },
+            {
+              "line": 1,
+              "spot": "below_right",
+              "text": "c"
+            },
+            {
+              "line": 2,
+              "spot": "above_left",
+              "text": "e"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "f"
+            },
+            {
+              "line": 2,
+              "spot": "below_left",
+              "text": "h"
+            },
+            {
+              "line": 2,
+              "spot": "below_right",
+              "text": "g"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "pair": "corresponding",
+        "of": ["c", "g"]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$h$"
+        },
+        {
+          "id": "b",
+          "text_md": "$e$"
+        },
+        {
+          "id": "c",
+          "text_md": "$g$"
+        },
+        {
+          "id": "d",
+          "text_md": "$f$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t040-4",
+      "stem_md": "The lines with arrows are parallel.\n\nWhich angle is alternate to angle $c$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Alternate angles are between the parallel lines, on opposite sides of the line across them. They make a Z shape.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "lines",
+        "figure": {
+          "form": "parallel",
+          "angle": 52,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_left",
+              "text": "a"
+            },
+            {
+              "line": 1,
+              "spot": "above_right",
+              "text": "b"
+            },
+            {
+              "line": 1,
+              "spot": "below_left",
+              "text": "d"
+            },
+            {
+              "line": 1,
+              "spot": "below_right",
+              "text": "c"
+            },
+            {
+              "line": 2,
+              "spot": "above_left",
+              "text": "e"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "f"
+            },
+            {
+              "line": 2,
+              "spot": "below_left",
+              "text": "h"
+            },
+            {
+              "line": 2,
+              "spot": "below_right",
+              "text": "g"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "pair": "alternate",
+        "of": ["c", "e"]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$f$"
+        },
+        {
+          "id": "b",
+          "text_md": "$h$"
+        },
+        {
+          "id": "c",
+          "text_md": "$g$"
+        },
+        {
+          "id": "d",
+          "text_md": "$e$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t308-1",
+      "stem_md": "The lines with arrows are parallel.\n\nWhich angle is vertically opposite to angle $b$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Vertically opposite angles are at the same crossing and face each other. For $b$ that is $d$. The angles beside $b$ make a straight line with it.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "lines",
+        "figure": {
+          "form": "parallel",
+          "angle": 62,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_left",
+              "text": "a"
+            },
+            {
+              "line": 1,
+              "spot": "above_right",
+              "text": "b"
+            },
+            {
+              "line": 1,
+              "spot": "below_left",
+              "text": "d"
+            },
+            {
+              "line": 1,
+              "spot": "below_right",
+              "text": "c"
+            },
+            {
+              "line": 2,
+              "spot": "above_left",
+              "text": "e"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "f"
+            },
+            {
+              "line": 2,
+              "spot": "below_left",
+              "text": "h"
+            },
+            {
+              "line": 2,
+              "spot": "below_right",
+              "text": "g"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "pair": "vertically_opposite",
+        "of": ["b", "d"]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$d$"
+        },
+        {
+          "id": "b",
+          "text_md": "$a$"
+        },
+        {
+          "id": "c",
+          "text_md": "$f$"
+        },
+        {
+          "id": "d",
+          "text_md": "$c$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t308-2",
+      "stem_md": "The lines with arrows are parallel.\n\nWhich angle is alternate to angle $d$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Alternate angles are between the parallel lines, on opposite sides of the crossing line. For $d$ that is $f$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "lines",
+        "figure": {
+          "form": "parallel",
+          "angle": 62,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_left",
+              "text": "a"
+            },
+            {
+              "line": 1,
+              "spot": "above_right",
+              "text": "b"
+            },
+            {
+              "line": 1,
+              "spot": "below_left",
+              "text": "d"
+            },
+            {
+              "line": 1,
+              "spot": "below_right",
+              "text": "c"
+            },
+            {
+              "line": 2,
+              "spot": "above_left",
+              "text": "e"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "f"
+            },
+            {
+              "line": 2,
+              "spot": "below_left",
+              "text": "h"
+            },
+            {
+              "line": 2,
+              "spot": "below_right",
+              "text": "g"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "pair": "alternate",
+        "of": ["d", "f"]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$b$"
+        },
+        {
+          "id": "b",
+          "text_md": "$e$"
+        },
+        {
+          "id": "c",
+          "text_md": "$f$"
+        },
+        {
+          "id": "d",
+          "text_md": "$h$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t308-3",
+      "stem_md": "The lines with arrows are parallel.\n\nWhich angle is vertically opposite to angle $e$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Vertically opposite angles are at the same crossing and face each other. For $e$ that is $g$. The angles beside $e$ make a straight line with it.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "lines",
+        "figure": {
+          "form": "parallel",
+          "angle": 62,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_left",
+              "text": "a"
+            },
+            {
+              "line": 1,
+              "spot": "above_right",
+              "text": "b"
+            },
+            {
+              "line": 1,
+              "spot": "below_left",
+              "text": "d"
+            },
+            {
+              "line": 1,
+              "spot": "below_right",
+              "text": "c"
+            },
+            {
+              "line": 2,
+              "spot": "above_left",
+              "text": "e"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "f"
+            },
+            {
+              "line": 2,
+              "spot": "below_left",
+              "text": "h"
+            },
+            {
+              "line": 2,
+              "spot": "below_right",
+              "text": "g"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "pair": "vertically_opposite",
+        "of": ["e", "g"]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$a$"
+        },
+        {
+          "id": "b",
+          "text_md": "$h$"
+        },
+        {
+          "id": "c",
+          "text_md": "$f$"
+        },
+        {
+          "id": "d",
+          "text_md": "$g$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t308-4",
+      "stem_md": "The lines with arrows are parallel.\n\nWhich angle is alternate to angle $c$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Alternate angles are between the parallel lines, on opposite sides of the crossing line. For $c$ that is $e$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "lines",
+        "figure": {
+          "form": "parallel",
+          "angle": 62,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_left",
+              "text": "a"
+            },
+            {
+              "line": 1,
+              "spot": "above_right",
+              "text": "b"
+            },
+            {
+              "line": 1,
+              "spot": "below_left",
+              "text": "d"
+            },
+            {
+              "line": 1,
+              "spot": "below_right",
+              "text": "c"
+            },
+            {
+              "line": 2,
+              "spot": "above_left",
+              "text": "e"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "f"
+            },
+            {
+              "line": 2,
+              "spot": "below_left",
+              "text": "h"
+            },
+            {
+              "line": 2,
+              "spot": "below_right",
+              "text": "g"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "pair": "alternate",
+        "of": ["c", "e"]
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$f$"
+        },
+        {
+          "id": "b",
+          "text_md": "$e$"
+        },
+        {
+          "id": "c",
+          "text_md": "$a$"
+        },
+        {
+          "id": "d",
+          "text_md": "$g$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-5-5-1-0b-k1-1",
+      "stem_md": "The lines with arrows are parallel.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the place of the two angles: both are at the same corner of their crossing. They are corresponding angles, and corresponding angles on parallel lines are equal.\n\nSo $x$ is the same size as the given angle.\n\nThe answer is **$64^\\circ$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 64,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 64,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_right"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "x"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "x"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "own-5-5-1-0b-k1-2",
+      "stem_md": "The lines with arrows are parallel.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the place of the two angles: both are at the same corner of their crossing. They are corresponding angles, and corresponding angles on parallel lines are equal.\n\nSo $x$ is the same size as the given angle.\n\nThe answer is **$117^\\circ$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 117,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 117,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_right"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "x"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "x"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "own-5-5-1-0b-k1-3",
+      "stem_md": "The lines with arrows are parallel.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the place of the two angles: both are at the same corner of their crossing. They are corresponding angles, and corresponding angles on parallel lines are equal.\n\nSo $x$ is the same size as the given angle.\n\nThe answer is **$58^\\circ$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 58,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 58,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_right"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "x"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "x"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "own-5-5-1-0b-k1-4",
+      "stem_md": "The lines with arrows are parallel.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the place of the two angles: both are at the same corner of their crossing. They are corresponding angles, and corresponding angles on parallel lines are equal.\n\nSo $x$ is the same size as the given angle.\n\nThe answer is **$126^\\circ$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 126,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 126,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_right"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "x"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "x"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "own-5-5-1-0b-k2-1",
+      "stem_md": "The lines with arrows are parallel.\n\nWork out the size of angle $y$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two angles are between the parallel lines, on opposite sides of the line across them. They make a Z shape.\n\nThey are alternate angles, and alternate angles on parallel lines are equal.\n\nThe answer is **$71^\\circ$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 71,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 71,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "below_left"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "y"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "y"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "own-5-5-1-0b-k2-2",
+      "stem_md": "The lines with arrows are parallel.\n\nWork out the size of angle $y$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two angles are between the parallel lines, on opposite sides of the line across them. They make a Z shape.\n\nThey are alternate angles, and alternate angles on parallel lines are equal.\n\nThe answer is **$108^\\circ$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 108,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 108,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "below_left"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "y"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "y"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "own-5-5-1-0b-k2-3",
+      "stem_md": "The lines with arrows are parallel.\n\nWork out the size of angle $y$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two angles are between the parallel lines, on opposite sides of the line across them. They make a Z shape.\n\nThey are alternate angles, and alternate angles on parallel lines are equal.\n\nThe answer is **$49^\\circ$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 49,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 49,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "below_left"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "y"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "y"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "own-5-5-1-0b-k2-4",
+      "stem_md": "The lines with arrows are parallel.\n\nWork out the size of angle $y$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The two angles are between the parallel lines, on opposite sides of the line across them. They make a Z shape.\n\nThey are alternate angles, and alternate angles on parallel lines are equal.\n\nThe answer is **$122^\\circ$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 122,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 122,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "below_left"
+            },
+            {
+              "line": 2,
+              "spot": "above_right",
+              "text": "y"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "y"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "own-5-5-1-0b-k3-1",
+      "stem_md": "The lines with arrows are parallel.\n\nWork out the size of angle $z$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find an angle beside $z$ that you know. The corresponding angle at the second line is $66^\\circ$.\n\nIt makes a straight line with $z$, so $z = 180 - 66 = 114$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 114,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 66,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_right"
+            },
+            {
+              "line": 2,
+              "spot": "above_left",
+              "text": "z"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "z"
+      }
+    },
+    {
+      "ref": "own-5-5-1-0b-k3-2",
+      "stem_md": "The lines with arrows are parallel.\n\nWork out the size of angle $z$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find an angle beside $z$ that you know. The corresponding angle at the second line is $113^\\circ$.\n\nIt makes a straight line with $z$, so $z = 180 - 113 = 67$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 67,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 113,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_right"
+            },
+            {
+              "line": 2,
+              "spot": "above_left",
+              "text": "z"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "z"
+      }
+    },
+    {
+      "ref": "own-5-5-1-0b-k3-3",
+      "stem_md": "The lines with arrows are parallel.\n\nWork out the size of angle $z$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find an angle beside $z$ that you know. The corresponding angle at the second line is $54^\\circ$.\n\nIt makes a straight line with $z$, so $z = 180 - 54 = 126$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 126,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 54,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_right"
+            },
+            {
+              "line": 2,
+              "spot": "above_left",
+              "text": "z"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "z"
+      }
+    },
+    {
+      "ref": "own-5-5-1-0b-k3-4",
+      "stem_md": "The lines with arrows are parallel.\n\nWork out the size of angle $z$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find an angle beside $z$ that you know. The corresponding angle at the second line is $131^\\circ$.\n\nIt makes a straight line with $z$, so $z = 180 - 131 = 49$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 49,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "lines",
+        "scale": "sketch",
+        "figure": {
+          "form": "parallel",
+          "angle": 131,
+          "labels": [
+            {
+              "line": 1,
+              "spot": "above_right"
+            },
+            {
+              "line": 2,
+              "spot": "above_left",
+              "text": "z"
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "z"
+      }
+    },
+    {
+      "ref": "own-5-5-1-0b-k4-1",
+      "stem_md": "A line crosses two other lines. Two corresponding angles are $74^\\circ$ and $76^\\circ$. What does this tell you?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Corresponding angles are equal when the lines are parallel, and only then.\n\n$74$ and $76$ are not equal, so the lines will meet somewhere.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The angles were measured at the same crossing"
+        },
+        {
+          "id": "b",
+          "text_md": "The two lines are parallel"
+        },
+        {
+          "id": "c",
+          "text_md": "The two lines are not parallel"
+        },
+        {
+          "id": "d",
+          "text_md": "The two lines are perpendicular"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-5-5-1-0b-k4-2",
+      "stem_md": "A line crosses two other lines. Two alternate angles are both $83^\\circ$. What does this tell you?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Alternate angles are equal when the lines are parallel, and only then.\n\nThe two angles are equal, so the lines are parallel.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Nothing about the two lines"
+        },
+        {
+          "id": "b",
+          "text_md": "The two lines are not parallel"
+        },
+        {
+          "id": "c",
+          "text_md": "The two lines are parallel"
+        },
+        {
+          "id": "d",
+          "text_md": "The two lines are perpendicular"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-5-5-1-0b-k4-3",
+      "stem_md": "Two parallel lines are crossed by a third line. One of the eight angles is $40^\\circ$. How many of the eight angles are $40^\\circ$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "At the first crossing, the angle opposite is equal to it: that makes two.\n\nThe corresponding angles at the second crossing are equal to these two, so there are two more.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-5-5-1-0b-k4-4",
+      "stem_md": "Two parallel lines are crossed by a third line. One of the eight angles is $90^\\circ$. What do you know about the others?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The angles beside the right angle make a straight line with it: $180 - 90 = 90$.\n\nSo all four angles at that crossing are right angles, and the corresponding ones at the other crossing are equal to them.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only one more is $90^\\circ$"
+        },
+        {
+          "id": "b",
+          "text_md": "Three more are $90^\\circ$"
+        },
+        {
+          "id": "c",
+          "text_md": "They can have any size"
+        },
+        {
+          "id": "d",
+          "text_md": "All of them are $90^\\circ$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Angles and parallel lines: practice",
+    "questions": [
+      {
+        "ref": "own-5-5-1-0b-k2-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-5-5-1-0b-k2-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-5-5-1-0b-k2-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-5-5-1-0b-k2-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-5-5-1-0b-k4-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-5-5-1-0b-k4-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-5-5-1-0b-k4-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-5-5-1-0b-k4-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t040-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t040-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t040-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t040-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t308-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t308-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t308-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t308-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-5-5-1-0b-k1-1",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-5-5-1-0b-k1-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-5-5-1-0b-k1-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-5-5-1-0b-k1-4",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-5-5-1-0b-k3-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-5-5-1-0b-k3-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-5-5-1-0b-k3-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-5-5-1-0b-k3-4",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
 }

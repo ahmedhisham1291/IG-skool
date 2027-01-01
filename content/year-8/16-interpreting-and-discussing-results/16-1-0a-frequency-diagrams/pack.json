@@ -935,6 +935,258 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "reading charts", "frequency diagrams"]
+    },
+    {
+      "ref": "bank-t368-1",
+      "stem_md": "The table shows how many people liked a film and how many did not.\n\nWhat percentage of all the people did not like the film?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Did not like it: $28 + 20 = 48$. All the people: $62 + 28 + 50 + 20 = 160$.\n\n$\\frac{48}{160} = 30\\%$. Divide by all the people, not by the people who liked it.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["%"]
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "both",
+        "rows": [
+          [null, "Liked it", "Did not like it"],
+          ["Adults", "62", "28"],
+          ["Children", "50", "20"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(28 + 20) / 160 = 30%"
+      }
+    },
+    {
+      "ref": "bank-t368-2",
+      "stem_md": "The table shows how many people liked a film and how many did not.\n\nWhat percentage of all the people did not like the film?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Did not like it: $25 + 55 = 80$. All the people: $70 + 25 + 50 + 55 = 200$.\n\n$\\frac{80}{200} = 40\\%$. Divide by all the people, not by the people who liked it.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "units": ["%"]
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "both",
+        "rows": [
+          [null, "Liked it", "Did not like it"],
+          ["Adults", "70", "25"],
+          ["Children", "50", "55"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(25 + 55) / 200 = 40%"
+      }
+    },
+    {
+      "ref": "bank-t368-3",
+      "stem_md": "The table shows how many people liked a film and how many did not.\n\nWhat percentage of all the people did not like the film?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Did not like it: $24 + 12 = 36$. All the people: $36 + 24 + 48 + 12 = 120$.\n\n$\\frac{36}{120} = 30\\%$. Divide by all the people, not by the people who liked it.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["%"]
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "both",
+        "rows": [
+          [null, "Liked it", "Did not like it"],
+          ["Adults", "36", "24"],
+          ["Children", "48", "12"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(24 + 12) / 120 = 30%"
+      }
+    },
+    {
+      "ref": "bank-t368-4",
+      "stem_md": "The table shows how many people liked a film and how many did not.\n\nWhat percentage of all the people did not like the film?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Did not like it: $40 + 25 = 65$. All the people: $90 + 40 + 45 + 25 = 200$.\n\n$\\frac{65}{200} = 32.5\\%$. Divide by all the people, not by the people who liked it.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 32.5,
+        "units": ["%"]
+      },
+      "figure": {
+        "kind": "table",
+        "heads": "both",
+        "rows": [
+          [null, "Liked it", "Did not like it"],
+          ["Adults", "90", "40"],
+          ["Children", "45", "25"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(40 + 25) / 200 = 32.5%"
+      }
+    },
+    {
+      "ref": "bank-t369-1",
+      "stem_md": "The chart shows the favourite sports of a group of boys and girls.\n\nHow many students are in the group?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Read all six bars and add them.\n\nGirls: $4 + 12 + 8 = 24$. Boys: $6 + 15 + 14 = 35$. Together: $59$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 59,
+        "units": ["students"]
+      },
+      "figure": {
+        "kind": "bars",
+        "form": "dual",
+        "title": "Favourite sports",
+        "categories": ["Basketball", "Football", "Tennis"],
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Number of students"
+        },
+        "series": [
+          {
+            "name": "Girls",
+            "values": [4, 12, 8]
+          },
+          {
+            "name": "Boys",
+            "values": [6, 15, 14]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "total"
+      }
+    },
+    {
+      "ref": "bank-t369-2",
+      "stem_md": "The chart shows the favourite sports of a group of boys and girls.\n\nHow many students are in the group?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Read all six bars and add them.\n\nGirls: $9 + 6 + 12 = 27$. Boys: $5 + 14 + 10 = 29$. Together: $56$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 56,
+        "units": ["students"]
+      },
+      "figure": {
+        "kind": "bars",
+        "form": "dual",
+        "title": "Favourite sports",
+        "categories": ["Basketball", "Football", "Tennis"],
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 1,
+          "label": "Number of students"
+        },
+        "series": [
+          {
+            "name": "Girls",
+            "values": [9, 6, 12]
+          },
+          {
+            "name": "Boys",
+            "values": [5, 14, 10]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "total"
+      }
+    },
+    {
+      "ref": "bank-t369-3",
+      "stem_md": "The chart shows the favourite sports of a group of boys and girls.\n\nHow many students are in the group?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Read all six bars and add them.\n\nGirls: $7 + 11 + 5 = 23$. Boys: $13 + 8 + 10 = 31$. Together: $54$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 54,
+        "units": ["students"]
+      },
+      "figure": {
+        "kind": "bars",
+        "form": "dual",
+        "title": "Favourite sports",
+        "categories": ["Basketball", "Football", "Tennis"],
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 1,
+          "label": "Number of students"
+        },
+        "series": [
+          {
+            "name": "Girls",
+            "values": [7, 11, 5]
+          },
+          {
+            "name": "Boys",
+            "values": [13, 8, 10]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "total"
+      }
+    },
+    {
+      "ref": "bank-t369-4",
+      "stem_md": "The chart shows the favourite sports of a group of boys and girls.\n\nHow many students are in the group?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Read all six bars and add them.\n\nGirls: $10 + 4 + 15 = 29$. Boys: $8 + 12 + 6 = 26$. Together: $55$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 55,
+        "units": ["students"]
+      },
+      "figure": {
+        "kind": "bars",
+        "form": "dual",
+        "title": "Favourite sports",
+        "categories": ["Basketball", "Football", "Tennis"],
+        "y": {
+          "min": 0,
+          "max": 16,
+          "step": 1,
+          "label": "Number of students"
+        },
+        "series": [
+          {
+            "name": "Girls",
+            "values": [10, 4, 15]
+          },
+          {
+            "name": "Boys",
+            "values": [8, 12, 6]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "total"
+      }
     }
   ],
   "quiz": {
@@ -942,122 +1194,192 @@
     "questions": [
       {
         "ref": "fd01-gaps-messages",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "fc01-gaps-goals",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "fc02-gaps-why",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "fc19-month",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "fc20-missing-bar",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "fc21-missing-class",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "fd02-more-goals",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "fc03-more-books",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "fc04-more-emails",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "fc22-compare-teams",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "fc23-percent-claim",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "fc24-compare-more",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "fd07-total-photos",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "fc05-total-shells",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "fc06-total-quiz",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "fc07-atleast-baskets",
+        "marks": 1,
         "slot": 4
       },
       {
         "ref": "fc08-fewer-steps",
+        "marks": 1,
         "slot": 4
       },
       {
         "ref": "fc09-morethan-cats",
+        "marks": 1,
         "slot": 4
       },
       {
         "ref": "fd14-tally-pushups",
+        "marks": 1,
         "slot": 5
       },
       {
         "ref": "fc10-tally-marbles",
+        "marks": 1,
         "slot": 5
       },
       {
         "ref": "fc11-tally-jumps",
+        "marks": 1,
         "slot": 5
       },
       {
         "ref": "fd17-classes-discrete",
+        "marks": 1,
         "slot": 6
       },
       {
         "ref": "fc12-classes-toomany",
+        "marks": 1,
         "slot": 6
       },
       {
         "ref": "fc13-classes-few",
+        "marks": 1,
         "slot": 6
       },
       {
         "ref": "fd21-mistake-most",
+        "marks": 1,
         "slot": 7
       },
       {
         "ref": "fc14-exact-least",
+        "marks": 1,
         "slot": 7
       },
       {
         "ref": "fc15-exact-largest",
+        "marks": 1,
         "slot": 7
       },
       {
         "ref": "fc16-overlap-count",
+        "marks": 1,
         "slot": 8
       },
       {
         "ref": "fc17-overlap-total",
+        "marks": 1,
         "slot": 8
       },
       {
         "ref": "fc18-overlap-fix",
+        "marks": 1,
         "slot": 8
       },
       {
-        "ref": "fc19-month",
+        "ref": "bank-t368-1",
+        "marks": 2,
         "slot": 9
       },
       {
-        "ref": "fc20-missing-bar",
+        "ref": "bank-t368-2",
+        "marks": 2,
         "slot": 9
       },
       {
-        "ref": "fc21-missing-class",
+        "ref": "bank-t368-3",
+        "marks": 2,
         "slot": 9
       },
       {
-        "ref": "fc22-compare-teams",
+        "ref": "bank-t368-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t369-1",
+        "marks": 2,
         "slot": 10
       },
       {
-        "ref": "fc23-percent-claim",
+        "ref": "bank-t369-2",
+        "marks": 2,
         "slot": 10
       },
       {
-        "ref": "fc24-compare-more",
+        "ref": "bank-t369-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t369-4",
+        "marks": 2,
         "slot": 10
       }
     ]

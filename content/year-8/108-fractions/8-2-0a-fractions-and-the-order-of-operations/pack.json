@@ -147,22 +147,357 @@
       },
       "solution_md": "Indices first: $\\left(1\\frac{1}{4}\\right)^2 = \\left(\\frac{5}{4}\\right)^2 = \\frac{25}{16}$. Then $\\frac{1}{2} \\times 3.2 = 1.6$, and $1.6 \\times \\frac{25}{16} = \\frac{16}{10} \\times \\frac{25}{16} = \\frac{25}{10} = 2.5$. The answer $2$ squares $v$ last, after multiplying.",
       "tags": ["level-2", "formulas", "order of operations", "decimals and fractions"]
+    },
+    {
+      "ref": "bank-t216-1",
+      "stem_md": "Work out $\\frac{8}{9} + 1\\frac{1}{3} \\div \\frac{4}{5}$. Give your answer as a mixed number in its simplest form.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Divide before you add.\n\n$1\\frac{1}{3} = \\frac{4}{3}$, and $\\frac{4}{3} \\div \\frac{4}{5} = \\frac{4}{3} \\times \\frac{5}{4} = \\frac{5}{3}$.\n\n$\\frac{8}{9} + \\frac{5}{3} = 2\\frac{5}{9}$. Working from left to right gives a different, wrong answer.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2.5555555555555554,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["mixed_number"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t216-2",
+      "stem_md": "Work out $\\frac{5}{6} + 1\\frac{1}{2} \\div \\frac{3}{4}$. Give your answer as a mixed number in its simplest form.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Divide before you add.\n\n$1\\frac{1}{2} = \\frac{3}{2}$, and $\\frac{3}{2} \\div \\frac{3}{4} = \\frac{3}{2} \\times \\frac{4}{3} = \\frac{2}{1}$.\n\n$\\frac{5}{6} + \\frac{2}{1} = 2\\frac{5}{6}$. Working from left to right gives a different, wrong answer.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2.8333333333333335,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["mixed_number"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t216-3",
+      "stem_md": "Work out $\\frac{4}{9} + 1\\frac{2}{3} \\div \\frac{5}{6}$. Give your answer as a mixed number in its simplest form.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Divide before you add.\n\n$1\\frac{2}{3} = \\frac{5}{3}$, and $\\frac{5}{3} \\div \\frac{5}{6} = \\frac{5}{3} \\times \\frac{6}{5} = \\frac{2}{1}$.\n\n$\\frac{4}{9} + \\frac{2}{1} = 2\\frac{4}{9}$. Working from left to right gives a different, wrong answer.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2.4444444444444446,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["mixed_number"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t216-4",
+      "stem_md": "Work out $\\frac{7}{8} + 1\\frac{1}{4} \\div \\frac{5}{6}$. Give your answer as a mixed number in its simplest form.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Divide before you add.\n\n$1\\frac{1}{4} = \\frac{5}{4}$, and $\\frac{5}{4} \\div \\frac{5}{6} = \\frac{5}{4} \\times \\frac{6}{5} = \\frac{3}{2}$.\n\n$\\frac{7}{8} + \\frac{3}{2} = 2\\frac{3}{8}$. Working from left to right gives a different, wrong answer.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2.375,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["mixed_number"]
+      }
+    },
+    {
+      "ref": "bank-t217-1",
+      "stem_md": "Work out $\\left(1 + \\frac{1}{5}\\right) \\div \\left(2 - \\frac{1}{2}\\right)$. Give your answer as a fraction in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Work out each bracket first.\n\n$1 + \\frac{1}{5} = \\frac{6}{5}$ and $2 - \\frac{1}{2} = \\frac{3}{2}$.\n\nThen multiply by the second fraction turned upside down: $\\frac{6}{5} \\times \\frac{2}{3} = \\frac{4}{5}$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.8,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["simplest_fraction"]
+      }
+    },
+    {
+      "ref": "bank-t217-2",
+      "stem_md": "Work out $\\left(1 + \\frac{1}{4}\\right) \\div \\left(2 - \\frac{1}{3}\\right)$. Give your answer as a fraction in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Work out each bracket first.\n\n$1 + \\frac{1}{4} = \\frac{5}{4}$ and $2 - \\frac{1}{3} = \\frac{5}{3}$.\n\nThen multiply by the second fraction turned upside down: $\\frac{5}{4} \\times \\frac{3}{5} = \\frac{3}{4}$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.75,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["simplest_fraction"]
+      }
+    },
+    {
+      "ref": "bank-t217-3",
+      "stem_md": "Work out $\\left(1 + \\frac{1}{6}\\right) \\div \\left(2 - \\frac{1}{5}\\right)$. Give your answer as a fraction in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Work out each bracket first.\n\n$1 + \\frac{1}{6} = \\frac{7}{6}$ and $2 - \\frac{1}{5} = \\frac{9}{5}$.\n\nThen multiply by the second fraction turned upside down: $\\frac{7}{6} \\times \\frac{5}{9} = \\frac{35}{54}$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.6481481481481481,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["simplest_fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t217-4",
+      "stem_md": "Work out $\\left(1 + \\frac{1}{3}\\right) \\div \\left(2 - \\frac{1}{4}\\right)$. Give your answer as a fraction in its simplest form.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Work out each bracket first.\n\n$1 + \\frac{1}{3} = \\frac{4}{3}$ and $2 - \\frac{1}{4} = \\frac{7}{4}$.\n\nThen multiply by the second fraction turned upside down: $\\frac{4}{3} \\times \\frac{4}{7} = \\frac{16}{21}$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.7619047619047619,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["simplest_fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-108-8-2-0a-k1-1",
+      "stem_md": "Work out $\\frac{1}{2} + \\frac{2}{3} \\times \\frac{3}{4}$. Give your answer as a fraction or a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There is no bracket, so multiply first: $\\frac{2}{3} \\times \\frac{3}{4} = \\frac{1}{2}$.\n\nThen add, with a common denominator.\n\nThe answer is **$1$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1,
+        "allow_fraction": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-108-8-2-0a-k1-2",
+      "stem_md": "Work out $\\frac{5}{6} - \\frac{1}{2} \\times \\frac{2}{3}$. Give your answer as a fraction or a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There is no bracket, so multiply first: $\\frac{1}{2} \\times \\frac{2}{3} = \\frac{1}{3}$.\n\nThen subtract, with a common denominator.\n\nThe answer is **$0.5$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.5,
+        "allow_fraction": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-108-8-2-0a-k1-3",
+      "stem_md": "Work out $\\frac{3}{5} + \\frac{1}{4} \\times \\frac{2}{5}$. Give your answer as a fraction or a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There is no bracket, so multiply first: $\\frac{1}{4} \\times \\frac{2}{5} = \\frac{1}{10}$.\n\nThen add, with a common denominator.\n\nThe answer is **$0.7$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.7,
+        "allow_fraction": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-108-8-2-0a-k1-4",
+      "stem_md": "Work out $\\frac{7}{8} - \\frac{3}{4} \\times \\frac{1}{2}$. Give your answer as a fraction or a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There is no bracket, so multiply first: $\\frac{3}{4} \\times \\frac{1}{2} = \\frac{3}{8}$.\n\nThen subtract, with a common denominator.\n\nThe answer is **$0.5$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.5,
+        "allow_fraction": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-108-8-2-0a-k2-1",
+      "stem_md": "Work out $\\left(\\frac{1}{2} + \\frac{1}{4}\\right)^2$. Give your answer as a fraction or a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket first: $\\frac{1}{2} + \\frac{1}{4} = \\frac{3}{4}$.\n\nThen square it: square the top and the bottom.\n\nThe answer is **$0.5625$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.5625,
+        "allow_fraction": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-108-8-2-0a-k2-2",
+      "stem_md": "Work out $\\left(\\frac{5}{6} - \\frac{1}{3}\\right)^2$. Give your answer as a fraction or a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket first: $\\frac{5}{6} - \\frac{1}{3} = \\frac{1}{2}$.\n\nThen square it: square the top and the bottom.\n\nThe answer is **$0.25$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.25,
+        "allow_fraction": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-108-8-2-0a-k2-3",
+      "stem_md": "Work out $\\left(\\frac{1}{5} + \\frac{2}{5}\\right)^2$. Give your answer as a fraction or a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket first: $\\frac{1}{5} + \\frac{2}{5} = \\frac{3}{5}$.\n\nThen square it: square the top and the bottom.\n\nThe answer is **$0.36$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.36,
+        "allow_fraction": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-108-8-2-0a-k2-4",
+      "stem_md": "Work out $\\left(\\frac{3}{4} - \\frac{1}{2}\\right)^2$. Give your answer as a fraction or a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the bracket first: $\\frac{3}{4} - \\frac{1}{2} = \\frac{1}{4}$.\n\nThen square it: square the top and the bottom.\n\nThe answer is **$0.0625$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.0625,
+        "allow_fraction": true,
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Fractions and the order of operations: quiz",
     "questions": [
       {
-        "ref": "fd-q05-brackets-square"
+        "ref": "fd-q06-index-first",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fd-q06-index-first"
+        "ref": "own-108-8-2-0a-k2-3",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fd-s02-index"
+        "ref": "own-108-8-2-0a-k1-1",
+        "marks": 2,
+        "slot": 2
       },
       {
-        "ref": "fd-s03-brackets"
+        "ref": "own-108-8-2-0a-k1-2",
+        "marks": 2,
+        "slot": 2
+      },
+      {
+        "ref": "own-108-8-2-0a-k2-1",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "own-108-8-2-0a-k2-2",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "fd-q05-brackets-square",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "own-108-8-2-0a-k1-4",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "fd-s02-index",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-108-8-2-0a-k2-4",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "fd-s03-brackets",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-108-8-2-0a-k1-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t217-1",
+        "marks": 3,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t217-2",
+        "marks": 3,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t217-3",
+        "marks": 3,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t217-4",
+        "marks": 3,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t216-1",
+        "marks": 4,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t216-2",
+        "marks": 4,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t216-3",
+        "marks": 4,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t216-4",
+        "marks": 4,
+        "slot": 10
       }
     ]
   }

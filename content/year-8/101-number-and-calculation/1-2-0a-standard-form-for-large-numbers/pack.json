@@ -4,7 +4,509 @@
   "lesson": {
     "title": "Standard form for large numbers",
     "summary": "Write a large number in standard form.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t107-1",
+      "stem_md": "Write $70\\,000$ in standard form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write a number from $1$ up to $10$, then multiply by a power of $10$.\n\nThe digits move $4$ places, so $70\\,000 = 7 \\times 10^{4}$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7*10^4"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "bank-t107-2",
+      "stem_md": "Write $6\\,200\\,000$ in standard form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write a number from $1$ up to $10$, then multiply by a power of $10$.\n\nThe digits move $6$ places, so $6\\,200\\,000 = 6.2 \\times 10^{6}$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6.2*10^6"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "bank-t107-3",
+      "stem_md": "Write $450\\,000$ in standard form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write a number from $1$ up to $10$, then multiply by a power of $10$.\n\nThe digits move $5$ places, so $450\\,000 = 4.5 \\times 10^{5}$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4.5*10^5"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "bank-t107-4",
+      "stem_md": "Write $38\\,000$ in standard form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write a number from $1$ up to $10$, then multiply by a power of $10$.\n\nThe digits move $4$ places, so $38\\,000 = 3.8 \\times 10^{4}$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3.8*10^4"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "bank-t117-1",
+      "stem_md": "Work out $(3 \\times 10^5) \\div (2 \\times 10^4)$. Write your answer as an ordinary number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the first parts and the powers of $10$ apart.\n\n$3 \\div 2 = 1.5$ and $10^5 \\div 10^4 = 10^1$.\n\n$1.5 \\times 10 = 15$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t117-2",
+      "stem_md": "Work out $(4 \\times 10^6) \\div (2 \\times 10^3)$. Write your answer as an ordinary number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the first parts and the powers of $10$ apart.\n\n$4 \\div 2 = 2$ and $10^6 \\div 10^3 = 10^3$.\n\n$2 \\times 1000 = 2000$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2000,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t117-3",
+      "stem_md": "Work out $(2 \\times 10^7) \\div (4 \\times 10^5)$. Write your answer as an ordinary number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the first parts and the powers of $10$ apart.\n\n$2 \\div 4 = 0.5$ and $10^7 \\div 10^5 = 10^2$.\n\n$0.5 \\times 100 = 50$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t117-4",
+      "stem_md": "Work out $(6 \\times 10^5) \\div (1.5 \\times 10^4)$. Write your answer as an ordinary number.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide the first parts and the powers of $10$ apart.\n\n$6 \\div 1.5 = 4$ and $10^5 \\div 10^4 = 10^1$.\n\n$4 \\times 10 = 40$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-101-1-2-0a-k1-1",
+      "stem_md": "Write $45\\,000\\,000$ in standard form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the point after the first digit, so that the number is between $1$ and $10$.\n\nThen count how many places the point moved to the left. That is the power of $10$.\n\nThe answer is **$4.5 \\times 10^{7}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4.5*10^7"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "own-101-1-2-0a-k1-2",
+      "stem_md": "Write $602\\,000$ in standard form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the point after the first digit, so that the number is between $1$ and $10$.\n\nThen count how many places the point moved to the left. That is the power of $10$.\n\nThe answer is **$6.02 \\times 10^{5}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["6.02*10^5"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "own-101-1-2-0a-k1-3",
+      "stem_md": "Write $9\\,100\\,000\\,000$ in standard form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the point after the first digit, so that the number is between $1$ and $10$.\n\nThen count how many places the point moved to the left. That is the power of $10$.\n\nThe answer is **$9.1 \\times 10^{9}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["9.1*10^9"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "own-101-1-2-0a-k1-4",
+      "stem_md": "Write $3\\,750\\,000$ in standard form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the point after the first digit, so that the number is between $1$ and $10$.\n\nThen count how many places the point moved to the left. That is the power of $10$.\n\nThe answer is **$3.75 \\times 10^{6}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3.75*10^6"],
+        "form": "standard_form"
+      }
+    },
+    {
+      "ref": "own-101-1-2-0a-k2-1",
+      "stem_md": "Which number is the greatest?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the powers of $10$ first: a greater power wins, whatever stands in front.\n\nWhen the powers are equal, compare the numbers in front.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$7.15 \\times 10^{6}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1.1 \\times 10^{4}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$9.8 \\times 10^{5}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$7.2 \\times 10^{6}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-101-1-2-0a-k2-2",
+      "stem_md": "Which number is the greatest?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the powers of $10$ first: a greater power wins, whatever stands in front.\n\nWhen the powers are equal, compare the numbers in front.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3.1 \\times 10^{7}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9.9 \\times 10^{6}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3.01 \\times 10^{8}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2.99 \\times 10^{8}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-101-1-2-0a-k2-3",
+      "stem_md": "Which number is the greatest?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the powers of $10$ first: a greater power wins, whatever stands in front.\n\nWhen the powers are equal, compare the numbers in front.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8.4 \\times 10^{8}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5.5 \\times 10^{9}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5.6 \\times 10^{9}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$9.99 \\times 10^{7}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-101-1-2-0a-k2-4",
+      "stem_md": "Which number is the greatest?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the powers of $10$ first: a greater power wins, whatever stands in front.\n\nWhen the powers are equal, compare the numbers in front.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1.2 \\times 10^{5}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9.6 \\times 10^{4}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$1.15 \\times 10^{5}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$8.8 \\times 10^{3}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-101-1-2-0a-k3-1",
+      "stem_md": "$34 \\times 10^{5}$ is not in standard form. What is it in standard form?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number in front must be at least $1$ and less than $10$. So write $34$ as $3.4 \\times 10^{1}$.\n\nThen add the powers: $1 + 5 = 6$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3.4 \\times 10^{4}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$34 \\times 10^{6}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3.4 \\times 10^{5}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$3.4 \\times 10^{6}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-101-1-2-0a-k3-2",
+      "stem_md": "$0.8 \\times 10^{7}$ is not in standard form. What is it in standard form?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number in front must be at least $1$ and less than $10$. So write $0.8$ as $8 \\times 10^{-1}$.\n\nThen add the powers: $-1 + 7 = 6$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8 \\times 10^{7}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.8 \\times 10^{6}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$8 \\times 10^{6}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$8 \\times 10^{8}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-101-1-2-0a-k3-3",
+      "stem_md": "$125 \\times 10^{4}$ is not in standard form. What is it in standard form?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number in front must be at least $1$ and less than $10$. So write $125$ as $1.25 \\times 10^{2}$.\n\nThen add the powers: $2 + 4 = 6$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1.25 \\times 10^{4}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1.25 \\times 10^{6}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$125 \\times 10^{6}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1.25 \\times 10^{2}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-101-1-2-0a-k3-4",
+      "stem_md": "$0.06 \\times 10^{9}$ is not in standard form. What is it in standard form?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number in front must be at least $1$ and less than $10$. So write $0.06$ as $6 \\times 10^{-2}$.\n\nThen add the powers: $-2 + 9 = 7$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6 \\times 10^{11}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6 \\times 10^{7}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$6 \\times 10^{9}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.06 \\times 10^{7}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Standard form for large numbers: practice",
+    "questions": [
+      {
+        "ref": "bank-t107-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t107-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t107-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t107-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-101-1-2-0a-k1-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-101-1-2-0a-k1-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-101-1-2-0a-k1-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-101-1-2-0a-k1-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-101-1-2-0a-k2-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-101-1-2-0a-k2-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-101-1-2-0a-k2-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-101-1-2-0a-k2-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-101-1-2-0a-k3-1",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-101-1-2-0a-k3-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-101-1-2-0a-k3-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-101-1-2-0a-k3-4",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t117-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t117-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t117-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t117-4",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
 }

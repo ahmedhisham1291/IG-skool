@@ -1354,154 +1354,454 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "reasoning", "scatter graphs", "correlation"]
+    },
+    {
+      "ref": "bank-t243-1",
+      "stem_md": "The scatter graph shows two sets of data.\n\nWhich type of correlation does it show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "As one quantity goes up, look at what the other one does: here it goes down. That gives the sign.\n\nThe points lie close to a straight line, so the correlation is strong.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "scatter",
+        "title": "Used phones",
+        "x": {
+          "min": 0,
+          "max": 9,
+          "step": 1,
+          "label": "Age (years)"
+        },
+        "y": {
+          "min": 0,
+          "max": 100,
+          "step": 10,
+          "label": "Price (dollars)"
+        },
+        "points": [
+          [1, 90],
+          [2, 84],
+          [3, 78],
+          [4, 66],
+          [5, 60],
+          [6, 51],
+          [7, 44],
+          [8, 30]
+        ]
+      },
+      "figure_check": {
+        "measure": "correlation",
+        "sign": "negative",
+        "at_least": 0.9
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Weak negative"
+        },
+        {
+          "id": "b",
+          "text_md": "No correlation"
+        },
+        {
+          "id": "c",
+          "text_md": "Strong negative"
+        },
+        {
+          "id": "d",
+          "text_md": "Strong positive"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t243-2",
+      "stem_md": "The scatter graph shows two sets of data.\n\nWhich type of correlation does it show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "As one quantity goes up, look at what the other one does: here it goes up. That gives the sign.\n\nThe points lie close to a straight line, so the correlation is strong.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "scatter",
+        "title": "Practice and scores",
+        "x": {
+          "min": 0,
+          "max": 9,
+          "step": 1,
+          "label": "Practice (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 100,
+          "step": 10,
+          "label": "Score"
+        },
+        "points": [
+          [1, 12],
+          [2, 20],
+          [3, 31],
+          [4, 38],
+          [5, 52],
+          [6, 58],
+          [7, 71],
+          [8, 80]
+        ]
+      },
+      "figure_check": {
+        "measure": "correlation",
+        "sign": "positive",
+        "at_least": 0.9
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Weak positive"
+        },
+        {
+          "id": "b",
+          "text_md": "Strong positive"
+        },
+        {
+          "id": "c",
+          "text_md": "No correlation"
+        },
+        {
+          "id": "d",
+          "text_md": "Strong negative"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t243-3",
+      "stem_md": "The scatter graph shows two sets of data.\n\nWhich type of correlation does it show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "As one quantity goes up, look at what the other one does: here it goes down. That gives the sign.\n\nThe points lie close to a straight line, so the correlation is strong.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "scatter",
+        "title": "A candle",
+        "x": {
+          "min": 0,
+          "max": 9,
+          "step": 1,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 100,
+          "step": 10,
+          "label": "Height (mm)"
+        },
+        "points": [
+          [1, 85],
+          [2, 80],
+          [3, 69],
+          [4, 63],
+          [5, 50],
+          [6, 45],
+          [7, 32],
+          [8, 25]
+        ]
+      },
+      "figure_check": {
+        "measure": "correlation",
+        "sign": "negative",
+        "at_least": 0.9
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No correlation"
+        },
+        {
+          "id": "b",
+          "text_md": "Strong negative"
+        },
+        {
+          "id": "c",
+          "text_md": "Weak negative"
+        },
+        {
+          "id": "d",
+          "text_md": "Strong positive"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t243-4",
+      "stem_md": "The scatter graph shows two sets of data.\n\nWhich type of correlation does it show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "As one quantity goes up, look at what the other one does: here it goes up. That gives the sign.\n\nThe points lie close to a straight line, so the correlation is strong.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "scatter",
+        "title": "Plants",
+        "x": {
+          "min": 0,
+          "max": 9,
+          "step": 1,
+          "label": "Weeks"
+        },
+        "y": {
+          "min": 0,
+          "max": 100,
+          "step": 10,
+          "label": "Height (cm)"
+        },
+        "points": [
+          [1, 18],
+          [2, 22],
+          [3, 34],
+          [4, 45],
+          [5, 49],
+          [6, 62],
+          [7, 70],
+          [8, 84]
+        ]
+      },
+      "figure_check": {
+        "measure": "correlation",
+        "sign": "positive",
+        "at_least": 0.9
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No correlation"
+        },
+        {
+          "id": "b",
+          "text_md": "Strong positive"
+        },
+        {
+          "id": "c",
+          "text_md": "Weak positive"
+        },
+        {
+          "id": "d",
+          "text_md": "Strong negative"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
     }
   ],
   "quiz": {
     "title": "Scatter graphs: quiz",
     "questions": [
       {
-        "ref": "rd13-scatter-point",
+        "ref": "bank-t243-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t243-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t243-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t243-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "rd13-scatter-point",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "sg01-read-phones",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "sg02-read-players",
-        "slot": 1
-      },
-      {
-        "ref": "sg29-crosses-class",
+        "marks": 1,
         "slot": 2
-      },
-      {
-        "ref": "sg30-crosses-films",
-        "slot": 2
-      },
-      {
-        "ref": "sg31-crosses-shops",
-        "slot": 2
-      },
-      {
-        "ref": "rd14-negative-correlation",
-        "slot": 3
-      },
-      {
-        "ref": "sg03-describe-revision",
-        "slot": 3
-      },
-      {
-        "ref": "sg04-describe-shoe",
-        "slot": 3
-      },
-      {
-        "ref": "sg05-data-temp-drinks",
-        "slot": 4
-      },
-      {
-        "ref": "sg06-data-age-value",
-        "slot": 4
-      },
-      {
-        "ref": "sg07-data-height-score",
-        "slot": 4
-      },
-      {
-        "ref": "sg08-strong",
-        "slot": 5
-      },
-      {
-        "ref": "sg09-weak",
-        "slot": 5
-      },
-      {
-        "ref": "sg10-strength-meaning",
-        "slot": 5
-      },
-      {
-        "ref": "sg14-line-where",
-        "slot": 6
-      },
-      {
-        "ref": "sg15-line-first-last",
-        "slot": 6
-      },
-      {
-        "ref": "sg16-line-sides",
-        "slot": 6
-      },
-      {
-        "ref": "sg11-est-revision",
-        "slot": 7
-      },
-      {
-        "ref": "sg12-est-temp",
-        "slot": 7
-      },
-      {
-        "ref": "sg13-est-scooter",
-        "slot": 7
-      },
-      {
-        "ref": "sg23-back-puzzle",
-        "slot": 8
-      },
-      {
-        "ref": "sg24-back-dog",
-        "slot": 8
-      },
-      {
-        "ref": "sg25-back-stall",
-        "slot": 8
-      },
-      {
-        "ref": "sg26-odd-dog",
-        "slot": 9
-      },
-      {
-        "ref": "sg27-odd-candle",
-        "slot": 9
-      },
-      {
-        "ref": "sg28-odd-piano",
-        "slot": 9
       },
       {
         "ref": "sg17-outside-fish",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "sg18-outside-bird",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "sg19-outside-cars",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "sg29-crosses-class",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "sg30-crosses-films",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "sg31-crosses-shops",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "sg20-cause-foot",
-        "slot": 11
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "sg21-cause-icecream",
-        "slot": 11
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "sg22-cause-phones",
-        "slot": 11
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "rd14-negative-correlation",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "sg03-describe-revision",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "sg04-describe-shoe",
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "sg32-enough-data",
-        "slot": 12
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "sg33-enough-lights",
-        "slot": 12
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "sg34-enough-plants",
-        "slot": 12
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "sg05-data-temp-drinks",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "sg06-data-age-value",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "sg07-data-height-score",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "sg08-strong",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "sg09-weak",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "sg10-strength-meaning",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "sg14-line-where",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "sg15-line-first-last",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "sg16-line-sides",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "sg11-est-revision",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "sg12-est-temp",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "sg13-est-scooter",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "sg23-back-puzzle",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "sg24-back-dog",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "sg25-back-stall",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "sg26-odd-dog",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "sg27-odd-candle",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "sg28-odd-piano",
+        "marks": 1,
+        "slot": 10
       }
     ]
   }

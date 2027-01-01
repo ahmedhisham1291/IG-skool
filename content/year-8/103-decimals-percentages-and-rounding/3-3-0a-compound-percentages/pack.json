@@ -4,7 +4,389 @@
   "lesson": {
     "title": "Compound percentages",
     "summary": "Apply a percentage change again and again with a multiplier.",
-    "coming_soon": true
+    "skill": ["arithmetic"]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t142-1",
+      "stem_md": "The mass of a young animal is $4000$ g. Each month its mass goes up by $15\\%$ of its mass in the month before.\n\nWork out its mass after $2$ months.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Multiply by $1.15$ for each month.\n\n$4000 \\times 1.15^2 = 5290$ g. Adding $30\\%$ is too small, because the second increase is of a bigger mass.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5290,
+        "units": ["g"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t142-2",
+      "stem_md": "The mass of a young animal is $2000$ g. Each month its mass goes up by $20\\%$ of its mass in the month before.\n\nWork out its mass after $2$ months.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Multiply by $1.2$ for each month.\n\n$2000 \\times 1.2^2 = 2880$ g. Adding $40\\%$ is too small, because the second increase is of a bigger mass.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2880,
+        "units": ["g"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t142-3",
+      "stem_md": "The mass of a young animal is $8000$ g. Each month its mass goes up by $5\\%$ of its mass in the month before.\n\nWork out its mass after $2$ months.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Multiply by $1.05$ for each month.\n\n$8000 \\times 1.05^2 = 8820$ g. Adding $10\\%$ is too small, because the second increase is of a bigger mass.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8820,
+        "units": ["g"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t142-4",
+      "stem_md": "The mass of a young animal is $5000$ g. Each month its mass goes up by $10\\%$ of its mass in the month before.\n\nWork out its mass after $2$ months.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Multiply by $1.1$ for each month.\n\n$5000 \\times 1.1^2 = 6050$ g. Adding $20\\%$ is too small, because the second increase is of a bigger mass.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6050,
+        "units": ["g"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t143-1",
+      "stem_md": "A painting costs $17400$ dollars. Its value goes up by $4\\%$ every year.\n\nIts value after $5$ years is $17400 \\times x^5$. Write down the value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each year the value becomes $104\\%$ of the value before.\n\nAs a decimal multiplier this is $1.04$. It is used $5$ times, once for each year.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1.04,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t143-2",
+      "stem_md": "A painting costs $9500$ dollars. Its value goes up by $6\\%$ every year.\n\nIts value after $3$ years is $9500 \\times x^3$. Write down the value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each year the value becomes $106\\%$ of the value before.\n\nAs a decimal multiplier this is $1.06$. It is used $3$ times, once for each year.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1.06,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t143-3",
+      "stem_md": "A painting costs $32000$ dollars. Its value goes up by $2.5\\%$ every year.\n\nIts value after $4$ years is $32000 \\times x^4$. Write down the value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each year the value becomes $102.5\\%$ of the value before.\n\nAs a decimal multiplier this is $1.025$. It is used $4$ times, once for each year.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1.025,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t143-4",
+      "stem_md": "A painting costs $6800$ dollars. Its value goes up by $7\\%$ every year.\n\nIts value after $6$ years is $6800 \\times x^6$. Write down the value of $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each year the value becomes $107\\%$ of the value before.\n\nAs a decimal multiplier this is $1.07$. It is used $6$ times, once for each year.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1.07,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t144-1",
+      "stem_md": "A coat costs $62.5$ dollars in May. In June the price goes up by $4\\%$. In July the new price goes up by $14\\%$.\n\nWork out the price in July.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Use one multiplier for each change: $1.04$ and $1.14$.\n\n$62.5 \\times 1.04 \\times 1.14 = 74.1$ dollars. The second increase is of the new price.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 74.1,
+        "units": ["$", "dollars"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t144-2",
+      "stem_md": "A coat costs $240$ dollars in May. In June the price goes up by $5\\%$. In July the new price goes up by $10\\%$.\n\nWork out the price in July.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Use one multiplier for each change: $1.05$ and $1.1$.\n\n$240 \\times 1.05 \\times 1.1 = 277.2$ dollars. The second increase is of the new price.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 277.2,
+        "units": ["$", "dollars"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t144-3",
+      "stem_md": "A coat costs $80$ dollars in May. In June the price goes up by $25\\%$. In July the new price goes up by $30\\%$.\n\nWork out the price in July.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Use one multiplier for each change: $1.25$ and $1.3$.\n\n$80 \\times 1.25 \\times 1.3 = 130$ dollars. The second increase is of the new price.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 130,
+        "units": ["$", "dollars"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t144-4",
+      "stem_md": "A coat costs $150$ dollars in May. In June the price goes up by $20\\%$. In July the new price goes up by $15\\%$.\n\nWork out the price in July.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Use one multiplier for each change: $1.2$ and $1.15$.\n\n$150 \\times 1.2 \\times 1.15 = 207$ dollars. The second increase is of the new price.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 207,
+        "units": ["$", "dollars"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t145-1",
+      "stem_md": "A machine costs $12000$ pounds. Each year it loses $10\\%$ of the value it had at the start of that year.\n\nWork out its value after $2$ years.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Each year $90\\%$ of the value is left, so multiply by $0.9$.\n\n$12000 \\times 0.9^2 = 9720$ pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9720,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t145-2",
+      "stem_md": "A machine costs $50000$ pounds. Each year it loses $20\\%$ of the value it had at the start of that year.\n\nWork out its value after $2$ years.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Each year $80\\%$ of the value is left, so multiply by $0.8$.\n\n$50000 \\times 0.8^2 = 32000$ pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 32000,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t145-3",
+      "stem_md": "A machine costs $8000$ pounds. Each year it loses $30\\%$ of the value it had at the start of that year.\n\nWork out its value after $2$ years.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Each year $70\\%$ of the value is left, so multiply by $0.7$.\n\n$8000 \\times 0.7^2 = 3920$ pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3920,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t145-4",
+      "stem_md": "A machine costs $16000$ pounds. Each year it loses $25\\%$ of the value it had at the start of that year.\n\nWork out its value after $2$ years.",
+      "marks": 2,
+      "calculator": true,
+      "solution_md": "Each year $75\\%$ of the value is left, so multiply by $0.75$.\n\n$16000 \\times 0.75^2 = 9000$ pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9000,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t146-1",
+      "stem_md": "A price goes up by $20\\%$, and then the new price goes up by $25\\%$.\n\nWork out the total percentage increase.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiply the two multipliers: $1.2 \\times 1.25 = 1.5$.\n\nThis is an increase of $50\\%$. It is more than $20\\% + 25\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t146-2",
+      "stem_md": "A price goes up by $10\\%$, and then the new price goes up by $40\\%$.\n\nWork out the total percentage increase.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiply the two multipliers: $1.1 \\times 1.4 = 1.54$.\n\nThis is an increase of $54\\%$. It is more than $10\\% + 40\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 54,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t146-3",
+      "stem_md": "A price goes up by $50\\%$, and then the new price goes up by $20\\%$.\n\nWork out the total percentage increase.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiply the two multipliers: $1.5 \\times 1.2 = 1.8$.\n\nThis is an increase of $80\\%$. It is more than $50\\% + 20\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 80,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t146-4",
+      "stem_md": "A price goes up by $30\\%$, and then the new price goes up by $50\\%$.\n\nWork out the total percentage increase.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiply the two multipliers: $1.3 \\times 1.5 = 1.95$.\n\nThis is an increase of $95\\%$. It is more than $30\\% + 50\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 95,
+        "units": ["%"],
+        "form": "number"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Compound percentages: practice",
+    "questions": [
+      {
+        "ref": "bank-t143-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t143-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t143-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t143-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t142-1",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t142-2",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t142-3",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t142-4",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t144-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t144-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t144-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t144-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t145-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t145-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t145-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t145-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t146-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t146-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t146-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t146-4",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
 }

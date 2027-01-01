@@ -705,159 +705,247 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "fraction to ratio", "ratio", "proportion"]
+    },
+    {
+      "ref": "bank-t284-1",
+      "stem_md": "Ali and Karim share some money in the ratio $2 : 5$.\n\nWhat fraction of the money does Ali get?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There are $2 + 5 = 7$ equal parts, and Ali gets $2$ of them: $\\frac{2}{7}$.\n\n$\\frac{2}{5}$ compares Ali with Karim, not with all of the money.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.2857142857142857,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t284-2",
+      "stem_md": "Ali and Karim share some money in the ratio $3 : 8$.\n\nWhat fraction of the money does Ali get?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There are $3 + 8 = 11$ equal parts, and Ali gets $3$ of them: $\\frac{3}{11}$.\n\n$\\frac{3}{8}$ compares Ali with Karim, not with all of the money.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.2727272727272727,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t284-3",
+      "stem_md": "Ali and Karim share some money in the ratio $4 : 7$.\n\nWhat fraction of the money does Ali get?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There are $4 + 7 = 11$ equal parts, and Ali gets $4$ of them: $\\frac{4}{11}$.\n\n$\\frac{4}{7}$ compares Ali with Karim, not with all of the money.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.36363636363636365,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t284-4",
+      "stem_md": "Ali and Karim share some money in the ratio $1 : 8$.\n\nWhat fraction of the money does Ali get?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There are $1 + 8 = 9$ equal parts, and Ali gets $1$ of them: $\\frac{1}{9}$.\n\n$\\frac{1}{8}$ compares Ali with Karim, not with all of the money.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.1111111111111111,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
     }
   ],
   "quiz": {
     "title": "Changing a ratio into a fraction: practice",
     "questions": [
       {
-        "ref": "fr01-first-kind-1",
+        "ref": "bank-t284-1",
         "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t284-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t284-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t284-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "fr01-first-kind-1",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "fr02-first-kind-2",
         "marks": 1,
-        "slot": 1
+        "slot": 2
       },
       {
         "ref": "fr03-first-kind-3",
         "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "fr04-second-kind-1",
-        "marks": 1,
         "slot": 2
-      },
-      {
-        "ref": "fr05-second-kind-2",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "fr06-second-kind-3",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "fr07-how-many-1",
-        "marks": 2,
-        "slot": 3
-      },
-      {
-        "ref": "fr08-how-many-2",
-        "marks": 2,
-        "slot": 3
-      },
-      {
-        "ref": "fr09-how-many-3",
-        "marks": 2,
-        "slot": 3
-      },
-      {
-        "ref": "fr10-how-many-second-1",
-        "marks": 2,
-        "slot": 4
-      },
-      {
-        "ref": "fr11-how-many-second-2",
-        "marks": 2,
-        "slot": 4
-      },
-      {
-        "ref": "fr12-how-many-second-3",
-        "marks": 2,
-        "slot": 4
-      },
-      {
-        "ref": "fr13-possible-1",
-        "marks": 1,
-        "slot": 5
-      },
-      {
-        "ref": "fr14-possible-2",
-        "marks": 1,
-        "slot": 5
-      },
-      {
-        "ref": "fr15-possible-3",
-        "marks": 1,
-        "slot": 5
-      },
-      {
-        "ref": "fr16-between-1",
-        "marks": 2,
-        "slot": 6
-      },
-      {
-        "ref": "fr17-between-2",
-        "marks": 2,
-        "slot": 6
-      },
-      {
-        "ref": "fr18-between-3",
-        "marks": 2,
-        "slot": 6
-      },
-      {
-        "ref": "fr19-to-ratio-1",
-        "marks": 1,
-        "slot": 7
-      },
-      {
-        "ref": "fr20-to-ratio-2",
-        "marks": 1,
-        "slot": 7
-      },
-      {
-        "ref": "fr21-to-ratio-3",
-        "marks": 1,
-        "slot": 7
-      },
-      {
-        "ref": "fr22-to-ratio-order-1",
-        "marks": 1,
-        "slot": 8
-      },
-      {
-        "ref": "fr23-to-ratio-order-2",
-        "marks": 1,
-        "slot": 8
-      },
-      {
-        "ref": "fr24-to-ratio-order-3",
-        "marks": 1,
-        "slot": 8
-      },
-      {
-        "ref": "fr25-mistake-1",
-        "marks": 1,
-        "slot": 9
-      },
-      {
-        "ref": "fr26-mistake-2",
-        "marks": 1,
-        "slot": 9
-      },
-      {
-        "ref": "fr27-mistake-3",
-        "marks": 1,
-        "slot": 9
       },
       {
         "ref": "fr28-method-1",
         "marks": 1,
-        "slot": 10
+        "slot": 2
       },
       {
         "ref": "fr29-method-2",
         "marks": 1,
-        "slot": 10
+        "slot": 2
       },
       {
         "ref": "fr30-method-3",
         "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "fr04-second-kind-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "fr05-second-kind-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "fr06-second-kind-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "fr13-possible-1",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "fr14-possible-2",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "fr15-possible-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "fr19-to-ratio-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "fr20-to-ratio-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "fr21-to-ratio-3",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "fr22-to-ratio-order-1",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "fr23-to-ratio-order-2",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "fr24-to-ratio-order-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "fr25-mistake-1",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "fr26-mistake-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "fr27-mistake-3",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "fr07-how-many-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "fr08-how-many-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "fr09-how-many-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "fr10-how-many-second-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "fr11-how-many-second-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "fr12-how-many-second-3",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "fr16-between-1",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "fr17-between-2",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "fr18-between-3",
+        "marks": 2,
         "slot": 10
       }
     ]

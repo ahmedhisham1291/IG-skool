@@ -1082,6 +1082,134 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "surface area", "prisms"]
+    },
+    {
+      "ref": "bank-t331-1",
+      "stem_md": "The end of the prism is a right-angled triangle. The sloping side of the triangle is $13$ cm.\n\nWork out the total surface area of the prism.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The two ends: $2 \\times \\frac{1}{2} \\times 12 \\times 5 = 60$.\n\nThe three rectangles: $12 \\times 6 = 72$, $5 \\times 6 = 30$ and $13 \\times 6 = 78$.\n\nTotal: $60 + 72 + 30 + 78 = 240$ cm².",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 240,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 12,
+          "height": 5,
+          "apex": 0,
+          "length": 6
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "surface_area"
+      }
+    },
+    {
+      "ref": "bank-t331-2",
+      "stem_md": "The end of the prism is a right-angled triangle. The sloping side of the triangle is $5$ cm.\n\nWork out the total surface area of the prism.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The two ends: $2 \\times \\frac{1}{2} \\times 4 \\times 3 = 12$.\n\nThe three rectangles: $4 \\times 10 = 40$, $3 \\times 10 = 30$ and $5 \\times 10 = 50$.\n\nTotal: $12 + 40 + 30 + 50 = 132$ cm².",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 132,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 4,
+          "height": 3,
+          "apex": 0,
+          "length": 10
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "surface_area"
+      }
+    },
+    {
+      "ref": "bank-t331-3",
+      "stem_md": "The end of the prism is a right-angled triangle. The sloping side of the triangle is $10$ cm.\n\nWork out the total surface area of the prism.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The two ends: $2 \\times \\frac{1}{2} \\times 8 \\times 6 = 48$.\n\nThe three rectangles: $8 \\times 7 = 56$, $6 \\times 7 = 42$ and $10 \\times 7 = 70$.\n\nTotal: $48 + 56 + 42 + 70 = 216$ cm².",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 216,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 8,
+          "height": 6,
+          "apex": 0,
+          "length": 7
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "surface_area"
+      }
+    },
+    {
+      "ref": "bank-t331-4",
+      "stem_md": "The end of the prism is a right-angled triangle. The sloping side of the triangle is $17$ cm.\n\nWork out the total surface area of the prism.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The two ends: $2 \\times \\frac{1}{2} \\times 15 \\times 8 = 120$.\n\nThe three rectangles: $15 \\times 5 = 75$, $8 \\times 5 = 40$ and $17 \\times 5 = 85$.\n\nTotal: $120 + 75 + 40 + 85 = 320$ cm².",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 320,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "triangular_prism",
+          "base": 15,
+          "height": 8,
+          "apex": 0,
+          "length": 5
+        },
+        "show": {
+          "base": true,
+          "height": true,
+          "length": true
+        }
+      },
+      "figure_check": {
+        "measure": "surface_area"
+      }
     }
   ],
   "quiz": {
@@ -1089,135 +1217,188 @@
     "questions": [
       {
         "ref": "sa01-net-faces",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "sa02-how-many-faces",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "sa03-complete-net",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "sa19-same-faces",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "sa20-same-faces-right",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "sa21-same-faces-equal",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "q02-prism-one-rectangle",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "sa04-rectangle",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "sa05-rectangle-m",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "q03-prism-two-ends",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "sa06-ends",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "sa07-ends-m",
+        "marks": 1,
         "slot": 3
       },
       {
-        "ref": "q11-prism-total",
-        "slot": 4
-      },
-      {
-        "ref": "sa08-total",
-        "slot": 4
-      },
-      {
-        "ref": "sa09-total-two",
-        "slot": 4
-      },
-      {
-        "ref": "s03-isosceles-prism",
-        "slot": 5
-      },
-      {
-        "ref": "sa10-isosceles",
-        "slot": 5
-      },
-      {
-        "ref": "sa11-isosceles-two",
-        "slot": 5
-      },
-      {
-        "ref": "s05-tent-no-floor",
-        "slot": 6
-      },
-      {
-        "ref": "sa12-shelter",
-        "slot": 6
-      },
-      {
-        "ref": "sa13-doorstop",
-        "slot": 6
-      },
-      {
-        "ref": "q14-cube-or-prism",
-        "slot": 7
-      },
-      {
-        "ref": "sa14-compare",
-        "slot": 7
-      },
-      {
-        "ref": "sa15-compare-two",
-        "slot": 7
-      },
-      {
         "ref": "sa16-mistake-end",
-        "slot": 8
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "sa17-mistake-rect",
-        "slot": 8
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "sa18-mistake-end-two",
-        "slot": 8
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "sa19-same-faces",
-        "slot": 9
+        "ref": "q11-prism-total",
+        "marks": 2,
+        "slot": 5
       },
       {
-        "ref": "sa20-same-faces-right",
-        "slot": 9
+        "ref": "sa08-total",
+        "marks": 2,
+        "slot": 5
       },
       {
-        "ref": "sa21-same-faces-equal",
-        "slot": 9
-      },
-      {
-        "ref": "sa22-cuboid",
-        "slot": 10
-      },
-      {
-        "ref": "sa23-cuboid-two",
-        "slot": 10
-      },
-      {
-        "ref": "sa24-cuboid-three",
-        "slot": 10
+        "ref": "sa09-total-two",
+        "marks": 2,
+        "slot": 5
       },
       {
         "ref": "sa25-from-volume",
-        "slot": 11
+        "marks": 2,
+        "slot": 5
       },
       {
         "ref": "sa26-from-volume-two",
-        "slot": 11
+        "marks": 2,
+        "slot": 5
       },
       {
         "ref": "sa27-from-volume-three",
-        "slot": 11
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "q14-cube-or-prism",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "sa14-compare",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "sa15-compare-two",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "sa22-cuboid",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "sa23-cuboid-two",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "sa24-cuboid-three",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t331-1",
+        "marks": 3,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t331-2",
+        "marks": 3,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t331-3",
+        "marks": 3,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t331-4",
+        "marks": 3,
+        "slot": 8
+      },
+      {
+        "ref": "s03-isosceles-prism",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "sa10-isosceles",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "sa11-isosceles-two",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "s05-tent-no-floor",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "sa12-shelter",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "sa13-doorstop",
+        "marks": 3,
+        "slot": 10
       }
     ]
   }

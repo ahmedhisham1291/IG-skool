@@ -550,6 +550,158 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "percentages", "pie charts"]
+    },
+    {
+      "ref": "bank-t100-1",
+      "stem_md": "The pie chart shows the $324$ pizzas sold in a restaurant.\n\nHow many more cheese pizzas than meat pizzas were sold?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the difference between the two angles: $110 - 90 = 20^\\circ$.\n\nThen $\\frac{20}{360} \\times 324 = 18$ pizzas. You can also work out each number and subtract.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "comparatives": ["more"],
+        "units": ["pizzas"]
+      },
+      "figure": {
+        "kind": "pie",
+        "title": "Pizzas sold",
+        "sectors": [
+          {
+            "name": "Cheese",
+            "value": 110,
+            "show": "angle"
+          },
+          {
+            "name": "Meat",
+            "value": 90,
+            "show": "angle"
+          },
+          {
+            "name": "Tomato",
+            "value": 160,
+            "show": "angle"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "324*(110-90)/360 = 18"
+      }
+    },
+    {
+      "ref": "bank-t100-2",
+      "stem_md": "The pie chart shows the $240$ pizzas sold in a restaurant.\n\nHow many more cheese pizzas than meat pizzas were sold?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the difference between the two angles: $120 - 75 = 45^\\circ$.\n\nThen $\\frac{45}{360} \\times 240 = 30$ pizzas. You can also work out each number and subtract.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "comparatives": ["more"],
+        "units": ["pizzas"]
+      },
+      "figure": {
+        "kind": "pie",
+        "title": "Pizzas sold",
+        "sectors": [
+          {
+            "name": "Cheese",
+            "value": 120,
+            "show": "angle"
+          },
+          {
+            "name": "Meat",
+            "value": 75,
+            "show": "angle"
+          },
+          {
+            "name": "Tomato",
+            "value": 165,
+            "show": "angle"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "240*(120-75)/360 = 30"
+      }
+    },
+    {
+      "ref": "bank-t100-3",
+      "stem_md": "The pie chart shows the $288$ pizzas sold in a restaurant.\n\nHow many more cheese pizzas than meat pizzas were sold?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the difference between the two angles: $100 - 60 = 40^\\circ$.\n\nThen $\\frac{40}{360} \\times 288 = 32$ pizzas. You can also work out each number and subtract.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 32,
+        "comparatives": ["more"],
+        "units": ["pizzas"]
+      },
+      "figure": {
+        "kind": "pie",
+        "title": "Pizzas sold",
+        "sectors": [
+          {
+            "name": "Cheese",
+            "value": 100,
+            "show": "angle"
+          },
+          {
+            "name": "Meat",
+            "value": 60,
+            "show": "angle"
+          },
+          {
+            "name": "Tomato",
+            "value": 200,
+            "show": "angle"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "288*(100-60)/360 = 32"
+      }
+    },
+    {
+      "ref": "bank-t100-4",
+      "stem_md": "The pie chart shows the $360$ pizzas sold in a restaurant.\n\nHow many more cheese pizzas than meat pizzas were sold?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the difference between the two angles: $95 - 68 = 27^\\circ$.\n\nThen $\\frac{27}{360} \\times 360 = 27$ pizzas. You can also work out each number and subtract.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 27,
+        "comparatives": ["more"],
+        "units": ["pizzas"]
+      },
+      "figure": {
+        "kind": "pie",
+        "title": "Pizzas sold",
+        "sectors": [
+          {
+            "name": "Cheese",
+            "value": 95,
+            "show": "angle"
+          },
+          {
+            "name": "Meat",
+            "value": 68,
+            "show": "angle"
+          },
+          {
+            "name": "Tomato",
+            "value": 197,
+            "show": "angle"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "360*(95-68)/360 = 27"
+      }
     }
   ],
   "quiz": {
@@ -557,122 +709,172 @@
     "questions": [
       {
         "ref": "pt01-total-quarter",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "pt02-total-third",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "pt03-total-sixth",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "pc19-claim-percent",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "pt25-pct-total",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "pt26-pct-angle",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "pt04-copies-40",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "pt05-copies-one-known",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "pt06-three-tenths",
+        "marks": 1,
         "slot": 2
       },
       {
-        "ref": "rd37-pie-total",
-        "slot": 3
-      },
-      {
-        "ref": "pc05-total-games",
-        "slot": 3
-      },
-      {
-        "ref": "pc06-total-orders",
-        "slot": 3
-      },
-      {
         "ref": "pt07-each-120",
-        "slot": 4
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "pt08-each-sector",
-        "slot": 4
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "pt09-each-class",
-        "slot": 4
-      },
-      {
-        "ref": "pt10-table-drinks",
-        "slot": 5
-      },
-      {
-        "ref": "pt11-table-pets",
-        "slot": 5
-      },
-      {
-        "ref": "pt12-table-shoes",
-        "slot": 5
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "pt13-same-chess",
-        "slot": 6
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "pt14-same-bus",
-        "slot": 6
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "pt15-same-goals",
-        "slot": 6
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "pt16-rule-double",
-        "slot": 7
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "pt17-rule-third",
-        "slot": 7
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "pt18-rule-when",
-        "slot": 7
-      },
-      {
-        "ref": "pt19-not-double",
-        "slot": 8
-      },
-      {
-        "ref": "pt20-not-double-2",
-        "slot": 8
-      },
-      {
-        "ref": "pt21-not-triple",
-        "slot": 8
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "pt22-pct-quarter",
-        "slot": 9
+        "marks": 1,
+        "slot": 6
       },
       {
         "ref": "pt23-pct-forty",
-        "slot": 9
+        "marks": 1,
+        "slot": 6
       },
       {
         "ref": "pt24-pct-rest",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t100-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t100-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t100-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t100-4",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "rd37-pie-total",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "pc05-total-games",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "pc06-total-orders",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "pt10-table-drinks",
+        "marks": 2,
         "slot": 9
       },
       {
-        "ref": "pc19-claim-percent",
+        "ref": "pt11-table-pets",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "pt12-table-shoes",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "pt19-not-double",
+        "marks": 2,
         "slot": 10
       },
       {
-        "ref": "pt25-pct-total",
+        "ref": "pt20-not-double-2",
+        "marks": 2,
         "slot": 10
       },
       {
-        "ref": "pt26-pct-angle",
+        "ref": "pt21-not-triple",
+        "marks": 2,
         "slot": 10
       }
     ]

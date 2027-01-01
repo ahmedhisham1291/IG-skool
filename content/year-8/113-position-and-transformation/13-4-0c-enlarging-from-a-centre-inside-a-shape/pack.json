@@ -870,6 +870,54 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "centre inside", "enlargement", "needs figure"]
+    },
+    {
+      "ref": "bank-t203-1",
+      "stem_md": "A shape is enlarged by scale factor $3$ with centre $(5, 4)$. One corner of the shape is the point $(7, 5)$.\n\nWork out the coordinates of the image of this corner.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the step from the centre to the corner: $2$ across and $1$ up.\n\nMultiply it by $3$: $6$ across and $3$ up.\n\nStart again from the centre: $(11, 7)$. Count from the centre, not from the corner.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(11, 7)"]
+      }
+    },
+    {
+      "ref": "bank-t203-2",
+      "stem_md": "A shape is enlarged by scale factor $2$ with centre $(3, 2)$. One corner of the shape is the point $(5, 3)$.\n\nWork out the coordinates of the image of this corner.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the step from the centre to the corner: $2$ across and $1$ up.\n\nMultiply it by $2$: $4$ across and $2$ up.\n\nStart again from the centre: $(7, 4)$. Count from the centre, not from the corner.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(7, 4)"]
+      }
+    },
+    {
+      "ref": "bank-t203-3",
+      "stem_md": "A shape is enlarged by scale factor $3$ with centre $(4, 6)$. One corner of the shape is the point $(3, 8)$.\n\nWork out the coordinates of the image of this corner.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the step from the centre to the corner: $-1$ across and $2$ up.\n\nMultiply it by $3$: $-3$ across and $6$ up.\n\nStart again from the centre: $(1, 12)$. Count from the centre, not from the corner.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(1, 12)"]
+      }
+    },
+    {
+      "ref": "bank-t203-4",
+      "stem_md": "A shape is enlarged by scale factor $2$ with centre $(7, 4)$. One corner of the shape is the point $(6, 1)$.\n\nWork out the coordinates of the image of this corner.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the step from the centre to the corner: $-1$ across and $-3$ up.\n\nMultiply it by $2$: $-2$ across and $-6$ up.\n\nStart again from the centre: $(5, -2)$. Count from the centre, not from the corner.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(5, -2)"]
+      }
     }
   ],
   "quiz": {
@@ -877,135 +925,188 @@
     "questions": [
       {
         "ref": "ei09-closest-a",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "ei10-closest-b",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "ei11-closest-c",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "ei21-surround-a",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "ei22-surround-b",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "ei23-surround-c",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "ei06-count-a",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "ei07-count-b",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "ei08-count-c",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "de02-not-congruent",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "ei24-angles-a",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "ei25-angles-b",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "ei00-vertex-a",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "ei01-vertex-b",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "ei02-vertex-c",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "de03-inside-square",
+        "marks": 1,
         "slot": 4
       },
       {
         "ref": "de04-inside-rectangle",
+        "marks": 1,
         "slot": 4
       },
       {
         "ref": "de05-inside-triangle",
+        "marks": 1,
         "slot": 4
       },
       {
         "ref": "ei18-side-a",
+        "marks": 1,
         "slot": 5
       },
       {
         "ref": "ei19-side-b",
+        "marks": 1,
         "slot": 5
       },
       {
         "ref": "ei20-side-c",
+        "marks": 1,
         "slot": 5
       },
       {
         "ref": "ei12-whole-a",
+        "marks": 1,
         "slot": 6
       },
       {
         "ref": "ei13-whole-b",
+        "marks": 1,
         "slot": 6
       },
       {
         "ref": "ei14-whole-c",
+        "marks": 1,
         "slot": 6
       },
       {
-        "ref": "ei03-negative-a",
-        "slot": 7
-      },
-      {
-        "ref": "ei04-negative-b",
-        "slot": 7
-      },
-      {
-        "ref": "ei05-negative-c",
-        "slot": 7
-      },
-      {
         "ref": "ei15-place-a",
-        "slot": 8
+        "marks": 1,
+        "slot": 7
       },
       {
         "ref": "ei16-place-b",
-        "slot": 8
+        "marks": 1,
+        "slot": 7
       },
       {
         "ref": "ei17-place-c",
-        "slot": 8
+        "marks": 1,
+        "slot": 7
       },
       {
         "ref": "e21-origin-shortcut",
-        "slot": 9
+        "marks": 1,
+        "slot": 8
       },
       {
         "ref": "de13-mistake-a",
-        "slot": 9
+        "marks": 1,
+        "slot": 8
       },
       {
         "ref": "de14-mistake-b",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t203-1",
+        "marks": 2,
         "slot": 9
       },
       {
-        "ref": "ei21-surround-a",
+        "ref": "bank-t203-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t203-3",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t203-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "ei03-negative-a",
+        "marks": 2,
         "slot": 10
       },
       {
-        "ref": "ei22-surround-b",
+        "ref": "ei04-negative-b",
+        "marks": 2,
         "slot": 10
       },
       {
-        "ref": "ei23-surround-c",
+        "ref": "ei05-negative-c",
+        "marks": 2,
         "slot": 10
-      },
-      {
-        "ref": "de02-not-congruent",
-        "slot": 11
-      },
-      {
-        "ref": "ei24-angles-a",
-        "slot": 11
-      },
-      {
-        "ref": "ei25-angles-b",
-        "slot": 11
       }
     ]
   }

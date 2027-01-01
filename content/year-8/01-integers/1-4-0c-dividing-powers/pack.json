@@ -136,19 +136,453 @@
       "marks": 2,
       "calculator": false,
       "tags": ["indices", "level-3", "multi-step", "power of a power"]
+    },
+    {
+      "ref": "bank-t007-1",
+      "stem_md": "Work out the value of $7^{20} \\div 7^{18}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bases are the same, so subtract the indices: $20 - 18 = 2$.\n\n$7^{2} = 49$. The base does not cancel to $1$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 49,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t007-2",
+      "stem_md": "Work out the value of $12^{9} \\div 12^{7}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bases are the same, so subtract the indices: $9 - 7 = 2$.\n\n$12^{2} = 144$. The base does not cancel to $1$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 144,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t007-3",
+      "stem_md": "Work out the value of $6^{15} \\div 6^{12}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bases are the same, so subtract the indices: $15 - 12 = 3$.\n\n$6^{3} = 216$. The base does not cancel to $1$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 216,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t007-4",
+      "stem_md": "Work out the value of $11^{14} \\div 11^{12}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bases are the same, so subtract the indices: $14 - 12 = 2$.\n\n$11^{2} = 121$. The base does not cancel to $1$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 121,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0c-k1-1",
+      "stem_md": "Write $8^{7} \\div 8^{3}$ as a single power.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The base is the same, so subtract the indices.\n\n$7 - 3 = 4$, and the base stays $8$.\n\nThe answer is **$8^{4}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["8^4"],
+        "form": "power"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0c-k1-2",
+      "stem_md": "Write $5^{9} \\div 5$ as a single power.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The base is the same, so subtract the indices. A number with no index has the index $1$.\n\n$9 - 1 = 8$, and the base stays $5$.\n\nThe answer is **$5^{8}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5^8"],
+        "form": "power"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0c-k1-3",
+      "stem_md": "Write $12^{6} \\div 12^{4}$ as a single power.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The base is the same, so subtract the indices.\n\n$6 - 4 = 2$, and the base stays $12$.\n\nThe answer is **$12^{2}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["12^2"],
+        "form": "power"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0c-k1-4",
+      "stem_md": "Write $2^{15} \\div 2^{9}$ as a single power.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The base is the same, so subtract the indices.\n\n$15 - 9 = 6$, and the base stays $2$.\n\nThe answer is **$2^{6}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2^6"],
+        "form": "power"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0c-k2-1",
+      "stem_md": "$6^{9} \\div 6^{n} = 6^{4}$\n\nWork out the value of $n$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "When powers of the same number are divided, the indices are subtracted.\n\nSo $9 - n = 4$, and $n = 9 - 4$.\n\nThe answer is **$5$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0c-k2-2",
+      "stem_md": "$7^{12} \\div 7^{n} = 7^{5}$\n\nWork out the value of $n$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "When powers of the same number are divided, the indices are subtracted.\n\nSo $12 - n = 5$, and $n = 12 - 5$.\n\nThe answer is **$7$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0c-k2-3",
+      "stem_md": "$11^{8} \\div 11^{n} = 11^{2}$\n\nWork out the value of $n$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "When powers of the same number are divided, the indices are subtracted.\n\nSo $8 - n = 2$, and $n = 8 - 2$.\n\nThe answer is **$6$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0c-k2-4",
+      "stem_md": "$4^{10} \\div 4^{n} = 4^{7}$\n\nWork out the value of $n$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "When powers of the same number are divided, the indices are subtracted.\n\nSo $10 - n = 7$, and $n = 10 - 7$.\n\nThe answer is **$3$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0c-k3-1",
+      "stem_md": "Work out the value of $\\dfrac{6^{5} \\times 6^{6}}{6^{9}}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the indices on top, then subtract the index below.\n\n$5 + 6 = 11$ and $11 - 9 = 2$.\n\n$6^2 = 36$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0c-k3-2",
+      "stem_md": "Work out the value of $\\dfrac{9^{4} \\times 9^{9}}{9^{11}}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the indices on top, then subtract the index below.\n\n$4 + 9 = 13$ and $13 - 11 = 2$.\n\n$9^2 = 81$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 81,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0c-k3-3",
+      "stem_md": "Work out the value of $\\dfrac{3^{8} \\times 3^{4}}{3^{10}}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the indices on top, then subtract the index below.\n\n$8 + 4 = 12$ and $12 - 10 = 2$.\n\n$3^2 = 9$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0c-k3-4",
+      "stem_md": "Work out the value of $\\dfrac{10^{7} \\times 10^{7}}{10^{12}}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the indices on top, then subtract the index below.\n\n$7 + 7 = 14$ and $14 - 12 = 2$.\n\n$10^2 = 100$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 100,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0c-k4-1",
+      "stem_md": "Karim writes $6^8 \\div 6^2 = 6^4$. What is his mistake?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write out the powers: eight sixes on top and two below. Two of them cancel.\n\nSix sixes are left, so the answer is $6^6$. The indices are subtracted.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "He made no mistake"
+        },
+        {
+          "id": "b",
+          "text_md": "He must change the base to $1$"
+        },
+        {
+          "id": "c",
+          "text_md": "He subtracted the indices, but he must divide them"
+        },
+        {
+          "id": "d",
+          "text_md": "He divided the indices, but he must subtract them"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0c-k4-2",
+      "stem_md": "Mona writes $10^7 \\div 10^3 = 1^4$. What is her mistake?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Cancel three tens from seven tens.\n\nFour tens are left: $10^4$. Only the index changes; the base stays the same.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The index must be $21$"
+        },
+        {
+          "id": "b",
+          "text_md": "She made no mistake"
+        },
+        {
+          "id": "c",
+          "text_md": "She divided the bases, but the base stays $10$"
+        },
+        {
+          "id": "d",
+          "text_md": "She must add the indices"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0c-k4-3",
+      "stem_md": "Which calculation is not equal to $5^3$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtract the indices in each one.\n\n$9 - 3 = 6$, but $7 - 4$, $4 - 1$ and $10 - 7$ are all $3$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5^{10} \\div 5^7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5^7 \\div 5^4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5^9 \\div 5^3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$5^4 \\div 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-1-1-4-0c-k4-4",
+      "stem_md": "What is $9^5 \\div 9^5$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Any number, other than zero, divided by itself is the same.\n\nThe indices say so too: $9^{5 - 5} = 9^0$, and a number to the power zero is $1$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9^{10}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
     }
   ],
   "quiz": {
     "title": "Dividing powers: quiz",
     "questions": [
       {
-        "ref": "q21-mixed-numbers"
+        "ref": "own-1-1-4-0c-k2-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q18-divide-then-evaluate"
+        "ref": "own-1-1-4-0c-k2-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q28-fraction-value"
+        "ref": "own-1-1-4-0c-k2-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-1-1-4-0c-k4-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-1-1-4-0c-k4-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-1-1-4-0c-k4-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-1-1-4-0c-k4-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t007-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t007-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t007-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t007-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-1-1-4-0c-k1-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-1-1-4-0c-k1-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-1-1-4-0c-k1-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-1-1-4-0c-k1-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-1-1-4-0c-k3-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-1-1-4-0c-k3-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "q21-mixed-numbers",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-1-1-4-0c-k3-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "q18-divide-then-evaluate",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-1-1-4-0c-k3-3",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "q28-fraction-value",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "own-1-1-4-0c-k2-4",
+        "marks": 3,
+        "slot": 10
       }
     ]
   }

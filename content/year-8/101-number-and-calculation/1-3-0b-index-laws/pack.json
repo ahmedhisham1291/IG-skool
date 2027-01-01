@@ -123,22 +123,386 @@
       "marks": 2,
       "calculator": false,
       "tags": ["indices", "reasoning", "level-2", "negative numbers"]
+    },
+    {
+      "ref": "own-101-1-3-0b-k1-1",
+      "stem_md": "Work out $(-2)^{4}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bracket says that the whole number, with its sign, is multiplied $4$ times.\n\n$4$ is even, so the answer is positive: two negatives always make a positive, and none is left over.\n\n$2^{4} = 16$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-101-1-3-0b-k1-2",
+      "stem_md": "Work out $(-3)^{3}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bracket says that the whole number, with its sign, is multiplied $3$ times.\n\n$3$ is odd, so the answer is negative: two negatives always make a positive, and one is left over.\n\n$3^{3} = 27$.\n\nThe answer is **$-27$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -27,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-101-1-3-0b-k1-3",
+      "stem_md": "Work out $(-1)^{15}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bracket says that the whole number, with its sign, is multiplied $15$ times.\n\n$15$ is odd, so the answer is negative: two negatives always make a positive, and one is left over.\n\n$1^{15} = 1$.\n\nThe answer is **$-1$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -1,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-101-1-3-0b-k1-4",
+      "stem_md": "Work out $(-10)^{4}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The bracket says that the whole number, with its sign, is multiplied $4$ times.\n\n$4$ is even, so the answer is positive: two negatives always make a positive, and none is left over.\n\n$10^{4} = 10000$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10000,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-101-1-3-0b-k2-1",
+      "stem_md": "Work out $-3^{2}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There is no bracket, so only $3$ is raised to the power. The minus sign comes after that.\n\n$3^{2} = 9$, and then put the minus sign in front.\n\nThe answer is **$-9$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -9,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-101-1-3-0b-k2-2",
+      "stem_md": "Work out $-2^{6}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There is no bracket, so only $2$ is raised to the power. The minus sign comes after that.\n\n$2^{6} = 64$, and then put the minus sign in front.\n\nThe answer is **$-64$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -64,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-101-1-3-0b-k2-3",
+      "stem_md": "Work out $-5^{2}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There is no bracket, so only $5$ is raised to the power. The minus sign comes after that.\n\n$5^{2} = 25$, and then put the minus sign in front.\n\nThe answer is **$-25$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -25,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-101-1-3-0b-k2-4",
+      "stem_md": "Work out $-1^{8}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There is no bracket, so only $1$ is raised to the power. The minus sign comes after that.\n\n$1^{8} = 1$, and then put the minus sign in front.\n\nThe answer is **$-1$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -1,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-101-1-3-0b-k3-1",
+      "stem_md": "Which of these is positive?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "With a bracket, an even power of a negative number is positive and an odd one is negative.\n\nWithout a bracket, the minus sign stays in front, whatever the power is.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(-7)^{10}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-7^9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-7^{10}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(-7)^9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-101-1-3-0b-k3-2",
+      "stem_md": "Which of these is equal to $(-4)^3$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$(-4)^3$ is $(-4) \\times (-4) \\times (-4) = -64$.\n\nFor an odd power the bracket makes no difference to the sign.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4^3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-4 \\times 3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-4^3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(-4)^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-101-1-3-0b-k3-3",
+      "stem_md": "$(-1)^n = 1$. What can $n$ be?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Pairs of $-1$ make $1$, so the power must leave nothing over.\n\nThat happens when $n$ is even.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$100$"
+        },
+        {
+          "id": "c",
+          "text_md": "$99$"
+        },
+        {
+          "id": "d",
+          "text_md": "$51$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-101-1-3-0b-k3-4",
+      "stem_md": "Which of these is the smallest?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Work out each one: two are positive and two are negative.\n\n$-3^4 = -81$ and $(-3)^3 = -27$. The one further below zero is smaller.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(-3)^4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3^3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(-3)^3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-3^4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-101-1-3-0b-k4-1",
+      "stem_md": "Work out $(-2)^{3} + 5$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the power first. The sign depends on whether $3$ is odd or even.\n\n$(-2)^{3} = -8$.\n\nThen $-8 + 5 = -3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -3,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-101-1-3-0b-k4-2",
+      "stem_md": "Work out $(-3)^{2} - 4$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the power first. The sign depends on whether $2$ is odd or even.\n\n$(-3)^{2} = 9$.\n\nThen $9 - 4 = 5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-101-1-3-0b-k4-3",
+      "stem_md": "Work out $(-5)^{2} + 30$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the power first. The sign depends on whether $2$ is odd or even.\n\n$(-5)^{2} = 25$.\n\nThen $25 + 30 = 55$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 55,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-101-1-3-0b-k4-4",
+      "stem_md": "Work out $(-2)^{5} + 40$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the power first. The sign depends on whether $5$ is odd or even.\n\n$(-2)^{5} = -32$.\n\nThen $-32 + 40 = 8$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Powers of negative numbers: quiz",
     "questions": [
       {
-        "ref": "q10-negative-cube"
+        "ref": "own-101-1-3-0b-k2-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q29-brackets"
+        "ref": "own-101-1-3-0b-k2-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q36-negative-square"
+        "ref": "own-101-1-3-0b-k3-1",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "q38-which-negative"
+        "ref": "own-101-1-3-0b-k3-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-101-1-3-0b-k1-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-101-1-3-0b-k1-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-101-1-3-0b-k1-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-101-1-3-0b-k1-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "q10-negative-cube",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-101-1-3-0b-k2-4",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "q29-brackets",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-101-1-3-0b-k3-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "q36-negative-square",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-101-1-3-0b-k2-3",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "q38-which-negative",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-101-1-3-0b-k3-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-101-1-3-0b-k4-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-101-1-3-0b-k4-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-101-1-3-0b-k4-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-101-1-3-0b-k4-4",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

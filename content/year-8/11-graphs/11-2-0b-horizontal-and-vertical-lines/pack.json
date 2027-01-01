@@ -259,34 +259,492 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "horizontal and vertical lines"]
+    },
+    {
+      "ref": "bank-t351-1",
+      "stem_md": "What is the equation of the line?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Every point on the line has the same $x$-coordinate, $5$, so the equation is $x = 5$. A vertical line crosses the $x$-axis, not the $y$-axis.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 5,
+          "step": 1
+        },
+        "lines": [
+          {
+            "x": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "every point has x = 5"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 5x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x + y = 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t351-2",
+      "stem_md": "What is the equation of the line?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Every point on the line has the same $y$-coordinate, $3$, so the equation is $y = 3$. A horizontal line crosses the $y$-axis, not the $x$-axis.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 5,
+          "step": 1
+        },
+        "lines": [
+          {
+            "m": 0,
+            "c": 3
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "every point has y = 3"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 3x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = 3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x + y = 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t351-3",
+      "stem_md": "What is the equation of the line?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Every point on the line has the same $x$-coordinate, $-2$, so the equation is $x = -2$. A vertical line crosses the $x$-axis, not the $y$-axis.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 5,
+          "step": 1
+        },
+        "lines": [
+          {
+            "x": -2
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "every point has x = -2"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = -2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = -2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = -2x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x + y = -2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t351-4",
+      "stem_md": "What is the equation of the line?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Every point on the line has the same $y$-coordinate, $-3$, so the equation is $y = -3$. A horizontal line crosses the $y$-axis, not the $x$-axis.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 5,
+          "step": 1
+        },
+        "lines": [
+          {
+            "m": 0,
+            "c": -3
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "every point has y = -3"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = -3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = -3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x + y = -3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = -3x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0b-k1-1",
+      "stem_md": "Two points are $(4, -2)$ and $(4, 1)$. What is the equation of the line through them?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at what the two points have in common: the first coordinate is $4$ for both.\n\nSo every point of the line has $x = 4$, and the line is vertical.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = -2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = -2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0b-k1-2",
+      "stem_md": "Two points are $(-3, 5)$ and $(-3, 8)$. What is the equation of the line through them?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at what the two points have in common: the first coordinate is $-3$ for both.\n\nSo every point of the line has $x = -3$, and the line is vertical.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = -3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = -3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0b-k1-3",
+      "stem_md": "Two points are $(1, 6)$ and $(1, 9)$. What is the equation of the line through them?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at what the two points have in common: the first coordinate is $1$ for both.\n\nSo every point of the line has $x = 1$, and the line is vertical.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = 6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = 1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0b-k1-4",
+      "stem_md": "Two points are $(-5, -1)$ and $(-5, 2)$. What is the equation of the line through them?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at what the two points have in common: the first coordinate is $-5$ for both.\n\nSo every point of the line has $x = -5$, and the line is vertical.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = -1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = -1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = -5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = -5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0b-k2-1",
+      "stem_md": "A horizontal line and a vertical line cross at the point $(3, -4)$.\n\nWrite the equation of the horizontal line.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "On a horizontal line the height never changes, so the equation begins with $y$.\n\nThe height of the point is its second coordinate.\n\nThe answer is **$y = -4$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y=-4"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0b-k2-2",
+      "stem_md": "A horizontal line and a vertical line cross at the point $(-2, 5)$.\n\nWrite the equation of the horizontal line.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "On a horizontal line the height never changes, so the equation begins with $y$.\n\nThe height of the point is its second coordinate.\n\nThe answer is **$y = 5$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y=5"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0b-k2-3",
+      "stem_md": "A horizontal line and a vertical line cross at the point $(6, 1)$.\n\nWrite the equation of the horizontal line.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "On a horizontal line the height never changes, so the equation begins with $y$.\n\nThe height of the point is its second coordinate.\n\nThe answer is **$y = 1$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y=1"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0b-k2-4",
+      "stem_md": "A horizontal line and a vertical line cross at the point $(-1, -6)$.\n\nWrite the equation of the horizontal line.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "On a horizontal line the height never changes, so the equation begins with $y$.\n\nThe height of the point is its second coordinate.\n\nThe answer is **$y = -6$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y=-6"],
+        "form": "formula"
+      }
     }
   ],
   "quiz": {
     "title": "Horizontal and vertical lines: quiz",
     "questions": [
       {
-        "ref": "pg03-horizontal-line"
+        "ref": "bank-t351-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "pg04-vertical-equation"
+        "ref": "bank-t351-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "pg08-lines-meet"
+        "ref": "own-11-11-2-0b-k1-1",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "pg13-who-is-right"
+        "ref": "own-11-11-2-0b-k1-2",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "ex08-lines-meet"
+        "ref": "own-11-11-2-0b-k2-1",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "sp02-x-axis-equation"
+        "ref": "own-11-11-2-0b-k2-2",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "sp03-which-horizontal"
+        "ref": "pg03-horizontal-line",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "sp07-do-they-meet"
+        "ref": "sp07-do-they-meet",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "pg04-vertical-equation",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t351-4",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "pg08-lines-meet",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-11-11-2-0b-k1-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "pg13-who-is-right",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-11-11-2-0b-k2-4",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "ex08-lines-meet",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t351-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "sp02-x-axis-equation",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "own-11-11-2-0b-k1-3",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "sp03-which-horizontal",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "own-11-11-2-0b-k2-3",
+        "marks": 1,
+        "slot": 10
       }
     ]
   }

@@ -697,129 +697,447 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "area", "perimeter", "enlargement"]
+    },
+    {
+      "ref": "bank-t199-1",
+      "stem_md": "A rectangle has an area of $2$ m². It is enlarged, and the image has an area of $72$ m².\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area is multiplied by the square of the scale factor.\n\n$72 \\div 2 = 36$, so the scale factor is $\\sqrt{36} = 6$. $36$ is the factor for the area, not for the lengths.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "kind": "multiplier"
+      }
+    },
+    {
+      "ref": "bank-t199-2",
+      "stem_md": "A rectangle has an area of $5$ m². It is enlarged, and the image has an area of $80$ m².\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area is multiplied by the square of the scale factor.\n\n$80 \\div 5 = 16$, so the scale factor is $\\sqrt{16} = 4$. $16$ is the factor for the area, not for the lengths.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "kind": "multiplier"
+      }
+    },
+    {
+      "ref": "bank-t199-3",
+      "stem_md": "A rectangle has an area of $3$ m². It is enlarged, and the image has an area of $147$ m².\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area is multiplied by the square of the scale factor.\n\n$147 \\div 3 = 49$, so the scale factor is $\\sqrt{49} = 7$. $49$ is the factor for the area, not for the lengths.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "kind": "multiplier"
+      }
+    },
+    {
+      "ref": "bank-t199-4",
+      "stem_md": "A rectangle has an area of $4$ m². It is enlarged, and the image has an area of $100$ m².\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area is multiplied by the square of the scale factor.\n\n$100 \\div 4 = 25$, so the scale factor is $\\sqrt{25} = 5$. $25$ is the factor for the area, not for the lengths.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "kind": "multiplier"
+      }
+    },
+    {
+      "ref": "bank-t200-1",
+      "stem_md": "A shape has an area of $5$ cm². It is enlarged by scale factor $4$.\n\nWork out the area of the image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Every length is multiplied by $4$, so the area is multiplied by $4^2 = 16$.\n\n$5 \\times 16 = 80$ cm². Multiplying by $4$ only once is the usual mistake.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 80,
+        "units": ["cm^2"]
+      }
+    },
+    {
+      "ref": "bank-t200-2",
+      "stem_md": "A shape has an area of $7$ cm². It is enlarged by scale factor $3$.\n\nWork out the area of the image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Every length is multiplied by $3$, so the area is multiplied by $3^2 = 9$.\n\n$7 \\times 9 = 63$ cm². Multiplying by $3$ only once is the usual mistake.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 63,
+        "units": ["cm^2"]
+      }
+    },
+    {
+      "ref": "bank-t200-3",
+      "stem_md": "A shape has an area of $3$ cm². It is enlarged by scale factor $6$.\n\nWork out the area of the image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Every length is multiplied by $6$, so the area is multiplied by $6^2 = 36$.\n\n$3 \\times 36 = 108$ cm². Multiplying by $6$ only once is the usual mistake.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 108,
+        "units": ["cm^2"]
+      }
+    },
+    {
+      "ref": "bank-t200-4",
+      "stem_md": "A shape has an area of $6$ cm². It is enlarged by scale factor $5$.\n\nWork out the area of the image.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Every length is multiplied by $5$, so the area is multiplied by $5^2 = 25$.\n\n$6 \\times 25 = 150$ cm². Multiplying by $5$ only once is the usual mistake.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 150,
+        "units": ["cm^2"]
+      }
+    },
+    {
+      "ref": "bank-t201-1",
+      "stem_md": "Each side of a square is increased by $200\\%$.\n\nWork out the percentage increase in its area.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The sides are multiplied by $3$, so the area is multiplied by $3^2 = 9$.\n\nThat is $900\\%$ of the old area, an increase of $800\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 800,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "bank-t201-2",
+      "stem_md": "Each side of a square is increased by $100\\%$.\n\nWork out the percentage increase in its area.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The sides are multiplied by $2$, so the area is multiplied by $2^2 = 4$.\n\nThat is $400\\%$ of the old area, an increase of $300\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 300,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "bank-t201-3",
+      "stem_md": "Each side of a square is increased by $50\\%$.\n\nWork out the percentage increase in its area.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The sides are multiplied by $1.5$, so the area is multiplied by $1.5^2 = 2.25$.\n\nThat is $225\\%$ of the old area, an increase of $125\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 125,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "bank-t201-4",
+      "stem_md": "Each side of a square is increased by $300\\%$.\n\nWork out the percentage increase in its area.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The sides are multiplied by $4$, so the area is multiplied by $4^2 = 16$.\n\nThat is $1600\\%$ of the old area, an increase of $1500\\%$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1500,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "bank-t202-1",
+      "stem_md": "A square has a perimeter of $8$ cm. It is enlarged so that the image has a perimeter of $88$ cm.\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The perimeter is a length, so it is multiplied by the scale factor itself.\n\n$88 \\div 8 = 11$. You square the scale factor only for areas.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11,
+        "kind": "multiplier"
+      }
+    },
+    {
+      "ref": "bank-t202-2",
+      "stem_md": "A square has a perimeter of $12$ cm. It is enlarged so that the image has a perimeter of $60$ cm.\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The perimeter is a length, so it is multiplied by the scale factor itself.\n\n$60 \\div 12 = 5$. You square the scale factor only for areas.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "kind": "multiplier"
+      }
+    },
+    {
+      "ref": "bank-t202-3",
+      "stem_md": "A square has a perimeter of $20$ cm. It is enlarged so that the image has a perimeter of $140$ cm.\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The perimeter is a length, so it is multiplied by the scale factor itself.\n\n$140 \\div 20 = 7$. You square the scale factor only for areas.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "kind": "multiplier"
+      }
+    },
+    {
+      "ref": "bank-t202-4",
+      "stem_md": "A square has a perimeter of $16$ cm. It is enlarged so that the image has a perimeter of $48$ cm.\n\nWork out the scale factor.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The perimeter is a length, so it is multiplied by the scale factor itself.\n\n$48 \\div 16 = 3$. You square the scale factor only for areas.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "kind": "multiplier"
+      }
     }
   ],
   "quiz": {
     "title": "Perimeter and area after enlarging: quiz",
     "questions": [
       {
-        "ref": "q10-perimeter-k3",
+        "ref": "bank-t199-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t199-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t199-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t199-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t202-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t202-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t202-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t202-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "q10-perimeter-k3",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "pa01-perimeter-a",
-        "slot": 1
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "pa02-perimeter-b",
-        "slot": 1
-      },
-      {
-        "ref": "q11-area-k2",
-        "slot": 2
-      },
-      {
-        "ref": "pa03-area-a",
-        "slot": 2
-      },
-      {
-        "ref": "pa04-area-b",
-        "slot": 2
-      },
-      {
-        "ref": "pa17-perimeter-ratio-a",
+        "marks": 1,
         "slot": 3
-      },
-      {
-        "ref": "pa18-perimeter-ratio-b",
-        "slot": 3
-      },
-      {
-        "ref": "pa19-perimeter-ratio-c",
-        "slot": 3
-      },
-      {
-        "ref": "s07-area-ratio",
-        "slot": 4
-      },
-      {
-        "ref": "pa05-area-ratio-a",
-        "slot": 4
-      },
-      {
-        "ref": "pa06-area-ratio-b",
-        "slot": 4
       },
       {
         "ref": "pa26-lengths-a",
-        "slot": 5
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "pa27-lengths-b",
-        "slot": 5
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "pa28-lengths-c",
-        "slot": 5
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "pa23-rect-perimeter-a",
-        "slot": 6
+        "ref": "q11-area-k2",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "pa24-rect-perimeter-b",
-        "slot": 6
+        "ref": "pa03-area-a",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "pa25-rect-perimeter-c",
-        "slot": 6
-      },
-      {
-        "ref": "pa11-rectangle-a",
-        "slot": 7
-      },
-      {
-        "ref": "pa12-rectangle-b",
-        "slot": 7
-      },
-      {
-        "ref": "pa13-rectangle-c",
-        "slot": 7
-      },
-      {
-        "ref": "pa20-triangle-a",
-        "slot": 8
-      },
-      {
-        "ref": "pa21-triangle-b",
-        "slot": 8
-      },
-      {
-        "ref": "pa22-triangle-c",
-        "slot": 8
+        "ref": "pa04-area-b",
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "s06-karim-claim",
-        "slot": 9
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "pa07-claim-perimeter",
-        "slot": 9
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "pa08-claim-area",
-        "slot": 9
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "pa17-perimeter-ratio-a",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "pa18-perimeter-ratio-b",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "pa19-perimeter-ratio-c",
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "pa29-any-shape-a",
-        "slot": 10
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "pa30-any-shape-b",
-        "slot": 10
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "pa31-any-shape-c",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "s07-area-ratio",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "pa05-area-ratio-a",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "pa06-area-ratio-b",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t200-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t200-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t200-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t200-4",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t201-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t201-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t201-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t201-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "pa23-rect-perimeter-a",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "pa24-rect-perimeter-b",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "pa25-rect-perimeter-c",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "pa20-triangle-a",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "pa21-triangle-b",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "pa22-triangle-c",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "pa11-rectangle-a",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "pa12-rectangle-b",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "pa13-rectangle-c",
+        "marks": 2,
         "slot": 10
       }
     ]

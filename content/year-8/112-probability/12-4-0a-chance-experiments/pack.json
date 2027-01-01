@@ -4,7 +4,441 @@
   "lesson": {
     "title": "Chance experiments",
     "summary": "Compare relative frequency with probability as samples grow.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t236-1",
+      "stem_md": "Laila writes down the colours of the cars that pass. The relative frequency of blue cars is $0.18$ and of grey cars $0.45$. The next day $600$ cars pass.\n\nHow many of these does she expect to be blue or grey?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the two relative frequencies: $0.18 + 0.45 = 0.63$.\n\nExpected number $=$ probability $\\times$ number of cars: $0.63 \\times 600 = 378$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 378,
+        "units": ["cars"]
+      }
+    },
+    {
+      "ref": "bank-t236-2",
+      "stem_md": "Laila writes down the colours of the cars that pass. The relative frequency of blue cars is $0.24$ and of grey cars $0.31$. The next day $200$ cars pass.\n\nHow many of these does she expect to be blue or grey?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the two relative frequencies: $0.24 + 0.31 = 0.55$.\n\nExpected number $=$ probability $\\times$ number of cars: $0.55 \\times 200 = 110$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 110,
+        "units": ["cars"]
+      }
+    },
+    {
+      "ref": "bank-t236-3",
+      "stem_md": "Laila writes down the colours of the cars that pass. The relative frequency of blue cars is $0.12$ and of grey cars $0.38$. The next day $700$ cars pass.\n\nHow many of these does she expect to be blue or grey?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the two relative frequencies: $0.12 + 0.38 = 0.5$.\n\nExpected number $=$ probability $\\times$ number of cars: $0.5 \\times 700 = 350$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 350,
+        "units": ["cars"]
+      }
+    },
+    {
+      "ref": "bank-t236-4",
+      "stem_md": "Laila writes down the colours of the cars that pass. The relative frequency of blue cars is $0.35$ and of grey cars $0.15$. The next day $400$ cars pass.\n\nHow many of these does she expect to be blue or grey?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the two relative frequencies: $0.35 + 0.15 = 0.5$.\n\nExpected number $=$ probability $\\times$ number of cars: $0.5 \\times 400 = 200$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 200,
+        "units": ["cars"]
+      }
+    },
+    {
+      "ref": "bank-t237-1",
+      "stem_md": "The probability that a spinner lands on red is $\\frac{2}{5}$. It is spun $1500$ times.\n\nHow many times do you expect it to land on red?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply the probability by the number of spins.\n\n$\\frac{2}{5} \\times 1500 = 1500 \\div 5 \\times 2 = 600$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 600,
+        "units": ["times"]
+      }
+    },
+    {
+      "ref": "bank-t237-2",
+      "stem_md": "The probability that a spinner lands on red is $\\frac{3}{8}$. It is spun $400$ times.\n\nHow many times do you expect it to land on red?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply the probability by the number of spins.\n\n$\\frac{3}{8} \\times 400 = 400 \\div 8 \\times 3 = 150$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 150,
+        "units": ["times"]
+      }
+    },
+    {
+      "ref": "bank-t237-3",
+      "stem_md": "The probability that a spinner lands on red is $\\frac{5}{6}$. It is spun $300$ times.\n\nHow many times do you expect it to land on red?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply the probability by the number of spins.\n\n$\\frac{5}{6} \\times 300 = 300 \\div 6 \\times 5 = 250$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 250,
+        "units": ["times"]
+      }
+    },
+    {
+      "ref": "bank-t237-4",
+      "stem_md": "The probability that a spinner lands on red is $\\frac{4}{9}$. It is spun $450$ times.\n\nHow many times do you expect it to land on red?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply the probability by the number of spins.\n\n$\\frac{4}{9} \\times 450 = 450 \\div 9 \\times 4 = 200$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 200,
+        "units": ["times"]
+      }
+    },
+    {
+      "ref": "own-112-12-4-0a-k1-1",
+      "stem_md": "A drawing pin is thrown $200$ times. It lands point up $40$ times.\n\nWork out the relative frequency of \"point up\". Give your answer as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The relative frequency is the number of times it happened, divided by the number of tries.\n\n$40 \\div 200 = 0.2$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.2,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "own-112-12-4-0a-k1-2",
+      "stem_md": "A drawing pin is thrown $120$ times. It lands point up $66$ times.\n\nWork out the relative frequency of \"point up\". Give your answer as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The relative frequency is the number of times it happened, divided by the number of tries.\n\n$66 \\div 120 = 0.55$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.55,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "own-112-12-4-0a-k1-3",
+      "stem_md": "A drawing pin is thrown $50$ times. It lands point up $18$ times.\n\nWork out the relative frequency of \"point up\". Give your answer as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The relative frequency is the number of times it happened, divided by the number of tries.\n\n$18 \\div 50 = 0.36$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.36,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "own-112-12-4-0a-k1-4",
+      "stem_md": "A drawing pin is thrown $300$ times. It lands point up $75$ times.\n\nWork out the relative frequency of \"point up\". Give your answer as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The relative frequency is the number of times it happened, divided by the number of tries.\n\n$75 \\div 300 = 0.25$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.25,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "own-112-12-4-0a-k2-1",
+      "stem_md": "A fair die is rolled many times. What happens to the relative frequency of a six?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "At first chance makes it jump up and down.\n\nAfter many rolls it settles near the probability. It need not be exact.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It gets nearer to $0$"
+        },
+        {
+          "id": "b",
+          "text_md": "It is exactly $\\frac{1}{6}$ after $6$ rolls"
+        },
+        {
+          "id": "c",
+          "text_md": "It gets nearer to $\\frac{1}{6}$"
+        },
+        {
+          "id": "d",
+          "text_md": "It gets nearer to $1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-112-12-4-0a-k2-2",
+      "stem_md": "Three students throw the same cup. Ali throws it $20$ times, Hana $50$ times and Omar $500$ times. Whose relative frequency is the best estimate?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The more tries there are, the less chance can disturb the result.\n\nCompare the numbers of throws.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Omar"
+        },
+        {
+          "id": "b",
+          "text_md": "Hana"
+        },
+        {
+          "id": "c",
+          "text_md": "Ali"
+        },
+        {
+          "id": "d",
+          "text_md": "All are equally good"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-112-12-4-0a-k2-3",
+      "stem_md": "A coin is flipped $1000$ times and shows heads $720$ times. What is the best conclusion?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A fair coin should show heads about $500$ times.\n\nAfter so many flips, a difference of more than $200$ is hardly chance.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The coin is fair"
+        },
+        {
+          "id": "b",
+          "text_md": "The coin always shows heads"
+        },
+        {
+          "id": "c",
+          "text_md": "The coin is probably not fair"
+        },
+        {
+          "id": "d",
+          "text_md": "The next flip is tails"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-112-12-4-0a-k2-4",
+      "stem_md": "A fair coin is flipped $10$ times and shows heads $7$ times. What can you say?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In ten flips the number of heads is often not exactly five.\n\nOnly many more flips would show whether something is wrong.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The next three flips are tails"
+        },
+        {
+          "id": "b",
+          "text_md": "The coin is not fair"
+        },
+        {
+          "id": "c",
+          "text_md": "The probability of heads is $0.7$"
+        },
+        {
+          "id": "d",
+          "text_md": "This can easily happen with a fair coin"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-112-12-4-0a-k3-1",
+      "stem_md": "In the first $50$ tries of an experiment the relative frequency of a win is $0.24$.\n\nAbout how many wins do you expect in $250$ tries?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use the relative frequency as an estimate of the probability.\n\nMultiply it by the number of tries: $0.24 \\times 250 = 60$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["wins"]
+      }
+    },
+    {
+      "ref": "own-112-12-4-0a-k3-2",
+      "stem_md": "In the first $40$ tries of an experiment the relative frequency of a win is $0.35$.\n\nAbout how many wins do you expect in $200$ tries?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use the relative frequency as an estimate of the probability.\n\nMultiply it by the number of tries: $0.35 \\times 200 = 70$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 70,
+        "units": ["wins"]
+      }
+    },
+    {
+      "ref": "own-112-12-4-0a-k3-3",
+      "stem_md": "In the first $25$ tries of an experiment the relative frequency of a win is $0.6$.\n\nAbout how many wins do you expect in $400$ tries?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use the relative frequency as an estimate of the probability.\n\nMultiply it by the number of tries: $0.6 \\times 400 = 240$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 240,
+        "units": ["wins"]
+      }
+    },
+    {
+      "ref": "own-112-12-4-0a-k3-4",
+      "stem_md": "In the first $80$ tries of an experiment the relative frequency of a win is $0.15$.\n\nAbout how many wins do you expect in $600$ tries?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use the relative frequency as an estimate of the probability.\n\nMultiply it by the number of tries: $0.15 \\times 600 = 90$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 90,
+        "units": ["wins"]
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Chance experiments: practice",
+    "questions": [
+      {
+        "ref": "bank-t237-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t237-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t237-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t237-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-112-12-4-0a-k1-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-112-12-4-0a-k1-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-112-12-4-0a-k1-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-112-12-4-0a-k1-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-112-12-4-0a-k2-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-112-12-4-0a-k2-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-112-12-4-0a-k2-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-112-12-4-0a-k2-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t236-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t236-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t236-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t236-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-112-12-4-0a-k3-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-112-12-4-0a-k3-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-112-12-4-0a-k3-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-112-12-4-0a-k3-4",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
 }

@@ -351,49 +351,367 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "area", "brackets", "multi-step", "expressions"]
+    },
+    {
+      "ref": "bank-t121-1",
+      "stem_md": "Start with the number $n$. Cube it. Then multiply by $7$.\n\nWrite an expression for the result. Give your answer in its simplest form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow the steps in order.\n\nFirst $n^3$, then $7$ times this: $7n^3$. Only the $n$ is cubed, not the $7$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7n^3"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t121-2",
+      "stem_md": "Start with the number $n$. Square it. Then multiply by $5$.\n\nWrite an expression for the result. Give your answer in its simplest form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow the steps in order.\n\nFirst $n^2$, then $5$ times this: $5n^2$. Only the $n$ is squared, not the $5$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5n^2"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t121-3",
+      "stem_md": "Start with the number $n$. Cube it. Then multiply by $4$.\n\nWrite an expression for the result. Give your answer in its simplest form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow the steps in order.\n\nFirst $n^3$, then $4$ times this: $4n^3$. Only the $n$ is cubed, not the $4$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4n^3"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t121-4",
+      "stem_md": "Start with the number $n$. Square it. Then multiply by $9$.\n\nWrite an expression for the result. Give your answer in its simplest form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Follow the steps in order.\n\nFirst $n^2$, then $9$ times this: $9n^2$. Only the $n$ is squared, not the $9$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["9n^2"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t122-1",
+      "stem_md": "Salma thinks of a number $n$. She adds $3$. Then she squares the result.\n\nWhich expression shows her answer?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "She squares all of $n + 3$, so it needs a bracket with the power outside.\n\nWithout the bracket only one part is squared.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n^2 + 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2(n + 3)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(n + 3)^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n + 3^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t122-2",
+      "stem_md": "Salma thinks of a number $n$. She adds $7$. Then she squares the result.\n\nWhich expression shows her answer?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "She squares all of $n + 7$, so it needs a bracket with the power outside.\n\nWithout the bracket only one part is squared.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n^2 + 7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2(n + 7)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(n + 7)^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n + 7^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t122-3",
+      "stem_md": "Salma thinks of a number $n$. She adds $5$. Then she squares the result.\n\nWhich expression shows her answer?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "She squares all of $n + 5$, so it needs a bracket with the power outside.\n\nWithout the bracket only one part is squared.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n^2 + 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n + 5^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2(n + 5)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(n + 5)^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t122-4",
+      "stem_md": "Salma thinks of a number $n$. She adds $4$. Then she squares the result.\n\nWhich expression shows her answer?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "She squares all of $n + 4$, so it needs a bracket with the power outside.\n\nWithout the bracket only one part is squared.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n^2 + 4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(n + 4)^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n + 4^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2(n + 4)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t123-1",
+      "stem_md": "A right-angled triangle has a base of $6y$ cm and a height of $y$ cm.\n\nWrite an expression for its area in cm². Give your answer in its simplest form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Area of a triangle $= \\frac{1}{2} \\times$ base $\\times$ height.\n\n$\\frac{1}{2} \\times 6y \\times y = 3y^2$. $y \\times y$ is $y^2$, not $2y$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3y^2"],
+        "form": "simplest",
+        "units": ["cm^2"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t123-2",
+      "stem_md": "A right-angled triangle has a base of $8y$ cm and a height of $y$ cm.\n\nWrite an expression for its area in cm². Give your answer in its simplest form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Area of a triangle $= \\frac{1}{2} \\times$ base $\\times$ height.\n\n$\\frac{1}{2} \\times 8y \\times y = 4y^2$. $y \\times y$ is $y^2$, not $2y$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4y^2"],
+        "form": "simplest",
+        "units": ["cm^2"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t123-3",
+      "stem_md": "A right-angled triangle has a base of $4y$ cm and a height of $y$ cm.\n\nWrite an expression for its area in cm². Give your answer in its simplest form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Area of a triangle $= \\frac{1}{2} \\times$ base $\\times$ height.\n\n$\\frac{1}{2} \\times 4y \\times y = 2y^2$. $y \\times y$ is $y^2$, not $2y$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2y^2"],
+        "form": "simplest",
+        "units": ["cm^2"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "bank-t123-4",
+      "stem_md": "A right-angled triangle has a base of $10y$ cm and a height of $y$ cm.\n\nWrite an expression for its area in cm². Give your answer in its simplest form.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Area of a triangle $= \\frac{1}{2} \\times$ base $\\times$ height.\n\n$\\frac{1}{2} \\times 10y \\times y = 5y^2$. $y \\times y$ is $y^2$, not $2y$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5y^2"],
+        "form": "simplest",
+        "units": ["cm^2"],
+        "unit_asked": true
+      }
     }
   ],
   "quiz": {
     "title": "Expressions with powers and several letters: quiz",
     "questions": [
       {
-        "ref": "q12-collect-powers"
+        "ref": "bank-t121-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q13-pen-and-pencil"
+        "ref": "bank-t121-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "e13-collect-three-powers"
+        "ref": "bank-t122-1",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "e14-rectangle-area"
+        "ref": "bank-t122-2",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "e18-cube-surface"
+        "ref": "bank-t122-3",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "s04-value-with-square"
+        "ref": "bank-t123-1",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "s05-find-mistake"
+        "ref": "bank-t123-2",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "s06-cut-corner-area"
+        "ref": "bank-t123-3",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "q15-linear-which"
+        "ref": "e14-rectangle-area",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "q18-multiply-then-square"
+        "ref": "bank-t121-4",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "q19-area-expand"
+        "ref": "s05-find-mistake",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "s07-square-perimeter"
+        "ref": "bank-t122-4",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "s08-fraction-sides"
+        "ref": "q15-linear-which",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t123-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "q12-collect-powers",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "e18-cube-surface",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "q19-area-expand",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "q13-pen-and-pencil",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "s04-value-with-square",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "s07-square-perimeter",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "e13-collect-three-powers",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "q18-multiply-then-square",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "s08-fraction-sides",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "s06-cut-corner-area",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t121-3",
+        "marks": 3,
+        "slot": 10
       }
     ]
   }

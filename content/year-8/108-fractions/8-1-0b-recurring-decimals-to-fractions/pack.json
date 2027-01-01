@@ -171,31 +171,461 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-3", "problem solving", "recurring to fraction", "multi-step"]
+    },
+    {
+      "ref": "own-108-8-1-0b-k1-1",
+      "stem_md": "Write $0.\\dot{2}$ as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Call the decimal $x$. Then $10x = 2.\\dot{2}$.\n\nSubtract $x$: the parts after the point cancel, so $9x = 2$. Divide by $9$.\n\nThe answer is **$\\frac{2}{9}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.2222222222222222,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k1-2",
+      "stem_md": "Write $0.\\dot{5}$ as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Call the decimal $x$. Then $10x = 5.\\dot{5}$.\n\nSubtract $x$: the parts after the point cancel, so $9x = 5$. Divide by $9$.\n\nThe answer is **$\\frac{5}{9}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.5555555555555556,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k1-3",
+      "stem_md": "Write $0.\\dot{8}$ as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Call the decimal $x$. Then $10x = 8.\\dot{8}$.\n\nSubtract $x$: the parts after the point cancel, so $9x = 8$. Divide by $9$.\n\nThe answer is **$\\frac{8}{9}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.8888888888888888,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k1-4",
+      "stem_md": "Write $0.\\dot{7}$ as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Call the decimal $x$. Then $10x = 7.\\dot{7}$.\n\nSubtract $x$: the parts after the point cancel, so $9x = 7$. Divide by $9$.\n\nThe answer is **$\\frac{7}{9}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.7777777777777778,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k2-1",
+      "stem_md": "Write $0.\\dot{2}\\dot{7}$ as a fraction in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Two digits repeat, so multiply by $100$: $100x = 27.\\dot{2}\\dot{7}$.\n\nSubtract $x$: $99x = 27$, so $x = \\frac{27}{99}$.\n\nSimplify: divide the top and the bottom by $9$.\n\nThe answer is **$\\frac{3}{11}$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.2727272727272727,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["simplest_fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k2-2",
+      "stem_md": "Write $0.\\dot{4}\\dot{5}$ as a fraction in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Two digits repeat, so multiply by $100$: $100x = 45.\\dot{4}\\dot{5}$.\n\nSubtract $x$: $99x = 45$, so $x = \\frac{45}{99}$.\n\nSimplify: divide the top and the bottom by $9$.\n\nThe answer is **$\\frac{5}{11}$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.45454545454545453,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["simplest_fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k2-3",
+      "stem_md": "Write $0.\\dot{1}\\dot{2}$ as a fraction in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Two digits repeat, so multiply by $100$: $100x = 12.\\dot{1}\\dot{2}$.\n\nSubtract $x$: $99x = 12$, so $x = \\frac{12}{99}$.\n\nSimplify: divide the top and the bottom by $3$.\n\nThe answer is **$\\frac{4}{33}$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.12121212121212122,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["simplest_fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k2-4",
+      "stem_md": "Write $0.\\dot{8}\\dot{1}$ as a fraction in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Two digits repeat, so multiply by $100$: $100x = 81.\\dot{8}\\dot{1}$.\n\nSubtract $x$: $99x = 81$, so $x = \\frac{81}{99}$.\n\nSimplify: divide the top and the bottom by $9$.\n\nThe answer is **$\\frac{9}{11}$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.8181818181818182,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["simplest_fraction"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k3-1",
+      "stem_md": "To write $0.\\dot{3}\\dot{6}$ as a fraction, you call it $x$. Which step is next?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The part that repeats has two digits, so the decimal must move by two places.\n\nThen the parts after the point are equal and cancel.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Work out $100x + x$"
+        },
+        {
+          "id": "b",
+          "text_md": "Work out $100x - x$"
+        },
+        {
+          "id": "c",
+          "text_md": "Work out $10x - x$"
+        },
+        {
+          "id": "d",
+          "text_md": "Work out $1000x - x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k3-2",
+      "stem_md": "$x = 0.\\dot{7}$. What is $10x - x$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$10x = 7.777\\ldots$ and $x = 0.777\\ldots$\n\nThe parts after the point are equal, so only the whole number is left.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$7.7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$70$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k3-3",
+      "stem_md": "Which fraction is equal to $0.\\dot{0}\\dot{5}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The digits that repeat are $0$ and $5$, so two digits. Use $100x - x = 99x$.\n\n$100x = 5.\\dot{0}\\dot{5}$, so $99x = 5$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{5}{99}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{5}{90}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{5}{9}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{1}{20}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k3-4",
+      "stem_md": "$\\frac{1}{9} = 0.\\dot{1}$. What is $\\frac{6}{9}$ as a decimal?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$\\frac{6}{9}$ is six times $\\frac{1}{9}$.\n\nMultiply each digit of $0.111\\ldots$ by $6$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.1\\dot{6}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.\\dot{1}\\dot{6}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.\\dot{6}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k4-1",
+      "stem_md": "Write $1.\\dot{3}$ as a fraction or a mixed number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Keep the whole number, and change only the recurring part: one repeating digit means ninths.\n\nThen put the two parts together, and simplify if you can.\n\nThe answer is **$\\frac{4}{3}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1.3333333333333333,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["fraction", "mixed_number"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k4-2",
+      "stem_md": "Write $2.\\dot{6}$ as a fraction or a mixed number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Keep the whole number, and change only the recurring part: one repeating digit means ninths.\n\nThen put the two parts together, and simplify if you can.\n\nThe answer is **$\\frac{8}{3}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2.6666666666666665,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["fraction", "mixed_number"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k4-3",
+      "stem_md": "Write $1.\\dot{7}$ as a fraction or a mixed number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Keep the whole number, and change only the recurring part: one repeating digit means ninths.\n\nThen put the two parts together, and simplify if you can.\n\nThe answer is **$\\frac{16}{9}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1.7777777777777777,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["fraction", "mixed_number"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-108-8-1-0b-k4-4",
+      "stem_md": "Write $3.\\dot{2}$ as a fraction or a mixed number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Keep the whole number, and change only the recurring part: one repeating digit means ninths.\n\nThen put the two parts together, and simplify if you can.\n\nThe answer is **$\\frac{29}{9}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3.2222222222222223,
+        "allow_fraction": true,
+        "form": "fraction",
+        "written_as": ["fraction", "mixed_number"],
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
     }
   ],
   "quiz": {
     "title": "Recurring decimals to fractions: quiz",
     "questions": [
       {
-        "ref": "p11-four-recurring-fraction"
+        "ref": "own-108-8-1-0b-k3-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "p12-fifty-four-recurring"
+        "ref": "own-108-8-1-0b-k3-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "e11-forty-two-recurring"
+        "ref": "own-108-8-1-0b-k3-3",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "e14-one-point-five-recurring"
+        "ref": "own-108-8-1-0b-k4-1",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "e15-which-fraction-twelve"
+        "ref": "own-108-8-1-0b-k4-2",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "s03-eighty-one-recurring"
+        "ref": "own-108-8-1-0b-k4-3",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "s06-three-point-27-recurring"
+        "ref": "own-108-8-1-0b-k1-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-108-8-1-0b-k1-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-108-8-1-0b-k1-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-108-8-1-0b-k1-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "p11-four-recurring-fraction",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-108-8-1-0b-k3-4",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "e15-which-fraction-twelve",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-108-8-1-0b-k4-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-108-8-1-0b-k2-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-108-8-1-0b-k2-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-108-8-1-0b-k2-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "p12-fifty-four-recurring",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "e14-one-point-five-recurring",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "e11-forty-two-recurring",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "s03-eighty-one-recurring",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "s06-three-point-27-recurring",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "own-108-8-1-0b-k2-4",
+        "marks": 3,
+        "slot": 10
       }
     ]
   }

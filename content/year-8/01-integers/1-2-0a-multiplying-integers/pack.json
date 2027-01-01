@@ -587,64 +587,240 @@
         "find the mistake",
         "pyramid"
       ]
+    },
+    {
+      "ref": "own-1-1-2-0a-k1-1",
+      "stem_md": "Which calculation has a negative answer?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Count the negative numbers that are multiplied. An even count gives a positive answer, an odd count a negative one.\n\n$-4 \\times (-7) \\times (-3)$ has three negatives: $28 \\times (-3) = -84$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-4 \\times (-7)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(-4)^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3 \\times 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-4 \\times (-7) \\times (-3)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-1-1-2-0a-k1-2",
+      "stem_md": "Which calculation has a negative answer?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Count the negative numbers that are multiplied. An even count gives a positive answer, an odd count a negative one.\n\n$-6 \\times (-5) \\times (-2)$ has three negatives: $30 \\times (-2) = -60$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-6 \\times (-5) \\times (-2)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-6 \\times (-5)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(-6)^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2 \\times 6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-1-1-2-0a-k1-3",
+      "stem_md": "Which calculation has a negative answer?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Count the negative numbers that are multiplied. An even count gives a positive answer, an odd count a negative one.\n\n$-8 \\times (-3) \\times (-4)$ has three negatives: $24 \\times (-4) = -96$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-8 \\times (-3)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4 \\times 8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-8 \\times (-3) \\times (-4)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(-8)^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-1-1-2-0a-k1-4",
+      "stem_md": "Which calculation has a negative answer?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Count the negative numbers that are multiplied. An even count gives a positive answer, an odd count a negative one.\n\n$-9 \\times (-2) \\times (-5)$ has three negatives: $18 \\times (-5) = -90$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-9 \\times (-2)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(-9)^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-9 \\times (-2) \\times (-5)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$5 \\times 9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
     }
   ],
   "quiz": {
     "title": "Multiplying integers: quiz",
     "questions": [
       {
-        "ref": "mul-neg-pos"
+        "ref": "own-1-1-2-0a-k1-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "which-positive"
+        "ref": "own-1-1-2-0a-k1-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "three-negatives"
+        "ref": "own-1-1-2-0a-k1-3",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "your-turn-five-factors"
+        "ref": "mul-neg-pos",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "missing-factor"
+        "ref": "pattern-continue",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "bodmas-basic"
+        "ref": "grid-heading",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "pattern-continue"
+        "ref": "which-positive",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "sets-true-statement"
+        "ref": "sets-true-statement",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "integer-not-natural"
+        "ref": "three-negatives",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "bodmas-brackets"
+        "ref": "integer-not-natural",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "mistake-two-negatives"
+        "ref": "your-turn-five-factors",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "car-park-lift"
+        "ref": "mistake-two-negatives",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "third-factor"
+        "ref": "missing-factor",
+        "marks": 1,
+        "slot": 6
       },
       {
-        "ref": "always-positive"
+        "ref": "always-positive",
+        "marks": 1,
+        "slot": 6
       },
       {
-        "ref": "product-and-sum"
+        "ref": "bodmas-basic",
+        "marks": 1,
+        "slot": 7
       },
       {
-        "ref": "subtract-negative"
+        "ref": "subtract-negative",
+        "marks": 1,
+        "slot": 7
       },
       {
-        "ref": "grid-heading"
+        "ref": "bodmas-brackets",
+        "marks": 2,
+        "slot": 8
       },
       {
-        "ref": "pyramid-top"
+        "ref": "third-factor",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "car-park-lift",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "pyramid-top",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "product-and-sum",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "own-1-1-2-0a-k1-4",
+        "marks": 3,
+        "slot": 10
       }
     ]
   }

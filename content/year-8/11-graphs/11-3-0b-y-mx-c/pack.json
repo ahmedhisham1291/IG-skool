@@ -361,43 +361,481 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-3", "problem solving", "intercepts"]
+    },
+    {
+      "ref": "bank-t077-1",
+      "stem_md": "Write down the gradient of the line $y = 5 + 3x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the equation in the order $y = mx + c$: $y = 3x + 5$.\n\nThe gradient is the number that multiplies $x$, so it is $3$. The number on its own is the intercept.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3
+      }
+    },
+    {
+      "ref": "bank-t077-2",
+      "stem_md": "Write down the gradient of the line $y = -7 + 4x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the equation in the order $y = mx + c$: $y = 4x - 7$.\n\nThe gradient is the number that multiplies $x$, so it is $4$. The number on its own is the intercept.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      }
+    },
+    {
+      "ref": "bank-t077-3",
+      "stem_md": "Write down the gradient of the line $y = 9 - 2x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the equation in the order $y = mx + c$: $y = -2x + 9$.\n\nThe gradient is the number that multiplies $x$, so it is $-2$. The number on its own is the intercept.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -2
+      }
+    },
+    {
+      "ref": "bank-t077-4",
+      "stem_md": "Write down the gradient of the line $y = -1 - 6x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the equation in the order $y = mx + c$: $y = -6x - 1$.\n\nThe gradient is the number that multiplies $x$, so it is $-6$. The number on its own is the intercept.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -6
+      }
+    },
+    {
+      "ref": "bank-t078-1",
+      "stem_md": "Which line is parallel to $y = 3x - 7$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 3x - 7$ is $3$. Look for the same number and the same sign in front of $x$, wherever it stands.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 7 - 3x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 7x - 3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 7 + 3x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 3 + 7x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t078-2",
+      "stem_md": "Which line is parallel to $y = 7x - 3$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 7x - 3$ is $7$. Look for the same number and the same sign in front of $x$, wherever it stands.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 3x - 7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 7 + 3x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 3 + 7x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 3 - 7x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t078-3",
+      "stem_md": "Which line is parallel to $y = 5x - 2$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 5x - 2$ is $5$. Look for the same number and the same sign in front of $x$, wherever it stands.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 2x - 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 2 + 5x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 5 + 2x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 2 - 5x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t078-4",
+      "stem_md": "Which line is parallel to $y = 2x - 5$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 2x - 5$ is $2$. Look for the same number and the same sign in front of $x$, wherever it stands.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 2 + 5x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 5 + 2x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 5x - 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 5 - 2x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t171-1",
+      "stem_md": "$y = 2x + 1$ and $y = 7x - 1$ are drawn on the same grid.\n\nHow far apart are the points where they cross the $y$-axis?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A line $y = mx + c$ crosses the $y$-axis at $c$.\n\nThe lines cross it at $1$ and $-1$. The distance between these is $2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2
+      }
+    },
+    {
+      "ref": "bank-t171-2",
+      "stem_md": "$y = 3x + 2$ and $y = x + 4$ are drawn on the same grid.\n\nHow far apart are the points where they cross the $y$-axis?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A line $y = mx + c$ crosses the $y$-axis at $c$.\n\nThe lines cross it at $2$ and $4$. The distance between these is $2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2
+      }
+    },
+    {
+      "ref": "bank-t171-3",
+      "stem_md": "$y = 5x - 2$ and $y = 2x + 7$ are drawn on the same grid.\n\nHow far apart are the points where they cross the $y$-axis?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A line $y = mx + c$ crosses the $y$-axis at $c$.\n\nThe lines cross it at $-2$ and $7$. The distance between these is $9$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      }
+    },
+    {
+      "ref": "bank-t171-4",
+      "stem_md": "$y = 4x + 3$ and $y = 6x - 3$ are drawn on the same grid.\n\nHow far apart are the points where they cross the $y$-axis?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A line $y = mx + c$ crosses the $y$-axis at $c$.\n\nThe lines cross it at $3$ and $-3$. The distance between these is $6$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
+      }
+    },
+    {
+      "ref": "bank-t382-1",
+      "stem_md": "Which statement is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For $x = 0$, $y = 8 \\times 0 + 7 = 7$, so $(0, 7)$ is on the line. $y = 5x - 2$ crosses the $y$-axis at $(0, -2)$, and $y = 2x + 6$ crosses the $x$-axis at $(-3, 0)$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The line $y = 5x - 2$ crosses the $y$-axis at $(0, 5)$"
+        },
+        {
+          "id": "b",
+          "text_md": "The point $(0, 7)$ is on the line $y = 8x + 7$"
+        },
+        {
+          "id": "c",
+          "text_md": "The point $(0, 0)$ is on the line $y = 2x + 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "The line $y = 2x + 6$ crosses the $x$-axis at $(3, 0)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t382-2",
+      "stem_md": "Which line goes through $(0, 0)$ and has a negative gradient?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A line through $(0, 0)$ has no number added at the end. The gradient is the number in front of $x$, and $-2$ is negative.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = -2x + 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 3 - x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 2x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = -2x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t382-3",
+      "stem_md": "Which two lines both have a positive gradient?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The gradient is the number in front of $x$: $1$ and $2$ are positive. In $4 - x$ and $7 - 2x$ the gradients are $-1$ and $-2$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 4 - x$ and $y = 2x - 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = x + 8$ and $y = 7 - 2x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = x + 8$ and $y = 2x - 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 4 - x$ and $y = 7 - 2x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t382-4",
+      "stem_md": "Which two lines both cross the $y$-axis above $0$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number without $x$ tells where the line crosses the $y$-axis: $3$ and $2$ are above $0$. $y = 5x$ crosses at $0$ itself.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = x - 3$ and $y = 2 - x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = -x + 3$ and $y = 2 - x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 5x$ and $y = x + 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = -x + 3$ and $y = 2x - 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
     }
   ],
   "quiz": {
     "title": "y = mx + c: quiz",
     "questions": [
       {
-        "ref": "gi03-read-m"
+        "ref": "bank-t077-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "gi04-read-c"
+        "ref": "bank-t077-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "gi05-m-c-reversed"
+        "ref": "bank-t077-3",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "gi06-parallel-pick"
+        "ref": "bank-t077-4",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "gi09-sketch-step"
+        "ref": "bank-t078-1",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "gi10-equation-from-m-c"
+        "ref": "bank-t078-2",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "gi13-two-points-simple"
+        "ref": "bank-t078-3",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "gi36-gradient-fraction-first"
+        "ref": "bank-t078-4",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "gi41-spare-read-c"
+        "ref": "bank-t382-1",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "gi42-spare-parallel-point"
+        "ref": "bank-t382-2",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "gi43-spare-two-points"
+        "ref": "bank-t382-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t382-4",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "gi03-read-m",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "gi09-sketch-step",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "gi04-read-c",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "gi10-equation-from-m-c",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "gi05-m-c-reversed",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "gi36-gradient-fraction-first",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "gi06-parallel-pick",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "gi41-spare-read-c",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t171-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t171-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t171-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "gi13-two-points-simple",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "gi42-spare-parallel-point",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "gi43-spare-two-points",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t171-4",
+        "marks": 3,
+        "slot": 10
       }
     ]
   }

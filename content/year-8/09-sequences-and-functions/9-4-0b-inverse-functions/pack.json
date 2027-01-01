@@ -200,22 +200,430 @@
       "marks": 3,
       "calculator": false,
       "tags": ["level-3", "problem solving", "multi-step", "inverse", "functions"]
+    },
+    {
+      "ref": "own-9-9-4-0b-k1-1",
+      "stem_md": "A function is $y = x + 9$. Write the equation of the inverse function. Type only what $x$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The inverse function goes back from the output to the input, so it does the opposite step.\n\nThe opposite of adding $9$ is subtracting it.\n\nThe answer is **$y - 9$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y-9"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k1-2",
+      "stem_md": "A function is $y = x - 14$. Write the equation of the inverse function. Type only what $x$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The inverse function goes back from the output to the input, so it does the opposite step.\n\nThe opposite of subtracting $14$ is adding it.\n\nThe answer is **$y + 14$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y+14"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k1-3",
+      "stem_md": "A function is $y = x + 23$. Write the equation of the inverse function. Type only what $x$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The inverse function goes back from the output to the input, so it does the opposite step.\n\nThe opposite of adding $23$ is subtracting it.\n\nThe answer is **$y - 23$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y-23"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k1-4",
+      "stem_md": "A function is $y = x - 6$. Write the equation of the inverse function. Type only what $x$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The inverse function goes back from the output to the input, so it does the opposite step.\n\nThe opposite of subtracting $6$ is adding it.\n\nThe answer is **$y + 6$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y+6"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k2-1",
+      "stem_md": "Work out the input $x$ when the output $y$ is $39$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go back through the machine from right to left, and do the opposite of each step.\n\n$39 - 7 = 32$, then $32 \\div 4 = 8$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["× 4", "+ 7"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "by_eye": "4*8 + 7 = 39"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k2-2",
+      "stem_md": "Work out the input $x$ when the output $y$ is $49$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go back through the machine from right to left, and do the opposite of each step.\n\n$49 + 5 = 54$, then $54 \\div 6 = 9$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["× 6", "− 5"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "by_eye": "6*9 + -5 = 49"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k2-3",
+      "stem_md": "Work out the input $x$ when the output $y$ is $38$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go back through the machine from right to left, and do the opposite of each step.\n\n$38 - 5 = 33$, then $33 \\div 3 = 11$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["× 3", "+ 5"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "by_eye": "3*11 + 5 = 38"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k2-4",
+      "stem_md": "Work out the input $x$ when the output $y$ is $33$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Go back through the machine from right to left, and do the opposite of each step.\n\n$33 + 9 = 42$, then $42 \\div 7 = 6$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["× 7", "− 9"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "by_eye": "7*6 + -9 = 33"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k3-1",
+      "stem_md": "A function is $y = 5x + 2$. Write the equation of the inverse function. Type only what $x$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The function multiplies by $5$, then adds $2$. The inverse does the opposite steps in the opposite order.\n\nFirst subtract $2$, then divide the whole result by $5$.\n\nThe answer is **$\\dfrac{y - 2}{5}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(y-2)/5"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k3-2",
+      "stem_md": "A function is $y = 3x - 8$. Write the equation of the inverse function. Type only what $x$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The function multiplies by $3$, then subtracts $8$. The inverse does the opposite steps in the opposite order.\n\nFirst add $8$, then divide the whole result by $3$.\n\nThe answer is **$\\dfrac{y + 8}{3}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(y+8)/3"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k3-3",
+      "stem_md": "A function is $y = 7x + 4$. Write the equation of the inverse function. Type only what $x$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The function multiplies by $7$, then adds $4$. The inverse does the opposite steps in the opposite order.\n\nFirst subtract $4$, then divide the whole result by $7$.\n\nThe answer is **$\\dfrac{y - 4}{7}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(y-4)/7"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k3-4",
+      "stem_md": "A function is $y = 2x - 9$. Write the equation of the inverse function. Type only what $x$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The function multiplies by $2$, then subtracts $9$. The inverse does the opposite steps in the opposite order.\n\nFirst add $9$, then divide the whole result by $2$.\n\nThe answer is **$\\dfrac{y + 9}{2}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(y+9)/2"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k4-1",
+      "stem_md": "What is the inverse of the function $y = 6x$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Say what the function does to $x$, step by step: it multiplies by $6$.\n\nThe inverse undoes this from the end to the start: it divides by $6$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = 6y$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = \\dfrac{6}{y}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = \\dfrac{y}{6}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = y - 6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k4-2",
+      "stem_md": "What is the inverse of the function $y = \\dfrac{x}{5}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Say what the function does to $x$, step by step: it divides by $5$.\n\nThe inverse undoes this from the end to the start: it multiplies by $5$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = 5y$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = y + 5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = y - 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = \\dfrac{y}{5}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k4-3",
+      "stem_md": "What is the inverse of the function $y = 4(x - 3)$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Say what the function does to $x$, step by step: it subtracts $3$, then multiplies by $4$.\n\nThe inverse undoes this from the end to the start: it divides by $4$, then adds $3$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = \\dfrac{y}{4} - 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = \\dfrac{y + 3}{4}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = \\dfrac{y}{4} + 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = 4(y + 3)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0b-k4-4",
+      "stem_md": "What is the inverse of the function $y = \\dfrac{x}{2} + 7$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Say what the function does to $x$, step by step: it divides by $2$, then adds $7$.\n\nThe inverse undoes this from the end to the start: it subtracts $7$, then multiplies by $2$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = \\dfrac{y}{2} - 7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = 2y - 7$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = 2(y + 7)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = 2(y - 7)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
     }
   ],
   "quiz": {
     "title": "Inverse functions: quiz",
     "questions": [
       {
-        "ref": "fn03-input-from-output"
+        "ref": "own-9-9-4-0b-k4-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fn13-inverse-choice"
+        "ref": "own-9-9-4-0b-k4-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fn53-bracket-backwards"
+        "ref": "own-9-9-4-0b-k1-1",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "fn54-inverse-fraction"
+        "ref": "own-9-9-4-0b-k1-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-9-9-4-0b-k1-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-9-9-4-0b-k1-4",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-9-9-4-0b-k2-1",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-9-9-4-0b-k2-2",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-9-9-4-0b-k2-3",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-9-9-4-0b-k2-4",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "fn03-input-from-output",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-9-9-4-0b-k4-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "fn13-inverse-choice",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-9-9-4-0b-k4-3",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-9-9-4-0b-k3-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-9-9-4-0b-k3-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "fn53-bracket-backwards",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-9-9-4-0b-k3-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "fn54-inverse-fraction",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-9-9-4-0b-k3-3",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

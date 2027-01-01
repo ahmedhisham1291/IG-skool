@@ -982,129 +982,299 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "north arrow", "bearings"]
+    },
+    {
+      "ref": "bank-t338-1",
+      "stem_md": "A ship sails on a bearing of $285^\\circ$.\n\nBetween which two directions does it sail?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Bearings are measured clockwise from north: east is $090^\\circ$, south is $180^\\circ$ and west is $270^\\circ$.\n\n$285$ is between $270$ and $360$, so the ship sails between west and north.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "South and west"
+        },
+        {
+          "id": "b",
+          "text_md": "West and north"
+        },
+        {
+          "id": "c",
+          "text_md": "North and east"
+        },
+        {
+          "id": "d",
+          "text_md": "East and south"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t338-2",
+      "stem_md": "A ship sails on a bearing of $130^\\circ$.\n\nBetween which two directions does it sail?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Bearings are measured clockwise from north: east is $090^\\circ$, south is $180^\\circ$ and west is $270^\\circ$.\n\n$130$ is between $90$ and $180$, so the ship sails between east and south.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "East and south"
+        },
+        {
+          "id": "b",
+          "text_md": "South and west"
+        },
+        {
+          "id": "c",
+          "text_md": "North and east"
+        },
+        {
+          "id": "d",
+          "text_md": "West and north"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t338-3",
+      "stem_md": "A ship sails on a bearing of $215^\\circ$.\n\nBetween which two directions does it sail?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Bearings are measured clockwise from north: east is $090^\\circ$, south is $180^\\circ$ and west is $270^\\circ$.\n\n$215$ is between $180$ and $270$, so the ship sails between south and west.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "South and west"
+        },
+        {
+          "id": "b",
+          "text_md": "North and east"
+        },
+        {
+          "id": "c",
+          "text_md": "East and south"
+        },
+        {
+          "id": "d",
+          "text_md": "West and north"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t338-4",
+      "stem_md": "A ship sails on a bearing of $048^\\circ$.\n\nBetween which two directions does it sail?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Bearings are measured clockwise from north: east is $090^\\circ$, south is $180^\\circ$ and west is $270^\\circ$.\n\n$48$ is between $0$ and $90$, so the ship sails between north and east.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "West and north"
+        },
+        {
+          "id": "b",
+          "text_md": "East and south"
+        },
+        {
+          "id": "c",
+          "text_md": "South and west"
+        },
+        {
+          "id": "d",
+          "text_md": "North and east"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
     }
   ],
   "quiz": {
     "title": "Three-figure bearings: quiz",
     "questions": [
       {
-        "ref": "q03-three-figures",
+        "ref": "bank-t338-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t338-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t338-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t338-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "q03-three-figures",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "tb01-written-5",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "tb02-written-60",
-        "slot": 1
-      },
-      {
-        "ref": "q04-clockwise-reading",
+        "marks": 1,
         "slot": 2
-      },
-      {
-        "ref": "k-clockwise-a",
-        "slot": 2
-      },
-      {
-        "ref": "k-clockwise-b",
-        "slot": 2
-      },
-      {
-        "ref": "k-two-figures-a",
-        "slot": 3
-      },
-      {
-        "ref": "k-two-figures-b",
-        "slot": 3
-      },
-      {
-        "ref": "k-two-figures-c",
-        "slot": 3
-      },
-      {
-        "ref": "k-measure-where-a",
-        "slot": 4
-      },
-      {
-        "ref": "k-measure-where-b",
-        "slot": 4
-      },
-      {
-        "ref": "k-measure-where-c",
-        "slot": 4
-      },
-      {
-        "ref": "k-same-meaning-a",
-        "slot": 5
-      },
-      {
-        "ref": "k-same-meaning-b",
-        "slot": 5
-      },
-      {
-        "ref": "k-same-meaning-c",
-        "slot": 5
-      },
-      {
-        "ref": "q05-anticlockwise-reading",
-        "slot": 6
-      },
-      {
-        "ref": "s03-anticlockwise-63",
-        "slot": 6
-      },
-      {
-        "ref": "tb08-anticlockwise-48",
-        "slot": 6
-      },
-      {
-        "ref": "k-draw-a",
-        "slot": 7
-      },
-      {
-        "ref": "k-draw-b",
-        "slot": 7
-      },
-      {
-        "ref": "k-draw-c",
-        "slot": 7
-      },
-      {
-        "ref": "k-first-walk-a",
-        "slot": 8
-      },
-      {
-        "ref": "k-first-walk-b",
-        "slot": 8
-      },
-      {
-        "ref": "k-first-walk-c",
-        "slot": 8
-      },
-      {
-        "ref": "k-route-a",
-        "slot": 9
-      },
-      {
-        "ref": "k-route-b",
-        "slot": 9
-      },
-      {
-        "ref": "k-route-c",
-        "slot": 9
       },
       {
         "ref": "k-steps-a",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "k-steps-b",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "k-steps-c",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "q04-clockwise-reading",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "k-clockwise-a",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "k-clockwise-b",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "k-two-figures-a",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "k-two-figures-b",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "k-two-figures-c",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "k-measure-where-a",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "k-measure-where-b",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "k-measure-where-c",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "k-same-meaning-a",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "k-same-meaning-b",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "k-same-meaning-c",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "q05-anticlockwise-reading",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "s03-anticlockwise-63",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "tb08-anticlockwise-48",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "k-draw-a",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "k-draw-b",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "k-draw-c",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "k-first-walk-a",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "k-first-walk-b",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "k-first-walk-c",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "k-route-a",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "k-route-b",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "k-route-c",
+        "marks": 1,
         "slot": 10
       }
     ]

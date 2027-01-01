@@ -902,129 +902,575 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "transformations", "combined transformation", "needs figure"]
+    },
+    {
+      "ref": "bank-t196-1",
+      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} -3 \\\\ 7 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$2 + (-3) = -1$ across and $1 + (7) = 8$ up. Two translations are always the same as one translation.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 5 \\\\ -6 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} 9 \\\\ -2 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 1 \\\\ -8 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} -1 \\\\ 8 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t196-2",
+      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} 4 \\\\ -2 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} 1 \\\\ 5 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$4 + (1) = 5$ across and $-2 + (5) = 3$ up. Two translations are always the same as one translation.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} 9 \\\\ -1 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} 5 \\\\ 3 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} -5 \\\\ -3 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} 3 \\\\ -7 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t196-3",
+      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} -5 \\\\ 3 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} 2 \\\\ -8 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$-5 + (2) = -3$ across and $3 + (-8) = -5$ up. Two translations are always the same as one translation.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} -13 \\\\ 5 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} -7 \\\\ 11 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 3 \\\\ 5 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} -3 \\\\ -5 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t196-4",
+      "stem_md": "Triangle $A$ is translated by $\\begin{pmatrix} 6 \\\\ 1 \\end{pmatrix}$ to give triangle $B$. Triangle $B$ is translated by $\\begin{pmatrix} -9 \\\\ -4 \\end{pmatrix}$ to give triangle $C$.\n\nWhich single translation takes $A$ to $C$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Add the two vectors: the top numbers together and the bottom numbers together.\n\n$6 + (-9) = -3$ across and $1 + (-4) = -3$ up. Two translations are always the same as one translation.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\begin{pmatrix} -3 \\\\ -3 \\end{pmatrix}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\begin{pmatrix} 15 \\\\ 5 \\end{pmatrix}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\begin{pmatrix} 3 \\\\ 3 \\end{pmatrix}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\begin{pmatrix} 2 \\\\ -8 \\end{pmatrix}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t197-1",
+      "stem_md": "A triangle is changed by a reflection, then a translation.\n\nWhich statement about the image is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Reflections, rotations and translations move a shape or turn it over. They do not change its lengths or its angles, so the image has the same size and shape.\n\nOnly an enlargement changes the size.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is always congruent to the first triangle"
+        },
+        {
+          "id": "b",
+          "text_md": "Its angles are different"
+        },
+        {
+          "id": "c",
+          "text_md": "It is larger than the first triangle"
+        },
+        {
+          "id": "d",
+          "text_md": "Its sides are shorter"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t197-2",
+      "stem_md": "A triangle is changed by a rotation, then a reflection.\n\nWhich statement about the image is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Reflections, rotations and translations move a shape or turn it over. They do not change its lengths or its angles, so the image has the same size and shape.\n\nOnly an enlargement changes the size.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Its angles are different"
+        },
+        {
+          "id": "b",
+          "text_md": "It is larger than the first triangle"
+        },
+        {
+          "id": "c",
+          "text_md": "It is always congruent to the first triangle"
+        },
+        {
+          "id": "d",
+          "text_md": "Its sides are shorter"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t197-3",
+      "stem_md": "A triangle is changed by a translation, then a rotation.\n\nWhich statement about the image is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Reflections, rotations and translations move a shape or turn it over. They do not change its lengths or its angles, so the image has the same size and shape.\n\nOnly an enlargement changes the size.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is larger than the first triangle"
+        },
+        {
+          "id": "b",
+          "text_md": "Its sides are shorter"
+        },
+        {
+          "id": "c",
+          "text_md": "It is always congruent to the first triangle"
+        },
+        {
+          "id": "d",
+          "text_md": "Its angles are different"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t197-4",
+      "stem_md": "A triangle is changed by two reflections, one after the other.\n\nWhich statement about the image is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Reflections, rotations and translations move a shape or turn it over. They do not change its lengths or its angles, so the image has the same size and shape.\n\nOnly an enlargement changes the size.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Its sides are shorter"
+        },
+        {
+          "id": "b",
+          "text_md": "Its angles are different"
+        },
+        {
+          "id": "c",
+          "text_md": "It is always congruent to the first triangle"
+        },
+        {
+          "id": "d",
+          "text_md": "It is larger than the first triangle"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t345-1",
+      "stem_md": "The point $P(2, 5)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -3)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(-2, -5)$.\n\nFor the second half turn the centre is the midpoint: $0 - (-2) = 2$ and $-6 - (-5) = -1$. $Q$ is $(2, -1)$.\n\nThe two rotations together are one translation down.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(2, -1)"]
+      }
+    },
+    {
+      "ref": "bank-t345-2",
+      "stem_md": "The point $P(4, 1)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -2)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(-4, -1)$.\n\nFor the second half turn the centre is the midpoint: $0 - (-4) = 4$ and $-4 - (-1) = -3$. $Q$ is $(4, -3)$.\n\nThe two rotations together are one translation down.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(4, -3)"]
+      }
+    },
+    {
+      "ref": "bank-t345-3",
+      "stem_md": "The point $P(-3, 6)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -4)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(3, -6)$.\n\nFor the second half turn the centre is the midpoint: $0 - (3) = -3$ and $-8 - (-6) = -2$. $Q$ is $(-3, -2)$.\n\nThe two rotations together are one translation down.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-3, -2)"]
+      }
+    },
+    {
+      "ref": "bank-t345-4",
+      "stem_md": "The point $P(5, -2)$ is rotated $180^\\circ$ about $(0, 0)$. Its image is then rotated $180^\\circ$ about $(0, -1)$ to the point $Q$.\n\nWork out the coordinates of $Q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A half turn about $(0, 0)$ changes both signs: $(-5, 2)$.\n\nFor the second half turn the centre is the midpoint: $0 - (-5) = 5$ and $-2 - (2) = -4$. $Q$ is $(5, -4)$.\n\nThe two rotations together are one translation down.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(5, -4)"]
+      }
+    },
+    {
+      "ref": "bank-t346-1",
+      "stem_md": "The point $P(1, 5)$ is reflected in the line $y = 2$. Its image is then translated by $\\begin{pmatrix} 0 \\\\ -3 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is $3$ above the line, so the image is $3$ below it: $(1, -1)$.\n\nThen translate: $(1 + 0, -1 - 3) = (1, -4)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(1, -4)"]
+      }
+    },
+    {
+      "ref": "bank-t346-2",
+      "stem_md": "The point $P(3, 7)$ is reflected in the line $y = 4$. Its image is then translated by $\\begin{pmatrix} -5 \\\\ 2 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is $3$ above the line, so the image is $3$ below it: $(3, 1)$.\n\nThen translate: $(3 - 5, 1 + 2) = (-2, 3)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-2, 3)"]
+      }
+    },
+    {
+      "ref": "bank-t346-3",
+      "stem_md": "The point $P(-2, 1)$ is reflected in the line $y = 3$. Its image is then translated by $\\begin{pmatrix} 4 \\\\ -6 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is $2$ below the line, so the image is $2$ above it: $(-2, 5)$.\n\nThen translate: $(-2 + 4, 5 - 6) = (2, -1)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(2, -1)"]
+      }
+    },
+    {
+      "ref": "bank-t346-4",
+      "stem_md": "The point $P(6, 4)$ is reflected in the line $y = 1$. Its image is then translated by $\\begin{pmatrix} -3 \\\\ 5 \\end{pmatrix}$.\n\nWork out the coordinates of the final point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "$P$ is $3$ above the line, so the image is $3$ below it: $(6, -2)$.\n\nThen translate: $(6 - 3, -2 + 5) = (3, 3)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(3, 3)"]
+      }
     }
   ],
   "quiz": {
     "title": "Combining transformations: quiz",
     "questions": [
       {
-        "ref": "ct04-tr-then-ry",
+        "ref": "bank-t196-1",
+        "marks": 1,
         "slot": 1
       },
       {
-        "ref": "ct05-tr-then-rx",
+        "ref": "bank-t196-2",
+        "marks": 1,
         "slot": 1
       },
       {
-        "ref": "ct06-tr-then-ry-b",
+        "ref": "bank-t196-3",
+        "marks": 1,
         "slot": 1
       },
       {
-        "ref": "ct07-rx-then-half",
+        "ref": "bank-t196-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t197-1",
+        "marks": 1,
         "slot": 2
       },
       {
-        "ref": "ct08-ry-then-half",
+        "ref": "bank-t197-2",
+        "marks": 1,
         "slot": 2
       },
       {
-        "ref": "ct09-rx-then-half-b",
+        "ref": "bank-t197-3",
+        "marks": 1,
         "slot": 2
       },
       {
-        "ref": "ct16-cw-then-tr",
-        "slot": 3
-      },
-      {
-        "ref": "ct17-acw-then-tr",
-        "slot": 3
-      },
-      {
-        "ref": "ct18-cw-then-tr-b",
-        "slot": 3
-      },
-      {
-        "ref": "ct36-refl-rot-a",
-        "slot": 4
-      },
-      {
-        "ref": "ct37-refl-rot-b",
-        "slot": 4
-      },
-      {
-        "ref": "ct38-refl-rot-c",
-        "slot": 4
+        "ref": "bank-t197-4",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "ct33-whole-a",
-        "slot": 5
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "ct34-whole-b",
-        "slot": 5
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "ct35-whole-c",
-        "slot": 5
-      },
-      {
-        "ref": "ct10-congruent-after-two",
-        "slot": 6
-      },
-      {
-        "ref": "ct11-not-congruent",
-        "slot": 6
-      },
-      {
-        "ref": "ct12-what-stays",
-        "slot": 6
-      },
-      {
-        "ref": "ct25-order-a",
-        "slot": 7
-      },
-      {
-        "ref": "ct26-order-b",
-        "slot": 7
-      },
-      {
-        "ref": "ct27-order-c",
-        "slot": 7
-      },
-      {
-        "ref": "ct28-matter-a",
-        "slot": 8
-      },
-      {
-        "ref": "ct29-matter-b",
-        "slot": 8
-      },
-      {
-        "ref": "ct30-matter-c",
-        "slot": 8
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "ct14-axes",
-        "slot": 9
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "ct31-single-a",
-        "slot": 9
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "ct32-single-b",
-        "slot": 9
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "ct10-congruent-after-two",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "ct11-not-congruent",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "ct12-what-stays",
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "ct39-who-a",
-        "slot": 10
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "ct40-who-b",
-        "slot": 10
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "ct41-who-c",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "ct28-matter-a",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "ct29-matter-b",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "ct30-matter-c",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t345-1",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t345-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t345-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t345-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t346-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t346-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t346-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t346-4",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "ct04-tr-then-ry",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "ct05-tr-then-rx",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "ct06-tr-then-ry-b",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "ct36-refl-rot-a",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "ct37-refl-rot-b",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "ct38-refl-rot-c",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "ct07-rx-then-half",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "ct08-ry-then-half",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "ct09-rx-then-half-b",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "ct25-order-a",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "ct26-order-b",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "ct27-order-c",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "ct16-cw-then-tr",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "ct17-acw-then-tr",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "ct18-cw-then-tr-b",
+        "marks": 2,
         "slot": 10
       }
     ]

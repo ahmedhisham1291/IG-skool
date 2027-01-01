@@ -906,129 +906,299 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "halves", "reflection", "mirror lines"]
+    },
+    {
+      "ref": "bank-t092-1",
+      "stem_md": "The point $P(-3, 9)$ is reflected in the line $x = 2$.\n\nWork out the coordinates of its image.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The line $x = 2$ is vertical, so only the $x$-coordinate changes.\n\n$P$ is $5$ from the line. The image is $5$ on the other side: $(7, 9)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(7, 9)"]
+      }
+    },
+    {
+      "ref": "bank-t092-2",
+      "stem_md": "The point $P(4, 1)$ is reflected in the line $x = -1$.\n\nWork out the coordinates of its image.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The line $x = -1$ is vertical, so only the $x$-coordinate changes.\n\n$P$ is $5$ from the line. The image is $5$ on the other side: $(-6, 1)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-6, 1)"]
+      }
+    },
+    {
+      "ref": "bank-t092-3",
+      "stem_md": "The point $P(7, 3)$ is reflected in the line $x = 3$.\n\nWork out the coordinates of its image.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The line $x = 3$ is vertical, so only the $x$-coordinate changes.\n\n$P$ is $4$ from the line. The image is $4$ on the other side: $(-1, 3)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(-1, 3)"]
+      }
+    },
+    {
+      "ref": "bank-t092-4",
+      "stem_md": "The point $P(-5, 2)$ is reflected in the line $x = -2$.\n\nWork out the coordinates of its image.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The line $x = -2$ is vertical, so only the $x$-coordinate changes.\n\n$P$ is $3$ from the line. The image is $3$ on the other side: $(1, 2)$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(1, 2)"]
+      }
+    },
+    {
+      "ref": "bank-t343-1",
+      "stem_md": "The point $P(-3, 9)$ is reflected in the line $y = k$. The image is the point $(-3, 5)$.\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The mirror line is halfway between the point and its image.\n\n$(9 + 5) \\div 2 = 7$, so the line is $y = 7$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t343-2",
+      "stem_md": "The point $P(4, 11)$ is reflected in the line $y = k$. The image is the point $(4, 1)$.\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The mirror line is halfway between the point and its image.\n\n$(11 + 1) \\div 2 = 6$, so the line is $y = 6$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t343-3",
+      "stem_md": "The point $P(6, -2)$ is reflected in the line $y = k$. The image is the point $(6, 8)$.\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The mirror line is halfway between the point and its image.\n\n$(-2 + 8) \\div 2 = 3$, so the line is $y = 3$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t343-4",
+      "stem_md": "The point $P(-5, 3)$ is reflected in the line $y = k$. The image is the point $(-5, -7)$.\n\nWork out the value of $k$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The mirror line is halfway between the point and its image.\n\n$(3 - 7) \\div 2 = -2$, so the line is $y = -2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -2,
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Reflecting shapes: quiz",
     "questions": [
       {
-        "ref": "rf07-line-a",
+        "ref": "bank-t092-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t092-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t092-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t092-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "rf07-line-a",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "rf08-line-b",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "rf09-line-c",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "rf16-which-line-a",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "rf17-which-line-b",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "k-which-line-c",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "rf01-vertical-a",
-        "slot": 2
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "rf02-vertical-b",
-        "slot": 2
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "rf03-vertical-c",
-        "slot": 2
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "k-is-it-a",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "k-is-it-b",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "k-is-it-c",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "rf04-horizontal-a",
-        "slot": 3
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "rf05-horizontal-b",
-        "slot": 3
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "rf06-horizontal-c",
-        "slot": 3
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "k-on-line-a",
-        "slot": 4
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "k-on-line-b",
-        "slot": 4
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "k-on-line-c",
-        "slot": 4
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "rf22-mistake-axis",
-        "slot": 5
+        "marks": 1,
+        "slot": 6
       },
       {
         "ref": "k-wrong-line-a",
-        "slot": 5
+        "marks": 1,
+        "slot": 6
       },
       {
         "ref": "k-wrong-line-b",
-        "slot": 5
-      },
-      {
-        "ref": "rf19-half-a",
-        "slot": 6
-      },
-      {
-        "ref": "rf20-half-b",
-        "slot": 6
-      },
-      {
-        "ref": "rf21-half-c",
+        "marks": 1,
         "slot": 6
       },
       {
         "ref": "k-through-a",
+        "marks": 1,
         "slot": 7
       },
       {
         "ref": "k-through-b",
+        "marks": 1,
         "slot": 7
       },
       {
         "ref": "k-through-c",
+        "marks": 1,
         "slot": 7
       },
       {
         "ref": "k-mirror-line-a",
+        "marks": 1,
         "slot": 8
       },
       {
         "ref": "k-mirror-line-b",
+        "marks": 1,
         "slot": 8
       },
       {
         "ref": "k-mirror-line-c",
+        "marks": 1,
         "slot": 8
       },
       {
-        "ref": "rf16-which-line-a",
+        "ref": "bank-t343-1",
+        "marks": 2,
         "slot": 9
       },
       {
-        "ref": "rf17-which-line-b",
+        "ref": "bank-t343-2",
+        "marks": 2,
         "slot": 9
       },
       {
-        "ref": "k-which-line-c",
+        "ref": "bank-t343-3",
+        "marks": 2,
         "slot": 9
       },
       {
-        "ref": "k-is-it-a",
+        "ref": "bank-t343-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "rf19-half-a",
+        "marks": 2,
         "slot": 10
       },
       {
-        "ref": "k-is-it-b",
+        "ref": "rf20-half-b",
+        "marks": 2,
         "slot": 10
       },
       {
-        "ref": "k-is-it-c",
+        "ref": "rf21-half-c",
+        "marks": 2,
         "slot": 10
       }
     ]

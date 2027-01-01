@@ -871,6 +871,198 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "describe", "enlargement", "needs figure"]
+    },
+    {
+      "ref": "bank-t348-1",
+      "stem_md": "Triangle $Q$ is an enlargement of triangle $P$.\n\nWork out the coordinates of the centre of enlargement.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Draw straight lines through the matching corners of $Q$ and $P$, and make them longer. They all meet at the centre: $(1, 2)$.\n\nCheck: every corner of $Q$ is $3$ times as far from this point as the matching corner of $P$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(1, 2)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 3],
+              [4, 3],
+              [2, 4]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [4, 5],
+              [10, 5],
+              [4, 8]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "lines through matching corners meet at (1, 2), factor 3"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t348-2",
+      "stem_md": "Triangle $Q$ is an enlargement of triangle $P$.\n\nWork out the coordinates of the centre of enlargement.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Draw straight lines through the matching corners of $Q$ and $P$, and make them longer. They all meet at the centre: $(2, 1)$.\n\nCheck: every corner of $Q$ is $2$ times as far from this point as the matching corner of $P$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(2, 1)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [4, 2],
+              [6, 2],
+              [4, 5]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [6, 3],
+              [10, 3],
+              [6, 9]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "lines through matching corners meet at (2, 1), factor 2"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t348-3",
+      "stem_md": "Triangle $Q$ is an enlargement of triangle $P$.\n\nWork out the coordinates of the centre of enlargement.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Draw straight lines through the matching corners of $Q$ and $P$, and make them longer. They all meet at the centre: $(0, 3)$.\n\nCheck: every corner of $Q$ is $3$ times as far from this point as the matching corner of $P$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(0, 3)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 4],
+              [3, 4],
+              [3, 5]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [3, 6],
+              [9, 6],
+              [9, 9]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "lines through matching corners meet at (0, 3), factor 3"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t348-4",
+      "stem_md": "Triangle $Q$ is an enlargement of triangle $P$.\n\nWork out the coordinates of the centre of enlargement.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Draw straight lines through the matching corners of $Q$ and $P$, and make them longer. They all meet at the centre: $(1, 0)$.\n\nCheck: every corner of $Q$ is $4$ times as far from this point as the matching corner of $P$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(1, 0)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": 0,
+          "max": 12,
+          "step": 1
+        },
+        "y": {
+          "min": 0,
+          "max": 11,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 1],
+              [3, 1],
+              [2, 2]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [5, 4],
+              [9, 4],
+              [5, 8]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "lines through matching corners meet at (1, 0), factor 4"
+      },
+      "figure_reads_answer": true
     }
   ],
   "quiz": {
@@ -878,122 +1070,172 @@
     "questions": [
       {
         "ref": "e06-full-description",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "de01-ray-lines",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "de37-steps",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "de25-conjecture-a",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "de26-conjecture-b",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "de27-conjecture-c",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "de06-sf-a",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "de07-sf-b",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "de08-sf-c",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "de22-factor-a",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "de23-factor-b",
+        "marks": 1,
         "slot": 3
       },
       {
         "ref": "de24-factor-c",
+        "marks": 1,
         "slot": 3
       },
       {
-        "ref": "de19-ray-centre-a",
-        "slot": 4
-      },
-      {
-        "ref": "de20-ray-centre-b",
-        "slot": 4
-      },
-      {
-        "ref": "de21-ray-centre-c",
-        "slot": 4
-      },
-      {
-        "ref": "de15-rect-centre-a",
-        "slot": 5
-      },
-      {
-        "ref": "de16-rect-centre-b",
-        "slot": 5
-      },
-      {
-        "ref": "de17-rect-centre-c",
-        "slot": 5
-      },
-      {
         "ref": "q12-describe",
-        "slot": 6
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "de18-describe-outside",
-        "slot": 6
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "de10-describe-inside",
-        "slot": 6
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "de34-full-a",
-        "slot": 7
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "de35-full-b",
-        "slot": 7
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "de36-full-c",
-        "slot": 7
+        "marks": 1,
+        "slot": 5
       },
       {
         "ref": "de28-missing-a",
-        "slot": 8
+        "marks": 1,
+        "slot": 6
       },
       {
         "ref": "de29-missing-b",
-        "slot": 8
+        "marks": 1,
+        "slot": 6
       },
       {
         "ref": "de30-missing-c",
-        "slot": 8
+        "marks": 1,
+        "slot": 6
       },
       {
         "ref": "de31-slip-a",
-        "slot": 9
+        "marks": 1,
+        "slot": 7
       },
       {
         "ref": "de32-slip-b",
-        "slot": 9
+        "marks": 1,
+        "slot": 7
       },
       {
         "ref": "de33-slip-c",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t348-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t348-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t348-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t348-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "de19-ray-centre-a",
+        "marks": 2,
         "slot": 9
       },
       {
-        "ref": "de25-conjecture-a",
+        "ref": "de20-ray-centre-b",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "de21-ray-centre-c",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "de15-rect-centre-a",
+        "marks": 2,
         "slot": 10
       },
       {
-        "ref": "de26-conjecture-b",
+        "ref": "de16-rect-centre-b",
+        "marks": 2,
         "slot": 10
       },
       {
-        "ref": "de27-conjecture-c",
+        "ref": "de17-rect-centre-c",
+        "marks": 2,
         "slot": 10
       }
     ]

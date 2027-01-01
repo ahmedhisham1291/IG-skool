@@ -4,7 +4,509 @@
   "lesson": {
     "title": "Writing a formula",
     "summary": "Write a formula for a situation given in words.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t253-1",
+      "stem_md": "$y$ is $3$ more than the square of $x$.\n\nWrite an expression in terms of $x$ that is equal to $y$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The square of $x$ is $x^2$. Then add $3$: $y = x^2 + 3$. Only $x$ is squared.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2+3"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t253-2",
+      "stem_md": "$y$ is $5$ less than the square of $x$.\n\nWrite an expression in terms of $x$ that is equal to $y$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The square of $x$ is $x^2$. Then subtract $5$: $y = x^2 - 5$. Only $x$ is squared.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2-5"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t253-3",
+      "stem_md": "$y$ is $7$ more than the square of $x$.\n\nWrite an expression in terms of $x$ that is equal to $y$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The square of $x$ is $x^2$. Then add $7$: $y = x^2 + 7$. Only $x$ is squared.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2+7"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t253-4",
+      "stem_md": "$y$ is $2$ less than the square of $x$.\n\nWrite an expression in terms of $x$ that is equal to $y$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The square of $x$ is $x^2$. Then subtract $2$: $y = x^2 - 2$. Only $x$ is squared.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2-2"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "bank-t254-1",
+      "stem_md": "Which of these is a formula?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A formula is a rule that joins two or more quantities, with an equals sign. $3x + 4 = 19$ is an equation: it is true for one value of $x$. The others have no equals sign, so they are expressions.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$A = bh$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3x + 4 = 19$"
+        },
+        {
+          "id": "c",
+          "text_md": "$10mp$"
+        },
+        {
+          "id": "d",
+          "text_md": "$5x - 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t254-2",
+      "stem_md": "Which of these is an equation that you can solve?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An equation has an equals sign and one unknown to find. $P = 2l + 2w$ is a formula that joins several quantities. $7y + 3$ and $6ab$ are expressions.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{y}{4} = 20$"
+        },
+        {
+          "id": "b",
+          "text_md": "$P = 2l + 2w$"
+        },
+        {
+          "id": "c",
+          "text_md": "$7y + 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6ab$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t254-3",
+      "stem_md": "Which of these is an expression?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An expression has no equals sign. $V = lwh$ is a formula, and the other two are equations.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2x = 9$"
+        },
+        {
+          "id": "b",
+          "text_md": "$V = lwh$"
+        },
+        {
+          "id": "c",
+          "text_md": "$10x + 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x - 3 = 20$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t254-4",
+      "stem_md": "Which of these is a formula?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$s = \\frac{d}{t}$ joins three quantities and works for many values, so it is a formula. $4t + 9$ is an expression. The other two are equations with one unknown.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$t - 5 = 1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$s = \\frac{d}{t}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$4t + 9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2t = 14$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t255-1",
+      "stem_md": "$d$ days is the same time as $h$ hours.\n\nWhich formula is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each day has $24$ hours, so multiply the number of days by $24$. Test it: $d = 2$ gives $h = 48$. $d = 24h$ would give more days than hours.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$h = 24d$"
+        },
+        {
+          "id": "b",
+          "text_md": "$h = d + 24$"
+        },
+        {
+          "id": "c",
+          "text_md": "$h = \\frac{d}{24}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$d = 24h$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t255-2",
+      "stem_md": "$y$ years is the same time as $m$ months.\n\nWhich formula is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each year has $12$ months, so multiply the number of years by $12$. Test it: $y = 2$ gives $m = 24$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$m = y + 12$"
+        },
+        {
+          "id": "b",
+          "text_md": "$m = 12y$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 12m$"
+        },
+        {
+          "id": "d",
+          "text_md": "$m = \\frac{y}{12}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t255-3",
+      "stem_md": "$w$ weeks is the same time as $d$ days.\n\nWhich formula is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each week has $7$ days, so multiply the number of weeks by $7$. Test it: $w = 3$ gives $d = 21$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$d = \\frac{w}{7}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$d = 7w$"
+        },
+        {
+          "id": "c",
+          "text_md": "$w = 7d$"
+        },
+        {
+          "id": "d",
+          "text_md": "$d = w + 7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t255-4",
+      "stem_md": "$h$ hours is the same time as $m$ minutes.\n\nWhich formula is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each hour has $60$ minutes, so multiply the number of hours by $60$. Test it: $h = 2$ gives $m = 120$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$m = \\frac{h}{60}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$h = 60m$"
+        },
+        {
+          "id": "c",
+          "text_md": "$m = h + 60$"
+        },
+        {
+          "id": "d",
+          "text_md": "$m = 60h$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-2-2-2-0b-k1-1",
+      "stem_md": "$m$ is the number of minutes in $h$ hours.\n\nWrite a formula for $m$. Type only what $m$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find how many minutes there are in one of the hours: $60$.\n\nFor $h$ hours, multiply $60$ by $h$.\n\nThe answer is **$60h$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["60h"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-2-2-2-0b-k1-2",
+      "stem_md": "$d$ is the number of days in $w$ weeks.\n\nWrite a formula for $d$. Type only what $d$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find how many days there are in one of the weeks: $7$.\n\nFor $w$ weeks, multiply $7$ by $w$.\n\nThe answer is **$7w$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7w"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-2-2-2-0b-k1-3",
+      "stem_md": "$c$ is the number of centimetres in $m$ metres.\n\nWrite a formula for $c$. Type only what $c$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find how many centimetres there are in one of the metres: $100$.\n\nFor $m$ metres, multiply $100$ by $m$.\n\nThe answer is **$100m$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["100m"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-2-2-2-0b-k1-4",
+      "stem_md": "$m$ is the number of months in $y$ years.\n\nWrite a formula for $m$. Type only what $m$ is equal to.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find how many months there are in one of the years: $12$.\n\nFor $y$ years, multiply $12$ by $y$.\n\nThe answer is **$12y$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["12y"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-2-2-2-0b-k2-1",
+      "stem_md": "Hiring a boat costs $150$ pounds to start, and $40$ pounds for each hour.\n\nWrite a formula for the cost, $C$ pounds, of $h$ hours. Type only what $C$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The start is paid once. The rest grows with the number of hours: $40$ for each of them.\n\nAdd the two parts.\n\nThe answer is **$150 + 40h$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["150+40h"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-2-2-2-0b-k2-2",
+      "stem_md": "Hiring a hall costs $80$ pounds to start, and $25$ pounds for each hour.\n\nWrite a formula for the cost, $C$ pounds, of $h$ hours. Type only what $C$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The start is paid once. The rest grows with the number of hours: $25$ for each of them.\n\nAdd the two parts.\n\nThe answer is **$80 + 25h$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["80+25h"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-2-2-2-0b-k2-3",
+      "stem_md": "Hiring a tent costs $200$ pounds to start, and $90$ pounds for each day.\n\nWrite a formula for the cost, $C$ pounds, of $d$ days. Type only what $C$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The start is paid once. The rest grows with the number of days: $90$ for each of them.\n\nAdd the two parts.\n\nThe answer is **$200 + 90d$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["200+90d"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-2-2-2-0b-k2-4",
+      "stem_md": "Hiring a bike costs $60$ pounds to start, and $35$ pounds for each day.\n\nWrite a formula for the cost, $C$ pounds, of $d$ days. Type only what $C$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The start is paid once. The rest grows with the number of days: $35$ for each of them.\n\nAdd the two parts.\n\nThe answer is **$60 + 35d$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["60+35d"],
+        "form": "formula"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Writing a formula: practice",
+    "questions": [
+      {
+        "ref": "bank-t253-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t253-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t253-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t253-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t254-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t254-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t254-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t254-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t255-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t255-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t255-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t255-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-2-2-2-0b-k1-1",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-2-2-2-0b-k1-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-2-2-2-0b-k1-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-2-2-2-0b-k1-4",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-2-2-2-0b-k2-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-2-2-2-0b-k2-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-2-2-2-0b-k2-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-2-2-2-0b-k2-4",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
 }

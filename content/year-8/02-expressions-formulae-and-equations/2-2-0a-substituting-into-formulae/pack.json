@@ -4,7 +4,429 @@
   "lesson": {
     "title": "Substituting into formulae",
     "summary": "Put numbers into a formula and work out its value.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t011-1",
+      "stem_md": "Work out the value of $10x^2$ when $x = -8$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square $x$ first, then multiply by $10$.\n\n$(-8)^2 = 64$ and $10 \\times 64 = 640$. The square of a negative number is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 640
+      }
+    },
+    {
+      "ref": "bank-t011-2",
+      "stem_md": "Work out the value of $5x^2$ when $x = -6$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square $x$ first, then multiply by $5$.\n\n$(-6)^2 = 36$ and $5 \\times 36 = 180$. The square of a negative number is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 180
+      }
+    },
+    {
+      "ref": "bank-t011-3",
+      "stem_md": "Work out the value of $3x^2$ when $x = -9$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square $x$ first, then multiply by $3$.\n\n$(-9)^2 = 81$ and $3 \\times 81 = 243$. The square of a negative number is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 243
+      }
+    },
+    {
+      "ref": "bank-t011-4",
+      "stem_md": "Work out the value of $4x^2$ when $x = -7$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square $x$ first, then multiply by $4$.\n\n$(-7)^2 = 49$ and $4 \\times 49 = 196$. The square of a negative number is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 196
+      }
+    },
+    {
+      "ref": "own-2-2-2-0a-k1-1",
+      "stem_md": "The formula for the cost of a taxi is $C = 3k + 7$, where $k$ is the number of kilometres and $C$ is in pounds.\n\nWork out $C$ when $k = 5$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $5$ in the place of $k$. Remember that $3k$ means $3 \\times k$.\n\n$3 \\times 5 + 7 = 15 + 7 = 22$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 22,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "own-2-2-2-0a-k1-2",
+      "stem_md": "The formula for the cost of a taxi is $C = 9k + 4$, where $k$ is the number of kilometres and $C$ is in pounds.\n\nWork out $C$ when $k = 6$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $6$ in the place of $k$. Remember that $9k$ means $9 \\times k$.\n\n$9 \\times 6 + 4 = 54 + 4 = 58$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 58,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "own-2-2-2-0a-k1-3",
+      "stem_md": "The formula for the cost of a taxi is $C = 2k + 12$, where $k$ is the number of kilometres and $C$ is in pounds.\n\nWork out $C$ when $k = 8$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $8$ in the place of $k$. Remember that $2k$ means $2 \\times k$.\n\n$2 \\times 8 + 12 = 16 + 12 = 28$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 28,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "own-2-2-2-0a-k1-4",
+      "stem_md": "The formula for the cost of a taxi is $C = 11k + 5$, where $k$ is the number of kilometres and $C$ is in pounds.\n\nWork out $C$ when $k = 4$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $4$ in the place of $k$. Remember that $11k$ means $11 \\times k$.\n\n$11 \\times 4 + 5 = 44 + 5 = 49$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 49,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "own-2-2-2-0a-k2-1",
+      "stem_md": "$A = \\dfrac{(a + b) \\times h}{2}$\n\nWork out the value of $A$ when $a = 5$, $b = 7$ and $h = 4$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put the numbers in the places of the letters, and work out the bracket first.\n\n$5 + 7 = 12$, then $12 \\times 4 = 48$.\n\nLast, divide by $2$.\n\nThe answer is **$24$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24
+      }
+    },
+    {
+      "ref": "own-2-2-2-0a-k2-2",
+      "stem_md": "$A = \\dfrac{(a + b) \\times h}{2}$\n\nWork out the value of $A$ when $a = 6$, $b = 10$ and $h = 3$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put the numbers in the places of the letters, and work out the bracket first.\n\n$6 + 10 = 16$, then $16 \\times 3 = 48$.\n\nLast, divide by $2$.\n\nThe answer is **$24$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24
+      }
+    },
+    {
+      "ref": "own-2-2-2-0a-k2-3",
+      "stem_md": "$A = \\dfrac{(a + b) \\times h}{2}$\n\nWork out the value of $A$ when $a = 8$, $b = 4$ and $h = 5$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put the numbers in the places of the letters, and work out the bracket first.\n\n$8 + 4 = 12$, then $12 \\times 5 = 60$.\n\nLast, divide by $2$.\n\nThe answer is **$30$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30
+      }
+    },
+    {
+      "ref": "own-2-2-2-0a-k2-4",
+      "stem_md": "$A = \\dfrac{(a + b) \\times h}{2}$\n\nWork out the value of $A$ when $a = 3$, $b = 9$ and $h = 8$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put the numbers in the places of the letters, and work out the bracket first.\n\n$3 + 9 = 12$, then $12 \\times 8 = 96$.\n\nLast, divide by $2$.\n\nThe answer is **$48$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 48
+      }
+    },
+    {
+      "ref": "own-2-2-2-0a-k3-1",
+      "stem_md": "Work out the value of $3x^2 - 6$ when $x = -4$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Square first, then multiply, then subtract. A negative number squared is positive.\n\n$(-4)^2 = 16$, and $3 \\times 16 = 48$.\n\n$48 - 6 = 42$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 42
+      }
+    },
+    {
+      "ref": "own-2-2-2-0a-k3-2",
+      "stem_md": "Work out the value of $2x^2 - 9$ when $x = -5$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Square first, then multiply, then subtract. A negative number squared is positive.\n\n$(-5)^2 = 25$, and $2 \\times 25 = 50$.\n\n$50 - 9 = 41$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 41
+      }
+    },
+    {
+      "ref": "own-2-2-2-0a-k3-3",
+      "stem_md": "Work out the value of $4x^2 - 7$ when $x = -3$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Square first, then multiply, then subtract. A negative number squared is positive.\n\n$(-3)^2 = 9$, and $4 \\times 9 = 36$.\n\n$36 - 7 = 29$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 29
+      }
+    },
+    {
+      "ref": "own-2-2-2-0a-k3-4",
+      "stem_md": "Work out the value of $5x^2 - 8$ when $x = -2$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Square first, then multiply, then subtract. A negative number squared is positive.\n\n$(-2)^2 = 4$, and $5 \\times 4 = 20$.\n\n$20 - 8 = 12$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12
+      }
+    },
+    {
+      "ref": "own-2-2-2-0a-k4-1",
+      "stem_md": "$V = \\dfrac{Ah}{3}$, with $A = 6$ and $h = 12$.\n\nDina writes $V = \\dfrac{6 + 12}{3}$. What is her mistake?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Two letters side by side are multiplied.\n\nSo the top is $6 \\times 12 = 72$, and $V = 72 \\div 3 = 24$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "She made no mistake"
+        },
+        {
+          "id": "b",
+          "text_md": "She must multiply by $3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$Ah$ means multiply, not add"
+        },
+        {
+          "id": "d",
+          "text_md": "$Ah$ means $A$ divided by $h$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-2-2-2-0a-k4-2",
+      "stem_md": "$V = \\dfrac{Ah}{5}$, with $A = 8$ and $h = 15$.\n\nDina writes $V = \\dfrac{8 + 15}{5}$. What is her mistake?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Two letters side by side are multiplied.\n\nSo the top is $8 \\times 15 = 120$, and $V = 120 \\div 5 = 24$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$Ah$ means multiply, not add"
+        },
+        {
+          "id": "b",
+          "text_md": "She made no mistake"
+        },
+        {
+          "id": "c",
+          "text_md": "$Ah$ means $A$ divided by $h$"
+        },
+        {
+          "id": "d",
+          "text_md": "She must multiply by $5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-2-2-2-0a-k4-3",
+      "stem_md": "$V = \\dfrac{Ah}{2}$, with $A = 9$ and $h = 10$.\n\nDina writes $V = \\dfrac{9 + 10}{2}$. What is her mistake?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Two letters side by side are multiplied.\n\nSo the top is $9 \\times 10 = 90$, and $V = 90 \\div 2 = 45$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$Ah$ means $A$ divided by $h$"
+        },
+        {
+          "id": "b",
+          "text_md": "$Ah$ means multiply, not add"
+        },
+        {
+          "id": "c",
+          "text_md": "She must multiply by $2$"
+        },
+        {
+          "id": "d",
+          "text_md": "She made no mistake"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-2-2-2-0a-k4-4",
+      "stem_md": "$V = \\dfrac{Ah}{7}$, with $A = 4$ and $h = 21$.\n\nDina writes $V = \\dfrac{4 + 21}{7}$. What is her mistake?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Two letters side by side are multiplied.\n\nSo the top is $4 \\times 21 = 84$, and $V = 84 \\div 7 = 12$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$Ah$ means multiply, not add"
+        },
+        {
+          "id": "b",
+          "text_md": "$Ah$ means $A$ divided by $h$"
+        },
+        {
+          "id": "c",
+          "text_md": "She must multiply by $7$"
+        },
+        {
+          "id": "d",
+          "text_md": "She made no mistake"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Substituting into formulae: practice",
+    "questions": [
+      {
+        "ref": "bank-t011-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t011-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t011-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t011-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-2-2-2-0a-k1-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-2-2-2-0a-k1-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-2-2-2-0a-k1-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-2-2-2-0a-k1-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-2-2-2-0a-k4-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-2-2-2-0a-k4-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-2-2-2-0a-k4-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-2-2-2-0a-k4-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-2-2-2-0a-k2-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-2-2-2-0a-k2-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-2-2-2-0a-k2-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-2-2-2-0a-k2-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-2-2-2-0a-k3-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-2-2-2-0a-k3-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-2-2-2-0a-k3-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-2-2-2-0a-k3-4",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
 }

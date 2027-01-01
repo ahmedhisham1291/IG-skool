@@ -148,28 +148,484 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-1", "fluency", "writing functions", "brackets", "functions"]
+    },
+    {
+      "ref": "bank-t277-1",
+      "stem_md": "The table shows inputs and outputs of a linear function.\n\nWork out the input that gives the last output.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "When the input goes up by $1$ the output goes up by $2$, so the function multiplies by $2$. From $1$ you get $5$, so it then adds $3$.\n\nGo back from $203$: $203 - 3 = 200$ and $200 \\div 2 = 100$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 100,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Input", "Output"],
+          ["1", "5"],
+          ["2", "7"],
+          ["7", "17"],
+          [null, "203"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(203 - (3)) / 2 = 100"
+      }
+    },
+    {
+      "ref": "bank-t277-2",
+      "stem_md": "The table shows inputs and outputs of a linear function.\n\nWork out the input that gives the last output.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "When the input goes up by $1$ the output goes up by $3$, so the function multiplies by $3$. From $1$ you get $7$, so it then adds $4$.\n\nGo back from $154$: $154 - 4 = 150$ and $150 \\div 3 = 50$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Input", "Output"],
+          ["1", "7"],
+          ["2", "10"],
+          ["7", "25"],
+          [null, "154"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(154 - (4)) / 3 = 50"
+      }
+    },
+    {
+      "ref": "bank-t277-3",
+      "stem_md": "The table shows inputs and outputs of a linear function.\n\nWork out the input that gives the last output.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "When the input goes up by $1$ the output goes up by $4$, so the function multiplies by $4$. From $1$ you get $3$, so it then subtracts $1$.\n\nGo back from $239$: $239 + 1 = 240$ and $240 \\div 4 = 60$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Input", "Output"],
+          ["1", "3"],
+          ["2", "7"],
+          ["7", "27"],
+          [null, "239"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(239 - (-1)) / 4 = 60"
+      }
+    },
+    {
+      "ref": "bank-t277-4",
+      "stem_md": "The table shows inputs and outputs of a linear function.\n\nWork out the input that gives the last output.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "When the input goes up by $1$ the output goes up by $5$, so the function multiplies by $5$. From $1$ you get $7$, so it then adds $2$.\n\nGo back from $202$: $202 - 2 = 200$ and $200 \\div 5 = 40$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40,
+        "form": "number"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Input", "Output"],
+          ["1", "7"],
+          ["2", "12"],
+          ["7", "37"],
+          [null, "202"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "(202 - (2)) / 5 = 40"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k1-1",
+      "stem_md": "The table shows inputs and outputs of a linear function.\n\nWrite the equation of the function. Type only what $y$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "See how much $y$ changes when $x$ changes: from $x = 1$ to $x = 4$ is $3$, and $y$ changes by $9$. So $y$ changes by $3$ for each $1$.\n\nThat gives $3x$. Then find what is missing: $3 \\times 1 = 3$, and $y$ is $5$.\n\nThe answer is **$3x + 2$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3x+2"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "1", "4", "6"],
+          ["y", "5", "14", "20"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3*6 + 2 = 20"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k1-2",
+      "stem_md": "The table shows inputs and outputs of a linear function.\n\nWrite the equation of the function. Type only what $y$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "See how much $y$ changes when $x$ changes: from $x = 2$ to $x = 3$ is $1$, and $y$ changes by $5$. So $y$ changes by $5$ for each $1$.\n\nThat gives $5x$. Then find what is missing: $5 \\times 2 = 10$, and $y$ is $7$.\n\nThe answer is **$5x - 3$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5x-3"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "2", "3", "7"],
+          ["y", "7", "12", "32"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "5*7 + -3 = 32"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k1-3",
+      "stem_md": "The table shows inputs and outputs of a linear function.\n\nWrite the equation of the function. Type only what $y$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "See how much $y$ changes when $x$ changes: from $x = 0$ to $x = 5$ is $5$, and $y$ changes by $10$. So $y$ changes by $2$ for each $1$.\n\nThat gives $2x$. Then find what is missing: $2 \\times 0 = 0$, and $y$ is $9$.\n\nThe answer is **$2x + 9$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2x+9"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "0", "5", "8"],
+          ["y", "9", "19", "25"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*8 + 9 = 25"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k1-4",
+      "stem_md": "The table shows inputs and outputs of a linear function.\n\nWrite the equation of the function. Type only what $y$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "See how much $y$ changes when $x$ changes: from $x = 1$ to $x = 3$ is $2$, and $y$ changes by $8$. So $y$ changes by $4$ for each $1$.\n\nThat gives $4x$. Then find what is missing: $4 \\times 1 = 4$, and $y$ is $3$.\n\nThe answer is **$4x - 1$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4x-1"],
+        "form": "formula"
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["x", "1", "3", "10"],
+          ["y", "3", "11", "39"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4*10 + -1 = 39"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k2-1",
+      "stem_md": "A function gives $y = 7$ when $x = 2$, and $y = 16$ when $x = 5$. Which function is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Test each function with both pairs of values. A wrong one can fit the first pair by chance.\n\nFor $x = 5$: $3 \\times 5 + 1 = 16$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 5x - 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 3x + 1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 2x + 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = x + 7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k2-2",
+      "stem_md": "A function gives $y = 10$ when $x = 3$, and $y = 22$ when $x = 6$. Which function is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Test each function with both pairs of values. A wrong one can fit the first pair by chance.\n\nFor $x = 6$: $4 \\times 6 - 2 = 22$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 5x - 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 2x + 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 3x + 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 4x - 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k2-3",
+      "stem_md": "A function gives $y = 8$ when $x = 1$, and $y = 23$ when $x = 4$. Which function is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Test each function with both pairs of values. A wrong one can fit the first pair by chance.\n\nFor $x = 4$: $5 \\times 4 + 3 = 23$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 8x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 5x + 3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 6x + 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 3x + 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k2-4",
+      "stem_md": "A function gives $y = 6$ when $x = 4$, and $y = 16$ when $x = 9$. Which function is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Test each function with both pairs of values. A wrong one can fit the first pair by chance.\n\nFor $x = 9$: $2 \\times 9 - 2 = 16$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 3x - 6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 4x - 10$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 2x - 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = x + 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k3-1",
+      "stem_md": "In a linear function, $y$ goes up by $16$ when $x$ goes up by $2$. When $x = 0$, $y = 3$.\n\nWork out the value of $y$ when $x = 10$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find the change of $y$ for each $1$: $16 \\div 2 = 8$.\n\nThe function starts at $3$, so $y = 8x + 3$.\n\nPut $x = 10$.\n\nThe answer is **$83$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 83
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k3-2",
+      "stem_md": "In a linear function, $y$ goes up by $12$ when $x$ goes up by $3$. When $x = 0$, $y = 5$.\n\nWork out the value of $y$ when $x = 10$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find the change of $y$ for each $1$: $12 \\div 3 = 4$.\n\nThe function starts at $5$, so $y = 4x + 5$.\n\nPut $x = 10$.\n\nThe answer is **$45$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 45
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k3-3",
+      "stem_md": "In a linear function, $y$ goes up by $20$ when $x$ goes up by $4$. When $x = 0$, $y = 1$.\n\nWork out the value of $y$ when $x = 10$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find the change of $y$ for each $1$: $20 \\div 4 = 5$.\n\nThe function starts at $1$, so $y = 5x + 1$.\n\nPut $x = 10$.\n\nThe answer is **$51$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 51
+      }
+    },
+    {
+      "ref": "own-9-9-4-0c-k3-4",
+      "stem_md": "In a linear function, $y$ goes up by $35$ when $x$ goes up by $5$. When $x = 0$, $y = 2$.\n\nWork out the value of $y$ when $x = 10$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find the change of $y$ for each $1$: $35 \\div 5 = 7$.\n\nThe function starts at $2$, so $y = 7x + 2$.\n\nPut $x = 10$.\n\nThe answer is **$72$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 72
+      }
     }
   ],
   "quiz": {
     "title": "Finding the function: quiz",
     "questions": [
       {
-        "ref": "fn05-mapping-notation"
+        "ref": "own-9-9-4-0c-k2-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fn06-write-function"
+        "ref": "own-9-9-4-0c-k2-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fn12-two-pairs"
+        "ref": "fn05-mapping-notation",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "fn32-two-pairs"
+        "ref": "own-9-9-4-0c-k2-4",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "fn41-two-pairs-use"
+        "ref": "fn06-write-function",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "fn55-two-pairs-negative"
+        "ref": "own-9-9-4-0c-k2-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-9-9-4-0c-k3-1",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "own-9-9-4-0c-k3-2",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "own-9-9-4-0c-k3-3",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "own-9-9-4-0c-k1-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-9-9-4-0c-k1-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-9-9-4-0c-k1-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-9-9-4-0c-k1-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "fn12-two-pairs",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-9-9-4-0c-k3-4",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t277-1",
+        "marks": 3,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t277-2",
+        "marks": 3,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t277-3",
+        "marks": 3,
+        "slot": 8
+      },
+      {
+        "ref": "fn32-two-pairs",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "fn55-two-pairs-negative",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "fn41-two-pairs-use",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t277-4",
+        "marks": 3,
+        "slot": 10
       }
     ]
   }

@@ -588,7 +588,10 @@
       "ref": "e19-prism-30-edges",
       "type": "numeric",
       "stem_md": "A prism has $30$ edges. How many faces and vertices does it have altogether?",
-      "answer_key": { "value": 32, "units": ["faces and vertices", "vertices and faces"] },
+      "answer_key": {
+        "value": 32,
+        "units": ["faces and vertices", "vertices and faces"]
+      },
       "solution_md": "A prism whose end has $n$ sides has $3n$ edges, so $3n = 30$ and $n = 10$. It has $n + 2 = 12$ faces and $2n = 20$ vertices. Altogether $12 + 20 = 32$. Check: $12 + 20 - 30 = 2$.",
       "marks": 3,
       "calculator": false,
@@ -623,76 +626,192 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "find the mistake", "3d shapes", "euler formula", "curved solids"]
+    },
+    {
+      "ref": "bank-t056-1",
+      "stem_md": "A solid with flat faces has $5$ vertices and $5$ faces.\n\nHow many edges does it have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For a solid with flat faces, vertices $+$ faces $=$ edges $+ 2$.\n\n$5 + 5 - 2 = 8$ edges.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["edges"]
+      }
+    },
+    {
+      "ref": "bank-t056-2",
+      "stem_md": "A solid with flat faces has $6$ vertices and $5$ faces.\n\nHow many edges does it have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For a solid with flat faces, vertices $+$ faces $=$ edges $+ 2$.\n\n$6 + 5 - 2 = 9$ edges.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["edges"]
+      }
+    },
+    {
+      "ref": "bank-t056-3",
+      "stem_md": "A solid with flat faces has $8$ vertices and $6$ faces.\n\nHow many edges does it have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For a solid with flat faces, vertices $+$ faces $=$ edges $+ 2$.\n\n$8 + 6 - 2 = 12$ edges.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["edges"]
+      }
+    },
+    {
+      "ref": "bank-t056-4",
+      "stem_md": "A solid with flat faces has $10$ vertices and $7$ faces.\n\nHow many edges does it have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For a solid with flat faces, vertices $+$ faces $=$ edges $+ 2$.\n\n$10 + 7 - 2 = 15$ edges.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["edges"]
+      }
     }
   ],
   "quiz": {
     "title": "Faces, edges and vertices: quiz",
     "questions": [
       {
-        "ref": "q01-tri-prism-faces"
+        "ref": "bank-t056-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q02-cube-edges"
+        "ref": "bank-t056-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q03-tri-prism-vertices"
+        "ref": "bank-t056-3",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q04-one-flat-face"
+        "ref": "bank-t056-4",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q05-net-tri-prism"
+        "ref": "q01-tri-prism-faces",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "q07-sq-pyramid-faces"
+        "ref": "q08-cuboid-vertices",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "q08-cuboid-vertices"
+        "ref": "s1-no-flat-faces",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "q09-hex-pyramid-edges"
+        "ref": "q02-cube-edges",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "q10-euler-faces"
+        "ref": "q11-which-nets",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "q11-which-nets"
+        "ref": "s2-pent-pyramid-faces",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "e02-sq-pyramid-vertices"
+        "ref": "q03-tri-prism-vertices",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "e07-tri-pyramid-edges"
+        "ref": "e02-sq-pyramid-vertices",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "e11-pent-prism-edges"
+        "ref": "s5-possible-solid",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "e13-net-opposite"
+        "ref": "q04-one-flat-face",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "e18-mistake-prism"
+        "ref": "e07-tri-pyramid-edges",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "e20-faces-equal-vertices"
+        "ref": "q17-cylinder-faces",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "s1-no-flat-faces"
+        "ref": "q05-net-tri-prism",
+        "marks": 1,
+        "slot": 6
       },
       {
-        "ref": "s2-pent-pyramid-faces"
+        "ref": "e18-mistake-prism",
+        "marks": 1,
+        "slot": 6
       },
       {
-        "ref": "s3-seven-sided-prism"
+        "ref": "q07-sq-pyramid-faces",
+        "marks": 1,
+        "slot": 7
       },
       {
-        "ref": "s5-possible-solid"
+        "ref": "e20-faces-equal-vertices",
+        "marks": 1,
+        "slot": 7
       },
       {
-        "ref": "s6-prism-24-edges"
+        "ref": "q09-hex-pyramid-edges",
+        "marks": 2,
+        "slot": 8
       },
       {
-        "ref": "q17-cylinder-faces"
+        "ref": "e13-net-opposite",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "q10-euler-faces",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "s3-seven-sided-prism",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "e11-pent-prism-edges",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "s6-prism-24-edges",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

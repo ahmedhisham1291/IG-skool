@@ -4,7 +4,573 @@
   "lesson": {
     "title": "Types of number",
     "summary": "Sort numbers into natural numbers, integers and rational numbers.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t249-1",
+      "stem_md": "Which number is an integer but not a natural number?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Integers are whole numbers: negative, zero or positive. Natural numbers are the counting numbers $1, 2, 3$ and so on. $-6$ is whole and negative, so it is an integer and not a natural number.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-0.6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0.6$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-6$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t249-2",
+      "stem_md": "Which number is rational but not an integer?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A rational number can be written as a fraction. $-2.5 = -\\frac{5}{2}$ is rational, but it is not whole. $\\sqrt{25}$ is $5$, which is an integer.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\sqrt{25}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$25$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-25$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-2.5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t249-3",
+      "stem_md": "Which number is a natural number?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Natural numbers are the counting numbers. $\\sqrt{81} = 9$, so it is one of them, although it is written as a root. $-9$ is an integer but not a natural number.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\sqrt{81}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{9}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$8.1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t249-4",
+      "stem_md": "Which calculation has an answer that is a natural number?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Two negative numbers multiplied give a positive answer: $(-4)^2 = 16$. The other answers, $-64$, $-16$ and $-1$, are negative integers, not natural numbers.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-4 \\times 4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(-4)^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(-4)^3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4 \\div (-4)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-1-1-3-0c-k1-1",
+      "stem_md": "Which of these is a natural number?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Natural numbers are the counting numbers: $1$, $2$, $3$ and so on.\n\nA negative number, a decimal such as $1.7$ and a fraction such as $\\frac{1}{7}$ are not counting numbers.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-17$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{1}{7}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$1.7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$17$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-1-1-3-0c-k1-2",
+      "stem_md": "Which of these is not an integer?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An integer is a whole number: positive, negative or zero. Work out the fractions first.\n\n$\\frac{8}{4} = 2$ is whole, but $\\frac{9}{4} = 2.25$ is not.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{9}{4}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$0$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{8}{4}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-20$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-1-1-3-0c-k1-3",
+      "stem_md": "Which of these is a rational number but not an integer?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A rational number can be written as a fraction of two integers.\n\n$-0.5 = -\\frac{1}{2}$ is rational and not whole. The others are whole: $\\sqrt{25} = 5$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\sqrt{25}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$50$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-0.5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-1-1-3-0c-k1-4",
+      "stem_md": "Which of these is an integer and also a natural number?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A natural number is a counting number, so it must be whole and positive.\n\n$-250$ is an integer but not a counting number. $2.5$ and $0.25$ are not whole.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.25$"
+        },
+        {
+          "id": "b",
+          "text_md": "$250$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-250$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2.5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-1-1-3-0c-k2-1",
+      "stem_md": "Which statement is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look for one example that breaks a sentence.\n\n$-3$ is an integer and not a natural number. $\\frac{1}{2}$ is rational and not an integer. Every integer $n$ is $\\frac{n}{1}$, so it is rational. The counting numbers are all whole, so they are integers.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Every integer is a natural number"
+        },
+        {
+          "id": "b",
+          "text_md": "Every rational number is an integer"
+        },
+        {
+          "id": "c",
+          "text_md": "Every natural number is an integer"
+        },
+        {
+          "id": "d",
+          "text_md": "No integer is rational"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-1-1-3-0c-k2-2",
+      "stem_md": "$-999$ belongs to which groups?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Check each group in turn.\n\nIt is whole, so it is an integer. It is $\\frac{-999}{1}$, so it is rational. It is negative, so it is not a counting number.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Integers and rational numbers"
+        },
+        {
+          "id": "b",
+          "text_md": "Natural numbers and integers"
+        },
+        {
+          "id": "c",
+          "text_md": "Rational numbers only"
+        },
+        {
+          "id": "d",
+          "text_md": "Natural numbers only"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-1-1-3-0c-k2-3",
+      "stem_md": "Which number is in none of these groups: natural numbers, integers?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Natural numbers and integers are all whole.\n\n$3.25$ has a part after the point, so it is in neither group. It is still rational: $\\frac{13}{4}$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$325$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3.25$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-3$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-1-1-3-0c-k2-4",
+      "stem_md": "Why is $4.7$ a rational number?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A number is rational when it is a fraction of two integers.\n\n$4.7$ is $47$ tenths, so it is $\\frac{47}{10}$. Being positive is not the reason: negative numbers can be rational too.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is greater than zero"
+        },
+        {
+          "id": "b",
+          "text_md": "It is a counting number"
+        },
+        {
+          "id": "c",
+          "text_md": "It can be written as $\\frac{47}{10}$"
+        },
+        {
+          "id": "d",
+          "text_md": "It is a whole number"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-1-1-3-0c-k3-1",
+      "stem_md": "Here are five numbers.\n\n$-7$, $0$, $12$, $3.5$, $\\frac{6}{2}$\n\nHow many of them are integers?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the fractions and roots first. Then count the whole numbers: positive, negative or zero.\n\nA number with a part after the point is not an integer.\n\nThe answer is **$4$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      }
+    },
+    {
+      "ref": "own-1-1-3-0c-k3-2",
+      "stem_md": "Here are five numbers.\n\n$-1$, $5$, $\\frac{10}{5}$, $0.8$, $40$\n\nHow many of them are natural numbers?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the fractions and roots first. Then count the numbers you count with: $1$, $2$, $3$ and so on.\n\nA negative number, or one with a part after the point, is not a natural number.\n\nThe answer is **$3$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3
+      }
+    },
+    {
+      "ref": "own-1-1-3-0c-k3-3",
+      "stem_md": "Here are five numbers.\n\n$-2.5$, $-2$, $\\frac{1}{3}$, $\\sqrt{16}$, $9$\n\nHow many of them are integers?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the fractions and roots first. Then count the whole numbers: positive, negative or zero.\n\nA number with a part after the point is not an integer.\n\nThe answer is **$3$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3
+      }
+    },
+    {
+      "ref": "own-1-1-3-0c-k3-4",
+      "stem_md": "Here are five numbers.\n\n$-11$, $11$, $1.1$, $\\frac{11}{11}$, $\\sqrt{100}$\n\nHow many of them are natural numbers?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work out the fractions and roots first. Then count the numbers you count with: $1$, $2$, $3$ and so on.\n\nA negative number, or one with a part after the point, is not a natural number.\n\nThe answer is **$3$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3
+      }
+    },
+    {
+      "ref": "own-1-1-3-0c-k4-1",
+      "stem_md": "Show that $0.3$ is rational: write it as a fraction of two integers.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read the place of the last digit: tenths or hundredths. That place is the denominator.\n\nPut the digits without the point on top.\n\nThe answer is **$\\dfrac{3}{10}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3/10"],
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "own-1-1-3-0c-k4-2",
+      "stem_md": "Show that $0.07$ is rational: write it as a fraction of two integers.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read the place of the last digit: tenths or hundredths. That place is the denominator.\n\nPut the digits without the point on top.\n\nThe answer is **$\\dfrac{7}{100}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7/100"],
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "own-1-1-3-0c-k4-3",
+      "stem_md": "Show that $1.9$ is rational: write it as a fraction of two integers.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read the place of the last digit: tenths or hundredths. That place is the denominator.\n\nPut the digits without the point on top.\n\nThe answer is **$\\dfrac{19}{10}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["19/10"],
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "own-1-1-3-0c-k4-4",
+      "stem_md": "Show that $-0.9$ is rational: write it as a fraction of two integers.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read the place of the last digit: tenths or hundredths. That place is the denominator.\n\nPut the digits without the point on top.\n\nThe answer is **$-\\dfrac{9}{10}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["-9/10"],
+        "form": "fraction"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Types of number: practice",
+    "questions": [
+      {
+        "ref": "bank-t249-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t249-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t249-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t249-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-1-1-3-0c-k1-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-1-1-3-0c-k1-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-1-1-3-0c-k1-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-1-1-3-0c-k1-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-1-1-3-0c-k2-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-1-1-3-0c-k2-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-1-1-3-0c-k2-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-1-1-3-0c-k2-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-1-1-3-0c-k4-1",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-1-1-3-0c-k4-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-1-1-3-0c-k4-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-1-1-3-0c-k4-4",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-1-1-3-0c-k3-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-1-1-3-0c-k3-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-1-1-3-0c-k3-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-1-1-3-0c-k3-4",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
 }

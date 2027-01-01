@@ -4,7 +4,557 @@
   "lesson": {
     "title": "Where two lines cross",
     "summary": "Read and explain where two graphs cross.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t170-1",
+      "stem_md": "The lines $y = 2x - 5$ and $y = -x + 4$ cross at one point.\n\nWork out the coordinates of this point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "At the crossing point both equations give the same $y$: $2x - 5 = -x + 4$.\n\n$3x = 9$, so $x = 3$.\n\nThen $y = 2 \\times 3 - 5 = 1$. The point is $(3, 1)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(3, 1)"]
+      }
+    },
+    {
+      "ref": "bank-t170-2",
+      "stem_md": "The lines $y = 3x - 4$ and $y = x + 2$ cross at one point.\n\nWork out the coordinates of this point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "At the crossing point both equations give the same $y$: $3x - 4 = x + 2$.\n\n$2x = 6$, so $x = 3$.\n\nThen $y = 3 \\times 3 - 4 = 5$. The point is $(3, 5)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(3, 5)"]
+      }
+    },
+    {
+      "ref": "bank-t170-3",
+      "stem_md": "The lines $y = x + 3$ and $y = -2x + 9$ cross at one point.\n\nWork out the coordinates of this point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "At the crossing point both equations give the same $y$: $x + 3 = -2x + 9$.\n\n$3x = 6$, so $x = 2$.\n\nThen $y = 1 \\times 2 + 3 = 5$. The point is $(2, 5)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(2, 5)"]
+      }
+    },
+    {
+      "ref": "bank-t170-4",
+      "stem_md": "The lines $y = 4x - 7$ and $y = x + 5$ cross at one point.\n\nWork out the coordinates of this point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "At the crossing point both equations give the same $y$: $4x - 7 = x + 5$.\n\n$3x = 12$, so $x = 4$.\n\nThen $y = 4 \\times 4 - 7 = 9$. The point is $(4, 9)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(4, 9)"]
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k1-1",
+      "stem_md": "Two lines are drawn on the grid.\n\nWhat is the $x$-coordinate of the point where they cross?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the point that is on both lines. Then go straight to the $x$-axis and read the number there.\n\nThe first coordinate is $x$, the second is $y$. Here the point is $(3, 5)$.\n\nThe answer is **$3$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 10,
+          "step": 1
+        },
+        "paths": [],
+        "lines": [
+          {
+            "m": 1,
+            "c": 2
+          },
+          {
+            "m": -1,
+            "c": 8
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "1*3 + 2 = -1*3 + 8"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "own-110-10-4-0a-k1-2",
+      "stem_md": "Two lines are drawn on the grid.\n\nWhat is the $x$-coordinate of the point where they cross?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the point that is on both lines. Then go straight to the $x$-axis and read the number there.\n\nThe first coordinate is $x$, the second is $y$. Here the point is $(2, 3)$.\n\nThe answer is **$2$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 10,
+          "step": 1
+        },
+        "paths": [],
+        "lines": [
+          {
+            "m": 2,
+            "c": -1
+          },
+          {
+            "m": -1,
+            "c": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*2 + -1 = -1*2 + 5"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "own-110-10-4-0a-k1-3",
+      "stem_md": "Two lines are drawn on the grid.\n\nWhat is the $x$-coordinate of the point where they cross?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the point that is on both lines. Then go straight to the $x$-axis and read the number there.\n\nThe first coordinate is $x$, the second is $y$. Here the point is $(3, 3)$.\n\nThe answer is **$3$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 10,
+          "step": 1
+        },
+        "paths": [],
+        "lines": [
+          {
+            "m": 1,
+            "c": 0
+          },
+          {
+            "m": -2,
+            "c": 9
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "1*3 + 0 = -2*3 + 9"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "own-110-10-4-0a-k1-4",
+      "stem_md": "Two lines are drawn on the grid.\n\nWhat is the $x$-coordinate of the point where they cross?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the point that is on both lines. Then go straight to the $x$-axis and read the number there.\n\nThe first coordinate is $x$, the second is $y$. Here the point is $(3, 4)$.\n\nThe answer is **$3$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 10,
+          "step": 1
+        },
+        "paths": [],
+        "lines": [
+          {
+            "m": 3,
+            "c": -5
+          },
+          {
+            "m": 1,
+            "c": 1
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3*3 + -5 = 1*3 + 1"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "own-110-10-4-0a-k2-1",
+      "stem_md": "Shop A hires a bike for $24$ pounds and $5$ pounds for each hour. Shop B takes $8$ pounds for each hour and nothing else.\n\nAfter how many hours do both cost the same?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two lines cross where both costs are equal: $24 + 5x = 8x$.\n\nSubtract $5x$: $24 = 3x$. Then divide by $3$.\n\nThe answer is **$8$** hours.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k2-2",
+      "stem_md": "Shop A hires a bike for $60$ pounds and $10$ pounds for each hour. Shop B takes $20$ pounds for each hour and nothing else.\n\nAfter how many hours do both cost the same?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two lines cross where both costs are equal: $60 + 10x = 20x$.\n\nSubtract $10x$: $60 = 10x$. Then divide by $10$.\n\nThe answer is **$6$** hours.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k2-3",
+      "stem_md": "Shop A hires a bike for $30$ pounds and $2$ pounds for each hour. Shop B takes $8$ pounds for each hour and nothing else.\n\nAfter how many hours do both cost the same?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two lines cross where both costs are equal: $30 + 2x = 8x$.\n\nSubtract $2x$: $30 = 6x$. Then divide by $6$.\n\nThe answer is **$5$** hours.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k2-4",
+      "stem_md": "Shop A hires a bike for $45$ pounds and $3$ pounds for each hour. Shop B takes $12$ pounds for each hour and nothing else.\n\nAfter how many hours do both cost the same?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two lines cross where both costs are equal: $45 + 3x = 12x$.\n\nSubtract $3x$: $45 = 9x$. Then divide by $9$.\n\nThe answer is **$5$** hours.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k3-1",
+      "stem_md": "Two cost lines cross at $(6, 90)$, with hours across and pounds up. What does this point tell you?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A point has two numbers: how far across, and how high.\n\nBoth lines go through it, so at this time both have the same cost.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The first costs $6$ pounds more"
+        },
+        {
+          "id": "b",
+          "text_md": "Both are free after $6$ hours"
+        },
+        {
+          "id": "c",
+          "text_md": "For $90$ hours both cost $6$ pounds"
+        },
+        {
+          "id": "d",
+          "text_md": "For $6$ hours both cost $90$ pounds"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k3-2",
+      "stem_md": "Line A is below line B before they cross and above it after that. The lines show costs. When is A cheaper?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The height of a line is the cost.\n\nThe lower line is the cheaper one. Look where A is lower.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Only at the crossing"
+        },
+        {
+          "id": "b",
+          "text_md": "Before the crossing"
+        },
+        {
+          "id": "c",
+          "text_md": "After the crossing"
+        },
+        {
+          "id": "d",
+          "text_md": "Always"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k3-3",
+      "stem_md": "How many points do the lines $y = 2x + 1$ and $y = 2x - 5$ have in common?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the gradients: both are $2$.\n\nLines with the same gradient are parallel, and these two start at different heights.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "None"
+        },
+        {
+          "id": "b",
+          "text_md": "All of them"
+        },
+        {
+          "id": "c",
+          "text_md": "One"
+        },
+        {
+          "id": "d",
+          "text_md": "Two"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k3-4",
+      "stem_md": "Which point is on both lines, $y = x + 3$ and $y = 3x - 1$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the coordinates into both equations. A point of only one line is not enough.\n\n$2 + 3 = 5$ and $3 \\times 2 - 1 = 5$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(2, 5)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(1, 4)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(5, 2)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(0, 3)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k4-1",
+      "stem_md": "Tank A holds $45$ litres and loses $10$ litres each minute. Tank B is empty and gains $5$ litres each minute. Both begin now.\n\nAfter how many minutes do they hold the same amount?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "After $x$ minutes A holds $45 - 10x$ and B holds $5x$. The two lines cross where these are equal.\n\n$45 - 10x = 5x$, so $45 = 15x$. Divide.\n\nThe answer is **$3$** minutes.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["minutes", "min"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k4-2",
+      "stem_md": "Tank A holds $120$ litres and loses $30$ litres each minute. Tank B is empty and gains $10$ litres each minute. Both begin now.\n\nAfter how many minutes do they hold the same amount?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "After $x$ minutes A holds $120 - 30x$ and B holds $10x$. The two lines cross where these are equal.\n\n$120 - 30x = 10x$, so $120 = 40x$. Divide.\n\nThe answer is **$3$** minutes.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["minutes", "min"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k4-3",
+      "stem_md": "Tank A holds $90$ litres and loses $15$ litres each minute. Tank B is empty and gains $3$ litres each minute. Both begin now.\n\nAfter how many minutes do they hold the same amount?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "After $x$ minutes A holds $90 - 15x$ and B holds $3x$. The two lines cross where these are equal.\n\n$90 - 15x = 3x$, so $90 = 18x$. Divide.\n\nThe answer is **$5$** minutes.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["minutes", "min"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k4-4",
+      "stem_md": "Tank A holds $120$ litres and loses $20$ litres each minute. Tank B is empty and gains $4$ litres each minute. Both begin now.\n\nAfter how many minutes do they hold the same amount?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "After $x$ minutes A holds $120 - 20x$ and B holds $4x$. The two lines cross where these are equal.\n\n$120 - 20x = 4x$, so $120 = 24x$. Divide.\n\nThe answer is **$5$** minutes.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["minutes", "min"],
+        "unit_asked": true
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Where two lines cross: practice",
+    "questions": [
+      {
+        "ref": "own-110-10-4-0a-k1-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-110-10-4-0a-k1-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-110-10-4-0a-k1-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-110-10-4-0a-k1-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-110-10-4-0a-k3-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-110-10-4-0a-k3-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-110-10-4-0a-k3-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-110-10-4-0a-k3-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t170-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t170-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t170-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t170-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-110-10-4-0a-k2-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-110-10-4-0a-k2-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-110-10-4-0a-k2-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-110-10-4-0a-k2-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-110-10-4-0a-k4-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-110-10-4-0a-k4-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-110-10-4-0a-k4-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-110-10-4-0a-k4-4",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
 }

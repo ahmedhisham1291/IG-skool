@@ -171,25 +171,459 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "context", "fractions to decimals"]
+    },
+    {
+      "ref": "bank-t268-1",
+      "stem_md": "Which row shows the same number three times?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$\\frac{3}{100} = 3 \\div 100 = 0.03$, and $0.03 \\times 100 = 3$, so it is $3\\%$. $0.3$ is $30\\%$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{3}{100}$, $0.3$, $3\\%$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{3}{10}$, $0.03$, $3\\%$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{3}{100}$, $0.03$, $30\\%$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{3}{100}$, $0.03$, $3\\%$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t268-2",
+      "stem_md": "Which row shows the same number three times?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$\\frac{9}{20} = \\frac{45}{100} = 0.45$, which is $45\\%$. To change a decimal to a percentage, multiply by $100$, not by $10$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{4}{5}$, $0.45$, $45\\%$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{9}{20}$, $0.9$, $45\\%$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{9}{20}$, $0.45$, $4.5\\%$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{9}{20}$, $0.45$, $45\\%$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t268-3",
+      "stem_md": "Which row shows the same number three times?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$\\frac{3}{2} = 3 \\div 2 = 1.5$, and $1.5 \\times 100 = 150$, so it is $150\\%$. A number greater than $1$ is more than $100\\%$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{1}{5}$, $1.5$, $150\\%$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{3}{2}$, $0.15$, $15\\%$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{3}{2}$, $1.5$, $150\\%$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{3}{2}$, $1.5$, $15\\%$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t268-4",
+      "stem_md": "Which row shows the same number three times?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$1 \\div 8 = 0.125$, and $0.125 \\times 100 = 12.5$, so it is $12.5\\%$. The digits of the fraction are not the digits of the decimal.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{1}{8}$, $0.8$, $80\\%$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{1}{8}$, $0.125$, $1.25\\%$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{8}$, $0.18$, $18\\%$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{1}{8}$, $0.125$, $12.5\\%$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-7-7-1-0a-k1-1",
+      "stem_md": "Write $\\frac{7}{20}$ as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A fraction is a division: $7 \\div 20$.\n\nWrite $7$ as $7.0000$ and divide until nothing is left. The division ends, so this is a terminating decimal.\n\nThe answer is **$0.35$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.35,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "own-7-7-1-0a-k1-2",
+      "stem_md": "Write $\\frac{9}{25}$ as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A fraction is a division: $9 \\div 25$.\n\nWrite $9$ as $9.0000$ and divide until nothing is left. The division ends, so this is a terminating decimal.\n\nThe answer is **$0.36$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.36,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "own-7-7-1-0a-k1-3",
+      "stem_md": "Write $\\frac{13}{40}$ as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A fraction is a division: $13 \\div 40$.\n\nWrite $13$ as $13.0000$ and divide until nothing is left. The division ends, so this is a terminating decimal.\n\nThe answer is **$0.325$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.325,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "own-7-7-1-0a-k1-4",
+      "stem_md": "Write $\\frac{11}{16}$ as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A fraction is a division: $11 \\div 16$.\n\nWrite $11$ as $11.0000$ and divide until nothing is left. The division ends, so this is a terminating decimal.\n\nThe answer is **$0.6875$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.6875,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "own-7-7-1-0a-k2-1",
+      "stem_md": "Change the fractions to decimals. Which one is the greatest?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide the top by the bottom for each one, to three decimal places, and compare place by place.\n\n$\\frac{7}{8} = 0.875$, $\\frac{5}{6} \\approx 0.833$, $\\frac{4}{5} = 0.8$, $\\frac{3}{4} = 0.75$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{4}{5}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{5}{6}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{7}{8}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{3}{4}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-7-7-1-0a-k2-2",
+      "stem_md": "Change the fractions to decimals. Which one is the greatest?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide the top by the bottom for each one, to three decimal places, and compare place by place.\n\n$\\frac{3}{5} = 0.6$, $\\frac{7}{12} \\approx 0.583$, $\\frac{5}{9} \\approx 0.556$, $\\frac{1}{2} = 0.5$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{3}{5}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{7}{12}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{1}{2}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{5}{9}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-7-7-1-0a-k2-3",
+      "stem_md": "Change the fractions to decimals. Which one is the greatest?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide the top by the bottom for each one, to three decimal places, and compare place by place.\n\n$\\frac{11}{20} = 0.55$, $\\frac{6}{11} \\approx 0.545$, $\\frac{8}{15} \\approx 0.533$, $\\frac{1}{2} = 0.5$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{11}{20}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{6}{11}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{8}{15}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{1}{2}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-7-7-1-0a-k2-4",
+      "stem_md": "Change the fractions to decimals. Which one is the greatest?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide the top by the bottom for each one, to three decimal places, and compare place by place.\n\n$\\frac{9}{10} = 0.9$, $\\frac{8}{9} \\approx 0.889$, $\\frac{7}{8} = 0.875$, $\\frac{17}{20} = 0.85$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\frac{8}{9}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\frac{17}{20}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\frac{9}{10}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{7}{8}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-7-7-1-0a-k3-1",
+      "stem_md": "There are $24$ seats on a small bus, and $9$ of them are taken. What fraction of the seats is free? Give your answer as a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find how many seats are free: $24 - 9 = 15$.\n\nThe fraction is $\\frac{15}{24}$. Divide: $15 \\div 24 = 0.625$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.625,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "own-7-7-1-0a-k3-2",
+      "stem_md": "There are $50$ seats on a small bus, and $18$ of them are taken. What fraction of the seats is free? Give your answer as a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find how many seats are free: $50 - 18 = 32$.\n\nThe fraction is $\\frac{32}{50}$. Divide: $32 \\div 50 = 0.64$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.64,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "own-7-7-1-0a-k3-3",
+      "stem_md": "There are $32$ seats on a small bus, and $20$ of them are taken. What fraction of the seats is free? Give your answer as a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find how many seats are free: $32 - 20 = 12$.\n\nThe fraction is $\\frac{12}{32}$. Divide: $12 \\div 32 = 0.375$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.375,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "own-7-7-1-0a-k3-4",
+      "stem_md": "There are $40$ seats on a small bus, and $26$ of them are taken. What fraction of the seats is free? Give your answer as a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "First find how many seats are free: $40 - 26 = 14$.\n\nThe fraction is $\\frac{14}{40}$. Divide: $14 \\div 40 = 0.35$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.35,
+        "form": "decimal"
+      }
     }
   ],
   "quiz": {
     "title": "Fractions to decimals: quiz",
     "questions": [
       {
-        "ref": "p01-fraction-is-division"
+        "ref": "bank-t268-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "p02-nine-twentieths"
+        "ref": "bank-t268-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "p03-five-eighths"
+        "ref": "own-7-7-1-0a-k1-1",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "s01-seventeen-twentieths"
+        "ref": "own-7-7-1-0a-k1-2",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "p14-build-from-sixteenth"
+        "ref": "own-7-7-1-0a-k2-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-7-7-1-0a-k2-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-7-7-1-0a-k2-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "p01-fraction-is-division",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t268-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "p02-nine-twentieths",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-7-7-1-0a-k1-4",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "p03-five-eighths",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-7-7-1-0a-k2-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "s01-seventeen-twentieths",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t268-3",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "p14-build-from-sixteenth",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-7-7-1-0a-k1-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-7-7-1-0a-k3-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-7-7-1-0a-k3-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-7-7-1-0a-k3-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-7-7-1-0a-k3-4",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

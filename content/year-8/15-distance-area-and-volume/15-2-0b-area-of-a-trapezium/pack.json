@@ -1490,6 +1490,194 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "reasoning", "area of a trapezium"]
+    },
+    {
+      "ref": "bank-t095-1",
+      "stem_md": "Work out the area of the trapezium.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the parallel sides, multiply by the height and halve.\n\n$\\frac{1}{2} \\times (4 + 10) \\times 5 = 35$ cm². Without the half you get twice the area.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 35,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 10,
+            "top": 4,
+            "height": 5,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "bank-t095-2",
+      "stem_md": "Work out the area of the trapezium.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the parallel sides, multiply by the height and halve.\n\n$\\frac{1}{2} \\times (6 + 13) \\times 8 = 76$ cm². Without the half you get twice the area.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 76,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 13,
+            "top": 6,
+            "height": 8,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "bank-t095-3",
+      "stem_md": "Work out the area of the trapezium.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the parallel sides, multiply by the height and halve.\n\n$\\frac{1}{2} \\times (7 + 15) \\times 6 = 66$ cm². Without the half you get twice the area.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 66,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 15,
+            "top": 7,
+            "height": 6,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
+    },
+    {
+      "ref": "bank-t095-4",
+      "stem_md": "Work out the area of the trapezium.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Add the parallel sides, multiply by the height and halve.\n\n$\\frac{1}{2} \\times (9 + 14) \\times 4 = 46$ cm². Without the half you get twice the area.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 46,
+        "units": ["cm^2"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 14,
+            "top": 9,
+            "height": 4,
+            "shift": 2,
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          },
+          {
+            "of": "CD",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "D",
+            "to": "AB"
+          }
+        ],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     }
   ],
   "quiz": {
@@ -1497,122 +1685,172 @@
     "questions": [
       {
         "ref": "tz01-formula",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "tz02-which-calc",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "tz03-not-a-method",
+        "marks": 1,
         "slot": 1
       },
       {
-        "ref": "tz04-area",
-        "slot": 2
-      },
-      {
-        "ref": "tz05-area-m",
-        "slot": 2
-      },
-      {
-        "ref": "tz06-area-mm",
-        "slot": 2
-      },
-      {
-        "ref": "tz07-half",
-        "slot": 3
-      },
-      {
-        "ref": "tz08-half-m",
-        "slot": 3
-      },
-      {
-        "ref": "tz09-half-cm",
-        "slot": 3
-      },
-      {
-        "ref": "tz10-slant",
-        "slot": 4
-      },
-      {
-        "ref": "tz11-slant-big",
-        "slot": 4
-      },
-      {
-        "ref": "tz12-slant-m",
-        "slot": 4
-      },
-      {
-        "ref": "tz25-one-of-two",
-        "slot": 5
-      },
-      {
-        "ref": "tz26-one-of-two-m",
-        "slot": 5
-      },
-      {
-        "ref": "tz27-one-of-two-cm",
-        "slot": 5
-      },
-      {
-        "ref": "tz16-mistake",
-        "slot": 6
-      },
-      {
-        "ref": "tz17-mistake-product",
-        "slot": 6
-      },
-      {
-        "ref": "tz18-mistake-m",
-        "slot": 6
-      },
-      {
-        "ref": "tz28-difference",
-        "slot": 7
-      },
-      {
-        "ref": "tz29-difference-m",
-        "slot": 7
-      },
-      {
-        "ref": "tz30-difference-cm",
-        "slot": 7
-      },
-      {
-        "ref": "tz22-two-make",
-        "slot": 8
-      },
-      {
-        "ref": "tz23-base-numbers",
-        "slot": 8
-      },
-      {
-        "ref": "tz24-base-m",
-        "slot": 8
-      },
-      {
-        "ref": "tz31-next-line",
-        "slot": 9
-      },
-      {
-        "ref": "tz32-next-line-m",
-        "slot": 9
-      },
-      {
-        "ref": "tz33-next-line-mm",
-        "slot": 9
-      },
-      {
         "ref": "tz34-four-numbers",
-        "slot": 10
+        "marks": 1,
+        "slot": 1
       },
       {
         "ref": "tz35-four-numbers-m",
-        "slot": 10
+        "marks": 1,
+        "slot": 1
       },
       {
         "ref": "tz36-four-numbers-cm",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "tz16-mistake",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "tz17-mistake-product",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "tz18-mistake-m",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "tz22-two-make",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "tz23-base-numbers",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "tz24-base-m",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "tz31-next-line",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "tz32-next-line-m",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "tz33-next-line-mm",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t095-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t095-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t095-3",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t095-4",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "tz04-area",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "tz05-area-m",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "tz06-area-mm",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "tz07-half",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "tz08-half-m",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "tz09-half-cm",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "tz10-slant",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "tz11-slant-big",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "tz12-slant-m",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "tz25-one-of-two",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "tz26-one-of-two-m",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "tz27-one-of-two-cm",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "tz28-difference",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "tz29-difference-m",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "tz30-difference-cm",
+        "marks": 2,
         "slot": 10
       }
     ]

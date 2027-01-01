@@ -359,55 +359,277 @@
       "marks": 3,
       "calculator": false,
       "tags": ["level-3", "problem solving", "multi-step", "table of values", "functions"]
+    },
+    {
+      "ref": "bank-t060-1",
+      "stem_md": "Work out the output when the input is $-4$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go through the machine from left to right.\n\n$-4 \\times 3 = -12$, then $-12 - 5 = -17$. Subtracting from a negative number makes it smaller.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -17
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["× 3", "− 5"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "measure": "output",
+        "input": -4
+      }
+    },
+    {
+      "ref": "bank-t060-2",
+      "stem_md": "Work out the output when the input is $-2$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go through the machine from left to right.\n\n$-2 \\times 4 = -8$, then $-8 - 3 = -11$. Subtracting from a negative number makes it smaller.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -11
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["× 4", "− 3"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "measure": "output",
+        "input": -2
+      }
+    },
+    {
+      "ref": "bank-t060-3",
+      "stem_md": "Work out the output when the input is $-3$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go through the machine from left to right.\n\n$-3 \\times 5 = -15$, then $-15 - 8 = -23$. Subtracting from a negative number makes it smaller.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -23
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["× 5", "− 8"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "measure": "output",
+        "input": -3
+      }
+    },
+    {
+      "ref": "bank-t060-4",
+      "stem_md": "Work out the output when the input is $-1$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Go through the machine from left to right.\n\n$-1 \\times 6 = -6$, then $-6 - 7 = -13$. Subtracting from a negative number makes it smaller.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -13
+      },
+      "figure": {
+        "kind": "machine",
+        "machine": {
+          "form": "steps",
+          "input": "x",
+          "steps": ["× 6", "− 7"],
+          "output": "y"
+        }
+      },
+      "figure_check": {
+        "measure": "output",
+        "input": -1
+      }
+    },
+    {
+      "ref": "bank-t276-1",
+      "stem_md": "A function machine subtracts $3$ and then adds $7$. Another machine does the same thing in one step: it adds a number.\n\nWhich number does it add?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtracting $3$ and adding $7$ together is $-3 + 7 = 4$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t276-2",
+      "stem_md": "A function machine subtracts $5$ and then adds $14$. Another machine does the same thing in one step: it adds a number.\n\nWhich number does it add?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtracting $5$ and adding $14$ together is $-5 + 14 = 9$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t276-3",
+      "stem_md": "A function machine subtracts $8$ and then adds $2$. Another machine does the same thing in one step: it adds a number.\n\nWhich number does it add?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtracting $8$ and adding $2$ together is $-8 + 2 = -6$. Adding $-6$ is the same as subtracting $6$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -6,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t276-4",
+      "stem_md": "A function machine subtracts $9$ and then adds $4$. Another machine does the same thing in one step: it adds a number.\n\nWhich number does it add?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Subtracting $9$ and adding $4$ together is $-9 + 4 = -5$. Adding $-5$ is the same as subtracting $5$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -5,
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Function machines: quiz",
     "questions": [
       {
-        "ref": "fn01-output-two-step"
+        "ref": "bank-t276-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fn02-output-subtract-first"
+        "ref": "bank-t276-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fn04-table-of-values"
+        "ref": "bank-t276-3",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fn07-mapping-arrow"
+        "ref": "bank-t276-4",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "fn08-table-to-function"
+        "ref": "fn01-output-two-step",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "fn09-bracket-form"
+        "ref": "fn26-divide-then-add",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "fn10-halve-then-subtract"
+        "ref": "fn02-output-subtract-first",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "fn26-divide-then-add"
+        "ref": "fn50-subtract-multiply",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "fn35-order-matters"
+        "ref": "fn04-table-of-values",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "fn50-subtract-multiply"
+        "ref": "fn51-divide-add",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "fn51-divide-add"
+        "ref": "fn07-mapping-arrow",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "fn52-table-to-function"
+        "ref": "fn16-fraction-input",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "fn16-fraction-input"
+        "ref": "fn09-bracket-form",
+        "marks": 1,
+        "slot": 6
       },
       {
-        "ref": "fn17-one-step-table"
+        "ref": "fn17-one-step-table",
+        "marks": 1,
+        "slot": 6
       },
       {
-        "ref": "fn18-who-is-right"
+        "ref": "fn10-halve-then-subtract",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "fn18-who-is-right",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t060-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t060-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t060-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "fn08-table-to-function",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "fn52-table-to-function",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "fn35-order-matters",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t060-4",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

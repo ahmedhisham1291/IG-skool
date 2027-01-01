@@ -4,7 +4,369 @@
   "lesson": {
     "title": "Expanding two brackets",
     "summary": "Multiply out two brackets and simplify.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t127-1",
+      "stem_md": "Expand and simplify $(x + 4)(x + 10)$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiply each term in the first bracket by each term in the second.\n\n$x^2 + 10x + 4x + 40$\n\nCollect the $x$ terms: $x^2 + 14x + 40$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2+14x+40"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "bank-t127-2",
+      "stem_md": "Expand and simplify $(x + 10)(x - 3)$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiply each term in the first bracket by each term in the second.\n\n$x^2 - 3x + 10x - 30$\n\nCollect the $x$ terms: $x^2 + 7x - 30$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2+7x-30"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "bank-t127-3",
+      "stem_md": "Expand and simplify $(x - 5)(x + 8)$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiply each term in the first bracket by each term in the second.\n\n$x^2 + 8x - 5x - 40$\n\nCollect the $x$ terms: $x^2 + 3x - 40$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2+3x-40"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "bank-t127-4",
+      "stem_md": "Expand and simplify $(x - 4)(x - 7)$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Multiply each term in the first bracket by each term in the second.\n\n$x^2 - 7x - 4x + 28$\n\nCollect the $x$ terms: $x^2 - 11x + 28$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2-11x+28"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "bank-t128-1",
+      "stem_md": "Expand and simplify $(x + 3)^2$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the square as two brackets: $(x + 3)(x + 3)$.\n\n$x^2 + 3x + 3x + 9 = x^2 + 6x + 9$. The middle term is easy to forget: it is not just $x^2 + 9$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2+6x+9"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "bank-t128-2",
+      "stem_md": "Expand and simplify $(x + 7)^2$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the square as two brackets: $(x + 7)(x + 7)$.\n\n$x^2 + 7x + 7x + 49 = x^2 + 14x + 49$. The middle term is easy to forget: it is not just $x^2 + 49$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2+14x+49"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "bank-t128-3",
+      "stem_md": "Expand and simplify $(x + 9)^2$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the square as two brackets: $(x + 9)(x + 9)$.\n\n$x^2 + 9x + 9x + 81 = x^2 + 18x + 81$. The middle term is easy to forget: it is not just $x^2 + 81$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2+18x+81"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "bank-t128-4",
+      "stem_md": "Expand and simplify $(x + 11)^2$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Write the square as two brackets: $(x + 11)(x + 11)$.\n\n$x^2 + 11x + 11x + 121 = x^2 + 22x + 121$. The middle term is easy to forget: it is not just $x^2 + 121$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x^2+22x+121"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "bank-t129-1",
+      "stem_md": "Expand and simplify $x(x + 4) + (x - 3)(x + 5)$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand each part.\n\n$x(x + 4) = x^2 + 4x$\n\n$(x - 3)(x + 5) = x^2 + 5x - 3x - 15$\n\nCollect like terms: $2x^2 + 6x - 15$.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2x^2+6x-15"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "bank-t129-2",
+      "stem_md": "Expand and simplify $x(x + 2) + (x - 4)(x + 7)$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand each part.\n\n$x(x + 2) = x^2 + 2x$\n\n$(x - 4)(x + 7) = x^2 + 7x - 4x - 28$\n\nCollect like terms: $2x^2 + 5x - 28$.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2x^2+5x-28"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "bank-t129-3",
+      "stem_md": "Expand and simplify $x(x + 6) + (x - 2)(x + 9)$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand each part.\n\n$x(x + 6) = x^2 + 6x$\n\n$(x - 2)(x + 9) = x^2 + 9x - 2x - 18$\n\nCollect like terms: $2x^2 + 13x - 18$.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2x^2+13x-18"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "bank-t129-4",
+      "stem_md": "Expand and simplify $x(x + 3) + (x - 5)(x + 8)$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand each part.\n\n$x(x + 3) = x^2 + 3x$\n\n$(x - 5)(x + 8) = x^2 + 8x - 5x - 40$\n\nCollect like terms: $2x^2 + 6x - 40$.",
+      "tags": ["level-3"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2x^2+6x-40"],
+        "form": "expanded"
+      }
+    },
+    {
+      "ref": "bank-t130-1",
+      "stem_md": "$(x + 3)^2 + c = (x - 3)(x + 5) + 4x$ is true for every value of $x$.\n\nWork out the value of $c$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand both sides.\n\nLeft: $x^2 + 6x + 9 + c$. Right: $x^2 + 2x - 15 + 4x = x^2 + 6x - 15$.\n\nThe $x^2$ and $x$ terms match, so the numbers must match too: $9 + c = -15$ and $c = -24$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -24
+      }
+    },
+    {
+      "ref": "bank-t130-2",
+      "stem_md": "$(x + 4)^2 + c = (x - 2)(x + 7) + 3x$ is true for every value of $x$.\n\nWork out the value of $c$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand both sides.\n\nLeft: $x^2 + 8x + 16 + c$. Right: $x^2 + 5x - 14 + 3x = x^2 + 8x - 14$.\n\nThe $x^2$ and $x$ terms match, so the numbers must match too: $16 + c = -14$ and $c = -30$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -30
+      }
+    },
+    {
+      "ref": "bank-t130-3",
+      "stem_md": "$(x + 5)^2 + c = (x - 3)(x + 8) + 5x$ is true for every value of $x$.\n\nWork out the value of $c$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand both sides.\n\nLeft: $x^2 + 10x + 25 + c$. Right: $x^2 + 5x - 24 + 5x = x^2 + 10x - 24$.\n\nThe $x^2$ and $x$ terms match, so the numbers must match too: $25 + c = -24$ and $c = -49$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -49
+      }
+    },
+    {
+      "ref": "bank-t130-4",
+      "stem_md": "$(x + 2)^2 + c = (x - 4)(x + 6) + 2x$ is true for every value of $x$.\n\nWork out the value of $c$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand both sides.\n\nLeft: $x^2 + 4x + 4 + c$. Right: $x^2 + 2x - 24 + 2x = x^2 + 4x - 24$.\n\nThe $x^2$ and $x$ terms match, so the numbers must match too: $4 + c = -24$ and $c = -28$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -28
+      }
+    },
+    {
+      "ref": "bank-t289-1",
+      "stem_md": "$(x - 5)(x + 5) + ax = (x - 3)(x + 12) + b$ is true for every value of $x$. $a$ and $b$ are integers.\n\nWork out the value of $a + b$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand both sides.\n\nLeft: $x^2 - 25 + ax$. Right: $x^2 + 9x - 36 + b$.\n\nThe terms in $x$ give $a = 9$. The numbers give $-25 = -36 + b$, so $b = 11$.\n\n$a + b = 20$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t289-2",
+      "stem_md": "$(x - 4)(x + 4) + ax = (x - 2)(x + 9) + b$ is true for every value of $x$. $a$ and $b$ are integers.\n\nWork out the value of $a + b$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand both sides.\n\nLeft: $x^2 - 16 + ax$. Right: $x^2 + 7x - 18 + b$.\n\nThe terms in $x$ give $a = 7$. The numbers give $-16 = -18 + b$, so $b = 2$.\n\n$a + b = 9$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t289-3",
+      "stem_md": "$(x - 6)(x + 6) + ax = (x - 5)(x + 9) + b$ is true for every value of $x$. $a$ and $b$ are integers.\n\nWork out the value of $a + b$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand both sides.\n\nLeft: $x^2 - 36 + ax$. Right: $x^2 + 4x - 45 + b$.\n\nThe terms in $x$ give $a = 4$. The numbers give $-36 = -45 + b$, so $b = 9$.\n\n$a + b = 13$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t289-4",
+      "stem_md": "$(x - 3)(x + 3) + ax = (x - 1)(x + 8) + b$ is true for every value of $x$. $a$ and $b$ are integers.\n\nWork out the value of $a + b$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Expand both sides.\n\nLeft: $x^2 - 9 + ax$. Right: $x^2 + 7x - 8 + b$.\n\nThe terms in $x$ give $a = 7$. The numbers give $-9 = -8 + b$, so $b = -1$.\n\n$a + b = 6$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "form": "number"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Expanding two brackets: practice",
+    "questions": [
+      {
+        "ref": "bank-t127-1",
+        "marks": 2,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t127-2",
+        "marks": 2,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t127-3",
+        "marks": 2,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t127-4",
+        "marks": 2,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t128-1",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t128-2",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t128-3",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t128-4",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t129-1",
+        "marks": 3,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t129-2",
+        "marks": 3,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t129-3",
+        "marks": 3,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t129-4",
+        "marks": 3,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t130-1",
+        "marks": 3,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t130-2",
+        "marks": 3,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t130-3",
+        "marks": 3,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t130-4",
+        "marks": 3,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t289-1",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t289-2",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t289-3",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t289-4",
+        "marks": 3,
+        "slot": 10
+      }
+    ]
+  }
 }

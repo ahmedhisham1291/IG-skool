@@ -1123,6 +1123,191 @@
         "equally likely outcomes",
         "outcomes"
       ]
+    },
+    {
+      "ref": "bank-t354-1",
+      "stem_md": "A box holds red tickets with the numbers $1$ to $27$ and yellow tickets with the numbers $1$ to $20$. One ticket is picked at random.\n\nWork out the probability that its number is even. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Even numbers on red tickets: $13$. On yellow tickets: $10$. Together $23$.\n\nThere are $27 + 20 = 47$ tickets, so the probability is $\\frac{23}{47}$. It is not exactly a half, because an odd last number adds one more odd ticket.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.48936170212765956,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t354-2",
+      "stem_md": "A box holds red tickets with the numbers $1$ to $25$ and yellow tickets with the numbers $1$ to $15$. One ticket is picked at random.\n\nWork out the probability that its number is even. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Even numbers on red tickets: $12$. On yellow tickets: $7$. Together $19$.\n\nThere are $25 + 15 = 40$ tickets, so the probability is $\\frac{19}{40}$. It is not exactly a half, because an odd last number adds one more odd ticket.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.475,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "bank-t354-3",
+      "stem_md": "A box holds red tickets with the numbers $1$ to $30$ and yellow tickets with the numbers $1$ to $15$. One ticket is picked at random.\n\nWork out the probability that its number is even. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Even numbers on red tickets: $15$. On yellow tickets: $7$. Together $22$.\n\nThere are $30 + 15 = 45$ tickets, so the probability is $\\frac{22}{45}$. It is not exactly a half, because an odd last number adds one more odd ticket.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.4888888888888889,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t354-4",
+      "stem_md": "A box holds red tickets with the numbers $1$ to $17$ and yellow tickets with the numbers $1$ to $12$. One ticket is picked at random.\n\nWork out the probability that its number is even. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Even numbers on red tickets: $8$. On yellow tickets: $6$. Together $14$.\n\nThere are $17 + 12 = 29$ tickets, so the probability is $\\frac{14}{29}$. It is not exactly a half, because an odd last number adds one more odd ticket.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.4827586206896552,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t355-1",
+      "stem_md": "Four bags hold red pens and blue pens. One pen is picked at random from a bag.\n\nWhich bag gives the greatest probability of a red pen?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Compare the fractions of red pens, not the numbers of red pens.\n\n$\\frac{2}{5} \\approx 0.4$, $\\frac{3}{10} \\approx 0.3$, $\\frac{4}{16} \\approx 0.25$, $\\frac{5}{20} \\approx 0.25$. The first of these is the greatest: $2$ red pens out of $5$.",
+      "tags": ["level-2"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5$ red pens and $15$ blue pens"
+        },
+        {
+          "id": "b",
+          "text_md": "$3$ red pens and $7$ blue pens"
+        },
+        {
+          "id": "c",
+          "text_md": "$2$ red pens and $3$ blue pens"
+        },
+        {
+          "id": "d",
+          "text_md": "$4$ red pens and $12$ blue pens"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t355-2",
+      "stem_md": "Four bags hold red pens and blue pens. One pen is picked at random from a bag.\n\nWhich bag gives the greatest probability of a red pen?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Compare the fractions of red pens, not the numbers of red pens.\n\n$\\frac{3}{4} \\approx 0.75$, $\\frac{7}{10} \\approx 0.7$, $\\frac{5}{8} \\approx 0.625$, $\\frac{9}{15} \\approx 0.6$. The first of these is the greatest: $3$ red pens out of $4$.",
+      "tags": ["level-2"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$ red pens and $1$ blue pen"
+        },
+        {
+          "id": "b",
+          "text_md": "$9$ red pens and $6$ blue pens"
+        },
+        {
+          "id": "c",
+          "text_md": "$5$ red pens and $3$ blue pens"
+        },
+        {
+          "id": "d",
+          "text_md": "$7$ red pens and $3$ blue pens"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t355-3",
+      "stem_md": "Four bags hold red pens and blue pens. One pen is picked at random from a bag.\n\nWhich bag gives the greatest probability of a red pen?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Compare the fractions of red pens, not the numbers of red pens.\n\n$\\frac{5}{8} \\approx 0.625$, $\\frac{6}{10} \\approx 0.6$, $\\frac{7}{14} \\approx 0.5$, $\\frac{11}{20} \\approx 0.55$. The first of these is the greatest: $5$ red pens out of $8$.",
+      "tags": ["level-2"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$11$ red pens and $9$ blue pens"
+        },
+        {
+          "id": "b",
+          "text_md": "$6$ red pens and $4$ blue pens"
+        },
+        {
+          "id": "c",
+          "text_md": "$5$ red pens and $3$ blue pens"
+        },
+        {
+          "id": "d",
+          "text_md": "$7$ red pens and $7$ blue pens"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t355-4",
+      "stem_md": "Four bags hold red pens and blue pens. One pen is picked at random from a bag.\n\nWhich bag gives the greatest probability of a red pen?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Compare the fractions of red pens, not the numbers of red pens.\n\n$\\frac{4}{5} \\approx 0.8$, $\\frac{7}{9} \\approx 0.778$, $\\frac{9}{12} \\approx 0.75$, $\\frac{14}{20} \\approx 0.7$. The first of these is the greatest: $4$ red pens out of $5$.",
+      "tags": ["level-2"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$ red pens and $1$ blue pen"
+        },
+        {
+          "id": "b",
+          "text_md": "$14$ red pens and $6$ blue pens"
+        },
+        {
+          "id": "c",
+          "text_md": "$9$ red pens and $3$ blue pens"
+        },
+        {
+          "id": "d",
+          "text_md": "$7$ red pens and $2$ blue pens"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
     }
   ],
   "quiz": {
@@ -1130,147 +1315,223 @@
     "questions": [
       {
         "ref": "eq01-coin-spinner",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "eq02-colours-dice",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "eq03-two-spinners",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "eq40-event-5-36",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "eq41-event-1-12",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "eq42-event-1-9",
+        "marks": 1,
         "slot": 1
       },
       {
         "ref": "eq04-tail-three",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "eq05-head-five",
+        "marks": 1,
         "slot": 2
       },
       {
         "ref": "eq06-red-four",
+        "marks": 1,
         "slot": 2
       },
       {
-        "ref": "eq07-head-odd",
-        "slot": 3
-      },
-      {
-        "ref": "eq08-tail-more-than-2",
-        "slot": 3
-      },
-      {
-        "ref": "eq09-both-odd",
-        "slot": 3
-      },
-      {
-        "ref": "eq25-one-four",
-        "slot": 4
-      },
-      {
-        "ref": "eq26-neither-three",
-        "slot": 4
-      },
-      {
-        "ref": "eq27-one-two",
-        "slot": 4
-      },
-      {
-        "ref": "eq28-same-5-4",
-        "slot": 5
-      },
-      {
-        "ref": "eq29-not-same-5-5",
-        "slot": 5
-      },
-      {
-        "ref": "eq30-same-6-3",
-        "slot": 5
-      },
-      {
-        "ref": "eq10-total-8",
-        "slot": 6
-      },
-      {
-        "ref": "eq11-total-4",
-        "slot": 6
-      },
-      {
-        "ref": "eq12-total-10",
-        "slot": 6
-      },
-      {
-        "ref": "eq31-total-4-or-less",
-        "slot": 7
-      },
-      {
-        "ref": "eq32-total-8-or-more",
-        "slot": 7
-      },
-      {
-        "ref": "eq33-total-less-7",
-        "slot": 7
-      },
-      {
-        "ref": "eq34-total-multiple-4",
-        "slot": 8
-      },
-      {
-        "ref": "eq35-total-prime",
-        "slot": 8
-      },
-      {
-        "ref": "eq36-total-factor-10",
-        "slot": 8
-      },
-      {
         "ref": "eq13-product-12",
-        "slot": 9
+        "marks": 2,
+        "slot": 3
       },
       {
         "ref": "eq14-product-6",
-        "slot": 9
+        "marks": 2,
+        "slot": 3
       },
       {
         "ref": "eq15-product-10",
-        "slot": 9
+        "marks": 2,
+        "slot": 3
       },
       {
         "ref": "eq37-product-odd",
-        "slot": 9
+        "marks": 2,
+        "slot": 3
       },
       {
         "ref": "eq38-product-10-or-more",
-        "slot": 9
+        "marks": 2,
+        "slot": 3
       },
       {
         "ref": "eq39-product-less-4",
-        "slot": 9
+        "marks": 2,
+        "slot": 3
       },
       {
-        "ref": "eq40-event-5-36",
-        "slot": 10
+        "ref": "bank-t354-1",
+        "marks": 2,
+        "slot": 4
       },
       {
-        "ref": "eq41-event-1-12",
-        "slot": 10
+        "ref": "bank-t354-2",
+        "marks": 2,
+        "slot": 4
       },
       {
-        "ref": "eq42-event-1-9",
-        "slot": 10
+        "ref": "bank-t354-3",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t354-4",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t355-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t355-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t355-3",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t355-4",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "eq07-head-odd",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "eq08-tail-more-than-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "eq09-both-odd",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "eq34-total-multiple-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "eq35-total-prime",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "eq36-total-factor-10",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "eq25-one-four",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "eq26-neither-three",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "eq27-one-two",
+        "marks": 2,
+        "slot": 7
       },
       {
         "ref": "eq19-mistake-totals",
-        "slot": 11
+        "marks": 2,
+        "slot": 7
       },
       {
         "ref": "eq20-mistake-add",
-        "slot": 11
+        "marks": 2,
+        "slot": 7
       },
       {
         "ref": "eq21-mistake-spinners",
-        "slot": 11
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "eq28-same-5-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "eq29-not-same-5-5",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "eq30-same-6-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "eq10-total-8",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "eq11-total-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "eq12-total-10",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "eq31-total-4-or-less",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "eq32-total-8-or-more",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "eq33-total-less-7",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

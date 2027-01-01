@@ -769,129 +769,439 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "averages", "comparing data"]
+    },
+    {
+      "ref": "bank-t099-1",
+      "stem_md": "Two groups run the same race. The range of the times is $32$ seconds for group A and $38$ seconds for group B.\n\nWhich statement is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The range measures how spread out the values are. A smaller range means that the values are closer together, so they are more consistent.\n\nThe range does not tell you which group is faster. For that you compare an average, such as the median.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The range says nothing about how spread out the times are"
+        },
+        {
+          "id": "b",
+          "text_md": "Group A is faster, because its range is smaller"
+        },
+        {
+          "id": "c",
+          "text_md": "Group A has the more consistent times, because its range is smaller"
+        },
+        {
+          "id": "d",
+          "text_md": "Group B has the more consistent times, because its range is larger"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t099-2",
+      "stem_md": "Two groups run the same race. The range of the times is $14$ seconds for group A and $9$ seconds for group B.\n\nWhich statement is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The range measures how spread out the values are. A smaller range means that the values are closer together, so they are more consistent.\n\nThe range does not tell you which group is faster. For that you compare an average, such as the median.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Group B has the more consistent times, because its range is smaller"
+        },
+        {
+          "id": "b",
+          "text_md": "The range says nothing about how spread out the times are"
+        },
+        {
+          "id": "c",
+          "text_md": "Group B is faster, because its range is smaller"
+        },
+        {
+          "id": "d",
+          "text_md": "Group A has the more consistent times, because its range is larger"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t099-3",
+      "stem_md": "Two groups run the same race. The range of the times is $21$ seconds for group A and $27$ seconds for group B.\n\nWhich statement is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The range measures how spread out the values are. A smaller range means that the values are closer together, so they are more consistent.\n\nThe range does not tell you which group is faster. For that you compare an average, such as the median.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The range says nothing about how spread out the times are"
+        },
+        {
+          "id": "b",
+          "text_md": "Group A is faster, because its range is smaller"
+        },
+        {
+          "id": "c",
+          "text_md": "Group A has the more consistent times, because its range is smaller"
+        },
+        {
+          "id": "d",
+          "text_md": "Group B has the more consistent times, because its range is larger"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t099-4",
+      "stem_md": "Two groups run the same race. The range of the times is $45$ seconds for group A and $36$ seconds for group B.\n\nWhich statement is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The range measures how spread out the values are. A smaller range means that the values are closer together, so they are more consistent.\n\nThe range does not tell you which group is faster. For that you compare an average, such as the median.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The range says nothing about how spread out the times are"
+        },
+        {
+          "id": "b",
+          "text_md": "Group B has the more consistent times, because its range is smaller"
+        },
+        {
+          "id": "c",
+          "text_md": "Group A has the more consistent times, because its range is larger"
+        },
+        {
+          "id": "d",
+          "text_md": "Group B is faster, because its range is smaller"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t376-1",
+      "stem_md": "Two groups do a long jump. Group A has a median of $3.6$ m and a range of $2.7$ m. Group B has a median of $4.1$ m and a range of $1.9$ m.\n\nWhich statement is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The larger median is the better average jump: $4.1 > 3.6$, so group B. The smaller range means more consistent results: $1.9 < 2.7$, so group B again.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Group B jumps further on average and is more consistent"
+        },
+        {
+          "id": "b",
+          "text_md": "Group A jumps further on average and is less consistent"
+        },
+        {
+          "id": "c",
+          "text_md": "Group B jumps further on average and is less consistent"
+        },
+        {
+          "id": "d",
+          "text_md": "Group A jumps further on average and is more consistent"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t376-2",
+      "stem_md": "Two groups run a race. Group A has a median of $77$ seconds and a range of $32$ seconds. Group B has a median of $82$ seconds and a range of $38$ seconds.\n\nWhich statement is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "In a race a smaller time is faster: $77 < 82$, so group A. The smaller range, $32$, means more consistent times, so group A again.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Group A is faster on average and less consistent"
+        },
+        {
+          "id": "b",
+          "text_md": "Group B is faster on average and less consistent"
+        },
+        {
+          "id": "c",
+          "text_md": "Group A is faster on average and more consistent"
+        },
+        {
+          "id": "d",
+          "text_md": "Group B is faster on average and more consistent"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t376-3",
+      "stem_md": "Fish from a river have a median length of $7$ cm and a range of $2.7$ cm. Fish from the sea have a median length of $8.4$ cm and a range of $5.8$ cm.\n\nWhich statement is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The median compares the average length: $8.4 > 7$. The range compares the spread: $5.8 > 2.7$. Both are larger for the sea fish.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "River fish are longer on average and their lengths are less spread out"
+        },
+        {
+          "id": "b",
+          "text_md": "Sea fish are longer on average and their lengths are less spread out"
+        },
+        {
+          "id": "c",
+          "text_md": "River fish are longer on average and their lengths are more spread out"
+        },
+        {
+          "id": "d",
+          "text_md": "Sea fish are longer on average and their lengths are more spread out"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t376-4",
+      "stem_md": "Class A has a mean height of $1.40$ m and a range of $0.12$ m. Class B has a mean height of $1.36$ m and a range of $0.18$ m.\n\nWhich statement is correct?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The mean compares the average height: $1.40 > 1.36$, so class A. A smaller range means that the heights vary less: $0.12 < 0.18$, so class A again.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Class B is taller on average and its heights vary more"
+        },
+        {
+          "id": "b",
+          "text_md": "Class A is taller on average and its heights vary more"
+        },
+        {
+          "id": "c",
+          "text_md": "Class B is taller on average and its heights vary less"
+        },
+        {
+          "id": "d",
+          "text_md": "Class A is taller on average and its heights vary less"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
     }
   ],
   "quiz": {
     "title": "Using statistics: the mean and the range: quiz",
     "questions": [
       {
-        "ref": "us01-level-towers",
+        "ref": "bank-t099-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t099-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t099-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t099-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t376-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t376-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t376-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t376-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "us01-level-towers",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "us02-share-stickers",
-        "slot": 1
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "us03-mean-means",
-        "slot": 1
-      },
-      {
-        "ref": "av01-mean-goals",
-        "slot": 2
-      },
-      {
-        "ref": "av02-mean-screen",
-        "slot": 2
-      },
-      {
-        "ref": "av03-mean-points",
-        "slot": 2
-      },
-      {
-        "ref": "us04-zero-goals",
+        "marks": 1,
         "slot": 3
-      },
-      {
-        "ref": "us05-zero-late",
-        "slot": 3
-      },
-      {
-        "ref": "us06-why-zero",
-        "slot": 3
-      },
-      {
-        "ref": "av10-range-scores",
-        "slot": 4
-      },
-      {
-        "ref": "av11-range-temps",
-        "slot": 4
-      },
-      {
-        "ref": "av12-range-masses",
-        "slot": 4
-      },
-      {
-        "ref": "av13-meandiff-goals",
-        "slot": 5
-      },
-      {
-        "ref": "av14-meandiff-puzzle",
-        "slot": 5
-      },
-      {
-        "ref": "av15-meandiff-steps",
-        "slot": 5
-      },
-      {
-        "ref": "us07-consistent-darts",
-        "slot": 6
-      },
-      {
-        "ref": "us08-consistent-battery",
-        "slot": 6
-      },
-      {
-        "ref": "us09-consistent-bread",
-        "slot": 6
-      },
-      {
-        "ref": "us10-word-varied",
-        "slot": 7
-      },
-      {
-        "ref": "us11-word-average",
-        "slot": 7
-      },
-      {
-        "ref": "us12-range-how",
-        "slot": 7
-      },
-      {
-        "ref": "av16-both-players",
-        "slot": 8
-      },
-      {
-        "ref": "av17-both-cities",
-        "slot": 8
-      },
-      {
-        "ref": "av18-both-classes",
-        "slot": 8
       },
       {
         "ref": "av19-totals-delivery",
-        "slot": 9
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "av20-totals-goals",
-        "slot": 9
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "av21-totals-books",
-        "slot": 9
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "av01-mean-goals",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "av02-mean-screen",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "av03-mean-points",
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "us13-decide-taxi",
-        "slot": 10
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "us14-decide-swim",
-        "slot": 10
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "us15-decide-both",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "us04-zero-goals",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "us05-zero-late",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "us06-why-zero",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "av10-range-scores",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "av11-range-temps",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "av12-range-masses",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "us07-consistent-darts",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "us08-consistent-battery",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "us09-consistent-bread",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "us10-word-varied",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "us11-word-average",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "us12-range-how",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "av16-both-players",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "av17-both-cities",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "av18-both-classes",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "av13-meandiff-goals",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "av14-meandiff-puzzle",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "av15-meandiff-steps",
+        "marks": 2,
         "slot": 10
       }
     ]

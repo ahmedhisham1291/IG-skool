@@ -29,7 +29,10 @@
       "ref": "q01-hexagon-sides",
       "type": "numeric",
       "stem_md": "How many sides does a hexagon have?",
-      "answer_key": { "value": 6, "units": ["sides"] },
+      "answer_key": {
+        "value": 6,
+        "units": ["sides"]
+      },
       "solution_md": "A hexagon has $6$ sides. A pentagon has $5$ and a heptagon has $7$.",
       "marks": 1,
       "calculator": false,
@@ -172,7 +175,10 @@
       "ref": "q10-trapezium-parallel",
       "type": "numeric",
       "stem_md": "How many pairs of parallel sides does a trapezium have?",
-      "answer_key": { "value": 1, "units": ["pairs", "pair", "pairs of sides", "pair of sides"] },
+      "answer_key": {
+        "value": 1,
+        "units": ["pairs", "pair", "pairs of sides", "pair of sides"]
+      },
       "solution_md": "A trapezium has exactly $1$ pair of parallel sides. With $2$ pairs it would be a parallelogram.",
       "marks": 1,
       "calculator": false,
@@ -405,7 +411,10 @@
       "ref": "e01-decagon-sides",
       "type": "numeric",
       "stem_md": "How many sides does a decagon have?",
-      "answer_key": { "value": 10, "units": ["sides"] },
+      "answer_key": {
+        "value": 10,
+        "units": ["sides"]
+      },
       "solution_md": "A decagon has $10$ sides. A nonagon has $9$ and an octagon $8$.",
       "marks": 1,
       "calculator": false,
@@ -636,55 +645,401 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-3", "reasoning", "find the mistake", "diagonals", "quadrilaterals"]
+    },
+    {
+      "ref": "bank-t316-1",
+      "stem_md": "The shape is a parallelogram.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Two angles next to each other in a parallelogram add up to $180^\\circ$: $180 - 68 = 112$. Only opposite angles are equal.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 112,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 9,
+            "height": 5,
+            "shift": 2.0201311292,
+            "names": ["A", "B", "C", "D"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "DAB"
+          },
+          {
+            "at": "ABC",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "ABC"
+      }
+    },
+    {
+      "ref": "bank-t316-2",
+      "stem_md": "The shape is a parallelogram.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Two angles next to each other in a parallelogram add up to $180^\\circ$: $180 - 54 = 126$. Only opposite angles are equal.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 126,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 9,
+            "height": 5,
+            "shift": 3.63271264,
+            "names": ["A", "B", "C", "D"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "DAB"
+          },
+          {
+            "at": "ABC",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "ABC"
+      }
+    },
+    {
+      "ref": "bank-t316-3",
+      "stem_md": "The shape is a parallelogram.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Two angles next to each other in a parallelogram add up to $180^\\circ$: $180 - 71 = 109$. Only opposite angles are equal.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 109,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 9,
+            "height": 5,
+            "shift": 1.7216380664,
+            "names": ["A", "B", "C", "D"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "DAB"
+          },
+          {
+            "at": "ABC",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "ABC"
+      }
+    },
+    {
+      "ref": "bank-t316-4",
+      "stem_md": "The shape is a parallelogram.\n\nWork out the size of angle $x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Two angles next to each other in a parallelogram add up to $180^\\circ$: $180 - 63 = 117$. Only opposite angles are equal.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 117,
+        "units": ["°", "degrees"]
+      },
+      "figure": {
+        "kind": "shape",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 9,
+            "height": 5,
+            "shift": 2.5476272475,
+            "names": ["A", "B", "C", "D"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "DAB"
+          },
+          {
+            "at": "ABC",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "angle",
+        "of": "ABC"
+      }
+    },
+    {
+      "ref": "own-8-8-1-0b-k1-1",
+      "stem_md": "All four sides are equal, but the angles are not right angles. Which quadrilateral is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Check the sides first: which are equal, and which are parallel? Then check the angles.\n\nCross out each name that breaks one of the facts.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Rectangle"
+        },
+        {
+          "id": "b",
+          "text_md": "Kite"
+        },
+        {
+          "id": "c",
+          "text_md": "Rhombus"
+        },
+        {
+          "id": "d",
+          "text_md": "Square"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-8-8-1-0b-k1-2",
+      "stem_md": "It has exactly one pair of parallel sides. Which quadrilateral is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Check the sides first: which are equal, and which are parallel? Then check the angles.\n\nCross out each name that breaks one of the facts.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Parallelogram"
+        },
+        {
+          "id": "b",
+          "text_md": "Rectangle"
+        },
+        {
+          "id": "c",
+          "text_md": "Trapezium"
+        },
+        {
+          "id": "d",
+          "text_md": "Rhombus"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-8-8-1-0b-k1-3",
+      "stem_md": "It has two pairs of equal sides next to each other, and no parallel sides. Which quadrilateral is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Check the sides first: which are equal, and which are parallel? Then check the angles.\n\nCross out each name that breaks one of the facts.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Rectangle"
+        },
+        {
+          "id": "b",
+          "text_md": "Trapezium"
+        },
+        {
+          "id": "c",
+          "text_md": "Parallelogram"
+        },
+        {
+          "id": "d",
+          "text_md": "Kite"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-8-8-1-0b-k1-4",
+      "stem_md": "Its opposite sides are equal and its angles are right angles, but its sides are not all equal. Which quadrilateral is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Check the sides first: which are equal, and which are parallel? Then check the angles.\n\nCross out each name that breaks one of the facts.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Kite"
+        },
+        {
+          "id": "b",
+          "text_md": "Rectangle"
+        },
+        {
+          "id": "c",
+          "text_md": "Square"
+        },
+        {
+          "id": "d",
+          "text_md": "Rhombus"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
     }
   ],
   "quiz": {
     "title": "Properties of quadrilaterals: quiz",
     "questions": [
       {
-        "ref": "q01-hexagon-sides"
+        "ref": "bank-t316-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q02-name-eight"
+        "ref": "bank-t316-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q03-regular-meaning"
+        "ref": "bank-t316-3",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "q06-four-equal-sides"
+        "ref": "own-8-8-1-0b-k1-1",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "q07-angle-sum"
+        "ref": "own-8-8-1-0b-k1-2",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "q08-kite-diagonals"
+        "ref": "own-8-8-1-0b-k1-3",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "q10-trapezium-parallel"
+        "ref": "own-8-8-1-0b-k1-4",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "q11-coords-rectangle"
+        "ref": "q01-hexagon-sides",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "q12-square-rectangle-claim"
+        "ref": "q11-coords-rectangle",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "e02-name-seven"
+        "ref": "q02-name-eight",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "s01-pentagon-sign"
+        "ref": "q12-square-rectangle-claim",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "s03-three-equal-angles"
+        "ref": "q03-regular-meaning",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "s04-tilted-square"
+        "ref": "e02-name-seven",
+        "marks": 1,
+        "slot": 5
       },
       {
-        "ref": "q15-twelve-sides-name"
+        "ref": "q06-four-equal-sides",
+        "marks": 1,
+        "slot": 6
       },
       {
-        "ref": "q16-rectangle-false"
+        "ref": "s01-pentagon-sign",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "q07-angle-sum",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "s04-tilted-square",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "q08-kite-diagonals",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "q15-twelve-sides-name",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "q10-trapezium-parallel",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "q16-rectangle-false",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "s03-three-equal-angles",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t316-4",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

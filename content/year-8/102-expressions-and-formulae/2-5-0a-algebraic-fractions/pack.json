@@ -4,7 +4,373 @@
   "lesson": {
     "title": "Algebraic fractions",
     "summary": "Simplify an algebraic fraction.",
-    "coming_soon": true
+    "skill": []
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t131-1",
+      "stem_md": "Simplify $\\dfrac{6tw + 9t}{3t}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide each term on the top by $3t$.\n\n$6tw \\div 3t = 2w$ and $9t \\div 3t = 3$.\n\nThe answer is $2w + 3$. Both terms must be divided.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2w+3"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t131-2",
+      "stem_md": "Simplify $\\dfrac{6yx + 15y}{3y}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide each term on the top by $3y$.\n\n$6yx \\div 3y = 2x$ and $15y \\div 3y = 5$.\n\nThe answer is $2x + 5$. Both terms must be divided.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2x+5"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t131-3",
+      "stem_md": "Simplify $\\dfrac{8nm + 12n}{4n}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide each term on the top by $4n$.\n\n$8nm \\div 4n = 2m$ and $12n \\div 4n = 3$.\n\nThe answer is $2m + 3$. Both terms must be divided.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2m+3"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t131-4",
+      "stem_md": "Simplify $\\dfrac{10pk + 15p}{5p}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Divide each term on the top by $5p$.\n\n$10pk \\div 5p = 2k$ and $15p \\div 5p = 3$.\n\nThe answer is $2k + 3$. Both terms must be divided.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2k+3"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t132-1",
+      "stem_md": "Simplify $\\dfrac{4n + 6}{2}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide each term on the top by $2$: $4n \\div 2$ and $6 \\div 2$.\n\nThis gives $2n + 3$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2n+3"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t132-2",
+      "stem_md": "Simplify $\\dfrac{6n + 9}{3}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide each term on the top by $3$: $6n \\div 3$ and $9 \\div 3$.\n\nThis gives $2n + 3$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2n+3"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t132-3",
+      "stem_md": "Simplify $\\dfrac{10n + 15}{5}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide each term on the top by $5$: $10n \\div 5$ and $15 \\div 5$.\n\nThis gives $2n + 3$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2n+3"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "bank-t132-4",
+      "stem_md": "Simplify $\\dfrac{12n + 20}{4}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide each term on the top by $4$: $12n \\div 4$ and $20 \\div 4$.\n\nThis gives $3n + 5$.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3n+5"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k1-1",
+      "stem_md": "Simplify $\\dfrac{x}{4} + \\dfrac{x}{2}$. Write one fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use a common denominator, just as with numbers. Here it is $4$.\n\n$\\dfrac{x}{2} = \\dfrac{2x}{4}$.\n\nNow add the tops and keep the bottom.\n\nThe answer is **$\\dfrac{3x}{4}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3x/4"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k1-2",
+      "stem_md": "Simplify $\\dfrac{y}{8} + \\dfrac{y}{2}$. Write one fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use a common denominator, just as with numbers. Here it is $8$.\n\n$\\dfrac{y}{2} = \\dfrac{4y}{8}$.\n\nNow add the tops and keep the bottom.\n\nThe answer is **$\\dfrac{5y}{8}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5y/8"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k1-3",
+      "stem_md": "Simplify $\\dfrac{n}{10} + \\dfrac{n}{5}$. Write one fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use a common denominator, just as with numbers. Here it is $10$.\n\n$\\dfrac{n}{5} = \\dfrac{2n}{10}$.\n\nNow add the tops and keep the bottom.\n\nThe answer is **$\\dfrac{3n}{10}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3n/10"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k1-4",
+      "stem_md": "Simplify $\\dfrac{a}{9} + \\dfrac{a}{3}$. Write one fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Use a common denominator, just as with numbers. Here it is $9$.\n\n$\\dfrac{a}{3} = \\dfrac{3a}{9}$.\n\nNow add the tops and keep the bottom.\n\nThe answer is **$\\dfrac{4a}{9}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4a/9"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k2-1",
+      "stem_md": "Simplify $\\dfrac{3x}{5} - \\dfrac{2x}{5}$. Write one fraction in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The denominators are equal, so subtract the tops.\n\nThat gives $\\dfrac{x}{5}$.\n\nThe answer is **$\\dfrac{x}{5}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x/5"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k2-2",
+      "stem_md": "Simplify $\\dfrac{5m}{8} - \\dfrac{m}{4}$. Write one fraction in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make the denominators equal: $\\dfrac{m}{4} = \\dfrac{2m}{8}$. Then subtract the tops.\n\nThat gives $\\dfrac{3m}{8}$.\n\nThe answer is **$\\dfrac{3m}{8}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3m/8"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k2-3",
+      "stem_md": "Simplify $\\dfrac{7k}{12} - \\dfrac{k}{3}$. Write one fraction in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make the denominators equal: $\\dfrac{k}{3} = \\dfrac{4k}{12}$. Then subtract the tops.\n\nThat gives $\\dfrac{3k}{12}$. Divide the top and the bottom by $3$.\n\nThe answer is **$\\dfrac{k}{4}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["k/4"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k2-4",
+      "stem_md": "Simplify $\\dfrac{5w}{6} - \\dfrac{w}{3}$. Write one fraction in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make the denominators equal: $\\dfrac{w}{3} = \\dfrac{2w}{6}$. Then subtract the tops.\n\nThat gives $\\dfrac{3w}{6}$. Divide the top and the bottom by $3$.\n\nThe answer is **$\\dfrac{w}{2}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["w/2"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k3-1",
+      "stem_md": "Simplify $\\dfrac{12x + 8}{4}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The line divides the whole top by $4$, so both terms are divided, not only the first one.\n\n$12x \\div 4 = 3x$ and $8 \\div 4 = 2$.\n\nThe answer is **$3x + 2$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3x+2"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k3-2",
+      "stem_md": "Simplify $\\dfrac{15n - 10}{5}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The line divides the whole top by $5$, so both terms are divided, not only the first one.\n\n$15n \\div 5 = 3n$ and $-10 \\div 5 = -2$.\n\nThe answer is **$3n - 2$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3n-2"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k3-3",
+      "stem_md": "Simplify $\\dfrac{14y + 21}{7}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The line divides the whole top by $7$, so both terms are divided, not only the first one.\n\n$14y \\div 7 = 2y$ and $21 \\div 7 = 3$.\n\nThe answer is **$2y + 3$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["2y+3"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k3-4",
+      "stem_md": "Simplify $\\dfrac{18a - 12}{6}$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The line divides the whole top by $6$, so both terms are divided, not only the first one.\n\n$18a \\div 6 = 3a$ and $-12 \\div 6 = -2$.\n\nThe answer is **$3a - 2$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3a-2"],
+        "form": "simplest"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Algebraic fractions: practice",
+    "questions": [
+      {
+        "ref": "bank-t132-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t132-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t132-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t132-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t131-1",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t131-2",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t131-3",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t131-4",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "own-102-2-5-0a-k1-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-102-2-5-0a-k1-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-102-2-5-0a-k1-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-102-2-5-0a-k1-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-102-2-5-0a-k2-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-102-2-5-0a-k2-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-102-2-5-0a-k2-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-102-2-5-0a-k2-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-102-2-5-0a-k3-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-102-2-5-0a-k3-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-102-2-5-0a-k3-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-102-2-5-0a-k3-4",
+        "marks": 2,
+        "slot": 10
+      }
+    ]
+  }
 }

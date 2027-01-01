@@ -181,7 +181,10 @@
       "ref": "iq08-smallest-integer",
       "type": "numeric",
       "stem_md": "Solve $2x + 9 \\ge 4$. What is the smallest integer $x$ that fits?",
-      "answer_key": { "value": -2, "form": "number" },
+      "answer_key": {
+        "value": -2,
+        "form": "number"
+      },
       "solution_md": "Subtract $9$: $2x \\ge -5$. Divide by $2$: $x \\ge -2.5$. The integers that fit are $-2, -1, 0, \\dots$, so the smallest is $-2$. $-3$ is less than $-2.5$, so it does not fit.",
       "marks": 2,
       "calculator": false,
@@ -204,7 +207,11 @@
       "ref": "iq27-perimeter",
       "type": "numeric",
       "stem_md": "A rectangle has length $(x + 5)$ cm and width $x$ cm. Its perimeter is not more than $42$ cm. What is the greatest possible value of $x$?",
-      "answer_key": { "value": 8, "units": ["cm"], "form": "number" },
+      "answer_key": {
+        "value": 8,
+        "units": ["cm"],
+        "form": "number"
+      },
       "solution_md": "Perimeter: $2(x + 5) + 2x = 4x + 10$. \"Not more than $42$\" means $\\le 42$: $4x + 10 \\le 42$, so $4x \\le 32$ and $x \\le 8$. The greatest value is $8$ (the rectangle is then $13$ cm by $8$ cm, perimeter $42$ cm). Using only one length and one width gives $2x + 5 \\le 42$, which is wrong.",
       "marks": 2,
       "calculator": false,
@@ -246,7 +253,10 @@
       "ref": "is04-smallest-both-sides",
       "type": "numeric",
       "stem_md": "What is the smallest integer $x$ such that $5x + 4 > 2x - 8$?",
-      "answer_key": { "value": -3, "form": "number" },
+      "answer_key": {
+        "value": -3,
+        "form": "number"
+      },
       "solution_md": "Subtract $2x$: $3x + 4 > -8$. Subtract $4$: $3x > -12$. Divide by $3$: $x > -4$. $-4$ is not included, so the smallest integer is $-3$.",
       "marks": 2,
       "calculator": false,
@@ -256,7 +266,11 @@
       "ref": "is05-pens",
       "type": "numeric",
       "stem_md": "Mona has $120$ pounds. She must keep at least $20$ pounds for the bus. She buys a book for $45$ pounds and some pens at $7$ pounds each. What is the greatest number of pens she can buy?",
-      "answer_key": { "value": 7, "units": ["pens", "pen"], "form": "number" },
+      "answer_key": {
+        "value": 7,
+        "units": ["pens", "pen"],
+        "form": "number"
+      },
       "solution_md": "She can spend at most $120 - 20 = 100$ pounds, so $45 + 7p \\le 100$. Subtract $45$: $7p \\le 55$. Divide by $7$: $p \\le 7.85...$. The greatest whole number is $7$ ($45 + 49 = 94$ pounds). Forgetting the bus money gives $10$, and rounding up gives $8$, which costs $101$ pounds.",
       "marks": 3,
       "calculator": false,
@@ -266,7 +280,11 @@
       "ref": "is12-at-least",
       "type": "numeric",
       "stem_md": "A triangle has sides $x$ cm, $(x + 4)$ cm and $(2x - 1)$ cm. Its perimeter is at least $31$ cm. $x$ is a whole number. What is the smallest possible value of $x$?",
-      "answer_key": { "value": 7, "units": ["cm"], "form": "number" },
+      "answer_key": {
+        "value": 7,
+        "units": ["cm"],
+        "form": "number"
+      },
       "solution_md": "Perimeter: $x + x + 4 + 2x - 1 = 4x + 3$. \"At least $31$\" means $\\ge 31$: $4x + 3 \\ge 31$, so $4x \\ge 28$ and $x \\ge 7$. The smallest value is $7$.",
       "marks": 2,
       "calculator": false,
@@ -458,7 +476,10 @@
       "ref": "ie08-largest-integer",
       "type": "numeric",
       "stem_md": "What is the largest integer $x$ such that $7x - 2 < 30$?",
-      "answer_key": { "value": 4, "form": "number" },
+      "answer_key": {
+        "value": 4,
+        "form": "number"
+      },
       "solution_md": "Add $2$: $7x < 32$. Divide by $7$: $x < 4.57...$. The largest integer below $4.57...$ is $4$. Check: $7 \\times 4 - 2 = 26 < 30$, but $7 \\times 5 - 2 = 33$ is too big, so $5$ is wrong.",
       "marks": 2,
       "calculator": false,
@@ -530,7 +551,11 @@
       "ref": "ie14-lift-boxes",
       "type": "numeric",
       "stem_md": "A lift can carry at most $600$ kg. Marwan weighs $80$ kg and goes up with some boxes of $35$ kg each. What is the greatest number of boxes he can take?",
-      "answer_key": { "value": 14, "units": ["boxes", "box"], "form": "number" },
+      "answer_key": {
+        "value": 14,
+        "units": ["boxes", "box"],
+        "form": "number"
+      },
       "solution_md": "Let $b$ be the number of boxes: $80 + 35b \\le 600$. Subtract $80$: $35b \\le 520$. Divide by $35$: $b \\le 14.85...$. $b$ is a whole number, so the greatest is $14$. Rounding up to $15$ is wrong: $80 + 35 \\times 15 = 605$ kg, which is too heavy.",
       "marks": 2,
       "calculator": false,
@@ -550,55 +575,229 @@
       "marks": 3,
       "calculator": false,
       "tags": ["level-3", "context", "problem solving", "inequalities", "unknown on both sides"]
+    },
+    {
+      "ref": "bank-t154-1",
+      "stem_md": "Solve $11x > 6x + 30$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Collect the $x$ terms on one side: $11x - 6x > 30$, so $5x > 30$.\n\nDivide by $5$: $x > 6$. Dividing by a positive number keeps the sign.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x>6", "6<x"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t154-2",
+      "stem_md": "Solve $5x > 2x + 18$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Collect the $x$ terms on one side: $5x - 2x > 18$, so $3x > 18$.\n\nDivide by $3$: $x > 6$. Dividing by a positive number keeps the sign.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x>6", "6<x"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t154-3",
+      "stem_md": "Solve $9x > 4x + 35$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Collect the $x$ terms on one side: $9x - 4x > 35$, so $5x > 35$.\n\nDivide by $5$: $x > 7$. Dividing by a positive number keeps the sign.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x>7", "7<x"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t154-4",
+      "stem_md": "Solve $7x > 3x + 28$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Collect the $x$ terms on one side: $7x - 3x > 28$, so $4x > 28$.\n\nDivide by $4$: $x > 7$. Dividing by a positive number keeps the sign.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x>7", "7<x"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0a-k1-1",
+      "stem_md": "Solve $5x + 7 < 42$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Solve it like an equation, and keep the sign of the inequality.\n\nSubtract $7$: $5x < 35$. Then divide by $5$, which is positive, so the sign stays as it is.\n\nThe answer is **$x < 7$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x<7"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0a-k1-2",
+      "stem_md": "Solve $3x - 4 < 20$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Solve it like an equation, and keep the sign of the inequality.\n\nAdd $4$: $3x < 24$. Then divide by $3$, which is positive, so the sign stays as it is.\n\nThe answer is **$x < 8$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x<8"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0a-k1-3",
+      "stem_md": "Solve $8x + 9 < 65$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Solve it like an equation, and keep the sign of the inequality.\n\nSubtract $9$: $8x < 56$. Then divide by $8$, which is positive, so the sign stays as it is.\n\nThe answer is **$x < 7$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x<7"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-104-4-3-0a-k1-4",
+      "stem_md": "Solve $6x - 5 < 31$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Solve it like an equation, and keep the sign of the inequality.\n\nAdd $5$: $6x < 36$. Then divide by $6$, which is positive, so the sign stays as it is.\n\nThe answer is **$x < 6$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["x<6"],
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Solving inequalities: quiz",
     "questions": [
       {
-        "ref": "iq04-add-seven"
+        "ref": "own-104-4-3-0a-k1-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "iq05-divide-five"
+        "ref": "own-104-4-3-0a-k1-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "iq06-two-step"
+        "ref": "own-104-4-3-0a-k1-3",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "iq15-subtract-nine"
+        "ref": "own-104-4-3-0a-k1-4",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "iq25-brackets"
+        "ref": "iq04-add-seven",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "iq26-which-value"
+        "ref": "iq26-which-value",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "iq08-smallest-integer"
+        "ref": "iq05-divide-five",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "iq12-both-sides"
+        "ref": "is02-positive-divide",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "iq27-perimeter"
+        "ref": "iq15-subtract-nine",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "is02-positive-divide"
+        "ref": "is14-bracket-mistake",
+        "marks": 1,
+        "slot": 4
       },
       {
-        "ref": "is04-smallest-both-sides"
+        "ref": "bank-t154-1",
+        "marks": 2,
+        "slot": 5
       },
       {
-        "ref": "is05-pens"
+        "ref": "bank-t154-2",
+        "marks": 2,
+        "slot": 5
       },
       {
-        "ref": "is12-at-least"
+        "ref": "bank-t154-3",
+        "marks": 2,
+        "slot": 5
       },
       {
-        "ref": "is13-shorter-side"
+        "ref": "iq06-two-step",
+        "marks": 2,
+        "slot": 6
       },
       {
-        "ref": "is14-bracket-mistake"
+        "ref": "iq27-perimeter",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "iq25-brackets",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "is04-smallest-both-sides",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "iq08-smallest-integer",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "is12-at-least",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "iq12-both-sides",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "is13-shorter-side",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "is05-pens",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t154-4",
+        "marks": 3,
+        "slot": 10
       }
     ]
   }

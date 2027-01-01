@@ -162,28 +162,696 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "real-life graphs"]
+    },
+    {
+      "ref": "bank-t174-1",
+      "stem_md": "A graph for changing dollars into pounds is a straight line through $(0, 0)$ and $(25, 3300)$, with dollars across and pounds up.\n\nHow many pounds do you get for $40$ dollars?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The gradient is the exchange rate: $3300 \\div 25 = 132$ pounds for each dollar.\n\n$40 \\times 132 = 5280$ pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5280,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "bank-t174-2",
+      "stem_md": "A graph for changing dollars into pounds is a straight line through $(0, 0)$ and $(100, 720)$, with dollars across and pounds up.\n\nHow many pounds do you get for $35$ dollars?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The gradient is the exchange rate: $720 \\div 100 = 7.2$ pounds for each dollar.\n\n$35 \\times 7.2 = 252$ pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 252,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "bank-t174-3",
+      "stem_md": "A graph for changing dollars into pounds is a straight line through $(0, 0)$ and $(50, 1900)$, with dollars across and pounds up.\n\nHow many pounds do you get for $30$ dollars?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The gradient is the exchange rate: $1900 \\div 50 = 38$ pounds for each dollar.\n\n$30 \\times 38 = 1140$ pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1140,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "bank-t174-4",
+      "stem_md": "A graph for changing dollars into pounds is a straight line through $(0, 0)$ and $(20, 1540)$, with dollars across and pounds up.\n\nHow many pounds do you get for $45$ dollars?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The gradient is the exchange rate: $1540 \\div 20 = 77$ pounds for each dollar.\n\n$45 \\times 77 = 3465$ pounds.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3465,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      }
+    },
+    {
+      "ref": "bank-t380-1",
+      "stem_md": "The graph shows the cost of apples and of grapes.\n\nHow much more does $1$ kg of grapes cost than $1$ kg of apples?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Choose a point that is easy to read, such as $5$ kg. Grapes cost $30$ dollars and apples $10$ dollars.\n\nFor $1$ kg: $30 \\div 5 = 6$ and $10 \\div 5 = 2$. The difference is $4$ dollars.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["$", "dollars"],
+        "comparatives": ["more"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "title": "Cost of fruit",
+        "x": {
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "label": "Mass (kg)"
+        },
+        "y": {
+          "min": 0,
+          "max": 30,
+          "step": 5,
+          "label": "Cost (dollars)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [5, 10]
+            ],
+            "name": "Apples"
+          },
+          {
+            "points": [
+              [0, 0],
+              [5, 30]
+            ],
+            "name": "Grapes"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "30/5 - 10/5 = 4"
+      }
+    },
+    {
+      "ref": "bank-t380-2",
+      "stem_md": "The graph shows the cost of apples and of grapes.\n\nHow much more does $1$ kg of grapes cost than $1$ kg of apples?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Choose a point that is easy to read, such as $5$ kg. Grapes cost $20$ dollars and apples $5$ dollars.\n\nFor $1$ kg: $20 \\div 5 = 4$ and $5 \\div 5 = 1$. The difference is $3$ dollars.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["$", "dollars"],
+        "comparatives": ["more"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "title": "Cost of fruit",
+        "x": {
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "label": "Mass (kg)"
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "step": 5,
+          "label": "Cost (dollars)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [5, 5]
+            ],
+            "name": "Apples"
+          },
+          {
+            "points": [
+              [0, 0],
+              [5, 20]
+            ],
+            "name": "Grapes"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "20/5 - 5/5 = 3"
+      }
+    },
+    {
+      "ref": "bank-t380-3",
+      "stem_md": "The graph shows the cost of apples and of grapes.\n\nHow much more does $1$ kg of grapes cost than $1$ kg of apples?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Choose a point that is easy to read, such as $5$ kg. Grapes cost $25$ dollars and apples $5$ dollars.\n\nFor $1$ kg: $25 \\div 5 = 5$ and $5 \\div 5 = 1$. The difference is $4$ dollars.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["$", "dollars"],
+        "comparatives": ["more"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "title": "Cost of fruit",
+        "x": {
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "label": "Mass (kg)"
+        },
+        "y": {
+          "min": 0,
+          "max": 25,
+          "step": 5,
+          "label": "Cost (dollars)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [5, 5]
+            ],
+            "name": "Apples"
+          },
+          {
+            "points": [
+              [0, 0],
+              [5, 25]
+            ],
+            "name": "Grapes"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "25/5 - 5/5 = 4"
+      }
+    },
+    {
+      "ref": "bank-t380-4",
+      "stem_md": "The graph shows the cost of apples and of grapes.\n\nHow much more does $1$ kg of grapes cost than $1$ kg of apples?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Choose a point that is easy to read, such as $5$ kg. Grapes cost $25$ dollars and apples $10$ dollars.\n\nFor $1$ kg: $25 \\div 5 = 5$ and $10 \\div 5 = 2$. The difference is $3$ dollars.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["$", "dollars"],
+        "comparatives": ["more"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "title": "Cost of fruit",
+        "x": {
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "label": "Mass (kg)"
+        },
+        "y": {
+          "min": 0,
+          "max": 25,
+          "step": 5,
+          "label": "Cost (dollars)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [5, 10]
+            ],
+            "name": "Apples"
+          },
+          {
+            "points": [
+              [0, 0],
+              [5, 25]
+            ],
+            "name": "Grapes"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "25/5 - 10/5 = 3"
+      }
+    },
+    {
+      "ref": "bank-t381-1",
+      "stem_md": "The graph shows the temperature of the water in a pool for the first $50$ minutes. The temperature goes on rising in the same way.\n\nWork out the temperature after $120$ minutes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "In $50$ minutes the temperature goes up from $20$ to $25$, so in $10$ minutes it goes up by $1$.\n\n$120$ minutes is $12$ times as long: $20 + 12 \\times 1 = 32$ °C. Do not forget the $20$ at the start.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 32,
+        "units": ["°C", "C", "degrees"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "title": "Water in a pool",
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 10,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 20,
+          "max": 30,
+          "step": 1,
+          "label": "Temperature (°C)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 20],
+              [50, 25]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "20 + 5/50*120 = 32"
+      }
+    },
+    {
+      "ref": "bank-t381-2",
+      "stem_md": "The graph shows the temperature of the water in a pool for the first $50$ minutes. The temperature goes on rising in the same way.\n\nWork out the temperature after $90$ minutes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "In $50$ minutes the temperature goes up from $18$ to $28$, so in $10$ minutes it goes up by $2$.\n\n$90$ minutes is $9$ times as long: $18 + 9 \\times 2 = 36$ °C. Do not forget the $18$ at the start.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["°C", "C", "degrees"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "title": "Water in a pool",
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 10,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 18,
+          "max": 28,
+          "step": 1,
+          "label": "Temperature (°C)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 18],
+              [50, 28]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "18 + 10/50*90 = 36"
+      }
+    },
+    {
+      "ref": "bank-t381-3",
+      "stem_md": "The graph shows the temperature of the water in a pool for the first $50$ minutes. The temperature goes on rising in the same way.\n\nWork out the temperature after $80$ minutes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "In $50$ minutes the temperature goes up from $22$ to $27$, so in $10$ minutes it goes up by $1$.\n\n$80$ minutes is $8$ times as long: $22 + 8 \\times 1 = 30$ °C. Do not forget the $22$ at the start.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["°C", "C", "degrees"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "title": "Water in a pool",
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 10,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 22,
+          "max": 32,
+          "step": 1,
+          "label": "Temperature (°C)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 22],
+              [50, 27]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "22 + 5/50*80 = 30"
+      }
+    },
+    {
+      "ref": "bank-t381-4",
+      "stem_md": "The graph shows the temperature of the water in a pool for the first $50$ minutes. The temperature goes on rising in the same way.\n\nWork out the temperature after $110$ minutes.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "In $50$ minutes the temperature goes up from $16$ to $26$, so in $10$ minutes it goes up by $2$.\n\n$110$ minutes is $11$ times as long: $16 + 11 \\times 2 = 38$ °C. Do not forget the $16$ at the start.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 38,
+        "units": ["°C", "C", "degrees"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "title": "Water in a pool",
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 10,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 16,
+          "max": 26,
+          "step": 1,
+          "label": "Temperature (°C)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 16],
+              [50, 26]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "16 + 10/50*110 = 38"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0c-k1-1",
+      "stem_md": "The graph changes an amount in tokens into an amount in pounds. It is a straight line.\n\nHow many pounds are $3$ tokens worth?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read a clear point on the line: $20$ tokens are worth $160$ pounds.\n\nSo $1$ token is worth $160 \\div 20 = 8$ pounds. Multiply by $3$.\n\nThe answer is **$24$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 20,
+          "step": 4,
+          "label": "Tokens"
+        },
+        "y": {
+          "min": 0,
+          "max": 160,
+          "step": 40,
+          "label": "Pounds"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [20, 160]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "160/20*3 = 24"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0c-k1-2",
+      "stem_md": "The graph changes an amount in tokens into an amount in pounds. It is a straight line.\n\nHow many pounds are $3$ tokens worth?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read a clear point on the line: $15$ tokens are worth $90$ pounds.\n\nSo $1$ token is worth $90 \\div 15 = 6$ pounds. Multiply by $3$.\n\nThe answer is **$18$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 18,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 15,
+          "step": 3,
+          "label": "Tokens"
+        },
+        "y": {
+          "min": 0,
+          "max": 90,
+          "step": 10,
+          "label": "Pounds"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [15, 90]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "90/15*3 = 18"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0c-k1-3",
+      "stem_md": "The graph changes an amount in tokens into an amount in pounds. It is a straight line.\n\nHow many pounds are $3$ tokens worth?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read a clear point on the line: $25$ tokens are worth $200$ pounds.\n\nSo $1$ token is worth $200 \\div 25 = 8$ pounds. Multiply by $3$.\n\nThe answer is **$24$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 24,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 25,
+          "step": 5,
+          "label": "Tokens"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 50,
+          "label": "Pounds"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [25, 200]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "200/25*3 = 24"
+      }
+    },
+    {
+      "ref": "own-11-11-2-0c-k1-4",
+      "stem_md": "The graph changes an amount in tokens into an amount in pounds. It is a straight line.\n\nHow many pounds are $3$ tokens worth?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read a clear point on the line: $10$ tokens are worth $45$ pounds.\n\nSo $1$ token is worth $45 \\div 10 = 4.5$ pounds. Multiply by $3$.\n\nThe answer is **$13.5$** pounds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13.5,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"]
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 10,
+          "step": 2,
+          "label": "Tokens"
+        },
+        "y": {
+          "min": 0,
+          "max": 45,
+          "step": 5,
+          "label": "Pounds"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [10, 45]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "45/10*3 = 13.5"
+      }
     }
   ],
   "quiz": {
     "title": "Graphs from real life: quiz",
     "questions": [
       {
-        "ref": "pg10-cost-rule"
+        "ref": "own-11-11-2-0c-k1-1",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "pg11-conversion"
+        "ref": "own-11-11-2-0c-k1-2",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "pg12-sensible-range"
+        "ref": "own-11-11-2-0c-k1-3",
+        "marks": 1,
+        "slot": 1
       },
       {
-        "ref": "ex13-km-to-miles"
+        "ref": "pg10-cost-rule",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "ex18-off-the-graph"
+        "ref": "pg12-sensible-range",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "sp05-hire-backwards"
+        "ref": "pg11-conversion",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-11-11-2-0c-k1-4",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t380-1",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t380-2",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t381-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t381-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t381-3",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t174-1",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t174-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t174-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t174-4",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "ex13-km-to-miles",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t380-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "ex18-off-the-graph",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t381-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "sp05-hire-backwards",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t380-3",
+        "marks": 2,
+        "slot": 10
       }
     ]
   }

@@ -4,7 +4,441 @@
   "lesson": {
     "title": "Powers of 10",
     "summary": "Multiply and divide by 10 to any power, positive or negative.",
-    "coming_soon": true
+    "skill": ["arithmetic"]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t135-1",
+      "stem_md": "Work out $35.8 \\times 10^3$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$10^3 = 1000$, so the digits move $3$ places to the left.\n\n$35.8 \\times 1000 = 35800$. Do not just write $3$ zeros at the end.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 35800,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t135-2",
+      "stem_md": "Work out $0.47 \\times 10^4$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$10^4 = 10000$, so the digits move $4$ places to the left.\n\n$0.47 \\times 10000 = 4700$. Do not just write $4$ zeros at the end.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4700,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t135-3",
+      "stem_md": "Work out $2.06 \\times 10^3$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$10^3 = 1000$, so the digits move $3$ places to the left.\n\n$2.06 \\times 1000 = 2060$. Do not just write $3$ zeros at the end.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2060,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t135-4",
+      "stem_md": "Work out $0.913 \\times 10^5$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$10^5 = 100000$, so the digits move $5$ places to the left.\n\n$0.913 \\times 100000 = 91300$. Do not just write $5$ zeros at the end.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 91300,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t136-1",
+      "stem_md": "Work out $40.5 \\times 10^{-3}$. Give your answer as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by $10^{-3}$ is the same as dividing by $10^3 = 1000$.\n\n$40.5 \\div 1000 = 0.0405$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.0405,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "bank-t136-2",
+      "stem_md": "Work out $7.2 \\times 10^{-2}$. Give your answer as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by $10^{-2}$ is the same as dividing by $10^2 = 100$.\n\n$7.2 \\div 100 = 0.072$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.072,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "bank-t136-3",
+      "stem_md": "Work out $386 \\times 10^{-4}$. Give your answer as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by $10^{-4}$ is the same as dividing by $10^4 = 10000$.\n\n$386 \\div 10000 = 0.0386$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.0386,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "bank-t136-4",
+      "stem_md": "Work out $50.9 \\times 10^{-3}$. Give your answer as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by $10^{-3}$ is the same as dividing by $10^3 = 1000$.\n\n$50.9 \\div 1000 = 0.0509$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.0509,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "bank-t137-1",
+      "stem_md": "$0.71 \\times 10^n = 71$ and $2.3 \\times 10^p = 0.00023$.\n\nWork out the value of $0.067 \\div 10^{n + p}$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Count how far the digits move.\n\n$n = 2$ and $p = -4$, so $n + p = -2$.\n\n$0.067 \\div 10^{-2} = 6.7$. Dividing by a negative power of $10$ makes the number bigger.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6.7,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t137-2",
+      "stem_md": "$0.45 \\times 10^n = 4500$ and $5.07 \\times 10^p = 0.00507$.\n\nWork out the value of $0.038 \\div 10^{n + p}$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Count how far the digits move.\n\n$n = 4$ and $p = -3$, so $n + p = 1$.\n\n$0.038 \\div 10^{1} = 0.0038$. Dividing by a positive power of $10$ makes the number smaller.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.0038,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t137-3",
+      "stem_md": "$0.62 \\times 10^n = 620$ and $8.4 \\times 10^p = 0.000084$.\n\nWork out the value of $0.092 \\div 10^{n + p}$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Count how far the digits move.\n\n$n = 3$ and $p = -5$, so $n + p = -2$.\n\n$0.092 \\div 10^{-2} = 9.2$. Dividing by a negative power of $10$ makes the number bigger.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9.2,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t137-4",
+      "stem_md": "$0.39 \\times 10^n = 39000$ and $1.6 \\times 10^p = 0.0016$.\n\nWork out the value of $0.041 \\div 10^{n + p}$.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Count how far the digits move.\n\n$n = 5$ and $p = -3$, so $n + p = 2$.\n\n$0.041 \\div 10^{2} = 0.00041$. Dividing by a positive power of $10$ makes the number smaller.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.00041,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t292-1",
+      "stem_md": "Work out $10^3 \\times 29 \\times 10^{-2}$. Give your answer as an ordinary number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the powers of $10$ together: $10^3 \\times 10^{-2} = 10^{1}$.\n\n$29 \\times 10^{1} = 290$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 290,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t292-2",
+      "stem_md": "Work out $10^2 \\times 47 \\times 10^{-3}$. Give your answer as an ordinary number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the powers of $10$ together: $10^2 \\times 10^{-3} = 10^{-1}$.\n\n$47 \\times 10^{-1} = 4.7$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4.7,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t292-3",
+      "stem_md": "Work out $10^4 \\times 31 \\times 10^{-2}$. Give your answer as an ordinary number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the powers of $10$ together: $10^4 \\times 10^{-2} = 10^{2}$.\n\n$31 \\times 10^{2} = 3100$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3100,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t292-4",
+      "stem_md": "Work out $10^2 \\times 58 \\times 10^{-1}$. Give your answer as an ordinary number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the powers of $10$ together: $10^2 \\times 10^{-1} = 10^{1}$.\n\n$58 \\times 10^{1} = 580$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 580,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t293-1",
+      "stem_md": "$n$ is a positive number. Which statement is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$10^3 = 1000$, and dividing a positive number by $1000$ makes it smaller. $10^2$ is $100$, not $20$, and $10^1$ is $10$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n \\times 10^1$ is equal to $n$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n \\div 10^2$ is $20$ times smaller than $n$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n \\div 10^3$ is smaller than $n$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n \\times 10^4$ is $40$ times bigger than $n$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t293-2",
+      "stem_md": "$n$ is a positive number. Which statement is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$10^{-2} = \\frac{1}{100}$, so $n$ becomes $100$ times smaller, but it stays positive. $10^0 = 1$ changes nothing. Dividing by $10^{-1} = 0.1$ makes $n$ bigger.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n \\times 10^0$ is $10$ times bigger than $n$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n \\times 10^{-2}$ is a negative number"
+        },
+        {
+          "id": "c",
+          "text_md": "$n \\div 10^{-1}$ is smaller than $n$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n \\times 10^{-2}$ is $100$ times smaller than $n$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t293-3",
+      "stem_md": "$n$ is a positive number. Which statement is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$10^4 = 10\\,000$. $10^0$ is $1$, so $n \\times 10^0$ is $n$, not $0$. $10^{-1} = 0.1$ makes $n$ smaller.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n \\times 10^{-1}$ is bigger than $n$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n \\times 10^0$ is equal to $0$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n \\times 10^4$ is $10\\,000$ times bigger than $n$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n \\div 10^2$ is $2$ times smaller than $n$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t293-4",
+      "stem_md": "$n$ is a positive number. Which statement is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$10^{-3} = 0.001$, and dividing by a number between $0$ and $1$ makes $n$ bigger. $10^3$ is $1000$, not $30$, and $n \\div 1 = n$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n \\div 10^{-3}$ is bigger than $n$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n \\div 10^0$ is equal to $0$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n \\div 10^{-3}$ is a negative number"
+        },
+        {
+          "id": "d",
+          "text_md": "$n \\times 10^3$ is $30$ times bigger than $n$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Powers of 10: practice",
+    "questions": [
+      {
+        "ref": "bank-t135-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t135-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t135-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t135-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t136-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t136-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t136-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t136-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t292-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t292-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t292-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t292-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t293-1",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t293-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t293-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t293-4",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t137-1",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t137-2",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t137-3",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t137-4",
+        "marks": 3,
+        "slot": 10
+      }
+    ]
+  }
 }

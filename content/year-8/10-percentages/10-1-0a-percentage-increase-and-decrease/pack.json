@@ -4,7 +4,553 @@
   "lesson": {
     "title": "Percentage increase and decrease",
     "summary": "Increase or decrease an amount by a percentage.",
-    "coming_soon": true
+    "skill": ["arithmetic"]
   },
-  "questions": []
+  "questions": [
+    {
+      "ref": "bank-t061-1",
+      "stem_md": "A car costs $9000$ pounds. Its value goes down by $15\\%$.\n\nWork out the new value.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find $15\\%$ of $9000$, then subtract it.\n\n$9000 \\times 0.15 = 1350$ and $9000 - 1350 = 7650$ pounds. The question asks for the new value, not for the change.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7650,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t061-2",
+      "stem_md": "A car costs $6400$ pounds. Its value goes down by $35\\%$.\n\nWork out the new value.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find $35\\%$ of $6400$, then subtract it.\n\n$6400 \\times 0.35 = 2240$ and $6400 - 2240 = 4160$ pounds. The question asks for the new value, not for the change.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4160,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t061-3",
+      "stem_md": "A car costs $12500$ pounds. Its value goes down by $8\\%$.\n\nWork out the new value.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find $8\\%$ of $12500$, then subtract it.\n\n$12500 \\times 0.08 = 1000$ and $12500 - 1000 = 11500$ pounds. The question asks for the new value, not for the change.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11500,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t061-4",
+      "stem_md": "A car costs $4800$ pounds. Its value goes down by $45\\%$.\n\nWork out the new value.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find $45\\%$ of $4800$, then subtract it.\n\n$4800 \\times 0.45 = 2160$ and $4800 - 2160 = 2640$ pounds. The question asks for the new value, not for the change.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2640,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t067-1",
+      "stem_md": "A tank holds $400$ litres of water. On Monday $50\\%$ of it is used. On Tuesday $25\\%$ of what is left is used.\n\nHow many litres are left?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work through the days one at a time.\n\nAfter Monday: $400 \\times 0.5 = 200$ litres.\n\nAfter Tuesday: $200 \\times 0.75 = 150$ litres. You cannot add the two percentages, because they are of different amounts.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 150,
+        "units": ["litres"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t067-2",
+      "stem_md": "A tank holds $600$ litres of water. On Monday $25\\%$ of it is used. On Tuesday $10\\%$ of what is left is used.\n\nHow many litres are left?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work through the days one at a time.\n\nAfter Monday: $600 \\times 0.75 = 450$ litres.\n\nAfter Tuesday: $450 \\times 0.9 = 405$ litres. You cannot add the two percentages, because they are of different amounts.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 405,
+        "units": ["litres"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t067-3",
+      "stem_md": "A tank holds $360$ litres of water. On Monday $50\\%$ of it is used. On Tuesday $20\\%$ of what is left is used.\n\nHow many litres are left?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work through the days one at a time.\n\nAfter Monday: $360 \\times 0.5 = 180$ litres.\n\nAfter Tuesday: $180 \\times 0.8 = 144$ litres. You cannot add the two percentages, because they are of different amounts.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 144,
+        "units": ["litres"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t067-4",
+      "stem_md": "A tank holds $800$ litres of water. On Monday $10\\%$ of it is used. On Tuesday $5\\%$ of what is left is used.\n\nHow many litres are left?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Work through the days one at a time.\n\nAfter Monday: $800 \\times 0.9 = 720$ litres.\n\nAfter Tuesday: $720 \\times 0.95 = 684$ litres. You cannot add the two percentages, because they are of different amounts.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 684,
+        "units": ["litres"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t070-1",
+      "stem_md": "A coat costs $62.5$ dollars. The price goes up by $4\\%$.\n\nWork out the new price.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The new price is $104\\%$ of the old one.\n\n$62.5 \\times 1.04 = 65$ dollars.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 65,
+        "units": ["$", "dollars"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t070-2",
+      "stem_md": "A coat costs $84$ dollars. The price goes up by $5\\%$.\n\nWork out the new price.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The new price is $105\\%$ of the old one.\n\n$84 \\times 1.05 = 88.2$ dollars.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 88.2,
+        "units": ["$", "dollars"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t070-3",
+      "stem_md": "A coat costs $36$ dollars. The price goes up by $15\\%$.\n\nWork out the new price.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The new price is $115\\%$ of the old one.\n\n$36 \\times 1.15 = 41.4$ dollars.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 41.4,
+        "units": ["$", "dollars"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t070-4",
+      "stem_md": "A coat costs $120$ dollars. The price goes up by $7\\%$.\n\nWork out the new price.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The new price is $107\\%$ of the old one.\n\n$120 \\times 1.07 = 128.4$ dollars.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 128.4,
+        "units": ["$", "dollars"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t071-1",
+      "stem_md": "Shop A sells a phone for $1500$ pounds with $20\\%$ off. Shop B sells the same phone for $1500$ pounds with $250$ pounds off.\n\nWork out how much you save by buying from the cheaper shop.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Find how much each shop takes off.\n\nShop A takes off $1500 \\times 0.2 = 300$ pounds. Shop B takes off $250$ pounds.\n\nThe difference is $50$ pounds.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t071-2",
+      "stem_md": "Shop A sells a phone for $2400$ pounds with $15\\%$ off. Shop B sells the same phone for $2400$ pounds with $500$ pounds off.\n\nWork out how much you save by buying from the cheaper shop.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Find how much each shop takes off.\n\nShop A takes off $2400 \\times 0.15 = 360$ pounds. Shop B takes off $500$ pounds.\n\nThe difference is $140$ pounds.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 140,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t071-3",
+      "stem_md": "Shop A sells a phone for $900$ pounds with $30\\%$ off. Shop B sells the same phone for $900$ pounds with $250$ pounds off.\n\nWork out how much you save by buying from the cheaper shop.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Find how much each shop takes off.\n\nShop A takes off $900 \\times 0.3 = 270$ pounds. Shop B takes off $250$ pounds.\n\nThe difference is $20$ pounds.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t071-4",
+      "stem_md": "Shop A sells a phone for $3200$ pounds with $25\\%$ off. Shop B sells the same phone for $3200$ pounds with $700$ pounds off.\n\nWork out how much you save by buying from the cheaper shop.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "Find how much each shop takes off.\n\nShop A takes off $3200 \\times 0.25 = 800$ pounds. Shop B takes off $700$ pounds.\n\nThe difference is $100$ pounds.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 100,
+        "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t075-1",
+      "stem_md": "A club has $150$ members. The number goes up by $300\\%$.\n\nHow many members are there now?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The new number is $100\\% + 300\\% = 400\\%$ of the old one.\n\n$150 \\times 4 = 600$ members. $150 \\times 3$ gives only the increase.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 600,
+        "units": ["members"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t075-2",
+      "stem_md": "A club has $80$ members. The number goes up by $250\\%$.\n\nHow many members are there now?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The new number is $100\\% + 250\\% = 350\\%$ of the old one.\n\n$80 \\times 3.5 = 280$ members. $80 \\times 2.5$ gives only the increase.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 280,
+        "units": ["members"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t075-3",
+      "stem_md": "A club has $60$ members. The number goes up by $400\\%$.\n\nHow many members are there now?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The new number is $100\\% + 400\\% = 500\\%$ of the old one.\n\n$60 \\times 5 = 300$ members. $60 \\times 4$ gives only the increase.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 300,
+        "units": ["members"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t075-4",
+      "stem_md": "A club has $90$ members. The number goes up by $200\\%$.\n\nHow many members are there now?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The new number is $100\\% + 200\\% = 300\\%$ of the old one.\n\n$90 \\times 3 = 270$ members. $90 \\times 2$ gives only the increase.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 270,
+        "units": ["members"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t278-1",
+      "stem_md": "$80$ is increased by $a\\%$. The result is between $108$ and $112$. $a$ is a multiple of $4$.\n\nWork out the value of $a$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The increase is between $28$ and $32$.\n\nAs percentages of $80$ these are $35\\%$ and $40\\%$. The only multiple of $4$ between them is $36$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t278-2",
+      "stem_md": "$50$ is increased by $a\\%$. The result is between $61$ and $63$. $a$ is a multiple of $5$.\n\nWork out the value of $a$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The increase is between $11$ and $13$.\n\nAs percentages of $50$ these are $22\\%$ and $26\\%$. The only multiple of $5$ between them is $25$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t278-3",
+      "stem_md": "$200$ is increased by $a\\%$. The result is between $262$ and $270$. $a$ is a multiple of $4$.\n\nWork out the value of $a$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The increase is between $62$ and $70$.\n\nAs percentages of $200$ these are $31\\%$ and $35\\%$. The only multiple of $4$ between them is $32$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 32,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t278-4",
+      "stem_md": "$60$ is increased by $a\\%$. The result is between $81$ and $84$. $a$ is a multiple of $6$.\n\nWork out the value of $a$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The increase is between $21$ and $24$.\n\nAs percentages of $60$ these are $35\\%$ and $40\\%$. The only multiple of $6$ between them is $36$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["%"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t279-1",
+      "stem_md": "A mass of $400$ kg goes down by $35\\%$.\n\nBy how many kilograms does it go down?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The question asks for the change, not for the new mass.\n\n$35\\%$ of $400$ is $400 \\times 0.35 = 140$ kg.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 140,
+        "units": ["kg"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t279-2",
+      "stem_md": "A mass of $250$ kg goes down by $12\\%$.\n\nBy how many kilograms does it go down?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The question asks for the change, not for the new mass.\n\n$12\\%$ of $250$ is $250 \\times 0.12 = 30$ kg.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 30,
+        "units": ["kg"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t279-3",
+      "stem_md": "A mass of $600$ kg goes down by $15\\%$.\n\nBy how many kilograms does it go down?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The question asks for the change, not for the new mass.\n\n$15\\%$ of $600$ is $600 \\times 0.15 = 90$ kg.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 90,
+        "units": ["kg"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t279-4",
+      "stem_md": "A mass of $80$ kg goes down by $45\\%$.\n\nBy how many kilograms does it go down?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The question asks for the change, not for the new mass.\n\n$45\\%$ of $80$ is $80 \\times 0.45 = 36$ kg.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 36,
+        "units": ["kg"],
+        "unit_asked": true,
+        "form": "number"
+      }
+    }
+  ],
+  "quiz": {
+    "title": "Percentage increase and decrease: practice",
+    "questions": [
+      {
+        "ref": "bank-t279-1",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t279-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t279-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t279-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t067-1",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t067-2",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t067-3",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t067-4",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t070-1",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t070-2",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t070-3",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t070-4",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t075-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t075-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t075-3",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t075-4",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t278-1",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t278-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t278-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t278-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t061-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t061-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t061-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t061-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t071-1",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t071-2",
+        "marks": 3,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t071-3",
+        "marks": 3,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t071-4",
+        "marks": 3,
+        "slot": 10
+      }
+    ]
+  }
 }

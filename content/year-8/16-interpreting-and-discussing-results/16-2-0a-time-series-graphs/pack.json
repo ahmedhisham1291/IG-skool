@@ -839,129 +839,567 @@
       "marks": 2,
       "calculator": false,
       "tags": ["level-2", "multi-step", "reading charts", "time series graphs"]
+    },
+    {
+      "ref": "bank-t370-1",
+      "stem_md": "The graph shows how many students took two courses.\n\nHow many thousand more students took Art than Coding in $2021$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read both lines above $2021$: Art $40$ thousand and Coding $25$ thousand.\n\n$40 - 25 = 15$ thousand.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["thousand", "thousand students"],
+        "comparatives": ["more"]
+      },
+      "figure": {
+        "kind": "line",
+        "title": "Students of two courses",
+        "times": ["2019", "2020", "2021", "2022", "2023", "2024"],
+        "time_label": "Year",
+        "y": {
+          "min": 0,
+          "max": 55,
+          "step": 5,
+          "label": "Students (thousands)"
+        },
+        "series": [
+          {
+            "name": "Art",
+            "values": [45, 40, 40, 35, 30, 25]
+          },
+          {
+            "name": "Coding",
+            "values": [10, 15, 25, 30, 40, 45]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "difference",
+        "at": "2021"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t370-2",
+      "stem_md": "The graph shows how many students took two courses.\n\nHow many thousand more students took Art than Coding in $2023$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read both lines above $2023$: Art $40$ thousand and Coding $15$ thousand.\n\n$40 - 15 = 25$ thousand.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["thousand", "thousand students"],
+        "comparatives": ["more"]
+      },
+      "figure": {
+        "kind": "line",
+        "title": "Students of two courses",
+        "times": ["2019", "2020", "2021", "2022", "2023", "2024"],
+        "time_label": "Year",
+        "y": {
+          "min": 0,
+          "max": 55,
+          "step": 5,
+          "label": "Students (thousands)"
+        },
+        "series": [
+          {
+            "name": "Art",
+            "values": [20, 25, 35, 30, 40, 50]
+          },
+          {
+            "name": "Coding",
+            "values": [15, 15, 10, 20, 15, 10]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "difference",
+        "at": "2023"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t370-3",
+      "stem_md": "The graph shows how many students took two courses.\n\nHow many thousand more students took Art than Coding in $2020$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read both lines above $2020$: Art $45$ thousand and Coding $10$ thousand.\n\n$45 - 10 = 35$ thousand.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 35,
+        "units": ["thousand", "thousand students"],
+        "comparatives": ["more"]
+      },
+      "figure": {
+        "kind": "line",
+        "title": "Students of two courses",
+        "times": ["2019", "2020", "2021", "2022", "2023", "2024"],
+        "time_label": "Year",
+        "y": {
+          "min": 0,
+          "max": 55,
+          "step": 5,
+          "label": "Students (thousands)"
+        },
+        "series": [
+          {
+            "name": "Art",
+            "values": [50, 45, 35, 25, 30, 20]
+          },
+          {
+            "name": "Coding",
+            "values": [5, 10, 15, 20, 20, 35]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "difference",
+        "at": "2020"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t370-4",
+      "stem_md": "The graph shows how many students took two courses.\n\nHow many thousand more students took Coding than Art in $2021$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Read both lines above $2021$: Art $20$ thousand and Coding $45$ thousand.\n\n$45 - 20 = 25$ thousand.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 25,
+        "units": ["thousand", "thousand students"],
+        "comparatives": ["more"]
+      },
+      "figure": {
+        "kind": "line",
+        "title": "Students of two courses",
+        "times": ["2019", "2020", "2021", "2022", "2023", "2024"],
+        "time_label": "Year",
+        "y": {
+          "min": 0,
+          "max": 55,
+          "step": 5,
+          "label": "Students (thousands)"
+        },
+        "series": [
+          {
+            "name": "Art",
+            "values": [15, 20, 20, 30, 35, 45]
+          },
+          {
+            "name": "Coding",
+            "values": [40, 35, 45, 40, 50, 50]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "difference",
+        "at": "2021"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "bank-t371-1",
+      "stem_md": "The graph shows the number of visitors to a museum.\n\nBetween which two months did the number go up the most?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number goes up the most where the line is steepest upwards: from July to August, from $220$ to $310$. The highest point of the graph is not the same thing as the greatest rise.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "line",
+        "title": "Museum visitors",
+        "times": ["Apr", "May", "Jun", "Jul", "Aug", "Sep"],
+        "time_label": "Month",
+        "y": {
+          "min": 0,
+          "max": 350,
+          "step": 50,
+          "label": "Visitors"
+        },
+        "series": [
+          {
+            "values": [140, 180, 190, 220, 310, 180]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "greatest_rise",
+        "from": "Jul"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "July and August"
+        },
+        {
+          "id": "b",
+          "text_md": "May and June"
+        },
+        {
+          "id": "c",
+          "text_md": "April and May"
+        },
+        {
+          "id": "d",
+          "text_md": "June and July"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t371-2",
+      "stem_md": "The graph shows the number of visitors to a museum.\n\nBetween which two months did the number go up the most?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number goes up the most where the line is steepest upwards: from May to June, from $230$ to $300$. The highest point of the graph is not the same thing as the greatest rise.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "line",
+        "title": "Museum visitors",
+        "times": ["Apr", "May", "Jun", "Jul", "Aug", "Sep"],
+        "time_label": "Month",
+        "y": {
+          "min": 0,
+          "max": 350,
+          "step": 50,
+          "label": "Visitors"
+        },
+        "series": [
+          {
+            "values": [250, 230, 300, 290, 260, 270]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "greatest_rise",
+        "from": "May"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "May and June"
+        },
+        {
+          "id": "b",
+          "text_md": "June and July"
+        },
+        {
+          "id": "c",
+          "text_md": "July and August"
+        },
+        {
+          "id": "d",
+          "text_md": "April and May"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t371-3",
+      "stem_md": "The graph shows the number of visitors to a museum.\n\nBetween which two months did the number go up the most?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number goes up the most where the line is steepest upwards: from April to May, from $90$ to $170$. The highest point of the graph is not the same thing as the greatest rise.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "line",
+        "title": "Museum visitors",
+        "times": ["Apr", "May", "Jun", "Jul", "Aug", "Sep"],
+        "time_label": "Month",
+        "y": {
+          "min": 0,
+          "max": 350,
+          "step": 50,
+          "label": "Visitors"
+        },
+        "series": [
+          {
+            "values": [90, 170, 200, 210, 160, 150]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "greatest_rise",
+        "from": "Apr"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "June and July"
+        },
+        {
+          "id": "b",
+          "text_md": "April and May"
+        },
+        {
+          "id": "c",
+          "text_md": "July and August"
+        },
+        {
+          "id": "d",
+          "text_md": "May and June"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t371-4",
+      "stem_md": "The graph shows the number of visitors to a museum.\n\nBetween which two months did the number go up the most?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number goes up the most where the line is steepest upwards: from June to July, from $180$ to $270$. The highest point of the graph is not the same thing as the greatest rise.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "line",
+        "title": "Museum visitors",
+        "times": ["Apr", "May", "Jun", "Jul", "Aug", "Sep"],
+        "time_label": "Month",
+        "y": {
+          "min": 0,
+          "max": 350,
+          "step": 50,
+          "label": "Visitors"
+        },
+        "series": [
+          {
+            "values": [200, 190, 180, 270, 300, 280]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "greatest_rise",
+        "from": "Jun"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "June and July"
+        },
+        {
+          "id": "b",
+          "text_md": "April and May"
+        },
+        {
+          "id": "c",
+          "text_md": "July and August"
+        },
+        {
+          "id": "d",
+          "text_md": "May and June"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
     }
   ],
   "quiz": {
     "title": "Time series graphs: draw and read: quiz",
     "questions": [
       {
-        "ref": "ts01-axis-battery",
+        "ref": "bank-t370-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "bank-t370-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t370-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t370-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t371-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t371-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t371-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t371-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "ts01-axis-battery",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "ts02-axis-visitors",
-        "slot": 1
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "ts03-how-to-draw",
-        "slot": 1
-      },
-      {
-        "ref": "ta10-draw-scale",
-        "slot": 2
-      },
-      {
-        "ref": "ta11-draw-point",
-        "slot": 2
-      },
-      {
-        "ref": "ta12-draw-space",
-        "slot": 2
-      },
-      {
-        "ref": "ta01-read-rain",
+        "marks": 1,
         "slot": 3
-      },
-      {
-        "ref": "ta02-read-club",
-        "slot": 3
-      },
-      {
-        "ref": "ta03-read-first",
-        "slot": 3
-      },
-      {
-        "ref": "ts16-high-canteen",
-        "slot": 4
-      },
-      {
-        "ref": "ts17-high-goals",
-        "slot": 4
-      },
-      {
-        "ref": "ts18-high-academy",
-        "slot": 4
-      },
-      {
-        "ref": "ts04-rise-gym",
-        "slot": 5
-      },
-      {
-        "ref": "ts05-rise-page",
-        "slot": 5
-      },
-      {
-        "ref": "ts06-rise-metro",
-        "slot": 5
-      },
-      {
-        "ref": "ta00-fall-tickets",
-        "slot": 6
-      },
-      {
-        "ref": "ts08-fall-data",
-        "slot": 6
-      },
-      {
-        "ref": "ts09-fall-cafe",
-        "slot": 6
-      },
-      {
-        "ref": "ta04-most-juice",
-        "slot": 7
-      },
-      {
-        "ref": "ta05-most-steps",
-        "slot": 7
-      },
-      {
-        "ref": "ta06-most-visitors",
-        "slot": 7
-      },
-      {
-        "ref": "ta07-steep-fans",
-        "slot": 8
-      },
-      {
-        "ref": "ta08-steep-means",
-        "slot": 8
-      },
-      {
-        "ref": "ta09-steep-sweets",
-        "slot": 8
       },
       {
         "ref": "ts13-trend-up",
-        "slot": 9
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "ts14-trend-down",
-        "slot": 9
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "ts15-trend-up-down",
-        "slot": 9
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "ta10-draw-scale",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "ta11-draw-point",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "ta12-draw-space",
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "ta13-trend-step",
-        "slot": 10
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "ta14-trend-whole",
-        "slot": 10
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "ta15-trend-deal",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "ta01-read-rain",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "ta02-read-club",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "ta03-read-first",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "ts16-high-canteen",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "ts17-high-goals",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "ts18-high-academy",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "ts04-rise-gym",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "ts05-rise-page",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "ts06-rise-metro",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "ta04-most-juice",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "ta05-most-steps",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "ta06-most-visitors",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "ta07-steep-fans",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "ta08-steep-means",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "ta09-steep-sweets",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "ta00-fall-tickets",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "ts08-fall-data",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "ts09-fall-cafe",
+        "marks": 2,
         "slot": 10
       }
     ]
