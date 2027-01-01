@@ -693,6 +693,10 @@ Approved by the owner on 1 January 2027, chapter by chapter where a picture help
 
 Approved by the owner on 1 January 2027 ("do same for all level 8"). 36 questions of the lesson quizzes get a picture, and 24 of the chapter exam. The pictures of questions made from a template come from `tooling/quiz-bank/pictures.mjs`, which reads the numbers from the question itself. Questions on the steps or the tools of a construction stay without one: the picture would be the answer or would only decorate. Done when: as in W556.
 
+## W558 Pictures for the shape questions of Level 8 Chapter 8
+
+Approved as W557. 68 questions on quadrilaterals, circles, parts of circles and elevations, 60 in the lesson quizzes and 8 in the chapter exam. Questions on names, counting sides and faces, lines of symmetry, nets and views stay without a picture: it would be the answer. Done when: as in W556.
+
 ## W524 The question bank in the lesson quizzes
 
 Asked by the owner on 1 January 2027: the questions of the bank (docs/adr/0183) join the quiz of the lesson they teach, a lesson without a quiz gets one, no old quiz question is removed or replaced, and each try shows 10 questions that change (docs/adr/0187). The same day he asked for new questions for the 121 lessons that still had fewer than 20. Done when: every question of the bank is in its lesson's quiz, every Year 8 lesson that is not withdrawn has 20 questions or more and shows 10, the old questions are unchanged, and CI is green.

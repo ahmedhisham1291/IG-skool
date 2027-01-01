@@ -66,7 +66,26 @@
       "solution_md": "A diameter is two radii in a straight line: $d = 2r = 2 \\times 9 = 18$ cm. Halving gives $4.5$, which is wrong: that would be half the radius.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "parts of a circle"]
+      "tags": ["level-1", "fluency", "parts of a circle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 9
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the radius is given"
+      }
     },
     {
       "ref": "c03-radius-from-diameter",
@@ -79,7 +98,26 @@
       "solution_md": "The radius is half the diameter: $r = d \\div 2 = 15 \\div 2 = 7.5$ cm. Doubling to $30$ is the common slip.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "parts of a circle"]
+      "tags": ["level-1", "fluency", "parts of a circle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 7.5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the diameter is given"
+      }
     },
     {
       "ref": "c04-name-arc",
@@ -152,7 +190,26 @@
       "solution_md": "$d = 2r = 2 \\times 2.4 = 4.8$ m. Halving gives $1.2$ m, which is wrong: the diameter is longer than the radius.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "parts of a circle"]
+      "tags": ["level-1", "fluency", "parts of a circle"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 2.4
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the radius is given"
+      }
     },
     {
       "ref": "s01-name-circumference",
@@ -522,6 +579,25 @@
       "solution_md": "The circumference is a little more than three diameters.\n\nSo multiply the diameter by $3$ for an estimate.",
       "tags": ["level-1"],
       "type": "mcq",
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 10
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3*20"
+      },
       "options": [
         {
           "id": "a",
@@ -582,6 +658,25 @@
       "solution_md": "The diameter goes from edge to edge through the centre.\n\nIt is made of two radii, so double the radius.",
       "tags": ["level-1"],
       "type": "mcq",
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 4
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*4"
+      },
       "options": [
         {
           "id": "a",

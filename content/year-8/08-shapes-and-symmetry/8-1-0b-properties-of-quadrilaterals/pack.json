@@ -139,7 +139,41 @@
       "solution_md": "The angles of a quadrilateral add up to $360^\\circ$. $95^\\circ + 70^\\circ + 110^\\circ = 275^\\circ$. $360^\\circ - 275^\\circ = 85^\\circ$. Using $180^\\circ$ instead of $360^\\circ$ gives a wrong answer.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "angles", "quadrilaterals"]
+      "tags": ["level-1", "fluency", "angles", "quadrilaterals"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [8, 0],
+              [6.1871, 4.981],
+              [-0.4358, 4.981]
+            ],
+            "names": ["A", "B", "C", "D"]
+          }
+        ],
+        "scale": "sketch",
+        "angles": [
+          {
+            "at": "DAB"
+          },
+          {
+            "at": "ABC"
+          },
+          {
+            "at": "BCD"
+          },
+          {
+            "at": "CDA",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the four angles make 360"
+      }
     },
     {
       "ref": "q08-kite-diagonals",
@@ -315,7 +349,43 @@
       "solution_md": "The angles add up to $360^\\circ$. $360^\\circ - 150^\\circ = 210^\\circ$ is shared by three equal angles: $210^\\circ \\div 3 = 70^\\circ$. Dividing by $4$ forgets that the $150^\\circ$ is already used.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "angles", "quadrilaterals"]
+      "tags": ["level-2", "multi-step", "angles", "quadrilaterals"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [4, 0],
+              [1.6961, 6.3299],
+              [-3.4641, 2.0]
+            ],
+            "names": ["A", "B", "C", "D"]
+          }
+        ],
+        "scale": "sketch",
+        "angles": [
+          {
+            "at": "DAB"
+          },
+          {
+            "at": "ABC",
+            "text": "x"
+          },
+          {
+            "at": "BCD",
+            "text": "x"
+          },
+          {
+            "at": "CDA",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the four angles make 360"
+      }
     },
     {
       "ref": "s04-tilted-square",
@@ -431,7 +501,41 @@
       "solution_md": "The angles add up to $360^\\circ$. $78^\\circ + 124^\\circ + 90^\\circ = 292^\\circ$. $x = 360 - 292 = 68$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-1", "fluency", "angles", "quadrilaterals"]
+      "tags": ["level-1", "fluency", "angles", "quadrilaterals"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [5, 0],
+              [6.5474, 2.2941],
+              [1.2475, 5.8689]
+            ],
+            "names": ["A", "B", "C", "D"]
+          }
+        ],
+        "scale": "sketch",
+        "angles": [
+          {
+            "at": "DAB"
+          },
+          {
+            "at": "ABC"
+          },
+          {
+            "at": "BCD"
+          },
+          {
+            "at": "CDA",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the four angles make 360"
+      }
     },
     {
       "ref": "e06-equal-diagonals",
@@ -504,7 +608,31 @@
       "solution_md": "Opposite angles are equal, so there are two angles of $64^\\circ$. The other two are equal and share the rest: $(360^\\circ - 64^\\circ - 64^\\circ) \\div 2 = 232^\\circ \\div 2 = 116^\\circ$. The angle next to the $64^\\circ$ one is $116^\\circ$. $64^\\circ$ is the opposite angle, not the one next to it.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "angles", "quadrilaterals"]
+      "tags": ["level-2", "multi-step", "angles", "quadrilaterals"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "parallelogram",
+            "base": 8,
+            "height": 5,
+            "shift": 2.4387
+          }
+        ],
+        "scale": "sketch",
+        "angles": [
+          {
+            "at": "DAB"
+          },
+          {
+            "at": "ABC",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "180-64 = 116"
+      }
     },
     {
       "ref": "e10-right-angles-diagonals",
@@ -576,7 +704,46 @@
       "solution_md": "$AB$ moves $3$ right and $BC$ moves $3$ up, so the side is $3$ long. $D$ must be $3$ up from $A$ (and $3$ left of $C$): $D(1, 5)$. Writing $(5, 1)$ swaps $x$ and $y$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "coordinates", "quadrilaterals"]
+      "tags": ["level-2", "coordinates", "quadrilaterals"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [1, 2],
+            "name": "A"
+          },
+          {
+            "at": [4, 2],
+            "name": "B"
+          },
+          {
+            "at": [4, 5],
+            "name": "C"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [1, 2],
+              [4, 2],
+              [4, 5]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "D is (1, 5)"
+      }
     },
     {
       "ref": "e13-kite-angle",
@@ -589,7 +756,37 @@
       "solution_md": "The four angles add up to $360^\\circ$. $105^\\circ + 105^\\circ + 40^\\circ = 250^\\circ$. $360^\\circ - 250^\\circ = 110^\\circ$. Forgetting one of the equal angles gives $215^\\circ$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "angles", "quadrilaterals"]
+      "tags": ["level-2", "multi-step", "angles", "quadrilaterals"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "kite",
+            "width": 6,
+            "up": 2.1006,
+            "down": 8.2424
+          }
+        ],
+        "scale": "sketch",
+        "angles": [
+          {
+            "at": "DAB"
+          },
+          {
+            "at": "ABC"
+          },
+          {
+            "at": "BCD",
+            "text": "x"
+          },
+          {
+            "at": "CDA"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "360-210-40 = 110"
+      }
     },
     {
       "ref": "e16-iso-trapezium-angles",
@@ -602,7 +799,30 @@
       "solution_md": "Along each parallel side the angles are equal in pairs, so there are two angles of $58^\\circ$. The other two share the rest: $(360^\\circ - 58^\\circ - 58^\\circ) \\div 2 = 244^\\circ \\div 2 = 122^\\circ$. The difference is $122^\\circ - 58^\\circ = 64^\\circ$. $122$ is the largest angle, not the difference.",
       "marks": 3,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "multi-step", "angles", "quadrilaterals"]
+      "tags": ["level-3", "problem solving", "multi-step", "angles", "quadrilaterals"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "trapezium",
+            "base": 9,
+            "top": 4.001,
+            "height": 4,
+            "shift": 2.4995
+          }
+        ],
+        "scale": "sketch",
+        "angles": [
+          {
+            "at": "DAB"
+          }
+        ],
+        "equal": [["BC", "DA"]],
+        "parallel": [["AB", "CD"]]
+      },
+      "figure_check": {
+        "by_eye": "122-58 = 64"
+      }
     },
     {
       "ref": "e17-parallelogram-vertex",
@@ -614,7 +834,46 @@
       "solution_md": "In a parallelogram $DC$ makes the same move as $AB$. $AB$ moves $4$ right and $1$ up. So go from $C$ back by that move: $D = (6 - 4, 5 - 1) = (2, 4)$. Check: $AD$ moves $1$ right $3$ up, and so does $BC$. Adding the move to $C$ instead gives $(10, 6)$, which is not in order $ABCD$.",
       "marks": 3,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "coordinates", "quadrilaterals"]
+      "tags": ["level-3", "problem solving", "coordinates", "quadrilaterals"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [1, 1],
+            "name": "A"
+          },
+          {
+            "at": [5, 2],
+            "name": "B"
+          },
+          {
+            "at": [6, 5],
+            "name": "C"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [1, 1],
+              [5, 2],
+              [6, 5]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "D is (2, 4)"
+      }
     },
     {
       "ref": "e18-diagonals-claim",

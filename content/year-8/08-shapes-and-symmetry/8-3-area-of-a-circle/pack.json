@@ -26,7 +26,33 @@
       "solution_md": "Square: $10 \\times 10 = 100$ cm$^2$. Circle: $\\pi \\times 5^2 = 25\\pi = 78.539...$ cm$^2$. Left: $100 - 78.539... = 21.460...$, so $21.5$ cm$^2$. $178.5$ adds the circle instead of taking it away.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "compound shapes", "area", "multi-step"]
+      "tags": ["level-2", "compound shapes", "area", "multi-step"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 10,
+            "height": 10,
+            "fill": "shaded"
+          },
+          {
+            "shape": "circle",
+            "radius": 5,
+            "at": [5, 5],
+            "fill": "cut"
+          }
+        ],
+        "unit": "cm",
+        "lengths": [
+          {
+            "of": "AB"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "100-25*pi"
+      }
     },
     {
       "ref": "e16-window-area",
@@ -41,7 +67,34 @@
       "solution_md": "Rectangle: $90 \\times 120 = 10\\,800$ cm$^2$. Semicircle: $r = 45$, so $\\frac{1}{2} \\times \\pi \\times 45^2 = 1012.5\\pi = 3180.86...$ cm$^2$. Total: $10\\,800 + 3180.86... = 13\\,980.86...$, so $13\\,981$ cm$^2$. Using a whole circle gives $17\\,162$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "compound shapes", "area", "problem solving", "context"]
+      "tags": ["level-3", "compound shapes", "area", "problem solving", "context"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 90,
+            "height": 120
+          },
+          {
+            "shape": "semicircle",
+            "radius": 45,
+            "at": [45, 120]
+          }
+        ],
+        "unit": "cm",
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "90*120+45^2*pi/2"
+      }
     },
     {
       "ref": "e18-track-perimeter",
@@ -55,7 +108,41 @@
       "solution_md": "The two semicircles make one whole circle of diameter $50$ m: $\\pi \\times 50 = 157.07...$ m. Add the straight sides: $157.07... + 160 = 317.07...$, so $317.1$ m. The diameters are not part of the track: they are inside the shape. Adding them gives $417.1$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-3", "compound shapes", "perimeter", "problem solving", "context"]
+      "tags": ["level-3", "compound shapes", "perimeter", "problem solving", "context"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 80,
+            "height": 50
+          },
+          {
+            "shape": "semicircle",
+            "radius": 25,
+            "at": [80, 25],
+            "turn": -90
+          },
+          {
+            "shape": "semicircle",
+            "radius": 25,
+            "at": [0, 25],
+            "turn": 90
+          }
+        ],
+        "unit": "m",
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*80+50*pi"
+      }
     },
     {
       "ref": "s06-square-minus-quarter",
@@ -69,7 +156,33 @@
       "solution_md": "Square: $12 \\times 12 = 144$ cm$^2$. Quarter circle: $\\frac{1}{4} \\times \\pi \\times 12^2 = 36\\pi = 113.097...$ cm$^2$. Outside: $144 - 113.097... = 30.902...$, so $30.9$ cm$^2$. Taking away a whole circle gives a negative answer, which cannot be an area.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "compound shapes", "area", "problem solving"]
+      "tags": ["level-3", "compound shapes", "area", "problem solving"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 12,
+            "height": 12,
+            "fill": "shaded"
+          },
+          {
+            "shape": "quarter",
+            "radius": 12,
+            "fill": "cut"
+          }
+        ],
+        "unit": "cm",
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "12 cm"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "144-36*pi"
+      }
     }
   ]
 }

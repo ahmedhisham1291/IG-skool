@@ -85,7 +85,52 @@
       "solution_md": "$PQ$ and $SR$ both move $4$ right, and $PS$ and $QR$ both move $2$ right and $3$ up. Both pairs of opposite sides are parallel and equal, so $PQRS$ is a parallelogram. $PQ$ is flat and $PS$ is slanted, so it has no right angle. A parallelogram fits onto itself twice in a full turn (after a half turn and after the full turn), so the order is $2$. It has no lines of symmetry, but the order is still $2$, not $0$ or $1$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "coordinates", "reasoning", "symmetry"]
+      "tags": ["level-2", "coordinates", "reasoning", "symmetry"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [0, 0],
+              [4, 0],
+              [6, 3],
+              [2, 3]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "at": [0, 0],
+            "name": "P"
+          },
+          {
+            "at": [4, 0],
+            "name": "Q"
+          },
+          {
+            "at": [6, 3],
+            "name": "R"
+          },
+          {
+            "at": [2, 3],
+            "name": "S"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "a parallelogram"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "s02-rhombus-lines",
@@ -152,7 +197,46 @@
       "solution_md": "The line of symmetry is the upright line through the middle of $AB$, $x = 4$. $C$ is $2$ to the right of it, so $D$ is $2$ to the left at the same height: $D(2, 4)$. Check: $BC$ moves $2$ left $4$ up and $AD$ moves $2$ right $4$ up, so they are equal. $(0, 4)$ would make $AD$ upright and the trapezium not isosceles.",
       "marks": 3,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "coordinates", "symmetry", "quadrilaterals"]
+      "tags": ["level-3", "problem solving", "coordinates", "symmetry", "quadrilaterals"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 9,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [0, 0],
+            "name": "A"
+          },
+          {
+            "at": [8, 0],
+            "name": "B"
+          },
+          {
+            "at": [6, 4],
+            "name": "C"
+          }
+        ],
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [8, 0],
+              [6, 4]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "D is (2, 4)"
+      }
     },
     {
       "ref": "e03-rectangle-lines",
