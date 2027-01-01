@@ -258,7 +258,39 @@
       "solution_md": "The two vertical lines are $4 - (-2) = 6$ units apart and the two horizontal lines are $3 - (-1) = 4$ units apart. The area is $6 \\times 4 = 24$ square units. The answer $4$ comes from $(4 - 2) \\times (3 - 1)$, which ignores the signs.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "horizontal and vertical lines"]
+      "tags": ["level-2", "multi-step", "horizontal and vertical lines"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -3,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 4,
+          "step": 1
+        },
+        "lines": [
+          {
+            "x": -2
+          },
+          {
+            "x": 4
+          },
+          {
+            "m": 0,
+            "c": -1
+          },
+          {
+            "m": 0,
+            "c": 3
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "6*4 = 24"
+      }
     },
     {
       "ref": "bank-t351-1",

@@ -36,7 +36,19 @@
       "solution_md": "Each new triangle shares a side, so it adds $2$ matchsticks. Count on: $3, 5, 7, 9, 11$. Pattern 5 has $11$. $15$ counts $3$ for every triangle, but they share sides.",
       "marks": 1,
       "calculator": false,
-      "tags": ["sequences", "level-1", "fluency", "patterns", "context"]
+      "tags": ["sequences", "level-1", "fluency", "patterns", "context"],
+      "figure": {
+        "kind": "pattern",
+        "pattern": {
+          "form": "sticks",
+          "sides": 3,
+          "counts": [1, 2, 3]
+        }
+      },
+      "figure_check": {
+        "measure": "pattern_term",
+        "at": 5
+      }
     },
     {
       "ref": "gs-08-triangular-sixth",

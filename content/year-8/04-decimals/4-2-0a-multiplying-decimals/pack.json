@@ -235,7 +235,30 @@
       "solution_md": "Area $= 4.5 \\times 0.6$. $45 \\times 6 = 270$, and there are two decimal places: $2.70$, so $2.7$ m$^2$. Check: $0.6$ is less than $1$, so the area is less than $4.5$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "context", "area", "multiplying decimals"]
+      "tags": ["level-2", "context", "area", "multiplying decimals"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 4.5,
+            "height": 0.6,
+            "fill": "shaded"
+          }
+        ],
+        "unit": "m",
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "md-e14-four-places",
@@ -617,7 +640,31 @@
       "solution_md": "Area $= 0.4 \\times 0.25$. Leave out the points: $4 \\times 25 = 100$. There are $1 + 2 = 3$ decimal places: $0.100$, so **$0.1$ m$^2$**. Dropping the zeros first gives $0.001$, which is too small. Check: $0.25$ is a quarter, and a quarter of $0.4$ is $0.1$ ✓",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "context", "area", "multiplying decimals"]
+      "tags": ["level-2", "context", "area", "multiplying decimals"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 0.4,
+            "height": 0.25,
+            "fill": "shaded"
+          }
+        ],
+        "unit": "m",
+        "lengths": [
+          {
+            "of": "AB"
+          },
+          {
+            "of": "BC",
+            "decimals": 2
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "area"
+      }
     },
     {
       "ref": "md-n05-hanas-claim",

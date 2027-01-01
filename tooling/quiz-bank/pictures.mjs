@@ -145,6 +145,18 @@ const RULES = {
     const [n] = numbers(s);
     return { f: circle('diameter', R(n / 3.14), undefined, 'd'), c: says(`${n}/3.14`) };
   },
+  'exam-11-11-2-0b-k1': ({ s }) => {
+    const [a, b, c, d] = numbers(s);
+    return {
+      f: {
+        kind: 'grid',
+        x: { min: Math.min(a, 0) - 1, max: b + 1, step: 1 },
+        y: { min: Math.min(c, 0) - 1, max: d + 1, step: 1 },
+        lines: [{ x: a }, { x: b }, { m: 0, c }, { m: 0, c: d }],
+      },
+      c: says(`(${b} - ${a}) * (${d} - ${c}) = ${(b - a) * (d - c)}`),
+    };
+  },
 };
 
 /** The template, with the picture of its rule where its questions have none of their own. */
