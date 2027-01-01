@@ -101,7 +101,9 @@ test('an exam of a complete chapter has two questions in each slot that no quiz 
     ),
   );
   // docs/adr/0190: add a chapter here once its slots are filled (tooling/chapter-exams/more-sets.mjs).
-  for (const number of [12, 13, 14, 15, 16, 104, 107, 109, 110, 111, 112, 113, 114, 115]) {
+  for (const number of [
+    12, 13, 14, 15, 16, 101, 102, 103, 104, 107, 109, 110, 111, 112, 113, 114, 115,
+  ]) {
     const { exam, folder, lessons } = all.find((c) => c.number === number);
     const own = new Map(exam.questions.map((q) => [q.ref, q]));
     const read = (i) =>

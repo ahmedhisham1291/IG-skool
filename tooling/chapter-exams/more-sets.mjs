@@ -1,5 +1,6 @@
 import { CHANCE_AND_RATIO } from './sets/chance-and-ratio.mjs';
 import { EQUATIONS_AND_GRAPHS } from './sets/equations-and-graphs.mjs';
+import { NUMBER_AND_ALGEBRA_9 } from './sets/number-and-algebra-9.mjs';
 
 // More sets of values for templates of the exam bank, in the chapter exams only and never in a quiz
 // (docs/adr/0190): a kid who has practised every question of a quiz still meets new numbers in the
@@ -8,6 +9,7 @@ import { EQUATIONS_AND_GRAPHS } from './sets/equations-and-graphs.mjs';
 export const MORE_SETS = {
   ...CHANCE_AND_RATIO,
   ...EQUATIONS_AND_GRAPHS,
+  ...NUMBER_AND_ALGEBRA_9,
   // Level 8 Chapter 15: distance, area and volume.
   t329: [[25], [70]],
   t324: [

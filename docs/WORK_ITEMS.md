@@ -667,3 +667,7 @@ Approved by the owner on 1 January 2027, after W544: the same for Level 8 Chapte
 ## W546 Questions that stand in exams only, six more chapters
 
 Approved by the owner on 1 January 2027, after W545, for all the remaining chapters in small groups: Level 8 Chapter 13 and Level 9 Chapters 4 and 9 to 12. More sets may now be given to the quizzes' own templates too. Done when: every slot of these six exams has two questions that no quiz holds, no exam holds more than 200 questions, no old question has changed, the pictures have been looked at, and CI is green.
+
+## W547 Questions that stand in exams only, Level 9 Chapters 1 to 3
+
+The next group after W546. Done when: every slot of these three exams has two questions that no quiz holds, no old question has changed, each answer has been read, and CI is green.
