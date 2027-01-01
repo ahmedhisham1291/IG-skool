@@ -233,7 +233,37 @@
       "solution_md": "From the centre, the vertex is $3$ right. Its image is $3$ down. The line has turned $90^\\circ$ clockwise.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "describe a rotation", "rotation"]
+      "tags": ["level-1", "fluency", "describe a rotation", "rotation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 3,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [1, 2],
+            "name": "centre"
+          },
+          {
+            "at": [4, 2],
+            "name": "V"
+          },
+          {
+            "at": [1, -1],
+            "name": "V′"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "90^circ clockwise"
+      }
     },
     {
       "ref": "k-which-turn-b",
@@ -263,7 +293,37 @@
       "solution_md": "From the centre, the vertex is $4$ up. Its image is $4$ left. The line has turned $90^\\circ$ anticlockwise.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "describe a rotation", "rotation"]
+      "tags": ["level-1", "fluency", "describe a rotation", "rotation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -2,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [3, 1],
+            "name": "centre"
+          },
+          {
+            "at": [3, 5],
+            "name": "V"
+          },
+          {
+            "at": [-1, 1],
+            "name": "V′"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "90^circ anticlockwise"
+      }
     },
     {
       "ref": "k-which-turn-c",
@@ -293,7 +353,37 @@
       "solution_md": "From the centre, the vertex is $2$ left and $2$ down. Its image is $2$ right and $2$ up. The line has turned $180^\\circ$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "describe a rotation", "rotation"]
+      "tags": ["level-1", "fluency", "describe a rotation", "rotation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [2, 3],
+            "name": "centre"
+          },
+          {
+            "at": [0, 1],
+            "name": "V"
+          },
+          {
+            "at": [4, 5],
+            "name": "V′"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "180^circ"
+      }
     },
     {
       "ref": "k-shared-point-a",
@@ -305,7 +395,42 @@
       "solution_md": "Look for a vertex that did not move. $(2, 1)$ is a vertex of $A$ and the matching vertex of $B$, so it is the centre of rotation.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "centre of rotation", "rotation"]
+      "tags": ["level-1", "fluency", "centre of rotation", "rotation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -3,
+          "max": 3,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 1],
+              [5, 1],
+              [2, 2]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [2, 1],
+              [2, -2],
+              [3, 1]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the two triangles of the question"
+      }
     },
     {
       "ref": "k-shared-point-b",
@@ -317,7 +442,42 @@
       "solution_md": "Look for a vertex that did not move. $(4, 4)$ is a vertex of $A$ and the matching vertex of $B$, so it is the centre of rotation.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "centre of rotation", "rotation"]
+      "tags": ["level-1", "fluency", "centre of rotation", "rotation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 3],
+              [4, 4],
+              [4, 6]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [5, 1],
+              [4, 4],
+              [2, 4]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the two triangles of the question"
+      }
     },
     {
       "ref": "k-shared-point-c",
@@ -329,7 +489,42 @@
       "solution_md": "Look for a vertex that did not move. $(-3, 0)$ is a vertex of $A$ and the matching vertex of $B$, so it is the centre of rotation.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "centre of rotation", "rotation"]
+      "tags": ["level-1", "fluency", "centre of rotation", "rotation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -4,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -4,
+          "max": 6,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [-1, 2],
+              [0, 5],
+              [-3, 0]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [-1, -2],
+              [2, -3],
+              [-3, 0]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the two triangles of the question"
+      }
     },
     {
       "ref": "ro26-describe-a",
@@ -359,7 +554,42 @@
       "solution_md": "The vertex $(2, 1)$ is on both triangles, so it does not move: it is the **centre of rotation**.\n\nFrom $(2, 1)$ to $(4, 1)$ is $2$ right; to its image $(2, -1)$ is $2$ down. That is a quarter turn clockwise.\n\nSo the rotation is $90^\\circ$ clockwise about $(2, 1)$. A full description needs the angle, the direction and the centre.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "describe a rotation", "rotation", "centre of rotation"]
+      "tags": ["level-2", "reasoning", "describe a rotation", "rotation", "centre of rotation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 4,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 1],
+              [4, 1],
+              [2, 3]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [2, 1],
+              [2, -1],
+              [4, 1]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the two triangles of the question"
+      }
     },
     {
       "ref": "ro27-describe-b",
@@ -389,7 +619,42 @@
       "solution_md": "The vertex $(3, 2)$ is on both triangles, so it does not move: it is the **centre of rotation**.\n\nFrom $(3, 2)$ to $(3, 5)$ is $3$ up; to its image $(0, 2)$ is $3$ left. That is a quarter turn anticlockwise.\n\nSo the rotation is $90^\\circ$ anticlockwise about $(3, 2)$. A full description needs the angle, the direction and the centre.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "describe a rotation", "rotation", "centre of rotation"]
+      "tags": ["level-2", "reasoning", "describe a rotation", "rotation", "centre of rotation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [3, 2],
+              [3, 5],
+              [5, 2]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [3, 2],
+              [0, 2],
+              [3, 4]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the two triangles of the question"
+      }
     },
     {
       "ref": "ro28-describe-c",
@@ -419,7 +684,42 @@
       "solution_md": "The vertex $(-2, 1)$ is on both triangles, so it does not move: it is the **centre of rotation**.\n\nFrom $(-2, 1)$ to $(1, 1)$ is $3$ right; to its image $(-2, -2)$ is $3$ down. That is a quarter turn clockwise.\n\nSo the rotation is $90^\\circ$ clockwise about $(-2, 1)$. A full description needs the angle, the direction and the centre.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "describe a rotation", "rotation", "centre of rotation"]
+      "tags": ["level-2", "reasoning", "describe a rotation", "rotation", "centre of rotation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -3,
+          "max": 2,
+          "step": 1
+        },
+        "y": {
+          "min": -3,
+          "max": 4,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [-2, 1],
+              [1, 1],
+              [-2, 3]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [-2, 1],
+              [-2, -2],
+              [0, 1]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the two triangles of the question"
+      }
     },
     {
       "ref": "ro19-find-centre-a",
@@ -431,7 +731,33 @@
       "solution_md": "In a half turn, each point goes straight through the centre and the same distance out the other side. So the centre is the **midpoint** of the point and its image: $\\frac{1 + 5}{2} = 3$ and $\\frac{4 + 0}{2} = 2$.\n\nThe centre is **$(3, 2)$**. Check: from $(3, 2)$ to $(1, 4)$ is $2$ left and $2$ up, and to $(5, 0)$ is $2$ right and $2$ down, exactly opposite.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre of rotation", "rotation"]
+      "tags": ["level-2", "reasoning", "centre of rotation", "rotation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [1, 4],
+            "name": "R"
+          },
+          {
+            "at": [5, 0],
+            "name": "R′"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "halfway between the two points"
+      }
     },
     {
       "ref": "ro20-find-centre-b",
@@ -443,7 +769,33 @@
       "solution_md": "In a half turn, each point goes straight through the centre and the same distance out the other side. So the centre is the **midpoint** of the point and its image: $\\frac{-3 + 5}{2} = 1$ and $\\frac{1 + (-3)}{2} = -1$.\n\nThe centre is **$(1, -1)$**. Check: from $(1, -1)$ to $(-3, 1)$ is $4$ left and $2$ up, and to $(5, -3)$ is $4$ right and $2$ down, exactly opposite.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre of rotation", "rotation"]
+      "tags": ["level-2", "reasoning", "centre of rotation", "rotation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -4,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -4,
+          "max": 2,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [-3, 1],
+            "name": "S"
+          },
+          {
+            "at": [5, -3],
+            "name": "S′"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "halfway between the two points"
+      }
     },
     {
       "ref": "ro21-find-centre-c",
@@ -455,7 +807,33 @@
       "solution_md": "In a half turn, each point goes straight through the centre and the same distance out the other side. So the centre is the **midpoint** of the point and its image: $\\frac{2 + (-4)}{2} = -1$ and $\\frac{6 + 2}{2} = 4$.\n\nThe centre is **$(-1, 4)$**. Check: from $(-1, 4)$ to $(2, 6)$ is $3$ right and $2$ up, and to $(-4, 2)$ is $3$ left and $2$ down, exactly opposite.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre of rotation", "rotation"]
+      "tags": ["level-2", "reasoning", "centre of rotation", "rotation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [2, 6],
+            "name": "T"
+          },
+          {
+            "at": [-4, 2],
+            "name": "T′"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "halfway between the two points"
+      }
     },
     {
       "ref": "k-describe-half-a",
@@ -485,7 +863,42 @@
       "solution_md": "Check one vertex: $(1, 1)$ is $3$ left and $2$ down from $(4, 3)$. Its image $(7, 5)$ is $3$ right and $2$ up from $(4, 3)$. That is a turn of $180^\\circ$, and it works for all three vertices.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "describe a rotation", "rotation"]
+      "tags": ["level-2", "reasoning", "describe a rotation", "rotation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [3, 1],
+              [1, 4]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [7, 5],
+              [5, 5],
+              [7, 2]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the two triangles of the question"
+      }
     },
     {
       "ref": "k-describe-half-b",
@@ -665,7 +1078,41 @@
       "solution_md": "Test each point: turn the line from it to $(1, 4)$ through $90^\\circ$ clockwise. From $(2, 2)$, $1$ left and $2$ up becomes $2$ right and $1$ up, which is $(4, 3)$. The second vertex works too. The halfway point only works for a $180^\\circ$ turn.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "centre of rotation", "rotation"]
+      "tags": ["level-3", "problem solving", "centre of rotation", "rotation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [1, 4],
+            "name": "P"
+          },
+          {
+            "at": [4, 3],
+            "name": "P′"
+          },
+          {
+            "at": [1, 6],
+            "name": "Q"
+          },
+          {
+            "at": [6, 3],
+            "name": "Q′"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the centre is (2, 2)"
+      }
     },
     {
       "ref": "k-centre-90-b",
@@ -695,7 +1142,41 @@
       "solution_md": "Test each point: turn the line from it to $(5, 1)$ through $90^\\circ$ anticlockwise. From $(3, 3)$, $2$ right and $2$ down becomes $2$ right and $2$ up, which is $(5, 5)$. The second vertex works too. The halfway point only works for a $180^\\circ$ turn.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "centre of rotation", "rotation"]
+      "tags": ["level-3", "problem solving", "centre of rotation", "rotation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [5, 1],
+            "name": "P"
+          },
+          {
+            "at": [5, 5],
+            "name": "P′"
+          },
+          {
+            "at": [7, 1],
+            "name": "Q"
+          },
+          {
+            "at": [5, 7],
+            "name": "Q′"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the centre is (3, 3)"
+      }
     },
     {
       "ref": "k-centre-90-c",
@@ -725,7 +1206,41 @@
       "solution_md": "Test each point: turn the line from it to $(0, 2)$ through $90^\\circ$ clockwise. From $(2, 1)$, $2$ left and $1$ up becomes $1$ right and $2$ up, which is $(3, 3)$. The second vertex works too. The halfway point only works for a $180^\\circ$ turn.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "centre of rotation", "rotation"]
+      "tags": ["level-3", "problem solving", "centre of rotation", "rotation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [0, 2],
+            "name": "P"
+          },
+          {
+            "at": [3, 3],
+            "name": "P′"
+          },
+          {
+            "at": [0, 5],
+            "name": "Q"
+          },
+          {
+            "at": [6, 3],
+            "name": "Q′"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the centre is (2, 1)"
+      }
     },
     {
       "ref": "k-check-description-a",
@@ -845,7 +1360,42 @@
       "solution_md": "The vertex $(1, 1)$ is on both triangles, so it does not move: it is the **centre of rotation**.\n\nFrom $(1, 1)$ to $(3, 1)$ is $2$ right; to its image $(1, -1)$ is $2$ down. That is a quarter turn clockwise.\n\nSo the rotation is $90^\\circ$ clockwise about $(1, 1)$. A full description needs the angle, the direction and the centre.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "describe a rotation", "rotation", "centre of rotation"]
+      "tags": ["level-2", "reasoning", "describe a rotation", "rotation", "centre of rotation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 3,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [3, 1],
+              [1, 2]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [1, 1],
+              [1, -1],
+              [2, 1]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the two triangles of the question"
+      }
     },
     {
       "ref": "x14-ro-describe-b",
@@ -875,7 +1425,42 @@
       "solution_md": "The vertex $(2, 2)$ is on both triangles, so it does not move: it is the **centre of rotation**.\n\nFrom $(2, 2)$ to $(2, 5)$ is $3$ up; to its image $(-1, 2)$ is $3$ left. That is a quarter turn anticlockwise.\n\nSo the rotation is $90^\\circ$ anticlockwise about $(2, 2)$. A full description needs the angle, the direction and the centre.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "describe a rotation", "rotation", "centre of rotation"]
+      "tags": ["level-2", "reasoning", "describe a rotation", "rotation", "centre of rotation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -2,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 2],
+              [2, 5],
+              [4, 2]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [2, 2],
+              [-1, 2],
+              [2, 4]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the two triangles of the question"
+      }
     },
     {
       "ref": "x14-ro-find-centre-a",
@@ -887,7 +1472,33 @@
       "solution_md": "In a half turn, each point goes straight through the centre and the same distance out the other side. So the centre is the **midpoint** of the point and its image: $\\frac{-2 + 4}{2} = 1$ and $\\frac{5 + (-1)}{2} = 2$.\n\nThe centre is **$(1, 2)$**. Check: from $(1, 2)$ to $(-2, 5)$ is $3$ left and $3$ up, and to $(4, -1)$ is $3$ right and $3$ down, exactly opposite.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre of rotation", "rotation"]
+      "tags": ["level-2", "reasoning", "centre of rotation", "rotation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -3,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 6,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [-2, 5],
+            "name": "A"
+          },
+          {
+            "at": [4, -1],
+            "name": "A′"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "halfway between the two points"
+      }
     },
     {
       "ref": "x14-ro-find-centre-b",
@@ -899,7 +1510,33 @@
       "solution_md": "In a half turn, each point goes straight through the centre and the same distance out the other side. So the centre is the **midpoint** of the point and its image: $\\frac{3 + (-1)}{2} = 1$ and $\\frac{-8 + 2}{2} = -3$.\n\nThe centre is **$(1, -3)$**. Check: from $(1, -3)$ to $(3, -8)$ is $2$ right and $5$ down, and to $(-1, 2)$ is $2$ left and $5$ up, exactly opposite.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "centre of rotation", "rotation"]
+      "tags": ["level-2", "reasoning", "centre of rotation", "rotation"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -2,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -9,
+          "max": 3,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [3, -8],
+            "name": "B"
+          },
+          {
+            "at": [-1, 2],
+            "name": "B′"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "halfway between the two points"
+      }
     },
     {
       "ref": "k-x-half-a",

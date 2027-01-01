@@ -685,6 +685,10 @@ Approved by the owner on 1 January 2027, after W551: every slot of the 26 traini
 
 From the review of 1 January 2027: questions of the bank name a shape and have no picture (the owner's rule of 28 December 2026). Here: 14 templates get one, in every quiz and exam that asks them; `tooling/exam-bank/pictures.mjs` says which templates have none on purpose, and why. Done when: 190 questions have their picture and have changed in nothing else, no quiz or exam has changed its slots, every picture has been looked at, and CI is green.
 
+## W559 Pictures for the shape questions of Level 8 Chapter 14
+
+Approved as W557. 212 questions on bearings, midpoints, translations, reflections, rotations and enlargements, among them one template of the question bank (reflection in a vertical line). Each shows what the question gives, never the image or the point asked for. Questions on rules, wording and method stay without a picture, and five whose labels would lie on each other. Done when: as in W556.
+
 ## W556 Pictures for the shape questions of Level 8 Chapter 15
 
 Approved by the owner on 1 January 2027, chapter by chapter where a picture helps and does not show the answer. Here: 185 questions of area, volume and surface area. 27 stay without one: the picture would be the answer (how many faces, which net), the question is about a formula or a unit, or the picture was too crowded to read. Done when: each picture has the numbers of its question and has been looked at, nothing else in a question has changed, and CI is green.

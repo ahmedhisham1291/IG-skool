@@ -125,7 +125,36 @@
       "solution_md": "The line $x = 3$ is vertical. $A$ is $2$ units left of the line, because $1 - 3 = -2$. The image is the same distance on the other side: $3 + 2 = 5$.\n\nThe $y$-coordinate does not change, so $A^{\\prime}$ is **$(5, 5)$**. Reflecting in $y = 3$ instead would give $(1, 1)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "vertical mirror line", "reflection", "mirror lines"]
+      "tags": ["level-1", "fluency", "vertical mirror line", "reflection", "mirror lines"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [1, 5],
+            "name": "A"
+          }
+        ],
+        "lines": [
+          {
+            "x": 3,
+            "name": "x = 3",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (5,5)"
+      }
     },
     {
       "ref": "rf02-vertical-b",
@@ -137,7 +166,36 @@
       "solution_md": "The line $x = 4$ is vertical. $B$ is $2$ units right of the line, because $6 - 4 = 2$. The image is the same distance on the other side: $4 - 2 = 2$.\n\nThe $y$-coordinate does not change, so $B^{\\prime}$ is **$(2, 2)$**. Reflecting in $y = 4$ instead would give $(6, 6)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "vertical mirror line", "reflection", "mirror lines"]
+      "tags": ["level-1", "fluency", "vertical mirror line", "reflection", "mirror lines"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 3,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [6, 2],
+            "name": "B"
+          }
+        ],
+        "lines": [
+          {
+            "x": 4,
+            "name": "x = 4",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (2,2)"
+      }
     },
     {
       "ref": "rf03-vertical-c",
@@ -149,7 +207,35 @@
       "solution_md": "The line $x = -1$ is vertical. $C$ is $3$ units right of the line, because $2 - (-1) = 3$. The image is the same distance on the other side: $-1 - 3 = -4$.\n\nThe $y$-coordinate does not change, so $C^{\\prime}$ is **$(-4, 7)$**. Reflecting in $y = -1$ instead would give $(2, -9)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "vertical mirror line", "reflection", "mirror lines"]
+      "tags": ["level-1", "fluency", "vertical mirror line", "reflection", "mirror lines"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [2, 7],
+            "name": "C"
+          }
+        ],
+        "lines": [
+          {
+            "x": -1,
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (-4,7)"
+      }
     },
     {
       "ref": "rf04-horizontal-a",
@@ -161,7 +247,37 @@
       "solution_md": "The line $y = 4$ is horizontal. $D$ is $3$ units below the line, because $1 - 4 = -3$. The image is the same distance on the other side: $4 + 3 = 7$.\n\nThe $x$-coordinate does not change, so $D^{\\prime}$ is **$(3, 7)$**. Reflecting in $x = 4$ instead would give $(5, 1)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "horizontal mirror line", "reflection", "mirror lines"]
+      "tags": ["level-1", "fluency", "horizontal mirror line", "reflection", "mirror lines"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [3, 1],
+            "name": "D"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 4,
+            "name": "y = 4",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (3,7)"
+      }
     },
     {
       "ref": "rf05-horizontal-b",
@@ -173,7 +289,37 @@
       "solution_md": "The line $y = 3$ is horizontal. $E$ is $3$ units above the line, because $6 - 3 = 3$. The image is the same distance on the other side: $3 - 3 = 0$.\n\nThe $x$-coordinate does not change, so $E^{\\prime}$ is **$(5, 0)$**. Reflecting in $x = 3$ instead would give $(1, 6)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "horizontal mirror line", "reflection", "mirror lines"]
+      "tags": ["level-1", "fluency", "horizontal mirror line", "reflection", "mirror lines"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [5, 6],
+            "name": "E"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 3,
+            "name": "y = 3",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (5,0)"
+      }
     },
     {
       "ref": "rf06-horizontal-c",
@@ -185,7 +331,36 @@
       "solution_md": "The line $y = -1$ is horizontal. $F$ is $2$ units above the line, because $1 - (-1) = 2$. The image is the same distance on the other side: $-1 - 2 = -3$.\n\nThe $x$-coordinate does not change, so $F^{\\prime}$ is **$(-2, -3)$**. Reflecting in $x = -1$ instead would give $(0, 1)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "horizontal mirror line", "reflection", "mirror lines"]
+      "tags": ["level-1", "fluency", "horizontal mirror line", "reflection", "mirror lines"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -3,
+          "max": 1,
+          "step": 1
+        },
+        "y": {
+          "min": -4,
+          "max": 2,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [-2, 1],
+            "name": "F"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": -1,
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (-2,-3)"
+      }
     },
     {
       "ref": "k-on-line-a",
@@ -215,7 +390,40 @@
       "solution_md": "A point on the mirror line is its own image. $(5, 3)$ is on the line $x = 5$, so it does not move. The other two vertices are not on the line, so they move.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 9,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 1],
+              [5, 3],
+              [6, 7]
+            ]
+          }
+        ],
+        "lines": [
+          {
+            "x": 5,
+            "name": "x = 5",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the triangle and the mirror line"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "k-on-line-b",
@@ -245,7 +453,41 @@
       "solution_md": "A point on the mirror line is its own image. $(1, 2)$ is on the line $y = 2$, so it does not move. The other two vertices are not on the line, so they move.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "y": {
+          "min": -3,
+          "max": 7,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 2],
+              [4, 6],
+              [7, 0]
+            ]
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 2,
+            "name": "y = 2",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the triangle and the mirror line"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "k-on-line-c",
@@ -275,7 +517,40 @@
       "solution_md": "A point on the mirror line is its own image. $(2, 4)$ is on the line $x = 2$, so it does not move. The other two vertices are not on the line, so they move.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -4,
+          "max": 8,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [-3, 1],
+              [0, 5],
+              [2, 4]
+            ]
+          }
+        ],
+        "lines": [
+          {
+            "x": 2,
+            "name": "x = 2",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the triangle and the mirror line"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "rf22-mistake-axis",
@@ -305,7 +580,35 @@
       "solution_md": "The line $y = -1$ is **horizontal**, so the $x$-coordinate stays $2$. The point is $4$ units above the line ($3 - (-1) = 4$), so the image is $4$ units below it: $-1 - 4 = -5$.\n\nThe image is $(2, -5)$. Youssef moved the point across instead, as if the line were $x = -1$. $(2, -3)$ is the reflection in the $x$-axis.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "reflection", "mirror lines"]
+      "tags": ["level-3", "find the mistake", "reflection", "mirror lines"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -6,
+          "max": 4,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [2, 3]
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": -1,
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (2,-5)"
+      }
     },
     {
       "ref": "k-wrong-line-a",
@@ -335,7 +638,36 @@
       "solution_md": "$x = 2$ is a vertical line, so only the $x$-coordinate changes. The image is $(-1, 1)$. $(5, 3)$ is the image in $y = 2$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "find the mistake", "reflection"]
+      "tags": ["level-2", "reasoning", "find the mistake", "reflection"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -2,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 2,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [5, 1]
+          }
+        ],
+        "lines": [
+          {
+            "x": 2,
+            "name": "x = 2",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (-1,1)"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "k-wrong-line-b",
@@ -365,7 +697,37 @@
       "solution_md": "$y = 4$ is a horizontal line, so only the $y$-coordinate changes. The image is $(1, 2)$. $(7, 6)$ is the image in $x = 4$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "find the mistake", "reflection"]
+      "tags": ["level-2", "reasoning", "find the mistake", "reflection"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 2,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [1, 6]
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 4,
+            "name": "y = 4",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (1,2)"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "rf19-half-a",
@@ -377,7 +739,36 @@
       "solution_md": "The line $x = 2.5$ is vertical. $N$ is $1.5$ units left of the line, because $1 - 2.5 = -1.5$. The image is the same distance on the other side: $2.5 + 1.5 = 4$.\n\nThe $y$-coordinate does not change, so $N^{\\prime}$ is **$(4, 4)$**. Reflecting in $y = 2.5$ instead would give $(1, 1)$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "halves", "reflection", "mirror lines"]
+      "tags": ["level-2", "reasoning", "halves", "reflection", "mirror lines"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [1, 4],
+            "name": "N"
+          }
+        ],
+        "lines": [
+          {
+            "x": 2.5,
+            "name": "x = 2.5",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (4,4)"
+      }
     },
     {
       "ref": "rf20-half-b",
@@ -389,7 +780,37 @@
       "solution_md": "The line $y = 3.5$ is horizontal. $P$ is $2.5$ units below the line, because $1 - 3.5 = -2.5$. The image is the same distance on the other side: $3.5 + 2.5 = 6$.\n\nThe $x$-coordinate does not change, so $P^{\\prime}$ is **$(3, 6)$**. Reflecting in $x = 3.5$ instead would give $(4, 1)$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "halves", "reflection", "mirror lines"]
+      "tags": ["level-2", "reasoning", "halves", "reflection", "mirror lines"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [3, 1],
+            "name": "P"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 3.5,
+            "name": "y = 3.5",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (3,6)"
+      }
     },
     {
       "ref": "rf21-half-c",
@@ -401,7 +822,36 @@
       "solution_md": "The line $y = -0.5$ is horizontal. $Q$ is $3.5$ units above the line, because $3 - (-0.5) = 3.5$. The image is the same distance on the other side: $-0.5 - 3.5 = -4$.\n\nThe $x$-coordinate does not change, so $Q^{\\prime}$ is **$(-2, -4)$**. Reflecting in $x = -0.5$ instead would give $(1, 3)$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "halves", "reflection", "mirror lines"]
+      "tags": ["level-2", "reasoning", "halves", "reflection", "mirror lines"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -3,
+          "max": 1,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 4,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [-2, 3],
+            "name": "Q"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": -0.5,
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (-2,-4)"
+      }
     },
     {
       "ref": "k-through-a",
@@ -413,7 +863,39 @@
       "solution_md": "Take each vertex in turn, even when the mirror line goes through the shape. $(2, 5)$ is $1$ from the line, so its image is the same distance on the other side: **$(4, 5)$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 5],
+              [6, 1],
+              [4, 7]
+            ]
+          }
+        ],
+        "lines": [
+          {
+            "x": 3,
+            "name": "x = 3",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the triangle and the mirror line"
+      }
     },
     {
       "ref": "k-through-b",
@@ -425,7 +907,40 @@
       "solution_md": "Take each vertex in turn, even when the mirror line goes through the shape. $(1, 6)$ is $2$ from the line, so its image is the same distance on the other side: **$(1, 2)$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 6],
+              [5, 5],
+              [3, 2]
+            ]
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 4,
+            "name": "y = 4",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the triangle and the mirror line"
+      }
     },
     {
       "ref": "k-through-c",
@@ -437,7 +952,39 @@
       "solution_md": "Take each vertex in turn, even when the mirror line goes through the shape. $(5, 0)$ is $1$ from the line, so its image is the same distance on the other side: **$(3, 0)$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [5, 0],
+              [2, 3],
+              [7, 6]
+            ]
+          }
+        ],
+        "lines": [
+          {
+            "x": 4,
+            "name": "x = 4",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the triangle and the mirror line"
+      }
     },
     {
       "ref": "k-mirror-line-a",
@@ -557,7 +1104,42 @@
       "solution_md": "The $y$-coordinates stay the same, so the mirror line is vertical: $x$ $=$ a number. It is halfway between each vertex and its image: $\\frac{1 + 9}{2} = 5$.\n\nThe mirror line is **$x = 5$**. $y = 5$ is a horizontal line.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "identify a reflection", "reflection", "mirror lines"]
+      "tags": ["level-2", "reasoning", "identify a reflection", "reflection", "mirror lines"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 10,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [3, 1],
+              [1, 4]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [9, 1],
+              [7, 1],
+              [9, 4]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "x = 5"
+      }
     },
     {
       "ref": "rf17-which-line-b",
@@ -587,7 +1169,43 @@
       "solution_md": "The $x$-coordinates stay the same, so the mirror line is horizontal: $y$ $=$ a number. It is halfway between each vertex and its image: $\\frac{6 + (-2)}{2} = 2$.\n\nThe mirror line is **$y = 2$**. $x = 2$ is a vertical line.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "identify a reflection", "reflection", "mirror lines"]
+      "tags": ["level-2", "reasoning", "identify a reflection", "reflection", "mirror lines"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 9,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 6],
+              [5, 6],
+              [2, 8]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [2, -2],
+              [5, -2],
+              [2, -4]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "y = 2"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "k-which-line-c",
@@ -617,7 +1235,43 @@
       "solution_md": "Halfway between $(-2, 1)$ and $(4, 1)$ is $(1, 1)$. Halfway between $(-4, 1)$ and $(6, 1)$ is $(1, 1)$ too. The mirror line is vertical through $x = 1$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "mirror line", "reflection"]
+      "tags": ["level-2", "reasoning", "mirror line", "reflection"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [-4, 1],
+              [-2, 1],
+              [-2, 6]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [6, 1],
+              [4, 1],
+              [4, 6]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "x = 1"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "k-is-it-a",
@@ -647,7 +1301,42 @@
       "solution_md": "Matching vertices are the same distance from $x = 4$ on opposite sides: for example $(1, 1)$ and $(7, 1)$. So it is a reflection in $x = 4$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "reasoning", "identify a reflection", "reflection"]
+      "tags": ["level-3", "reasoning", "identify a reflection", "reflection"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [3, 1],
+              [1, 5]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [7, 1],
+              [5, 1],
+              [7, 5]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "Yes, in the line x = 4"
+      }
     },
     {
       "ref": "k-is-it-b",
@@ -677,7 +1366,42 @@
       "solution_md": "Every vertex moves by the same column vector $\\begin{pmatrix} 6 \\\\ 0 \\end{pmatrix}$, and the triangle still faces the same way. So it is a translation, not a reflection.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "reasoning", "identify a reflection", "reflection"]
+      "tags": ["level-3", "reasoning", "identify a reflection", "reflection"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 11,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 1],
+              [4, 1],
+              [2, 4]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [8, 1],
+              [10, 1],
+              [8, 4]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "No, it is a translation"
+      }
     },
     {
       "ref": "k-is-it-c",
@@ -707,7 +1431,42 @@
       "solution_md": "Matching vertices are the same distance from $y = 3$ on opposite sides: for example $(1, 5)$ and $(1, 1)$. So it is a reflection in $y = 3$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "reasoning", "identify a reflection", "reflection"]
+      "tags": ["level-3", "reasoning", "identify a reflection", "reflection"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 8,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 5],
+              [4, 5],
+              [4, 7]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [1, 1],
+              [4, 1],
+              [4, -1]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "Yes, in the line y = 3"
+      }
     },
     {
       "ref": "rf24-mistake-on-line",
@@ -737,7 +1496,41 @@
       "solution_md": "A point on the mirror line is its own reflection: its distance from the line is $0$. Both $(2, 3)$ and $(6, 3)$ have $y = 3$, so they are on the line and **do not move**.\n\n$(4, 0)$ is $3$ units below the line, so its image is $3$ units above: $(4, 6)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "find the mistake", "reflection", "mirror lines"]
+      "tags": ["level-3", "find the mistake", "reflection", "mirror lines"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 3],
+              [6, 3],
+              [4, 0]
+            ]
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 3,
+            "name": "y = 3",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the triangle and the mirror line"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "x14-rf-line-a",
@@ -749,7 +1542,37 @@
       "solution_md": "The line $y = 2$ is horizontal. $R$ is $3$ units below the line, because $-1 - 2 = -3$. The image is the same distance on the other side: $2 + 3 = 5$.\n\nThe $x$-coordinate does not change, so $R^{\\prime}$ is **$(4, 5)$**. Reflecting in $x = 2$ instead would give $(0, -1)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "horizontal mirror line", "reflection", "mirror lines"]
+      "tags": ["level-1", "fluency", "horizontal mirror line", "reflection", "mirror lines"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 6,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [4, -1],
+            "name": "R"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 2,
+            "name": "y = 2",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (4,5)"
+      }
     },
     {
       "ref": "x14-rf-line-b",
@@ -761,7 +1584,36 @@
       "solution_md": "The line $x = 1$ is vertical. $S$ is $4$ units left of the line, because $-3 - 1 = -4$. The image is the same distance on the other side: $1 + 4 = 5$.\n\nThe $y$-coordinate does not change, so $S^{\\prime}$ is **$(5, 2)$**. Reflecting in $y = 1$ instead would give $(-3, 0)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "vertical mirror line", "reflection", "mirror lines"]
+      "tags": ["level-1", "fluency", "vertical mirror line", "reflection", "mirror lines"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -4,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 3,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [-3, 2],
+            "name": "S"
+          }
+        ],
+        "lines": [
+          {
+            "x": 1,
+            "name": "x = 1",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (5,2)"
+      }
     },
     {
       "ref": "x14-rf-which-line-a",
@@ -791,7 +1643,42 @@
       "solution_md": "The $y$-coordinates stay the same, so the mirror line is vertical: $x$ $=$ a number. It is halfway between each vertex and its image: $\\frac{-3 + 5}{2} = 1$.\n\nThe mirror line is **$x = 1$**. $y = 1$ is a horizontal line.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "identify a reflection", "reflection", "mirror lines"]
+      "tags": ["level-2", "reasoning", "identify a reflection", "reflection", "mirror lines"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -4,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [-3, 2],
+              [-1, 2],
+              [-1, 5]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [5, 2],
+              [3, 2],
+              [3, 5]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "x = 1"
+      }
     },
     {
       "ref": "x14-rf-which-line-b",
@@ -821,7 +1708,42 @@
       "solution_md": "The $x$-coordinates stay the same, so the mirror line is horizontal: $y$ $=$ a number. It is halfway between each vertex and its image: $\\frac{-2 + 8}{2} = 3$.\n\nThe mirror line is **$y = 3$**. $x = 3$ is a vertical line.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "identify a reflection", "reflection", "mirror lines"]
+      "tags": ["level-2", "reasoning", "identify a reflection", "reflection", "mirror lines"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -3,
+          "max": 9,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, -2],
+              [5, -2],
+              [5, 0]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [2, 8],
+              [5, 8],
+              [5, 6]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "y = 3"
+      }
     },
     {
       "ref": "k-x-is-it-a",
@@ -851,7 +1773,42 @@
       "solution_md": "Matching vertices are the same distance from $x = 5$ on opposite sides: for example $(2, 2)$ and $(8, 2)$. So it is a reflection in $x = 5$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "reasoning", "identify a reflection", "reflection"]
+      "tags": ["level-3", "reasoning", "identify a reflection", "reflection"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 9,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 2],
+              [4, 2],
+              [2, 6]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [8, 2],
+              [6, 2],
+              [8, 6]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "Yes, in the line x = 5"
+      }
     },
     {
       "ref": "k-x-is-it-b",
@@ -881,7 +1838,42 @@
       "solution_md": "Matching vertices are the same distance from $y = 4$ on opposite sides: for example $(1, 6)$ and $(1, 2)$. So it is a reflection in $y = 4$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-3", "reasoning", "identify a reflection", "reflection"]
+      "tags": ["level-3", "reasoning", "identify a reflection", "reflection"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 10,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 6],
+              [3, 6],
+              [3, 9]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [1, 2],
+              [3, 2],
+              [3, -1]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "Yes, in the line y = 4"
+      }
     },
     {
       "ref": "x14-rf-half-a",
@@ -893,7 +1885,36 @@
       "solution_md": "The line $x = 4.5$ is vertical. $V$ is $1.5$ units right of the line, because $6 - 4.5 = 1.5$. The image is the same distance on the other side: $4.5 - 1.5 = 3$.\n\nThe $y$-coordinate does not change, so $V^{\\prime}$ is **$(3, 2)$**. Reflecting in $y = 4.5$ instead would give $(6, 7)$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "halves", "reflection", "mirror lines"]
+      "tags": ["level-2", "reasoning", "halves", "reflection", "mirror lines"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 7,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 3,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [6, 2],
+            "name": "V"
+          }
+        ],
+        "lines": [
+          {
+            "x": 4.5,
+            "name": "x = 4.5",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (3,2)"
+      }
     },
     {
       "ref": "x14-rf-half-b",
@@ -905,7 +1926,37 @@
       "solution_md": "The line $y = 1.5$ is horizontal. $W$ is $2.5$ units below the line, because $-1 - 1.5 = -2.5$. The image is the same distance on the other side: $1.5 + 2.5 = 4$.\n\nThe $x$-coordinate does not change, so $W^{\\prime}$ is **$(2, 4)$**. Reflecting in $x = 1.5$ instead would give $(1, -1)$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "halves", "reflection", "mirror lines"]
+      "tags": ["level-2", "reasoning", "halves", "reflection", "mirror lines"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 5,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [2, -1],
+            "name": "W"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 1.5,
+            "name": "y = 1.5",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (2,4)"
+      }
     },
     {
       "ref": "bank-t092-1",
@@ -917,6 +1968,35 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(7, 9)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -4,
+          "max": 8,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 10,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [-3, 9],
+            "name": "P"
+          }
+        ],
+        "lines": [
+          {
+            "x": 2,
+            "style": "mirror",
+            "name": "x = 2"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (7, 9)"
       }
     },
     {
@@ -929,6 +2009,34 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(-6, 1)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -7,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 2,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [4, 1],
+            "name": "P"
+          }
+        ],
+        "lines": [
+          {
+            "x": -1,
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (-6, 1)"
       }
     },
     {
@@ -941,6 +2049,35 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(-1, 3)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -2,
+          "max": 8,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [7, 3],
+            "name": "P"
+          }
+        ],
+        "lines": [
+          {
+            "x": 3,
+            "style": "mirror",
+            "name": "x = 3"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (-1, 3)"
       }
     },
     {
@@ -953,6 +2090,34 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(1, 2)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -6,
+          "max": 2,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 3,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [-5, 2],
+            "name": "P"
+          }
+        ],
+        "lines": [
+          {
+            "x": -2,
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the image is (1, 2)"
       }
     },
     {
