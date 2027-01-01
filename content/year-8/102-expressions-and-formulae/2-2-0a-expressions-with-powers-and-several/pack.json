@@ -93,7 +93,31 @@
       "solution_md": "Area is length $\\times$ width: $4y \\times y = 4 \\times y \\times y = 4y^2$. $10y$ is the perimeter, $5y$ adds the two sides once, and $4y$ forgets the second $y$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "area", "powers", "expressions"]
+      "tags": ["level-2", "reasoning", "area", "powers", "expressions"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 18,
+            "height": 5
+          }
+        ],
+        "scale": "sketch",
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "4y"
+          },
+          {
+            "of": "BC",
+            "text": "y"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4y*y"
+      }
     },
     {
       "ref": "e18-cube-surface",
@@ -108,7 +132,23 @@
       "solution_md": "Each face is a square of side $2y$: its area is $2y \\times 2y = 4y^2$. A cube has $6$ faces: $6 \\times 4y^2 = 24y^2$. Writing $12y^2$ uses $2y^2$ for a face, forgetting to square the $2$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "area", "powers", "expressions"]
+      "tags": ["level-3", "problem solving", "area", "powers", "expressions"],
+      "figure": {
+        "kind": "solid",
+        "scale": "sketch",
+        "solid": {
+          "form": "cuboid",
+          "width": 5,
+          "height": 5,
+          "depth": 5
+        },
+        "show": {
+          "width": "2y"
+        }
+      },
+      "figure_check": {
+        "by_eye": "6*(2y)^2"
+      }
     },
     {
       "ref": "s04-value-with-square",
@@ -165,7 +205,46 @@
       "solution_md": "The rectangle's area is $5x \\times 3x = 15x^2$. The square's area is $x \\times x = x^2$. What is left: $15x^2 - x^2 = 14x^2$. Taking away $x$ instead of $x^2$ mixes a length with an area, and $8x^2$ adds the sides instead of multiplying them.",
       "marks": 3,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "area", "powers", "expressions"]
+      "tags": ["level-3", "problem solving", "area", "powers", "expressions"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "polygon",
+            "points": [
+              [0, 0],
+              [10, 0],
+              [10, 4],
+              [8, 4],
+              [8, 6],
+              [0, 6]
+            ],
+            "names": ["A", "B", "C", "D", "E", "F"]
+          }
+        ],
+        "scale": "sketch",
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "5x"
+          },
+          {
+            "of": "CD",
+            "text": "x"
+          },
+          {
+            "of": "DE",
+            "text": "x"
+          },
+          {
+            "of": "FA",
+            "text": "3x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "15x^2 - x^2"
+      }
     },
     {
       "ref": "q15-linear-which",
@@ -223,7 +302,32 @@
       "solution_md": "Area is length $\\times$ width: $4x(x + 7)$. Multiply each term in the bracket by $4x$: $4x \\times x = 4x^2$ and $4x \\times 7 = 28x$. So the area is $4x^2 + 28x$ cm$^2$. $4x^2 + 7$ forgets to multiply the $7$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "area", "brackets", "multi-step", "expressions"]
+      "tags": ["level-2", "area", "brackets", "multi-step", "expressions"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 18,
+            "height": 5
+          }
+        ],
+        "scale": "sketch",
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "x + 7"
+          },
+          {
+            "of": "BC",
+            "text": "4x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4x(x+7)"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "s07-square-perimeter",
@@ -350,7 +454,31 @@
       "solution_md": "Area is length $\\times$ width: $3y(2y - 1)$. Multiply each term in the bracket by $3y$: $3y \\times 2y = 6y^2$ and $3y \\times (-1) = -3y$. So the area is $6y^2 - 3y$ cm$^2$. $6y^2 - 1$ forgets to multiply the $1$, and $5y - 1$ adds instead of multiplying.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "area", "brackets", "multi-step", "expressions"]
+      "tags": ["level-2", "area", "brackets", "multi-step", "expressions"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 18,
+            "height": 5
+          }
+        ],
+        "scale": "sketch",
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "3y"
+          },
+          {
+            "of": "BC",
+            "text": "2y − 1"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3y(2y-1)"
+      }
     },
     {
       "ref": "bank-t121-1",

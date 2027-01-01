@@ -212,7 +212,39 @@
         "form": "number"
       },
       "solution_md": "$\\frac{1}{2} \\times 1.6 = 0.8$, and $0.8 \\times \\frac{3}{4} = 0.6$. So the area is $0.6$ m$^2$. The answer $1.2$ forgets the half.",
-      "tags": ["level-2", "context", "formulas", "decimals and fractions"]
+      "tags": ["level-2", "context", "formulas", "decimals and fractions"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "base": 1.6,
+              "height": 0.75,
+              "apex": 0.6
+            },
+            "fill": "shaded"
+          }
+        ],
+        "lengths": [
+          {
+            "of": "AB",
+            "arrows": true
+          }
+        ],
+        "heights": [
+          {
+            "from": "C",
+            "to": "AB",
+            "text": "¾ m"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "1.6*0.75/2 = 0.6"
+      }
     },
     {
       "marks": 1,
@@ -267,7 +299,32 @@
         "form": "number"
       },
       "solution_md": "$1.8 \\div 9 = 0.2$ and $0.2 \\times 5 = 1$, so $1$ m$^2$.",
-      "tags": ["level-2", "context", "decimals and fractions"]
+      "tags": ["level-2", "context", "decimals and fractions"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 1.8,
+            "height": 0.5556,
+            "fill": "shaded"
+          }
+        ],
+        "scale": "sketch",
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "1.8 m"
+          },
+          {
+            "of": "BC",
+            "text": "⁵⁄₉ m"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "1.8*5/9 = 1"
+      }
     },
     {
       "marks": 1,

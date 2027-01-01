@@ -215,7 +215,31 @@
       "solution_md": "Perimeter: $2(x + 5) + 2x = 4x + 10$. \"Not more than $42$\" means $\\le 42$: $4x + 10 \\le 42$, so $4x \\le 32$ and $x \\le 8$. The greatest value is $8$ (the rectangle is then $13$ cm by $8$ cm, perimeter $42$ cm). Using only one length and one width gives $2x + 5 \\le 42$, which is wrong.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "context", "multi-step", "inequalities", "forming"]
+      "tags": ["level-2", "context", "multi-step", "inequalities", "forming"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "rectangle",
+            "width": 18,
+            "height": 5
+          }
+        ],
+        "scale": "sketch",
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "x + 5"
+          },
+          {
+            "of": "BC",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4x+10 <= 42"
+      }
     },
     {
       "ref": "is02-positive-divide",
@@ -288,7 +312,36 @@
       "solution_md": "Perimeter: $x + x + 4 + 2x - 1 = 4x + 3$. \"At least $31$\" means $\\ge 31$: $4x + 3 \\ge 31$, so $4x \\ge 28$ and $x \\ge 7$. The smallest value is $7$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "context", "multi-step", "inequalities", "forming"]
+      "tags": ["level-2", "context", "multi-step", "inequalities", "forming"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "sides": [13, 11, 7]
+            }
+          }
+        ],
+        "scale": "sketch",
+        "lengths": [
+          {
+            "of": "AB",
+            "text": "2x − 1"
+          },
+          {
+            "of": "BC",
+            "text": "x + 4"
+          },
+          {
+            "of": "CA",
+            "text": "x"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "4x+3 >= 31"
+      }
     },
     {
       "ref": "is13-shorter-side",
@@ -301,7 +354,32 @@
       "solution_md": "\"Shorter than\" gives $2x + 1 < 5x - 8$. Subtract $2x$: $1 < 3x - 8$. Add $8$: $9 < 3x$. Divide by $3$: $3 < x$, which is $x > 3$. Check $x = 4$: the sides are $9$ cm and $12$ cm, and $9 < 12$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "problem solving", "inequalities", "unknown on both sides", "forming"]
+      "tags": ["level-3", "problem solving", "inequalities", "unknown on both sides", "forming"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "sides": [9, 12, 7]
+            }
+          }
+        ],
+        "scale": "sketch",
+        "lengths": [
+          {
+            "of": "CA",
+            "text": "2x + 1"
+          },
+          {
+            "of": "BC",
+            "text": "5x − 8"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2x+1 < 5x-8"
+      }
     },
     {
       "ref": "is14-bracket-mistake",

@@ -258,7 +258,31 @@
       "solution_md": "The second number of each point is a frequency. Add them: $3 + 8 + 6 + 2 = 19$.\n\nThe polygon shows **$19$** rowers. Adding the midpoints gives a wrong answer.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"]
+      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 50,
+          "max": 90,
+          "step": 10,
+          "label": "Mass (kg)"
+        },
+        "y": {
+          "min": 0,
+          "max": 10,
+          "step": 2,
+          "label": "Frequency"
+        },
+        "edges": [50, 60, 70, 80, 90],
+        "polygons": [
+          {
+            "values": [3, 8, 6, 2]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the points of the question"
+      }
     },
     {
       "ref": "fp11-total-bus",
@@ -271,7 +295,31 @@
       "solution_md": "The second number of each point is a frequency. Add them: $4 + 9 + 7 + 5 = 25$.\n\nThe polygon shows **$25$** students. Adding the midpoints gives a wrong answer.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"]
+      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 0,
+          "max": 20,
+          "step": 5,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 10,
+          "step": 2,
+          "label": "Frequency"
+        },
+        "edges": [0, 5, 10, 15, 20],
+        "polygons": [
+          {
+            "values": [4, 9, 7, 5]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the points of the question"
+      }
     },
     {
       "ref": "fp12-total-plants",
@@ -284,7 +332,31 @@
       "solution_md": "The second number of each point is a frequency. Add them: $5 + 11 + 8 + 4 = 28$.\n\nThe polygon shows **$28$** candles. Adding the midpoints gives a wrong answer.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"]
+      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 30,
+          "max": 110,
+          "step": 20,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 12,
+          "step": 2,
+          "label": "Frequency"
+        },
+        "edges": [30, 50, 70, 90, 110],
+        "polygons": [
+          {
+            "values": [5, 11, 8, 4]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the points of the question"
+      }
     },
     {
       "ref": "fp13-frac-gym",
@@ -297,7 +369,31 @@
       "solution_md": "Each point stands for the class around its midpoint. The points at $45$ and $55$ are the classes below $60$; they hold $6 + 10 = 16$ members. In total there are $6 + 10 + 5 + 3 = 24$.\n\n$\\frac{16}{24} = \\frac{2}{3}$, so **$\\frac{2}{3}$**.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "reading charts", "frequency polygons"]
+      "tags": ["level-2", "multi-step", "reading charts", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 40,
+          "max": 80,
+          "step": 10,
+          "label": "Mass (kg)"
+        },
+        "y": {
+          "min": 0,
+          "max": 12,
+          "step": 2,
+          "label": "Frequency"
+        },
+        "edges": [40, 50, 60, 70, 80],
+        "polygons": [
+          {
+            "values": [6, 10, 5, 3]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the points of the question"
+      }
     },
     {
       "ref": "fp14-frac-wait",
@@ -310,7 +406,31 @@
       "solution_md": "Each point stands for the class around its midpoint. The points at $5$ and $15$ are the classes below $20$; they hold $9 + 12 = 21$ customers. In total there are $9 + 12 + 6 + 3 = 30$.\n\n$\\frac{21}{30} = \\frac{7}{10}$, so **$\\frac{7}{10}$**.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "reading charts", "frequency polygons"]
+      "tags": ["level-2", "multi-step", "reading charts", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 0,
+          "max": 40,
+          "step": 10,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 2,
+          "label": "Frequency"
+        },
+        "edges": [0, 10, 20, 30, 40],
+        "polygons": [
+          {
+            "values": [9, 12, 6, 3]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the points of the question"
+      }
     },
     {
       "ref": "fp15-frac-swim",
@@ -323,7 +443,31 @@
       "solution_md": "Each point stands for the class around its midpoint. The points at $32.5$ and $37.5$ are the classes below $40$; they hold $4 + 10 = 14$ swimmers. In total there are $4 + 10 + 8 + 6 = 28$.\n\n$\\frac{14}{28} = \\frac{1}{2}$, so **$\\frac{1}{2}$**.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "reading charts", "frequency polygons"]
+      "tags": ["level-2", "multi-step", "reading charts", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 30,
+          "max": 50,
+          "step": 5,
+          "label": "Time (seconds)"
+        },
+        "y": {
+          "min": 0,
+          "max": 12,
+          "step": 2,
+          "label": "Frequency"
+        },
+        "edges": [30, 35, 40, 45, 50],
+        "polygons": [
+          {
+            "values": [4, 10, 8, 6]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the points of the question"
+      }
     },
     {
       "ref": "fp16-compare-clinics",
@@ -353,7 +497,36 @@
       "solution_md": "The highest point for the Garden Street office is at the midpoint of the class $12 \\le t < 18$. For the Nile Street office it is at the midpoint of $0 \\le t < 6$.\n\nFurther to the right means longer queues, so the queues for **the Garden Street office** are generally longer. The classes are the same for both, so the two polygons can be compared.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"]
+      "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 0,
+          "max": 24,
+          "step": 6,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "step": 5,
+          "label": "Frequency"
+        },
+        "edges": [0, 6, 12, 18, 24],
+        "polygons": [
+          {
+            "name": "Nile Street office",
+            "values": [17, 11, 7, 3]
+          },
+          {
+            "name": "Garden Street office",
+            "values": [4, 9, 15, 10]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the two tables of the question"
+      }
     },
     {
       "ref": "fp17-compare-shops",
@@ -383,7 +556,36 @@
       "solution_md": "The highest point for Shop P is at the midpoint of the class $30 \\le t < 45$. For Shop Q it is at the midpoint of $0 \\le t < 15$.\n\nFurther to the right means longer repairs, so the repairs for **Shop P** are generally longer. The classes are the same for both, so the two polygons can be compared.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"]
+      "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 0,
+          "max": 60,
+          "step": 15,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "step": 5,
+          "label": "Frequency"
+        },
+        "edges": [0, 15, 30, 45, 60],
+        "polygons": [
+          {
+            "name": "Shop P",
+            "values": [4, 9, 15, 7]
+          },
+          {
+            "name": "Shop Q",
+            "values": [16, 10, 6, 3]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the two tables of the question"
+      }
     },
     {
       "ref": "fp18-compare-runners",
@@ -413,7 +615,36 @@
       "solution_md": "The highest point for Club X is at the midpoint of the class $30 \\le t < 35$. For Club Y it is at the midpoint of $25 \\le t < 30$.\n\nFurther to the right means longer times, so the times for **Club X** are generally longer. The classes are the same for both, so the two polygons can be compared.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"]
+      "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 20,
+          "max": 40,
+          "step": 5,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 15,
+          "step": 5,
+          "label": "Frequency"
+        },
+        "edges": [20, 25, 30, 35, 40],
+        "polygons": [
+          {
+            "name": "Club X",
+            "values": [3, 7, 12, 8]
+          },
+          {
+            "name": "Club Y",
+            "values": [10, 14, 5, 2]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the two tables of the question"
+      }
     },
     {
       "ref": "fp19-modal-goals",
@@ -443,7 +674,32 @@
       "solution_md": "The highest point, $(22.5, 13)$, has the greatest frequency, $13$. Its midpoint $22.5$ belongs to the class **$15 \\le t < 30$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"]
+      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 0,
+          "max": 60,
+          "step": 15,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 15,
+          "step": 5,
+          "label": "Frequency"
+        },
+        "edges": [0, 15, 30, 45, 60],
+        "polygons": [
+          {
+            "values": [6, 13, 9, 4]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the points of the question"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "fp20-modal-mass",
@@ -473,7 +729,32 @@
       "solution_md": "The highest point, $(5, 12)$, has the greatest frequency, $12$. Its midpoint $5$ belongs to the class **$4 \\le m < 6$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"]
+      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 0,
+          "max": 8,
+          "step": 2,
+          "label": "Mass (kg)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 2,
+          "label": "Frequency"
+        },
+        "edges": [0, 2, 4, 6, 8],
+        "polygons": [
+          {
+            "values": [5, 8, 12, 7]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the points of the question"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "fp21-modal-height",
@@ -503,7 +784,32 @@
       "solution_md": "The highest point, $(175, 11)$, has the greatest frequency, $11$. Its midpoint $175$ belongs to the class **$150 \\le h < 200$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"]
+      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 150,
+          "max": 350,
+          "step": 50,
+          "label": "Height (cm)"
+        },
+        "y": {
+          "min": 0,
+          "max": 12,
+          "step": 2,
+          "label": "Frequency"
+        },
+        "edges": [150, 200, 250, 300, 350],
+        "polygons": [
+          {
+            "values": [11, 7, 4, 2]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the points of the question"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "fp22-mistake-mass",
@@ -634,7 +940,31 @@
       "solution_md": "Each point stands for the class around its midpoint. The points at $16$ and $28$ are the classes below $34$; they hold $5 + 11 = 16$ runners. In total there are $5 + 11 + 6 + 2 = 24$.\n\n$\\frac{16}{24} = \\frac{2}{3}$, so **$\\frac{2}{3}$**.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "reading charts", "frequency polygons"]
+      "tags": ["level-2", "multi-step", "reading charts", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 10,
+          "max": 58,
+          "step": 12,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 12,
+          "step": 2,
+          "label": "Frequency"
+        },
+        "edges": [10, 22, 34, 46, 58],
+        "polygons": [
+          {
+            "values": [5, 11, 6, 2]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the points of the question"
+      }
     },
     {
       "ref": "x15-fp-frac-delivery",
@@ -647,7 +977,31 @@
       "solution_md": "Each point stands for the class around its midpoint. The points at $15$ and $25$ are the classes below $30$; they hold $6 + 12 = 18$ deliveries. In total there are $6 + 12 + 10 + 4 = 32$.\n\n$\\frac{18}{32} = \\frac{9}{16}$, so **$\\frac{9}{16}$**.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "reading charts", "frequency polygons"]
+      "tags": ["level-2", "multi-step", "reading charts", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 10,
+          "max": 50,
+          "step": 10,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 2,
+          "label": "Frequency"
+        },
+        "edges": [10, 20, 30, 40, 50],
+        "polygons": [
+          {
+            "values": [6, 12, 10, 4]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the points of the question"
+      }
     },
     {
       "ref": "x15-fp-total-cyclists",
@@ -660,7 +1014,31 @@
       "solution_md": "The second number of each point is a frequency. Add them: $7 + 13 + 10 + 6 = 36$.\n\nThe polygon shows **$36$** members. Adding the midpoints gives a wrong answer.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"]
+      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 0,
+          "max": 80,
+          "step": 20,
+          "label": "Distance (km)"
+        },
+        "y": {
+          "min": 0,
+          "max": 15,
+          "step": 5,
+          "label": "Frequency"
+        },
+        "edges": [0, 20, 40, 60, 80],
+        "polygons": [
+          {
+            "values": [7, 13, 10, 6]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the points of the question"
+      }
     },
     {
       "ref": "x15-fp-total-concert",
@@ -673,7 +1051,31 @@
       "solution_md": "The second number of each point is a frequency. Add them: $12 + 9 + 15 + 8 = 44$.\n\nThe polygon shows **$44$** people. Adding the midpoints gives a wrong answer.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"]
+      "tags": ["level-1", "fluency", "reading charts", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 10,
+          "max": 50,
+          "step": 10,
+          "label": "Age (years)"
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "step": 5,
+          "label": "Frequency"
+        },
+        "edges": [10, 20, 30, 40, 50],
+        "polygons": [
+          {
+            "values": [12, 9, 15, 8]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the points of the question"
+      }
     },
     {
       "ref": "x15-fp-compare-banks",
@@ -703,7 +1105,36 @@
       "solution_md": "The highest point for the City library is at the midpoint of the class $40 \\le t < 60$. For the School library it is at the midpoint of $0 \\le t < 20$.\n\nFurther to the right means longer visits, so the visits for **the City library** are generally longer. The classes are the same for both, so the two polygons can be compared.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"]
+      "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 0,
+          "max": 80,
+          "step": 20,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 15,
+          "step": 5,
+          "label": "Frequency"
+        },
+        "edges": [0, 20, 40, 60, 80],
+        "polygons": [
+          {
+            "name": "City library",
+            "values": [3, 6, 11, 10]
+          },
+          {
+            "name": "School library",
+            "values": [14, 9, 4, 3]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the two tables of the question"
+      }
     },
     {
       "ref": "x15-fp-compare-calls",
@@ -733,7 +1164,37 @@
       "solution_md": "The highest point for Line 2 is at the midpoint of the class $8 \\le t < 12$. For Line 1 it is at the midpoint of $0 \\le t < 4$.\n\nFurther to the right means longer calls, so the calls for **Line 2** are generally longer. The classes are the same for both, so the two polygons can be compared.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"]
+      "tags": ["level-2", "reasoning", "two sets of data", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 0,
+          "max": 16,
+          "step": 4,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "step": 5,
+          "label": "Frequency"
+        },
+        "edges": [0, 4, 8, 12, 16],
+        "polygons": [
+          {
+            "name": "Line 1",
+            "values": [18, 11, 5, 2]
+          },
+          {
+            "name": "Line 2",
+            "values": [4, 8, 13, 11]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the two tables of the question"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "x15-fp-below-gyms",
@@ -747,7 +1208,36 @@
       "solution_md": "Less than $30$ minutes means the classes $0 \\le t < 15$ and $15 \\le t < 30$: the points at the midpoints $7.5$ and $22.5$.\n\nGym A: $5 + 12 = 17$. Gym B: $11 + 13 = 24$.\n\n$24 - 17 = 7$, so **$7$** more.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "two sets of data", "frequency polygons"]
+      "tags": ["level-2", "multi-step", "two sets of data", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 0,
+          "max": 60,
+          "step": 15,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 15,
+          "step": 5,
+          "label": "Frequency"
+        },
+        "edges": [0, 15, 30, 45, 60],
+        "polygons": [
+          {
+            "name": "Gym A",
+            "values": [5, 12, 9, 4]
+          },
+          {
+            "name": "Gym B",
+            "values": [11, 13, 4, 2]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the points of the question"
+      }
     },
     {
       "ref": "x15-fp-below-taxis",
@@ -761,7 +1251,37 @@
       "solution_md": "Less than $10$ minutes means the classes $0 \\le t < 5$ and $5 \\le t < 10$: the points at the midpoints $2.5$ and $7.5$.\n\nFirm X: $8 + 10 = 18$. Firm Y: $3 + 6 = 9$.\n\n$18 - 9 = 9$, so **$9$** more.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "multi-step", "two sets of data", "frequency polygons"]
+      "tags": ["level-2", "multi-step", "two sets of data", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 0,
+          "max": 20,
+          "step": 5,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 2,
+          "label": "Frequency"
+        },
+        "edges": [0, 5, 10, 15, 20],
+        "polygons": [
+          {
+            "name": "Firm X",
+            "values": [8, 10, 7, 5]
+          },
+          {
+            "name": "Firm Y",
+            "values": [3, 6, 12, 9]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the points of the question"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "x15-fp-mistake-age",
@@ -1031,7 +1551,31 @@
       "solution_md": "Read the points from left to right: the frequencies are $2$, $5$, $9$, $14$, $20$. They go up every time, so **the frequency increases as the ages increase**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "reading charts", "frequency polygons"]
+      "tags": ["level-2", "reasoning", "reading charts", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 0,
+          "max": 50,
+          "step": 10,
+          "label": "Age (years)"
+        },
+        "y": {
+          "min": 0,
+          "max": 25,
+          "step": 5,
+          "label": "Frequency"
+        },
+        "edges": [0, 10, 20, 30, 40, 50],
+        "polygons": [
+          {
+            "values": [2, 5, 9, 14, 20]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the points of the question"
+      }
     },
     {
       "ref": "fp32-pattern-down",
@@ -1061,7 +1605,31 @@
       "solution_md": "Read the points from left to right: the frequencies are $19$, $13$, $8$, $4$, $1$. They go down every time, so **the frequency decreases as the times increase**. Long delays are rare.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "reading charts", "frequency polygons"]
+      "tags": ["level-2", "reasoning", "reading charts", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 0,
+          "max": 20,
+          "step": 4,
+          "label": "Time (minutes)"
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "step": 5,
+          "label": "Frequency"
+        },
+        "edges": [0, 4, 8, 12, 16, 20],
+        "polygons": [
+          {
+            "values": [19, 13, 8, 4, 1]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the points of the question"
+      }
     },
     {
       "ref": "fp33-pattern-hump",
@@ -1091,7 +1659,31 @@
       "solution_md": "Read the points from left to right: the frequencies are $3$, $9$, $16$, $8$, $2$. They go up to $16$, then down, so **the frequency increases to a highest point, then decreases**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "reading charts", "frequency polygons"]
+      "tags": ["level-2", "reasoning", "reading charts", "frequency polygons"],
+      "figure": {
+        "kind": "frequency",
+        "x": {
+          "min": 20,
+          "max": 70,
+          "step": 10,
+          "label": "Score"
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "step": 5,
+          "label": "Frequency"
+        },
+        "edges": [20, 30, 40, 50, 60, 70],
+        "polygons": [
+          {
+            "values": [3, 9, 16, 8, 2]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the points of the question"
+      }
     },
     {
       "ref": "bank-t242-1",

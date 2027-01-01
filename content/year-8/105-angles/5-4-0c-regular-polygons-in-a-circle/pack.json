@@ -37,7 +37,25 @@
       "solution_md": "The diagonals of the square are the two diameters. A diameter is twice the radius: $2 \\times 5 = 10$ cm. $5$ cm is only the radius.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "polygons", "constructions"]
+      "tags": ["level-2", "polygons", "constructions"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5
+          },
+          {
+            "shape": "rectangle",
+            "width": 7.0711,
+            "height": 7.0711,
+            "at": [-3.5356, -3.5356]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "each diagonal is a diameter"
+      }
     },
     {
       "ref": "k26-hexagon-centre",

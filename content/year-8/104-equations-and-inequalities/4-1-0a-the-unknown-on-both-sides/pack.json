@@ -98,7 +98,33 @@
       "solution_md": "The two sides are equal, so $4x - 3 = 2x + 9$. Take $2x$ off both sides: $2x - 3 = 9$. Add $3$: $2x = 12$, so $x = 6$. Check: $4 \\times 6 - 3 = 21$ and $2 \\times 6 + 9 = 21$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-2", "constructing", "unknown on both sides", "context", "equations"]
+      "tags": ["level-2", "constructing", "unknown on both sides", "context", "equations"],
+      "figure": {
+        "kind": "shape",
+        "parts": [
+          {
+            "shape": "triangle",
+            "given": {
+              "sides": [14, 21, 21]
+            }
+          }
+        ],
+        "scale": "sketch",
+        "lengths": [
+          {
+            "of": "BC",
+            "text": "2x + 9"
+          },
+          {
+            "of": "CA",
+            "text": "4x − 3"
+          }
+        ],
+        "equal": [["BC", "CA"]]
+      },
+      "figure_check": {
+        "by_eye": "4x-3 = 2x+9"
+      }
     },
     {
       "ref": "eq30-both-sides-subtract",
