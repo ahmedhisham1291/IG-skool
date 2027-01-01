@@ -1,5 +1,5 @@
 // D-25: the exam's rules say only what is true of the attempt about to start. Solutions come after
-// the last attempt or full marks (get-attempt-review), and new questions only where the server
+// each attempt where no question comes twice, else after the last one or full marks (docs/adr/0193), and new questions only where the server
 // lists the exam (fresh_question_assessments, docs/adr/0115).
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { strings } from '@/strings';
@@ -46,6 +46,12 @@ describe('the exam rule on solutions', () => {
     expect(screen.getByText(SOLUTIONS_NOW)).toBeTruthy();
     expect(screen.queryByText(words.solutionsLater)).toBeNull();
     expect(words.solutionsLast).toBe(SOLUTIONS_NOW);
+  });
+
+  it('before any attempt of an exam that repeats no question: solutions after you submit', async () => {
+    await show(SAMPLE_INTRO, 'start', true);
+    expect(screen.getByText(SOLUTIONS_NOW)).toBeTruthy();
+    expect(screen.queryByText(words.solutionsLater)).toBeNull();
   });
 
   it('counts the open attempt when it is resumed', async () => {

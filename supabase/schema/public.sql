@@ -2783,7 +2783,7 @@ CREATE OR REPLACE FUNCTION "public"."fresh_question_assessments"() RETURNS TABLE
     group by aq.assessment_id, aq.slot
   ),
   fresh as (
-    select s.assessment_id
+    select s.assessment_id, min(s.size) as least
     from slots s
     group by s.assessment_id
     having bool_and(s.slot is not null and s.size >= 2)
@@ -2793,6 +2793,7 @@ CREATE OR REPLACE FUNCTION "public"."fresh_question_assessments"() RETURNS TABLE
   join fresh f on f.assessment_id = a.id
   where public.strong_session()
     and a.published
+    and f.least >= coalesce(a.max_attempts, 2)
     and case
       when a.lesson_id is not null then a.lesson_id = any ((select public.live_lesson_ids())::uuid[])
       when a.section_id is not null then a.section_id = any ((select public.live_exam_section_ids())::uuid[])
@@ -2805,7 +2806,7 @@ $$;
 ALTER FUNCTION "public"."fresh_question_assessments"() OWNER TO "postgres";
 
 
-COMMENT ON FUNCTION "public"."fresh_question_assessments"() IS 'Ids of the published assessments of live content, for a strong session, where every question sits in a slot of two or more, so each try draws new questions (D-25, adr 0115).';
+COMMENT ON FUNCTION "public"."fresh_question_assessments"() IS 'Ids of the published assessments of live content, for a strong session, where every question sits in a slot of two or more, and of an exam one for each allowed attempt, so each try draws new questions (D-25, adr 0115, 0193).';
 
 
 

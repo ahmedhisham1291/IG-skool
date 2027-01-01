@@ -3,10 +3,11 @@
 // Anyone else, and an unknown id, get the same not_found. An open attempt is refused until it is
 // closed; an exam past its deadline and grace is closed as expired first. A kid and a parent get
 // not_found too while the lesson or chapter of the attempt is not open to them (adr 0137).
-// The kid and the parent get an exam's keys and solutions only once the exam is finished for the
-// kid (examFinished, W32); before that each question carries the answer and whether it was right.
+// The kid and the parent get the keys and solutions of an exam attempt as soon as it is handed in,
+// where no attempt of the exam can ask its questions again (adr 0193): every chapter and training
+// exam. Any other exam keeps them until it is finished for the kid (examFinished, W32); before that
+// each question carries the answer and whether it was right.
 // A question with a lesson that teaches it names that lesson (adr 0183), solutions open or not.
-// A training exam opens them after every attempt: its next attempt asks other questions (adr 0186).
 // A question that also sits in another published exam the kid has not finished keeps its key and
 // solution hidden too (W35).
 import type { z } from 'zod';
@@ -26,7 +27,7 @@ import {
   toSummary,
   withImageLinks,
 } from '../_shared/attempts.ts';
-import { attemptQuestions } from '../_shared/attempt_questions.ts';
+import { asksOnce, attemptQuestions } from '../_shared/attempt_questions.ts';
 import { solutionOf, withSendableFigures, withSendableSolutions } from '../_shared/figures.ts';
 import type { Ctx, FunctionSpec } from '../_shared/handler.ts';
 import type { Assessment, Attempt } from '../_shared/learning_ports.ts';
@@ -35,7 +36,7 @@ import { input, type output } from './schema.ts';
 type Output = z.infer<typeof output>;
 type Feedback = Output['questions'][number]['feedback'];
 
-/** Teachers and admins always see keys and solutions; the kid and the parent once it is finished. */
+/** Teachers and admins always see keys and solutions; the kid and the parent by the rule above. */
 async function solutionsFor(
   ctx: Ctx,
   attempt: Attempt,
@@ -49,13 +50,12 @@ async function solutionsFor(
   const open =
     staff ||
     examFinished(all, assessment.max_attempts) ||
-    (assessment.section_id !== null &&
-      (await ctx.learning.isTrainingSection(assessment.section_id)));
+    asksOnce(await ctx.learning.listQuestions(assessment.id), assessment.max_attempts);
   return { open, left };
 }
 
 /**
- * Questions whose keys stay hidden from the kid and the parent although this exam is finished:
+ * Questions whose keys stay hidden from the kid and the parent although this attempt's are open:
  * those that also sit in another published exam the kid has not finished, whose answers the
  * review would otherwise give away.
  */

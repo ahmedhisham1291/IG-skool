@@ -6,6 +6,7 @@ import {
   drawQuestions,
   groupSlots,
   isPooled,
+  neverRepeats,
   lastSeen,
   poolReport,
   type SlotItem,
@@ -53,6 +54,18 @@ describe('slots', () => {
   it('finds a slot whose alternatives carry different marks', () => {
     const items = [...pool(2, 2), { id: 'odd', position: 9, marks: 5, slot: 2 }];
     expect(unevenSlots(items)).toEqual([2]);
+  });
+});
+
+describe('neverRepeats', () => {
+  const slot = (size: number, n: number) =>
+    Array.from({ length: size }, (_, i) => ({ id: `${n}-${i}`, position: i, marks: 1, slot: n }));
+
+  it('needs a question for each attempt in every slot', () => {
+    expect(neverRepeats([...slot(4, 1), ...slot(5, 2)], 4)).toBe(true);
+    expect(neverRepeats([...slot(4, 1), ...slot(3, 2)], 4)).toBe(false);
+    expect(neverRepeats([...slot(4, 1), { id: 'alone', position: 9, marks: 1 }], 2)).toBe(false);
+    expect(neverRepeats([], 1)).toBe(false);
   });
 });
 

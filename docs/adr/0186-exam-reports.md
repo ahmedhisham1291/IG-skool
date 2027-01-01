@@ -3,6 +3,7 @@
 - Status: accepted
 - Date: 2026-12-31
 - Work item: W514
+- Changed by: 0193 (chapter exams open after every attempt too)
 
 ## Context
 

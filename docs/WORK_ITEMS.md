@@ -649,6 +649,10 @@ Part of what the owner asked on 1 January 2027 (docs/adr/0190): a check of every
 
 Asked by the owner on 1 January 2027: every topic of the learner's books of Levels 7, 8 and 9 has a place in our lessons and labs; what is missing is added, and teaching more is fine (docs/adr/0190). Order: the labs made from topic names first (Level 9 chapters 6, 8, 10 and 11, Level 8 chapters 5 to 10 and 14), then every other chapter goal by goal. Done when: every goal of every section is taught in a lesson and practised in a lab, and CI is green.
 
+## W552 Each exam attempt opens its own solutions
+
+Decided by the owner on 1 January 2027: no attempt at an exam repeats a question, so the correct answers and worked solutions of each attempt open when it is handed in; the training exams stay at 2 attempts (docs/adr/0193). Done when: the kid and the parent see them after the first attempt, an exam that could repeat a question still hides them, tests cover both, and CI is green.
+
 ## W549 Four attempts at a chapter exam, and exam mistakes to review
 
 Asked by the owner on 1 January 2027: 4 attempts at each exam with the grade of each kept, and every question a kid could not solve joins the questions to review again (docs/adr/0192). Done when: every chapter exam has 4 attempts that share no question, the exam's first page lists the grade of each attempt, a question missed in a handed-in exam is in Master My Mistakes, tests cover who sees what and when, and CI is green.

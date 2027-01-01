@@ -3,6 +3,7 @@
 - Status: accepted
 - Date: 2026-12-07
 - Work item: W32
+- Changed by: 0193 (only for an exam that may repeat a question)
 
 ## Context
 

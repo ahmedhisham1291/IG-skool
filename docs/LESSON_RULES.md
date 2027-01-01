@@ -313,7 +313,7 @@ Example, "Surface area of a pyramid", 11 slots of 3: one face; total; which heig
 - It tests **every** lesson of the chapter, in balance, easier questions first.
 - Its questions are the spares in the lesson packs: listed in `questions` of `pack.json` but **not** in the quiz (refs like `x15-py-face-a`), about 6 a lesson. Add them, and their items in `unit-test.json`, in the lesson's pull request.
 - No question from a withdrawn lesson or only from a recap. The same picture rule as the quiz.
-- It opens for a kid when every lesson of the chapter is complete. Marks and wrong answers show after a try; solutions after the last one.
+- It opens for a kid when every lesson of the chapter is complete. Marks, correct answers and solutions show after each try ([ADR 0193](adr/0193-each-attempt-opens-its-solutions.md)).
 - Build a missing exam as the last pull request of the chapter. Format: [`CONTENT_AGENT_BRIEF.md`](CONTENT_AGENT_BRIEF.md#end-of-unit-tests).
 
 ### Training exams
@@ -420,6 +420,7 @@ Before you merge:
 
 Newest first. Add one line per new rule, with its date.
 
+- 1 Jan 2027: each exam attempt opens its own solutions when it is handed in (ADR 0193)
 - 1 Jan 2027: a chapter exam has 4 attempts, all different, and a question missed in an exam goes to Master My Mistakes (ADR 0192)
 - 1 Jan 2027: a chapter exam holds every bank question of its lessons, next to the old ones, which stay; every chapter exam has 24 questions, 40 marks, 45 minutes and 2 attempts (ADR 0188)
 - 1 Jan 2027: a recap has one lab that teaches and asks everything of all the lessons it covers

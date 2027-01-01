@@ -185,8 +185,6 @@ export interface LearningStore {
   getKeys(questionIds: string[]): Promise<Map<string, QuestionKey>>;
   /** lessons_of_questions() in SQL: the lesson that teaches each question, where kids see it. */
   getQuestionLessons(questionIds: string[]): Promise<Map<string, { id: string; title: string }>>;
-  /** sections.exams_only: the unit is a training exam's, not a chapter (adr 0183). */
-  isTrainingSection(sectionId: string): Promise<boolean>;
   /** Published exams other than `exceptId` that hold any of the questions, by question. */
   listSharingExams(
     questionIds: string[],

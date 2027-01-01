@@ -2,7 +2,13 @@
 // assessment's pool and stores the draw (attempts.question_ids); every later call reads the
 // attempt's questions back from that draw, so a resumed attempt, its marking and its review all
 // use the same set. The draw itself is the pure rule of packages/shared.
-import { attemptItems, drawQuestions, lastSeen, type RandomSource } from '@ig-skool/shared';
+import {
+  attemptItems,
+  drawQuestions,
+  lastSeen,
+  neverRepeats,
+  type RandomSource,
+} from '@ig-skool/shared';
 import type { AssessmentQuestion, Attempt, LearningStore, StoredAnswer } from './learning_ports.ts';
 
 /** A cryptographic number in [0, 1): the draw must not be guessable from earlier attempts. */
@@ -28,6 +34,11 @@ export function questionsOf(
 ): AssessmentQuestion[] {
   if (!drawn) return pool;
   return fromSlotItems(attemptItems(slotItems(pool), drawn));
+}
+
+/** Whether every attempt of an exam asks questions of its own (adr 0193). */
+export function asksOnce(pool: AssessmentQuestion[], maxAttempts: number): boolean {
+  return neverRepeats(slotItems(pool), maxAttempts);
 }
 
 /**
