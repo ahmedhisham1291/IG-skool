@@ -35,7 +35,7 @@ export function lessonKey(short) {
   return `year-8/${folder}/${lesson}`;
 }
 /**
- * Templates whose lesson in the bank is not the one that teaches them (found in W523). The bank's
+ * Templates whose lesson in the bank is not the one that teaches them (found in W524). The bank's
  * own lesson still places them in the exams, so that the published exams keep their questions.
  */
 const TAUGHT_IN = {
