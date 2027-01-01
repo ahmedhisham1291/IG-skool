@@ -8,7 +8,8 @@
 // A unit test stays locked until the kid has completed every published lesson of its section
 // (W81, docs/adr/0070): only a new attempt is refused, so an attempt already open may finish.
 // Each new attempt draws its own questions from the assessment's pool, one per slot, preferring
-// those the kid has not seen in earlier attempts (docs/adr/0115). The draw is stored with the
+// those the kid has not seen in earlier attempts (docs/adr/0115), and in an exam those not met in a
+// quiz or another exam either (docs/adr/0190). The draw is stored with the
 // attempt in the same insert, so two calls at once make one attempt and one draw, and a resumed
 // attempt shows exactly the questions it was given.
 import type { z } from 'zod';
@@ -90,7 +91,10 @@ async function openOrNew(
   // A completion cut short after an earlier quiz closed is done before the kid takes it again.
   const handedIn = earlier.find((a) => a.status === 'submitted');
   if (handedIn) await completeByQuiz(learning, handedIn, assessment, now);
-  const drawn = drawFor(pool, earlier, cryptoRandom);
+  // An exam leaves the questions the kid met in a quiz or another exam for last (adr 0190).
+  const met =
+    assessment.kind === 'exam' ? await learning.questionsMet(assessment.id, kidId) : undefined;
+  const drawn = drawFor(pool, earlier, cryptoRandom, met);
   const created = await learning.insertAttempt({
     assessment_id: assessment.id,
     kid_id: kidId,

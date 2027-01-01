@@ -57,6 +57,54 @@ describe('slots', () => {
 });
 
 describe('drawQuestions', () => {
+  it('leaves what the kid met elsewhere for last, before what this exam already asked', () => {
+    const items = pool(1, 3);
+    for (let seed = 1; seed <= 30; seed++) {
+      const draw = (seen: [string, number][], met: [string, number][]) =>
+        drawQuestions(items, new Map(seen), seeded(seed), new Map(met)).map((i) => i.id);
+      expect(
+        draw(
+          [],
+          [
+            ['s1a1', 5],
+            ['s1a3', 9],
+          ],
+        ),
+      ).toEqual(['s1a2']);
+      // All met: the one met longest ago.
+      expect(
+        draw(
+          [],
+          [
+            ['s1a1', 5],
+            ['s1a2', 2],
+            ['s1a3', 9],
+          ],
+        ),
+      ).toEqual(['s1a2']);
+      // Asked by this exam already: only when nothing else is left, however recently the rest was met.
+      expect(
+        draw(
+          [['s1a2', 1]],
+          [
+            ['s1a1', 5],
+            ['s1a3', 9],
+          ],
+        ),
+      ).toEqual(['s1a1']);
+      expect(
+        draw(
+          [
+            ['s1a1', 3],
+            ['s1a2', 1],
+            ['s1a3', 2],
+          ],
+          [['s1a2', 9]],
+        ),
+      ).toEqual(['s1a2']);
+    }
+  });
+
   it('keeps an assessment without alternatives whole and in order', () => {
     const drawn = drawQuestions(legacy, new Map(), seeded(1));
     expect(drawn.map((i) => i.id)).toEqual(['q1', 'q2', 'q3']);

@@ -30,13 +30,17 @@ export function questionsOf(
   return fromSlotItems(attemptItems(slotItems(pool), drawn));
 }
 
-/** The draw of a new attempt: one question per slot, the least seen first (adr 0115). */
+/**
+ * The draw of a new attempt: one question per slot, the least seen first (adr 0115). `met`: the
+ * questions of an exam that the kid met in a quiz or another exam, used last (adr 0190).
+ */
 export function drawFor(
   pool: AssessmentQuestion[],
   earlier: readonly Attempt[],
   random: RandomSource,
+  met?: ReadonlyMap<string, number>,
 ): AssessmentQuestion[] {
-  return fromSlotItems(drawQuestions(slotItems(pool), lastSeen(earlier), random));
+  return fromSlotItems(drawQuestions(slotItems(pool), lastSeen(earlier), random, met));
 }
 
 /** The questions of a stored attempt, read with the assessment's current questions. */

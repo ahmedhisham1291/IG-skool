@@ -651,3 +651,7 @@ Asked by the owner on 1 January 2027: "Share code" and then Copy put a whole sen
 ## W530 The countdown of a sign-in code
 
 Asked by the owner on 1 January 2027: after making a code the parent sees a 10-minute countdown; when the child signs in the parent is told and the countdown ends; when the time is over a warning says that the code no longer works and a new one is needed. The code screen and the child's page share one code (`useKidCode`, in memory only) and ask every 4 seconds, while it is live, whether the child has a newer sign-in (`kid_sessions`, readable by the parent). Done when: the three endings have tests, the screens are in the gallery, and CI is green.
+
+## W543 An exam asks first what the kid has not met
+
+From the review of 1 January 2027, started by the owner the same day: chapter and training exams share their questions with the quizzes, which show the answers. Done when: a new exam attempt draws in each slot a question the kid met in no quiz, other exam, daily challenge or placement test, as long as there is one (docs/adr/0190), with tests in the shared package, the function and the database, and CI is green.
