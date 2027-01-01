@@ -24,18 +24,20 @@ const join = (a, b) => ({
  * of the lesson that has most marks above its share. Two lessons share a slot only when nothing else
  * is left.
  */
-function joinTwo(groups, open, shareOf) {
+function joinTwo(groups, open, shareOf, lacks) {
   const has = marksOf(groups);
   const all = groups.reduce((n, g) => n + g.marks, 0);
   const cost = (a, b) => {
-    const size = a.list.length + b.list.length;
+    // A slot that the quizzes know by heart is filled up with questions of the exams alone first.
+    const mends = lacks(a) + lacks(b) - lacks(join(a, b));
+    const size = a.list.length + b.list.length - 2000 * mends;
     const both = new Set([...a.of, ...b.of]);
     if (both.size === 1) {
       const [lesson] = both;
       return size - 1000 * (has.get(lesson) / all - shareOf(lesson));
     }
     const lastOfLesson = [a, b].some((g) => g.of.size === 1 && has.get([...g.of][0]) === g.marks);
-    return size + 400 + (lastOfLesson ? 400 : 0);
+    return size + 400 + (lastOfLesson ? 10_000 : 0);
   };
   let best;
   for (let i = 0; i < groups.length; i += 1)
@@ -52,10 +54,12 @@ function joinTwo(groups, open, shareOf) {
 
 /**
  * Slots that hold every question: `mix.get(marks)` slots of each marks, easiest first. `shareOf` is
- * the part of the marks that a lesson should have (0 to 1), and `least` the questions of a slot.
+ * the part of the marks that a lesson should have (0 to 1), `least` the questions of a slot, and
+ * `onlyHere` tells a question that no quiz holds: a slot should have two (docs/adr/0191).
  */
-export function arrange(kinds, mix, lessonOf, shareOf, least) {
+export function arrange(kinds, mix, lessonOf, shareOf, least, onlyHere = () => true) {
   let groups = kinds.map((k) => ({ marks: k[0].marks, list: k, of: new Set(k.map(lessonOf)) }));
+  const lacks = (g) => Math.max(0, 2 - g.list.filter(onlyHere).length);
   const count = (m) => groups.filter((g) => g.marks === m).length;
   // A slot needs a question for every attempt. Groups with fewer fill one another up first, so that
   // as many slots as possible are left; what is still too small then joins a full one.
@@ -65,7 +69,7 @@ export function arrange(kinds, mix, lessonOf, shareOf, least) {
   const both = (a, b) => isSmall(a) && isSmall(b);
   const tooMany = (a) => count(a.marks) > (mix.get(a.marks) ?? 0);
   for (const open of [exact, both, small, tooMany])
-    for (let next = groups; next; next = joinTwo(groups, open, shareOf)) groups = next;
+    for (let next = groups; next; next = joinTwo(groups, open, shareOf, lacks)) groups = next;
   const wrong = [...new Set([...mix.keys(), ...groups.map((g) => g.marks)])]
     .filter((m) => count(m) !== (mix.get(m) ?? 0))
     .map((m) => `${count(m)} slots of ${m} marks, the exam needs ${mix.get(m) ?? 0}`);

@@ -180,13 +180,31 @@ export function fits({ exam }) {
   );
 }
 
+/** Tells a question of an exam of this chapter that no quiz holds, as a kid sees it. */
+function onlyInExams({ lessons }) {
+  const own = new Map(
+    lessons.flatMap(({ key, pack }) =>
+      pack.questions.map((q) => [`${key.split('/').at(-1)}/${q.ref}`, q]),
+    ),
+  );
+  const inQuiz = new Set(
+    lessonPacks().flatMap(({ pack }) => {
+      const refs = new Set((pack.quiz?.questions ?? []).map((i) => i.ref));
+      return pack.questions.filter((q) => refs.has(q.ref)).map(face);
+    }),
+  );
+  return ({ q, item }) => !inQuiz.has(face(q ?? own.get(`${item.lesson}/${item.ref}`)));
+}
+
 /** The exam of a chapter with the whole bank in it. */
 export function examOf(chapter, added) {
   const kinds = [...(MADE_HERE.includes(chapter.number) ? [] : oldKinds(chapter)), ...added];
   const part = shares(chapter);
   const lessonOfKind = (k) => k.teaches ?? `year-8/${chapter.folder}/${k.item.lesson}`;
   const mix = kinds.some((k) => k[0].marks === 4) ? MIX_WITH_FOUR : MIX;
-  const slots = arrange(kinds, mix, lessonOfKind, (lesson) => part.get(lesson), SIZE.max_attempts);
+  const shareOf = (lesson) => part.get(lesson);
+  const only = onlyInExams(chapter);
+  const slots = arrange(kinds, mix, lessonOfKind, shareOf, SIZE.max_attempts, only);
   const items = slots.flatMap((slot, n) =>
     slot.map(({ ref, marks, item, teaches }) => ({
       ...(item ?? { ref }),

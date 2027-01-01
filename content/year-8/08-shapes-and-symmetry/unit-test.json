@@ -6,138 +6,6 @@
   "max_attempts": 4,
   "questions": [
     {
-      "ref": "own-8-8-2-0b-k1-1",
-      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
-      "marks": 1,
-      "calculator": true,
-      "solution_md": "The diameter is given, and the circumference is $\\pi$ times the diameter.\n\n$3.14 \\times 7 = 21.98$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 21.98,
-        "units": ["cm"]
-      },
-      "figure": {
-        "kind": "shape",
-        "unit": "cm",
-        "parts": [
-          {
-            "shape": "circle",
-            "at": [3.5, 3.5],
-            "radius": 3.5
-          }
-        ],
-        "round": [
-          {
-            "part": 0,
-            "show": "diameter"
-          }
-        ]
-      },
-      "figure_check": {
-        "by_eye": "3.14*7 = 21.98"
-      }
-    },
-    {
-      "ref": "own-8-8-2-0b-k1-2",
-      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
-      "marks": 1,
-      "calculator": true,
-      "solution_md": "The diameter is given, and the circumference is $\\pi$ times the diameter.\n\n$3.14 \\times 12 = 37.68$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 37.68,
-        "units": ["cm"]
-      },
-      "figure": {
-        "kind": "shape",
-        "unit": "cm",
-        "parts": [
-          {
-            "shape": "circle",
-            "at": [6, 6],
-            "radius": 6
-          }
-        ],
-        "round": [
-          {
-            "part": 0,
-            "show": "diameter"
-          }
-        ]
-      },
-      "figure_check": {
-        "by_eye": "3.14*12 = 37.68"
-      }
-    },
-    {
-      "ref": "own-8-8-2-0b-k1-3",
-      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
-      "marks": 1,
-      "calculator": true,
-      "solution_md": "The diameter is given, and the circumference is $\\pi$ times the diameter.\n\n$3.14 \\times 4.5 = 14.13$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 14.13,
-        "units": ["cm"]
-      },
-      "figure": {
-        "kind": "shape",
-        "unit": "cm",
-        "parts": [
-          {
-            "shape": "circle",
-            "at": [2.25, 2.25],
-            "radius": 2.25
-          }
-        ],
-        "round": [
-          {
-            "part": 0,
-            "show": "diameter"
-          }
-        ]
-      },
-      "figure_check": {
-        "by_eye": "3.14*4.5 = 14.13"
-      }
-    },
-    {
-      "ref": "own-8-8-2-0b-k1-4",
-      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
-      "marks": 1,
-      "calculator": true,
-      "solution_md": "The diameter is given, and the circumference is $\\pi$ times the diameter.\n\n$3.14 \\times 20 = 62.8$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 62.8,
-        "units": ["cm"]
-      },
-      "figure": {
-        "kind": "shape",
-        "unit": "cm",
-        "parts": [
-          {
-            "shape": "circle",
-            "at": [10, 10],
-            "radius": 10
-          }
-        ],
-        "round": [
-          {
-            "part": 0,
-            "show": "diameter"
-          }
-        ]
-      },
-      "figure_check": {
-        "by_eye": "3.14*20 = 62.8"
-      }
-    },
-    {
       "ref": "own-8-8-2-0c-k1-1",
       "stem_md": "The circumference of a circle is $31.4$ cm. Work out its diameter, in cm. Use $3.14$ for $\\pi$.",
       "marks": 1,
@@ -311,6 +179,54 @@
       ],
       "answer_key": {
         "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t052-1",
+      "stem_md": "A regular polygon has exactly $13$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $13$. It is not double or half of it.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13
+      }
+    },
+    {
+      "ref": "bank-t052-2",
+      "stem_md": "A regular polygon has exactly $11$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $11$. It is not double or half of it.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "bank-t052-3",
+      "stem_md": "A regular polygon has exactly $9$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $9$. It is not double or half of it.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      }
+    },
+    {
+      "ref": "bank-t052-4",
+      "stem_md": "A regular polygon has exactly $15$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $15$. It is not double or half of it.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15
       }
     },
     {
@@ -1033,106 +949,6 @@
       },
       "figure_check": {
         "measure": "cubes"
-      }
-    },
-    {
-      "ref": "bank-t052-1",
-      "stem_md": "A regular polygon has exactly $13$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $13$. It is not double or half of it.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 13
-      }
-    },
-    {
-      "ref": "bank-t052-2",
-      "stem_md": "A regular polygon has exactly $11$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $11$. It is not double or half of it.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 11
-      }
-    },
-    {
-      "ref": "bank-t052-3",
-      "stem_md": "A regular polygon has exactly $9$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $9$. It is not double or half of it.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 9
-      }
-    },
-    {
-      "ref": "bank-t052-4",
-      "stem_md": "A regular polygon has exactly $15$ lines of symmetry.\n\nWhat is its order of rotational symmetry?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\nSo all three numbers are the same: $15$. It is not double or half of it.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 15
-      }
-    },
-    {
-      "ref": "own-8-8-1-0a-k1-1",
-      "stem_md": "How many lines of symmetry does a regular polygon with $9$ sides have?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$9$** lines.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 9,
-        "units": ["lines", "lines of symmetry"]
-      }
-    },
-    {
-      "ref": "own-8-8-1-0a-k1-2",
-      "stem_md": "How many lines of symmetry does a regular polygon with $12$ sides have?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$12$** lines.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 12,
-        "units": ["lines", "lines of symmetry"]
-      }
-    },
-    {
-      "ref": "own-8-8-1-0a-k1-3",
-      "stem_md": "How many lines of symmetry does a regular polygon with $15$ sides have?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$15$** lines.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 15,
-        "units": ["lines", "lines of symmetry"]
-      }
-    },
-    {
-      "ref": "own-8-8-1-0a-k1-4",
-      "stem_md": "How many lines of symmetry does a regular polygon with $20$ sides have?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$20$** lines.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 20,
-        "units": ["lines", "lines of symmetry"]
       }
     },
     {
@@ -2372,6 +2188,190 @@
       }
     },
     {
+      "ref": "own-8-8-1-0a-k1-1",
+      "stem_md": "How many lines of symmetry does a regular polygon with $9$ sides have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$9$** lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["lines", "lines of symmetry"]
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k1-2",
+      "stem_md": "How many lines of symmetry does a regular polygon with $12$ sides have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$12$** lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 12,
+        "units": ["lines", "lines of symmetry"]
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k1-3",
+      "stem_md": "How many lines of symmetry does a regular polygon with $15$ sides have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$15$** lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["lines", "lines of symmetry"]
+      }
+    },
+    {
+      "ref": "own-8-8-1-0a-k1-4",
+      "stem_md": "How many lines of symmetry does a regular polygon with $20$ sides have?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Each line of symmetry of a regular polygon goes through its centre.\n\nThere is one for each side, whether the number of sides is odd or even.\n\nThe answer is **$20$** lines.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 20,
+        "units": ["lines", "lines of symmetry"]
+      }
+    },
+    {
+      "ref": "own-8-8-2-0b-k1-1",
+      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
+      "marks": 1,
+      "calculator": true,
+      "solution_md": "The diameter is given, and the circumference is $\\pi$ times the diameter.\n\n$3.14 \\times 7 = 21.98$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 21.98,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [3.5, 3.5],
+            "radius": 3.5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3.14*7 = 21.98"
+      }
+    },
+    {
+      "ref": "own-8-8-2-0b-k1-2",
+      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
+      "marks": 1,
+      "calculator": true,
+      "solution_md": "The diameter is given, and the circumference is $\\pi$ times the diameter.\n\n$3.14 \\times 12 = 37.68$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 37.68,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [6, 6],
+            "radius": 6
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3.14*12 = 37.68"
+      }
+    },
+    {
+      "ref": "own-8-8-2-0b-k1-3",
+      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
+      "marks": 1,
+      "calculator": true,
+      "solution_md": "The diameter is given, and the circumference is $\\pi$ times the diameter.\n\n$3.14 \\times 4.5 = 14.13$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14.13,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [2.25, 2.25],
+            "radius": 2.25
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3.14*4.5 = 14.13"
+      }
+    },
+    {
+      "ref": "own-8-8-2-0b-k1-4",
+      "stem_md": "Work out the circumference of the circle. Use $3.14$ for $\\pi$.",
+      "marks": 1,
+      "calculator": true,
+      "solution_md": "The diameter is given, and the circumference is $\\pi$ times the diameter.\n\n$3.14 \\times 20 = 62.8$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 62.8,
+        "units": ["cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [10, 10],
+            "radius": 10
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "diameter"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3.14*20 = 62.8"
+      }
+    },
+    {
       "ref": "own-8-8-1-0a-k2-1",
       "stem_md": "A regular polygon with $8$ sides is turned about its centre until it looks the same again for the first time.\n\nThrough how many degrees is it turned?",
       "marks": 2,
@@ -3382,94 +3382,76 @@
   ],
   "items": [
     {
-      "ref": "own-8-8-2-0b-k1-1",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/08-shapes-and-symmetry/8-2-0b-the-circumference-formula"
-    },
-    {
-      "ref": "own-8-8-2-0b-k1-2",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/08-shapes-and-symmetry/8-2-0b-the-circumference-formula"
-    },
-    {
-      "ref": "own-8-8-2-0b-k1-3",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/08-shapes-and-symmetry/8-2-0b-the-circumference-formula"
-    },
-    {
-      "ref": "own-8-8-2-0b-k1-4",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/08-shapes-and-symmetry/8-2-0b-the-circumference-formula"
-    },
-    {
       "ref": "own-8-8-2-0c-k1-1",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0c-diameter-from-circumference"
     },
     {
       "ref": "own-8-8-2-0c-k1-2",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0c-diameter-from-circumference"
     },
     {
       "ref": "own-8-8-2-0c-k1-3",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0c-diameter-from-circumference"
     },
     {
       "ref": "own-8-8-2-0c-k1-4",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0c-diameter-from-circumference"
     },
     {
       "ref": "own-8-8-2-0d-k3-1",
-      "slot": 3,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0d-perimeter-of-part-of-a-circle"
     },
     {
       "ref": "own-8-8-2-0d-k3-2",
-      "slot": 3,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0d-perimeter-of-part-of-a-circle"
     },
     {
       "ref": "own-8-8-2-0d-k3-3",
-      "slot": 3,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0d-perimeter-of-part-of-a-circle"
     },
     {
       "ref": "own-8-8-2-0d-k3-4",
-      "slot": 3,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0d-perimeter-of-part-of-a-circle"
     },
     {
-      "lesson": "8-3-0b-plans-and-elevations",
-      "ref": "e10-cylinder-plan",
+      "lesson": "8-2-0b-the-circumference-formula",
+      "ref": "e05-c-314",
       "marks": 1,
-      "slot": 4
+      "slot": 3
     },
     {
-      "lesson": "8-3-0b-plans-and-elevations",
-      "ref": "e27-same-plan",
+      "lesson": "8-2-0b-the-circumference-formula",
+      "ref": "e03-exact-from-d",
       "marks": 1,
-      "slot": 4
+      "slot": 3
     },
     {
-      "lesson": "8-3-0b-plans-and-elevations",
-      "ref": "e06-cylinder-front",
+      "lesson": "8-1-0a-symmetry-of-regular-polygons",
+      "ref": "e07-nonagon-lines",
       "marks": 1,
-      "slot": 4
+      "slot": 3
+    },
+    {
+      "lesson": "8-1-0a-symmetry-of-regular-polygons",
+      "ref": "e03-rectangle-lines",
+      "marks": 1,
+      "slot": 3
     },
     {
       "lesson": "8-2-0d-perimeter-of-part-of-a-circle",
@@ -3478,44 +3460,62 @@
       "slot": 4
     },
     {
-      "lesson": "8-2-0a-parts-of-a-circle-and-pi",
-      "ref": "e01-name-diameter",
-      "marks": 1,
-      "slot": 4
-    },
-    {
       "lesson": "8-2-0b-the-circumference-formula",
       "ref": "e04-exact-from-r",
       "marks": 1,
-      "slot": 5
-    },
-    {
-      "lesson": "8-2-0b-the-circumference-formula",
-      "ref": "e05-c-314",
-      "marks": 1,
-      "slot": 5
-    },
-    {
-      "lesson": "8-2-0b-the-circumference-formula",
-      "ref": "e03-exact-from-d",
-      "marks": 1,
-      "slot": 5
+      "slot": 4
     },
     {
       "lesson": "8-1-0a-symmetry-of-regular-polygons",
       "ref": "e04-kite-order",
       "marks": 1,
-      "slot": 5
+      "slot": 4
     },
     {
-      "lesson": "8-1-0a-symmetry-of-regular-polygons",
-      "ref": "e07-nonagon-lines",
+      "lesson": "8-3-0b-plans-and-elevations",
+      "ref": "e10-cylinder-plan",
+      "marks": 1,
+      "slot": 4
+    },
+    {
+      "ref": "bank-t052-1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/08-shapes-and-symmetry/8-1-0a-symmetry-of-regular-polygons"
+    },
+    {
+      "ref": "bank-t052-2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/08-shapes-and-symmetry/8-1-0a-symmetry-of-regular-polygons"
+    },
+    {
+      "ref": "bank-t052-3",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/08-shapes-and-symmetry/8-1-0a-symmetry-of-regular-polygons"
+    },
+    {
+      "ref": "bank-t052-4",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/08-shapes-and-symmetry/8-1-0a-symmetry-of-regular-polygons"
+    },
+    {
+      "lesson": "8-2-0a-parts-of-a-circle-and-pi",
+      "ref": "e01-name-diameter",
       "marks": 1,
       "slot": 5
     },
     {
-      "lesson": "8-1-0a-symmetry-of-regular-polygons",
-      "ref": "e03-rectangle-lines",
+      "lesson": "8-3-0b-plans-and-elevations",
+      "ref": "e27-same-plan",
+      "marks": 1,
+      "slot": 5
+    },
+    {
+      "lesson": "8-3-0b-plans-and-elevations",
+      "ref": "e06-cylinder-front",
       "marks": 1,
       "slot": 5
     },
@@ -3736,122 +3736,74 @@
       "teaches": "year-8/08-shapes-and-symmetry/8-3-0b-plans-and-elevations"
     },
     {
-      "ref": "bank-t052-1",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/08-shapes-and-symmetry/8-1-0a-symmetry-of-regular-polygons"
-    },
-    {
-      "ref": "bank-t052-2",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/08-shapes-and-symmetry/8-1-0a-symmetry-of-regular-polygons"
-    },
-    {
-      "ref": "bank-t052-3",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/08-shapes-and-symmetry/8-1-0a-symmetry-of-regular-polygons"
-    },
-    {
-      "ref": "bank-t052-4",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/08-shapes-and-symmetry/8-1-0a-symmetry-of-regular-polygons"
-    },
-    {
-      "ref": "own-8-8-1-0a-k1-1",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/08-shapes-and-symmetry/8-1-0a-symmetry-of-regular-polygons"
-    },
-    {
-      "ref": "own-8-8-1-0a-k1-2",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/08-shapes-and-symmetry/8-1-0a-symmetry-of-regular-polygons"
-    },
-    {
-      "ref": "own-8-8-1-0a-k1-3",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/08-shapes-and-symmetry/8-1-0a-symmetry-of-regular-polygons"
-    },
-    {
-      "ref": "own-8-8-1-0a-k1-4",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/08-shapes-and-symmetry/8-1-0a-symmetry-of-regular-polygons"
-    },
-    {
       "ref": "own-8-8-2-0a-k2-1",
-      "slot": 10,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0a-parts-of-a-circle-and-pi"
     },
     {
       "ref": "own-8-8-2-0a-k2-2",
-      "slot": 10,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0a-parts-of-a-circle-and-pi"
     },
     {
       "ref": "own-8-8-2-0a-k2-3",
-      "slot": 10,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0a-parts-of-a-circle-and-pi"
     },
     {
       "ref": "own-8-8-2-0a-k2-4",
-      "slot": 10,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0a-parts-of-a-circle-and-pi"
     },
     {
       "ref": "bank-t319-1",
-      "slot": 10,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0a-parts-of-a-circle-and-pi"
     },
     {
       "ref": "bank-t319-2",
-      "slot": 10,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0a-parts-of-a-circle-and-pi"
     },
     {
       "ref": "bank-t319-3",
-      "slot": 10,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0a-parts-of-a-circle-and-pi"
     },
     {
       "ref": "bank-t319-4",
-      "slot": 10,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0a-parts-of-a-circle-and-pi"
     },
     {
       "ref": "own-8-8-2-0a-k1-1",
-      "slot": 10,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0a-parts-of-a-circle-and-pi"
     },
     {
       "ref": "own-8-8-2-0a-k1-2",
-      "slot": 10,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0a-parts-of-a-circle-and-pi"
     },
     {
       "ref": "own-8-8-2-0a-k1-3",
-      "slot": 10,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0a-parts-of-a-circle-and-pi"
     },
     {
       "ref": "own-8-8-2-0a-k1-4",
-      "slot": 10,
+      "slot": 9,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-2-0a-parts-of-a-circle-and-pi"
     },
@@ -3859,193 +3811,241 @@
       "lesson": "8-1-0b-properties-of-quadrilaterals",
       "ref": "e01-decagon-sides",
       "marks": 1,
-      "slot": 11
+      "slot": 10
     },
     {
       "lesson": "8-1-0b-properties-of-quadrilaterals",
       "ref": "e06-equal-diagonals",
       "marks": 1,
-      "slot": 11
+      "slot": 10
     },
     {
       "lesson": "8-1-0b-properties-of-quadrilaterals",
       "ref": "e08-one-pair-equal-legs",
       "marks": 1,
-      "slot": 11
+      "slot": 10
     },
     {
       "lesson": "8-1-0b-properties-of-quadrilaterals",
       "ref": "e09-parallelogram-angle",
       "marks": 1,
-      "slot": 11
+      "slot": 10
     },
     {
       "ref": "bank-t316-1",
-      "slot": 11,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0b-properties-of-quadrilaterals"
     },
     {
       "ref": "bank-t316-2",
-      "slot": 11,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0b-properties-of-quadrilaterals"
     },
     {
       "ref": "bank-t316-3",
-      "slot": 11,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0b-properties-of-quadrilaterals"
     },
     {
       "ref": "bank-t316-4",
-      "slot": 11,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0b-properties-of-quadrilaterals"
     },
     {
       "ref": "own-8-8-1-0b-k1-1",
-      "slot": 11,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0b-properties-of-quadrilaterals"
     },
     {
       "ref": "own-8-8-1-0b-k1-2",
-      "slot": 11,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0b-properties-of-quadrilaterals"
     },
     {
       "ref": "own-8-8-1-0b-k1-3",
-      "slot": 11,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0b-properties-of-quadrilaterals"
     },
     {
       "ref": "own-8-8-1-0b-k1-4",
-      "slot": 11,
+      "slot": 10,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0b-properties-of-quadrilaterals"
     },
     {
       "ref": "own-8-8-1-0c-k1-1",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
     },
     {
       "ref": "own-8-8-1-0c-k1-2",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
     },
     {
       "ref": "own-8-8-1-0c-k1-3",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
     },
     {
       "ref": "own-8-8-1-0c-k1-4",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
     },
     {
       "ref": "own-8-8-1-0c-k2-1",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
     },
     {
       "ref": "own-8-8-1-0c-k2-2",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
     },
     {
       "ref": "own-8-8-1-0c-k2-3",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
     },
     {
       "ref": "own-8-8-1-0c-k2-4",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
     },
     {
       "ref": "own-8-8-1-0c-k3-1",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
     },
     {
       "ref": "own-8-8-1-0c-k3-2",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
     },
     {
       "ref": "own-8-8-1-0c-k3-3",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
     },
     {
       "ref": "own-8-8-1-0c-k3-4",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
     },
     {
       "ref": "bank-t053-1",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
     },
     {
       "ref": "bank-t053-2",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
     },
     {
       "ref": "bank-t053-3",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
     },
     {
       "ref": "bank-t053-4",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
     },
     {
       "ref": "bank-t315-1",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
     },
     {
       "ref": "bank-t315-2",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
     },
     {
       "ref": "bank-t315-3",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
     },
     {
       "ref": "bank-t315-4",
-      "slot": 12,
+      "slot": 11,
       "marks": 1,
       "teaches": "year-8/08-shapes-and-symmetry/8-1-0c-the-family-of-quadrilaterals"
+    },
+    {
+      "ref": "own-8-8-1-0a-k1-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/08-shapes-and-symmetry/8-1-0a-symmetry-of-regular-polygons"
+    },
+    {
+      "ref": "own-8-8-1-0a-k1-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/08-shapes-and-symmetry/8-1-0a-symmetry-of-regular-polygons"
+    },
+    {
+      "ref": "own-8-8-1-0a-k1-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/08-shapes-and-symmetry/8-1-0a-symmetry-of-regular-polygons"
+    },
+    {
+      "ref": "own-8-8-1-0a-k1-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/08-shapes-and-symmetry/8-1-0a-symmetry-of-regular-polygons"
+    },
+    {
+      "ref": "own-8-8-2-0b-k1-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/08-shapes-and-symmetry/8-2-0b-the-circumference-formula"
+    },
+    {
+      "ref": "own-8-8-2-0b-k1-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/08-shapes-and-symmetry/8-2-0b-the-circumference-formula"
+    },
+    {
+      "ref": "own-8-8-2-0b-k1-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/08-shapes-and-symmetry/8-2-0b-the-circumference-formula"
+    },
+    {
+      "ref": "own-8-8-2-0b-k1-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/08-shapes-and-symmetry/8-2-0b-the-circumference-formula"
     },
     {
       "ref": "own-8-8-1-0a-k2-1",

@@ -6,250 +6,6 @@
   "max_attempts": 4,
   "questions": [
     {
-      "ref": "bank-t243-1",
-      "stem_md": "The scatter graph shows two sets of data.\n\nWhich type of correlation does it show?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "As one quantity goes up, look at what the other one does: here it goes down. That gives the sign.\n\nThe points lie close to a straight line, so the correlation is strong.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "figure": {
-        "kind": "scatter",
-        "title": "Used phones",
-        "x": {
-          "min": 0,
-          "max": 9,
-          "step": 1,
-          "label": "Age (years)"
-        },
-        "y": {
-          "min": 0,
-          "max": 100,
-          "step": 10,
-          "label": "Price (dollars)"
-        },
-        "points": [
-          [1, 90],
-          [2, 84],
-          [3, 78],
-          [4, 66],
-          [5, 60],
-          [6, 51],
-          [7, 44],
-          [8, 30]
-        ]
-      },
-      "figure_check": {
-        "measure": "correlation",
-        "sign": "negative",
-        "at_least": 0.9
-      },
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Weak negative"
-        },
-        {
-          "id": "b",
-          "text_md": "No correlation"
-        },
-        {
-          "id": "c",
-          "text_md": "Strong negative"
-        },
-        {
-          "id": "d",
-          "text_md": "Strong positive"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      }
-    },
-    {
-      "ref": "bank-t243-2",
-      "stem_md": "The scatter graph shows two sets of data.\n\nWhich type of correlation does it show?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "As one quantity goes up, look at what the other one does: here it goes up. That gives the sign.\n\nThe points lie close to a straight line, so the correlation is strong.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "figure": {
-        "kind": "scatter",
-        "title": "Practice and scores",
-        "x": {
-          "min": 0,
-          "max": 9,
-          "step": 1,
-          "label": "Practice (hours)"
-        },
-        "y": {
-          "min": 0,
-          "max": 100,
-          "step": 10,
-          "label": "Score"
-        },
-        "points": [
-          [1, 12],
-          [2, 20],
-          [3, 31],
-          [4, 38],
-          [5, 52],
-          [6, 58],
-          [7, 71],
-          [8, 80]
-        ]
-      },
-      "figure_check": {
-        "measure": "correlation",
-        "sign": "positive",
-        "at_least": 0.9
-      },
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Weak positive"
-        },
-        {
-          "id": "b",
-          "text_md": "Strong positive"
-        },
-        {
-          "id": "c",
-          "text_md": "No correlation"
-        },
-        {
-          "id": "d",
-          "text_md": "Strong negative"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      }
-    },
-    {
-      "ref": "bank-t243-3",
-      "stem_md": "The scatter graph shows two sets of data.\n\nWhich type of correlation does it show?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "As one quantity goes up, look at what the other one does: here it goes down. That gives the sign.\n\nThe points lie close to a straight line, so the correlation is strong.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "figure": {
-        "kind": "scatter",
-        "title": "A candle",
-        "x": {
-          "min": 0,
-          "max": 9,
-          "step": 1,
-          "label": "Time (hours)"
-        },
-        "y": {
-          "min": 0,
-          "max": 100,
-          "step": 10,
-          "label": "Height (mm)"
-        },
-        "points": [
-          [1, 85],
-          [2, 80],
-          [3, 69],
-          [4, 63],
-          [5, 50],
-          [6, 45],
-          [7, 32],
-          [8, 25]
-        ]
-      },
-      "figure_check": {
-        "measure": "correlation",
-        "sign": "negative",
-        "at_least": 0.9
-      },
-      "options": [
-        {
-          "id": "a",
-          "text_md": "No correlation"
-        },
-        {
-          "id": "b",
-          "text_md": "Strong negative"
-        },
-        {
-          "id": "c",
-          "text_md": "Weak negative"
-        },
-        {
-          "id": "d",
-          "text_md": "Strong positive"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      }
-    },
-    {
-      "ref": "bank-t243-4",
-      "stem_md": "The scatter graph shows two sets of data.\n\nWhich type of correlation does it show?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "As one quantity goes up, look at what the other one does: here it goes up. That gives the sign.\n\nThe points lie close to a straight line, so the correlation is strong.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "figure": {
-        "kind": "scatter",
-        "title": "Plants",
-        "x": {
-          "min": 0,
-          "max": 9,
-          "step": 1,
-          "label": "Weeks"
-        },
-        "y": {
-          "min": 0,
-          "max": 100,
-          "step": 10,
-          "label": "Height (cm)"
-        },
-        "points": [
-          [1, 18],
-          [2, 22],
-          [3, 34],
-          [4, 45],
-          [5, 49],
-          [6, 62],
-          [7, 70],
-          [8, 84]
-        ]
-      },
-      "figure_check": {
-        "measure": "correlation",
-        "sign": "positive",
-        "at_least": 0.9
-      },
-      "options": [
-        {
-          "id": "a",
-          "text_md": "No correlation"
-        },
-        {
-          "id": "b",
-          "text_md": "Strong positive"
-        },
-        {
-          "id": "c",
-          "text_md": "Weak positive"
-        },
-        {
-          "id": "d",
-          "text_md": "Strong negative"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      }
-    },
-    {
       "ref": "bank-t239-1",
       "stem_md": "The back-to-back stem-and-leaf diagram shows the marks of two groups in a test.\n\nWork out the range of the marks for group P.",
       "marks": 1,
@@ -526,182 +282,6 @@
       "figure_reads_answer": true
     },
     {
-      "ref": "bank-t377-1",
-      "stem_md": "Which is the modal class in the table?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The modal class is the class with the highest frequency: $24$. That is $30 \\le m < 40$. The answer is the class, not the frequency.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "figure": {
-        "kind": "table",
-        "rows": [
-          ["Mass, m (g)", "Frequency"],
-          ["30 ≤ m < 40", "24"],
-          ["40 ≤ m < 50", "12"],
-          ["50 ≤ m < 60", "9"],
-          ["60 ≤ m < 70", "5"]
-        ]
-      },
-      "figure_check": {
-        "by_eye": "highest frequency 24: 30 to 40"
-      },
-      "figure_reads_answer": true,
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$50 \\le m < 60$"
-        },
-        {
-          "id": "b",
-          "text_md": "$30 \\le m < 40$"
-        },
-        {
-          "id": "c",
-          "text_md": "$60 \\le m < 70$"
-        },
-        {
-          "id": "d",
-          "text_md": "$40 \\le m < 50$"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      }
-    },
-    {
-      "ref": "bank-t377-2",
-      "stem_md": "Which is the modal class in the table?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The modal class is the class with the highest frequency: $13$. That is $120 \\le h < 140$. The answer is the class, not the frequency.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "figure": {
-        "kind": "table",
-        "rows": [
-          ["Height, h (cm)", "Frequency"],
-          ["100 ≤ h < 120", "7"],
-          ["120 ≤ h < 140", "13"],
-          ["140 ≤ h < 160", "10"],
-          ["160 ≤ h < 180", "4"]
-        ]
-      },
-      "figure_check": {
-        "by_eye": "highest frequency 13: 120 to 140"
-      },
-      "figure_reads_answer": true,
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$100 \\le h < 120$"
-        },
-        {
-          "id": "b",
-          "text_md": "$160 \\le h < 180$"
-        },
-        {
-          "id": "c",
-          "text_md": "$140 \\le h < 160$"
-        },
-        {
-          "id": "d",
-          "text_md": "$120 \\le h < 140$"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      }
-    },
-    {
-      "ref": "bank-t377-3",
-      "stem_md": "Which is the modal class in the table?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The modal class is the class with the highest frequency: $17$. That is $30 \\le t < 35$. The answer is the class, not the frequency.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "figure": {
-        "kind": "table",
-        "rows": [
-          ["Time, t (s)", "Frequency"],
-          ["20 ≤ t < 25", "6"],
-          ["25 ≤ t < 30", "9"],
-          ["30 ≤ t < 35", "17"],
-          ["35 ≤ t < 40", "11"]
-        ]
-      },
-      "figure_check": {
-        "by_eye": "highest frequency 17: 30 to 35"
-      },
-      "figure_reads_answer": true,
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$30 \\le t < 35$"
-        },
-        {
-          "id": "b",
-          "text_md": "$35 \\le t < 40$"
-        },
-        {
-          "id": "c",
-          "text_md": "$25 \\le t < 30$"
-        },
-        {
-          "id": "d",
-          "text_md": "$20 \\le t < 25$"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      }
-    },
-    {
-      "ref": "bank-t377-4",
-      "stem_md": "Which is the modal class in the table?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The modal class is the class with the highest frequency: $12$. That is $12 \\le l < 16$. The answer is the class, not the frequency.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "figure": {
-        "kind": "table",
-        "rows": [
-          ["Length, l (m)", "Frequency"],
-          ["0 ≤ l < 4", "3"],
-          ["4 ≤ l < 8", "8"],
-          ["8 ≤ l < 12", "5"],
-          ["12 ≤ l < 16", "12"]
-        ]
-      },
-      "figure_check": {
-        "by_eye": "highest frequency 12: 12 to 16"
-      },
-      "figure_reads_answer": true,
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$8 \\le l < 12$"
-        },
-        {
-          "id": "b",
-          "text_md": "$4 \\le l < 8$"
-        },
-        {
-          "id": "c",
-          "text_md": "$0 \\le l < 4$"
-        },
-        {
-          "id": "d",
-          "text_md": "$12 \\le l < 16$"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      }
-    },
-    {
       "ref": "bank-t241-1",
       "stem_md": "The table shows information about $70$ boxes.\n\nWhich class contains the median?",
       "marks": 1,
@@ -880,6 +460,426 @@
       }
     },
     {
+      "ref": "bank-t377-1",
+      "stem_md": "Which is the modal class in the table?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The modal class is the class with the highest frequency: $24$. That is $30 \\le m < 40$. The answer is the class, not the frequency.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Mass, m (g)", "Frequency"],
+          ["30 ≤ m < 40", "24"],
+          ["40 ≤ m < 50", "12"],
+          ["50 ≤ m < 60", "9"],
+          ["60 ≤ m < 70", "5"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "highest frequency 24: 30 to 40"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$50 \\le m < 60$"
+        },
+        {
+          "id": "b",
+          "text_md": "$30 \\le m < 40$"
+        },
+        {
+          "id": "c",
+          "text_md": "$60 \\le m < 70$"
+        },
+        {
+          "id": "d",
+          "text_md": "$40 \\le m < 50$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t377-2",
+      "stem_md": "Which is the modal class in the table?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The modal class is the class with the highest frequency: $13$. That is $120 \\le h < 140$. The answer is the class, not the frequency.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Height, h (cm)", "Frequency"],
+          ["100 ≤ h < 120", "7"],
+          ["120 ≤ h < 140", "13"],
+          ["140 ≤ h < 160", "10"],
+          ["160 ≤ h < 180", "4"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "highest frequency 13: 120 to 140"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$100 \\le h < 120$"
+        },
+        {
+          "id": "b",
+          "text_md": "$160 \\le h < 180$"
+        },
+        {
+          "id": "c",
+          "text_md": "$140 \\le h < 160$"
+        },
+        {
+          "id": "d",
+          "text_md": "$120 \\le h < 140$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t377-3",
+      "stem_md": "Which is the modal class in the table?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The modal class is the class with the highest frequency: $17$. That is $30 \\le t < 35$. The answer is the class, not the frequency.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Time, t (s)", "Frequency"],
+          ["20 ≤ t < 25", "6"],
+          ["25 ≤ t < 30", "9"],
+          ["30 ≤ t < 35", "17"],
+          ["35 ≤ t < 40", "11"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "highest frequency 17: 30 to 35"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$30 \\le t < 35$"
+        },
+        {
+          "id": "b",
+          "text_md": "$35 \\le t < 40$"
+        },
+        {
+          "id": "c",
+          "text_md": "$25 \\le t < 30$"
+        },
+        {
+          "id": "d",
+          "text_md": "$20 \\le t < 25$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t377-4",
+      "stem_md": "Which is the modal class in the table?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The modal class is the class with the highest frequency: $12$. That is $12 \\le l < 16$. The answer is the class, not the frequency.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Length, l (m)", "Frequency"],
+          ["0 ≤ l < 4", "3"],
+          ["4 ≤ l < 8", "8"],
+          ["8 ≤ l < 12", "5"],
+          ["12 ≤ l < 16", "12"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "highest frequency 12: 12 to 16"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8 \\le l < 12$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4 \\le l < 8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0 \\le l < 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$12 \\le l < 16$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t243-1",
+      "stem_md": "The scatter graph shows two sets of data.\n\nWhich type of correlation does it show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "As one quantity goes up, look at what the other one does: here it goes down. That gives the sign.\n\nThe points lie close to a straight line, so the correlation is strong.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "scatter",
+        "title": "Used phones",
+        "x": {
+          "min": 0,
+          "max": 9,
+          "step": 1,
+          "label": "Age (years)"
+        },
+        "y": {
+          "min": 0,
+          "max": 100,
+          "step": 10,
+          "label": "Price (dollars)"
+        },
+        "points": [
+          [1, 90],
+          [2, 84],
+          [3, 78],
+          [4, 66],
+          [5, 60],
+          [6, 51],
+          [7, 44],
+          [8, 30]
+        ]
+      },
+      "figure_check": {
+        "measure": "correlation",
+        "sign": "negative",
+        "at_least": 0.9
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Weak negative"
+        },
+        {
+          "id": "b",
+          "text_md": "No correlation"
+        },
+        {
+          "id": "c",
+          "text_md": "Strong negative"
+        },
+        {
+          "id": "d",
+          "text_md": "Strong positive"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t243-2",
+      "stem_md": "The scatter graph shows two sets of data.\n\nWhich type of correlation does it show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "As one quantity goes up, look at what the other one does: here it goes up. That gives the sign.\n\nThe points lie close to a straight line, so the correlation is strong.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "scatter",
+        "title": "Practice and scores",
+        "x": {
+          "min": 0,
+          "max": 9,
+          "step": 1,
+          "label": "Practice (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 100,
+          "step": 10,
+          "label": "Score"
+        },
+        "points": [
+          [1, 12],
+          [2, 20],
+          [3, 31],
+          [4, 38],
+          [5, 52],
+          [6, 58],
+          [7, 71],
+          [8, 80]
+        ]
+      },
+      "figure_check": {
+        "measure": "correlation",
+        "sign": "positive",
+        "at_least": 0.9
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Weak positive"
+        },
+        {
+          "id": "b",
+          "text_md": "Strong positive"
+        },
+        {
+          "id": "c",
+          "text_md": "No correlation"
+        },
+        {
+          "id": "d",
+          "text_md": "Strong negative"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t243-3",
+      "stem_md": "The scatter graph shows two sets of data.\n\nWhich type of correlation does it show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "As one quantity goes up, look at what the other one does: here it goes down. That gives the sign.\n\nThe points lie close to a straight line, so the correlation is strong.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "scatter",
+        "title": "A candle",
+        "x": {
+          "min": 0,
+          "max": 9,
+          "step": 1,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 100,
+          "step": 10,
+          "label": "Height (mm)"
+        },
+        "points": [
+          [1, 85],
+          [2, 80],
+          [3, 69],
+          [4, 63],
+          [5, 50],
+          [6, 45],
+          [7, 32],
+          [8, 25]
+        ]
+      },
+      "figure_check": {
+        "measure": "correlation",
+        "sign": "negative",
+        "at_least": 0.9
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No correlation"
+        },
+        {
+          "id": "b",
+          "text_md": "Strong negative"
+        },
+        {
+          "id": "c",
+          "text_md": "Weak negative"
+        },
+        {
+          "id": "d",
+          "text_md": "Strong positive"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t243-4",
+      "stem_md": "The scatter graph shows two sets of data.\n\nWhich type of correlation does it show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "As one quantity goes up, look at what the other one does: here it goes up. That gives the sign.\n\nThe points lie close to a straight line, so the correlation is strong.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "scatter",
+        "title": "Plants",
+        "x": {
+          "min": 0,
+          "max": 9,
+          "step": 1,
+          "label": "Weeks"
+        },
+        "y": {
+          "min": 0,
+          "max": 100,
+          "step": 10,
+          "label": "Height (cm)"
+        },
+        "points": [
+          [1, 18],
+          [2, 22],
+          [3, 34],
+          [4, 45],
+          [5, 49],
+          [6, 62],
+          [7, 70],
+          [8, 84]
+        ]
+      },
+      "figure_check": {
+        "measure": "correlation",
+        "sign": "positive",
+        "at_least": 0.9
+      },
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No correlation"
+        },
+        {
+          "id": "b",
+          "text_md": "Strong positive"
+        },
+        {
+          "id": "c",
+          "text_md": "Weak positive"
+        },
+        {
+          "id": "d",
+          "text_md": "Strong negative"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
       "ref": "bank-t242-1",
       "stem_md": "The frequency polygon shows the lengths of some ribbons. The first class is from $100$ cm to $110$ cm, and all the classes are $10$ cm wide.\n\nHow many ribbons are shorter than $120$ cm?",
       "marks": 2,
@@ -1029,6 +1029,82 @@
       },
       "figure_check": {
         "by_eye": "8 + 7 = 15"
+      }
+    },
+    {
+      "ref": "bank-t242-5",
+      "stem_md": "The frequency polygon shows the lengths of some ribbons. The first class is from $30$ cm to $35$ cm, and all the classes are $5$ cm wide.\n\nHow many ribbons are shorter than $40$ cm?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each point stands over the middle of its class, and its height is the frequency.\n\nThe classes below $40$ cm are the first two: $6 + 9 = 15$ ribbons.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "units": ["ribbons"]
+      },
+      "figure": {
+        "kind": "frequency",
+        "title": "Lengths of ribbons",
+        "x": {
+          "min": 25,
+          "max": 60,
+          "step": 5,
+          "label": "Length (cm)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "edges": [30, 35, 40, 45, 50, 55],
+        "polygons": [
+          {
+            "values": [6, 9, 11, 4, 2]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "6 + 9 = 15"
+      }
+    },
+    {
+      "ref": "bank-t242-6",
+      "stem_md": "The frequency polygon shows the lengths of some ribbons. The first class is from $50$ cm to $60$ cm, and all the classes are $10$ cm wide.\n\nHow many ribbons are shorter than $70$ cm?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Each point stands over the middle of its class, and its height is the frequency.\n\nThe classes below $70$ cm are the first two: $3 + 11 = 14$ ribbons.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14,
+        "units": ["ribbons"]
+      },
+      "figure": {
+        "kind": "frequency",
+        "title": "Lengths of ribbons",
+        "x": {
+          "min": 40,
+          "max": 110,
+          "step": 10,
+          "label": "Length (cm)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 1,
+          "label": "Frequency"
+        },
+        "edges": [50, 60, 70, 80, 90, 100],
+        "polygons": [
+          {
+            "values": [3, 11, 8, 5, 4]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3 + 11 = 14"
       }
     },
     {
@@ -2044,278 +2120,290 @@
   ],
   "items": [
     {
-      "ref": "bank-t243-1",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-2-0a-scatter-graphs"
-    },
-    {
-      "ref": "bank-t243-2",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-2-0a-scatter-graphs"
-    },
-    {
-      "ref": "bank-t243-3",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-2-0a-scatter-graphs"
-    },
-    {
-      "ref": "bank-t243-4",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-2-0a-scatter-graphs"
-    },
-    {
       "ref": "bank-t239-1",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
     },
     {
       "ref": "bank-t239-2",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
     },
     {
       "ref": "bank-t239-3",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
     },
     {
       "ref": "bank-t239-4",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
     },
     {
       "ref": "bank-t239-5",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
     },
     {
       "ref": "bank-t239-6",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-3-0a-back-to-back-stem-and-leaf-diagrams"
     },
     {
-      "lesson": "15-2-0a-scatter-graphs",
-      "ref": "x15-sg-data-study",
-      "slot": 3,
+      "lesson": "15-4-0a-statistics-for-grouped-data",
+      "ref": "x15-gd-range-fish",
+      "slot": 2,
       "marks": 1
     },
     {
-      "lesson": "15-2-0a-scatter-graphs",
-      "ref": "x15-sg-data-sales",
-      "slot": 3,
+      "lesson": "15-4-0a-statistics-for-grouped-data",
+      "ref": "x15-gd-range-data",
+      "slot": 2,
       "marks": 1
     },
     {
-      "lesson": "15-2-0a-scatter-graphs",
-      "ref": "x15-sg-outlier-taxi",
-      "slot": 3,
+      "lesson": "15-4-0a-statistics-for-grouped-data",
+      "ref": "x15-gd-compare-planes",
+      "slot": 2,
       "marks": 1
     },
     {
-      "lesson": "15-2-0a-scatter-graphs",
-      "ref": "x15-sg-outlier-revision",
-      "slot": 3,
+      "lesson": "15-4-0a-statistics-for-grouped-data",
+      "ref": "x15-gd-compare-calls",
+      "slot": 2,
       "marks": 1
     },
     {
       "lesson": "15-2-0a-scatter-graphs",
       "ref": "x15-sg-describe-age-value",
-      "slot": 4,
+      "slot": 3,
       "marks": 1
     },
     {
       "lesson": "15-2-0a-scatter-graphs",
       "ref": "x15-sg-describe-arm-height",
-      "slot": 4,
+      "slot": 3,
       "marks": 1
     },
     {
       "lesson": "15-2-0a-scatter-graphs",
       "ref": "x15-sg-strength-a",
-      "slot": 4,
+      "slot": 3,
       "marks": 1
     },
     {
       "lesson": "15-2-0a-scatter-graphs",
       "ref": "x15-sg-strength-b",
-      "slot": 4,
+      "slot": 3,
       "marks": 1
     },
     {
       "lesson": "15-5-0a-comparing-two-sets-of-data",
       "ref": "rd24-dual-drinks",
-      "slot": 5,
+      "slot": 4,
       "marks": 1
     },
     {
       "lesson": "15-5-0a-comparing-two-sets-of-data",
       "ref": "x15-ct-dual-snacks",
-      "slot": 5,
+      "slot": 4,
       "marks": 1
     },
     {
       "lesson": "15-5-0a-comparing-two-sets-of-data",
       "ref": "rd33-compound-totals",
-      "slot": 5,
+      "slot": 4,
       "marks": 1
     },
     {
       "lesson": "15-5-0a-comparing-two-sets-of-data",
       "ref": "x15-ct-compound-tickets",
-      "slot": 5,
+      "slot": 4,
       "marks": 1
     },
     {
       "lesson": "15-2-0a-scatter-graphs",
       "ref": "x15-sg-outside-a",
-      "slot": 6,
+      "slot": 5,
       "marks": 1
     },
     {
       "lesson": "15-2-0a-scatter-graphs",
       "ref": "x15-sg-outside-b",
-      "slot": 6,
+      "slot": 5,
       "marks": 1
     },
     {
       "lesson": "15-2-0a-scatter-graphs",
       "ref": "x15-sg-cause-a",
-      "slot": 6,
+      "slot": 5,
       "marks": 1
     },
     {
       "lesson": "15-2-0a-scatter-graphs",
       "ref": "x15-sg-cause-b",
-      "slot": 6,
+      "slot": 5,
       "marks": 1
     },
     {
       "lesson": "15-5-0a-comparing-two-sets-of-data",
       "ref": "rd35-two-cities",
-      "slot": 7,
+      "slot": 6,
       "marks": 1
     },
     {
       "lesson": "15-5-0a-comparing-two-sets-of-data",
       "ref": "x15-ct-time-visitors",
-      "slot": 7,
+      "slot": 6,
       "marks": 1
     },
     {
       "lesson": "15-5-0a-comparing-two-sets-of-data",
       "ref": "rd42-audience-runners",
-      "slot": 7,
+      "slot": 6,
       "marks": 1
     },
     {
       "lesson": "15-5-0a-comparing-two-sets-of-data",
       "ref": "x15-ct-b2b-ages",
-      "slot": 7,
+      "slot": 6,
       "marks": 1
     },
     {
       "lesson": "15-5-0a-comparing-two-sets-of-data",
       "ref": "rd45-choose-scatter",
-      "slot": 8,
+      "slot": 7,
       "marks": 1
     },
     {
       "lesson": "15-5-0a-comparing-two-sets-of-data",
       "ref": "x15-ct-scatter-fuel",
-      "slot": 8,
+      "slot": 7,
       "marks": 1
     },
     {
       "lesson": "15-5-0a-comparing-two-sets-of-data",
       "ref": "x15-ct-wrong-pies",
-      "slot": 8,
+      "slot": 7,
       "marks": 1
     },
     {
       "lesson": "15-5-0a-comparing-two-sets-of-data",
       "ref": "x15-ct-wrong-mixed",
-      "slot": 8,
+      "slot": 7,
       "marks": 1
     },
     {
       "lesson": "15-1-0a-frequency-polygons",
       "ref": "x15-fp-mid-wait",
-      "slot": 9,
+      "slot": 8,
       "marks": 1
     },
     {
       "lesson": "15-1-0a-frequency-polygons",
       "ref": "x15-fp-mid-goals",
-      "slot": 9,
+      "slot": 8,
       "marks": 1
     },
     {
       "lesson": "15-1-0a-frequency-polygons",
       "ref": "x15-fp-total-cyclists",
-      "slot": 9,
+      "slot": 8,
       "marks": 1
     },
     {
       "lesson": "15-1-0a-frequency-polygons",
       "ref": "x15-fp-total-concert",
-      "slot": 9,
+      "slot": 8,
       "marks": 1
     },
     {
       "lesson": "15-1-0a-frequency-polygons",
       "ref": "x15-fp-compare-banks",
-      "slot": 10,
+      "slot": 9,
       "marks": 1
     },
     {
       "lesson": "15-1-0a-frequency-polygons",
       "ref": "x15-fp-compare-calls",
-      "slot": 10,
+      "slot": 9,
       "marks": 1
     },
     {
       "lesson": "15-1-0a-frequency-polygons",
       "ref": "x15-fp-mistake-age",
-      "slot": 10,
+      "slot": 9,
       "marks": 1
     },
     {
       "lesson": "15-1-0a-frequency-polygons",
       "ref": "x15-fp-mistake-sprint",
-      "slot": 10,
+      "slot": 9,
       "marks": 1
     },
     {
       "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
       "ref": "x15-bb-consistent-bank",
-      "slot": 11,
+      "slot": 10,
       "marks": 1
     },
     {
       "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
       "ref": "x15-bb-consistent-swim",
-      "slot": 11,
+      "slot": 10,
       "marks": 1
     },
     {
       "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
       "ref": "x15-bb-over-bank",
-      "slot": 11,
+      "slot": 10,
       "marks": 1
     },
     {
       "lesson": "15-3-0a-back-to-back-stem-and-leaf-diagrams",
       "ref": "x15-bb-over-swim",
+      "slot": 10,
+      "marks": 1
+    },
+    {
+      "ref": "bank-t241-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "bank-t241-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "bank-t241-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "ref": "bank-t241-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+    },
+    {
+      "lesson": "15-4-0a-statistics-for-grouped-data",
+      "ref": "x15-gd-mistake-fish",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "15-4-0a-statistics-for-grouped-data",
+      "ref": "x15-gd-mistake-data",
       "slot": 11,
       "marks": 1
     },
@@ -2368,62 +2456,50 @@
       "marks": 1
     },
     {
-      "lesson": "15-4-0a-statistics-for-grouped-data",
-      "ref": "x15-gd-range-fish",
-      "slot": 13,
-      "marks": 1
-    },
-    {
-      "lesson": "15-4-0a-statistics-for-grouped-data",
-      "ref": "x15-gd-range-data",
-      "slot": 13,
-      "marks": 1
-    },
-    {
-      "lesson": "15-4-0a-statistics-for-grouped-data",
-      "ref": "x15-gd-compare-planes",
-      "slot": 13,
-      "marks": 1
-    },
-    {
-      "lesson": "15-4-0a-statistics-for-grouped-data",
-      "ref": "x15-gd-compare-calls",
-      "slot": 13,
-      "marks": 1
-    },
-    {
-      "ref": "bank-t241-1",
+      "ref": "bank-t243-1",
       "slot": 13,
       "marks": 1,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-2-0a-scatter-graphs"
     },
     {
-      "ref": "bank-t241-2",
+      "ref": "bank-t243-2",
       "slot": 13,
       "marks": 1,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-2-0a-scatter-graphs"
     },
     {
-      "ref": "bank-t241-3",
+      "ref": "bank-t243-3",
       "slot": 13,
       "marks": 1,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-2-0a-scatter-graphs"
     },
     {
-      "ref": "bank-t241-4",
+      "ref": "bank-t243-4",
       "slot": 13,
       "marks": 1,
-      "teaches": "year-8/115-interpreting-and-discussing-results/15-4-0a-statistics-for-grouped-data"
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-2-0a-scatter-graphs"
     },
     {
-      "lesson": "15-4-0a-statistics-for-grouped-data",
-      "ref": "x15-gd-mistake-fish",
+      "lesson": "15-2-0a-scatter-graphs",
+      "ref": "x15-sg-data-study",
       "slot": 13,
       "marks": 1
     },
     {
-      "lesson": "15-4-0a-statistics-for-grouped-data",
-      "ref": "x15-gd-mistake-data",
+      "lesson": "15-2-0a-scatter-graphs",
+      "ref": "x15-sg-data-sales",
+      "slot": 13,
+      "marks": 1
+    },
+    {
+      "lesson": "15-2-0a-scatter-graphs",
+      "ref": "x15-sg-outlier-taxi",
+      "slot": 13,
+      "marks": 1
+    },
+    {
+      "lesson": "15-2-0a-scatter-graphs",
+      "ref": "x15-sg-outlier-revision",
       "slot": 13,
       "marks": 1
     },
@@ -2447,6 +2523,18 @@
     },
     {
       "ref": "bank-t242-4",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-1-0a-frequency-polygons"
+    },
+    {
+      "ref": "bank-t242-5",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/115-interpreting-and-discussing-results/15-1-0a-frequency-polygons"
+    },
+    {
+      "ref": "bank-t242-6",
       "slot": 14,
       "marks": 2,
       "teaches": "year-8/115-interpreting-and-discussing-results/15-1-0a-frequency-polygons"

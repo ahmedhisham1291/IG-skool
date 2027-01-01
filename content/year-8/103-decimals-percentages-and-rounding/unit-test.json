@@ -6,6 +6,264 @@
   "max_attempts": 4,
   "questions": [
     {
+      "ref": "bank-t292-1",
+      "stem_md": "Work out $10^3 \\times 29 \\times 10^{-2}$. Give your answer as an ordinary number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the powers of $10$ together: $10^3 \\times 10^{-2} = 10^{1}$.\n\n$29 \\times 10^{1} = 290$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 290,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t292-2",
+      "stem_md": "Work out $10^2 \\times 47 \\times 10^{-3}$. Give your answer as an ordinary number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the powers of $10$ together: $10^2 \\times 10^{-3} = 10^{-1}$.\n\n$47 \\times 10^{-1} = 4.7$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4.7,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t292-3",
+      "stem_md": "Work out $10^4 \\times 31 \\times 10^{-2}$. Give your answer as an ordinary number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the powers of $10$ together: $10^4 \\times 10^{-2} = 10^{2}$.\n\n$31 \\times 10^{2} = 3100$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3100,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t292-4",
+      "stem_md": "Work out $10^2 \\times 58 \\times 10^{-1}$. Give your answer as an ordinary number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the powers of $10$ together: $10^2 \\times 10^{-1} = 10^{1}$.\n\n$58 \\times 10^{1} = 580$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 580,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t292-5",
+      "stem_md": "Work out $10^4 \\times 36 \\times 10^{-3}$. Give your answer as an ordinary number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the powers of $10$ together: $10^4 \\times 10^{-3} = 10^{1}$.\n\n$36 \\times 10^{1} = 360$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 360,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t292-6",
+      "stem_md": "Work out $10^2 \\times 75 \\times 10^{-4}$. Give your answer as an ordinary number.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the powers of $10$ together: $10^2 \\times 10^{-4} = 10^{-2}$.\n\n$75 \\times 10^{-2} = 0.75$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.75,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t293-1",
+      "stem_md": "$n$ is a positive number. Which statement is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$10^3 = 1000$, and dividing a positive number by $1000$ makes it smaller. $10^2$ is $100$, not $20$, and $10^1$ is $10$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n \\times 10^1$ is equal to $n$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n \\div 10^2$ is $20$ times smaller than $n$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n \\div 10^3$ is smaller than $n$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n \\times 10^4$ is $40$ times bigger than $n$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t293-2",
+      "stem_md": "$n$ is a positive number. Which statement is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$10^{-2} = \\frac{1}{100}$, so $n$ becomes $100$ times smaller, but it stays positive. $10^0 = 1$ changes nothing. Dividing by $10^{-1} = 0.1$ makes $n$ bigger.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n \\times 10^0$ is $10$ times bigger than $n$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n \\times 10^{-2}$ is a negative number"
+        },
+        {
+          "id": "c",
+          "text_md": "$n \\div 10^{-1}$ is smaller than $n$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n \\times 10^{-2}$ is $100$ times smaller than $n$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t293-3",
+      "stem_md": "$n$ is a positive number. Which statement is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$10^4 = 10\\,000$. $10^0$ is $1$, so $n \\times 10^0$ is $n$, not $0$. $10^{-1} = 0.1$ makes $n$ smaller.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n \\times 10^{-1}$ is bigger than $n$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n \\times 10^0$ is equal to $0$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n \\times 10^4$ is $10\\,000$ times bigger than $n$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n \\div 10^2$ is $2$ times smaller than $n$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t293-4",
+      "stem_md": "$n$ is a positive number. Which statement is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$10^{-3} = 0.001$, and dividing by a number between $0$ and $1$ makes $n$ bigger. $10^3$ is $1000$, not $30$, and $n \\div 1 = n$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n \\div 10^{-3}$ is bigger than $n$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n \\div 10^0$ is equal to $0$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n \\div 10^{-3}$ is a negative number"
+        },
+        {
+          "id": "d",
+          "text_md": "$n \\times 10^3$ is $30$ times bigger than $n$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t293-5",
+      "stem_md": "$n$ is a positive number. Which statement is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$10^{-3} = \\frac{1}{1000}$, so $n$ becomes $1000$ times smaller. $10^2$ is $100$, not $20$, and $10^0$ is $1$, which changes nothing.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n \\times 10^{-3}$ is $1000$ times smaller than $n$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n \\div 10^0$ is $10$ times smaller than $n$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n \\times 10^{-3}$ is $30$ times smaller than $n$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n \\times 10^2$ is $20$ times bigger than $n$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t293-6",
+      "stem_md": "$n$ is a positive number. Which statement is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$10^{-2} = 0.01$, and dividing by $0.01$ makes $n$ $100$ times bigger. A negative power is small, not negative, and $10^1$ is $10$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n \\times 10^1$ is equal to $n$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n \\div 10^{-2}$ is $100$ times bigger than $n$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n \\div 10^{-2}$ is $100$ times smaller than $n$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n \\times 10^{-1}$ is a negative number"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
       "ref": "own-103-3-2-0a-k2-1",
       "stem_md": "Ahmed works out $0.62 \\times 48$ on a calculator and gets $297.6$. How do you see that this is wrong?",
       "marks": 1,
@@ -870,266 +1128,6 @@
       }
     },
     {
-      "ref": "own-103-3-2-0b-k1-1",
-      "stem_md": "Work out $(-0.6) \\times 0.7$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Work out the size first, without the signs: $0.6 \\times 0.7 = 0.42$.\n\nThen the sign: equal signs give a positive answer, different signs a negative one.\n\nThe answer is **$-0.42$**.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": -0.42,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "own-103-3-2-0b-k1-2",
-      "stem_md": "Work out $(-1.2) \\times (-0.4)$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Work out the size first, without the signs: $1.2 \\times 0.4 = 0.48$.\n\nThen the sign: equal signs give a positive answer, different signs a negative one.\n\nThe answer is **$0.48$**.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 0.48,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "own-103-3-2-0b-k1-3",
-      "stem_md": "Work out $0.05 \\times (-8)$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Work out the size first, without the signs: $0.05 \\times 8 = 0.4$.\n\nThen the sign: equal signs give a positive answer, different signs a negative one.\n\nThe answer is **$-0.4$**.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": -0.4,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "own-103-3-2-0b-k1-4",
-      "stem_md": "Work out $(-0.3) \\times (-0.3)$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Work out the size first, without the signs: $0.3 \\times 0.3 = 0.09$.\n\nThen the sign: equal signs give a positive answer, different signs a negative one.\n\nThe answer is **$0.09$**.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 0.09,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "own-103-3-2-0b-k2-1",
-      "stem_md": "Work out $-4.8 \\div 0.6$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Multiply both numbers by $10$, so that you divide by a whole number: $48 \\div 6$.\n\nThen the sign: equal signs give a positive answer, different signs a negative one.\n\nThe answer is **$-8$**.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": -8,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "own-103-3-2-0b-k2-2",
-      "stem_md": "Work out $-2.7 \\div (-0.9)$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Multiply both numbers by $10$, so that you divide by a whole number: $27 \\div 9$.\n\nThen the sign: equal signs give a positive answer, different signs a negative one.\n\nThe answer is **$3$**.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 3,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "own-103-3-2-0b-k2-3",
-      "stem_md": "Work out $3.5 \\div (-0.05)$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Multiply both numbers by $100$, so that you divide by a whole number: $350 \\div 5$.\n\nThen the sign: equal signs give a positive answer, different signs a negative one.\n\nThe answer is **$-70$**.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": -70,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "own-103-3-2-0b-k2-4",
-      "stem_md": "Work out $-0.64 \\div 0.8$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Multiply both numbers by $10$, so that you divide by a whole number: $6.4 \\div 8$.\n\nThen the sign: equal signs give a positive answer, different signs a negative one.\n\nThe answer is **$-0.8$**.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": -0.8,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t135-1",
-      "stem_md": "Work out $35.8 \\times 10^3$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "$10^3 = 1000$, so the digits move $3$ places to the left.\n\n$35.8 \\times 1000 = 35800$. Do not just write $3$ zeros at the end.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 35800,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t135-2",
-      "stem_md": "Work out $0.47 \\times 10^4$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "$10^4 = 10000$, so the digits move $4$ places to the left.\n\n$0.47 \\times 10000 = 4700$. Do not just write $4$ zeros at the end.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 4700,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t135-3",
-      "stem_md": "Work out $2.06 \\times 10^3$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "$10^3 = 1000$, so the digits move $3$ places to the left.\n\n$2.06 \\times 1000 = 2060$. Do not just write $3$ zeros at the end.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 2060,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t135-4",
-      "stem_md": "Work out $0.913 \\times 10^5$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "$10^5 = 100000$, so the digits move $5$ places to the left.\n\n$0.913 \\times 100000 = 91300$. Do not just write $5$ zeros at the end.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 91300,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t135-5",
-      "stem_md": "Work out $4.29 \\times 10^4$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "$10^4 = 10000$, so the digits move $4$ places to the left.\n\n$4.29 \\times 10000 = 42900$. Do not just write $4$ zeros at the end.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 42900,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t135-6",
-      "stem_md": "Work out $0.065 \\times 10^3$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "$10^3 = 1000$, so the digits move $3$ places to the left.\n\n$0.065 \\times 1000 = 65$. Do not just write $3$ zeros at the end.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 65,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t136-1",
-      "stem_md": "Work out $40.5 \\times 10^{-3}$. Give your answer as a decimal.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Multiplying by $10^{-3}$ is the same as dividing by $10^3 = 1000$.\n\n$40.5 \\div 1000 = 0.0405$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 0.0405,
-        "form": "decimal"
-      }
-    },
-    {
-      "ref": "bank-t136-2",
-      "stem_md": "Work out $7.2 \\times 10^{-2}$. Give your answer as a decimal.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Multiplying by $10^{-2}$ is the same as dividing by $10^2 = 100$.\n\n$7.2 \\div 100 = 0.072$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 0.072,
-        "form": "decimal"
-      }
-    },
-    {
-      "ref": "bank-t136-3",
-      "stem_md": "Work out $386 \\times 10^{-4}$. Give your answer as a decimal.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Multiplying by $10^{-4}$ is the same as dividing by $10^4 = 10000$.\n\n$386 \\div 10000 = 0.0386$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 0.0386,
-        "form": "decimal"
-      }
-    },
-    {
-      "ref": "bank-t136-4",
-      "stem_md": "Work out $50.9 \\times 10^{-3}$. Give your answer as a decimal.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Multiplying by $10^{-3}$ is the same as dividing by $10^3 = 1000$.\n\n$50.9 \\div 1000 = 0.0509$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 0.0509,
-        "form": "decimal"
-      }
-    },
-    {
-      "ref": "bank-t136-5",
-      "stem_md": "Work out $63.5 \\times 10^{-2}$. Give your answer as a decimal.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Multiplying by $10^{-2}$ is the same as dividing by $10^2 = 100$.\n\n$63.5 \\div 100 = 0.635$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 0.635,
-        "form": "decimal"
-      }
-    },
-    {
-      "ref": "bank-t136-6",
-      "stem_md": "Work out $480 \\times 10^{-5}$. Give your answer as a decimal.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Multiplying by $10^{-5}$ is the same as dividing by $10^5 = 100000$.\n\n$480 \\div 100000 = 0.0048$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 0.0048,
-        "form": "decimal"
-      }
-    },
-    {
       "ref": "bank-t141-1",
       "stem_md": "Which is the best estimate of $104.37 \\times 0.615$?",
       "marks": 1,
@@ -1430,261 +1428,263 @@
       }
     },
     {
-      "ref": "bank-t292-1",
-      "stem_md": "Work out $10^3 \\times 29 \\times 10^{-2}$. Give your answer as an ordinary number.",
+      "ref": "own-103-3-2-0b-k1-1",
+      "stem_md": "Work out $(-0.6) \\times 0.7$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Put the powers of $10$ together: $10^3 \\times 10^{-2} = 10^{1}$.\n\n$29 \\times 10^{1} = 290$.",
+      "solution_md": "Work out the size first, without the signs: $0.6 \\times 0.7 = 0.42$.\n\nThen the sign: equal signs give a positive answer, different signs a negative one.\n\nThe answer is **$-0.42$**.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 290,
+        "value": -0.42,
         "form": "number"
       }
     },
     {
-      "ref": "bank-t292-2",
-      "stem_md": "Work out $10^2 \\times 47 \\times 10^{-3}$. Give your answer as an ordinary number.",
+      "ref": "own-103-3-2-0b-k1-2",
+      "stem_md": "Work out $(-1.2) \\times (-0.4)$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Put the powers of $10$ together: $10^2 \\times 10^{-3} = 10^{-1}$.\n\n$47 \\times 10^{-1} = 4.7$.",
+      "solution_md": "Work out the size first, without the signs: $1.2 \\times 0.4 = 0.48$.\n\nThen the sign: equal signs give a positive answer, different signs a negative one.\n\nThe answer is **$0.48$**.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 4.7,
+        "value": 0.48,
         "form": "number"
       }
     },
     {
-      "ref": "bank-t292-3",
-      "stem_md": "Work out $10^4 \\times 31 \\times 10^{-2}$. Give your answer as an ordinary number.",
+      "ref": "own-103-3-2-0b-k1-3",
+      "stem_md": "Work out $0.05 \\times (-8)$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Put the powers of $10$ together: $10^4 \\times 10^{-2} = 10^{2}$.\n\n$31 \\times 10^{2} = 3100$.",
+      "solution_md": "Work out the size first, without the signs: $0.05 \\times 8 = 0.4$.\n\nThen the sign: equal signs give a positive answer, different signs a negative one.\n\nThe answer is **$-0.4$**.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 3100,
+        "value": -0.4,
         "form": "number"
       }
     },
     {
-      "ref": "bank-t292-4",
-      "stem_md": "Work out $10^2 \\times 58 \\times 10^{-1}$. Give your answer as an ordinary number.",
+      "ref": "own-103-3-2-0b-k1-4",
+      "stem_md": "Work out $(-0.3) \\times (-0.3)$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Put the powers of $10$ together: $10^2 \\times 10^{-1} = 10^{1}$.\n\n$58 \\times 10^{1} = 580$.",
+      "solution_md": "Work out the size first, without the signs: $0.3 \\times 0.3 = 0.09$.\n\nThen the sign: equal signs give a positive answer, different signs a negative one.\n\nThe answer is **$0.09$**.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 580,
+        "value": 0.09,
         "form": "number"
       }
     },
     {
-      "ref": "bank-t292-5",
-      "stem_md": "Work out $10^4 \\times 36 \\times 10^{-3}$. Give your answer as an ordinary number.",
+      "ref": "own-103-3-2-0b-k2-1",
+      "stem_md": "Work out $-4.8 \\div 0.6$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Put the powers of $10$ together: $10^4 \\times 10^{-3} = 10^{1}$.\n\n$36 \\times 10^{1} = 360$.",
+      "solution_md": "Multiply both numbers by $10$, so that you divide by a whole number: $48 \\div 6$.\n\nThen the sign: equal signs give a positive answer, different signs a negative one.\n\nThe answer is **$-8$**.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 360,
+        "value": -8,
         "form": "number"
       }
     },
     {
-      "ref": "bank-t292-6",
-      "stem_md": "Work out $10^2 \\times 75 \\times 10^{-4}$. Give your answer as an ordinary number.",
+      "ref": "own-103-3-2-0b-k2-2",
+      "stem_md": "Work out $-2.7 \\div (-0.9)$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "Put the powers of $10$ together: $10^2 \\times 10^{-4} = 10^{-2}$.\n\n$75 \\times 10^{-2} = 0.75$.",
+      "solution_md": "Multiply both numbers by $10$, so that you divide by a whole number: $27 \\div 9$.\n\nThen the sign: equal signs give a positive answer, different signs a negative one.\n\nThe answer is **$3$**.",
       "tags": ["level-1"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.75,
+        "value": 3,
         "form": "number"
       }
     },
     {
-      "ref": "bank-t293-1",
-      "stem_md": "$n$ is a positive number. Which statement is true?",
+      "ref": "own-103-3-2-0b-k2-3",
+      "stem_md": "Work out $3.5 \\div (-0.05)$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "$10^3 = 1000$, and dividing a positive number by $1000$ makes it smaller. $10^2$ is $100$, not $20$, and $10^1$ is $10$.",
+      "solution_md": "Multiply both numbers by $100$, so that you divide by a whole number: $350 \\div 5$.\n\nThen the sign: equal signs give a positive answer, different signs a negative one.\n\nThe answer is **$-70$**.",
       "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$n \\times 10^1$ is equal to $n$"
-        },
-        {
-          "id": "b",
-          "text_md": "$n \\div 10^2$ is $20$ times smaller than $n$"
-        },
-        {
-          "id": "c",
-          "text_md": "$n \\div 10^3$ is smaller than $n$"
-        },
-        {
-          "id": "d",
-          "text_md": "$n \\times 10^4$ is $40$ times bigger than $n$"
-        }
-      ],
+      "type": "numeric",
       "answer_key": {
-        "correct": "c"
+        "value": -70,
+        "form": "number"
       }
     },
     {
-      "ref": "bank-t293-2",
-      "stem_md": "$n$ is a positive number. Which statement is true?",
+      "ref": "own-103-3-2-0b-k2-4",
+      "stem_md": "Work out $-0.64 \\div 0.8$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "$10^{-2} = \\frac{1}{100}$, so $n$ becomes $100$ times smaller, but it stays positive. $10^0 = 1$ changes nothing. Dividing by $10^{-1} = 0.1$ makes $n$ bigger.",
+      "solution_md": "Multiply both numbers by $10$, so that you divide by a whole number: $6.4 \\div 8$.\n\nThen the sign: equal signs give a positive answer, different signs a negative one.\n\nThe answer is **$-0.8$**.",
       "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$n \\times 10^0$ is $10$ times bigger than $n$"
-        },
-        {
-          "id": "b",
-          "text_md": "$n \\times 10^{-2}$ is a negative number"
-        },
-        {
-          "id": "c",
-          "text_md": "$n \\div 10^{-1}$ is smaller than $n$"
-        },
-        {
-          "id": "d",
-          "text_md": "$n \\times 10^{-2}$ is $100$ times smaller than $n$"
-        }
-      ],
+      "type": "numeric",
       "answer_key": {
-        "correct": "d"
+        "value": -0.8,
+        "form": "number"
       }
     },
     {
-      "ref": "bank-t293-3",
-      "stem_md": "$n$ is a positive number. Which statement is true?",
+      "ref": "bank-t135-1",
+      "stem_md": "Work out $35.8 \\times 10^3$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "$10^4 = 10\\,000$. $10^0$ is $1$, so $n \\times 10^0$ is $n$, not $0$. $10^{-1} = 0.1$ makes $n$ smaller.",
+      "solution_md": "$10^3 = 1000$, so the digits move $3$ places to the left.\n\n$35.8 \\times 1000 = 35800$. Do not just write $3$ zeros at the end.",
       "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$n \\times 10^{-1}$ is bigger than $n$"
-        },
-        {
-          "id": "b",
-          "text_md": "$n \\times 10^0$ is equal to $0$"
-        },
-        {
-          "id": "c",
-          "text_md": "$n \\times 10^4$ is $10\\,000$ times bigger than $n$"
-        },
-        {
-          "id": "d",
-          "text_md": "$n \\div 10^2$ is $2$ times smaller than $n$"
-        }
-      ],
+      "type": "numeric",
       "answer_key": {
-        "correct": "c"
+        "value": 35800,
+        "form": "number"
       }
     },
     {
-      "ref": "bank-t293-4",
-      "stem_md": "$n$ is a positive number. Which statement is true?",
+      "ref": "bank-t135-2",
+      "stem_md": "Work out $0.47 \\times 10^4$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "$10^{-3} = 0.001$, and dividing by a number between $0$ and $1$ makes $n$ bigger. $10^3$ is $1000$, not $30$, and $n \\div 1 = n$.",
+      "solution_md": "$10^4 = 10000$, so the digits move $4$ places to the left.\n\n$0.47 \\times 10000 = 4700$. Do not just write $4$ zeros at the end.",
       "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$n \\div 10^{-3}$ is bigger than $n$"
-        },
-        {
-          "id": "b",
-          "text_md": "$n \\div 10^0$ is equal to $0$"
-        },
-        {
-          "id": "c",
-          "text_md": "$n \\div 10^{-3}$ is a negative number"
-        },
-        {
-          "id": "d",
-          "text_md": "$n \\times 10^3$ is $30$ times bigger than $n$"
-        }
-      ],
+      "type": "numeric",
       "answer_key": {
-        "correct": "a"
+        "value": 4700,
+        "form": "number"
       }
     },
     {
-      "ref": "bank-t293-5",
-      "stem_md": "$n$ is a positive number. Which statement is true?",
+      "ref": "bank-t135-3",
+      "stem_md": "Work out $2.06 \\times 10^3$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "$10^{-3} = \\frac{1}{1000}$, so $n$ becomes $1000$ times smaller. $10^2$ is $100$, not $20$, and $10^0$ is $1$, which changes nothing.",
+      "solution_md": "$10^3 = 1000$, so the digits move $3$ places to the left.\n\n$2.06 \\times 1000 = 2060$. Do not just write $3$ zeros at the end.",
       "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$n \\times 10^{-3}$ is $1000$ times smaller than $n$"
-        },
-        {
-          "id": "b",
-          "text_md": "$n \\div 10^0$ is $10$ times smaller than $n$"
-        },
-        {
-          "id": "c",
-          "text_md": "$n \\times 10^{-3}$ is $30$ times smaller than $n$"
-        },
-        {
-          "id": "d",
-          "text_md": "$n \\times 10^2$ is $20$ times bigger than $n$"
-        }
-      ],
+      "type": "numeric",
       "answer_key": {
-        "correct": "a"
+        "value": 2060,
+        "form": "number"
       }
     },
     {
-      "ref": "bank-t293-6",
-      "stem_md": "$n$ is a positive number. Which statement is true?",
+      "ref": "bank-t135-4",
+      "stem_md": "Work out $0.913 \\times 10^5$.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "$10^{-2} = 0.01$, and dividing by $0.01$ makes $n$ $100$ times bigger. A negative power is small, not negative, and $10^1$ is $10$.",
+      "solution_md": "$10^5 = 100000$, so the digits move $5$ places to the left.\n\n$0.913 \\times 100000 = 91300$. Do not just write $5$ zeros at the end.",
       "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$n \\times 10^1$ is equal to $n$"
-        },
-        {
-          "id": "b",
-          "text_md": "$n \\div 10^{-2}$ is $100$ times bigger than $n$"
-        },
-        {
-          "id": "c",
-          "text_md": "$n \\div 10^{-2}$ is $100$ times smaller than $n$"
-        },
-        {
-          "id": "d",
-          "text_md": "$n \\times 10^{-1}$ is a negative number"
-        }
-      ],
+      "type": "numeric",
       "answer_key": {
-        "correct": "b"
+        "value": 91300,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t135-5",
+      "stem_md": "Work out $4.29 \\times 10^4$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$10^4 = 10000$, so the digits move $4$ places to the left.\n\n$4.29 \\times 10000 = 42900$. Do not just write $4$ zeros at the end.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 42900,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t135-6",
+      "stem_md": "Work out $0.065 \\times 10^3$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$10^3 = 1000$, so the digits move $3$ places to the left.\n\n$0.065 \\times 1000 = 65$. Do not just write $3$ zeros at the end.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 65,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t136-1",
+      "stem_md": "Work out $40.5 \\times 10^{-3}$. Give your answer as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by $10^{-3}$ is the same as dividing by $10^3 = 1000$.\n\n$40.5 \\div 1000 = 0.0405$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.0405,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "bank-t136-2",
+      "stem_md": "Work out $7.2 \\times 10^{-2}$. Give your answer as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by $10^{-2}$ is the same as dividing by $10^2 = 100$.\n\n$7.2 \\div 100 = 0.072$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.072,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "bank-t136-3",
+      "stem_md": "Work out $386 \\times 10^{-4}$. Give your answer as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by $10^{-4}$ is the same as dividing by $10^4 = 10000$.\n\n$386 \\div 10000 = 0.0386$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.0386,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "bank-t136-4",
+      "stem_md": "Work out $50.9 \\times 10^{-3}$. Give your answer as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by $10^{-3}$ is the same as dividing by $10^3 = 1000$.\n\n$50.9 \\div 1000 = 0.0509$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.0509,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "bank-t136-5",
+      "stem_md": "Work out $63.5 \\times 10^{-2}$. Give your answer as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by $10^{-2}$ is the same as dividing by $10^2 = 100$.\n\n$63.5 \\div 100 = 0.635$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.635,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "bank-t136-6",
+      "stem_md": "Work out $480 \\times 10^{-5}$. Give your answer as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiplying by $10^{-5}$ is the same as dividing by $10^5 = 100000$.\n\n$480 \\div 100000 = 0.0048$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.0048,
+        "form": "decimal"
       }
     },
     {
@@ -2520,535 +2520,535 @@
   ],
   "items": [
     {
-      "ref": "own-103-3-2-0a-k2-1",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
-    },
-    {
-      "ref": "own-103-3-2-0a-k2-2",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
-    },
-    {
-      "ref": "own-103-3-2-0a-k2-3",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
-    },
-    {
-      "ref": "own-103-3-2-0a-k2-4",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
-    },
-    {
-      "ref": "own-103-3-2-0a-k2-5",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
-    },
-    {
-      "ref": "own-103-3-2-0a-k2-6",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
-    },
-    {
-      "ref": "own-103-3-2-0a-k3-1",
-      "slot": 2,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
-    },
-    {
-      "ref": "own-103-3-2-0a-k3-2",
-      "slot": 2,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
-    },
-    {
-      "ref": "own-103-3-2-0a-k3-3",
-      "slot": 2,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
-    },
-    {
-      "ref": "own-103-3-2-0a-k3-4",
-      "slot": 2,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
-    },
-    {
-      "ref": "own-103-3-2-0a-k3-5",
-      "slot": 2,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
-    },
-    {
-      "ref": "own-103-3-2-0a-k3-6",
-      "slot": 2,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
-    },
-    {
-      "ref": "bank-t143-1",
-      "slot": 3,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
-    },
-    {
-      "ref": "bank-t143-2",
-      "slot": 3,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
-    },
-    {
-      "ref": "bank-t143-3",
-      "slot": 3,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
-    },
-    {
-      "ref": "bank-t143-4",
-      "slot": 3,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
-    },
-    {
-      "ref": "bank-t143-5",
-      "slot": 3,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
-    },
-    {
-      "ref": "bank-t143-6",
-      "slot": 3,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
-    },
-    {
-      "ref": "bank-t147-1",
-      "slot": 4,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "bank-t147-2",
-      "slot": 4,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "bank-t147-3",
-      "slot": 4,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "bank-t147-4",
-      "slot": 4,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "bank-t147-5",
-      "slot": 4,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "bank-t147-6",
-      "slot": 4,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "bank-t148-1",
-      "slot": 5,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "bank-t148-2",
-      "slot": 5,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "bank-t148-3",
-      "slot": 5,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "bank-t148-4",
-      "slot": 5,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "bank-t148-5",
-      "slot": 5,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "bank-t148-6",
-      "slot": 5,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "bank-t149-1",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "bank-t149-2",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "bank-t149-3",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "bank-t149-4",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "bank-t149-5",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "bank-t149-6",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "own-103-3-4-0a-k1-1",
-      "slot": 7,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "own-103-3-4-0a-k1-2",
-      "slot": 7,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "own-103-3-4-0a-k1-3",
-      "slot": 7,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "own-103-3-4-0a-k1-4",
-      "slot": 7,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "own-103-3-4-0a-k1-5",
-      "slot": 7,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "ref": "own-103-3-4-0a-k1-6",
-      "slot": 7,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
-    },
-    {
-      "lesson": "3-2-0b-decimals-and-negative-numbers",
-      "ref": "dd46-negative",
-      "slot": 8,
-      "marks": 1
-    },
-    {
-      "lesson": "3-2-0b-decimals-and-negative-numbers",
-      "ref": "md-e20-negative",
-      "slot": 8,
-      "marks": 1
-    },
-    {
-      "lesson": "3-2-0b-decimals-and-negative-numbers",
-      "ref": "md-e21-order",
-      "slot": 8,
-      "marks": 1
-    },
-    {
-      "lesson": "3-2-0a-estimating-with-decimals",
-      "ref": "md-e04-best-estimate",
-      "slot": 8,
-      "marks": 1
-    },
-    {
-      "lesson": "3-2-0a-estimating-with-decimals",
-      "ref": "dd19-estimate",
-      "slot": 8,
-      "marks": 1
-    },
-    {
-      "ref": "own-103-3-2-0b-k1-1",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
-    },
-    {
-      "ref": "own-103-3-2-0b-k1-2",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
-    },
-    {
-      "ref": "own-103-3-2-0b-k1-3",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
-    },
-    {
-      "ref": "own-103-3-2-0b-k1-4",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
-    },
-    {
-      "ref": "own-103-3-2-0b-k2-1",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
-    },
-    {
-      "ref": "own-103-3-2-0b-k2-2",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
-    },
-    {
-      "ref": "own-103-3-2-0b-k2-3",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
-    },
-    {
-      "ref": "own-103-3-2-0b-k2-4",
-      "slot": 9,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
-    },
-    {
-      "ref": "bank-t135-1",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
-    },
-    {
-      "ref": "bank-t135-2",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
-    },
-    {
-      "ref": "bank-t135-3",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
-    },
-    {
-      "ref": "bank-t135-4",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
-    },
-    {
-      "ref": "bank-t135-5",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
-    },
-    {
-      "ref": "bank-t135-6",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
-    },
-    {
-      "ref": "bank-t136-1",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
-    },
-    {
-      "ref": "bank-t136-2",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
-    },
-    {
-      "ref": "bank-t136-3",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
-    },
-    {
-      "ref": "bank-t136-4",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
-    },
-    {
-      "ref": "bank-t136-5",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
-    },
-    {
-      "ref": "bank-t136-6",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
-    },
-    {
-      "ref": "bank-t141-1",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
-    },
-    {
-      "ref": "bank-t141-2",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
-    },
-    {
-      "ref": "bank-t141-3",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
-    },
-    {
-      "ref": "bank-t141-4",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
-    },
-    {
-      "ref": "own-103-3-2-0a-k1-1",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
-    },
-    {
-      "ref": "own-103-3-2-0a-k1-2",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
-    },
-    {
-      "ref": "own-103-3-2-0a-k1-3",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
-    },
-    {
-      "ref": "own-103-3-2-0a-k1-4",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
-    },
-    {
-      "ref": "own-103-3-2-0a-k1-5",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
-    },
-    {
-      "ref": "own-103-3-2-0a-k1-6",
-      "slot": 11,
-      "marks": 1,
-      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
-    },
-    {
       "ref": "bank-t292-1",
-      "slot": 12,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
     },
     {
       "ref": "bank-t292-2",
-      "slot": 12,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
     },
     {
       "ref": "bank-t292-3",
-      "slot": 12,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
     },
     {
       "ref": "bank-t292-4",
-      "slot": 12,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
     },
     {
       "ref": "bank-t292-5",
-      "slot": 12,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
     },
     {
       "ref": "bank-t292-6",
-      "slot": 12,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
     },
     {
       "ref": "bank-t293-1",
-      "slot": 12,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
     },
     {
       "ref": "bank-t293-2",
-      "slot": 12,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
     },
     {
       "ref": "bank-t293-3",
-      "slot": 12,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
     },
     {
       "ref": "bank-t293-4",
-      "slot": 12,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
     },
     {
       "ref": "bank-t293-5",
-      "slot": 12,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
     },
     {
       "ref": "bank-t293-6",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
+    },
+    {
+      "ref": "own-103-3-2-0a-k2-1",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "own-103-3-2-0a-k2-2",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "own-103-3-2-0a-k2-3",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "own-103-3-2-0a-k2-4",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "own-103-3-2-0a-k2-5",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "own-103-3-2-0a-k2-6",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "own-103-3-2-0a-k3-1",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "own-103-3-2-0a-k3-2",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "own-103-3-2-0a-k3-3",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "own-103-3-2-0a-k3-4",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "own-103-3-2-0a-k3-5",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "own-103-3-2-0a-k3-6",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "bank-t143-1",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
+    },
+    {
+      "ref": "bank-t143-2",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
+    },
+    {
+      "ref": "bank-t143-3",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
+    },
+    {
+      "ref": "bank-t143-4",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
+    },
+    {
+      "ref": "bank-t143-5",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
+    },
+    {
+      "ref": "bank-t143-6",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-3-0a-compound-percentages"
+    },
+    {
+      "ref": "bank-t147-1",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "bank-t147-2",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "bank-t147-3",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "bank-t147-4",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "bank-t147-5",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "bank-t147-6",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "bank-t148-1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "bank-t148-2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "bank-t148-3",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "bank-t148-4",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "bank-t148-5",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "bank-t148-6",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "bank-t149-1",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "bank-t149-2",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "bank-t149-3",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "bank-t149-4",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "bank-t149-5",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "bank-t149-6",
+      "slot": 8,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "own-103-3-4-0a-k1-1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "own-103-3-4-0a-k1-2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "own-103-3-4-0a-k1-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "own-103-3-4-0a-k1-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "own-103-3-4-0a-k1-5",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "own-103-3-4-0a-k1-6",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-4-0a-upper-and-lower-bounds"
+    },
+    {
+      "ref": "bank-t141-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "bank-t141-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "bank-t141-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "bank-t141-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "own-103-3-2-0a-k1-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "own-103-3-2-0a-k1-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "own-103-3-2-0a-k1-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "own-103-3-2-0a-k1-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "own-103-3-2-0a-k1-5",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "ref": "own-103-3-2-0a-k1-6",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0a-estimating-with-decimals"
+    },
+    {
+      "lesson": "3-2-0a-estimating-with-decimals",
+      "ref": "md-e04-best-estimate",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "3-2-0a-estimating-with-decimals",
+      "ref": "dd19-estimate",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "3-2-0b-decimals-and-negative-numbers",
+      "ref": "dd46-negative",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "3-2-0b-decimals-and-negative-numbers",
+      "ref": "md-e20-negative",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "lesson": "3-2-0b-decimals-and-negative-numbers",
+      "ref": "md-e21-order",
+      "slot": 11,
+      "marks": 1
+    },
+    {
+      "ref": "own-103-3-2-0b-k1-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
+    },
+    {
+      "ref": "own-103-3-2-0b-k1-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
+    },
+    {
+      "ref": "own-103-3-2-0b-k1-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
+    },
+    {
+      "ref": "own-103-3-2-0b-k1-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
+    },
+    {
+      "ref": "own-103-3-2-0b-k2-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
+    },
+    {
+      "ref": "own-103-3-2-0b-k2-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
+    },
+    {
+      "ref": "own-103-3-2-0b-k2-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
+    },
+    {
+      "ref": "own-103-3-2-0b-k2-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-2-0b-decimals-and-negative-numbers"
+    },
+    {
+      "ref": "bank-t135-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
+    },
+    {
+      "ref": "bank-t135-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
+    },
+    {
+      "ref": "bank-t135-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
+    },
+    {
+      "ref": "bank-t135-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
+    },
+    {
+      "ref": "bank-t135-5",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
+    },
+    {
+      "ref": "bank-t135-6",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
+    },
+    {
+      "ref": "bank-t136-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
+    },
+    {
+      "ref": "bank-t136-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
+    },
+    {
+      "ref": "bank-t136-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
+    },
+    {
+      "ref": "bank-t136-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
+    },
+    {
+      "ref": "bank-t136-5",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"
+    },
+    {
+      "ref": "bank-t136-6",
       "slot": 12,
       "marks": 1,
       "teaches": "year-8/103-decimals-percentages-and-rounding/3-1-0a-powers-of-10"

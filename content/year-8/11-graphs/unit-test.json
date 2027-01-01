@@ -126,575 +126,55 @@
       }
     },
     {
-      "ref": "bank-t382-1",
-      "stem_md": "Which statement is true?",
+      "ref": "own-11-11-1-0a-k1-1",
+      "stem_md": "Hiring a ladder costs a fixed $30$ pounds and $15$ pounds for each day. The cost for $n$ days is $y$ pounds.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "For $x = 0$, $y = 8 \\times 0 + 7 = 7$, so $(0, 7)$ is on the line. $y = 5x - 2$ crosses the $y$-axis at $(0, -2)$, and $y = 2x + 6$ crosses the $x$-axis at $(-3, 0)$.",
+      "solution_md": "The part that grows is $15$ pounds for each day, so it is $15$ times $n$.\n\nThe fixed part is paid once, so add $30$.\n\nThe answer is **$15n + 30$**.",
       "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "The line $y = 5x - 2$ crosses the $y$-axis at $(0, 5)$"
-        },
-        {
-          "id": "b",
-          "text_md": "The point $(0, 7)$ is on the line $y = 8x + 7$"
-        },
-        {
-          "id": "c",
-          "text_md": "The point $(0, 0)$ is on the line $y = 2x + 1$"
-        },
-        {
-          "id": "d",
-          "text_md": "The line $y = 2x + 6$ crosses the $x$-axis at $(3, 0)$"
-        }
-      ],
+      "type": "exact",
       "answer_key": {
-        "correct": "b"
+        "accepted": ["15n+30"],
+        "form": "formula"
       }
     },
     {
-      "ref": "bank-t382-2",
-      "stem_md": "Which line goes through $(0, 0)$ and has a negative gradient?",
+      "ref": "own-11-11-1-0a-k1-2",
+      "stem_md": "Hiring a boat costs a fixed $120$ pounds and $75$ pounds for each hour. The cost for $h$ hours is $y$ pounds.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "A line through $(0, 0)$ has no number added at the end. The gradient is the number in front of $x$, and $-2$ is negative.",
+      "solution_md": "The part that grows is $75$ pounds for each hour, so it is $75$ times $h$.\n\nThe fixed part is paid once, so add $120$.\n\nThe answer is **$75h + 120$**.",
       "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$y = -2x + 5$"
-        },
-        {
-          "id": "b",
-          "text_md": "$y = 3 - x$"
-        },
-        {
-          "id": "c",
-          "text_md": "$y = 2x$"
-        },
-        {
-          "id": "d",
-          "text_md": "$y = -2x$"
-        }
-      ],
+      "type": "exact",
       "answer_key": {
-        "correct": "d"
+        "accepted": ["75h+120"],
+        "form": "formula"
       }
     },
     {
-      "ref": "bank-t382-3",
-      "stem_md": "Which two lines both have a positive gradient?",
+      "ref": "own-11-11-1-0a-k1-3",
+      "stem_md": "Hiring a tent costs a fixed $90$ pounds and $60$ pounds for each night. The cost for $n$ nights is $y$ pounds.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The gradient is the number in front of $x$: $1$ and $2$ are positive. In $4 - x$ and $7 - 2x$ the gradients are $-1$ and $-2$.",
+      "solution_md": "The part that grows is $60$ pounds for each night, so it is $60$ times $n$.\n\nThe fixed part is paid once, so add $90$.\n\nThe answer is **$60n + 90$**.",
       "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$y = 4 - x$ and $y = 2x - 3$"
-        },
-        {
-          "id": "b",
-          "text_md": "$y = x + 8$ and $y = 7 - 2x$"
-        },
-        {
-          "id": "c",
-          "text_md": "$y = x + 8$ and $y = 2x - 3$"
-        },
-        {
-          "id": "d",
-          "text_md": "$y = 4 - x$ and $y = 7 - 2x$"
-        }
-      ],
+      "type": "exact",
       "answer_key": {
-        "correct": "c"
+        "accepted": ["60n+90"],
+        "form": "formula"
       }
     },
     {
-      "ref": "bank-t382-4",
-      "stem_md": "Which two lines both cross the $y$-axis above $0$?",
+      "ref": "own-11-11-1-0a-k1-4",
+      "stem_md": "Hiring a hall costs a fixed $200$ pounds and $50$ pounds for each hour. The cost for $t$ hours is $y$ pounds.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The number without $x$ tells where the line crosses the $y$-axis: $3$ and $2$ are above $0$. $y = 5x$ crosses at $0$ itself.",
+      "solution_md": "The part that grows is $50$ pounds for each hour, so it is $50$ times $t$.\n\nThe fixed part is paid once, so add $200$.\n\nThe answer is **$50t + 200$**.",
       "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$y = x - 3$ and $y = 2 - x$"
-        },
-        {
-          "id": "b",
-          "text_md": "$y = -x + 3$ and $y = 2 - x$"
-        },
-        {
-          "id": "c",
-          "text_md": "$y = 5x$ and $y = x + 1$"
-        },
-        {
-          "id": "d",
-          "text_md": "$y = -x + 3$ and $y = 2x - 2$"
-        }
-      ],
+      "type": "exact",
       "answer_key": {
-        "correct": "b"
-      }
-    },
-    {
-      "ref": "bank-t077-1",
-      "stem_md": "Write down the gradient of the line $y = 5 + 3x$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Write the equation in the order $y = mx + c$: $y = 3x + 5$.\n\nThe gradient is the number that multiplies $x$, so it is $3$. The number on its own is the intercept.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 3
-      }
-    },
-    {
-      "ref": "bank-t077-2",
-      "stem_md": "Write down the gradient of the line $y = -7 + 4x$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Write the equation in the order $y = mx + c$: $y = 4x - 7$.\n\nThe gradient is the number that multiplies $x$, so it is $4$. The number on its own is the intercept.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 4
-      }
-    },
-    {
-      "ref": "bank-t077-3",
-      "stem_md": "Write down the gradient of the line $y = 9 - 2x$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Write the equation in the order $y = mx + c$: $y = -2x + 9$.\n\nThe gradient is the number that multiplies $x$, so it is $-2$. The number on its own is the intercept.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": -2
-      }
-    },
-    {
-      "ref": "bank-t077-4",
-      "stem_md": "Write down the gradient of the line $y = -1 - 6x$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Write the equation in the order $y = mx + c$: $y = -6x - 1$.\n\nThe gradient is the number that multiplies $x$, so it is $-6$. The number on its own is the intercept.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": -6
-      }
-    },
-    {
-      "ref": "bank-t078-1",
-      "stem_md": "Which line is parallel to $y = 3x - 7$?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 3x - 7$ is $3$. Look for the same number and the same sign in front of $x$, wherever it stands.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$y = 7 - 3x$"
-        },
-        {
-          "id": "b",
-          "text_md": "$y = 7x - 3$"
-        },
-        {
-          "id": "c",
-          "text_md": "$y = 7 + 3x$"
-        },
-        {
-          "id": "d",
-          "text_md": "$y = 3 + 7x$"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      }
-    },
-    {
-      "ref": "bank-t078-2",
-      "stem_md": "Which line is parallel to $y = 7x - 3$?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 7x - 3$ is $7$. Look for the same number and the same sign in front of $x$, wherever it stands.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$y = 3x - 7$"
-        },
-        {
-          "id": "b",
-          "text_md": "$y = 7 + 3x$"
-        },
-        {
-          "id": "c",
-          "text_md": "$y = 3 + 7x$"
-        },
-        {
-          "id": "d",
-          "text_md": "$y = 3 - 7x$"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      }
-    },
-    {
-      "ref": "bank-t078-3",
-      "stem_md": "Which line is parallel to $y = 5x - 2$?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 5x - 2$ is $5$. Look for the same number and the same sign in front of $x$, wherever it stands.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$y = 2x - 5$"
-        },
-        {
-          "id": "b",
-          "text_md": "$y = 2 + 5x$"
-        },
-        {
-          "id": "c",
-          "text_md": "$y = 5 + 2x$"
-        },
-        {
-          "id": "d",
-          "text_md": "$y = 2 - 5x$"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      }
-    },
-    {
-      "ref": "bank-t078-4",
-      "stem_md": "Which line is parallel to $y = 2x - 5$?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 2x - 5$ is $2$. Look for the same number and the same sign in front of $x$, wherever it stands.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$y = 2 + 5x$"
-        },
-        {
-          "id": "b",
-          "text_md": "$y = 5 + 2x$"
-        },
-        {
-          "id": "c",
-          "text_md": "$y = 5x - 2$"
-        },
-        {
-          "id": "d",
-          "text_md": "$y = 5 - 2x$"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      }
-    },
-    {
-      "ref": "own-11-11-4-0b-k1-1",
-      "stem_md": "The distance-time graph shows a drive at a steady speed.\n\nWork out the speed in km/h.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Speed is distance divided by time. Read a clear point at the end of the line: $180$ km after $3$ hours.\n\n$180 \\div 3 = 60$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 60,
-        "units": ["km/h"],
-        "unit_asked": true
-      },
-      "figure": {
-        "kind": "grid",
-        "square": false,
-        "x": {
-          "min": 0,
-          "max": 4,
-          "step": 0.5,
-          "label": "Time (hours)"
-        },
-        "y": {
-          "min": 0,
-          "max": 200,
-          "step": 20,
-          "label": "Distance (km)"
-        },
-        "paths": [
-          {
-            "points": [
-              [0, 0],
-              [3, 180]
-            ]
-          }
-        ]
-      },
-      "figure_check": {
-        "by_eye": "180/3 = 60"
-      }
-    },
-    {
-      "ref": "own-11-11-4-0b-k1-2",
-      "stem_md": "The distance-time graph shows a drive at a steady speed.\n\nWork out the speed in km/h.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Speed is distance divided by time. Read a clear point at the end of the line: $150$ km after $2$ hours.\n\n$150 \\div 2 = 75$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 75,
-        "units": ["km/h"],
-        "unit_asked": true
-      },
-      "figure": {
-        "kind": "grid",
-        "square": false,
-        "x": {
-          "min": 0,
-          "max": 4,
-          "step": 0.5,
-          "label": "Time (hours)"
-        },
-        "y": {
-          "min": 0,
-          "max": 200,
-          "step": 20,
-          "label": "Distance (km)"
-        },
-        "paths": [
-          {
-            "points": [
-              [0, 0],
-              [2, 150]
-            ]
-          }
-        ]
-      },
-      "figure_check": {
-        "by_eye": "150/2 = 75"
-      }
-    },
-    {
-      "ref": "own-11-11-4-0b-k1-3",
-      "stem_md": "The distance-time graph shows a drive at a steady speed.\n\nWork out the speed in km/h.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Speed is distance divided by time. Read a clear point at the end of the line: $200$ km after $4$ hours.\n\n$200 \\div 4 = 50$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 50,
-        "units": ["km/h"],
-        "unit_asked": true
-      },
-      "figure": {
-        "kind": "grid",
-        "square": false,
-        "x": {
-          "min": 0,
-          "max": 4,
-          "step": 0.5,
-          "label": "Time (hours)"
-        },
-        "y": {
-          "min": 0,
-          "max": 200,
-          "step": 20,
-          "label": "Distance (km)"
-        },
-        "paths": [
-          {
-            "points": [
-              [0, 0],
-              [4, 200]
-            ]
-          }
-        ]
-      },
-      "figure_check": {
-        "by_eye": "200/4 = 50"
-      }
-    },
-    {
-      "ref": "own-11-11-4-0b-k1-4",
-      "stem_md": "The distance-time graph shows a drive at a steady speed.\n\nWork out the speed in km/h.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Speed is distance divided by time. Read a clear point at the end of the line: $200$ km after $2.5$ hours.\n\n$200 \\div 2.5 = 80$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 80,
-        "units": ["km/h"],
-        "unit_asked": true
-      },
-      "figure": {
-        "kind": "grid",
-        "square": false,
-        "x": {
-          "min": 0,
-          "max": 4,
-          "step": 0.5,
-          "label": "Time (hours)"
-        },
-        "y": {
-          "min": 0,
-          "max": 200,
-          "step": 20,
-          "label": "Distance (km)"
-        },
-        "paths": [
-          {
-            "points": [
-              [0, 0],
-              [2.5, 200]
-            ]
-          }
-        ]
-      },
-      "figure_check": {
-        "by_eye": "200/2.5 = 80"
-      }
-    },
-    {
-      "ref": "own-11-11-4-0b-k3-1",
-      "stem_md": "Two runners start together. On the distance-time graph, the line of Adel is above the line of Bassem. What is true?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Pick one time and compare the two heights.\n\nThe higher line shows a longer distance at the same time.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Adel is faster"
-        },
-        {
-          "id": "b",
-          "text_md": "Adel started later"
-        },
-        {
-          "id": "c",
-          "text_md": "They have the same speed"
-        },
-        {
-          "id": "d",
-          "text_md": "Bassem is faster"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      }
-    },
-    {
-      "ref": "own-11-11-4-0b-k3-2",
-      "stem_md": "What is the speed while a distance-time graph is flat?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "On a flat part the time goes on, but the distance stays the same.\n\nNo distance is covered, so the speed is zero.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$1$ km/h"
-        },
-        {
-          "id": "b",
-          "text_md": "You cannot know"
-        },
-        {
-          "id": "c",
-          "text_md": "It is steady but not zero"
-        },
-        {
-          "id": "d",
-          "text_md": "$0$ km/h"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      }
-    },
-    {
-      "ref": "own-11-11-4-0b-k3-3",
-      "stem_md": "A line on a distance-time graph goes from $(0, 0)$ to $(5, 40)$, with seconds across and metres up. What is the speed?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Divide the distance by the time: metres by seconds.\n\n$40 \\div 5$.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$0.125$ m/s"
-        },
-        {
-          "id": "b",
-          "text_md": "$45$ m/s"
-        },
-        {
-          "id": "c",
-          "text_md": "$8$ m/s"
-        },
-        {
-          "id": "d",
-          "text_md": "$200$ m/s"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      }
-    },
-    {
-      "ref": "own-11-11-4-0b-k3-4",
-      "stem_md": "Two lines on a distance-time graph cross. What happens at that moment?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "At the crossing, both lines have the same time and the same height.\n\nThe height is the distance. The speeds are different, because one line is steeper.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "Both people are at home"
-        },
-        {
-          "id": "b",
-          "text_md": "The two people are at the same distance"
-        },
-        {
-          "id": "c",
-          "text_md": "The two people have the same speed"
-        },
-        {
-          "id": "d",
-          "text_md": "Both people stop"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
+        "accepted": ["50t+200"],
+        "form": "formula"
       }
     },
     {
@@ -1654,55 +1134,123 @@
       }
     },
     {
-      "ref": "own-11-11-1-0a-k1-1",
-      "stem_md": "Hiring a ladder costs a fixed $30$ pounds and $15$ pounds for each day. The cost for $n$ days is $y$ pounds.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
+      "ref": "own-11-11-1-0a-k5-1",
+      "stem_md": "Each cinema ticket costs $80$ pounds, and there is one booking fee of $4$ pounds. Which function gives the cost, $c$ pounds, of $t$ tickets?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The part that grows is $15$ pounds for each day, so it is $15$ times $n$.\n\nThe fixed part is paid once, so add $30$.\n\nThe answer is **$15n + 30$**.",
+      "solution_md": "The price of a ticket is paid $t$ times, and the fee only once.\n\nTest it with 5 tickets: $80 \\times 5 + 4 = 404$.",
       "tags": ["level-1"],
-      "type": "exact",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$c = 80(t + 4)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$c = 80t + 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$c = 84t$"
+        },
+        {
+          "id": "d",
+          "text_md": "$c = 4t + 80$"
+        }
+      ],
       "answer_key": {
-        "accepted": ["15n+30"],
-        "form": "formula"
+        "correct": "b"
       }
     },
     {
-      "ref": "own-11-11-1-0a-k1-2",
-      "stem_md": "Hiring a boat costs a fixed $120$ pounds and $75$ pounds for each hour. The cost for $h$ hours is $y$ pounds.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
+      "ref": "own-11-11-1-0a-k5-2",
+      "stem_md": "Each cinema ticket costs $150$ pounds, and there is one booking fee of $10$ pounds. Which function gives the cost, $c$ pounds, of $t$ tickets?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The part that grows is $75$ pounds for each hour, so it is $75$ times $h$.\n\nThe fixed part is paid once, so add $120$.\n\nThe answer is **$75h + 120$**.",
+      "solution_md": "The price of a ticket is paid $t$ times, and the fee only once.\n\nTest it with 3 tickets: $150 \\times 3 + 10 = 460$.",
       "tags": ["level-1"],
-      "type": "exact",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$c = 150(t + 10)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$c = 150t + 10$"
+        },
+        {
+          "id": "c",
+          "text_md": "$c = 160t$"
+        },
+        {
+          "id": "d",
+          "text_md": "$c = 10t + 150$"
+        }
+      ],
       "answer_key": {
-        "accepted": ["75h+120"],
-        "form": "formula"
+        "correct": "b"
       }
     },
     {
-      "ref": "own-11-11-1-0a-k1-3",
-      "stem_md": "Hiring a tent costs a fixed $90$ pounds and $60$ pounds for each night. The cost for $n$ nights is $y$ pounds.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
+      "ref": "own-11-11-1-0a-k5-3",
+      "stem_md": "Each cinema ticket costs $60$ pounds, and there is one booking fee of $20$ pounds. Which function gives the cost, $c$ pounds, of $t$ tickets?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The part that grows is $60$ pounds for each night, so it is $60$ times $n$.\n\nThe fixed part is paid once, so add $90$.\n\nThe answer is **$60n + 90$**.",
+      "solution_md": "The price of a ticket is paid $t$ times, and the fee only once.\n\nTest it with 4 tickets: $60 \\times 4 + 20 = 260$.",
       "tags": ["level-1"],
-      "type": "exact",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$c = 20t + 60$"
+        },
+        {
+          "id": "b",
+          "text_md": "$c = 60t + 20$"
+        },
+        {
+          "id": "c",
+          "text_md": "$c = 80t$"
+        },
+        {
+          "id": "d",
+          "text_md": "$c = 60(t + 20)$"
+        }
+      ],
       "answer_key": {
-        "accepted": ["60n+90"],
-        "form": "formula"
+        "correct": "b"
       }
     },
     {
-      "ref": "own-11-11-1-0a-k1-4",
-      "stem_md": "Hiring a hall costs a fixed $200$ pounds and $50$ pounds for each hour. The cost for $t$ hours is $y$ pounds.\n\nWrite a function for $y$. Type only what $y$ is equal to.",
+      "ref": "own-11-11-1-0a-k5-4",
+      "stem_md": "Each cinema ticket costs $300$ pounds, and there is one booking fee of $25$ pounds. Which function gives the cost, $c$ pounds, of $t$ tickets?",
       "marks": 1,
       "calculator": false,
-      "solution_md": "The part that grows is $50$ pounds for each hour, so it is $50$ times $t$.\n\nThe fixed part is paid once, so add $200$.\n\nThe answer is **$50t + 200$**.",
+      "solution_md": "The price of a ticket is paid $t$ times, and the fee only once.\n\nTest it with 2 tickets: $300 \\times 2 + 25 = 625$.",
       "tags": ["level-1"],
-      "type": "exact",
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$c = 25t + 300$"
+        },
+        {
+          "id": "b",
+          "text_md": "$c = 300(t + 25)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$c = 325t$"
+        },
+        {
+          "id": "d",
+          "text_md": "$c = 300t + 25$"
+        }
+      ],
       "answer_key": {
-        "accepted": ["50t+200"],
-        "form": "formula"
+        "correct": "d"
       }
     },
     {
@@ -1871,126 +1419,6 @@
         {
           "id": "d",
           "text_md": "A plant is $8$ cm high and grows $3$ cm each week"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      }
-    },
-    {
-      "ref": "own-11-11-1-0a-k5-1",
-      "stem_md": "Each cinema ticket costs $80$ pounds, and there is one booking fee of $4$ pounds. Which function gives the cost, $c$ pounds, of $t$ tickets?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The price of a ticket is paid $t$ times, and the fee only once.\n\nTest it with 5 tickets: $80 \\times 5 + 4 = 404$.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$c = 80(t + 4)$"
-        },
-        {
-          "id": "b",
-          "text_md": "$c = 80t + 4$"
-        },
-        {
-          "id": "c",
-          "text_md": "$c = 84t$"
-        },
-        {
-          "id": "d",
-          "text_md": "$c = 4t + 80$"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      }
-    },
-    {
-      "ref": "own-11-11-1-0a-k5-2",
-      "stem_md": "Each cinema ticket costs $150$ pounds, and there is one booking fee of $10$ pounds. Which function gives the cost, $c$ pounds, of $t$ tickets?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The price of a ticket is paid $t$ times, and the fee only once.\n\nTest it with 3 tickets: $150 \\times 3 + 10 = 460$.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$c = 150(t + 10)$"
-        },
-        {
-          "id": "b",
-          "text_md": "$c = 150t + 10$"
-        },
-        {
-          "id": "c",
-          "text_md": "$c = 160t$"
-        },
-        {
-          "id": "d",
-          "text_md": "$c = 10t + 150$"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      }
-    },
-    {
-      "ref": "own-11-11-1-0a-k5-3",
-      "stem_md": "Each cinema ticket costs $60$ pounds, and there is one booking fee of $20$ pounds. Which function gives the cost, $c$ pounds, of $t$ tickets?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The price of a ticket is paid $t$ times, and the fee only once.\n\nTest it with 4 tickets: $60 \\times 4 + 20 = 260$.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$c = 20t + 60$"
-        },
-        {
-          "id": "b",
-          "text_md": "$c = 60t + 20$"
-        },
-        {
-          "id": "c",
-          "text_md": "$c = 80t$"
-        },
-        {
-          "id": "d",
-          "text_md": "$c = 60(t + 20)$"
-        }
-      ],
-      "answer_key": {
-        "correct": "b"
-      }
-    },
-    {
-      "ref": "own-11-11-1-0a-k5-4",
-      "stem_md": "Each cinema ticket costs $300$ pounds, and there is one booking fee of $25$ pounds. Which function gives the cost, $c$ pounds, of $t$ tickets?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "The price of a ticket is paid $t$ times, and the fee only once.\n\nTest it with 2 tickets: $300 \\times 2 + 25 = 625$.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$c = 25t + 300$"
-        },
-        {
-          "id": "b",
-          "text_md": "$c = 300(t + 25)$"
-        },
-        {
-          "id": "c",
-          "text_md": "$c = 325t$"
-        },
-        {
-          "id": "d",
-          "text_md": "$c = 300t + 25$"
         }
       ],
       "answer_key": {
@@ -2620,6 +2048,290 @@
       }
     },
     {
+      "ref": "own-11-11-4-0b-k1-1",
+      "stem_md": "The distance-time graph shows a drive at a steady speed.\n\nWork out the speed in km/h.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Speed is distance divided by time. Read a clear point at the end of the line: $180$ km after $3$ hours.\n\n$180 \\div 3 = 60$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
+        "units": ["km/h"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 4,
+          "step": 0.5,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 20,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [3, 180]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "180/3 = 60"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k1-2",
+      "stem_md": "The distance-time graph shows a drive at a steady speed.\n\nWork out the speed in km/h.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Speed is distance divided by time. Read a clear point at the end of the line: $150$ km after $2$ hours.\n\n$150 \\div 2 = 75$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 75,
+        "units": ["km/h"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 4,
+          "step": 0.5,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 20,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [2, 150]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "150/2 = 75"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k1-3",
+      "stem_md": "The distance-time graph shows a drive at a steady speed.\n\nWork out the speed in km/h.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Speed is distance divided by time. Read a clear point at the end of the line: $200$ km after $4$ hours.\n\n$200 \\div 4 = 50$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 50,
+        "units": ["km/h"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 4,
+          "step": 0.5,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 20,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [4, 200]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "200/4 = 50"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k1-4",
+      "stem_md": "The distance-time graph shows a drive at a steady speed.\n\nWork out the speed in km/h.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Speed is distance divided by time. Read a clear point at the end of the line: $200$ km after $2.5$ hours.\n\n$200 \\div 2.5 = 80$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 80,
+        "units": ["km/h"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 4,
+          "step": 0.5,
+          "label": "Time (hours)"
+        },
+        "y": {
+          "min": 0,
+          "max": 200,
+          "step": 20,
+          "label": "Distance (km)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [2.5, 200]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "200/2.5 = 80"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k3-1",
+      "stem_md": "Two runners start together. On the distance-time graph, the line of Adel is above the line of Bassem. What is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Pick one time and compare the two heights.\n\nThe higher line shows a longer distance at the same time.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Adel is faster"
+        },
+        {
+          "id": "b",
+          "text_md": "Adel started later"
+        },
+        {
+          "id": "c",
+          "text_md": "They have the same speed"
+        },
+        {
+          "id": "d",
+          "text_md": "Bassem is faster"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k3-2",
+      "stem_md": "What is the speed while a distance-time graph is flat?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "On a flat part the time goes on, but the distance stays the same.\n\nNo distance is covered, so the speed is zero.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$1$ km/h"
+        },
+        {
+          "id": "b",
+          "text_md": "You cannot know"
+        },
+        {
+          "id": "c",
+          "text_md": "It is steady but not zero"
+        },
+        {
+          "id": "d",
+          "text_md": "$0$ km/h"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k3-3",
+      "stem_md": "A line on a distance-time graph goes from $(0, 0)$ to $(5, 40)$, with seconds across and metres up. What is the speed?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide the distance by the time: metres by seconds.\n\n$40 \\div 5$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.125$ m/s"
+        },
+        {
+          "id": "b",
+          "text_md": "$45$ m/s"
+        },
+        {
+          "id": "c",
+          "text_md": "$8$ m/s"
+        },
+        {
+          "id": "d",
+          "text_md": "$200$ m/s"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-11-11-4-0b-k3-4",
+      "stem_md": "Two lines on a distance-time graph cross. What happens at that moment?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "At the crossing, both lines have the same time and the same height.\n\nThe height is the distance. The speeds are different, because one line is steeper.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Both people are at home"
+        },
+        {
+          "id": "b",
+          "text_md": "The two people are at the same distance"
+        },
+        {
+          "id": "c",
+          "text_md": "The two people have the same speed"
+        },
+        {
+          "id": "d",
+          "text_md": "Both people stop"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
       "ref": "bank-t282-1",
       "stem_md": "The point $P$ is on the line $y = 5 - 2x$. Its $y$-coordinate is $11$.\n\nWork out its $x$-coordinate.",
       "marks": 1,
@@ -2829,6 +2541,294 @@
       },
       "figure_check": {
         "by_eye": "45/10*3 = 13.5"
+      }
+    },
+    {
+      "ref": "bank-t382-1",
+      "stem_md": "Which statement is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For $x = 0$, $y = 8 \\times 0 + 7 = 7$, so $(0, 7)$ is on the line. $y = 5x - 2$ crosses the $y$-axis at $(0, -2)$, and $y = 2x + 6$ crosses the $x$-axis at $(-3, 0)$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The line $y = 5x - 2$ crosses the $y$-axis at $(0, 5)$"
+        },
+        {
+          "id": "b",
+          "text_md": "The point $(0, 7)$ is on the line $y = 8x + 7$"
+        },
+        {
+          "id": "c",
+          "text_md": "The point $(0, 0)$ is on the line $y = 2x + 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "The line $y = 2x + 6$ crosses the $x$-axis at $(3, 0)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t382-2",
+      "stem_md": "Which line goes through $(0, 0)$ and has a negative gradient?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A line through $(0, 0)$ has no number added at the end. The gradient is the number in front of $x$, and $-2$ is negative.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = -2x + 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 3 - x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 2x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = -2x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t382-3",
+      "stem_md": "Which two lines both have a positive gradient?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The gradient is the number in front of $x$: $1$ and $2$ are positive. In $4 - x$ and $7 - 2x$ the gradients are $-1$ and $-2$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 4 - x$ and $y = 2x - 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = x + 8$ and $y = 7 - 2x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = x + 8$ and $y = 2x - 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 4 - x$ and $y = 7 - 2x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t382-4",
+      "stem_md": "Which two lines both cross the $y$-axis above $0$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The number without $x$ tells where the line crosses the $y$-axis: $3$ and $2$ are above $0$. $y = 5x$ crosses at $0$ itself.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = x - 3$ and $y = 2 - x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = -x + 3$ and $y = 2 - x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 5x$ and $y = x + 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = -x + 3$ and $y = 2x - 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t077-1",
+      "stem_md": "Write down the gradient of the line $y = 5 + 3x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the equation in the order $y = mx + c$: $y = 3x + 5$.\n\nThe gradient is the number that multiplies $x$, so it is $3$. The number on its own is the intercept.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3
+      }
+    },
+    {
+      "ref": "bank-t077-2",
+      "stem_md": "Write down the gradient of the line $y = -7 + 4x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the equation in the order $y = mx + c$: $y = 4x - 7$.\n\nThe gradient is the number that multiplies $x$, so it is $4$. The number on its own is the intercept.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      }
+    },
+    {
+      "ref": "bank-t077-3",
+      "stem_md": "Write down the gradient of the line $y = 9 - 2x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the equation in the order $y = mx + c$: $y = -2x + 9$.\n\nThe gradient is the number that multiplies $x$, so it is $-2$. The number on its own is the intercept.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -2
+      }
+    },
+    {
+      "ref": "bank-t077-4",
+      "stem_md": "Write down the gradient of the line $y = -1 - 6x$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the equation in the order $y = mx + c$: $y = -6x - 1$.\n\nThe gradient is the number that multiplies $x$, so it is $-6$. The number on its own is the intercept.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -6
+      }
+    },
+    {
+      "ref": "bank-t078-1",
+      "stem_md": "Which line is parallel to $y = 3x - 7$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 3x - 7$ is $3$. Look for the same number and the same sign in front of $x$, wherever it stands.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 7 - 3x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 7x - 3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 7 + 3x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 3 + 7x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t078-2",
+      "stem_md": "Which line is parallel to $y = 7x - 3$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 7x - 3$ is $7$. Look for the same number and the same sign in front of $x$, wherever it stands.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 3x - 7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 7 + 3x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 3 + 7x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 3 - 7x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t078-3",
+      "stem_md": "Which line is parallel to $y = 5x - 2$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 5x - 2$ is $5$. Look for the same number and the same sign in front of $x$, wherever it stands.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 2x - 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 2 + 5x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 5 + 2x$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 2 - 5x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "bank-t078-4",
+      "stem_md": "Which line is parallel to $y = 2x - 5$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Parallel lines have the same gradient. The gradient is the number that multiplies $x$.\n\nThe gradient of $y = 2x - 5$ is $2$. Look for the same number and the same sign in front of $x$, wherever it stands.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = 2 + 5x$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = 5 + 2x$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 5x - 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = 5 - 2x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
       }
     },
     {
@@ -4330,124 +4330,70 @@
       "teaches": "year-8/11-graphs/11-1-0b-using-a-function"
     },
     {
-      "ref": "bank-t382-1",
-      "slot": 2,
+      "lesson": "11-4-0c-a-fixed-charge-and-a-rate",
+      "ref": "ig23-f-to-c",
       "marks": 1,
-      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+      "slot": 2
     },
     {
-      "ref": "bank-t382-2",
-      "slot": 2,
+      "lesson": "11-4-0a-graphs-with-several-parts",
+      "ref": "ig21-falling-line",
       "marks": 1,
-      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+      "slot": 2
     },
     {
-      "ref": "bank-t382-3",
-      "slot": 2,
+      "lesson": "11-1-0b-using-a-function",
+      "ref": "fn23-which-function",
       "marks": 1,
-      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+      "slot": 2
     },
     {
-      "ref": "bank-t382-4",
-      "slot": 2,
+      "lesson": "11-1-0a-writing-a-function",
+      "ref": "fn47-gym-function",
       "marks": 1,
-      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+      "slot": 2
     },
     {
-      "ref": "bank-t077-1",
-      "slot": 2,
-      "marks": 1,
-      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
-    },
-    {
-      "ref": "bank-t077-2",
-      "slot": 2,
-      "marks": 1,
-      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
-    },
-    {
-      "ref": "bank-t077-3",
-      "slot": 2,
-      "marks": 1,
-      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
-    },
-    {
-      "ref": "bank-t077-4",
-      "slot": 2,
-      "marks": 1,
-      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
-    },
-    {
-      "ref": "bank-t078-1",
-      "slot": 2,
-      "marks": 1,
-      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
-    },
-    {
-      "ref": "bank-t078-2",
-      "slot": 2,
-      "marks": 1,
-      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
-    },
-    {
-      "ref": "bank-t078-3",
-      "slot": 2,
-      "marks": 1,
-      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
-    },
-    {
-      "ref": "bank-t078-4",
-      "slot": 2,
-      "marks": 1,
-      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
-    },
-    {
-      "ref": "own-11-11-4-0b-k1-1",
+      "ref": "own-11-11-1-0a-k1-1",
       "slot": 3,
       "marks": 1,
-      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
     },
     {
-      "ref": "own-11-11-4-0b-k1-2",
+      "ref": "own-11-11-1-0a-k1-2",
       "slot": 3,
       "marks": 1,
-      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
     },
     {
-      "ref": "own-11-11-4-0b-k1-3",
+      "ref": "own-11-11-1-0a-k1-3",
       "slot": 3,
       "marks": 1,
-      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
     },
     {
-      "ref": "own-11-11-4-0b-k1-4",
+      "ref": "own-11-11-1-0a-k1-4",
       "slot": 3,
       "marks": 1,
-      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
     },
     {
-      "ref": "own-11-11-4-0b-k3-1",
-      "slot": 3,
+      "lesson": "11-3-0a-gradient",
+      "ref": "gi20-gradient-points",
       "marks": 1,
-      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+      "slot": 3
     },
     {
-      "ref": "own-11-11-4-0b-k3-2",
-      "slot": 3,
+      "lesson": "11-3-0a-gradient",
+      "ref": "gi26-zero-gradient",
       "marks": 1,
-      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+      "slot": 3
     },
     {
-      "ref": "own-11-11-4-0b-k3-3",
-      "slot": 3,
+      "lesson": "11-4-0d-the-shape-of-a-graph",
+      "ref": "ig33-fixed-charge",
       "marks": 1,
-      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
-    },
-    {
-      "ref": "own-11-11-4-0b-k3-4",
-      "slot": 3,
-      "marks": 1,
-      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+      "slot": 3
     },
     {
       "ref": "own-11-11-4-0c-k1-1",
@@ -4618,25 +4564,25 @@
       "teaches": "year-8/11-graphs/11-3-0a-gradient"
     },
     {
-      "ref": "own-11-11-1-0a-k1-1",
+      "ref": "own-11-11-1-0a-k5-1",
       "slot": 7,
       "marks": 1,
       "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
     },
     {
-      "ref": "own-11-11-1-0a-k1-2",
+      "ref": "own-11-11-1-0a-k5-2",
       "slot": 7,
       "marks": 1,
       "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
     },
     {
-      "ref": "own-11-11-1-0a-k1-3",
+      "ref": "own-11-11-1-0a-k5-3",
       "slot": 7,
       "marks": 1,
       "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
     },
     {
-      "ref": "own-11-11-1-0a-k1-4",
+      "ref": "own-11-11-1-0a-k5-4",
       "slot": 7,
       "marks": 1,
       "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
@@ -4685,30 +4631,6 @@
     },
     {
       "ref": "own-11-11-1-0a-k3-4",
-      "slot": 7,
-      "marks": 1,
-      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
-    },
-    {
-      "ref": "own-11-11-1-0a-k5-1",
-      "slot": 7,
-      "marks": 1,
-      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
-    },
-    {
-      "ref": "own-11-11-1-0a-k5-2",
-      "slot": 7,
-      "marks": 1,
-      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
-    },
-    {
-      "ref": "own-11-11-1-0a-k5-3",
-      "slot": 7,
-      "marks": 1,
-      "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
-    },
-    {
-      "ref": "own-11-11-1-0a-k5-4",
       "slot": 7,
       "marks": 1,
       "teaches": "year-8/11-graphs/11-1-0a-writing-a-function"
@@ -4834,154 +4756,148 @@
       "teaches": "year-8/11-graphs/11-2-0b-horizontal-and-vertical-lines"
     },
     {
-      "ref": "bank-t282-1",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
-    },
-    {
-      "ref": "bank-t282-2",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
-    },
-    {
-      "ref": "bank-t282-3",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
-    },
-    {
-      "ref": "bank-t282-4",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
-    },
-    {
-      "ref": "own-11-11-2-0c-k1-1",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
-    },
-    {
-      "ref": "own-11-11-2-0c-k1-2",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
-    },
-    {
-      "ref": "own-11-11-2-0c-k1-3",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
-    },
-    {
-      "ref": "own-11-11-2-0c-k1-4",
-      "slot": 10,
-      "marks": 1,
-      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
-    },
-    {
-      "lesson": "11-3-0a-gradient",
-      "ref": "gi20-gradient-points",
-      "marks": 1,
-      "slot": 11
-    },
-    {
-      "lesson": "11-3-0a-gradient",
-      "ref": "gi26-zero-gradient",
-      "marks": 1,
-      "slot": 11
-    },
-    {
       "lesson": "11-2-0a-plotting-a-straight-line-graph",
       "ref": "ex01-quarter",
       "marks": 1,
-      "slot": 11
+      "slot": 10
     },
     {
       "lesson": "11-2-0a-plotting-a-straight-line-graph",
       "ref": "ex02-negative-input",
       "marks": 1,
-      "slot": 11
+      "slot": 10
     },
     {
       "lesson": "11-2-0b-horizontal-and-vertical-lines",
       "ref": "ex03-which-vertical",
       "marks": 1,
-      "slot": 11
+      "slot": 10
     },
     {
       "lesson": "11-2-0b-horizontal-and-vertical-lines",
       "ref": "ex04-horizontal-equation",
       "marks": 1,
-      "slot": 11
+      "slot": 10
     },
     {
-      "lesson": "11-2-0c-graphs-from-real-life",
-      "ref": "ex22-fixed-charge-axis",
+      "ref": "own-11-11-4-0b-k1-1",
+      "slot": 10,
       "marks": 1,
-      "slot": 11
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
     },
     {
-      "lesson": "11-4-0c-a-fixed-charge-and-a-rate",
-      "ref": "ig23-f-to-c",
+      "ref": "own-11-11-4-0b-k1-2",
+      "slot": 10,
       "marks": 1,
-      "slot": 11
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
     },
     {
-      "lesson": "11-4-0a-graphs-with-several-parts",
-      "ref": "ig21-falling-line",
+      "ref": "own-11-11-4-0b-k1-3",
+      "slot": 10,
       "marks": 1,
-      "slot": 12
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+    },
+    {
+      "ref": "own-11-11-4-0b-k1-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+    },
+    {
+      "ref": "own-11-11-4-0b-k3-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+    },
+    {
+      "ref": "own-11-11-4-0b-k3-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+    },
+    {
+      "ref": "own-11-11-4-0b-k3-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
+    },
+    {
+      "ref": "own-11-11-4-0b-k3-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-4-0b-speed-from-a-distance-time-graph"
     },
     {
       "lesson": "11-4-0a-graphs-with-several-parts",
       "ref": "ig55-clock-time",
       "marks": 1,
-      "slot": 12
+      "slot": 11
     },
     {
       "lesson": "11-4-0a-graphs-with-several-parts",
       "ref": "ig20-read-distance",
       "marks": 1,
-      "slot": 12
-    },
-    {
-      "lesson": "11-1-0a-writing-a-function",
-      "ref": "fn47-gym-function",
-      "marks": 1,
-      "slot": 12
-    },
-    {
-      "lesson": "11-4-0d-the-shape-of-a-graph",
-      "ref": "ig33-fixed-charge",
-      "marks": 1,
-      "slot": 12
-    },
-    {
-      "lesson": "11-3-0b-y-mx-c",
-      "ref": "gi22-intercept-coords",
-      "marks": 1,
-      "slot": 12
+      "slot": 11
     },
     {
       "lesson": "11-3-0b-y-mx-c",
       "ref": "gi23-parallel-equation",
       "marks": 1,
-      "slot": 12
+      "slot": 11
     },
     {
       "lesson": "11-3-0b-y-mx-c",
       "ref": "gi21-read-m-c",
       "marks": 1,
-      "slot": 12
+      "slot": 11
     },
     {
-      "lesson": "11-1-0b-using-a-function",
-      "ref": "fn23-which-function",
+      "ref": "bank-t282-1",
+      "slot": 11,
       "marks": 1,
-      "slot": 12
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "ref": "bank-t282-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "ref": "bank-t282-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "ref": "bank-t282-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0a-plotting-a-straight-line-graph"
+    },
+    {
+      "ref": "own-11-11-2-0c-k1-1",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "own-11-11-2-0c-k1-2",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "own-11-11-2-0c-k1-3",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
+    },
+    {
+      "ref": "own-11-11-2-0c-k1-4",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-2-0c-graphs-from-real-life"
     },
     {
       "lesson": "11-1-0b-using-a-function",
@@ -4994,6 +4910,90 @@
       "ref": "fn20-negative-output",
       "marks": 1,
       "slot": 12
+    },
+    {
+      "lesson": "11-2-0c-graphs-from-real-life",
+      "ref": "ex22-fixed-charge-axis",
+      "marks": 1,
+      "slot": 12
+    },
+    {
+      "lesson": "11-3-0b-y-mx-c",
+      "ref": "gi22-intercept-coords",
+      "marks": 1,
+      "slot": 12
+    },
+    {
+      "ref": "bank-t382-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t382-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t382-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t382-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t077-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t077-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t077-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t077-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t078-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t078-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t078-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
+    },
+    {
+      "ref": "bank-t078-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/11-graphs/11-3-0b-y-mx-c"
     },
     {
       "lesson": "11-4-0d-the-shape-of-a-graph",

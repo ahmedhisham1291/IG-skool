@@ -230,294 +230,6 @@
       }
     },
     {
-      "ref": "bank-t261-1",
-      "stem_md": "$25 < y < 35$ and $y$ is an integer.\n\nWork out the smallest possible value of $y$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "$y$ is greater than $25$, so $25$ itself is not allowed.\n\nThe next integer is $26$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 26,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t261-2",
-      "stem_md": "$-7 < y < 3$ and $y$ is an integer.\n\nWork out the smallest possible value of $y$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "$y$ is greater than $-7$, so $-7$ itself is not allowed.\n\nThe next integer is $-6$. $-8$ is smaller than $-7$, not greater.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": -6,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t261-3",
-      "stem_md": "$-12 < y < -4$ and $y$ is an integer.\n\nWork out the smallest possible value of $y$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "$y$ is greater than $-12$, so $-12$ itself is not allowed.\n\nThe next integer is $-11$. $-13$ is smaller than $-12$, not greater.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": -11,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t261-4",
-      "stem_md": "$18 < y < 40$ and $y$ is an integer.\n\nWork out the smallest possible value of $y$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "$y$ is greater than $18$, so $18$ itself is not allowed.\n\nThe next integer is $19$.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 19,
-        "form": "number"
-      }
-    },
-    {
-      "ref": "bank-t262-1",
-      "stem_md": "Which inequality does the number line show?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "An open circle means that the number is not included, so $-2 < x$. A full circle means that it is included, so $x \\le 4$.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "figure": {
-        "kind": "number_line",
-        "axis": {
-          "min": -6,
-          "max": 6,
-          "step": 1
-        },
-        "ranges": [
-          {
-            "from": {
-              "at": -2,
-              "included": false
-            },
-            "to": {
-              "at": 4,
-              "included": true
-            }
-          }
-        ]
-      },
-      "figure_check": {
-        "range": {
-          "from": -2,
-          "from_included": false,
-          "to": 4,
-          "to_included": true
-        }
-      },
-      "figure_reads_answer": true,
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$-2 \\le x \\le 4$"
-        },
-        {
-          "id": "b",
-          "text_md": "$-2 \\le x < 4$"
-        },
-        {
-          "id": "c",
-          "text_md": "$-2 < x < 4$"
-        },
-        {
-          "id": "d",
-          "text_md": "$-2 < x \\le 4$"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      }
-    },
-    {
-      "ref": "bank-t262-2",
-      "stem_md": "Which inequality does the number line show?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "An open circle means that the number is not included, so $-4 < x$. A full circle means that it is included, so $x \\le 2$.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "figure": {
-        "kind": "number_line",
-        "axis": {
-          "min": -6,
-          "max": 6,
-          "step": 1
-        },
-        "ranges": [
-          {
-            "from": {
-              "at": -4,
-              "included": false
-            },
-            "to": {
-              "at": 2,
-              "included": true
-            }
-          }
-        ]
-      },
-      "figure_check": {
-        "range": {
-          "from": -4,
-          "from_included": false,
-          "to": 2,
-          "to_included": true
-        }
-      },
-      "figure_reads_answer": true,
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$-4 < x \\le 2$"
-        },
-        {
-          "id": "b",
-          "text_md": "$-4 \\le x \\le 2$"
-        },
-        {
-          "id": "c",
-          "text_md": "$-4 \\le x < 2$"
-        },
-        {
-          "id": "d",
-          "text_md": "$-4 < x < 2$"
-        }
-      ],
-      "answer_key": {
-        "correct": "a"
-      }
-    },
-    {
-      "ref": "bank-t262-3",
-      "stem_md": "Which inequality does the number line show?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "An open circle means that the number is not included, so $-1 < x$. A full circle means that it is included, so $x \\le 5$.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "figure": {
-        "kind": "number_line",
-        "axis": {
-          "min": -6,
-          "max": 6,
-          "step": 1
-        },
-        "ranges": [
-          {
-            "from": {
-              "at": -1,
-              "included": false
-            },
-            "to": {
-              "at": 5,
-              "included": true
-            }
-          }
-        ]
-      },
-      "figure_check": {
-        "range": {
-          "from": -1,
-          "from_included": false,
-          "to": 5,
-          "to_included": true
-        }
-      },
-      "figure_reads_answer": true,
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$-1 \\le x \\le 5$"
-        },
-        {
-          "id": "b",
-          "text_md": "$-1 \\le x < 5$"
-        },
-        {
-          "id": "c",
-          "text_md": "$-1 < x \\le 5$"
-        },
-        {
-          "id": "d",
-          "text_md": "$-1 < x < 5$"
-        }
-      ],
-      "answer_key": {
-        "correct": "c"
-      }
-    },
-    {
-      "ref": "bank-t262-4",
-      "stem_md": "Which inequality does the number line show?",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "An open circle means that the number is not included, so $-5 < x$. A full circle means that it is included, so $x \\le 1$.",
-      "tags": ["level-1"],
-      "type": "mcq",
-      "figure": {
-        "kind": "number_line",
-        "axis": {
-          "min": -6,
-          "max": 6,
-          "step": 1
-        },
-        "ranges": [
-          {
-            "from": {
-              "at": -5,
-              "included": false
-            },
-            "to": {
-              "at": 1,
-              "included": true
-            }
-          }
-        ]
-      },
-      "figure_check": {
-        "range": {
-          "from": -5,
-          "from_included": false,
-          "to": 1,
-          "to_included": true
-        }
-      },
-      "figure_reads_answer": true,
-      "options": [
-        {
-          "id": "a",
-          "text_md": "$-5 < x < 1$"
-        },
-        {
-          "id": "b",
-          "text_md": "$-5 \\le x < 1$"
-        },
-        {
-          "id": "c",
-          "text_md": "$-5 \\le x \\le 1$"
-        },
-        {
-          "id": "d",
-          "text_md": "$-5 < x \\le 1$"
-        }
-      ],
-      "answer_key": {
-        "correct": "d"
-      }
-    },
-    {
       "ref": "own-2-2-6-0c-k4-1",
       "stem_md": "Why can $x > 5$ and $x < 3$ not be joined into one inequality?",
       "marks": 1,
@@ -875,6 +587,294 @@
       ],
       "answer_key": {
         "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t261-1",
+      "stem_md": "$25 < y < 35$ and $y$ is an integer.\n\nWork out the smallest possible value of $y$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$y$ is greater than $25$, so $25$ itself is not allowed.\n\nThe next integer is $26$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 26,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t261-2",
+      "stem_md": "$-7 < y < 3$ and $y$ is an integer.\n\nWork out the smallest possible value of $y$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$y$ is greater than $-7$, so $-7$ itself is not allowed.\n\nThe next integer is $-6$. $-8$ is smaller than $-7$, not greater.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -6,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t261-3",
+      "stem_md": "$-12 < y < -4$ and $y$ is an integer.\n\nWork out the smallest possible value of $y$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$y$ is greater than $-12$, so $-12$ itself is not allowed.\n\nThe next integer is $-11$. $-13$ is smaller than $-12$, not greater.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": -11,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t261-4",
+      "stem_md": "$18 < y < 40$ and $y$ is an integer.\n\nWork out the smallest possible value of $y$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "$y$ is greater than $18$, so $18$ itself is not allowed.\n\nThe next integer is $19$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 19,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t262-1",
+      "stem_md": "Which inequality does the number line show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An open circle means that the number is not included, so $-2 < x$. A full circle means that it is included, so $x \\le 4$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "number_line",
+        "axis": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        },
+        "ranges": [
+          {
+            "from": {
+              "at": -2,
+              "included": false
+            },
+            "to": {
+              "at": 4,
+              "included": true
+            }
+          }
+        ]
+      },
+      "figure_check": {
+        "range": {
+          "from": -2,
+          "from_included": false,
+          "to": 4,
+          "to_included": true
+        }
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-2 \\le x \\le 4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-2 \\le x < 4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-2 < x < 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-2 < x \\le 4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "bank-t262-2",
+      "stem_md": "Which inequality does the number line show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An open circle means that the number is not included, so $-4 < x$. A full circle means that it is included, so $x \\le 2$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "number_line",
+        "axis": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        },
+        "ranges": [
+          {
+            "from": {
+              "at": -4,
+              "included": false
+            },
+            "to": {
+              "at": 2,
+              "included": true
+            }
+          }
+        ]
+      },
+      "figure_check": {
+        "range": {
+          "from": -4,
+          "from_included": false,
+          "to": 2,
+          "to_included": true
+        }
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-4 < x \\le 2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-4 \\le x \\le 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-4 \\le x < 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-4 < x < 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t262-3",
+      "stem_md": "Which inequality does the number line show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An open circle means that the number is not included, so $-1 < x$. A full circle means that it is included, so $x \\le 5$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "number_line",
+        "axis": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        },
+        "ranges": [
+          {
+            "from": {
+              "at": -1,
+              "included": false
+            },
+            "to": {
+              "at": 5,
+              "included": true
+            }
+          }
+        ]
+      },
+      "figure_check": {
+        "range": {
+          "from": -1,
+          "from_included": false,
+          "to": 5,
+          "to_included": true
+        }
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-1 \\le x \\le 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-1 \\le x < 5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-1 < x \\le 5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-1 < x < 5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "bank-t262-4",
+      "stem_md": "Which inequality does the number line show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An open circle means that the number is not included, so $-5 < x$. A full circle means that it is included, so $x \\le 1$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "number_line",
+        "axis": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        },
+        "ranges": [
+          {
+            "from": {
+              "at": -5,
+              "included": false
+            },
+            "to": {
+              "at": 1,
+              "included": true
+            }
+          }
+        ]
+      },
+      "figure_check": {
+        "range": {
+          "from": -5,
+          "from_included": false,
+          "to": 1,
+          "to_included": true
+        }
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-5 < x < 1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-5 \\le x < 1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-5 \\le x \\le 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$-5 < x \\le 1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
       }
     },
     {
@@ -2632,38 +2632,26 @@
       "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0a-solving-equations"
     },
     {
-      "lesson": "2-6-0c-joining-inequalities",
-      "ref": "ie21-equivalent-add",
+      "lesson": "2-1-0a-writing-expressions",
+      "ref": "e08-square-perimeter",
       "marks": 1,
       "slot": 4
     },
     {
-      "lesson": "2-6-0c-joining-inequalities",
-      "ref": "ie28-not-equivalent",
+      "lesson": "2-1-0a-writing-expressions",
+      "ref": "e01-twice-plus",
       "marks": 1,
       "slot": 4
     },
     {
-      "lesson": "2-6-0c-joining-inequalities",
-      "ref": "ie18-write-closed",
+      "lesson": "2-5-0a-solving-equations",
+      "ref": "eq42-which-is-formula",
       "marks": 1,
       "slot": 4
     },
     {
-      "lesson": "2-6-0b-two-sided-inequalities",
-      "ref": "ie06-count-integers",
-      "marks": 1,
-      "slot": 4
-    },
-    {
-      "lesson": "2-6-0b-two-sided-inequalities",
-      "ref": "ie19-smallest-integer",
-      "marks": 1,
-      "slot": 4
-    },
-    {
-      "lesson": "2-6-0b-two-sided-inequalities",
-      "ref": "ie26-same-meaning",
+      "lesson": "2-5-0a-solving-equations",
+      "ref": "eq02-subtract-first",
       "marks": 1,
       "slot": 4
     },
@@ -2674,14 +2662,8 @@
       "slot": 5
     },
     {
-      "lesson": "2-1-0a-writing-expressions",
-      "ref": "e08-square-perimeter",
-      "marks": 1,
-      "slot": 5
-    },
-    {
-      "lesson": "2-1-0a-writing-expressions",
-      "ref": "e01-twice-plus",
+      "lesson": "2-6-0c-joining-inequalities",
+      "ref": "ie21-equivalent-add",
       "marks": 1,
       "slot": 5
     },
@@ -2692,136 +2674,154 @@
       "slot": 5
     },
     {
-      "lesson": "2-5-0a-solving-equations",
-      "ref": "eq42-which-is-formula",
+      "lesson": "2-6-0b-two-sided-inequalities",
+      "ref": "ie06-count-integers",
       "marks": 1,
       "slot": 5
-    },
-    {
-      "lesson": "2-5-0a-solving-equations",
-      "ref": "eq02-subtract-first",
-      "marks": 1,
-      "slot": 5
-    },
-    {
-      "ref": "bank-t261-1",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
-    },
-    {
-      "ref": "bank-t261-2",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
-    },
-    {
-      "ref": "bank-t261-3",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
-    },
-    {
-      "ref": "bank-t261-4",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
-    },
-    {
-      "ref": "bank-t262-1",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
-    },
-    {
-      "ref": "bank-t262-2",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
-    },
-    {
-      "ref": "bank-t262-3",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
-    },
-    {
-      "ref": "bank-t262-4",
-      "slot": 6,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k4-1",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k4-2",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k4-3",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k4-4",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k1-1",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k1-2",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k1-3",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k1-4",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k2-1",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k2-2",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k2-3",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k2-4",
-      "slot": 7,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
+    },
+    {
+      "lesson": "2-6-0b-two-sided-inequalities",
+      "ref": "ie19-smallest-integer",
+      "marks": 1,
+      "slot": 7
+    },
+    {
+      "lesson": "2-6-0b-two-sided-inequalities",
+      "ref": "ie26-same-meaning",
+      "marks": 1,
+      "slot": 7
+    },
+    {
+      "lesson": "2-6-0b-two-sided-inequalities",
+      "ref": "ie23-decimal-list",
+      "marks": 1,
+      "slot": 7
+    },
+    {
+      "lesson": "2-6-0b-two-sided-inequalities",
+      "ref": "ie03-list-integers",
+      "marks": 1,
+      "slot": 7
+    },
+    {
+      "ref": "bank-t261-1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
+    },
+    {
+      "ref": "bank-t261-2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
+    },
+    {
+      "ref": "bank-t261-3",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
+    },
+    {
+      "ref": "bank-t261-4",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
+    },
+    {
+      "ref": "bank-t262-1",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
+    },
+    {
+      "ref": "bank-t262-2",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
+    },
+    {
+      "ref": "bank-t262-3",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
+    },
+    {
+      "ref": "bank-t262-4",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
     },
     {
       "ref": "own-2-2-1-0b-k3-1",
@@ -3100,14 +3100,14 @@
       "slot": 12
     },
     {
-      "lesson": "2-6-0b-two-sided-inequalities",
-      "ref": "ie23-decimal-list",
+      "lesson": "2-6-0c-joining-inequalities",
+      "ref": "ie28-not-equivalent",
       "marks": 1,
       "slot": 12
     },
     {
-      "lesson": "2-6-0b-two-sided-inequalities",
-      "ref": "ie03-list-integers",
+      "lesson": "2-6-0c-joining-inequalities",
+      "ref": "ie18-write-closed",
       "marks": 1,
       "slot": 12
     },

@@ -11,7 +11,6 @@ import { QuizEmptyView, QuizView, type QuizViewProps } from './QuizScreen';
 import { HandedInView, ResultsLoading, ResultsView } from './ResultsScreen';
 import { ReviewLoading, ReviewView } from './ReviewScreen';
 import {
-  SAMPLE_IDS,
   SAMPLE_INTRO,
   sampleIntroAfter,
   SAMPLE_MARKED,
