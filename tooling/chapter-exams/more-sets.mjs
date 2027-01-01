@@ -1,8 +1,13 @@
+import { CHANCE_AND_RATIO } from './sets/chance-and-ratio.mjs';
+import { EQUATIONS_AND_GRAPHS } from './sets/equations-and-graphs.mjs';
+
 // More sets of values for templates of the exam bank, in the chapter exams only and never in a quiz
 // (docs/adr/0190): a kid who has practised every question of a quiz still meets new numbers in the
-// exam. They join the template's own slot, as `bank-<template>-5` and up. The answers are worked out
+// exam. They join the template's own slot, numbered from 5 on. The answers are worked out
 // by the template; the numbers here are chosen so that they come out as the other sets do.
 export const MORE_SETS = {
+  ...CHANCE_AND_RATIO,
+  ...EQUATIONS_AND_GRAPHS,
   // Level 8 Chapter 15: distance, area and volume.
   t329: [[25], [70]],
   t324: [

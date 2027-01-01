@@ -10,7 +10,7 @@ import path from 'node:path';
 import { CHAPTER_EXAM_SIZES } from '../../packages/shared/src/lesson-pack/course-rules.ts';
 import { bankTemplates, lessonOf, question } from '../exam-bank/build.mjs';
 import { isBank, lessonPacks, withSkillKeys } from '../quiz-bank/fill.mjs';
-import { examTemplates } from '../quiz-bank/template.mjs';
+import { examTemplates, quizTemplates } from '../quiz-bank/template.mjs';
 import { arrange } from './arrange.mjs';
 import { MORE_SETS } from './more-sets.mjs';
 
@@ -203,18 +203,19 @@ export async function extraKinds() {
       t,
       t.values.map((_, i) => question(t, i, `${t.id}-${i + 1}`)),
     );
-  // More sets of a bank template carry on its numbers, so they join its slot (docs/adr/0190).
-  for (const t of await bankTemplates()) {
+  // More sets of a template carry on its numbers, so they join its slot (docs/adr/0190).
+  const addMore = (t, name) => {
     const more = MORE_SETS[t.id] ?? [];
     const all = { ...t, values: [...t.values, ...more] };
+    const first = t.values.length;
     if (more.length > 0)
       add(
         t,
-        more.map((_, i) =>
-          question(all, t.values.length + i, `bank-${t.id}-${t.values.length + i + 1}`),
-        ),
+        more.map((_, i) => question(all, first + i, `${name}-${first + i + 1}`)),
       );
-  }
+  };
+  for (const t of await bankTemplates()) addMore(t, `bank-${t.id}`);
+  for (const t of await quizTemplates()) addMore(t, t.id);
   return byLesson;
 }
 

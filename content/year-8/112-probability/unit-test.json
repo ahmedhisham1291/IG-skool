@@ -58,6 +58,32 @@
       }
     },
     {
+      "ref": "bank-t231-5",
+      "stem_md": "In a game Omar can win, draw or lose. The probability that he loses is $30\\%$ and that he draws is $28\\%$.\n\nWork out the probability that he wins, as a percentage.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "One of the three must happen, so the probabilities add up to $100\\%$.\n\n$100\\% - 30\\% - 28\\% = 42\\%$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 42,
+        "units": ["%"]
+      }
+    },
+    {
+      "ref": "bank-t231-6",
+      "stem_md": "In a game Omar can win, draw or lose. The probability that he loses is $48\\%$ and that he draws is $17\\%$.\n\nWork out the probability that he wins, as a percentage.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "One of the three must happen, so the probabilities add up to $100\\%$.\n\n$100\\% - 48\\% - 17\\% = 35\\%$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 35,
+        "units": ["%"]
+      }
+    },
+    {
       "ref": "own-112-12-1-0a-k1-1",
       "stem_md": "A team wins with a probability of $0.35$ and draws with a probability of $0.2$.\n\nWork out the probability that it does not lose.",
       "marks": 1,
@@ -103,6 +129,30 @@
       "type": "numeric",
       "answer_key": {
         "value": 0.58
+      }
+    },
+    {
+      "ref": "own-112-12-1-0a-k1-5",
+      "stem_md": "A team wins with a probability of $0.27$ and draws with a probability of $0.31$.\n\nWork out the probability that it does not lose.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Not losing means winning or drawing. The two cannot happen together, so add their probabilities.\n\n$0.27 + 0.31 = 0.58$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.58
+      }
+    },
+    {
+      "ref": "own-112-12-1-0a-k1-6",
+      "stem_md": "A team wins with a probability of $0.55$ and draws with a probability of $0.25$.\n\nWork out the probability that it does not lose.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Not losing means winning or drawing. The two cannot happen together, so add their probabilities.\n\n$0.55 + 0.25 = 0.8$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.8
       }
     },
     {
@@ -274,6 +324,66 @@
       }
     },
     {
+      "ref": "bank-t232-5",
+      "stem_md": "Two fair spinners each have the numbers $1$ to $9$. Both are spun.\n\nEvent $A$: the first spinner shows an even number. Event $B$: the second spinner shows $7$.\n\nWhich word describes the two events?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Ask whether one event changes the probability of the other.\n\nThe first spinner has no effect on the second, so the probabilities stay the same. The two events can also happen together.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Independent"
+        },
+        {
+          "id": "b",
+          "text_md": "Mutually exclusive"
+        },
+        {
+          "id": "c",
+          "text_md": "Dependent"
+        },
+        {
+          "id": "d",
+          "text_md": "Impossible"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "bank-t232-6",
+      "stem_md": "Two fair spinners each have the numbers $1$ to $10$. Both are spun.\n\nEvent $A$: the first spinner shows an even number. Event $B$: the second spinner shows $1$.\n\nWhich word describes the two events?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Ask whether one event changes the probability of the other.\n\nThe first spinner has no effect on the second, so the probabilities stay the same. The two events can also happen together.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Mutually exclusive"
+        },
+        {
+          "id": "b",
+          "text_md": "Dependent"
+        },
+        {
+          "id": "c",
+          "text_md": "Independent"
+        },
+        {
+          "id": "d",
+          "text_md": "Impossible"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
       "ref": "own-112-12-2-0a-k1-1",
       "stem_md": "A coin is flipped and a die is rolled. Are the two results independent?",
       "marks": 1,
@@ -394,6 +504,66 @@
       }
     },
     {
+      "ref": "own-112-12-2-0a-k1-5",
+      "stem_md": "Two spinners are spun at the same time. Are the two results independent?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Two events are independent when the result of one does not change the probability of the other.\n\nOne spinner does not change the other.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, because they happen at different times"
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, the first does not change the second"
+        },
+        {
+          "id": "c",
+          "text_md": "No, the first changes the second"
+        },
+        {
+          "id": "d",
+          "text_md": "No, because they cannot both happen"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-112-12-2-0a-k1-6",
+      "stem_md": "A sweet is taken from a box and eaten. Then another sweet is taken. Are the two results independent?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Two events are independent when the result of one does not change the probability of the other.\n\nAfter the first sweet the box holds one sweet fewer.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, the first does not change the second"
+        },
+        {
+          "id": "b",
+          "text_md": "Yes, because they happen at different times"
+        },
+        {
+          "id": "c",
+          "text_md": "No, the first changes the second"
+        },
+        {
+          "id": "d",
+          "text_md": "No, because they cannot both happen"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
       "ref": "own-112-12-2-0a-k2-1",
       "stem_md": "A bag holds $4$ red and $6$ blue balls. Farah takes a red ball and puts it back. Then she takes a ball again.\n\nWork out the probability that the second ball is red. Give your answer as a fraction.",
       "marks": 1,
@@ -448,6 +618,40 @@
       "type": "numeric",
       "answer_key": {
         "value": 0.38461538461538464,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-112-12-2-0a-k2-5",
+      "stem_md": "A bag holds $9$ red and $4$ blue balls. Farah takes a red ball and puts it back. Then she takes a ball again.\n\nWork out the probability that the second ball is red. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The first ball is put back, so the bag is the same as before. The two results are independent.\n\nThere are $9$ red balls out of $13$.\n\nThe answer is **$\\frac{9}{13}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.6923076923076923,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "own-112-12-2-0a-k2-6",
+      "stem_md": "A bag holds $2$ red and $7$ blue balls. Farah takes a red ball and puts it back. Then she takes a ball again.\n\nWork out the probability that the second ball is red. Give your answer as a fraction.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The first ball is put back, so the bag is the same as before. The two results are independent.\n\nThere are $2$ red balls out of $9$.\n\nThe answer is **$\\frac{2}{9}$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.2222222222222222,
         "allow_fraction": true,
         "form": "fraction",
         "tolerance": {
@@ -569,6 +773,66 @@
         {
           "id": "d",
           "text_md": "You draw the last red ball, and you draw another red ball"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-112-12-2-0a-k3-5",
+      "stem_md": "A fair die is rolled and shows a six. What is the probability of a six on the next roll?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The die does not remember the roll before.\n\nEach roll is independent of the others.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "More than $\\frac{1}{6}$"
+        },
+        {
+          "id": "b",
+          "text_md": "Less than $\\frac{1}{6}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\frac{1}{6}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-112-12-2-0a-k3-6",
+      "stem_md": "When the bus is late, the probability that Laila is late is $0.7$, otherwise it is $0.1$. Are the two events independent?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the chance that Laila is late in the two cases.\n\nIt is $0.7$ in one and $0.1$ in the other.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No, because both can happen"
+        },
+        {
+          "id": "b",
+          "text_md": "No, a late bus changes the chance that she is late"
+        },
+        {
+          "id": "c",
+          "text_md": "Yes, because $0.7 + 0.1$ is less than $1$"
+        },
+        {
+          "id": "d",
+          "text_md": "Yes, because Laila does not drive the bus"
         }
       ],
       "answer_key": {
@@ -813,6 +1077,32 @@
       }
     },
     {
+      "ref": "bank-t237-5",
+      "stem_md": "The probability that a spinner lands on red is $\\frac{3}{7}$. It is spun $210$ times.\n\nHow many times do you expect it to land on red?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply the probability by the number of spins.\n\n$\\frac{3}{7} \\times 210 = 210 \\div 7 \\times 3 = 90$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 90,
+        "units": ["times"]
+      }
+    },
+    {
+      "ref": "bank-t237-6",
+      "stem_md": "The probability that a spinner lands on red is $\\frac{5}{8}$. It is spun $640$ times.\n\nHow many times do you expect it to land on red?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Multiply the probability by the number of spins.\n\n$\\frac{5}{8} \\times 640 = 640 \\div 8 \\times 5 = 400$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 400,
+        "units": ["times"]
+      }
+    },
+    {
       "ref": "own-112-12-4-0a-k1-1",
       "stem_md": "A drawing pin is thrown $200$ times. It lands point up $40$ times.\n\nWork out the relative frequency of \"point up\". Give your answer as a decimal.",
       "marks": 1,
@@ -861,6 +1151,32 @@
       "type": "numeric",
       "answer_key": {
         "value": 0.25,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "own-112-12-4-0a-k1-5",
+      "stem_md": "A drawing pin is thrown $240$ times. It lands point up $84$ times.\n\nWork out the relative frequency of \"point up\". Give your answer as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The relative frequency is the number of times it happened, divided by the number of tries.\n\n$84 \\div 240 = 0.35$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.35,
+        "form": "decimal"
+      }
+    },
+    {
+      "ref": "own-112-12-4-0a-k1-6",
+      "stem_md": "A drawing pin is thrown $80$ times. It lands point up $32$ times.\n\nWork out the relative frequency of \"point up\". Give your answer as a decimal.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The relative frequency is the number of times it happened, divided by the number of tries.\n\n$32 \\div 80 = 0.4$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.4,
         "form": "decimal"
       }
     },
@@ -985,6 +1301,66 @@
       }
     },
     {
+      "ref": "own-112-12-4-0a-k2-5",
+      "stem_md": "A die is rolled $600$ times and shows a six $104$ times. What is the best conclusion?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A fair die should show a six about $100$ times in $600$ rolls.\n\nA small difference is normal in an experiment.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The die may well be fair"
+        },
+        {
+          "id": "b",
+          "text_md": "The die shows a six more often than all the other numbers together"
+        },
+        {
+          "id": "c",
+          "text_md": "The die is certainly not fair"
+        },
+        {
+          "id": "d",
+          "text_md": "The next roll is a six"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-112-12-4-0a-k2-6",
+      "stem_md": "A drawing pin can land point up or point down. Nour wants a better estimate of the probability of \"point up\". What should she do?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The more tries there are, the nearer the relative frequency comes to the probability.\n\nTwo results need not be equally likely.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Throw a coin in place of the pin"
+        },
+        {
+          "id": "b",
+          "text_md": "Throw it once more"
+        },
+        {
+          "id": "c",
+          "text_md": "Throw it many more times"
+        },
+        {
+          "id": "d",
+          "text_md": "Say $\\frac{1}{2}$, because there are two results"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
       "ref": "exam-112-12-4-0a-k2-1",
       "stem_md": "A paper cup is thrown $80$ times. The relative frequency of \"on its side\" is $0.45$.\n\nHow many times does it land on its side?",
       "marks": 1,
@@ -1085,6 +1461,32 @@
       "type": "numeric",
       "answer_key": {
         "value": 0.5,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t230-5",
+      "stem_md": "A bag has red, blue, green and yellow counters. The probability of picking red is $0.25$, blue $0.15$ and green $0.2$.\n\nWork out the probability of picking red or yellow.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find yellow first: $1 - 0.25 - 0.15 - 0.2 = 0.4$.\n\nThe events cannot happen together, so add: $0.25 + 0.4 = 0.65$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.65,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t230-6",
+      "stem_md": "A bag has red, blue, green and yellow counters. The probability of picking red is $0.12$, blue $0.28$ and green $0.35$.\n\nWork out the probability of picking red or yellow.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find yellow first: $1 - 0.12 - 0.28 - 0.35 = 0.25$.\n\nThe events cannot happen together, so add: $0.12 + 0.25 = 0.37$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.37,
         "allow_fraction": true
       }
     },
@@ -1199,51 +1601,127 @@
       }
     },
     {
-      "ref": "exam-112-12-3-0a-k2-1",
-      "stem_md": "Events $A$ and $B$ are independent. The probability of $A$ is $0.4$ and the probability of $B$ is $0.35$.\n\nWork out the probability that both happen.",
+      "ref": "own-112-12-2-0a-k4-5",
+      "stem_md": "A box holds $7$ dates and $5$ figs. Adel takes a date and eats it. Then he takes another fruit without looking.\n\nWork out the probability that it is a date too. Give your answer as a fraction.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "For two independent events, multiply along the branches of the tree.\n\nThe calculation is $0.4 \\times 0.35$.\n\nThe answer is **$0.14$**.",
+      "solution_md": "The first date is gone, so the results are not independent: there is one date fewer and one fruit fewer.\n\nNow there are $6$ dates out of $11$ pieces of fruit.\n\nThe answer is **$\\frac{6}{11}$**.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.14
+        "value": 0.5454545454545454,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
       }
     },
     {
-      "ref": "exam-112-12-3-0a-k2-2",
-      "stem_md": "Events $A$ and $B$ are independent. The probability of $A$ is $0.6$ and the probability of $B$ is $0.25$.\n\nWork out the probability that both happen.",
+      "ref": "own-112-12-2-0a-k4-6",
+      "stem_md": "A box holds $10$ dates and $6$ figs. Adel takes a date and eats it. Then he takes another fruit without looking.\n\nWork out the probability that it is a date too. Give your answer as a fraction.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "For two independent events, multiply along the branches of the tree.\n\nThe calculation is $0.6 \\times 0.25$.\n\nThe answer is **$0.15$**.",
+      "solution_md": "The first date is gone, so the results are not independent: there is one date fewer and one fruit fewer.\n\nNow there are $9$ dates out of $15$ pieces of fruit.\n\nThe answer is **$\\frac{3}{5}$**.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.15
+        "value": 0.6,
+        "allow_fraction": true,
+        "form": "fraction"
       }
     },
     {
-      "ref": "exam-112-12-3-0a-k2-3",
-      "stem_md": "Events $A$ and $B$ are independent. The probability of $A$ is $0.8$ and the probability of $B$ is $0.15$.\n\nWork out the probability that both happen.",
+      "ref": "bank-t363-1",
+      "stem_md": "Farida has white cards with the numbers $1$ to $5$ and grey cards with the numbers $2$ to $4$. She picks one white card and one grey card at random.\n\nWork out the probability that both numbers are greater than $3$. Give your answer as a fraction.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "For two independent events, multiply along the branches of the tree.\n\nThe calculation is $0.8 \\times 0.15$.\n\nThe answer is **$0.12$**.",
+      "solution_md": "White: $2$ of the $5$ cards, so $\\frac{2}{5}$. Grey: $1$ of the $3$ cards, so $\\frac{1}{3}$.\n\nMultiply: $\\frac{2}{5} \\times \\frac{1}{3} = \\frac{2}{15}$. The number $3$ itself is not greater than $3$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.12
+        "value": 0.13333333333333333,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
       }
     },
     {
-      "ref": "exam-112-12-3-0a-k2-4",
-      "stem_md": "Events $A$ and $B$ are independent. The probability of $A$ is $0.5$ and the probability of $B$ is $0.46$.\n\nWork out the probability that both happen.",
+      "ref": "bank-t363-2",
+      "stem_md": "Farida has white cards with the numbers $1$ to $6$ and grey cards with the numbers $3$ to $6$. She picks one white card and one grey card at random.\n\nWork out the probability that both numbers are greater than $4$. Give your answer as a fraction.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "For two independent events, multiply along the branches of the tree.\n\nThe calculation is $0.5 \\times 0.46$.\n\nThe answer is **$0.23$**.",
+      "solution_md": "White: $2$ of the $6$ cards, so $\\frac{2}{6}$. Grey: $2$ of the $4$ cards, so $\\frac{2}{4}$.\n\nMultiply: $\\frac{2}{6} \\times \\frac{2}{4} = \\frac{1}{6}$. The number $4$ itself is not greater than $4$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.23
+        "value": 0.16666666666666666,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t363-3",
+      "stem_md": "Farida has white cards with the numbers $1$ to $8$ and grey cards with the numbers $2$ to $6$. She picks one white card and one grey card at random.\n\nWork out the probability that both numbers are greater than $5$. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "White: $3$ of the $8$ cards, so $\\frac{3}{8}$. Grey: $1$ of the $5$ cards, so $\\frac{1}{5}$.\n\nMultiply: $\\frac{3}{8} \\times \\frac{1}{5} = \\frac{3}{40}$. The number $5$ itself is not greater than $5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.075,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "bank-t363-4",
+      "stem_md": "Farida has white cards with the numbers $1$ to $4$ and grey cards with the numbers $1$ to $5$. She picks one white card and one grey card at random.\n\nWork out the probability that both numbers are greater than $2$. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "White: $2$ of the $4$ cards, so $\\frac{2}{4}$. Grey: $3$ of the $5$ cards, so $\\frac{3}{5}$.\n\nMultiply: $\\frac{2}{4} \\times \\frac{3}{5} = \\frac{3}{10}$. The number $2$ itself is not greater than $2$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.3,
+        "allow_fraction": true,
+        "form": "fraction"
+      }
+    },
+    {
+      "ref": "bank-t363-5",
+      "stem_md": "Farida has white cards with the numbers $1$ to $7$ and grey cards with the numbers $3$ to $8$. She picks one white card and one grey card at random.\n\nWork out the probability that both numbers are greater than $5$. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "White: $2$ of the $7$ cards, so $\\frac{2}{7}$. Grey: $3$ of the $6$ cards, so $\\frac{3}{6}$.\n\nMultiply: $\\frac{2}{7} \\times \\frac{3}{6} = \\frac{1}{7}$. The number $5$ itself is not greater than $5$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.14285714285714285,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t363-6",
+      "stem_md": "Farida has white cards with the numbers $1$ to $10$ and grey cards with the numbers $4$ to $9$. She picks one white card and one grey card at random.\n\nWork out the probability that both numbers are greater than $6$. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "White: $4$ of the $10$ cards, so $\\frac{4}{10}$. Grey: $3$ of the $6$ cards, so $\\frac{3}{6}$.\n\nMultiply: $\\frac{4}{10} \\times \\frac{3}{6} = \\frac{1}{5}$. The number $6$ itself is not greater than $6$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.2,
+        "allow_fraction": true,
+        "form": "fraction"
       }
     },
     {
@@ -1464,6 +1942,88 @@
       }
     },
     {
+      "ref": "bank-t233-5",
+      "stem_md": "Two fair spinners each have the numbers $1$ to $3$. Both are spun.\n\nWork out the probability that both show an odd number. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $2$ odd numbers from $1$ to $3$, so the probability for one spinner is $\\frac{2}{3}$.\n\nThe spins are independent, so multiply: $\\frac{2}{3} \\times \\frac{2}{3} = \\frac{4}{9}$. Do not add them.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.4444444444444444,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "bank-t233-6",
+      "stem_md": "Two fair spinners each have the numbers $1$ to $13$. Both are spun.\n\nWork out the probability that both show an odd number. Give your answer as a fraction.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "There are $7$ odd numbers from $1$ to $13$, so the probability for one spinner is $\\frac{7}{13}$.\n\nThe spins are independent, so multiply: $\\frac{7}{13} \\times \\frac{7}{13} = \\frac{49}{169}$. Do not add them.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.28994082840236685,
+        "allow_fraction": true,
+        "form": "fraction",
+        "tolerance": {
+          "abs": 0.00001
+        }
+      }
+    },
+    {
+      "ref": "exam-112-12-3-0a-k2-1",
+      "stem_md": "Events $A$ and $B$ are independent. The probability of $A$ is $0.4$ and the probability of $B$ is $0.35$.\n\nWork out the probability that both happen.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "For two independent events, multiply along the branches of the tree.\n\nThe calculation is $0.4 \\times 0.35$.\n\nThe answer is **$0.14$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.14
+      }
+    },
+    {
+      "ref": "exam-112-12-3-0a-k2-2",
+      "stem_md": "Events $A$ and $B$ are independent. The probability of $A$ is $0.6$ and the probability of $B$ is $0.25$.\n\nWork out the probability that both happen.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "For two independent events, multiply along the branches of the tree.\n\nThe calculation is $0.6 \\times 0.25$.\n\nThe answer is **$0.15$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.15
+      }
+    },
+    {
+      "ref": "exam-112-12-3-0a-k2-3",
+      "stem_md": "Events $A$ and $B$ are independent. The probability of $A$ is $0.8$ and the probability of $B$ is $0.15$.\n\nWork out the probability that both happen.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "For two independent events, multiply along the branches of the tree.\n\nThe calculation is $0.8 \\times 0.15$.\n\nThe answer is **$0.12$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.12
+      }
+    },
+    {
+      "ref": "exam-112-12-3-0a-k2-4",
+      "stem_md": "Events $A$ and $B$ are independent. The probability of $A$ is $0.5$ and the probability of $B$ is $0.46$.\n\nWork out the probability that both happen.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "For two independent events, multiply along the branches of the tree.\n\nThe calculation is $0.5 \\times 0.46$.\n\nThe answer is **$0.23$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.23
+      }
+    },
+    {
       "ref": "bank-t235-1",
       "stem_md": "Two friends each play a game. Each can win, draw or lose, and the games are independent. Omar wins with probability $0.3$ and draws with probability $0.1$. Hana wins with probability $0.5$ and draws with probability $0.2$.\n\nWork out the probability that both lose.",
       "marks": 2,
@@ -1508,6 +2068,32 @@
       "marks": 2,
       "calculator": false,
       "solution_md": "Find the probability of losing for each one.\n\nOmar: $1 - 0.2 - 0.3 = 0.5$. Hana: $1 - 0.7 - 0.1 = 0.2$.\n\nThe games are independent, so multiply: $0.5 \\times 0.2 = 0.1$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.1,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t235-5",
+      "stem_md": "Two friends each play a game. Each can win, draw or lose, and the games are independent. Omar wins with probability $0.6$ and draws with probability $0.1$. Hana wins with probability $0.3$ and draws with probability $0.3$.\n\nWork out the probability that both lose.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the probability of losing for each one.\n\nOmar: $1 - 0.6 - 0.1 = 0.3$. Hana: $1 - 0.3 - 0.3 = 0.4$.\n\nThe games are independent, so multiply: $0.3 \\times 0.4 = 0.12$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.12,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t235-6",
+      "stem_md": "Two friends each play a game. Each can win, draw or lose, and the games are independent. Omar wins with probability $0.1$ and draws with probability $0.4$. Hana wins with probability $0.5$ and draws with probability $0.3$.\n\nWork out the probability that both lose.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Find the probability of losing for each one.\n\nOmar: $1 - 0.1 - 0.4 = 0.5$. Hana: $1 - 0.5 - 0.3 = 0.2$.\n\nThe games are independent, so multiply: $0.5 \\times 0.2 = 0.1$.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
@@ -1568,65 +2154,29 @@
       }
     },
     {
-      "ref": "bank-t363-1",
-      "stem_md": "Farida has white cards with the numbers $1$ to $5$ and grey cards with the numbers $2$ to $4$. She picks one white card and one grey card at random.\n\nWork out the probability that both numbers are greater than $3$. Give your answer as a fraction.",
+      "ref": "bank-t362-5",
+      "stem_md": "Dina takes one sweet at random from each of two bags. The probability that the first sweet is red is $0.6$. The probability that both sweets are red is $0.42$.\n\nWork out the probability that the second sweet is red.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "White: $2$ of the $5$ cards, so $\\frac{2}{5}$. Grey: $1$ of the $3$ cards, so $\\frac{1}{3}$.\n\nMultiply: $\\frac{2}{5} \\times \\frac{1}{3} = \\frac{2}{15}$. The number $3$ itself is not greater than $3$.",
+      "solution_md": "The bags are independent, so the two probabilities are multiplied: $0.6 \\times p = 0.42$.\n\n$p = 0.42 \\div 0.6 = 0.7$. Subtracting $0.6$ and $0.42$ does not undo a multiplication.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.13333333333333333,
-        "allow_fraction": true,
-        "form": "fraction",
-        "tolerance": {
-          "abs": 0.00001
-        }
+        "value": 0.7,
+        "allow_fraction": true
       }
     },
     {
-      "ref": "bank-t363-2",
-      "stem_md": "Farida has white cards with the numbers $1$ to $6$ and grey cards with the numbers $3$ to $6$. She picks one white card and one grey card at random.\n\nWork out the probability that both numbers are greater than $4$. Give your answer as a fraction.",
+      "ref": "bank-t362-6",
+      "stem_md": "Dina takes one sweet at random from each of two bags. The probability that the first sweet is red is $0.2$. The probability that both sweets are red is $0.18$.\n\nWork out the probability that the second sweet is red.",
       "marks": 2,
       "calculator": false,
-      "solution_md": "White: $2$ of the $6$ cards, so $\\frac{2}{6}$. Grey: $2$ of the $4$ cards, so $\\frac{2}{4}$.\n\nMultiply: $\\frac{2}{6} \\times \\frac{2}{4} = \\frac{1}{6}$. The number $4$ itself is not greater than $4$.",
+      "solution_md": "The bags are independent, so the two probabilities are multiplied: $0.2 \\times p = 0.18$.\n\n$p = 0.18 \\div 0.2 = 0.9$. Subtracting $0.2$ and $0.18$ does not undo a multiplication.",
       "tags": ["level-2"],
       "type": "numeric",
       "answer_key": {
-        "value": 0.16666666666666666,
-        "allow_fraction": true,
-        "form": "fraction",
-        "tolerance": {
-          "abs": 0.00001
-        }
-      }
-    },
-    {
-      "ref": "bank-t363-3",
-      "stem_md": "Farida has white cards with the numbers $1$ to $8$ and grey cards with the numbers $2$ to $6$. She picks one white card and one grey card at random.\n\nWork out the probability that both numbers are greater than $5$. Give your answer as a fraction.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "White: $3$ of the $8$ cards, so $\\frac{3}{8}$. Grey: $1$ of the $5$ cards, so $\\frac{1}{5}$.\n\nMultiply: $\\frac{3}{8} \\times \\frac{1}{5} = \\frac{3}{40}$. The number $5$ itself is not greater than $5$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 0.075,
-        "allow_fraction": true,
-        "form": "fraction"
-      }
-    },
-    {
-      "ref": "bank-t363-4",
-      "stem_md": "Farida has white cards with the numbers $1$ to $4$ and grey cards with the numbers $1$ to $5$. She picks one white card and one grey card at random.\n\nWork out the probability that both numbers are greater than $2$. Give your answer as a fraction.",
-      "marks": 2,
-      "calculator": false,
-      "solution_md": "White: $2$ of the $4$ cards, so $\\frac{2}{4}$. Grey: $3$ of the $5$ cards, so $\\frac{3}{5}$.\n\nMultiply: $\\frac{2}{4} \\times \\frac{3}{5} = \\frac{3}{10}$. The number $2$ itself is not greater than $2$.",
-      "tags": ["level-2"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 0.3,
-        "allow_fraction": true,
-        "form": "fraction"
+        "value": 0.9,
+        "allow_fraction": true
       }
     },
     {
@@ -1678,6 +2228,32 @@
       "type": "numeric",
       "answer_key": {
         "value": 0.57,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t361-5",
+      "stem_md": "A letter is picked at random from a book. The probability of $A$ is $0.09$, of $I$ is $0.07$, of $O$ is $0.06$ and of $U$ is $0.02$. The letter $E$ is twice as likely as the letter $I$.\n\n$A$, $E$, $I$, $O$ and $U$ are the vowels. Work out the probability that the letter is not a vowel.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "$E$: $2 \\times 0.07 = 0.14$.\n\nAll vowels: $0.09 + 0.14 + 0.07 + 0.06 + 0.02 = 0.38$.\n\nNot a vowel: $1 - 0.38 = 0.62$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.62,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "bank-t361-6",
+      "stem_md": "A letter is picked at random from a book. The probability of $A$ is $0.06$, of $I$ is $0.04$, of $O$ is $0.1$ and of $U$ is $0.02$. The letter $E$ is twice as likely as the letter $I$.\n\n$A$, $E$, $I$, $O$ and $U$ are the vowels. Work out the probability that the letter is not a vowel.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "$E$: $2 \\times 0.04 = 0.08$.\n\nAll vowels: $0.06 + 0.08 + 0.04 + 0.1 + 0.02 = 0.3$.\n\nNot a vowel: $1 - 0.3 = 0.7$.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.7,
         "allow_fraction": true
       }
     },
@@ -1879,6 +2455,58 @@
       },
       "figure_check": {
         "by_eye": "x = (1-0.35-0.05)/4 = 0.15, x + 0.05 = 0.2"
+      }
+    },
+    {
+      "ref": "bank-t229-5",
+      "stem_md": "A ball is picked at random from a bag of red, green, blue and yellow balls. The table shows some of the probabilities.\n\nWork out the probability that the ball is blue or green.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "The probabilities add up to $1$.\n\n$0.4 + 0.15 + x + 2x = 1$, so $3x = 0.45$ and $x = 0.15$.\n\nBlue or green: $0.15 + 0.15 = 0.3$. Stop only after you add green.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.3,
+        "allow_fraction": true
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Colour", "Probability"],
+          ["Red", "0.4"],
+          ["Green", "0.15"],
+          ["Blue", "x"],
+          ["Yellow", "2x"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "x = (1-0.4-0.15)/3 = 0.15, x + 0.15 = 0.3"
+      }
+    },
+    {
+      "ref": "bank-t229-6",
+      "stem_md": "A ball is picked at random from a bag of red, green, blue and yellow balls. The table shows some of the probabilities.\n\nWork out the probability that the ball is blue or green.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "The probabilities add up to $1$.\n\n$0.1 + 0.3 + x + 1.5x = 1$, so $2.5x = 0.6$ and $x = 0.24$.\n\nBlue or green: $0.24 + 0.3 = 0.54$. Stop only after you add green.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.54,
+        "allow_fraction": true
+      },
+      "figure": {
+        "kind": "table",
+        "rows": [
+          ["Colour", "Probability"],
+          ["Red", "0.1"],
+          ["Green", "0.3"],
+          ["Blue", "x"],
+          ["Yellow", "1.5x"]
+        ]
+      },
+      "figure_check": {
+        "by_eye": "x = (1-0.1-0.3)/2.5 = 0.24, x + 0.3 = 0.54"
       }
     },
     {
@@ -2092,6 +2720,112 @@
       "figure_check": {
         "by_eye": "p = 0.28/0.4 = 0.7, (1-0.4)*(1-0.7) = 0.18"
       }
+    },
+    {
+      "ref": "bank-t234-5",
+      "stem_md": "Karim and Salma each have a bag of red and blue counters. Each takes one counter at random from their own bag. The probability that Karim's is red is $0.5$. The probability that both are red is $0.45$.\n\nWork out the probability that both are blue.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Along the branches you multiply: $0.5 \\times p = 0.45$, so $p = 0.45 \\div 0.5 = 0.9$.\n\nThen Salma's blue is $1 - 0.9 = 0.1$ and Karim's blue is $1 - 0.5 = 0.5$.\n\nBoth blue: $0.5 \\times 0.1 = 0.05$. It is not $1 - 0.45$, because one red and one blue is possible too.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.05,
+        "allow_fraction": true
+      },
+      "figure": {
+        "kind": "tree",
+        "tree": {
+          "form": "outcomes",
+          "heads": ["Karim", "Salma"],
+          "branches": [
+            {
+              "text": "Red",
+              "chance": "0.5",
+              "next": [
+                {
+                  "text": "Red",
+                  "chance": "p"
+                },
+                {
+                  "text": "Blue",
+                  "chance": "q"
+                }
+              ]
+            },
+            {
+              "text": "Blue",
+              "chance": "r",
+              "next": [
+                {
+                  "text": "Red",
+                  "chance": "p"
+                },
+                {
+                  "text": "Blue",
+                  "chance": "q"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "p = 0.45/0.5 = 0.9, (1-0.5)*(1-0.9) = 0.05"
+      }
+    },
+    {
+      "ref": "bank-t234-6",
+      "stem_md": "Karim and Salma each have a bag of red and blue counters. Each takes one counter at random from their own bag. The probability that Karim's is red is $0.7$. The probability that both are red is $0.28$.\n\nWork out the probability that both are blue.",
+      "marks": 4,
+      "calculator": false,
+      "solution_md": "Along the branches you multiply: $0.7 \\times p = 0.28$, so $p = 0.28 \\div 0.7 = 0.4$.\n\nThen Salma's blue is $1 - 0.4 = 0.6$ and Karim's blue is $1 - 0.7 = 0.3$.\n\nBoth blue: $0.3 \\times 0.6 = 0.18$. It is not $1 - 0.28$, because one red and one blue is possible too.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.18,
+        "allow_fraction": true
+      },
+      "figure": {
+        "kind": "tree",
+        "tree": {
+          "form": "outcomes",
+          "heads": ["Karim", "Salma"],
+          "branches": [
+            {
+              "text": "Red",
+              "chance": "0.7",
+              "next": [
+                {
+                  "text": "Red",
+                  "chance": "p"
+                },
+                {
+                  "text": "Blue",
+                  "chance": "q"
+                }
+              ]
+            },
+            {
+              "text": "Blue",
+              "chance": "r",
+              "next": [
+                {
+                  "text": "Red",
+                  "chance": "p"
+                },
+                {
+                  "text": "Blue",
+                  "chance": "q"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "figure_check": {
+        "by_eye": "p = 0.28/0.7 = 0.4, (1-0.7)*(1-0.4) = 0.18"
+      }
     }
   ],
   "items": [
@@ -2120,6 +2854,18 @@
       "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
     },
     {
+      "ref": "bank-t231-5",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
+    },
+    {
+      "ref": "bank-t231-6",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
+    },
+    {
       "ref": "own-112-12-1-0a-k1-1",
       "slot": 2,
       "marks": 1,
@@ -2139,6 +2885,18 @@
     },
     {
       "ref": "own-112-12-1-0a-k1-4",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
+    },
+    {
+      "ref": "own-112-12-1-0a-k1-5",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
+    },
+    {
+      "ref": "own-112-12-1-0a-k1-6",
       "slot": 2,
       "marks": 1,
       "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
@@ -2192,6 +2950,18 @@
       "teaches": "year-8/112-probability/12-2-0a-independent-events"
     },
     {
+      "ref": "bank-t232-5",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-2-0a-independent-events"
+    },
+    {
+      "ref": "bank-t232-6",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-2-0a-independent-events"
+    },
+    {
       "ref": "own-112-12-2-0a-k1-1",
       "slot": 5,
       "marks": 1,
@@ -2211,6 +2981,18 @@
     },
     {
       "ref": "own-112-12-2-0a-k1-4",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-2-0a-independent-events"
+    },
+    {
+      "ref": "own-112-12-2-0a-k1-5",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-2-0a-independent-events"
+    },
+    {
+      "ref": "own-112-12-2-0a-k1-6",
       "slot": 5,
       "marks": 1,
       "teaches": "year-8/112-probability/12-2-0a-independent-events"
@@ -2240,6 +3022,18 @@
       "teaches": "year-8/112-probability/12-2-0a-independent-events"
     },
     {
+      "ref": "own-112-12-2-0a-k2-5",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-2-0a-independent-events"
+    },
+    {
+      "ref": "own-112-12-2-0a-k2-6",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-2-0a-independent-events"
+    },
+    {
       "ref": "own-112-12-2-0a-k3-1",
       "slot": 7,
       "marks": 1,
@@ -2259,6 +3053,18 @@
     },
     {
       "ref": "own-112-12-2-0a-k3-4",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-2-0a-independent-events"
+    },
+    {
+      "ref": "own-112-12-2-0a-k3-5",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-2-0a-independent-events"
+    },
+    {
+      "ref": "own-112-12-2-0a-k3-6",
       "slot": 7,
       "marks": 1,
       "teaches": "year-8/112-probability/12-2-0a-independent-events"
@@ -2336,6 +3142,18 @@
       "teaches": "year-8/112-probability/12-4-0a-chance-experiments"
     },
     {
+      "ref": "bank-t237-5",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-4-0a-chance-experiments"
+    },
+    {
+      "ref": "bank-t237-6",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-4-0a-chance-experiments"
+    },
+    {
       "ref": "own-112-12-4-0a-k1-1",
       "slot": 11,
       "marks": 1,
@@ -2360,6 +3178,18 @@
       "teaches": "year-8/112-probability/12-4-0a-chance-experiments"
     },
     {
+      "ref": "own-112-12-4-0a-k1-5",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-4-0a-chance-experiments"
+    },
+    {
+      "ref": "own-112-12-4-0a-k1-6",
+      "slot": 11,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-4-0a-chance-experiments"
+    },
+    {
       "ref": "own-112-12-4-0a-k2-1",
       "slot": 12,
       "marks": 1,
@@ -2379,6 +3209,18 @@
     },
     {
       "ref": "own-112-12-4-0a-k2-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-4-0a-chance-experiments"
+    },
+    {
+      "ref": "own-112-12-4-0a-k2-5",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/112-probability/12-4-0a-chance-experiments"
+    },
+    {
+      "ref": "own-112-12-4-0a-k2-6",
       "slot": 12,
       "marks": 1,
       "teaches": "year-8/112-probability/12-4-0a-chance-experiments"
@@ -2432,6 +3274,18 @@
       "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
     },
     {
+      "ref": "bank-t230-5",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
+    },
+    {
+      "ref": "bank-t230-6",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
+    },
+    {
       "ref": "exam-112-12-1-0a-k1-1",
       "slot": 15,
       "marks": 2,
@@ -2480,25 +3334,49 @@
       "teaches": "year-8/112-probability/12-2-0a-independent-events"
     },
     {
-      "ref": "exam-112-12-3-0a-k2-1",
+      "ref": "own-112-12-2-0a-k4-5",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-2-0a-independent-events"
+    },
+    {
+      "ref": "own-112-12-2-0a-k4-6",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-2-0a-independent-events"
+    },
+    {
+      "ref": "bank-t363-1",
       "slot": 17,
       "marks": 2,
       "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
     },
     {
-      "ref": "exam-112-12-3-0a-k2-2",
+      "ref": "bank-t363-2",
       "slot": 17,
       "marks": 2,
       "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
     },
     {
-      "ref": "exam-112-12-3-0a-k2-3",
+      "ref": "bank-t363-3",
       "slot": 17,
       "marks": 2,
       "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
     },
     {
-      "ref": "exam-112-12-3-0a-k2-4",
+      "ref": "bank-t363-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
+    },
+    {
+      "ref": "bank-t363-5",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
+    },
+    {
+      "ref": "bank-t363-6",
       "slot": 17,
       "marks": 2,
       "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
@@ -2600,26 +3478,74 @@
       "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
     },
     {
-      "ref": "bank-t235-1",
+      "ref": "bank-t233-5",
       "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
+    },
+    {
+      "ref": "bank-t233-6",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
+    },
+    {
+      "ref": "exam-112-12-3-0a-k2-1",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
+    },
+    {
+      "ref": "exam-112-12-3-0a-k2-2",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
+    },
+    {
+      "ref": "exam-112-12-3-0a-k2-3",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
+    },
+    {
+      "ref": "exam-112-12-3-0a-k2-4",
+      "slot": 19,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
+    },
+    {
+      "ref": "bank-t235-1",
+      "slot": 20,
       "marks": 2,
       "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
     },
     {
       "ref": "bank-t235-2",
-      "slot": 19,
+      "slot": 20,
       "marks": 2,
       "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
     },
     {
       "ref": "bank-t235-3",
-      "slot": 19,
+      "slot": 20,
       "marks": 2,
       "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
     },
     {
       "ref": "bank-t235-4",
-      "slot": 19,
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
+    },
+    {
+      "ref": "bank-t235-5",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
+    },
+    {
+      "ref": "bank-t235-6",
+      "slot": 20,
       "marks": 2,
       "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
     },
@@ -2648,25 +3574,13 @@
       "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
     },
     {
-      "ref": "bank-t363-1",
+      "ref": "bank-t362-5",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
     },
     {
-      "ref": "bank-t363-2",
-      "slot": 20,
-      "marks": 2,
-      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
-    },
-    {
-      "ref": "bank-t363-3",
-      "slot": 20,
-      "marks": 2,
-      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
-    },
-    {
-      "ref": "bank-t363-4",
+      "ref": "bank-t362-6",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
@@ -2691,6 +3605,18 @@
     },
     {
       "ref": "bank-t361-4",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
+    },
+    {
+      "ref": "bank-t361-5",
+      "slot": 21,
+      "marks": 3,
+      "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
+    },
+    {
+      "ref": "bank-t361-6",
       "slot": 21,
       "marks": 3,
       "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
@@ -2768,6 +3694,18 @@
       "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
     },
     {
+      "ref": "bank-t229-5",
+      "slot": 24,
+      "marks": 4,
+      "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
+    },
+    {
+      "ref": "bank-t229-6",
+      "slot": 24,
+      "marks": 4,
+      "teaches": "year-8/112-probability/12-1-0a-mutually-exclusive-events"
+    },
+    {
       "ref": "bank-t234-1",
       "slot": 24,
       "marks": 4,
@@ -2787,6 +3725,18 @@
     },
     {
       "ref": "bank-t234-4",
+      "slot": 24,
+      "marks": 4,
+      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
+    },
+    {
+      "ref": "bank-t234-5",
+      "slot": 24,
+      "marks": 4,
+      "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"
+    },
+    {
+      "ref": "bank-t234-6",
       "slot": 24,
       "marks": 4,
       "teaches": "year-8/112-probability/12-3-0a-tree-diagrams"

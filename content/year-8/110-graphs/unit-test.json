@@ -58,6 +58,32 @@
       }
     },
     {
+      "ref": "own-110-10-1-0a-k1-5",
+      "stem_md": "A family buys $x$ adult tickets at $60$ pounds and $y$ child tickets at $25$ pounds. They pay $315$ pounds, so $60x + 25y = 315$.\n\nThey buy $4$ adult tickets. How many child tickets do they buy?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $x = 4$ into the equation: $60 \\times 4 = 240$.\n\nSo $25y = 315 - 240 = 75$. Then divide by $25$.\n\nThe answer is **$3$** tickets.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["tickets"]
+      }
+    },
+    {
+      "ref": "own-110-10-1-0a-k1-6",
+      "stem_md": "A family buys $x$ adult tickets at $35$ pounds and $y$ child tickets at $20$ pounds. They pay $270$ pounds, so $35x + 20y = 270$.\n\nThey buy $2$ adult tickets. How many child tickets do they buy?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $x = 2$ into the equation: $35 \\times 2 = 70$.\n\nSo $20y = 270 - 70 = 200$. Then divide by $20$.\n\nThe answer is **$10$** tickets.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 10,
+        "units": ["tickets"]
+      }
+    },
+    {
       "ref": "bank-t306-1",
       "stem_md": "The point $(3, 2)$ is on the line $2x + 3y = k$.\n\nWork out the value of $k$.",
       "marks": 1,
@@ -110,6 +136,32 @@
       }
     },
     {
+      "ref": "bank-t306-5",
+      "stem_md": "The point $(2, 4)$ is on the line $6x + 5y = k$.\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The coordinates fit the equation, so put them in: $6 \\times 2 + 5 \\times 4 = 32$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 32,
+        "form": "number"
+      }
+    },
+    {
+      "ref": "bank-t306-6",
+      "stem_md": "The point $(-4, 5)$ is on the line $3x + 8y = k$.\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The coordinates fit the equation, so put them in: $3 \\times (-4) + 8 \\times 5 = 28$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 28,
+        "form": "number"
+      }
+    },
+    {
       "ref": "own-110-10-2-0a-k1-1",
       "stem_md": "A line has the equation $3x + 4y = 24$.\n\nWhat is the $x$-coordinate of the point where it crosses the $x$-axis?",
       "marks": 1,
@@ -155,6 +207,30 @@
       "type": "numeric",
       "answer_key": {
         "value": 10
+      }
+    },
+    {
+      "ref": "own-110-10-2-0a-k1-5",
+      "stem_md": "A line has the equation $4x + 9y = 36$.\n\nWhat is the $x$-coordinate of the point where it crosses the $x$-axis?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "On the $x$-axis the height is zero, so put $y = 0$.\n\nThen $4x = 36$. Divide by $4$.\n\nThe answer is **$9$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      }
+    },
+    {
+      "ref": "own-110-10-2-0a-k1-6",
+      "stem_md": "A line has the equation $7x + 3y = 42$.\n\nWhat is the $x$-coordinate of the point where it crosses the $x$-axis?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "On the $x$-axis the height is zero, so put $y = 0$.\n\nThen $7x = 42$. Divide by $7$.\n\nThe answer is **$6$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
       }
     },
     {
@@ -278,6 +354,66 @@
       }
     },
     {
+      "ref": "own-110-10-2-0a-k2-5",
+      "stem_md": "You want to draw the line $4x + 7y = 56$. Which two points do you join?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find where the line crosses each axis.\n\nWith $y = 0$: $4x = 56$, so $x = 14$. With $x = 0$: $7y = 56$, so $y = 8$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(4, 0)$ and $(0, 7)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(14, 0)$ and $(0, 8)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(0, 14)$ and $(8, 0)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(56, 0)$ and $(0, 56)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-110-10-2-0a-k2-6",
+      "stem_md": "You want to draw the line $6x + 3y = 36$. Which two points do you join?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find where the line crosses each axis.\n\nWith $y = 0$: $6x = 36$, so $x = 6$. With $x = 0$: $3y = 36$, so $y = 12$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(6, 0)$ and $(0, 12)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(6, 0)$ and $(0, 3)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(36, 0)$ and $(0, 36)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(0, 6)$ and $(12, 0)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
       "ref": "own-110-10-2-0b-k1-1",
       "stem_md": "A curve has the equation $y = x^2 + 3$. The point $(-4, k)$ is on the curve.\n\nWork out the value of $k$.",
       "marks": 1,
@@ -323,6 +459,30 @@
       "type": "numeric",
       "answer_key": {
         "value": 6
+      }
+    },
+    {
+      "ref": "own-110-10-2-0b-k1-5",
+      "stem_md": "A curve has the equation $y = x^2 - 9$. The point $(-5, k)$ is on the curve.\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $x = -5$ into the equation, and square before anything else.\n\n$(-5)^2 = 25$. Then subtract $9$.\n\nThe answer is **$16$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 16
+      }
+    },
+    {
+      "ref": "own-110-10-2-0b-k1-6",
+      "stem_md": "A curve has the equation $y = 3x^2 + 2$. The point $(-2, k)$ is on the curve.\n\nWork out the value of $k$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put $x = -2$ into the equation, and square before anything else.\n\n$(-2)^2 = 4$, and $3 \\times 4 = 12$. Then add $2$.\n\nThe answer is **$14$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 14
       }
     },
     {
@@ -446,6 +606,66 @@
       }
     },
     {
+      "ref": "own-110-10-2-0b-k2-5",
+      "stem_md": "Where does the curve $y = x^2 + 5$ cross the $y$-axis?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "On the $y$-axis $x = 0$.\n\nPut it into the equation: $0^2 + 5 = 5$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "At $(0, 0)$"
+        },
+        {
+          "id": "b",
+          "text_md": "At $(0, 5)$"
+        },
+        {
+          "id": "c",
+          "text_md": "At $(0, 25)$"
+        },
+        {
+          "id": "d",
+          "text_md": "At $(5, 0)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-110-10-2-0b-k2-6",
+      "stem_md": "The point $(4, 16)$ is on the curve $y = x^2$. Which other point of the curve has the same height?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The height is $y$, so look for another $x$ with the square $16$.\n\nThe curve is the same on both sides of the $y$-axis.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(16, 4)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(-16, 4)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(-4, 16)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(4, -16)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
       "ref": "bank-t167-1",
       "stem_md": "Work out the $y$-intercept of the line $4y = 5x + 16$.",
       "marks": 1,
@@ -491,6 +711,30 @@
       "type": "numeric",
       "answer_key": {
         "value": 4
+      }
+    },
+    {
+      "ref": "bank-t167-5",
+      "stem_md": "Work out the $y$-intercept of the line $5y = 4x + 45$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide every term by $5$, so that $y$ is alone: $y = \\frac{4}{5}x + 9$.\n\nThe number on its own is the $y$-intercept: $9$. It is not $45$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
+      }
+    },
+    {
+      "ref": "bank-t167-6",
+      "stem_md": "Work out the $y$-intercept of the line $6y = 5x + 15$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Divide every term by $6$, so that $y$ is alone: $y = \\frac{5}{6}x + 2.5$.\n\nThe number on its own is the $y$-intercept: $2.5$. It is not $15$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2.5
       }
     },
     {
@@ -714,6 +958,61 @@
       }
     },
     {
+      "ref": "bank-t165-5",
+      "stem_md": "The diagram shows a curve.\n\nWhat is its equation?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The curve is the shape of $y = x^2$, moved up or down. Read where it crosses the $y$-axis: at $-2$.\n\nCheck with one more point: when $x = 2$, $y = 2$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": -3,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 12,
+          "step": 2
+        },
+        "curves": [
+          {
+            "a": 1,
+            "b": 0,
+            "c": -2
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "lowest point (0, -2), so y = x^2 - 2"
+      },
+      "figure_reads_answer": true,
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$y = x^2 + 2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$y = (x - 2)^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$y = 2x - 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$y = x^2 - 2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
       "ref": "own-110-10-4-0b-k1-1",
       "stem_md": "The speed-time graph shows a bike ride.\n\nFor how many seconds does the speed stay the same?",
       "marks": 1,
@@ -890,6 +1189,94 @@
       }
     },
     {
+      "ref": "own-110-10-4-0b-k1-5",
+      "stem_md": "The speed-time graph shows a bike ride.\n\nFor how many seconds does the speed stay the same?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The height is the speed. It stays the same where the graph is flat and not at zero.\n\nThe flat part goes from $3$ to $14$ seconds. Subtract.\n\nThe answer is **$11$** seconds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11,
+        "units": ["s", "seconds"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "label": "Time (seconds)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 2,
+          "label": "Speed (m/s)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [3, 8],
+              [14, 8],
+              [18, 0]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "flat_length",
+        "of": 0
+      }
+    },
+    {
+      "ref": "own-110-10-4-0b-k1-6",
+      "stem_md": "The speed-time graph shows a bike ride.\n\nFor how many seconds does the speed stay the same?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The height is the speed. It stays the same where the graph is flat and not at zero.\n\nThe flat part goes from $7$ to $16$ seconds. Subtract.\n\nThe answer is **$9$** seconds.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["s", "seconds"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "label": "Time (seconds)"
+        },
+        "y": {
+          "min": 0,
+          "max": 14,
+          "step": 2,
+          "label": "Speed (m/s)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [7, 10],
+              [16, 10],
+              [19, 0]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "flat_length",
+        "of": 0
+      }
+    },
+    {
       "ref": "own-110-10-4-0b-k3-1",
       "stem_md": "What does a flat part above zero on a speed-time graph show?",
       "marks": 1,
@@ -1003,6 +1390,66 @@
         {
           "id": "d",
           "text_md": "P is slower"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-110-10-4-0b-k3-5",
+      "stem_md": "On a speed-time graph the line is flat at the height $0$. What does the bus do?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The height is the speed, not the distance.\n\nHere the speed is $0$ all the time.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It gets faster"
+        },
+        {
+          "id": "b",
+          "text_md": "It stands still"
+        },
+        {
+          "id": "c",
+          "text_md": "It drives at a steady speed greater than $0$"
+        },
+        {
+          "id": "d",
+          "text_md": "It drives back"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-110-10-4-0b-k3-6",
+      "stem_md": "What does the area under a speed-time graph show?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "For a flat line the area is the width times the height.\n\nThat is time times speed.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The time"
+        },
+        {
+          "id": "b",
+          "text_md": "The greatest speed"
+        },
+        {
+          "id": "c",
+          "text_md": "The distance"
+        },
+        {
+          "id": "d",
+          "text_md": "How quickly the speed grows"
         }
       ],
       "answer_key": {
@@ -1294,6 +1741,88 @@
       "figure_reads_answer": true
     },
     {
+      "ref": "own-110-10-4-0a-k1-5",
+      "stem_md": "Two lines are drawn on the grid.\n\nWhat is the $x$-coordinate of the point where they cross?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the point that is on both lines. Then go straight to the $x$-axis and read the number there.\n\nThe first coordinate is $x$, the second is $y$. Here the point is $(2, 5)$.\n\nThe answer is **$2$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 10,
+          "step": 1
+        },
+        "paths": [],
+        "lines": [
+          {
+            "m": 2,
+            "c": 1
+          },
+          {
+            "m": -1,
+            "c": 7
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "2*2 + 1 = -1*2 + 7"
+      },
+      "figure_reads_answer": true
+    },
+    {
+      "ref": "own-110-10-4-0a-k1-6",
+      "stem_md": "Two lines are drawn on the grid.\n\nWhat is the $x$-coordinate of the point where they cross?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the point that is on both lines. Then go straight to the $x$-axis and read the number there.\n\nThe first coordinate is $x$, the second is $y$. Here the point is $(4, 1)$.\n\nThe answer is **$4$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 10,
+          "step": 1
+        },
+        "paths": [],
+        "lines": [
+          {
+            "m": 1,
+            "c": -3
+          },
+          {
+            "m": -1,
+            "c": 5
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "1*4 + -3 = -1*4 + 5"
+      },
+      "figure_reads_answer": true
+    },
+    {
       "ref": "own-110-10-4-0a-k3-1",
       "stem_md": "Two cost lines cross at $(6, 90)$, with hours across and pounds up. What does this point tell you?",
       "marks": 1,
@@ -1414,6 +1943,66 @@
       }
     },
     {
+      "ref": "own-110-10-4-0a-k3-5",
+      "stem_md": "How many points do the lines $y = 3x + 2$ and $y = x + 2$ have in common?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare the gradients: $3$ and $1$ are different, so the lines are not parallel.\n\nTwo such lines cross once. Here both go through $(0, 2)$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "All of them"
+        },
+        {
+          "id": "b",
+          "text_md": "Two"
+        },
+        {
+          "id": "c",
+          "text_md": "None"
+        },
+        {
+          "id": "d",
+          "text_md": "One"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k3-6",
+      "stem_md": "Which point is on both lines, $y = 2x + 1$ and $y = x + 4$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Put the coordinates into both equations. A point of only one line is not enough.\n\n$2 \\times 3 + 1 = 7$ and $3 + 4 = 7$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$(1, 3)$"
+        },
+        {
+          "id": "b",
+          "text_md": "$(3, 7)$"
+        },
+        {
+          "id": "c",
+          "text_md": "$(2, 6)$"
+        },
+        {
+          "id": "d",
+          "text_md": "$(7, 3)$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
       "ref": "bank-t164-1",
       "stem_md": "The curve $y = x^2 + 1$ passes through the points $(-3, p)$ and $(2, q)$.\n\nWork out the value of $p - q$.",
       "marks": 2,
@@ -1459,6 +2048,30 @@
       "type": "numeric",
       "answer_key": {
         "value": 9
+      }
+    },
+    {
+      "ref": "bank-t164-5",
+      "stem_md": "The curve $y = x^2 + 5$ passes through the points $(-6, p)$ and $(5, q)$.\n\nWork out the value of $p - q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put each $x$ into the equation.\n\n$p = (-6)^2 + 5 = 41$ and $q = 5^2 + 5 = 30$.\n\n$p - q = 11$. The square of $-6$ is positive.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 11
+      }
+    },
+    {
+      "ref": "bank-t164-6",
+      "stem_md": "The curve $y = x^2 - 4$ passes through the points $(-7, p)$ and $(6, q)$.\n\nWork out the value of $p - q$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put each $x$ into the equation.\n\n$p = (-7)^2 - 4 = 45$ and $q = 6^2 - 4 = 32$.\n\n$p - q = 13$. The square of $-7$ is positive.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13
       }
     },
     {
@@ -1602,6 +2215,76 @@
       }
     },
     {
+      "ref": "bank-t168-5",
+      "stem_md": "Write the equation of the line in the form $y = mx + c$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Read the $y$-intercept: the line crosses the $y$-axis at $3$.\n\nFor the gradient, move $1$ to the right and see how far the line goes up or down: $2$.\n\nThe equation is $y = 2x + 3$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y=2x+3"],
+        "form": "simplest"
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -4,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -4,
+          "max": 7,
+          "step": 1
+        },
+        "lines": [
+          {
+            "m": 2,
+            "c": 3
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "crosses at 3, goes 2 up for 1 across"
+      }
+    },
+    {
+      "ref": "bank-t168-6",
+      "stem_md": "Write the equation of the line in the form $y = mx + c$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Read the $y$-intercept: the line crosses the $y$-axis at $1$.\n\nFor the gradient, move $1$ to the right and see how far the line goes up or down: $-3$.\n\nThe equation is $y = -3x + 1$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y=-3x+1"],
+        "form": "simplest"
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -4,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -4,
+          "max": 7,
+          "step": 1
+        },
+        "lines": [
+          {
+            "m": -3,
+            "c": 1
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "crosses at 1, goes -3 up for 1 across"
+      }
+    },
+    {
       "ref": "own-110-10-3-0a-k1-1",
       "stem_md": "The equation of a line is $2x + y = 7$. Write it in the form $y = mx + c$.",
       "marks": 2,
@@ -1654,6 +2337,32 @@
       }
     },
     {
+      "ref": "own-110-10-3-0a-k1-5",
+      "stem_md": "The equation of a line is $10x + 2y = 6$. Write it in the form $y = mx + c$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Get the $y$ part alone: subtract $10x$ on both sides, so $2y = -10x + 6$.\n\nThen divide every term by $2$.\n\nThe answer is **$y = -5x + 3$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y=-5x+3"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-110-10-3-0a-k1-6",
+      "stem_md": "The equation of a line is $-8x + 4y = 20$. Write it in the form $y = mx + c$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Get the $y$ part alone: add $8x$ on both sides, so $4y = 8x + 20$.\n\nThen divide every term by $4$.\n\nThe answer is **$y = 2x + 5$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["y=2x+5"],
+        "form": "formula"
+      }
+    },
+    {
       "ref": "bank-t166-1",
       "stem_md": "The equation of a line is $7 = 3x + y$.\n\nWork out its gradient and its $y$-intercept, in this order.",
       "marks": 2,
@@ -1699,6 +2408,30 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["-5, 8", "-5 and 8", "gradient = -5, y-intercept = 8"]
+      }
+    },
+    {
+      "ref": "bank-t166-5",
+      "stem_md": "The equation of a line is $6 = 7x + y$.\n\nWork out its gradient and its $y$-intercept, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make $y$ the subject: subtract $7x$ from both sides.\n\n$y = 6 - 7x = -7x + 6$\n\nThe gradient is $-7$ and the $y$-intercept is $6$. Read them only when $y$ is alone.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["-7, 6", "-7 and 6", "gradient = -7, y-intercept = 6"]
+      }
+    },
+    {
+      "ref": "bank-t166-6",
+      "stem_md": "The equation of a line is $11 = 2x + y$.\n\nWork out its gradient and its $y$-intercept, in this order.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Make $y$ the subject: subtract $2x$ from both sides.\n\n$y = 11 - 2x = -2x + 11$\n\nThe gradient is $-2$ and the $y$-intercept is $11$. Read them only when $y$ is alone.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["-2, 11", "-2 and 11", "gradient = -2, y-intercept = 11"]
       }
     },
     {
@@ -1753,6 +2486,34 @@
       "type": "numeric",
       "answer_key": {
         "value": 56,
+        "units": ["m", "metres", "meters"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-110-10-4-0b-k2-5",
+      "stem_md": "A runner has a steady speed of $6$ m/s for $9$ seconds. On a speed-time graph this is a flat line.\n\nWork out the area under the line. It is the distance in metres.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The area under a flat line is a rectangle: the time is its width and the speed is its height.\n\n$9 \\times 6 = 54$. This is the same as speed times time.\n\nThe answer is **$54$** m.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 54,
+        "units": ["m", "metres", "meters"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-110-10-4-0b-k2-6",
+      "stem_md": "A runner has a steady speed of $5$ m/s for $12$ seconds. On a speed-time graph this is a flat line.\n\nWork out the area under the line. It is the distance in metres.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The area under a flat line is a rectangle: the time is its width and the speed is its height.\n\n$12 \\times 5 = 60$. This is the same as speed times time.\n\nThe answer is **$60$** m.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 60,
         "units": ["m", "metres", "meters"],
         "unit_asked": true
       }
@@ -1922,6 +2683,88 @@
       }
     },
     {
+      "ref": "own-110-10-4-0b-k4-5",
+      "stem_md": "The speed-time graph shows a car that starts from rest.\n\nWork out the distance in metres. It is the area under the graph.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The area under the line is a triangle with a base of $7$ seconds and a height of $14$ m/s.\n\n$\\frac{1}{2} \\times 7 \\times 14 = 49$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 49,
+        "units": ["m", "metres", "meters"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "label": "Time (seconds)"
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "step": 2,
+          "label": "Speed (m/s)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [7, 14]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "7*14/2 = 49"
+      }
+    },
+    {
+      "ref": "own-110-10-4-0b-k4-6",
+      "stem_md": "The speed-time graph shows a car that starts from rest.\n\nWork out the distance in metres. It is the area under the graph.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The area under the line is a triangle with a base of $9$ seconds and a height of $16$ m/s.\n\n$\\frac{1}{2} \\times 9 \\times 16 = 72$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 72,
+        "units": ["m", "metres", "meters"],
+        "unit_asked": true
+      },
+      "figure": {
+        "kind": "grid",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "label": "Time (seconds)"
+        },
+        "y": {
+          "min": 0,
+          "max": 20,
+          "step": 2,
+          "label": "Speed (m/s)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [9, 16]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "9*16/2 = 72"
+      }
+    },
+    {
       "ref": "own-110-10-1-0a-k2-1",
       "stem_md": "There are places for $4$ on each of the tables and for $3$ on each of the sofas. With $t$ tables and $s$ sofas there are $52$ places in total.\n\nWrite an equation for this.",
       "marks": 2,
@@ -1974,6 +2817,32 @@
       }
     },
     {
+      "ref": "own-110-10-1-0a-k2-5",
+      "stem_md": "There are places for $8$ on each of the vans and for $4$ on each of the taxis. With $v$ vans and $t$ taxis there are $76$ places in total.\n\nWrite an equation for this.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The vans give $8$ places each, so $8$ times $v$. The taxis give $4$ times $t$.\n\nAdd the two, and set the sum equal to the total.\n\nThe answer is **$8v + 4t = 76$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["8v+4t=76"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-110-10-1-0a-k2-6",
+      "stem_md": "There are places for $5$ on each of the benches and for $2$ on each of the mats. With $b$ benches and $m$ mats there are $64$ places in total.\n\nWrite an equation for this.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The benches give $5$ places each, so $5$ times $b$. The mats give $2$ times $m$.\n\nAdd the two, and set the sum equal to the total.\n\nThe answer is **$5b + 2m = 64$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["5b+2m=64"],
+        "form": "formula"
+      }
+    },
+    {
       "ref": "bank-t162-1",
       "stem_md": "$3m + 5n = 86$\n\nWork out the value of $n$ when $m = 12$.",
       "marks": 2,
@@ -2019,6 +2888,30 @@
       "type": "numeric",
       "answer_key": {
         "value": 8
+      }
+    },
+    {
+      "ref": "bank-t162-5",
+      "stem_md": "$5m + 4n = 69$\n\nWork out the value of $n$ when $m = 9$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $m = 9$ into the equation: $45 + 4n = 69$.\n\nSubtract $45$, then divide by $4$: $n = 6$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6
+      }
+    },
+    {
+      "ref": "bank-t162-6",
+      "stem_md": "$7m + 3n = 83$\n\nWork out the value of $n$ when $m = 8$.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "Put $m = 8$ into the equation: $56 + 3n = 83$.\n\nSubtract $56$, then divide by $3$: $n = 9$.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9
       }
     },
     {
@@ -2126,6 +3019,34 @@
       }
     },
     {
+      "ref": "own-110-10-4-0a-k4-5",
+      "stem_md": "Tank A holds $84$ litres and loses $9$ litres each minute. Tank B is empty and gains $5$ litres each minute. Both begin now.\n\nAfter how many minutes do they hold the same amount?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "After $x$ minutes A holds $84 - 9x$ and B holds $5x$. The two lines cross where these are equal.\n\n$84 - 9x = 5x$, so $84 = 14x$. Divide.\n\nThe answer is **$6$** minutes.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 6,
+        "units": ["minutes", "min"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k4-6",
+      "stem_md": "Tank A holds $150$ litres and loses $18$ litres each minute. Tank B is empty and gains $12$ litres each minute. Both begin now.\n\nAfter how many minutes do they hold the same amount?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "After $x$ minutes A holds $150 - 18x$ and B holds $12x$. The two lines cross where these are equal.\n\n$150 - 18x = 12x$, so $150 = 30x$. Divide.\n\nThe answer is **$5$** minutes.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["minutes", "min"],
+        "unit_asked": true
+      }
+    },
+    {
       "ref": "bank-t170-1",
       "stem_md": "The lines $y = 2x - 5$ and $y = -x + 4$ cross at one point.\n\nWork out the coordinates of this point.",
       "marks": 2,
@@ -2171,6 +3092,30 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(4, 9)"]
+      }
+    },
+    {
+      "ref": "bank-t170-5",
+      "stem_md": "The lines $y = 5x - 6$ and $y = 2x + 3$ cross at one point.\n\nWork out the coordinates of this point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "At the crossing point both equations give the same $y$: $5x - 6 = 2x + 3$.\n\n$3x = 9$, so $x = 3$.\n\nThen $y = 5 \\times 3 - 6 = 9$. The point is $(3, 9)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(3, 9)"]
+      }
+    },
+    {
+      "ref": "bank-t170-6",
+      "stem_md": "The lines $y = 3x - 7$ and $y = -x + 5$ cross at one point.\n\nWork out the coordinates of this point.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "At the crossing point both equations give the same $y$: $3x - 7 = -x + 5$.\n\n$4x = 12$, so $x = 3$.\n\nThen $y = 3 \\times 3 - 7 = 2$. The point is $(3, 2)$.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["(3, 2)"]
       }
     },
     {
@@ -2225,6 +3170,34 @@
       "type": "numeric",
       "answer_key": {
         "value": 5,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k2-5",
+      "stem_md": "Shop A hires a bike for $36$ pounds and $6$ pounds for each hour. Shop B takes $15$ pounds for each hour and nothing else.\n\nAfter how many hours do both cost the same?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two lines cross where both costs are equal: $36 + 6x = 15x$.\n\nSubtract $6x$: $36 = 9x$. Then divide by $9$.\n\nThe answer is **$4$** hours.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4,
+        "units": ["hours", "h"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k2-6",
+      "stem_md": "Shop A hires a bike for $56$ pounds and $4$ pounds for each hour. Shop B takes $12$ pounds for each hour and nothing else.\n\nAfter how many hours do both cost the same?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The two lines cross where both costs are equal: $56 + 4x = 12x$.\n\nSubtract $4x$: $56 = 8x$. Then divide by $8$.\n\nThe answer is **$7$** hours.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
         "units": ["hours", "h"],
         "unit_asked": true
       }
@@ -2502,6 +3475,92 @@
       }
     },
     {
+      "ref": "bank-t173-5",
+      "stem_md": "The speed-time graph shows a tram between two stops.\n\nWork out the distance it travels.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The distance is the area under a speed-time graph.\n\nThe rectangle in the middle: $40 \\times 15 = 600$. The two triangles: $\\frac{1}{2} \\times 10 \\times 15 = 75$ each.\n\nTotal: $600 + 150 = 750$ m.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 750,
+        "units": ["m", "metres"]
+      },
+      "figure": {
+        "kind": "grid",
+        "title": "A tram between two stops",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 80,
+          "step": 10,
+          "label": "Time (seconds)"
+        },
+        "y": {
+          "min": 0,
+          "max": 25,
+          "step": 5,
+          "label": "Speed (metres per second)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [10, 15],
+              [50, 15],
+              [60, 0]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "15*40 + 15*10 = 750"
+      }
+    },
+    {
+      "ref": "bank-t173-6",
+      "stem_md": "The speed-time graph shows a tram between two stops.\n\nWork out the distance it travels.",
+      "marks": 3,
+      "calculator": false,
+      "solution_md": "The distance is the area under a speed-time graph.\n\nThe rectangle in the middle: $30 \\times 10 = 300$. The two triangles: $\\frac{1}{2} \\times 20 \\times 10 = 100$ each.\n\nTotal: $300 + 200 = 500$ m.",
+      "tags": ["level-3"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 500,
+        "units": ["m", "metres"]
+      },
+      "figure": {
+        "kind": "grid",
+        "title": "A tram between two stops",
+        "square": false,
+        "x": {
+          "min": 0,
+          "max": 80,
+          "step": 10,
+          "label": "Time (seconds)"
+        },
+        "y": {
+          "min": 0,
+          "max": 25,
+          "step": 5,
+          "label": "Speed (metres per second)"
+        },
+        "paths": [
+          {
+            "points": [
+              [0, 0],
+              [20, 10],
+              [50, 10],
+              [70, 0]
+            ]
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "10*30 + 10*20 = 500"
+      }
+    },
+    {
       "ref": "exam-110-10-3-0a-k1-1",
       "stem_md": "The line $6x + 2y = 14$ has the gradient $m$ and crosses the $y$-axis at $(0, c)$.\n\nWork out the value of $c - m$.",
       "marks": 3,
@@ -2576,6 +3635,18 @@
       "teaches": "year-8/110-graphs/10-1-0a-functions-with-two-unknowns"
     },
     {
+      "ref": "own-110-10-1-0a-k1-5",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-1-0a-functions-with-two-unknowns"
+    },
+    {
+      "ref": "own-110-10-1-0a-k1-6",
+      "slot": 1,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-1-0a-functions-with-two-unknowns"
+    },
+    {
       "ref": "bank-t306-1",
       "slot": 2,
       "marks": 1,
@@ -2595,6 +3666,18 @@
     },
     {
       "ref": "bank-t306-4",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-2-0a-lines-from-two-intercepts"
+    },
+    {
+      "ref": "bank-t306-5",
+      "slot": 2,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-2-0a-lines-from-two-intercepts"
+    },
+    {
+      "ref": "bank-t306-6",
       "slot": 2,
       "marks": 1,
       "teaches": "year-8/110-graphs/10-2-0a-lines-from-two-intercepts"
@@ -2624,6 +3707,18 @@
       "teaches": "year-8/110-graphs/10-2-0a-lines-from-two-intercepts"
     },
     {
+      "ref": "own-110-10-2-0a-k1-5",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-2-0a-lines-from-two-intercepts"
+    },
+    {
+      "ref": "own-110-10-2-0a-k1-6",
+      "slot": 3,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-2-0a-lines-from-two-intercepts"
+    },
+    {
       "ref": "own-110-10-2-0a-k2-1",
       "slot": 4,
       "marks": 1,
@@ -2643,6 +3738,18 @@
     },
     {
       "ref": "own-110-10-2-0a-k2-4",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-2-0a-lines-from-two-intercepts"
+    },
+    {
+      "ref": "own-110-10-2-0a-k2-5",
+      "slot": 4,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-2-0a-lines-from-two-intercepts"
+    },
+    {
+      "ref": "own-110-10-2-0a-k2-6",
       "slot": 4,
       "marks": 1,
       "teaches": "year-8/110-graphs/10-2-0a-lines-from-two-intercepts"
@@ -2672,6 +3779,18 @@
       "teaches": "year-8/110-graphs/10-2-0b-plotting-curves"
     },
     {
+      "ref": "own-110-10-2-0b-k1-5",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-2-0b-plotting-curves"
+    },
+    {
+      "ref": "own-110-10-2-0b-k1-6",
+      "slot": 5,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-2-0b-plotting-curves"
+    },
+    {
       "ref": "own-110-10-2-0b-k2-1",
       "slot": 6,
       "marks": 1,
@@ -2696,6 +3815,18 @@
       "teaches": "year-8/110-graphs/10-2-0b-plotting-curves"
     },
     {
+      "ref": "own-110-10-2-0b-k2-5",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-2-0b-plotting-curves"
+    },
+    {
+      "ref": "own-110-10-2-0b-k2-6",
+      "slot": 6,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-2-0b-plotting-curves"
+    },
+    {
       "ref": "bank-t167-1",
       "slot": 7,
       "marks": 1,
@@ -2715,6 +3846,18 @@
     },
     {
       "ref": "bank-t167-4",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-3-0a-rearranging-to-y-mx-c"
+    },
+    {
+      "ref": "bank-t167-5",
+      "slot": 7,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-3-0a-rearranging-to-y-mx-c"
+    },
+    {
+      "ref": "bank-t167-6",
       "slot": 7,
       "marks": 1,
       "teaches": "year-8/110-graphs/10-3-0a-rearranging-to-y-mx-c"
@@ -2756,6 +3899,12 @@
       "teaches": "year-8/110-graphs/10-2-0b-plotting-curves"
     },
     {
+      "ref": "bank-t165-5",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-2-0b-plotting-curves"
+    },
+    {
       "lesson": "10-2-0b-plotting-curves",
       "ref": "ex20-curve-value",
       "slot": 9,
@@ -2786,6 +3935,18 @@
       "teaches": "year-8/110-graphs/10-4-0b-speed-time-graphs"
     },
     {
+      "ref": "own-110-10-4-0b-k1-5",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-4-0b-speed-time-graphs"
+    },
+    {
+      "ref": "own-110-10-4-0b-k1-6",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-4-0b-speed-time-graphs"
+    },
+    {
       "ref": "own-110-10-4-0b-k3-1",
       "slot": 10,
       "marks": 1,
@@ -2805,6 +3966,18 @@
     },
     {
       "ref": "own-110-10-4-0b-k3-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-4-0b-speed-time-graphs"
+    },
+    {
+      "ref": "own-110-10-4-0b-k3-5",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-4-0b-speed-time-graphs"
+    },
+    {
+      "ref": "own-110-10-4-0b-k3-6",
       "slot": 10,
       "marks": 1,
       "teaches": "year-8/110-graphs/10-4-0b-speed-time-graphs"
@@ -2876,6 +4049,18 @@
       "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
     },
     {
+      "ref": "own-110-10-4-0a-k1-5",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
+    },
+    {
+      "ref": "own-110-10-4-0a-k1-6",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
+    },
+    {
       "ref": "own-110-10-4-0a-k3-1",
       "slot": 12,
       "marks": 1,
@@ -2895,6 +4080,18 @@
     },
     {
       "ref": "own-110-10-4-0a-k3-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
+    },
+    {
+      "ref": "own-110-10-4-0a-k3-5",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
+    },
+    {
+      "ref": "own-110-10-4-0a-k3-6",
       "slot": 12,
       "marks": 1,
       "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
@@ -2924,6 +4121,18 @@
       "teaches": "year-8/110-graphs/10-2-0b-plotting-curves"
     },
     {
+      "ref": "bank-t164-5",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-2-0b-plotting-curves"
+    },
+    {
+      "ref": "bank-t164-6",
+      "slot": 13,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-2-0b-plotting-curves"
+    },
+    {
       "ref": "bank-t168-1",
       "slot": 14,
       "marks": 2,
@@ -2943,6 +4152,18 @@
     },
     {
       "ref": "bank-t168-4",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-3-0a-rearranging-to-y-mx-c"
+    },
+    {
+      "ref": "bank-t168-5",
+      "slot": 14,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-3-0a-rearranging-to-y-mx-c"
+    },
+    {
+      "ref": "bank-t168-6",
       "slot": 14,
       "marks": 2,
       "teaches": "year-8/110-graphs/10-3-0a-rearranging-to-y-mx-c"
@@ -2972,6 +4193,18 @@
       "teaches": "year-8/110-graphs/10-3-0a-rearranging-to-y-mx-c"
     },
     {
+      "ref": "own-110-10-3-0a-k1-5",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-3-0a-rearranging-to-y-mx-c"
+    },
+    {
+      "ref": "own-110-10-3-0a-k1-6",
+      "slot": 15,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-3-0a-rearranging-to-y-mx-c"
+    },
+    {
       "ref": "bank-t166-1",
       "slot": 16,
       "marks": 2,
@@ -2991,6 +4224,18 @@
     },
     {
       "ref": "bank-t166-4",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-3-0a-rearranging-to-y-mx-c"
+    },
+    {
+      "ref": "bank-t166-5",
+      "slot": 16,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-3-0a-rearranging-to-y-mx-c"
+    },
+    {
+      "ref": "bank-t166-6",
       "slot": 16,
       "marks": 2,
       "teaches": "year-8/110-graphs/10-3-0a-rearranging-to-y-mx-c"
@@ -3026,6 +4271,18 @@
       "teaches": "year-8/110-graphs/10-4-0b-speed-time-graphs"
     },
     {
+      "ref": "own-110-10-4-0b-k2-5",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-4-0b-speed-time-graphs"
+    },
+    {
+      "ref": "own-110-10-4-0b-k2-6",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-4-0b-speed-time-graphs"
+    },
+    {
       "ref": "own-110-10-4-0b-k4-1",
       "slot": 17,
       "marks": 2,
@@ -3045,6 +4302,18 @@
     },
     {
       "ref": "own-110-10-4-0b-k4-4",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-4-0b-speed-time-graphs"
+    },
+    {
+      "ref": "own-110-10-4-0b-k4-5",
+      "slot": 17,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-4-0b-speed-time-graphs"
+    },
+    {
+      "ref": "own-110-10-4-0b-k4-6",
       "slot": 17,
       "marks": 2,
       "teaches": "year-8/110-graphs/10-4-0b-speed-time-graphs"
@@ -3074,6 +4343,18 @@
       "teaches": "year-8/110-graphs/10-1-0a-functions-with-two-unknowns"
     },
     {
+      "ref": "own-110-10-1-0a-k2-5",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-1-0a-functions-with-two-unknowns"
+    },
+    {
+      "ref": "own-110-10-1-0a-k2-6",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-1-0a-functions-with-two-unknowns"
+    },
+    {
       "ref": "bank-t162-1",
       "slot": 18,
       "marks": 2,
@@ -3093,6 +4374,18 @@
     },
     {
       "ref": "bank-t162-4",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-1-0a-functions-with-two-unknowns"
+    },
+    {
+      "ref": "bank-t162-5",
+      "slot": 18,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-1-0a-functions-with-two-unknowns"
+    },
+    {
+      "ref": "bank-t162-6",
       "slot": 18,
       "marks": 2,
       "teaches": "year-8/110-graphs/10-1-0a-functions-with-two-unknowns"
@@ -3170,6 +4463,18 @@
       "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
     },
     {
+      "ref": "own-110-10-4-0a-k4-5",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
+    },
+    {
+      "ref": "own-110-10-4-0a-k4-6",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
+    },
+    {
       "ref": "bank-t170-1",
       "slot": 20,
       "marks": 2,
@@ -3194,6 +4499,18 @@
       "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
     },
     {
+      "ref": "bank-t170-5",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
+    },
+    {
+      "ref": "bank-t170-6",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
+    },
+    {
       "ref": "own-110-10-4-0a-k2-1",
       "slot": 20,
       "marks": 2,
@@ -3213,6 +4530,18 @@
     },
     {
       "ref": "own-110-10-4-0a-k2-4",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
+    },
+    {
+      "ref": "own-110-10-4-0a-k2-5",
+      "slot": 20,
+      "marks": 2,
+      "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
+    },
+    {
+      "ref": "own-110-10-4-0a-k2-6",
       "slot": 20,
       "marks": 2,
       "teaches": "year-8/110-graphs/10-4-0a-where-two-lines-cross"
@@ -3285,6 +4614,18 @@
     },
     {
       "ref": "bank-t173-4",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/110-graphs/10-4-0b-speed-time-graphs"
+    },
+    {
+      "ref": "bank-t173-5",
+      "slot": 23,
+      "marks": 3,
+      "teaches": "year-8/110-graphs/10-4-0b-speed-time-graphs"
+    },
+    {
+      "ref": "bank-t173-6",
       "slot": 23,
       "marks": 3,
       "teaches": "year-8/110-graphs/10-4-0b-speed-time-graphs"
