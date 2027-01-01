@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Dividing by a fraction lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Dividing by a fraction<small>Level 8, Chapter 7</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with fractions mixed -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'How many fit in?',
+          intro:
+            '3 ÷ [[3/5]] asks: how many times does [[3/5]] fit into 3? Cut the wholes into fifths and count.',
+          words: [
+            ['6 ÷ [[2/3]]', 'how many [[2/3]] are in 6?'],
+            ['First', 'how many thirds are in 6? 6 × 3'],
+            ['Then', 'two thirds each time: ÷ 2'],
+            ['In short', 'times the bottom, divided by the top'],
+          ],
+          fit: [
+            {
+              q: 'How many times does [[3/5]] fit into 3?',
+              whole: 3,
+              n: 3,
+              d: 5,
+              tiles: [],
+              ok: '15 fifths, 3 each time: 15 ÷ 3 = 5.',
+            },
+            {
+              q: 'How many times does [[2/7]] fit into 2?',
+              whole: 2,
+              n: 2,
+              d: 7,
+              tiles: [],
+              ok: '14 sevenths, 2 each time: 14 ÷ 2 = 7.',
+            },
+            {
+              q: 'Here something is left.',
+              whole: 2,
+              n: 3,
+              d: 5,
+              tiles: [
+                [
+                  '3[[1/5]]',
+                  'The remainder is one fifth of a whole. But how much of your piece is it?',
+                ],
+                ['3[[1/3]]', ''],
+                ['4', 'The last piece is not full.'],
+                ['3', 'You still have a remainder: say how much of a piece it is.'],
+              ],
+              ok: 'Your piece has 3 parts, and 1 is left: [[1/3]] of a piece. 10 ÷ 3 = 3[[1/3]].',
+            },
+          ],
+          order: [
+            {
+              q: 'Now without a drawing. Go line by line.',
+              lines: [
+                {
+                  eq: '6 ÷ [[3/7]]',
+                  tiles: [
+                    ['6 × [[3/7]]', 'You changed only the sign. Turn the fraction over too.'],
+                    ['6 × [[7/3]]', ''],
+                    ['[[1/6]] × [[3/7]]', 'The 6 stays. Turn the second number over.'],
+                  ],
+                },
+                {
+                  eq: '6 × [[7/3]]',
+                  tiles: [
+                    ['[[42/18]]', 'Multiply only the top by 6.'],
+                    ['2 × 7', ''],
+                    ['2 × [[7/3]]', 'You divided 6 by 3. Then the 3 below is gone.'],
+                  ],
+                },
+              ],
+              end: '14',
+              ok: 'Times 7, divided by 3. Divide first when you can.',
+            },
+          ],
+          work: [
+            {
+              q: 'First count the fifths.',
+              eq: '16 ÷ [[4/5]]',
+              parts: ['Fifths in 16: ', 80, '\nAnswer: ', 20],
+              why: [
+                [[80, 320], 'You take 4 fifths each time: divide by 4.'],
+                [[64, 16], '16 wholes with 5 fifths each.'],
+              ],
+              hint: '16 × 5, then ÷ 4.',
+              ok: '80 ÷ 4.',
+            },
+            {
+              q: 'First count the ninths.',
+              eq: '7 ÷ [[2/9]]',
+              parts: ['Ninths in 7: ', 63, '\nAnswer: ', 31, 1, { v: 2, low: 1 }],
+              why: [
+                [[63, 31, 1, 9], 'The remainder is half of your piece of 2 ninths.'],
+                [[63, 126, 0, 9], 'You take 2 ninths each time: divide by 2.'],
+              ],
+              hint: '63 ÷ 2.',
+              ok: '31 pieces, and half a piece.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Work it out.',
+              eq: '7 ÷ [[1/6]]',
+              parts: [42, ''],
+              why: [[[13], 'Multiply 7 by 6, do not add.']],
+              hint: 'Each whole has 6 sixths.',
+              ok: '7 × 6.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '15 ÷ [[3/4]]',
+              parts: [20, ''],
+              why: [
+                [[11.25], 'That is 15 × [[3/4]].'],
+                [[60], 'You take 3 quarters each time: divide by 3.'],
+                [[45], 'That is 15 × 3.'],
+              ],
+              hint: '60 quarters, 3 each time.',
+              ok: '60 ÷ 3.',
+            },
+            {
+              q: 'Which one is equal to 20 ÷ [[5/8]]?',
+              cols: 2,
+              options: ['20 × [[5/8]]', '20 × [[8/5]]', '[[1/20]] × [[5/8]]', '[[1/20]] × [[8/5]]'],
+              a: 1,
+              why: [
+                'Turn the fraction over too.',
+                '',
+                'The first number stays. Turn the second one over.',
+                'The first number stays.',
+              ],
+              hint: 'Times the bottom, divided by the top.',
+              ok: 'Both are 32.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '12 ÷ [[2/5]]',
+              parts: [30, ''],
+              why: [
+                [[4.8], 'That is 12 × [[2/5]].'],
+                [[60], 'You take 2 fifths each time: divide by 2.'],
+                [[120], 'Divide by 2, do not multiply.'],
+              ],
+              hint: '60 fifths, 2 each time.',
+              ok: '60 ÷ 2.',
+            },
+            {
+              q: 'Work it out.',
+              eq: '4 ÷ [[3/5]]',
+              parts: [6, 2, { v: 3, low: 1 }],
+              why: [
+                [[2, 2, 5], 'That is 4 × [[3/5]].'],
+                [[6, 2, 5], 'The remainder is 2 of the 3 parts of your piece.'],
+              ],
+              hint: '20 fifths, 3 each time.',
+              ok: '20 ÷ 3.',
+            },
+            {
+              q: 'Do not work it out. What is 6 ÷ [[7/8]]?',
+              options: ['A little more than 6', 'A little less than 6', 'Exactly 6', 'Less than 1'],
+              a: 0,
+              why: [
+                '',
+                'The pieces are smaller than 1, so more than 6 fit.',
+                'That would be 6 ÷ 1.',
+                'Many pieces fit into 6.',
+              ],
+              hint: '6 ÷ 1 = 6. Now the pieces are a little smaller.',
+              ok: 'Dividing by a number less than 1 gives a greater answer.',
+            },
+            {
+              q: 'Work it out. Use the simplest form.',
+              eq: '2 ÷ [[6/7]]',
+              parts: [2, 1, { v: 3, low: 1 }],
+              why: [
+                [[1, 5, 7], 'That is 2 × [[6/7]].'],
+                [[2, 2, 7], 'The remainder is 2 of the 6 parts of your piece.'],
+              ],
+              hint: '14 sevenths, 6 each time.',
+              ok: '[[14/6]] = [[7/3]].',
+            },
+            {
+              q: 'You have 14 m of ribbon. One bow needs [[7/10]] m. How many bows can you make?',
+              eq: '14 ÷ [[7/10]]',
+              parts: [20, ' bows'],
+              why: [
+                [[9.8], 'That is 14 × [[7/10]].'],
+                [[140], '140 tenths, but one bow needs 7 of them.'],
+                [[2], 'One bow needs less than 1 m, so you can make more than 14.'],
+              ],
+              hint: '140 tenths, 7 for each bow.',
+              ok: '140 ÷ 7.',
+            },
+            {
+              q: 'You have 5 litres of paint. One can holds [[2/3]] litre. How many cans can you fill?',
+              parts: [7, ' cans'],
+              why: [
+                [[8], 'The last can is not full.'],
+                [[7.5], 'Only full cans count.'],
+                [[3], 'That is 5 × [[2/3]], rounded.'],
+              ],
+              hint: '15 thirds, 2 for each can.',
+              ok: '15 ÷ 2 = 7.5: 7 full cans, and [[1/3]] litre is left.',
+            },
+            {
+              q: 'Which number is missing?',
+              eq: '8 ÷ ? = 12',
+              parts: ['? = ', 2, { v: 3, low: 1 }],
+              why: [
+                [[3, 2], '8 ÷ [[3/2]] is less than 8. You need more than 8.'],
+                [[1, 4], '8 ÷ [[1/4]] = 32.'],
+              ],
+              hint: '12 pieces make 8. How long is one piece?',
+              ok: '[[8/12]] = [[2/3]].',
+            },
+          ],
+          end: 'You can divide a whole number by a fraction.',
+          how: [
+            'For every question',
+            'How many parts are in the wholes?',
+            'How many parts do you take each time?',
+            'Dividing by less than 1 gives more.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Mixed.pictures,
+            steps: [
+              Mixed.fitStep(
+                {
+                  id: 'fit',
+                  tab: 'Fill in',
+                  how: [
+                    'What to look for',
+                    'Count all the parts.',
+                    'Each colour is one piece.',
+                    'A remainder? Compare it with one piece.',
+                  ],
+                },
+                DATA.fit,
+              ),
+              Fractions.orderStep(
+                {
+                  id: 'order',
+                  tab: 'Turn over',
+                  how: [
+                    'What to look for',
+                    'The first number stays.',
+                    '÷ becomes ×, and the fraction turns over.',
+                    'Divide first when you can.',
+                  ],
+                },
+                DATA.order,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Times the bottom: all parts.',
+                  'Divided by the top: the pieces.',
+                  'The remainder is a part of a piece.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

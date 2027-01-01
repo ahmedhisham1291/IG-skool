@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Recurring decimals lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Recurring decimals<small>Level 8, Chapter 7</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with fractions mixed -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Digits without an end',
+          intro:
+            'Some divisions never end. Put a dot on the first and on the last digit of the block that repeats.',
+          words: [
+            ['Recurring', 'a block of digits repeats for ever'],
+            ['Terminating', 'the decimal ends: 0.625'],
+            ['One digit repeats', 'one dot: 0.4̇'],
+            ['A longer block', 'a dot on its first and its last digit'],
+          ],
+          dots: [
+            {
+              q: 'Where do the dots go?',
+              fix: '',
+              block: '4',
+              ok: 'Only one digit repeats, so there is only one dot.',
+            },
+            {
+              q: 'Now two digits repeat.',
+              fix: '',
+              block: '81',
+              ok: 'The block is 81: a dot on the 8 and a dot on the 1.',
+            },
+            {
+              q: 'Be careful: not every digit repeats.',
+              fix: '5',
+              block: '3',
+              ok: 'The 5 comes once. Only the 3 repeats.',
+            },
+            {
+              q: 'A block of three digits.',
+              fix: '',
+              block: '370',
+              ok: 'Dots on the 3 and on the 0. The 7 between them repeats too.',
+            },
+          ],
+          divide: [
+            {
+              q: 'Divide. When does it repeat?',
+              n: 7,
+              d: 11,
+              ok: 'The remainder 7 came back, so 63 repeats.',
+            },
+            {
+              q: 'And here?',
+              n: 14,
+              d: 15,
+              ok: 'The remainder 5 comes back, not the 14. So only the 3 repeats.',
+            },
+          ],
+          work: [
+            {
+              q: 'Write the first six digits after the point.',
+              parts: ['0.3̇8̇ = ', 0.383838, ' …\n0.38̇ = ', 0.388888, ' …'],
+              why: [
+                [[0.388888, 0.383838], 'It is the other way round: look where the dots are.'],
+                [[0.383838, 0.383838], 'In the second one only the 8 has a dot.'],
+              ],
+              hint: 'Two dots: both digits repeat.',
+              ok: 'One dot more changes the number.',
+            },
+            {
+              q: 'Work out 16 ÷ 9. Then round it to 2 decimal places.',
+              parts: ['The digit that repeats: ', 7, '\nRounded: ', 1.78],
+              why: [
+                [[7, 1.77], 'The next digit is 7, so round up.'],
+                [[7, 0.78], 'Do not forget the 1 whole.'],
+              ],
+              hint: '16 ÷ 9 = 1, remainder 7. Then 70 ÷ 9.',
+              ok: '1.7777… is a little less than 1.78.',
+            },
+          ],
+          practice: [
+            {
+              q: 'How do you write 0.7777… ?',
+              cols: 2,
+              options: ['0.7̇', '0.77', '0.7', '0.07̇'],
+              a: 0,
+              why: [
+                '',
+                'That one ends after two digits.',
+                'That one ends after one digit.',
+                'That is 0.0777…',
+              ],
+              hint: 'One digit repeats.',
+              ok: 'One dot on the 7.',
+            },
+            {
+              q: 'What does 0.1̇4̇ mean?',
+              cols: 2,
+              options: ['0.1444…', '0.14', '0.141414…', '0.1114…'],
+              a: 2,
+              why: [
+                'Then only the 4 has a dot.',
+                'With dots it never ends.',
+                '',
+                'The whole block 14 repeats.',
+              ],
+              hint: 'The block is 14.',
+              ok: '14, 14, 14 …',
+            },
+            {
+              q: 'What does 0.2̇06̇ mean?',
+              cols: 2,
+              options: ['0.2666…', '0.206666…', '0.206206…', '0.262626…'],
+              a: 2,
+              why: [
+                'The 0 is in the number too.',
+                'Then only the 6 has a dot.',
+                '',
+                'The 0 stands between the dots, so it repeats too.',
+              ],
+              hint: 'From the first dot to the last dot.',
+              ok: 'The block is 206.',
+            },
+            {
+              q: 'Write the first four digits after the point of 0.35̇.',
+              parts: [0.3555, ' …'],
+              why: [
+                [[0.3535], 'Only the 5 has a dot.'],
+                [[0.3333], 'The 3 comes only once.'],
+              ],
+              hint: 'Which digit has the dot?',
+              ok: 'The 3 comes once, then only 5s.',
+            },
+            {
+              q: 'Divide. Tap every fraction that gives a recurring decimal.',
+              cols: 3,
+              options: ['[[9/11]]', '[[7/50]]', '[[1/18]]', '[[9/25]]', '[[7/30]]', '[[3/40]]'],
+              a: ['[[9/11]]', '[[1/18]]', '[[7/30]]'],
+              why: {
+                '[[7/50]]': '7 ÷ 50 = 0.14.',
+                '[[9/25]]': '9 ÷ 25 = 0.36.',
+                '[[3/40]]': '3 ÷ 40 = 0.075.',
+              },
+              hint: 'Does the remainder become 0?',
+              ok: '0.8̇1̇, 0.05̇ and 0.23̇.',
+            },
+            {
+              q: 'Laila writes 0.52 for 0.5̇2̇. What is true?',
+              options: [
+                '0.52 is a little too large',
+                '0.52 is a little too small',
+                'Both are equal',
+                '0.52 is recurring too',
+              ],
+              a: 1,
+              why: [
+                '0.5252… is more than 0.5200.',
+                '',
+                '0.5̇2̇ goes on after 0.52.',
+                'Without dots it ends.',
+              ],
+              hint: 'Write four digits of each one.',
+              ok: '0.5252… goes on, and 0.52 stops.',
+            },
+            {
+              q: '[[3/11]] = 0.2̇7̇. What is [[6/11]]?',
+              cols: 2,
+              options: ['0.54', '0.2̇54̇', '0.4̇7̇', '0.5̇4̇'],
+              a: 3,
+              why: [
+                'Double a recurring decimal: here it goes on too.',
+                'Double the decimal, do not put 2 before it.',
+                'Double the whole block: 27 × 2.',
+                '',
+              ],
+              hint: 'Double 0.272727…',
+              ok: '27 × 2 = 54, again and again.',
+            },
+            {
+              q: 'Which is greater, 0.5̇ or 0.55?',
+              cols: 3,
+              options: ['0.55', '0.5̇', 'They are equal'],
+              a: 1,
+              why: ['0.5̇ goes on: 0.5555…', '', '0.55 ends, and 0.5̇ goes on.'],
+              hint: 'Write four digits of each one.',
+              ok: '0.5555… is more than 0.5500.',
+            },
+            {
+              q: 'Which digit stands on place 20 after the point in 0.7̇3̇?',
+              parts: [3, ''],
+              why: [
+                [[7], 'The 7 stands on places 1, 3, 5 …'],
+                [[0], 'The digits never stop.'],
+              ],
+              hint: 'Places 2, 4, 6 … have the same digit.',
+              ok: '20 is even, and the even places have the 3.',
+            },
+            {
+              q: 'Round 0.46̇ to 2 decimal places.',
+              parts: [0.47, ''],
+              why: [
+                [[0.46], 'The next digit is 6, so round up.'],
+                [[0.5], 'That is 1 decimal place.'],
+                [[0.67], 'Keep the 4.'],
+              ],
+              hint: '0.4666…',
+              ok: 'The third digit is 6.',
+            },
+          ],
+          end: 'You can read and write recurring decimals.',
+          how: [
+            'For every question',
+            'Write out some digits.',
+            'Which block comes again?',
+            'Dots on its first and last digit.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Mixed.pictures,
+            steps: [
+              Mixed.dotStep(
+                {
+                  id: 'dots',
+                  tab: 'Dots',
+                  how: [
+                    'What to look for',
+                    'Find the block that comes again.',
+                    'Tap its first digit, then its last one.',
+                    'A digit that comes once gets no dot.',
+                  ],
+                },
+                DATA.dots,
+              ),
+              Fractions.divideStep(
+                {
+                  id: 'divide',
+                  tab: 'Divide',
+                  how: [
+                    'What to look for',
+                    'Watch the remainders.',
+                    'The same remainder again?',
+                    'Then the same digits come again.',
+                  ],
+                },
+                DATA.divide,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Dots on both digits: both repeat.',
+                  'One dot: only this digit repeats.',
+                  'To round, write one digit more.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
