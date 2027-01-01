@@ -1272,7 +1272,12 @@ export const strings = {
       code: 'Sign-in code',
       left: (time: string) => `Expires in ${time}`,
       arc: 'Time left',
-      expired: 'That code has expired. Show a new one.',
+      waiting: (name: string) => `Waiting for ${name} to sign in`,
+      openHint: 'Shows the code',
+      signedIn: (name: string) => `${name} is signed in. The code is used up.`,
+      expired: (name: string) =>
+        `The 10 minutes are over. This code no longer works. ${name} needs a new one to sign in.`,
+      done: 'Done',
       rules: (name: string) =>
         `The code works once, for ${name} only, for 10 minutes. Signing in on a new device signs the old one out.`,
       share: 'Share code',

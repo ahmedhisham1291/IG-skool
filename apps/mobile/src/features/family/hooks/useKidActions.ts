@@ -52,11 +52,14 @@ export function useRemoveKid(kidId: string) {
   });
 }
 
+/** Makes a code and puts it on show for useKidCode. */
 export function useDeviceCode(kidId: string) {
+  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (): Promise<IssuedCode> => {
       const answer = await requestDeviceCode(kidId);
       return toIssuedCode(answer, deviceTime());
     },
+    onSuccess: (issued) => queryClient.setQueryData(familyKeys.code(kidId), issued),
   });
 }

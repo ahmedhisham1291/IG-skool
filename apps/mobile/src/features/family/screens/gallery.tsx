@@ -5,6 +5,7 @@ import { Screen, Slot, type GalleryEntry } from '@/ui';
 import { ConsentStep } from '../components/ConsentStep';
 import { KidDetailsStep } from '../components/KidDetailsStep';
 import { KidConsent } from '../components/KidConsent';
+import { KidCodeRowView } from '../components/KidCodeRow';
 import { KidDevice, type KidDeviceState } from '../components/KidDevice';
 import type { KidTabState } from '../components/KidTabBody';
 import { addKidMessage } from '../model/errors';
@@ -132,6 +133,7 @@ const code = (msLeft: number) => ({
   code: SAMPLE_CODE,
   lifetimeMs: 600_000,
   issuedAt: { mono: msLeft - 600_000, wall: msLeft - 600_000 },
+  madeAt: 0,
 });
 const device = {
   name: 'Laila',
@@ -485,6 +487,27 @@ export const familyGallery: GalleryEntry[] = [
     title: 'Code for a new device, last minute',
     group: g,
     render: () => <DeviceCodeView {...device} issued={code(42_000)} />,
+  },
+  {
+    id: 'device-code-used',
+    title: 'Code for a new device, the child is signed in',
+    group: g,
+    render: () => <DeviceCodeView {...device} issued={{ ...code(400_000), used: true }} />,
+  },
+  {
+    id: 'parent-kid-code',
+    title: 'Child, a code on show',
+    group: g,
+    render: () =>
+      kidPage({
+        code: (
+          <KidCodeRowView
+            name="Laila"
+            code={{ issued: code(582_000), state: 'live', now: device.now }}
+            onOpen={noop}
+          />
+        ),
+      }),
   },
   {
     id: 'device-code-expired',
