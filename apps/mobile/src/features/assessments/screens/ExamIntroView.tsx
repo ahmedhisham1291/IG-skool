@@ -12,7 +12,10 @@ const words = strings.assessments.exam;
 export interface ExamIntroViewProps {
   intro: ExamIntro;
   action: IntroAction;
-  /** The exam draws new questions on each try (fresh_question_assessments, adr 0115). */
+  /**
+   * No attempt repeats a question (fresh_question_assessments, adr 0115), so each one opens its
+   * own solutions (adr 0193).
+   */
   fresh: boolean;
   onStart: () => void;
   starting: boolean;
@@ -33,7 +36,7 @@ export function ExamIntroView({
   const last = intro.lastClosedAttemptId;
   const rules = [
     ...words.rules,
-    isLastAttempt(intro, action) ? words.solutionsLast : words.solutionsLater,
+    fresh || isLastAttempt(intro, action) ? words.solutionsLast : words.solutionsLater,
     ...(fresh ? [words.fresh] : []),
     words.mistakes,
   ];

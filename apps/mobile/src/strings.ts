@@ -431,7 +431,7 @@ export const strings = {
         'Answer in any order. Flag a question to come back to it.',
         'Your answers are sent when you submit, or automatically when time is up.',
       ],
-      /** The rule on solutions for the last attempt, and for an earlier one (get-attempt-review). */
+      /** Solutions after this attempt; or later, where a question may come again (docs/adr/0193). */
       solutionsLast: 'Solutions appear after you submit.',
       solutionsLater:
         'You see your score after you submit. Solutions appear after your last attempt, or with full marks.',

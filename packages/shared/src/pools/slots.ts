@@ -34,6 +34,14 @@ export function isPooled(items: readonly SlotItem[]): boolean {
   return groupSlots(items).some((slot) => slot.length > 1);
 }
 
+/**
+ * True when no attempt can ask a question of another one: every slot has a question for each allowed
+ * attempt. The solutions of an attempt then give nothing of the next away (docs/adr/0193).
+ */
+export function neverRepeats(items: readonly SlotItem[], maxAttempts: number): boolean {
+  return items.length > 0 && groupSlots(items).every((slot) => slot.length >= maxAttempts);
+}
+
 /** The marks one attempt totals: the marks of one alternative of each slot. */
 export function attemptMarks(items: readonly SlotItem[]): number {
   return groupSlots(items).reduce((sum, slot) => sum + (slot[0]?.marks ?? 0), 0);

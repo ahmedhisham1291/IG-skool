@@ -2,6 +2,7 @@ export {
   attemptMarks,
   groupSlots,
   isPooled,
+  neverRepeats,
   POOL_SLOT_MAX,
   type SlotItem,
   unevenSlots,

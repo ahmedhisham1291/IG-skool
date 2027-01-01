@@ -1,5 +1,5 @@
-// W32: an exam's keys and solutions reach the kid and the parent only once the exam is finished
-// for the kid. Each check reads the JSON itself: the fields must be absent, not merely empty.
+// W32: an exam that may ask a question twice gives its keys and solutions to the kid and the parent
+// only once it is finished for the kid. One whose attempts share no question opens each (adr 0193). Each check reads the JSON itself: the fields must be absent, not merely empty.
 import assert from 'node:assert/strict';
 import { attemptReviewResponse } from '@ig-skool/shared';
 import { advance, call, setup, type TestEnv } from '../_shared/testing/fakes.ts';
@@ -210,20 +210,45 @@ Deno.test('exam solutions: full marks after a question was removed opens them', 
   assert.equal(data.attempts_left, 1);
 });
 
-Deno.test('exam solutions: a training exam opens them after the first attempt', async () => {
+/** exam1 with each of its questions in a slot of `size` alternatives. */
+async function pooled(env: TestEnv, size: number): Promise<void> {
+  const base = await env.learning.listQuestions(LEARN.exam1);
+  const links = base.flatMap((q, slot) =>
+    Array.from({ length: size }, (_, n) => {
+      const id = n === 0 ? q.question_id : `51000000-0000-4000-8000-0000000000${slot}${n}`;
+      env.learning.extraQuestions.set(id, { ...q, question_id: id });
+      env.learning.keys.set(id, { ...env.learning.keys.get(q.question_id)!, question_id: id });
+      return { question_id: id, position: slot * size + n, marks: q.marks, slot: slot + 1 };
+    }),
+  );
+  env.learning.links.set(LEARN.exam1, links);
+}
+
+Deno.test('exam solutions: each attempt opens its own when no question comes twice', async () => {
   const env = setup();
-  const exam = env.learning.assessments.get(LEARN.exam1)!;
-  Object.assign(exam, { section_id: LEARN.section1 });
-  const id = await sit(env);
-  assertClosed((await review(env, KID1, id)).raw, 'a chapter exam');
-  env.learning.trainingSections.add(LEARN.section1);
-  for (const token of [KID1, 'parent1:aal2']) {
-    const { data } = await review(env, token, id);
-    assert.equal(data.solutions_open, true, token);
-    assert.equal(data.attempts_left, 1);
-    assert.deepEqual(
-      data.questions.map((q) => q.correct_choice ?? q.correct_answer),
-      ['b', '0.4', '25pi'],
-    );
+  pooled(env, 2);
+  const seen = new Set<string>();
+  for (const left of [1, 0]) {
+    const id = await sit(env, []);
+    for (const token of [KID1, 'parent1:aal2']) {
+      const { data } = await review(env, token, id);
+      assert.equal(data.solutions_open, true, token);
+      assert.equal(data.attempts_left, left);
+      assert.ok(data.questions.every((q) => q.correct_choice ?? q.correct_answer));
+    }
+    const { data } = await review(env, KID1, id);
+    for (const q of data.questions) {
+      assert.ok(!seen.has(q.question_id), 'solved before it was asked');
+      seen.add(q.question_id);
+    }
   }
+  assert.equal(seen.size, 6);
+});
+
+Deno.test('exam solutions: one attempt more than a slot can serve keeps them closed', async () => {
+  const env = setup();
+  pooled(env, 2);
+  env.learning.assessments.get(LEARN.exam1)!.max_attempts = 3;
+  const id = await sit(env, []);
+  assertClosed((await review(env, KID1, id)).raw, 'two questions for three attempts');
 });

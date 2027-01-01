@@ -210,7 +210,7 @@ Deno.test('fresh questions: a quiz refuses an answer to a question it did not dr
 });
 
 Deno.test(
-  "fresh questions: the review shows the attempt's questions, keys only when finished",
+  'fresh questions: a review shows the questions and solutions of its own attempt alone (adr 0193)',
   async () => {
     const env = setup();
     makePool(env, LEARN.exam1, 2);
@@ -218,8 +218,15 @@ Deno.test(
     await submit(env, first.attempt.id, []);
     const res = await call(review, env, KID1, { attempt_id: first.attempt.id });
     assert.equal(res.status, 200, JSON.stringify(res.body));
-    assert.doesNotMatch(JSON.stringify(res.body), SECRETS);
     const data = attemptReviewResponse.parse(res.body.data);
+    assert.equal(data.solutions_open, true);
+    const given = new Set(first.questions.map((q) => q.question_id));
+    for (const { question_id: id } of env.learning.links.get(LEARN.exam1) ?? [])
+      assert.equal(
+        JSON.stringify(res.body).includes(env.learning.keys.get(id)!.solution_md),
+        given.has(id),
+        `solution of ${id}`,
+      );
     assert.deepEqual(
       data.questions.map((q) => q.question_id),
       first.questions.map((q) => q.question_id),

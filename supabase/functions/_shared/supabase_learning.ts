@@ -282,16 +282,6 @@ export class SupabaseLearningStore implements LearningStore {
     return new Map(rows.map((r) => [r.question_id, { id: r.lesson_id, title: r.title }]));
   }
 
-  async isTrainingSection(sectionId: string): Promise<boolean> {
-    const res = await this.db
-      .from('sections')
-      .select('exams_only')
-      .eq('id', sectionId)
-      .maybeSingle();
-    const row = check(res, 'sections.exams_only') as { exams_only: boolean } | null;
-    return row?.exams_only ?? false;
-  }
-
   async questionsMet(assessmentId: string, kidId: string): Promise<Map<string, number>> {
     const res = await this.db.rpc('questions_met', { p_assessment: assessmentId, p_kid: kidId });
     const rows = (check(res, 'questions_met') ?? []) as { question_id: string; met_at: string }[];

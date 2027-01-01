@@ -5,7 +5,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(14);
+select plan(15);
 
 select tests.make_world();
 -- The rules below are about lessons with parts missing: kids see those while the switch of
@@ -141,6 +141,15 @@ select ok(
   not exists (select 1 from public.fresh_question_assessments() where assessment_id = pg_temp.a(1)),
   'a quiz is no longer listed once its lesson is a draft');
 select tests.clear_authentication();
+
+-- A third attempt needs a third question in every slot (docs/adr/0193).
+update public.assessments set max_attempts = 3 where id = pg_temp.a(4);
+select tests.authenticate_kid(tests.uid('kid1'));
+select ok(
+  not exists (select 1 from public.fresh_question_assessments() where assessment_id = pg_temp.a(4)),
+  'a unit test is not listed when it allows more attempts than a slot has questions');
+select tests.clear_authentication();
+update public.assessments set max_attempts = 2 where id = pg_temp.a(4);
 
 update public.sections set published = false where id = tests.uid('section');
 select tests.authenticate_kid(tests.uid('kid1'));
