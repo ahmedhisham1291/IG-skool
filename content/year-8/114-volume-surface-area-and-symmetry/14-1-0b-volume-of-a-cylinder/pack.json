@@ -38,7 +38,23 @@
       "solution_md": "$V = \\pi \\times 6^2 \\times 5 = 180\\pi = 565.487\\ldots$\n\nCorrect to one decimal place: **$565.5$** cm$^3$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "multi-step", "rounding", "volume", "cylinder"]
+      "tags": ["level-2", "multi-step", "rounding", "volume", "cylinder"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 6,
+          "height": 5
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 6, height 5"
+      }
     },
     {
       "ref": "cy06-rounded",
@@ -53,7 +69,23 @@
       "solution_md": "$V = \\pi \\times 5^2 \\times 8 = 200\\pi = 628.319\\ldots$\n\nCorrect to one decimal place: **$628.3$** cm$^3$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "multi-step", "rounding", "volume", "cylinder"]
+      "tags": ["level-2", "multi-step", "rounding", "volume", "cylinder"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 5,
+          "height": 8
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 5, height 8"
+      }
     },
     {
       "ref": "cl01-volume",
@@ -68,7 +100,23 @@
       "solution_md": "$V = \\pi r^2 h = \\pi \\times 7^2 \\times 4 = 615.752...$, so the volume is $615.8$ cm$^3$. Remember to square the radius first.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-1", "volume", "cylinder", "rounding"]
+      "tags": ["level-1", "volume", "cylinder", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 7,
+          "height": 4
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 7, height 4"
+      }
     },
     {
       "ref": "q04-from-diameter",
@@ -82,7 +130,23 @@
       "solution_md": "The radius is half the diameter: $r = 10 \\div 2 = 5$ cm. $V = \\pi \\times 5^2 \\times 6 = 150\\pi = 471.238...$, so $471.2$ cm$^3$. Using $10$ as the radius gives $1885.0$, four times too big.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "multi-step", "cylinder", "diameter"]
+      "tags": ["level-2", "multi-step", "cylinder", "diameter"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 5,
+          "height": 6
+        },
+        "show": {
+          "diameter": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "diameter 10, height 6"
+      }
     },
     {
       "ref": "cl02-diameter",
@@ -97,7 +161,23 @@
       "solution_md": "The radius is half the diameter: $9 \\div 2 = 4.5$ cm.\n\n$V = \\pi r^2 h = \\pi \\times 4.5^2 \\times 8 = 508.938...$, so the volume is $508.9$ cm$^3$. Using the diameter as the radius gives an answer four times too big.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "volume", "cylinder", "rounding"]
+      "tags": ["level-2", "volume", "cylinder", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 4.5,
+          "height": 8
+        },
+        "show": {
+          "diameter": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "diameter 9, height 8"
+      }
     },
     {
       "ref": "cl03-diameter-two",
@@ -112,7 +192,23 @@
       "solution_md": "The radius is half the diameter: $12 \\div 2 = 6$ cm.\n\n$V = \\pi r^2 h = \\pi \\times 6^2 \\times 3.5 = 395.840...$, so the volume is $395.8$ cm$^3$. Using the diameter as the radius gives an answer four times too big.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "volume", "cylinder", "rounding"]
+      "tags": ["level-2", "volume", "cylinder", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 6,
+          "height": 3.5
+        },
+        "show": {
+          "diameter": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "diameter 12, height 3.5"
+      }
     },
     {
       "ref": "q03-which-formula",
@@ -142,7 +238,23 @@
       "solution_md": "The volume is the area of the circle, $\\pi r^2$, times the height: $V = \\pi r^2 h$. $2\\pi r h$ is the area of the curved surface, not a volume. $\\pi r h^2$ squares the wrong length, and $\\pi d h$ is also the curved surface.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "cylinder", "formula"]
+      "tags": ["level-1", "fluency", "cylinder", "formula"],
+      "figure": {
+        "kind": "solid",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 4,
+          "height": 7
+        },
+        "show": {
+          "radius": "r",
+          "height": "h"
+        }
+      },
+      "figure_check": {
+        "by_eye": "the letters of the question"
+      }
     },
     {
       "ref": "cy04-in-words",
@@ -217,7 +329,23 @@
       "solution_md": "$V = \\pi r^2 h = \\pi \\times 30^2 \\times 16 = 45238.934...$, so the volume is $45238.9$ mm$^3$. Remember to square the radius first.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-1", "volume", "cylinder", "rounding"]
+      "tags": ["level-1", "volume", "cylinder", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "mm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 30,
+          "height": 16
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 30, height 16"
+      }
     },
     {
       "ref": "cl05-m",
@@ -232,7 +360,23 @@
       "solution_md": "$V = \\pi r^2 h = \\pi \\times 1.8^2 \\times 3.2 = 32.572...$, so the volume is $32.6$ m$^3$. Remember to square the radius first.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-1", "volume", "cylinder", "rounding"]
+      "tags": ["level-1", "volume", "cylinder", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "m",
+        "solid": {
+          "form": "cylinder",
+          "radius": 1.8,
+          "height": 3.2
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 1.8, height 3.2"
+      }
     },
     {
       "ref": "cl06-mm-two",
@@ -247,7 +391,23 @@
       "solution_md": "$V = \\pi r^2 h = \\pi \\times 15^2 \\times 24 = 16964.600...$, so the volume is $16964.6$ mm$^3$. Remember to square the radius first.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-1", "volume", "cylinder", "rounding"]
+      "tags": ["level-1", "volume", "cylinder", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "mm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 15,
+          "height": 24
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 15, height 24"
+      }
     },
     {
       "ref": "q07-mm-and-cm",
@@ -262,7 +422,23 @@
       "solution_md": "Change to one unit first: $3$ mm $= 0.3$ cm. $V = \\pi \\times 0.3^2 \\times 12 = 1.08\\pi = 3.392...$, so $3.4$ cm$^3$. Using $3$ as if it were centimetres gives $339.3$, a hundred times too big.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "multi-step", "units", "cylinder"]
+      "tags": ["level-2", "multi-step", "units", "cylinder"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 0.3,
+          "height": 12
+        },
+        "show": {
+          "radius": "3 mm",
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 0.3, height 12"
+      }
     },
     {
       "ref": "s03-rod-mm",
@@ -277,7 +453,23 @@
       "solution_md": "$8$ mm $= 0.8$ cm. $V = \\pi \\times 0.8^2 \\times 25 = 16\\pi = 50.26...$, so $50.3$ cm$^3$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "multi-step", "units", "cylinder"]
+      "tags": ["level-2", "multi-step", "units", "cylinder"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 0.8,
+          "height": 25
+        },
+        "show": {
+          "radius": "8 mm",
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 0.8, height 25"
+      }
     },
     {
       "ref": "cy10-pin",
@@ -292,7 +484,23 @@
       "solution_md": "Change the radius to centimetres first: $5$ mm $= 0.5$ cm.\n\n$V = \\pi \\times 0.5^2 \\times 20 = 15.708\\ldots$, so **$15.7$** cm$^3$. Using $5$ with $20$ cm mixes units and gives a volume $100$ times too big.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "multi-step", "units", "volume", "cylinder"]
+      "tags": ["level-2", "multi-step", "units", "volume", "cylinder"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 0.5,
+          "height": 20
+        },
+        "show": {
+          "radius": "5 mm",
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 0.5, height 20"
+      }
     },
     {
       "ref": "q08-missing-height",
@@ -306,7 +514,24 @@
       "solution_md": "$V = \\pi r^2 h$, so $h = V \\div \\pi r^2$. The area of the circle is $\\pi \\times 4^2 = 16\\pi = 50.26...$ cm$^2$. $h = 500 \\div 50.26... = 9.947...$, so $9.9$ cm. Dividing by $4$ or by $16$ alone forgets part of the area.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "missing length", "cylinder", "rounding"]
+      "tags": ["level-2", "missing length", "cylinder", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 4,
+          "height": 9.9472
+        },
+        "show": {
+          "radius": true,
+          "height": "h"
+        }
+      },
+      "figure_check": {
+        "by_eye": "500/(pi*4^2) = 9.94718394324346"
+      }
     },
     {
       "ref": "cy15-height-two",
@@ -321,7 +546,24 @@
       "solution_md": "$750 = \\pi \\times 6^2 \\times h$, so $h = 750 \\div (36\\pi) = 6.631\\ldots$\n\nThe height is **$6.6$** cm, correct to one decimal place.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "multi-step", "missing length", "volume", "cylinder"]
+      "tags": ["level-2", "multi-step", "missing length", "volume", "cylinder"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 6,
+          "height": 6.6315
+        },
+        "show": {
+          "radius": true,
+          "height": "h"
+        }
+      },
+      "figure_check": {
+        "by_eye": "750/(pi*6^2) = 6.631455962162306"
+      }
     },
     {
       "ref": "cy09-height",
@@ -336,7 +578,24 @@
       "solution_md": "$1000 = \\pi \\times 5^2 \\times h$, so $h = 1000 \\div (25\\pi) = 12.732\\ldots$\n\nThe height is **$12.7$** cm, correct to one decimal place.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "multi-step", "missing length", "volume", "cylinder"]
+      "tags": ["level-2", "multi-step", "missing length", "volume", "cylinder"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 5,
+          "height": 12.7324
+        },
+        "show": {
+          "radius": true,
+          "height": "h"
+        }
+      },
+      "figure_check": {
+        "by_eye": "1000/(pi*5^2) = 12.732395447351628"
+      }
     },
     {
       "ref": "q12-radius-from-volume",
@@ -350,7 +609,24 @@
       "solution_md": "The area of the circle is $V \\div h = 450 \\div 10 = 45$ cm$^2$. So $\\pi r^2 = 45$, $r^2 = 45 \\div \\pi = 14.32...$ and $r = \\sqrt{14.32...} = 3.784...$, which is $3.8$ cm. Forgetting the square root gives $14.3$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-3", "problem solving", "missing length", "cylinder"]
+      "tags": ["level-3", "problem solving", "missing length", "cylinder"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 3.7847,
+          "height": 10
+        },
+        "show": {
+          "radius": "r",
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "sqrt(450/(pi*10)) = 3.7846987830302403"
+      }
     },
     {
       "ref": "cl07-radius",
@@ -365,7 +641,24 @@
       "solution_md": "$700 = \\pi \\times r^2 \\times 12$, so $r^2 = 700 \\div (\\pi \\times 12) = 18.568...$.\n\nTake the square root: $r = 4.309...$, which is $4.3$ cm to one decimal place. The answer $18.6$ stops at $r^2$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-3", "volume", "cylinder", "inverse operations", "rounding"]
+      "tags": ["level-3", "volume", "cylinder", "inverse operations", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 4.3091,
+          "height": 12
+        },
+        "show": {
+          "radius": "r",
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "sqrt(700/(pi*12)) = 4.309069121522009"
+      }
     },
     {
       "ref": "cl08-radius-two",
@@ -380,7 +673,24 @@
       "solution_md": "$260 = \\pi \\times r^2 \\times 8$, so $r^2 = 260 \\div (\\pi \\times 8) = 10.345...$.\n\nTake the square root: $r = 3.216...$, which is $3.2$ cm to one decimal place. The answer $10.3$ stops at $r^2$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-3", "volume", "cylinder", "inverse operations", "rounding"]
+      "tags": ["level-3", "volume", "cylinder", "inverse operations", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 3.2164,
+          "height": 8
+        },
+        "show": {
+          "radius": "r",
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "sqrt(260/(pi*8)) = 3.2163754912903433"
+      }
     },
     {
       "ref": "cl09-circle-radius",
@@ -395,7 +705,28 @@
       "solution_md": "Area of circle $= \\pi r^2$, so $r^2 = 40 \\div \\pi = 12.732...$. Take the square root: $r = 3.568...$, which is $3.57$ cm to two decimal places.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "volume", "cylinder", "inverse operations", "rounding"]
+      "tags": ["level-2", "volume", "cylinder", "inverse operations", "rounding"],
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 3.5682
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "sqrt(40/pi) = 3.5682482323055424"
+      }
     },
     {
       "ref": "cl10-circle-radius-two",
@@ -410,7 +741,28 @@
       "solution_md": "Area of circle $= \\pi r^2$, so $r^2 = 15 \\div \\pi = 4.774...$. Take the square root: $r = 2.185...$, which is $2.19$ m to two decimal places.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "volume", "cylinder", "inverse operations", "rounding"]
+      "tags": ["level-2", "volume", "cylinder", "inverse operations", "rounding"],
+      "figure": {
+        "kind": "shape",
+        "unit": "m",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 2.1851
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "sqrt(15/pi) = 2.1850968611841584"
+      }
     },
     {
       "ref": "cl11-circle-radius-three",
@@ -425,7 +777,28 @@
       "solution_md": "Area of circle $= \\pi r^2$, so $r^2 = 90 \\div \\pi = 28.647...$. Take the square root: $r = 5.352...$, which is $5.35$ mm to two decimal places.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "volume", "cylinder", "inverse operations", "rounding"]
+      "tags": ["level-2", "volume", "cylinder", "inverse operations", "rounding"],
+      "figure": {
+        "kind": "shape",
+        "unit": "mm",
+        "scale": "sketch",
+        "parts": [
+          {
+            "shape": "circle",
+            "radius": 5.3524
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius",
+            "text": "r"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "sqrt(90/pi) = 5.352372348458314"
+      }
     },
     {
       "ref": "cl12-mixed",
@@ -440,7 +813,23 @@
       "solution_md": "The radius is in mm but the height is in cm. Lengths must be in the same units first: $6$ mm $= 0.6$ cm.\n\n$V = \\pi \\times 0.6^2 \\times 4 = 4.523...$, so the volume is $4.5$ cm$^3$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-3", "volume", "cylinder", "find the mistake", "units"]
+      "tags": ["level-3", "volume", "cylinder", "find the mistake", "units"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 0.6,
+          "height": 4
+        },
+        "show": {
+          "radius": "6 mm",
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 0.6, height 4"
+      }
     },
     {
       "ref": "cl13-mixed-two",
@@ -455,7 +844,23 @@
       "solution_md": "The radius is in mm but the height is in cm. Lengths must be in the same units first: $8$ mm $= 0.8$ cm.\n\n$V = \\pi \\times 0.8^2 \\times 5 = 10.053...$, so the volume is $10.1$ cm$^3$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-3", "volume", "cylinder", "find the mistake", "units"]
+      "tags": ["level-3", "volume", "cylinder", "find the mistake", "units"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 0.8,
+          "height": 5
+        },
+        "show": {
+          "radius": "8 mm",
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 0.8, height 5"
+      }
     },
     {
       "ref": "cl14-mixed-three",
@@ -470,7 +875,23 @@
       "solution_md": "The radius is in mm but the height is in cm. Lengths must be in the same units first: $9$ mm $= 0.9$ cm.\n\n$V = \\pi \\times 0.9^2 \\times 7 = 17.812...$, so the volume is $17.8$ cm$^3$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-3", "volume", "cylinder", "find the mistake", "units"]
+      "tags": ["level-3", "volume", "cylinder", "find the mistake", "units"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 0.9,
+          "height": 7
+        },
+        "show": {
+          "radius": "9 mm",
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 0.9, height 7"
+      }
     },
     {
       "ref": "cl15-space",
@@ -485,7 +906,23 @@
       "solution_md": "Volume of the cylinder $= \\pi \\times 7^2 \\times 16 = 2463.01$ cm$^3$ (to 2 d.p.). Volume of the cube $= 6^3 = 216$ cm$^3$.\n\n$1$ cm$^3 = 1$ mL, so $1.8$ litres $= 1800$ mL $= 1800$ cm$^3$.\n\nSpace left $= 2463.01 - 216 - 1800 = 447.01$, so $447$ cm$^3$. The water does not come over the top.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "volume", "cylinder", "problem solving", "capacity"]
+      "tags": ["level-3", "volume", "cylinder", "problem solving", "capacity"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 7,
+          "height": 16
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "the glass of the question"
+      }
     },
     {
       "ref": "cl16-space-two",
@@ -500,7 +937,23 @@
       "solution_md": "Volume of the cylinder $= \\pi \\times 8^2 \\times 15 = 3015.93$ cm$^3$ (to 2 d.p.). Volume of the cube $= 7^3 = 343$ cm$^3$.\n\n$1$ cm$^3 = 1$ mL, so $2.4$ litres $= 2400$ mL $= 2400$ cm$^3$.\n\nSpace left $= 3015.93 - 343 - 2400 = 272.93$, so $273$ cm$^3$. The water does not come over the top.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "volume", "cylinder", "problem solving", "capacity"]
+      "tags": ["level-3", "volume", "cylinder", "problem solving", "capacity"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 8,
+          "height": 15
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "the glass of the question"
+      }
     },
     {
       "ref": "cl17-space-three",
@@ -515,7 +968,23 @@
       "solution_md": "Volume of the cylinder $= \\pi \\times 5^2 \\times 20 = 1570.80$ cm$^3$ (to 2 d.p.). Volume of the cube $= 5^3 = 125$ cm$^3$.\n\n$1$ cm$^3 = 1$ mL, so $1.2$ litres $= 1200$ mL $= 1200$ cm$^3$.\n\nSpace left $= 1570.80 - 125 - 1200 = 245.80$, so $246$ cm$^3$. The water does not come over the top.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "volume", "cylinder", "problem solving", "capacity"]
+      "tags": ["level-3", "volume", "cylinder", "problem solving", "capacity"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 5,
+          "height": 20
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "the glass of the question"
+      }
     },
     {
       "ref": "x14-cl-volume",
@@ -530,7 +999,23 @@
       "solution_md": "$V = \\pi r^2 h = \\pi \\times 5.5^2 \\times 9 = 855.298...$, so the volume is $855$ cm$^3$. Remember to square the radius first.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-1", "volume", "cylinder", "rounding"]
+      "tags": ["level-1", "volume", "cylinder", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 5.5,
+          "height": 9
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 5.5, height 9"
+      }
     },
     {
       "ref": "x14-cl-volume-two",
@@ -545,7 +1030,23 @@
       "solution_md": "$V = \\pi r^2 h = \\pi \\times 6.5^2 \\times 8 = 1061.858...$, so the volume is $1060$ cm$^3$. Remember to square the radius first.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-1", "volume", "cylinder", "rounding"]
+      "tags": ["level-1", "volume", "cylinder", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 6.5,
+          "height": 8
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 6.5, height 8"
+      }
     },
     {
       "ref": "x14-cl-radius",
@@ -560,7 +1061,24 @@
       "solution_md": "$800 = \\pi \\times r^2 \\times 11$, so $r^2 = 800 \\div (\\pi \\times 11) = 23.149...$.\n\nTake the square root: $r = 4.811...$, which is $4.8$ cm to one decimal place. The answer $23.1$ stops at $r^2$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "volume", "cylinder", "inverse operations", "rounding"]
+      "tags": ["level-3", "volume", "cylinder", "inverse operations", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 4.8114,
+          "height": 11
+        },
+        "show": {
+          "radius": "r",
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "sqrt(800/(pi*11)) = 4.811424934910207"
+      }
     },
     {
       "ref": "x14-cl-radius-two",
@@ -575,7 +1093,24 @@
       "solution_md": "$620 = \\pi \\times r^2 \\times 9$, so $r^2 = 620 \\div (\\pi \\times 9) = 21.928...$.\n\nTake the square root: $r = 4.682...$, which is $4.7$ cm to one decimal place. The answer $21.9$ stops at $r^2$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "volume", "cylinder", "inverse operations", "rounding"]
+      "tags": ["level-3", "volume", "cylinder", "inverse operations", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 4.6827,
+          "height": 9
+        },
+        "show": {
+          "radius": "r",
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "sqrt(620/(pi*9)) = 4.682735779600428"
+      }
     },
     {
       "ref": "x14-cl-mixed",
@@ -590,7 +1125,23 @@
       "solution_md": "The radius is in mm but the height is in cm. Lengths must be in the same units first: $7$ mm $= 0.7$ cm.\n\n$V = \\pi \\times 0.7^2 \\times 6 = 9.236...$, so the volume is $9.2$ cm$^3$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-3", "volume", "cylinder", "find the mistake", "units"]
+      "tags": ["level-3", "volume", "cylinder", "find the mistake", "units"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 0.7,
+          "height": 6
+        },
+        "show": {
+          "radius": "7 mm",
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 0.7, height 6"
+      }
     },
     {
       "ref": "x14-cl-mixed-two",
@@ -605,7 +1156,23 @@
       "solution_md": "The radius is in mm but the height is in cm. Lengths must be in the same units first: $11$ mm $= 1.1$ cm.\n\n$V = \\pi \\times 1.1^2 \\times 8 = 30.410...$, so the volume is $30.4$ cm$^3$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-3", "volume", "cylinder", "find the mistake", "units"]
+      "tags": ["level-3", "volume", "cylinder", "find the mistake", "units"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 1.1,
+          "height": 8
+        },
+        "show": {
+          "radius": "11 mm",
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 1.1, height 8"
+      }
     },
     {
       "ref": "q02-rounded-volume",
@@ -619,7 +1186,23 @@
       "solution_md": "$V = \\pi \\times 4^2 \\times 7 = 112\\pi = 351.858...$, which is $351.9$ cm$^3$ to one decimal place. Using $3.14$ for $\\pi$ gives $351.7$, which is not accurate enough.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-1", "fluency", "cylinder", "rounding"]
+      "tags": ["level-1", "fluency", "cylinder", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 4,
+          "height": 7
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 4, height 7"
+      }
     },
     {
       "ref": "e02-rounded-volume",
@@ -633,7 +1216,23 @@
       "solution_md": "$V = \\pi \\times 3^2 \\times 13 = 117\\pi = 367.566...$, so $367.6$ cm$^3$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-1", "fluency", "cylinder", "rounding"]
+      "tags": ["level-1", "fluency", "cylinder", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 3,
+          "height": 13
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 3, height 13"
+      }
     },
     {
       "ref": "e03-which-calculation",
@@ -663,7 +1262,24 @@
       "solution_md": "$V = \\pi r^2 h$ with $r = 5$ and $h = 2$: $\\pi \\times 5^2 \\times 2$. The first squares the height, the third is the curved surface area, and the last uses the diameter as the radius.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "cylinder", "formula"]
+      "tags": ["level-1", "fluency", "cylinder", "formula"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 5,
+          "height": 2
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 5, height 2"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "e04-cm3-to-ml",
@@ -691,7 +1307,23 @@
       "solution_md": "$r = 14 \\div 2 = 7$ cm. $V = \\pi \\times 7^2 \\times 5 = 245\\pi = 769.690...$, so $769.7$ cm$^3$. Using $14$ as the radius gives $3078.8$, four times too big.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "multi-step", "cylinder", "diameter"]
+      "tags": ["level-2", "multi-step", "cylinder", "diameter"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 7,
+          "height": 5
+        },
+        "show": {
+          "diameter": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "diameter 14, height 5"
+      }
     },
     {
       "ref": "e06-tank-metres",
@@ -706,7 +1338,23 @@
       "solution_md": "$V = \\pi \\times 1.5^2 \\times 2 = \\pi \\times 2.25 \\times 2 = 4.5\\pi = 14.137...$, so $14.1$ m$^3$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-1", "fluency", "cylinder", "rounding"]
+      "tags": ["level-1", "fluency", "cylinder", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "m",
+        "solid": {
+          "form": "cylinder",
+          "radius": 1.5,
+          "height": 2
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 1.5, height 2"
+      }
     },
     {
       "ref": "e08-missing-height",
@@ -720,7 +1368,24 @@
       "solution_md": "The area of the circle is $\\pi \\times 6^2 = 36\\pi = 113.09...$ cm$^2$. $h = 800 \\div 113.09... = 7.073...$, so $7.1$ cm.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "missing length", "cylinder", "rounding"]
+      "tags": ["level-2", "missing length", "cylinder", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 6,
+          "height": 7.0736
+        },
+        "show": {
+          "radius": true,
+          "height": "h"
+        }
+      },
+      "figure_check": {
+        "by_eye": "800/(pi*6^2) = 7.07355302630646"
+      }
     },
     {
       "ref": "x14-cy-height",
@@ -735,7 +1400,24 @@
       "solution_md": "$1200 = \\pi \\times 7^2 \\times h$, so $h = 1200 \\div (49\\pi) = 7.795\\ldots$\n\nThe height is **$7.8$** cm, correct to one decimal place.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "multi-step", "missing length", "volume", "cylinder"]
+      "tags": ["level-2", "multi-step", "missing length", "volume", "cylinder"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 7,
+          "height": 7.7953
+        },
+        "show": {
+          "radius": true,
+          "height": "h"
+        }
+      },
+      "figure_check": {
+        "by_eye": "1200/(pi*7^2) = 7.795344151439771"
+      }
     },
     {
       "ref": "e09-mixed-units",
@@ -750,7 +1432,23 @@
       "solution_md": "Change to one unit: $45$ mm $= 4.5$ cm. $V = \\pi \\times 2^2 \\times 4.5 = 18\\pi = 56.548...$, so $56.5$ cm$^3$. Using $45$ as centimetres gives $565.5$, ten times too big.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "multi-step", "units", "cylinder"]
+      "tags": ["level-2", "multi-step", "units", "cylinder"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 2,
+          "height": 4.5
+        },
+        "show": {
+          "radius": true,
+          "height": "45 mm"
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 2, height 4.5"
+      }
     },
     {
       "ref": "e11-radius-from-volume",
@@ -764,7 +1462,24 @@
       "solution_md": "The area of the circle is $900 \\div 10 = 90$ cm$^2$. $\\pi r^2 = 90$, so $r^2 = 90 \\div \\pi = 28.64...$ and $r = \\sqrt{28.64...} = 5.352...$, which is $5.4$ cm.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "problem solving", "missing length", "cylinder"]
+      "tags": ["level-3", "problem solving", "missing length", "cylinder"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 5.3524,
+          "height": 10
+        },
+        "show": {
+          "radius": "r",
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "sqrt(900/(pi*10)) = 5.352372348458314"
+      }
     },
     {
       "ref": "e12-cube-in-glass",
@@ -780,7 +1495,23 @@
       "solution_md": "The glass holds $\\pi \\times 4^2 \\times 12 = 192\\pi = 603.19...$ cm$^3$. Water and cube take up $450 + 5 \\times 5 \\times 5 = 450 + 125 = 575$ cm$^3$. Space left: $603.19... - 575 = 28.19...$, so $28$ cm$^3$. Forgetting the cube gives $153$.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "problem solving", "context", "cylinder"]
+      "tags": ["level-3", "problem solving", "context", "cylinder"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 4,
+          "height": 12
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "the glass of the question"
+      }
     },
     {
       "ref": "e16-area-times-height",
@@ -794,7 +1525,22 @@
       "solution_md": "The volume is the area of the circle times the height: $28 \\times 9 = 252$ cm$^3$. There is no need for $\\pi$ here: the area is already given.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "cylinder"]
+      "tags": ["level-1", "fluency", "cylinder"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 2.9854,
+          "height": 9
+        },
+        "show": {
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "28*9 = 252"
+      }
     },
     {
       "ref": "x14-cy-area-times-height",
@@ -808,7 +1554,22 @@
       "solution_md": "Volume $=$ area of the circle $\\times$ height: $35 \\times 6 = 210$, so **$210$** cm$^3$. The area already includes $\\pi$, so it is not used again.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "volume", "cylinder"]
+      "tags": ["level-1", "fluency", "volume", "cylinder"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 3.3378,
+          "height": 6
+        },
+        "show": {
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "35*6 = 210"
+      }
     },
     {
       "ref": "cy05-which-calc",
@@ -838,7 +1599,23 @@
       "solution_md": "The radius is half the diameter, $4$ cm, and ${V = \\pi r^2 h}$: **$\\pi \\times 4^2 \\times 5$** $= 80\\pi$ cm$^3$. Using $8$ as the radius makes the volume four times too big.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "volume", "cylinder"]
+      "tags": ["level-1", "fluency", "volume", "cylinder"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 4,
+          "height": 5
+        },
+        "show": {
+          "diameter": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "diameter 8, height 5"
+      }
     },
     {
       "ref": "bank-t206-1",

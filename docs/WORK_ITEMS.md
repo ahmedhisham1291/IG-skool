@@ -669,6 +669,10 @@ Asked by the owner on 1 January 2027: each chapter exam holds every question of 
 
 From the review of 1 January 2027, started by the owner the same day: chapter and training exams share their questions with the quizzes, which show the answers. Done when: a new exam attempt draws in each slot a question the kid met in no quiz, other exam, daily challenge or placement test, as long as there is one (docs/adr/0191), with tests in the shared package, the function and the database, and CI is green.
 
+## W562 Pictures for the shape questions of Level 9 Chapter 14
+
+Approved as W561. 188 questions on prisms, cylinders, pyramids and cuboids. A pyramid is shown as its net, where both lengths of the question can be seen. Questions on what a solid is, on counting its faces or planes of symmetry, and on letters as solids stay without a picture: it would be the answer. Done when: as in W556.
+
 ## W544 Questions that stand in exams only, for seventeen chapters
 
 Approved by the owner on 1 January 2027, after W543: new number sets that no quiz holds, for the kids who repeat the quizzes, starting with the chapters that are complete. Here: Level 8 Chapters 12 to 16 and Level 9 Chapters 1 to 4, 7 and 9 to 15. Done when: every slot of these exams has two questions that no quiz holds, no exam holds more than 200 questions, no old question has changed, each answer is worked out by its template and has been read, the pictures have been looked at, and CI is green.

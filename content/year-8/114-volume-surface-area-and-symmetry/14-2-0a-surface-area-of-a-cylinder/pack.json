@@ -128,7 +128,22 @@
       "solution_md": "Area of one circle $= \\pi \\times 4^2 = 50.27$ cm$^2$.\n\nTwo circles: $2 \\times 50.27 = 100.54$, so $100.5$ cm$^2$. One circle alone is $50.3$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-1", "surface area", "cylinder", "circle"]
+      "tags": ["level-1", "surface area", "cylinder", "circle"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 4,
+          "height": 6.4
+        },
+        "show": {
+          "radius": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "2*pi*4^2"
+      }
     },
     {
       "ref": "su02-ends-two",
@@ -143,7 +158,22 @@
       "solution_md": "Area of one circle $= \\pi \\times 7^2 = 153.94$ cm$^2$.\n\nTwo circles: $2 \\times 153.94 = 307.88$, so $307.9$ cm$^2$. One circle alone is $153.9$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-1", "surface area", "cylinder", "circle"]
+      "tags": ["level-1", "surface area", "cylinder", "circle"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 7,
+          "height": 11.2
+        },
+        "show": {
+          "radius": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "2*pi*7^2"
+      }
     },
     {
       "ref": "su03-ends-three",
@@ -158,7 +188,22 @@
       "solution_md": "Area of one circle $= \\pi \\times 2.5^2 = 19.63$ m$^2$.\n\nTwo circles: $2 \\times 19.63 = 39.26$, so $39.3$ m$^2$. One circle alone is $19.6$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-1", "surface area", "cylinder", "circle"]
+      "tags": ["level-1", "surface area", "cylinder", "circle"],
+      "figure": {
+        "kind": "solid",
+        "unit": "m",
+        "solid": {
+          "form": "cylinder",
+          "radius": 2.5,
+          "height": 4
+        },
+        "show": {
+          "radius": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "2*pi*2.5^2"
+      }
     },
     {
       "ref": "su04-rect-length",
@@ -173,7 +218,23 @@
       "solution_md": "The length of the rectangle is the circumference of the circle, because it wraps once round it. Diameter $= 12$ cm, so the length is $\\pi \\times 12 = 37.699...$, which is $37.70$ cm.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-1", "surface area", "cylinder", "net", "circumference"]
+      "tags": ["level-1", "surface area", "cylinder", "net", "circumference"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 6,
+          "height": 10
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 6, height 10"
+      }
     },
     {
       "ref": "su05-rect-length-two",
@@ -188,7 +249,23 @@
       "solution_md": "The length of the rectangle is the circumference of the circle, because it wraps once round it. Diameter $= 7$ cm, so the length is $\\pi \\times 7 = 21.991...$, which is $21.99$ cm.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-1", "surface area", "cylinder", "net", "circumference"]
+      "tags": ["level-1", "surface area", "cylinder", "net", "circumference"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 3.5,
+          "height": 8
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 3.5, height 8"
+      }
     },
     {
       "ref": "su06-rect-length-three",
@@ -203,7 +280,23 @@
       "solution_md": "The length of the rectangle is the circumference of the circle, because it wraps once round it. Diameter $= 24$ mm, so the length is $\\pi \\times 24 = 75.398...$, which is $75.40$ mm.",
       "marks": 1,
       "calculator": true,
-      "tags": ["level-1", "surface area", "cylinder", "net", "circumference"]
+      "tags": ["level-1", "surface area", "cylinder", "net", "circumference"],
+      "figure": {
+        "kind": "solid",
+        "unit": "mm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 12,
+          "height": 20
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 12, height 20"
+      }
     },
     {
       "ref": "su07-curved",
@@ -218,7 +311,23 @@
       "solution_md": "The curved surface unfolds into a rectangle. Its length is the circumference, $\\pi \\times 8 = 25.13$ cm, and its height is $7$ cm.\n\nArea $= 25.13 \\times 7 = 175.91$, so $175.9$ cm$^2$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"]
+      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 4,
+          "height": 7
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 4, height 7"
+      }
     },
     {
       "ref": "su08-curved-two",
@@ -233,7 +342,23 @@
       "solution_md": "The curved surface unfolds into a rectangle. Its length is the circumference, $\\pi \\times 10 = 31.42$ cm, and its height is $4.5$ cm.\n\nArea $= 31.42 \\times 4.5 = 141.39$, so $141.4$ cm$^2$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"]
+      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 5,
+          "height": 4.5
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 5, height 4.5"
+      }
     },
     {
       "ref": "su09-curved-three",
@@ -248,7 +373,23 @@
       "solution_md": "The curved surface unfolds into a rectangle. Its length is the circumference, $\\pi \\times 3 = 9.42$ m, and its height is $6$ m.\n\nArea $= 9.42 \\times 6 = 56.52$, so $56.5$ m$^2$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"]
+      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "m",
+        "solid": {
+          "form": "cylinder",
+          "radius": 1.5,
+          "height": 6
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 1.5, height 6"
+      }
     },
     {
       "ref": "s04-cylinder-rounded",
@@ -262,7 +403,23 @@
       "solution_md": "Two circles: $2 \\times \\pi \\times 2^2 = 8\\pi$. Curved surface: $2 \\times \\pi \\times 2 \\times 11 = 44\\pi$. Total: $52\\pi = 163.36...$, so $163.4$ cm$^2$. The answer $138.2$ is the curved surface alone.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "multi-step", "rounding", "surface area", "cylinders"]
+      "tags": ["level-2", "multi-step", "rounding", "surface area", "cylinders"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 2,
+          "height": 11
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 2, height 11"
+      }
     },
     {
       "ref": "cs09-rounded",
@@ -277,7 +434,23 @@
       "solution_md": "Two circles $2\\pi \\times 3^2 = 18\\pi$ and curved surface $2\\pi \\times 3 \\times 7 = 42\\pi$: $60\\pi = 188.496\\ldots$\n\nCorrect to one decimal place: **$188.5$** cm$^2$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "multi-step", "rounding", "surface area", "cylinder"]
+      "tags": ["level-2", "multi-step", "rounding", "surface area", "cylinder"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 3,
+          "height": 7
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 3, height 7"
+      }
     },
     {
       "ref": "cs10-rounded-two",
@@ -292,7 +465,23 @@
       "solution_md": "Two circles $2\\pi \\times 5^2 = 50\\pi$ and curved surface $2\\pi \\times 5 \\times 6 = 60\\pi$: $110\\pi = 345.575\\ldots$\n\nCorrect to one decimal place: **$345.6$** cm$^2$.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "multi-step", "rounding", "surface area", "cylinder"]
+      "tags": ["level-2", "multi-step", "rounding", "surface area", "cylinder"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 5,
+          "height": 6
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 5, height 6"
+      }
     },
     {
       "ref": "su10-from-diameter",
@@ -307,7 +496,23 @@
       "solution_md": "Radius $= 10 \\div 2 = 5$ cm.\n\nArea of circle $= \\pi \\times 5^2 = 78.54$ cm$^2$.\n\nCircumference $= \\pi \\times 10 = 31.42$ cm.\n\nArea of rectangle $= 31.42 \\times 8 = 251.36$ cm$^2$.\n\nTotal area $= 2 \\times 78.54 + 251.36 = 408.44$, so $408.4$ cm$^2$. The curved surface alone is about $251$ cm$^2$: add both circles.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"]
+      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 5,
+          "height": 8
+        },
+        "show": {
+          "diameter": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "diameter 10, height 8"
+      }
     },
     {
       "ref": "su11-from-diameter-two",
@@ -322,7 +527,23 @@
       "solution_md": "Radius $= 12 \\div 2 = 6$ mm.\n\nArea of circle $= \\pi \\times 6^2 = 113.10$ mm$^2$.\n\nCircumference $= \\pi \\times 12 = 37.70$ mm.\n\nArea of rectangle $= 37.70 \\times 4 = 150.80$ mm$^2$.\n\nTotal area $= 2 \\times 113.10 + 150.80 = 377.00$, so $377.0$ mm$^2$. The curved surface alone is about $151$ mm$^2$: add both circles.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"]
+      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "mm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 6,
+          "height": 4
+        },
+        "show": {
+          "diameter": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "diameter 12, height 4"
+      }
     },
     {
       "ref": "su12-from-diameter-three",
@@ -337,7 +558,23 @@
       "solution_md": "Radius $= 3 \\div 2 = 1.5$ m.\n\nArea of circle $= \\pi \\times 1.5^2 = 7.07$ m$^2$.\n\nCircumference $= \\pi \\times 3 = 9.42$ m.\n\nArea of rectangle $= 9.42 \\times 2 = 18.84$ m$^2$.\n\nTotal area $= 2 \\times 7.07 + 18.84 = 32.98$, so $33.0$ m$^2$. The curved surface alone is about $19$ m$^2$: add both circles.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"]
+      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "m",
+        "solid": {
+          "form": "cylinder",
+          "radius": 1.5,
+          "height": 2
+        },
+        "show": {
+          "diameter": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "diameter 3, height 2"
+      }
     },
     {
       "ref": "su13-twice",
@@ -352,7 +589,22 @@
       "solution_md": "Height $= 2 \\times 5 = 10$ cm.\n\nArea of circle $= \\pi \\times 5^2 = 78.54$ cm$^2$.\n\nCircumference $= \\pi \\times 10 = 31.42$ cm.\n\nArea of rectangle $= 31.42 \\times 10 = 314.20$ cm$^2$.\n\nTotal area $= 2 \\times 78.54 + 314.20 = 471.28$, so $471$ cm$^2$. The curved surface alone is about $314$ cm$^2$: add both circles.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"]
+      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 5,
+          "height": 10
+        },
+        "show": {
+          "radius": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "height 10"
+      }
     },
     {
       "ref": "su14-four-times",
@@ -367,7 +619,22 @@
       "solution_md": "Height $= 4 \\times 2 = 8$ cm.\n\nArea of circle $= \\pi \\times 2^2 = 12.57$ cm$^2$.\n\nCircumference $= \\pi \\times 4 = 12.57$ cm.\n\nArea of rectangle $= 12.57 \\times 8 = 100.56$ cm$^2$.\n\nTotal area $= 2 \\times 12.57 + 100.56 = 125.70$, so $126$ cm$^2$. The curved surface alone is about $101$ cm$^2$: add both circles.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"]
+      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 2,
+          "height": 8
+        },
+        "show": {
+          "radius": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "height 8"
+      }
     },
     {
       "ref": "su15-five-times",
@@ -382,7 +649,22 @@
       "solution_md": "Height $= 5 \\times 4 = 20$ cm.\n\nArea of circle $= \\pi \\times 4^2 = 50.27$ cm$^2$.\n\nCircumference $= \\pi \\times 8 = 25.13$ cm.\n\nArea of rectangle $= 25.13 \\times 20 = 502.60$ cm$^2$.\n\nTotal area $= 2 \\times 50.27 + 502.60 = 603.14$, so $603$ cm$^2$. The curved surface alone is about $503$ cm$^2$: add both circles.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"]
+      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 4,
+          "height": 20
+        },
+        "show": {
+          "radius": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "height 20"
+      }
     },
     {
       "ref": "su16-pattern-six",
@@ -395,7 +677,23 @@
       "solution_md": "Replace $h$ with $6r$: $SA = 2\\pi r(r + 6r) = 2\\pi r \\times 7r = 14\\pi r^2$.\n\nPattern: when $h = 6r$, the number in front is $2 \\times (6 + 1) = 14$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "surface area", "cylinder", "formula", "algebra"]
+      "tags": ["level-3", "surface area", "cylinder", "formula", "algebra"],
+      "figure": {
+        "kind": "solid",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 2,
+          "height": 9
+        },
+        "show": {
+          "radius": "r",
+          "height": "6r"
+        }
+      },
+      "figure_check": {
+        "by_eye": "2*pi*r*7*r"
+      }
     },
     {
       "ref": "su17-pattern-seven",
@@ -408,7 +706,23 @@
       "solution_md": "Replace $h$ with $7r$: $SA = 2\\pi r(r + 7r) = 2\\pi r \\times 8r = 16\\pi r^2$.\n\nPattern: when $h = 7r$, the number in front is $2 \\times (7 + 1) = 16$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "surface area", "cylinder", "formula", "algebra"]
+      "tags": ["level-3", "surface area", "cylinder", "formula", "algebra"],
+      "figure": {
+        "kind": "solid",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 2,
+          "height": 9
+        },
+        "show": {
+          "radius": "r",
+          "height": "7r"
+        }
+      },
+      "figure_check": {
+        "by_eye": "2*pi*r*8*r"
+      }
     },
     {
       "ref": "su18-pattern-nine",
@@ -421,7 +735,23 @@
       "solution_md": "Replace $h$ with $9r$: $SA = 2\\pi r(r + 9r) = 2\\pi r \\times 10r = 20\\pi r^2$.\n\nPattern: when $h = 9r$, the number in front is $2 \\times (9 + 1) = 20$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "surface area", "cylinder", "formula", "algebra"]
+      "tags": ["level-3", "surface area", "cylinder", "formula", "algebra"],
+      "figure": {
+        "kind": "solid",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 2,
+          "height": 9
+        },
+        "show": {
+          "radius": "r",
+          "height": "9r"
+        }
+      },
+      "figure_check": {
+        "by_eye": "2*pi*r*10*r"
+      }
     },
     {
       "ref": "su19-tube",
@@ -436,7 +766,23 @@
       "solution_md": "With no ends there are no circles, only the curved surface. Unfolded, it is a rectangle: circumference $\\times$ length $= \\pi \\times 5 \\times 28 = 439.822...$, so $440$ cm$^2$. Do not add the two circles.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "surface area", "cylinder", "context", "rounding"]
+      "tags": ["level-2", "surface area", "cylinder", "context", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 2.5,
+          "height": 28
+        },
+        "show": {
+          "diameter": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "diameter 5, height 28"
+      }
     },
     {
       "ref": "su20-tube-two",
@@ -451,7 +797,23 @@
       "solution_md": "With no ends there are no circles, only the curved surface. Unfolded, it is a rectangle: circumference $\\times$ length $= \\pi \\times 4 \\times 11 = 138.230...$, so $138$ cm$^2$. Do not add the two circles.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "surface area", "cylinder", "context", "rounding"]
+      "tags": ["level-2", "surface area", "cylinder", "context", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 2,
+          "height": 11
+        },
+        "show": {
+          "diameter": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "diameter 4, height 11"
+      }
     },
     {
       "ref": "su21-tube-three",
@@ -466,7 +828,23 @@
       "solution_md": "With no ends there are no circles, only the curved surface. Unfolded, it is a rectangle: circumference $\\times$ length $= \\pi \\times 8 \\times 35 = 879.645...$, so $880$ cm$^2$. Do not add the two circles.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "surface area", "cylinder", "context", "rounding"]
+      "tags": ["level-2", "surface area", "cylinder", "context", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 4,
+          "height": 35
+        },
+        "show": {
+          "diameter": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "diameter 8, height 35"
+      }
     },
     {
       "ref": "su22-labels",
@@ -479,7 +857,23 @@
       "solution_md": "Unfolded, a label is a rectangle. Its length is the circumference, $\\pi \\times 7 = 21.99$ cm, and its height is $10$ cm.\n\nPut the length of each label along the $70$ cm side: $70 \\div 21.99 = 3.18$, so $3$ whole labels fit. Along the $40$ cm side: $40 \\div 10 = 4.00$, so $4$ rows fit.\n\n$3 \\times 4 = 12$ labels. No more can fit: the area of the sheet is less than $13$ labels.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "surface area", "cylinder", "problem solving", "context"]
+      "tags": ["level-3", "surface area", "cylinder", "problem solving", "context"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 3.5,
+          "height": 10
+        },
+        "show": {
+          "diameter": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "diameter 7, height 10"
+      }
     },
     {
       "ref": "su23-labels-two",
@@ -492,7 +886,23 @@
       "solution_md": "Unfolded, a label is a rectangle. Its length is the circumference, $\\pi \\times 6 = 18.85$ cm, and its height is $12$ cm.\n\nPut the length of each label along the $40$ cm side: $40 \\div 18.85 = 2.12$, so $2$ whole labels fit. Along the $60$ cm side: $60 \\div 12 = 5.00$, so $5$ rows fit.\n\n$2 \\times 5 = 10$ labels. No more can fit: the area of the sheet is less than $11$ labels.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "surface area", "cylinder", "problem solving", "context"]
+      "tags": ["level-3", "surface area", "cylinder", "problem solving", "context"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 3,
+          "height": 12
+        },
+        "show": {
+          "diameter": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "diameter 6, height 12"
+      }
     },
     {
       "ref": "su24-labels-three",
@@ -505,7 +915,23 @@
       "solution_md": "Unfolded, a label is a rectangle. Its length is the circumference, $\\pi \\times 8 = 25.13$ cm, and its height is $9$ cm.\n\nPut the length of each label along the $80$ cm side: $80 \\div 25.13 = 3.18$, so $3$ whole labels fit. Along the $45$ cm side: $45 \\div 9 = 5.00$, so $5$ rows fit.\n\n$3 \\times 5 = 15$ labels. No more can fit: the area of the sheet is less than $16$ labels.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-3", "surface area", "cylinder", "problem solving", "context"]
+      "tags": ["level-3", "surface area", "cylinder", "problem solving", "context"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 4,
+          "height": 9
+        },
+        "show": {
+          "diameter": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "diameter 8, height 9"
+      }
     },
     {
       "ref": "x14-su-total",
@@ -520,7 +946,23 @@
       "solution_md": "Area of circle $= \\pi \\times 4.5^2 = 63.62$ cm$^2$.\n\nCircumference $= \\pi \\times 9 = 28.27$ cm.\n\nArea of rectangle $= 28.27 \\times 6 = 169.62$ cm$^2$.\n\nTotal area $= 2 \\times 63.62 + 169.62 = 296.86$, so $296.9$ cm$^2$. The curved surface alone is about $170$ cm$^2$: add both circles.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"]
+      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 4.5,
+          "height": 6
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 4.5, height 6"
+      }
     },
     {
       "ref": "x14-su-total-two",
@@ -535,7 +977,23 @@
       "solution_md": "Area of circle $= \\pi \\times 3.5^2 = 38.48$ cm$^2$.\n\nCircumference $= \\pi \\times 7 = 21.99$ cm.\n\nArea of rectangle $= 21.99 \\times 9 = 197.91$ cm$^2$.\n\nTotal area $= 2 \\times 38.48 + 197.91 = 274.87$, so $274.9$ cm$^2$. The curved surface alone is about $198$ cm$^2$: add both circles.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"]
+      "tags": ["level-2", "surface area", "cylinder", "net", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 3.5,
+          "height": 9
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 3.5, height 9"
+      }
     },
     {
       "ref": "x14-su-pattern",
@@ -548,7 +1006,23 @@
       "solution_md": "Replace $h$ with $8r$: $SA = 2\\pi r(r + 8r) = 2\\pi r \\times 9r = 18\\pi r^2$.\n\nPattern: when $h = 8r$, the number in front is $2 \\times (8 + 1) = 18$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "surface area", "cylinder", "formula", "algebra"]
+      "tags": ["level-3", "surface area", "cylinder", "formula", "algebra"],
+      "figure": {
+        "kind": "solid",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 2,
+          "height": 9
+        },
+        "show": {
+          "radius": "r",
+          "height": "8r"
+        }
+      },
+      "figure_check": {
+        "by_eye": "2*pi*r*9*r"
+      }
     },
     {
       "ref": "x14-su-pattern-two",
@@ -561,7 +1035,23 @@
       "solution_md": "Replace $h$ with $10r$: $SA = 2\\pi r(r + 10r) = 2\\pi r \\times 11r = 22\\pi r^2$.\n\nPattern: when $h = 10r$, the number in front is $2 \\times (10 + 1) = 22$.",
       "marks": 2,
       "calculator": false,
-      "tags": ["level-3", "surface area", "cylinder", "formula", "algebra"]
+      "tags": ["level-3", "surface area", "cylinder", "formula", "algebra"],
+      "figure": {
+        "kind": "solid",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 2,
+          "height": 9
+        },
+        "show": {
+          "radius": "r",
+          "height": "10r"
+        }
+      },
+      "figure_check": {
+        "by_eye": "2*pi*r*11*r"
+      }
     },
     {
       "ref": "x14-su-tube",
@@ -576,7 +1066,23 @@
       "solution_md": "With no ends there are no circles, only the curved surface. Unfolded, it is a rectangle: circumference $\\times$ length $= \\pi \\times 7 \\times 24 = 527.787...$, so $528$ cm$^2$. Do not add the two circles.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "surface area", "cylinder", "context", "rounding"]
+      "tags": ["level-2", "surface area", "cylinder", "context", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 3.5,
+          "height": 24
+        },
+        "show": {
+          "diameter": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "diameter 7, height 24"
+      }
     },
     {
       "ref": "x14-su-tube-two",
@@ -591,7 +1097,23 @@
       "solution_md": "With no ends there are no circles, only the curved surface. Unfolded, it is a rectangle: circumference $\\times$ length $= \\pi \\times 9 \\times 32 = 904.778...$, so $905$ cm$^2$. Do not add the two circles.",
       "marks": 2,
       "calculator": true,
-      "tags": ["level-2", "surface area", "cylinder", "context", "rounding"]
+      "tags": ["level-2", "surface area", "cylinder", "context", "rounding"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 4.5,
+          "height": 32
+        },
+        "show": {
+          "diameter": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "diameter 9, height 32"
+      }
     },
     {
       "ref": "e06-cylinder-formula",
@@ -621,7 +1143,23 @@
       "solution_md": "Two circles give $2\\pi r^2$, and the curved surface gives $2\\pi rh$. $\\pi r^2 + 2\\pi rh$ has only one circle (no lid); $2\\pi r$ is a length, not an area; $\\pi r^2 h$ is the volume.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "surface area", "cylinders"]
+      "tags": ["level-1", "fluency", "surface area", "cylinders"],
+      "figure": {
+        "kind": "solid",
+        "scale": "sketch",
+        "solid": {
+          "form": "cylinder",
+          "radius": 4,
+          "height": 7
+        },
+        "show": {
+          "radius": "r",
+          "height": "h"
+        }
+      },
+      "figure_check": {
+        "by_eye": "the letters of the question"
+      }
     },
     {
       "ref": "e11-cylinder-rounded",
@@ -635,7 +1173,23 @@
       "solution_md": "Two circles: $2 \\times \\pi \\times 4^2 = 32\\pi$. Curved surface: $2 \\times \\pi \\times 4 \\times 6 = 48\\pi$. Total: $80\\pi = 251.327...$, so $251.3$ cm$^2$. The answer $201.1$ has only one circle; $150.8$ is the curved surface alone.",
       "marks": 3,
       "calculator": true,
-      "tags": ["level-2", "multi-step", "rounding", "surface area", "cylinders"]
+      "tags": ["level-2", "multi-step", "rounding", "surface area", "cylinders"],
+      "figure": {
+        "kind": "solid",
+        "unit": "cm",
+        "solid": {
+          "form": "cylinder",
+          "radius": 4,
+          "height": 6
+        },
+        "show": {
+          "radius": true,
+          "height": true
+        }
+      },
+      "figure_check": {
+        "by_eye": "radius 4, height 6"
+      }
     },
     {
       "ref": "x14-cs-rounded",
