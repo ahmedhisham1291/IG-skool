@@ -161,7 +161,44 @@
       "solution_md": "The shape is turned, not flipped: its horizontal sides become vertical.\n\nSo it is **a rotation**. The side lengths have not changed, so it cannot be an enlargement.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "transformations", "describe"]
+      "tags": ["level-1", "fluency", "transformations", "describe"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 4,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [4, 1],
+              [4, 2],
+              [1, 3]
+            ],
+            "name": "P"
+          },
+          {
+            "points": [
+              [1, -1],
+              [1, -4],
+              [2, -4],
+              [3, -1]
+            ],
+            "name": "Q",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "A rotation"
+      }
     },
     {
       "ref": "dt11-kind-b",
@@ -191,7 +228,44 @@
       "solution_md": "The shape is flipped over: the $y$-coordinates stay the same, and left and right swap.\n\nSo it is **a reflection**. The side lengths have not changed, so it cannot be an enlargement.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "transformations", "describe"]
+      "tags": ["level-1", "fluency", "transformations", "describe"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -6,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 1],
+              [5, 1],
+              [4, 3],
+              [2, 3]
+            ],
+            "name": "R"
+          },
+          {
+            "points": [
+              [-2, 1],
+              [-5, 1],
+              [-4, 3],
+              [-2, 3]
+            ],
+            "name": "S",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "A reflection"
+      }
     },
     {
       "ref": "dt12-kind-c",
@@ -221,7 +295,44 @@
       "solution_md": "Every vertex moves the same way: $4$ left and $1$ up. Nothing is turned or flipped.\n\nSo it is **a translation**. The side lengths have not changed, so it cannot be an enlargement.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "transformations", "describe"]
+      "tags": ["level-1", "fluency", "transformations", "describe"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [0, 0],
+              [3, 0],
+              [3, 2],
+              [1, 2]
+            ],
+            "name": "T"
+          },
+          {
+            "points": [
+              [-4, 1],
+              [-1, 1],
+              [-1, 3],
+              [-3, 3]
+            ],
+            "name": "U",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "A translation"
+      }
     },
     {
       "ref": "ct19-describe-reflection",
@@ -257,7 +368,43 @@
         "describe a transformation",
         "transformations",
         "combined transformations"
-      ]
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [3, 1],
+              [1, 2]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [1, 5],
+              [3, 5],
+              [1, 4]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "A reflection in the line y = 3"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "dt01-reflection-b",
@@ -287,7 +434,42 @@
       "solution_md": "The $y$-coordinates stay the same and the shape is flipped, so it is a reflection in a vertical line. The mirror line is halfway between each vertex and its image: $x = -1$.\n\nIt is **a reflection in the line $x = -1$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "reflection", "transformations", "describe"]
+      "tags": ["level-2", "reasoning", "reflection", "transformations", "describe"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -8,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 1],
+              [5, 1],
+              [5, 3]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [-4, 1],
+              [-7, 1],
+              [-7, 3]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "A reflection in the line x = -1"
+      }
     },
     {
       "ref": "dt02-reflection-c",
@@ -329,7 +511,42 @@
       "solution_md": "The $y$-coordinates do not change, so the mirror line is vertical: its equation starts $x =$.\n\nIt is halfway between a vertex and its image. Halfway between $1$ and $7$ is $4$, so the mirror line is **$x = 4$**. $y = 4$ is a line in the other direction.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "reflection", "transformations", "describe"]
+      "tags": ["level-2", "reasoning", "reflection", "transformations", "describe"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [3, 1],
+              [3, 4]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [7, 1],
+              [5, 1],
+              [5, 4]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "x=4 "
+      }
     },
     {
       "ref": "dt20-mirror-b",
@@ -341,7 +558,42 @@
       "solution_md": "The $x$-coordinates do not change, so the mirror line is horizontal: its equation starts $y =$.\n\nIt is halfway between a vertex and its image. Halfway between $5$ and $1$ is $3$, so the mirror line is **$y = 3$**. $x = 3$ is a line in the other direction.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "reflection", "transformations", "describe"]
+      "tags": ["level-2", "reasoning", "reflection", "transformations", "describe"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -2,
+          "max": 8,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 5],
+              [5, 5],
+              [2, 7]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [2, 1],
+              [5, 1],
+              [2, -1]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "y=3 "
+      }
     },
     {
       "ref": "dt21-mirror-c",
@@ -389,7 +641,42 @@
         "describe a transformation",
         "transformations",
         "combined transformations"
-      ]
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -4,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [3, 1],
+              [1, 2]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [-3, 3],
+              [-1, 3],
+              [-3, 4]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "A translation by begin{pmatrix} -4  2 end{pmatrix}"
+      }
     },
     {
       "ref": "dt03-translation-b",
@@ -419,7 +706,42 @@
       "solution_md": "Every vertex moves the same way: $3$ right and $4$ down. The shape is not turned or flipped, so it is a translation, described by its column vector.\n\nIt is **a translation by $\\begin{pmatrix} 3 \\\\ -4 \\end{pmatrix}$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "translation", "transformations", "describe"]
+      "tags": ["level-2", "reasoning", "translation", "transformations", "describe"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -3,
+          "max": 6,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [0, 2],
+              [2, 2],
+              [0, 5]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [3, -2],
+              [5, -2],
+              [3, 1]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "A translation by begin{pmatrix} 3  -4 end{pmatrix}"
+      }
     },
     {
       "ref": "dt04-translation-c",
@@ -485,7 +807,42 @@
         "describe a transformation",
         "transformations",
         "combined transformations"
-      ]
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -4,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -3,
+          "max": 3,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [3, 1],
+              [1, 2]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [-1, -1],
+              [-3, -1],
+              [-1, -2]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "A rotation of 180^circ about (0, 0)"
+      }
     },
     {
       "ref": "dt05-half-turn-b",
@@ -545,7 +902,42 @@
       "solution_md": "The shape is turned, not flipped. From the centre $(-1, 0)$, the first vertex is $3$ left and $1$ up, and its image is $3$ right and $1$ down. The other vertices turn the same way.\n\nIt is **a rotation of $180^\\circ$, centre $(-1, 0)$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "rotation", "transformations", "describe"]
+      "tags": ["level-2", "reasoning", "rotation", "transformations", "describe"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -5,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -4,
+          "max": 4,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [-4, 1],
+              [-2, 1],
+              [-4, 3]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [2, -1],
+              [0, -1],
+              [2, -3]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "A rotation of 180^circ, centre (-1, 0)"
+      }
     },
     {
       "ref": "dt07-quarter-a",
@@ -575,7 +967,42 @@
       "solution_md": "The shape is turned, not flipped. From the centre $(0, 0)$, the first vertex is $1$ right and $1$ up, and its image is $1$ left and $1$ up. The other vertices turn the same way.\n\nIt is **a rotation of $90^\\circ$ anticlockwise, centre $(0, 0)$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "rotation", "transformations", "describe"]
+      "tags": ["level-2", "reasoning", "rotation", "transformations", "describe"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -3,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [4, 1],
+              [1, 2]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [-1, 1],
+              [-1, 4],
+              [-2, 1]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "A rotation of 90^circ anticlockwise, centre (0, 0)"
+      }
     },
     {
       "ref": "dt08-quarter-b",
@@ -635,7 +1062,42 @@
       "solution_md": "The shape is turned, not flipped. From the centre $(2, -1)$, the first vertex is $1$ right and $1$ up, and its image is $1$ left and $1$ up. The other vertices turn the same way.\n\nIt is **a rotation of $90^\\circ$ anticlockwise, centre $(2, -1)$**.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "rotation", "transformations", "describe"]
+      "tags": ["level-2", "reasoning", "rotation", "transformations", "describe"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 3,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [3, 0],
+              [5, 0],
+              [5, 1]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [1, 0],
+              [1, 2],
+              [0, 2]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "A rotation of 90^circ anticlockwise, centre (2, -1)"
+      }
     },
     {
       "ref": "dt13-missing-a",
@@ -755,7 +1217,33 @@
       "solution_md": "Triangle $B$ has vertices $(5, -1)$, $(7, -1)$, $(5, 2)$. To go back, every vertex moves the opposite way: $4$ left and $3$ up.\n\nSo it is **a translation by $\\begin{pmatrix} -4 \\\\ 3 \\end{pmatrix}$**. Check one vertex: $(5, -1) \\to (1, 2)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "single transformation", "transformations", "describe"]
+      "tags": ["level-2", "reasoning", "single transformation", "transformations", "describe"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 6,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 2],
+              [3, 2],
+              [1, 5]
+            ],
+            "name": "A"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "triangle A of the question"
+      }
     },
     {
       "ref": "dt17-back-b",
@@ -785,7 +1273,33 @@
       "solution_md": "Triangle $B$ has vertices $(1, 0)$, $(1, -2)$, $(3, -2)$. Turn back through the same angle about the same centre, in the opposite direction.\n\nSo it is **a rotation of $90^\\circ$ anticlockwise, centre $(1, 1)$**. Check one vertex: $(1, 0) \\to (2, 1)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "single transformation", "transformations", "describe"]
+      "tags": ["level-2", "reasoning", "single transformation", "transformations", "describe"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 1],
+              [4, 1],
+              [4, 3]
+            ],
+            "name": "A"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "triangle A of the question"
+      }
     },
     {
       "ref": "dt18-back-c",
@@ -815,7 +1329,34 @@
       "solution_md": "Triangle $B$ has vertices $(6, 1)$, $(4, 1)$, $(6, 3)$. Reflecting again in the same mirror line brings the shape back.\n\nSo it is **a reflection in the line $x = 3$**. Check one vertex: $(6, 1) \\to (0, 1)$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-2", "reasoning", "single transformation", "transformations", "describe"]
+      "tags": ["level-2", "reasoning", "single transformation", "transformations", "describe"],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 3,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 4,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [0, 1],
+              [2, 1],
+              [0, 3]
+            ],
+            "name": "A"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "triangle A of the question"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "dt22-combined-a",
@@ -851,7 +1392,42 @@
         "combined transformation",
         "transformations",
         "describe"
-      ]
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -4,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 1],
+              [3, 1],
+              [1, 2]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [-1, 3],
+              [-3, 3],
+              [-1, 4]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "A reflection in the y-axis, followed by a translation by begin{pmatrix} 0  2 end{pmatrix}"
+      }
     },
     {
       "ref": "dt23-combined-b",
@@ -887,7 +1463,42 @@
         "combined transformation",
         "transformations",
         "describe"
-      ]
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 0],
+              [4, 0],
+              [4, 1]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [3, 2],
+              [3, 4],
+              [2, 4]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "A rotation of 90^circ anticlockwise, centre (0, 0), followed by a translation by begin{pmatrix} 3  0 end{pmatrix}"
+      }
     },
     {
       "ref": "dt24-combined-c",
@@ -923,7 +1534,43 @@
         "combined transformation",
         "transformations",
         "describe"
-      ]
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -4,
+          "max": 1,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [-3, 1],
+              [-1, 1],
+              [-3, 4]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [-2, 3],
+              [0, 3],
+              [-2, 0]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "A translation by begin{pmatrix} 1  -2 end{pmatrix}, followed by a reflection in the line y = 1"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "x13-ct-describe-reflection",
@@ -959,7 +1606,43 @@
         "describe a transformation",
         "transformations",
         "combined transformations"
-      ]
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -3,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 3,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [2, 1],
+              [4, 1],
+              [4, 2]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [0, 1],
+              [-2, 1],
+              [-2, 2]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "A reflection in the line x = 1"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "x13-ct-describe-rotation",
@@ -995,7 +1678,42 @@
         "describe a transformation",
         "transformations",
         "combined transformations"
-      ]
+      ],
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -3,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -4,
+          "max": 4,
+          "step": 1
+        },
+        "shapes": [
+          {
+            "points": [
+              [1, 2],
+              [4, 2],
+              [1, 3]
+            ],
+            "name": "A"
+          },
+          {
+            "points": [
+              [1, -2],
+              [-2, -2],
+              [1, -3]
+            ],
+            "name": "B",
+            "style": "image"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "A rotation of 180^circ about (1, 0)"
+      }
     },
     {
       "ref": "fg10-describe-grid",

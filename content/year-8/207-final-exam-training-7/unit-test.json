@@ -1266,6 +1266,36 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(1, -4)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 2,
+          "step": 1
+        },
+        "y": {
+          "min": -5,
+          "max": 6,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [1, 5],
+            "name": "P"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 2,
+            "name": "y = 2",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final point is (1, -4)"
       }
     },
     {
@@ -1278,6 +1308,36 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(-2, 3)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -3,
+          "max": 4,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 8,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [3, 7],
+            "name": "P"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 4,
+            "name": "y = 4",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final point is (-2, 3)"
       }
     },
     {
@@ -1290,6 +1350,36 @@
       "type": "exact",
       "answer_key": {
         "accepted": ["(3, 11)"]
+      },
+      "figure": {
+        "kind": "grid",
+        "x": {
+          "min": -1,
+          "max": 5,
+          "step": 1
+        },
+        "y": {
+          "min": -1,
+          "max": 12,
+          "step": 1
+        },
+        "points": [
+          {
+            "at": [4, 2],
+            "name": "P"
+          }
+        ],
+        "lines": [
+          {
+            "m": 0,
+            "c": 5,
+            "name": "y = 5",
+            "style": "mirror"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "the final point is (3, 11)"
       }
     },
     {

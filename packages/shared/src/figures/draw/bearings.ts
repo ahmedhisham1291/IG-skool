@@ -65,7 +65,9 @@ export function drawBearings(f: F, pen: Pen): Scene {
       if (a.at === i) used.push(90 - ((450 - towards(p, S(a.to))) % 360) / 2);
     pen.beside(p, place.name, clearest(used), drawn);
   });
-  const bottom = top + high * k + pen.font * 1.8;
+  // The text of an angle over 180 degrees can stand below the lowest place.
+  const lowest = Math.max(...pen.boxes().map((box) => box.y1));
+  const bottom = Math.max(top + high * k + pen.font * 1.8, lowest + pen.font * 0.6);
   return pen.scene(f.sketch ? sketchNote(pen, bottom) : bottom);
 }
 const same = (a: Point, b: Point) => a[0] === b[0] && a[1] === b[1];

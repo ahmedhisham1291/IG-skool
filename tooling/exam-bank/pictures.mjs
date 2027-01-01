@@ -180,6 +180,41 @@ const PICTURES = {
       c: says(`the wire is 4*${a} cm long`),
     };
   },
+  t203: ([c, p, k]) => {
+    const image = [0, 1].map((i) => c[i] + k * (p[i] - c[i]));
+    return {
+      f: onGrid([c, p], { points: [{ at: c, name: 'centre' }, { at: p }] }, [image]),
+      c: says(`the image is (${image.join(', ')})`),
+    };
+  },
+  t345: ([x, y, c]) => ({
+    f: onGrid(
+      [[x, y]],
+      {
+        points: [{ at: [x, y], name: 'P' }, { at: [0, 0], name: 'O' }, { at: [0, -c] }],
+      },
+      [
+        [-x, -y],
+        [x, y - 2 * c],
+        [0, -c],
+      ],
+    ),
+    c: says(`Q is (${x}, ${y - 2 * c})`),
+  }),
+  t346: ([x, y, k, a, b]) => ({
+    f: onGrid(
+      [[x, y]],
+      {
+        points: [{ at: [x, y], name: 'P' }],
+        lines: [{ m: 0, c: k, name: `y = ${k}`, style: 'mirror' }],
+      },
+      [
+        [x, 2 * k - y],
+        [x + a, 2 * k - y + b],
+      ],
+    ),
+    c: says(`the final point is (${x + a}, ${2 * k - y + b})`),
+  }),
   t340: ([, n, , d]) => ({
     f: sketch({
       parts: [

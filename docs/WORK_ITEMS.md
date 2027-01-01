@@ -677,6 +677,10 @@ Approved by the owner on 1 January 2027, after W543: new number sets that no qui
 
 Approved by the owner on 1 January 2027 for all the chapters that were left after W544: Level 8 Chapters 1 to 11 and Level 9 Chapters 5, 6 and 8. Done when: every slot of these exams has two questions that no quiz holds, except where the limit of 200 questions per exam leaves room for fewer (Level 8 Chapters 5 and 11, Level 9 Chapter 5), no old question has changed, each answer has been read, the pictures have been looked at, and CI is green.
 
+## W561 Pictures for the shape questions of Level 9 Chapter 13
+
+Approved by the owner on 1 January 2027 ("we need to start on level 9 questions pictures"). 229 questions: journeys and positions from bearings, points on a line segment, combined transformations and enlargements, among them three templates of the question bank (also in six training exams). A journey is shown as a sketch that is not to scale; an image, a centre or a point asked for is never shown. Also three bearings over 270 degrees of Level 8 Chapter 14, left out in W559: the note "Not drawn to scale" now keeps clear of the lowest angle. Done when: as in W556.
+
 ## W554 Questions of their own for the training exams
 
 Approved by the owner on 1 January 2027, after W551: every slot of the 26 training exams gets a third question that no lesson quiz holds. Done when: every slot has one, no old question has changed, each answer has been read, the pictures have been looked at, a test holds the exams to it, and CI is green (docs/adr/0191).

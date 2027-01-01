@@ -204,7 +204,33 @@
       "solution_md": "The angle is measured from north, clockwise, at $R$. That is the bearing: $303^\\circ$.",
       "marks": 1,
       "calculator": false,
-      "tags": ["level-1", "fluency", "measuring", "bearings"]
+      "tags": ["level-1", "fluency", "measuring", "bearings"],
+      "figure": {
+        "kind": "bearings",
+        "scale": "sketch",
+        "start": "R",
+        "legs": [
+          {
+            "from": "R",
+            "to": "S",
+            "bearing": 303,
+            "distance": 5
+          }
+        ],
+        "north": ["R"],
+        "angles": [
+          {
+            "at": "R",
+            "to": "S"
+          }
+        ]
+      },
+      "figure_check": {
+        "measure": "bearing",
+        "from": "R",
+        "to": "S"
+      },
+      "figure_reads_answer": true
     },
     {
       "ref": "k-two-figures-a",
