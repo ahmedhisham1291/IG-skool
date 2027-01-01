@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Two-step rules",
     "summary": "Make a sequence from a two-step term-to-term rule.",
-    "skill": []
+    "notes_md": "## Remember\n\nA **two-step rule** does two things to each term, always in the **same order**.\n\n## Key points\n\n- Do the first step, then the second.\n- Use the **new** term for the next one.\n- To go back, undo the last step first.\n- To find a rule, test it on every pair of terms.\n\n## Example\n\nFirst term $5$, rule \"multiply by $2$, then subtract $3$\".\n\n${5 \\times 2 - 3 = 7}$, and ${7 \\times 2 - 3 = 11}$.\n\nThe sequence is $5$, $7$, $11$ …\n\n## Watch out\n\n\"Subtract $3$, then multiply by $2$\" is another rule.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "The rule \"× 2, then + 1\" turns $3$ into $8$.",
+        "why_md": "You added first.",
+        "right_md": "${3 \\times 2 + 1 = 7}$."
+      },
+      {
+        "wrong_md": "To go back from \"× 3, + 5\", do ÷ 3, then − 5.",
+        "why_md": "The + 5 came last, so undo it first.",
+        "right_md": "Subtract $5$, then divide by $3$."
+      },
+      {
+        "wrong_md": "$2$, $5$, $11$ has the rule \"+ 3\".",
+        "why_md": "It works for the first pair only: ${5 + 3 = 8}$.",
+        "right_md": "\"× 2, then + 1\" works for both pairs."
+      }
+    ]
   },
   "questions": [
     {

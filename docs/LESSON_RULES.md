@@ -309,7 +309,7 @@ Example, "Surface area of a pyramid", 11 slots of 3: one face; total; which heig
 - A lesson has no exam of its own; `content/` refuses one. (An exam still inside an older pack totals 30 marks.) The chapter has one: `unit-test.json` in the chapter folder, title "Chapter 15: Distance, area and volume exam".
 - **Every chapter exam is the same: 24 questions, 40 marks, 45 minutes (`2700` s), 4 attempts** (owner, 1 Jan 2027). About half of the questions are worth 1 mark, a third 2, the others 3 or 4. Nothing else passes ([`course-rules.ts`](../packages/shared/src/lesson-pack/course-rules.ts)).
 - **24 slots with at least 4 alternatives each**, so all four attempts are different ([ADR 0192](adr/0192-four-attempts-and-exam-mistakes.md)). A question missed in an exam waits in Master My Mistakes, with its lesson.
-- The exam draws from a bank of any size up to 200 ([ADR 0188](adr/0188-chapter-exam-banks.md)). `tooling/chapter-exams/fill.mjs` adds the question bank of each chapter and arranges the slots: run it after the bank or a lesson changes. An old exam question is never removed or replaced.
+- The exam draws from a bank of any size up to 240 ([ADR 0188](adr/0188-chapter-exam-banks.md), [0194](adr/0194-larger-exam-banks.md)). `tooling/chapter-exams/fill.mjs` adds the question bank of each chapter and arranges the slots: run it after the bank or a lesson changes. An old exam question is never removed or replaced.
 - It tests **every** lesson of the chapter, in balance, easier questions first.
 - Its questions are the spares in the lesson packs: listed in `questions` of `pack.json` but **not** in the quiz (refs like `x15-py-face-a`), about 6 a lesson. Add them, and their items in `unit-test.json`, in the lesson's pull request.
 - No question from a withdrawn lesson or only from a recap. The same picture rule as the quiz.
@@ -420,6 +420,7 @@ Before you merge:
 
 Newest first. Add one line per new rule, with its date.
 
+- 1 Jan 2027: a topic that a lab teaches is also in the notes, the quiz and the chapter exam (owner; the banks are `book-topics.mjs`, ADR 0190, 0194)
 - 1 Jan 2027: each exam attempt opens its own solutions when it is handed in (ADR 0193)
 - 1 Jan 2027: a chapter exam has 4 attempts, all different, and a question missed in an exam goes to Master My Mistakes (ADR 0192)
 - 1 Jan 2027: a chapter exam holds every bank question of its lessons, next to the old ones, which stay; every chapter exam has 24 questions, 40 marks, 45 minutes and 2 attempts (ADR 0188)

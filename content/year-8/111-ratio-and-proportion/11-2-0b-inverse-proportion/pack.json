@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Inverse proportion",
     "summary": "Solve an inverse proportion problem.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\nIn **inverse proportion** one amount grows and the other gets smaller: $2$ times one is **half** of the other. Their **product** stays the same.\n\n## Key points\n\n- Multiply the two amounts you know.\n- Divide the product by the new amount.\n- Examples: workers and days, speed and time.\n- Ask first: more or less?\n\n## Example\n\n$3$ workers need $8$ days.\n\n${3 \\times 8 = 24}$ days of work\n\n$4$ workers: ${24 \\div 4 = 6}$ days\n\n## Watch out\n\nAll workers must work at the same speed.\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "$3$ workers need $8$ days, so $6$ workers need $16$.",
+        "why_md": "More workers need less time.",
+        "right_md": "${24 \\div 6 = 4}$ days."
+      },
+      {
+        "wrong_md": "One worker needs ${8 \\div 3}$ days.",
+        "why_md": "One worker alone needs longer.",
+        "right_md": "${8 \\times 3 = 24}$ days."
+      },
+      {
+        "wrong_md": "Price and number of apples are in inverse proportion.",
+        "why_md": "More apples cost more.",
+        "right_md": "That is direct proportion."
+      }
+    ]
   },
   "questions": [
     {

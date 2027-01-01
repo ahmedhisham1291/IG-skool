@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Deriving formulae",
     "summary": "Write your own formula for a situation.",
-    "skill": []
+    "notes_md": "## Remember\n\nTo **derive** a formula is to find it yourself from what you know.\n\n## Key points\n\n- Say what each letter stands for, with its unit.\n- Write the rule in words, or for an easy number first.\n- Put the letters in.\n- Test it with other numbers.\n\n## Example\n\nA rectangle is $a$ cm long and $b$ cm wide.\n\nTwo long sides and two short sides: ${P = 2a + 2b}$.\n\nTest ${a = 5}$, ${b = 3}$: ${P = 16}$ cm ✓\n\n## Watch out\n\nUse the same unit everywhere. Change hours into minutes, or metres into centimetres, first.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "Each pen costs $8$ pounds and each ruler $15$ pounds, so ${T = 23xy}$.",
+        "why_md": "$x$ pens and $y$ rulers are counted apart.",
+        "right_md": "${T = 8x + 15y}$."
+      },
+      {
+        "wrong_md": "$N$ hours in $d$ days: ${d = 24N}$.",
+        "why_md": "Then $1$ hour would be $24$ days.",
+        "right_md": "${N = 24d}$."
+      },
+      {
+        "wrong_md": "The perimeter of the rectangle is $ab$.",
+        "why_md": "That is its area.",
+        "right_md": "${P = 2a + 2b}$."
+      }
+    ]
   },
   "questions": [
     {

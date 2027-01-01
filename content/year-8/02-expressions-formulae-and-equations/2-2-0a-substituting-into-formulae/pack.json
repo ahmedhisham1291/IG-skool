@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Substituting into formulae",
     "summary": "Put numbers into a formula and work out its value.",
-    "skill": []
+    "notes_md": "## Remember\n\nTo **substitute** is to put a number in the place of a letter. Then work it out in the right order.\n\n## Key points\n\n- $4x$ means ${4 \\times x}$, and $ab$ means ${a \\times b}$.\n- Put a negative number in brackets.\n- Order: brackets, powers, × and ÷, then + and −.\n- In $3x^2$ only the $x$ is squared.\n\n## Example\n\n${P = 2a + b^2}$ with ${a = 5}$ and ${b = -3}$.\n\n${P = 2 \\times 5 + (-3)^2 = 10 + 9 = 19}$.\n\n## Watch out\n\n${(-3)^2 = 9}$. The square of a negative number is positive.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "$4x$ with ${x = 3}$ is $43$.",
+        "why_md": "The number and the letter are multiplied, not written side by side.",
+        "right_md": "${4 \\times 3 = 12}$."
+      },
+      {
+        "wrong_md": "$3x^2$ with ${x = 2}$ is $36$.",
+        "why_md": "That is ${(3 \\times 2)^2}$. Only the $x$ has the power.",
+        "right_md": "${3 \\times 2^2 = 3 \\times 4 = 12}$."
+      },
+      {
+        "wrong_md": "${10 - y}$ with ${y = -4}$ is $6$.",
+        "why_md": "You take away a negative number, so you add.",
+        "right_md": "${10 - (-4) = 10 + 4 = 14}$."
+      }
+    ]
   },
   "questions": [
     {

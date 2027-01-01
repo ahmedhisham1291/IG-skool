@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Percentage increase and decrease",
     "summary": "Increase or decrease an amount by a percentage.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\nFind the percentage **of the original amount**. Then add it for an increase, or subtract it for a decrease.\n\n## Key points\n\n- $10\\%$ is the amount ${\\div 10}$. $1\\%$ is the amount ${\\div 100}$.\n- Build others: ${15\\% = 10\\% + 5\\%}$.\n- Increase: add. Decrease: subtract.\n- Read the question: the change, or the new amount?\n\n## Example\n\nIncrease $240$ pounds by $15\\%$.\n\n${24 + 12 = 36}$\n\n${240 + 36 = 276}$ pounds.\n\n## Watch out\n\nThe change is not the answer when the question asks for the **new** price.\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "$80$ pounds less $20\\%$ is $60$ pounds.",
+        "why_md": "You took away $20$ pounds, not $20\\%$.",
+        "right_md": "$20\\%$ of $80$ is $16$, so ${80 - 16 = 64}$."
+      },
+      {
+        "wrong_md": "Up by $10\\%$ and then down by $10\\%$ gives the old price.",
+        "why_md": "The second $10\\%$ is of a greater amount.",
+        "right_md": "$100$, then $110$, then ${110 - 11 = 99}$."
+      },
+      {
+        "wrong_md": "$240$ up by $15\\%$ is $36$.",
+        "why_md": "That is only the increase.",
+        "right_md": "${240 + 36 = 276}$."
+      }
+    ]
   },
   "questions": [
     {

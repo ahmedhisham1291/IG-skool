@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Algebraic fractions",
     "summary": "Simplify an algebraic fraction.",
-    "skill": []
+    "notes_md": "## Remember\n\nAlgebraic fractions follow the rules of number fractions. Add only with the **same denominator**. Cancel only **factors** of the whole top and the whole bottom.\n\n## Key points\n\n- Find a common denominator.\n- Multiply the top by the same number as the bottom.\n- Letters in the denominator work in the same way.\n- Simplify at the end.\n\n## Example\n\n${\\frac{x}{3} + \\frac{x}{4} = \\frac{4x}{12} + \\frac{3x}{12} = \\frac{7x}{12}}$\n\n${\\frac{5}{2y} + \\frac{1}{2y} = \\frac{6}{2y} = \\frac{3}{y}}$\n\n## Watch out\n\n${\\frac{6x + 9}{3} = 2x + 3}$. Divide **both** terms by $3$.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "${\\frac{x}{3} + \\frac{x}{4} = \\frac{2x}{7}}$",
+        "why_md": "Do not add the denominators.",
+        "right_md": "${\\frac{4x}{12} + \\frac{3x}{12} = \\frac{7x}{12}}$."
+      },
+      {
+        "wrong_md": "${\\frac{6x + 9}{3} = 2x + 9}$",
+        "why_md": "The $9$ must be divided by $3$ too.",
+        "right_md": "${2x + 3}$."
+      },
+      {
+        "wrong_md": "${\\frac{4}{y} + \\frac{3}{y} = \\frac{7}{2y}}$",
+        "why_md": "Same denominator: only the tops are added.",
+        "right_md": "$\\frac{7}{y}$."
+      }
+    ]
   },
   "questions": [
     {
@@ -266,6 +284,58 @@
         "accepted": ["3a-2"],
         "form": "simplest"
       }
+    },
+    {
+      "ref": "own-102-2-5-0a-k4-1",
+      "stem_md": "Simplify $\\dfrac{3}{y} + \\dfrac{4}{y}$. Write one fraction in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The bottoms are the same, so add only the tops: $3 + 4 = 7$. The bottom stays $y$. Check that nothing cancels: the letter is only at the bottom.\n\nThe answer is **$\\dfrac{7}{y}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["7/y"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k4-2",
+      "stem_md": "Simplify $\\dfrac{3}{2a} + \\dfrac{5}{2a}$. Write one fraction in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The bottoms are the same, so add only the tops: $3 + 5 = 8$. The bottom stays $2a$.\n\nThen divide the top and the bottom by $2$.\n\nThe answer is **$\\dfrac{4}{a}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["4/a"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k4-3",
+      "stem_md": "Simplify $\\dfrac{7}{3n} + \\dfrac{2}{3n}$. Write one fraction in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The bottoms are the same, so add only the tops: $7 + 2 = 9$. The bottom stays $3n$.\n\nThen divide the top and the bottom by $3$.\n\nThe answer is **$\\dfrac{3}{n}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["3/n"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-5-0a-k4-4",
+      "stem_md": "Simplify $\\dfrac{4}{x} + \\dfrac{9}{x}$. Write one fraction in its simplest form.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The bottoms are the same, so add only the tops: $4 + 9 = 13$. The bottom stays $x$. Check that nothing cancels: the letter is only at the bottom.\n\nThe answer is **$\\dfrac{13}{x}$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["13/x"],
+        "form": "simplest"
+      }
     }
   ],
   "quiz": {
@@ -292,82 +362,102 @@
         "slot": 2
       },
       {
-        "ref": "bank-t131-1",
-        "marks": 2,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t131-2",
-        "marks": 2,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t131-3",
-        "marks": 2,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t131-4",
-        "marks": 2,
-        "slot": 4
-      },
-      {
-        "ref": "own-102-2-5-0a-k1-1",
-        "marks": 2,
-        "slot": 5
-      },
-      {
-        "ref": "own-102-2-5-0a-k1-2",
-        "marks": 2,
-        "slot": 5
-      },
-      {
-        "ref": "own-102-2-5-0a-k1-3",
-        "marks": 2,
-        "slot": 6
-      },
-      {
-        "ref": "own-102-2-5-0a-k1-4",
-        "marks": 2,
-        "slot": 6
-      },
-      {
-        "ref": "own-102-2-5-0a-k2-1",
-        "marks": 2,
-        "slot": 7
-      },
-      {
-        "ref": "own-102-2-5-0a-k2-2",
-        "marks": 2,
-        "slot": 7
-      },
-      {
-        "ref": "own-102-2-5-0a-k2-3",
-        "marks": 2,
-        "slot": 8
-      },
-      {
-        "ref": "own-102-2-5-0a-k2-4",
-        "marks": 2,
-        "slot": 8
-      },
-      {
         "ref": "own-102-2-5-0a-k3-1",
         "marks": 2,
-        "slot": 9
+        "slot": 3
       },
       {
         "ref": "own-102-2-5-0a-k3-2",
         "marks": 2,
-        "slot": 9
+        "slot": 3
       },
       {
         "ref": "own-102-2-5-0a-k3-3",
         "marks": 2,
-        "slot": 10
+        "slot": 3
       },
       {
         "ref": "own-102-2-5-0a-k3-4",
+        "marks": 2,
+        "slot": 3
+      },
+      {
+        "ref": "own-102-2-5-0a-k4-1",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "own-102-2-5-0a-k4-2",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "own-102-2-5-0a-k4-3",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "own-102-2-5-0a-k4-4",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t131-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t131-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t131-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t131-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-102-2-5-0a-k1-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-102-2-5-0a-k1-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-102-2-5-0a-k1-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-102-2-5-0a-k1-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-102-2-5-0a-k2-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-102-2-5-0a-k2-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-102-2-5-0a-k2-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-102-2-5-0a-k2-4",
         "marks": 2,
         "slot": 10
       }

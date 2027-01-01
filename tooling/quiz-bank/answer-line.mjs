@@ -40,6 +40,8 @@ export function withAnswer(solution, { value, accepted, key = {} }) {
   const bare = solution.trim().replace(/\.$/, '');
   if (bare.endsWith(`= ${maths}$`)) return solution;
   const unit = key.units?.[0];
-  const after = unit && !UNIT[unit] ? ` ${unit === 's' ? 'seconds' : unit}` : '';
+  // A square or cubic unit is maths, or a kid would read "cm^2".
+  const named = unit === 's' ? 'seconds' : unit?.replace(/\^(\d)/, '$^$1$$');
+  const after = unit && !UNIT[unit] ? ` ${named}` : '';
   return `${solution}\n\nThe answer is **$${maths}${UNIT[unit] ?? ''}$**${after}.`;
 }

@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Cancelling before dividing",
     "summary": "Cancel common factors before dividing fractions.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\nDividing by a fraction is multiplying by its **reciprocal**. Turn the second fraction first. **Then** cancel.\n\n## Key points\n\n- Mixed numbers: make improper fractions first.\n- Turn only the second fraction. The first stays.\n- Cancel one top with one bottom.\n- Estimate to check: dividing by less than $1$ gives more.\n\n## Example\n\n${\\frac{9}{10} \\div \\frac{3}{5} = \\frac{9}{10} \\times \\frac{5}{3}}$\n\nCancel: ${\\frac{3}{2} \\times \\frac{1}{1} = 1\\frac{1}{2}}$\n\nEstimate: ${1 \\div \\frac{1}{2} = 2}$, close ✓\n\n## Watch out\n\nDo not cancel while the sign is still ÷.\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "${\\frac{4}{9} \\div \\frac{5}{8}}$: cancel $4$ with $8$ first.",
+        "why_md": "You can cancel a top with a bottom only after you turn the second fraction.",
+        "right_md": "${\\frac{4}{9} \\times \\frac{8}{5} = \\frac{32}{45}}$."
+      },
+      {
+        "wrong_md": "${\\frac{9}{10} \\div \\frac{3}{5} = \\frac{10}{9} \\times \\frac{3}{5}}$",
+        "why_md": "You turned the first fraction.",
+        "right_md": "${\\frac{9}{10} \\times \\frac{5}{3} = 1\\frac{1}{2}}$."
+      },
+      {
+        "wrong_md": "${2\\frac{1}{2} \\div \\frac{5}{8} = 2\\frac{1}{2} \\times \\frac{5}{8}}$",
+        "why_md": "The second fraction was not turned.",
+        "right_md": "${\\frac{5}{2} \\times \\frac{8}{5} = 4}$."
+      }
+    ]
   },
   "questions": [
     {
@@ -373,88 +391,228 @@
         "units": ["glasses"],
         "form": "number"
       }
+    },
+    {
+      "ref": "own-108-8-4-0a-k5-1",
+      "stem_md": "Which is the best estimate for $7\\frac{8}{9} \\div 1\\frac{11}{12}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Round both mixed numbers to the nearest whole number. Both fractions are more than a half, so both go up: $8$ and $2$.\n\nThen divide.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$7$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$16$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-108-8-4-0a-k5-2",
+      "stem_md": "Which is the best estimate for $9\\frac{7}{8} \\div 1\\frac{5}{6}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Round both mixed numbers to the nearest whole number. Both fractions are more than a half, so both go up: $10$ and $2$.\n\nThen divide.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$9$"
+        },
+        {
+          "id": "d",
+          "text_md": "$20$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-108-8-4-0a-k5-3",
+      "stem_md": "Which is the best estimate for $13\\frac{8}{9} \\div 1\\frac{9}{10}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Round both mixed numbers to the nearest whole number. Both fractions are more than a half, so both go up: $14$ and $2$.\n\nThen divide.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$13$"
+        },
+        {
+          "id": "b",
+          "text_md": "$12$"
+        },
+        {
+          "id": "c",
+          "text_md": "$28$"
+        },
+        {
+          "id": "d",
+          "text_md": "$7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-108-8-4-0a-k5-4",
+      "stem_md": "Which is the best estimate for $5\\frac{9}{10} \\div 1\\frac{7}{8}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Round both mixed numbers to the nearest whole number. Both fractions are more than a half, so both go up: $6$ and $2$.\n\nThen divide.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$4$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$12$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
     }
   ],
   "quiz": {
     "title": "Cancelling before dividing: practice",
     "questions": [
       {
-        "ref": "own-108-8-4-0a-k1-1",
+        "ref": "own-108-8-4-0a-k5-1",
         "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "own-108-8-4-0a-k5-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-108-8-4-0a-k5-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-108-8-4-0a-k5-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-108-8-4-0a-k1-1",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "own-108-8-4-0a-k1-2",
         "marks": 1,
-        "slot": 1
+        "slot": 2
       },
       {
         "ref": "own-108-8-4-0a-k1-3",
         "marks": 1,
-        "slot": 2
+        "slot": 3
       },
       {
         "ref": "own-108-8-4-0a-k1-4",
         "marks": 1,
-        "slot": 2
+        "slot": 3
       },
       {
         "ref": "own-108-8-4-0a-k3-1",
         "marks": 1,
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "own-108-8-4-0a-k3-2",
         "marks": 1,
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "own-108-8-4-0a-k3-3",
         "marks": 1,
-        "slot": 4
+        "slot": 5
       },
       {
         "ref": "own-108-8-4-0a-k3-4",
         "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "own-108-8-4-0a-k2-1",
-        "marks": 2,
         "slot": 5
-      },
-      {
-        "ref": "own-108-8-4-0a-k2-2",
-        "marks": 2,
-        "slot": 5
-      },
-      {
-        "ref": "own-108-8-4-0a-k2-3",
-        "marks": 2,
-        "slot": 6
-      },
-      {
-        "ref": "own-108-8-4-0a-k2-4",
-        "marks": 2,
-        "slot": 6
       },
       {
         "ref": "own-108-8-4-0a-k4-1",
         "marks": 2,
-        "slot": 7
+        "slot": 6
       },
       {
         "ref": "own-108-8-4-0a-k4-2",
         "marks": 2,
-        "slot": 7
+        "slot": 6
       },
       {
         "ref": "own-108-8-4-0a-k4-3",
         "marks": 2,
-        "slot": 8
+        "slot": 6
       },
       {
         "ref": "own-108-8-4-0a-k4-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-108-8-4-0a-k2-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-108-8-4-0a-k2-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-108-8-4-0a-k2-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-108-8-4-0a-k2-4",
         "marks": 2,
         "slot": 8
       },

@@ -1,5 +1,6 @@
 import { ALGEBRA_AND_DECIMALS_8 } from './sets/algebra-and-decimals-8.mjs';
 import { ANGLES_AND_SURVEYS_9 } from './sets/angles-and-surveys-9.mjs';
+import { BOOK_TOPICS } from './sets/book-topics.mjs';
 import { CHANCE_AND_RATIO } from './sets/chance-and-ratio.mjs';
 import { EQUATIONS_AND_GRAPHS } from './sets/equations-and-graphs.mjs';
 import { FRACTIONS_9 } from './sets/fractions-9.mjs';
@@ -20,6 +21,7 @@ export const MORE_SETS = {
   ...ALGEBRA_AND_DECIMALS_8,
   ...INTEGERS_ANGLES_FRACTIONS_8,
   ...SHAPES_SEQUENCES_PERCENTAGES_8,
+  ...BOOK_TOPICS,
   // Level 8 Chapter 15: distance, area and volume.
   t329: [[25], [70]],
   t324: [

@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Expanding and simplifying",
     "summary": "Expand brackets in one expression and collect like terms.",
-    "skill": []
+    "notes_md": "## Remember\n\nFirst **expand** each bracket. Then **collect like terms**: the same letter with the same power.\n\n## Key points\n\n- A minus in front of a bracket changes every sign in it.\n- ${-2(x - 5) = -2x + 10}$.\n- $x^2$ and $x$ are not like terms, so they stay apart.\n- Write the letters first, then the number. Stop when no two terms are alike.\n\n## Example\n\n${3(x + 4) - 2(x - 5)}$\n\n${3x + 12 - 2x + 10}$\n\n${x + 22}$\n\n## Watch out\n\nMinus times minus is plus: ${-2 \\times (-5) = +10}$.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "${5(x + 2) - 3(x - 1) = 5x + 10 - 3x - 3}$",
+        "why_md": "${-3 \\times (-1)}$ is ${+3}$.",
+        "right_md": "${5x + 10 - 3x + 3 = 2x + 13}$."
+      },
+      {
+        "wrong_md": "${2x + 12 = 14x}$",
+        "why_md": "$2x$ and $12$ are not alike.",
+        "right_md": "${2x + 12}$ is finished."
+      },
+      {
+        "wrong_md": "${x^2 + 3x = 4x^2}$",
+        "why_md": "$x^2$ and $x$ are not like terms.",
+        "right_md": "${x^2 + 3x}$ is finished."
+      }
+    ]
   },
   "questions": [
     {

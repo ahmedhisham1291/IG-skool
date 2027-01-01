@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Term-to-term rules",
     "summary": "Make a sequence from its first term and a term-to-term rule.",
-    "notes_md": "## Remember\n\nA sequence starts with a **first term** and follows a **term-to-term rule**: use the rule again and again.\n\n## Key points\n\n- A rule can add, subtract, multiply or divide.\n- Find the rule from the change between terms: ${11 - 4 = 7}$.\n- Test the rule on every pair of terms, not just one.\n- Do a two-step rule in the order it is written.\n- The first term is term $1$.\n\n## Example\n\nFirst term $5$, rule \"multiply by $2$\".\n\n$5$, $10$, $20$, $40$: the 4th term is $40$.\n\n## Watch out\n\n${3, 6, 12, \\ldots}$ does not add $3$: ${12 - 6 = 6}$. The rule is \"multiply by $2$\", so the next term is $24$.\n",
+    "notes_md": "## Remember\n\nA sequence starts with a **first term** and follows a **term-to-term rule**: use the rule again and again.\n\n## Key points\n\n- A rule can add, subtract, multiply or divide, also with a fraction or a mixed number.\n- Find the rule from the change between terms: ${11 - 4 = 7}$.\n- Test the rule on every pair of terms, not just one.\n- Do a two-step rule in the order it is written.\n- The first term is term $1$.\n\n## Example\n\nFirst term $5$, rule \"multiply by $2$\".\n\n$5$, $10$, $20$, $40$: the 4th term is $40$.\n\n## Watch out\n\n${3, 6, 12, \\ldots}$ does not add $3$: ${12 - 6 = 6}$. The rule is \"multiply by $2$\", so the next term is $24$.\n",
     "skill": [],
     "mistakes": [
       {
@@ -550,6 +550,58 @@
         "value": 15,
         "form": "number"
       }
+    },
+    {
+      "ref": "own-9-9-1-0a-k1-1",
+      "stem_md": "The first term of a sequence is $3$. The rule from term to term is \"add $1\\frac{1}{2}$\".\n\nWork out the fourth term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "From the first term to the fourth there are $3$ steps, not $4$.\n\n$3 \\times 1\\frac{1}{2} = 4.5$. Add this to the first term.\n\nThe answer is **$7.5$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7.5,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "own-9-9-1-0a-k1-2",
+      "stem_md": "The first term of a sequence is $2$. The rule from term to term is \"add $2\\frac{1}{4}$\".\n\nWork out the fourth term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "From the first term to the fourth there are $3$ steps, not $4$.\n\n$3 \\times 2\\frac{1}{4} = 6.75$. Add this to the first term.\n\nThe answer is **$8.75$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8.75,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "own-9-9-1-0a-k1-3",
+      "stem_md": "The first term of a sequence is $5$. The rule from term to term is \"add $1\\frac{3}{4}$\".\n\nWork out the third term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "From the first term to the third there are $2$ steps, not $3$.\n\n$2 \\times 1\\frac{3}{4} = 3.5$. Add this to the first term.\n\nThe answer is **$8.5$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 8.5,
+        "allow_fraction": true
+      }
+    },
+    {
+      "ref": "own-9-9-1-0a-k1-4",
+      "stem_md": "The first term of a sequence is $1$. The rule from term to term is \"add $3\\frac{1}{2}$\".\n\nWork out the fifth term.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "From the first term to the fifth there are $4$ steps, not $5$.\n\n$4 \\times 3\\frac{1}{2} = 14$. Add this to the first term.\n\nThe answer is **$15$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 15,
+        "allow_fraction": true
+      }
     }
   ],
   "quiz": {
@@ -601,12 +653,32 @@
         "slot": 3
       },
       {
+        "ref": "gs-09-position-rule",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "gs-40-fraction-step",
+        "marks": 1,
+        "slot": 3
+      },
+      {
         "ref": "gs-03-generate-multiply",
         "marks": 1,
         "slot": 4
       },
       {
         "ref": "gs-32-generate-add",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "gs-10-below-zero",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "gs-41-decimal-rule",
         "marks": 1,
         "slot": 4
       },
@@ -621,37 +693,37 @@
         "slot": 5
       },
       {
-        "ref": "gs-09-position-rule",
-        "marks": 1,
-        "slot": 6
-      },
-      {
-        "ref": "gs-40-fraction-step",
-        "marks": 1,
-        "slot": 6
-      },
-      {
-        "ref": "gs-10-below-zero",
-        "marks": 1,
-        "slot": 7
-      },
-      {
-        "ref": "gs-41-decimal-rule",
-        "marks": 1,
-        "slot": 7
-      },
-      {
         "ref": "gs-27-bike-hire",
         "marks": 2,
-        "slot": 8
+        "slot": 6
       },
       {
         "ref": "gs-34-two-gaps-down",
         "marks": 2,
-        "slot": 8
+        "slot": 6
       },
       {
         "ref": "gs-37-over-hundred",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-9-9-1-0a-k1-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-9-9-1-0a-k1-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-9-9-1-0a-k1-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-9-9-1-0a-k1-4",
         "marks": 2,
         "slot": 8
       },

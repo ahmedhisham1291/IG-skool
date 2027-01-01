@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Dividing by a fraction",
     "summary": "Divide an integer by a proper fraction.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\nTo divide by a fraction, multiply by its **reciprocal**: turn the second fraction upside down.\n\n## Key points\n\n- The reciprocal of $\\frac{3}{4}$ is $\\frac{4}{3}$.\n- The first number stays as it is.\n- Change mixed numbers first.\n- Cancel, then multiply the tops and the bottoms.\n\n## Example\n\n${6 \\div \\frac{3}{4} = 6 \\times \\frac{4}{3}}$\n\n${\\frac{24}{3} = 8}$\n\nEight pieces of $\\frac{3}{4}$ fit into $6$.\n\n## Watch out\n\nDividing by a fraction smaller than $1$ gives a **greater** answer.\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "${\\frac{2}{5} \\div \\frac{3}{4} = \\frac{5}{2} \\times \\frac{3}{4}}$",
+        "why_md": "You turned the wrong fraction.",
+        "right_md": "Turn the second one: ${\\frac{2}{5} \\times \\frac{4}{3} = \\frac{8}{15}}$."
+      },
+      {
+        "wrong_md": "${8 \\div \\frac{1}{2} = 4}$",
+        "why_md": "That is half of $8$.",
+        "right_md": "How many halves are in $8$? ${8 \\times 2 = 16}$."
+      },
+      {
+        "wrong_md": "${\\frac{2}{3} \\div \\frac{4}{5} = \\frac{8}{15}}$",
+        "why_md": "You multiplied without turning the second fraction.",
+        "right_md": "${\\frac{2}{3} \\times \\frac{5}{4} = \\frac{10}{12} = \\frac{5}{6}}$."
+      }
+    ]
   },
   "questions": [
     {

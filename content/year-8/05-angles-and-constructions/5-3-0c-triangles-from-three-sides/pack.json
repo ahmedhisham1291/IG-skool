@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Triangles from three sides",
     "summary": "Construct a triangle when you know its three sides.",
-    "skill": []
+    "notes_md": "## Remember\n\nTo draw a triangle from three sides (**SSS**), draw one side with a ruler and find the third corner with **two arcs**.\n\n## Key points\n\n- Draw the longest side first.\n- Set the compasses to the second side. Draw an arc from one end.\n- Set them to the third side. Draw an arc from the other end.\n- Join the crossing point to both ends.\n- The greatest angle is opposite the longest side.\n\n## Example\n\nSides $8$ cm, $6$ cm and $5$ cm: does it work?\n\n${6 + 5 = 11}$, and ${11 > 8}$. Yes.\n\n## Watch out\n\nThe two shorter sides together must be **longer** than the longest side.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "Sides $3$ cm, $4$ cm and $8$ cm make a triangle.",
+        "why_md": "${3 + 4 = 7}$ is less than $8$, so the arcs never meet.",
+        "right_md": "There is no such triangle."
+      },
+      {
+        "wrong_md": "Draw both arcs from the same end.",
+        "why_md": "Then they do not cross at the third corner.",
+        "right_md": "One arc from each end of the first side."
+      },
+      {
+        "wrong_md": "Rub out the arcs at the end.",
+        "why_md": "The arcs show how you found the corner.",
+        "right_md": "Leave them on the drawing."
+      }
+    ]
   },
   "questions": [
     {

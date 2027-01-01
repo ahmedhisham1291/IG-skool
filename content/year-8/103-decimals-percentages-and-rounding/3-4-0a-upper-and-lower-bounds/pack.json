@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Upper and lower bounds",
     "summary": "Find the bounds of a rounded number.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\nThe **lower bound** is the smallest value that rounds to the number. The **upper bound** is the value where rounding goes to the next number.\n\n## Key points\n\n- Take **half** of the rounding unit.\n- Lower bound: subtract it. Upper bound: add it.\n- ${7.35 \\le x < 7.45}$: the upper bound is not in.\n- People are whole: their greatest number is $1$ less than the upper bound.\n- Greatest area: multiply the two upper bounds.\n\n## Example\n\n$300$ m to the nearest $10$ m: half of $10$ is $5$.\n\n${295 \\le x < 305}$\n\n## Watch out\n\nThe unit is $0.1$ for $1$ decimal place, so half of it is $0.05$.\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "$300$ to the nearest $10$: from $290$ to $310$.",
+        "why_md": "You used the whole unit, not half.",
+        "right_md": "From $295$ to $305$."
+      },
+      {
+        "wrong_md": "$7.4$ to $1$ d.p.: the upper bound is $7.44$.",
+        "why_md": "$7.449$ also rounds to $7.4$.",
+        "right_md": "The upper bound is $7.45$."
+      },
+      {
+        "wrong_md": "A school of $800$ to the nearest $100$ has at most $850$ students.",
+        "why_md": "$850$ rounds up to $900$.",
+        "right_md": "The greatest whole number is $849$."
+      }
+    ]
   },
   "questions": [
     {
@@ -414,88 +432,164 @@
       "answer_key": {
         "correct": "a"
       }
+    },
+    {
+      "ref": "own-103-3-4-0a-k2-1",
+      "stem_md": "The number of people at a match is $900$, correct to the nearest $100$.\n\nWhat is the greatest number of people that there can be?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Half of $100$ is $50$, so the upper bound is $950$. This number itself rounds up to the next one.\n\nPeople are counted in whole numbers, so go $1$ lower.\n\nThe answer is **$949$** people.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 949,
+        "units": ["people"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-103-3-4-0a-k2-2",
+      "stem_md": "The number of people at a match is $60$, correct to the nearest $10$.\n\nWhat is the greatest number of people that there can be?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Half of $10$ is $5$, so the upper bound is $65$. This number itself rounds up to the next one.\n\nPeople are counted in whole numbers, so go $1$ lower.\n\nThe answer is **$64$** people.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 64,
+        "units": ["people"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-103-3-4-0a-k2-3",
+      "stem_md": "The number of people at a match is $4000$, correct to the nearest $1000$.\n\nWhat is the greatest number of people that there can be?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Half of $1000$ is $500$, so the upper bound is $4500$. This number itself rounds up to the next one.\n\nPeople are counted in whole numbers, so go $1$ lower.\n\nThe answer is **$4499$** people.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 4499,
+        "units": ["people"],
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-103-3-4-0a-k2-4",
+      "stem_md": "The number of people at a match is $350$, correct to the nearest $10$.\n\nWhat is the greatest number of people that there can be?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Half of $10$ is $5$, so the upper bound is $355$. This number itself rounds up to the next one.\n\nPeople are counted in whole numbers, so go $1$ lower.\n\nThe answer is **$354$** people.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 354,
+        "units": ["people"],
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Upper and lower bounds: practice",
     "questions": [
       {
-        "ref": "bank-t147-1",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t147-2",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t147-3",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t147-4",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t148-1",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t148-2",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t148-3",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t148-4",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t149-1",
-        "marks": 1,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t149-2",
-        "marks": 1,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t149-3",
-        "marks": 1,
-        "slot": 6
-      },
-      {
-        "ref": "bank-t149-4",
-        "marks": 1,
-        "slot": 6
-      },
-      {
         "ref": "own-103-3-4-0a-k1-1",
         "marks": 1,
-        "slot": 7
+        "slot": 1
       },
       {
         "ref": "own-103-3-4-0a-k1-2",
         "marks": 1,
-        "slot": 7
+        "slot": 1
       },
       {
         "ref": "own-103-3-4-0a-k1-3",
         "marks": 1,
-        "slot": 8
+        "slot": 1
       },
       {
         "ref": "own-103-3-4-0a-k1-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-103-3-4-0a-k2-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-103-3-4-0a-k2-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-103-3-4-0a-k2-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-103-3-4-0a-k2-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t147-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t147-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t147-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t147-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t148-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t148-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t148-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t148-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t149-1",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t149-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t149-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t149-4",
         "marks": 1,
         "slot": 8
       },

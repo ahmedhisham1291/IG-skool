@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Standard form for large numbers",
     "summary": "Write a large number in standard form.",
-    "skill": []
+    "notes_md": "## Remember\n\n**Standard form** is ${a \\times 10^n}$, with ${1 \\le a < 10}$ and an integer $n$. For large numbers $n$ is positive.\n\n## Key points\n\n- Put the point after the first digit that is not $0$.\n- Count how many places the digits move. That is $n$.\n- To go back, move the digits $n$ places to the left.\n- Compare the powers first, then $a$.\n\n## Example\n\n${64\\,000 = 6.4 \\times 10^4}$\n\n${3.05 \\times 10^6 = 3\\,050\\,000}$\n\n## Watch out\n\n${64 \\times 10^3}$ has the right value, but it is not standard form.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "${64\\,000 = 6.4 \\times 10^3}$, because there are three zeros.",
+        "why_md": "Count the places the digits move, not the zeros.",
+        "right_md": "Four places: ${6.4 \\times 10^4}$."
+      },
+      {
+        "wrong_md": "${9 \\times 10^4 > 2 \\times 10^5}$, because ${9 > 2}$.",
+        "why_md": "Compare the powers first.",
+        "right_md": "${90\\,000 < 200\\,000}$."
+      },
+      {
+        "wrong_md": "${12 \\times 10^5}$ is in standard form.",
+        "why_md": "The first number must be less than $10$.",
+        "right_md": "${1.2 \\times 10^6}$."
+      }
+    ]
   },
   "questions": [
     {

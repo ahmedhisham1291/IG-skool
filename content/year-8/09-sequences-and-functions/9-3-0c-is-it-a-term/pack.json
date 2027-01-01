@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Is it a term?",
     "summary": "Decide whether a number is in a linear sequence.",
-    "skill": []
+    "notes_md": "## Remember\n\nWrite **$n$th term = the number** and solve. If $n$ is a whole number, $1$ or more, the number is in the sequence.\n\n## Key points\n\n- Solve the equation for $n$.\n- A whole $n$: yes, and $n$ is its position.\n- Not a whole number: no.\n- $0$ or a negative $n$: no.\n\n## Example\n\nIs $50$ in the sequence ${8n - 3}$?\n\n${8n - 3 = 50}$\n\n${8n = 53}$, so ${n = 6.625}$. No.\n\n## Watch out\n\n$n$ is a position. There is no term number $6.625$.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "$50$ is in ${8n - 3}$, because ${8 \\times 50 - 3 = 397}$.",
+        "why_md": "That is the $50$th term, not the place of $50$.",
+        "right_md": "Solve ${8n - 3 = 50}$."
+      },
+      {
+        "wrong_md": "${n = 6.625}$, so it is the $7$th term.",
+        "why_md": "Do not round $n$. The $7$th term is $53$.",
+        "right_md": "$50$ is not a term."
+      },
+      {
+        "wrong_md": "${n = -2}$, so it is a term.",
+        "why_md": "Positions start at $1$.",
+        "right_md": "It is not a term of the sequence."
+      }
+    ]
   },
   "questions": [
     {

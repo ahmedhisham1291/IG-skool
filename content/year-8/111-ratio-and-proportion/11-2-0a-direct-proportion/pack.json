@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Direct proportion",
     "summary": "Solve a direct proportion problem.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\nIn **direct proportion** both amounts grow in the same way: $2$ times one is $2$ times the other.\n\n## Key points\n\n- **Unitary method**: find the value for $1$, then multiply.\n- The quotient stays the same: $\\frac{y}{x}$.\n- Its graph is a straight line through $(0, 0)$.\n- Nothing of one is nothing of the other.\n\n## Example\n\n$6$ notebooks cost $90$ pounds.\n\nOne costs ${90 \\div 6 = 15}$ pounds.\n\n$10$ cost ${10 \\times 15 = 150}$ pounds.\n\n## Watch out\n\nWith a fixed charge it is **not** direct proportion.\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "$6$ cost $90$, so $10$ cost $94$, because that is $4$ more.",
+        "why_md": "Do not add. Multiply.",
+        "right_md": "${15 \\times 10 = 150}$."
+      },
+      {
+        "wrong_md": "A taxi with a start price is in direct proportion.",
+        "why_md": "$0$ km already costs something.",
+        "right_md": "The line does not go through $(0, 0)$."
+      },
+      {
+        "wrong_md": "One notebook costs ${6 \\div 90}$.",
+        "why_md": "That gives notebooks for each pound.",
+        "right_md": "Pounds for each notebook: ${90 \\div 6 = 15}$."
+      }
+    ]
   },
   "questions": [
     {

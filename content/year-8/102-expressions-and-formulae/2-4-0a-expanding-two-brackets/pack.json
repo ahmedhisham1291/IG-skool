@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Expanding two brackets",
     "summary": "Multiply out two brackets and simplify.",
-    "skill": []
+    "notes_md": "## Remember\n\nMultiply **every** term in the first bracket by **every** term in the second. That makes four products. Then collect like terms.\n\n## Key points\n\n- ${(x + a)(x + b) = x^2 + (a + b)x + ab}$.\n- Keep the sign with its number when you multiply.\n- A square means two brackets: ${(x + a)^2 = (x + a)(x + a)}$.\n- ${(x + a)(x - a) = x^2 - a^2}$.\n\n## Example\n\nExpand and simplify ${(x + 5)(x - 2)}$. Four products first:\n\n${x^2 - 2x + 5x - 10}$\n\nCollect the like terms: ${x^2 + 3x - 10}$\n\n## Watch out\n\n${(x + 3)^2}$ is not ${x^2 + 9}$. The middle terms are missing.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "${(x + 3)^2 = x^2 + 9}$",
+        "why_md": "Write both brackets. There are four products.",
+        "right_md": "${x^2 + 3x + 3x + 9 = x^2 + 6x + 9}$."
+      },
+      {
+        "wrong_md": "${(x + 5)(x - 2) = x^2 + 3x + 10}$",
+        "why_md": "${5 \\times (-2)}$ is negative.",
+        "right_md": "${x^2 + 3x - 10}$."
+      },
+      {
+        "wrong_md": "${(x + 4)(x + 2) = x^2 + 8}$",
+        "why_md": "You multiplied only the first terms and the last terms.",
+        "right_md": "${x^2 + 2x + 4x + 8 = x^2 + 6x + 8}$."
+      }
+    ]
   },
   "questions": [
     {

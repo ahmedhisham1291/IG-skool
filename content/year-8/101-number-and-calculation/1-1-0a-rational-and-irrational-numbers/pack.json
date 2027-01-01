@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Rational and irrational numbers",
     "summary": "Tell a rational number from an irrational one.",
-    "skill": []
+    "notes_md": "## Remember\n\nA **rational** number can be written as a fraction of two integers. An **irrational** number cannot: its decimal never ends and never repeats.\n\n## Key points\n\n- Rational: integers, fractions, decimals that end, recurring decimals.\n- Irrational: $\\pi$, and roots that are not exact, such as $\\sqrt{2}$.\n- ${\\sqrt{49} = 7}$ is rational.\n- A negative number has no square root here, but it has a cube root.\n- Multiply under one root: ${\\sqrt{3} \\times \\sqrt{12} = \\sqrt{36} = 6}$.\n\n## Example\n\n$\\sqrt{20}$ is irrational, because $20$ is not a square number.\n\n${\\sqrt{2.25} = 1.5}$ is rational.\n\n## Watch out\n\nLook at the value. A root sign alone does not make a number irrational.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "$\\sqrt{36}$ is irrational, because it has a root sign.",
+        "why_md": "$36$ is a square number.",
+        "right_md": "${\\sqrt{36} = 6}$, so it is rational."
+      },
+      {
+        "wrong_md": "$0.333\\ldots$ is irrational, because it never ends.",
+        "why_md": "It repeats, so it can be written as a fraction.",
+        "right_md": "${0.333\\ldots = \\frac{1}{3}}$ is rational."
+      },
+      {
+        "wrong_md": "${\\sqrt{-9} = -3}$",
+        "why_md": "${(-3) \\times (-3) = 9}$, not $-9$. No number here has the square $-9$.",
+        "right_md": "$\\sqrt{-9}$ has no answer, but ${\\sqrt[3]{-27} = -3}$."
+      }
+    ]
   },
   "questions": [
     {
@@ -470,108 +488,248 @@
       "answer_key": {
         "correct": "d"
       }
+    },
+    {
+      "ref": "own-101-1-1-0a-k3-1",
+      "stem_md": "Which of these has no answer among the rational and irrational numbers?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Ask if a number times itself can give the number under the root. A square is never negative, but a cube can be.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\sqrt{-16}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-\\sqrt{16}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\sqrt{0}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\sqrt[3]{-8}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-101-1-1-0a-k3-2",
+      "stem_md": "What can you say about $\\sqrt{-25}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Test the answers: $5 \\times 5 = 25$ and $-5 \\times (-5) = 25$. Look for a number whose square is $-25$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "No number on the number line has this square"
+        },
+        {
+          "id": "b",
+          "text_md": "It is $5$"
+        },
+        {
+          "id": "c",
+          "text_md": "It is irrational"
+        },
+        {
+          "id": "d",
+          "text_md": "It is $-5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-101-1-1-0a-k3-3",
+      "stem_md": "Which of these can you work out?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A negative number times itself is positive. But three negative factors give a negative number, so look for a cube root.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$\\sqrt{-100}$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\sqrt[3]{-64}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\sqrt{-64}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\sqrt{-1}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-101-1-1-0a-k3-4",
+      "stem_md": "Omar writes $\\sqrt{-36} = -6$. What is wrong?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Check a square root by multiplying the answer by itself. Two minus signs give a plus.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The answer must be $6$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-6 \\times (-6)$ is $36$, not $-36$"
+        },
+        {
+          "id": "c",
+          "text_md": "$-36$ is not an integer"
+        },
+        {
+          "id": "d",
+          "text_md": "The answer must be $-18$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
     }
   ],
   "quiz": {
     "title": "Rational and irrational numbers: practice",
     "questions": [
       {
-        "ref": "bank-t101-1",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t101-2",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t101-3",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t101-4",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t104-1",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t104-2",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t104-3",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t104-4",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t105-1",
-        "marks": 1,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t105-2",
-        "marks": 1,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t105-3",
-        "marks": 1,
-        "slot": 6
-      },
-      {
-        "ref": "bank-t105-4",
-        "marks": 1,
-        "slot": 6
-      },
-      {
-        "ref": "own-101-1-1-0a-k1-1",
-        "marks": 1,
-        "slot": 7
-      },
-      {
-        "ref": "own-101-1-1-0a-k1-2",
-        "marks": 1,
-        "slot": 7
-      },
-      {
-        "ref": "own-101-1-1-0a-k1-3",
-        "marks": 1,
-        "slot": 8
-      },
-      {
-        "ref": "own-101-1-1-0a-k1-4",
-        "marks": 1,
-        "slot": 8
-      },
-      {
         "ref": "own-101-1-1-0a-k2-1",
         "marks": 1,
-        "slot": 9
+        "slot": 1
       },
       {
         "ref": "own-101-1-1-0a-k2-2",
         "marks": 1,
-        "slot": 9
+        "slot": 1
       },
       {
         "ref": "own-101-1-1-0a-k2-3",
         "marks": 1,
-        "slot": 10
+        "slot": 1
       },
       {
         "ref": "own-101-1-1-0a-k2-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-101-1-1-0a-k3-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-101-1-1-0a-k3-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-101-1-1-0a-k3-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-101-1-1-0a-k3-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t101-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t101-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t101-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t101-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t104-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t104-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t104-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t104-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t105-1",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t105-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t105-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t105-4",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-101-1-1-0a-k1-1",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "own-101-1-1-0a-k1-2",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "own-101-1-1-0a-k1-3",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "own-101-1-1-0a-k1-4",
         "marks": 1,
         "slot": 10
       }

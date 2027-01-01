@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Using ratios",
     "summary": "Use ratios to solve problems in context.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\nFind the value of **one part** first. Then multiply.\n\n## Key points\n\n- Total known: divide by the sum of the parts.\n- One amount known: divide it by its own part.\n- **Difference** known: divide by the difference of the parts.\n- Keep the order of the names.\n\n## Example\n\nAdults : children ${= 7 : 4}$, and there are $60$ more adults.\n\n${7 - 4 = 3}$ parts are $60$, so one part is $20$.\n\nChildren: ${4 \\times 20 = 80}$.\n\n## Watch out\n\nRead carefully: is the number the total, one amount or the difference?\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "$60$ more adults: ${60 \\div 11}$.",
+        "why_md": "$11$ parts are the total, not the difference.",
+        "right_md": "${60 \\div 3 = 20}$."
+      },
+      {
+        "wrong_md": "Sugar : butter ${= 4 : 3}$ with $28$ kg of sugar: ${28 \\div 7 = 4}$.",
+        "why_md": "The $28$ kg are only the sugar.",
+        "right_md": "${28 \\div 4 = 7}$, so $21$ kg of butter."
+      },
+      {
+        "wrong_md": "$3 : 5$ with one number $4.5$: the other must be $7.5$.",
+        "why_md": "$4.5$ can be the larger one too.",
+        "right_md": "It is $7.5$ or $2.7$."
+      }
+    ]
   },
   "questions": [
     {

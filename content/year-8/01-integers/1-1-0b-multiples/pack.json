@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Multiples",
     "summary": "List the multiples of a number and test whether a number is one.",
-    "skill": []
+    "notes_md": "## Remember\n\nThe **multiples** of a number are its times table: the number × $1$, × $2$, × $3$ and so on.\n\n## Key points\n\n- The first multiple is the number itself.\n- The list never ends.\n- Test a number: divide. If nothing is left over, it is a multiple.\n- A **common multiple** is in two lists.\n\n## Example\n\nIs $91$ a multiple of $7$?\n\n${91 \\div 7 = 13}$, with nothing left over. Yes: it is multiple number $13$.\n\n## Watch out\n\nA multiple of $6$ is $6$ or greater. The numbers that divide $6$ are its **factors**.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "The multiples of $6$ are $1$, $2$, $3$ and $6$.",
+        "why_md": "These numbers divide $6$. They are its factors.",
+        "right_md": "The multiples of $6$ are $6$, $12$, $18$, $24$ and so on."
+      },
+      {
+        "wrong_md": "The first multiple of $8$ is $16$.",
+        "why_md": "The list starts with ${8 \\times 1}$.",
+        "right_md": "The first multiple of $8$ is $8$, and the second is $16$."
+      },
+      {
+        "wrong_md": "$54$ is a multiple of $4$ because it ends in $4$.",
+        "why_md": "The last digit alone does not show it for $4$.",
+        "right_md": "Divide: ${54 \\div 4 = 13.5}$. Something is left over, so it is not a multiple."
+      }
+    ]
   },
   "questions": [
     {

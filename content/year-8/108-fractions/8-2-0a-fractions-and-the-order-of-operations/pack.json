@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Fractions and the order of operations",
     "summary": "Work out a calculation with fractions, brackets and indices in order.",
-    "notes_md": "## Remember\n\nWith fractions and decimals, keep the order: **brackets**, then **indices**, then $\\times$ and $\\div$, then $+$ and $-$.\n\n## Key points\n\n- Square after the bracket, not each part inside it.\n- Work out a power before you multiply by it.\n- Change a decimal to a fraction when it cancels: ${0.48 = \\frac{48}{100}}$.\n- Substitute into a formula, then follow the order.\n\n## Example\n\n${0.48 \\times 5^2}$: indices first, ${5^2 = 25}$.\n\n${\\frac{48}{100} \\times 25 = \\frac{48}{4} = 12}$\n\n## Watch out\n\n${\\left(\\frac{1}{2} + 2.5\\right)^2 = 3^2 = 9}$. Do not square each part inside the bracket.\n",
+    "notes_md": "## Remember\n\nWith fractions and decimals, keep the order: **brackets**, then **indices**, then $\\times$ and $\\div$, then $+$ and $-$.\n\n## Key points\n\n- Square after the bracket, not each part inside it.\n- Work out a power before you multiply by it.\n- Change a decimal to a fraction when it cancels: ${0.48 = \\frac{48}{100}}$.\n- Estimate to check: round each fraction to a whole number or a half.\n- Substitute into a formula, then follow the order.\n\n## Example\n\n${0.48 \\times 5^2}$: indices first, ${5^2 = 25}$.\n\n${\\frac{48}{100} \\times 25 = \\frac{48}{4} = 12}$\n\n## Watch out\n\n${\\left(\\frac{1}{2} + 2.5\\right)^2 = 3^2 = 9}$. Do not square each part inside the bracket.\n",
     "skill": ["arithmetic"],
     "mistakes": [
       {
@@ -394,68 +394,208 @@
         "allow_fraction": true,
         "form": "number"
       }
+    },
+    {
+      "ref": "own-108-8-2-0a-k3-1",
+      "stem_md": "Which is the best estimate for $3\\frac{1}{10} + 1\\frac{7}{8} \\times 4\\frac{1}{9}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Round each number to the nearest whole number: $3$, $2$ and $4$.\n\nThen keep the order of operations: multiply first, $2 \\times 4 = 8$, and add last.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$11$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$20$"
+        },
+        {
+          "id": "d",
+          "text_md": "$7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-108-8-2-0a-k3-2",
+      "stem_md": "Which is the best estimate for $5\\frac{1}{10} + 2\\frac{7}{8} \\times 4\\frac{1}{9}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Round each number to the nearest whole number: $5$, $3$ and $4$.\n\nThen keep the order of operations: multiply first, $3 \\times 4 = 12$, and add last.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$32$"
+        },
+        {
+          "id": "b",
+          "text_md": "$17$"
+        },
+        {
+          "id": "c",
+          "text_md": "$13$"
+        },
+        {
+          "id": "d",
+          "text_md": "$12$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-108-8-2-0a-k3-3",
+      "stem_md": "Which is the best estimate for $2\\frac{1}{10} + 3\\frac{7}{8} \\times 5\\frac{1}{9}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Round each number to the nearest whole number: $2$, $4$ and $5$.\n\nThen keep the order of operations: multiply first, $4 \\times 5 = 20$, and add last.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$17$"
+        },
+        {
+          "id": "b",
+          "text_md": "$11$"
+        },
+        {
+          "id": "c",
+          "text_md": "$22$"
+        },
+        {
+          "id": "d",
+          "text_md": "$30$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-108-8-2-0a-k3-4",
+      "stem_md": "Which is the best estimate for $6\\frac{1}{10} + 1\\frac{7}{8} \\times 5\\frac{1}{9}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Round each number to the nearest whole number: $6$, $2$ and $5$.\n\nThen keep the order of operations: multiply first, $2 \\times 5 = 10$, and add last.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$11$"
+        },
+        {
+          "id": "b",
+          "text_md": "$13$"
+        },
+        {
+          "id": "c",
+          "text_md": "$16$"
+        },
+        {
+          "id": "d",
+          "text_md": "$40$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
     }
   ],
   "quiz": {
     "title": "Fractions and the order of operations: quiz",
     "questions": [
       {
-        "ref": "fd-q06-index-first",
+        "ref": "own-108-8-2-0a-k3-1",
         "marks": 1,
         "slot": 1
       },
       {
-        "ref": "own-108-8-2-0a-k2-3",
+        "ref": "own-108-8-2-0a-k3-2",
         "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "own-108-8-2-0a-k3-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "fd-q06-index-first",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-108-8-2-0a-k3-4",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "own-108-8-2-0a-k1-1",
         "marks": 2,
-        "slot": 2
+        "slot": 3
       },
       {
         "ref": "own-108-8-2-0a-k1-2",
         "marks": 2,
-        "slot": 2
+        "slot": 3
+      },
+      {
+        "ref": "own-108-8-2-0a-k1-3",
+        "marks": 2,
+        "slot": 3
       },
       {
         "ref": "own-108-8-2-0a-k2-1",
         "marks": 2,
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "own-108-8-2-0a-k2-2",
         "marks": 2,
-        "slot": 3
-      },
-      {
-        "ref": "fd-q05-brackets-square",
-        "marks": 2,
         "slot": 4
       },
       {
-        "ref": "own-108-8-2-0a-k1-4",
+        "ref": "own-108-8-2-0a-k2-3",
         "marks": 2,
         "slot": 4
-      },
-      {
-        "ref": "fd-s02-index",
-        "marks": 2,
-        "slot": 5
       },
       {
         "ref": "own-108-8-2-0a-k2-4",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "fd-q05-brackets-square",
         "marks": 2,
         "slot": 5
       },
       {
         "ref": "fd-s03-brackets",
         "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "fd-s02-index",
+        "marks": 2,
         "slot": 6
       },
       {
-        "ref": "own-108-8-2-0a-k1-3",
+        "ref": "own-108-8-2-0a-k1-4",
         "marks": 2,
         "slot": 6
       },

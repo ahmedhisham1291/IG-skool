@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Standard form for small numbers",
     "summary": "Write a small number in standard form.",
-    "skill": []
+    "notes_md": "## Remember\n\nSmall numbers have a **negative** power: ${a \\times 10^{-n}}$, with ${1 \\le a < 10}$.\n\n## Key points\n\n- Put the point after the first digit that is not $0$.\n- Count how many places the digits move. Write a minus in front.\n- ${10^{-1} = 0.1}$, ${10^{-2} = 0.01}$.\n- The more negative the power, the smaller the number. So $10^{-6}$ is very small.\n\n## Example\n\n${0.00052 = 5.2 \\times 10^{-4}}$\n\n${7 \\times 10^{-3} = 0.007}$\n\n## Watch out\n\n$10^{-4}$ is a small **positive** number. It is not a negative number.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "${0.00052 = 5.2 \\times 10^{-3}}$, because there are three zeros after the point.",
+        "why_md": "Count the places the digits move.",
+        "right_md": "Four places: ${5.2 \\times 10^{-4}}$."
+      },
+      {
+        "wrong_md": "${3 \\times 10^{-5} > 3 \\times 10^{-2}}$, because ${5 > 2}$.",
+        "why_md": "$-5$ is less than $-2$.",
+        "right_md": "${0.00003 < 0.03}$."
+      },
+      {
+        "wrong_md": "${7 \\times 10^{-3} = -7000}$",
+        "why_md": "A negative power means divide, not a negative number.",
+        "right_md": "${7 \\div 1000 = 0.007}$."
+      }
+    ]
   },
   "questions": [
     {

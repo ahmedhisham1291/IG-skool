@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Interior angles of polygons",
     "summary": "Find the sum of the interior angles of a polygon.",
-    "skill": []
+    "notes_md": "## Remember\n\nThe interior angles of a polygon with $n$ sides add up to ${(n - 2) \\times 180^\\circ}$.\n\n## Key points\n\n- From one corner you can cut it into ${n - 2}$ triangles.\n- Regular: all angles are equal, so divide by $n$.\n- To find $n$: sum ${\\div 180}$, then add $2$.\n- A shape **tessellates** when its angles make $360^\\circ$ at a point.\n\n## Example\n\nA hexagon: ${(6 - 2) \\times 180 = 720^\\circ}$.\n\nOne angle of a regular hexagon: ${720 \\div 6 = 120^\\circ}$.\n\n## Watch out\n\nSubtract $2$ **before** you multiply by $180$.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "A pentagon: ${5 \\times 180 = 900^\\circ}$.",
+        "why_md": "It is cut into $3$ triangles, not $5$.",
+        "right_md": "${3 \\times 180 = 540^\\circ}$."
+      },
+      {
+        "wrong_md": "The sum is $1080^\\circ$, so ${n = 1080 \\div 180 = 6}$.",
+        "why_md": "That is the number of triangles.",
+        "right_md": "Add $2$: $8$ sides."
+      },
+      {
+        "wrong_md": "Each angle of any pentagon is $108^\\circ$.",
+        "why_md": "That is true only when it is **regular**.",
+        "right_md": "For others, subtract the known angles from $540^\\circ$."
+      }
+    ]
   },
   "questions": [
     {

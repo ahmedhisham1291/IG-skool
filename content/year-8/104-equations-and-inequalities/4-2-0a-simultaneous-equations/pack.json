@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Simultaneous equations",
     "summary": "Solve two equations with two unknowns together.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\nTwo equations with two letters are true for **one pair** of values. Make one letter go away, then find the other.\n\n## Key points\n\n- Same number of one letter: **add** the equations if the signs differ, **subtract** if they are the same.\n- Not the same: multiply an equation first.\n- Or substitute, when one equation is ${y = \\ldots}$\n- Check in **both** equations.\n\n## Example\n\n${x + y = 9}$ and ${x - y = 5}$\n\nAdd: ${2x = 14}$, so ${x = 7}$.\n\n${7 + y = 9}$, so ${y = 2}$.\n\n## Watch out\n\nGive both values: ${x = 7}$, ${y = 2}$.\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "${3x + 2y = 22}$ and ${x + 2y = 14}$: add them.",
+        "why_md": "Then $y$ does not go away: you get $4y$.",
+        "right_md": "Subtract: ${2x = 8}$, so ${x = 4}$."
+      },
+      {
+        "wrong_md": "Multiply only the left side by $2$.",
+        "why_md": "Then the equation is no longer true.",
+        "right_md": "Multiply every term, on both sides."
+      },
+      {
+        "wrong_md": "${x = 7}$ is the answer.",
+        "why_md": "One letter is still missing.",
+        "right_md": "Put $7$ into an equation to find $y$."
+      }
+    ]
   },
   "questions": [
     {
