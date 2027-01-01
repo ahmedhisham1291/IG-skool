@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Planning an investigation lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Planning an investigation<small>Level 8, Chapter 6</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers charts surveys samples -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'First the question, then the data',
+          intro:
+            'Before you collect anything, look at each question: which data does it need? Leave out everything else.',
+          words: [
+            ['Investigation', 'questions that you answer with data'],
+            ['Data', 'the facts that you collect'],
+            ['To compare groups', 'write down the group too'],
+            ['Trial', 'test your plan on a few people'],
+          ],
+          plan: [
+            {
+              q: 'You test kites on a windy day. Tap only the data that you need.',
+              asks: [
+                ['Do larger kites fly higher?', [0, 1]],
+                ['Which colour is the most common?', [2]],
+              ],
+              data: [
+                ['Size of the kite', ''],
+                ['Height it reaches', ''],
+                ['Colour', ''],
+                ['Price', 'No question is about money.'],
+                ['Name of the owner', 'You do not need a name to answer these questions.'],
+              ],
+              ok: 'Question 1 compares sizes, so you need two things: the size and the height.',
+            },
+            {
+              q: 'You test toy boats in a pool. Tap only the data that you need.',
+              asks: [
+                ['Do heavy boats take longer to go 5 m?', [0, 1]],
+                ['Is a boat of cork faster than a boat of wood?', [1, 2]],
+              ],
+              data: [
+                ['Mass of the boat', ''],
+                ['Time for 5 m', ''],
+                ['Material', ''],
+                ['Colour', 'No question is about the colour.'],
+                ['Who made it', 'No question is about the person.'],
+              ],
+              ok: 'The time helps with both questions. You collect it only once.',
+            },
+          ],
+          work: [
+            {
+              q: 'You ask 24 pupils from each of 5 classes. You ask one after the other, 2 minutes each.',
+              parts: ['Pupils: ', 120, '\nTime for all: ', 4, ' hours'],
+              why: [
+                [[29, 4], 'Each class has 24 pupils: multiply.'],
+                [[120, 240], '240 is in minutes. 60 minutes are 1 hour.'],
+                [[120, 2], '120 pupils with 2 minutes each are 240 minutes.'],
+              ],
+              hint: '24 × 5. Then × 2 minutes, and ÷ 60.',
+              ok: 'Work out the time before you start. Is it too long? Ask fewer people.',
+            },
+            {
+              q: 'Four small kites and four large kites fly. The table shows their heights. Find the mean for each size.',
+              pic: [
+                'table',
+                [
+                  ['Small', '9', '11', '8', '12'],
+                  ['Large', '14', '17', '15', '18'],
+                ],
+                'Height in m',
+              ],
+              parts: ['Small: ', 10, '\nLarge: ', 16],
+              why: [
+                [[40, 64], 'That is the sum. Divide by 4.'],
+                [[16, 10], 'It is the other way round.'],
+              ],
+              hint: '40 ÷ 4 and 64 ÷ 4.',
+              ok: 'You can compare only because you wrote down the size.',
+            },
+          ],
+          practice: [
+            {
+              q: 'The question is: "Do taller plants have more leaves?" Tap everything you must write down for each plant.',
+              cols: 2,
+              options: ['Height', 'Number of leaves', 'Colour of the pot', 'Price', 'Your name'],
+              a: ['Height', 'Number of leaves'],
+              why: {
+                'Colour of the pot': 'The question is not about the pot.',
+                Price: 'The question is not about money.',
+                'Your name': 'It does not change the answer.',
+              },
+              hint: 'Which two things does the question compare?',
+              ok: 'Two things, so two columns.',
+            },
+            {
+              q: 'The question is: "Who sleeps longer, pupils with a pet or pupils without one?" Omar asks only: "How long do you sleep?" What is missing?',
+              options: [
+                'The age of the pet',
+                'The favourite animal',
+                'If the pupil has a pet',
+                'Nothing is missing',
+              ],
+              a: 2,
+              why: [
+                'The question is only if there is a pet.',
+                'To like an animal is not to have one.',
+                '',
+                'How can he make two groups?',
+              ],
+              hint: 'He wants to compare two groups.',
+              ok: 'Without it he cannot make two groups.',
+            },
+            {
+              q: 'How do you find out how many birds come to a tree in one hour?',
+              options: [
+                'Ask pupils what they think',
+                'Watch the tree and count',
+                'Read a book about birds',
+                'Ask how many birds they like',
+              ],
+              a: 1,
+              why: [
+                'They can only guess.',
+                '',
+                'The book does not know your tree.',
+                'That is another question.',
+              ],
+              hint: 'Can somebody tell you the answer?',
+              ok: 'To watch and count is called observation.',
+            },
+            {
+              q: 'Why do you test a question sheet on five people first?',
+              options: [
+                'To get five more answers',
+                'To see who is the fastest',
+                'To get the final answer',
+                'To find questions that are not clear',
+              ],
+              a: 3,
+              why: [
+                'These five only help you to improve the sheet.',
+                'The time is useful, but not who is the fastest.',
+                'Five people are too few.',
+                '',
+              ],
+              hint: 'What can go wrong with a new sheet?',
+              ok: 'It is easier to change a question before you ask 200 people.',
+            },
+            {
+              q: 'Which question can you answer with data?',
+              options: [
+                'Are bikes nice?',
+                'How many pupils of our school come by bike?',
+                'Why are there bikes?',
+                'Should everybody ride a bike?',
+              ],
+              a: 1,
+              why: [
+                '"Nice" means something else for each person.',
+                '',
+                'You cannot count or measure that.',
+                'That is an opinion about what people should do.',
+              ],
+              hint: 'Which one can you count?',
+              ok: 'It says what to count, and where.',
+            },
+            {
+              q: 'You ask 30 pupils in each of 6 classes. Each pupil answers 4 questions. How many answers do you get?',
+              parts: [720, ' answers'],
+              why: [
+                [[180], 'That is the number of pupils. Each one gives 4 answers.'],
+                [[40], 'Multiply, do not add.'],
+                [[120], 'That is one class.'],
+              ],
+              hint: '30 × 6 × 4.',
+              ok: 'Every extra question gives 180 more answers. So ask only what you need.',
+            },
+            {
+              q: 'You want to know how much rain fell in each month of last year. What is the best plan?',
+              options: [
+                'Use the records of a weather station',
+                'Measure the rain tomorrow',
+                'Ask your friends',
+                'Measure for one week, then × 52',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Tomorrow tells you nothing about last year.',
+                'Nobody remembers this.',
+                'One week is not like the whole year.',
+              ],
+              hint: 'Last year is over. Who wrote it down?',
+              ok: 'Data that somebody else collected are often enough.',
+            },
+            {
+              q: 'You think: "Pupils who live further away get up earlier." What do you ask? Tap both.',
+              cols: 2,
+              options: [
+                'How far away do you live?',
+                'When do you get up?',
+                'Do you like the morning?',
+                'How do you come to school?',
+              ],
+              a: ['How far away do you live?', 'When do you get up?'],
+              why: {
+                'Do you like the morning?': 'To like it is not to get up early.',
+                'How do you come to school?':
+                  'It is interesting, but your sentence is not about it.',
+              },
+              hint: 'Which two things are in the sentence?',
+              ok: 'Distance and time.',
+            },
+            {
+              q: 'You have 1 hour. One interview takes 3 minutes. How many people can you ask at most?',
+              parts: [20, ' people'],
+              why: [
+                [[180], 'Divide 60 by 3.'],
+                [[57], 'Divide, do not subtract.'],
+                [[3], 'That is the time for one person.'],
+              ],
+              hint: '60 ÷ 3.',
+              ok: 'If you need 60 people, find two friends who help you.',
+            },
+            {
+              q: 'Put the plan in order. What comes first?',
+              options: [
+                'Draw a graph',
+                'Collect the data',
+                'Write the question',
+                'Say what you found out',
+              ],
+              a: 2,
+              why: [
+                'You need data for a graph.',
+                'How do you know which data you need?',
+                '',
+                'That is the end.',
+              ],
+              hint: 'What does everything else depend on?',
+              ok: 'Question, data, graph, answer.',
+            },
+          ],
+          end: 'You can plan which data to collect.',
+          how: [
+            'For every question',
+            'What does the question compare?',
+            'Write down both things.',
+            'Leave out the rest.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Samples.pictures,
+            steps: [
+              Samples.planStep(
+                {
+                  id: 'plan',
+                  tab: 'Plan',
+                  how: [
+                    'What to look for',
+                    'Read question 1 and question 2.',
+                    'Tap what each one needs.',
+                    'One thing can help two questions.',
+                  ],
+                },
+                DATA.plan,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'People × questions = answers.',
+                  'People × time = the whole time.',
+                  'To compare: a mean for each group.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

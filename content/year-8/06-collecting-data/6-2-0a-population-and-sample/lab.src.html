@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Population and sample lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Population and sample<small>Level 8, Chapter 6</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers charts surveys samples -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'A small part speaks for all',
+          intro:
+            'The population is everything you want to know about. The sample is the part that you look at. It should be like the whole.',
+          words: [
+            ['Population', 'all people or things you mean'],
+            ['Sample', 'the ones you ask or test'],
+            ['Representative', 'the sample is like the whole'],
+            ['Sample size', 'how many are in the sample'],
+          ],
+          crowd: [
+            {
+              q: '40 fish live in a pond. A filled dot is a red fish. You can catch ten. Which sample is like the whole pond?',
+              crowd: '........xx.....xxxx....xxxxx....xxxx.x..',
+              across: 10,
+              yes: 'are red',
+              ways: [
+                ['Ten fish from the warm corner', [6, 7, 8, 9, 16, 17, 18, 19, 27, 26]],
+                ['Ten fish from the left side', [0, 1, 2, 10, 11, 12, 20, 21, 30, 31]],
+                ['Some fish from every part of the pond', [2, 8, 11, 16, 19, 20, 25, 30, 33, 38]],
+              ],
+              best: 2,
+              no: ['The red fish like the warm corner.', 'No red fish swim on the left side.', ''],
+              ok: '40% are red in the sample, and 40% in the whole pond.',
+            },
+          ],
+          who: [
+            {
+              q: 'Is it the population or the sample?',
+              groups: ['Population', 'Sample'],
+              items: [
+                [
+                  'A farmer wants to know how heavy her 900 melons are. The 900 melons',
+                  0,
+                  'She wants to know something about all of them.',
+                ],
+                ['She weighs 30 melons. The 30 melons', 1, 'This is the part that she weighs.'],
+                [
+                  'A town asks 400 people about its parks. The 400 people',
+                  1,
+                  'This is the part that answers.',
+                ],
+                ['All the people of the town', 0, 'The town wants to know what all of them think.'],
+                [
+                  'A factory burns 20 candles of today to test them. All candles of today',
+                  0,
+                  'The test is for all of them.',
+                ],
+              ],
+              ok: 'A population can be people, but also melons or candles.',
+            },
+          ],
+          work: [
+            {
+              q: 'A school has 1500 pupils. 60 of them are in the sample.',
+              parts: ['The sample is ', 4, '% of the population'],
+              why: [
+                [[60], '60 is the number. Divide it by 1500.'],
+                [[25], 'That is 1500 ÷ 60.'],
+                [[40], '60 ÷ 1500 = 0.04.'],
+              ],
+              hint: '60 ÷ 1500 × 100.',
+              ok: '4 of every 100 pupils.',
+            },
+            {
+              q: 'In a sample of 40 pupils, 12 have a cat. The school has 600 pupils, and the sample is representative.',
+              parts: ['Part with a cat: ', 30, '%\nIn the school: about ', 180, ' pupils'],
+              why: [
+                [[12, 180], '12 is the number. Divide it by 40.'],
+                [[30, 30], 'Take 30% of 600.'],
+                [[30, 630], 'Multiply, do not add.'],
+              ],
+              hint: '12 ÷ 40, then × 600.',
+              ok: 'The sample is 15 times smaller than the school: 12 × 15 = 180.',
+            },
+          ],
+          practice: [
+            {
+              q: 'You want to know how long the pupils of your town sleep. What is the population?',
+              options: [
+                'The pupils you ask',
+                'Everybody in the town',
+                'All pupils of the town',
+                'Your class',
+              ],
+              a: 2,
+              why: [
+                'That is the sample.',
+                'Adults and babies are not pupils.',
+                '',
+                'You want to know about the whole town.',
+              ],
+              hint: 'Who do you want to know about?',
+              ok: 'The population is who you mean, not who you ask.',
+            },
+            {
+              q: 'Why does a factory not test every match in a box of 5000?',
+              options: [
+                'Matches are all equal',
+                'A tested match is burned',
+                'Nobody wants to know it',
+                'Matches are too small',
+              ],
+              a: 1,
+              why: [
+                'If this were sure, no test would be needed.',
+                '',
+                'Buyers want matches that burn.',
+                'The size is not the problem.',
+              ],
+              hint: 'What happens to a match in the test?',
+              ok: 'After the test there would be nothing to sell. A sample is enough.',
+            },
+            {
+              q: 'Tap every good reason to use a sample.',
+              cols: 2,
+              options: [
+                'It is faster',
+                'It costs less',
+                'It is always exactly right',
+                'You cannot reach everybody',
+              ],
+              a: ['It is faster', 'It costs less', 'You cannot reach everybody'],
+              why: {
+                'It is always exactly right': 'A sample gives only a good idea of the whole.',
+              },
+              hint: 'Which one promises too much?',
+              ok: 'You save time and money, but you get an estimate.',
+            },
+            {
+              q: 'A school has as many boys as girls. Which sample of 20 is representative for that?',
+              options: [
+                '20 boys',
+                '15 girls and 5 boys',
+                '2 boys and 18 girls',
+                '10 boys and 10 girls',
+              ],
+              a: 3,
+              why: [
+                'No girl is in it.',
+                'There are too many girls.',
+                'There are far too many girls.',
+                '',
+              ],
+              hint: 'Half of the sample must be girls.',
+              ok: 'The same parts as in the whole school.',
+            },
+            {
+              q: 'You want to know about all 80 trees in a park. You measure the 10 trees at the gate. What is the sample?',
+              options: [
+                'All 80 trees',
+                'The 10 trees at the gate',
+                'The 70 other trees',
+                'The park',
+              ],
+              a: 1,
+              why: ['That is the population.', '', 'You did not measure them.', 'You study trees.'],
+              hint: 'Which trees did you measure?',
+              ok: 'But be careful: trees at the gate may be different.',
+            },
+            {
+              q: 'Two samples are chosen in the same good way: one of 10 people, one of 200. Which one do you trust more?',
+              options: ['The one of 200', 'The one of 10', 'Both are equally good'],
+              a: 0,
+              why: [
+                '',
+                'One strange answer changes a small sample a lot.',
+                'With 10 people one answer is already 10%.',
+              ],
+              hint: 'How much does one answer change?',
+              ok: 'A larger sample is usually nearer to the whole.',
+            },
+            {
+              q: 'How many people are 5% of a population of 2400?',
+              parts: [120, ' people'],
+              why: [
+                [[480], 'That is 20%.'],
+                [[12], '1% is 24. Take five of them.'],
+                [[1200], 'That is 50%.'],
+              ],
+              hint: '1% is 24.',
+              ok: '5 × 24 = 120.',
+            },
+            {
+              q: 'In a sample of 50 eggs, 2 are broken. A farm has 4000 eggs, and the sample is representative. How many broken eggs do you expect?',
+              parts: [160, ' eggs'],
+              why: [
+                [[2], 'That is only in the sample.'],
+                [[80], '4000 ÷ 50 = 80 samples. Each one has 2 broken eggs.'],
+                [[3952], 'Multiply, do not subtract.'],
+              ],
+              hint: '4000 ÷ 50 = 80.',
+              ok: '80 × 2 = 160. That is 4%.',
+            },
+            {
+              q: 'You ask every pupil of your class of 28 about the next class trip. Population or sample?',
+              options: ['A sample', 'Neither', 'The whole population'],
+              a: 2,
+              why: ['Nobody is left out.', 'You did ask people.', ''],
+              hint: 'Who goes on the trip?',
+              ok: 'The trip is only for this class, and everybody answered.',
+            },
+            {
+              q: 'A sample has 30% children. In the town 18% are children. What can you say?',
+              options: [
+                'There are too few children in the sample',
+                'The sample is representative',
+                'There are too many children in the sample',
+              ],
+              a: 2,
+              why: ['30% is more than 18%.', 'Then both numbers would be close.', ''],
+              hint: 'Compare 30% and 18%.',
+              ok: 'If children answer differently, the result is wrong.',
+            },
+          ],
+          end: 'You know what a population and a sample are.',
+          how: [
+            'For every question',
+            'Who or what do you want to know about?',
+            'Who or what did you look at?',
+            'Is the small part like the whole?',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Samples.pictures,
+            steps: [
+              Surveys.crowdStep(
+                {
+                  id: 'crowd',
+                  tab: 'Choose',
+                  how: [
+                    'What to look for',
+                    'A ring: this fish is caught.',
+                    'Compare the two percentages.',
+                    'Like the whole: they are close.',
+                  ],
+                },
+                DATA.crowd,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'who',
+                  tab: 'Sort',
+                  how: [
+                    'What to look for',
+                    'All that you mean: population.',
+                    'The part you look at: sample.',
+                    'It need not be people.',
+                  ],
+                },
+                DATA.who,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Sample ÷ population × 100.',
+                  'Percentage of the sample: use it for all.',
+                  'The answer is "about".',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

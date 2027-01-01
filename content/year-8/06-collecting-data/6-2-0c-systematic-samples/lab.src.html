@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Systematic samples lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Systematic samples<small>Level 8, Chapter 6</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers charts surveys samples -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Every 5th name',
+          intro:
+            'In a systematic sample you jump through a list with equal steps. Only the start is left to chance.',
+          words: [
+            ['The jump', 'population ÷ sample'],
+            ['The start', 'by chance, in the first jump'],
+            ['Then', 'add the jump again and again'],
+            ['Be careful', 'when the list has a pattern'],
+          ],
+          jump: [
+            {
+              q: 'Choose 8 of these 40 names, with equal jumps.',
+              all: 40,
+              across: 10,
+              want: 8,
+              from: [3, 1],
+              ok: '40 ÷ 8 = 5. Every start from 1 to 5 gives 8 names.',
+            },
+            {
+              q: 'Choose 6 of 54 names. A computer picks the start by chance: number 4.',
+              all: 54,
+              across: 9,
+              want: 6,
+              from: [6, 4],
+              ok: '54 ÷ 6 = 9. From 4: 13, 22, 31, 40, 49.',
+            },
+          ],
+          work: [
+            {
+              q: 'You want 30 names from a list of 720.',
+              parts: ['The jump: ', 24, '\nThe start: a number from 1 to ', 24],
+              why: [
+                [[30, 30], 'Divide 720 by 30.'],
+                [[24, 30], 'The start lies in the first jump.'],
+                [[690, 24], 'Divide, do not subtract.'],
+              ],
+              hint: '720 ÷ 30.',
+              ok: 'So every name has the chance 1 in 24.',
+            },
+            {
+              q: 'The jump is 15, and the start is 8. Go on with the sequence.',
+              parts: ['8, ', 23, ', ', 38, ', ', 53],
+              why: [
+                [[15, 30, 45], 'Start with 8, then add 15 each time.'],
+                [[23, 46, 92], 'Add 15, do not double.'],
+                [[16, 24, 32], 'Add 15, not 8.'],
+              ],
+              hint: '8 + 15 = 23.',
+              ok: 'Each number is 15 more than the one before.',
+            },
+          ],
+          practice: [
+            {
+              q: 'You choose 20 from 500 names. How long is the jump?',
+              parts: [25, ''],
+              why: [
+                [[20], 'That is the size of the sample.'],
+                [[480], 'Divide, do not subtract.'],
+                [[10000], 'Divide, do not multiply.'],
+              ],
+              hint: '500 ÷ 20.',
+              ok: 'Every 25th name.',
+            },
+            {
+              q: 'The jump is 12. Which numbers can be the start?',
+              options: ['Only 1', '12 to 24', '1 to 12', '1 to 100'],
+              a: 2,
+              why: [
+                'Then the others in the first group have no chance.',
+                'Then the first names have no chance.',
+                '',
+                'With a late start many names are skipped.',
+              ],
+              hint: 'The start lies in the first jump.',
+              ok: 'Chance decides which one.',
+            },
+            {
+              q: 'You take every 6th house in a street of 96 houses. How many houses are in the sample?',
+              parts: [16, ' houses'],
+              why: [
+                [[6], 'That is the jump.'],
+                [[90], 'Divide, do not subtract.'],
+                [[576], 'Divide, do not multiply.'],
+              ],
+              hint: '96 ÷ 6.',
+              ok: '16 × 6 = 96.',
+            },
+            {
+              q: 'A list has 200 names. The start is 5 and the jump is 20. Is number 145 in the sample?',
+              options: [
+                'No, 145 does not divide by 20',
+                'Yes, 140 is 7 × 20',
+                'No, it is too large',
+              ],
+              a: 1,
+              why: ['Take the start away first: 145 − 5 = 140.', '', 'The list goes to 200.'],
+              hint: '145 − 5 = ?',
+              ok: '5 + 7 × 20 = 145.',
+            },
+            {
+              q: 'In a list, a team captain always stands first, then 10 players, then the next captain. You take every 11th name, starting with 1. What happens?',
+              options: ['You get only captains', 'You get no captain', 'You get a fair sample'],
+              a: 0,
+              why: ['', '1, 12, 23: who stands there?', 'Who stands on 1, 12 and 23?'],
+              hint: 'Who stands on 1, 12 and 23?',
+              ok: 'The jump fits the pattern of the list. Mix the list, or take another jump.',
+            },
+            {
+              q: 'What is the advantage of a systematic sample?',
+              options: [
+                'You need no list',
+                'It goes through the whole list evenly',
+                'You can choose whom you like',
+                'It is always exactly right',
+              ],
+              a: 1,
+              why: [
+                'You need a list or a row of things.',
+                '',
+                'The jumps decide, not you.',
+                'No sample is always exactly right.',
+              ],
+              hint: 'Where in the list are the chosen names?',
+              ok: 'The beginning, the middle and the end are all in it.',
+            },
+            {
+              q: 'The names 4, 19, 34, 49 are in a systematic sample. How long is the jump?',
+              parts: [15, ''],
+              why: [
+                [[4], 'That is the start.'],
+                [[19], 'That is the second name.'],
+                [[30], 'That is two jumps.'],
+              ],
+              hint: '19 − 4.',
+              ok: 'And the next name is 64.',
+            },
+            {
+              q: 'A list has 350 names. You start with 3 and take every 50th name. Which is the last name in the sample?',
+              parts: [303, ''],
+              why: [
+                [[353], 'The list has only 350 names.'],
+                [[350], 'Start with 3 and add 50 each time.'],
+                [[300], 'Do not forget the start.'],
+              ],
+              hint: '3, 53, 103 … until 350.',
+              ok: '350 ÷ 50 = 7 names: 3, 53, 103, 153, 203, 253, 303.',
+            },
+            {
+              q: 'A machine makes 1200 cups a day. You test every 40th cup. How many cups do you test in 5 days?',
+              parts: [150, ' cups'],
+              why: [
+                [[30], 'That is one day.'],
+                [[200], 'That is 40 × 5.'],
+                [[8], 'That is 40 ÷ 5.'],
+              ],
+              hint: '1200 ÷ 40 for one day.',
+              ok: '30 × 5 = 150.',
+            },
+            {
+              q: 'Mona wants 10 of 80 names. She takes the names 1, 2, 3 … 10. Why is it not a systematic sample?',
+              options: [
+                'The jumps must be 8',
+                'The sample is too small',
+                'She must start with 0',
+                'It is a systematic sample',
+              ],
+              a: 0,
+              why: [
+                '',
+                'The size is as she wants it.',
+                'There is no name number 0.',
+                'She never gets to the names 11 to 80.',
+              ],
+              hint: '80 ÷ 10.',
+              ok: 'Every 8th name, so that the whole list has a chance.',
+            },
+          ],
+          end: 'You can choose a systematic sample.',
+          how: [
+            'For every question',
+            'The jump: population ÷ sample.',
+            'A start by chance in the first jump.',
+            'Add the jump each time.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Samples.pictures,
+            steps: [
+              Samples.jumpStep(
+                {
+                  id: 'jump',
+                  tab: 'Jump',
+                  how: [
+                    'What to look for',
+                    'How many names do you get?',
+                    'Change the jump until it fits.',
+                    'The start lies in the first jump.',
+                  ],
+                },
+                DATA.jump,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Population ÷ sample = jump.',
+                  'Population ÷ jump = sample.',
+                  'Start, start + jump, start + 2 jumps …',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

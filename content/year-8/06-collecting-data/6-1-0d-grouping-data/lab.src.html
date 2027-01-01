@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Grouping data lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Grouping data<small>Level 8, Chapter 6</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers charts surveys samples -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'One class for every value',
+          intro:
+            'With many different values you make classes. A value on the border belongs to exactly one of them.',
+          words: [
+            ['Class', 'a group of values that lie together'],
+            ['20 ≤ *t* < 30', '20 is in, 30 is out'],
+            ['Width', 'upper border − lower border'],
+            ['No gap', 'every value has a class'],
+            ['No overlap', 'no value has two classes'],
+          ],
+          tally: [
+            {
+              q: 'How long is the way to school, in minutes? Put each time into its class.',
+              rows: ['0 ≤ *t* < 10', '10 ≤ *t* < 20', '20 ≤ *t* < 30', '30 ≤ *t* < 40'],
+              flow: [
+                ['14 min', 1, '14 lies between 10 and 20.'],
+                ['7.5 min', 0, '7.5 is less than 10.'],
+                ['20 min', 2, '20 is not less than 20. It starts the next class.'],
+                ['29.9 min', 2, '29.9 is still less than 30.'],
+                ['10 min', 1, '10 is not less than 10. It starts the next class.'],
+                ['30 min', 3, '30 is not less than 30. It starts the next class.'],
+                ['19 min', 1, '19 is less than 20.'],
+              ],
+              ok: 'The lower border is in, the upper border is out. So 10, 20 and 30 have only one place.',
+            },
+            {
+              q: 'How many books did pupils read? Counts need no signs: 0 to 4, 5 to 9, and so on.',
+              rows: ['0–4', '5–9', '10–14', '15 or more'],
+              flow: [
+                ['5 books', 1, '5 begins the second class.'],
+                ['0 books', 0, '0 is in the first class.'],
+                ['14 books', 2, '14 ends the third class.'],
+                ['9 books', 1, '9 ends the second class.'],
+                ['21 books', 3, '21 is more than 15.'],
+                ['10 books', 2, '10 begins the third class.'],
+              ],
+              ok: 'Between 4 and 5 books there is nothing, so there is no gap.',
+            },
+          ],
+          work: [
+            {
+              q: 'The mass of 20 parcels. Read the table.',
+              pic: [
+                'table',
+                [
+                  ['Mass in kg', '0 ≤ *m* < 5', '5 ≤ *m* < 10', '10 ≤ *m* < 15'],
+                  ['Parcels', '4', '9', '7'],
+                ],
+                'Masses of parcels',
+              ],
+              parts: ['Less than 10 kg: ', 13, '\n5 kg or more: ', 16],
+              why: [
+                [[9, 7], 'Add all classes that fit.'],
+                [[13, 7], '5 kg or more: the second and the third class.'],
+                [[4, 16], 'Less than 10 kg: the first and the second class.'],
+              ],
+              hint: '4 + 9, and 9 + 7.',
+              ok: 'You can add classes, but you cannot look into them.',
+            },
+            {
+              q: 'The smallest value is 12 and the largest 58. You make classes of width 10. The first one begins with 10.',
+              parts: ['Number of classes: ', 5, '\nThe last class begins with ', 50],
+              why: [
+                [[4, 50], 'Count them: 10, 20, 30, 40, 50.'],
+                [[6, 60], '58 is less than 60, so the class from 50 is enough.'],
+                [[5, 58], 'The borders are 10, 20, 30 …'],
+              ],
+              hint: '10–20, 20–30, 30–40 … until 58 has a place.',
+              ok: 'Every value from 12 to 58 has a class.',
+            },
+          ],
+          practice: [
+            {
+              q: 'A bag has a mass of exactly 25 kg. Which class is right?',
+              options: ['20 ≤ *m* < 25', 'Both', '25 ≤ *m* < 30', 'None'],
+              a: 2,
+              why: [
+                '*m* < 25: here 25 is out.',
+                'No value may have two classes.',
+                '',
+                'Look at the signs: one of them lets 25 in.',
+              ],
+              hint: '≤ lets 25 in, < does not.',
+              ok: 'The lower border is in.',
+            },
+            {
+              q: 'A table has the classes 0–10, 10–20 and 20–30. What is wrong?',
+              options: [
+                'There is a gap',
+                '10 and 20 have two places',
+                'The classes are not equally wide',
+                'Nothing is wrong',
+              ],
+              a: 1,
+              why: [
+                'There is a place for every value, even two for some.',
+                '',
+                'They are all 10 wide.',
+                'Where do you put 10?',
+              ],
+              hint: 'Where do you put 10?',
+              ok: 'An overlap. Write 0 ≤ *x* < 10, 10 ≤ *x* < 20 …',
+            },
+            {
+              q: 'For the masses of pumpkins in kg somebody writes 2–3, 4–5 and 6–7. Where is the problem?',
+              options: [
+                '3.6 kg has no place',
+                '4 kg has two places',
+                'The classes are too wide',
+                'There is no problem',
+              ],
+              a: 0,
+              why: [
+                '',
+                '4 is only in the second class.',
+                'The width is fine.',
+                'Masses are continuous. What about 3.6?',
+              ],
+              hint: 'A mass can be a decimal.',
+              ok: 'There is a gap between 3 and 4. For counts it would be fine.',
+            },
+            {
+              q: 'How wide is the class 24 ≤ *x* < 30?',
+              parts: [6, ''],
+              why: [
+                [[54], 'Subtract, do not add.'],
+                [[7], 'The upper border is out: 30 − 24.'],
+                [[5], '30 − 24 = 6.'],
+              ],
+              hint: '30 − 24.',
+              ok: 'Upper border − lower border.',
+            },
+            {
+              q: 'The classes are equally wide: 15 ≤ *t* < 30, 30 ≤ *t* < 45, 45 ≤ *t* < 60. Write the next one.',
+              parts: [60, ' ≤ *t* < ', 75],
+              why: [
+                [[61, 75], 'Then 60 to 61 is a gap.'],
+                [[60, 70], 'The width is 15.'],
+                [[60, 90], 'The width is 15, not 30.'],
+              ],
+              hint: 'It begins where the last one ends.',
+              ok: '60 + 15 = 75.',
+            },
+            {
+              q: 'The values lie between 3.2 and 9.7. You make classes of width 2, and the first one begins with 2. How many classes do you need?',
+              parts: [4, ' classes'],
+              why: [
+                [[3], '9.7 has no class then.'],
+                [[5], '9.7 is less than 10.'],
+              ],
+              hint: 'From 2, 4, 6 and 8.',
+              ok: '2, 4, 6, 8: the last class ends at 10.',
+            },
+            {
+              q: 'Which is the modal class?',
+              pic: [
+                'table',
+                [
+                  ['Time in min', '0 ≤ *t* < 5', '5 ≤ *t* < 10', '10 ≤ *t* < 15', '15 ≤ *t* < 20'],
+                  ['Pupils', '6', '11', '14', '9'],
+                ],
+                'Time in the shower',
+              ],
+              options: ['5 ≤ *t* < 10', '10 ≤ *t* < 15', '15 ≤ *t* < 20', '14'],
+              a: 1,
+              why: [
+                '11 is not the highest frequency.',
+                '',
+                'It has the longest times, but not the most pupils.',
+                '14 is the frequency. Write the class.',
+              ],
+              hint: 'Which class has the most pupils?',
+              ok: 'The modal class has the highest frequency: 14.',
+            },
+            {
+              q: 'Which of these can you work out exactly from the table?',
+              pic: [
+                'table',
+                [
+                  ['Time in min', '0 ≤ *t* < 5', '5 ≤ *t* < 10', '10 ≤ *t* < 15', '15 ≤ *t* < 20'],
+                  ['Pupils', '6', '11', '14', '9'],
+                ],
+                'Time in the shower',
+              ],
+              options: [
+                'How many take 10 min or more',
+                'How many take less than 7 min',
+                'The mean time',
+                'The shortest time',
+              ],
+              a: 0,
+              why: [
+                '',
+                '7 is inside a class. You cannot look into it.',
+                'You need every value for that.',
+                'It is in the first class, but you do not know the value.',
+              ],
+              hint: 'Which one uses only whole classes?',
+              ok: '14 + 9 = 23 pupils.',
+            },
+            {
+              q: '40 values lie between 0 and 100. Which classes show them best?',
+              options: [
+                '1 class of width 100',
+                '100 classes of width 1',
+                '5 classes of width 20',
+                '2 classes of width 20',
+              ],
+              a: 2,
+              why: [
+                'Then you see only that there are 40 values.',
+                'Most classes are empty, and you see no shape.',
+                '',
+                'Then values above 40 have no place.',
+              ],
+              hint: 'Not too many, not too few.',
+              ok: 'Often 5 to 10 classes are good.',
+            },
+            {
+              q: 'A class has the value 18 on its border: 12 ≤ *x* < 18 and 18 ≤ *x* < 24. The data are 12, 17.9, 18, 20 and 24. How many values are in the second class?',
+              parts: [2, ' values'],
+              why: [
+                [[3], '24 is not less than 24. It needs the next class.'],
+                [[1], '18 is in this class too.'],
+                [[4], '17.9 is less than 18.'],
+              ],
+              hint: 'Is 18 in? Is 24 in?',
+              ok: 'Only 18 and 20.',
+            },
+          ],
+          end: 'You can group data in classes.',
+          how: [
+            'For every question',
+            'Is the value on a border?',
+            '≤ lets it in, < keeps it out.',
+            'No gap, no overlap.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Samples.pictures,
+            steps: [
+              Samples.tallyStep(
+                {
+                  id: 'tally',
+                  tab: 'Sort',
+                  how: [
+                    'What to look for',
+                    'Find the two borders around the value.',
+                    'On the border? Look at the signs.',
+                    '≤ means: this number is in.',
+                  ],
+                },
+                DATA.tally,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Add classes for "less than".',
+                  'The next class begins where the last one ends.',
+                  'Every value needs one class.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

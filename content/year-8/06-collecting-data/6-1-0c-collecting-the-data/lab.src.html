@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Collecting the data lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Collecting the data<small>Level 8, Chapter 6</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers charts surveys samples -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'One sheet for all results',
+          intro:
+            'A good sheet has a place for every result. You make one mark each time, and bundle them in fives.',
+          words: [
+            ['Questionnaire', 'a sheet with questions to answer'],
+            ['Interview', 'you ask and write down'],
+            ['Observation', 'you watch, count or measure'],
+            ['Tally', 'one mark for each result'],
+            ['Frequency', 'how many marks there are'],
+          ],
+          tally: [
+            {
+              q: 'You stand at the gate. Put each child into the right row.',
+              rows: ['On foot', 'By bike', 'By bus', 'Other'],
+              flow: [
+                ['A girl on a bike', 1, 'She rides a bike.'],
+                ['A boy walks', 0, 'He comes on foot.'],
+                ['A boy walks', 0, 'He comes on foot.'],
+                [
+                  'A girl on a scooter',
+                  3,
+                  'There is no row for a scooter. What is the last row for?',
+                ],
+                ['Two sisters walk: the first one', 0, 'She comes on foot.'],
+                ['The second sister', 0, 'She walks too. Every child gets one mark.'],
+                ['A girl gets off the bus', 2, 'She came by bus.'],
+                ['A boy walks', 0, 'He comes on foot.'],
+              ],
+              ok: 'Five marks make a bundle. The row "Other" catches what you did not think of.',
+            },
+            {
+              q: 'Now you want to know: do young or old pupils wear a helmet? You need four rows.',
+              rows: ['Under 12, yes', 'Under 12, no', '12 or older, yes', '12 or older, no'],
+              flow: [
+                ['Age 11, with a helmet', 0, '11 is under 12, and there is a helmet.'],
+                ['Age 14, no helmet', 3, '14 is 12 or older, and there is no helmet.'],
+                ['Age 12, with a helmet', 2, '12 belongs to "12 or older".'],
+                ['Age 9, no helmet', 1, '9 is under 12, and there is no helmet.'],
+                ['Age 12, no helmet', 3, '12 belongs to "12 or older".'],
+                ['Age 10, with a helmet', 0, '10 is under 12, and there is a helmet.'],
+              ],
+              ok: 'Each row holds both facts. With two lists you could not compare.',
+            },
+          ],
+          method: [
+            {
+              q: 'Which method fits best?',
+              groups: ['Questionnaire', 'Interview', 'Observation'],
+              items: [
+                ['How many cars stop at a sign?', 2, 'You can see it. Nobody must answer.'],
+                ['300 pupils, 5 short questions', 0, 'To talk to 300 pupils takes too long.'],
+                [
+                  'Long stories from four old people',
+                  1,
+                  'With only four people you can talk and ask more.',
+                ],
+                ['How long does an ant take to walk 1 m?', 2, 'Watch and measure the time.'],
+                ['Questions for children who cannot read yet', 1, 'They cannot fill in a sheet.'],
+              ],
+              ok: 'Many people and short questions: a sheet. Few people and long answers: talk. Things you can see: watch.',
+            },
+          ],
+          work: [
+            {
+              q: 'Read the tally chart.',
+              pic: ['tally', ['Apple', 'Banana', 'Dates', 'Grapes'], [7, 12, 15, 6]],
+              parts: ['Dates: ', 15, '\nAll together: ', 40],
+              why: [
+                [[12, 40], 'That is the row for bananas.'],
+                [[15, 34], 'Add all four rows.'],
+                [[3, 8], 'Each bundle has 5 marks.'],
+              ],
+              hint: 'Count in fives: 5, 10, 15.',
+              ok: '7 + 12 + 15 + 6 = 40.',
+            },
+            {
+              q: 'In this chart, which part of all pupils took a banana?',
+              pic: ['tally', ['Apple', 'Banana', 'Dates', 'Grapes'], [7, 12, 15, 6]],
+              parts: [30, '%'],
+              why: [
+                [[12], '12 is the number. Divide it by 40.'],
+                [[25], 'The four rows are not equally long.'],
+                [[70], 'That is the part without a banana.'],
+              ],
+              hint: '12 ÷ 40 × 100.',
+              ok: '12 of 40 is 3 of 10.',
+            },
+          ],
+          practice: [
+            {
+              q: 'How many marks are in the row "Blue"?',
+              pic: ['tally', ['Blue', 'Red', 'Green'], [13, 9, 4]],
+              parts: [13, ''],
+              why: [
+                [[9], 'That is the row "Red".'],
+                [[5], 'Count the marks, not the bundles.'],
+                [[11], 'A bundle has 5 marks: the line across counts too.'],
+              ],
+              hint: '5 + 5 + 3.',
+              ok: 'Two bundles and three marks.',
+            },
+            {
+              q: 'You want to know if a new bridge is good for walkers. You have 20 minutes and 400 people to ask. Which method?',
+              options: [
+                'An interview with everybody',
+                'A questionnaire that they fill in',
+                'Watch what they eat',
+              ],
+              a: 1,
+              why: [
+                '400 interviews take many days.',
+                '',
+                'That does not tell you what they think.',
+              ],
+              hint: 'Many people, little time.',
+              ok: 'All of them can write at the same time.',
+            },
+            {
+              q: 'What is good about an interview?',
+              options: [
+                'It is the fastest way',
+                'Nobody knows who said what',
+                'You need no people',
+                'You can explain a question',
+              ],
+              a: 3,
+              why: [
+                'Talking to people one by one is slow.',
+                'You see the person, so it is not secret.',
+                'You talk to people.',
+                '',
+              ],
+              hint: 'What can you do when somebody does not understand?',
+              ok: 'And you can ask more when an answer is interesting.',
+            },
+            {
+              q: 'The question is: "Do left-handed pupils write faster?" The sheet has one column: "Words in a minute". What is missing?',
+              options: [
+                'A column for the name',
+                'A column for the hand',
+                'A column for the pen',
+                'Nothing',
+              ],
+              a: 1,
+              why: [
+                'A name does not tell you the hand.',
+                '',
+                'The question is not about the pen.',
+                'How do you know who is left-handed?',
+              ],
+              hint: 'You want to compare two groups.',
+              ok: 'Hand and words in a minute: two columns.',
+            },
+            {
+              q: 'A sheet has the rows "0", "1", "2" and "3" for the number of pets. Ziad has 5 pets. What must change?',
+              options: [
+                'Add a row "4 or more"',
+                'Write 5 in the row "3"',
+                'Leave Ziad out',
+                'Add 5 rows',
+              ],
+              a: 0,
+              why: [
+                '',
+                'Then the result is wrong.',
+                'Every answer needs a place.',
+                'You do not know the largest number. One row can take all of them.',
+              ],
+              hint: 'One row for all large numbers.',
+              ok: 'Every answer needs exactly one place.',
+            },
+            {
+              q: 'The frequencies in a chart are 8, 11, 5 and 10. How many results are there?',
+              parts: [34, ''],
+              why: [
+                [[4], 'That is the number of rows.'],
+                [[11], 'That is only the largest one.'],
+                [[33], '8 + 11 = 19, and 5 + 10 = 15.'],
+              ],
+              hint: 'Add all frequencies.',
+              ok: '8 + 11 + 5 + 10 = 34.',
+            },
+            {
+              q: 'You count birds alone, and they come very fast. What helps most?',
+              options: [
+                'To write a sentence for each bird',
+                'To remember them all',
+                'A tally sheet',
+                'To draw each bird',
+              ],
+              a: 2,
+              why: ['It is too slow.', 'You will forget some.', '', 'It is too slow.'],
+              hint: 'What is the fastest thing to write?',
+              ok: 'One short line for each bird.',
+            },
+            {
+              q: 'Hana asks 50 people with a sheet. The answers must stay secret. What should the sheet not have?',
+              options: [
+                'A question with boxes',
+                'A line for the answer',
+                'A line for the name',
+                'A "Thank you"',
+              ],
+              a: 2,
+              why: [
+                'Boxes do not show who answered.',
+                'Then there is no answer.',
+                '',
+                'It is polite, and it shows nobody.',
+              ],
+              hint: 'What shows who answered?',
+              ok: 'People are more honest without a name.',
+            },
+            {
+              q: 'A chart has three rows. Together there are 50 results. Two rows have 18 and 23. Find the third one.',
+              parts: [9, ''],
+              why: [
+                [[41], 'That is 18 + 23. Take it from 50.'],
+                [[91], 'Subtract, do not add.'],
+                [[32], 'Take both rows away.'],
+              ],
+              hint: '50 − 18 − 23.',
+              ok: '18 + 23 + 9 = 50.',
+            },
+            {
+              q: 'Tap every mistake in this plan: "I ask my three friends how all 600 pupils feel, and I write it down tomorrow from memory."',
+              cols: 2,
+              options: [
+                'Three people are too few',
+                'Friends can be alike',
+                'To write later from memory',
+                'To ask how people feel',
+              ],
+              a: ['Three people are too few', 'Friends can be alike', 'To write later from memory'],
+              why: { 'To ask how people feel': 'You may ask about opinions.' },
+              hint: 'How many, who, and when?',
+              ok: 'Ask more people, different people, and write at once.',
+            },
+          ],
+          end: 'You can choose a method and make a sheet.',
+          how: [
+            'For every question',
+            'How many people, and how much time?',
+            'A place for every possible answer.',
+            'Count the marks in fives.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Samples.pictures,
+            steps: [
+              Samples.tallyStep(
+                {
+                  id: 'tally',
+                  tab: 'Tally',
+                  how: [
+                    'What to look for',
+                    'One mark for each result.',
+                    'The fifth mark goes across.',
+                    'No row fits? Look for "Other".',
+                  ],
+                },
+                DATA.tally,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'method',
+                  tab: 'Method',
+                  how: [
+                    'What to look for',
+                    'Can you see the answer? Watch.',
+                    'Many people? A sheet.',
+                    'Few people, long answers? Talk.',
+                  ],
+                },
+                DATA.method,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'One bundle: 5.',
+                  'All rows together: the number of results.',
+                  'Row ÷ all × 100: the percentage.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>
