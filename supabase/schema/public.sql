@@ -5254,6 +5254,57 @@ $$;
 ALTER FUNCTION "public"."purge_auth_audit"("p_users" "uuid"[]) OWNER TO "postgres";
 
 
+CREATE OR REPLACE FUNCTION "public"."questions_met"("p_assessment" "uuid", "p_kid" "uuid") RETURNS TABLE("question_id" "uuid", "met_at" timestamp with time zone)
+    LANGUAGE "sql" STABLE SECURITY DEFINER
+    SET "search_path" TO ''
+    AS $$
+  with shown as (
+    select q.id, a.started_at as at
+    from public.attempts a
+    cross join lateral unnest(a.question_ids) as q(id)
+    where a.kid_id = p_kid and a.assessment_id <> p_assessment
+    union all
+    select aa.question_id, aa.answered_at
+    from public.attempts a
+    join public.attempt_answers aa on aa.attempt_id = a.id
+    where a.kid_id = p_kid and a.assessment_id <> p_assessment and a.question_ids is null
+    union all
+    select d.question_id, d.answered_at from public.daily_questions d
+    where d.kid_id = p_kid and d.answered_at is not null
+    union all
+    select p.question_id, p.answered_at from public.placement_questions p
+    where p.kid_id = p_kid and p.answered_at is not null
+  ), last_shown as (
+    select s.id, max(s.at) as at from shown s group by s.id
+  ), met as materialized (
+    select q.type, q.stem_md, q.options, coalesce(k.figure_source -> 'figure', q.figure) as figure, l.at
+    from last_shown l
+    join public.questions q on q.id = l.id
+    left join public.question_keys k on k.question_id = q.id
+  )
+  select q.id, max(m.at)
+  from public.assessment_questions aq
+  join public.questions q on q.id = aq.question_id
+  left join public.question_keys k on k.question_id = q.id
+  join met m on m.stem_md = q.stem_md and m.type = q.type
+  where aq.assessment_id = p_assessment
+    and coalesce(k.figure_source -> 'figure', q.figure) is not distinct from m.figure
+    and (select array_agg(o ->> 'text_md' order by o ->> 'text_md')
+         from jsonb_array_elements(case when jsonb_typeof(q.options) = 'array' then q.options else '[]' end) o)
+      is not distinct from
+        (select array_agg(o ->> 'text_md' order by o ->> 'text_md')
+         from jsonb_array_elements(case when jsonb_typeof(m.options) = 'array' then m.options else '[]' end) o)
+  group by q.id
+$$;
+
+
+ALTER FUNCTION "public"."questions_met"("p_assessment" "uuid", "p_kid" "uuid") OWNER TO "postgres";
+
+
+COMMENT ON FUNCTION "public"."questions_met"("p_assessment" "uuid", "p_kid" "uuid") IS 'The questions of an assessment that the kid has met in another quiz or exam, the daily challenge or the placement test, as the same row or a copy, with the last time (docs/adr/0191). For start-attempt only.';
+
+
+
 CREATE OR REPLACE FUNCTION "public"."queue_storage_deletion"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO ''
@@ -12061,6 +12112,11 @@ GRANT ALL ON FUNCTION "public"."publish_unit_test"("p_assessment_id" "uuid") TO 
 
 REVOKE ALL ON FUNCTION "public"."purge_auth_audit"("p_users" "uuid"[]) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."purge_auth_audit"("p_users" "uuid"[]) TO "service_role";
+
+
+
+REVOKE ALL ON FUNCTION "public"."questions_met"("p_assessment" "uuid", "p_kid" "uuid") FROM PUBLIC;
+GRANT ALL ON FUNCTION "public"."questions_met"("p_assessment" "uuid", "p_kid" "uuid") TO "service_role";
 
 
 

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { attemptReviewResponse, startAttemptResponse } from '@ig-skool/shared';
 import { spec as review } from '../get-attempt-review/logic.ts';
 import { spec as imageUrl } from '../image-url/logic.ts';
-import { advance, call, setup, type TestEnv } from '../_shared/testing/fakes.ts';
+import { advance, call, IDS, setup, type TestEnv } from '../_shared/testing/fakes.ts';
 import { LEARN } from '../_shared/testing/fake_learning.ts';
 import {
   answer,
@@ -120,6 +120,40 @@ Deno.test(
     assert.ok(tries[1]?.every((id) => !tries[0]?.includes(id)));
   },
 );
+
+Deno.test('fresh questions: an exam leaves what the kid met in quizzes for last', async () => {
+  for (let run = 0; run < 20; run++) {
+    const env = setup();
+    makePool(env, LEARN.exam1, 3);
+    const met = new Map([
+      ...[1, 2, 3, 4].map((slot) => [poolId(slot, 1), 1_000] as const),
+      ...[1, 2, 3].map((slot) => [poolId(slot, 2), 2_000] as const),
+      [poolId(4, 3), 3_000] as const,
+    ]);
+    const first = env.learning.attempts.length;
+    env.learning.met.set(`${IDS.kid1}:${LEARN.exam1}`, met);
+    const data = await startPool(env, LEARN.exam1);
+    assert.equal(env.learning.attempts.length, first + 1);
+    assert.deepEqual(data.questions.map((q) => q.question_id).sort(), [
+      poolId(1, 3),
+      poolId(2, 3),
+      poolId(3, 3),
+      poolId(4, 2),
+    ]);
+  }
+});
+
+Deno.test('fresh questions: a quiz does not ask what was met elsewhere', async () => {
+  const env = setup();
+  makePool(env, LEARN.quiz1, 2);
+  let asked = 0;
+  env.learning.questionsMet = () => {
+    asked++;
+    return Promise.resolve(new Map());
+  };
+  await startPool(env, LEARN.quiz1);
+  assert.equal(asked, 0);
+});
 
 Deno.test('fresh questions: a repeated or simultaneous start makes one draw', async () => {
   const env = setup();

@@ -4983,6 +4983,13 @@ export type Database = {
       publish_content_lesson: { Args: { p_lesson_id: string }; Returns: string };
       publish_unit_test: { Args: { p_assessment_id: string }; Returns: number };
       purge_auth_audit: { Args: { p_users: string[] }; Returns: number };
+      questions_met: {
+        Args: { p_assessment: string; p_kid: string };
+        Returns: {
+          met_at: string;
+          question_id: string;
+        }[];
+      };
       raise_notification_event: { Args: { p_entity: string; p_kind: string }; Returns: undefined };
       rate_limit_count: { Args: { p_key: string; p_window_s: number }; Returns: number };
       recompute_family_access: { Args: { parent: string }; Returns: number };

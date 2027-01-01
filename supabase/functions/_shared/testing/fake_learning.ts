@@ -346,6 +346,11 @@ export class FakeLearning implements LearningStore {
       new Map([...this.questionLessons].filter(([id]) => questionIds.includes(id))),
     );
   }
+  /** Questions a kid met outside an assessment: `kid:assessment` to question id and time. */
+  readonly met = new Map<string, Map<string, number>>();
+  questionsMet(assessmentId: string, kidId: string) {
+    return Promise.resolve(new Map(this.met.get(`${kidId}:${assessmentId}`)));
+  }
   canAccessLesson(_userId: string, lessonId: string) {
     return Promise.resolve(this.accessible.has(lessonId));
   }

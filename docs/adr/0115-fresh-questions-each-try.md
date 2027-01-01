@@ -3,6 +3,7 @@
 - Status: accepted
 - Date: 2026-12-21
 - Work item: W198
+- Extended by docs/adr/0191: an exam also leaves what the kid met elsewhere for last
 
 ## Context
 
