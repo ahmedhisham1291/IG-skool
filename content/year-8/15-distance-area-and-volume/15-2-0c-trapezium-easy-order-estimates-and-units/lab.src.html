@@ -85,15 +85,15 @@
             {
               q: 'A calculator shows 118.59 for the same trapezium. The estimate is 54. What happened?',
               options: [
-                'The half was forgotten',
                 'The estimate is wrong',
                 'The calculator is broken',
+                'The half was forgotten',
               ],
-              a: 0,
+              a: 2,
               why: [
-                '',
                 'An estimate is not exact, but it is not half as big.',
                 'It works out what you type.',
+                '',
               ],
               hint: 'What is 118.59 ÷ 2?',
               ok: '118.59 is about twice the estimate. So the ½ is missing.',
@@ -152,9 +152,9 @@
             {
               q: 'Only estimate: which area fits this trapezium?',
               pic: ['trapezium', { a: 3.9, b: 6.1, h: 2.9 }],
-              options: ['14.5 cm²', '29 cm²', '23.79 cm²'],
-              a: 0,
-              why: ['', 'That is without the half.', 'That is 3.9 × 6.1. Where is the height?'],
+              options: ['29 cm²', '23.79 cm²', '14.5 cm²'],
+              a: 2,
+              why: ['That is without the half.', 'That is 3.9 × 6.1. Where is the height?', ''],
               hint: '(4 + 6) ÷ 2 × 3.',
               ok: 'About 15. The exact area is 10 ÷ 2 × 2.9 = 14.5.',
             },

@@ -85,9 +85,9 @@
           work: [
             {
               q: 'Half of a number, plus 3, is 18. Which equation says that?',
-              options: ['[[*x* + 3/2]] = 18', '[[*x*/2]] + 3 = 18', '2*x* + 3 = 18'],
-              a: 1,
-              why: ['There the 3 is halved too.', '', 'That doubles the number.'],
+              options: ['[[*x* + 3/2]] = 18', '2*x* + 3 = 18', '[[*x*/2]] + 3 = 18'],
+              a: 2,
+              why: ['There the 3 is halved too.', 'That doubles the number.', ''],
               hint: 'First half of *x*, then + 3.',
               ok: 'Then half of *x* is 15, so *x* = 30.',
             },
@@ -138,11 +138,11 @@
             },
             {
               q: 'You take 2 from a number and multiply the result by 8. You get 40. Which equation is right?',
-              options: ['8*x* − 2 = 40', '8(*x* − 2) = 40', '8(2 − *x*) = 40'],
-              a: 1,
+              options: ['8(*x* − 2) = 40', '8*x* − 2 = 40', '8(2 − *x*) = 40'],
+              a: 0,
               why: [
-                'There only *x* is multiplied by 8.',
                 '',
+                'There only *x* is multiplied by 8.',
                 'You take 2 from the number, not the number from 2.',
               ],
               hint: 'The result is multiplied, so it needs a bracket.',

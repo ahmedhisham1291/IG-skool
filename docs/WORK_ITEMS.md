@@ -575,6 +575,10 @@ The owner put Learner 9 before Learner 8 on 31 December 2026. Chapters 1, 2, 3, 
 
 The owner asked on 31 December 2026 to go on with the labs. Done when: every lesson of Learner 8 chapter 3 (Place value and rounding) has a plain lab with the kinds of question of both books of its year, played by touch, and CI is green.
 
+## W522 Labs: the right option stands in different places
+
+In some older labs the right option of a choice question was nearly always the first one, so a kid could guess it. The owner asked on 1 January 2027 to fix it. Done when: the choices of Level 9 chapter 7 and Level 8 chapters 12, 13 and 15 are spread evenly, no lab keeps all its right options at one place (`checkLab` refuses it), and CI is green.
+
 ## W516 Exam reports
 
 Asked by the owner on 31 December 2026 (docs/adr/0186). Done when: a finished exam has a report with the grade, the mistakes, the questions and the correct answers; the kid and the parent find every report again; nothing can be saved or printed; a training exam gives 50 minutes; and CI is green.

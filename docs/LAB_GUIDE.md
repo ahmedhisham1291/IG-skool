@@ -107,7 +107,7 @@ right: write `any: true`. When the order matters, say it on the screen: give eac
 `checkLab` fails on boxes without names that lack `any`. Boxes in a sequence that shows some of its terms (`'25, '`, box, `', '`, box) have their place already. The same holds for a list in a quiz: say the order in the question, or accept every
 order.
 
-**Place of the right option**: not always the first one, and not always the same one. Spread it over the places in a lab.
+**Place of the right option**: not always the first one, and not always the same one. Spread it over the places in a lab. The test refuses a lab with three or more such questions whose right options all stand at the same place.
 
 With gaps, `why` is `[[[values], 'reason'], ...]` and `no` is what any other wrong answer gets. Also: `any: true` (any order),
 `also` (other right answers), `neg: true` (a minus key; that pad has no decimal point), `eq` (a sum shown big), `pic` (a picture:

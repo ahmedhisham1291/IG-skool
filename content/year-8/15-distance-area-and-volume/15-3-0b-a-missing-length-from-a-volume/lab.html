@@ -3203,12 +3203,12 @@
             {
               q: 'The volume is 224 cm³ and the length is 8 cm. Which triangle can be the end?',
               options: [
-                'Base 7 cm, height 8 cm',
                 'Base 7 cm, height 4 cm',
+                'Base 7 cm, height 8 cm',
                 'Base 4 cm, height 7 cm',
               ],
-              a: 0,
-              why: ['', '½ × 7 × 4 = 14, but you need 28.', '½ × 4 × 7 = 14, but you need 28.'],
+              a: 1,
+              why: ['½ × 7 × 4 = 14, but you need 28.', '', '½ × 4 × 7 = 14, but you need 28.'],
               hint: 'The end must be 224 ÷ 8 = 28 cm².',
               ok: '½ × 7 × 8 = 28.',
             },
@@ -3236,9 +3236,9 @@
             },
             {
               q: 'A prism has the volume 180 cm³, base 9 cm and height 4 cm. A student writes 180 ÷ 36 = 5 cm for the length. What went wrong?',
-              options: ['The half was forgotten', 'They must multiply', 'Nothing, it is correct'],
-              a: 0,
-              why: ['', 'Dividing is right.', 'Check: ½ × 9 × 4 × 5 = 90, not 180.'],
+              options: ['They must multiply', 'Nothing, it is correct', 'The half was forgotten'],
+              a: 2,
+              why: ['Dividing is right.', 'Check: ½ × 9 × 4 × 5 = 90, not 180.', ''],
               hint: 'Put 5 back: ½ × 9 × 4 × 5 = ?',
               ok: 'The end is 18 cm², so the length is 180 ÷ 18 = 10 cm.',
             },

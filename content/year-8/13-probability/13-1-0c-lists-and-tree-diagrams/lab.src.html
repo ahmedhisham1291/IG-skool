@@ -84,9 +84,9 @@
           list: [
             {
               q: 'You put the cards 3, 4 and 6 in a line. Which number is next in the list? 346, 364, …',
-              options: ['436', '463', '634'],
-              a: 0,
-              why: ['', '436 comes before 463.', 'First all the numbers that start with 4.'],
+              options: ['463', '436', '634'],
+              a: 1,
+              why: ['436 comes before 463.', '', 'First all the numbers that start with 4.'],
               hint: 'Now start with 4. Then the smaller card.',
               ok: '346, 364, 436, 463, 634, 643.',
             },
@@ -177,9 +177,9 @@
             },
             {
               q: 'You throw three coins. Find the probability of at least one head.',
-              options: ['[[7/8]]', '[[3/8]]', '[[1/2]]'],
-              a: 0,
-              why: ['', 'That is exactly one head.', 'That is for one coin.'],
+              options: ['[[3/8]]', '[[1/2]]', '[[7/8]]'],
+              a: 2,
+              why: ['That is exactly one head.', 'That is for one coin.', ''],
               hint: 'Only TTT has no head.',
               ok: '1 − [[1/8]] = [[7/8]].',
             },
@@ -207,11 +207,11 @@
             },
             {
               q: 'With three of the cards 2, 3, 5 and 8 you make 24 numbers. A student says that all four cards make more. Is this right?',
-              options: ['No, there are 24 again', 'Yes, there are 96', 'Yes, there are 48'],
-              a: 0,
+              options: ['Yes, there are 96', 'No, there are 24 again', 'Yes, there are 48'],
+              a: 1,
               why: [
-                '',
                 'Only one card is left for the last digit: × 1.',
+                '',
                 'Only one card is left for the last digit: × 1.',
               ],
               hint: '4 × 3 × 2 × ?',

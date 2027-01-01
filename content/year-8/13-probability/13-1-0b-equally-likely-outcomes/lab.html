@@ -2649,12 +2649,12 @@
             {
               q: 'A student says: two dice have 11 totals, from 2 to 12, so P(12) = [[1/11]]. What went wrong?',
               options: [
-                'The totals are not equally likely',
                 'There are 12 totals',
+                'The totals are not equally likely',
                 'Nothing, it is correct',
               ],
-              a: 0,
-              why: ['', 'A total of 1 is not possible.', '7 comes in 6 cells, but 12 in only one.'],
+              a: 1,
+              why: ['A total of 1 is not possible.', '', '7 comes in 6 cells, but 12 in only one.'],
               hint: 'In how many cells of the table is 12?',
               ok: 'Count cells: P(12) = [[1/36]].',
             },
@@ -2688,9 +2688,9 @@
             },
             {
               q: 'You spin a spinner with R, Y and G twice. Find the probability of no R at all.',
-              options: ['[[4/9]]', '[[2/3]]', '[[5/9]]'],
-              a: 0,
-              why: ['', 'That is for one spin.', 'That is at least one R.'],
+              options: ['[[2/3]]', '[[5/9]]', '[[4/9]]'],
+              a: 2,
+              why: ['That is for one spin.', 'That is at least one R.', ''],
               hint: 'YY, YG, …',
               ok: 'YY, YG, GY and GG. Or 1 − [[5/9]].',
             },
