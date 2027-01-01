@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Tree diagrams",
     "summary": "Find the probability of two independent events with a tree diagram.",
-    "skill": []
+    "notes_md": "## Remember\n\n**Along** the branches multiply. **Between** the ways that fit, add.\n\n## Key points\n\n- Each set of branches adds up to $1$.\n- Write a probability on every branch of the tree.\n- One path is one result: \"and\".\n- Several paths: \"or\".\n- All the ends together add up to $1$.\n\n## Example\n\nP(win) ${= 0.6}$ in each of two games\n\nBoth: ${0.6 \\times 0.6 = 0.36}$\n\nExactly one: ${0.6 \\times 0.4 + 0.4 \\times 0.6 = 0.48}$\n\n## Watch out\n\n\"At least one\" is $1 -$ P(none).\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "Both wins: ${0.6 + 0.6 = 1.2}$",
+        "why_md": "A probability is never more than $1$.",
+        "right_md": "Multiply along the branches: $0.36$."
+      },
+      {
+        "wrong_md": "Exactly one win: ${0.6 \\times 0.4 = 0.24}$",
+        "why_md": "There are two paths: win-lose and lose-win.",
+        "right_md": "${0.24 + 0.24 = 0.48}$."
+      },
+      {
+        "wrong_md": "The second set of branches adds up to $0.6$.",
+        "why_md": "Each pair of branches must add up to $1$.",
+        "right_md": "$0.6$ and $0.4$ on every pair."
+      }
+    ]
   },
   "questions": [
     {

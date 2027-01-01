@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Changing the subject",
     "summary": "Rearrange a formula to make another letter the subject.",
-    "skill": []
+    "notes_md": "## Remember\n\nThe **subject** is the letter that stands alone. To make another letter the subject, undo each step on **both sides**.\n\n## Key points\n\n- Ask first what was done to the letter, in order.\n- Undo the last step first, then the one before.\n- − undoes +, and ÷ undoes ×.\n- Do each step to the **whole** other side.\n\n## Example\n\nMake $x$ the subject of ${y = 3x + 5}$.\n\n${y - 5 = 3x}$\n\n${x = \\frac{y - 5}{3}}$\n\n## Watch out\n\nDivide everything: ${\\frac{y - 5}{3}}$, not ${y - \\frac{5}{3}}$.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "${y = 3x + 5}$, so ${x = \\frac{y}{3} - 5}$.",
+        "why_md": "You divided first. Then the $5$ must be divided too.",
+        "right_md": "Take away $5$ first: ${x = \\frac{y - 5}{3}}$."
+      },
+      {
+        "wrong_md": "${y = x - 4}$, so ${x = y - 4}$.",
+        "why_md": "The inverse of − is +.",
+        "right_md": "${x = y + 4}$."
+      },
+      {
+        "wrong_md": "${y = \\frac{x}{2}}$, so ${x = \\frac{y}{2}}$.",
+        "why_md": "The inverse of ÷ is ×.",
+        "right_md": "${x = 2y}$."
+      }
+    ]
   },
   "questions": [
     {

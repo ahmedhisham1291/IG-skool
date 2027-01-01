@@ -4,7 +4,25 @@
   "lesson": {
     "title": "A sample in proportion",
     "summary": "Choose a sample in proportion to the groups of a population.",
-    "skill": []
+    "notes_md": "## Remember\n\nEach group has the **same share** of the sample as it has of the population.\n\n## Key points\n\n- Share of a group: group ${\\div}$ population.\n- Multiply by the size of the sample.\n- Round to whole people.\n- Check: the parts add up to the sample.\n\n## Example\n\n$300$ girls and $200$ boys, sample of $50$\n\nGirls: ${\\frac{300}{500} \\times 50 = 30}$\n\nBoys: ${50 - 30 = 20}$\n\n## Watch out\n\nDivide by the **whole** population, not by the other group.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "Take the same number from each group.",
+        "why_md": "A larger group then counts too little.",
+        "right_md": "Take the numbers in proportion."
+      },
+      {
+        "wrong_md": "Girls: ${\\frac{300}{200} \\times 50 = 75}$",
+        "why_md": "You divided by the boys. The sample has only $50$.",
+        "right_md": "${\\frac{300}{500} \\times 50 = 30}$."
+      },
+      {
+        "wrong_md": "$12.4$ and $17.6$ people are in the sample.",
+        "why_md": "People are whole.",
+        "right_md": "Round: $12$ and $18$."
+      }
+    ]
   },
   "questions": [
     {

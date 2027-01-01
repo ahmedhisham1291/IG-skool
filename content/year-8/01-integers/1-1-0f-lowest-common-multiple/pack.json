@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Lowest common multiple",
     "summary": "Find the LCM of two numbers from their prime factors.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\nThe **lowest common multiple** (LCM) is the smallest number that is in both times tables.\n\n## Key points\n\n- Small numbers: list the multiples until the lists meet.\n- Large numbers: write each one as a product of primes.\n- Take **every** prime, each with its **highest** power.\n- Multiply them. The result is in both times tables.\n- For two numbers, HCF × LCM is their product.\n\n## Example\n\n${12 = 2^2 \\times 3}$ and ${30 = 2 \\times 3 \\times 5}$.\n\nLCM ${= 2^2 \\times 3 \\times 5 = 60}$.\n\n## Watch out\n\nThe LCM is never smaller than the larger number.\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "The LCM of $6$ and $8$ is $48$, because ${6 \\times 8 = 48}$.",
+        "why_md": "$48$ is a common multiple, but not the lowest one.",
+        "right_md": "$6$, $12$, $18$, $24$ and $8$, $16$, $24$: the LCM is $24$."
+      },
+      {
+        "wrong_md": "The LCM of $12$ and $30$ is ${2 \\times 3 = 6}$.",
+        "why_md": "These are the primes that both share. That gives the highest common factor.",
+        "right_md": "Take every prime with its highest power: ${2^2 \\times 3 \\times 5 = 60}$."
+      },
+      {
+        "wrong_md": "For ${2^3 \\times 3}$ and ${2^2 \\times 5}$, use $2^5$.",
+        "why_md": "The powers are not added. $2^3$ holds $2^2$ already.",
+        "right_md": "Use $2^3$: the LCM is ${2^3 \\times 3 \\times 5 = 120}$."
+      }
+    ]
   },
   "questions": [
     {

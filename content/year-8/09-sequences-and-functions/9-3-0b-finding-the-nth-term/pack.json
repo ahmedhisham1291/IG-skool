@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Finding the nth term",
     "summary": "Find the nth term of a linear sequence.",
-    "skill": []
+    "notes_md": "## Remember\n\nFor a linear sequence the **$n$th term** is ${dn + c}$. The number $d$ is the **difference** between the terms.\n\n## Key points\n\n- Find the difference. Write it in front of $n$.\n- Compare the first term with $d$. What must you add or subtract?\n- That number is $c$.\n- Check with another term.\n\n## Example\n\n$9$, $14$, $19$, $24$: the difference is $5$.\n\n${5 \\times 1 = 5}$, and ${5 + 4 = 9}$, so ${5n + 4}$.\n\nCheck ${n = 3}$: ${15 + 4 = 19}$ ✓\n\n## Watch out\n\nIf the terms go down, the difference is negative: $20$, $17$, $14$ is ${-3n + 23}$.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "$9$, $14$, $19$ is ${n + 5}$.",
+        "why_md": "That is the step from term to term, not the $n$th term.",
+        "right_md": "The difference goes in front of $n$: ${5n + 4}$."
+      },
+      {
+        "wrong_md": "$9$, $14$, $19$ is ${5n + 9}$.",
+        "why_md": "Test it: ${n = 1}$ gives $14$, not $9$.",
+        "right_md": "${5 \\times 1 + 4 = 9}$, so ${5n + 4}$."
+      },
+      {
+        "wrong_md": "$20$, $17$, $14$ is ${3n + 17}$.",
+        "why_md": "The terms go down, so the difference is $-3$.",
+        "right_md": "${-3n + 23}$."
+      }
+    ]
   },
   "questions": [
     {

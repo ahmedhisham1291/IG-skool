@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Solving two-sided inequalities",
     "summary": "Solve a two-sided inequality and show it on a number line.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\nDo the same to **all three parts** of a two-sided inequality until $x$ stands alone in the middle.\n\n## Key points\n\n- Undo the last step first.\n- Multiply or divide by a **negative** number: turn both signs round.\n- ${<}$ leaves its end out, ${\\le}$ takes it in.\n- Integers that fit: list them, and do not forget $0$.\n\n## Example\n\n${1 < 2x + 5 \\le 11}$\n\nSubtract $5$: ${-4 < 2x \\le 6}$\n\nDivide by $2$: ${-2 < x \\le 3}$\n\n## Watch out\n\nHere the integers are $-1$, $0$, $1$, $2$ and $3$. The $-2$ is out.\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "${1 < 2x + 5 \\le 11}$, so ${1 < 2x \\le 6}$.",
+        "why_md": "The $5$ must go from the left part too.",
+        "right_md": "${-4 < 2x \\le 6}$."
+      },
+      {
+        "wrong_md": "${-6 < -2x < 4}$, so ${3 < x < -2}$.",
+        "why_md": "Dividing by a negative number turns the signs.",
+        "right_md": "${3 > x > -2}$, so ${-2 < x < 3}$."
+      },
+      {
+        "wrong_md": "The integers in ${-2 < x \\le 3}$ are $-2$ to $3$.",
+        "why_md": "The sign ${<}$ leaves $-2$ out.",
+        "right_md": "$-1$, $0$, $1$, $2$, $3$."
+      }
+    ]
   },
   "questions": [
     {

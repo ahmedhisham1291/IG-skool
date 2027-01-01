@@ -4,7 +4,25 @@
   "lesson": {
     "title": "A function as an equation",
     "summary": "Write a function machine as an equation.",
-    "skill": []
+    "notes_md": "## Remember\n\nA function machine with input $x$ and output $y$ is the same as an **equation** ${y = \\ldots}$ Write the steps in order.\n\n## Key points\n\n- Add or subtract first and **then** multiply or square? Write a bracket: ${y = 3(x + 2)}$.\n- Put each input in to get its output.\n- Inverse: undo the steps from last to first.\n- Check with one pair of numbers.\n\n## Example\n\nMultiply by $3$, then square: ${y = (3x)^2}$.\n\nSquare, then multiply by $3$: ${y = 3x^2}$.\n\nFor ${x = 2}$: $36$ and $12$.\n\n## Watch out\n\nWith a square, two inputs can have the same output: ${x = 3}$ and ${x = -3}$.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "Add $2$, then multiply by $3$: ${y = 3x + 2}$.",
+        "why_md": "The $2$ must be multiplied too.",
+        "right_md": "${y = 3(x + 2)}$."
+      },
+      {
+        "wrong_md": "${y = 2x^2}$ with ${x = 3}$ is $36$.",
+        "why_md": "Square first, then double.",
+        "right_md": "${2 \\times 9 = 18}$."
+      },
+      {
+        "wrong_md": "${x^2 = 25}$, so ${x = 5}$ only.",
+        "why_md": "$(-5)^2$ is $25$ too.",
+        "right_md": "${x = 5}$ or ${x = -5}$."
+      }
+    ]
   },
   "questions": [
     {

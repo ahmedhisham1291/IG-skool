@@ -4,7 +4,25 @@
   "lesson": {
     "title": "The family of quadrilaterals",
     "summary": "Place quadrilaterals in a family tree.",
-    "skill": []
+    "notes_md": "## Remember\n\nA special shape has **all** the properties of its parent, and one more. So every square is a rectangle, and every rectangle is a parallelogram.\n\n## Key points\n\n- Trapezium: one pair of parallel sides.\n- Parallelogram: two pairs.\n- Rhombus: a parallelogram with equal sides.\n- Rectangle: a parallelogram with right angles.\n- Square: both a rhombus and a rectangle.\n\n## Example\n\nAll angles $90^\\circ$, but not all sides equal: a rectangle that is not a square.\n\n## Watch out\n\nIt does not work backwards: not every rectangle is a square.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "A square is not a rectangle, because its sides are equal.",
+        "why_md": "A rectangle needs four right angles, and a square has them.",
+        "right_md": "A square is a special rectangle."
+      },
+      {
+        "wrong_md": "Every parallelogram is a rectangle.",
+        "why_md": "A parallelogram can have slanting sides.",
+        "right_md": "Every rectangle is a parallelogram."
+      },
+      {
+        "wrong_md": "A kite is a parallelogram, because it has equal sides.",
+        "why_md": "The equal sides of a kite are next to each other, and it need not have parallel sides.",
+        "right_md": "A rhombus is a special kite **and** a parallelogram."
+      }
+    ]
   },
   "questions": [
     {

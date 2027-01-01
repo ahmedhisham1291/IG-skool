@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Chance experiments",
     "summary": "Compare relative frequency with probability as samples grow.",
-    "skill": []
+    "notes_md": "## Remember\n\n**Relative frequency** ${=}$ how often it happened ${\\div}$ number of trials. With many trials it comes close to the probability.\n\n## Key points\n\n- Expected number ${=}$ probability ${\\times}$ trials.\n- On a graph it jumps at first and then settles.\n- A flat line on the graph shows the theoretical probability.\n- Far away after many trials: perhaps not fair.\n\n## Example\n\n$200$ throws, $38$ sixes: ${38 \\div 200 = 0.19}$\n\nTheoretical: ${\\frac{1}{6} \\approx 0.17}$. They are close.\n\n## Watch out\n\nA few trials tell you little.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "$2$ sixes in $5$ throws, so the die is not fair.",
+        "why_md": "Five throws are too few.",
+        "right_md": "Throw it a few hundred times first."
+      },
+      {
+        "wrong_md": "P ${= 0.4}$, so in $50$ trials it happens exactly $20$ times.",
+        "why_md": "$20$ is what you expect, not a promise.",
+        "right_md": "It happens about $20$ times."
+      },
+      {
+        "wrong_md": "The relative frequency is $38$.",
+        "why_md": "That is the frequency.",
+        "right_md": "Divide by the trials: ${38 \\div 200 = 0.19}$."
+      }
+    ]
   },
   "questions": [
     {
@@ -334,108 +352,248 @@
         "value": 90,
         "units": ["wins"]
       }
+    },
+    {
+      "ref": "own-112-12-4-0a-k4-1",
+      "stem_md": "A fair coin is thrown $1000$ times. A graph shows the relative frequency of heads after each throw. What do you expect to see?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Think of a few throws first: each one changes the relative frequency a lot. After many throws, one more changes very little.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "It is exactly $0.5$ after every throw"
+        },
+        {
+          "id": "b",
+          "text_md": "It goes down to $0$"
+        },
+        {
+          "id": "c",
+          "text_md": "It jumps at first and then stays close to $0.5$"
+        },
+        {
+          "id": "d",
+          "text_md": "It goes up in a straight line to $1000$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-112-12-4-0a-k4-2",
+      "stem_md": "A spinner has $5$ equal parts, and one is red. A dashed line on the graph shows the theoretical probability of red. At which height is it?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The theoretical probability does not change with the number of spins. One of five equal parts is red, so write this as a decimal.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$1$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-112-12-4-0a-k4-3",
+      "stem_md": "After $800$ throws of a die, the relative frequency of a six is $0.31$. What is the most likely reason?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare with the theoretical probability, $\\frac{1}{6} \\approx 0.17$. After so many throws of a fair die, the two should be close.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "There were too few throws"
+        },
+        {
+          "id": "b",
+          "text_md": "The next throws must be low"
+        },
+        {
+          "id": "c",
+          "text_md": "The die is not fair"
+        },
+        {
+          "id": "d",
+          "text_md": "A fair die gives a six about $31$ times in $100$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-112-12-4-0a-k4-4",
+      "stem_md": "Two friends test the same spinner, one with $20$ spins and one with $500$. Whose relative frequency is probably closer to the theoretical probability?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Ask how much a few lucky spins can change each result. The more trials there are, the less they count.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The one who spins faster"
+        },
+        {
+          "id": "b",
+          "text_md": "They must be the same"
+        },
+        {
+          "id": "c",
+          "text_md": "The one with $20$ spins"
+        },
+        {
+          "id": "d",
+          "text_md": "The one with $500$ spins"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
     }
   ],
   "quiz": {
     "title": "Chance experiments: practice",
     "questions": [
       {
-        "ref": "bank-t237-1",
+        "ref": "own-112-12-4-0a-k4-1",
         "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "own-112-12-4-0a-k4-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-112-12-4-0a-k4-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-112-12-4-0a-k4-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t237-1",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "bank-t237-2",
         "marks": 1,
-        "slot": 1
+        "slot": 2
       },
       {
         "ref": "bank-t237-3",
         "marks": 1,
-        "slot": 2
+        "slot": 3
       },
       {
         "ref": "bank-t237-4",
         "marks": 1,
-        "slot": 2
+        "slot": 3
       },
       {
         "ref": "own-112-12-4-0a-k1-1",
         "marks": 1,
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "own-112-12-4-0a-k1-2",
         "marks": 1,
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "own-112-12-4-0a-k1-3",
         "marks": 1,
-        "slot": 4
+        "slot": 5
       },
       {
         "ref": "own-112-12-4-0a-k1-4",
         "marks": 1,
-        "slot": 4
+        "slot": 5
       },
       {
         "ref": "own-112-12-4-0a-k2-1",
         "marks": 1,
-        "slot": 5
+        "slot": 6
       },
       {
         "ref": "own-112-12-4-0a-k2-2",
         "marks": 1,
-        "slot": 5
+        "slot": 6
       },
       {
         "ref": "own-112-12-4-0a-k2-3",
         "marks": 1,
-        "slot": 6
+        "slot": 7
       },
       {
         "ref": "own-112-12-4-0a-k2-4",
         "marks": 1,
-        "slot": 6
-      },
-      {
-        "ref": "bank-t236-1",
-        "marks": 2,
         "slot": 7
-      },
-      {
-        "ref": "bank-t236-2",
-        "marks": 2,
-        "slot": 7
-      },
-      {
-        "ref": "bank-t236-3",
-        "marks": 2,
-        "slot": 8
-      },
-      {
-        "ref": "bank-t236-4",
-        "marks": 2,
-        "slot": 8
       },
       {
         "ref": "own-112-12-4-0a-k3-1",
         "marks": 2,
-        "slot": 9
+        "slot": 8
       },
       {
         "ref": "own-112-12-4-0a-k3-2",
         "marks": 2,
-        "slot": 9
+        "slot": 8
       },
       {
         "ref": "own-112-12-4-0a-k3-3",
         "marks": 2,
-        "slot": 10
+        "slot": 8
       },
       {
         "ref": "own-112-12-4-0a-k3-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t236-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t236-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t236-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t236-4",
         "marks": 2,
         "slot": 10
       }

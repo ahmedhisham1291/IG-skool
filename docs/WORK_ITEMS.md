@@ -633,6 +633,10 @@ Asked by the owner on 31 December 2026: an Android app to install from a link th
 
 Asked by the owner on 1 January 2027: publish the newest build on the App Store. Done when: the pictures say "Level" and show the lab at its full size, the texts match what is live, and build 13 is on TestFlight.
 
+## W553 Levels 8 and 9: the gaps in notes, quizzes and chapter exams
+
+Asked by the owner on 1 January 2027, before more labs of Level 7. Every lesson of Levels 8 and 9 gets its notes card and three common mistakes (68 had none), and the topics of the books that only the labs taught get quiz questions and exam questions (25 kinds). Done when: no lesson of the two levels is without notes, each topic is in notes, quiz and exam, no old question is lost, and CI is green. ADR 0194. The videos stay as they are.
+
 ## W552 Level 7 chapter 3: all labs
 
 The next chapter after W551: a lesson lab for both lessons of chapter 3 (place value and rounding). Done when: both lessons have their lab, every goal of sections 3.1 and 3.2 is in one of them, and CI is green. Next: chapters 4 to 16.

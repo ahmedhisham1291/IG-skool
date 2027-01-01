@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Negative indices",
     "summary": "Understand a negative index as one over a power.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\nA **negative index** means \"one over\": ${a^{-n} = \\frac{1}{a^n}}$.\n\n## Key points\n\n- The power $0$ gives $1$: ${a^0 = 1}$.\n- Multiply powers of the same base: **add** the indices.\n- Divide them: **subtract** the indices.\n- A power of a power: **multiply** the indices.\n- These rules work for negative indices too, but only when the base is the same.\n\n## Example\n\n${5^{-2} = \\frac{1}{5^2} = \\frac{1}{25}}$\n\n${3^4 \\div 3^6 = 3^{4 - 6} = 3^{-2} = \\frac{1}{9}}$\n\n## Watch out\n\n$5^{-2}$ is not negative. It is a small positive number.\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "${5^{-2} = -25}$",
+        "why_md": "The minus in the index does not make the number negative.",
+        "right_md": "${5^{-2} = \\frac{1}{25}}$."
+      },
+      {
+        "wrong_md": "${2^{-3} = \\frac{1}{6}}$",
+        "why_md": "$2^3$ is ${2 \\times 2 \\times 2}$, not ${2 \\times 3}$.",
+        "right_md": "${2^{-3} = \\frac{1}{8}}$."
+      },
+      {
+        "wrong_md": "${7^3 \\div 7^{-2} = 7^1}$",
+        "why_md": "You subtract a negative number, so you add.",
+        "right_md": "${7^{3 - (-2)} = 7^5}$."
+      }
+    ]
   },
   "questions": [
     {

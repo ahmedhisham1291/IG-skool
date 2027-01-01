@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Substituting into expressions",
     "summary": "Substitute numbers, including negatives, into an expression.",
-    "skill": []
+    "notes_md": "## Remember\n\n**Substitute**: put the number in the place of the letter, in brackets when it is negative. Then follow the order of operations.\n\n## Key points\n\n- Brackets, powers, × and ÷, then + and −.\n- In $3x^2$, square first, then × 3.\n- A fraction line works like a bracket.\n- A **counter-example** is one case that shows that a statement is false.\n\n## Example\n\n${2x^2 - 5x}$ with ${x = -3}$\n\n${2 \\times 9 - 5 \\times (-3) = 18 + 15 = 33}$\n\n## Watch out\n\n${(-3)^2 = 9}$, but ${(-3)^3 = -27}$.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "$2x^2$ with ${x = -3}$ is $36$.",
+        "why_md": "That is ${(2 \\times (-3))^2}$. Only $x$ is squared.",
+        "right_md": "${2 \\times 9 = 18}$."
+      },
+      {
+        "wrong_md": "$-5x$ with ${x = -3}$ is $-15$.",
+        "why_md": "Minus times minus is plus.",
+        "right_md": "${-5 \\times (-3) = 15}$."
+      },
+      {
+        "wrong_md": "\"$x^2$ is always greater than $x$.\"",
+        "why_md": "One counter-example is enough: try ${x = 0.5}$.",
+        "right_md": "${0.5^2 = 0.25}$ is less than $0.5$, so the statement is false."
+      }
+    ]
   },
   "questions": [
     {
@@ -260,108 +278,248 @@
       "answer_key": {
         "value": 31
       }
+    },
+    {
+      "ref": "own-102-2-1-0a-k2-1",
+      "stem_md": "Hana says: \"$n^2$ is always greater than $n$.\" Which value of $n$ is a counter-example?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A counter-example makes the statement false. Work out $n^2$ for each value and compare it with $n$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$n = 10$"
+        },
+        {
+          "id": "b",
+          "text_md": "$n = 2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$n = -3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n = 0.5$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-102-2-1-0a-k2-2",
+      "stem_md": "Ali says: \"$2x$ is always greater than $x$.\" Which value of $x$ shows that he is wrong?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Work out $2x$ for each value and compare it with $x$. One value that does not fit is enough.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = 0.5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = 100$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = 1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = -4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-102-2-1-0a-k2-3",
+      "stem_md": "Mona says: \"$x^3$ is never negative.\" Which value of $x$ is a counter-example?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look for a value whose cube is below zero. Three negative factors give a negative number.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$x = 3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$x = -2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x = 0$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x = 0.1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-102-2-1-0a-k2-4",
+      "stem_md": "What is a counter-example?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Think of a statement that says \"always\". Ask how many cases you need to break it.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "An example with a negative number"
+        },
+        {
+          "id": "b",
+          "text_md": "A second way to work something out"
+        },
+        {
+          "id": "c",
+          "text_md": "One case that shows that a statement is always true"
+        },
+        {
+          "id": "d",
+          "text_md": "One case that shows that a statement is false"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
     }
   ],
   "quiz": {
     "title": "Substituting into expressions: practice",
     "questions": [
       {
-        "ref": "bank-t118-1",
-        "marks": 2,
+        "ref": "own-102-2-1-0a-k2-1",
+        "marks": 1,
         "slot": 1
       },
       {
-        "ref": "bank-t118-2",
-        "marks": 2,
+        "ref": "own-102-2-1-0a-k2-2",
+        "marks": 1,
         "slot": 1
       },
       {
-        "ref": "bank-t118-3",
-        "marks": 2,
+        "ref": "own-102-2-1-0a-k2-3",
+        "marks": 1,
         "slot": 2
       },
       {
-        "ref": "bank-t118-4",
-        "marks": 2,
+        "ref": "own-102-2-1-0a-k2-4",
+        "marks": 1,
         "slot": 2
-      },
-      {
-        "ref": "bank-t119-1",
-        "marks": 2,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t119-2",
-        "marks": 2,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t119-3",
-        "marks": 2,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t119-4",
-        "marks": 2,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t120-1",
-        "marks": 2,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t120-2",
-        "marks": 2,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t120-3",
-        "marks": 2,
-        "slot": 6
-      },
-      {
-        "ref": "bank-t120-4",
-        "marks": 2,
-        "slot": 6
       },
       {
         "ref": "bank-t287-1",
         "marks": 2,
-        "slot": 7
+        "slot": 3
       },
       {
         "ref": "bank-t287-2",
         "marks": 2,
-        "slot": 7
+        "slot": 3
       },
       {
         "ref": "bank-t287-3",
         "marks": 2,
-        "slot": 8
+        "slot": 3
       },
       {
         "ref": "bank-t287-4",
         "marks": 2,
-        "slot": 8
+        "slot": 3
       },
       {
         "ref": "own-102-2-1-0a-k1-1",
         "marks": 2,
-        "slot": 9
+        "slot": 4
       },
       {
         "ref": "own-102-2-1-0a-k1-2",
         "marks": 2,
-        "slot": 9
+        "slot": 4
       },
       {
         "ref": "own-102-2-1-0a-k1-3",
         "marks": 2,
-        "slot": 10
+        "slot": 4
       },
       {
         "ref": "own-102-2-1-0a-k1-4",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t118-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t118-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t118-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t118-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t119-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t119-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t119-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t119-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t120-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t120-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t120-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t120-4",
         "marks": 2,
         "slot": 10
       }

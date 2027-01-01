@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Misleading conclusions",
     "summary": "Spot a misleading graph or conclusion.",
-    "skill": []
+    "notes_md": "## Remember\n\nBefore you believe a graph or a claim, ask: **Is the scale fair? Who was asked? How many?**\n\n## Key points\n\n- An axis that does not start at $0$ makes differences look larger.\n- A picture that is twice as high **and** twice as wide looks four times as large.\n- A small or biased sample says little.\n- One very large value pulls the mean up.\n\n## Example\n\nBars for $98$ and $100$ on an axis from $96$: the second bar looks twice as high.\n\n## Watch out\n\nA true number can still give a wrong impression.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "The bar is twice as high, so the value is twice as large.",
+        "why_md": "That is true only if the axis starts at $0$.",
+        "right_md": "Read the numbers on the axis."
+      },
+      {
+        "wrong_md": "\"$8$ out of $10$ like it\", so $80\\%$ of all people like it.",
+        "why_md": "Only ten people were asked.",
+        "right_md": "You need a large, random sample."
+      },
+      {
+        "wrong_md": "The mean pay is $20\\,000$, so most workers get about that.",
+        "why_md": "One very high pay can raise the mean.",
+        "right_md": "Look at the median."
+      }
+    ]
   },
   "questions": [
     {

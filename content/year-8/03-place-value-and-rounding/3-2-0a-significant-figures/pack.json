@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Significant figures",
     "summary": "Round a number to a given number of significant figures.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\nThe **first significant figure** is the first digit that is not $0$. Count from there.\n\n## Key points\n\n- Keep as many figures as you need. The next digit decides: $5$ or more goes up.\n- In a large number, fill the places with zeros.\n- Give a sensible accuracy: about as many figures as the numbers in the question.\n\n## Example\n\n$0.05072$ to $2$ s.f. is $0.051$.\n\n$6374$ to $1$ s.f. is $6000$.\n\n## Watch out\n\nZeros in front do not count. Zeros between other figures do.\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "$6374$ to $1$ s.f. is $6$.",
+        "why_md": "The zeros that hold the places are missing.",
+        "right_md": "$6000$."
+      },
+      {
+        "wrong_md": "$0.0482$ to $2$ s.f. is $0.05$.",
+        "why_md": "That is $2$ decimal places. Start to count at the $4$.",
+        "right_md": "$0.048$."
+      },
+      {
+        "wrong_md": "$3.98$ to $2$ s.f. is $4$.",
+        "why_md": "The $0$ at the end is the second figure. You must write it.",
+        "right_md": "$4.0$."
+      }
+    ]
   },
   "questions": [
     {
@@ -686,6 +704,126 @@
         "value": 11,
         "form": "number"
       }
+    },
+    {
+      "ref": "own-3-3-2-0a-k1-1",
+      "stem_md": "Nour divides $52$ pounds by $7$ pens. Her calculator shows $7.428571$. Which price for one pen has a sensible accuracy?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Money is paid in pounds and piastres, so two decimal places are enough. More digits cannot be paid, and $10$ is too rough.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$7.43$ pounds"
+        },
+        {
+          "id": "b",
+          "text_md": "$7.4286$ pounds"
+        },
+        {
+          "id": "c",
+          "text_md": "$10$ pounds"
+        },
+        {
+          "id": "d",
+          "text_md": "$7.428571$ pounds"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-3-3-2-0a-k1-2",
+      "stem_md": "A rope of $10$ m is cut into $3$ equal pieces. You measure with a ruler that shows millimetres. Which length is sensible?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Think of what the ruler can show: $1$ mm is $0.001$ m, so you can use three decimal places and no more.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3.33333$ m"
+        },
+        {
+          "id": "b",
+          "text_md": "$3$ m"
+        },
+        {
+          "id": "c",
+          "text_md": "$3.3333333$ m"
+        },
+        {
+          "id": "d",
+          "text_md": "$3.333$ m"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-3-3-2-0a-k1-3",
+      "stem_md": "Two lengths are measured as $4.2$ m and $3.7$ m. Their product is $15.54$. Which area has a sensible accuracy?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The measurements have two significant figures, so the answer should have about two as well. More figures would say that we know it better than we do.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$15.540$ m$^2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$15.5400$ m$^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$20$ m$^2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$16$ m$^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-3-3-2-0a-k1-4",
+      "stem_md": "The exact number of people at a concert was $41\\,873$. A newspaper wants a number that ends in three zeros and is as close as possible. Which one?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Round to the nearest thousand: look at the hundreds digit. Here it is $8$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$41\\,900$"
+        },
+        {
+          "id": "b",
+          "text_md": "$42\\,000$"
+        },
+        {
+          "id": "c",
+          "text_md": "$40\\,000$"
+        },
+        {
+          "id": "d",
+          "text_md": "$41\\,000$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
     }
   ],
   "quiz": {
@@ -752,142 +890,162 @@
         "slot": 3
       },
       {
+        "ref": "own-3-3-2-0a-k1-1",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-3-3-2-0a-k1-2",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-3-3-2-0a-k1-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-3-3-2-0a-k1-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
         "ref": "bank-t025-1",
         "marks": 2,
-        "slot": 4
+        "slot": 5
       },
       {
         "ref": "bank-t025-2",
         "marks": 2,
-        "slot": 4
+        "slot": 5
       },
       {
         "ref": "bank-t025-3",
         "marks": 2,
-        "slot": 4
+        "slot": 5
       },
       {
         "ref": "bank-t025-4",
         "marks": 2,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t026-1",
-        "marks": 2,
         "slot": 5
-      },
-      {
-        "ref": "bank-t026-2",
-        "marks": 2,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t026-3",
-        "marks": 2,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t026-4",
-        "marks": 2,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t028-1",
-        "marks": 2,
-        "slot": 6
-      },
-      {
-        "ref": "bank-t028-2",
-        "marks": 2,
-        "slot": 6
-      },
-      {
-        "ref": "bank-t028-3",
-        "marks": 2,
-        "slot": 6
-      },
-      {
-        "ref": "bank-t028-4",
-        "marks": 2,
-        "slot": 6
-      },
-      {
-        "ref": "bank-t031-1",
-        "marks": 2,
-        "slot": 7
-      },
-      {
-        "ref": "bank-t031-2",
-        "marks": 2,
-        "slot": 7
-      },
-      {
-        "ref": "bank-t031-3",
-        "marks": 2,
-        "slot": 7
-      },
-      {
-        "ref": "bank-t031-4",
-        "marks": 2,
-        "slot": 7
-      },
-      {
-        "ref": "bank-t032-1",
-        "marks": 2,
-        "slot": 8
-      },
-      {
-        "ref": "bank-t032-2",
-        "marks": 2,
-        "slot": 8
-      },
-      {
-        "ref": "bank-t032-3",
-        "marks": 2,
-        "slot": 8
-      },
-      {
-        "ref": "bank-t032-4",
-        "marks": 2,
-        "slot": 8
-      },
-      {
-        "ref": "bank-t033-1",
-        "marks": 2,
-        "slot": 9
-      },
-      {
-        "ref": "bank-t033-2",
-        "marks": 2,
-        "slot": 9
-      },
-      {
-        "ref": "bank-t033-3",
-        "marks": 2,
-        "slot": 9
-      },
-      {
-        "ref": "bank-t033-4",
-        "marks": 2,
-        "slot": 9
       },
       {
         "ref": "bank-t263-1",
         "marks": 2,
-        "slot": 10
+        "slot": 5
       },
       {
         "ref": "bank-t263-2",
         "marks": 2,
-        "slot": 10
+        "slot": 5
       },
       {
         "ref": "bank-t263-3",
         "marks": 2,
-        "slot": 10
+        "slot": 5
       },
       {
         "ref": "bank-t263-4",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t026-1",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t026-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t026-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t026-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t028-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t028-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t028-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t028-4",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t031-1",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t031-2",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t031-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t031-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t032-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t032-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t032-3",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t032-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t033-1",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t033-2",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t033-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "bank-t033-4",
         "marks": 2,
         "slot": 10
       }

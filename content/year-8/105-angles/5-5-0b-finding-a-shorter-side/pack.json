@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Finding a shorter side",
     "summary": "Use Pythagoras' theorem to find a shorter side.",
-    "skill": []
+    "notes_md": "## Remember\n\nTo find a shorter side, **subtract** the squares: ${a^2 = c^2 - b^2}$.\n\n## Key points\n\n- Find the hypotenuse first: it is opposite the right angle.\n- Square it. Then square the other known side.\n- Subtract, and take the square root.\n- Right-angled or not? Check if ${a^2 + b^2 = c^2}$.\n\n## Example\n\nHypotenuse $13$ cm, one side $5$ cm\n\n${a^2 = 169 - 25 = 144}$\n\n${a = \\sqrt{144} = 12}$ cm\n\n## Watch out\n\nThe answer must be **shorter** than the hypotenuse. If not, you added.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "${a^2 = 169 + 25}$",
+        "why_md": "You add only when you look for the hypotenuse.",
+        "right_md": "${a^2 = 169 - 25 = 144}$."
+      },
+      {
+        "wrong_md": "${a = 13 - 5 = 8}$ cm",
+        "why_md": "Subtract the squares, not the sides.",
+        "right_md": "${a = \\sqrt{169 - 25} = 12}$ cm."
+      },
+      {
+        "wrong_md": "Sides $4$, $5$, $6$ make a right angle.",
+        "why_md": "${16 + 25 = 41}$, but ${6^2 = 36}$.",
+        "right_md": "It is not right-angled."
+      }
+    ]
   },
   "questions": [
     {

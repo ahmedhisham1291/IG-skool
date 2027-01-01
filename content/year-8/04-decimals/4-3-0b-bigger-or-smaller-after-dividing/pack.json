@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Bigger or smaller after dividing",
     "summary": "Say whether dividing by a decimal makes a number bigger or smaller.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\nDividing by a number **between $0$ and $1$** makes a positive number **greater**. Dividing by a number greater than $1$ makes it **smaller**.\n\n## Key points\n\n- Ask: how many of them fit in?\n- The smaller the divisor, the greater the answer.\n- Dividing by $1$ changes nothing.\n- Use this to check your answer.\n\n## Example\n\n${12 \\div 0.3}$: many pieces of $0.3$ fit into $12$.\n\n${120 \\div 3 = 40}$, and ${40 > 12}$ ✓\n\n## Watch out\n\nFor multiplying it is the other way round: ${\\times 0.3}$ makes $12$ smaller.\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "Dividing always makes a number smaller.",
+        "why_md": "That is true only when you divide by more than $1$.",
+        "right_md": "${6 \\div 0.5 = 12}$, because $12$ halves fit into $6$."
+      },
+      {
+        "wrong_md": "${12 \\div 0.3 = 4}$",
+        "why_md": "The answer must be greater than $12$.",
+        "right_md": "Multiply both by $10$: ${120 \\div 3 = 40}$."
+      },
+      {
+        "wrong_md": "${9 \\div 0.9}$ is greater than ${9 \\div 0.3}$.",
+        "why_md": "Fewer large pieces fit in.",
+        "right_md": "${9 \\div 0.9 = 10}$ and ${9 \\div 0.3 = 30}$."
+      }
+    ]
   },
   "questions": [
     {

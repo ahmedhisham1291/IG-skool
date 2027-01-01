@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Using a multiplier",
     "summary": "Use one multiplier for a percentage increase or decrease.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\nA **multiplier** does a percentage change in one step: new ${=}$ original ${\\times}$ multiplier.\n\n## Key points\n\n- Increase of $8\\%$: ${108\\% = 1.08}$.\n- Decrease of $8\\%$: ${92\\% = 0.92}$.\n- Two values: multiplier ${=}$ new ${\\div}$ original.\n- Back to the start: original ${=}$ new ${\\div}$ multiplier.\n- Above $1$ is an increase, below $1$ a decrease.\n\n## Example\n\nA value goes from $150$ to $129$.\n\n${129 \\div 150 = 0.86}$\n\n$86\\%$ is left, so it is a decrease of $14\\%$.\n\n## Watch out\n\nAn increase of $8\\%$ is ${\\times 1.08}$, not ${\\times 1.8}$.\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "An increase of $5\\%$ is ${\\times 1.5}$.",
+        "why_md": "$1.5$ is $150\\%$, an increase of $50\\%$.",
+        "right_md": "${105\\% = 1.05}$."
+      },
+      {
+        "wrong_md": "A decrease of $30\\%$ is ${\\times 0.3}$.",
+        "why_md": "That leaves only $30\\%$.",
+        "right_md": "$70\\%$ is left: ${\\times 0.7}$."
+      },
+      {
+        "wrong_md": "From $150$ to $129$ the multiplier is ${150 \\div 129}$.",
+        "why_md": "That goes from the new value back to the old one.",
+        "right_md": "New ${\\div}$ original: ${129 \\div 150 = 0.86}$."
+      }
+    ]
   },
   "questions": [
     {
@@ -470,88 +488,164 @@
         "units": ["pounds", "EGP", "LE", "£", "L.E.", "L.E", "egyptian pounds"],
         "form": "number"
       }
+    },
+    {
+      "ref": "own-10-10-2-0a-k1-1",
+      "stem_md": "The value of a machine changes from $80$ pounds to $92$ pounds.\n\nWork out the multiplier as a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The multiplier turns the old value into the new one, so divide the new value by the old one: $92 \\div 80$.\n\nThe value goes up, so the multiplier is greater than $1$.\n\nThe answer is **$1.15$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1.15,
+        "kind": "multiplier",
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-10-10-2-0a-k1-2",
+      "stem_md": "The value of a machine changes from $250$ pounds to $205$ pounds.\n\nWork out the multiplier as a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The multiplier turns the old value into the new one, so divide the new value by the old one: $205 \\div 250$.\n\nThe value goes down, so the multiplier is less than $1$.\n\nThe answer is **$0.82$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.82,
+        "kind": "multiplier",
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-10-10-2-0a-k1-3",
+      "stem_md": "The value of a machine changes from $40$ pounds to $34$ pounds.\n\nWork out the multiplier as a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The multiplier turns the old value into the new one, so divide the new value by the old one: $34 \\div 40$.\n\nThe value goes down, so the multiplier is less than $1$.\n\nThe answer is **$0.85$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 0.85,
+        "kind": "multiplier",
+        "form": "number"
+      }
+    },
+    {
+      "ref": "own-10-10-2-0a-k1-4",
+      "stem_md": "The value of a machine changes from $160$ pounds to $200$ pounds.\n\nWork out the multiplier as a decimal.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The multiplier turns the old value into the new one, so divide the new value by the old one: $200 \\div 160$.\n\nThe value goes up, so the multiplier is greater than $1$.\n\nThe answer is **$1.25$**.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 1.25,
+        "kind": "multiplier",
+        "form": "number"
+      }
     }
   ],
   "quiz": {
     "title": "Using a multiplier: practice",
     "questions": [
       {
-        "ref": "bank-t069-1",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t069-2",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t069-3",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t069-4",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t062-1",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t062-2",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t062-3",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t062-4",
-        "marks": 1,
-        "slot": 3
-      },
-      {
         "ref": "bank-t063-1",
         "marks": 1,
-        "slot": 4
+        "slot": 1
       },
       {
         "ref": "bank-t063-2",
         "marks": 1,
-        "slot": 4
+        "slot": 1
       },
       {
         "ref": "bank-t063-3",
         "marks": 1,
-        "slot": 5
+        "slot": 1
       },
       {
         "ref": "bank-t063-4",
         "marks": 1,
-        "slot": 5
+        "slot": 1
+      },
+      {
+        "ref": "bank-t069-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t069-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t069-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t069-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t062-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t062-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t062-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t062-4",
+        "marks": 1,
+        "slot": 4
       },
       {
         "ref": "bank-t073-1",
         "marks": 2,
-        "slot": 6
+        "slot": 5
       },
       {
         "ref": "bank-t073-2",
         "marks": 2,
-        "slot": 6
+        "slot": 5
       },
       {
         "ref": "bank-t073-3",
         "marks": 2,
-        "slot": 6
+        "slot": 5
       },
       {
         "ref": "bank-t073-4",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-10-10-2-0a-k1-1",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-10-10-2-0a-k1-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-10-10-2-0a-k1-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-10-10-2-0a-k1-4",
         "marks": 2,
         "slot": 6
       },

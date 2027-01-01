@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Index laws in algebra",
     "summary": "Use the index laws with letters.",
-    "notes_md": "## Remember\n\nDeal with the numbers first, then use the index laws on the letters.\n\n## Key points\n\n- Multiplying: multiply the numbers, **add** the indices.\n- Dividing: divide the numbers, **subtract** the indices.\n- ${a^4 \\times a^5 = a^9}$\n- The laws work only for the same letter.\n- In a fraction, simplify the top first, then divide by the bottom.\n\n## Example\n\n${\\frac{6x^7 \\times 2x^3}{4x^5}}$: top ${12x^{10}}$.\n\nThen ${12 \\div 4 = 3}$ and ${10 - 5 = 5}$, so ${3x^5}$.\n\n## Watch out\n\nMultiply the numbers but add the indices: ${3y^4 \\times 6y^5 = 18y^9}$, not ${9y^9}$ or ${18y^{20}}$.\n",
+    "notes_md": "## Remember\n\nDeal with the numbers first, then use the index laws on the letters.\n\n## Key points\n\n- Multiplying: multiply the numbers, **add** the indices: ${a^4 \\times a^5 = a^9}$.\n- Dividing: divide the numbers, **subtract** the indices.\n- A power of a term: the number gets the power too. ${(2x^3)^4 = 16x^{12}}$\n- The laws work only for the same letter.\n- In a fraction, simplify the top first, then divide by the bottom.\n\n## Example\n\n${\\frac{6x^7 \\times 2x^3}{4x^5}}$: top ${12x^{10}}$.\n\nThen ${12 \\div 4 = 3}$ and ${10 - 5 = 5}$, so ${3x^5}$.\n\n## Watch out\n\nMultiply the numbers but add the indices: ${3y^4 \\times 6y^5 = 18y^9}$, not ${9y^9}$ or ${18y^{20}}$.\n",
     "skill": [],
     "mistakes": [
       {
@@ -382,63 +382,135 @@
         "value": 7,
         "form": "number"
       }
+    },
+    {
+      "ref": "own-102-2-3-0a-k1-1",
+      "stem_md": "Simplify $(2x^{4})^{3}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Everything in the bracket gets the power, the number too: $2^{3} = 8$.\n\nFor the letter, a power of a power: multiply the indices, $4 \\times 3 = 12$.\n\nThe answer is **$8x^{12}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["8x^12"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-3-0a-k1-2",
+      "stem_md": "Simplify $(3a^{5})^{3}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Everything in the bracket gets the power, the number too: $3^{3} = 27$.\n\nFor the letter, a power of a power: multiply the indices, $5 \\times 3 = 15$.\n\nThe answer is **$27a^{15}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["27a^15"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-3-0a-k1-3",
+      "stem_md": "Simplify $(5y^{3})^{2}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Everything in the bracket gets the power, the number too: $5^{2} = 25$.\n\nFor the letter, a power of a power: multiply the indices, $3 \\times 2 = 6$.\n\nThe answer is **$25y^{6}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["25y^6"],
+        "form": "simplest"
+      }
+    },
+    {
+      "ref": "own-102-2-3-0a-k1-4",
+      "stem_md": "Simplify $(2m^{5})^{4}$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Everything in the bracket gets the power, the number too: $2^{4} = 16$.\n\nFor the letter, a power of a power: multiply the indices, $5 \\times 4 = 20$.\n\nThe answer is **$16m^{20}$**.",
+      "tags": ["level-1"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["16m^20"],
+        "form": "simplest"
+      }
     }
   ],
   "quiz": {
     "title": "Index laws in algebra: quiz",
     "questions": [
       {
-        "ref": "bank-t288-1",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t288-2",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t288-3",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t124-1",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t124-2",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t124-3",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t124-4",
-        "marks": 1,
-        "slot": 3
-      },
-      {
         "ref": "bank-t126-1",
         "marks": 1,
-        "slot": 4
+        "slot": 1
       },
       {
         "ref": "bank-t126-2",
         "marks": 1,
-        "slot": 4
+        "slot": 1
       },
       {
         "ref": "bank-t126-3",
         "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "bank-t288-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t288-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t288-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t288-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-102-2-3-0a-k1-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-102-2-3-0a-k1-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-102-2-3-0a-k1-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-102-2-3-0a-k1-4",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t124-1",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t124-2",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t124-3",
+        "marks": 1,
         "slot": 5
       },
       {
-        "ref": "bank-t126-4",
+        "ref": "bank-t124-4",
         "marks": 1,
         "slot": 5
       },
@@ -448,7 +520,7 @@
         "slot": 6
       },
       {
-        "ref": "bank-t288-4",
+        "ref": "bank-t126-4",
         "marks": 1,
         "slot": 6
       },

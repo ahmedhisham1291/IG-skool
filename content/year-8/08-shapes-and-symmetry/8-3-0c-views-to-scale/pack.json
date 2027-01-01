@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Views to scale",
     "summary": "Draw plans and elevations to scale.",
-    "skill": []
+    "notes_md": "## Remember\n\nA scale of $1 : n$ means that $1$ cm on the drawing is $n$ cm in real life.\n\n## Key points\n\n- From real to drawing: **divide** by $n$.\n- From drawing to real: **multiply** by $n$.\n- To find $n$: real length ${\\div}$ drawing length, in the same unit.\n- Plan: from above. Elevations: from the front and from the side.\n\n## Example\n\nA cupboard is $1.8$ m high. The scale is $1 : 20$.\n\n${180 \\div 20 = 9}$ cm on the drawing.\n\n## Watch out\n\nChange metres into centimetres **before** you use the scale.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "${1.8 \\div 20 = 0.09}$, so the drawing is $0.09$ cm high.",
+        "why_md": "$0.09$ is in metres.",
+        "right_md": "${180 \\div 20 = 9}$ cm."
+      },
+      {
+        "wrong_md": "With $1 : 5$, a real $30$ cm is $150$ cm on paper.",
+        "why_md": "The drawing is smaller than the real box.",
+        "right_md": "${30 \\div 5 = 6}$ cm."
+      },
+      {
+        "wrong_md": "The plan shows the height.",
+        "why_md": "The plan is the view from above: length and width.",
+        "right_md": "The elevations show the height."
+      }
+    ]
   },
   "questions": [
     {

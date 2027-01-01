@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Powers of 10",
     "summary": "Multiply and divide by 10 to any power, positive or negative.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\n${\\times 10^n}$ moves the digits $n$ places to the **left**. ${\\div 10^n}$ moves them $n$ places to the **right**.\n\n## Key points\n\n- A negative index turns it round: ${\\times 10^{-3}}$ is ${\\div 10^3}$.\n- ${\\div 10^{-2}}$ is ${\\times 10^2}$.\n- ${10^0 = 1}$, so it changes nothing.\n- Several powers of ten: add or subtract the indices first, then move the digits once.\n\n## Example\n\n${4.7 \\times 10^{-2} = 4.7 \\div 100 = 0.047}$\n\n${0.6 \\div 10^{-3} = 0.6 \\times 1000 = 600}$\n\n## Watch out\n\nAsk first: must the answer be greater or smaller than the number?\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "${4.7 \\times 10^{-2} = 470}$",
+        "why_md": "The index is negative, so the number gets smaller.",
+        "right_md": "$0.047$."
+      },
+      {
+        "wrong_md": "${5 \\div 10^{-1} = 0.5}$",
+        "why_md": "Dividing by a tenth is multiplying by $10$.",
+        "right_md": "$50$."
+      },
+      {
+        "wrong_md": "${2.5 \\times 10^3 = 2.5000}$",
+        "why_md": "Zeros at the end of a decimal change nothing. Move the digits.",
+        "right_md": "$2500$."
+      }
+    ]
   },
   "questions": [
     {

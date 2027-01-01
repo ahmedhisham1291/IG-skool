@@ -4,7 +4,25 @@
   "lesson": {
     "title": "The exterior angle of a triangle",
     "summary": "Use the fact that an exterior angle equals the two opposite interior angles.",
-    "skill": []
+    "notes_md": "## Remember\n\nThe **exterior angle** of a triangle is equal to the sum of the **two interior angles opposite** it.\n\n## Key points\n\n- Make one side longer. The angle outside is the exterior angle.\n- It makes $180^\\circ$ with the interior angle beside it.\n- The three interior angles make $180^\\circ$.\n- To find an opposite angle, subtract.\n- The three exterior angles add up to $360^\\circ$.\n\n## Example\n\nThe opposite interior angles are $48^\\circ$ and $67^\\circ$.\n\nExterior angle ${= 48 + 67 = 115^\\circ}$.\n\n## Watch out\n\nAdd the two angles that do **not** touch the exterior angle.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "The exterior angle is the sum of all three interior angles.",
+        "why_md": "That sum is always $180^\\circ$.",
+        "right_md": "Add only the two opposite ones."
+      },
+      {
+        "wrong_md": "The exterior angle is $360^\\circ$ minus the interior angle.",
+        "why_md": "The exterior angle lies on a straight line with it.",
+        "right_md": "It is $180^\\circ$ minus the interior angle beside it."
+      },
+      {
+        "wrong_md": "Exterior angle $120^\\circ$, one opposite angle $50^\\circ$, so the other is $170^\\circ$.",
+        "why_md": "You know the sum, so subtract.",
+        "right_md": "${120 - 50 = 70^\\circ}$."
+      }
+    ]
   },
   "questions": [
     {

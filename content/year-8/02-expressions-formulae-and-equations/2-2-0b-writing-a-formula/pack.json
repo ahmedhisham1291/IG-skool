@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Writing a formula",
     "summary": "Write a formula for a situation given in words.",
-    "skill": []
+    "notes_md": "## Remember\n\nA **formula** is a rule with an equals sign. What comes again and again is multiplied by the letter. What comes once is added.\n\n## Key points\n\n- Say what each letter stands for.\n- Say the rule in words first.\n- Then write it with letters.\n- Test it with a small number.\n- An expression has no ${=}$ sign. An equation can be solved. A formula links amounts.\n\n## Example\n\nA boat costs $50$ pounds, and $30$ pounds for each hour.\n\n${C = 50 + 30h}$. Test ${h = 2}$: ${50 + 60 = 110}$ pounds.\n\n## Watch out\n\nThe number in front of the letter is the cost for **each** one, not the cost that is paid once.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "${C = 50h + 30}$ for the boat.",
+        "why_md": "Then the $50$ pounds would be paid each hour.",
+        "right_md": "The $30$ comes again each hour: ${C = 50 + 30h}$."
+      },
+      {
+        "wrong_md": "There are $7$ days in a week, so ${w = 7d}$.",
+        "why_md": "Then $1$ day would be $7$ weeks.",
+        "right_md": "Days ${= 7 \\times}$ weeks: ${d = 7w}$."
+      },
+      {
+        "wrong_md": "${C = 50 + 30}$, so ${C = 80h}$.",
+        "why_md": "The two amounts are not alike. The $50$ is paid only once.",
+        "right_md": "${C = 50 + 30h}$ is finished."
+      }
+    ]
   },
   "questions": [
     {

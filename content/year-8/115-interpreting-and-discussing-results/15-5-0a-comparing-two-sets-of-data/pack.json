@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Comparing two sets of data",
     "summary": "Choose and draw a chart that compares two sets of data.",
-    "notes_md": "## Remember\n\nTo compare two groups, choose the chart by the question: **numbers** or **proportions**?\n\n## Key points\n\n- Dual bar chart: compare numbers, one category at a time.\n- Percentage compound bar chart: compare proportions of groups of different sizes.\n- Compound bar chart: each part and the total in one bar.\n- Grouped data: two frequency polygons on one grid; every value: a back-to-back stem-and-leaf diagram.\n- Two measurements: a scatter graph. Change over time: two time series graphs.\n\n## Example\n\nClass 8E has $24$ students and 8F has $36$.\n\nTo compare the proportion choosing each sport, use bars each ${100\\%}$ tall.\n\n## Watch out\n\nWith groups of different sizes, compare proportions, not numbers: the bigger group looks bigger anyway.",
+    "notes_md": "## Remember\n\nTo compare two groups, choose the chart by the question: **numbers** or **proportions**?\n\n## Key points\n\n- Dual bar chart: compare numbers, one category at a time.\n- Percentage compound bar chart: compare proportions of groups of different sizes.\n- Two-way table: exact numbers. Compound bar chart: each part and the total in one bar.\n- Grouped data: two frequency polygons on one grid; every value: a back-to-back stem-and-leaf diagram.\n- Two measurements: a scatter graph. Change over time: two time series graphs.\n\n## Example\n\nClass 8E has $24$ students and 8F has $36$.\n\nTo compare the proportion choosing each sport, use bars each ${100\\%}$ tall.\n\n## Watch out\n\nWith groups of different sizes, compare proportions, not numbers: the bigger group looks bigger anyway.",
     "mistakes": [
       {
         "wrong_md": "Compare the sports of a class of $24$ and a class of $36$ by their numbers.",
@@ -21,7 +21,8 @@
         "why_md": "A pie chart shows proportions of its own whole.",
         "right_md": "Use a compound bar chart: each part and the total."
       }
-    ]
+    ],
+    "skill": []
   },
   "questions": [
     {
@@ -1297,129 +1298,299 @@
       "marks": 1,
       "calculator": false,
       "tags": ["level-2", "reasoning", "choosing a chart", "representing data", "two sets of data"]
+    },
+    {
+      "ref": "own-115-15-5-0a-k1-1",
+      "stem_md": "You want to show exactly how many boys and how many girls chose each of four clubs, and every number must be easy to read. What fits best?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There are two questions for each student: boy or girl, and which club. Think of rows and columns with exact numbers.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A time series graph"
+        },
+        {
+          "id": "b",
+          "text_md": "A scatter graph"
+        },
+        {
+          "id": "c",
+          "text_md": "A frequency polygon"
+        },
+        {
+          "id": "d",
+          "text_md": "A two-way table"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-115-15-5-0a-k1-2",
+      "stem_md": "You ask two groups of people who plays chess, who plays music, and who does both. What shows \"both\" best?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Some people belong to two sets at the same time. Look for a diagram with a part that is shared.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A dual bar chart"
+        },
+        {
+          "id": "b",
+          "text_md": "A stem-and-leaf diagram"
+        },
+        {
+          "id": "c",
+          "text_md": "A Venn diagram"
+        },
+        {
+          "id": "d",
+          "text_md": "A frequency polygon"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-115-15-5-0a-k1-3",
+      "stem_md": "You have the heights of $80$ plants from two gardens in equal classes. Which charts compare the two shapes best?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "First ask if the data are counted or measured. Heights are measured and grouped here, and you want to see two shapes together.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Two pictograms"
+        },
+        {
+          "id": "b",
+          "text_md": "Two Venn diagrams"
+        },
+        {
+          "id": "c",
+          "text_md": "Two frequency polygons on one grid"
+        },
+        {
+          "id": "d",
+          "text_md": "Two scatter graphs"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-115-15-5-0a-k1-4",
+      "stem_md": "Before you choose a chart to compare two groups, what should you ask first?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A chart must fit the data and the question. Habit and size do not change what a chart can show.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Which group has the larger total?"
+        },
+        {
+          "id": "b",
+          "text_md": "Which chart did I use last time?"
+        },
+        {
+          "id": "c",
+          "text_md": "What type of data is it, and what do I want to compare?"
+        },
+        {
+          "id": "d",
+          "text_md": "How large should I draw the chart?"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
     }
   ],
   "quiz": {
     "title": "Comparing two sets of data: quiz",
     "questions": [
       {
-        "ref": "ct25-ask-proportion",
+        "ref": "own-115-15-5-0a-k1-1",
+        "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "own-115-15-5-0a-k1-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-115-15-5-0a-k1-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-115-15-5-0a-k1-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "ct25-ask-proportion",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "ct26-ask-time",
-        "slot": 1
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "ct27-ask-two-measure",
-        "slot": 1
-      },
-      {
-        "ref": "rd06-two-groups",
+        "marks": 1,
         "slot": 2
-      },
-      {
-        "ref": "ct01-dual-trips",
-        "slot": 2
-      },
-      {
-        "ref": "ct02-dual-goals",
-        "slot": 2
-      },
-      {
-        "ref": "rd54-compare-proportions",
-        "slot": 3
-      },
-      {
-        "ref": "ct03-pct-clubs",
-        "slot": 3
-      },
-      {
-        "ref": "ct04-pct-schools",
-        "slot": 3
-      },
-      {
-        "ref": "rd16-compound-or-pie",
-        "slot": 4
-      },
-      {
-        "ref": "ct05-compound-orders",
-        "slot": 4
-      },
-      {
-        "ref": "ct06-compound-books",
-        "slot": 4
-      },
-      {
-        "ref": "ct07-polygons-waits",
-        "slot": 5
-      },
-      {
-        "ref": "ct08-polygons-heights",
-        "slot": 5
-      },
-      {
-        "ref": "ct09-polygons-masses",
-        "slot": 5
-      },
-      {
-        "ref": "ct10-b2b-marks",
-        "slot": 6
-      },
-      {
-        "ref": "ct11-b2b-times",
-        "slot": 6
-      },
-      {
-        "ref": "ct12-b2b-scores",
-        "slot": 6
-      },
-      {
-        "ref": "ct13-scatter-revision",
-        "slot": 7
-      },
-      {
-        "ref": "ct14-scatter-temp",
-        "slot": 7
-      },
-      {
-        "ref": "ct15-scatter-phones",
-        "slot": 7
-      },
-      {
-        "ref": "ct16-time-cities",
-        "slot": 8
-      },
-      {
-        "ref": "ct17-time-followers",
-        "slot": 8
-      },
-      {
-        "ref": "ct18-time-prices",
-        "slot": 8
-      },
-      {
-        "ref": "ct28-reason-polygon",
-        "slot": 9
-      },
-      {
-        "ref": "ct29-reason-b2b",
-        "slot": 9
-      },
-      {
-        "ref": "ct30-reason-compound",
-        "slot": 9
       },
       {
         "ref": "ct22-wrong-one-pie",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "ct23-wrong-totals",
-        "slot": 10
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "ct24-wrong-numbers",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "rd06-two-groups",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "ct01-dual-trips",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "ct02-dual-goals",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "rd54-compare-proportions",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "ct03-pct-clubs",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "ct04-pct-schools",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "rd16-compound-or-pie",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "ct05-compound-orders",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "ct06-compound-books",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "ct07-polygons-waits",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "ct08-polygons-heights",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "ct09-polygons-masses",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "ct10-b2b-marks",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "ct11-b2b-times",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "ct12-b2b-scores",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "ct13-scatter-revision",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "ct14-scatter-temp",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "ct15-scatter-phones",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "ct16-time-cities",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "ct17-time-followers",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "ct18-time-prices",
+        "marks": 1,
+        "slot": 9
+      },
+      {
+        "ref": "ct28-reason-polygon",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "ct29-reason-b2b",
+        "marks": 1,
+        "slot": 10
+      },
+      {
+        "ref": "ct30-reason-compound",
+        "marks": 1,
         "slot": 10
       }
     ]

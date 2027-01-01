@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Multiplying by a mixed number",
     "summary": "Multiply an integer by a mixed number by partitioning.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\nChange the mixed number into an **improper fraction**. Then multiply: top times top, bottom times bottom.\n\n## Key points\n\n- ${2\\frac{3}{5} = \\frac{2 \\times 5 + 3}{5} = \\frac{13}{5}}$.\n- A whole number has the denominator $1$.\n- Cancel before you multiply, to keep the numbers small.\n- Write the answer as a mixed number in its simplest form.\n- Or split: ${6 \\times 2 + 6 \\times \\frac{1}{4} = 13\\frac{1}{2}}$.\n\n## Example\n\n${6 \\times 2\\frac{1}{4} = \\frac{6}{1} \\times \\frac{9}{4}}$\n\n${\\frac{54}{4} = \\frac{27}{2} = 13\\frac{1}{2}}$\n\n## Watch out\n\nEstimate first, to see if your answer is possible: ${6 \\times 2\\frac{1}{4}}$ is between $12$ and $18$.\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "${6 \\times 2\\frac{1}{4} = 12\\frac{1}{4}}$",
+        "why_md": "The fraction must be multiplied by $6$ too.",
+        "right_md": "${12 + 6 \\times \\frac{1}{4} = 13\\frac{1}{2}}$."
+      },
+      {
+        "wrong_md": "${2\\frac{3}{5} = \\frac{6}{5}}$",
+        "why_md": "That is ${2 \\times 3}$. You need the fifths of both wholes.",
+        "right_md": "${2 \\times 5 + 3 = 13}$, so $\\frac{13}{5}$."
+      },
+      {
+        "wrong_md": "${4 \\times \\frac{3}{7} = \\frac{12}{28}}$",
+        "why_md": "Only the top is multiplied by $4$.",
+        "right_md": "${\\frac{4}{1} \\times \\frac{3}{7} = \\frac{12}{7} = 1\\frac{5}{7}}$."
+      }
+    ]
   },
   "questions": [
     {

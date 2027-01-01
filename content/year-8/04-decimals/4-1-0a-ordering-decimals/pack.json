@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Ordering decimals",
     "summary": "Put decimals in order by comparing place by place.",
-    "skill": []
+    "notes_md": "## Remember\n\nCompare **place by place**: first the whole numbers, then the tenths, then the hundredths.\n\n## Key points\n\n- Write the numbers under each other, with the points in one line.\n- Fill empty places with $0$.\n- ${<}$ is less than, ${>}$ is greater than.\n- ${=}$ is equal to, ${\\neq}$ is not equal to.\n\n## Example\n\nOrder $0.5$, $0.45$ and $0.405$.\n\n$0.500$, $0.450$, $0.405$, so ${0.405 < 0.45 < 0.5}$.\n\n## Watch out\n\nMore digits do not make a number greater. With negative numbers the order turns round: ${-0.5 < -0.45}$.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "${0.35 > 0.4}$, because ${35 > 4}$.",
+        "why_md": "The digits stand in different places. $0.4$ is $0.40$.",
+        "right_md": "${0.40 > 0.35}$."
+      },
+      {
+        "wrong_md": "${0.7 \\neq 0.70}$",
+        "why_md": "A zero at the end changes nothing.",
+        "right_md": "${0.7 = 0.70}$."
+      },
+      {
+        "wrong_md": "${-1.2 > -1.1}$",
+        "why_md": "$-1.2$ is further to the left of $0$.",
+        "right_md": "${-1.2 < -1.1}$."
+      }
+    ]
   },
   "questions": [
     {
@@ -538,88 +556,228 @@
         "value": 6,
         "units": ["numbers"]
       }
+    },
+    {
+      "ref": "own-4-4-1-0a-k5-1",
+      "stem_md": "The sign $\\neq$ means \"is not equal to\". Which statement is true?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Compare place by place. A zero at the end of a decimal changes nothing, but a zero after the point moves the digits.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.7 \\neq 0.07$"
+        },
+        {
+          "id": "b",
+          "text_md": "$3.20 \\neq 3.2$"
+        },
+        {
+          "id": "c",
+          "text_md": "$0.5 \\neq 0.50$"
+        },
+        {
+          "id": "d",
+          "text_md": "$1.0 \\neq 1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-4-4-1-0a-k5-2",
+      "stem_md": "Which sign is right? $0.60 \\; \\square \\; 0.6$",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write both numbers with two decimal places and compare them. The zero at the end changes nothing.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$>$"
+        },
+        {
+          "id": "b",
+          "text_md": "$<$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\neq$"
+        },
+        {
+          "id": "d",
+          "text_md": "$=$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-4-4-1-0a-k5-3",
+      "stem_md": "Which two signs are both right? $0.35 \\; \\square \\; 0.4$",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write $0.4$ as $0.40$. Compare the tenths first: $3$ is less than $4$. Two different numbers are not equal.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$>$ and $\\neq$"
+        },
+        {
+          "id": "b",
+          "text_md": "$<$ and $\\neq$"
+        },
+        {
+          "id": "c",
+          "text_md": "$<$ and $=$"
+        },
+        {
+          "id": "d",
+          "text_md": "$>$ and $=$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-4-4-1-0a-k5-4",
+      "stem_md": "Which statement is false?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Test each one. $\\neq$ means \"is not equal to\", so look for a pair that is equal after all.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0.4 = 0.400$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2.50 \\neq 2.5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$1.3 > 1.28$"
+        },
+        {
+          "id": "d",
+          "text_md": "$0.09 \\neq 0.9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
     }
   ],
   "quiz": {
     "title": "Ordering decimals: practice",
     "questions": [
       {
-        "ref": "bank-t039-1",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t039-2",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t039-3",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t039-4",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "own-4-4-1-0a-k1-1",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "own-4-4-1-0a-k1-2",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "own-4-4-1-0a-k1-3",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "own-4-4-1-0a-k1-4",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "own-4-4-1-0a-k2-1",
-        "marks": 1,
-        "slot": 5
-      },
-      {
-        "ref": "own-4-4-1-0a-k2-2",
-        "marks": 1,
-        "slot": 5
-      },
-      {
-        "ref": "own-4-4-1-0a-k2-3",
-        "marks": 1,
-        "slot": 6
-      },
-      {
-        "ref": "own-4-4-1-0a-k2-4",
-        "marks": 1,
-        "slot": 6
-      },
-      {
         "ref": "own-4-4-1-0a-k3-1",
         "marks": 1,
-        "slot": 7
+        "slot": 1
       },
       {
         "ref": "own-4-4-1-0a-k3-2",
         "marks": 1,
-        "slot": 7
+        "slot": 1
       },
       {
         "ref": "own-4-4-1-0a-k3-3",
         "marks": 1,
-        "slot": 8
+        "slot": 1
       },
       {
         "ref": "own-4-4-1-0a-k3-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-4-4-1-0a-k5-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-4-4-1-0a-k5-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-4-4-1-0a-k5-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-4-4-1-0a-k5-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t039-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t039-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t039-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t039-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-4-4-1-0a-k1-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-4-4-1-0a-k1-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-4-4-1-0a-k1-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-4-4-1-0a-k1-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-4-4-1-0a-k2-1",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-4-4-1-0a-k2-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "own-4-4-1-0a-k2-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "own-4-4-1-0a-k2-4",
         "marks": 1,
         "slot": 8
       },

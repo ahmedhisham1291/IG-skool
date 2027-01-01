@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Constructing 60° and 30°",
     "summary": "Construct angles of 60° and 30° with compasses.",
-    "skill": []
+    "notes_md": "## Remember\n\nAn equilateral triangle has angles of $60^\\circ$. So two equal arcs give you $60^\\circ$, and its **bisector** gives $30^\\circ$.\n\n## Key points\n\n- Draw a line with the point $A$.\n- From $A$, draw a large arc that cuts the line at $B$.\n- Same width from $B$: cut the first arc at $C$.\n- Join $A$ and $C$: angle ${BAC = 60^\\circ}$.\n\n## Example\n\nBisect the angle of $60^\\circ$: ${60 \\div 2 = 30^\\circ}$.\n\nBisect again: $15^\\circ$.\n\n## Watch out\n\nDo not change the width of the compasses between the two arcs.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "Use a smaller width for the arc from $B$.",
+        "why_md": "Then the triangle is not equilateral.",
+        "right_md": "Keep the same width for both arcs."
+      },
+      {
+        "wrong_md": "Measure $60^\\circ$ with a protractor.",
+        "why_md": "That is drawing, not constructing.",
+        "right_md": "Use compasses and a ruler only."
+      },
+      {
+        "wrong_md": "Take half of the arc by eye to get $30^\\circ$.",
+        "why_md": "It is not exact.",
+        "right_md": "Construct the angle bisector with two equal arcs."
+      }
+    ]
   },
   "questions": [
     {

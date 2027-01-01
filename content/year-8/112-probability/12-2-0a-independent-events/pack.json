@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Independent events",
     "summary": "Decide whether two events are independent.",
-    "skill": []
+    "notes_md": "## Remember\n\nTwo events are **independent** when one does not change the other. Then P(A and B) ${=}$ P(A) ${\\times}$ P(B).\n\n## Key points\n\n- Examples: two dice, two different bags.\n- A die has no memory.\n- Put the first one back: still independent.\n- Do not put it back: the next probability changes.\n\n## Example\n\nA coin and a die: P(head and six)\n\n${\\frac{1}{2} \\times \\frac{1}{6} = \\frac{1}{12}}$\n\n## Watch out\n\n\"And\" makes the probability **smaller**, so the answer is less than each part.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "P(head and six) ${= \\frac{1}{2} + \\frac{1}{6}}$",
+        "why_md": "\"And\" means multiply.",
+        "right_md": "${\\frac{1}{2} \\times \\frac{1}{6} = \\frac{1}{12}}$."
+      },
+      {
+        "wrong_md": "After four heads, a tail is more likely.",
+        "why_md": "The coin does not remember.",
+        "right_md": "P(tail) is still $\\frac{1}{2}$."
+      },
+      {
+        "wrong_md": "Two balls from one bag, without putting back, are independent.",
+        "why_md": "After the first ball the bag has changed.",
+        "right_md": "They are **not** independent."
+      }
+    ]
   },
   "questions": [
     {

@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Finding the hypotenuse",
     "summary": "Use Pythagoras' theorem to find the longest side.",
-    "skill": []
+    "notes_md": "## Remember\n\n**Pythagoras' theorem**: in a right-angled triangle ${a^2 + b^2 = c^2}$. The **hypotenuse** $c$ is opposite the right angle.\n\n## Key points\n\n- The hypotenuse is always the longest side.\n- Square both short sides.\n- Add.\n- Take the square root, because $c^2$ is not the length yet.\n\n## Example\n\nShort sides $6$ cm and $8$ cm\n\n${c^2 = 36 + 64 = 100}$\n\n${c = \\sqrt{100} = 10}$ cm\n\n## Watch out\n\nSquare first, then add. And do not forget the square root.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "${c = 6 + 8 = 14}$ cm",
+        "why_md": "The sides are not added. Their squares are.",
+        "right_md": "${c = \\sqrt{36 + 64} = 10}$ cm."
+      },
+      {
+        "wrong_md": "${c = 100}$ cm",
+        "why_md": "$100$ is $c^2$.",
+        "right_md": "${c = \\sqrt{100} = 10}$ cm."
+      },
+      {
+        "wrong_md": "${6^2 + 8^2 = 12 + 16 = 28}$",
+        "why_md": "$6^2$ is ${6 \\times 6}$, not ${6 \\times 2}$.",
+        "right_md": "${36 + 64 = 100}$."
+      }
+    ]
   },
   "questions": [
     {

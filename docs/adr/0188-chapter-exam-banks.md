@@ -18,7 +18,7 @@ The owner, 1 January 2027, after the quizzes (docs/adr/0187): each chapter exam 
 - **Slots** (`arrange.mjs`). A template is never split over two slots, so an attempt asks it once at most, and the second attempt asks other questions. Questions of one lesson share a slot before others do.
 - **Old questions stay**, with their text, key and marks; only the slot number may change.
 - **Where the bank is too small** for the size, the exam also holds the quizzes' own templates, the spare questions of the lessons (in the ten new exams), and templates written for the exams alone (`tooling/chapter-exams/bank-*.mjs`): our own words and numbers, for the topics of the lessons.
-- **Up to 200 questions** in one assessment (`ASSESSMENT_QUESTIONS_MAX`), as many as a pack holds; it was 100.
+- **Up to 200 questions** in one assessment (`ASSESSMENT_QUESTIONS_MAX`), as many as a pack holds; it was 100. Since [0194](0194-larger-exam-banks.md) it is 240.
 - **The lesson of a question.** An added question names the lesson that teaches it (`teaches`), so its review links to that lesson, as in the training exams. The content check now tells a training exam by its unit, which holds no lessons.
 
 ## Consequences

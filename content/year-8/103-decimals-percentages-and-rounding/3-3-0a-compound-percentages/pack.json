@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Compound percentages",
     "summary": "Apply a percentage change again and again with a multiplier.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\nWhen a percentage change happens again and again, multiply by the multiplier each time: final ${=}$ start ${\\times}$ multiplier$^n$.\n\n## Key points\n\n- $n$ is the number of times.\n- Increase of $5\\%$: ${\\times 1.05}$. Decrease of $5\\%$: ${\\times 0.95}$.\n- Different changes: multiply the different multipliers.\n- Each change is of the **new** amount.\n\n## Example\n\n$2000$ pounds grows by $10\\%$ a year for $3$ years.\n\n${2000 \\times 1.1^3 = 2662}$ pounds\n\n## Watch out\n\nDo not add the percentages: $10\\%$ three times is more than $30\\%$.\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "$10\\%$ for $3$ years is $30\\%$, so $2600$.",
+        "why_md": "The second year grows on the new amount.",
+        "right_md": "${2000 \\times 1.1^3 = 2662}$."
+      },
+      {
+        "wrong_md": "A loss of $20\\%$ a year is ${\\times 0.2^n}$.",
+        "why_md": "$0.2$ is what is lost. $0.8$ is what is left.",
+        "right_md": "${\\times 0.8^n}$."
+      },
+      {
+        "wrong_md": "Up $20\\%$, then down $20\\%$: no change.",
+        "why_md": "The $20\\%$ down is of a greater amount.",
+        "right_md": "${1.2 \\times 0.8 = 0.96}$: a loss of $4\\%$."
+      }
+    ]
   },
   "questions": [
     {

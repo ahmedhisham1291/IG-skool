@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Subtracting mixed numbers",
     "summary": "Subtract one mixed number from another.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\nSubtract the whole numbers, then the fractions. If the second fraction is too large, **take one whole apart**.\n\n## Key points\n\n- Give the fractions the same denominator.\n- One whole is $\\frac{6}{6}$, $\\frac{8}{8}$ and so on.\n- Or change both into improper fractions.\n- Simplify the answer.\n\n## Example\n\n${5\\frac{1}{6} - 2\\frac{1}{2} = 5\\frac{1}{6} - 2\\frac{3}{6}}$\n\n${4\\frac{7}{6} - 2\\frac{3}{6} = 2\\frac{4}{6} = 2\\frac{2}{3}}$\n\n## Watch out\n\nDo not turn the fractions round. Take one whole apart when the first one is too small.\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "${5\\frac{1}{6} - 2\\frac{3}{6} = 3\\frac{2}{6}}$",
+        "why_md": "You subtracted the smaller fraction from the larger one.",
+        "right_md": "${4\\frac{7}{6} - 2\\frac{3}{6} = 2\\frac{4}{6} = 2\\frac{2}{3}}$."
+      },
+      {
+        "wrong_md": "${4\\frac{1}{2} - 1\\frac{1}{3} = 3\\frac{0}{1}}$",
+        "why_md": "Never subtract the denominators.",
+        "right_md": "${4\\frac{3}{6} - 1\\frac{2}{6} = 3\\frac{1}{6}}$."
+      },
+      {
+        "wrong_md": "${6 - 2\\frac{3}{4} = 4\\frac{3}{4}}$",
+        "why_md": "The $\\frac{3}{4}$ must be taken away too.",
+        "right_md": "${5\\frac{4}{4} - 2\\frac{3}{4} = 3\\frac{1}{4}}$."
+      }
+    ]
   },
   "questions": [
     {

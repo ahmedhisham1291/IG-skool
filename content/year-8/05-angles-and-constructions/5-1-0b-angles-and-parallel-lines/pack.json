@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Angles and parallel lines",
     "summary": "Find corresponding and alternate angles on parallel lines.",
-    "skill": []
+    "notes_md": "## Remember\n\nA **transversal** is a line that crosses parallel lines. On parallel lines, **corresponding** angles are equal and **alternate** angles are equal.\n\n## Key points\n\n- Corresponding: the same place at each crossing (F shape).\n- Alternate: between the lines, on opposite sides (Z shape).\n- Arrows mark parallel lines.\n- The distance between them is the same everywhere, measured at $90^\\circ$.\n\n## Example\n\nOne angle is $70^\\circ$. Its corresponding angle is $70^\\circ$.\n\nThe angle beside that is ${180 - 70 = 110^\\circ}$.\n\n## Watch out\n\nThese angles are equal only when the lines are **parallel**.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "Two angles in an F shape are alternate.",
+        "why_md": "The F shape shows the same place at each crossing.",
+        "right_md": "They are corresponding. A Z shape shows alternate angles."
+      },
+      {
+        "wrong_md": "All angles at the transversal are equal.",
+        "why_md": "There are two sizes, and together they make $180^\\circ$.",
+        "right_md": "With $70^\\circ$, the others are $70^\\circ$ or $110^\\circ$."
+      },
+      {
+        "wrong_md": "The distance between parallel lines is measured along the transversal.",
+        "why_md": "A slanting line is longer.",
+        "right_md": "Measure at $90^\\circ$ to the lines."
+      }
+    ]
   },
   "questions": [
     {
@@ -1230,108 +1248,248 @@
       "answer_key": {
         "correct": "d"
       }
+    },
+    {
+      "ref": "own-5-5-1-0b-k5-1",
+      "stem_md": "What do we call a line that crosses two or more parallel lines?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Think of the line that makes corresponding and alternate angles with the parallel lines.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "A diagonal"
+        },
+        {
+          "id": "b",
+          "text_md": "A transversal"
+        },
+        {
+          "id": "c",
+          "text_md": "An alternate line"
+        },
+        {
+          "id": "d",
+          "text_md": "A perpendicular bisector"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-5-5-1-0b-k5-2",
+      "stem_md": "How do you measure the distance between two parallel lines?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The distance is the shortest way from one line to the other. A slanting line is longer.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Along a line at $90^\\circ$ to both"
+        },
+        {
+          "id": "b",
+          "text_md": "Along a line at $45^\\circ$ to both"
+        },
+        {
+          "id": "c",
+          "text_md": "Along one of the parallel lines"
+        },
+        {
+          "id": "d",
+          "text_md": "Along any line that crosses them"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-5-5-1-0b-k5-3",
+      "stem_md": "Two parallel lines are $6$ cm apart at one place. How far apart are they $20$ cm further along?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Parallel lines never come closer and never move apart, so compare the two places.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6$ cm"
+        },
+        {
+          "id": "b",
+          "text_md": "You cannot know"
+        },
+        {
+          "id": "c",
+          "text_md": "$14$ cm"
+        },
+        {
+          "id": "d",
+          "text_md": "$26$ cm"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-5-5-1-0b-k5-4",
+      "stem_md": "A transversal crosses two parallel lines. How many different sizes of angle can there be at most?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "There are eight angles. Corresponding, alternate and vertically opposite angles are equal, and the others make $180^\\circ$ with them.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$8$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
     }
   ],
   "quiz": {
     "title": "Angles and parallel lines: practice",
     "questions": [
       {
-        "ref": "own-5-5-1-0b-k2-1",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "own-5-5-1-0b-k2-2",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "own-5-5-1-0b-k2-3",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "own-5-5-1-0b-k2-4",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "own-5-5-1-0b-k4-1",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "own-5-5-1-0b-k4-2",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "own-5-5-1-0b-k4-3",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "own-5-5-1-0b-k4-4",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t040-1",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t040-2",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "bank-t040-3",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t040-4",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "bank-t308-1",
-        "marks": 1,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t308-2",
-        "marks": 1,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t308-3",
-        "marks": 1,
-        "slot": 6
-      },
-      {
-        "ref": "bank-t308-4",
-        "marks": 1,
-        "slot": 6
-      },
-      {
         "ref": "own-5-5-1-0b-k1-1",
         "marks": 1,
-        "slot": 7
+        "slot": 1
       },
       {
         "ref": "own-5-5-1-0b-k1-2",
         "marks": 1,
-        "slot": 7
+        "slot": 1
       },
       {
         "ref": "own-5-5-1-0b-k1-3",
         "marks": 1,
-        "slot": 8
+        "slot": 1
       },
       {
         "ref": "own-5-5-1-0b-k1-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-5-5-1-0b-k2-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-5-5-1-0b-k2-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-5-5-1-0b-k2-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-5-5-1-0b-k2-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-5-5-1-0b-k4-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-5-5-1-0b-k4-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-5-5-1-0b-k4-3",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-5-5-1-0b-k4-4",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "own-5-5-1-0b-k5-1",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-5-5-1-0b-k5-2",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-5-5-1-0b-k5-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-5-5-1-0b-k5-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t040-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t040-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t040-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t040-4",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t308-1",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t308-2",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t308-3",
+        "marks": 1,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t308-4",
         "marks": 1,
         "slot": 8
       },

@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Types of number",
     "summary": "Sort numbers into natural numbers, integers and rational numbers.",
-    "skill": []
+    "notes_md": "## Remember\n\n**Natural numbers** count: $1$, $2$, $3$ … **Integers** are all whole numbers, also $0$ and negative ones. **Rational numbers** can be written as a fraction of two integers.\n\n## Key points\n\n- Every natural number is an integer.\n- Every integer is rational: ${5 = \\frac{5}{1}}$.\n- Decimals that end, and recurring decimals, are rational.\n\n## Example\n\n$-4$ is an integer and rational, but not natural.\n\n${0.7 = \\frac{7}{10}}$ is rational, but not an integer.\n\n## Watch out\n\nSimplify first: ${\\frac{12}{4} = 3}$, so it is a natural number.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "$-6$ is not an integer, because it is negative.",
+        "why_md": "Integers go both ways from $0$.",
+        "right_md": "$-6$ is an integer. It is not a natural number."
+      },
+      {
+        "wrong_md": "$0.25$ is not rational, because it is a decimal.",
+        "why_md": "A decimal that ends can be written as a fraction.",
+        "right_md": "${0.25 = \\frac{1}{4}}$, so it is rational."
+      },
+      {
+        "wrong_md": "$\\frac{10}{5}$ is not an integer, because it is a fraction.",
+        "why_md": "Look at its value, not at how it is written.",
+        "right_md": "${\\frac{10}{5} = 2}$, so it is an integer."
+      }
+    ]
   },
   "questions": [
     {

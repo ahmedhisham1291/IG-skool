@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Rearranging formulae",
     "summary": "Rearrange a formula, including one with powers.",
-    "skill": []
+    "notes_md": "## Remember\n\nTo change the **subject**, undo each step on both sides until the letter stands alone.\n\n## Key points\n\n- Undo the last step first.\n- $\\sqrt{\\;}$ undoes a square, $\\sqrt[3]{\\;}$ undoes a cube, and a square undoes $\\sqrt{\\;}$.\n- If the whole side is one fraction, multiply by the denominator first.\n- Divide the **whole** other side.\n\n## Example\n\nMake $r$ the subject of ${A = 3r^2 + 5}$.\n\n${A - 5 = 3r^2}$\n\n${r = \\sqrt{\\frac{A - 5}{3}}}$\n\n## Watch out\n\nThe root goes over everything, not only over the top.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "${A = 3r^2}$, so ${r = \\frac{\\sqrt{A}}{3}}$.",
+        "why_md": "The square was done first, so undo it last. Divide by $3$ before the root.",
+        "right_md": "${r = \\sqrt{\\frac{A}{3}}}$."
+      },
+      {
+        "wrong_md": "${v = u + at}$, so ${t = v - \\frac{u}{a}}$.",
+        "why_md": "All of ${v - u}$ must be divided by $a$.",
+        "right_md": "${t = \\frac{v - u}{a}}$."
+      },
+      {
+        "wrong_md": "${y = \\frac{x + 2}{5}}$, so ${x = 5y + 2}$.",
+        "why_md": "The inverse of ${+ 2}$ is $- 2$.",
+        "right_md": "${x = 5y - 2}$."
+      }
+    ]
   },
   "questions": [
     {

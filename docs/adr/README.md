@@ -181,3 +181,4 @@ One short record for each choice that later readers will ask about. Copy [`0000-
 | [0191](0191-exams-ask-what-was-not-met.md) | An exam asks first the questions the kid has met in no quiz, other exam, daily challenge or placement test |
 | [0192](0192-four-attempts-and-exam-mistakes.md) | A chapter exam has 4 attempts that share no question, and the questions missed in an exam wait in Master My Mistakes |
 | [0193](0193-each-attempt-opens-its-solutions.md) | An exam attempt opens its solutions when it is handed in, where no attempt repeats a question |
+| [0194](0194-larger-exam-banks.md) | An exam or a quiz holds up to 240 questions, so new topics fit beside the old questions |

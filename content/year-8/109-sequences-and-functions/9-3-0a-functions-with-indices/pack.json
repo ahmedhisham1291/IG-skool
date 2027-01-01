@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Functions with indices",
     "summary": "Work out outputs and inputs of a function machine with a power.",
-    "notes_md": "## Remember\n\nWith a power, the order still matters: in ${y = x^2 + 3}$, **square first**, then add $3$.\n\n## Key points\n\n- A negative input squared is positive: ${(-6)^2 = 36}$.\n- ${3x^2}$ squares $x$ first; ${(3x)^2}$ multiplies first.\n- Backwards: undo the last step first, then take the square root.\n- ${x^2 = 25}$ has two inputs, $5$ and $-5$, unless inputs must be positive.\n\n## Example\n\n${y = x^2 - 3}$, output $61$, inputs positive.\n\n${61 + 3 = 64}$, and ${\\sqrt{64} = 8}$. Check: ${8^2 - 3 = 61}$ ✓\n\n## Watch out\n\n${(-2)^2 + 3 = 4 + 3 = 7}$, not ${-4 + 3 = -1}$.\n",
+    "notes_md": "## Remember\n\nWith a power, the order still matters: in ${y = x^2 + 3}$, **square first**, then add $3$.\n\n## Key points\n\n- A negative input squared is positive: ${(-6)^2 = 36}$.\n- ${3x^2}$ squares $x$ first; ${(3x)^2}$ multiplies first.\n- Backwards: undo the last step first, then take the square root.\n- On a mapping diagram of ${y = x^2}$, the arrows from $5$ and $-5$ meet.\n- ${x^2 = 25}$ has two inputs, $5$ and $-5$, unless inputs must be positive.\n\n## Example\n\n${y = x^2 - 3}$, output $61$, inputs positive.\n\n${61 + 3 = 64}$, and ${\\sqrt{64} = 8}$. Check: ${8^2 - 3 = 61}$ ✓\n\n## Watch out\n\n${(-2)^2 + 3 = 4 + 3 = 7}$, not ${-4 + 3 = -1}$.\n",
     "skill": [],
     "mistakes": [
       {
@@ -452,6 +452,54 @@
       "answer_key": {
         "value": 4
       }
+    },
+    {
+      "ref": "own-109-9-3-0a-k2-1",
+      "stem_md": "A mapping diagram shows the function $y = x^2 - 3$. An arrow starts at the input $-4$.\n\nWhich output does it point to?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An arrow of a mapping diagram joins an input to its output, so put the input into the function.\n\nSquare first, with the brackets: $(-4)^2 = 16$. Then subtract $3$.\n\nThe answer is **$13$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 13
+      }
+    },
+    {
+      "ref": "own-109-9-3-0a-k2-2",
+      "stem_md": "A mapping diagram shows the function $y = x^2 + 2$. An arrow starts at the input $-5$.\n\nWhich output does it point to?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An arrow of a mapping diagram joins an input to its output, so put the input into the function.\n\nSquare first, with the brackets: $(-5)^2 = 25$. Then add $2$.\n\nThe answer is **$27$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 27
+      }
+    },
+    {
+      "ref": "own-109-9-3-0a-k2-3",
+      "stem_md": "A mapping diagram shows the function $y = x^2 - 7$. An arrow starts at the input $-3$.\n\nWhich output does it point to?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An arrow of a mapping diagram joins an input to its output, so put the input into the function.\n\nSquare first, with the brackets: $(-3)^2 = 9$. Then subtract $7$.\n\nThe answer is **$2$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 2
+      }
+    },
+    {
+      "ref": "own-109-9-3-0a-k2-4",
+      "stem_md": "A mapping diagram shows the function $y = x^2 + 4$. An arrow starts at the input $-6$.\n\nWhich output does it point to?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "An arrow of a mapping diagram joins an input to its output, so put the input into the function.\n\nSquare first, with the brackets: $(-6)^2 = 36$. Then add $4$.\n\nThe answer is **$40$**.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 40
+      }
     }
   ],
   "quiz": {
@@ -468,28 +516,23 @@
         "slot": 1
       },
       {
-        "ref": "bank-t305-1",
-        "marks": 2,
+        "ref": "own-109-9-3-0a-k2-1",
+        "marks": 1,
         "slot": 2
       },
       {
-        "ref": "bank-t305-2",
-        "marks": 2,
+        "ref": "own-109-9-3-0a-k2-2",
+        "marks": 1,
         "slot": 2
       },
       {
-        "ref": "own-109-9-3-0a-k1-1",
-        "marks": 2,
+        "ref": "own-109-9-3-0a-k2-3",
+        "marks": 1,
         "slot": 3
       },
       {
-        "ref": "own-109-9-3-0a-k1-2",
-        "marks": 2,
-        "slot": 3
-      },
-      {
-        "ref": "own-109-9-3-0a-k1-3",
-        "marks": 2,
+        "ref": "own-109-9-3-0a-k2-4",
+        "marks": 1,
         "slot": 3
       },
       {
@@ -505,30 +548,55 @@
       {
         "ref": "bank-t159-3",
         "marks": 2,
-        "slot": 5
-      },
-      {
-        "ref": "bank-t159-4",
-        "marks": 2,
-        "slot": 5
+        "slot": 4
       },
       {
         "ref": "bank-t160-1",
         "marks": 2,
-        "slot": 6
+        "slot": 5
       },
       {
         "ref": "bank-t160-2",
         "marks": 2,
-        "slot": 6
+        "slot": 5
       },
       {
         "ref": "bank-t160-3",
         "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "bank-t305-1",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t305-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t305-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-109-9-3-0a-k1-1",
+        "marks": 2,
         "slot": 7
       },
       {
-        "ref": "bank-t160-4",
+        "ref": "own-109-9-3-0a-k1-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-109-9-3-0a-k1-3",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "own-109-9-3-0a-k1-4",
         "marks": 2,
         "slot": 7
       },
@@ -538,7 +606,7 @@
         "slot": 8
       },
       {
-        "ref": "bank-t305-4",
+        "ref": "bank-t159-4",
         "marks": 2,
         "slot": 8
       },
@@ -548,7 +616,7 @@
         "slot": 9
       },
       {
-        "ref": "own-109-9-3-0a-k1-4",
+        "ref": "bank-t160-4",
         "marks": 2,
         "slot": 9
       },
@@ -558,7 +626,7 @@
         "slot": 10
       },
       {
-        "ref": "bank-t305-3",
+        "ref": "bank-t305-4",
         "marks": 2,
         "slot": 10
       }

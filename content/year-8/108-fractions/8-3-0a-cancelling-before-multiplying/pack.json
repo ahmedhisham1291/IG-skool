@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Cancelling before multiplying",
     "summary": "Cancel common factors before multiplying fractions.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\n**Cancel** before you multiply: divide any top and any bottom by a common factor.\n\n## Key points\n\n- Change mixed numbers into improper fractions first.\n- Cancel straight or across, one top with one bottom.\n- Then multiply tops and bottoms.\n- Estimate to check: round each number first.\n\n## Example\n\n${2\\frac{1}{4} \\times 1\\frac{1}{3} = \\frac{9}{4} \\times \\frac{4}{3}}$\n\nCancel the $4$s, and $9$ with $3$: $3$.\n\nEstimate: ${2 \\times 1 = 2}$, so $3$ is about right.\n\n## Watch out\n\nNever cancel two tops or two bottoms.\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "${\\frac{4}{9} \\times \\frac{8}{5}}$: cancel $4$ with $8$.",
+        "why_md": "Both are on the top.",
+        "right_md": "Nothing cancels here: $\\frac{32}{45}$."
+      },
+      {
+        "wrong_md": "${2\\frac{1}{4} \\times 1\\frac{1}{3} = 2\\frac{1}{12}}$",
+        "why_md": "The whole numbers must multiply the fractions too.",
+        "right_md": "${\\frac{9}{4} \\times \\frac{4}{3} = 3}$."
+      },
+      {
+        "wrong_md": "${\\frac{6}{7} \\times \\frac{5}{9} = \\frac{2}{7} \\times \\frac{5}{9}}$",
+        "why_md": "Divide the $9$ by $3$ as well.",
+        "right_md": "${\\frac{2}{7} \\times \\frac{5}{3} = \\frac{10}{21}}$."
+      }
+    ]
   },
   "questions": [
     {
@@ -360,68 +378,208 @@
         "allow_fraction": true,
         "form": "number"
       }
+    },
+    {
+      "ref": "own-108-8-3-0a-k4-1",
+      "stem_md": "Which is the best estimate for $2\\frac{7}{8} \\times 4\\frac{1}{9}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Round each mixed number to the nearest whole number. $\\frac{7}{8}$ is more than a half, so the first one goes up to $3$. $\\frac{1}{9}$ is less than a half, so the second one goes down to $4$.\n\nThen multiply.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$15$"
+        },
+        {
+          "id": "b",
+          "text_md": "$8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$12$"
+        },
+        {
+          "id": "d",
+          "text_md": "$7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
+      "ref": "own-108-8-3-0a-k4-2",
+      "stem_md": "Which is the best estimate for $4\\frac{5}{6} \\times 3\\frac{1}{8}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Round each mixed number to the nearest whole number. $\\frac{5}{6}$ is more than a half, so the first one goes up to $5$. $\\frac{1}{8}$ is less than a half, so the second one goes down to $3$.\n\nThen multiply.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$15$"
+        },
+        {
+          "id": "b",
+          "text_md": "$8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$20$"
+        },
+        {
+          "id": "d",
+          "text_md": "$12$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-108-8-3-0a-k4-3",
+      "stem_md": "Which is the best estimate for $5\\frac{8}{9} \\times 2\\frac{1}{7}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Round each mixed number to the nearest whole number. $\\frac{8}{9}$ is more than a half, so the first one goes up to $6$. $\\frac{1}{7}$ is less than a half, so the second one goes down to $2$.\n\nThen multiply.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$12$"
+        },
+        {
+          "id": "b",
+          "text_md": "$10$"
+        },
+        {
+          "id": "c",
+          "text_md": "$18$"
+        },
+        {
+          "id": "d",
+          "text_md": "$8$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-108-8-3-0a-k4-4",
+      "stem_md": "Which is the best estimate for $3\\frac{6}{7} \\times 5\\frac{1}{10}$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Round each mixed number to the nearest whole number. $\\frac{6}{7}$ is more than a half, so the first one goes up to $4$. $\\frac{1}{10}$ is less than a half, so the second one goes down to $5$.\n\nThen multiply.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$24$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9$"
+        },
+        {
+          "id": "c",
+          "text_md": "$15$"
+        },
+        {
+          "id": "d",
+          "text_md": "$20$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
     }
   ],
   "quiz": {
     "title": "Cancelling before multiplying: practice",
     "questions": [
       {
-        "ref": "bank-t299-1",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t299-2",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "bank-t299-3",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "bank-t299-4",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "own-108-8-3-0a-k1-1",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "own-108-8-3-0a-k1-2",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "own-108-8-3-0a-k1-3",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "own-108-8-3-0a-k1-4",
-        "marks": 1,
-        "slot": 4
-      },
-      {
         "ref": "own-108-8-3-0a-k2-1",
         "marks": 1,
-        "slot": 5
+        "slot": 1
       },
       {
         "ref": "own-108-8-3-0a-k2-2",
         "marks": 1,
-        "slot": 5
+        "slot": 1
       },
       {
         "ref": "own-108-8-3-0a-k2-3",
         "marks": 1,
-        "slot": 6
+        "slot": 1
       },
       {
         "ref": "own-108-8-3-0a-k2-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-108-8-3-0a-k4-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-108-8-3-0a-k4-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-108-8-3-0a-k4-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-108-8-3-0a-k4-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "bank-t299-1",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t299-2",
+        "marks": 1,
+        "slot": 3
+      },
+      {
+        "ref": "bank-t299-3",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "bank-t299-4",
+        "marks": 1,
+        "slot": 4
+      },
+      {
+        "ref": "own-108-8-3-0a-k1-1",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-108-8-3-0a-k1-2",
+        "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "own-108-8-3-0a-k1-3",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "own-108-8-3-0a-k1-4",
         "marks": 1,
         "slot": 6
       },

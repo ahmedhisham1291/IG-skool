@@ -6,78 +6,6 @@
   "max_attempts": 4,
   "questions": [
     {
-      "ref": "bank-t011-1",
-      "stem_md": "Work out the value of $10x^2$ when $x = -8$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Square $x$ first, then multiply by $10$.\n\n$(-8)^2 = 64$ and $10 \\times 64 = 640$. The square of a negative number is positive.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 640
-      }
-    },
-    {
-      "ref": "bank-t011-2",
-      "stem_md": "Work out the value of $5x^2$ when $x = -6$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Square $x$ first, then multiply by $5$.\n\n$(-6)^2 = 36$ and $5 \\times 36 = 180$. The square of a negative number is positive.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 180
-      }
-    },
-    {
-      "ref": "bank-t011-3",
-      "stem_md": "Work out the value of $3x^2$ when $x = -9$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Square $x$ first, then multiply by $3$.\n\n$(-9)^2 = 81$ and $3 \\times 81 = 243$. The square of a negative number is positive.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 243
-      }
-    },
-    {
-      "ref": "bank-t011-4",
-      "stem_md": "Work out the value of $4x^2$ when $x = -7$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Square $x$ first, then multiply by $4$.\n\n$(-7)^2 = 49$ and $4 \\times 49 = 196$. The square of a negative number is positive.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 196
-      }
-    },
-    {
-      "ref": "bank-t011-5",
-      "stem_md": "Work out the value of $6x^2$ when $x = -4$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Square $x$ first, then multiply by $6$.\n\n$(-4)^2 = 16$ and $6 \\times 16 = 96$. The square of a negative number is positive.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 96
-      }
-    },
-    {
-      "ref": "bank-t011-6",
-      "stem_md": "Work out the value of $2x^2$ when $x = -11$.",
-      "marks": 1,
-      "calculator": false,
-      "solution_md": "Square $x$ first, then multiply by $2$.\n\n$(-11)^2 = 121$ and $2 \\times 121 = 242$. The square of a negative number is positive.",
-      "tags": ["level-1"],
-      "type": "numeric",
-      "answer_key": {
-        "value": 242
-      }
-    },
-    {
       "ref": "bank-t256-1",
       "stem_md": "$\\pi d h + 2 \\pi r^2 = A$\n\nWhich letter is the subject of the formula?",
       "marks": 1,
@@ -1988,6 +1916,126 @@
       }
     },
     {
+      "ref": "own-2-2-1-0a-k1-5",
+      "stem_md": "Which of these is a linear expression?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the letter: in a linear expression it stands alone, with no power.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$8 + 3p$"
+        },
+        {
+          "id": "b",
+          "text_md": "$p \\times p - 8$"
+        },
+        {
+          "id": "c",
+          "text_md": "$8p^3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$p^2 + 8$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0a-k1-6",
+      "stem_md": "Which expression is not linear?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look for a power of the letter. One squared term is enough.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$5t^2 + t$"
+        },
+        {
+          "id": "b",
+          "text_md": "$\\dfrac{t}{2}$"
+        },
+        {
+          "id": "c",
+          "text_md": "$5t + 2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2 - 5t$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0a-k1-7",
+      "stem_md": "Ziad says: \"$x \\times x + 1$ is linear, because it has no small raised number.\" Is he right?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the product in a shorter way first. Then look for a power.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "Yes, if $x$ is positive"
+        },
+        {
+          "id": "b",
+          "text_md": "No, $x \\times x$ is $x^2$"
+        },
+        {
+          "id": "c",
+          "text_md": "Yes, it is linear"
+        },
+        {
+          "id": "d",
+          "text_md": "No, because of the $+ 1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0a-k1-8",
+      "stem_md": "Which list has only linear expressions?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Test every expression in the list. One power of the letter is enough to leave the list out.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$a^2 - a$, $2a$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2a$, $a - 9$, $7 - a$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2a$, $a^2$, $7$"
+        },
+        {
+          "id": "d",
+          "text_md": "$a^3$, $a - 9$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
       "ref": "bank-t259-1",
       "stem_md": "Which expression is factorised correctly and fully?",
       "marks": 1,
@@ -2108,6 +2156,126 @@
       }
     },
     {
+      "ref": "own-2-2-1-0a-k2-5",
+      "stem_md": "What is the coefficient of $m$ in the expression $6 - 11m$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The coefficient multiplies the letter. Take the sign in front of it as well.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$-11$"
+        },
+        {
+          "id": "b",
+          "text_md": "$-5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$11$"
+        },
+        {
+          "id": "d",
+          "text_md": "$6$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0a-k2-6",
+      "stem_md": "Which expression has the constant $7$ and the coefficient $2$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The coefficient stands in front of the letter. The constant stands alone.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$7n + 2$"
+        },
+        {
+          "id": "b",
+          "text_md": "$9n$"
+        },
+        {
+          "id": "c",
+          "text_md": "$14n$"
+        },
+        {
+          "id": "d",
+          "text_md": "$2n + 7$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0a-k2-7",
+      "stem_md": "In the expression $12 + 5d$, which part can change its value?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A variable can stand for different numbers. Constants and coefficients stay the same.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The $+$ sign"
+        },
+        {
+          "id": "b",
+          "text_md": "$5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$12$"
+        },
+        {
+          "id": "d",
+          "text_md": "$d$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0a-k2-8",
+      "stem_md": "What is the coefficient of $x$ in the expression $x + 4$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Write the multiplication in full: $x$ is the same as a number times $x$. Which number is it?",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$0$"
+        },
+        {
+          "id": "b",
+          "text_md": "$4$"
+        },
+        {
+          "id": "c",
+          "text_md": "$1$"
+        },
+        {
+          "id": "d",
+          "text_md": "$x$"
+        }
+      ],
+      "answer_key": {
+        "correct": "c"
+      }
+    },
+    {
       "ref": "bank-t260-1",
       "stem_md": "$8 - x + y = 20$\n\nHow much greater is $y$ than $x$?",
       "marks": 1,
@@ -2161,6 +2329,78 @@
         "value": 7,
         "form": "number",
         "comparatives": ["greater"]
+      }
+    },
+    {
+      "ref": "bank-t011-1",
+      "stem_md": "Work out the value of $10x^2$ when $x = -8$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square $x$ first, then multiply by $10$.\n\n$(-8)^2 = 64$ and $10 \\times 64 = 640$. The square of a negative number is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 640
+      }
+    },
+    {
+      "ref": "bank-t011-2",
+      "stem_md": "Work out the value of $5x^2$ when $x = -6$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square $x$ first, then multiply by $5$.\n\n$(-6)^2 = 36$ and $5 \\times 36 = 180$. The square of a negative number is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 180
+      }
+    },
+    {
+      "ref": "bank-t011-3",
+      "stem_md": "Work out the value of $3x^2$ when $x = -9$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square $x$ first, then multiply by $3$.\n\n$(-9)^2 = 81$ and $3 \\times 81 = 243$. The square of a negative number is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 243
+      }
+    },
+    {
+      "ref": "bank-t011-4",
+      "stem_md": "Work out the value of $4x^2$ when $x = -7$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square $x$ first, then multiply by $4$.\n\n$(-7)^2 = 49$ and $4 \\times 49 = 196$. The square of a negative number is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 196
+      }
+    },
+    {
+      "ref": "bank-t011-5",
+      "stem_md": "Work out the value of $6x^2$ when $x = -4$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square $x$ first, then multiply by $6$.\n\n$(-4)^2 = 16$ and $6 \\times 16 = 96$. The square of a negative number is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 96
+      }
+    },
+    {
+      "ref": "bank-t011-6",
+      "stem_md": "Work out the value of $2x^2$ when $x = -11$.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Square $x$ first, then multiply by $2$.\n\n$(-11)^2 = 121$ and $2 \\times 121 = 242$. The square of a negative number is positive.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 242
       }
     },
     {
@@ -3014,446 +3254,362 @@
   ],
   "items": [
     {
-      "ref": "bank-t011-1",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
-    },
-    {
-      "ref": "bank-t011-2",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
-    },
-    {
-      "ref": "bank-t011-3",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
-    },
-    {
-      "ref": "bank-t011-4",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
-    },
-    {
-      "ref": "bank-t011-5",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
-    },
-    {
-      "ref": "bank-t011-6",
-      "slot": 1,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
-    },
-    {
       "ref": "bank-t256-1",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
     },
     {
       "ref": "bank-t256-2",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
     },
     {
       "ref": "bank-t256-3",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
     },
     {
       "ref": "bank-t256-4",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
     },
     {
       "ref": "bank-t256-5",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
     },
     {
       "ref": "bank-t256-6",
-      "slot": 2,
+      "slot": 1,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0c-changing-the-subject"
     },
     {
       "ref": "bank-t013-1",
-      "slot": 3,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0a-expanding-a-bracket"
     },
     {
       "ref": "bank-t013-2",
-      "slot": 3,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0a-expanding-a-bracket"
     },
     {
       "ref": "bank-t013-3",
-      "slot": 3,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0a-expanding-a-bracket"
     },
     {
       "ref": "bank-t013-4",
-      "slot": 3,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0a-expanding-a-bracket"
     },
     {
       "ref": "bank-t013-5",
-      "slot": 3,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0a-expanding-a-bracket"
     },
     {
       "ref": "bank-t013-6",
-      "slot": 3,
+      "slot": 2,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-3-0a-expanding-a-bracket"
     },
     {
       "ref": "exam-2-2-5-0a-k1-1",
-      "slot": 4,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0a-solving-equations"
     },
     {
       "ref": "exam-2-2-5-0a-k1-2",
-      "slot": 4,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0a-solving-equations"
     },
     {
       "ref": "exam-2-2-5-0a-k1-3",
-      "slot": 4,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0a-solving-equations"
     },
     {
       "ref": "exam-2-2-5-0a-k1-4",
-      "slot": 4,
+      "slot": 3,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0a-solving-equations"
-    },
-    {
-      "lesson": "2-1-0b-order-of-operations-in-expressions",
-      "ref": "e19-fraction-then-add",
-      "marks": 1,
-      "slot": 5
-    },
-    {
-      "lesson": "2-1-0b-order-of-operations-in-expressions",
-      "ref": "e22-equivalent-order",
-      "marks": 1,
-      "slot": 5
-    },
-    {
-      "lesson": "2-5-0a-solving-equations",
-      "ref": "eq42-which-is-formula",
-      "marks": 1,
-      "slot": 5
-    },
-    {
-      "lesson": "2-5-0a-solving-equations",
-      "ref": "eq02-subtract-first",
-      "marks": 1,
-      "slot": 5
-    },
-    {
-      "lesson": "2-1-0a-writing-expressions",
-      "ref": "e02-divide-then-subtract",
-      "marks": 1,
-      "slot": 6
-    },
-    {
-      "lesson": "2-5-0a-solving-equations",
-      "ref": "eq08-which-solution",
-      "marks": 1,
-      "slot": 6
     },
     {
       "lesson": "2-6-0b-two-sided-inequalities",
       "ref": "ie03-list-integers",
       "marks": 1,
-      "slot": 6
-    },
-    {
-      "lesson": "2-6-0c-joining-inequalities",
-      "ref": "ie18-write-closed",
-      "marks": 1,
-      "slot": 6
+      "slot": 4
     },
     {
       "lesson": "2-6-0b-two-sided-inequalities",
       "ref": "ie06-count-integers",
       "marks": 1,
-      "slot": 7
+      "slot": 4
     },
     {
       "lesson": "2-6-0b-two-sided-inequalities",
       "ref": "ie19-smallest-integer",
       "marks": 1,
-      "slot": 7
+      "slot": 4
     },
     {
       "lesson": "2-6-0b-two-sided-inequalities",
       "ref": "ie26-same-meaning",
       "marks": 1,
-      "slot": 7
-    },
-    {
-      "lesson": "2-6-0b-two-sided-inequalities",
-      "ref": "ie23-decimal-list",
-      "marks": 1,
-      "slot": 7
+      "slot": 4
     },
     {
       "ref": "bank-t261-1",
-      "slot": 7,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
     },
     {
       "ref": "bank-t261-2",
-      "slot": 7,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
     },
     {
       "ref": "bank-t261-3",
-      "slot": 7,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
     },
     {
       "ref": "bank-t261-4",
-      "slot": 7,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
     },
     {
       "ref": "bank-t262-1",
-      "slot": 7,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
     },
     {
       "ref": "bank-t262-2",
-      "slot": 7,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
     },
     {
       "ref": "bank-t262-3",
-      "slot": 7,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
     },
     {
       "ref": "bank-t262-4",
-      "slot": 7,
+      "slot": 4,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0b-two-sided-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k1-1",
-      "slot": 8,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k1-2",
-      "slot": 8,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k1-3",
-      "slot": 8,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k1-4",
-      "slot": 8,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k1-5",
-      "slot": 8,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k1-6",
-      "slot": 8,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k2-1",
-      "slot": 8,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k2-2",
-      "slot": 8,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k2-3",
-      "slot": 8,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k2-4",
-      "slot": 8,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k4-1",
-      "slot": 8,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k4-2",
-      "slot": 8,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k4-3",
-      "slot": 8,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-6-0c-k4-4",
-      "slot": 8,
+      "slot": 5,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0c-joining-inequalities"
     },
     {
       "ref": "own-2-2-1-0b-k1-1",
-      "slot": 9,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "own-2-2-1-0b-k1-2",
-      "slot": 9,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "own-2-2-1-0b-k1-3",
-      "slot": 9,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "own-2-2-1-0b-k1-4",
-      "slot": 9,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "own-2-2-1-0b-k1-5",
-      "slot": 9,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "own-2-2-1-0b-k1-6",
-      "slot": 9,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "own-2-2-1-0b-k2-1",
-      "slot": 9,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "own-2-2-1-0b-k2-2",
-      "slot": 9,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "own-2-2-1-0b-k2-3",
-      "slot": 9,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "own-2-2-1-0b-k2-4",
-      "slot": 9,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "own-2-2-1-0b-k3-1",
-      "slot": 9,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "own-2-2-1-0b-k3-2",
-      "slot": 9,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "own-2-2-1-0b-k3-3",
-      "slot": 9,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "own-2-2-1-0b-k3-4",
-      "slot": 9,
+      "slot": 6,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0b-order-of-operations-in-expressions"
     },
     {
       "ref": "bank-t016-1",
-      "slot": 10,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0a-inequalities-on-a-number-line"
     },
     {
       "ref": "bank-t016-2",
-      "slot": 10,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0a-inequalities-on-a-number-line"
     },
     {
       "ref": "bank-t016-3",
-      "slot": 10,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0a-inequalities-on-a-number-line"
     },
     {
       "ref": "bank-t016-4",
-      "slot": 10,
+      "slot": 7,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-6-0a-inequalities-on-a-number-line"
     },
@@ -3461,113 +3617,299 @@
       "lesson": "2-6-0a-inequalities-on-a-number-line",
       "ref": "ie01-at-most",
       "marks": 1,
-      "slot": 10
+      "slot": 7
     },
     {
       "lesson": "2-6-0a-inequalities-on-a-number-line",
       "ref": "ie02-open-right",
       "marks": 1,
-      "slot": 10
+      "slot": 7
     },
     {
       "lesson": "2-6-0a-inequalities-on-a-number-line",
       "ref": "ie22-which-line",
       "marks": 1,
-      "slot": 10
+      "slot": 7
     },
     {
       "lesson": "2-6-0a-inequalities-on-a-number-line",
       "ref": "ie30-read-two-ends",
       "marks": 1,
-      "slot": 10
+      "slot": 7
     },
     {
       "ref": "bank-t255-1",
-      "slot": 11,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t255-2",
-      "slot": 11,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t255-3",
-      "slot": 11,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t255-4",
-      "slot": 11,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t255-5",
-      "slot": 11,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t255-6",
-      "slot": 11,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t253-1",
-      "slot": 11,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t253-2",
-      "slot": 11,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t253-3",
-      "slot": 11,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t253-4",
-      "slot": 11,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t254-1",
-      "slot": 11,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t254-2",
-      "slot": 11,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t254-3",
-      "slot": 11,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
       "ref": "bank-t254-4",
-      "slot": 11,
+      "slot": 8,
       "marks": 1,
       "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0b-writing-a-formula"
     },
     {
+      "ref": "own-2-2-1-0a-k1-5",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0a-k1-6",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0a-k1-7",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0a-k1-8",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+    },
+    {
+      "ref": "bank-t259-1",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+    },
+    {
+      "ref": "bank-t259-2",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+    },
+    {
+      "ref": "bank-t259-3",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+    },
+    {
+      "ref": "bank-t259-4",
+      "slot": 9,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
+    },
+    {
+      "ref": "own-2-2-1-0a-k2-5",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0a-k2-6",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0a-k2-7",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+    },
+    {
+      "ref": "own-2-2-1-0a-k2-8",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-1-0a-writing-expressions"
+    },
+    {
+      "ref": "bank-t260-1",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
+    },
+    {
+      "ref": "bank-t260-2",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
+    },
+    {
+      "ref": "bank-t260-3",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
+    },
+    {
+      "ref": "bank-t260-4",
+      "slot": 10,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
+    },
+    {
+      "lesson": "2-1-0a-writing-expressions",
+      "ref": "e02-divide-then-subtract",
+      "marks": 1,
+      "slot": 11
+    },
+    {
+      "lesson": "2-1-0a-writing-expressions",
+      "ref": "e08-square-perimeter",
+      "marks": 1,
+      "slot": 11
+    },
+    {
+      "lesson": "2-6-0c-joining-inequalities",
+      "ref": "ie18-write-closed",
+      "marks": 1,
+      "slot": 11
+    },
+    {
       "lesson": "2-6-0c-joining-inequalities",
       "ref": "ie21-equivalent-add",
+      "marks": 1,
+      "slot": 11
+    },
+    {
+      "lesson": "2-1-0b-order-of-operations-in-expressions",
+      "ref": "e19-fraction-then-add",
+      "marks": 1,
+      "slot": 11
+    },
+    {
+      "lesson": "2-1-0b-order-of-operations-in-expressions",
+      "ref": "e22-equivalent-order",
+      "marks": 1,
+      "slot": 11
+    },
+    {
+      "lesson": "2-5-0a-solving-equations",
+      "ref": "eq42-which-is-formula",
+      "marks": 1,
+      "slot": 11
+    },
+    {
+      "lesson": "2-5-0a-solving-equations",
+      "ref": "eq02-subtract-first",
+      "marks": 1,
+      "slot": 11
+    },
+    {
+      "ref": "bank-t011-1",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
+    },
+    {
+      "ref": "bank-t011-2",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
+    },
+    {
+      "ref": "bank-t011-3",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
+    },
+    {
+      "ref": "bank-t011-4",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
+    },
+    {
+      "ref": "bank-t011-5",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
+    },
+    {
+      "ref": "bank-t011-6",
+      "slot": 12,
+      "marks": 1,
+      "teaches": "year-8/02-expressions-formulae-and-equations/2-2-0a-substituting-into-formulae"
+    },
+    {
+      "lesson": "2-5-0a-solving-equations",
+      "ref": "eq08-which-solution",
+      "marks": 1,
+      "slot": 12
+    },
+    {
+      "lesson": "2-6-0b-two-sided-inequalities",
+      "ref": "ie23-decimal-list",
       "marks": 1,
       "slot": 12
     },
@@ -3579,63 +3921,9 @@
     },
     {
       "lesson": "2-1-0a-writing-expressions",
-      "ref": "e08-square-perimeter",
-      "marks": 1,
-      "slot": 12
-    },
-    {
-      "lesson": "2-1-0a-writing-expressions",
       "ref": "e01-twice-plus",
       "marks": 1,
       "slot": 12
-    },
-    {
-      "ref": "bank-t259-1",
-      "slot": 12,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
-    },
-    {
-      "ref": "bank-t259-2",
-      "slot": 12,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
-    },
-    {
-      "ref": "bank-t259-3",
-      "slot": 12,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
-    },
-    {
-      "ref": "bank-t259-4",
-      "slot": 12,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-4-0a-factorising"
-    },
-    {
-      "ref": "bank-t260-1",
-      "slot": 12,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
-    },
-    {
-      "ref": "bank-t260-2",
-      "slot": 12,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
-    },
-    {
-      "ref": "bank-t260-3",
-      "slot": 12,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
-    },
-    {
-      "ref": "bank-t260-4",
-      "slot": 12,
-      "marks": 1,
-      "teaches": "year-8/02-expressions-formulae-and-equations/2-5-0c-writing-equations"
     },
     {
       "ref": "bank-t010-1",

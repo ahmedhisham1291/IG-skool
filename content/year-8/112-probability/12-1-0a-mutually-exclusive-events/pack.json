@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Mutually exclusive events",
     "summary": "Add the probabilities of events that cannot happen together.",
-    "skill": []
+    "notes_md": "## Remember\n\n**Mutually exclusive** events cannot happen together. Then P(A or B) ${=}$ P(A) ${+}$ P(B).\n\n## Key points\n\n- All the mutually exclusive outcomes together add up to $1$.\n- P(not A) ${= 1 -}$ P(A).\n- Missing probability: $1$ minus the others.\n- Use one form: all decimals, or all fractions.\n\n## Example\n\nP(red) ${= 0.3}$, P(blue) ${= 0.25}$, and the rest are green.\n\nP(green) ${= 1 - 0.55 = 0.45}$\n\nP(red or green) ${= 0.75}$\n\n## Watch out\n\nCan both happen together? Then you may not simply add.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "On a die: P(even or more than 3) ${= \\frac{3}{6} + \\frac{3}{6} = 1}$.",
+        "why_md": "$4$ and $6$ are counted twice.",
+        "right_md": "Count: $2$, $4$, $5$, $6$, so $\\frac{4}{6}$."
+      },
+      {
+        "wrong_md": "P(red or blue) ${= 0.3 \\times 0.25}$",
+        "why_md": "\"Or\" means add.",
+        "right_md": "${0.3 + 0.25 = 0.55}$."
+      },
+      {
+        "wrong_md": "P(win) ${= 0.35}$, so P(lose) ${= 0.65}$.",
+        "why_md": "A draw can happen too.",
+        "right_md": "$1 -$ P(win) $-$ P(draw)."
+      }
+    ]
   },
   "questions": [
     {

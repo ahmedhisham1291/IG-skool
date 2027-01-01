@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Dividing by 0.1 and 0.01",
     "summary": "Divide by 0.1 or 0.01 as multiplying by 10 or 100.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\n${\\div 0.1}$ is the same as ${\\times 10}$. ${\\div 0.01}$ is the same as ${\\times 100}$.\n\n## Key points\n\n- Ask: how many tenths fit into $1$? Ten.\n- The digits move to the **left**: one place for $0.1$, two places for $0.01$.\n- A positive number gets **greater**.\n- Check: multiply back.\n\n## Example\n\n${3.5 \\div 0.01}$\n\n${3.5 \\times 100 = 350}$. Check: ${350 \\times 0.01 = 3.5}$ ✓\n\n## Watch out\n\nDividing does not always make a number smaller. Here the answer is greater.\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "${8 \\div 0.1 = 0.8}$",
+        "why_md": "That is ${8 \\div 10}$.",
+        "right_md": "Ten tenths fit into each $1$: ${8 \\div 0.1 = 80}$."
+      },
+      {
+        "wrong_md": "${2.4 \\div 0.01 = 24}$",
+        "why_md": "The digits moved only one place.",
+        "right_md": "${2.4 \\times 100 = 240}$."
+      },
+      {
+        "wrong_md": "${0.6 \\div 0.1 = 0.06}$",
+        "why_md": "The digits moved the wrong way.",
+        "right_md": "${0.6 \\times 10 = 6}$."
+      }
+    ]
   },
   "questions": [
     {

@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Exterior angles of polygons",
     "summary": "Use the fact that the exterior angles add up to 360°.",
-    "skill": []
+    "notes_md": "## Remember\n\nThe exterior angles of **every** polygon add up to $360^\\circ$.\n\n## Key points\n\n- Exterior and interior angle together: $180^\\circ$.\n- Regular polygon: one exterior angle is ${360 \\div n}$.\n- Number of sides: ${n = 360 \\div}$ exterior angle.\n- From an interior angle, find the exterior one first.\n\n## Example\n\nOne interior angle of a regular polygon is $150^\\circ$.\n\nExterior: ${180 - 150 = 30^\\circ}$.\n\n${360 \\div 30 = 12}$ sides.\n\n## Watch out\n\nThe sum is $360^\\circ$ for any number of sides. It does not grow.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "Interior angle $150^\\circ$: ${360 \\div 150}$ sides.",
+        "why_md": "You need the exterior angle.",
+        "right_md": "${360 \\div 30 = 12}$ sides."
+      },
+      {
+        "wrong_md": "The exterior angles of an octagon add up to ${8 \\times 360^\\circ}$.",
+        "why_md": "You turn round once when you walk around it.",
+        "right_md": "They add up to $360^\\circ$."
+      },
+      {
+        "wrong_md": "The exterior angle is $360^\\circ$ minus the interior angle.",
+        "why_md": "The two lie on a straight line.",
+        "right_md": "It is $180^\\circ$ minus the interior angle."
+      }
+    ]
   },
   "questions": [
     {

@@ -4,7 +4,25 @@
   "lesson": {
     "title": "A change as a percentage",
     "summary": "Write a change in value as a percentage of the original.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\nPercentage change ${= \\frac{\\text{change}}{\\text{original}} \\times 100\\%}$.\n\n## Key points\n\n- Find the change first: subtract the smaller value from the larger one.\n- Divide by the **original** amount, the one before the change.\n- Multiply by $100$ to get the percentage.\n- Say if it is an increase or a decrease.\n\n## Example\n\nA price goes from $80$ to $92$ pounds.\n\nChange: ${92 - 80 = 12}$\n\n${\\frac{12}{80} \\times 100 = 15\\%}$ increase.\n\n## Watch out\n\nDivide by the **old** amount, not by the new one.\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "From $80$ to $100$: ${\\frac{20}{100} = 20\\%}$.",
+        "why_md": "You divided by the new price.",
+        "right_md": "${\\frac{20}{80} = 25\\%}$."
+      },
+      {
+        "wrong_md": "From $50$ to $60$ is $10\\%$, because the change is $10$.",
+        "why_md": "$10$ is the change in pounds.",
+        "right_md": "${\\frac{10}{50} = 20\\%}$."
+      },
+      {
+        "wrong_md": "From $40$ to $30$: ${\\frac{30}{40} = 75\\%}$ decrease.",
+        "why_md": "$75\\%$ is what is left.",
+        "right_md": "The change is $10$, and ${\\frac{10}{40} = 25\\%}$ decrease."
+      }
+    ]
   },
   "questions": [
     {

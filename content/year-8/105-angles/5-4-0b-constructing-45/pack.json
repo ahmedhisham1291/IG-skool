@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Constructing 45°",
     "summary": "Construct an angle of 45° with compasses.",
-    "skill": []
+    "notes_md": "## Remember\n\nConstruct an angle of $90^\\circ$ with a **perpendicular** line. Then **bisect** it: ${90 \\div 2 = 45^\\circ}$.\n\n## Key points\n\n- Mark the point $P$ on a line.\n- Same width from $P$: cut the line on both sides.\n- Wider arcs from these two points cross above $P$. Join: $90^\\circ$.\n- Bisect the right angle.\n\n## Example\n\n$45^\\circ$ and $60^\\circ$ next to each other make $105^\\circ$.\n\nBisect $45^\\circ$: $22.5^\\circ$.\n\n## Watch out\n\nLeave all arcs on the drawing. They show your method.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "Bisect $60^\\circ$ to get $45^\\circ$.",
+        "why_md": "Half of $60^\\circ$ is $30^\\circ$.",
+        "right_md": "Start with $90^\\circ$ and bisect it."
+      },
+      {
+        "wrong_md": "Keep the same small width for the arcs above $P$.",
+        "why_md": "Then they meet only at $P$.",
+        "right_md": "Make the compasses wider for the two arcs above $P$."
+      },
+      {
+        "wrong_md": "Bisect from $P$ with two arcs of different width.",
+        "why_md": "Then the line is not in the middle.",
+        "right_md": "Draw both arcs with the same width."
+      }
+    ]
   },
   "questions": [
     {

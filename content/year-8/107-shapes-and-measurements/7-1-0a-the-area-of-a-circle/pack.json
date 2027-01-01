@@ -4,7 +4,7 @@
   "lesson": {
     "title": "The area of a circle",
     "summary": "Work out the area of a circle with A = πr².",
-    "notes_md": "## Remember\n\n$$A = \\pi r^2$$\n\n## Key points\n\n- $r$ is the **radius**, from the centre to the edge.\n- Given the diameter? Halve it first: ${r = d \\div 2}$.\n- $r^2$ means ${r \\times r}$, not ${r \\times 2}$.\n- \"In terms of $\\pi$\": stop at ${225\\pi}$. Otherwise use the $\\pi$ button and round.\n- Area is in square units: cm² or m². The circumference ${C = 2\\pi r}$ is a length.\n\n## Example\n\nA circle is ${30\\text{ cm}}$ across, so ${r = 30 \\div 2 = 15\\text{ cm}}$.\n\n${A = \\pi \\times 15^2 = 225\\pi\\text{ cm}^2}$\n\n${= 706.9\\text{ cm}^2}$ (1 d.p.)\n\n## Watch out\n\nUsing the diameter, ${\\pi \\times 30^2 = 900\\pi}$, is four times too big. Halve it first.\n",
+    "notes_md": "## Remember\n\n$$A = \\pi r^2$$\n\n## Key points\n\n- $r$ is the **radius**, from the centre to the edge. Halve a diameter: ${r = d \\div 2}$.\n- Estimate with ${\\pi \\approx 3}$: a little too small.\n- $r^2$ means ${r \\times r}$, not ${r \\times 2}$.\n- \"In terms of $\\pi$\": stop at ${225\\pi}$. Otherwise use the $\\pi$ button and round.\n- Area is in square units: cm² or m². The circumference ${C = 2\\pi r}$ is a length.\n\n## Example\n\nA circle is ${30\\text{ cm}}$ across, so ${r = 30 \\div 2 = 15\\text{ cm}}$.\n\n${A = \\pi \\times 15^2 = 225\\pi\\text{ cm}^2}$\n\n${= 706.9\\text{ cm}^2}$ (1 d.p.)\n\n## Watch out\n\nUsing the diameter, ${\\pi \\times 30^2 = 900\\pi}$, is four times too big. Halve it first.\n",
     "skill": [],
     "mistakes": [
       {
@@ -1221,129 +1221,266 @@
       "figure_check": {
         "measure": "area"
       }
+    },
+    {
+      "ref": "own-107-7-1-0a-k1-1",
+      "stem_md": "A circle has a radius of $5$ cm.\n\nUse $3$ in place of $\\pi$ to estimate its area.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area is $\\pi r^2$. Square the radius first: $5 \\times 5 = 25$.\n\nThen multiply by $3$. The exact area is a little greater, because $\\pi$ is a little more than $3$.\n\nThe answer is **$75$** cm$^2$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 75,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [5, 5],
+            "radius": 5
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3 * 5^2 = 75"
+      }
+    },
+    {
+      "ref": "own-107-7-1-0a-k1-2",
+      "stem_md": "A circle has a radius of $4$ cm.\n\nUse $3$ in place of $\\pi$ to estimate its area.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area is $\\pi r^2$. Square the radius first: $4 \\times 4 = 16$.\n\nThen multiply by $3$. The exact area is a little greater, because $\\pi$ is a little more than $3$.\n\nThe answer is **$48$** cm$^2$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 48,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [4, 4],
+            "radius": 4
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3 * 4^2 = 48"
+      }
+    },
+    {
+      "ref": "own-107-7-1-0a-k1-3",
+      "stem_md": "A circle has a radius of $10$ cm.\n\nUse $3$ in place of $\\pi$ to estimate its area.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area is $\\pi r^2$. Square the radius first: $10 \\times 10 = 100$.\n\nThen multiply by $3$. The exact area is a little greater, because $\\pi$ is a little more than $3$.\n\nThe answer is **$300$** cm$^2$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 300,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [10, 10],
+            "radius": 10
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3 * 10^2 = 300"
+      }
+    },
+    {
+      "ref": "own-107-7-1-0a-k1-4",
+      "stem_md": "A circle has a radius of $12$ cm.\n\nUse $3$ in place of $\\pi$ to estimate its area.",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The area is $\\pi r^2$. Square the radius first: $12 \\times 12 = 144$.\n\nThen multiply by $3$. The exact area is a little greater, because $\\pi$ is a little more than $3$.\n\nThe answer is **$432$** cm$^2$.",
+      "tags": ["level-1"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 432,
+        "units": ["cm^2", "cm2", "square cm", "sq cm"]
+      },
+      "figure": {
+        "kind": "shape",
+        "unit": "cm",
+        "parts": [
+          {
+            "shape": "circle",
+            "at": [12, 12],
+            "radius": 12
+          }
+        ],
+        "round": [
+          {
+            "part": 0,
+            "show": "radius"
+          }
+        ]
+      },
+      "figure_check": {
+        "by_eye": "3 * 12^2 = 432"
+      }
     }
   ],
   "quiz": {
     "title": "The area of a circle: quiz",
     "questions": [
       {
-        "ref": "q03-which-formula",
+        "ref": "own-107-7-1-0a-k1-1",
         "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "own-107-7-1-0a-k1-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-107-7-1-0a-k1-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-107-7-1-0a-k1-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "q03-which-formula",
+        "marks": 1,
+        "slot": 2
       },
       {
         "ref": "c01-what-is-r",
         "marks": 1,
-        "slot": 1
+        "slot": 2
       },
       {
         "ref": "c02-what-is-r-squared",
         "marks": 1,
-        "slot": 1
+        "slot": 2
       },
       {
         "ref": "q05-area-decimal-radius",
         "marks": 1,
-        "slot": 2
+        "slot": 3
       },
       {
         "ref": "e03-area-decimal",
         "marks": 1,
-        "slot": 2
+        "slot": 3
       },
       {
         "ref": "c03-radius-seven",
         "marks": 1,
-        "slot": 2
+        "slot": 3
       },
       {
         "ref": "c05-in-terms-four",
         "marks": 1,
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "c06-in-terms-ten",
         "marks": 1,
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "c07-in-terms-seven",
         "marks": 1,
-        "slot": 3
+        "slot": 4
       },
       {
         "ref": "q11-area-with-units",
         "marks": 1,
-        "slot": 4
+        "slot": 5
       },
       {
         "ref": "c08-mat-units",
         "marks": 1,
-        "slot": 4
+        "slot": 5
       },
       {
         "ref": "c09-plate-units",
         "marks": 1,
-        "slot": 4
+        "slot": 5
       },
       {
         "ref": "q15-mistake-squared-pi",
         "marks": 1,
-        "slot": 5
+        "slot": 6
       },
       {
         "ref": "e13-mistake-diameter",
         "marks": 1,
-        "slot": 5
+        "slot": 6
       },
       {
         "ref": "c10-mistake-times-two",
         "marks": 1,
-        "slot": 5
+        "slot": 6
       },
       {
         "ref": "q14-area-22-7",
         "marks": 1,
-        "slot": 6
+        "slot": 7
       },
       {
         "ref": "c11-area-22-7-seven",
         "marks": 1,
-        "slot": 6
+        "slot": 7
       },
       {
         "ref": "c12-area-314-ten",
         "marks": 1,
-        "slot": 6
+        "slot": 7
       },
       {
         "ref": "e15-double-radius",
         "marks": 1,
-        "slot": 7
+        "slot": 8
       },
       {
         "ref": "c13-compare-two-six",
         "marks": 1,
-        "slot": 7
+        "slot": 8
       },
       {
         "ref": "c14-compare-two-ten",
         "marks": 1,
-        "slot": 7
-      },
-      {
-        "ref": "q06-area-from-diameter",
-        "marks": 2,
-        "slot": 8
-      },
-      {
-        "ref": "e04-plate-area",
-        "marks": 2,
-        "slot": 8
-      },
-      {
-        "ref": "c04-diameter-eighteen",
-        "marks": 2,
         "slot": 8
       },
       {
@@ -1359,10 +1496,25 @@
       {
         "ref": "bank-t189-3",
         "marks": 2,
-        "slot": 10
+        "slot": 9
       },
       {
         "ref": "bank-t189-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "q06-area-from-diameter",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "e04-plate-area",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "c04-diameter-eighteen",
         "marks": 2,
         "slot": 10
       }

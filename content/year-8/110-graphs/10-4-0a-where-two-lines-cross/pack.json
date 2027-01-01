@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Where two lines cross",
     "summary": "Read and explain where two graphs cross.",
-    "skill": []
+    "notes_md": "## Remember\n\nThe point where two lines **cross** lies on both. Its $x$ and $y$ make both equations true.\n\n## Key points\n\n- Read $x$ across and $y$ up.\n- In a real problem: both things are equal there.\n- One line is lower before the crossing, the other one after it.\n- Real-life line: ${y =}$ start ${+}$ rate ${\\times x}$.\n- From equations: put the two right sides equal and solve.\n\n## Example\n\nA: $40$ pounds and $10$ an hour. B: $20$ an hour.\n\n${40 + 10h = 20h}$, so ${h = 4}$.\n\nBoth cost $80$ pounds after $4$ hours.\n\n## Watch out\n\nThe start is the height at $0$. The rate is the gradient, the change for each $1$ across.\n",
+    "skill": [],
+    "mistakes": [
+      {
+        "wrong_md": "The lines cross at $(4, 80)$, so A is always cheaper.",
+        "why_md": "They cost the same only at $4$ hours.",
+        "right_md": "Before that B is cheaper, and after it A."
+      },
+      {
+        "wrong_md": "A line from $(0, 10)$ to $(5, 30)$ has the rate ${30 \\div 5 = 6}$.",
+        "why_md": "It starts at $10$, not at $0$.",
+        "right_md": "${(30 - 10) \\div 5 = 4}$."
+      },
+      {
+        "wrong_md": "The crossing point $(4, 80)$ means $80$ hours.",
+        "why_md": "The first number is across: the hours.",
+        "right_md": "$4$ hours and $80$ pounds."
+      }
+    ]
   },
   "questions": [
     {
@@ -450,108 +468,256 @@
         "units": ["minutes", "min"],
         "unit_asked": true
       }
+    },
+    {
+      "ref": "own-110-10-4-0a-k5-1",
+      "stem_md": "Water flows into a tank at a steady rate. The graph is a straight line from $(0, 12)$ to $(4, 32)$, with minutes across and litres up.\n\nHow many litres flow in each minute?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The rate is the gradient: the change up divided by the change across. The tank was not empty at the start, so find the change first.\n\n$32 - 12 = 20$ litres in $4$ minutes.\n\nThe answer is **$5$** litres.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 5,
+        "units": ["litres", "l", "L", "litres per minute"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k5-2",
+      "stem_md": "Water flows into a tank at a steady rate. The graph is a straight line from $(0, 20)$ to $(6, 62)$, with minutes across and litres up.\n\nHow many litres flow in each minute?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The rate is the gradient: the change up divided by the change across. The tank was not empty at the start, so find the change first.\n\n$62 - 20 = 42$ litres in $6$ minutes.\n\nThe answer is **$7$** litres.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 7,
+        "units": ["litres", "l", "L", "litres per minute"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k5-3",
+      "stem_md": "Water flows into a tank at a steady rate. The graph is a straight line from $(0, 15)$ to $(5, 60)$, with minutes across and litres up.\n\nHow many litres flow in each minute?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The rate is the gradient: the change up divided by the change across. The tank was not empty at the start, so find the change first.\n\n$60 - 15 = 45$ litres in $5$ minutes.\n\nThe answer is **$9$** litres.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 9,
+        "units": ["litres", "l", "L", "litres per minute"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k5-4",
+      "stem_md": "Water flows into a tank at a steady rate. The graph is a straight line from $(0, 30)$ to $(8, 54)$, with minutes across and litres up.\n\nHow many litres flow in each minute?",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "The rate is the gradient: the change up divided by the change across. The tank was not empty at the start, so find the change first.\n\n$54 - 30 = 24$ litres in $8$ minutes.\n\nThe answer is **$3$** litres.",
+      "tags": ["level-2"],
+      "type": "numeric",
+      "answer_key": {
+        "value": 3,
+        "units": ["litres", "l", "L", "litres per minute"],
+        "unit_asked": true
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k6-1",
+      "stem_md": "The cost of hiring a boat is shown by a straight-line graph from $(0, 30)$ to $(5, 100)$, with hours across and pounds up.\n\nWrite a formula for the cost, $C$ pounds, of $h$ hours. Type only what $C$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A straight line is the start plus the rate times $h$. The start is the height at $0$ hours: $30$.\n\nThe rate is $(100 - 30) \\div 5 = 14$ pounds for each hour. Now put both into the formula.\n\nThe answer is **$14h + 30$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["14h+30"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k6-2",
+      "stem_md": "The cost of hiring a boat is shown by a straight-line graph from $(0, 25)$ to $(4, 85)$, with hours across and pounds up.\n\nWrite a formula for the cost, $C$ pounds, of $h$ hours. Type only what $C$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A straight line is the start plus the rate times $h$. The start is the height at $0$ hours: $25$.\n\nThe rate is $(85 - 25) \\div 4 = 15$ pounds for each hour. Now put both into the formula.\n\nThe answer is **$15h + 25$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["15h+25"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k6-3",
+      "stem_md": "The cost of hiring a boat is shown by a straight-line graph from $(0, 60)$ to $(3, 120)$, with hours across and pounds up.\n\nWrite a formula for the cost, $C$ pounds, of $h$ hours. Type only what $C$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A straight line is the start plus the rate times $h$. The start is the height at $0$ hours: $60$.\n\nThe rate is $(120 - 60) \\div 3 = 20$ pounds for each hour. Now put both into the formula.\n\nThe answer is **$20h + 60$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["20h+60"],
+        "form": "formula"
+      }
+    },
+    {
+      "ref": "own-110-10-4-0a-k6-4",
+      "stem_md": "The cost of hiring a boat is shown by a straight-line graph from $(0, 35)$ to $(6, 107)$, with hours across and pounds up.\n\nWrite a formula for the cost, $C$ pounds, of $h$ hours. Type only what $C$ is equal to.",
+      "marks": 2,
+      "calculator": false,
+      "solution_md": "A straight line is the start plus the rate times $h$. The start is the height at $0$ hours: $35$.\n\nThe rate is $(107 - 35) \\div 6 = 12$ pounds for each hour. Now put both into the formula.\n\nThe answer is **$12h + 35$**.",
+      "tags": ["level-2"],
+      "type": "exact",
+      "answer_key": {
+        "accepted": ["12h+35"],
+        "form": "formula"
+      }
     }
   ],
   "quiz": {
     "title": "Where two lines cross: practice",
     "questions": [
       {
-        "ref": "own-110-10-4-0a-k1-1",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "own-110-10-4-0a-k1-2",
-        "marks": 1,
-        "slot": 1
-      },
-      {
-        "ref": "own-110-10-4-0a-k1-3",
-        "marks": 1,
-        "slot": 2
-      },
-      {
-        "ref": "own-110-10-4-0a-k1-4",
-        "marks": 1,
-        "slot": 2
-      },
-      {
         "ref": "own-110-10-4-0a-k3-1",
         "marks": 1,
-        "slot": 3
+        "slot": 1
       },
       {
         "ref": "own-110-10-4-0a-k3-2",
         "marks": 1,
-        "slot": 3
+        "slot": 1
       },
       {
         "ref": "own-110-10-4-0a-k3-3",
         "marks": 1,
-        "slot": 4
+        "slot": 1
       },
       {
         "ref": "own-110-10-4-0a-k3-4",
         "marks": 1,
-        "slot": 4
+        "slot": 1
       },
       {
-        "ref": "bank-t170-1",
-        "marks": 2,
-        "slot": 5
+        "ref": "own-110-10-4-0a-k1-1",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "bank-t170-2",
-        "marks": 2,
-        "slot": 5
+        "ref": "own-110-10-4-0a-k1-2",
+        "marks": 1,
+        "slot": 2
       },
       {
-        "ref": "bank-t170-3",
-        "marks": 2,
-        "slot": 6
+        "ref": "own-110-10-4-0a-k1-3",
+        "marks": 1,
+        "slot": 3
       },
       {
-        "ref": "bank-t170-4",
-        "marks": 2,
-        "slot": 6
-      },
-      {
-        "ref": "own-110-10-4-0a-k2-1",
-        "marks": 2,
-        "slot": 7
-      },
-      {
-        "ref": "own-110-10-4-0a-k2-2",
-        "marks": 2,
-        "slot": 7
-      },
-      {
-        "ref": "own-110-10-4-0a-k2-3",
-        "marks": 2,
-        "slot": 8
-      },
-      {
-        "ref": "own-110-10-4-0a-k2-4",
-        "marks": 2,
-        "slot": 8
+        "ref": "own-110-10-4-0a-k1-4",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "own-110-10-4-0a-k4-1",
         "marks": 2,
-        "slot": 9
+        "slot": 4
       },
       {
         "ref": "own-110-10-4-0a-k4-2",
         "marks": 2,
-        "slot": 9
+        "slot": 4
       },
       {
         "ref": "own-110-10-4-0a-k4-3",
         "marks": 2,
-        "slot": 10
+        "slot": 4
       },
       {
         "ref": "own-110-10-4-0a-k4-4",
+        "marks": 2,
+        "slot": 4
+      },
+      {
+        "ref": "own-110-10-4-0a-k5-1",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-110-10-4-0a-k5-2",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-110-10-4-0a-k5-3",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-110-10-4-0a-k5-4",
+        "marks": 2,
+        "slot": 5
+      },
+      {
+        "ref": "own-110-10-4-0a-k6-1",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-110-10-4-0a-k6-2",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-110-10-4-0a-k6-3",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "own-110-10-4-0a-k6-4",
+        "marks": 2,
+        "slot": 6
+      },
+      {
+        "ref": "bank-t170-1",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t170-2",
+        "marks": 2,
+        "slot": 7
+      },
+      {
+        "ref": "bank-t170-3",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t170-4",
+        "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "own-110-10-4-0a-k2-1",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-110-10-4-0a-k2-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "own-110-10-4-0a-k2-3",
+        "marks": 2,
+        "slot": 10
+      },
+      {
+        "ref": "own-110-10-4-0a-k2-4",
         "marks": 2,
         "slot": 10
       }

@@ -4,7 +4,7 @@
   "lesson": {
     "title": "Writing expressions",
     "summary": "Write an expression from words, with a letter for the unknown.",
-    "notes_md": "## Remember\n\nUse a **letter** for the unknown number, then turn the words into maths one step at a time.\n\n## Key points\n\n- \"$8$ more than $k$\" is ${k + 8}$.\n- \"Less than\" and \"more than\": start with the letter.\n- $w$ times $7$ is written $7w$: number first, no $\\times$ sign.\n- $h$ divided by $3$ is written $\\frac{h}{3}$.\n- The number in front of a letter is its coefficient.\n\n## Example\n\n\"$5$ less than $t$.\"\n\nStart with $t$, then take $5$ away: ${t - 5}$.\n\n## Watch out\n\n\"$3$ less than $n$\" is ${n - 3}$, not ${3 - n}$. Start with the letter.\n",
+    "notes_md": "## Remember\n\nUse a **letter** for the unknown number, then turn the words into maths one step at a time.\n\n## Key points\n\n- \"$8$ more than $k$\" is ${k + 8}$.\n- \"Less than\" and \"more than\": start with the letter.\n- $w$ times $7$ is $7w$, number first. $h$ divided by $3$ is $\\frac{h}{3}$.\n- In ${5x + 3}$, $x$ is the **variable**, $5$ its **coefficient** (with its sign) and $3$ a **constant**.\n- **Linear**: the letter has no power, as in ${4x - 7}$. $x^2$ is not linear.\n\n## Example\n\n\"$5$ less than $t$.\"\n\nStart with $t$, then take $5$ away: ${t - 5}$.\n\n## Watch out\n\n\"$3$ less than $n$\" is ${n - 3}$, not ${3 - n}$. Start with the letter.\n",
     "skill": [],
     "mistakes": [
       {
@@ -558,128 +558,408 @@
         "units": ["cm"],
         "unit_asked": true
       }
+    },
+    {
+      "ref": "own-2-2-1-0a-k1-1",
+      "stem_md": "Which expression is linear?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look at the letter: in a linear expression it has no power, and it is not at the bottom of a fraction.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$6x - 5$"
+        },
+        {
+          "id": "b",
+          "text_md": "$2x^3$"
+        },
+        {
+          "id": "c",
+          "text_md": "$x^2 + 3$"
+        },
+        {
+          "id": "d",
+          "text_md": "$\\dfrac{5}{x}$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0a-k1-2",
+      "stem_md": "Which expression is not linear?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Look for a power of the letter. $\\dfrac{n}{4}$ is a quarter of $n$, so it has no power.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$9 - n$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6n + 5$"
+        },
+        {
+          "id": "c",
+          "text_md": "$\\dfrac{n}{4}$"
+        },
+        {
+          "id": "d",
+          "text_md": "$n^2 - 1$"
+        }
+      ],
+      "answer_key": {
+        "correct": "d"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0a-k1-3",
+      "stem_md": "Which word describes the expression $3y + 8$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Ask two questions: is there an equals sign, and does the letter have a power? Here both answers are no.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "An equation"
+        },
+        {
+          "id": "b",
+          "text_md": "Linear"
+        },
+        {
+          "id": "c",
+          "text_md": "Squared"
+        },
+        {
+          "id": "d",
+          "text_md": "Cubed"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0a-k1-4",
+      "stem_md": "Sara wants a linear expression. Which one can she take?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The letter must stand alone, with no power. Remember that $k \\times k$ is $k^2$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3k^3 + 1$"
+        },
+        {
+          "id": "b",
+          "text_md": "$5 - 2k$"
+        },
+        {
+          "id": "c",
+          "text_md": "$k \\times k + 4$"
+        },
+        {
+          "id": "d",
+          "text_md": "$k^2$"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0a-k2-1",
+      "stem_md": "In the expression $9y - 4$, what is $9$ called?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Find the number that multiplies the letter: it stands in front of it. The number that stands alone is the constant.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The constant"
+        },
+        {
+          "id": "b",
+          "text_md": "The coefficient of $y$"
+        },
+        {
+          "id": "c",
+          "text_md": "The variable"
+        },
+        {
+          "id": "d",
+          "text_md": "The equation"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0a-k2-2",
+      "stem_md": "In the expression $2k + 15$, what is $15$ called?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "Ask if the number multiplies the letter. This one stands alone, and its value never changes.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The constant"
+        },
+        {
+          "id": "b",
+          "text_md": "The coefficient of $k$"
+        },
+        {
+          "id": "c",
+          "text_md": "The variable"
+        },
+        {
+          "id": "d",
+          "text_md": "The unknown"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0a-k2-3",
+      "stem_md": "In the expression $7w + 3$, what is $w$ called?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "A letter can stand for different numbers. The numbers in the expression stay the same.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "The constant"
+        },
+        {
+          "id": "b",
+          "text_md": "The variable"
+        },
+        {
+          "id": "c",
+          "text_md": "The coefficient"
+        },
+        {
+          "id": "d",
+          "text_md": "The equation"
+        }
+      ],
+      "answer_key": {
+        "correct": "b"
+      }
+    },
+    {
+      "ref": "own-2-2-1-0a-k2-4",
+      "stem_md": "How many terms are in the expression $4a + 5b + 6$?",
+      "marks": 1,
+      "calculator": false,
+      "solution_md": "The $+$ signs cut the expression into terms. Here they are $4a$, $5b$ and $6$.",
+      "tags": ["level-1"],
+      "type": "mcq",
+      "options": [
+        {
+          "id": "a",
+          "text_md": "$3$"
+        },
+        {
+          "id": "b",
+          "text_md": "$6$"
+        },
+        {
+          "id": "c",
+          "text_md": "$2$"
+        },
+        {
+          "id": "d",
+          "text_md": "$4$"
+        }
+      ],
+      "answer_key": {
+        "correct": "a"
+      }
     }
   ],
   "quiz": {
     "title": "Writing expressions: quiz",
     "questions": [
       {
-        "ref": "q01-more-than",
+        "ref": "own-2-2-1-0a-k1-1",
         "marks": 1,
         "slot": 1
+      },
+      {
+        "ref": "own-2-2-1-0a-k1-2",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-2-2-1-0a-k1-3",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-2-2-1-0a-k1-4",
+        "marks": 1,
+        "slot": 1
+      },
+      {
+        "ref": "own-2-2-1-0a-k2-1",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-2-2-1-0a-k2-2",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-2-2-1-0a-k2-3",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "own-2-2-1-0a-k2-4",
+        "marks": 1,
+        "slot": 2
+      },
+      {
+        "ref": "q01-more-than",
+        "marks": 1,
+        "slot": 3
       },
       {
         "ref": "q07-collect-subtract",
         "marks": 1,
-        "slot": 1
+        "slot": 3
       },
       {
         "ref": "q16-words-for-expression",
         "marks": 1,
-        "slot": 1
+        "slot": 3
       },
       {
         "ref": "q02-less-than",
         "marks": 1,
-        "slot": 2
+        "slot": 4
       },
       {
         "ref": "q08-collect-two-letters",
         "marks": 1,
-        "slot": 2
+        "slot": 4
       },
       {
         "ref": "q17-equivalent",
         "marks": 1,
-        "slot": 2
+        "slot": 4
       },
       {
         "ref": "q03-times-short",
         "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "e03-like-pair",
-        "marks": 1,
-        "slot": 3
-      },
-      {
-        "ref": "q04-divided-by",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "e04-collect-with-number",
-        "marks": 1,
-        "slot": 4
-      },
-      {
-        "ref": "q05-coefficient",
-        "marks": 1,
         "slot": 5
       },
       {
-        "ref": "s01-product-plus",
+        "ref": "e03-like-pair",
         "marks": 1,
         "slot": 5
       },
       {
         "ref": "q06-collect-one-letter",
         "marks": 1,
-        "slot": 6
+        "slot": 5
       },
       {
         "ref": "s02-collect-y",
         "marks": 1,
+        "slot": 5
+      },
+      {
+        "ref": "q04-divided-by",
+        "marks": 1,
         "slot": 6
+      },
+      {
+        "ref": "e04-collect-with-number",
+        "marks": 1,
+        "slot": 6
+      },
+      {
+        "ref": "q05-coefficient",
+        "marks": 1,
+        "slot": 7
+      },
+      {
+        "ref": "s01-product-plus",
+        "marks": 1,
+        "slot": 7
       },
       {
         "ref": "bank-t009-1",
         "marks": 2,
-        "slot": 7
+        "slot": 8
       },
       {
         "ref": "bank-t009-2",
         "marks": 2,
-        "slot": 7
+        "slot": 8
       },
       {
         "ref": "bank-t009-3",
         "marks": 2,
-        "slot": 7
-      },
-      {
-        "ref": "bank-t010-1",
-        "marks": 2,
         "slot": 8
-      },
-      {
-        "ref": "bank-t010-2",
-        "marks": 2,
-        "slot": 8
-      },
-      {
-        "ref": "bank-t010-3",
-        "marks": 2,
-        "slot": 8
-      },
-      {
-        "ref": "q11-rectangle-perimeter",
-        "marks": 2,
-        "slot": 9
       },
       {
         "ref": "bank-t009-4",
         "marks": 2,
+        "slot": 8
+      },
+      {
+        "ref": "bank-t010-1",
+        "marks": 2,
         "slot": 9
       },
       {
-        "ref": "s03-rectangle-perimeter",
+        "ref": "bank-t010-2",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t010-3",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "bank-t010-4",
+        "marks": 2,
+        "slot": 9
+      },
+      {
+        "ref": "q11-rectangle-perimeter",
         "marks": 2,
         "slot": 10
       },
       {
-        "ref": "bank-t010-4",
+        "ref": "s03-rectangle-perimeter",
         "marks": 2,
         "slot": 10
       }

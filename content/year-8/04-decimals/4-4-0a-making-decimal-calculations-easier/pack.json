@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Making decimal calculations easier",
     "summary": "Choose a strategy that makes a decimal calculation easier.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\nLook before you calculate. Change the **order**, split a number, or take out a **common factor** to make it easy.\n\n## Key points\n\n- In a long product, multiply the easy pairs first: ${2.5 \\times 4 = 10}$.\n- Split: ${\\times 0.9}$ is ${\\times 1}$ minus ${\\times 0.1}$.\n- Common factor: ${a \\times c + b \\times c = (a + b) \\times c}$.\n- Brackets come first, then × and ÷, then + and −.\n\n## Example\n\n${2.5 \\times 7.3 \\times 4}$\n\n${2.5 \\times 4 = 10}$, and ${10 \\times 7.3 = 73}$.\n\n## Watch out\n\nYou may change the order of × and of +, but not of − or ÷.\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "${60 \\times 0.9 = 60 - 0.1 = 59.9}$",
+        "why_md": "You must take away $0.1$ **of** $60$, not $0.1$.",
+        "right_md": "${60 - 6 = 54}$."
+      },
+      {
+        "wrong_md": "${4.6 \\times 0.7 + 5.4 \\times 0.7 = 10 \\times 1.4}$",
+        "why_md": "The factor $0.7$ is taken out once, not added.",
+        "right_md": "${10 \\times 0.7 = 7}$."
+      },
+      {
+        "wrong_md": "${5 - 2 \\times 1.5 = 4.5}$",
+        "why_md": "Multiply before you subtract.",
+        "right_md": "${5 - 3 = 2}$."
+      }
+    ]
   },
   "questions": [
     {

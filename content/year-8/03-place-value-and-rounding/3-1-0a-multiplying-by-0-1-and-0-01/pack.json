@@ -4,7 +4,25 @@
   "lesson": {
     "title": "Multiplying by 0.1 and 0.01",
     "summary": "Multiply by 0.1 or 0.01 as dividing by 10 or 100.",
-    "skill": ["arithmetic"]
+    "notes_md": "## Remember\n\n${\\times 0.1}$ is the same as ${\\div 10}$. ${\\times 0.01}$ is the same as ${\\div 100}$.\n\n## Key points\n\n- $0.1$ is one tenth, and $0.01$ is one hundredth.\n- The digits move to the **right**: one place for $0.1$, two places for $0.01$.\n- A positive number gets **smaller**.\n- Fill an empty place with $0$.\n\n## Example\n\n${7.2 \\times 0.01}$\n\n${7.2 \\div 100 = 0.072}$\n\n## Watch out\n\nMultiplying does not always make a number greater. Here it gets smaller.\n",
+    "skill": ["arithmetic"],
+    "mistakes": [
+      {
+        "wrong_md": "${45 \\times 0.1 = 450}$",
+        "why_md": "That is ${45 \\times 10}$.",
+        "right_md": "${45 \\times 0.1 = 45 \\div 10 = 4.5}$."
+      },
+      {
+        "wrong_md": "${6 \\times 0.01 = 0.6}$",
+        "why_md": "The digit moved only one place.",
+        "right_md": "Two places: ${6 \\times 0.01 = 0.06}$."
+      },
+      {
+        "wrong_md": "${0.3 \\times 0.1 = 0.3}$",
+        "why_md": "Multiplying by $0.1$ takes a tenth. Only × 1 changes nothing.",
+        "right_md": "${0.3 \\div 10 = 0.03}$."
+      }
+    ]
   },
   "questions": [
     {
