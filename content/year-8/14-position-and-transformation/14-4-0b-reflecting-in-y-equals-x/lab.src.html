@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Reflecting in diagonal lines lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Reflecting in diagonal lines<small>Level 8, Chapter 14</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers plane moves -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'A mirror line on the diagonal',
+          intro:
+            'In the line *y* = *x* the two coordinates swap places. In the line *y* = −*x* they swap, and both signs change.',
+          words: [
+            ['*y* = *x*', 'goes up to the right: (1, 1), (2, 2)'],
+            ['*y* = −*x*', 'goes down to the right: (1, −1), (2, −2)'],
+            ['In *y* = *x*', '(5, 2) → (2, 5)'],
+            ['In *y* = −*x*', '(5, 2) → (−2, −5)'],
+          ],
+          put: [
+            {
+              q: 'The mirror line is *y* = *x*. Reflect the red corners.',
+              box: [-1, -1, 6, 6],
+              pts: [
+                [0, 2],
+                [0, 4],
+                [1, 4],
+              ],
+              t: ['flip', 'd', 1],
+              ask: [0, 2],
+              ok: '(0, 2) → (2, 0) and (1, 4) → (4, 1): the numbers swap.',
+            },
+            {
+              q: 'Here the shape touches the line *y* = *x*.',
+              box: [-1, -1, 6, 6],
+              pts: [
+                [1, 1],
+                [4, 1],
+                [4, 2],
+              ],
+              t: ['flip', 'd', 1],
+              ok: '(1, 1) is on the line: it stays.',
+            },
+            {
+              q: 'The other diagonal: *y* = −*x*.',
+              box: [-4, -3, 4, 4],
+              pts: [
+                [0, 1],
+                [2, 1],
+                [2, 3],
+              ],
+              t: ['flip', 'd', -1],
+              ask: [0, 1],
+              ok: '(2, 1) → (−1, −2): swap, and change both signs.',
+            },
+          ],
+          tap: [
+            {
+              q: 'Tap the image of A in the line *y* = *x*.',
+              box: [-6, -6, 6, 6],
+              pts: [
+                [1, 2],
+                [1, 5],
+                [3, 5],
+              ],
+              steps: [
+                {
+                  say: 'Reflect in *y* = *x*',
+                  t: ['flip', 'd', 1],
+                  place: 2,
+                  not: [
+                    [['flip', 'x', 0], 'That is the image in the *y*-axis.'],
+                    [['flip', 'd', -1], 'That is the image in the other diagonal line.'],
+                  ],
+                },
+              ],
+              ok: 'All corners swap: (3, 5) → (5, 3).',
+            },
+            {
+              q: 'Tap the image of A in the line *y* = −*x*.',
+              box: [-6, -6, 6, 6],
+              pts: [
+                [2, 1],
+                [5, 1],
+                [5, 2],
+              ],
+              steps: [
+                {
+                  say: 'Reflect in *y* = −*x*',
+                  t: ['flip', 'd', -1],
+                  place: 1,
+                  not: [
+                    [['flip', 'd', 1], 'That is the image in the line *y* = *x*.'],
+                    [
+                      ['turn', 180, 0, 0],
+                      'That is a half turn. In a mirror the image is the other way round.',
+                    ],
+                  ],
+                },
+              ],
+              ok: '(5, 1) → (−1, −5).',
+            },
+          ],
+          work: [
+            {
+              q: 'Reflect both points in the line *y* = *x*.',
+              neg: true,
+              parts: ['(7, 2) → (', 2, ', ', 7, ')\n(−3, 6) → (', 6, ', ', -3, ')'],
+              why: [
+                [[-2, -7, -6, 3], 'That is for *y* = −*x*.'],
+                [[2, 7, -6, 3], 'The sign stays with its number.'],
+              ],
+              hint: 'Swap the numbers.',
+              ok: 'The minus stays with the 3.',
+            },
+            {
+              q: 'Reflect both points in the line *y* = −*x*.',
+              neg: true,
+              parts: ['(4, 9) → (', -9, ', ', -4, ')\n(−1, 5) → (', -5, ', ', 1, ')'],
+              why: [
+                [[9, 4, 5, -1], 'That is for *y* = *x*. Change both signs too.'],
+                [[-4, -9, 1, -5], 'Swap the numbers too.'],
+                [[-9, -4, -5, -1], '−1 becomes 1: change the sign.'],
+              ],
+              hint: 'First swap, then change both signs.',
+              ok: '−1 changes its sign too: 1.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Which point is on the line *y* = *x*?',
+              cols: 2,
+              options: ['(4, 0)', '(4, −4)', '(4, 4)', '(0, 4)'],
+              a: 2,
+              why: ['Here *y* is 0, not 4.', 'That is on *y* = −*x*.', '', 'Here *x* is 0, not 4.'],
+              hint: 'Both numbers must be equal.',
+              ok: '*y* and *x* are equal.',
+            },
+            {
+              q: 'Reflect (8, 3) in the line *y* = *x*.',
+              neg: true,
+              parts: ['(', 3, ', ', 8, ')'],
+              why: [
+                [[-3, -8], 'That is for *y* = −*x*.'],
+                [[8, -3], 'That is the image in the *x*-axis.'],
+                [[-8, 3], 'That is the image in the *y*-axis.'],
+              ],
+              hint: 'Swap.',
+              ok: '8 and 3 swap places.',
+            },
+            {
+              q: 'Reflect (−5, −1) in the line *y* = *x*.',
+              neg: true,
+              parts: ['(', -1, ', ', -5, ')'],
+              why: [
+                [[1, 5], 'The signs stay with their numbers.'],
+                [[5, 1], 'That is a half turn.'],
+              ],
+              hint: 'Swap. The signs do not change.',
+              ok: '−1 comes first now.',
+            },
+            {
+              q: 'Reflect (6, 1) in the line *y* = −*x*.',
+              neg: true,
+              parts: ['(', -1, ', ', -6, ')'],
+              why: [
+                [[1, 6], 'That is for *y* = *x*. Change both signs.'],
+                [[-6, -1], 'Swap the numbers too.'],
+              ],
+              hint: 'Swap, then change both signs.',
+              ok: '(6, 1) → (1, 6) → (−1, −6).',
+            },
+            {
+              q: 'Reflect (−2, 7) in the line *y* = −*x*.',
+              neg: true,
+              parts: ['(', -7, ', ', 2, ')'],
+              why: [
+                [[7, -2], 'That is for *y* = *x*. Change both signs.'],
+                [[-7, -2], '−2 becomes 2.'],
+                [[2, -7], 'Swap the numbers too.'],
+              ],
+              hint: 'Swap: (7, −2). Then change both signs.',
+              ok: '7 becomes −7, and −2 becomes 2.',
+            },
+            {
+              q: 'Which point does not move when you reflect it in the line *y* = −*x*?',
+              cols: 2,
+              options: ['(3, 3)', '(3, −3)', '(−3, −3)', '(0, 3)'],
+              a: 1,
+              why: [
+                '(3, 3) goes to (−3, −3).',
+                '',
+                '(−3, −3) goes to (3, 3).',
+                '(0, 3) goes to (−3, 0).',
+              ],
+              hint: 'It must be on the line.',
+              ok: '(3, −3) is on the line *y* = −*x*.',
+            },
+            {
+              q: 'B is the image of A. Which line is the mirror line?',
+              pic: [
+                'grid',
+                {
+                  box: [-6, -4, 6, 5],
+                  shapes: [
+                    [
+                      'A',
+                      [
+                        [-4, -1],
+                        [-1, -1],
+                        [-1, -3],
+                      ],
+                      'a',
+                    ],
+                    [
+                      'B',
+                      [
+                        [1, 4],
+                        [1, 1],
+                        [3, 1],
+                      ],
+                      'b',
+                    ],
+                  ],
+                },
+              ],
+              cols: 2,
+              options: ['*y* = *x*', '*x* = 0', '*y* = 0', '*y* = −*x*'],
+              a: 3,
+              why: [
+                'Then (−4, −1) goes to (−1, −4).',
+                'Then (−4, −1) goes to (4, −1).',
+                'Then (−4, −1) goes to (−4, 1).',
+                '',
+              ],
+              hint: '(−4, −1) goes to (1, 4).',
+              ok: 'Swap and change both signs: (−4, −1) → (1, 4).',
+            },
+            {
+              q: 'After a reflection in *y* = *x* the image is (4, −9). Where was the point?',
+              neg: true,
+              parts: ['(', -9, ', ', 4, ')'],
+              why: [
+                [[9, -4], 'The signs stay with their numbers.'],
+                [[4, -9], 'That is the image.'],
+              ],
+              hint: 'Swap once more.',
+              ok: 'The same reflection brings it back.',
+            },
+            {
+              q: 'Reflect (0, 5) in the line *y* = −*x*.',
+              neg: true,
+              parts: ['(', -5, ', ', 0, ')'],
+              why: [
+                [[5, 0], 'Change the sign of 5 too.'],
+                [[0, -5], 'Swap the numbers too.'],
+              ],
+              hint: 'Swap: (5, 0).',
+              ok: 'From one axis to the other axis.',
+            },
+            {
+              q: 'Reflect (2, 6) in *y* = *x*. Then reflect the image in *y* = −*x*.',
+              neg: true,
+              parts: ['First: (', 6, ', ', 2, ')\nThen: (', -2, ', ', -6, ')'],
+              why: [
+                [[6, 2, -6, -2], 'In *y* = −*x* the numbers swap too.'],
+                [[6, 2, 2, 6], 'Change both signs in the second step.'],
+              ],
+              hint: '(6, 2), then swap and change both signs.',
+              ok: 'Together both signs change: a half turn about (0, 0).',
+            },
+          ],
+          end: 'You can reflect in a diagonal line.',
+          how: [
+            'For every question',
+            '*y* = *x*: swap.',
+            '*y* = −*x*: swap, change both signs.',
+            'On the line: the point stays.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Moves.pictures,
+            steps: [
+              Moves.putStep(
+                {
+                  id: 'put',
+                  tab: 'Reflect',
+                  how: [
+                    'What to look for',
+                    'Go straight across the red line.',
+                    'As far again on the other side.',
+                    'Compare the numbers: they swap.',
+                  ],
+                },
+                DATA.put,
+              ),
+              Plane.moveStep(
+                {
+                  id: 'tap',
+                  tab: 'Choose',
+                  how: [
+                    'What to look for',
+                    'Take one corner of A.',
+                    'Work out its image.',
+                    'Which shape has this corner?',
+                  ],
+                },
+                DATA.tap,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Swap first.',
+                  'The sign belongs to its number.',
+                  'Only for *y* = −*x*: change both signs.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

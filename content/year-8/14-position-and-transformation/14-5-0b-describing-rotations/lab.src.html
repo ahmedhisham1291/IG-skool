@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Describing rotations lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Describing rotations<small>Level 8, Chapter 14</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers plane moves -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Angle, direction, centre',
+          intro:
+            'Say how far it turned, in which direction, and about which point. Only a half turn needs no direction.',
+          words: [
+            ['Angle', '90°, 180° or 270°'],
+            ['Direction', 'clockwise or anticlockwise'],
+            ['Centre', 'a point with coordinates'],
+            ['180°', 'no direction needed'],
+          ],
+          match: [
+            {
+              q: 'B is the image of A. Change the angle and the centre until they fit.',
+              box: [-5, -4, 5, 5],
+              pts: [
+                [1, 2],
+                [4, 2],
+                [4, 4],
+              ],
+              want: ['turn', 180, 0, 1],
+              from: ['turn', 0, 0, 0],
+              ok: 'A half turn about (0, 1): the centre is halfway between each corner and its image.',
+            },
+            {
+              q: 'Here one corner stays where it is.',
+              box: [-4, -3, 5, 5],
+              pts: [
+                [-1, 2],
+                [3, 2],
+                [3, 3],
+              ],
+              want: ['turn', 90, -1, 2],
+              from: ['turn', 0, 0, 0],
+              ok: 'The corner that stays is the centre.',
+            },
+            {
+              q: 'And this one?',
+              box: [-5, -2, 5, 5],
+              pts: [
+                [1, 0],
+                [4, 0],
+                [4, 1],
+              ],
+              want: ['turn', 270, 0, 1],
+              from: ['turn', 0, 0, 0],
+              ok: '270° clockwise is the same as 90° anticlockwise.',
+            },
+          ],
+          full: [
+            {
+              q: 'What is missing in this description?',
+              groups: ['The angle', 'The direction', 'The centre', 'Nothing'],
+              items: [
+                ['Rotation of 90° about (2, 1)', 1, 'Clockwise or anticlockwise?'],
+                [
+                  'Rotation of 180° about (0, 3)',
+                  3,
+                  'For a half turn both directions end at the same place.',
+                ],
+                ['Rotation of 270° clockwise', 2, 'About which point?'],
+                ['Rotation clockwise about (1, 1)', 0, 'How far does it turn?'],
+                [
+                  'Rotation of 270° anticlockwise about (0, 0)',
+                  3,
+                  'Angle, direction and centre are all there.',
+                ],
+              ],
+              ok: 'Angle, direction, centre. Only 180° needs no direction.',
+            },
+          ],
+          work: [
+            {
+              q: 'A half turn takes (−2, 5) to (4, 1). Find the centre.',
+              neg: true,
+              parts: ['(', 1, ', ', 3, ')'],
+              why: [
+                [[2, 6], 'Divide by 2 too.'],
+                [[3, 2], 'That is half of the difference. Use the sum.'],
+                [[3, 1], 'First *x*, then *y*.'],
+              ],
+              hint: 'The centre is halfway: (−2 + 4) ÷ 2.',
+              ok: 'The midpoint of a point and its image.',
+            },
+            {
+              q: 'The centre is (1, 1). The point (4, 3) goes to (3, −2). Which rotation is it?',
+              options: ['90° clockwise', '90° anticlockwise', '180°'],
+              a: 0,
+              why: ['', 'Then the image is (−1, 4).', 'Then the image is (−2, −1).'],
+              hint: 'From the centre: 3 right, 2 up becomes 2 right, 3 down.',
+              ok: 'Right became down: clockwise.',
+            },
+          ],
+          practice: [
+            {
+              q: 'For which angle do you not need a direction?',
+              cols: 2,
+              options: ['90°', '180°', '270°', '45°'],
+              a: 1,
+              why: [
+                'Clockwise and anticlockwise end at different places.',
+                '',
+                'Clockwise and anticlockwise end at different places.',
+                'Clockwise and anticlockwise end at different places.',
+              ],
+              hint: 'Half of a full turn.',
+              ok: 'Both ways end at the same place.',
+            },
+            {
+              q: 'A half turn takes (3, 8) to (7, 2). Find the centre.',
+              parts: ['(', 5, ', ', 5, ')'],
+              why: [
+                [[10, 10], 'Divide by 2 too.'],
+                [[2, 3], 'That is half of the difference. Use the sum.'],
+              ],
+              hint: '(3 + 7) ÷ 2 and (8 + 2) ÷ 2.',
+              ok: 'The midpoint.',
+            },
+            {
+              q: '90° clockwise is the same as how many degrees anticlockwise?',
+              parts: [270, '°'],
+              why: [
+                [[90], 'That ends at another place.'],
+                [[180], '90° + 180° is not a full turn.'],
+                [[360], 'Together they make 360°.'],
+              ],
+              hint: '360° − 90°.',
+              ok: '90° + 270° = 360°.',
+            },
+            {
+              q: 'Which rotation about the cross takes A to B?',
+              pic: [
+                'grid',
+                {
+                  box: [-5, -3, 5, 5],
+                  cross: [[0, 0]],
+                  shapes: [
+                    [
+                      'A',
+                      [
+                        [1, 1],
+                        [4, 1],
+                        [4, 2],
+                      ],
+                      'a',
+                    ],
+                    [
+                      'B',
+                      [
+                        [-1, 1],
+                        [-1, 4],
+                        [-2, 4],
+                      ],
+                      'b',
+                    ],
+                  ],
+                },
+              ],
+              options: ['90° anticlockwise', '90° clockwise', '180°'],
+              a: 0,
+              why: [
+                '',
+                'Then B is under A, on the right.',
+                'Then B is on the left and under the *x*-axis.',
+              ],
+              hint: 'The long side points to the right. Now it points up.',
+              ok: 'From right to up: anticlockwise.',
+            },
+            {
+              q: 'A triangle has the corners (−2, 1), (1, 1) and (1, 3). After a quarter turn, the corner (−2, 1) is at the same place. Where is the centre?',
+              pic: [
+                'grid',
+                {
+                  box: [-5, -3, 4, 5],
+                  shapes: [
+                    [
+                      '',
+                      [
+                        [-2, 1],
+                        [1, 1],
+                        [1, 3],
+                      ],
+                      'a',
+                    ],
+                  ],
+                },
+              ],
+              neg: true,
+              parts: ['(', -2, ', ', 1, ')'],
+              why: [
+                [[0, 0], '(0, 0) is not always the centre.'],
+                [[1, 1], 'This corner moves.'],
+                [[2, -1], 'Check the signs of the corner that stays.'],
+              ],
+              hint: 'Only one point never moves.',
+              ok: 'The corner that stays is the centre.',
+            },
+            {
+              q: 'About (0, 0) the point (5, 0) goes to (0, 5). Which rotation is it?',
+              options: ['90° clockwise', '180°', '90° anticlockwise', '270° anticlockwise'],
+              a: 2,
+              why: [
+                'Then the image is (0, −5).',
+                'Then the image is (−5, 0).',
+                '',
+                'That is the same as 90° clockwise: (0, −5).',
+              ],
+              hint: 'From the right to the top.',
+              ok: 'Right becomes up.',
+            },
+            {
+              q: 'B is the image of A after a half turn. Find the centre.',
+              pic: [
+                'grid',
+                {
+                  box: [-5, -3, 6, 5],
+                  shapes: [
+                    [
+                      'A',
+                      [
+                        [-4, 0],
+                        [-1, 0],
+                        [-4, 2],
+                      ],
+                      'a',
+                    ],
+                    [
+                      'B',
+                      [
+                        [5, 2],
+                        [2, 2],
+                        [5, 0],
+                      ],
+                      'b',
+                    ],
+                  ],
+                },
+              ],
+              parts: ['(', 0.5, ', ', 1, ')'],
+              why: [
+                [[1, 2], 'Divide by 2 too.'],
+                [[0, 1], '−4 + 5 = 1, and half of it is 0.5.'],
+                [[0, 0], 'Test it: (−1, 0) would go to (1, 0).'],
+              ],
+              hint: '(−1, 0) goes to (2, 2).',
+              ok: '(−1 + 2) ÷ 2 and (0 + 2) ÷ 2.',
+            },
+            {
+              q: 'For a quarter turn from (4, 0) to (0, 4), Seif says: "The centre is halfway, at (2, 2)." What is right?',
+              options: [
+                'He is right',
+                'The centre is always (0, 0)',
+                'Halfway is right only for 180°',
+                'A quarter turn has no centre',
+              ],
+              a: 2,
+              why: [
+                'About (2, 2) this is a half turn, not a quarter turn.',
+                'It can be any point.',
+                '',
+                'Every rotation has a centre.',
+              ],
+              hint: 'What is the angle about (2, 2)?',
+              ok: 'For a quarter turn the centre is not on the line between the points.',
+            },
+            {
+              q: '(−6, 2) goes to (6, −2). Which rotation does this?',
+              options: [
+                '90° clockwise about (0, 0)',
+                '180° about (0, 0)',
+                '180° about (6, 2)',
+                '90° anticlockwise about (0, 0)',
+              ],
+              a: 1,
+              why: [
+                'Then the image is (2, 6).',
+                '',
+                'Then the image is (18, 2).',
+                'Then the image is (−2, −6).',
+              ],
+              hint: 'Both signs change.',
+              ok: 'Halfway between them is (0, 0).',
+            },
+            {
+              q: 'Tap every full description of a rotation.',
+              cols: 2,
+              options: [
+                '90° clockwise about (3, 0)',
+                '180° about (−1, 4)',
+                '90° about (0, 0)',
+                '270° clockwise',
+              ],
+              a: ['90° clockwise about (3, 0)', '180° about (−1, 4)'],
+              why: {
+                '90° about (0, 0)': 'The direction is missing.',
+                '270° clockwise': 'The centre is missing.',
+              },
+              hint: 'Angle, direction, centre.',
+              ok: '180° needs no direction.',
+            },
+          ],
+          end: 'You can describe a rotation.',
+          how: [
+            'For every question',
+            'How far did it turn?',
+            'Which direction?',
+            'Which point stays?',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Moves.pictures,
+            steps: [
+              Plane.matchStep(
+                {
+                  id: 'match',
+                  tab: 'Fit',
+                  how: [
+                    'What to look for',
+                    'First the angle: is B turned the right way?',
+                    'Then move the centre.',
+                    'Does a corner stay? It is the centre.',
+                  ],
+                },
+                DATA.match,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'full',
+                  tab: 'Check',
+                  how: ['What to look for', 'How far?', 'Which way?', 'About which point?'],
+                },
+                DATA.full,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'For 180° the centre is halfway.',
+                  'For 90°, turn the line from the centre.',
+                  'Test with a second point.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

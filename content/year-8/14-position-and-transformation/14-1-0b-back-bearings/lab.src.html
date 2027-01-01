@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Bearings using alternate angles lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Bearings using alternate angles<small>Level 8, Chapter 14</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers bearings -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'The direction back',
+          intro:
+            'To look back, make a half turn: 180°. The two north arrows are parallel, so the two bearings always differ by 180°.',
+          words: [
+            ['Back bearing', 'the direction from B back to A'],
+            ['Less than 180°', 'add 180°'],
+            ['180° or more', 'subtract 180°'],
+            ['Parallel arrows', 'alternate angles are equal'],
+          ],
+          aim: [
+            {
+              q: 'You are at B now. Turn until you look back at A.',
+              box: [-2, -1, 5, 3.6],
+              from: [0, 0],
+              names: ['A', 'B'],
+              bearing: 55,
+              cm: 3.6,
+              back: true,
+              ok: '55° + 180° = 235°.',
+            },
+            {
+              q: 'The way to B goes a little down to the right. What is the way back?',
+              box: [-2, -3, 5, 2],
+              from: [0, 0],
+              names: ['A', 'B'],
+              bearing: 100,
+              cm: 3.8,
+              back: true,
+              ok: '100° + 180° = 280°.',
+            },
+            {
+              q: 'Here the first bearing is more than 180°.',
+              box: [-5, -2.4, 2, 2],
+              from: [0, 0],
+              names: ['A', 'B'],
+              bearing: 255,
+              cm: 3.8,
+              back: true,
+              ok: '255° − 180° = 75°, so 075°.',
+            },
+          ],
+          sign: [
+            {
+              q: 'How do you get the bearing back?',
+              groups: ['Add 180°', 'Subtract 180°'],
+              items: [
+                ['042°', 0, '42° is less than 180°.'],
+                ['201°', 1, '201° + 180° is more than 360°.'],
+                ['179°', 0, '179° is still less than 180°.'],
+                ['318°', 1, '318° + 180° is more than 360°.'],
+                ['008°', 0, 'The result is 188°.'],
+              ],
+              ok: 'The answer must lie between 000° and 360°.',
+            },
+          ],
+          work: [
+            {
+              q: 'The bearing of B from A is 072°. Find the bearing of A from B.',
+              pic: [
+                'map',
+                {
+                  box: [-2, -1, 5, 2.6],
+                  places: { A: [0, 0, 'left'], B: [3.614, 1.174, 'right'] },
+                  north: ['A', 'B'],
+                  lines: [['A', 'B']],
+                  arcs: [['A', 0, 72, '72°']],
+                },
+              ],
+              parts: [252, '°'],
+              why: [
+                [[108], 'That is 180° − 72°. Add the half turn.'],
+                [[288], 'That is 360° − 72°.'],
+                [[72], 'That is the way to B, not back.'],
+              ],
+              hint: '72° + 180°.',
+              ok: 'A half turn more.',
+            },
+            {
+              q: 'The bearing of D from C is 329°. Find the bearing of C from D.',
+              pic: [
+                'map',
+                {
+                  box: [-4, -1, 3, 3.8],
+                  places: { C: [0, 0, 'right'], D: [-1.545, 2.572, 'left'] },
+                  north: ['C', 'D'],
+                  lines: [['C', 'D']],
+                },
+              ],
+              parts: [149, '°'],
+              why: [
+                [[509], 'That is more than a full turn. Subtract.'],
+                [[31], 'That is 360° − 329°.'],
+                [[249], '329 − 180 is 149.'],
+              ],
+              hint: '329° − 180°.',
+              ok: 'From D you look down to the right.',
+            },
+          ],
+          practice: [
+            {
+              q: 'The bearing of Q from P is 036°. Find the bearing of P from Q.',
+              parts: [216, '°'],
+              why: [
+                [[144], 'That is 180° − 36°. Add.'],
+                [[324], 'That is 360° − 36°.'],
+              ],
+              hint: '36° + 180°.',
+              ok: 'Less than 180°: add.',
+            },
+            {
+              q: 'The bearing of Q from P is 287°. Find the bearing of P from Q.',
+              parts: [107, '°'],
+              why: [
+                [[467], 'That is more than a full turn. Subtract.'],
+                [[73], 'That is 360° − 287°.'],
+              ],
+              hint: '287° − 180°.',
+              ok: 'More than 180°: subtract.',
+            },
+            {
+              q: 'B is exactly north of A. What is the bearing of A from B?',
+              cols: 2,
+              options: ['000°', '090°', '180°', '270°'],
+              a: 2,
+              why: ['That is the way from A to B.', 'That is east.', '', 'That is west.'],
+              hint: 'From B, A is in the south.',
+              ok: '0° + 180°.',
+            },
+            {
+              q: 'The bearing of T from S is 187°. How do you write the bearing of S from T?',
+              cols: 2,
+              options: ['7°', '367°', '007°', '173°'],
+              a: 2,
+              why: [
+                'A bearing has three figures.',
+                'That is more than a full turn.',
+                '',
+                'That is 360° − 187°.',
+              ],
+              hint: '187 − 180, with three figures.',
+              ok: '187° − 180° = 7°.',
+            },
+            {
+              q: 'The bearing of A from B is 014°. Find the bearing of B from A.',
+              parts: [194, '°'],
+              why: [
+                [[14], 'That is from B to A.'],
+                [[166], 'That is 180° − 14°. Add.'],
+                [[346], 'That is 360° − 14°.'],
+              ],
+              hint: '14° is less than 180°.',
+              ok: '14° + 180°.',
+            },
+            {
+              q: 'What is the angle *x* at B?',
+              pic: [
+                'map',
+                {
+                  box: [-2, -1, 5, 3.4],
+                  places: { A: [0, 0, 'left'], B: [3.291, 1.9, 'right'] },
+                  north: ['A', 'B'],
+                  lines: [['A', 'B']],
+                  arcs: [
+                    ['A', 0, 60, '60°'],
+                    ['B', 240, 360, 'x', 26],
+                  ],
+                },
+              ],
+              parts: [120, '°'],
+              why: [
+                [
+                  [60],
+                  'The two angles lie between the same parallel arrows, on one side. Together they make 180°.',
+                ],
+                [[240], 'That is the bearing of A from B. Here *x* is the rest of the full turn.'],
+                [[300], 'That is 360° − 60°.'],
+              ],
+              hint: '180° − 60°.',
+              ok: 'So the bearing is 360° − 120° = 240°. That is also 60° + 180°.',
+            },
+            {
+              q: 'Why do you add 180° and not 90°?',
+              options: [
+                'The line is 180 cm long',
+                'You turn round completely: a half turn',
+                'The north arrows cross',
+                'South is always the way back',
+              ],
+              a: 1,
+              why: [
+                'The length does not matter.',
+                '',
+                'They are parallel. They never cross.',
+                'Only when you came from the south.',
+              ],
+              hint: 'You look in the opposite direction.',
+              ok: 'Opposite directions differ by 180°.',
+            },
+            {
+              q: 'A plane flies on 276°. The pilot wants to fly back and says: "456°". What is right?',
+              cols: 2,
+              options: ['456°', '084°', '276°', '096°'],
+              a: 3,
+              why: [
+                'A bearing is less than 360°.',
+                'That is 360° − 276°.',
+                'That is the same direction again.',
+                '',
+              ],
+              hint: '456° is a full turn and some more.',
+              ok: '456° − 360° = 96°, and 276° − 180° = 96°.',
+            },
+            {
+              q: 'A ship sails from P to Q on 103°. At Q it turns 40° clockwise and sails to R. Find the bearing of R from Q, and then the bearing of Q from R.',
+              parts: ['R from Q: ', 143, '°\nQ from R: ', 323, '°'],
+              why: [
+                [[63, 243], 'Clockwise: add 40°.'],
+                [[143, 37], 'That is 180° − 143°. Add 180°.'],
+              ],
+              hint: '103° + 40°.',
+              ok: '143° + 180°.',
+            },
+            {
+              q: 'Amir says: "The bearing back is always larger." What is right?',
+              options: [
+                'He is right',
+                'It is smaller when the first one is 180° or more',
+                'It is always smaller',
+                'Both are always equal',
+              ],
+              a: 1,
+              why: [
+                'Test 200°: the way back is 020°.',
+                '',
+                'Test 050°: the way back is 230°.',
+                'They always differ by 180°.',
+              ],
+              hint: 'Test 050° and 200°.',
+              ok: '050° → 230°, but 200° → 020°.',
+            },
+          ],
+          end: 'You can find the bearing back.',
+          how: [
+            'For every question',
+            'Which place do you stand at?',
+            'Less than 180°: + 180°. If not: − 180°.',
+            'Write three figures.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Bearings.pictures,
+            steps: [
+              Bearings.aimStep(
+                {
+                  id: 'aim',
+                  tab: 'Turn',
+                  how: [
+                    'What to look for',
+                    'You stand at B now.',
+                    'Start at the north arrow of B.',
+                    'Compare both bearings at the end.',
+                  ],
+                },
+                DATA.aim,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'sign',
+                  tab: '+ or −',
+                  how: [
+                    'What to look for',
+                    'Is it less than 180°?',
+                    'Then there is room for 180° more.',
+                    'If not, subtract.',
+                  ],
+                },
+                DATA.sign,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'The arrows at A and B are parallel.',
+                  'Opposite directions: 180°.',
+                  'Check with the drawing.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

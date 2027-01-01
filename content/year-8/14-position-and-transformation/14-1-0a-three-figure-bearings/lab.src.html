@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Three-figure bearings lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Three-figure bearings<small>Level 8, Chapter 14</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers bearings -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'From north, clockwise, three figures',
+          intro:
+            'A bearing tells you the direction. Stand at the first place, look north, and turn clockwise until you see the other place.',
+          words: [
+            ['Bearing', 'an angle from north, clockwise'],
+            ['Three figures', '8° is written 008°'],
+            ['Of B from A', 'you stand at A'],
+            ['East, south, west', '090°, 180°, 270°'],
+          ],
+          aim: [
+            {
+              q: 'Turn the line from north until it points to B.',
+              box: [-3, -1, 5, 4],
+              from: [0, 0],
+              names: ['A', 'B'],
+              bearing: 75,
+              cm: 4,
+              ok: 'The bearing of B from A is 075°, with three figures.',
+            },
+            {
+              q: 'Now B is further round.',
+              box: [-3, -4, 5, 2],
+              from: [0, 0],
+              names: ['A', 'B'],
+              bearing: 145,
+              cm: 4,
+              ok: '145° is more than east (090°) and less than south (180°).',
+            },
+            {
+              q: 'B is on the left. Go on clockwise, or turn back from north.',
+              box: [-5, -1, 3, 3],
+              from: [0, 0],
+              names: ['A', 'B'],
+              bearing: 285,
+              cm: 4,
+              ok: '75° anticlockwise is 360° − 75° = 285° clockwise.',
+            },
+          ],
+          name: [
+            {
+              q: 'Which bearing is it?',
+              groups: ['045°', '090°', '225°', '315°'],
+              items: [
+                ['North-east', 0, 'Halfway from north to east.'],
+                ['Exactly east', 1, 'East is a quarter turn from north.'],
+                ['45° anticlockwise from north', 3, 'Clockwise it is 360° − 45°.'],
+                ['South-west', 2, 'South is 180°. Then 45° more.'],
+                ['Halfway between west and north', 3, 'West is 270°. Then 45° more.'],
+              ],
+              ok: 'All are counted clockwise from north.',
+            },
+          ],
+          work: [
+            {
+              q: 'Q lies 52° anticlockwise from north. Find the bearing of Q from P.',
+              pic: [
+                'map',
+                {
+                  box: [-4, -1, 3, 3],
+                  places: { P: [0, 0, 'below'], Q: [-2.758, 2.155, 'left'] },
+                  north: ['P'],
+                  lines: [['P', 'Q']],
+                  arcs: [['P', 308, 360, '52°']],
+                },
+              ],
+              parts: ['Bearing: ', 308, '°'],
+              why: [
+                [[52], 'A bearing goes clockwise.'],
+                [[128], 'A full turn is 360°, not 180°.'],
+                [[232], '180° + 52° begins at south. Here you begin at north.'],
+              ],
+              hint: '360° − 52°.',
+              ok: 'The rest of the full turn.',
+            },
+            {
+              q: 'The angle from south to the line PQ is 25°. Find the bearing of Q from P.',
+              pic: [
+                'map',
+                {
+                  box: [-4, -4, 3, 2],
+                  places: { P: [0, 0, 'right'], Q: [-1.479, -3.172, 'left'] },
+                  north: ['P'],
+                  lines: [['P', 'Q']],
+                  rays: [['P', 180, 3.2]],
+                  arcs: [['P', 180, 205, '25°', 50]],
+                },
+              ],
+              parts: ['North to south: ', 180, '°\nBearing: ', 205, '°'],
+              why: [
+                [[180, 155], 'The line is past south: add 25°.'],
+                [[90, 115], 'From north to south is a half turn.'],
+                [[180, 25], 'That is only the angle from south.'],
+              ],
+              hint: '180° + 25°.',
+              ok: 'First the half turn, then 25° more.',
+            },
+          ],
+          practice: [
+            {
+              q: 'An angle from north is 9°, clockwise. How do you write the bearing?',
+              cols: 2,
+              options: ['9°', '090°', '009°', '0.09°'],
+              a: 2,
+              why: [
+                'A bearing has three figures.',
+                'That is 90°: east.',
+                '',
+                'Only put zeros in front: 009.',
+              ],
+              hint: 'Three figures.',
+              ok: 'Two zeros in front.',
+            },
+            {
+              q: 'Which bearing is exactly west?',
+              cols: 2,
+              options: ['090°', '270°', '180°', '360°'],
+              a: 1,
+              why: ['That is east.', '', 'That is south.', 'That is north again.'],
+              hint: 'North, east, south, west: 90° each time.',
+              ok: 'Three quarter turns.',
+            },
+            {
+              q: 'The bearing of K from L: where do you put the north arrow?',
+              cols: 2,
+              options: ['At K', 'In the middle', 'It does not matter', 'At L'],
+              a: 3,
+              why: [
+                'K is where you look, not where you stand.',
+                'You stand at one of the two places.',
+                'The bearing changes when you stand at the other place.',
+                '',
+              ],
+              hint: '"From L": you stand there.',
+              ok: 'Stand at L, look at K.',
+            },
+            {
+              q: 'The angle from east to the line PQ is 34°. Find the bearing of Q from P.',
+              pic: [
+                'map',
+                {
+                  box: [-2, -3, 5, 2],
+                  places: { P: [0, 0, 'left'], Q: [3.15, -2.125, 'right'] },
+                  north: ['P'],
+                  lines: [['P', 'Q']],
+                  rays: [['P', 90, 3.6]],
+                  arcs: [['P', 90, 124, '34°', 50]],
+                },
+              ],
+              parts: [124, '°'],
+              why: [
+                [[34], 'That is the angle from east. Begin at north.'],
+                [[56], 'The line is past east: add.'],
+                [[146], 'East is 90°. Add 34° to it.'],
+              ],
+              hint: 'North to east is 90°.',
+              ok: '90° + 34°.',
+            },
+            {
+              q: 'The bearing of J from H is 047°. The angle JHK is 66°. Find the bearing of K from H.',
+              pic: [
+                'map',
+                {
+                  box: [-2, -2, 4.5, 3.2],
+                  places: {
+                    H: [0, 0, 'left'],
+                    J: [2.633, 2.455, 'right'],
+                    K: [3.314, -1.407, 'right'],
+                  },
+                  north: ['H'],
+                  lines: [
+                    ['H', 'J'],
+                    ['H', 'K'],
+                  ],
+                  arcs: [
+                    ['H', 0, 47, '47°', 30],
+                    ['H', 47, 113, '66°', 44],
+                  ],
+                },
+              ],
+              parts: [113, '°'],
+              why: [
+                [[66], 'That angle begins at HJ, not at north.'],
+                [[19], 'K is further round: add.'],
+              ],
+              hint: 'From north to K: both angles.',
+              ok: '47° + 66°.',
+            },
+            {
+              q: 'G lies 130° anticlockwise from north. Find its bearing from F.',
+              pic: [
+                'map',
+                {
+                  box: [-4, -3, 3, 2],
+                  places: { F: [0, 0, 'right'], G: [-2.681, -2.25, 'left'] },
+                  north: ['F'],
+                  lines: [['F', 'G']],
+                  arcs: [['F', 230, 360, '130°']],
+                },
+              ],
+              parts: [230, '°'],
+              why: [
+                [[130], 'A bearing goes clockwise.'],
+                [[310], '180° + 130° begins at south.'],
+                [[50], 'That is 180° − 130°. A full turn is 360°.'],
+              ],
+              hint: '360° − 130°.',
+              ok: 'Between south (180°) and west (270°).',
+            },
+            {
+              q: 'A ship sails on a bearing of 190°. Where does it go?',
+              options: [
+                'Nearly south, a little to the east',
+                'Nearly south, a little to the west',
+                'Nearly north, a little to the west',
+                'Nearly west',
+              ],
+              a: 1,
+              why: [
+                'More than 180° is on the west side.',
+                '',
+                '190° is just past south.',
+                'West is 270°.',
+              ],
+              hint: 'South is 180°.',
+              ok: '10° past south, clockwise.',
+            },
+            {
+              q: 'You look on a bearing of 035°. You turn 100° anticlockwise. What is your bearing now?',
+              parts: [295, '°'],
+              why: [
+                [[135], 'That is clockwise.'],
+                [[65], 'You go past north: 65° on the other side. Clockwise that is 360° − 65°.'],
+                [[245], 'You have only 35° to north, then 65° more.'],
+              ],
+              hint: '35° back to north. Then 65° more.',
+              ok: '360° − 65°.',
+            },
+            {
+              q: 'Tap every number that cannot be a bearing.',
+              cols: 2,
+              options: ['372°', '−20°', '359°', '001°'],
+              a: ['372°', '−20°'],
+              why: {
+                '359°': 'That is almost a full turn. It is possible.',
+                '001°': 'That is just past north. It is possible.',
+              },
+              hint: 'From 000° to less than 360°.',
+              ok: 'No minus, and less than a full turn.',
+            },
+            {
+              q: 'Yara writes 068° for the bearing of B from A. What is right?',
+              pic: [
+                'map',
+                {
+                  box: [-4, -1, 3, 3],
+                  places: { A: [0, 0, 'below'], B: [-3.338, 1.349, 'left'] },
+                  north: ['A'],
+                  lines: [['A', 'B']],
+                  arcs: [['A', 292, 360, '68°']],
+                },
+              ],
+              cols: 2,
+              options: ['292°', '068°', '112°', '248°'],
+              a: 0,
+              why: [
+                '',
+                'She measured anticlockwise.',
+                'That is 180° − 68°.',
+                'That is 180° + 68°. B is above the line to the west.',
+              ],
+              hint: 'B is on the left of north.',
+              ok: '360° − 68°.',
+            },
+          ],
+          end: 'You can find a bearing.',
+          how: [
+            'For every question',
+            'Where do you stand? Put north there.',
+            'Turn clockwise to the line.',
+            'Write three figures.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Bearings.pictures,
+            steps: [
+              Bearings.aimStep(
+                {
+                  id: 'aim',
+                  tab: 'Turn',
+                  how: [
+                    'What to look for',
+                    'The line starts at north.',
+                    'Turn clockwise.',
+                    'East 90°, south 180°, west 270°.',
+                  ],
+                },
+                DATA.aim,
+              ),
+              Powers.placeStep(
+                {
+                  id: 'name',
+                  tab: 'Name',
+                  how: [
+                    'What to look for',
+                    'Start at north.',
+                    'Each quarter turn is 90°.',
+                    'Halfway is 45°.',
+                  ],
+                },
+                DATA.name,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'On the left of north: 360° − angle.',
+                  'From south: 180° + or −.',
+                  'From east: 90° + or −.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

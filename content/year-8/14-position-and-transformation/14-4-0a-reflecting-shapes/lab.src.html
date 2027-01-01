@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>Reflecting shapes lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">Reflecting shapes<small>Level 8, Chapter 14</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers plane moves -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'As far behind as in front',
+          intro:
+            'Go straight to the mirror line and count the steps. Then go the same number of steps on the other side.',
+          words: [
+            ['*x* = 3', 'a vertical line: every point has *x* = 3'],
+            ['*y* = 3', 'a horizontal line'],
+            ['On the line', 'the point stays where it is'],
+            ['The mirror line', 'halfway between a point and its image'],
+          ],
+          put: [
+            {
+              q: 'Reflect the triangle in *x* = 1, corner by corner.',
+              box: [-3, -1, 6, 5],
+              pts: [
+                [-2, 1],
+                [0, 1],
+                [0, 4],
+              ],
+              t: ['flip', 'x', 1],
+              ok: 'Each corner is as far from the line as before, on the other side.',
+            },
+            {
+              q: 'Now the mirror line is *y* = −1.',
+              box: [-5, -5, 4, 3],
+              pts: [
+                [-3, 0],
+                [1, 0],
+                [1, 2],
+              ],
+              t: ['flip', 'y', -1],
+              ok: 'The line is horizontal, so the corners go down.',
+            },
+            {
+              q: 'The line *x* = 2 goes through the shape.',
+              box: [-2, -4, 7, 3],
+              pts: [
+                [1, -2],
+                [4, -2],
+                [4, 1],
+              ],
+              t: ['flip', 'x', 2],
+              ok: 'Corners from the left go to the right, and corners from the right go to the left.',
+            },
+          ],
+          match: [
+            {
+              q: 'Move the mirror line until A lies on B.',
+              box: [-6, -2, 6, 4],
+              pts: [
+                [-5, 0],
+                [-2, 0],
+                [-2, 3],
+              ],
+              want: ['flip', 'x', 0],
+              from: ['flip', 'x', -3],
+              ok: 'The line *x* = 0 is halfway: 2 and 2 steps, 5 and 5 steps.',
+            },
+            {
+              q: 'Here A and B lie one above the other.',
+              box: [-4, -6, 5, 4],
+              pts: [
+                [-2, 0],
+                [2, 0],
+                [3, 2],
+                [-2, 2],
+              ],
+              want: ['flip', 'y', -1],
+              from: ['flip', 'y', 2],
+              ok: 'The line *y* = −1 is halfway between each corner and its image.',
+            },
+          ],
+          work: [
+            {
+              q: 'Reflect (2, 5) in the line *x* = 6.',
+              parts: ['Steps to the line: ', 4, '\nImage: (', 10, ', ', 5, ')'],
+              why: [
+                [[4, 6, 5], 'That is on the line. Go 4 more.'],
+                [[4, 2, 7], '*x* = 6 is vertical: go across.'],
+                [[4, -2, 5], 'The line is on the right of the point.'],
+              ],
+              hint: 'From 2 to 6, then the same again.',
+              ok: '6 + 4 = 10, and *y* stays.',
+              neg: true,
+            },
+            {
+              q: '(3, 4) goes to (3, −6). Find the mirror line.',
+              neg: true,
+              parts: ['*y* = ', -1],
+              why: [
+                [[-2], 'The sum of 4 and −6 is −2. Divide by 2.'],
+                [[5], 'That is the distance to the line.'],
+                [[1], '(4 + (−6)) ÷ 2 is below zero.'],
+              ],
+              hint: 'Halfway between 4 and −6.',
+              ok: '5 steps from 4, and 5 steps from −6.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Which line is horizontal?',
+              cols: 2,
+              options: ['*y* = 4', '*x* = 4', '*x* = 0', '*x* = −4'],
+              a: 0,
+              why: [
+                '',
+                'All its points have *x* = 4: vertical.',
+                'That is the *y*-axis: vertical.',
+                'All its points have *x* = −4: vertical.',
+              ],
+              hint: 'Which points have *y* = 4? (0, 4), (1, 4), (2, 4) …',
+              ok: 'All its points are equally high.',
+            },
+            {
+              q: 'Reflect (7, 2) in the line *x* = 4.',
+              parts: ['(', 1, ', ', 2, ')'],
+              why: [
+                [[4, 2], 'That is on the line. Go 3 more.'],
+                [[7, 6], '*x* = 4 is vertical: go across.'],
+                [[10, 2], 'Go to the line, not away from it.'],
+              ],
+              hint: 'From 7 to 4 are 3 steps.',
+              ok: '4 − 3.',
+            },
+            {
+              q: 'Reflect (−2, 5) in the line *y* = 1.',
+              neg: true,
+              parts: ['(', -2, ', ', -3, ')'],
+              why: [
+                [[4, 5], '*y* = 1 is horizontal: go down.'],
+                [[-2, -5], 'That is the image in the *x*-axis.'],
+                [[-2, 1], 'That is on the line. Go 4 more.'],
+              ],
+              hint: 'From 5 to 1 are 4 steps.',
+              ok: '1 − 4.',
+            },
+            {
+              q: 'Reflect (3, −4) in the *x*-axis.',
+              neg: true,
+              parts: ['(', 3, ', ', 4, ')'],
+              why: [
+                [[-3, -4], 'That is the image in the *y*-axis.'],
+                [[-3, 4], 'Only one number changes.'],
+              ],
+              hint: 'The *x*-axis is the line *y* = 0.',
+              ok: '4 steps up to the axis, and 4 more.',
+            },
+            {
+              q: 'Which shape is the image of A in the red line?',
+              pic: [
+                'grid',
+                {
+                  box: [-6, -4, 6, 4],
+                  mirror: ['x', -1],
+                  shapes: [
+                    [
+                      'A',
+                      [
+                        [-5, 0],
+                        [-3, 0],
+                        [-3, 3],
+                      ],
+                      'a',
+                    ],
+                    [
+                      'P',
+                      [
+                        [3, 0],
+                        [1, 0],
+                        [1, 3],
+                      ],
+                      'b',
+                    ],
+                    [
+                      'Q',
+                      [
+                        [5, 0],
+                        [3, 0],
+                        [3, 3],
+                      ],
+                      'open',
+                    ],
+                    [
+                      'R',
+                      [
+                        [-5, -1],
+                        [-3, -1],
+                        [-3, -4],
+                      ],
+                      'b',
+                    ],
+                  ],
+                },
+              ],
+              cols: 3,
+              options: ['Q', 'R', 'P'],
+              a: 2,
+              why: ['Q is too far from the line.', 'R is the image in a horizontal line.', ''],
+              hint: 'The corner (−3, 0) is 2 steps from the line.',
+              ok: 'Its corners are 2 and 4 steps from the line, as in A.',
+            },
+            {
+              q: 'Where does (5, −2) go in the line *y* = −2?',
+              cols: 2,
+              options: ['(5, 2)', '(−5, −2)', 'It stays at (5, −2)', '(−9, −2)'],
+              a: 2,
+              why: [
+                'That is the image in the *x*-axis.',
+                'That is the image in the *y*-axis.',
+                '',
+                'That is the image in *x* = −2.',
+              ],
+              hint: 'Is the point on the line?',
+              ok: 'It is on the mirror line: 0 steps.',
+            },
+            {
+              q: '(−5, 3) goes to (1, 3). Find the mirror line.',
+              neg: true,
+              parts: ['*x* = ', -2],
+              why: [
+                [[-4], 'Divide by 2 too.'],
+                [[3], 'That is the distance to the line.'],
+                [[2], '−5 + 1 is below zero.'],
+              ],
+              hint: 'Halfway between −5 and 1.',
+              ok: '−4 ÷ 2.',
+            },
+            {
+              q: 'Reflect (4, 1) in the line *x* = 2.5.',
+              parts: ['(', 1, ', ', 1, ')'],
+              why: [
+                [[2.5, 1], 'That is on the line. Go 1.5 more.'],
+                [[4, 4], '*x* = 2.5 is vertical: go across.'],
+                [[5.5, 1], 'Go to the line, not away from it.'],
+              ],
+              hint: 'From 4 to 2.5 are 1.5 steps.',
+              ok: '2.5 − 1.5.',
+            },
+            {
+              q: 'Ziad reflects (1, 6) in the line *y* = 2 and gets (3, 6). What went wrong?',
+              options: [
+                'He counted one step too many',
+                'He used the line *x* = 2',
+                'He used the *x*-axis',
+                'Nothing, it is right',
+              ],
+              a: 1,
+              why: [
+                'He went across. The image lies below the line.',
+                '',
+                'In the *x*-axis the image is (1, −6).',
+                'The line *y* = 2 is horizontal. The point must go down.',
+              ],
+              hint: 'In which direction did he go?',
+              ok: 'In *y* = 2 the image is (1, −2).',
+            },
+            {
+              q: 'Tap everything that stays the same in a reflection.',
+              cols: 2,
+              options: ['Lengths', 'Angles', 'Area', 'Left and right'],
+              a: ['Lengths', 'Angles', 'Area'],
+              why: { 'Left and right': 'The image is the other way round, as in a mirror.' },
+              hint: 'The image is congruent.',
+              ok: 'The image has the same size, but it is the other way round.',
+            },
+          ],
+          end: 'You can reflect a shape.',
+          how: [
+            'For every question',
+            'Is the line vertical or horizontal?',
+            'Count the steps to the line.',
+            'The same number on the other side.',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Moves.pictures,
+            steps: [
+              Moves.putStep(
+                {
+                  id: 'put',
+                  tab: 'Reflect',
+                  how: [
+                    'What to look for',
+                    'Go straight to the red line.',
+                    'Count the steps.',
+                    'The same number behind it.',
+                  ],
+                },
+                DATA.put,
+              ),
+              Plane.matchStep(
+                {
+                  id: 'match',
+                  tab: 'Find',
+                  how: [
+                    'What to look for',
+                    'Take a corner and its image.',
+                    'The line is halfway.',
+                    'Check with another corner.',
+                  ],
+                },
+                DATA.match,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  '*x* = 6: only *x* changes.',
+                  '*y* = 6: only *y* changes.',
+                  'Mirror line: add, then divide by 2.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

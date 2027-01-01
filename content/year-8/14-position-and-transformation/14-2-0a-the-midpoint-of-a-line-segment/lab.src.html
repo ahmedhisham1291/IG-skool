@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:"
+    />
+    <title>The midpoint of a line segment lab</title>
+    <!-- lab-kit: css -->
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">The midpoint of a line segment<small>Level 8, Chapter 14</small></div>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </header>
+    <main id="lab"></main>
+    <!-- lab-kit: js -->
+    <!-- lab-kit: plain -->
+    <!-- lab-kit: with powers plane moves -->
+    <script>
+      (function () {
+        'use strict';
+        var DATA = Kit.data({
+          title: 'Halfway across, halfway up',
+          intro:
+            'The midpoint is equally far from both ends. Each coordinate is the mean of the two ends.',
+          words: [
+            ['Midpoint', 'the point halfway between the ends'],
+            ['*x* of M', 'add both *x*, then divide by 2'],
+            ['*y* of M', 'add both *y*, then divide by 2'],
+            ['The other end', 'go the same way once more'],
+          ],
+          half: [
+            {
+              q: 'Move M until it is halfway between A and B.',
+              box: [0, 0, 9, 7],
+              a: [1, 2],
+              b: [7, 6],
+              names: ['A', 'B'],
+              from: [2, 5],
+              by: 1,
+              ok: 'M is (4, 4): 3 right and 2 up, twice.',
+            },
+            {
+              q: 'Here the numbers can be halves.',
+              box: [-6, -3, 5, 5],
+              a: [-5, 4],
+              b: [4, -2],
+              names: ['A', 'B'],
+              from: [-2, 2],
+              by: 0.5,
+              ok: '(−5 + 4) ÷ 2 = −0.5 and (4 + (−2)) ÷ 2 = 1.',
+            },
+            {
+              q: 'M is given. Move B until M is the midpoint.',
+              box: [-5, -4, 4, 6],
+              a: [-4, -3],
+              m: [-1, 1],
+              names: ['A', 'B'],
+              from: [0, 3],
+              by: 1,
+              ok: 'From A to M: 3 right, 4 up. The same again gives (2, 5).',
+            },
+          ],
+          work: [
+            {
+              q: 'Find the midpoint of A(3, 10) and B(9, 4).',
+              parts: ['*x*: (3 + 9) ÷ 2 = ', 6, '\n*y*: (10 + 4) ÷ 2 = ', 7],
+              why: [
+                [[3, 3], 'That is half of the difference. Use the sum.'],
+                [[12, 14], 'Divide by 2 too.'],
+                [[7, 6], 'First *x*, then *y*.'],
+              ],
+              hint: '12 ÷ 2 and 14 ÷ 2.',
+              ok: 'The midpoint is (6, 7).',
+            },
+            {
+              q: 'Find the midpoint of A(−8, 5) and B(2, −1).',
+              neg: true,
+              parts: ['M = (', -3, ', ', 2, ')'],
+              why: [
+                [[3, 2], '−8 + 2 is below zero.'],
+                [[-5, 3], 'That is half of the difference. Use the sum.'],
+                [[-6, 4], 'Divide by 2 too.'],
+                [[-3, 3], '5 + (−1) = 4.'],
+              ],
+              hint: '−8 + 2 = −6 and 5 + (−1) = 4.',
+              ok: '−6 ÷ 2 and 4 ÷ 2.',
+            },
+          ],
+          practice: [
+            {
+              q: 'Find the midpoint of (3, 5) and (17, 5).',
+              parts: ['(', 10, ', ', 5, ')'],
+              why: [
+                [[7, 5], 'That is half of the length. Begin at 3.'],
+                [[10, 0], 'Both ends have *y* = 5. So has the midpoint.'],
+                [[20, 10], 'Divide by 2 too.'],
+              ],
+              hint: 'The line is horizontal.',
+              ok: '20 ÷ 2, and *y* stays 5.',
+            },
+            {
+              q: 'Find the midpoint of (4, 1) and (12, 7).',
+              parts: ['(', 8, ', ', 4, ')'],
+              why: [
+                [[4, 3], 'That is half of the difference. Use the sum.'],
+                [[16, 8], 'Divide by 2 too.'],
+                [[4, 8], 'First *x*, then *y*.'],
+              ],
+              hint: '(4 + 12) ÷ 2.',
+              ok: '16 ÷ 2 and 8 ÷ 2.',
+            },
+            {
+              q: 'Find the midpoint of (0, 9) and (0, −3).',
+              neg: true,
+              parts: ['(', 0, ', ', 3, ')'],
+              why: [
+                [[0, 6], '9 + (−3) = 6. Divide by 2 too.'],
+                [[3, 0], 'First *x*, then *y*.'],
+                [[0, -3], 'That is one of the ends.'],
+              ],
+              hint: 'The line lies on the *y*-axis.',
+              ok: '6 ÷ 2.',
+            },
+            {
+              q: 'Find the midpoint of (−6, −4) and (−2, 8).',
+              neg: true,
+              parts: ['(', -4, ', ', 2, ')'],
+              why: [
+                [[4, 2], '−6 + (−2) = −8.'],
+                [[2, 6], 'That is half of the difference. Use the sum.'],
+                [[-8, 4], 'Divide by 2 too.'],
+                [[-4, 6], '−4 + 8 = 4.'],
+              ],
+              hint: '−8 ÷ 2 and 4 ÷ 2.',
+              ok: 'It lies between −6 and −2, and between −4 and 8.',
+            },
+            {
+              q: 'Find the midpoint of (3, 7) and (8, 10).',
+              parts: ['(', 5.5, ', ', 8.5, ')'],
+              why: [
+                [[5, 8], 'The sums are 11 and 17. Halves are allowed.'],
+                [[6, 9], 'The sums are 11 and 17. Do not round.'],
+                [[11, 17], 'Divide by 2 too.'],
+              ],
+              hint: '11 ÷ 2 and 17 ÷ 2.',
+              ok: 'A midpoint can have decimals.',
+            },
+            {
+              q: 'Read the ends, and find the midpoint of CD.',
+              pic: [
+                'grid',
+                {
+                  box: [-5, -2, 7, 4],
+                  lines: [
+                    [
+                      [-4, 3],
+                      [6, -1],
+                    ],
+                  ],
+                  dots: [
+                    [[-4, 3], 'C', 'above'],
+                    [[6, -1], 'D', 'below'],
+                  ],
+                },
+              ],
+              neg: true,
+              parts: ['(', 1, ', ', 1, ')'],
+              why: [
+                [[5, 2], 'That is half of the difference. Use the sum.'],
+                [[2, 2], 'Divide by 2 too.'],
+                [[1, 2], '3 + (−1) = 2. Then divide by 2.'],
+              ],
+              hint: 'C is (−4, 3) and D is (6, −1).',
+              ok: '2 ÷ 2 and 2 ÷ 2.',
+            },
+            {
+              q: 'M(5, 2) is the midpoint of AB. A is (1, −1). Find B.',
+              parts: ['B = (', 9, ', ', 5, ')'],
+              why: [
+                [[3, 0.5], 'That is halfway from A to M. Go on past M.'],
+                [[6, 1], 'Do not add A and M. Go the way from A to M again.'],
+                [[4, 3], 'That is only the way from A to M. Add it to M.'],
+              ],
+              hint: 'From A to M: 4 right, 3 up.',
+              ok: '5 + 4 and 2 + 3.',
+            },
+            {
+              q: 'For (2, 5) and (10, 9), Nour writes the midpoint (4, 2). What went wrong?',
+              options: [
+                'She took the sum',
+                'She changed *x* and *y*',
+                'She took half of the difference',
+                'Nothing, it is right',
+              ],
+              a: 2,
+              why: [
+                'The sums are 12 and 14.',
+                '(2, 4) is not the midpoint either.',
+                '',
+                '(4, 2) is not between the two points: 2 is less than 5.',
+              ],
+              hint: '10 − 2 = 8, and 8 ÷ 2 = 4.',
+              ok: 'She must add it to the start: (2 + 4, 5 + 2) = (6, 7).',
+            },
+            {
+              q: 'A circle has a diameter from (−3, 4) to (7, −2). Find its centre.',
+              neg: true,
+              parts: ['(', 2, ', ', 1, ')'],
+              why: [
+                [[5, 3], 'That is half of the difference. Use the sum.'],
+                [[4, 2], 'Divide by 2 too.'],
+                [[-2, 1], '−3 + 7 is above zero.'],
+              ],
+              hint: 'The centre is halfway along a diameter.',
+              ok: '4 ÷ 2 and 2 ÷ 2.',
+            },
+            {
+              q: 'M(−2, 1) is the midpoint of AB. A is (−8, 7). Find B.',
+              neg: true,
+              parts: ['B = (', 4, ', ', -5, ')'],
+              why: [
+                [[-5, 4], 'That is halfway from A to M. Go on past M.'],
+                [[4, 5], '1 − 6 is below zero.'],
+                [[6, -6], 'That is only the way from A to M. Add it to M.'],
+              ],
+              hint: 'From A to M: 6 right, 6 down.',
+              ok: '−2 + 6 and 1 − 6.',
+            },
+          ],
+          end: 'You can find a midpoint.',
+          how: [
+            'For every question',
+            'Add both *x*, divide by 2.',
+            'Add both *y*, divide by 2.',
+            'Does it lie between the ends?',
+          ],
+        });
+        Lab.run(
+          Object.assign({}, DATA, {
+            pictures: Moves.pictures,
+            steps: [
+              Moves.halfStep(
+                {
+                  id: 'half',
+                  tab: 'Move',
+                  how: [
+                    'What to look for',
+                    'How far is it across?',
+                    'How far is it up or down?',
+                    'Both ways must be equal.',
+                  ],
+                },
+                DATA.half,
+              ),
+              {
+                id: 'work',
+                tab: 'Work out',
+                how: [
+                  'Good to know',
+                  'Use the sum, not the difference.',
+                  '−8 + 2 = −6.',
+                  'The order of the ends does not matter.',
+                ],
+                rounds: DATA.work,
+              },
+            ],
+          }),
+        );
+      })();
+    </script>
+  </body>
+</html>

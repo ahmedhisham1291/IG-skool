@@ -8,3 +8,5 @@ One-topic lesson L8-14.6a (docs/adr/0112): Enlarge a shape by a positive whole-n
 - No video or lab yet: they come in a later work item.
 
 All questions, solutions and texts are our own work.
+
+- Lab: `lab.src.html`, a plain lab (docs/adr/0156), "Every distance from the centre, times the scale factor". Steps: Enlarge, Compare, Work out; then ten practice questions of every type of our topic list, with the special cases. Our own numbers and words.

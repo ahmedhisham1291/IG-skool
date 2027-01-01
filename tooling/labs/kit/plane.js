@@ -54,14 +54,15 @@ var Plane = (function () {
   }
 
   /**
-   * A transformation of points: ['move', across, up], ['flip', 'x' or 'y', where the mirror line is], ['turn',
-   * degrees clockwise, cx, cy] or ['grow', factor, cx, cy].
+   * A transformation of points: ['move', across, up], ['flip', 'x' or 'y', where the mirror line is], ['flip', 'd',
+   * 1 for y = x or -1 for y = -x], ['turn', degrees clockwise, cx, cy] or ['grow', factor, cx, cy].
    */
   function apply(t, pts) {
     return pts.map(function (p) {
       var x = p[0];
       var y = p[1];
       if (t[0] === 'move') return [tidy(x + t[1]), tidy(y + t[2])];
+      if (t[0] === 'flip' && t[1] === 'd') return [tidy(y * t[2]), tidy(x * t[2])];
       if (t[0] === 'flip') return t[1] === 'x' ? [tidy(2 * t[2] - x), y] : [x, tidy(2 * t[2] - y)];
       var dx = x - t[2];
       var dy = y - t[3];
@@ -205,6 +206,11 @@ var Plane = (function () {
         );
       },
       mirror: function (axis, at) {
+        if (axis === 'd') {
+          var low = Math.max(box[0], at > 0 ? box[1] : -box[3]);
+          var top = Math.min(box[2], at > 0 ? box[3] : -box[1]);
+          return this.line([low, low * at], [top, top * at], C.red, true);
+        }
         return axis === 'x'
           ? this.line([at, box[1]], [at, box[3]], C.red, true)
           : this.line([box[0], at], [box[2], at], C.red, true);
@@ -335,7 +341,7 @@ var Plane = (function () {
             return Lab.finish(ui, s, d.length, ok, t.ok, 'shape');
           }
           var x = t.steps[n];
-          ui.eq(n + 1 + '. ' + x.say);
+          ui.eq((t.steps.length > 1 ? n + 1 + '. ' : '') + x.say);
           var list = x.not.map(function (o) {
             return [apply(o[0], now), o[1]];
           });
@@ -370,6 +376,7 @@ var Plane = (function () {
       return 'Translation {{' + num(v[1]) + '|' + num(v[2]) + '}}';
     },
     flip: function (v) {
+      if (v[1] === 'd') return 'Reflection in *y* = ' + (v[2] < 0 ? '−' : '') + '*x*';
       return 'Reflection in *' + v[1] + '* = ' + num(v[2]);
     },
     turn: function (v) {
@@ -637,6 +644,8 @@ var Plane = (function () {
       },
     },
     apply: apply,
+    grid: grid,
+    pair: pair,
     alongStep: alongStep,
     moveStep: moveStep,
     matchStep: matchStep,
